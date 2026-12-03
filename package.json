@@ -114,7 +114,7 @@
     "baseline-browser-mapping": "2.11.39",
     "postcss-selector-parser": "6.1.6",
     "minimatch": "11.0.9",
-    "katex": "0.16.47"
+    "katex": "~0.16.47"
   },
   "packageManager": "bun@1.4.2"
 }

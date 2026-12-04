@@ -86,7 +86,7 @@
     "jsdom": "^31.0.1",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0",
-    "oxlint-tsgolint": "^7.0.2008",
+    "oxlint-tsgolint": "^7.0.2009",
     "pngjs": "^7.0.0",
     "postcss": "^8.5.33",
     "rehype-katex": "^7.0.1",

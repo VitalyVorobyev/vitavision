@@ -141,6 +141,7 @@ export const RINGGRID_DEFAULT_CONFIG: ConfigDocument = {
             size_gate_tolerance: 0.25,
         },
         photometric: {
+            center_floor_rel: 0.0015,
             estimate_print_radii: true,
             max_center_shift_px: null,
             max_iterations: 30,

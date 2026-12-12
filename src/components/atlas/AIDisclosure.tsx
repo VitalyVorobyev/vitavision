@@ -1,6 +1,7 @@
 /**
  * Footer disclosure shown below the relations sidebar on Atlas pages.
- * Discloses that the page is distilled from the source paper by an AI model.
+ * Discloses that the page is distilled from the source paper by an AI model and
+ * checked against its cited sources by a second one (ledger: docs/atlas/verification/).
  */
 export default function AIDisclosure() {
     return (
@@ -8,7 +9,8 @@ export default function AIDisclosure() {
             <span aria-hidden="true" className="text-ink-violet mr-1">
                 ✦
             </span>
-            This page was distilled from the source paper by Claude Opus and reviewed by an editor.
+            This page was distilled from the source paper by Claude and checked claim by claim against its cited sources
+            by a second AI model.
         </div>
     );
 }

@@ -55,7 +55,7 @@ The pipeline has seven stages (§2–§5):
 
 4. (hard) Delaunay triangulation edges follow tile diagonals. This is the same geometric condition as Shu et al. (empty-circumcircle property for moderately projected rectangles). Fails at extreme viewing angles — also the regime where the x-corner detector degrades simultaneously (Shu §2.1: "corner finding is not reliable either"; Laureano §6: "high perspective distortion and lack of focus").
 
-5. (hard) The Bradley-Roth binarization correctly assigns interior colours to every Delaunay triangle. If binarization fails in a region (heavy shadow, saturation), triangles in that region will have incorrect or mixed-colour interiors and be dropped by the uniform-interior condition — causing both false positives and false negatives.
+5. (hard) The Bradley-Roth binarization correctly assigns interior colours to every Delaunay triangle. If binarization fails in a region (heavy shadow, saturation), triangles in that region will have incorrect or mixed-colour interiors and be dropped by the uniform-interior condition — causing false negatives; noisy points can also pass (§3).
 
 6. (soft) A sufficient number of valid triangles survive the topological filter to reach the minimum required for Zhang's calibration (at least 4 visible corners for a homography). The paper reports cases with as few as ~33% success (images 5 and 18; 51/156 and 61/156 corners respectively) that are attributed to steep angles; whether these frame-level outputs are usable depends on the downstream calibration pipeline's minimum-correspondence requirement.
 
@@ -69,7 +69,7 @@ The pipeline has seven stages (§2–§5):
 
 - **Low-contrast images.** Ring samples fail to clear both $T_l$ and $T_h$ arcs simultaneously; $N_\mathrm{alt}$ remains 0 or 2 rather than 4. The paper notes the Bouguet database "images have low contrast" as a contributing factor to the two outlier failures.
 
-- **Binarization failure in locally dark or bright regions.** If Bradley-Roth adaptive binarization assigns the wrong label to pixels near edges (which it explicitly handles by interior-only sampling), triangles in that region are incorrectly labelled and rejected by condition (i) of the topological filter. This produces both false positives and false negatives.
+- **Binarization failure in locally dark or bright regions.** If Bradley-Roth adaptive binarization assigns the wrong label to pixels near edges (which it explicitly handles by interior-only sampling), triangles in that region are incorrectly labelled and rejected by condition (i) of the topological filter. This causes false negatives; noisy points can also pass (§3).
 
 - **Complex backgrounds with accidental X-like structures.** Corners of non-chessboard origin that satisfy $N_\mathrm{alt} = 4$ enter the candidate set. They are expected to fail the topological filter because background X-corners do not form a regular two-colour tile topology. The paper demonstrates this on §6's "complex backgrounds and partial occlusion" test (Figure 9): no false positives are reported.
 

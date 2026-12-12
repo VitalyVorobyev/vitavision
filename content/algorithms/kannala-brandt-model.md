@@ -140,7 +140,7 @@ fn theta_from_r(r_target: f64, k: [f64; 5], theta0: f64, iters: usize) -> f64 {
 
 - Real-camera RMS reprojection residuals (conventional/wide-angle lenses): Heikkilä's $\delta_8$ model (skew-zero pinhole with four distortion parameters) reaches 0.061 px / 0.124 px; the 9-parameter $p_9$ variant reaches 0.055 px / 0.092 px despite lacking tangential terms; the full 23-parameter $p_{23}$ reaches 0.052 px / 0.057 px.
 - Two-parameter fish-eye models (Mičušík's $M1$, $M2$) each fail on some projections ($M1$ on perspective and stereographic, $M2$ on orthogonal): $M1$'s approximation error reaches 69 px against the pinhole curve and 90 px against the stereographic curve, versus 0.1 px and 0.0 px for the five-term polynomial $P_9$ fitted to the same curves.
-- The centroid-correction step is not optional at high accuracy: skipping it introduces a simulated 0.45 px RMS bias, larger than the reported real-data RMS residuals (0.089–0.146 px).
+- The centroid-correction step is not optional at high accuracy: skipping it introduces a simulated 0.45 px RMS bias, larger than the reported real-data RMS residuals (0.089–0.146 px, Watec).
 - The backward-model first-order Taylor approximation is negligible in practice: maximum back-project-then-reproject displacement is on the order of $10^{-3}$ to $10^{-5}$ px, several orders of magnitude below the forward-model residual.
 - Model-order selection ($p_6$ vs $p_9$ vs $p_{23}$) is a manual bias-variance trade-off: the full 23-parameter model can overfit systematic illumination-induced error when calibration images have poor corner coverage or non-uniform lighting.
 

@@ -161,7 +161,7 @@ Bullets for page sections:
 - PyCBD Python library: `pip install pycbd` or `https://github.com/InViLabUAntwerp/PyCBD`.
 - The library is modular: the GP enhancement can be applied after any upstream detector that returns a partial grid.
 - Key tunable: distance threshold fraction for corner matching; lower bound on GP length scale for small-board stability.
-- GP matrix inversion is $O(n^3)$ in number of corners; the paper gives n ≤ 150 corners.
+- GP matrix inversion is $O(n^3)$ in number of corners; for boards ≤ 15 × 10 (n ≤ 150) the cost is small; the paper reports no timings.
 
 **Remarks.**
 - The SE kernel's smoothness assumption means the method may over-smooth corners under heavily warped boards or fisheye lenses. The paper recommends more complex kernels as future work.

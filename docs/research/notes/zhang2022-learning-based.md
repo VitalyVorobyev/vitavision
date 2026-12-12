@@ -43,7 +43,7 @@ The coupling between distortion-first ordering and the collineation post-process
 2. **Radial distortion only** (soft). The distortion/correction models are radially symmetric [§III-A]; tangential or decentering distortion is not modeled.
 3. **Sufficient straight-line features** (hard for distortion stage). The CNN distortion correction relies on chessboard images containing many straight lines to learn the distortion model [§III-A].
 4. **No distortion in corrected image** (hard for collineation). Collineation post-processing assumes distortion-free image; if CNN correction fails, collineation produces wrong corners [§III-B].
-5. **Training distribution coverage** (soft). Network performance degrades when real distortion parameters fall outside the training range (§IV-A gives no k ranges).
+5. **Training distribution coverage** (soft; assumed; not tested in the paper). Network performance degrades when real distortion parameters fall outside the training range (§IV-A gives no k ranges).
 6. **Standard Gaussian heatmap distribution** (hard for outlier rejection). The distribution-aware outlier rejection threshold is tuned to the σ of training-data Gaussians; anomalous distributions (lost corners, fake corners) are eliminated on this basis [§III-B, Fig. 2].
 7. **Multiple views available** (soft for RANSAC). RANSAC image selection requires enough images to form inlier subsets; single-image calibration is not supported.
 
@@ -114,7 +114,7 @@ Section: Remarks or Related work
 
 - §Abstract / §I (Introduction): three bottlenecks (inexact detection, radial distortion, unstable estimation); pipeline description (CNN distortion → UNet heatmap → RANSAC estimation); reference to publicly available code at https://github.com/Easonyesheng/CCS.
 - §III-A (Radial Distortion Correction): distortion model $r_d = r_c(k_0 + k_1 r_c^2 + \ldots)$; correction model $r_c = r_d(k_0' + k_1' r_d + k_2' r_d^2 + \ldots)$; "8 layers encoder with 3 regression layers"; "output parameter number is set to 5"; grid sampling loss Eq. 1.
-- §III-B (Chessboard Corner Detection): ground truth heatmap = 2D Gaussian G; UNet training loss Eq. 2; Gaussian surface fitting Eq. 3; SVD linear system Eqs. 4–6; distribution-aware outlier rejection via σ; collineation post-processing (line fit + intersect, Fig. 3 steps 1–3).
+- §III-B (Chessboard Corner Detection): ground truth heatmap = 2D Gaussian G; UNet training loss Eq. 2; Gaussian surface fitting Eq. 3; SVD linear system Eqs. 4–6; distribution-aware outlier rejection via σ; collineation post-processing (corner sorting, Fig. 3 steps 1–3; then line fit + intersect).
 - §III-C (Parameter Estimation): image-level RANSAC 3-step procedure (random subset → estimate → inlier count).
 - §IV-A (Dataset and Metric): image size 480×480; intrinsic training ranges: 100 ≤ fx, fy ≤ 300; 120 ≤ px, py ≤ 360; 1 ≤ s ≤ 5; augmentation: noise, bad lighting, distortion, fake background (TUM dataset); test setup (§IV-B): 3×3 Gaussian blur σ=1.5, specular lighting model; metrics EFL Eq. 7, EPP Eq. 8, EIP Eq. 9, RPE Eq. 10.
 - §IV-B (Calibration Performance): distortion level 1 params k₀=1, −0.2 ≤ k₁ ≤ −0.35, −0.1 ≤ k₃ ≤ 0; level 2 params 0.8 ≤ k₀ ≤ 1.2, −0.35 ≤ k₁ ≤ −0.5, −0.3 ≤ k₃ ≤ −0.1; real-data camera HIKROBOT MV-CA016-10GM 1440×1080, 12×8 chessboard, 20 calibration repetitions; Table I (synthetic calibration errors); Table II (real-data intrinsics and RPE/STD).

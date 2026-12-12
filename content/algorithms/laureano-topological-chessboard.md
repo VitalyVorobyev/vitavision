@@ -80,7 +80,7 @@ Each triangle $t \in T$ inherits a single binary colour $c(t) \in \{0, 1\}$ from
 :::
 
 :::definition[Topological legality]
-A triangle $t \in T$ is legal iff all three hold: (i) $B$ is uniform on the shrunk interior of $t$; (ii) $t$ has at least one edge-neighbour with the same colour; (iii) $t$ has at most two edge-neighbours with the same colour. Under the chessboard pattern, each tile splits into exactly two legal triangles that share an interior edge.
+A triangle $t \in T$ is legal iff all three hold: (i) $B$ is uniform on the shrunk interior of $t$; (ii) $t$ has at least one edge-neighbour with the same colour; (iii) $t$ has at most two edge-neighbours with the same colour (a reading of the paper's rule 3, which is ambiguously worded). Under the chessboard pattern, each tile splits into exactly two legal triangles that share an interior edge.
 :::
 
 :::definition[Chen-Zhang Hessian response]

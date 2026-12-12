@@ -50,11 +50,11 @@ using Levenberg–Marquardt (`lsqnonlin` in MATLAB), split into two sub-steps (e
 
 # Assumptions
 
-1. **Central single viewpoint ** Every 3D ray passes through a single effective viewpoint $O$. The paper chooses the polynomial $f$ to compensate for misalignment between the mirror (or lens) focus and the camera optical centre, so the property need only hold approximately.
+1. **Central single viewpoint.** Every 3D ray passes through a single effective viewpoint $O$. The paper chooses the polynomial $f$ to compensate for misalignment between the mirror (or lens) focus and the camera optical centre, so the property need only hold approximately.
 
-2. **Planar calibration target with known geometry ** The method relies on $Z_{ij} = 0$ for all checkerboard points (Eq. 8), reducing the projection equation to a two-column homography-like form. A 3D target would require rederiving the linear system.
+2. **Planar calibration target with known geometry.** The method relies on $Z_{ij} = 0$ for all checkerboard points (Eq. 8), reducing the projection equation to a two-column homography-like form. A 3D target would require rederiving the linear system.
 
-3. **$a_1 = 0$ (central projection closure, hard).** Follows from the universal property $df/d\rho|_{\rho=0}=0$ satisfied by all standard mirror and fisheye models (Eq. 5). For sensors that do not satisfy this (highly asymmetric or decentred optics), the model is mis-specified.
+3. **$a_1 = 0$ (from eq. 5).** Follows from the universal property $df/d\rho|_{\rho=0}=0$ satisfied by all standard mirror and fisheye models (Eq. 5). For sensors that do not satisfy this (highly asymmetric or decentred optics), the model is mis-specified.
 
 4. **Rotational symmetry of $f$ (soft).** $f$ depends on $(u'', v'')$ only through $\rho'' = \sqrt{u''^2+v''^2}$. Minor radial asymmetry from manufacturing imperfections is absorbed by the affine matrix $A$; severe asymmetry (e.g., strongly tilted mirror) will degrade accuracy.
 
@@ -68,8 +68,6 @@ using Levenberg–Marquardt (`lsqnonlin` in MATLAB), split into two sub-steps (e
 
 - **Non-central catadioptric sensor.** The paper states the polynomial $f$ is chosen to compensate for misalignment between the focus point of the mirror (or fisheye lens) and the camera optical centre; no residual-error analysis is given.
 
-- **Too few views or near-coplanar views.** The linear system $M \cdot H = 0$ (Eq. 11) becomes ill-conditioned when corner configurations from different views span a low-dimensional subspace.
-
 - **Very-high-distortion fisheyes where $N=4$ underfits.** The paper recommends stopping at the minimum-error $N$, beginning from $N=2$. If the true $f(\rho)$ has significant higher-order structure beyond degree 4, the polynomial is a poor approximation near the periphery. There is no automatic upper-bound on $N$ mentioned in the paper — the user must monitor the error curve.
 
 - **Bad image-center initialisation.** The SSRE surface has a global minimum at the correct $O_c$ (verified empirically, §IV.D), but the coarse-to-fine search can be slow or trap if the initial search region excludes the true centre. Confidence in automatic detection was validated to $<0.5$ pixels vs. ellipse-detector ground truth on one real camera.
@@ -78,7 +76,7 @@ using Levenberg–Marquardt (`lsqnonlin` in MATLAB), split into two sub-steps (e
 
 # Numerical sensitivity
 
-- **Taylor degree $N$.** The paper starts from $N=2$ and increments by 1, stopping at the first local minimum of mean reprojection error across all calibration points (§IV.B). The paper's simulation uses $N=4$; the $N$ used on real data is not stated. Choosing $N$ too high can overfit sparse data; the increment-and-stop heuristic provides modest protection.
+- **Taylor degree $N$.** The paper starts from $N=2$ and increments by 1, stopping at the first local minimum of mean reprojection error across all calibration points (§IV.B). The paper's simulation uses $N=4$; the $N$ used on real data is not stated. Choosing $N$ too high can overfit sparse data.
 
 - **SVD step for extrinsic estimation.** The system $M \cdot H = 0$ (Eq. 11–12) is solved as the right null-vector of $M$. The matrix $M$ has $L$ rows and 6 columns ($L$ = number of corner points per view). With $L \geq 4$ the system is overdetermined; small $L$ or near-degenerate point configurations (collinear corners) weaken the smallest singular value.
 

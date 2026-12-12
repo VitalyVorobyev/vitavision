@@ -157,7 +157,7 @@ The flood-fill outer loop enqueues each quad once — every labelled quad pushes
 | | Shu (2009) | Laureano (2013) |
 |---|---|---|
 | Graph unit | quad (merged triangle pair) | triangle (directly from Delaunay) |
-| Validity rule | $\deg_Q(n) \leq 4$ + aspect ratio | $\geq 1$ same-colour neighbour; rule 3: "triangles that have only two neighbors of the same color and different color triangle taken as a reference" removed |
+| Validity rule | $\deg_Q(n) \leq 4$ + aspect ratio | $\geq 1$ same-colour neighbour; rule 3 (kept as valid): "triangles that have only two neighbors of the same color and different color triangle taken as a reference" |
 | Coordinate propagation | flood-fill on quad mesh | reflection across shared edges from a seed triangle pair |
 | Subpixel refinement | upstream detector handles it | explicit Chen-Zhang Hessian solve at surviving vertices |
 | Partial-pattern recovery | local (each connected quad component) | local (orphan-vertex removal after the iterative filter) |

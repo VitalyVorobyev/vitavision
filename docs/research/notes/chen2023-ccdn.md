@@ -58,7 +58,7 @@ Post-processing removes false positives in three successive stages (§2.2):
 3. **k-means++ clustering** with $k = 10$, discarding any cluster with $N_i \leq 2$
    points. Rationale: false positives in complex background scenes scatter randomly away
    from the checkerboard, while true corners cluster tightly; the cluster-size floor prunes
-   clusters of ≤ 2 points that cannot be real corners.
+   clusters of ≤ 2 points.
 
 The choice of $k = 10$ is empirical, not derived — the paper does not analyse sensitivity
 to $k$. The implicit assumption is that the checkerboard and any false-positive concentrations
@@ -102,13 +102,12 @@ corner-like locations.
   corner-like responses, the cluster assignment is arbitrary and corners may be pruned with
   the false positives. The paper does not report results on such scenarios.
 - **Cluster pruning ($N_i \leq 2$ removed) prunes valid sparse corners.** Checkerboard edges
-  at the image boundary produce partially-visible corners that may have only one surviving
-  pixel after NMS, dropping below the floor. Effectively, CCDN shares ROCHADE's
+  at the image boundary produce partially-visible corners that may form an isolated group of ≤ 2
+  corners, dropping below the floor. Effectively, CCDN shares ROCHADE's
   "partial pattern" failure mode by a different mechanism: the cluster pruner discards
   clusters of ≤ 2 points at borders.
-- **Sub-pixel accuracy ceiling.** The 5-pixel acceptance radius used in the evaluation
-  metric (§4) means the reported accuracy numbers subsume all sub-pixel error within
-  5 px. The reported mean accuracies (0.812 px on uEye, 0.576 px on GoPro) are
+- **Evaluation acceptance radius.** The 5-pixel radius is the gate for counting a detection
+  as a true corner in the evaluation metric (§4), not a precision limit. The reported mean accuracies (0.812 px on uEye, 0.576 px on GoPro) are
   per-corner averages only over accepted detections. No sub-pixel refinement is applied;
   a separate saddle-point or corner-refinement step is needed if calibration requires
   < 0.5 px accuracy.
@@ -250,7 +249,7 @@ bullets identify gaps, corrections, and extensions relative to the actual paper 
 - The k-means++ rationale is missing. Paper §2.2: "the checkerboard has a very regular
   geometric property, while the false positives are distributed randomly and a little away
   from the checkerboard in the image." The cluster pruning rule ($N_i \leq 2$ removed) drops
-  clusters of ≤ 2 points that cannot be checkerboard corners (after NMS each corner is one point). Add as a brief note.
+  clusters of ≤ 2 points. Add as a brief note.
 - The value $k = 10$ is stated but not motivated on the page. The paper does not provide
   a derivation — it is empirical. Note this explicitly: "k = 10 is empirical; the paper
   provides no sensitivity analysis."

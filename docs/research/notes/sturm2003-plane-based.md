@@ -91,7 +91,7 @@ For variable intrinsics (zooming camera), additional unknowns are introduced per
   - **Lenz–Tsai 1988** (reference [7]) — cited as prior planar calibration work, restricted to one or two planes with constant calibration.
   - **Jennings–McKeown 1992** (reference [5]) — Cholesky decomposition for extracting $K$ from $\omega = (KK^T)^{-1}$; column-rescaling technique.
 - Concurrent with:
-  - **zhang2000-flexible** — independent derivation of the same two constraints eq. 4 (Sturm–Maybank) = eqs. 3–4 (Zhang). Zhang 2000 (IEEE TPAMI) is the extended version of Zhang's 1998 tech report; Zhang's technical report (MSR-TR-98-71) is dated December 2, 1998; Sturm–Maybank appeared at CVPR, June 1999.
+  - **zhang2000-flexible** — independent derivation of the same two constraints eq. 4 (Sturm–Maybank) = eqs. 3–4 (Zhang). Zhang's technical report (MSR-TR-98-71) is dated December 2, 1998; Sturm–Maybank appeared at CVPR, June 1999.
 - Enables (in the atlas):
   - **zhang-planar-calibration** — listed in `sources.references`; contributes the singularity analysis and the variable-intrinsics generalization.
   - **homography** — the calibration constraint derivation from plane homographies is a standard application of the homography concept.
@@ -115,7 +115,7 @@ Sturm–Maybank §4.2 shows how to calibrate a zooming camera by treating $f$ (o
 
 ### Section: Remarks — strengthen parallel-orientation degeneracy bullet
 
-The current Remarks bullet ("Parallel orientations of the planar target are degenerate: a second view obtained from the first by a rotation about the plane normal (and any translation) contributes constraints linearly dependent on those of the first view") is accurate. Strengthen with the Sturm–Maybank proof mechanism: parallel planes map their circular points to the same two image points, so their two constraint rows in $A$ are linearly dependent. The geometric characterization (shared circular-point projection) is the same fact as Zhang's algebraic Proposition 1 ($r_1, r_2$ identical across views) but more illuminating for practitioners diagnosing degeneracy.
+The current Remarks bullet ("Parallel orientations of the planar target are degenerate: a second view obtained from the first by a rotation about the plane normal (and any translation) contributes constraints linearly dependent on those of the first view") is accurate. Strengthen with the Sturm–Maybank proof mechanism: parallel planes map their circular points to the same two image points, so their two constraint rows in $A$ are linearly dependent. The geometric characterization (shared circular-point projection) is the same fact as Zhang's algebraic Proposition 1 ($R_2 = R_1 R_z(\theta)$; image 2's constraints are linear combinations of image 1's) but more illuminating for practitioners diagnosing degeneracy.
 
 ## UPDATE: homography (minor, optional)
 

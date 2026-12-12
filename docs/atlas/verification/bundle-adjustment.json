@@ -3,7 +3,7 @@
   "kind": "concept",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "8f201461532fcfcba37628db5986ff475db51f87f99ceb19c1ef6ff80c947f38",
+  "pageHash": "633890df1b3bab1929e9bfc53ec7f9f6bf22722faee54c47ea455c9f3cc0297f",
   "sources": [
     {
       "id": "zhang2000-flexible",
@@ -62,11 +62,11 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 26,
-    "derived": 8,
-    "mismatch": 4,
-    "not-in-source": 11,
-    "unverifiable": 4
+    "match": 35,
+    "derived": 9,
+    "mismatch": 0,
+    "not-in-source": 7,
+    "unverifiable": 5
   },
   "matches": [
     {
@@ -142,6 +142,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c017",
+      "claim": "for very large problems an iterative (preconditioned-conjugate-gradient) solve of the reduced system is used instead of factorising it",
+      "sourceQuote": "by using an iterative solver, e.g. preconditioned conjugate",
+      "sourceLocator": "Sec. 2.2 'Bundle Adjustment'",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
       "id": "c019",
       "claim": "The objective is non-convex and Levenberg-Marquardt converges only to a local minimum, so a sufficiently accurate closed-form initialisation is required to place the solver in the basin of the global minimum.",
       "sourceQuote": "procedure may end up with a bad solution unless a good initial",
@@ -166,6 +174,22 @@
       "quoteVerified": true
     },
     {
+      "id": "c023",
+      "claim": "Zhang's final refinement is a joint bundle adjustment; Weng alternates between the distortion and non-distortion parameter groups, and Tsai refines only f, T_z, κ1 — restricted or alternating forms of the same idea, all seeded by a linear estimate.",
+      "sourceQuote": "first measure we take is the partition of m and d so that",
+      "sourceLocator": "Sec. III-A (steps 1-4 and the following discussion)",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Bundle adjustment over a fixed 3-D pattern is, in full or restricted form, the final refinement step of the classical calibration pipelines below.",
+      "sourceQuote": "To minimize (14), we used the Levenberg-Marquadt",
+      "sourceLocator": "Scaramuzza Sec. IV-E; Zhang Sec. 3.4 step 6; Tsai PDF p. 332",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
       "id": "c025",
       "claim": "Zhang notes that the closed-form linear estimate of the first distortion coefficient can carry the wrong sign",
       "sourceQuote": "The nonlinear refinement (MLE) finally recovers the correct distortion shape.",
@@ -174,10 +198,34 @@
       "quoteVerified": true
     },
     {
+      "id": "c026",
+      "claim": "because the linear distortion estimate compensates for intrinsics fitted without distortion; the joint maximum-likelihood refinement recovers the correct shape.",
+      "sourceQuote": "detected ones. The subsequent distortion estimation tries to spread the outer points and increase the",
+      "sourceLocator": "Sec. 5.2, discussion of Table 1",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
       "id": "c028",
       "claim": "The Rodrigues 3-vector keeps the nine matrix entries consistent and the Jacobian unconstrained",
       "sourceQuote": "R and r are related by the Rodrigues formula [5].",
       "sourceLocator": "Sec. 3.2 (also Scaramuzza 2006 Sec. IV-E)",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "With a known calibration target the point positions are fixed and gauge freedom does not arise, but degenerate view configurations (pure translation, parallel planes) still leave intrinsics unobservable.",
+      "sourceQuote": "particular, if a plane undergoes a pure translation, then R2 = R1 and image 2 is not helpful for",
+      "sourceLocator": "Sec. 4, Proposition 1",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "focal lengths in pixels (~10^3) versus radial-distortion coefficients in normalised coordinates (~10^-1 to 10^-2)",
+      "sourceQuote": "k1                0.161    −0.227 0.006",
+      "sourceLocator": "Sec. 5.2, Table 1",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
@@ -276,6 +324,30 @@
       "sourceLocator": "Title block",
       "sourceId": "schonberger2016-colmap",
       "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "With a fixed target the maximum-likelihood property holds only if the target geometry is exact; systematic target non-planarity biases the solution.",
+      "sourceQuote": "Systematic non-planarity of the model has more effect on the calibration precision than random",
+      "sourceLocator": "Sec. 5.3.1-5.3.2, Figs. 9-10",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "In uncalibrated structure-from-motion some intrinsics (typically the principal point) are held fixed because they are poorly constrained.",
+      "sourceQuote": "Since principal point calibration is an ill-",
+      "sourceLocator": "Sec. 4.4 'Filtering'",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Weng et al. warn that distortion and projection parameters are strongly coupled and that joint refinement from a poor start can reach false minima, hence good initial intrinsics or alternation.",
+      "sourceQuote": "with m to give false minima in F ( R , w , m , d ) because dis-",
+      "sourceLocator": "Sec. III-A, considerations a)-c) and the two measures",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -307,6 +379,15 @@
       "note": "Follows from c014: with J = [J_C | J_P], J^T J = [[U, W],[W^T, V]] with U block-diagonal over cameras, V block-diagonal over points (3x3), W nonzero only for observed camera-point pairs. Correct."
     },
     {
+      "id": "c018",
+      "claim": "In the calibration-only case the 3-D points are fixed and there are no point blocks; the normal matrix is block-diagonal in the per-view extrinsics, bordered by the shared intrinsics (arrowhead), and small enough to solve directly.",
+      "sourceQuote": "m̆(A, k1 , k2 , Ri , ti , Mj )",
+      "sourceLocator": "Sec. 3.3, Eq. (14)",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true,
+      "note": "Fixed. Check: in Eq. (14) a residual from view i depends only on (A, k1, k2) and (Ri, ti), so extrinsic blocks of different views do not couple: arrowhead structure. 'Small enough' holds: 5 + 2 + 6n parameters for n views. Correct."
+    },
+    {
       "id": "c027",
       "claim": "Rotations lie on the three-dimensional manifold SO(3); adding an unconstrained perturbation to a rotation matrix breaks orthogonality.",
       "sourceQuote": "R is parameterized by a vector of 3 parameters, denoted by r, which is parallel to the rotation axis",
@@ -325,15 +406,6 @@
       "note": "Check: π(K[R | s t] (s X)) = π(s K(RX + t)) = π(K(RX + t)), so scale is a null direction. Correct but incomplete: the reprojection error is invariant to any similarity transform of the world frame (3 rotation + 3 translation + 1 scale), so J^T J has at least a 7-dimensional null space, not only the scale direction."
     },
     {
-      "id": "c031",
-      "claim": "With a known calibration target the point positions are fixed and gauge freedom does not arise.",
-      "sourceQuote": "In our current formulation, we assume that the exact position of the points in the model plane is",
-      "sourceLocator": "Sec. 5.3.1",
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": true,
-      "note": "Check: fixed, metrically known M_j pin the world frame and scale, so no similarity transform leaves the residuals invariant. Correct for the gauge; note that degenerate view sets can still leave the problem rank-deficient (see o004)."
-    },
-    {
       "id": "c034",
       "claim": "Eliminating point blocks introduces fill-in in the reduced camera matrix whenever two cameras share a point",
       "sourceQuote": "due to typically much denser connectivity graphs [54, 4].",
@@ -341,6 +413,15 @@
       "sourceId": "schonberger2016-colmap",
       "quoteVerified": true,
       "note": "Check: S = U − W V^{-1} W^T; block (i,k) of W V^{-1} W^T = sum_j W_ij V_j^{-1} W_kj^T, nonzero iff some point j is seen by both cameras i and k. Correct; COLMAP ties the cost of sparse direct methods to camera-graph connectivity."
+    },
+    {
+      "id": "c036",
+      "claim": "The least-squares objective penalises all residuals quadratically, so a single mismatch can dominate the cost and the gradient J^T r.",
+      "sourceQuote": "severely affected by outliers, a second step of BA can sig-",
+      "sourceLocator": "Sec. 4.4 'Iterative Refinement'",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true,
+      "note": "Fixed. Check: cost = sum r_i^2 and gradient J^T r = sum J_i^T r_i, both weighted by residual size, so one large residual dominates both. Correct; COLMAP states BA is severely affected by outliers."
     },
     {
       "id": "c043",
@@ -383,7 +464,7 @@
     },
     {
       "id": "c011",
-      "claim": "interpolating between robust gradient descent far from the minimum and fast quadratic convergence near it",
+      "claim": "interpolating between robust gradient descent far from the minimum and fast (near-quadratic for small-residual problems) convergence near it",
       "location": "## Levenberg-Marquardt solver",
       "verdict": "not-in-source",
       "category": "other",
@@ -391,50 +472,22 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Not in any listed source. Also imprecise: Gauss-Newton/LM converges quadratically only for zero-residual problems; for nonzero residuals convergence is linear (fast when residuals are small).",
-      "proposedFix": "'... and fast (near-quadratic for small-residual problems) convergence near it', with a registered citation.",
+      "note": "Corrected wording is mathematically right (Gauss-Newton/LM is quadratically convergent only for zero-residual problems, fast linear for small residuals), but no listed source states it; deliberately left as uncited standard mathematics.",
+      "proposedFix": "Cite a registered LM/BA source (Triggs et al. 2000) when registered.",
       "resolution": null
     },
     {
       "id": "c013",
-      "claim": "Tsai's stage-2 refinement is a two-iteration solve restricted to three unknowns.",
+      "claim": "Tsai's stage-2 refinement over three unknowns (f, T_z, κ1), solved by a standard scheme such as steepest descent, usually needs only one or two iterations.",
       "location": "## Levenberg-Marquardt solver, last sentence",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "Usually only one or two iterations are needed.",
-      "sourceLocator": "Sec. II-F 2) e), journal p. 332 (PDF p. 10; text-empty cache, read from PDF)",
-      "sourceId": "tsai1987-versatile",
-      "quoteVerified": false,
-      "note": "QUOTE NOT FOUND in cache: read the source passage before acting. Three unknowns (f, Tz, κ1) is correct. But Tsai says 'usually only one or two iterations', not a fixed two-iteration solve, and the solver is 'standard optimization scheme such as steepest descent', not Levenberg-Marquardt as the paragraph's context implies.",
-      "proposedFix": "'Tsai's stage-2 refinement over three unknowns (f, T_z, κ1), solved by a standard scheme such as steepest descent, usually needs only one or two iterations.'",
-      "resolution": null
-    },
-    {
-      "id": "c017",
-      "claim": "this is what keeps bundle adjustment tractable for thousands of views and millions of points",
-      "location": "## Sparse block structure",
-      "verdict": "not-in-source",
+      "verdict": "unverifiable",
       "category": "figure",
       "sourceQuote": null,
-      "sourceLocator": "Sec. 2.2 'Bundle Adjustment'",
-      "sourceId": "schonberger2016-colmap",
+      "sourceLocator": "Sec. II-F 2) e), journal p. 332 (PDF p. 10; text-empty cache, read from PDF)",
+      "sourceId": "tsai1987-versatile",
       "quoteVerified": null,
-      "note": "No source gives this scale figure. COLMAP says the opposite of a blanket claim for exact (Schur + factorisation) solvers: they are O(N_P^3) and 'the method of choice for up to a few hundred cameras but they are too expensive in large-scale settings'; large problems need inexact PCG solvers.",
-      "proposedFix": "'The Schur complement reduces the system to camera size; for very large problems an iterative (PCG) solve of the reduced system is used instead of factorising it.'",
-      "resolution": null
-    },
-    {
-      "id": "c018",
-      "claim": "In the calibration-only case the 3-D points are fixed, there are no point blocks, and the normal equations are dense in the camera parameters.",
-      "location": "## Sparse block structure, last sentence",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "m̆(A, k1 , k2 , Ri , ti , Mj )",
-      "sourceLocator": "Sec. 3.3, Eq. (14)",
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": true,
-      "note": "Incorrect derivation. In Eq. (14) a residual from view i depends only on the shared intrinsics (A, k1, k2) and on (Ri, ti) of that view. Hence the extrinsic-extrinsic blocks of J^T J between different views are zero: the normal matrix is arrowhead (block-diagonal 6x6 extrinsic blocks bordered by the dense intrinsic rows/columns), not dense.",
-      "proposedFix": "'... there are no point blocks; the normal matrix is block-diagonal in the per-view extrinsics, bordered by the shared intrinsics (arrowhead), and small enough to solve directly.'",
+      "note": "Fixed. Text-empty cache; PDF p. 332 (Sec. II-F 2e) reads 'Solve (8b) with f, Tz, κ1 as unknowns using standard optimization scheme such as steepest descent' and 'Usually only one or two iterations are needed.' Visually confirmed; not grep-verifiable.",
+      "proposedFix": null,
       "resolution": null
     },
     {
@@ -452,48 +505,6 @@
       "resolution": null
     },
     {
-      "id": "c023",
-      "claim": "In every case the final nonlinear refinement is a bundle adjustment seeded by a linear estimate.",
-      "location": "## Initialisation from linear estimates, last sentence",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "first measure we take is the partition of m and d so that",
-      "sourceLocator": "Sec. III-A (steps 1-4 and the following discussion)",
-      "sourceId": "weng1992-camera",
-      "quoteVerified": true,
-      "note": "Not true for two of the three named methods. Weng deliberately does not refine jointly: he alternates m (nonlinear, d fixed) and d (closed-form linear LS, m fixed) for a fixed number of iterations because coupling d with m 'give[s] false minima'. Tsai's stage 2 (PDF p. 332) solves Eq. (8b) - the y-image-coordinate equation in sensor units - for f, Tz, κ1 only by steepest descent with R, Tx, Ty frozen; it is not a joint reprojection-error refinement of all camera parameters.",
-      "proposedFix": "'Zhang's final refinement is a joint bundle adjustment; Weng alternates between the distortion and non-distortion parameter groups, and Tsai refines only f, T_z, κ1 - restricted or alternating forms of the same idea, all seeded by a linear estimate.'",
-      "resolution": null
-    },
-    {
-      "id": "c024",
-      "claim": "Bundle adjustment — in the restricted form of joint camera-parameter refinement over a fixed 3-D pattern — is the final and most accurate step of every classical camera-calibration pipeline in the atlas.",
-      "location": "# Where it appears, intro sentence",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Generalisation over the atlas that no source supports; contradicted in part by Tsai (refines 3 of the parameters, steepest descent on Eq. (8b)) and Weng (alternation, not joint refinement) - see c023.",
-      "proposedFix": "Weaken to 'is, in full or restricted form, the final refinement step of the classical calibration pipelines below'.",
-      "resolution": null
-    },
-    {
-      "id": "c026",
-      "claim": "— a local-minimum risk that joint refinement resolves only because the other parameters are already well initialised.",
-      "location": "# Numerical Concerns > Initialisation dependence",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": "Sec. 5.2; Sec. 3.3",
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": null,
-      "note": "Zhang does not frame the wrong sign as a local-minimum risk; he explains it as an artefact of estimating intrinsics assuming no distortion ('the predicted outer points lie closer to the image center than the detected ones'), and says k1, k2 can be initialised 'simply by setting them to 0'. The causal claim is the page's own.",
-      "proposedFix": "Replace with Zhang's explanation: the linear distortion estimate compensates for intrinsics fitted without distortion; the joint MLE recovers the correct (barrel) shape.",
-      "resolution": null
-    },
-    {
       "id": "c029",
       "claim": "a unit quaternion is the alternative, with a unit-norm constraint enforced by normalisation after each update",
       "location": "# Numerical Concerns > Rotation parameterisation",
@@ -508,22 +519,8 @@
       "resolution": null
     },
     {
-      "id": "c032",
-      "claim": "focal lengths in pixels (~10^3) versus distortion coefficients (~10^-3)",
-      "location": "# Numerical Concerns > Jacobian conditioning",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "k1                0.161    −0.227 0.006",
-      "sourceLocator": "Sec. 5.2, Table 1",
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": true,
-      "note": "Focal lengths ~10^3 match (α ≈ 830). Distortion coefficients do not: Zhang's real calibration gives k1 = −0.227, k2 = 0.194 (~10^-1), and Weng's simulated camera uses k1 = 0.01, g1..g4 ~ 0.01-0.02 (~10^-2). Neither source supports ~10^-3.",
-      "proposedFix": "'focal lengths in pixels (~10^3) versus radial-distortion coefficients in normalised coordinates (~10^-1 to 10^-2)'.",
-      "resolution": null
-    },
-    {
       "id": "c033",
-      "claim": "Marquardt damping with D = diag(J^T J) normalises each parameter direction to its own curvature; double precision is required for the small intermediate quantities.",
+      "claim": "Marquardt damping with D = diag(J^T J) normalises each parameter direction to its own curvature.",
       "location": "# Numerical Concerns > Jacobian conditioning",
       "verdict": "not-in-source",
       "category": "other",
@@ -531,22 +528,8 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No listed source discusses Marquardt scaling or floating-point precision for BA.",
-      "proposedFix": "Cite a registered source or remove the precision requirement.",
-      "resolution": null
-    },
-    {
-      "id": "c036",
-      "claim": "The least-squares objective penalises all residuals quadratically, so a single mismatch can dominate the Jacobian.",
-      "location": "# Numerical Concerns > Outlier sensitivity",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": "Sec. 4.4 'Iterative Refinement'",
-      "sourceId": "schonberger2016-colmap",
-      "quoteVerified": null,
-      "note": "COLMAP supports the general point ('BA is severely affected by outliers') but the stated mechanism is wrong: an outlier residual dominates the cost and the gradient J^T r, not the Jacobian J (J does not depend on the residual magnitude).",
-      "proposedFix": "'... so a single mismatch can dominate the cost and the gradient J^T r.'",
+      "note": "Double-precision clause removed. The remaining statement is standard (diag(J^T J) scaling makes LM invariant to parameter rescaling) but no listed source states it; deliberately left.",
+      "proposedFix": "Cite a registered source (Triggs et al. 2000) when registered.",
       "resolution": null
     },
     {
@@ -620,47 +603,6 @@
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The maximum-likelihood claim for calibration BA assumes the target's 3-D point coordinates are exact. Zhang notes this assumption and shows that systematic non-planarity of the pattern biases the estimates (principal point especially), more than random point noise does.",
-      "location": "# Definition (calibration case) or # Numerical Concerns",
-      "sourceQuote": "In our current formulation, we assume that the exact position of the points in the model plane is",
-      "sourceLocator": "Sec. 5.3.1-5.3.2",
-      "sourceId": "zhang2000-flexible",
-      "proposedFix": "Add: 'With a fixed target the ML property holds only if the target geometry is exact; systematic target non-planarity biases the solution.'",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "Weng et al. warn that refining distortion parameters jointly with the other camera parameters can yield false minima, which is why they partition and alternate. The page presents joint refinement as the universal choice and cites Weng as an instance of it.",
-      "location": "# Numerical Concerns > Initialisation dependence",
-      "sourceQuote": "with m to give false minima in F ( R , w , m , d ) because dis-",
-      "sourceLocator": "Sec. III-A, consideration a)",
-      "sourceId": "weng1992-camera",
-      "proposedFix": "Add a sentence: distortion and projection parameters are strongly coupled and joint refinement from a poor start can reach false minima (Weng), hence good initial intrinsics or alternation.",
-      "resolution": null
-    },
-    {
-      "id": "o003",
-      "description": "In SfM self-calibration not every intrinsic parameter is observable: COLMAP holds the principal point fixed at the image centre because its calibration is ill-posed. The page's SfM definition says all camera parameters are refined.",
-      "location": "# Definition / ## Sparse block structure",
-      "sourceQuote": "Since principal point calibration is an ill-",
-      "sourceLocator": "Sec. 4.4 'Filtering'",
-      "sourceId": "schonberger2016-colmap",
-      "proposedFix": "Note that in uncalibrated SfM some intrinsics (typically the principal point) are held fixed because they are poorly constrained.",
-      "resolution": null
-    },
-    {
-      "id": "o004",
-      "description": "Fixing the target removes the gauge freedom but does not guarantee a well-posed calibration BA: degenerate view sets (pure translation, parallel plane positions) add no constraints on the intrinsics, leaving J^T J rank-deficient. The page's 'gauge freedom does not arise' can read as 'always well-posed'.",
-      "location": "# Numerical Concerns > Gauge freedom",
-      "sourceQuote": "particular, if a plane undergoes a pure translation, then R2 = R1 and image 2 is not helpful for",
-      "sourceLocator": "Sec. 4, Proposition 1",
-      "sourceId": "zhang2000-flexible",
-      "proposedFix": "Add: 'but degenerate view configurations (pure translation, parallel planes) still leave intrinsics unobservable.'",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 2, rubric v2"
+  "omissions": [],
+  "runNote": "batch 2, after fixes (targeted re-verification)"
 }

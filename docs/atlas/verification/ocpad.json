@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "7980cad823e726b427b2e6ec7a49af0030fb2b3a09f59cd8491a496709b0ee81",
+  "pageHash": "3fad0df904e77fdb417eeffe9d64779c5ca9188eccc151d0aee8602075936ed4",
   "sources": [
     {
       "id": "fuersattel2016-ocpad",
@@ -44,12 +44,12 @@
       "cacheHash": "e8ed6850497a7654e81ca43904838786c8346f362718a481f19e1678569bd9e7"
     }
   ],
-  "status": "verified-with-findings",
+  "status": "verified",
   "counts": {
-    "match": 35,
-    "derived": 4,
-    "mismatch": 5,
-    "not-in-source": 3,
+    "match": 41,
+    "derived": 5,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 0
   },
   "matches": [
@@ -113,6 +113,14 @@
       "id": "c008",
       "claim": "Let w denote the subpixel-refinement window size of the upstream refiner, which doubles as the lower bound on corner-to-corner distance.",
       "sourceQuote": "as the window size in Sec. 3.2, since it effectively rep-",
+      "sourceLocator": "Sec. 4, step 2, p. 3",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "the minimum distance between any two nodes (corners) is at least w: min_{u != v in V_d} ||u - v|| >= w",
+      "sourceQuote": "uated here are: a minimum inter-node distance and",
       "sourceLocator": "Sec. 4, step 2, p. 3",
       "sourceId": "fuersattel2016-ocpad",
       "quoteVerified": true
@@ -214,6 +222,22 @@
       "quoteVerified": true
     },
     {
+      "id": "c023",
+      "claim": "n_i = ((n_i as f64) +/- delta).round().clamp(0.0, n as f64), with delta = n * 2^-i",
+      "sourceQuote": "Ni ← round(Nn−1 + 2−i N )",
+      "sourceLocator": "Algorithm 1, p. 5; Fig. 3 caption, p. 4",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "if step == 0 { break; } (the break after the first success is removed)",
+      "sourceQuote": "This process is repeated until Ni converges.",
+      "sourceLocator": "Sec. 4.1, p. 5; Fig. 3",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
       "id": "c025",
       "claim": "it does not detect corners, refine subpixel locations, or estimate intrinsics. Those stages live in the upstream detector and the downstream calibration solver.",
       "sourceQuote": "tion algorithm. We pass the matching result to the subpixel",
@@ -230,10 +254,26 @@
       "quoteVerified": true
     },
     {
+      "id": "c028",
+      "claim": "The spatial-consistency check is a pre-filter that rejects bad candidates before the costly VF2 runs. The 50% vertex threshold instead guards calibration accuracy (pose becomes unreliable with few points), so it also discards genuine partial views with fewer than half the corners.",
+      "sourceQuote": "board pose becomes unreliable, which may lead to in-",
+      "sourceLocator": "Sec. 4, step 1, p. 3",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
       "id": "c029",
-      "claim": "the spatial-consistency check ... reject[s] garbage before VF2 runs",
+      "claim": "The spatial-consistency check is a pre-filter that rejects bad candidates before the costly VF2 runs.",
       "sourceQuote": "(i.e., bad graph candidates) before the relatively costly",
       "sourceLocator": "Sec. 4, step 2, p. 3",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "The quad filter removes vertices on no 4-cycle (isolated lines and stand-alone triangles); triangle structures touching valid quads survive.",
+      "sourceQuote": "not removed by the quad filter as it belongs to multiple com-",
+      "sourceLocator": "Sec. 5.1, Fig. 4a, p. 5",
       "sourceId": "fuersattel2016-ocpad",
       "quoteVerified": true
     },
@@ -332,9 +372,26 @@
       "sourceLocator": "Sec. 3.1, p. 2",
       "sourceId": "fuersattel2016-ocpad",
       "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Matching the largest component to the model may give non-unique solutions, which is acceptable because intrinsic calibration needs a mapping that preserves the board structure, not a unique one.",
+      "sourceQuote": "also lead to non-unique solutions, this is not an issue:",
+      "sourceLocator": "Sec. 4, step 4, p. 3",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
     }
   ],
   "derived": [
+    {
+      "id": "c017",
+      "claim": "Tie-breaking in D_a is not stated in the paper.",
+      "sourceQuote": "are ordered via breadth-first search with respect to their dis-",
+      "sourceLocator": "Sec. 4.1, p. 5",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true,
+      "note": "Fixed: the page now says correctly that the paper does not specify tie-breaking. The only ordering statement is BFS distance to the anchor."
+    },
     {
       "id": "c027",
       "claim": "Because the checkerboard graph is strongly connected, the binary search usually converges in a number of iterations logarithmic in N; on fragmented inputs it degenerates to linear region-growing.",
@@ -372,131 +429,7 @@
       "note": "No learned component appears anywhere in the method description; correct."
     }
   ],
-  "findings": [
-    {
-      "id": "c009",
-      "claim": "every edge length is at least w: min_{e in E_d} |e| >= w",
-      "location": "Definition [Spatial consistency]",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "uated here are: a minimum inter-node distance and",
-      "sourceLocator": "Sec. 4, step 2, p. 3",
-      "sourceId": "fuersattel2016-ocpad",
-      "quoteVerified": true,
-      "note": "Page restricts the criterion to edge lengths; the source states a minimum inter-node distance ('the lower bound for the minimum distance between corners'), which is not limited to node pairs joined by an edge. Minor, but the formalised inequality is narrower than the source criterion.",
-      "proposedFix": "State the first criterion as a minimum distance between any two nodes (corners) of G_d being at least w, or mark the edge-only form as an interpretation.",
-      "resolution": null
-    },
-    {
-      "id": "c017",
-      "claim": "Ties in D_a are broken arbitrarily but deterministically.",
-      "location": "Definition [Nearest-to-anchor subgraph]",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "fuersattel2016-ocpad",
-      "quoteVerified": null,
-      "note": "The paper does not discuss tie-breaking in the BFS order.",
-      "proposedFix": "Attribute as an implementation convention or remove.",
-      "resolution": null
-    },
-    {
-      "id": "c023",
-      "claim": "let step = ((n as f64) * 2f64.powi(-(i as i32))).round() ...; n_i = (n_i as isize +/- step)",
-      "location": "# Implementation, code",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "Ni ← round(Nn−1 + 2−i N )",
-      "sourceLocator": "Algorithm 1, p. 5; Fig. 3 caption, p. 4",
-      "sourceId": "fuersattel2016-ocpad",
-      "quoteVerified": true,
-      "note": "The code rounds the step separately and then adds it; the source rounds the sum N_{i-1} +/- 2^{-i} N. Results differ: for the paper's own example N = 15, i = 1 after failure, source gives round(15 - 7.5) = 8, code gives 15 - round(7.5) = 15 - 8 = 7 (Rust rounds half away from zero); next step source 8 + 3.75 -> 12, code 7 + 4 = 11. The page's own equation (round of the sum) is contradicted by its snippet.",
-      "proposedFix": "Compute n_i = ((n_i as f64) +/- (n as f64) * 2f64.powi(-(i as i32))).round() and clamp.",
-      "resolution": null
-    },
-    {
-      "id": "c024",
-      "claim": "if n_i >= n_prev && best.is_some() { break; } (with n_prev = n_i set on success before n_i is increased)",
-      "location": "# Implementation, code",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "This process is repeated until Ni converges.",
-      "sourceLocator": "Sec. 4.1, p. 5; Fig. 3",
-      "sourceId": "fuersattel2016-ocpad",
-      "quoteVerified": true,
-      "note": "On every success the code sets n_prev = n_i and then n_i = n_i + step >= n_prev, so the loop breaks after the first successful VF2 call. In the paper's Fig. 3 example it would stop with the 8-vertex match, whereas the source continues to 12 (match) and 14 (fail) until N_i converges. The snippet transcribes Algorithm 1's garbled 'if Ni >= Ni - 1 then break' literally and contradicts both the source prose and the page's 'Stop when N_i stops moving'. The unused 'anchor' parameter is a minor further inconsistency.",
-      "proposedFix": "Terminate only when the step size rounds to zero (or N_i repeats), not after the first success.",
-      "resolution": null
-    },
-    {
-      "id": "c028",
-      "claim": "The 50% vertex threshold and the spatial-consistency check are pre-filters that reject garbage before VF2 runs. They do not help a valid partial pattern — they cheapen the rejection of wrong candidates.",
-      "location": "# Remarks bullet 3",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "board pose becomes unreliable, which may lead to in-",
-      "sourceLocator": "Sec. 4, step 1, p. 3",
-      "sourceId": "fuersattel2016-ocpad",
-      "quoteVerified": true,
-      "note": "For the spatial check the source agrees (removes bad candidates before costly matching). For the 50% threshold the source gives a different rationale: with few feature points the pose estimate becomes unreliable and calibration inaccurate. It is a quality gate that also rejects genuine partial patterns with under 50% of corners visible, not merely a cost saver.",
-      "proposedFix": "State that the 50% threshold guards calibration accuracy (unreliable pose with few points) and discards genuine but small partial views; keep the cost-saving description for the spatial-consistency check.",
-      "resolution": null
-    },
-    {
-      "id": "c030",
-      "claim": "The quad filter excises every triangle and isolated edge",
-      "location": "# Remarks bullet 4",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "not removed by the quad filter as it belongs to multiple com-",
-      "sourceLocator": "Sec. 5.1, Fig. 4a, p. 5",
-      "sourceId": "fuersattel2016-ocpad",
-      "quoteVerified": true,
-      "note": "The source says the filter removes isolated lines and triangles 'which may be present', but its own Fig. 4a example shows a wrongly merged vertex that belongs to complete quads surviving the filter 'even though it creates triangle structures'. 'every triangle' overstates it: only vertices not on any 4-cycle are removed.",
-      "proposedFix": "Say the filter removes vertices on no 4-cycle (isolated lines, stand-alone triangles); triangle structures touching valid quads survive.",
-      "resolution": null
-    },
-    {
-      "id": "c031",
-      "claim": "which removes most background clutter before matching",
-      "location": "# Remarks bullet 4",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "fuersattel2016-ocpad",
-      "quoteVerified": null,
-      "note": "The source attributes background removal to the spatial-consistency check, not the quad filter; no quantitative statement that the quad filter removes most clutter.",
-      "proposedFix": "Remove the 'most background clutter' claim or attribute background rejection to the spatial-consistency step.",
-      "resolution": null
-    },
-    {
-      "id": "c033",
-      "claim": "genuine patterns with ambiguous anchor placement (no clear quad-density maximum, e.g. a uniform fragment) yield slower, less reliable matches",
-      "location": "# Remarks bullet 5",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "fuersattel2016-ocpad",
-      "quoteVerified": null,
-      "note": "The source says the anchor should ideally lie in a densely populated region, but makes no claim about speed or reliability under ambiguous anchor placement.",
-      "proposedFix": "Remove or mark as editorial expectation.",
-      "resolution": null
-    }
-  ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The source states that matching the largest component to the model may give non-unique solutions and that this is acceptable only because intrinsic calibration needs a mapping that preserves the board structure, not a unique one. The page presents M as the correspondence to the model with no ambiguity caveat. A reader could use it where a unique board frame is needed (extrinsics, multi-camera), which the method does not guarantee.",
-      "location": "# Goal (output) or # Remarks",
-      "sourceQuote": "also lead to non-unique solutions, this is not an issue:",
-      "sourceLocator": "Sec. 4, step 4, p. 3",
-      "sourceId": "fuersattel2016-ocpad",
-      "proposedFix": "Add: the mapping is unique only up to the board's symmetries and partial-view ambiguity; this suffices for intrinsic calibration but not where a consistent board frame is required.",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 2, rubric v2"
+  "findings": [],
+  "omissions": [],
+  "runNote": "batch 2, after fixes (targeted re-verification)"
 }

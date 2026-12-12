@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "dfd7c8d64701d7abd775e2513c576e1efc05e839da0ae3c6c3e79692080896d7",
+  "pageHash": "e90916c12d6a86074169603a3b3d9b83943b1b756dfe6878d9e77c69f011f779",
   "sources": [
     {
       "id": "hillen2023-enhanced",
@@ -78,12 +78,12 @@
       "cacheHash": "e728d43008d9cd5b07e0e0e51c623aee72e20151c7a0d4d5d630de981a5c8b56"
     }
   ],
-  "status": "verified-with-findings",
+  "status": "verified",
   "counts": {
-    "match": 33,
-    "derived": 1,
-    "mismatch": 8,
-    "not-in-source": 5,
+    "match": 44,
+    "derived": 2,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 0
   },
   "matches": [
@@ -152,6 +152,30 @@
       "quoteVerified": true
     },
     {
+      "id": "c009",
+      "claim": "K_ij = k_SE(X_b,i, X_b,j) (noise-free; the noise term enters below as σ_ε^2 I); posterior mean ū(X_*) = k_*^T (K + σ_ε^2 I)^{-1} u_b",
+      "sourceQuote": "f̄∗ , E[f∗ |X, y, X∗ ] = K(X∗ , X)[K(X, X) + σn2 I]−1 y,",
+      "sourceLocator": "Rasmussen eq. (2.23); Hillen Eq. (4)",
+      "sourceId": "rasmussen2006-gpml",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Posterior covariance cov(u_*) = k(X_*, X_*) − k_*^T (K + σ_ε^2 I)^{-1} k_*, with noise-free K",
+      "sourceQuote": "V ( f * ) = K X * , X * − K X * , X K X , X + σ ϵ 2 I − 1 K X , X * . (5)",
+      "sourceLocator": "Hillen Eq. (5), PDF p. 3; Rasmussen eq. (2.24)",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "The posterior covariance provides a per-corner confidence measure at little additional cost (one extra triangular solve per query, reusing the Cholesky factor); Remarks: 'at little additional cost'",
+      "sourceQuote": "n2 /2 for solving triangular systems in line 3 and (for each test case) in line 5.",
+      "sourceLocator": "Rasmussen Algorithm 2.1 and complexity note",
+      "sourceId": "rasmussen2006-gpml",
+      "quoteVerified": true
+    },
+    {
       "id": "c012",
       "claim": "Inference requires solving the linear system (K + σ_ε^2 I)^{-1} u_b via Cholesky factorisation — O(n^3) in the number of training points.",
       "sourceQuote": "The computational complexity is n3 /6 for the Cholesky decomposition in line 2, and",
@@ -172,6 +196,22 @@
       "claim": "3. Match each prediction to the nearest unallocated detected corner within a distance threshold (a fraction of the mean inter-corner spacing).",
       "sourceQuote": "If no corner can be found within a reasonable distance, which is a fraction of the distance between the checkerboard corners, then this prediction is dropped.",
       "sourceLocator": "§2.2, PDF p. 5",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "4. Augment (X_b, u_b) with matched pairs (detected UV, not predicted); drop unmatched predictions.",
+      "sourceQuote": "Its xy-coordinates are the input of the GP and its uv-coordinates are the detected values (not the predicted ones).",
+      "sourceLocator": "§2.2, PDF p. 5",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "5. Repeat steps 1–4 until every detected corner is allocated, no predicted UV falls inside the image, or maxNrOfIterations (default 10) is reached. If an iteration allocates no corner, expand by two rows or columns instead of one to bridge large gaps. Detections still unallocated when the loop ends are classified as false positives.",
+      "sourceQuote": "We keep iterating these steps until a maximum number of steps have been reached, no new points are within the image, or no more corners are without corresponding xy-coordinates (all corners are accounted for).",
+      "sourceLocator": "§2.2 and Algorithm 1, PDF p. 5",
       "sourceId": "hillen2023-enhanced",
       "quoteVerified": true
     },
@@ -248,6 +288,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c026",
+      "claim": "Code: kernel = ConstantKernel() * RBF() + WhiteKernel(); GaussianProcessRegressor(kernel=kernel, normalize_y=True); comment '# u_pred: posterior mean (Hillen Eq. 4)'",
+      "sourceQuote": "k S E ( x , x ′ ) = σ f 2 exp − x − x ′ 2 2 l 2 , (6)",
+      "sourceLocator": "Eq. (6)",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
       "id": "c028",
       "claim": "Key tunable: the distance-threshold fraction for the matching step (lower → fewer false matches; higher → more recovered corners)",
       "sourceQuote": "If the value is too large, this might result in more false positives being accepted or corners being attributed to the wrong position in the grid.",
@@ -256,8 +304,16 @@
       "quoteVerified": true
     },
     {
+      "id": "c029",
+      "claim": "Key tunables: a lower bound on the RBF length scale and an upper bound on the noise variance (on very small boards, e.g. a slightly warped 3×3, the fit can explain the corners as pure noise); Remarks Small-board: 'On very small boards (the paper's example is a slightly warped 3×3), the fit can explain the corners as pure noise. Mitigate with a lower limit on the length scales and an upper limit on the noise variance.'",
+      "sourceQuote": "the corners could be explained by considering their coordinates as pure noise",
+      "sourceLocator": "§5 Discussion",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
       "id": "c031",
-      "claim": "sparse GP approximations reduce cost to O(nm^2) where m is the number of inducing points (Rasmussen 2006 Ch. 8)",
+      "claim": "for very large boards, sparse GP approximations reduce cost to O(nm^2) where m is the number of inducing points (Rasmussen 2006 Ch. 8); frontmatter notes: 'sparse-GP extension (Rasmussen Ch. 8) is a possible reduction.'",
       "sourceQuote": "complexity of O(m2 n) when using a subset of size m.",
       "sourceLocator": "Rasmussen Ch. 8 (§8.3; table of SR/PP O(m2 n))",
       "sourceId": "rasmussen2006-gpml",
@@ -265,7 +321,7 @@
     },
     {
       "id": "c033",
-      "claim": "Smoothness bias under extreme warping: strong fisheye ... the SE posterior mean over-smooths corner positions in those regimes",
+      "claim": "Strong fisheye or heavy warping produces high local curvature in this mapping; the SE posterior mean over-smooths corner positions in those regimes",
       "sourceQuote": "one could overly smooth out the corners in cases of heavily warped checkerboards or images from fisheye lenses.",
       "sourceLocator": "§5 Discussion",
       "sourceId": "hillen2023-enhanced",
@@ -284,6 +340,14 @@
       "claim": "The enhancement requires at least a minimal connected board fragment as training data. If the upstream detector finds nothing, the enhancement cannot run.",
       "sourceQuote": "Our algorithm takes as input a partially detected checkerboard, which has two sets of coordinates for each corner: a set of image coordinates (boardUV) and a set of local grid coordinates (boardXY), and the image coordinates of the unassigned detected corners (cornersUV)",
       "sourceLocator": "§2.2",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Geiger breaks down at lower levels of blur and shot noise than OpenCV on synthetic images",
+      "sourceQuote": "fails to detect corners under a lower degree of blurring and shot noise compared to the OpenCV detectors",
+      "sourceLocator": "§4.1, Figure 4a,b",
       "sourceId": "hillen2023-enhanced",
       "quoteVerified": true
     },
@@ -313,7 +377,7 @@
     },
     {
       "id": "c042",
-      "claim": "Confidence by construction ... not exploited downstream in the paper's pipeline",
+      "claim": "Confidence by construction. The GP posterior variance provides a per-corner confidence estimate at little additional cost. Not exploited downstream in the paper's pipeline.",
       "sourceQuote": "we are working with the mean of the posterior distribution of the Gaussian processes",
       "sourceLocator": "§5 Discussion",
       "sourceId": "hillen2023-enhanced",
@@ -350,6 +414,30 @@
       "sourceLocator": "Hillen reference [18]",
       "sourceId": "hillen2023-enhanced",
       "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "the data are normalised to zero mean first, so the prior-mean term is dropped",
+      "sourceQuote": "We can always normalise the data to zero mean",
+      "sourceLocator": "§2.1",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "On distorted synthetic images this smoothing only slightly reduces Geiger's corner error and does not make it better than OpenCV's sub-pixel corners.",
+      "sourceQuote": "The GP corner refinement is able to slightly improve this result, but not enough for it to be better than the OpenCV methods",
+      "sourceLocator": "§4.1, Table 1",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Board direction is ambiguous out of frame. Extrapolating rows and columns outside the image does not determine which direction the board extends; the paper says fiducials are needed to decide this and leaves it to future work.",
+      "sourceQuote": "the addition of fiducials becomes necessary to decide to expand the board in the image to the left, right, up, or downward directions.",
+      "sourceLocator": "§5 Discussion",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -361,223 +449,18 @@
       "sourceId": "rasmussen2006-gpml",
       "quoteVerified": true,
       "note": "15×10 = 150 is correct. n = 150 is two orders of magnitude below the n > 10,000 regime that Rasmussen calls prohibitive, so 'fast' is a reasonable inference. Hillen gives no timings."
-    }
-  ],
-  "findings": [
-    {
-      "id": "c009",
-      "claim": "Posterior mean: ū(X_*) = k_*^T (K + σ_ε^2 I)^{-1} u_b, with K defined above as K_ij = k_SE(X_b,i, X_b,j) + σ_ε^2 δ_ij",
-      "location": "# Algorithm, definition GP posterior mean (and Let-block defining K)",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "f̄∗ , E[f∗ |X, y, X∗ ] = K(X∗ , X)[K(X, X) + σn2 I]−1 y,",
-      "sourceLocator": "Rasmussen eq. (2.23); Hillen Eq. (4)",
-      "sourceId": "rasmussen2006-gpml",
-      "quoteVerified": true,
-      "note": "The page's Gram matrix K already includes σ_ε^2 δ_ij, and the posterior formula adds σ_ε^2 I again, so the noise is counted twice (effective noise 2σ_ε^2). Both sources use the noise-free K(X,X) inside [K(X,X) + σ^2 I]^{-1}; Hillen Eq. 4: 'E ( f * ) = m X * + K X * , X K X , X + σ ϵ 2 I − 1 f'. Hillen also carries the prior mean m(X_*) (zero only after normalising the data).",
-      "proposedFix": "Define K_ij = k_SE(X_b,i, X_b,j) (noise-free) in the Let-block, keeping (K + σ_ε^2 I)^{-1} in the formulas; or keep the noisy K and drop the extra + σ_ε^2 I. Mention the zero-mean normalisation (or add m(X_*)).",
-      "resolution": null
-    },
-    {
-      "id": "c010",
-      "claim": "Posterior covariance cov(u_*) = k(X_*, X_*) − k_*^T (K + σ_ε^2 I)^{-1} k_*",
-      "location": "# Algorithm, definition GP posterior mean",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "V ( f * ) = K X * , X * − K X * , X K X , X + σ ϵ 2 I − 1 K X , X * . (5)",
-      "sourceLocator": "Hillen Eq. (5), PDF p. 3; Rasmussen eq. (2.24)",
-      "sourceId": "hillen2023-enhanced",
-      "quoteVerified": true,
-      "note": "Same double-counting as the mean: with the page's K (noise already on the diagonal), adding σ_ε^2 I again differs from Hillen Eq. 5, which uses the noise-free K_{X,X} + σ_ε^2 I.",
-      "proposedFix": "Fix together with the definition of K (noise-free K inside K + σ_ε^2 I).",
-      "resolution": null
-    },
-    {
-      "id": "c011",
-      "claim": "The posterior covariance ... provides a per-corner confidence measure at no additional cost (also Remarks: 'The GP posterior variance provides a per-corner confidence estimate at no additional cost.')",
-      "location": "# Algorithm posterior definition; # Remarks Confidence by construction",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "n2 /2 for solving triangular systems in line 3 and (for each test case) in line 5.",
-      "sourceLocator": "Rasmussen Algorithm 2.1 and complexity note",
-      "sourceId": "rasmussen2006-gpml",
-      "quoteVerified": true,
-      "note": "The variance needs an extra triangular solve v = L\\k_* per test point (O(n^2) each), beyond what the mean needs (k_*^T α, O(n)). It reuses the Cholesky factor, so it is cheap but not free.",
-      "proposedFix": "'at little additional cost (one extra triangular solve per query, reusing the Cholesky factor)'.",
-      "resolution": null
-    },
-    {
-      "id": "c015",
-      "claim": "4. Augment (X_b, u_b) with matched pairs; classify unmatched detections as false positives.",
-      "location": "# Algorithm, step 4",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "Corners not close to a predicted corner are deemed false positives or outliers.",
-      "sourceLocator": "§2.2, PDF p. 5",
-      "sourceId": "hillen2023-enhanced",
-      "quoteVerified": true,
-      "note": "The paper drops unmatched *predictions* within an iteration; unmatched detections remain candidates in cornerUV for later iterations, and only those still unallocated when the loop ends are deemed false positives ('At the end of the algorithm, all detected corners are either part of the checkerboard or considered a false positive.'). The page's step 4 classifies them as false positives inside each iteration, which would stop them being matched later. The Stage 1 prose ('by the end of iteration') is correct; step 4 contradicts it.",
-      "proposedFix": "Step 4: 'Augment (X_b, u_b) with matched pairs (detected UV, not predicted); drop unmatched predictions.' Move false-positive classification after the loop.",
-      "resolution": null
-    },
-    {
-      "id": "c016",
-      "claim": "5. Repeat steps 1–4 until no new corners are allocated, no predicted UV falls inside the image, or `maxNrOfIterations` (default 10) is reached.",
-      "location": "# Algorithm, step 5",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "We keep iterating these steps until a maximum number of steps have been reached, no new points are within the image, or no more corners are without corresponding xy-coordinates (all corners are accounted for).",
-      "sourceLocator": "§2.2 and Algorithm 1, PDF p. 5",
-      "sourceId": "hillen2023-enhanced",
-      "quoteVerified": true,
-      "note": "The paper's stop conditions are: max iterations, no new points in the image, or all detected corners allocated (Algorithm 1: 'cornerUV = boardUV'). 'No new corners allocated' is not a stop condition. In that case the paper widens the expansion: 'If no new corners can be found, then we expand the local xy-coordinates with two rows or columns instead of one. This allows us to bridge large gaps.' That is how the method bridges a board split by a large occlusion, which is its headline case.",
-      "proposedFix": "Replace 'no new corners are allocated' with 'every detected corner is allocated'; add 'if an iteration allocates no corner, expand by two rows/columns instead of one to bridge large gaps'.",
-      "resolution": null
-    },
-    {
-      "id": "c026",
-      "claim": "Code: kernel = RBF() + WhiteKernel(); gp = GaussianProcessRegressor(kernel=kernel, ...); gp.fit(boardXY, boardUV)  — presented as following Hillen Eq. 6",
-      "location": "# Implementation, Python snippet",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "k S E ( x , x ′ ) = σ f 2 exp − x − x ′ 2 2 l 2 , (6)",
-      "sourceLocator": "Eq. (6)",
-      "sourceId": "hillen2023-enhanced",
-      "quoteVerified": true,
-      "note": "Hillen Eq. 6 has a signal variance σ_f^2. scikit-learn's RBF() has no amplitude, so RBF() + WhiteKernel() fixes σ_f^2 = 1. Raw pixel targets are fitted against a zero-mean prior that is never normalised, although Hillen notes 'We can always normalise the data to zero mean'. As written, the snippet does not implement the stated kernel. The comment '# u_pred: posterior mean (Hillen Eq. 6 + GP posterior)' also points to the wrong equation: the posterior mean is Hillen Eq. 4.",
-      "proposedFix": "kernel = ConstantKernel() * RBF() + WhiteKernel(); GaussianProcessRegressor(..., normalize_y=True); comment 'posterior mean (Hillen Eq. 4)'.",
-      "resolution": null
-    },
-    {
-      "id": "c027",
-      "claim": "n_restarts_optimizer=5 in the code snippet",
-      "location": "# Implementation, Python snippet",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The source specifies no number of optimiser restarts.",
-      "proposedFix": "Mark as an illustrative choice or remove.",
-      "resolution": null
-    },
-    {
-      "id": "c029",
-      "claim": "a lower bound on the RBF length scale (prevents collapse on small boards with fewer than ~4×4 inner corners); Remarks: Below ~4×4 inner corners, the marginal likelihood surface becomes uninformative and the GP collapses toward the prior. Mitigate by constraining the length-scale lower bound",
-      "location": "# Implementation Key tunables; # Remarks Small-board numerical instability",
-      "verdict": "not-in-source",
-      "category": "constant",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "hillen2023-enhanced",
-      "quoteVerified": null,
-      "note": "The mitigation is in the source ('First, put a lower limit on the length scales.'). The '~4×4' threshold is not: the paper's only example is 'a slightly warped 3 × 3 checkerboard', and no threshold is given. The failure is also described differently: the paper says the corners 'could be explained by considering their coordinates as pure noise' (a noise-dominated fit), not 'collapses toward the prior'. The paper's second remedy, an upper limit on the noise, is omitted.",
-      "proposedFix": "Use the paper's example: 'on very small boards (e.g. a slightly warped 3×3), the fit can explain the corners as pure noise; set a lower bound on the length scales and an upper bound on the noise variance'.",
-      "resolution": null
-    },
-    {
-      "id": "c032",
-      "claim": "sparse GP extension not implemented in PyCBD",
-      "location": "# Remarks Complexity; frontmatter notes",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Hillen says nothing about sparse GPs or what PyCBD lacks.",
-      "proposedFix": "Remove, or attribute to an inspection of the PyCBD code at a stated version.",
-      "resolution": null
-    },
-    {
-      "id": "c034",
-      "claim": "Strong ... heavy perspective produces high local curvature in this mapping; the SE posterior mean over-smooths corner positions in those regimes",
-      "location": "# Remarks Smoothness bias",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "hillen2023-enhanced",
-      "quoteVerified": null,
-      "note": "The paper names heavy warping and fisheye only. For perspective it reports that GP enhancement improves detection: 'and the GP enhancement is able to improve this further for higher degrees of perspective scaling.' No source supports over-smoothing under perspective.",
-      "proposedFix": "Drop 'heavy perspective'.",
-      "resolution": null
-    },
-    {
-      "id": "c037",
-      "claim": "Geiger fails more easily than OpenCV on high-noise, low-blur inputs",
-      "location": "# Remarks Upstream detector",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "fails to detect corners under a lower degree of blurring and shot noise compared to the OpenCV detectors",
-      "sourceLocator": "§4.1, Figure 4a,b",
-      "sourceId": "hillen2023-enhanced",
-      "quoteVerified": true,
-      "note": "The paper says Geiger (and Geiger + GP) breaks down at lower levels of *both* blur and shot noise than OpenCV. 'High-noise, low-blur' misstates this and implies Geiger is fine under blur.",
-      "proposedFix": "'Geiger breaks down at lower levels of blur and shot noise than OpenCV on synthetic images'.",
-      "resolution": null
     },
     {
       "id": "c038",
-      "claim": "[Geiger] recovers more partial boards on multispectral and thermal IR imagery",
-      "location": "# Remarks Upstream detector",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "Method IR IR Inverted MSI Large CB MSI Small CB OpenCV 12.65 96.15 14.23 58.4 OpenCV SB 6.44 46.15 24.21 25.6 Geiger 67.25 84.61 22.54 13.43",
+      "claim": "On raw thermal IR and large multispectral boards Geiger detects more than OpenCV, and across all IR and multispectral sets Geiger + GP detects the most, tied with OpenCV on inverted IR (Table 3).",
+      "sourceQuote": "Geiger 67.25 84.61 22.54 13.43 Geiger + GP 95.77 96.15 77.64 88.8",
       "sourceLocator": "Table 3, PDF p. 10",
       "sourceId": "hillen2023-enhanced",
       "quoteVerified": true,
-      "note": "Plain Geiger beats OpenCV only on raw IR (67.25 vs 12.65) and on MSI large (22.54 vs 14.23, but below OpenCV SB at 24.21). It is worse on inverted IR (84.61 vs 96.15) and much worse on MSI small (13.43 vs 58.4). Geiger + GP is the method that leads in every column.",
-      "proposedFix": "'On raw thermal IR and large MSI boards, Geiger detects more than OpenCV; across all IR/MSI sets, Geiger + GP detects the most (Table 3).'",
-      "resolution": null
-    },
-    {
-      "id": "c043",
-      "claim": "[posterior variance] Available from PyCBD",
-      "location": "# Remarks Confidence by construction",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The source does not say whether PyCBD exposes the posterior variance.",
-      "proposedFix": "Remove, or cite the PyCBD API at a pinned version.",
-      "resolution": null
+      "note": "Check against Table 3 (OpenCV row: 12.65, 96.15, 14.23, 58.4). Geiger > OpenCV on IR (67.25 > 12.65) and MSI large (22.54 > 14.23): correct against plain OpenCV. Geiger + GP is highest on IR (95.77), MSI large (77.64) and MSI small (88.8), and ties OpenCV on inverted IR (96.15 = 96.15). All correct, tie now stated."
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "Board orientation/extent ambiguity. Because the method predicts rows and columns outside the image, it cannot tell which direction the board extends. The paper says fiducial markers are needed to decide this. Without that caveat, readers may treat the out-of-frame fill-in as unambiguous.",
-      "location": "# Remarks (or Stage 2 fill-in)",
-      "sourceQuote": "the addition of fiducials becomes necessary to decide to expand the board in the image to the left, right, up, or downward directions.",
-      "sourceLocator": "§5 Discussion",
-      "sourceId": "hillen2023-enhanced",
-      "proposedFix": "Add a Remarks bullet: out-of-frame extrapolation is ambiguous in board direction without fiducials (paper leaves this to future work).",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "Refinement accuracy limit. The paper reports that GP refinement only slightly reduces Geiger's corner error under optical distortion and stays worse than OpenCV. The page presents step 8 as a global refinement with no accuracy caveat.",
-      "location": "# Algorithm Stage 2 / # Remarks",
-      "sourceQuote": "The GP corner refinement is able to slightly improve this result, but not enough for it to be better than the OpenCV methods",
-      "sourceLocator": "§4.1, Table 1",
-      "sourceId": "hillen2023-enhanced",
-      "proposedFix": "Note that smoothing reduces jitter but does not make the result more accurate than OpenCV's sub-pixel corners on distorted synthetic data.",
-      "resolution": null
-    },
-    {
-      "id": "o003",
-      "description": "Zero-mean normalisation. The page's posterior mean drops Hillen's prior-mean term m(X_*). The source justifies this only by normalising the data to zero mean, and the page's code does not normalise. With raw pixel coordinates, the zero-mean prior biases extrapolated (out-of-frame/occluded) corners toward 0.",
-      "location": "# Algorithm posterior-mean definition; # Implementation code",
-      "sourceQuote": "We can always normalise the data to zero mean",
-      "sourceLocator": "§2.1",
-      "sourceId": "hillen2023-enhanced",
-      "proposedFix": "State that targets are centred (or a mean function is used) before GP regression; use normalize_y=True in the snippet.",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 2, rubric v2"
+  "findings": [],
+  "omissions": [],
+  "runNote": "batch 2, after fixes (targeted re-verification)"
 }

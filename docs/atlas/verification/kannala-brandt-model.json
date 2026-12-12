@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "dd127cc531c4b3dcfb176281c2946f60f12630d9bd188ae1df3df324355f2990",
+  "pageHash": "eec6df4b68020ea6aff88fc31a3ad8629e4d8e520df3011aeaf1d72e87a80f72",
   "sources": [
     {
       "id": "kannala2006-generic",
@@ -38,10 +38,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 32,
+    "match": 44,
     "derived": 7,
-    "mismatch": 9,
-    "not-in-source": 2,
+    "mismatch": 0,
+    "not-in-source": 1,
     "unverifiable": 0
   },
   "matches": [
@@ -90,6 +90,14 @@
       "claim": "truncated to 5 terms, sufficient for sub-pixel approximation of all five reference projections",
       "sourceQuote": "accuracy for all the projection curves requires the five-",
       "sourceLocator": "§III, Table I, p. 7",
+      "sourceId": "kannala2006-generic",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "all five (including the pinhole) are approximated to sub-pixel accuracy over their working range by a single odd-power polynomial",
+      "sourceQuote": "accuracy for all the projection curves requires the five-",
+      "sourceLocator": "§III Table I, p. 7",
       "sourceId": "kannala2006-generic",
       "quoteVerified": true
     },
@@ -158,6 +166,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c016",
+      "claim": "Let m_u, m_v denote the number of pixels per unit distance in the horizontal and vertical directions",
+      "sourceQuote": "where (u0 , v0 )> is the principal point and mu and mv give the number of pixels per unit",
+      "sourceLocator": "§II-B Eq. (11), p. 5",
+      "sourceId": "kannala2006-generic",
+      "quoteVerified": true
+    },
+    {
       "id": "c018",
       "claim": "p9 (radial + affine only, 9 parameters, no asymmetric distortion) and p6 (2-term radial + affine, 6 parameters) — trade capacity for robustness against overfitting when control points do not cover the full image",
       "sourceQuote": "part gives the camera model p9 with nine parameters: five in the radially symmetric part (7)",
@@ -214,10 +230,50 @@
       "quoteVerified": true
     },
     {
+      "id": "c025",
+      "claim": "Step 4 ... For circular control points, the modelled point m̂ in the cost is the projected-circle centroid computed by numerical integration (Eq. 19), not the projection of the circle center",
+      "sourceQuote": "(18) is the measured centroid, we should not project the centers as points m̂ ij .",
+      "sourceLocator": "§IV-B Eq. (19), p. 10",
+      "sourceId": "kannala2006-generic",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Heikkilä's δ8 model (skew-zero pinhole with four distortion parameters)",
+      "sourceQuote": "This model is the skew-zero pinhole model accompanied with four distortion parameters and",
+      "sourceLocator": "§V-A, p. 10",
+      "sourceId": "kannala2006-generic",
+      "quoteVerified": true
+    },
+    {
       "id": "c029",
       "claim": "δ8 reaches 0.061 px / 0.124 px; p9 reaches 0.055 px / 0.092 px despite lacking tangential terms; p23 reaches 0.052 px / 0.057 px",
       "sourceQuote": "Cosmicar        0.061     0.107      0.055      0.052",
       "sourceLocator": "§V-A Table II, p. 11",
+      "sourceId": "kannala2006-generic",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "M1's approximation error reaches 69 px against the pinhole curve and 90 px against the stereographic curve, versus 0.1 px and 0.0 px for the five-term polynomial P9 fitted to the same curves",
+      "sourceQuote": "(2)        90           13       13        0.0",
+      "sourceLocator": "§III Table I, p. 7",
+      "sourceId": "kannala2006-generic",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Two-parameter fish-eye models (Mičušík's M1, M2) each fail on some projections (M1 on perspective and stereographic, M2 on orthogonal)",
+      "sourceQuote": "the perspective and stereographic projections and that the model M 2 is not accurate for the",
+      "sourceLocator": "§III, p. 7",
+      "sourceId": "kannala2006-generic",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Mičušík M1/M2 two-parameter fish-eye models reach up to 69-90px (M1) and 13px (M2; 9.7px on orthogonal) approximation error vs 0.1px/0.0px for the five-term polynomial P9",
+      "sourceQuote": "(1)        69           13       12        0.1",
+      "sourceLocator": "§III Table I, p. 7",
       "sourceId": "kannala2006-generic",
       "quoteVerified": true
     },
@@ -262,10 +318,34 @@
       "quoteVerified": true
     },
     {
+      "id": "c042",
+      "claim": "Kannala–Brandt central-projection assumption: central (single projection centre) as well; the pinhole curve is approximated, not exactly contained",
+      "sourceQuote": "is a central projection, there is a planar homography Hj so that sx̃ij = Hj xip .",
+      "sourceLocator": "§IV-A Step 2, p. 8",
+      "sourceId": "kannala2006-generic",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Scaramuzza central-projection: central-camera model, intended to hold approximately when the single viewpoint is not exact; a1 = 0 from f'(0) = 0",
+      "sourceQuote": "desire our generalized function to approximately hold with the",
+      "sourceLocator": "Scaramuzza §III",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
       "id": "c045",
       "claim": "Scaramuzza asymmetric distortion: not modelled (only an affine sensor-plane transform)",
       "sourceQuote": "assume that the function g is rotationally symmetric with",
       "sourceLocator": "Scaramuzza §III",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "single Taylor degree N, chosen by increment-and-stop (N=4 in the paper's simulation)",
+      "sourceQuote": "As a camera model, we choose a 4th order",
+      "sourceLocator": "Scaramuzza §V-A",
       "sourceId": "scaramuzza2006-omni",
       "quoteVerified": true
     },
@@ -300,6 +380,22 @@
       "sourceLocator": "§IV intro, p. 7",
       "sourceId": "kannala2006-generic",
       "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "| Central-projection assumption | ... | central-camera model ...; $a_1=0$ from $f'(0)=0$ |",
+      "sourceQuote": "This allows us to assume a1 = 0 , and thus (3) can be rewritten",
+      "sourceLocator": "Scaramuzza §III Eqs. (5)-(6)",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "The model is a central (single-viewpoint) camera model: rays are directions from a single projection centre.",
+      "sourceQuote": "is a central projection, there is a planar homography Hj so that sx̃ij = Hj xip .",
+      "sourceLocator": "§IV-A Step 2, p. 8",
+      "sourceId": "kannala2006-generic",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -332,12 +428,12 @@
     },
     {
       "id": "c034",
-      "claim": "larger than the reported real-data RMS residuals (0.089–0.146 px)",
+      "claim": "larger than the reported real-data RMS residuals (0.089–0.146 px, Watec)",
       "sourceQuote": "Watec         0.146       0.094         0.089",
       "sourceLocator": "§V-B Table III, p. 12",
       "sourceId": "kannala2006-generic",
       "quoteVerified": true,
-      "note": "0.089–0.146 is the Watec row (p23..p6), the lens the synthetic ground truth was taken from ('the real fish-eye lens experiment that was illustrated in Fig. 5'), so the comparison is valid. Table III also has the ORIFL row (0.491 / 0.167 / 0.137); ORIFL p6 = 0.491 exceeds 0.45. The range should be labelled as Watec to avoid implying all real residuals."
+      "note": "0.089–0.146 is the Watec row of Table III (p23..p6), the lens whose calibration seeded the synthetic ground truth ('the real fish-eye lens experiment that was illustrated in Fig. 5'); now labelled Watec on the page and in the note. Correct."
     },
     {
       "id": "c035",
@@ -369,171 +465,20 @@
   ],
   "findings": [
     {
-      "id": "c007",
-      "claim": "all five (including the pinhole) are generalised by a single odd-power polynomial",
-      "location": "# Algorithm, para 2; frontmatter notes",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "(1) 69 13 12 0.1",
-      "sourceLocator": "§III Table I, p. 7",
-      "sourceId": "kannala2006-generic",
-      "quoteVerified": true,
-      "note": "Page: the polynomial generalises all five projections. Source: the five-term polynomial approximates them (least-squares fits over [0, θmax], with θmax = 60° for perspective); the pinhole curve is approximated with 0.1 px max error, not contained as a special case (tan θ has no finite odd-polynomial form and diverges at π/2). 'Generalised' overstates an approximation.",
-      "proposedFix": "Say 'all five ... are approximated to sub-pixel accuracy over their working range by a single odd-power polynomial'.",
-      "resolution": null
-    },
-    {
-      "id": "c016",
-      "claim": "Let m_u, m_v denote focal-length-like pixel scale factors",
-      "location": "# Algorithm, notation paragraph",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "where (u0 , v0 )> is the principal point and mu and mv give the number of pixels per unit",
-      "sourceLocator": "§II-B Eq. (11), p. 5",
-      "sourceId": "kannala2006-generic",
-      "quoteVerified": true,
-      "note": "Page: focal-length-like scale factors. Source: m_u, m_v are pixel densities (pixels per unit distance on the sensor plane); the focal-length role is carried by k1 (r ≈ k1θ). Initialised as m_u = a/r_max from the image ellipse or from reported pixel dimensions.",
-      "proposedFix": "Replace with 'm_u, m_v the number of pixels per unit distance in the horizontal and vertical directions'.",
-      "resolution": null
-    },
-    {
-      "id": "c025",
-      "claim": "Step 5. Apply the centroid-correction step: ... numerically integrate the modelled projection over the interior of each physical circle to compute the true expected centroid, rather than projecting the nominal circle center.",
-      "location": "Kannala–Brandt calibration, step 5",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "(18) is the measured centroid, we should not project the centers as points m̂ ij .",
-      "sourceLocator": "§IV-B Eq. (19), p. 10",
-      "sourceId": "kannala2006-generic",
-      "quoteVerified": true,
-      "note": "Page presents centroid correction as a separate fifth step after the LM refinement. Source: the procedure has four steps; the circular-control-point modification replaces the modelled point m̂ in the Eq. (18) cost by the numerically integrated centroid (Eq. 19), i.e. it lives inside the LM objective, not after it. Integration formula itself matches.",
-      "proposedFix": "Fold into step 4: 'For circular control points, the modelled point m̂ in the cost is the projected-circle centroid computed by numerical integration (Eq. 19), not the projection of the circle center.'",
-      "resolution": null
-    },
-    {
-      "id": "c028",
-      "claim": "Heikkilä's one-term-radial δ8 model",
-      "location": "# Remarks, bullet 1",
-      "verdict": "not-in-source",
-      "category": "definition",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "kannala2006-generic",
-      "quoteVerified": null,
-      "note": "Source describes δ8 only as 'the skew-zero pinhole model accompanied with four distortion parameters' (§V-A, p. 10). Nothing in the source says it has one radial term. The page's own 'despite lacking tangential terms' contrast implies δ8 has tangential terms, and 4 distortion + 4 pinhole = 8 DOF. 'One-term-radial' is unsupported and probably wrong.",
-      "proposedFix": "Replace 'one-term-radial' with 'skew-zero pinhole with four distortion parameters'.",
-      "resolution": null
-    },
-    {
-      "id": "c030",
-      "claim": "M1's approximation error reaches 69 px against the pinhole curve and 90 px against the stereographic curve, versus 0.1 px for the 9-parameter polynomial fit to the same curves",
-      "location": "# Remarks, bullet 2; frontmatter notes ('vs 0.1px/0.0px for the 9-parameter polynomial')",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "model (6) with the first five terms. It can be seen that the",
-      "sourceLocator": "§III Table I, p. 7",
-      "sourceId": "kannala2006-generic",
-      "quoteVerified": true,
-      "note": "69 and 90 px for M1 on curves (1),(2) match. But P9 is the five-term (five-parameter) polynomial; the source calls it 'the five-parametric model P 9'. The page calls it '9-parameter', confusing it with the 9-parameter camera model p9. P9 errors are 0.1 px (pinhole) and 0.0 px (stereographic), not 0.1 px for both.",
-      "proposedFix": "'versus 0.1 px and 0.0 px for the five-term polynomial P9 fitted to the same curves'",
-      "resolution": null
-    },
-    {
-      "id": "c031",
-      "claim": "Two-parameter fish-eye models (Mičušík's M1, M2) fit only their design lens family",
-      "location": "# Remarks, bullet 2",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "the perspective and stereographic projections and that the model M 2 is not accurate for the",
-      "sourceLocator": "§III, p. 7",
-      "sourceId": "kannala2006-generic",
-      "quoteVerified": true,
-      "note": "Source: M1 is unsuitable for perspective and stereographic, M2 inaccurate for orthogonal. Table I shows M1 with 0.0 px on three different projections (3)-(5), and M2 with 0.0 px on two. That is not 'only their design lens family'.",
-      "proposedFix": "'Two-parameter fish-eye models (Mičušík's M1, M2) each fail on some projections: M1 on perspective/stereographic, M2 on orthogonal.'",
-      "resolution": null
-    },
-    {
-      "id": "c032",
-      "claim": "Mičušík M1/M2 two-parameter fish-eye models reach 69-90px and 9.7px approximation error",
-      "location": "frontmatter notes (Table I)",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "(5)        0.0      9.7          1.80      0.0",
-      "sourceLocator": "§III Table I, p. 7",
-      "sourceId": "kannala2006-generic",
-      "quoteVerified": true,
-      "note": "M2's maximum error in Table I is 13 px (curves 1 and 2); 9.7 px is its error on the orthogonal curve only. Stating '9.7px' as M2's error understates it.",
-      "proposedFix": "'M1 up to 69-90 px; M2 up to 13 px (9.7 px on orthogonal)'",
-      "resolution": null
-    },
-    {
       "id": "c038",
-      "claim": "Scaramuzza's omnidirectional calibration (IROS 2006) and Kannala–Brandt (TPAMI 2006)",
-      "location": "## When to choose, para 1",
+      "claim": "Kannala–Brandt 2006 | Scaramuzza 2006 (table header); 'same-year'",
+      "location": "## When to choose, para 1 and table header",
       "verdict": "not-in-source",
       "category": "attribution",
       "sourceQuote": null,
       "sourceLocator": null,
       "sourceId": "kannala2006-generic",
       "quoteVerified": null,
-      "note": "Neither cache text carries venue or year (Kannala cache is a page-numbered manuscript without journal header; Scaramuzza cache has no venue line). Confirm against index metadata.",
+      "note": "Fixer removed the IROS/TPAMI venue tags from the prose; the 2006 year claims (table header, 'same-year') remain and are still not stated in either cache text. Low severity; confirm against index metadata.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c042",
-      "claim": "Kannala–Brandt central-projection assumption: not required (pinhole is a degenerate case of the model)",
-      "location": "## When to choose, table row Central-projection assumption",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "is a central projection, there is a planar homography Hj so that sx̃ij = Hj xip .",
-      "sourceLocator": "§IV-A Step 2, p. 8",
-      "sourceId": "kannala2006-generic",
-      "quoteVerified": true,
-      "note": "Page: KB does not require central projection. Source: rays are directions Φ from a single camera origin, points are back-projected onto the unit sphere centred at the camera origin, and the Step 2 homography relies on the sphere-to-plane mapping being a central projection. KB is a central model. The pinhole is also not a degenerate (exact) case; the polynomial only approximates r = f tan θ (Table I: 0.1 px over 0-60°).",
-      "proposedFix": "'Central (single projection centre) as well; the pinhole curve is approximated, not exactly contained.'",
-      "resolution": null
-    },
-    {
-      "id": "c043",
-      "claim": "Scaramuzza central-projection: hard requirement (single effective viewpoint, a1 = 0 closure)",
-      "location": "## When to choose, table row Central-projection assumption",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "desire our generalized function to approximately hold with the",
-      "sourceLocator": "Scaramuzza §III",
-      "sourceId": "scaramuzza2006-omni",
-      "quoteVerified": true,
-      "note": "Source continues 'sensors where the single viewpoint property is not exactly verified (e.g. generic fisheye cameras)'. a1 = 0 follows from df/dρ = 0 at ρ = 0 (Eq. 5), not from a single-viewpoint closure. The method targets central cameras but is explicitly meant to tolerate approximate SVP. 'Hard requirement' and the 'a1 = 0 closure' link are not what the source says.",
-      "proposedFix": "'Central-camera model, intended to hold approximately when SVP is not exact; a1 = 0 from df/dρ|0 = 0.'",
-      "resolution": null
-    },
-    {
-      "id": "c046",
-      "claim": "Scaramuzza: single Taylor degree N, chosen by increment-and-stop (typically N = 4)",
-      "location": "## When to choose, table row Model variants",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "N, we actually start from N=2. Then, we increase N by unitary",
-      "sourceLocator": "Scaramuzza §IV-B",
-      "sourceId": "scaramuzza2006-omni",
-      "quoteVerified": true,
-      "note": "Increment-and-stop matches. 'Typically N=4' is not stated: the source uses a 4th-order polynomial only for the simulation ('As a camera model, we choose a 4th order'), set from one real camera's calibration.",
-      "proposedFix": "Drop 'typically N = 4' or say '(N = 4 in the paper's simulation)'.",
-      "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The model and calibration assume a central camera: rays are directions from a single projection centre, back-projected onto a unit sphere centred at the camera origin, and the Step 2 homography exists only because the plane-to-sphere mapping is a central projection. The page never says this, and its comparison table asserts the opposite.",
-      "location": "# Goal or # Algorithm notation paragraph",
-      "sourceQuote": "is a central projection, there is a planar homography Hj so that sx̃ij = Hj xip .",
-      "sourceLocator": "§IV-A Step 2, p. 8",
-      "sourceId": "kannala2006-generic",
-      "proposedFix": "State that the model is a central (single-viewpoint) camera model.",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 2, rubric v2"
+  "omissions": [],
+  "runNote": "batch 2, after fixes (targeted re-verification)"
 }

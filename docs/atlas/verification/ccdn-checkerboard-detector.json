@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "e7c06f07a334a6ceb053246e126800c0a1c73f1edeaa59170e7d80a1c8755ab9",
+  "pageHash": "915b1da735d624f6477e070645f73295cc31376f5bd5f190f1b7c57d999c6597",
   "sources": [
     {
       "id": "chen2023-ccdn",
@@ -85,9 +85,9 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 43,
-    "derived": 6,
-    "mismatch": 4,
+    "match": 50,
+    "derived": 8,
+    "mismatch": 0,
     "not-in-source": 3,
     "unverifiable": 2
   },
@@ -209,6 +209,22 @@
       "claim": "(iii) k-means++ with k = 10 on the survivors",
       "sourceQuote": "Here we apply this method to the remaining responses with k",
       "sourceLocator": "§2.2 Clustering, p.6 (rendered PDF: 'with k = 10')",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "(iii) k-means++ with k = 10 on the survivors, discarding clusters containing two or fewer points (N_i ≤ 2); notes: 'clusters with N_i ≤ 2 removed'",
+      "sourceQuote": "in each cluster and eliminate points in the",
+      "sourceLocator": "§2.2 Clustering, p.6 (rendered PDF: 'eliminate points in the cluster with N_i <= 2')",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "The cluster-pruning rule (drop clusters with N_i ≤ 2) and the fixed k = 10 in k-means++ are fixed constants in the paper",
+      "sourceQuote": "in each cluster and eliminate points in the",
+      "sourceLocator": "§2.2 Clustering, p.6 (rendered PDF: 'N_i <= 2')",
       "sourceId": "chen2023-ccdn",
       "quoteVerified": true
     },
@@ -357,8 +373,16 @@
       "quoteVerified": true
     },
     {
+      "id": "c045",
+      "claim": "The 5-pixel radius in the accuracy metric is the gate for counting a detection as a true corner, not a precision limit",
+      "sourceQuote": "than five pixels, the detected point is regarded as a true corner. The accuracy denotes",
+      "sourceLocator": "§4, p.9",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
       "id": "c046",
-      "claim": "sub-pixel refinement is not part of the model and must be bolted on from a separate saddle-point or gradient method",
+      "claim": "sub-pixel refinement is not part of the model and must be bolted on from a separate saddle-point or gradient method (§4)",
       "sourceQuote": "be better by using sub-pixel precision approaches [13, 25]. By adopting threshold re-",
       "sourceLocator": "§4, p.9 ([25] = Lucchese & Mitra saddle points)",
       "sourceId": "chen2023-ccdn",
@@ -386,6 +410,14 @@
       "sourceQuote": "Springer, Cham, Aug. 2018, pp. 324–334.",
       "sourceLocator": "CCS reference [12] (CCDN, Intelligent Robotics and Applications, 2018) vs [11] MATE Sensors 2016",
       "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "CCDN was published at ICIRA 2018 (arXiv 2302.05097 is a 2023 posting), earlier than CCS (2022)",
+      "sourceQuote": "ICIRA 2018 oral. 11 pages, 4 figures, 2 tables",
+      "sourceLocator": "chen2023-ccdn.html, arXiv abstract page 'Comments' field; 'Submitted on 10 Feb 2023' on the same page",
+      "sourceId": "chen2023-ccdn",
       "quoteVerified": true
     },
     {
@@ -433,6 +465,30 @@
       "claim": "M. Rufli, D. Scaramuzza, R. Siegwart ... IROS 2008, 3121–3126",
       "sourceQuote": "ternational Conference on. pp. 3121–3126. IEEE (2008).",
       "sourceLocator": "CCDN reference 12",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "One public community TensorFlow implementation (the paper states only that its own implementation uses TensorFlow, §2.1). Its licence status is not from the paper",
+      "sourceQuote": "later stage, so as to get closer to the local optimal solution. Our implementation uses",
+      "sourceLocator": "§2.1 Training, p.5 ('Our implementation uses TensorFlow [23]')",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "arXiv 2302.05097 is a 2023 posting",
+      "sourceQuote": "[Submitted on 10 Feb 2023]",
+      "sourceLocator": "chen2023-ccdn.html arXiv abstract page",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "MATE figures in both tables are MATE's own best published results, not a re-run (§4)",
+      "sourceQuote": "not available, we used the best published results shown in [16]. The results of these",
+      "sourceLocator": "§4, p.9",
       "sourceId": "chen2023-ccdn",
       "quoteVerified": true
     }
@@ -491,37 +547,27 @@
       "sourceId": "chen2023-ccdn",
       "quoteVerified": true,
       "note": "Full text checked: no FLOP, memory or timing figure; only the qualitative 'no significant increase in time consumption'. Correct."
+    },
+    {
+      "id": "c060",
+      "claim": "Corners are localised at pixel resolution (per-pixel response map + NMS)",
+      "sourceQuote": "The output of this network is a response map with a corner score on each pixel location,",
+      "sourceLocator": "§2.2, p.5; §4 p.9 ('the accuracy can be better by using sub-pixel precision approaches')",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true,
+      "note": "The pipeline (per-pixel score map → threshold → 4×4 NMS → clustering) has no sub-pixel step, and §4 says sub-pixel methods would improve accuracy. So pixel-resolution localisation follows. Correct."
+    },
+    {
+      "id": "c062",
+      "claim": "[CCDN 2018] earlier than CCS (2022)",
+      "sourceQuote": "Springer, Cham, Aug. 2018, pp. 324–334.",
+      "sourceLocator": "CCS reference [12] (CCDN); CCS cache header 'arXiv:2202.00158v3'",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true,
+      "note": "CCS cites CCDN as an Aug. 2018 publication. CCS's own arXiv id 2202.00158 dates its first posting to Feb 2022. 2018 < 2022: correct. CCS's RA-L 2022 venue is not in the cache (see c058)."
     }
   ],
   "findings": [
-    {
-      "id": "c018",
-      "claim": "discarding clusters containing fewer than two points / cluster-size floor N_i ≥ 2",
-      "location": "# Architecture, inference post-processing (iii); frontmatter sources.notes",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "in each cluster and eliminate points in the",
-      "sourceLocator": "§2.2 Clustering, p.6 (rendered PDF: 'eliminate points in the cluster with N_i <= 2')",
-      "sourceId": "chen2023-ccdn",
-      "quoteVerified": true,
-      "note": "Page: clusters with fewer than two points are discarded (survivors N_i ≥ 2). Source (rendered PDF p.6): points in clusters with N_i ≤ 2 are eliminated, so a cluster must hold at least 3 points to survive. Off by one.",
-      "proposedFix": "'discarding clusters containing two or fewer points (N_i ≤ 2)'; in notes: 'clusters with N_i ≤ 2 removed'",
-      "resolution": null
-    },
-    {
-      "id": "c019",
-      "claim": "The cluster-size floor N_i ≥ 2 and the fixed k = 10 in k-means++ are hand-tuned",
-      "location": "# Assessment, Limitations bullet 4",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "in each cluster and eliminate points in the",
-      "sourceLocator": "§2.2 Clustering, p.6 (rendered PDF: 'N_i <= 2')",
-      "sourceId": "chen2023-ccdn",
-      "quoteVerified": true,
-      "note": "Same off-by-one as c018: the source removes clusters with N_i ≤ 2, i.e. the surviving floor is N_i ≥ 3. ('Hand-tuned' is the page's reading; the paper gives the values without a tuning study.)",
-      "proposedFix": "'The cluster-pruning rule (drop clusters with N_i ≤ 2) and the fixed k = 10 ...'",
-      "resolution": null
-    },
     {
       "id": "c033",
       "claim": "implementations: AnkaChan/new_chessboards_test @2674d87, framework tensorflow, license unlicensed; 'The repository carries no LICENSE file'",
@@ -532,13 +578,13 @@
       "sourceLocator": null,
       "sourceId": "chen2023-ccdn",
       "quoteVerified": null,
-      "note": "The repo is not a registered/cached source. The paper only says 'Our implementation uses TensorFlow [23]' (§2.1, p.5), consistent with framework: tensorflow, but nothing about this repository or its licence.",
+      "note": "Frontmatter repo/commit/licence unchanged; the repo is not a registered/cached source. The paper says only 'Our implementation uses TensorFlow [23]' (§2.1, p.5).",
       "proposedFix": "Keep as implementation metadata verified by the page skill's licence check; not checkable from cached sources.",
       "resolution": null
     },
     {
       "id": "c034",
-      "claim": "The only public TensorFlow implementation is unlicensed, unmaintained since 2018, ships no trained weights, and has no documented provenance from the paper's authors",
+      "claim": "The public community TensorFlow implementation is listed as unlicensed (not from the paper) — downstream use requires resolving the licensing question",
       "location": "# Assessment, Limitations bullet 3",
       "verdict": "not-in-source",
       "category": "other",
@@ -546,8 +592,8 @@
       "sourceLocator": null,
       "sourceId": "chen2023-ccdn",
       "quoteVerified": null,
-      "note": "No cached source covers the repository's state, weights or provenance.",
-      "proposedFix": "Register the repo as a repo: source (pinned SHA) or soften to what the implementations[] licence check established.",
+      "note": "Now explicitly attributed as not from the paper; the 'unmaintained since 2018 / no weights / no provenance' claims were removed. The licence status itself still has no cached source.",
+      "proposedFix": "Acceptable as attributed; register the repo as a repo: source if the licence claim should be verifiable.",
       "resolution": null
     },
     {
@@ -565,22 +611,8 @@
       "resolution": null
     },
     {
-      "id": "c045",
-      "claim": "The 5-pixel acceptance radius used in the accuracy metric (§4) sets the precision floor",
-      "location": "# Assessment, Limitations bullet 1",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "than five pixels, the detected point is regarded as a true corner. The accuracy denotes",
-      "sourceLocator": "§4, p.9",
-      "sourceId": "chen2023-ccdn",
-      "quoteVerified": true,
-      "note": "Page: the 5-px radius sets the precision floor. Source: 5 px is the gate for counting a detection as a true corner; 'accuracy' is the mean distance of matched detections (0.576-0.812 px for CCDN), far below 5 px. The radius bounds which detections count, not the attainable precision. The pixel-level precision limit comes from the per-pixel response map without sub-pixel refinement (§4: 'the accuracy can be better by using sub-pixel precision approaches').",
-      "proposedFix": "'Corners are localised at pixel resolution (per-pixel response map + NMS); sub-pixel refinement is not part of the model ...' and describe the 5-px radius as the true-positive matching gate.",
-      "resolution": null
-    },
-    {
       "id": "c048",
-      "claim": "sparse partial checkerboards with only a few visible corners at the image border risk being pruned as outliers",
+      "claim": "sparse partial checkerboards with only a few visible corners at the image border may be pruned as outliers (an inference from the clustering rule, not discussed in the paper)",
       "location": "# Assessment, Limitations bullet 4",
       "verdict": "not-in-source",
       "category": "other",
@@ -588,22 +620,8 @@
       "sourceLocator": null,
       "sourceId": "chen2023-ccdn",
       "quoteVerified": null,
-      "note": "Editorial inference from the clustering rule; the paper does not discuss partial boards. With the correct rule (clusters of ≤2 points removed) the risk is somewhat larger than the page implies.",
-      "proposedFix": "Mark as an editorial inference or keep with the corrected N_i ≤ 2 rule.",
-      "resolution": null
-    },
-    {
-      "id": "c051",
-      "claim": "[CCS] hosts the comparison per the older-paper-hosts rule (CCS 2022 < CCDN 2023)",
-      "location": "# Remarks bullet 2",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "Springer, Cham, Aug. 2018, pp. 324–334.",
-      "sourceLocator": "CCS reference [12]: 'CCDN: Checkerboard Corner Detection Network for Robust Camera Calibration, in Intelligent Robotics and Applications ... Aug. 2018'; also chen2023-ccdn.html arXiv comments 'ICIRA 2018 oral'",
-      "sourceId": "zhang2022-learning-based",
-      "quoteVerified": true,
-      "note": "Page: CCDN is 2023, so CCS (2022) is older and hosts. Sources: CCDN was published at ICIRA 2018 (arXiv 2302.05097 is a 2023 re-posting; the arXiv comments read 'ICIRA 2018 oral'), and CCS itself cites CCDN as a 2018 paper. CCDN is the older paper, so under the older-paper-hosts rule the CCS-vs-CCDN comparison belongs on the CCDN page. The year 2023 in the frontmatter and index reflects only the arXiv posting.",
-      "proposedFix": "Correct the chronology (CCDN 2018 < CCS 2022) and move the 'When to choose' section to this page, or record a non-chronological reason; consider fixing the index year / page reference to ICIRA 2018.",
+      "note": "Now explicitly labelled as an editorial inference not discussed in the paper; the inference follows from the N_i ≤ 2 rule. Still no source statement.",
+      "proposedFix": null,
       "resolution": null
     },
     {
@@ -621,17 +639,6 @@
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The MATE rows of Tables 1-2 are not a re-run under CCDN's protocol: MATE's training details were unavailable, so the authors copied MATE's best published results. The page presents the MATE vs CCDN numbers (1.009 vs 0.812 px, 492 vs 93 FP, 0.835 vs 0.576 px) as a like-for-like comparison.",
-      "location": "# Assessment, Strengths bullets 2-3",
-      "sourceQuote": "not available, we used the best published results shown in [16]. The results of these",
-      "sourceLocator": "§4, p.9",
-      "sourceId": "chen2023-ccdn",
-      "proposedFix": "Add: 'MATE figures are MATE's own best published results, not a re-run (§4).'",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 2, rubric v2"
+  "omissions": [],
+  "runNote": "batch 2, after fixes (targeted re-verification)"
 }

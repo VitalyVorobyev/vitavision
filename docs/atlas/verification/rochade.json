@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "4bdbf48b0b2c6454a49f47625bbaa22e7d75a4c8c04ccd33a50c656b5fa780c6",
+  "pageHash": "ec342d9dd97392d2373b1dd9f3f787ff0fed3af9fbd24d66c0ff82396af019ec",
   "sources": [
     {
       "id": "placht2014-rochade",
@@ -78,12 +78,12 @@
       "cacheHash": "828b2333421935e6a65f1396207c13c401a8c38b1ea1c6d5cbc5faf8a05e1b13"
     }
   ],
-  "status": "verified-with-findings",
+  "status": "verified",
   "counts": {
-    "match": 38,
-    "derived": 5,
-    "mismatch": 8,
-    "not-in-source": 12,
+    "match": 54,
+    "derived": 8,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 0
   },
   "matches": [
@@ -168,6 +168,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c013",
+      "claim": "Convolving ... yields a sectionally defined bivariate quadratic, which a single bivariate quadratic approximates well near the junction.",
+      "sourceQuote": "surface amenable to ﬁtting a bivariate quadratic polynomial.",
+      "sourceLocator": "§2.2 step 1, p. 772",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
+    },
+    {
       "id": "c015",
       "claim": "The refined corner is the stationary point of p (frontmatter: 'refined corner is the stationary point (∂p/∂x = ∂p/∂y = 0)')",
       "sourceQuote": "The saddle point of this polynomial is",
@@ -240,6 +248,22 @@
       "quoteVerified": true
     },
     {
+      "id": "c026",
+      "claim": "Prune dead-end paths ... Rethin ... Extract S = {v : deg(v) >= 3} from the rethinned graph.",
+      "sourceQuote": "The extraction of saddle points in the thinned centerline image becomes",
+      "sourceLocator": "§2.1 step 5, p. 771",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Cluster the saddles of S lying within distance α of each other",
+      "sourceQuote": "tance α from each other. We keep only one saddle point for each cluster.",
+      "sourceLocator": "§2.1 step 6, p. 771",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
+    },
+    {
       "id": "c028",
       "claim": "replace each cluster by its centroid",
       "sourceQuote": "points equals a grid structure we return the mean values of the saddle point",
@@ -249,7 +273,15 @@
     },
     {
       "id": "c029",
-      "claim": "Start with α = 2 ... combination distance α starting at 2 and growing to ≤ 5",
+      "claim": "combination distance α increased iteratively from 2 up to 5 (frontmatter notes); Start with α = 2",
+      "sourceQuote": "as we either detect a checkerboard or the empirically chosen threshold of 5",
+      "sourceLocator": "§2.1 step 6, p. 771",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "combination distance α increased from 2 up to 5; if verification fails, increase α iteratively up to 5",
       "sourceQuote": "as we either detect a checkerboard or the empirically chosen threshold of 5",
       "sourceLocator": "§2.1 step 6, p. 771",
       "sourceId": "placht2014-rochade",
@@ -273,9 +305,25 @@
     },
     {
       "id": "c037",
-      "claim": "Detection requires the full pattern to be present. Partial visibility, occlusion ... fail step 8 because the inner-corner count no longer matches rc.",
+      "claim": "Detection requires the full pattern to be present. Partial visibility, occlusion, or inner corners falling outside Ω fail step 8 because the inner-corner count no longer matches rc.",
       "sourceQuote": "the whole checkerboard is visible in the image.",
       "sourceLocator": "§4 Conclusion, p. 779",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Outer margin squares may extend past the image border, since dead-end pruning is skipped at the border.",
+      "sourceQuote": "margin squares are projected partially beyond the image borders.",
+      "sourceLocator": "§2.1 step 4, p. 770",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "the 60% threshold was set heuristically on the authors' test data",
+      "sourceQuote": "been determined heuristically using our test data.",
+      "sourceLocator": "§2.1 step 2, p. 770",
       "sourceId": "placht2014-rochade",
       "quoteVerified": true
     },
@@ -284,6 +332,22 @@
       "claim": "α collapses saddle multiplets produced by centreline imperfections at X-junctions",
       "sourceQuote": "tance α from each other. We keep only one saddle point for each cluster.",
       "sourceLocator": "§2.1 step 6, p. 771",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "γ must be at least κ, otherwise the fit window contains constant regions the quadratic cannot represent.",
+      "sourceQuote": "constant regions which cannot be well approximated by a bivariate quadratic",
+      "sourceLocator": "§2.2, p. 773",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "The cone kernel is used instead of a Gaussian because convolution ... produces sectionally defined bivariate quadratics, a surface amenable to quadratic fitting.",
+      "sourceQuote": "stead of using a Gaussian we apply a cone-shaped",
+      "sourceLocator": "§1, p. 767; §2.2, p. 772",
       "sourceId": "placht2014-rochade",
       "quoteVerified": true
     },
@@ -308,6 +372,30 @@
       "claim": "Pyramidal ... computes a ChESS-style 16-sample template at every level of an image pyramid",
       "sourceQuote": "Fig. 1. Left: Circle sampling pattern stored in array ’v’.",
       "sourceLocator": "Abeles 2021, §III-A, Fig. 1 and Algorithm 1",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "selects per corner the level that maximises intensity/(level + 1), trading response against resolution",
+      "sourceQuote": "intensity(c, level)/(level + 1)",
+      "sourceLocator": "Abeles 2021, §III-B, Eq. (2)",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "ROCHADE is a single-scale detector; the ROCHADE paper evaluates resolution, lens distortion and pose, not blur. (Table: Blur strategy 'not evaluated in the paper')",
+      "sourceQuote": "checkerboard pose on detection accuracy.",
+      "sourceLocator": "§1, p. 768",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Pyramidal: full image pyramid",
+      "sourceQuote": "Let L be the set of images in a pyramid",
+      "sourceLocator": "Abeles 2021, Algorithm 1",
       "sourceId": "abeles2021-pyramidal",
       "quoteVerified": true
     },
@@ -344,6 +432,22 @@
       "quoteVerified": true
     },
     {
+      "id": "c055",
+      "claim": "Pyramidal extreme-pose regime: no pose-specific result reported",
+      "sourceQuote": "Select sample images from 8 of 24 the scenarios.",
+      "sourceLocator": "Abeles 2021, §IV, Fig. 7",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Choose ROCHADE when the pattern dimensions are known and the full pattern is visible in a low-resolution or strongly distorted image, where the paper reports it outperforming OpenCV.",
+      "sourceQuote": "checkerboard detection method outperforms OpenCV’s checkerboard detector",
+      "sourceLocator": "§4 Conclusion, p. 778",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
+    },
+    {
       "id": "c057",
       "claim": "Choose Pyramidal when per-corner pyramid-level metadata is useful downstream (autofocus diagnostics, per-corner uncertainty estimates)",
       "sourceQuote": "autofocus a camera on chessboard patterns, estimate corner",
@@ -364,6 +468,14 @@
       "claim": "S. Placht, P. Fürsattel, E. A. Mengue, H. Hofmann, C. Schaller, M. Balda, E. Angelopoulou. ROCHADE ... ECCV, 2014.",
       "sourceQuote": "D. Fleet et al. (Eds.): ECCV 2014, Part IV, LNCS 8692, pp. 766–779, 2014.",
       "sourceLocator": "p. 766 footer",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "L. Lucchese, S. K. Mitra ... Asia Pacific Conference on Circuits and Systems, 2002.",
+      "sourceQuote": "vol. 2, pp. 191–195. IEEE (2002)",
+      "sourceLocator": "ROCHADE reference [6], p. 779",
       "sourceId": "placht2014-rochade",
       "quoteVerified": true
     },
@@ -390,6 +502,22 @@
       "sourceLocator": "ROCHADE reference [1], p. 779",
       "sourceId": "placht2014-rochade",
       "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "In its §3.1 experiments the paper uses γ = κ (κ = 2 px at 176 × 144; 5 px at 752 × 480 and 1280 × 1024).",
+      "sourceQuote": "this setup κ and γ are set to 5 px.",
+      "sourceLocator": "§3.1, p. 774",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "ROCHADE's accuracy advantage over OpenCV is largest at low resolution and strong distortion; on the high-resolution, low-distortion IDS setup the measurement error is almost identical for ROCHADE and OpenCV.",
+      "sourceQuote": "mean absolute measurement error is almost identical for ROCHADE and OpenCV.",
+      "sourceLocator": "§3.1, p. 775",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -413,12 +541,21 @@
     },
     {
       "id": "c017",
-      "claim": "4 a1 a3 − a2^2 < 0 enforces that the stationary point is a saddle (Hessian eigenvalues of opposite sign)",
+      "claim": "4 a1 a3 − a2^2 < 0 checks that the stationary point is a saddle (Hessian eigenvalues of opposite sign); this check is an implementation safeguard, not stated in the paper.",
       "sourceQuote": "positive and the minimum eigenvalue λ2 is negative,",
       "sourceLocator": "Chen & Zhang 2005, §2 (Hessian operator)",
       "sourceId": "chen2005-xcorner",
       "quoteVerified": true,
-      "note": "Hessian of p is [[2a1, a2], [a2, 2a3]]; det = 4a1a3 − a2^2 = λ1λ2, negative iff the eigenvalues have opposite signs, i.e. a saddle. Chen states the X-corner has λ1 > 0, λ2 < 0. ROCHADE gives no explicit condition. Correct."
+      "note": "Hessian of p is [[2a1,a2],[a2,2a3]]; det = 4a1a3 − a2^2 = λ1λ2 < 0 iff a saddle; Chen states λ1 > 0, λ2 < 0 at an X-corner. ROCHADE indeed states no such test, so the 'not stated in the paper' label is accurate. Correct."
+    },
+    {
+      "id": "c018",
+      "claim": "reject if 4 a1 a3 − a2^2 >= 0 (a safeguard not stated in the paper); code returns None if det >= 0",
+      "sourceQuote": "positive and the minimum eigenvalue λ2 is negative,",
+      "sourceLocator": "Chen & Zhang 2005, §2 (Hessian operator)",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true,
+      "note": "Text (step 9, definition, frontmatter notes) and code now agree: reject when det >= 0, accept when det < 0. The gate is explicitly labelled as not from ROCHADE, which is accurate; it is mathematically justified by the saddle property in Chen. Consistent with the sources."
     },
     {
       "id": "c033",
@@ -430,6 +567,24 @@
       "note": "Cramer's rule on [[2a1,a2],[a2,2a3]](i,j) = (−a4,−a5): i* = (−2a3 a4 + a2 a5)/D, j* = (−2a1 a5 + a2 a4)/D with D = 4a1a3 − a2^2. Matches the code. Basis order matches a1..a6 of Eq. (6); index f[(y+dj)*w + (x+di)] keeps i on the x axis, consistent with the page."
     },
     {
+      "id": "c034",
+      "claim": "the Vandermonde-like design matrix has full column rank for κ ≥ 1",
+      "sourceQuote": "to 2 px in case of the Mesa cameras.",
+      "sourceLocator": "§3.1, p. 774",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true,
+      "note": "The six monomials 1, i, j, i^2, ij, j^2 are linearly independent on {−1,0,1}^2 (9 points), so rank is full for every κ >= 1; this includes the paper's κ = 2. Correct."
+    },
+    {
+      "id": "c036",
+      "claim": "The quadratic fit alone is O(r c (2κ + 1)^2) per image: it is solved in closed form for each of rc corners, excluding the cone filtering.",
+      "sourceQuote": "where γ is the half size of the kernel and i, j ∈ {0...2γ} are the kernel indices.",
+      "sourceLocator": "§2.2, Eq. (5), p. 773",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true,
+      "note": "Accumulating the 6×6 normal equations costs O((2κ+1)^2) per corner plus a constant-size solve; times rc corners. Cone filtering is explicitly excluded. Correct."
+    },
+    {
       "id": "c045",
       "claim": "the ChESS page ... hosts the comparison per the older-paper-hosts rule",
       "sourceQuote": "arXiv:1301.5491v1 [cs.CV] 23 Jan 2013",
@@ -439,309 +594,7 @@
       "note": "ChESS 2013 (arXiv Jan 2013) predates ROCHADE (ECCV 2014), so ChESS is the older paper. Correct."
     }
   ],
-  "findings": [
-    {
-      "id": "c007",
-      "claim": "Output: a set of rc subpixel corner coordinates {(x_k, y_k)} ordered on the grid.",
-      "location": "# Goal; Procedure ::output",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "placht2014-rochade",
-      "quoteVerified": null,
-      "note": "The paper says the verified grid adjacency is checked and the cluster means are returned; it does not describe producing a grid ordering / labelling of the corners.",
-      "proposedFix": "Drop 'ordered on the grid' or attribute ordering to a post-processing step not described in the paper.",
-      "resolution": null
-    },
-    {
-      "id": "c013",
-      "claim": "... which a quadratic surface fit can represent exactly. (Remarks: 'produces sectionally defined bivariate quadratics, matching the fit exactly')",
-      "location": ":::definition[Cone filter kernel]; # Remarks bullet 5",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "surface amenable to ﬁtting a bivariate quadratic polynomial.",
-      "sourceLocator": "§2.2 step 1, p. 772",
-      "sourceId": "placht2014-rochade",
-      "quoteVerified": true,
-      "note": "Page claims the single quadratic fit represents the filtered surface exactly. The paper says the result is *sectionally* defined (piecewise) quadratics and that the filtering yields a surface 'amenable to' quadratic fitting / one that can be 'well approximated' (p. 773). A single global quadratic over a window spanning several sections is an approximation, not exact.",
-      "proposedFix": "Replace 'can represent exactly' / 'matching the fit exactly' with 'that a single bivariate quadratic approximates well near the junction'.",
-      "resolution": null
-    },
-    {
-      "id": "c018",
-      "claim": "accept iff 4 a1 a3 − a2^2 < 0 (corner rejected otherwise)",
-      "location": "## Procedure step 9; Implementation (returns None if det >= 0)",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "placht2014-rochade",
-      "quoteVerified": null,
-      "note": "ROCHADE §2.2 only says the saddle point of the fitted polynomial is the refined corner; it describes no acceptance/rejection test on the fit. The saddle condition is mathematically sound (c017) but using it as a rejection gate is not from the paper.",
-      "proposedFix": "Present the test as an implementation safeguard, not as part of the published method.",
-      "resolution": null
-    },
-    {
-      "id": "c026",
-      "claim": "Step 6: Extract S = {v : deg(v) >= 3}. Prune ... Rethin ... Step 7: Cluster S",
-      "location": "## Procedure steps 6-7",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "The extraction of saddle points in the thinned centerline image becomes",
-      "sourceLocator": "§2.1 step 5, p. 771",
-      "sourceId": "placht2014-rochade",
-      "quoteVerified": true,
-      "note": "Page extracts S before pruning/rethinning and then clusters that S. Paper extracts the saddle set (S') from the pruned and re-thinned graph G' (step 5) and clusters those; saddles extracted before pruning would include the spur-root saddles the pruning is meant to remove.",
-      "proposedFix": "Reorder: prune dead ends, rethin, then extract S' = {v : deg(v) >= 3} on the rethinned graph and cluster S'.",
-      "resolution": null
-    },
-    {
-      "id": "c027",
-      "claim": "Cluster S by single-linkage with distance α",
-      "location": "## Procedure step 7",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "placht2014-rochade",
-      "quoteVerified": null,
-      "note": "Paper: cluster saddle points within α of each other, on the saddle mask image (not the graph); the clustering linkage is not specified.",
-      "proposedFix": "Say 'cluster saddles within distance α of each other' without naming single-linkage, or label it an implementation choice.",
-      "resolution": null
-    },
-    {
-      "id": "c030",
-      "claim": "if verification fails, increment to 3, 4, 5 (combination schedule α ∈ {2, 3, 4, 5})",
-      "location": "## Procedure step 7; ::input; # Remarks bullet 1",
-      "verdict": "not-in-source",
-      "category": "constant",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "placht2014-rochade",
-      "quoteVerified": null,
-      "note": "Paper says α is 'iteratively increased' from 2 until detection or the threshold 5 is exceeded; the unit step (integer schedule {2,3,4,5}) is not stated.",
-      "proposedFix": "State 'increase α iteratively from 2 up to 5' or mark the unit step as an implementation choice.",
-      "resolution": null
-    },
-    {
-      "id": "c034",
-      "claim": "Cholesky on the 6×6 normal matrix suffices because the Vandermonde-like design matrix has full column rank for κ ≥ 3",
-      "location": "# Implementation, paragraph after code",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "to 2 px in case of the Mesa cameras.",
-      "sourceLocator": "§3.1, p. 774",
-      "sourceId": "placht2014-rochade",
-      "quoteVerified": true,
-      "note": "The six monomials 1, i, j, i^2, ij, j^2 are already linearly independent on the 3×3 grid {−1,0,1}^2, so the design matrix has full column rank for every κ >= 1. The stated bound κ >= 3 is wrong as a threshold and implies the paper's own setting κ = 2 (Mesa SR4000) is rank-deficient.",
-      "proposedFix": "Change 'for κ ≥ 3' to 'for κ ≥ 1'.",
-      "resolution": null
-    },
-    {
-      "id": "c035",
-      "claim": "Stage 1 is O(|Ω|) per image: gradient, thresholding, dilation, centreline, and graph walks are all linear in pixel count",
-      "location": "# Remarks bullet 1",
-      "verdict": "not-in-source",
-      "category": "derivation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "placht2014-rochade",
-      "quoteVerified": null,
-      "note": "The paper gives no complexity or timing. Plausible for fixed τ (naive local min/max is O(|Ω|τ^2), constant for τ = 4), but unsupported by the source.",
-      "proposedFix": "Mark as the page's own analysis (fixed τ) or remove.",
-      "resolution": null
-    },
-    {
-      "id": "c036",
-      "claim": "Stage 2 is O(r c (2κ + 1)^2) per image: the quadratic fit is solved in closed form for each of rc corners.",
-      "location": "# Remarks bullet 2",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "where γ is the half size of the kernel and i, j ∈ {0...2γ} are the kernel indices.",
-      "sourceLocator": "§2.2, Eq. (5), p. 773",
-      "sourceId": "placht2014-rochade",
-      "quoteVerified": true,
-      "note": "Stage 2 includes the cone filtering (page's own step 9: 'convolve I with the cone kernel c'), whose (2γ+1)^2 kernel must be evaluated at each of the (2κ+1)^2 fit samples. The bound omits this: local filtering costs O(rc (2κ+1)^2 (2γ+1)^2), i.e. O(rc κ^4) with the paper's γ = κ; whole-image filtering costs O(|Ω| γ^2).",
-      "proposedFix": "State O(rc (2κ+1)^2 (2γ+1)^2) including the cone filtering, or say the fit alone is O(rc (2κ+1)^2).",
-      "resolution": null
-    },
-    {
-      "id": "c038",
-      "claim": "... or pattern edges running outside Ω fail step 8",
-      "location": "# Remarks bullet 3",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "margin squares are projected partially beyond the image borders.",
-      "sourceLocator": "§2.1 step 4, p. 770",
-      "sourceId": "placht2014-rochade",
-      "quoteVerified": true,
-      "note": "Paper explicitly skips dead-end removal at the image border 'in order to enable checkerboard detection if its margin squares are projected partially beyond the image borders'. Outer pattern edges leaving the image do not by themselves fail detection as long as all inner corners are visible.",
-      "proposedFix": "Replace with 'inner corners falling outside Ω'; add that outer margin squares may extend past the border (border exemption in dead-end pruning).",
-      "resolution": null
-    },
-    {
-      "id": "c039",
-      "claim": "the 60% threshold trades false-positive edges against missed edges on low-contrast images",
-      "location": "# Remarks bullet 4",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "placht2014-rochade",
-      "quoteVerified": null,
-      "note": "Paper only says the 60% threshold 'has been determined heuristically using our test data'; no trade-off analysis or low-contrast discussion.",
-      "proposedFix": "Replace with 'the 60% threshold was set heuristically on the authors' test data'.",
-      "resolution": null
-    },
-    {
-      "id": "c041",
-      "claim": "γ and κ must jointly exceed the radius over which the cone-convolved pattern is still piecewise quadratic — undersized γ leaves flat plateaux that the fit cannot localise",
-      "location": "# Remarks bullet 4",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "constant regions which cannot be well approximated by a bivariate quadratic",
-      "sourceLocator": "§2.2, p. 773",
-      "sourceId": "placht2014-rochade",
-      "quoteVerified": true,
-      "note": "Paper's constraint is relative: the cone half-size γ should be at least the fit half-window κ (γ >= κ), otherwise the filtered surface has constant regions inside the window. The 'flat plateaux' consequence matches, but 'jointly exceed the radius over which the pattern is still piecewise quadratic' is not the paper's condition (and κ larger relative to γ makes it worse, not better).",
-      "proposedFix": "Replace with 'γ must be at least κ; otherwise the fit window contains constant regions the quadratic cannot represent'.",
-      "resolution": null
-    },
-    {
-      "id": "c042",
-      "claim": "a Gaussian smears the quadratic structure and biases the saddle location under anisotropic sampling",
-      "location": "# Remarks bullet 5",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "placht2014-rochade",
-      "quoteVerified": null,
-      "note": "Paper only states that it uses a cone instead of the Gaussian of Lucchese & Mitra / Chen because the cone yields sectionally quadratic surfaces; no Gaussian bias or anisotropic-sampling claim.",
-      "proposedFix": "Remove the Gaussian-bias clause or cite a source for it.",
-      "resolution": null
-    },
-    {
-      "id": "c044",
-      "claim": "The stage-1 graph is the input required by OCPAD ... OCPAD replaces step 8 with a VF2 subgraph-isomorphism search and the rest of the pipeline is reused verbatim.",
-      "location": "# Remarks bullet 7; ## When to choose ROCHADE over Pyramidal",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "placht2014-rochade",
-      "quoteVerified": null,
-      "note": "No OCPAD source is listed for this page. ROCHADE only announces a planned extension that does not require the whole checkerboard to be visible.",
-      "proposedFix": "Cite the OCPAD paper in sources.references or remove the claim.",
-      "resolution": null
-    },
-    {
-      "id": "c048",
-      "claim": "selects per corner the level that maximises intensity-per-resolution",
-      "location": "## When to choose ROCHADE over Pyramidal",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "intensity(c, level)/(level + 1)",
-      "sourceLocator": "Abeles 2021, §III-B, Eq. (2)",
-      "sourceId": "abeles2021-pyramidal",
-      "quoteVerified": true,
-      "note": "Eq. (2) maximises intensity/(level+1); since higher level = lower resolution, this weights intensity by resolution (paper: 'maximizes resolution and intensity'), the opposite of 'intensity per resolution'.",
-      "proposedFix": "Write 'the level that maximises intensity/(level + 1), trading response against resolution'.",
-      "resolution": null
-    },
-    {
-      "id": "c049",
-      "claim": "ROCHADE is a single-scale detector that achieves blur robustness ... the gradient-magnitude centreline survives heavy blur because the centreline graph is topological, not intensity-based.",
-      "location": "## When to choose ROCHADE over Pyramidal",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "placht2014-rochade",
-      "quoteVerified": null,
-      "note": "The ROCHADE paper never evaluates or claims blur robustness (its experiments cover resolution, lens distortion and pose). Abeles does not benchmark ROCHADE. The table row 'Blur strategy: centreline + cone-quadratic refinement' inherits this.",
-      "proposedFix": "Remove the blur-robustness claim or restate as ROCHADE's demonstrated strengths (low resolution, lens distortion, extreme pose).",
-      "resolution": null
-    },
-    {
-      "id": "c050",
-      "claim": "Pyramidal: full image pyramid (typically 4–6 levels)",
-      "location": "## When to choose ROCHADE over Pyramidal, table 'Scale handling'",
-      "verdict": "not-in-source",
-      "category": "constant",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "abeles2021-pyramidal",
-      "quoteVerified": null,
-      "note": "Abeles gives no typical level count; Fig. 4 shows one example with levels 0–4.",
-      "proposedFix": "Drop '(typically 4–6 levels)'.",
-      "resolution": null
-    },
-    {
-      "id": "c055",
-      "claim": "Pyramidal: strong (per-corner level selection compensates for foreshortening)",
-      "location": "table 'Extreme-pose regime'",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "abeles2021-pyramidal",
-      "quoteVerified": null,
-      "note": "Abeles motivates level selection by blur and noise, not foreshortening; no claim that it compensates for foreshortening.",
-      "proposedFix": "Remove the foreshortening rationale.",
-      "resolution": null
-    },
-    {
-      "id": "c056",
-      "claim": "Choose ROCHADE when the image is moderately blurred and the corner sizes are roughly known a priori — the single-scale pipeline is faster and well-tuned for the common machine-vision case",
-      "location": "## When to choose ROCHADE over Pyramidal, final paragraph",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "placht2014-rochade",
-      "quoteVerified": null,
-      "note": "Neither source compares speed of ROCHADE vs Pyramidal (ROCHADE reports no timings; Abeles' benchmark does not include ROCHADE). ROCHADE does not require known corner size and is not evaluated on blur.",
-      "proposedFix": "Remove the speed and blur conditions; base the choice on what the sources show (known pattern size, low resolution, strong distortion).",
-      "resolution": null
-    },
-    {
-      "id": "c060",
-      "claim": "L. Lucchese, S. K. Mitra. Using saddle points ... Asia Pacific Conference on Circuits and Systems, 2003. DOI 10.1109/APCCAS.2002.1115151",
-      "location": "# References 2",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "vol. 2, pp. 191–195. IEEE (2002)",
-      "sourceLocator": "ROCHADE reference [6], p. 779",
-      "sourceId": "placht2014-rochade",
-      "quoteVerified": true,
-      "note": "Page gives 2003; ROCHADE's bibliography (and the page's own DOI, APCCAS.2002) give 2002. lucchese2003-saddle cache is missing, so the original cannot be checked.",
-      "proposedFix": "Change the year to 2002.",
-      "resolution": null
-    }
-  ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The paper requires the cone half-size γ to be at least the fit half-window κ and reports γ = κ in all experiments (κ = 2 px on 176×144 Mesa images, κ = 5 px on 752×480 and 1280×1024 images). The page gives no values for γ or κ and misstates the constraint (c041), so a reader cannot set the refinement parameters.",
-      "location": "## Procedure ::input / # Remarks bullet 4",
-      "sourceQuote": "this setup κ and γ are set to 5 px.",
-      "sourceLocator": "§3.1, p. 774",
-      "sourceId": "placht2014-rochade",
-      "proposedFix": "Add 'γ ≥ κ (paper uses γ = κ; κ = 2 px at 176×144, 5 px at 752×480 and above)'.",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "ROCHADE's accuracy advantage over OpenCV is limited to low-resolution / distorted images; on the high-resolution, low-distortion IDS setup the measurement error is almost identical to OpenCV. The page presents subpixel accuracy as uniformly 'high' without this condition.",
-      "location": "## When to choose ROCHADE over Pyramidal table, or # Remarks",
-      "sourceQuote": "mean absolute measurement error is almost identical for ROCHADE and OpenCV.",
-      "sourceLocator": "§3.1, p. 775",
-      "sourceId": "placht2014-rochade",
-      "proposedFix": "Add a remark that the accuracy gain is largest at low resolution and strong distortion and vanishes at high resolution with little distortion.",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 2, rubric v2"
+  "findings": [],
+  "omissions": [],
+  "runNote": "batch 2, after fixes (targeted re-verification)"
 }

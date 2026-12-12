@@ -19,7 +19,7 @@ sources:
     estimation are sketched in the paper; convergence for $F=\sin x$ is stated (not
     proved in the paper) for initial misregistration $|h - h_0| < \pi$, i.e. half a wavelength (§4.3).
 relations:
-  - type: extended_by
+  - type: feeds_into
     target: shi-tomasi-corner-detector
     confidence: high
     caution: "Shi-Tomasi derives the feature-selection threshold from the conditioning of the LK normal-equation matrix and adds a 6-DOF affine variant with dissimilarity monitoring."

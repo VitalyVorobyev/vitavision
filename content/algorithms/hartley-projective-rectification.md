@@ -9,9 +9,9 @@ tasks: [stereo-rectification]
 difficulty: advanced
 prerequisites: [stereo-rectification, epipolar-geometry, homography]
 relations:
-  - type: parallel_foundation_with
+  - type: compared_with
     target: loop-zhang-rectification
-    confidence: high
+    confidence: medium
     caution: "Loop-Zhang minimises rectification distortion explicitly; Hartley minimises disparity."
   - type: compared_with
     target: pollefeys-polar-rectification

@@ -20,7 +20,7 @@ relations:
   - type: compared_with
     target: googlenet
     confidence: high
-    caution: "Both push depth beyond VGG: GoogLeNet 22 layers via Inception modules, ResNet up to 152 via residual blocks. ResNet-152 single model 4.49% top-5 val vs GoogLeNet ensemble 6.66% top-5 test (Tables 4/5)."
+    caution: "Both push depth beyond VGG: GoogLeNet 22 layers via Inception modules, ResNet up to 152 via residual blocks. ResNet-152 single model 4.49% top-5 val vs GoogLeNet ensemble 6.66% top-5 test (Tab. 4/5)."
   - type: feeds_into
     target: mask-rcnn
     confidence: high

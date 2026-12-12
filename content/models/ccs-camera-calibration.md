@@ -13,11 +13,12 @@ failureModes: []
 relations:
   - type: compared_with
     target: ccdn-checkerboard-detector
-    confidence: high
-    caution: "Peer at the corner-detection level only; CCS adds distortion correction and RANSAC parameter estimation on top."
+    confidence: medium
+    caution: "Peer at the corner-detection level only; CCS adds distortion correction, sub-pixel heatmap fitting and RANSAC calibration, and never benchmarks CCDN."
   - type: learned_alternative_of
-    target: chess-corners
-    confidence: high
+    target: geiger-chessboard-detector
+    confidence: medium
+    caution: "CCS's UNet detection stage is benchmarked against libcb (Table III); CCS is a full calibration pipeline, not a drop-in detector."
 sources:
   primary: zhang2022-learning-based
   references:
@@ -144,25 +145,9 @@ Official PyTorch release accompanying the paper, MIT-licensed; detection weights
 - Restricted to planar chessboard targets; the UNet is trained exclusively on chessboard patterns and the collineation post-processing assumes colinear corners arranged in a regular grid (§III-B, §IV-A).
 - The real camera's Table II intrinsics ($f_x \approx 780$, $f_y \approx 1043$, $p_x \approx 745$, $p_y \approx 538$ px) lie outside the stated training ranges ($f_x, f_y \in [100, 300]$ px, $p_x, p_y \in [120, 360]$ px), and the paper does not explain how the 1440×1080 real images relate to the 480×480 training images (§IV-A, Table II).
 
-## When to choose CCS over CCDN
-
-CCS and CCDN address related but distinct problems. CCDN is a standalone per-pixel corner detector: it takes a grayscale image and produces a corner response map, post-processed with adaptive thresholding + NMS + k-means++ to yield a sparse corner set. CCS is a complete calibration pipeline: it takes a chessboard image, applies CNN distortion correction, runs a UNet heatmap detector with SVD-based Gaussian surface fitting for sub-pixel refinement, and feeds the result directly into a RANSAC-stabilised Zhang calibration. The comparison is relevant when choosing a foundation for a new calibration system rather than a drop-in detector.
-
-| Axis | CCS | CCDN |
-|---|---|---|
-| Scope | Full calibration pipeline (detection + correction + estimation) | Standalone corner detector only |
-| Detection output | Sub-pixel $(x, y)$ coordinates; per-corner $\sigma$ used for outlier rejection | Per-pixel response map; integer-grid accuracy without external refinement |
-| Sub-pixel refinement | SVD-based 2D Gaussian surface fit (§III-B) | None built in; requires separate saddle-point or gradient step |
-| Distortion correction | CNN stage corrects radial distortion before detection | None; detector handles distorted inputs via training augmentation |
-| Parameter estimation | Built-in RANSAC + Zhang calibration | Not included |
-| Framework / license | PyTorch / MIT | TensorFlow |
-| Published detection accuracy (Table III synthetic) | 0.78 / 0.51 / 0.71 px (noise / lighting / distortion) | Not benchmarked by CCS (the 0.93 / 1.21 / 0.94 px baseline is Chen et al. 2021) |
-| Published $E_{IP}$ (Table I distortion level 1 / 2) | 0.60 px / 1.12 px | Not benchmarked by CCS (Table I baseline is Chen et al. 2021) |
-
-Choose CCS when the goal is end-to-end intrinsic calibration with sub-pixel accuracy — particularly when the lens has significant radial distortion that would otherwise degrade corner localisation and the training distribution of the distortion CNN can be matched to the target camera. CCS does not benchmark CCDN; its Table I and Table III baseline is Chen et al. 2021 (ICME), where CCS reports $E_{IP}$ 0.60 vs 1.16 (level 1) and 1.12 vs 2.69 (level 2). Choose CCDN when only a corner detector is needed — for example, as the detection front-end in a calibration system that provides its own parameter estimation — or when the checkerboard's size is unknown (no prior knowledge of the pattern dimensions is needed), or when an explicit three-stage post-processing pipeline (adaptive threshold + NMS + k-means++) with tunable thresholds is preferred over the Gaussian heatmap formulation.
-
 # Remarks
 
+- Compared with CCDN: see [When to choose CCDN over CCS](/atlas/ccdn-checkerboard-detector#when-to-choose-ccdn-over-ccs) on the [CCDN](/atlas/ccdn-checkerboard-detector) page, which hosts the comparison per the older-paper-hosts rule (CCDN ICIRA 2018 < CCS 2022).
 - Compared with MATE: see [When to choose MATE over CCS](/atlas/mate-checkerboard-detector#when-to-choose-mate-over-ccs) on the [MATE](/atlas/mate-checkerboard-detector) page, which hosts the comparison per the older-paper-hosts rule (MATE 2016 < CCS 2022). CCS's UNet 2D-Gaussian heatmap with SVD-based Gaussian surface fitting delivers sub-pixel coordinates with a per-corner $\sigma$ used for outlier rejection, where MATE's three-convolutional-layer CNN produces only a per-pixel response map at integer-grid accuracy without built-in refinement.
 
 # References

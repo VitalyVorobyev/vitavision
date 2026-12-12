@@ -19,7 +19,7 @@ relations:
   - type: extended_by
     target: deeplab-semantic-segmentation
     confidence: high
-    caution: "DeepLab adopts FCN's fully-convolutional framing but replaces strided downsampling with atrous (dilated) convolution to preserve resolution, adds an ASPP multi-scale head and a fully-connected CRF post-processor."
+    caution: "DeepLab adopts FCN's fully-convolutional framing but replaces strided downsampling with atrous (dilated) convolution to preserve resolution, adds an ASPP multi-scale head and a fully-connected CRF."
   - type: feeds_into
     target: mask-rcnn
     confidence: high
@@ -31,7 +31,7 @@ relations:
   - type: feeds_into
     target: fast-scnn
     confidence: medium
-    caution: "Fast-SCNN frames itself as a special case of an FCN encoder-decoder with a single skip connection (§3.3.2); its classifier emits dense per-pixel logits upsampled to full resolution following the FCN template."
+    caution: "Fast-SCNN frames itself as a special case of an FCN encoder-decoder with a single skip connection (§3.3.2); its classifier emits dense per-pixel logits upsampled to full resolution as in FCN."
 sources:
   primary: long2015-fcn
   references:

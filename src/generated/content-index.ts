@@ -201,7 +201,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "failureModes": [],
       "relations": [
         {
-          "type": "extended_by",
+          "type": "feeds_into",
           "target": "orb",
           "confidence": "high",
           "caution": "rBRIEF steers BRIEF via a 30-bin orientation LUT and replaces the random offset table with 256 learned, low-correlation tests."
@@ -275,7 +275,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "A chessboard-specific corner detector: scores each pixel by how well its local neighborhood matches an alternating bright-dark X-junction pattern, using 16 fixed integer offsets on a radius-5 ring.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 9,
+      "readingTimeMinutes": 8,
       "access": "public",
       "prerequisites": [
         "image-gradient"
@@ -285,17 +285,14 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         {
           "type": "compared_with",
           "target": "rochade",
-          "confidence": "high"
+          "confidence": "medium",
+          "caution": "ChESS is a corner response only; ROCHADE is a full board detector (centreline graph, saddles, grid check, subpixel fit). Neither paper cites the other."
         },
         {
           "type": "compared_with",
           "target": "pyramidal-blur-aware-xcorner",
-          "confidence": "high"
-        },
-        {
-          "type": "compared_with",
-          "target": "puzzleboard",
-          "confidence": "high"
+          "confidence": "medium",
+          "caution": "Abeles does not cite ChESS; its 16-sample x-corner score is a different formula (credited to Geiger 2012). The peer is its x-corner stage; Pyramidal is a full board detector."
         },
         {
           "type": "compared_with",
@@ -357,7 +354,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "type": "alternative_formulation_of",
           "target": "geiger-chessboard-detector",
           "confidence": "medium",
-          "caution": "Less influential in practice than Geiger but methodologically distinct — the X-corner detector is a ring-alternation count rather than a quadrant template, and the topology filter operates on Delaunay triangles directly."
+          "caution": "Same detect-and-label problem: ring-alternation x-corners plus a topological filter on Delaunay triangles vs corner-prototype filters plus energy-based seed growing. Neither paper cites the other."
         }
       ],
       "tags": [
@@ -882,7 +879,8 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         {
           "type": "compared_with",
           "target": "ocpad",
-          "confidence": "high"
+          "confidence": "medium",
+          "caution": "GP enhancement post-processes another detector's partial board (paper uses Geiger 2012); OCPAD is a full occlusion-tolerant detector. Hillen cites OCPAD but does not benchmark it."
         }
       ],
       "tags": [
@@ -1009,7 +1007,8 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         {
           "type": "compared_with",
           "target": "chess-corners",
-          "confidence": "high"
+          "confidence": "high",
+          "caution": "Peer choice only for chessboard vertex detection; ChESS responds exclusively to X-junctions and is not a general corner detector."
         },
         {
           "type": "feeds_into",
@@ -1052,9 +1051,9 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       ],
       "relations": [
         {
-          "type": "parallel_foundation_with",
+          "type": "compared_with",
           "target": "loop-zhang-rectification",
-          "confidence": "high",
+          "confidence": "medium",
           "caution": "Loop-Zhang minimises rectification distortion explicitly; Hartley minimises disparity."
         },
         {
@@ -1461,7 +1460,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "failureModes": [],
       "relations": [
         {
-          "type": "extended_by",
+          "type": "feeds_into",
           "target": "shi-tomasi-corner-detector",
           "confidence": "high",
           "caution": "Shi-Tomasi derives the feature-selection threshold from the conditioning of the LK normal-equation matrix and adds a 6-DOF affine variant with dissimilarity monitoring."
@@ -1948,24 +1947,13 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "failureModes": [],
       "relations": [
         {
-          "type": "alternative_formulation_of",
+          "type": "compared_with",
           "target": "sift",
           "confidence": "high"
         },
         {
           "type": "compared_with",
-          "target": "fast-corner-detector",
-          "confidence": "medium",
-          "caution": "FAST is detector-only; SURF bundles a descriptor."
-        },
-        {
-          "type": "compared_with",
           "target": "harris-corner-detector",
-          "confidence": "medium"
-        },
-        {
-          "type": "compared_with",
-          "target": "shi-tomasi-corner-detector",
           "confidence": "medium"
         },
         {
@@ -2015,13 +2003,14 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         {
           "type": "compared_with",
           "target": "laureano-topological-chessboard",
-          "confidence": "high"
+          "confidence": "medium",
+          "caution": "Laureano cites Shu as prior work and drops its Harris corners and marker circles; the Delaunay topology core is shared, but the paper claims no lineage and runs no comparison."
         },
         {
           "type": "alternative_formulation_of",
           "target": "geiger-chessboard-detector",
           "confidence": "medium",
-          "caution": "Different abstraction layer — topological grid recovery from a candidate corner set vs single-shot detection that integrates corner finding and grid linking. Neither paper evaluates the other."
+          "caution": "Same subproblem, labelling candidate corners with grid coordinates: Shu walks a Delaunay quad mesh, Geiger grows seeds by energy minimisation (multi-board). Neither paper cites the other."
         }
       ],
       "tags": [
@@ -2106,7 +2095,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "type": "feeds_into",
           "target": "tsai-lenz-handeye",
           "confidence": "high",
-          "caution": "Tsai 1987's per-station extrinsics are the canonical input format for the Tsai-Lenz hand-eye AX = XB solver."
+          "caution": "Tsai–Lenz takes each station's camera pose from Tsai's RAC extrinsic calibration, the first method of its calibration trio; the AX = XB solver itself accepts poses from any source."
         }
       ],
       "tags": [
@@ -2136,19 +2125,12 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Unifying framework for practical RANSAC (stages 0–4); USAC-1.0 fills four modules — sampling (PROSAC), model verification (SPRT), degeneracy handling (DEGENSAC), and local optimisation (LO-RANSAC) — in a single reference C++ implementation, with an SPRT-corrected stopping criterion.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 8,
+      "readingTimeMinutes": 6,
       "access": "public",
       "prerequisites": [
         "ransac"
       ],
       "failureModes": [],
-      "relations": [
-        {
-          "type": "compared_with",
-          "target": "barath-magsac",
-          "confidence": "high"
-        }
-      ],
       "tags": [
         "robust-estimation"
       ],
@@ -2208,18 +2190,20 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         {
           "type": "compared_with",
           "target": "geiger-chessboard-detector",
-          "confidence": "high"
+          "confidence": "low",
+          "caution": "No cited source compares the two methods directly; the pairing is editorial."
         },
         {
           "type": "compared_with",
           "target": "pyramidal-blur-aware-xcorner",
-          "confidence": "medium",
+          "confidence": "low",
           "caution": "Mean-shift refinement (Abeles) vs parametric blurred-corner fit (Yang); no source compares them directly"
         },
         {
           "type": "compared_with",
           "target": "duda-radon-corners",
-          "confidence": "medium"
+          "confidence": "low",
+          "caution": "No cited source compares the two methods directly; the pairing is editorial."
         }
       ],
       "tags": [
@@ -2273,8 +2257,8 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         {
           "type": "feeds_into",
           "target": "kannala-brandt-model",
-          "confidence": "high",
-          "caution": "Kannala–Brandt reuses Zhang's homography-initialise-then-refine calibration structure with a spherical back-projection."
+          "confidence": "low",
+          "caution": "Kannala–Brandt cites Zhang only for Step 3 (extrinsics from the plane homography, SVD-orthogonalised R); intrinsics come from nominal lens data, not Zhang's IAC solve."
         }
       ],
       "tags": [
@@ -2834,7 +2818,7 @@ export const modelPages: ModelIndexEntry[] = [
       "summary": "Fully convolutional network that regresses a per-pixel checkerboard-corner response map; trained with weighted cross-entropy and paired with threshold + NMS + k-means post-processing.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 7,
+      "readingTimeMinutes": 9,
       "access": "public",
       "prerequisites": [
         "image-gradient"
@@ -2888,7 +2872,7 @@ export const modelPages: ModelIndexEntry[] = [
       "summary": "Three-stage learning-based camera calibration pipeline: a CNN regresses radial-distortion-correction parameters, a UNet predicts per-corner Gaussian heatmaps refined by surface-fit subpixel localisation, and an image-level RANSAC accepts inlier views before Zhang-style intrinsic estimation.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 12,
+      "readingTimeMinutes": 10,
       "access": "public",
       "prerequisites": [
         "chessboard-x-corner-detection",
@@ -2900,13 +2884,14 @@ export const modelPages: ModelIndexEntry[] = [
         {
           "type": "compared_with",
           "target": "ccdn-checkerboard-detector",
-          "confidence": "high",
-          "caution": "Peer at the corner-detection level only; CCS adds distortion correction and RANSAC parameter estimation on top."
+          "confidence": "medium",
+          "caution": "Peer at the corner-detection level only; CCS adds distortion correction, sub-pixel heatmap fitting and RANSAC calibration, and never benchmarks CCDN."
         },
         {
           "type": "learned_alternative_of",
-          "target": "chess-corners",
-          "confidence": "high"
+          "target": "geiger-chessboard-detector",
+          "confidence": "medium",
+          "caution": "CCS's UNet detection stage is benchmarked against libcb (Table III); CCS is a full calibration pipeline, not a drop-in detector."
         }
       ],
       "tags": [
@@ -2969,7 +2954,7 @@ export const modelPages: ModelIndexEntry[] = [
           "type": "compared_with",
           "target": "dinov2",
           "confidence": "high",
-          "caution": "Opposite supervision sources: text-supervised vs image-only self-distillation. They converge on image-level benchmarks; DINOv2 leads on dense/retrieval tasks, CLIP alone offers text-conditioned inference."
+          "caution": "Opposite supervision: text-supervised vs image-only self-distillation. They converge on image-level benchmarks; DINOv2 leads on dense/retrieval tasks, CLIP alone offers text-conditioned inference."
         }
       ],
       "tags": [
@@ -3889,7 +3874,7 @@ export const modelPages: ModelIndexEntry[] = [
           "type": "extended_by",
           "target": "deeplab-semantic-segmentation",
           "confidence": "high",
-          "caution": "DeepLab adopts FCN's fully-convolutional framing but replaces strided downsampling with atrous (dilated) convolution to preserve resolution, adds an ASPP multi-scale head and a fully-connected CRF post-processor."
+          "caution": "DeepLab adopts FCN's fully-convolutional framing but replaces strided downsampling with atrous (dilated) convolution to preserve resolution, adds an ASPP multi-scale head and a fully-connected CRF."
         },
         {
           "type": "feeds_into",
@@ -3907,7 +3892,7 @@ export const modelPages: ModelIndexEntry[] = [
           "type": "feeds_into",
           "target": "fast-scnn",
           "confidence": "medium",
-          "caution": "Fast-SCNN frames itself as a special case of an FCN encoder-decoder with a single skip connection (§3.3.2); its classifier emits dense per-pixel logits upsampled to full resolution following the FCN template."
+          "caution": "Fast-SCNN frames itself as a special case of an FCN encoder-decoder with a single skip connection (§3.3.2); its classifier emits dense per-pixel logits upsampled to full resolution as in FCN."
         }
       ],
       "tags": [
@@ -4158,7 +4143,7 @@ export const modelPages: ModelIndexEntry[] = [
           "type": "feeds_into",
           "target": "focalclick",
           "confidence": "high",
-          "caution": "FocalClick uses HRNet18s+OCR and HRNet32+OCR as the Segmentor backbone in three of its six published variants (hrnet18s-S1/S2, hrnet32-S2); the small-crop Segmentor input (128×128 or 256×256) makes HRNet practical for CPU deployment."
+          "caution": "FocalClick uses HRNet18s+OCR and HRNet32+OCR as Segmentor backbone in three of its six variants (hrnet18s-S1/S2, hrnet32-S2); the small-crop Segmentor input (128×128 or 256×256) suits CPU."
         },
         {
           "type": "compared_with",
@@ -4271,7 +4256,7 @@ export const modelPages: ModelIndexEntry[] = [
           "type": "compared_with",
           "target": "lightglue",
           "confidence": "high",
-          "caution": "Different paradigm — LoFTR is detector-free dense; LightGlue is detector-based sparse with adaptive depth. LoFTR wins in textureless regions; LightGlue wins on speed (~8× faster per Lindenberger et al. Fig. 1)."
+          "caution": "Different paradigm: LoFTR is detector-free dense; LightGlue is detector-based sparse with adaptive depth. LoFTR wins in textureless regions; LightGlue on speed (~8× faster, Lindenberger Fig. 1)."
         }
       ],
       "tags": [
@@ -4379,7 +4364,7 @@ export const modelPages: ModelIndexEntry[] = [
           "type": "learned_alternative_of",
           "target": "felzenszwalb-deformable-parts",
           "confidence": "medium",
-          "caution": "Mask R-CNN's CNN backbone, region proposals, and RoIAlign replace DPM's HOG features, root + part filters, and latent-SVM scoring; Mask R-CNN also outputs per-instance masks beyond DPM's bounding boxes."
+          "caution": "Mask R-CNN's CNN backbone, region proposals, and RoIAlign replace DPM's HOG features, root + part filters, and latent-SVM scoring; it also outputs per-instance masks beyond DPM's boxes."
         },
         {
           "type": "feeds_into",
@@ -4452,7 +4437,7 @@ export const modelPages: ModelIndexEntry[] = [
           "type": "compared_with",
           "target": "mask-rcnn",
           "confidence": "high",
-          "caution": "Mask R-CNN is the dominant per-RoI proposal-then-segment baseline; Mask2Former reframes the same problem as mask classification + set prediction, achieving unified handling of semantic, instance, and panoptic in one architecture."
+          "caution": "Mask R-CNN is the dominant per-RoI proposal-then-segment baseline; Mask2Former reframes it as mask classification + set prediction, unifying semantic, instance, and panoptic in one architecture."
         }
       ],
       "tags": [
@@ -4889,7 +4874,7 @@ export const modelPages: ModelIndexEntry[] = [
           "type": "compared_with",
           "target": "focalclick",
           "confidence": "medium",
-          "caution": "Both target lightweight on-device interactive segmentation but from different lineages — MobileSAM distils SAM's foundation-model encoder into TinyViT (zero-shot, no mask correction); FocalClick is a small specialised two-stage network with native preexisting-mask refinement."
+          "caution": "Both target lightweight on-device interactive segmentation: MobileSAM distils SAM's encoder into TinyViT (zero-shot, no mask correction); FocalClick is a small two-stage net with mask refinement."
         }
       ],
       "tags": [
@@ -5115,7 +5100,7 @@ export const modelPages: ModelIndexEntry[] = [
           "type": "compared_with",
           "target": "googlenet",
           "confidence": "high",
-          "caution": "Both push depth beyond VGG: GoogLeNet 22 layers via Inception modules, ResNet up to 152 via residual blocks. ResNet-152 single model 4.49% top-5 val vs GoogLeNet ensemble 6.66% top-5 test (Tables 4/5)."
+          "caution": "Both push depth beyond VGG: GoogLeNet 22 layers via Inception modules, ResNet up to 152 via residual blocks. ResNet-152 single model 4.49% top-5 val vs GoogLeNet ensemble 6.66% top-5 test (Tab. 4/5)."
         },
         {
           "type": "feeds_into",
@@ -5348,13 +5333,13 @@ export const modelPages: ModelIndexEntry[] = [
           "type": "compared_with",
           "target": "focalclick",
           "confidence": "medium",
-          "caution": "Opposite design points — SAM is a heavy promptable foundation model with zero-shot generalisation but no preexisting-mask refinement; FocalClick is a small specialised network with native mask correction but no zero-shot."
+          "caution": "Opposite design points: SAM is a heavy promptable foundation model, zero-shot but no preexisting-mask refinement; FocalClick is small and specialised, with native mask correction but no zero-shot."
         },
         {
           "type": "extended_by",
           "target": "mobilesam",
           "confidence": "high",
-          "caution": "MobileSAM is a lightweight derivative — distils SAM v1's ViT-H image encoder into a 5.78M-param TinyViT (~56× faster) while keeping SAM's prompt encoder + decoder frozen; MobileSAMv2 adds an object-aware prompt sampler for Segment-Everything."
+          "caution": "MobileSAM is a lightweight derivative: distils SAM v1's ViT-H encoder into a 5.78M-param TinyViT (~56× faster), keeping SAM's prompt encoder + decoder frozen; MobileSAMv2 adds an object-aware sampler."
         }
       ],
       "tags": [
@@ -5524,7 +5509,7 @@ export const modelPages: ModelIndexEntry[] = [
           "type": "extended_by",
           "target": "lightglue",
           "confidence": "high",
-          "caution": "LightGlue retains SuperGlue's graph-attention matcher framework; adds adaptive depth + token pruning + dual-softmax head for >2× speedup at comparable or better accuracy. SuperGlue remains the reference baseline."
+          "caution": "LightGlue keeps SuperGlue's graph-attention matcher, adding adaptive depth, token pruning and a dual-softmax head for >2× speedup at comparable or better accuracy. SuperGlue is the reference baseline."
         }
       ],
       "tags": [
@@ -5914,10 +5899,10 @@ export const modelPages: ModelIndexEntry[] = [
       ],
       "relations": [
         {
-          "type": "generalized_by",
+          "type": "compared_with",
           "target": "depth-anything-3",
           "confidence": "medium",
-          "caution": "DA3 surpasses VGGT on the any-view benchmark (+35.7% pose, +23.6% geometry) and adds pose-conditioned input; VGGT remains a strong, widely-used feed-forward baseline."
+          "caution": "DA3 reports +35.7% pose and +23.6% geometry over VGGT on its any-view benchmark and adds pose-conditioned input; VGGT remains a widely used feed-forward baseline."
         }
       ],
       "tags": [
@@ -5973,7 +5958,7 @@ export const modelPages: ModelIndexEntry[] = [
           "type": "extended_by",
           "target": "deit",
           "confidence": "high",
-          "caution": "DeiT is architecturally identical to ViT-B; it extends the training recipe (ImageNet-1k only) and adds the distillation token. ViT + large-scale pretraining still reaches higher absolute accuracy."
+          "caution": "DeiT-B is architecturally identical to ViT-B; DeiT changes the training recipe (ImageNet-1k only) and adds a distillation token. JFT-pretrained ViT-H still reaches higher accuracy."
         },
         {
           "type": "feeds_into",
@@ -5986,15 +5971,10 @@ export const modelPages: ModelIndexEntry[] = [
           "confidence": "high"
         },
         {
-          "type": "feeds_into",
-          "target": "mobilesam",
-          "confidence": "high"
-        },
-        {
           "type": "compared_with",
           "target": "resnet",
           "confidence": "high",
-          "caution": "ViT vs ResNet (BiT: GroupNorm and weight-standardised convolutions, not vanilla He et al.) is the headline classification comparison in the paper. Both coexist as production backbones — ResNet's conv inductive bias dominates in small-data regimes; ViT scales better with large pretraining (JFT-300M)."
+          "caution": "The paper's baseline is ResNet (BiT: GroupNorm + standardised convs). ResNet wins on ImageNet-scale data; ViT wins with 14M-300M-image pretraining."
         },
         {
           "type": "feeds_into",
@@ -6004,7 +5984,8 @@ export const modelPages: ModelIndexEntry[] = [
         {
           "type": "feeds_into",
           "target": "segformer",
-          "confidence": "high"
+          "confidence": "medium",
+          "caution": "SegFormer's MiT encoder is 'partly inspired by ViT' (via PVT). It is hierarchical, has no positional encoding and uses overlapping patches, so it contains no plain ViT component."
         }
       ],
       "tags": [

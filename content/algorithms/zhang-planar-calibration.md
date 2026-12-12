@@ -16,8 +16,8 @@ relations:
     caution: "Sturm-Maybank remains theoretically broader on singularity analysis."
   - type: feeds_into
     target: kannala-brandt-model
-    confidence: high
-    caution: "Kannala–Brandt reuses Zhang's homography-initialise-then-refine calibration structure with a spherical back-projection."
+    confidence: low
+    caution: "Kannala–Brandt cites Zhang only for Step 3 (extrinsics from the plane homography, SVD-orthogonalised R); intrinsics come from nominal lens data, not Zhang's IAC solve."
 sources:
   primary: zhang2000-flexible
   references:

@@ -18,7 +18,7 @@ relations:
   - type: compared_with
     target: lightglue
     confidence: high
-    caution: "Different paradigm — LoFTR is detector-free dense; LightGlue is detector-based sparse with adaptive depth. LoFTR wins in textureless regions; LightGlue wins on speed (~8× faster per Lindenberger et al. Fig. 1)."
+    caution: "Different paradigm: LoFTR is detector-free dense; LightGlue is detector-based sparse with adaptive depth. LoFTR wins in textureless regions; LightGlue on speed (~8× faster, Lindenberger Fig. 1)."
 sources:
   primary: sun2021-loftr
   references:

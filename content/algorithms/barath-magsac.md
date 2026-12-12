@@ -116,7 +116,7 @@ pub fn magsac_quality(residuals: &[f64], sigma_max: f64, l: f64) -> f64 {
 - Discretisation grid $d = 10$ reduces fitting cost from $O(K)$ to $O(d)$ per hypothesis. The paper provides no sensitivity sweep beyond the empirical choice.
 - Per-point weights $L(p \mid \theta)$ are marginalised inlier likelihoods. The final model is a single weighted-least-squares fit (Alg. 1, line 14), not a hard inlier-set refit.
 - For $\chi^2(4)$ residuals (2D point correspondences), the effective inlier threshold at each $\sigma_i$ is $\tau(\sigma_i) = 3.64\,\sigma_i$ (0.99 quantile). For higher residual dimensions the constant changes; consult the appropriate $\chi^2$ quantile table.
-- See [`raguram-usac`](/atlas/raguram-usac) for the RANSAC engineering framework whose SPRT-based early model rejection MAGSAC reuses, including the *When to choose USAC over MAGSAC* discussion (hosted there per the older + broader-scope tiebreaker). See [`ransac`](/atlas/ransac) for the four design axes that organise the modern RANSAC family.
+- See [`raguram-usac`](/atlas/raguram-usac) for the RANSAC engineering framework whose SPRT-based early model rejection MAGSAC reuses. See [`ransac`](/atlas/ransac) for the four design axes that organise the modern RANSAC family.
 - Compared with LO-RANSAC: see [When to choose LO-RANSAC over MAGSAC](/atlas/lo-ransac#when-to-choose-lo-ransac-over-magsac) on the LO-RANSAC page, which hosts the comparison.
 
 # References

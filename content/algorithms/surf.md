@@ -10,18 +10,11 @@ difficulty: advanced
 prerequisites: [scale-space, image-gradient, integral-image, image-pyramid]
 failureModes: []
 relations:
-  - type: alternative_formulation_of
+  - type: compared_with
     target: sift
     confidence: high
   - type: compared_with
-    target: fast-corner-detector
-    confidence: medium
-    caution: "FAST is detector-only; SURF bundles a descriptor."
-  - type: compared_with
     target: harris-corner-detector
-    confidence: medium
-  - type: compared_with
-    target: shi-tomasi-corner-detector
     confidence: medium
   - type: compared_with
     target: orb

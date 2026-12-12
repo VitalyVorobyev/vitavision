@@ -113,8 +113,7 @@ export const searchRecords: SearchRecord[] = [
       "Procedure",
       "When to choose ChESS over ROCHADE",
       "When to choose ChESS over Pyramidal",
-      "When to choose ChESS over Duda-Radon",
-      "When to choose ChESS over PuzzleBoard"
+      "When to choose ChESS over Duda-Radon"
     ],
     "authors": [
       "S. Bennett",
@@ -1059,8 +1058,7 @@ export const searchRecords: SearchRecord[] = [
     ],
     "domain": "geometry",
     "headings": [
-      "Procedure",
-      "When to choose USAC over MAGSAC"
+      "Procedure"
     ],
     "authors": [
       "R. Raguram",
@@ -1185,7 +1183,9 @@ export const searchRecords: SearchRecord[] = [
       "deep-learning"
     ],
     "domain": "calibration",
-    "headings": [],
+    "headings": [
+      "When to choose CCDN over CCS"
+    ],
     "authors": [
       "B. Chen",
       "C. Xiong",
@@ -1204,9 +1204,7 @@ export const searchRecords: SearchRecord[] = [
       "deep-learning"
     ],
     "domain": "calibration",
-    "headings": [
-      "When to choose CCS over CCDN"
-    ],
+    "headings": [],
     "authors": [
       "Y. Zhang",
       "X. Zhao",

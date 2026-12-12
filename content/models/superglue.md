@@ -18,7 +18,7 @@ relations:
   - type: extended_by
     target: lightglue
     confidence: high
-    caution: "LightGlue retains SuperGlue's graph-attention matcher framework; adds adaptive depth + token pruning + dual-softmax head for >2× speedup at comparable or better accuracy. SuperGlue remains the reference baseline."
+    caution: "LightGlue keeps SuperGlue's graph-attention matcher, adding adaptive depth, token pruning and a dual-softmax head for >2× speedup at comparable or better accuracy. SuperGlue is the reference baseline."
 sources:
   primary: sarlin2020-superglue
   references:

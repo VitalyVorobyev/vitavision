@@ -13,7 +13,7 @@ relations:
   - type: alternative_formulation_of
     target: geiger-chessboard-detector
     confidence: medium
-    caution: "Less influential in practice than Geiger but methodologically distinct — the X-corner detector is a ring-alternation count rather than a quadrant template, and the topology filter operates on Delaunay triangles directly."
+    caution: "Same detect-and-label problem: ring-alternation x-corners plus a topological filter on Delaunay triangles vs corner-prototype filters plus energy-based seed growing. Neither paper cites the other."
 sources:
   primary: laureano2013-topological
   references: [shu2009-topological, rosten2006-fast, chen2005-xcorner]

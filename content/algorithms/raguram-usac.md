@@ -8,10 +8,6 @@ author: "Vitaly Vorobyev"
 difficulty: intermediate
 prerequisites: [ransac]
 failureModes: []
-relations:
-  - type: compared_with
-    target: barath-magsac
-    confidence: high
 sources:
   primary: raguram2013-usac
   notes: |
@@ -156,24 +152,6 @@ pub fn usac_verify<M, V: Verifier<M>>(
 - DEGENSAC handles planar degeneracy in fundamental-matrix estimation: when $\geq 5$ of the 7 minimal-sample correspondences lie on a common 3D plane, a model-completion step recovers the correct solution. USAC-1.0's degeneracy module calls a user-provided, problem-specific check (§4.3).
 - The non-uniform-sampling stopping criterion uses nonrandomness significance level $\psi = 0.05$ (§4.5.1, Eq. 12); the SPRT correction is the separate Eq. 13/15 (§4.5.2).
 - See [`ransac`](/atlas/ransac) for the four design axes that organise the modern RANSAC family, and [`fischler-bolles-ransac`](/atlas/fischler-bolles-ransac) for the founding paradigm USAC unifies.
-
-## When to choose USAC over MAGSAC
-
-[MAGSAC](/atlas/barath-magsac) addresses a different axis of practical RANSAC: it eliminates the user-tuned inlier threshold $t$ by treating the noise scale $\sigma$ as a random variable on $[0, \sigma_\mathrm{max}]$ and marginalising the quality function over $\sigma$ ($\sigma$-consensus, weighted least-squares refit). USAC instead unifies an engineering decomposition (PROSAC + SPRT + LO-RANSAC + DEGENSAC) but keeps a fixed scalar $t$. The two are orthogonal, not competing.
-
-| | USAC | MAGSAC |
-|---|---|---|
-| Inlier threshold | fixed scalar $t$ | marginalised over $\sigma \in [0, \sigma_\mathrm{max}]$ |
-| Scope | sampler / verifier / LO / degeneracy modules | model quality + weighted-LSQ refit |
-| Verification cost | early-rejected via SPRT | full-data $\sigma$-loop with $d = 10$ partitions |
-| Final fit | LO-RANSAC (inner RANSAC + IRLS) on the inlier set | weighted least squares on marginalised per-point weights |
-| Degeneracy | user-provided check (DEGENSAC for fundamental matrix) | degeneracy test inside the validation step |
-
-Editorial guidance (neither paper compares USAC with MAGSAC). Choose USAC when (1) the inlier threshold $t$ is well calibrated for the imagery and stable across the dataset; (2) cheap early-rejecting hypothesis verification via SPRT matters; (3) the problem is fundamental-matrix estimation under planar-degenerate scenes — DEGENSAC's model-completion step handles it (§5.2, example E).
-
-Choose MAGSAC when (1) the inlier threshold is unknown or varies scene-to-scene — $\sigma_\mathrm{max} = 10$ px is a less sensitive upper bound; (2) geometric accuracy on real-world data outweighs verification speed — the weighted-LSQ refit on marginalised weights was the most accurate on 5 of 6 real-world datasets in the MAGSAC paper (versus RANSAC/MSAC/LO variants, not USAC); (3) the user wants a single hyperparameter ($\sigma_\mathrm{max}$) rather than a per-problem $t$ tune.
-
-The two are stackable: MAGSAC reuses the SPRT pre-screen from USAC (with $\tau_\mathrm{ref} = 1$ px); USAC's LO-RANSAC inner loop can be replaced with MAGSAC's weighted-LSQ refit (MAGSAC §4.1, §4.3).
 
 # References
 

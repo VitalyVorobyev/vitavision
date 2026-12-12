@@ -19,7 +19,7 @@ relations:
   - type: compared_with
     target: mask-rcnn
     confidence: high
-    caution: "Mask R-CNN is the dominant per-RoI proposal-then-segment baseline; Mask2Former reframes the same problem as mask classification + set prediction, achieving unified handling of semantic, instance, and panoptic in one architecture."
+    caution: "Mask R-CNN is the dominant per-RoI proposal-then-segment baseline; Mask2Former reframes it as mask classification + set prediction, unifying semantic, instance, and panoptic in one architecture."
 sources:
   primary: cheng2022-mask2former
   references:

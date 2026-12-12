@@ -193,7 +193,11 @@ export interface GalleryImage {
 
 export type PanelMode = "configure" | "results";
 
-export type OverlayVisibilityKey = "features" | "algorithmOverlay";
+/**
+ * The canvas layers the Layers menu switches: the `image` itself, the `features` a detector found,
+ * the manual `annotations`, and the target's `algorithmOverlay` (lattice edges and labels).
+ */
+export type OverlayVisibilityKey = "image" | "features" | "annotations" | "algorithmOverlay";
 
 export interface OverlayToggles {
     edges: boolean;

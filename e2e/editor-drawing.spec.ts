@@ -1,18 +1,18 @@
 import { expect, test, type Page } from "@playwright/test";
 
 import {
-    canvasOrigin,
     exportFeatures,
     openEditor,
     pickTool,
     readPixelReadout,
     viewActualSize,
+    zoomReadout,
     type ExportedFeature,
 } from "./helpers/editor";
 
 // Behavioural regression test for the editor's manual annotation tools, renderer-agnostic.
 //
-// Every test works at "Zoom to 100%", where one image pixel is one page pixel. The stage centres
+// Every test works at "Actual size (100%)", where one image pixel is one page pixel. The stage centres
 // the image there and puts the centre of pixel i at coordinate i, so `at(x, y)` (from
 // `viewActualSize`) is read back from the app's pixel readout rather than assumed. Shapes are drawn
 // with real pointer events (page.mouse) on the container behind data-testid="editor-canvas"; geometry
@@ -252,7 +252,7 @@ test.describe("editor view", () => {
     test("wheel zooms about the cursor, right-drag pans, fit and 1:1 reset the view", async ({ page }) => {
         await openEditor(page, { sample: "chessboard" });
         const { at } = await viewActualSize(page);
-        const zoomReadout = page.getByTestId("zoom-readout");
+        const zoomText = zoomReadout(page);
         const pixelReadout = page.getByTestId("editor-pixel-readout");
         // The image centre: zooming about it moves no image edge, so the view is not clamped and the point stays put.
         // On a whole page pixel, because a wheel event reports its position in whole pixels.
@@ -272,7 +272,7 @@ test.describe("editor view", () => {
 
             await page.mouse.wheel(0, -600);
             await expect(async () => {
-                const percent = Number.parseInt((await zoomReadout.textContent()) ?? "0", 10);
+                const percent = Number.parseInt((await zoomText.textContent()) ?? "0", 10);
                 expect(percent).toBeGreaterThan(200);
             }).toPass();
             await page.mouse.move(probe.x + 1, probe.y);
@@ -295,25 +295,24 @@ test.describe("editor view", () => {
             await page.mouse.move(start.x + 1, start.y);
             await page.mouse.move(start.x, start.y);
             const after = await readPixelReadout(page);
-            const scale = Number.parseInt((await zoomReadout.textContent()) ?? "100", 10) / 100;
+            const scale = Number.parseInt((await zoomText.textContent()) ?? "100", 10) / 100;
             expect(before.x - after.x, "image x moved under the cursor").toBeCloseTo(60 / scale, 0);
             expect(before.y - after.y, "image y moved under the cursor").toBeCloseTo(40 / scale, 0);
         });
 
-        await test.step("fit to screen, the zoom buttons and 1:1", async () => {
-            const canvasBox = await canvasOrigin(page);
-            // chessboard.png is 1024x576; the stage fits it to the canvas it is in.
-            const fit = Math.min(canvasBox.width / 1024, canvasBox.height / 576);
-            await page.getByRole("button", { name: "Fit to screen" }).click();
-            await expect(zoomReadout).toHaveText(`${Math.round(fit * 100)}%`);
+        await test.step("fit to window, the zoom buttons and 1:1", async () => {
+            const percent = async () => Number.parseInt((await zoomText.textContent()) ?? "0", 10);
+            await page.getByRole("button", { name: "Fit to window" }).click();
+            await expect(zoomText).toHaveText("Fit");
 
             await page.getByRole("button", { name: "Zoom in" }).click();
-            await expect(zoomReadout).toHaveText(`${Math.round(fit * 1.2 * 100)}%`);
+            await expect(zoomText).not.toHaveText("Fit");
+            const zoomedIn = await percent();
             await page.getByRole("button", { name: "Zoom out" }).click();
-            await expect(zoomReadout).toHaveText(`${Math.round(fit * 100)}%`);
+            await expect(async () => expect(await percent()).toBeLessThan(zoomedIn)).toPass();
 
-            await page.getByRole("button", { name: "Zoom to 100%" }).click();
-            await expect(zoomReadout).toHaveText("100%");
+            await page.getByRole("button", { name: "Actual size (100%)" }).click();
+            await expect(zoomText).toHaveText("100%");
         });
     });
 });

@@ -33,7 +33,7 @@ export default function TouchFeatureNav() {
     if (!isTouchPrimary || features.length === 0) return null;
 
     return (
-        <div className="absolute bottom-14 left-3 z-20 flex items-center gap-0.5 rounded-control border border-line bg-surface/90 px-1 py-0.5 shadow-xs backdrop-blur-sm">
+        <div className="absolute bottom-16 left-3 z-20 flex items-center gap-0.5 rounded-control border border-line bg-surface/90 px-1 py-0.5 shadow-xs backdrop-blur-sm">
             <Button
                 variant="ghost"
                 size="md"

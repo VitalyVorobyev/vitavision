@@ -42,14 +42,14 @@ function ExternalButton({ href, children }: { href: string; children: string }) 
     );
 }
 
-function PrimaryActions({ lab }: { lab: LabFrontmatter }) {
+function PrimaryActions({ lab, slug }: { lab: LabFrontmatter; slug: string }) {
     if (lab.mode === "native") {
         const algorithms = lab.algorithms ?? [];
         return (
             <div className="flex flex-wrap gap-3">
                 {algorithms.map((id, index) => (
                     <ButtonLink key={id} variant={index === 0 ? "primary" : "secondary"} asChild>
-                        <Link to={buildEditorLink(id)}>
+                        <Link to={buildEditorLink(id, slug)}>
                             {algorithms.length === 1
                                 ? "Open in the workbench"
                                 : `${algorithmTitle(id)} in the workbench`}
@@ -171,7 +171,7 @@ export default function LabPage() {
             </header>
 
             <div className="mt-8">
-                <PrimaryActions lab={frontmatter} />
+                <PrimaryActions lab={frontmatter} slug={slug} />
             </div>
 
             {frontmatter.cover && (

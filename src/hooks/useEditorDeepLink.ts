@@ -67,6 +67,12 @@ export function readDeepLink(searchParams: URLSearchParams): DeepLinkState {
     return { algorithmId, config, sampleId: sampleParam };
 }
 
+/** The lab the editor is scoped to (`?lab=<slug>`), or `null`. Whether the slug names a real lab is `useEditorLab`'s to say. */
+export function readLabSlug(searchParams: URLSearchParams): string | null {
+    const slug = searchParams.get("lab");
+    return slug !== null && slug.length > 0 ? slug : null;
+}
+
 /** Structural equality of two JSON values; object key order does not matter. */
 function sameJson(a: unknown, b: unknown): boolean {
     if (a === b) return true;

@@ -12,6 +12,13 @@ describe("editorLink", () => {
         expect(buildEditorLink("chess-corners")).toBe("/editor?algo=chess-corners&sample=chessboard");
     });
 
+    it("scopes the editor to a lab after the existing parameters", () => {
+        expect(buildEditorLink("charuco", "calib-targets")).toBe(
+            "/editor?algo=charuco&sample=charuco&lab=calib-targets",
+        );
+        expect(buildEditorLink("unknown", "calib-targets")).toBe("/editor?algo=unknown&lab=calib-targets");
+    });
+
     it("falls back to the algorithm alone for an id without a sample", () => {
         expect(buildEditorLink("unknown")).toBe("/editor?algo=unknown");
     });

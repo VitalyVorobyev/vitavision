@@ -10,7 +10,7 @@ import { ALGORITHM_SAMPLES, canvas, openEditor, runAlgorithm } from "./helpers/e
 //
 // The baseline lives in e2e/.screens/ and is not committed: capture it on the current
 // renderer before a canvas migration and compare after it, on the same machine. The view is
-// "Fit to screen" (a fixed 800x600 fit, independent of the window), the pointer is parked
+// "Fit to window" (a fixed 800x600 fit, independent of the window), the pointer is parked
 // off the canvas so no hover readout is drawn, and the first detection stays selected as the
 // run leaves it. Expect small anti-aliasing differences from a renderer change; the
 // 0.1% pixel-ratio budget in the config is the starting point for judging them.
@@ -27,7 +27,7 @@ for (const [algo, { sample, title }] of Object.entries(ALGORITHM_SAMPLES)) {
             await expect(page.getByText("FRST Heatmap", { exact: true })).toBeVisible();
         }
 
-        await page.getByRole("button", { name: "Fit to screen" }).click();
+        await page.getByRole("button", { name: "Fit to window" }).click();
         await page.mouse.move(0, 0);
         await expect(page.getByTestId("editor-pixel-readout")).toBeHidden();
 

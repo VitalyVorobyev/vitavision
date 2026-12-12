@@ -15,8 +15,12 @@ export const EDITOR_ALGORITHM_SAMPLES: Readonly<Record<string, SampleId>> = {
     puzzleboard: "puzzleboard",
 };
 
-/** Route that opens the editor with `algorithmId` and its sample image preselected. */
-export function buildEditorLink(algorithmId: string): string {
+/**
+ * Route that opens the editor with `algorithmId` and its sample image preselected. With `labSlug`
+ * the editor opens scoped to that lab (`?lab=`): its algorithms and samples first, and a link back.
+ */
+export function buildEditorLink(algorithmId: string, labSlug?: string): string {
     const sample = EDITOR_ALGORITHM_SAMPLES[algorithmId];
-    return sample ? `/editor?algo=${algorithmId}&sample=${sample}` : `/editor?algo=${algorithmId}`;
+    const base = sample ? `/editor?algo=${algorithmId}&sample=${sample}` : `/editor?algo=${algorithmId}`;
+    return labSlug ? `${base}&lab=${encodeURIComponent(labSlug)}` : base;
 }

@@ -56,6 +56,13 @@ const DEFAULT_OVERLAY_TOGGLES: OverlayToggles = {
 
 const MAX_RUN_HISTORY = 20;
 
+const DEFAULT_OVERLAY_VISIBILITY: Record<OverlayVisibilityKey, boolean> = {
+    image: true,
+    features: true,
+    annotations: true,
+    algorithmOverlay: true,
+};
+
 interface EditorState {
     imageSrc: string | null;
     imageName: string | null;
@@ -145,7 +152,7 @@ export const useEditorStore = create<EditorState>((set) => ({
             selectedFeatureId: null,
             lastAlgorithmResult: null,
             runHistory: [],
-            overlayVisibility: { features: true, algorithmOverlay: true },
+            overlayVisibility: DEFAULT_OVERLAY_VISIBILITY,
             featureGroupVisibility: {},
             overlayToggles: DEFAULT_OVERLAY_TOGGLES,
             panelMode: "configure",
@@ -222,7 +229,7 @@ export const useEditorStore = create<EditorState>((set) => ({
     selectedAlgorithmId: "chess-corners",
     lastAlgorithmResult: null,
     runHistory: [],
-    overlayVisibility: { features: true, algorithmOverlay: true },
+    overlayVisibility: DEFAULT_OVERLAY_VISIBILITY,
     featureGroupVisibility: {},
     overlayToggles: DEFAULT_OVERLAY_TOGGLES,
 
@@ -243,7 +250,7 @@ export const useEditorStore = create<EditorState>((set) => ({
             selectedFeatureId: null,
             lastAlgorithmResult: null,
             runHistory: [],
-            overlayVisibility: { features: true, algorithmOverlay: true },
+            overlayVisibility: DEFAULT_OVERLAY_VISIBILITY,
             featureGroupVisibility: {},
             overlayToggles: DEFAULT_OVERLAY_TOGGLES,
             panelMode: "configure",

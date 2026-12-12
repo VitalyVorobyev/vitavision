@@ -3,7 +3,7 @@
   "kind": "concept",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "c9d0e6411f984b1cc256c1eaf9c4049770ca17836f8b4a2e859741e0a65d7813",
+  "pageHash": "4c51d89adb9c8ff8252a86ad96ff7f034c835295ffe75ad3ef1121d76d37db6f",
   "sources": [
     {
       "id": "chen2020-simclr",
@@ -128,11 +128,11 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 66,
+    "match": 74,
     "derived": 1,
-    "mismatch": 6,
-    "not-in-source": 2,
-    "unverifiable": 0
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 1
   },
   "matches": [
     {
@@ -144,11 +144,27 @@
       "quoteVerified": true
     },
     {
+      "id": "c002",
+      "claim": "1. One or more stochastic augmentation distributions, from which two (or, with DINO's multi-crop, more) views are drawn per image.",
+      "sourceQuote": "Given a set of images D, an image x ∼ D sampled uniformly from D, and two distributions of image augmentations",
+      "sourceLocator": "BYOL Sec. 3.1",
+      "sourceId": "grill2020-byol",
+      "quoteVerified": true
+    },
+    {
       "id": "c003",
       "claim": "A projection head g, attached only during pretraining and discarded afterwards ... Both families keep only f at the end.",
       "sourceQuote": "return encoder network f (·), and throw away g(·)",
       "sourceLocator": "SimCLR Algorithm 1",
       "sourceId": "chen2020-simclr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Self-distillation methods ... make the two branches asymmetric: one branch (an EMA target or teacher) receives no gradient, and either the other branch carries an extra predictor (BYOL) or the no-gradient branch applies an output transform (DINO centering and sharpening).",
+      "sourceQuote": "with respect to θ only, but not ξ, as depicted by the stop-gradient in Figure 2.",
+      "sourceLocator": "BYOL Sec. 3.1",
+      "sourceId": "grill2020-byol",
       "quoteVerified": true
     },
     {
@@ -384,6 +400,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c076",
+      "claim": "With an ordinarily trained predictor, removing the target network also collapses (0.3%); the representation collapses when either is removed.",
+      "sourceQuote": "a target network: the representation does collapse when either is removed.",
+      "sourceLocator": "BYOL Sec. 5 'Importance of a near-optimal predictor'; Table 5b",
+      "sourceId": "grill2020-byol",
+      "quoteVerified": true
+    },
+    {
       "id": "c035",
       "claim": "DINO replaces BYOL's regression with a classification-style objective and drops the predictor. Student and teacher share architecture and emit K-dimensional logits normalized by a temperature softmax P_s(x)^(i) = exp(g_θs(x)^(i)/τ_s)/Σ_k exp(g_θs(x)^(k)/τ_s)",
       "sourceQuote": "predictor [30, 16], resulting in the exact same architecture in",
@@ -472,6 +496,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c047",
+      "claim": "SimCLR's gap narrows with schedule length (66.6% vs. 69.0% at 800 epochs, linear LR scaling) and with square-root LR scaling (62.8% vs. 64.8% already at 100 epochs).",
+      "sourceQuote": "256 57.5 / 62.8 61.9 / 64.3 64.7 / 65.7 66.6 / 66.5",
+      "sourceLocator": "SimCLR Appendix B.1, Table B.1",
+      "sourceId": "chen2020-simclr",
+      "quoteVerified": true
+    },
+    {
       "id": "c048",
       "claim": "MoCo's queue removes the coupling by construction, at the cost of one extra hyperparameter.",
       "sourceQuote": "can be flexibly and independently set as a hyper-parameter.",
@@ -492,6 +524,14 @@
       "claim": "DINO degrades mildly from 1024 to 128",
       "sourceQuote": "sizes (bs = 128) are slightly below our default training setup",
       "sourceLocator": "DINO Sec. 5.5, Table 9",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "DINO degrades mildly from 1024 to 128, and a run at batch size 8 reached 35.2% after 50 epochs, which the paper presents as showing the potential for training large models that barely fit one image per GPU.",
+      "sourceQuote": "reaching 35.2% after 50 epochs, showing the potential for",
+      "sourceLocator": "DINO Sec. 5.5",
       "sourceId": "caron2021-dino",
       "quoteVerified": true
     },
@@ -560,11 +600,27 @@
       "quoteVerified": true
     },
     {
+      "id": "c060",
+      "claim": "BYOL does not batch-normalize its projector output, unlike SimCLR",
+      "sourceQuote": "output of this MLP is not batch normalized. The predictor qθ uses the same architecture as gθ .",
+      "sourceLocator": "BYOL Sec. 3.3 Architecture",
+      "sourceId": "grill2020-byol",
+      "quoteVerified": true
+    },
+    {
       "id": "c061",
       "claim": "DINO removes the problem instead of managing it: the ViT plus head system is BN-free, with heads without BN at 69.7 k-NN vs 68.6 with BN.",
       "sourceQuote": "k-NN top-1 69.7 68.6",
       "sourceLocator": "DINO Appendix C, BN-free system (ViT-S, 100 epochs)",
       "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Negative-free objectives can reach a low loss at a collapsed solution, so collapse must be monitored explicitly.",
+      "sourceQuote": "(e.g., a collapsed constant representation). However BYOL’s target parameters ξ updates are not in the direction of",
+      "sourceLocator": "BYOL Sec. 3.2",
+      "sourceId": "grill2020-byol",
       "quoteVerified": true
     },
     {
@@ -604,6 +660,14 @@
       "claim": "mae — reconstructs raw pixel values directly rather than discrete tokens or augmented views",
       "sourceQuote": "pixels, in contrast to BEiT that predicts tokens: BEiT re-",
       "sourceLocator": "MAE Sec. 4.2",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "MAE: ViT-L linear probe 73.5% versus fine-tune 84.9% under the same 800-epoch setting (85.9% fine-tune with the 1600-epoch normalized-pixel recipe)",
+      "sourceQuote": "MAE IN1K 83.6 85.9 86.9 87.8",
+      "sourceLocator": "MAE Table 1 default ('pixel (w/o norm) 84.9 73.5', 800 epochs) and Table 3 (ViT-L, 1600 epochs, normalized pixels)",
       "sourceId": "he2021-mae",
       "quoteVerified": true
     },
@@ -677,129 +741,20 @@
   ],
   "findings": [
     {
-      "id": "c002",
-      "claim": "Every method surveyed here instantiates ... 1. A stochastic augmentation distribution T, from which two view transforms are drawn independently per image.",
-      "location": "Definition, View-invariance skeleton, stage 1",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "Given a set of images D, an image x ∼ D sampled uniformly from D, and two distributions of image augmentations",
-      "sourceLocator": "BYOL Sec. 3.1",
-      "sourceId": "grill2020-byol",
-      "quoteVerified": true,
-      "note": "True for SimCLR/MoCo (SimCLR: 'draw two augmentation functions t ∼ T , t0 ∼ T'). BYOL draws its two views from two different distributions T and T', and DINO draws a multi-crop set V of 2 global + several local views (Caron Sec. 3.1), not two views from one distribution. 'Every method surveyed here' overstates the uniformity.",
-      "proposedFix": "Say 'one or more augmentation distributions from which two (or, with multi-crop, more) views are drawn per image'.",
-      "resolution": null
-    },
-    {
-      "id": "c004",
-      "claim": "Self-distillation methods drop negatives and instead make the two branches asymmetric: one branch carries an extra predictor or an output transform, and receives no gradient.",
-      "location": "Definition, para after skeleton",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "online branch, making the architecture asymmetric between the online and target pipeline.",
-      "sourceLocator": "BYOL Sec. 3.1",
-      "sourceId": "grill2020-byol",
-      "quoteVerified": true,
-      "note": "The sentence puts the predictor and the stop-gradient on the same branch. In BYOL the predictor is on the online branch, which IS trained by gradient ('with respect to θ only, but not ξ, as depicted by the stop-gradient in Figure 2'); the gradient-free branch is the target, which has no predictor. Only for DINO (centering/sharpening on the stop-gradient teacher) do transform and no-gradient coincide.",
-      "proposedFix": "'...asymmetric: one branch receives no gradient (an EMA target/teacher), and either the other branch carries an extra predictor (BYOL) or the no-gradient branch applies an output transform (DINO centering/sharpening).'",
-      "resolution": null
-    },
-    {
       "id": "c010",
-      "claim": "MoCo batch-size sensitivity: Low — queue decouples K from mini-batch N=256",
+      "claim": "MoCo batch-size sensitivity: Decoupled by design (not ablated in the paper) — queue decouples K from mini-batch N=256",
       "location": "Decision table, MoCo row",
-      "verdict": "not-in-source",
+      "verdict": "unverifiable",
       "category": "other",
-      "sourceQuote": null,
+      "sourceQuote": "the dictionary size from the mini-batch size. Our dictionary",
       "sourceLocator": null,
       "sourceId": "he2019-moco",
-      "quoteVerified": null,
-      "note": "The decoupling of dictionary size from mini-batch size and N=256 are in the source ('the dictionary size from the mini-batch size. Our dictionary'; 'we use a mini-batch size of 256 (N in Algorithm 1) in 8'), but MoCo never measures accuracy vs mini-batch size, so the 'Low' sensitivity rating is an untested inference, unlike the SimCLR/BYOL/DINO cells which cite measured sweeps.",
-      "proposedFix": "Replace 'Low' with 'Decoupled by design (not ablated in the paper)'.",
-      "resolution": null
-    },
-    {
-      "id": "c047",
-      "claim": "SimCLR's gap closes only with schedule length: by 800 epochs the gap narrows to 66.6% (256) vs. 69.0% (8192).",
-      "location": "Numerical Concerns, Batch size",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "square root learning rate scaling improves the performance for models trained",
-      "sourceLocator": "SimCLR Appendix B.1, Table B.1",
-      "sourceId": "chen2020-simclr",
       "quoteVerified": true,
-      "note": "The 800-epoch figures 66.6 / 69.0 (linear scaling) are correct ('8192 64.8 / 64.8 66.6 / 67.0 67.8 / 68.3 69.0 / 69.1'). But 'only' is contradicted by the same table: with square-root LR scaling the 100-epoch gap is already 62.8 vs 64.8, and the paper states sqrt scaling helps small batches in short schedules.",
-      "proposedFix": "'SimCLR's gap narrows with schedule length (66.6% vs 69.0% at 800 epochs, linear LR scaling) and with square-root LR scaling (62.8% vs 64.8% already at 100 epochs).'",
-      "resolution": null
-    },
-    {
-      "id": "c051",
-      "claim": "a run at batch size of 8, reaching 35.2% after 50 epochs, is reported as evidence that the objective itself carries no batch-size floor.",
-      "location": "Numerical Concerns, Batch size",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "reaching 35.2% after 50 epochs, showing the potential for",
-      "sourceLocator": "DINO Sec. 5.5",
-      "sourceId": "caron2021-dino",
-      "quoteVerified": true,
-      "note": "The 35.2% / 50 epochs / bs 8 figure is correct, but the paper presents it as 'showing the potential for training large models that barely fit an image per GPU', not as evidence that the objective has no batch-size floor. 35.2% is far below the 57.9–59.9 of bs 128–1024, so the page's reading is an overclaim attributed to the paper.",
-      "proposedFix": "'...reaching 35.2% after 50 epochs, which the paper presents as showing the potential for training large models that barely fit one image per GPU.'",
-      "resolution": null
-    },
-    {
-      "id": "c060",
-      "claim": "BYOL leaves its projector output un-normalized, unlike SimCLR",
-      "location": "Numerical Concerns, Batch normalization",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "output of this MLP is not batch normalized. The predictor qθ uses the same architecture as gθ .",
-      "sourceLocator": "BYOL Sec. 3.3 Architecture",
-      "sourceId": "grill2020-byol",
-      "quoteVerified": true,
-      "note": "The source says the projector output is not BATCH-normalized. 'Un-normalized' contradicts the page's own (correct) statement that both vectors are ℓ2-normalized in the loss (BYOL Eq. 2).",
-      "proposedFix": "'BYOL does not batch-normalize its projector output, unlike SimCLR'.",
-      "resolution": null
-    },
-    {
-      "id": "c062",
-      "claim": "Negative-free objectives fail silently rather than loudly.",
-      "location": "Numerical Concerns, Collapse signatures",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No cited source characterises collapse as 'silent'. DINO in fact shows collapse is visible in the loss terms (KL → 0; loss converges to ln K with no sharpening, Appendix D).",
-      "proposedFix": "Drop the sentence or rephrase as 'Negative-free objectives can reach a low loss at a collapsed solution, so collapse must be monitored explicitly.'",
-      "resolution": null
-    },
-    {
-      "id": "c068",
-      "claim": "MAE: ViT-L linear probe 73.5% versus fine-tune 85.9%",
-      "location": "Where it appears, mae bullet",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "reconstructs normalized pixels and is pre-trained for 1600 epochs.",
-      "sourceLocator": "MAE Table 3 caption vs. Table 1 default (800 epochs, unnormalized pixels)",
-      "sourceId": "he2021-mae",
-      "quoteVerified": true,
-      "note": "73.5% linear is the Table 1 ViT-L default (800 epochs, unnormalized-pixel target), whose fine-tune accuracy is 84.9% ('pixel (w/o norm) 84.9 73.5'). 85.9% is the Table 3 ViT-L fine-tune after 1600 epochs with normalized pixels, for which no linear-probe figure is given. The two numbers come from different configurations.",
-      "proposedFix": "'ViT-L linear probe 73.5% versus fine-tune 84.9% under the same 800-epoch setting (85.9% fine-tune with the 1600-epoch normalized-pixel recipe)'.",
+      "note": "Downgraded from match by the orchestrator check (match verdict carried no locator). Fixed. Re-checked: MoCo varies K and m but never the MoCo mini-batch size (IN-1M N=256; IG-1B 1024 is a different dataset/setting; the 1024 mini-batch remark concerns the end-to-end baseline). 'Not ablated' holds. The cell repeats 'decouple' twice; wording only.",
+      "proposedFix": null,
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "BYOL's ablation shows collapse when EITHER the predictor or the target network is removed (Table 5b: predictor without target, β=0 → 0.3%). The page says the ablations 'locate the load-bearing part in the predictor' and cites only the predictor-removal and optimal-linear-predictor results, which reads as if the EMA target were dispensable with an ordinary predictor.",
-      "location": "Mathematical Description, Negative-free self-distillation (ablation sentence)",
-      "sourceQuote": "a target network: the representation does collapse when either is removed.",
-      "sourceLocator": "BYOL Sec. 5 'Importance of a near-optimal predictor'",
-      "sourceId": "grill2020-byol",
-      "proposedFix": "Add: 'with an ordinarily trained predictor, removing the target network also collapses (0.3%); the target can be dropped only if the predictor is kept near-optimal.'",
-      "resolution": null
-    }
-  ],
-  "runNote": "Batch 7 first pass"
+  "omissions": [],
+  "runNote": "Batch 7: first pass, two fix rounds, final check"
 }

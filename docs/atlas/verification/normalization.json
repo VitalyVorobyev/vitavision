@@ -3,7 +3,7 @@
   "kind": "concept",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "49e2aff97e9ddf484fb5eb0a604d96e464145c9534ebb2dd3bfe29cf33e2f4b7",
+  "pageHash": "ddbfe6f0a6c3c13474fdf3c5ffc8a2d224ce21220fb2abbab9051040486a96aa",
   "sources": [
     {
       "id": "ioffe2015-batchnorm",
@@ -218,13 +218,21 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 67,
+    "match": 70,
     "derived": 5,
-    "mismatch": 1,
-    "not-in-source": 7,
+    "mismatch": 0,
+    "not-in-source": 1,
     "unverifiable": 0
   },
   "matches": [
+    {
+      "id": "c001",
+      "claim": "batch, layer, instance, and group normalization differ mainly in which indices are pooled / The variants used in practice differ mainly in one choice: which indices are pooled to form the mean and variance.",
+      "sourceQuote": "Many types of feature normalization methods mainly differ",
+      "sourceLocator": "Sec. 3.1, after Eq. (2)",
+      "sourceId": "wu2018-groupnorm",
+      "quoteVerified": true
+    },
     {
       "id": "c002",
       "claim": "Activation normalization standardises a network's intermediate activations to zero mean and unit variance",
@@ -602,6 +610,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c053",
+      "claim": "For group normalization m = (C/G) x H x W: the group count trades off between the extremes of layer normalization (which assumes all channels contribute similarly) and instance normalization (which does not exploit channel dependence).",
+      "sourceQuote": "tunity of exploiting the channel dependence.",
+      "sourceLocator": "Sec. 3.1, Relation to Prior Work",
+      "sourceId": "wu2018-groupnorm",
+      "quoteVerified": true
+    },
+    {
       "id": "c054",
       "claim": "The measured extremes are 25.3% error at G = 1 and 28.4% at one channel per group, against 24.1% at G = 32.",
       "sourceQuote": "24.6 24.1 24.6 24.4 24.6 24.7 25.3",
@@ -658,8 +674,16 @@
       "quoteVerified": true
     },
     {
+      "id": "c062",
+      "claim": "convolutional-neural-network — records that its per-channel batch statistics are sensitive to batch size.",
+      "sourceQuote": "introduces problems — BN’s error increases rapidly when",
+      "sourceLocator": "Abstract; Table 2",
+      "sourceId": "wu2018-groupnorm",
+      "quoteVerified": true
+    },
+    {
       "id": "c063",
-      "claim": "googlenet — predates batch normalisation; its auxiliary classifiers exist as the gradient-flow workaround",
+      "claim": "googlenet — predates batch normalisation; its auxiliary classifiers exist as a gradient-flow workaround.",
       "sourceQuote": "thought to combat the vanishing gradient problem while",
       "sourceLocator": "Sec. 5",
       "sourceId": "szegedy2015-inception",
@@ -811,104 +835,6 @@
   ],
   "findings": [
     {
-      "id": "c001",
-      "claim": "batch, layer, instance, and group normalization differ only in which indices are pooled / The variants used in practice differ in one choice only: which indices are pooled to form the mean and variance.",
-      "location": "frontmatter summary; # Definition, para 1",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "Many types of feature normalization methods mainly differ",
-      "sourceLocator": "Sec. 3.1, after Eq. (2)",
-      "sourceId": "wu2018-groupnorm",
-      "quoteVerified": true,
-      "note": "Page says the variants differ in one choice only; the GN paper says they 'mainly differ' in how S_i is defined. The page itself documents a second difference (BN substitutes population statistics with an unbiased variance at inference; LN/GN do not), so 'only' overstates the source.",
-      "proposedFix": "Replace 'differ only in' / 'differ in one choice only' with 'differ mainly in'.",
-      "resolution": null
-    },
-    {
-      "id": "c049",
-      "claim": "Reusing one estimator in both places is a silent mismatch.",
-      "location": "# Numerical Concerns, Biased versus unbiased variance",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Editorial claim; no source discusses the consequence of using the biased estimator at inference. With conv layers m' = m·p·q, the m/(m−1) factor is near 1, so the practical effect is small.",
-      "proposedFix": "Drop the sentence or soften to 'the paper specifies the unbiased estimate for inference'.",
-      "resolution": null
-    },
-    {
-      "id": "c053",
-      "claim": "fewer, larger groups give lower-variance estimates and coarser per-group specialization; more, smaller groups trade the reverse.",
-      "location": "# Numerical Concerns, Estimator variance at small m",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The GN paper explains the G trade-off by representational flexibility (LN 'assumes all channels ... similar contributions'; IN 'misses the opportunity of exploiting the channel dependence'), not by estimator variance. The variance framing is the page's own and is not tested by the source.",
-      "proposedFix": "Re-attribute: present the variance argument as the page's reasoning, or replace with the paper's representational-power explanation.",
-      "resolution": null
-    },
-    {
-      "id": "c062",
-      "claim": "convolutional-neural-network — records that deep bottleneck ResNets do not converge stably without batch normalisation, and that its per-channel batch statistics are sensitive to batch size.",
-      "location": "# Where it appears, convolutional-neural-network",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The CNN page's primary source (krizhevsky2012-alexnet) predates BN and only discusses local response normalization; he2016-resnet does not state that bottleneck ResNets fail to converge without BN. Batch-size sensitivity alone is supported by wu2018-groupnorm.",
-      "proposedFix": "Drop the convergence clause or cite a source that states it; keep the batch-size sensitivity (GN).",
-      "resolution": null
-    },
-    {
-      "id": "c064",
-      "claim": "googlenet — ... the gradient-flow workaround that BN-Inception superseded.",
-      "location": "# Where it appears, googlenet",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Neither ioffe2015-batchnorm nor szegedy2015-inception mentions auxiliary classifiers being removed or superseded in BN-Inception; the BN paper's list of Inception changes (Sec. 4.2.1, Appendix) does not cover them.",
-      "proposedFix": "Drop 'that BN-Inception superseded' or cite a source that says so.",
-      "resolution": null
-    },
-    {
-      "id": "c066",
-      "claim": "hrnet — batch normalisation in the per-branch residual units and in both the downsample and upsample paths of the exchange units.",
-      "location": "# Where it appears, hrnet",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The cached sun2019-hrnet text (txt and html) contains no mention of batch normalization at all.",
-      "proposedFix": "Cite a source that states it (e.g. a cached HRNet paper that does) or drop the detail.",
-      "resolution": null
-    },
-    {
-      "id": "c075",
-      "claim": "sam — LayerNorm on the two-way cross-attention mask decoder's residual paths.",
-      "location": "# Where it appears, sam",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The cached kirillov2023-sam.txt mentions layer normalization only in its reference list; no statement places LayerNorm on the mask decoder's residual paths (html cache MISSING).",
-      "proposedFix": "Verify against the SAM PDF appendix or drop the detail.",
-      "resolution": null
-    },
-    {
       "id": "c079",
       "claim": "Y. Wu, K. He. Group Normalization. ECCV, 2018.",
       "location": "# References 3",
@@ -924,5 +850,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "Batch 7 first pass"
+  "runNote": "Batch 7: first pass, two fix rounds, final check"
 }

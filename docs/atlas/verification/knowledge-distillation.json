@@ -3,7 +3,7 @@
   "kind": "concept",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "636e3c634d85bc65e0f9b29f2db91e1a184e960f55692ce440a847be3833eb0c",
+  "pageHash": "638699aec73fb093d88497af10fe018ca144d30d26b195f332997e158d52b1d4",
   "sources": [
     {
       "id": "hinton2015-distillation",
@@ -143,10 +143,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 59,
+    "match": 65,
     "derived": 3,
-    "mismatch": 5,
-    "not-in-source": 3,
+    "mismatch": 0,
+    "not-in-source": 1,
     "unverifiable": 0
   },
   "matches": [
@@ -163,6 +163,14 @@
       "claim": "Training runs over a transfer set: the original training set, a subset of it, or unlabeled data",
       "sourceQuote": "The transfer set that is used to train the small model could consist entirely of unlabeled data [1]",
       "sourceLocator": "§1, p.2",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "on which the teacher, run with a raised softmax temperature, produces the targets",
+      "sourceQuote": "using the cumbersome model with a high temperature in its softmax. The same high temperature is",
+      "sourceLocator": "§2, p.3",
       "sourceId": "hinton2015-distillation",
       "quoteVerified": true
     },
@@ -344,7 +352,7 @@
     },
     {
       "id": "c026",
-      "claim": "Hard distillation outperforms soft distillation for this student, 83.0% versus 81.8% top-1 at DeiT-B/224.",
+      "claim": "Hard distillation outperforms soft distillation for this student, 83.0% (class token only) versus 81.8% top-1 at DeiT-B/224.",
       "sourceQuote": "tillation reaches 83.0% at resolution 224×224, compared to the soft distillation",
       "sourceLocator": "§5.2, Table 3",
       "sourceId": "touvron2020-deit",
@@ -511,6 +519,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c051",
+      "claim": "The teacher temperature has a sharp collapse boundary; centering is robust. ... collapsing only when the update is too slow (m = 0.999).",
+      "sourceQuote": "to a wide range of smoothing, and the model only collapses",
+      "sourceLocator": "Appendix D, Online centering / Sharpening",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
       "id": "c052",
       "claim": "Fixed sharpening temperature tau_t in {0, 0.02, 0.04, 0.06, 0.08} gives 43.9 / 66.7 / 69.6 / 68.7 / collapse",
       "sourceQuote": "k-NN top-1 43.9 66.7 69.6 68.7 0.1 69.7",
@@ -559,6 +575,22 @@
       "quoteVerified": true
     },
     {
+      "id": "c058",
+      "claim": "When a class is absent from the transfer set, most of the resulting errors come from a miscalibrated class bias; a bias offset tuned on the test set recovers most of them.",
+      "sourceQuote": "by 3.5 (which optimizes overall performance on the test set), the distilled model makes 109 errors",
+      "sourceLocator": "§3, p.4",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "With only 7s and 8s in the transfer set, the error rate fell from 47.3% to 13.2% after reducing the 7/8 biases by 7.6 (tuned on the test set).",
+      "sourceQuote": "training set, the distilled model makes 47.3% test errors, but when the biases for 7 and 8 are reduced",
+      "sourceLocator": "§3, p.4",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true
+    },
+    {
       "id": "c060",
       "claim": "dinov2 — keeps the student/teacher cross-entropy loss and additionally trains ViT-S/B/L by distillation from a frozen ViT-g/14 teacher rather than from scratch.",
       "sourceQuote": "of large models over large quantities of data. For smaller models, we distill them from our largest model,",
@@ -572,6 +604,14 @@
       "sourceQuote": "2024), we use an image-level objective (Caron et al., 2021) LDINO , and balance it with a patch-level latent",
       "sourceLocator": "§3 Learning Objective",
       "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "External-teacher distillation into a transformer student: deit — hard-label distillation through a dedicated distillation token, with a convnet teacher",
+      "sourceQuote": "tion experiments the default teacher is a RegNetY-16GF [40] (84M parameters)",
+      "sourceLocator": "§5.1 Convnets teachers",
+      "sourceId": "touvron2020-deit",
       "quoteVerified": true
     },
     {
@@ -604,6 +644,14 @@
       "sourceQuote": "MSE loss instead of using a combination of focal loss Lin et al. [2017] and dice loss Milletari et al. [2016] for making",
       "sourceLocator": "§3 decoupled distillation",
       "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Pseudo-label self-training: depth-anything — a ViT-L teacher pseudo-labels about 62M unlabeled images to train student models (ViT-S/B/L) on labeled plus pseudo-labeled data.",
+      "sourceQuote": "with a ViT-L encoder. The ratio of labeled and unlabeled",
+      "sourceLocator": "§4.1 Implementation details",
+      "sourceId": "yang2024-depth-anything",
       "quoteVerified": true
     },
     {
@@ -654,104 +702,6 @@
   ],
   "findings": [
     {
-      "id": "c003",
-      "claim": "on which the teacher is run in inference mode to produce targets",
-      "location": "Definition, para 1",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "hinton2015-distillation",
-      "quoteVerified": null,
-      "note": "Hinton says the soft targets are produced 'using the cumbersome model with a high temperature in its softmax'; 'inference mode' is not stated. Minor.",
-      "proposedFix": "Say 'on which the teacher, run with a raised softmax temperature, produces the targets'.",
-      "resolution": null
-    },
-    {
-      "id": "c048",
-      "claim": "[0.5 is used] against the general guidance of a considerably lower weight on the hard-label term.",
-      "location": "Numerical Concerns, para 4",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "hinton2015-distillation",
-      "quoteVerified": null,
-      "note": "The paper does not present 0.5 as departing from its §2 guidance; a relative weight of 0.5 on the hard term (against the T^2-scaled soft term) can itself be the 'lower weight'. The contradiction is the page's interpretation.",
-      "proposedFix": "Drop 'against the general guidance ...'; state only that the speech experiment used a relative weight of 0.5 on the hard-target term.",
-      "resolution": null
-    },
-    {
-      "id": "c051",
-      "claim": "EMA-teacher schedules have narrow collapse boundaries.",
-      "location": "Numerical Concerns, para 5 (headline)",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "to a wide range of smoothing, and the model only collapses",
-      "sourceLocator": "Appendix D, Online centering",
-      "sourceId": "caron2021-dino",
-      "quoteVerified": true,
-      "note": "Page calls the boundaries narrow; for the centering rate the source says the opposite: 'The convergence is robust to a wide range of smoothing, and the model only collapses when the update is too slow, i.e., m = 0.999'. The tau_t result does show a sharp boundary (collapse above 0.06 without warm-up).",
-      "proposedFix": "Recast: 'Centering is robust across m in [0, 0.99] and collapses only at m = 0.999; the teacher temperature has a sharp boundary (collapse above 0.06 without warm-up).'",
-      "resolution": null
-    },
-    {
-      "id": "c058",
-      "claim": "Missing transfer-set classes shift biases, not shapes. When a class is absent from the transfer set the failure is a miscalibrated class bias, correctable post hoc.",
-      "location": "Numerical Concerns, para 7",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "the distilled model only makes 206 test errors of which 133 are on the 1010 threes in the test set. Most of the errors",
-      "sourceLocator": "§3, p.4",
-      "sourceId": "hinton2015-distillation",
-      "quoteVerified": true,
-      "note": "Source: 'Most of the errors are caused by the fact that the learned bias for the 3 class is much too low', and the offsets were chosen because they optimize test-set performance. Page overgeneralises to 'the failure is a miscalibrated class bias' and 'shift biases, not shapes', and calls it 'correctable post hoc' without saying the correction was tuned on labeled test data. In the 7/8 case 13.2% error remains after correction.",
-      "proposedFix": "'Most of the resulting errors come from a miscalibrated class bias; a bias offset tuned on the test set recovers most of them.' Drop 'not shapes'.",
-      "resolution": null
-    },
-    {
-      "id": "c059",
-      "claim": "With only 7s and 8s in the transfer set, the error rate fell from 47.3% to 13.2% after reducing the 7/8 biases by -7.6.",
-      "location": "Numerical Concerns, para 7",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "training set, the distilled model makes 47.3% test errors, but when the biases for 7 and 8 are reduced",
-      "sourceLocator": "§3, p.4",
-      "sourceId": "hinton2015-distillation",
-      "quoteVerified": true,
-      "note": "Numbers match (next line: 'by 7.6 to optimize test performance, this falls to 13.2% test errors'). But 'reducing ... by -7.6' is a double negative that literally means increasing; the source reduces by 7.6.",
-      "proposedFix": "'after reducing the 7/8 biases by 7.6'.",
-      "resolution": null
-    },
-    {
-      "id": "c062",
-      "claim": "Self-distillation lineage, where the teacher is an EMA copy of the student rather than an external model: ... deit — hard-label distillation through a dedicated distillation token, with a convnet teacher",
-      "location": "Where it appears, first group",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "tion experiments the default teacher is a RegNetY-16GF [40] (84M parameters)",
-      "sourceLocator": "§5.1 Convnets teachers",
-      "sourceId": "touvron2020-deit",
-      "quoteVerified": true,
-      "note": "DeiT uses an external, separately trained convnet teacher, not an EMA copy of the student. Listing it under the heading 'teacher is an EMA copy of the student rather than an external model' contradicts the source and the bullet itself.",
-      "proposedFix": "Move the deit bullet to its own group (e.g. 'External-teacher distillation into a transformer student').",
-      "resolution": null
-    },
-    {
-      "id": "c067",
-      "claim": "Distillation for deployment-size compression of a foundation model: depth-anything — uses a teacher-labeled large unlabeled corpus to train smaller student depth models.",
-      "location": "Where it appears, last group",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "same pre-training and architecture, they tend to make similar",
-      "sourceLocator": "§3.2",
-      "sourceId": "yang2024-depth-anything",
-      "quoteVerified": true,
-      "note": "Depth Anything is pseudo-label self-training to scale data, not compression. The unlabeled images are 'annotated by a best-performed teacher model with a ViT-L encoder', and the headline student is also ViT-L; the source discusses teacher and student sharing 'the same pre-training and architecture'. ViT-S/B students exist, but 'smaller students' and the compression grouping misdescribe the method.",
-      "proposedFix": "Move to a 'pseudo-label self-training' group: 'a ViT-L teacher pseudo-labels ~62M unlabeled images to train student models (ViT-S/B/L) on labeled plus pseudo-labeled data'.",
-      "resolution": null
-    },
-    {
       "id": "c069",
       "claim": "H. Touvron et al. Training data-efficient image transformers & distillation through attention. ICML, 2021.",
       "location": "References 2",
@@ -766,17 +716,6 @@
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The bias corrections for missing transfer-set classes (+3.5 for digit 3; 7.6 for 7/8) were chosen to optimize performance on the labeled test set. They are oracle corrections that need labeled data from the missing class, not a free post-hoc fix.",
-      "location": "Numerical Concerns, 'Missing transfer-set classes' paragraph",
-      "sourceQuote": "by 3.5 (which optimizes overall performance on the test set), the distilled model makes 109 errors",
-      "sourceLocator": "§3, p.4",
-      "sourceId": "hinton2015-distillation",
-      "proposedFix": "Add 'with the offset tuned on the test set' after each correction.",
-      "resolution": null
-    }
-  ],
-  "runNote": "Batch 7 first pass"
+  "omissions": [],
+  "runNote": "Batch 7: first pass, two fix rounds, final check"
 }

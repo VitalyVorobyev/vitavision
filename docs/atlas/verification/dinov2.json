@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "0e9786e7f4ff4b3f126f059932645c9e76f00baf0aa11a857bff334357d3fc2c",
+  "pageHash": "c91e63fc26c40a7f136d63bac537c511352b91d155e4e65eeb8c64890e1ef29e",
   "sources": [
     {
       "id": "oquab2023-dinov2",
@@ -66,19 +66,19 @@
       "cacheHash": "aa464cfd59a428890190bea1065823a491a853478b4fb2a25f5eb44d442ce296"
     },
     {
-      "id": "wang2025-vggt",
-      "cacheFile": "docs/papers/.cache/wang2025-vggt.txt",
-      "cacheHash": "8b61646d300af5d1db498fe47273def2d1841b628cb4b5740d527f4a03f74eb5"
+      "id": "robinson2025-rf-detr",
+      "cacheFile": "docs/papers/.cache/robinson2025-rf-detr.txt",
+      "cacheHash": "7003fbe3febd981654ed7a4c7917a9993e1da431b85a29d21d6c9a62aaf4e798"
     },
     {
-      "id": "wang2025-vggt",
-      "cacheFile": "docs/papers/.cache/wang2025-vggt.html",
-      "cacheHash": "596a0b3cc64ce501c55b6ee7a88c2c7a74187daf2152d5889c3a9767f98f361a"
+      "id": "robinson2025-rf-detr",
+      "cacheFile": "docs/papers/.cache/robinson2025-rf-detr.html",
+      "cacheHash": "7b6630dea46b8bf6025045e0c7cabbefecbfd518ce720029881a3cf84cf672a7"
     },
     {
-      "id": "wang2025-vggt",
-      "cacheFile": "docs/papers/.cache/wang2025-vggt.pdf",
-      "cacheHash": "5d7ab44d129172f39ef5918feb0014c4d041fd0e92f995d4dbbd7327a6e91d52"
+      "id": "robinson2025-rf-detr",
+      "cacheFile": "docs/papers/.cache/robinson2025-rf-detr.pdf",
+      "cacheHash": "803f2189de2f705a5a7906537cb9ca93448a5352979e505cbd00e86ea5c9505f"
     },
     {
       "id": "simeoni2025-dinov3",
@@ -141,27 +141,27 @@
       "cacheHash": "afa74735e20b667b91183f604224abbcd61d4f927c23a3c635015d0c9d83d083"
     },
     {
-      "id": "robinson2025-rf-detr",
-      "cacheFile": "docs/papers/.cache/robinson2025-rf-detr.txt",
-      "cacheHash": "7003fbe3febd981654ed7a4c7917a9993e1da431b85a29d21d6c9a62aaf4e798"
+      "id": "wang2025-vggt",
+      "cacheFile": "docs/papers/.cache/wang2025-vggt.txt",
+      "cacheHash": "8b61646d300af5d1db498fe47273def2d1841b628cb4b5740d527f4a03f74eb5"
     },
     {
-      "id": "robinson2025-rf-detr",
-      "cacheFile": "docs/papers/.cache/robinson2025-rf-detr.html",
-      "cacheHash": "7b6630dea46b8bf6025045e0c7cabbefecbfd518ce720029881a3cf84cf672a7"
+      "id": "wang2025-vggt",
+      "cacheFile": "docs/papers/.cache/wang2025-vggt.html",
+      "cacheHash": "596a0b3cc64ce501c55b6ee7a88c2c7a74187daf2152d5889c3a9767f98f361a"
     },
     {
-      "id": "robinson2025-rf-detr",
-      "cacheFile": "docs/papers/.cache/robinson2025-rf-detr.pdf",
-      "cacheHash": "803f2189de2f705a5a7906537cb9ca93448a5352979e505cbd00e86ea5c9505f"
+      "id": "wang2025-vggt",
+      "cacheFile": "docs/papers/.cache/wang2025-vggt.pdf",
+      "cacheHash": "5d7ab44d129172f39ef5918feb0014c4d041fd0e92f995d4dbbd7327a6e91d52"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 50,
-    "derived": 5,
-    "mismatch": 12,
-    "not-in-source": 5,
+    "match": 64,
+    "derived": 6,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 1
   },
   "matches": [
@@ -270,6 +270,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c017",
+      "claim": "Separate (untied) DINO and iBOT heads are used at scale; the original iBOT shared them, but at scale the authors found untying performs better (§4) (also Novelty bullet 4)",
+      "sourceQuote": "heads leads to better performance. At scale, we observed that the opposite is true, and we therefore",
+      "sourceLocator": "§4 Untying head weights",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
       "id": "c018",
       "claim": "L_koleo = -(1/n) sum log(d_{n,i}), d_{n,i} = min_{j != i} ||x_i - x_j||",
       "sourceQuote": "{\\mathcal{L}}_{\\mathrm{koleo}}=-\\frac{1}{n}\\sum_{i=1}^{n}\\log(d_{n,i}),",
@@ -281,6 +289,14 @@
       "id": "c019",
       "claim": "KoLeo applied on l2-normalised CLS tokens from the first global crop, computed per-GPU",
       "sourceQuote": "the first global crop, for all samples within a GPU without cross-communication for this step.",
+      "sourceLocator": "App. B.1",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "weighted 0.1 (App. B.1). Taking the DINO and iBOT terms with unit weight (an assumption; the paper does not write the total objective), L = L_DINO + L_iBOT + 0.1 L_koleo",
+      "sourceQuote": "We apply the KoLeo regularizer with a weight of 0.1 between the class tokens of",
       "sourceLocator": "App. B.1",
       "sourceId": "oquab2023-dinov2",
       "quoteVerified": true
@@ -310,10 +326,34 @@
       "quoteVerified": true
     },
     {
+      "id": "c025",
+      "claim": "relative deduplication against the train/test splits of the evaluation benchmarks at cosine similarity > 0.45 further reduces to 744M images",
+      "sourceQuote": "we discard remaining images of our self-deduplicated data source that are too similar to train and test splits",
+      "sourceLocator": "App. A.3 Relative deduplication",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "LVD-142M then combines 24 curated datasets (Table 15): ImageNet-22k, Google Landmarks v2 and Mapillary SLS are included as is, and the uncurated pool is retrieved against them — sample-based for datasets over 1M images (k=4 for Google Landmarks v2 and ImageNet-22k, k=32 for ImageNet-1k), cluster-based with 100,000 k-means clusters for smaller ones, capped at 1M per dataset, selecting 142M images",
+      "sourceQuote": "The first one, sample-based, applies to datasets larger than 1M images",
+      "sourceLocator": "App. A.4; Table 15 (PDF pp. 29-30)",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
       "id": "c027",
       "claim": "Ablation on Table 2 shows LVD-142M reaches 85.8% ImageNet-1k linear accuracy versus 83.3% for the uncurated corpus at the same iteration count",
       "sourceQuote": "Uncurated data         83.3     59.4",
       "sourceLocator": "Table 2",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "the curated set outperforms an equal-size (142M) random sample of the uncurated source by 2.5% ImageNet-1k linear accuracy (Table 2) (also Training paragraph)",
+      "sourceQuote": "For the uncurated dataset, we randomly sample 142 million images from",
+      "sourceLocator": "§6.2",
       "sourceId": "oquab2023-dinov2",
       "quoteVerified": true
     },
@@ -326,10 +366,26 @@
       "quoteVerified": true
     },
     {
+      "id": "c030",
+      "claim": "same training loop but without masking or stochastic depth, and with the iBOT loss applied on the two global crops (§5)",
+      "sourceQuote": "masking and stochastic depth, and, apply the iBOT loss on the two global crops. In our ablations, we",
+      "sourceLocator": "§5 Model distillation",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
       "id": "c031",
       "claim": "A high-resolution adaptation phase fine-tunes all models at 518x518 for 10k extra iterations (App. B.2)",
       "sourceQuote": "We initialise the model with the pretrained weights then train it for 10k iterations with the same procedure",
       "sourceLocator": "App. B.2; §4 (518 x 518)",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "[10k-iteration 518x518 phase] is almost as good as full high-resolution training on ImageNet-1k and ADE-20k at a fraction of its compute; full training at 416 is about 3x the cost of 224 (§6.6, Fig. 6)",
+      "sourceQuote": "training is almost as good and only requiring a fraction of the compute. As a consequence, we include this",
+      "sourceLocator": "§6.6, Fig. 6 (PDF p. 10)",
       "sourceId": "oquab2023-dinov2",
       "quoteVerified": true
     },
@@ -414,6 +470,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c045",
+      "claim": "DINO's EMA centering is replaced by 3 iterations of Sinkhorn-Knopp normalization on the teacher branch, following Ruan et al. (2023)'s recommendation",
+      "sourceQuote": "Ruan et al. (2023) recommend to replace the",
+      "sourceLocator": "§4 Sinkhorn-Knopp centering",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
       "id": "c046",
       "claim": "consistent with DINO's own ablation showing SK barely changes small-scale results (72.2/76.0 vs 72.8/76.1 k-NN/linear)",
       "sourceQuote": "SK: Sinkhorn-Knopp, MC: Multi-Crop, Pred.: Predictor",
@@ -454,6 +518,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c051",
+      "claim": "on par with EVA-CLIP ViT-g/14 (86.4% linear / 83.5% kNN) and above OpenCLIP ViT-G/14 (86.2% / 83.2%), with no text supervision (Table 4)",
+      "sourceQuote": "83.2       86.2    89.4    77.2",
+      "sourceLocator": "Table 4, EVA-CLIP and OpenCLIP ViT-G/14 rows",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
       "id": "c052",
       "claim": "Frozen ADE-20k semantic segmentation: ViT-g/14 49.0 mIoU (linear head), 53.0 mIoU (+ms, res 640, 4-layer concatenation)",
       "sourceQuote": "ViT-g/14        49.0    53.0      71.3    81.0      83.0     86.2",
@@ -486,6 +558,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c056",
+      "claim": "Oxford-Hard mAP 52.3 for ViT-g (54.0 for ViT-L), +34 mAP points over OpenCLIP-G's 19.7 (Table 9)",
+      "sourceQuote": "outperform both SSL (+41% mAP on Oxford-Hard), and weakly-supervised (+34% mAP on Oxford-Hard)",
+      "sourceLocator": "§7.3; Table 9",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
       "id": "c057",
       "claim": "iNaturalist-2021 85.7% (+9.7 pp vs OpenCLIP-G) (§7.2–7.3)",
       "sourceQuote": "(+8.6% and +9.7% for 2018 and 2021 respectively)",
@@ -494,10 +574,42 @@
       "quoteVerified": true
     },
     {
+      "id": "c058",
+      "claim": "KoLeo adds >8 mAP on Oxford-M in ablation (Table 3a)",
+      "sourceQuote": "KoLeo loss. We see that the instance retrieval performance improves by more than 8%, confirming that this",
+      "sourceLocator": "§6.4; Table 3a",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Used as the pretrained initialisation for Depth Anything (v1-3), VGGT and RF-DETR.",
+      "sourceQuote": "backbone with DINOv2 (Oquab",
+      "sourceLocator": "RF-DETR §3; DA §3.2; DA2 §7.1; DA3 §3; VGGT §5",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
       "id": "c060",
       "claim": "reproducing the full LVD-142M pipeline requires access to a large-scale web image crawl and significant deduplication compute",
       "sourceQuote": "nodes equipped with 8 V100-32GB GPUs and takes less than two days to produce the LVD-142M dataset.",
       "sourceLocator": "§3 Implementation details",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "The model remains biased toward Western countries and high-income households (§8.1)",
+      "sourceQuote": "improvements, we observe significant biases in our models toward wealthy households from Western countries.",
+      "sourceLocator": "§8.1",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Weak temporal reasoning: 38.3% on SSv2 versus 91.2% UCF-101 and 78.4% K-400 (Table 7, §7.2), with an 8-frame linear probe: above OpenCLIP-G (35.8) but below iBOT ViT-L/16 (38.7), and low in absolute terms",
+      "sourceQuote": "iBOT         ViT-L/16           66.3          74.6        64.4          72.6      88.6     38.7",
+      "sourceLocator": "Table 7",
       "sourceId": "oquab2023-dinov2",
       "quoteVerified": true
     },
@@ -595,13 +707,22 @@
       "note": "Standard ViT-Base has 12 layers and 86M parameters. DINOv2 Table 17 lists 18 blocks for ViT-B/14, and the paper gives no S/B/L parameter counts. Consistent with the cited sources."
     },
     {
+      "id": "c062",
+      "claim": "a 15.7-point gap between Africa (74.0%) and Europe (89.7%)",
+      "sourceQuote": "DINOv2      ViT-g/14    LVD-142M         67.4     83.3     90.5        74.0    81.6      86.2       89.7",
+      "sourceLocator": "Table 12",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true,
+      "note": "89.7 - 74.0 = 15.7. Correct. (The paper's prose says 25.7%, which is inconsistent with its own table.)"
+    },
+    {
       "id": "c063",
-      "claim": "a 23.1% gap between low-income (67.4%) and high-income (90.5%) households (Table 12, §8.1)",
+      "claim": "a 23.1-point gap between low-income (67.4%) and high-income (90.5%) households",
       "sourceQuote": "DINOv2      ViT-g/14    LVD-142M         67.4     83.3     90.5",
       "sourceLocator": "Table 12",
       "sourceId": "oquab2023-dinov2",
       "quoteVerified": true,
-      "note": "90.5 - 67.4 = 23.1 points, correct from the table. The paper's prose says 'a difference of 31.7%', inconsistent with its own table. The page should say 'points', not '%'."
+      "note": "90.5 - 67.4 = 23.1 points, correct from Table 12 (the paper's prose says 31.7%). The unit is now consistent."
     },
     {
       "id": "c065",
@@ -615,132 +736,6 @@
   ],
   "findings": [
     {
-      "id": "c009",
-      "claim": "both heads are discarded after pretraining",
-      "location": "Architecture / Family & shape",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "oquab2023-dinov2",
-      "quoteVerified": null,
-      "note": "The paper evaluates backbone features but never states the heads are discarded. Plausible but uncited.",
-      "proposedFix": "Drop the clause or state it as standard practice rather than a paper claim.",
-      "resolution": null
-    },
-    {
-      "id": "c014",
-      "claim": "Loss is averaged over all crop pairs processed by the teacher.",
-      "location": "Architecture / DINO image-level loss definition",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "oquab2023-dinov2",
-      "quoteVerified": null,
-      "note": "DINOv2 does not describe the crop-pair averaging; it defers to the DINO paper and code, and caron2021-dino is not quoted here for it.",
-      "proposedFix": "Attribute to DINO (Caron et al., 2021) with a quote, or drop.",
-      "resolution": null
-    },
-    {
-      "id": "c017",
-      "claim": "Separate (untied) DINO and iBOT heads are used at scale; the original iBOT shared them, but the authors found untying improves stability (also Novelty: 'separating them improves training stability at 128k-prototype scale (§4)')",
-      "location": "Architecture / iBOT definition; Assessment / Novelty bullet 4",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "heads leads to better performance. At scale, we observed that the opposite is true, and we therefore",
-      "sourceLocator": "§4 Untying head weights",
-      "sourceId": "oquab2023-dinov2",
-      "quoteVerified": true,
-      "note": "Page says untying improves stability; the source says iBOT found sharing gave better performance and at scale the opposite (untying performs better) holds. Stability is not the stated reason, and the paper does not tie it to the 128k-prototype count. Table 1: untying +0.3 k-NN, -0.2 linear.",
-      "proposedFix": "Replace 'improves stability' with 'performs better at scale'; drop 'at 128k-prototype scale'.",
-      "resolution": null
-    },
-    {
-      "id": "c021",
-      "claim": "weighted 0.1 in the total objective (§4): L = L_DINO + L_iBOT + 0.1 L_koleo",
-      "location": "Architecture / KoLeo regularizer",
-      "verdict": "not-in-source",
-      "category": "equation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "oquab2023-dinov2",
-      "quoteVerified": null,
-      "note": "The 0.1 KoLeo weight is in App. B.1 ('We apply the KoLeo regularizer with a weight of 0.1 between the class tokens of'), not §4. The paper never writes the total objective or states unit weights for L_DINO and L_iBOT, so the summed formula is the page's own reconstruction.",
-      "proposedFix": "Cite App. B.1 for the 0.1 weight and either drop the total formula or mark the unit weights as an assumption.",
-      "resolution": null
-    },
-    {
-      "id": "c025",
-      "claim": "relative deduplication against a curated reference set at cosine similarity > 0.45 further reduces to 744M images",
-      "location": "Architecture / Training",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "we discard remaining images of our self-deduplicated data source that are too similar to train and test splits",
-      "sourceLocator": "App. A.3 Relative deduplication",
-      "sourceId": "oquab2023-dinov2",
-      "quoteVerified": true,
-      "note": "Thresholds 0.45 and 744M match, but the reference set is the train and test splits of the evaluation datasets (to avoid contamination), not 'a curated reference set'.",
-      "proposedFix": "Say 'relative deduplication against the train/test splits of the evaluation benchmarks'.",
-      "resolution": null
-    },
-    {
-      "id": "c026",
-      "claim": "a final retrieval step — k=32 nearest-neighbour retrieval against ImageNet-1k queries using 100,000 clusters — selects 142M images",
-      "location": "Architecture / Training",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "We use k = 4 for Google Landmarks v2 and ImageNet-22k but a larger k = 32 to make this specific",
-      "sourceLocator": "App. A.4; Table 15",
-      "sourceId": "oquab2023-dinov2",
-      "quoteVerified": true,
-      "note": "The page merges two different retrieval modes. Sample-based retrieval uses k = 4 (GLDv2, ImageNet-22k) and k = 32 (ImageNet-1k, which gives 40,997,344 = 32 x 1,281,167 in Table 15). The 100,000-cluster k-means is the separate cluster-based mode used for small datasets. The 142M total combines about 27 curated sources (Table 15), some included as is, not ImageNet-1k queries alone.",
-      "proposedFix": "Describe both retrieval modes (sample-based k=4/k=32 for large datasets; cluster-based with 100k k-means clusters for small ones) over the ~27 curated datasets of Table 15, summing to 142M.",
-      "resolution": null
-    },
-    {
-      "id": "c028",
-      "claim": "the curated set outperforms the uncurated 1.1B-image corpus by 2.5% ImageNet-1k linear accuracy (Table 2)",
-      "location": "Assessment / Novelty bullet 2",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "For the uncurated dataset, we randomly sample 142 million images from",
-      "sourceLocator": "§6.2",
-      "sourceId": "oquab2023-dinov2",
-      "quoteVerified": true,
-      "note": "The 2.5 points (85.8 - 83.3) is correct, but the uncurated baseline is a 142M random sample from the same source, not the 1.1B-image deduplicated corpus. That matters because the claim is that curation, not size, wins.",
-      "proposedFix": "Replace 'uncurated 1.1B-image corpus' with 'an equal-size (142M) random sample of the uncurated source'.",
-      "resolution": null
-    },
-    {
-      "id": "c030",
-      "claim": "same training loop but without masking, stochastic depth, or the iBOT patch-masking on global crops (§4)",
-      "location": "Architecture / Training",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "masking and stochastic depth, and, apply the iBOT loss on the two global crops. In our ablations, we",
-      "sourceLocator": "§5 Model distillation",
-      "sourceId": "oquab2023-dinov2",
-      "quoteVerified": true,
-      "note": "The source removes masking and stochastic depth and applies the iBOT loss on the two global crops. The page's third exclusion ('or the iBOT patch-masking on global crops') reads as if the iBOT term is dropped, which inverts that. The section is §5, not §4.",
-      "proposedFix": "'same training loop with a frozen ViT-g teacher, a spare EMA of the student as the final model, no masking or stochastic depth, and the iBOT loss applied on the two global crops (§5)'.",
-      "resolution": null
-    },
-    {
-      "id": "c032",
-      "claim": "which recovers the segmentation and depth performance of full high-resolution training at roughly one-third the cost (Fig. 6)",
-      "location": "Architecture / Training",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "resolutions, but this comes at a high cost: training at 416 is approximately 3 × more compute-intensive",
-      "sourceLocator": "§6.6, Fig. 6",
-      "sourceId": "oquab2023-dinov2",
-      "quoteVerified": true,
-      "note": "In the source, '3x' is the extra cost of full training at 416 over 224. The short 10k-iteration phase needs 'only ... a fraction of the compute', with no one-third figure. Fig. 6 measures ImageNet-1k and ADE-20k (a ViT-L/16 on ImageNet-1k at 224->416), not depth, and the result is 'almost as good', not full recovery.",
-      "proposedFix": "'...is almost as good as full high-resolution training on ImageNet-1k and ADE-20k at a fraction of its compute (full 416 training is ~3x the cost of 224; Fig. 6, ablation at 416).'",
-      "resolution": null
-    },
-    {
       "id": "c043",
       "claim": "implementations[].commit 7764ea0f912e53c92e82eb78a2a1631e92725fc8",
       "location": "frontmatter implementations[]",
@@ -753,120 +748,8 @@
       "note": "No cached source covers repository commit history.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c045",
-      "claim": "DINO's EMA centering is replaced by 3 iterations of Sinkhorn-Knopp normalization on the teacher branch, for stability at production scale",
-      "location": "Assessment / What v2 changed, bullet 2",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "oquab2023-dinov2",
-      "quoteVerified": null,
-      "note": "The replacement and the 3 iterations are stated in §4. The paper gives no stability rationale: it cites Ruan et al.'s recommendation, and Table 1 shows SK leaves k-NN and linear unchanged ('='). The 'for stability' motive is the page's own.",
-      "proposedFix": "Replace 'for stability at production scale' with 'following Ruan et al. (2023)'s recommendation'.",
-      "resolution": null
-    },
-    {
-      "id": "c051",
-      "claim": "on par with EVA-CLIP/OpenCLIP-G at 86.4%/83.5%",
-      "location": "Assessment / Strengths bullet 1",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "83.5       86.4    89.3    77.4",
-      "sourceLocator": "Table 4, EVA-CLIP and OpenCLIP ViT-G/14 rows",
-      "sourceId": "oquab2023-dinov2",
-      "quoteVerified": true,
-      "note": "86.4 (linear) and 83.5 (kNN) are both EVA-CLIP's numbers. OpenCLIP ViT-G/14 is 86.2 linear and 83.2 kNN. The slash pairing reads as EVA-CLIP 86.4 and OpenCLIP-G 83.5, which is wrong.",
-      "proposedFix": "'on par with EVA-CLIP ViT-g/14 (86.4% linear / 83.5% kNN) and above OpenCLIP ViT-G/14 (86.2% / 83.2%)'.",
-      "resolution": null
-    },
-    {
-      "id": "c056",
-      "claim": "Frozen instance retrieval: Oxford-Hard mAP 52.3 (+34% relative vs OpenCLIP-G)",
-      "location": "Assessment / Strengths bullet 4",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "outperform both SSL (+41% mAP on Oxford-Hard), and weakly-supervised (+34% mAP on Oxford-Hard)",
-      "sourceLocator": "§7.3; Table 9",
-      "sourceId": "oquab2023-dinov2",
-      "quoteVerified": true,
-      "note": "52.3 (ViT-g) matches Table 9. The paper's +34% is absolute mAP for the best model (ViT-L/14 54.0 vs OpenCLIP 19.7 = +34.3 points), not a relative gain. For ViT-g the gain is +32.6 points; relative it is about +165%.",
-      "proposedFix": "'Oxford-Hard mAP 52.3 for ViT-g (54.0 for ViT-L), +34 mAP points over OpenCLIP-G's 19.7 (§7.3, Table 9)'.",
-      "resolution": null
-    },
-    {
-      "id": "c058",
-      "claim": "KoLeo regularisation accounts for most of the retrieval improvement (>8 mAP on Oxford-M, Table 3a)",
-      "location": "Assessment / Strengths bullet 4",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "KoLeo loss. We see that the instance retrieval performance improves by more than 8%, confirming that this",
-      "sourceLocator": "§6.4; Table 3a",
-      "sourceId": "oquab2023-dinov2",
-      "quoteVerified": true,
-      "note": ">8 mAP on Oxford-M is right (55.6 -> 63.9). 'Accounts for most of the retrieval improvement' is not supported: the ablation is on a shorter run, and the +34/+41 mAP Oxford-Hard gains over the baselines are never decomposed by loss term.",
-      "proposedFix": "'KoLeo adds >8 mAP on Oxford-M in ablation (Table 3a)'.",
-      "resolution": null
-    },
-    {
-      "id": "c059",
-      "claim": "Adopted as the frozen backbone in Depth Anything 3 and VGGT, validating the frozen-feature quality on real downstream systems",
-      "location": "Assessment / Strengths bullet 5",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "Training Losses. We train the VGGT model f end-to-end",
-      "sourceLocator": "VGGT §3.4; DA3 §3",
-      "sourceId": "wang2025-vggt",
-      "quoteVerified": true,
-      "note": "Both use DINOv2 as a pretrained initialisation that is then trained, not as a frozen backbone. VGGT uses DINOv2 to patchify and trains end-to-end. DA3 says 'We use a Vision Transformer with L blocks, pretrained on large-scale monocular image corpora (e.g., DINOv2)' and trains it (peak LR 2e-4); it freezes the backbone only when training the GS-DPT head. So neither validates frozen-feature quality.",
-      "proposedFix": "'Used as the pretrained initialisation for Depth Anything (v1-3), VGGT and RF-DETR.'",
-      "resolution": null
-    },
-    {
-      "id": "c061",
-      "claim": "LVD-142M is curated from largely Western internet sources",
-      "location": "Assessment / Limitations bullet 2",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "oquab2023-dinov2",
-      "quoteVerified": null,
-      "note": "The paper finds the model 'still biased toward Western countries' (§8.1) but never attributes this to Western data sources or characterises the crawl's geography.",
-      "proposedFix": "'The model remains biased toward Western countries and high-income households (§8.1)'.",
-      "resolution": null
-    },
-    {
-      "id": "c062",
-      "claim": "Dollar Street fairness evaluation shows a 25.7% accuracy gap between Africa (74.0%) and Europe (89.7%)",
-      "location": "Assessment / Limitations bullet 2",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "difference between regions, particularly in Africa, where our model performance drops by 25.7% compared to",
-      "sourceLocator": "§8.1; Table 12",
-      "sourceId": "oquab2023-dinov2",
-      "quoteVerified": true,
-      "note": "The page copies the paper's prose figure, but the paper is internally inconsistent: Table 12 gives 89.7 - 74.0 = 15.7 points (17.5% relative), not 25.7. The page puts the two numbers side by side, so its stated gap contradicts its own figures.",
-      "proposedFix": "'a 15.7-point gap between Africa (74.0%) and Europe (89.7%) (Table 12)'.",
-      "resolution": null
-    },
-    {
-      "id": "c064",
-      "claim": "frozen ViT-g/14 features reach only 38.3% accuracy on Something-Something v2 (temporal reasoning benchmark), versus 90%+ on UCF-101 / Kinetics-400 where static appearance is sufficient (§8.2)",
-      "location": "Assessment / Limitations bullet 3",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "ViT-g/14           81.6          85.7        67.5          78.4     91.2       38.3",
-      "sourceLocator": "Table 7; §7.2",
-      "sourceId": "oquab2023-dinov2",
-      "quoteVerified": true,
-      "note": "SSv2 38.3 and UCF-101 91.2 match, but Kinetics-400 is 78.4, not 90%+. The section is §7.2 (§8.2 is gender/skin tone/age). The source frames SSv2 as a strength: '+0.5% respectively) and clearly outperforms them on SSv2 (+2.5%).' It is OpenCLIP's SSv2 that is lower (35.8).",
-      "proposedFix": "'SSv2 38.3% vs 91.2% UCF-101 and 78.4% K-400 (Table 7, §7.2) with an 8-frame linear probe — best among compared models, but low in absolute terms.'",
-      "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "Batch 7 first pass"
+  "runNote": "Batch 7: first pass, two fix rounds, final check"
 }

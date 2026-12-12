@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "6d26f31da22df64808c3c1a02b92e22c3c26bf3baeea2e820e353ad5750dcead",
+  "pageHash": "12fec520f0468b8d6710a1faa3e2974f099c4da9bde1b4827ef8c9ddc781b442",
   "sources": [
     {
       "id": "caron2021-dino",
@@ -98,9 +98,9 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 45,
+    "match": 53,
     "derived": 3,
-    "mismatch": 7,
+    "mismatch": 0,
     "not-in-source": 0,
     "unverifiable": 1
   },
@@ -126,6 +126,14 @@
       "claim": "implementations[0]: official repo https://github.com/facebookresearch/dino, framework pytorch",
       "sourceQuote": "Code: https://github.com/facebookresearch/dino",
       "sourceLocator": "p. 1 footnote",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Frozen backbone output — [CLS] for ViT, GAP features for ResNet-50 — read out by linear probe or k-NN; k-NN uses the final [CLS] token; reported linear-probe figures use the concatenated [CLS] tokens of the last 4 layers (ViT-S) or final [CLS] + average-pooled patch tokens (ViT-B) (Appendix F).",
+      "sourceQuote": "similarly to [18] we find l = 4 to be optimal.",
+      "sourceLocator": "Appendix F.1, F.2",
       "sourceId": "caron2021-dino",
       "quoteVerified": true
     },
@@ -159,6 +167,14 @@
       "sourceQuote": "identified several interesting properties that do not emerge",
       "sourceLocator": "Sec. 1",
       "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "The main results are ImageNet-1k pretraining; pretraining on large uncurated images is stated as future work, and dinov2 instead scales to a 142M-image corpus curated by retrieval from uncurated sources.",
+      "sourceQuote": "We gathered a small but diverse corpus of 142M images to validate our approach.",
+      "sourceLocator": "DINOv2 Sec. 1; DINO Sec. 6",
+      "sourceId": "oquab2023-dinov2",
       "quoteVerified": true
     },
     {
@@ -338,6 +354,22 @@
       "quoteVerified": true
     },
     {
+      "id": "c057",
+      "claim": "the table's DINO numbers come from 800-epoch training; the ablation numbers quoted elsewhere on this page are ViT-S/16 runs of 300 epochs, or 100 epochs where stated, e.g. the BN, projection-head and batch-size ablations",
+      "sourceQuote": "ViT-S, 100 epochs heads w/o BN heads w/ BN",
+      "sourceLocator": "Appendix C; Appendix D, Longer training; Table 9",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Multi-crop raises per-epoch cost and memory but improves the accuracy/time trade-off: 2×224²+10×96² reaches 74.6% in 24.2h at 100 epochs, versus 72.5% in 45.9h at 300 epochs for 2×224² alone. At 300 epochs, 2×224²+10×96² reaches 76.1% in 72.6h; the 2-crop setting does not catch up with longer training.",
+      "sourceQuote": "2×2242 + 10×962 74.6 24.2h 76.1 72.6h 15.4G",
+      "sourceLocator": "Table 8; Sec. 5.4",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
       "id": "c035",
       "claim": "Student and teacher share the exact same architecture; teacher constructed dynamically by EMA rather than a fixed pretrained model. No predictor head, unlike BYOL.",
       "sourceQuote": "on a pre-trained fixed teacher while our teacher is dynam-",
@@ -418,11 +450,27 @@
       "quoteVerified": true
     },
     {
+      "id": "c047",
+      "claim": "Small-batch tolerance, which the paper attributes to the EMA-updated center depending only on first-order batch statistics: k-NN 57.9/59.1/59.6/59.9 across batch sizes 128/256/512/1024 (100 epochs, no multi-crop).",
+      "sourceQuote": "nential moving average, which allows the approach to work",
+      "sourceLocator": "Sec. 3.1, Avoiding collapse; Table 9",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
       "id": "c048",
       "claim": "Limitation, data scale: training and evaluation are ImageNet-1k — curated and class-balanced; the gap dinov2 closes with a 142M-image curated corpus",
       "sourceQuote": "We gathered a small but diverse corpus of 142M images to validate our approach.",
       "sourceLocator": "DINOv2 Sec. 1",
       "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Compute: multi-crop raises peak memory (15.4G versus 9.3G per GPU) though it improves accuracy per training hour; patch-8 variants cost roughly 5× throughput",
+      "sourceQuote": "though the memory usage is higher (15.4G versus 9.3G). We",
+      "sourceLocator": "Sec. 5.4; Table 8",
+      "sourceId": "caron2021-dino",
       "quoteVerified": true
     },
     {
@@ -463,6 +511,22 @@
       "sourceQuote": "BYOL 66.6 71.4 59.8 64.8",
       "sourceLocator": "Appendix E table",
       "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Copying student weights collapses, and using the immediately preceding iteration does not converge; with centering alone, only the EMA teacher or an epoch-lagged copy (66.6 k-NN) trains; a student-copy teacher needs Sinkhorn-Knopp or batch-softmax normalization (71.8–72.2 linear).",
+      "sourceQuote": "5 – Softmax(batch) 72.2",
+      "sourceLocator": "Table 15 rows 4-6; Sec. 5.2; Fig. 6 (right)",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "relation feeds_into dinov2 (confidence high), caution: \"DINOv2 describes its objective as a combination of the DINO and iBOT losses; DINO is one named component, not the whole method.\"",
+      "sourceQuote": "DINO and iBOT losses with the centering of SwAV (Caron et al., 2020). We also add a regularizer to spread",
+      "sourceLocator": "DINOv2 Sec. 4",
+      "sourceId": "oquab2023-dinov2",
       "quoteVerified": true
     }
   ],
@@ -509,117 +573,8 @@
       "note": "The paper only says 'The code and models to reproduce our results is publicly available.' License terms and the exact checkpoint set need the repo LICENSE/README at the pinned commit; no cached repo source.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c005",
-      "claim": "Frozen backbone output — the [CLS] token for a ViT, global-average-pooled features for a ResNet-50 — is read out by a linear probe or a k-NN classifier without finetuning.",
-      "location": "# Motivation, para 1",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "similarly to [18] we find l = 4 to be optimal.",
-      "sourceLocator": "Appendix F.2, ViT-S representations for linear eval",
-      "sourceId": "caron2021-dino",
-      "quoteVerified": true,
-      "note": "k-NN uses the output [CLS] token (App. F.1), but the reported linear-probe numbers do not: for ViT-S the [CLS] tokens of the last 4 layers are concatenated (76.1 with l=1 vs 77.0 with l=4), and for ViT-B the final [CLS] token is concatenated with avg-pooled patch tokens (78.0 vs 78.2). The page presents the plain [CLS] token as the linear-probe input while quoting the 77.0/79.7/80.1 linear numbers.",
-      "proposedFix": "State that k-NN uses the final [CLS] token, while the linear-probe figures use the concatenated [CLS] tokens of the last 4 layers (ViT-S) or [CLS] plus avg-pooled patch tokens (ViT-B).",
-      "resolution": null
-    },
-    {
-      "id": "c010",
-      "claim": "Training and evaluation are ImageNet-1k scale; the extension to a large uncurated web corpus is stated as future work and is what dinov2 supplies.",
-      "location": "# Motivation, para 3",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "a dedicated, diverse, and curated image dataset instead of uncurated data, as typically done",
-      "sourceLocator": "DINOv2 abstract",
-      "sourceId": "oquab2023-dinov2",
-      "quoteVerified": true,
-      "note": "DINO does state uncurated pretraining as future work ('pretraining a large ViT model with DINO on random uncurated images'), but DINOv2 explicitly does NOT train on an uncurated web corpus: it builds the curated LVD-142M and shows uncurated data performs worse. The page's own Limitations section says 'curated corpus', contradicting this sentence. Also DINO itself trains on GLDv2 (1.2M) for retrieval and evaluates on many non-ImageNet datasets, so 'training and evaluation are ImageNet-1k scale' is imprecise.",
-      "proposedFix": "Say DINO flagged uncurated-data pretraining as future work; DINOv2 instead scales to a 142M-image corpus curated by retrieval from uncurated sources.",
-      "resolution": null
-    },
-    {
-      "id": "c034",
-      "claim": "Multi-crop dominates training cost: 2×224² alone reaches 72.5% linear in 45.9h, while 2×224²+10×96² reaches 76.1% in 72.6h at 300 epochs. The 2-crop setting does not catch up with longer training.",
-      "location": "# Architecture, Complexity",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "crop training, each having a different level of compute re-",
-      "sourceLocator": "Table 8; Sec. 5.4",
-      "sourceId": "caron2021-dino",
-      "quoteVerified": true,
-      "note": "Numbers (72.5/45.9h, 76.1/72.6h, no catch-up) match Table 8. The framing does not: the paper's conclusion from Table 8 is that 'using multi-crop improves the accuracy / running-time tradeoff' — 2×224²+10×96² reaches 74.6% in 24.2h (100 ep) vs 72.5% in 45.9h without multi-crop, i.e. +2% at 2× less time (memory 15.4G vs 9.3G is the real cost). 'Multi-crop dominates training cost' is not a source claim and inverts its message.",
-      "proposedFix": "Replace 'Multi-crop dominates training cost' with 'Multi-crop raises per-epoch cost and memory but improves the accuracy/time trade-off: 74.6% in 24.2h (100 ep, 10 local crops) vs 72.5% in 45.9h (300 ep, 2 crops)'.",
-      "resolution": null
-    },
-    {
-      "id": "c047",
-      "claim": "Small-batch tolerance, a consequence of having no negative-pair term: k-NN 57.9/59.1/59.6/59.9 across batch sizes 128/256/512/1024",
-      "location": "# Assessment, Strengths",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "nential moving average, which allows the approach to work",
-      "sourceLocator": "Sec. 3.1, Avoiding collapse; Table 9",
-      "sourceId": "caron2021-dino",
-      "quoteVerified": true,
-      "note": "Numbers match Table 9 (100 epochs, no multi-crop). The causal attribution does not: the paper attributes batch-size robustness to centering using only first-order batch statistics with an EMA-updated center ('...well across different batch sizes as shown in Section 5.5'), not to the absence of negatives.",
-      "proposedFix": "Replace 'a consequence of having no negative-pair term' with 'which the paper attributes to the EMA-updated center depending only on first-order batch statistics' and note the 100-epoch, no-multi-crop setting.",
-      "resolution": null
-    },
-    {
-      "id": "c049",
-      "claim": "Limitation, compute: accuracy depends on multi-crop, which is the expensive part of the recipe (72.6h versus 45.9h at 300 epochs); patch-8 variants cost roughly 5× throughput",
-      "location": "# Assessment, Limitations",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "observe in Tab. 8 that using multi-crop im-",
-      "sourceLocator": "Sec. 5.4",
-      "sourceId": "caron2021-dino",
-      "quoteVerified": true,
-      "note": "Times match Table 8, but the paper presents multi-crop as improving the accuracy/running-time trade-off (74.6% in 24h vs 72.5% in 46h), with higher memory (15.4G vs 9.3G) as the cost. Listing multi-crop compute as a limitation contradicts the source's conclusion. The patch-8 cost (5.6× ViT-S, 4.95× ViT-B) is fine.",
-      "proposedFix": "Recast as a memory cost: multi-crop raises peak memory (15.4G vs 9.3G per GPU) though it improves accuracy per training hour; keep the patch-8 throughput point.",
-      "resolution": null
-    },
-    {
-      "id": "c055",
-      "claim": "Copying student weights collapses, using the immediately preceding iteration does not converge; only the EMA teacher, or an epoch-lagged copy at 66.6 k-NN, trains at all",
-      "location": "# Assessment, Limitations",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "converge. This setting requires more normalizations to work.",
-      "sourceLocator": "Sec. 5.2; Figure 6 (right); Table 15",
-      "sourceId": "caron2021-dino",
-      "quoteVerified": true,
-      "note": "Fig. 6: student copy 0.1, previous iter 0.1, previous epoch 66.6, momentum 72.8 — these match. 'Only ... trains at all' overstates: the paper says the recent-student teacher 'requires more normalizations to work', and Table 15 shows a non-momentum student copy training to 72.2 (Softmax(batch)) and 71.8 (Sinkhorn-Knopp). The failure holds only with centering as the sole normalization.",
-      "proposedFix": "Qualify: 'with centering alone, only the EMA teacher or an epoch-lagged copy (66.6 k-NN) trains; a student-copy teacher needs Sinkhorn-Knopp or batch-softmax normalization (71.8–72.2 linear)'.",
-      "resolution": null
-    },
-    {
-      "id": "c056",
-      "claim": "relation extended_by dinov2 (confidence high)",
-      "location": "frontmatter relations[0]",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "DINO and iBOT losses with the centering of SwAV (Caron et al., 2020). We also add a regularizer to spread",
-      "sourceLocator": "DINOv2 Sec. 4",
-      "sourceId": "oquab2023-dinov2",
-      "quoteVerified": true,
-      "note": "Direction and lineage are supported (DINOv2 keeps DINO's image-level cross-entropy objective, EMA teacher and DINO head; DINO paper names uncurated scaling as future work). But DINOv2 describes itself as 'a combination of DINO and iBOT losses with the centering of SwAV' plus KoLeo and high-res training, and says it revisits 'existing discriminative self-supervised approaches ... such as iBOT'. Under the Atlas rules this is B using A as a named component (feeds_into), not the same method improved (extended_by). DINO 2021 ≤ DINOv2 2023, so feeds_into chronology holds.",
-      "proposedFix": "Change to { type: feeds_into, target: dinov2, confidence: high }, or keep extended_by at confidence medium with a caution such as 'DINOv2 combines DINO's image-level loss with iBOT, SK centering and curated data'.",
-      "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The headline ImageNet linear/k-NN numbers in the Variants table and Strengths (77.0/74.5, 79.7/78.3, 80.1/77.4 ...) are 800-epoch results (BYOL comparator at 300), whereas the ablation numbers quoted elsewhere (72.8/76.1, 52.6/62.4, 72.5 vs 76.1 in Complexity) are 300-epoch ViT-S/16 runs; the page mixes them without saying so, so 76.1 (ablation default) and 77.0 (table) look contradictory for the same ViT-S/16.",
-      "location": "# Architecture, Variants / Complexity",
-      "sourceQuote": "for 300 epochs in Tab. 2 while SwAV, MoCo-v2 and DINO",
-      "sourceLocator": "Appendix D, Longer training",
-      "sourceId": "caron2021-dino",
-      "proposedFix": "Note that Table 2 numbers are from 800-epoch training and ablations from 300-epoch ViT-S/16 runs.",
-      "resolution": null
-    }
-  ],
-  "runNote": "Batch 7 first pass"
+  "omissions": [],
+  "runNote": "Batch 7: first pass, two fix rounds, final check"
 }

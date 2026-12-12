@@ -3,7 +3,7 @@
   "kind": "concept",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "995b673206417523818b421c3a9a2d2e7e6c38546ed7ad001a2fc4b860c3da81",
+  "pageHash": "ff3e692a49dd0ea54b3589f2a4fc2b4cf7c9d7f5b0b19c1bc017a4fe354b0ae9",
   "sources": [
     {
       "id": "vaswani2017-attention",
@@ -318,10 +318,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 66,
-    "derived": 5,
-    "mismatch": 6,
-    "not-in-source": 4,
+    "match": 72,
+    "derived": 6,
+    "mismatch": 0,
+    "not-in-source": 1,
     "unverifiable": 0
   },
   "matches": [
@@ -362,6 +362,14 @@
       "claim": "For query and key components modelled as independent, zero-mean, unit-variance random variables, q·k has variance d_k.",
       "sourceQuote": "variables with mean 0 and variance 1. Then their dot product,",
       "sourceLocator": "Sec. 3.2.1, footnote 4",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Unscaled dot products therefore grow in magnitude with d_k. Vaswani et al. suspect this pushes the softmax into regions with extremely small gradients, and scale by 1/sqrt(d_k) to counteract it.",
+      "sourceQuote": "extremely small gradients 4 . To counteract this effect, we scale the dot products by √1d .",
+      "sourceLocator": "Sec. 3.2.1",
       "sourceId": "vaswani2017-attention",
       "quoteVerified": true
     },
@@ -443,6 +451,14 @@
       "sourceQuote": "expected annotation, where the expectation is over possible alignments.",
       "sourceLocator": "Sec. 3.1",
       "sourceId": "bahdanau2014-align",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Replacing the single-hidden-layer network with a dot product is \"much faster and more space-efficient in practice, since it can be implemented using highly optimized matrix multiplication code\"",
+      "sourceQuote": "much faster and more space-efficient in practice, since it can be implemented using highly optimized",
+      "sourceLocator": "Sec. 3.2.1",
+      "sourceId": "vaswani2017-attention",
       "quoteVerified": true
     },
     {
@@ -614,6 +630,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c042",
+      "claim": "about 3x faster per epoch, but worse at convergence",
+      "sourceQuote": "is more than 3× faster per epoch. We provide training",
+      "sourceLocator": "Sec. 4.3; App. Fig. 5 caption ('all methods are trained to convergence')",
+      "sourceId": "katharopoulos2020-linear-attention",
+      "quoteVerified": true
+    },
+    {
       "id": "c043",
       "claim": "The source paper credits its own kernel as an engineering choice, not a faithful softmax approximation.",
       "sourceQuote": "For our experiments, that deal with smaller sequences, we",
@@ -646,6 +670,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c047",
+      "claim": "Three later lines of work change the cost of attention or how position enters the score. ... Grouped-query attention changes the parameterisation: it shares key and value heads across groups of query heads, ... with quality close to (not identical to) multi-head attention after uptraining from a multi-head checkpoint; it targets decoder inference and is not applied to the encoder [7].",
+      "sourceQuote": "We show that uptrained GQA achieves quality",
+      "sourceLocator": "Abstract; Sec. 2.2 ('We note that GQA is not applied to the encoder')",
+      "sourceId": "ainslie2023-gqa",
+      "quoteVerified": true
+    },
+    {
       "id": "c048",
       "claim": "Rotary position embeddings rotate queries and keys so that each score depends on the relative offset between positions rather than on additive absolute encodings",
       "sourceQuote": "In contrast to the additive nature of position embedding method adopted in the previous works, i.e., Equations (3)",
@@ -659,6 +691,14 @@
       "sourceQuote": "We find that some heads attend to most of the image already in the lowest layers, showing that",
       "sourceLocator": "ViT Sec. 4.5",
       "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "In large, sufficiently trained ViTs, Darcet et al. observe artifact tokens, which they interpret as redundant tokens that the model learns to use as places to store, process and retrieve global information",
+      "sourceQuote": "els learn to recognize redundant tokens, and to use them as places to store, process and retrieve",
+      "sourceLocator": "Sec. 2.2",
+      "sourceId": "darcet2023-registers",
       "quoteVerified": true
     },
     {
@@ -790,6 +830,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c072",
+      "claim": "rf-detr — searches the number of windows per windowed-attention block as an architecture knob over a DINOv2 backbone.",
+      "sourceQuote": "Number of Windows per Windowed Attention Block. Window attention restricts self-",
+      "sourceLocator": "RF-DETR Sec. 3 (tunable knobs), Fig. 3(e)",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
       "id": "c073",
       "claim": "mask2former — masked attention, restricting each query's cross-attention to its previously predicted mask foreground.",
       "sourceQuote": "attention to within the foreground region of the predicted",
@@ -892,6 +940,15 @@
       "note": "Source computes f(x) = exp(x − m(x)), m(x) = max_i x_i. Invariance: exp(x_i − m)/sum exp(x_j − m) = exp(x_i)/sum exp(x_j). fp32 exp overflows above ~88.7. Correct."
     },
     {
+      "id": "c064",
+      "claim": "Omitting it reintroduces the large-logit saturation of the softmax. Dividing by sqrt(d_model) instead of the per-head sqrt(d_k) over-shrinks the logits (variance d_k/d_model = 1/h) and flattens the attention distribution.",
+      "sourceQuote": "extremely small gradients 4 . To counteract this effect, we scale the dot products by √1d .",
+      "sourceLocator": "Sec. 3.2.1",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true,
+      "note": "Fixed. Check: Var(q·k) = d_k; dividing by sqrt(d_model) gives variance d_k/d_model = (d_model/h)/d_model = 1/h, i.e. smaller logits and a flatter softmax. Correct."
+    },
+    {
       "id": "c066",
       "claim": "The feature map guarantees phi(x) > 0 for all real x, since elu(x) ∈ (-1, inf) and therefore elu(x)+1 ∈ (0, inf). This keeps the denominator strictly positive and avoids sign cancellation.",
       "sourceQuote": "to sim (·), in order for equation 3 to define an attention",
@@ -903,106 +960,8 @@
   ],
   "findings": [
     {
-      "id": "c006",
-      "claim": "Unscaled dot products therefore grow in magnitude with d_k and push softmax into small-gradient regions. The factor 1/sqrt(d_k) counteracts that growth.",
-      "location": "Definition box",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "We suspect that for large values of",
-      "sourceLocator": "Sec. 3.2.1",
-      "sourceId": "vaswani2017-attention",
-      "quoteVerified": true,
-      "note": "Minor. The variance fact is stated; the softmax-saturation mechanism is offered by the source as a hypothesis ('We suspect that for large values of dk, the dot products grow large in magnitude, pushing the softmax function into regions where it has extremely small gradients'), whereas the page presents it as a consequence ('therefore'). Same hardening recurs in Numerical Concerns ('Scaling is variance control').",
-      "proposedFix": "Attribute the gradient argument as the source's stated motivation, e.g. 'Vaswani et al. attribute the degradation of unscaled dot-product attention at large d_k to softmax saturation...'.",
-      "resolution": null
-    },
-    {
-      "id": "c018",
-      "claim": "Replacing the single-hidden-layer network with a dot product is \"faster and more space-efficient in practice due to optimized matrix multiplication\"",
-      "location": "Origins: additive attention, last para",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "much faster and more space-efficient in practice, since it can be implemented using highly optimized",
-      "sourceLocator": "Sec. 3.2.1",
-      "sourceId": "vaswani2017-attention",
-      "quoteVerified": true,
-      "note": "Substance matches, but the page puts a paraphrase in quotation marks. Source text: 'much faster and more space-efficient in practice, since it can be implemented using highly optimized matrix multiplication code.' Also, the 'single hidden layer' description of additive attention is Vaswani's ('feed-forward network with a single hidden layer'), correct.",
-      "proposedFix": "Quote verbatim ('much faster and more space-efficient in practice, since it can be implemented using highly optimized matrix multiplication code') or drop the quotation marks.",
-      "resolution": null
-    },
-    {
-      "id": "c042",
-      "claim": "faster, but worse at equal epochs",
-      "location": "Complexity, para 'The substitution is not free'",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "In the speech recognition experiments all methods are trained",
-      "sourceLocator": "App. (Fig. 5 caption); supplementary training-evolution text",
-      "sourceId": "katharopoulos2020-linear-attention",
-      "quoteVerified": true,
-      "note": "Source: 'all methods are trained to convergence', and 'linear is 3x faster per epoch which means it has completed approximately 4 times more epochs in comparison to softmax'. The PER gap is at convergence (with linear running ~4x more epochs), not at equal epochs.",
-      "proposedFix": "Replace 'faster, but worse at equal epochs' with 'about 3x faster per epoch, but worse at convergence'.",
-      "resolution": null
-    },
-    {
-      "id": "c047",
-      "claim": "Three later lines of work change the cost of attention without changing what it computes, or change only how position enters the score. [FlashAttention ... Grouped-query attention ... Rotary]",
-      "location": "Complexity, last para",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "We show that uptrained GQA achieves quality",
-      "sourceLocator": "Abstract",
-      "sourceId": "ainslie2023-gqa",
-      "quoteVerified": true,
-      "note": "True for FlashAttention (exact) and RoPE (position only), but not GQA: GQA changes the model (fewer K/V heads, mean-pooled projections, requires uptraining) and the source reports quality 'close to multi-head attention', while MQA 'can lead to quality degradation'. GQA changes what is computed.",
-      "proposedFix": "Say GQA changes the attention parameterisation (shared K/V heads, uptrained from an MHA checkpoint) with quality close to, not identical to, multi-head attention.",
-      "resolution": null
-    },
-    {
-      "id": "c049",
-      "claim": "this is the dominant positional treatment in current transformer implementations [5]",
-      "location": "Complexity, last para",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "su2021-roformer",
-      "quoteVerified": null,
-      "note": "The RoFormer paper cannot attest its own later dominance; no listed source states it. LightGlue uses rotary encoding but makes no prevalence claim.",
-      "proposedFix": "Drop the citation from the prevalence claim or soften to 'widely adopted (e.g. LightGlue)', citing [5] only for the mechanism.",
-      "resolution": null
-    },
-    {
-      "id": "c051",
-      "claim": "Softmax normalisation forces each query's weights to sum to 1 across the sequence, so a query with no genuinely relevant key must still place mass somewhere. In large, sufficiently trained ViTs this surfaces as artifact tokens",
-      "location": "Attention in vision, para 2",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "darcet2023-registers",
-      "quoteVerified": null,
-      "note": "Darcet et al. give a different explanation: 'large, sufficiently trained models learn to recognize redundant tokens, and to use them as places to store, process and retrieve global information' (Sec. 2.2). No cited source links the artifacts to the softmax sum-to-one constraint; the page presents an uncited causal mechanism as the reason for the paper's finding.",
-      "proposedFix": "Replace the softmax causal framing with Darcet's own hypothesis (redundant tokens repurposed to store and process global information), or drop it.",
-      "resolution": null
-    },
-    {
-      "id": "c064",
-      "claim": "Omitting it, or dividing by sqrt(d_model) instead of the per-head sqrt(d_k), reintroduces the vanishing-softmax-gradient failure directly.",
-      "location": "Numerical Concerns: Scaling is variance control",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "extremely small gradients 4 . To counteract this effect, we scale the dot products by √1d .",
-      "sourceLocator": "Sec. 3.2.1",
-      "sourceId": "vaswani2017-attention",
-      "quoteVerified": true,
-      "note": "Wrong for the sqrt(d_model) case. The saturation argument concerns scores that are too large. Dividing by sqrt(d_model) > sqrt(d_k) shrinks the logits further (variance d_k/d_model = 1/h, e.g. 1/8): softmax becomes flatter, not saturated. This is a different miscalibration (an over-smoothed softmax), not the vanishing-gradient failure. Only omitting the factor reintroduces the failure.",
-      "proposedFix": "Keep 'omitting it reintroduces the large-logit saturation'; say dividing by sqrt(d_model) over-shrinks the logits (variance 1/h) and flattens the attention distribution.",
-      "resolution": null
-    },
-    {
       "id": "c065",
-      "claim": "The product QK^T is accumulated over d_k terms before the scale factor is applied, so a reduced-precision accumulator sees the unscaled magnitude... Accumulate the dot product in higher precision and apply the scale before the softmax.",
+      "claim": "Reduced-precision accumulation (implementation convention, not from the cited sources). The product QK^T is accumulated over d_k terms before the scale factor is applied ... Accumulate the dot product in higher precision and apply the scale before the softmax.",
       "location": "Numerical Concerns: Reduced-precision accumulation",
       "verdict": "not-in-source",
       "category": "implementation-detail",
@@ -1010,50 +969,11 @@
       "sourceLocator": null,
       "sourceId": "vaswani2017-attention",
       "quoteVerified": null,
-      "note": "No listed source discusses accumulator precision. The premise that scaling happens after accumulation is an implementation choice: the scale can be folded into Q before the matmul.",
-      "proposedFix": "Present as an implementation convention (or note that pre-scaling Q also avoids it), or remove.",
-      "resolution": null
-    },
-    {
-      "id": "c072",
-      "claim": "rf-detr — searches the number of windowed attention blocks per encoder layer as an architecture knob over a DINOv2 backbone.",
-      "location": "Where it appears",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "Number of Windows per Windowed Attention Block. Window attention restricts self-",
-      "sourceLocator": "RF-DETR Sec. 3 (tunable knobs), Fig. 3(e)",
-      "sourceId": "robinson2025-rf-detr",
-      "quoteVerified": true,
-      "note": "The searched knob is the number of windows per windowed attention block ('We can add or remove windows per block'), not the number of windowed attention blocks per encoder layer. DINOv2 backbone matches.",
-      "proposedFix": "'searches the number of windows per windowed-attention block as an architecture knob over a DINOv2 backbone'.",
-      "resolution": null
-    },
-    {
-      "id": "c076",
-      "claim": "SAM 2 adds a memory attention stack that self-attends on the current frame then cross-attends to past-frame memories.",
-      "location": "Where it appears (sam)",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "kirillov2023-sam",
-      "quoteVerified": null,
-      "note": "The cached source is SAM (2023); SAM 2 is not among the listed or related sources.",
-      "proposedFix": "Cite the SAM 2 paper (register it) or move the SAM 2 detail to the sam page where it is sourced.",
+      "note": "Fix applied: the page now labels this as an implementation convention not from the cited sources, as proposed. Nothing further needed.",
+      "proposedFix": null,
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "GQA is presented as a general attention-efficiency line in a vision-oriented page, but the source scopes it to autoregressive decoder inference and explicitly does not apply it to encoder self-attention, which is the dominant attention form in the vision models listed.",
-      "location": "Complexity and the efficiency lineage, last para",
-      "sourceQuote": "We note that GQA is not applied to the encoder",
-      "sourceLocator": "Sec. 2.2",
-      "sourceId": "ainslie2023-gqa",
-      "proposedFix": "Add that GQA targets the memory-bandwidth bottleneck of decoder inference and is not applied to encoder self-attention.",
-      "resolution": null
-    }
-  ],
-  "runNote": "Batch 7 first pass"
+  "omissions": [],
+  "runNote": "Batch 7: first pass, two fix rounds, final check"
 }

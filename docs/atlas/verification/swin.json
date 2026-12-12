@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "5c0d260aeaf4705458d1063a1a61ec33b87f2567920b77218f950c2a103f1164",
+  "pageHash": "9719cde58c0aad8368818dc307cc8fab4ad91b8ddca420242c9dc644d61f6cf8",
   "sources": [
     {
       "id": "liu2021-swin",
@@ -68,10 +68,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 49,
-    "derived": 3,
-    "mismatch": 6,
-    "not-in-source": 1,
+    "match": 53,
+    "derived": 6,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 1
   },
   "matches": [
@@ -168,6 +168,14 @@
       "claim": "a patch-merging layer concatenates each 2x2 neighbourhood of tokens into a 4C-dimensional vector and linearly projects it to 2C, halving spatial resolution and doubling channel width",
       "sourceQuote": "applies a linear layer on the 4C-dimensional concatenated",
       "sourceLocator": "Sec. 3.1",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Bottom-right padding is applied to the feature map if needed to fit the window size M (Sec. 3.2, footnote 4).",
+      "sourceQuote": "bottom-right padding is employed on the feature map if needed",
+      "sourceLocator": "Sec. 3.2, footnote 4",
       "sourceId": "liu2021-swin",
       "quoteVerified": true
     },
@@ -276,6 +284,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c028",
+      "claim": "\\hat B is sized for a fixed window size. The pretrained \\hat B can initialize a model with a different window size via bi-cubic interpolation (Sec. 3.2). / Limitations bullet 1: same statement.",
+      "sourceQuote": "can be also used to initialize a model for fine-tuning with a different window size through bi-cubic interpolation",
+      "sourceLocator": "Sec. 3.2, Relative position bias",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
       "id": "c029",
       "claim": "Query/key dimension per head is fixed at d=32 and MLP expansion ratio at alpha=4 across all variants",
       "sourceQuote": "sion of each head is d = 32, and the expansion layer of",
@@ -296,6 +312,14 @@
       "claim": "Variant table: Swin-T C=96 {2,2,6,2}; Swin-S C=96 {2,2,18,2}; Swin-B C=128 {2,2,18,2}; Swin-L C=192 {2,2,18,2}",
       "sourceQuote": "Swin-L: C = 192, layer numbers ={2, 2, 18, 2}",
       "sourceLocator": "Sec. 3.3",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Swin-L row: Params 197M, FLOPs —; 'Swin-L is reported only under ImageNet-22K pretraining, at 384^2 input with 103.9G FLOPs (Table 1(b))'",
+      "sourceQuote": "Swin-L 3842 197M 103.9G 42.1 87.3",
+      "sourceLocator": "Table 1(b)",
       "sourceId": "liu2021-swin",
       "quoteVerified": true
     },
@@ -429,7 +453,7 @@
     },
     {
       "id": "c053",
-      "claim": "M must evenly divide the feature-map size at every stage; bottom-right padding is applied when it does not. Extreme aspect ratios are not studied.",
+      "claim": "Bottom-right padding is applied when the feature map does not fit the window size. Extreme aspect ratios are not studied.",
       "sourceQuote": "bottom-right padding is employed on the feature map if needed",
       "sourceLocator": "Sec. 3.2, footnote 4",
       "sourceId": "liu2021-swin",
@@ -466,6 +490,14 @@
       "sourceLocator": "SegFormer Sec. 1 (also Fig. 1, which plots Swin Transformer on ADE20K mIoU vs params)",
       "sourceId": "xie2021-segformer",
       "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Swin-L with HTC++ (with an extra global self-attention layer appended to stage 4, ImageNet-22K pretraining) and multi-scale testing reaches 58.7 box AP and 51.1 mask AP",
+      "sourceQuote": "extra global self-attention layer appended at the output of last stage",
+      "sourceLocator": "Appendix A2.2",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -495,51 +527,36 @@
       "sourceId": "liu2021-swin",
       "quoteVerified": true,
       "note": "Correct as an absence claim. The ablations (Tables 4-6) cover shifting, position encoding and attention implementations, and none varies M."
+    },
+    {
+      "id": "c052",
+      "claim": "Attention spans the whole feature map only when it fits in one window (e.g. stage 4 at 224^2 input). Elsewhere cross-window connectivity exists only through the alternating shift, so a query's effective receptive field grows with depth rather than being global from the first layer.",
+      "sourceQuote": "an input image size of 224×224 is assumed for",
+      "sourceLocator": "Appendix A1; Table 7 (stage 4: 32x, (7x7), win. sz. 7x7)",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true,
+      "note": "Correct. Table 7 has a 7x7 stage-4 map at 224^2 input and a 7x7 window, so stage-4 attention is global there. In other stages, cross-window flow comes only from the shift (Sec. 3.2)."
+    },
+    {
+      "id": "c054",
+      "claim": "Absolute position embedding alone (vs none) helps classification (+0.4% top-1) but hurts COCO (-0.2 box/mask AP) and ADE20K (-0.6 mIoU), so position-encoding choices cannot be tuned on classification alone. Adding it on top of the relative bias gives no top-1 gain and costs 0.3 AP and 2.1 mIoU (Table 4).",
+      "sourceQuote": "abs.+rel. pos. 81.3 95.6 50.2 43.4 44.0",
+      "sourceLocator": "Table 4; Sec. 4.4 Relative position bias",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true,
+      "note": "Correct. abs. vs no pos.: 80.5-80.1=+0.4, 49.0-49.2=-0.2, 42.4-42.6=-0.2, 43.2-43.8=-0.6, matching the Sec. 4.4 prose. abs.+rel. vs rel.: 81.3-81.3=0.0, 50.2-50.5=-0.3 box, 43.4-43.7=-0.3 mask, 44.0-46.1=-2.1 mIoU."
+    },
+    {
+      "id": "c058",
+      "claim": "Swin-L's higher mIoU comes with ImageNet-22K pretraining and about 3x the parameters, so the two headline numbers are not like-for-like.",
+      "sourceQuote": "We only use ImageNet-1K for pre-training.",
+      "sourceLocator": "SegFormer Sec. 4 (implementation details); Swin Table 3",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true,
+      "note": "Correct. Swin-L+UperNet has 234M parameters and ImageNet-22K pretraining (Swin Table 3). SegFormer-B5 has 84.7M and ImageNet-1K pretraining only. 234/84.7 = 2.76, so 'about 3x' holds. The earlier 'absolute mIoU ceiling' advice was removed."
     }
   ],
   "findings": [
-    {
-      "id": "c013",
-      "claim": "Window and patch sizes must evenly divide the feature-map resolution at each stage; bottom-right padding is applied when they do not.",
-      "location": "Architecture > Family & shape",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "bottom-right padding is employed on the feature map if needed",
-      "sourceLocator": "Sec. 3.2, footnote 4",
-      "sourceId": "liu2021-swin",
-      "quoteVerified": true,
-      "note": "Footnote 4 concerns the window size (M, M) only. The source states no divisibility or padding condition for the patch size.",
-      "proposedFix": "Change 'Window and patch sizes must' to 'The window size M must'.",
-      "resolution": null
-    },
-    {
-      "id": "c028",
-      "claim": "\\hat B is sized for a fixed window size. Fine-tuning at a different window size requires bi-cubic interpolation of \\hat B. / Changing M at fine-tuning time requires bi-cubic interpolation of \\hat B — an explicit extra step, not automatic.",
-      "location": "Architecture after the bias definition; Limitations bullet 1",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "can be also used to initialize a model for fine-tuning with a different window size through bi-cubic interpolation",
-      "sourceLocator": "Sec. 3.2, Relative position bias",
-      "sourceId": "liu2021-swin",
-      "quoteVerified": true,
-      "note": "The page states a requirement and lists it as a limitation. The source presents bi-cubic interpolation as an option: the pretrained bias 'can be also used to initialize' a model with a different window size. No experiment changes M, and the paper does not frame this as a drawback.",
-      "proposedFix": "Say the pretrained \\hat B 'can initialize a model with a different window size via bi-cubic interpolation', and drop the 'explicit extra step, not automatic' limitation framing.",
-      "resolution": null
-    },
-    {
-      "id": "c032",
-      "claim": "Swin-L row: Params — , FLOPs — ; 'Swin-L is reported only under ImageNet-22K pretraining'",
-      "location": "Architecture > Variants table and note below",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "Swin-L 3842 197M 103.9G 42.1 87.3",
-      "sourceLocator": "Table 1(b)",
-      "sourceId": "liu2021-swin",
-      "quoteVerified": true,
-      "note": "The page's dashes suggest Swin-L's size is unreported. The source reports 197M parameters, which do not depend on input size, and 103.9G FLOPs at 384^2. Only the 224^2 FLOPs are missing. The 'only under ImageNet-22K pretraining' half is correct (Table 1(b); Sec. 4.1 'pre-train the larger-capacity Swin-B and Swin-L on ImageNet-22K').",
-      "proposedFix": "Fill Params = 197M for Swin-L and note '103.9G at 384^2'. Optionally add Swin-L 197M to frontmatter params.",
-      "resolution": null
-    },
     {
       "id": "c039",
       "claim": "license: MIT; weights_license: MIT; commit f82860b...; 'ships training code, configs, and pretrained classification and dense-prediction checkpoints under MIT'",
@@ -553,75 +570,8 @@
       "note": "No cached source covers the repo's licence, commit or contents. The paper says only 'code and models are publicly available'. Checking needs the repo at the pinned commit.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c052",
-      "claim": "Attention never spans the whole feature map inside a block. Cross-window connectivity exists only through the alternating shift, so a query's effective receptive field grows with depth rather than being global from the first layer.",
-      "location": "Limitations bullet 2",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "an input image size of 224×224 is assumed for",
-      "sourceLocator": "Appendix A1; Table 7 (stage 4: 32x, (7x7), win. sz. 7x7)",
-      "sourceId": "liu2021-swin",
-      "quoteVerified": true,
-      "note": "'Never' is wrong. At the default 224^2 input, stage 4 has a 7x7 feature map and a 7x7 window (Table 7), so stage-4 attention covers the whole map. The HTC++ detector also appends 'an extra global self-attention layer ... at the output of last stage' (A2.2). The receptive-field point holds for stages 1-3 and for high-resolution inputs.",
-      "proposedFix": "Replace 'never spans the whole feature map' with 'spans the whole feature map only when it fits in one window (e.g. stage 4 at 224^2 input)'.",
-      "resolution": null
-    },
-    {
-      "id": "c054",
-      "claim": "Absolute position embedding added on top of the relative bias flips sign by task — \"+0.4%\" top-1 but \"-0.2 box/mask AP on COCO and -0.6 mIoU on ADE20K\".",
-      "location": "Limitations bullet 4",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "abs.+rel. pos. 81.3 95.6 50.2 43.4 44.0",
-      "sourceLocator": "Table 4; Sec. 4.4 Relative position bias",
-      "sourceId": "liu2021-swin",
-      "quoteVerified": true,
-      "note": "Wrong comparison. The paper's +0.4% / -0.2 / -0.6 compare 'abs. pos.' with 'no pos.' (80.5-80.1=+0.4, 49.0-49.2=-0.2 box, 42.4-42.6=-0.2 mask, 43.2-43.8=-0.6). Adding absolute embedding on top of the relative bias gives 81.3 vs 81.3 top-1 (0.0), 50.2 vs 50.5 box (-0.3), 43.4 vs 43.7 mask (-0.3) and 44.0 vs 46.1 mIoU (-2.1). That is no sign flip: Sec. 3.2 says it 'drops performance slightly'. The conclusion 'cannot be tuned on classification alone' rests on the wrong rows.",
-      "proposedFix": "Rewrite: 'Absolute position embedding alone (vs none) helps classification (+0.4% top-1) but hurts COCO (-0.2 box/mask AP) and ADE20K (-0.6 mIoU), so position-encoding choices cannot be tuned on classification alone. Adding it on top of the relative bias gives no top-1 gain and costs 0.3 AP and 2.1 mIoU.'",
-      "resolution": null
-    },
-    {
-      "id": "c055",
-      "claim": "The windowing and patch-merging machinery adds no benefit when only image-level classification at fixed resolution is needed and a single-scale backbone suffices.",
-      "location": "Limitations bullet 6",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "+1.5% for Swin-T (81.3%) over",
-      "sourceLocator": "Sec. 4.1; Table 1(a)",
-      "sourceId": "liu2021-swin",
-      "quoteVerified": true,
-      "note": "The source contradicts this. In fixed-resolution ImageNet-1K classification, Swin beats the single-scale DeiT at similar complexity: Swin-T 81.3 vs DeiT-S 79.8 at 4.5G vs 4.6G FLOPs, and Swin-B 83.3/84.5 vs DeiT-B 81.8/83.1. It also has a 'slightly better speed-accuracy trade-off' than RegNet/EfficientNet. No source tests the 'no benefit' claim.",
-      "proposedFix": "Delete the bullet, or replace it with a sourced trade-off, e.g. lower throughput than equal-FLOP ConvNets in some rows of Table 1(a).",
-      "resolution": null
-    },
-    {
-      "id": "c058",
-      "claim": "Choose Swin ... when the absolute mIoU ceiling matters more than parameter/decoder overhead.",
-      "location": "When to choose Swin over SegFormer",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "xie2021-segformer",
-      "quoteVerified": null,
-      "note": "Neither paper compares the two at matched conditions. Swin-L's 53.5 uses ImageNet-22K pretraining, 234M parameters and 640x640 input. SegFormer-B5's 51.8 uses ImageNet-1K pretraining only ('We only use ImageNet-1K for pre-training'), so the 1.7 mIoU gap confounds data with architecture. SegFormer Fig. 1 plots Swin on ADE20K, but the cached text gives no Swin number at matched pretraining.",
-      "proposedFix": "Qualify the comparison: 'Swin-L's higher mIoU comes with ImageNet-22K pretraining and ~3x the parameters, so the two headline numbers are not like-for-like.'",
-      "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The quoted COCO system-level result (58.7 box AP / 51.1 mask AP) uses HTC++ with an extra global self-attention layer at the backbone's output, plus instaboost, a 6x schedule, soft-NMS and ImageNet-22K pretraining. The page presents it as a Swin result while saying Swin needs no global attention step.",
-      "location": "Assessment > Strengths bullet 3",
-      "sourceQuote": "extra global self-attention layer appended at the output of last stage",
-      "sourceLocator": "Appendix A2.2",
-      "sourceId": "liu2021-swin",
-      "proposedFix": "After 'Swin-L with HTC++', add '(with an extra global self-attention layer appended to stage 4, ImageNet-22K pretraining)'.",
-      "resolution": null
-    }
-  ],
-  "runNote": "Batch 7 first pass"
+  "omissions": [],
+  "runNote": "Batch 7: first pass, two fix rounds, final check"
 }

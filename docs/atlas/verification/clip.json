@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "d14f23b96c334a31c89efb0ed39f1c5f88ab13d4068c3cc77eabc5afa7dfa532",
+  "pageHash": "ce252ae00d5e6a924363345b3f9464b0f47df5f85fd43ec121f19f43710072a4",
   "sources": [
     {
       "id": "radford2021-clip",
@@ -80,10 +80,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 81,
-    "derived": 1,
-    "mismatch": 6,
-    "not-in-source": 1,
+    "match": 88,
+    "derived": 2,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 2
   },
   "matches": [
@@ -92,6 +92,14 @@
       "claim": "Contrastive image–text pretraining on 400M web pairs",
       "sourceQuote": "we constructed a new dataset of 400 million (image,",
       "sourceLocator": "§2.2",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "with much higher effective robustness than equal-accuracy ImageNet models under distribution shift",
+      "sourceQuote": "to expect zero-shot models to have much higher effective",
+      "sourceLocator": "§3.3, Figure 13",
       "sourceId": "radford2021-clip",
       "quoteVerified": true
     },
@@ -456,6 +464,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c049",
+      "claim": "`A photo of a {label}.` closes the single-word vs full-sentence distribution gap; polysemy (boxer, crane) is a separate problem, addressed by task-specific customization",
+      "sourceQuote": "describing the image in some way. To help bridge this",
+      "sourceLocator": "§3.1.4",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
       "id": "c050",
       "claim": "Task-specific customization: `{label}, a type of pet` for Oxford-IIIT Pets, `a type of food` for Food101, `a satellite photo of a {label}` for satellite imagery, quoted text for OCR tasks",
       "sourceQuote": "specifying a type of food and on FGVC Aircraft a type of",
@@ -476,6 +492,14 @@
       "claim": "On ImageNet, ensembling 80 different context prompts adds 3.5% over the single default prompt.",
       "sourceQuote": "performance by an additional 3.5% over the single default",
       "sourceLocator": "§3.1.4",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Prompt engineering and ensembling together improve ImageNet accuracy by almost 5%; averaged over 36 datasets the gain (almost 5 points) is similar to using 4x more compute with the baseline method.",
+      "sourceQuote": "4 times more compute with the baseline zero-shot method but is",
+      "sourceLocator": "§3.1.4; Figure 4 caption",
       "sourceId": "radford2021-clip",
       "quoteVerified": true
     },
@@ -524,6 +548,14 @@
       "claim": "Across 7 natural-distribution-shift datasets, a ResNet-101 makes 5x as many errors as on the ImageNet validation set.",
       "sourceQuote": "A ResNet-101 makes 5 times as many mistakes when eval-",
       "sourceLocator": "§3.3",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Zero-shot CLIP shrinks the robustness gap — the difference between ImageNet accuracy and accuracy under shift — by up to 75%.",
+      "sourceQuote": "of the gap between ImageNet accuracy and accuracy under",
+      "sourceLocator": "§3.3, Figure 13",
       "sourceId": "radford2021-clip",
       "quoteVerified": true
     },
@@ -688,6 +720,22 @@
       "quoteVerified": true
     },
     {
+      "id": "c084",
+      "claim": "DINOv2 ViT-g/14 reaches 86.5% ImageNet linear and 83.5% kNN against 86.4%/83.5% for EVA-CLIP ViT-g/14 (OpenCLIP-G: 86.2%/83.2%)",
+      "sourceQuote": "OpenCLIP     ViT-G/14          LAION-2B            ✓          83.2       86.2    89.4    77.2",
+      "sourceLocator": "DINOv2 Table 4",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "DINOv2 leads on retrieval: Oxford-Hard 54.0 mAP with ViT-L/14, +34% versus OpenCLIP-G",
+      "sourceQuote": "weakly-supervised (+34% mAP on Oxford-Hard)",
+      "sourceLocator": "DINOv2 §7.3, Table 9",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
       "id": "c086",
       "claim": "iNaturalist-2021 85.7%, +9.7% versus OpenCLIP-G",
       "sourceQuote": "(+8.6% and +9.7% for 2018 and 2021 respectively)",
@@ -734,9 +782,26 @@
       "sourceLocator": "DINOv2 §7.1, Table 4",
       "sourceId": "oquab2023-dinov2",
       "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "The 27-dataset evaluation suite is, by the authors' account, co-adapted with CLIP's development.",
+      "sourceQuote": "lection of 27 datasets that is undeniably co-adapted with",
+      "sourceLocator": "§6",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
     }
   ],
   "derived": [
+    {
+      "id": "c038",
+      "claim": "Code comments: axis=0 loss is 'text -> image direction (softmax over images)', axis=1 loss is 'image -> text direction (softmax over texts)'",
+      "sourceQuote": "loss_i = cross_entropy_loss(logits, labels, axis=0)",
+      "sourceLocator": "Figure 3",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true,
+      "note": "Re-traced after the fix. logits[i, j] = image i · text j. axis=0 normalises over images for each text column j (label j = image j), which is text→image; axis=1 normalises over texts for each image, which is image→text. The comments are now correct. The paper itself gives no direction labels."
+    },
     {
       "id": "c064",
       "claim": "but decreases accuracy under shift on 4 of 7 datasets (-4.7% ImageNet-R, -3.8% ObjectNet, -2.8% ImageNet-Sketch, -1.9% ImageNet-A)",
@@ -748,62 +813,6 @@
     }
   ],
   "findings": [
-    {
-      "id": "c002",
-      "claim": "with unmatched robustness under distribution shift",
-      "location": "frontmatter summary",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "radford2021-clip",
-      "quoteVerified": null,
-      "note": "The paper says zero-shot CLIP is 'much more robust to distribution shift than standard ImageNet models' and shrinks the robustness gap 'by up to 75%' (Fig. 13); it never claims the robustness is unmatched, and the gain largely disappears once a supervised linear probe is fitted (Fig. 14).",
-      "proposedFix": "Replace 'unmatched robustness' with 'much higher effective robustness than equal-accuracy ImageNet models'.",
-      "resolution": null
-    },
-    {
-      "id": "c038",
-      "claim": "Code comments: axis=0 loss is the 'image -> text direction', axis=1 loss is the 'text -> image direction'",
-      "location": "Objective, code block comments",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "loss_i = cross_entropy_loss(logits, labels, axis=0)",
-      "sourceLocator": "Figure 3",
-      "sourceId": "radford2021-clip",
-      "quoteVerified": true,
-      "note": "The paper gives no direction labels. logits[i, j] = image i · text j. With numpy axis semantics, cross-entropy along axis=0 normalises over images for each text column (given text j, pick its image) = text→image; axis=1 normalises over texts for each image = image→text. The page's comments are swapped relative to its own indexing.",
-      "proposedFix": "Swap the comments (axis=0: text -> image, i.e. softmax over images; axis=1: image -> text), or drop the direction comments.",
-      "resolution": null
-    },
-    {
-      "id": "c049",
-      "claim": "The default template's gain comes from closing the single-word vs full-sentence distribution gap 'and helping resolve polysemy' (boxer, crane)",
-      "location": "Zero-shot mechanics ¶2",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "describing the image in some way. To help bridge this",
-      "sourceLocator": "§3.1.4",
-      "sourceId": "radford2021-clip",
-      "quoteVerified": true,
-      "note": "The paper credits 'A photo of a {label}.' only with bridging the distribution gap. Polysemy (crane, boxer) is raised as a separate problem; the paper addresses it with task-specific context such as 'a type of pet'. A generic photo template does not tell a dog boxer from an athlete. The polysemy examples themselves match ('construction cranes and cranes that fly. Another example is').",
-      "proposedFix": "Attribute the 1.3% gain to bridging the distribution gap only; move the polysemy point to the task-specific-prompt sentence.",
-      "resolution": null
-    },
-    {
-      "id": "c053",
-      "claim": "Prompt engineering and ensembling together improve ImageNet accuracy by almost 5% — comparable to a 4x compute increase under the non-engineered baseline.",
-      "location": "Zero-shot mechanics ¶3",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "4 times more compute with the baseline zero-shot method but is",
-      "sourceLocator": "Figure 4 caption",
-      "sourceId": "radford2021-clip",
-      "quoteVerified": true,
-      "note": "The 'almost 5%' ImageNet figure is correct (§3.1.4). The 4x-compute equivalence is stated for a different quantity: the 'almost 5 points on average across 36 datasets' in Figure 4, not the ImageNet gain.",
-      "proposedFix": "'…improve ImageNet accuracy by almost 5%; averaged over 36 datasets the gain (almost 5 points) is similar to using 4x more compute with the baseline method.'",
-      "resolution": null
-    },
     {
       "id": "c056",
       "claim": "An independent open reproduction of the training recipe is maintained as open_clip",
@@ -831,61 +840,8 @@
       "note": "The paper gives only the repo URL. Commit SHAs and licences need the repos' LICENSE files, which are not cached.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c062",
-      "claim": "Zero-shot CLIP shrinks the robustness gap — accuracy under shift versus accuracy predicted from ImageNet accuracy — by up to 75%.",
-      "location": "Assessment, robustness bullet",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "of the gap between ImageNet accuracy and accuracy under",
-      "sourceLocator": "§3.3, Figure 13",
-      "sourceId": "radford2021-clip",
-      "quoteVerified": true,
-      "note": "The 75% is right, but the page's parenthetical defines the gap as the effective-robustness residual (shift accuracy vs accuracy predicted from ImageNet accuracy). The paper defines the reduced gap as the gap between ImageNet accuracy and accuracy under distribution shift (distance to the y = x ideal robust model).",
-      "proposedFix": "'the robustness gap — the difference between ImageNet accuracy and accuracy under shift — by up to 75%'.",
-      "resolution": null
-    },
-    {
-      "id": "c084",
-      "claim": "DINOv2 ViT-g/14 reaches 86.5% ImageNet linear and 83.5% kNN against 86.4%/83.5% for EVA-CLIP/OpenCLIP-G",
-      "location": "Assessment, Relation to image-only self-supervision",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "OpenCLIP     ViT-G/14          LAION-2B            ✓          83.2       86.2    89.4    77.2",
-      "sourceLocator": "DINOv2 Table 4",
-      "sourceId": "oquab2023-dinov2",
-      "quoteVerified": true,
-      "note": "DINOv2 ViT-g/14 86.5/83.5 is correct. Both 86.4 (linear) and 83.5 (kNN) are EVA-CLIP ViT-g/14's numbers. OpenCLIP ViT-G/14 is 86.2 linear / 83.2 kNN, so the 'EVA-CLIP/OpenCLIP-G' pairing gives OpenCLIP-G EVA-CLIP's kNN score.",
-      "proposedFix": "'against 86.4%/83.5% for EVA-CLIP ViT-g/14 (OpenCLIP-G: 86.2%/83.2%)'.",
-      "resolution": null
-    },
-    {
-      "id": "c085",
-      "claim": "DINOv2 leads on retrieval: Oxford-Hard 52.3 mAP, +34% versus OpenCLIP-G",
-      "location": "Assessment, Relation to image-only self-supervision",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "weakly-supervised (+34% mAP on Oxford-Hard)",
-      "sourceLocator": "DINOv2 §7.3, Table 9",
-      "sourceId": "oquab2023-dinov2",
-      "quoteVerified": true,
-      "note": "Table 9: OpenCLIP-G Oxford-H = 19.7; DINOv2 ViT-g/14 = 52.3, ViT-L/14 = 54.0. 52.3 − 19.7 = +32.6; the paper's +34% matches ViT-L/14's 54.0 (54.0 − 19.7 = 34.3). The page pairs the ViT-g figure with the ViT-L margin.",
-      "proposedFix": "Use 'Oxford-Hard 54.0 mAP (ViT-L/14), +34% versus OpenCLIP-G', or keep 52.3 (ViT-g/14) with '+32.6'.",
-      "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The paper warns that its main 27-dataset suite was assembled somewhat haphazardly and is co-adapted with CLIP's development and capabilities. That affects the headline 16/27 and 21/27 comparisons. The page mentions only the repeated validation-set queries.",
-      "location": "Assessment, Limitations, 'Data provenance and bias' bullet",
-      "sourceQuote": "lection of 27 datasets that is undeniably co-adapted with",
-      "sourceLocator": "§6",
-      "sourceId": "radford2021-clip",
-      "proposedFix": "Add: 'the 27-dataset evaluation suite is, by the authors' account, co-adapted with CLIP's development.'",
-      "resolution": null
-    }
-  ],
-  "runNote": "Batch 7 first pass"
+  "omissions": [],
+  "runNote": "Batch 7: first pass, two fix rounds, final check"
 }

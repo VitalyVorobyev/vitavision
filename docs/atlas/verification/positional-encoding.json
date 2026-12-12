@@ -3,7 +3,7 @@
   "kind": "concept",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "bcbfcc486db8b755b90b7c308eb23bd977ec0621f9effc1c6f5119aaab943a04",
+  "pageHash": "26577013382d340cf246f21259d8cab095247fbbbc33145ccad76aeb79309b5b",
   "sources": [
     {
       "id": "vaswani2017-attention",
@@ -168,10 +168,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 61,
-    "derived": 8,
-    "mismatch": 4,
-    "not-in-source": 4,
+    "match": 64,
+    "derived": 10,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 1
   },
   "matches": [
@@ -320,6 +320,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c022",
+      "claim": "Fine-tuning at higher resolution than pre-training is often beneficial; the default fine-tuning resolution is 384, with 512 for ViT-L/16 and 518 for ViT-H/14 in the headline ImageNet results.",
+      "sourceQuote": "It is often beneficial to fine-tune at higher resolution than pre-training",
+      "sourceLocator": "§3.2; Appendix B.1.1 ('fine-tuning resolution is 384'); §4.1 ('512 for ViT-L/16 and 518 for ViT-H/14')",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
       "id": "c023",
       "claim": "<f_q(x_m,m), f_k(x_n,n)> = g(x_m, x_n, m−n)",
       "sourceQuote": "⟨fq (xm , m), fk (xn , n)⟩ = g(xm , xn , m − n).",
@@ -409,17 +417,9 @@
     },
     {
       "id": "c038",
-      "claim": "Because rotation preserves norm, the scheme composes with kernelised linear attention: the non-negative feature maps φ(q_m), φ(k_n) are rotated before the kernel product",
-      "sourceQuote": "we can combine RoPE with linear attention by multiplying the rotation matrix with the",
-      "sourceLocator": "§3.3 Eq. (19)",
-      "sourceId": "su2021-roformer",
-      "quoteVerified": true
-    },
-    {
-      "id": "c039",
-      "claim": "Additive relative-position schemes alter the expanded bilinear terms of the score decomposition",
-      "sourceQuote": "instead of altering terms in the expanded formulation of additive position encoding",
-      "sourceLocator": "§3.2.2",
+      "claim": "Because rotation preserves norm, the scheme composes with kernelised linear attention: the non-negative feature maps φ(q_m), φ(k_n) are rotated before the kernel product. The denominator is left unrotated, so the weights are not strictly normalised (the numerator may contain negative terms).",
+      "sourceQuote": "It is noteworthy that we keep the denominator unchanged to avoid the risk of dividing zero",
+      "sourceLocator": "§3.3 Eq. (19) and following paragraph",
       "sourceId": "su2021-roformer",
       "quoteVerified": true
     },
@@ -440,6 +440,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c043",
+      "claim": "On GLUE fine-tuning against a BERT baseline",
+      "sourceQuote": "Table 2: Comparing RoFormer and BERT by fine tuning on downstream GLEU tasks.",
+      "sourceLocator": "§4.3, Table 2",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true
+    },
+    {
       "id": "c044",
       "claim": "Pairing rotary encoding with a Performer linear-attention backbone on Enwik8 gives faster convergence and lower loss.",
       "sourceQuote": "substituting RoPE into Performer leads to rapid convergence and lower loss",
@@ -449,7 +457,7 @@
     },
     {
       "id": "c045",
-      "claim": "On the CAIL2019-SCM long-text task, the 1024-token rotary model gives an absolute improvement of 1.5%.",
+      "claim": "On the CAIL2019-SCM long-text task, the 1024-token rotary model gives an absolute improvement of 1.5% over WoBERT.",
       "sourceQuote": "RoFormer outperforms WoBERT by an absolute",
       "sourceLocator": "§4.5.4, Table 5",
       "sourceId": "su2021-roformer",
@@ -544,6 +552,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c060",
+      "claim": "RoFormer notes that orthogonality ensures stability while encoding position.",
+      "sourceQuote": "Note that RdΘ is an orthogonal matrix, which ensures stability during the process of",
+      "sourceLocator": "§3.2.2",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true
+    },
+    {
       "id": "c061",
       "claim": "R^d_{Θ,m} is sparse block-diagonal; direct dense matrix multiplication is flagged as not computationally efficient.",
       "sourceQuote": "Equation (16) is not computationally efficient; we provide another realization in theoretical explanation.",
@@ -564,6 +580,14 @@
       "claim": "In the sparse-matching setting, keypoint positions are normalised to [0,1]^2 by image dimensions.",
       "sourceQuote": "malized by the image size, and a visual descriptor di ∈ Rd .",
       "sourceLocator": "§3 Problem formulation",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "The rotation angles are computed from those coordinates against learned basis vectors b_k ∈ R^2, one per 2D subspace, fixed after training.",
+      "sourceQuote": "onto a learned basis bk ∈ R2 :",
+      "sourceLocator": "§3.1 Eq. (4)",
       "sourceId": "lindenberger2023-lightglue",
       "quoteVerified": true
     },
@@ -736,107 +760,27 @@
       "sourceId": "vaswani2017-attention",
       "quoteVerified": true,
       "note": "Base 10000 in both: correct. The endpoints are (nearly) independent of d_model — the top wavelength is 2π·10000^{(d−2)/d} — so changing d_model mainly changes how densely the range is sampled, not the range. 'Changes the spectrum' is loosely true."
-    }
-  ],
-  "findings": [
-    {
-      "id": "c022",
-      "claim": "fine-tuning is always done at higher resolution than pre-training — 384 standard, up to 518 for ViT-H/14.",
-      "location": "# Mathematical Description / Learned absolute encodings ¶3",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "It is often beneficial to fine-tune at higher resolution than pre-training",
-      "sourceLocator": "§3.2; Appendix B.1.1 ('fine-tuning resolution is 384'); §4.1 ('512 for ViT-L/16 and 518 for ViT-H/14')",
-      "sourceId": "dosovitskiy2020-vit",
-      "quoteVerified": true,
-      "note": "Page says 'always'; ViT says it is 'often beneficial' and that 384 applies 'if not mentioned otherwise'. 384 and 518 values match (ViT-L/16 headline uses 512).",
-      "proposedFix": "'Fine-tuning at higher resolution than pre-training is often beneficial; the default fine-tuning resolution is 384, with 512 (ViT-L/16) and 518 (ViT-H/14) for the headline ImageNet results.'",
-      "resolution": null
-    },
-    {
-      "id": "c040",
-      "claim": "[Additive relative-position schemes] do not factor through a linear kernel.",
-      "location": "# Mathematical Description / Rotary (relative) encodings ¶8",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "RoFormer says RoPE can be combined with linear attention because rotation keeps the norm; it never claims additive relative schemes cannot be used with a linear kernel.",
-      "proposedFix": "Remove the clause or soften to 'RoFormer contrasts this with additive schemes that modify the expanded score terms'.",
-      "resolution": null
-    },
-    {
-      "id": "c043",
-      "claim": "GLUE comparison is 'against a learned-absolute BERT baseline'",
-      "location": "# Mathematical Description / When absolute vs relative matters ¶2",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "we replace the original sinusoidal position encoding of BERT with our RoPE",
-      "sourceLocator": "§4.2 (the pre-trained model fine-tuned in §4.3)",
-      "sourceId": "su2021-roformer",
-      "quoteVerified": true,
-      "note": "Page characterises the BERT baseline as learned-absolute; the listed source describes BERT's encoding as sinusoidal (Table 3 only says 'abs.'). No listed source supports 'learned'.",
-      "proposedFix": "Drop the qualifier: 'against a BERT baseline'.",
-      "resolution": null
     },
     {
       "id": "c055",
-      "claim": "The rotary schedule spans the corresponding dynamic range: near 1 for low i, near 10^{−4·(d/2−1)/d} for high i.",
-      "location": "# Numerical Concerns Frequency schedule range",
-      "verdict": "mismatch",
-      "category": "derivation",
+      "claim": "The rotary schedule θ_i = 10000^{−2(i−1)/d} spans ... θ_1 = 1 for i = 1, down to 10000^{−(d−2)/d} ≈ 10^{−4} for i = d/2.",
       "sourceQuote": "\\Theta=\\{\\theta_{i}=10000^{-2(i-1)/d},i\\in[1,2,...,d/2]\\}",
       "sourceLocator": "§3.2.2",
       "sourceId": "su2021-roformer",
       "quoteVerified": true,
-      "note": "Arithmetic error. θ_{d/2} = 10000^{−2(d/2−1)/d} = 10^{−8(d/2−1)/d} = 10^{−4(d−2)/d}. The page's 10^{−4(d/2−1)/d} is the square root of that (exponent off by 2). E.g. d=64: true θ_min ≈ 1.33e−4, page gives ≈ 1.15e−2. (θ_1 = 1 exactly.)",
-      "proposedFix": "'θ_1 = 1 for i = 1, down to 10000^{−(d−2)/d} ≈ 10^{−4} for i = d/2.'",
-      "resolution": null
+      "note": "Re-derived: θ_{d/2} = 10000^{−2(d/2−1)/d} = 10000^{−(d−2)/d} = 10^{−4(d−2)/d}; θ_1 = 10000^0 = 1. Correct. '≈10^{−4}' holds for large d (d=64: 1.33e−4; d=512: 1.04e−4) but is looser for small d (d=8: 1e−3)."
     },
     {
       "id": "c057",
-      "claim": "each sinusoid is O(1) per dimension. The two magnitudes must match for the sum to be well-conditioned.",
-      "location": "# Numerical Concerns Additive encoding perturbs embedding scale",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "O(1) bound is trivially true (|sin|,|cos| ≤ 1), but Vaswani gives no rationale for the √d_model scaling and no listed source says the magnitudes 'must match' for conditioning.",
-      "proposedFix": "Present as the page's own interpretation, or remove the 'must match' sentence.",
-      "resolution": null
-    },
-    {
-      "id": "c060",
-      "claim": "This is the stated stability argument for encoding position by rotation at long sequence lengths, against an additive position vector whose norm perturbs the embedding scale directly.",
-      "location": "# Numerical Concerns Rotation cannot rescale",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "Note that RdΘ is an orthogonal matrix, which ensures stability during the process of",
-      "sourceLocator": "§3.2.2",
-      "sourceId": "su2021-roformer",
+      "claim": "each sinusoid is O(1) per dimension.",
+      "sourceQuote": "PE_{(pos,2i)}=sin(pos/10000^{2i/d_{\\text{model}}})",
+      "sourceLocator": "§3.5",
+      "sourceId": "vaswani2017-attention",
       "quoteVerified": true,
-      "note": "The source's stated argument is only that orthogonality 'ensures stability during the process of encoding position information'. It says nothing about long sequence lengths or about additive position vectors perturbing embedding scale; the page attributes an elaborated argument to the source.",
-      "proposedFix": "'RoFormer notes that orthogonality ensures stability while encoding position'; drop or mark as the page's own the long-sequence/additive contrast.",
-      "resolution": null
-    },
-    {
-      "id": "c064",
-      "claim": "Passing raw pixel coordinates breaks the rotary encoding, since the rotation angles are computed from those coordinates against learned basis vectors",
-      "location": "# Numerical Concerns Coordinate normalisation",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "LightGlue never discusses feeding raw pixel coordinates or what breaks; the consequence is the page's inference.",
-      "proposedFix": "Present as the page's inference ('the learned basis b_k assumes normalised coordinates') or remove 'breaks'.",
-      "resolution": null
-    },
+      "note": "'Must match ... well-conditioned' removed. Remaining O(1) claim is trivially true: |sin|,|cos| <= 1."
+    }
+  ],
+  "findings": [
     {
       "id": "c067",
       "claim": "attention-mechanism: its efficiency-lineage paragraph records rotary embeddings as the dominant current positional treatment.",
@@ -850,33 +794,8 @@
       "note": "Claim about the content of another Atlas page (outside the verifier's read scope); no listed source states rotary embeddings are the dominant current positional treatment.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c075",
-      "claim": "SAM 2 applies temporal position embeddings to recent-frame memories.",
-      "location": "# Where it appears sam",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "SAM 2 is a separate paper; the cached kirillov2023-sam (SAM 1) has no temporal/memory mechanism and no listed source covers SAM 2.",
-      "proposedFix": "Remove the SAM 2 clause or cite the SAM 2 paper.",
-      "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "RoPE with linear attention keeps the denominator unrotated, so the numerator can contain negative terms and the attention weights are no longer strictly probability-normalised; the page presents the composition as clean.",
-      "location": "# Mathematical Description / Rotary (relative) encodings ¶8",
-      "sourceQuote": "It is noteworthy that we keep the denominator unchanged to avoid the risk of dividing zero",
-      "sourceLocator": "§3.3 after Eq. (19)",
-      "sourceId": "su2021-roformer",
-      "proposedFix": "Add: 'the denominator is left unrotated, so the weights are not strictly normalised (the numerator may contain negative terms).'",
-      "resolution": null
-    }
-  ],
-  "runNote": "Batch 7 first pass"
+  "omissions": [],
+  "runNote": "Batch 7: first pass, two fix rounds, final check"
 }

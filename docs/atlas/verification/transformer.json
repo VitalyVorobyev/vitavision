@@ -3,7 +3,7 @@
   "kind": "concept",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "785f1df6785bbe79bae3b5fc96ac6c52f2764e280a7d80ed7f816feef34127f5",
+  "pageHash": "df9da93c73ea402e0669dc6988c46ba91f4ef1fecf32da55f69b704472b57d03",
   "sources": [
     {
       "id": "vaswani2017-attention",
@@ -241,12 +241,12 @@
       "cacheHash": "5d7ab44d129172f39ef5918feb0014c4d041fd0e92f995d4dbbd7327a6e91d52"
     }
   ],
-  "status": "verified-with-findings",
+  "status": "verified",
   "counts": {
-    "match": 60,
+    "match": 67,
     "derived": 5,
-    "mismatch": 5,
-    "not-in-source": 3,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 0
   },
   "matches": [
@@ -283,8 +283,16 @@
       "quoteVerified": true
     },
     {
+      "id": "c005",
+      "claim": "Vision backbones such as ViT use the encoder stack alone over a sequence of image patch tokens; detection and segmentation models (DETR, Mask2Former, SAM) add a decoder.",
+      "sourceQuote": "model with 6 encoder, 6 decoder layers and width 256",
+      "sourceLocator": "DETR §4",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
       "id": "c006",
-      "claim": "The original configuration stacks N = 6 identical layers in the encoder and N = 6 in the decoder; a decoder layer has three sublayers.",
+      "claim": "The original (base-model) configuration stacks N = 6 identical layers in the encoder and N = 6 in the decoder; a decoder layer has three sublayers.",
       "sourceQuote": "The decoder is also composed of a stack of N = 6 identical layers",
       "sourceLocator": "§3.1",
       "sourceId": "vaswani2017-attention",
@@ -348,7 +356,7 @@
     },
     {
       "id": "c014",
-      "claim": "d_ff = 2048 against d_model = 512, so the transformation is 512 -> 2048 -> 512.",
+      "claim": "In the base model d_ff = 2048 against d_model = 512 (the big model uses 4096 and 1024), so the transformation is 512 -> 2048 -> 512.",
       "sourceQuote": "The dimensionality of input and output is dmodel = 512, and the inner-layer has dimensionality",
       "sourceLocator": "§3.3",
       "sourceId": "vaswani2017-attention",
@@ -435,6 +443,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c025",
+      "claim": "ViT ... with a final y = LN(z_L^0) on the classification token.",
+      "sourceQuote": "image representation y (Eq. 4). Both during pre-training and fine-tuning, a classification head is at-",
+      "sourceLocator": "§3.1, Eq. 4 (PDF p.4)",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
       "id": "c026",
       "claim": "The attention sublayer carries no notion of sequence order; it is a set operation over key-value pairs.",
       "sourceQuote": "transformer architecture is permutation-invariant, we supplement it with fixed",
@@ -515,9 +531,17 @@
       "quoteVerified": true
     },
     {
+      "id": "c037",
+      "claim": "The paper announces three types of regularisation; two are described.",
+      "sourceQuote": "We employ three types of regularization during training:",
+      "sourceLocator": "§5.4",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
       "id": "c038",
-      "claim": "Residual dropout P_drop = 0.1 applied to each sublayer's output before the residual add and to the embedding-plus-positional-encoding sum.",
-      "sourceQuote": "In addition, we apply dropout to the sums of the embeddings and the",
+      "claim": "Residual dropout P_drop = 0.1 (base model) applied to each sublayer's output before the residual add and to the embedding-plus-positional-encoding sum.",
+      "sourceQuote": "positional encodings in both the encoder and decoder stacks. For the base model, we use a rate of",
       "sourceLocator": "§5.4",
       "sourceId": "vaswani2017-attention",
       "quoteVerified": true
@@ -584,6 +608,22 @@
       "sourceQuote": "effect on the weight vectors and help to stabilize learning towards",
       "sourceLocator": "§5.2 Implicit learning rate reduction",
       "sourceId": "ba2016-layernorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Embedding scaling. Embedding-layer weights are multiplied by sqrt(d_model) before the positional encoding is added.",
+      "sourceQuote": "In the embedding layers, we multiply those weights by",
+      "sourceLocator": "§3.4; §3.5",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "The hoped-for extrapolation to longer sequences is argued only for the closed-form sinusoid; a learned table has no entries beyond the training length.",
+      "sourceQuote": "because it may allow the model to extrapolate to sequence lengths longer than the ones encountered",
+      "sourceLocator": "§3.5",
+      "sourceId": "vaswani2017-attention",
       "quoteVerified": true
     },
     {
@@ -667,6 +707,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c064",
+      "claim": "rf-detr — DINOv2 ViT backbone (windowed and non-windowed attention blocks) feeding an LW-DETR-derived deformable-attention transformer decoder with object queries.",
+      "sourceQuote": "scale features of the input image. We interleave windowed and non-windowed attention blocks to",
+      "sourceLocator": "Figure 2 caption",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
       "id": "c065",
       "claim": "segformer — hierarchical Mix Transformer encoder, efficient self-attention, no positional encodings.",
       "sourceQuote": "A novel positional-encoding-free and hierarchical Transformer encoder.",
@@ -729,6 +777,14 @@
       "sourceLocator": "§3.2 Alternating-Attention",
       "sourceId": "wang2025-vggt",
       "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "A single learnable [class] token is prepended, and its final-layer state z_L^0 carries the image representation.",
+      "sourceQuote": "image representation y (Eq. 4). Both during pre-training and fine-tuning, a classification head is at-",
+      "sourceLocator": "§3.1, Eq. 4 (PDF p.3-4)",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -778,131 +834,7 @@
       "note": "Correct only weakly: lambda_i = 2π·10000^{2i/d}; the range endpoints (2π to ~10000·2π) are essentially independent of d_model; what changes is the number/spacing of sampled wavelengths (d/2 of them)."
     }
   ],
-  "findings": [
-    {
-      "id": "c005",
-      "claim": "Vision applications use the encoder stack alone, over a sequence of image patch tokens.",
-      "location": "# Definition (line 37)",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "model with 6 encoder, 6 decoder layers and width 256",
-      "sourceLocator": "DETR §4 (baseline model)",
-      "sourceId": "carion2020-detr",
-      "quoteVerified": true,
-      "note": "Page generalises the ViT encoder-only pattern to all vision applications. DETR (and the page's own list: MAE, Mask2Former, SAM, RF-DETR) uses a transformer decoder; MAE's decoder is 8 Transformer blocks. Only ViT-style backbones are encoder-only.",
-      "proposedFix": "Vision backbones such as ViT use the encoder stack alone over image patch tokens; detection and segmentation models (DETR, Mask2Former, SAM) add a decoder.",
-      "resolution": null
-    },
-    {
-      "id": "c025",
-      "claim": "...with a final y = LN(z_0^L) on the classification token; 'its final-layer state z_0^L carries the image representation'.",
-      "location": "## Residual connections and normalisation; ## The encoder in vision",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "image representation y (Eq. 4). Both during pre-training and fine-tuning, a classification head is at-",
-      "sourceLocator": "§3.1, Eq. 4 (PDF p.4)",
-      "sourceId": "dosovitskiy2020-vit",
-      "quoteVerified": true,
-      "note": "Index order swapped. ViT Eq. 4 is y = LN(z_L^0): subscript = layer index L, superscript 0 = class-token position. In the page's own Eq. 2-3 notation (subscript = layer), z_0^L would denote layer 0, i.e. the input embedding.",
-      "proposedFix": "Write y = LN(z_L^0) and 'final-layer state z_L^0' in both places.",
-      "resolution": null
-    },
-    {
-      "id": "c037",
-      "claim": "Regularisation is dual.",
-      "location": "## Training configuration",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "We employ three types of regularization during training:",
-      "sourceLocator": "§5.4",
-      "sourceId": "vaswani2017-attention",
-      "quoteVerified": true,
-      "note": "Page says two regularisers; the source announces three types (the cached text then describes two named paragraphs, Residual Dropout and Label Smoothing). The page should not contradict the source's stated count.",
-      "proposedFix": "Drop 'Regularisation is dual.' or write 'The paper announces three types of regularisation; two are described:'.",
-      "resolution": null
-    },
-    {
-      "id": "c047",
-      "claim": "Training is sensitive to the warmup phase because the stack is trained from scratch with no pretrained initialisation.",
-      "location": "# Numerical Concerns, Warmup",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Vaswani §5.3 gives the schedule but no rationale or sensitivity statement; no listed source attributes warmup necessity to training from scratch.",
-      "proposedFix": "Remove the causal sentence, or cite a source that studies warmup sensitivity.",
-      "resolution": null
-    },
-    {
-      "id": "c051",
-      "claim": "Embedding scale must match encoding scale: weights multiplied by sqrt(d_model); each sinusoid is O(1), so the two terms are only commensurate when that factor is applied.",
-      "location": "# Numerical Concerns, Embedding scale",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Vaswani §3.4 states the sqrt(d_model) multiplication with no rationale; the commensurate-scale explanation is the page's own and depends on the (unstated) embedding initialisation scale.",
-      "proposedFix": "Present the rationale as an interpretation ('a common reading is ...') or remove it; keep the factual sqrt(d_model) statement.",
-      "resolution": null
-    },
-    {
-      "id": "c053",
-      "claim": "The extrapolation-to-longer-sequences property holds only for the closed-form sinusoid, not for a learned embedding table.",
-      "location": "# Numerical Concerns, The encoding spectrum",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "because it may allow the model to extrapolate to sequence lengths longer than the ones encountered",
-      "sourceLocator": "§3.5",
-      "sourceId": "vaswani2017-attention",
-      "quoteVerified": true,
-      "note": "Page states extrapolation as an established property ('holds'); the source only hypothesises it ('may allow') and reports no extrapolation experiment. Page's own §Positional information correctly says 'may allow'.",
-      "proposedFix": "'...the hoped-for extrapolation to longer sequences is argued only for the closed-form sinusoid; a learned table has no entries beyond the training length.'",
-      "resolution": null
-    },
-    {
-      "id": "c064",
-      "claim": "rf-detr — DINOv2 ViT backbone feeding an LW-DETR-derived transformer encoder–decoder with learned object queries.",
-      "location": "# Where it appears, rf-detr",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "RF-DETR uses a pre-trained ViT backbone to extract multi-",
-      "sourceLocator": "Figure 2 caption",
-      "sourceId": "robinson2025-rf-detr",
-      "quoteVerified": true,
-      "note": "Source architecture: ViT backbone (interleaved windowed / non-windowed encoder layers) -> projector -> deformable cross-attention decoder with query selection. There is no separate transformer encoder fed by the backbone; the backbone is the encoder.",
-      "proposedFix": "'DINOv2 ViT backbone (windowed and non-windowed attention blocks) feeding an LW-DETR-derived deformable-attention transformer decoder with object queries.'",
-      "resolution": null
-    },
-    {
-      "id": "c068",
-      "claim": "SAM 2 adds a memory attention stack of L transformer blocks over past-frame memories.",
-      "location": "# Where it appears, sam",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The sam page's cached primary source is SAM (Kirillov 2023), which has no memory attention; SAM 2 is not among the listed or related sources.",
-      "proposedFix": "Remove the SAM 2 clause, or add the SAM 2 paper as a source.",
-      "resolution": null
-    }
-  ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The architecture and regularisation constants (d_model = 512, d_ff = 2048, P_drop = 0.1) are presented as 'the original configuration' without saying they are the base model's; the source's big model differs (d_model 1024, d_ff 4096, P_drop 0.3 on EN-DE).",
-      "location": "## Position-wise feedforward network; ## Training configuration",
-      "sourceQuote": "positional encodings in both the encoder and decoder stacks. For the base model, we use a rate of",
-      "sourceLocator": "§5.4; Table 3",
-      "sourceId": "vaswani2017-attention",
-      "proposedFix": "Qualify the constants as base-model values.",
-      "resolution": null
-    }
-  ],
-  "runNote": "Batch 7 first pass"
+  "findings": [],
+  "omissions": [],
+  "runNote": "Batch 7: first pass, two fix rounds, final check"
 }

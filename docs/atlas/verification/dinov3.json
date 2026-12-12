@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "1592a80d5dd529a12b366b622128e1a3d91b588d1c1389deef5b67744cc3184e",
+  "pageHash": "77b7058f6036127b351cf5fe63d8d1c13f48bb054e9603b970c944f9f5a726dc",
   "sources": [
     {
       "id": "simeoni2025-dinov3",
@@ -53,10 +53,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 61,
+    "match": 64,
     "derived": 5,
-    "mismatch": 2,
-    "not-in-source": 2,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 1
   },
   "matches": [
@@ -157,6 +157,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c014",
+      "claim": "Phase 1 keeps the DINOv2 recipe ... with Sinkhorn-Knopp centering on the teacher branch. As in DINOv2, Sinkhorn-Knopp replaces DINO's original centering in both heads. DINOv3 adds a dedicated layer normalization ...",
+      "sourceQuote": "teacher softmax-centering step of DINO and iBot by the Sinkhorn-Knopp (SK) batch normalization",
+      "sourceLocator": "DINOv2 Sec. 4 (Sinkhorn-Knopp centering bullet)",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
       "id": "c015",
       "claim": "A dedicated layer normalization is applied to backbone outputs before loss computation, worth +0.2 ImageNet-1k kNN accuracy late in training, +1 mIoU on ADE20k, and −0.02 RMSE on NYUv2",
       "sourceQuote": "classification late in training (+0.2 accuracy) and improve dense performance (e.g. +1 mIoU on ADE20k",
@@ -192,6 +200,14 @@
       "id": "c019",
       "claim": "Local features are free to move provided the structure of similarities remains the same.",
       "sourceQuote": "features are free to move, provided the structure of similarities remains the same",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "The paper applies it late, after 1M iterations, for efficiency, and observes that it still repairs badly degraded local features.",
+      "sourceQuote": "we start only after 1M iterations",
       "sourceLocator": "Sec. 4.2",
       "sourceId": "simeoni2025-dinov3",
       "quoteVerified": true
@@ -273,6 +289,14 @@
       "claim": "Gram anchoring significantly influences the iBOT loss, causing it to decrease more rapidly, while leaving the DINO loss largely unaffected.",
       "sourceQuote": "influences the iBOT loss, causing it to decrease more rapidly",
       "sourceLocator": "Sec. 4.2, Fig. 7",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "LVD-1689M, the 1,689 million images curated from ~17 billion images, is the output of 5-level hierarchical k-means clustering ... with balanced sampling. During training it is mixed with a retrieval-curated part and raw ImageNet-1k, ImageNet-22k, and Mapillary data.",
+      "sourceQuote": "This results in a curated subset of 1,689",
+      "sourceLocator": "Sec. 3.1 Data Collection and Curation",
       "sourceId": "simeoni2025-dinov3",
       "quoteVerified": true
     },
@@ -398,7 +422,7 @@
     },
     {
       "id": "c051",
-      "claim": "COCO detection, frozen backbone, Plain-DETR at 100M trainable: mAP 66.1, ahead of EVA-02 + Co-DETR (65.9 with TTA, 300M trainable) and PEspatial + DETA (66.0 with TTA, 2B trainable)",
+      "claim": "COCO detection, frozen backbone, Plain-DETR at 100M trainable: mAP 66.1 with TTA (65.6 single-scale), ahead of EVA-02 + Co-DETR (65.9 with TTA, 300M trainable) and PEspatial + DETA (66.0 with TTA, 2B trainable)",
       "sourceQuote": "100M 100M 65.6 66.1 66.4 36.8",
       "sourceLocator": "Tab. 10",
       "sourceId": "simeoni2025-dinov3",
@@ -598,62 +622,6 @@
   ],
   "findings": [
     {
-      "id": "c014",
-      "claim": "Phase 1 keeps the DINOv2 recipe ... with Sinkhorn-Knopp centering on the teacher branch. Two changes accompany it. Sinkhorn-Knopp replaces DINO's original centering in both heads.",
-      "location": "Architecture, Pretraining objective",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "teacher softmax-centering step of DINO and iBot by the Sinkhorn-Knopp (SK) batch normalization",
-      "sourceLocator": "DINOv2 Sec. 4 (Sinkhorn-Knopp centering bullet)",
-      "sourceId": "oquab2023-dinov2",
-      "quoteVerified": true,
-      "note": "Page lists Sinkhorn-Knopp as one of 'two changes' accompanying the DINOv2 recipe, while also saying the recipe already has it. DINOv2 already replaced DINO/iBOT centering with SK; DINOv3 Sec. 3.2 ('We also replace the centering from DINO with the Sinkhorn-Knopp from SwAV ... in both objectives') states it relative to DINO, not as a change over DINOv2. The only new item relative to DINOv2 in that paragraph is the dedicated layer norm.",
-      "proposedFix": "Drop 'Two changes accompany it' framing: state that, as in DINOv2, Sinkhorn-Knopp replaces DINO's centering in both objectives, and that DINOv3 adds a dedicated layer norm on backbone outputs.",
-      "resolution": null
-    },
-    {
-      "id": "c020",
-      "claim": "This is why the term can be applied late, after global features are fully formed, without destroying them.",
-      "location": "Gram anchoring definition",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "simeoni2025-dinov3",
-      "quoteVerified": null,
-      "note": "The paper does not give this causal argument. It says the loss could be applied early but starts after 1M iterations for efficiency, and observes that the late application 'still manages to repair very degraded local features'.",
-      "proposedFix": "Replace with: 'The paper applies it late, after 1M iterations, for efficiency, and observes that it still repairs badly degraded local features.'",
-      "resolution": null
-    },
-    {
-      "id": "c027",
-      "claim": "giving a refinement phase of roughly 30k iterations",
-      "location": "Architecture, Gram anchoring",
-      "verdict": "not-in-source",
-      "category": "derivation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "simeoni2025-dinov3",
-      "quoteVerified": null,
-      "note": "The paper never states the refinement-phase length for the web 7B model. Three updates spaced 10k apart imply at least 30k iterations, not a total; Fig. 7c's Gram-loss axis spans 1M to 1.05M. (The satellite model uses '10k iterations using Gram regularization', Sec. 8.1.)",
-      "proposedFix": "Drop 'giving a refinement phase of roughly 30k iterations', or say 'the length of the refinement phase is not stated'.",
-      "resolution": null
-    },
-    {
-      "id": "c033",
-      "claim": "LVD-1689M holds 1,689 million images, curated from ... ~17 billion images. Curation combines 5-level hierarchical k-means ... with retrieval-based curation and raw ImageNet-1k, ImageNet-22k, and Mapillary data.",
-      "location": "Architecture, Data",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "This results in a curated subset of 1,689",
-      "sourceLocator": "Sec. 3.1 Data Collection and Curation",
-      "sourceId": "simeoni2025-dinov3",
-      "quoteVerified": true,
-      "note": "Sec. 3.1 names only the hierarchical k-means + balanced-sampling part 'LVD-1689M'; the retrieval part and raw datasets are separate parts mixed in by the sampler. The page presents LVD-1689M as the product of all three. (The paper itself is loose: Tab. 1 and Sec. 8.2 use 'LVD-1689M' for the full mix.)",
-      "proposedFix": "Say the k-means + balanced-sampling part is LVD-1689M (1,689M images), mixed during training with a retrieval-curated part and raw ImageNet-1k, ImageNet-22k and Mapillary.",
-      "resolution": null
-    },
-    {
       "id": "c049",
       "claim": "implementations[]: official repo facebookresearch/dinov3 @ 6876159, pytorch, DINOv3 License (bespoke), weights DINOv3 License; ships distilled ViT and ConvNeXt checkpoints alongside the teacher",
       "location": "frontmatter implementations; Implementations section",
@@ -668,17 +636,6 @@
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The COCO 66.1 mAP is DINOv3's test-time-augmentation figure (single-scale 65.6). The page labels the competitors' numbers 'with TTA' but not DINOv3's, which invites reading 66.1 as single-scale.",
-      "location": "Assessment, Strengths bullet 1",
-      "sourceQuote": "100M 100M 65.6 66.1 66.4 36.8",
-      "sourceLocator": "Tab. 10",
-      "sourceId": "simeoni2025-dinov3",
-      "proposedFix": "Write 'mAP 66.1 with TTA (65.6 single-scale)'.",
-      "resolution": null
-    }
-  ],
-  "runNote": "Batch 7 first pass"
+  "omissions": [],
+  "runNote": "Batch 7: first pass, two fix rounds, final check"
 }

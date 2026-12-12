@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "5eb9f921bd328eae7fa6ffaa66df2356446d3740ac11b4f1c372f4d37e566a3c",
+  "pageHash": "9dcd44896fbee1ff8821050c0bf1ddb8a1aa4b158978d7aa3a8bfe56a869017f",
   "sources": [
     {
       "id": "touvron2020-deit",
@@ -83,10 +83,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 56,
+    "match": 65,
     "derived": 0,
-    "mismatch": 6,
-    "not-in-source": 2,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 4
   },
   "matches": [
@@ -124,10 +124,26 @@
     },
     {
       "id": "c005",
-      "claim": "on a single node with 4 GPUs in three days",
-      "sourceQuote": "with no external data. They are learned on a single node with 4 GPUs in",
-      "sourceLocator": "Sec. 1, contributions",
+      "claim": "on a single 8-GPU node in two to three days",
+      "sourceQuote": "In this paper, we train a vision transformer on a single 8-GPU node in two",
+      "sourceLocator": "Sec. 1",
       "sourceId": "touvron2020-deit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "ViT as published required large-scale pretraining (ImageNet-21k or JFT-300M, 14M–300M images) to be competitive",
+      "sourceQuote": "pre-trained on the public ImageNet-21k dataset or the in-house JFT-300M dataset, ViT approaches",
+      "sourceLocator": "ViT Sec. 1 (Introduction)",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "ViT's own requirement for large-scale pretraining (ImageNet-21k / JFT-300M) is replaced by a training recipe on ImageNet-1k alone.",
+      "sourceQuote": "pre-trained on the public ImageNet-21k dataset or the in-house JFT-300M dataset, ViT approaches",
+      "sourceLocator": "ViT Sec. 1 (Introduction)",
+      "sourceId": "dosovitskiy2020-vit",
       "quoteVerified": true
     },
     {
@@ -388,7 +404,7 @@
     },
     {
       "id": "c041",
-      "claim": "A full run is 53 hours of pre-training plus optionally 20 hours of fine-tuning.",
+      "claim": "For DeiT-B, a full run is 53 hours of pre-training on a single 8-GPU node plus optionally 20 hours of fine-tuning.",
       "sourceQuote": "to three days (53 hours of pre-training, and optionally 20 hours of fine-tuning)",
       "sourceLocator": "Sec. 1",
       "sourceId": "touvron2020-deit",
@@ -475,6 +491,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c054",
+      "claim": "Training cost: DeiT-B takes 53 hours of pre-training on a single 8-GPU node (optionally 20 hours of fine-tuning); DeiT-S and DeiT-Ti train in under 3 days on 4 GPUs.",
+      "sourceQuote": "DeiT-S and DeiT-Ti are trained in less than 3 days on 4 GPU.",
+      "sourceLocator": "Sec. 6, Training time",
+      "sourceId": "touvron2020-deit",
+      "quoteVerified": true
+    },
+    {
       "id": "c055",
       "claim": "Transfer: DeiT-B⚗↑384 reaches CIFAR-10 99.2%, CIFAR-100 91.4%, Flowers 98.9%, Stanford Cars 93.9%, iNaturalist-18 80.1%, iNaturalist-19 83.0%.",
       "sourceQuote": "DeiT-B⚗ ↑384                84.4       99.2         91.4      98.9     93.9      80.1      83.0       85.9",
@@ -491,10 +515,26 @@
       "quoteVerified": true
     },
     {
+      "id": "c057",
+      "claim": "The reference RegNetY-16GF (84M parameters, 82.9% top-1) was itself trained with the same data and augmentation as DeiT.",
+      "sourceQuote": "that we trained with the same data and same data-augmentation as DeiT. This",
+      "sourceLocator": "Sec. 5.2, Convnets teachers",
+      "sourceId": "touvron2020-deit",
+      "quoteVerified": true
+    },
+    {
       "id": "c058",
       "claim": "Undistilled DeiT still trains and reaches 81.8% at 224 px, so this is a soft rather than hard precondition.",
       "sourceQuote": "DeiT– no distillation        3      7       72.2   79.8   81.8    83.1",
       "sourceLocator": "Table 3",
+      "sourceId": "touvron2020-deit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Disabling random erasing or stochastic depth (others unchanged, hyper-parameters not re-tuned) made training fail: 4.3% and 3.4% pre-training top-1, 0.1% after fine-tuning (Table 8, flagged as possibly due to unadapted hyper-parameters). Disabling repeated augmentation drops DeiT-B to 76.5% / 77.4%.",
+      "sourceQuote": "adamw            adamw           3              7        3       3        3          3              7              7           7                  76.5                 77.4",
+      "sourceLocator": "Table 8 (PDF p. 15), regularization group",
       "sourceId": "touvron2020-deit",
       "quoteVerified": true
     },
@@ -515,10 +555,34 @@
       "quoteVerified": true
     },
     {
+      "id": "c062",
+      "claim": "Fine-tuning at a different resolution requires interpolating the positional embeddings; DeiT uses bicubic interpolation because it approximately preserves their norm.",
+      "sourceQuote": "lation that approximately preserves the norm of the vectors, before fine-tuning",
+      "sourceLocator": "Sec. 6, Fine-tuning at different resolution",
+      "sourceId": "touvron2020-deit",
+      "quoteVerified": true
+    },
+    {
       "id": "c063",
       "claim": "Bilinear interpolation reduces their l2-norm relative to neighbours and produces a significant accuracy drop if used without fine-tuning.",
       "sourceQuote": "These low-norm vectors are not adapted to the pre-trained",
       "sourceLocator": "Sec. 6, Fine-tuning at different resolution",
+      "sourceId": "touvron2020-deit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "The best DeiT variant at 85.2% still trails the cited ViT-H/14 JFT-300M result (88.55%, fine-tuned at 518 px).",
+      "sourceQuote": "higher resolution: 512 for ViT-L/16 and 518 for ViT-H/14, and also used Polyak & Juditsky (1992)",
+      "sourceLocator": "ViT Sec. 4.2 (fine-tuning details for Table 2)",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "The Table 8 ablations keep the default hyper-parameters fixed, which may be suboptimal.",
+      "sourceQuote": "hyper-parameters are fixed according to Table 9, and may be suboptimal.",
+      "sourceLocator": "Table 8 caption",
       "sourceId": "touvron2020-deit",
       "quoteVerified": true
     },
@@ -537,38 +601,18 @@
       "sourceLocator": "Swin Sec. 4.1, Table 1(a); Sec. 4.2 Comparison to DeiT",
       "sourceId": "liu2021-swin",
       "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "The distilled 384 px fine-tuning additionally uses a teacher at the same target resolution, typically obtained from the lower-resolution teacher by the method of Touvron et al.; true labels only lower the performance (Sec. 4, fine-tuning with distillation).",
+      "sourceQuote": "same target resolution, typically obtained from the lower-resolution teacher by",
+      "sourceLocator": "Sec. 4, Fine-tuning with distillation",
+      "sourceId": "touvron2020-deit",
+      "quoteVerified": true
     }
   ],
   "derived": [],
   "findings": [
-    {
-      "id": "c006",
-      "claim": "ViT as published required a 300M-image curated corpus (JFT-300M) to be competitive",
-      "location": "Motivation, para 1",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "pre-trained on the public ImageNet-21k dataset or the in-house JFT-300M dataset, ViT approaches",
-      "sourceLocator": "ViT Sec. 1 (Introduction)",
-      "sourceId": "dosovitskiy2020-vit",
-      "quoteVerified": true,
-      "note": "Page says ViT needed JFT-300M (300M images); ViT itself reports that pre-training on ImageNet-21k (14M images) or JFT-300M (\"larger datasets (14M-300M images)\") makes ViT approach or beat the state of the art. DeiT only says 'a pre-training phase on a large volume of curated data is required'.",
-      "proposedFix": "ViT as published required large-scale pre-training (ImageNet-21k or JFT-300M, 14M–300M images) to be competitive",
-      "resolution": null
-    },
-    {
-      "id": "c007",
-      "claim": "ViT's own requirement for JFT-300M-scale pretraining is replaced by a training recipe on ImageNet-1k alone.",
-      "location": "Assessment, What DeiT introduced, bullet 1",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "pre-trained on the public ImageNet-21k dataset or the in-house JFT-300M dataset, ViT approaches",
-      "sourceLocator": "ViT Sec. 1 (Introduction)",
-      "sourceId": "dosovitskiy2020-vit",
-      "quoteVerified": true,
-      "note": "Same issue as c006: ViT's requirement is large-scale pre-training, which ViT shows is met by ImageNet-21k (14M) as well as JFT-300M.",
-      "proposedFix": "ViT's own requirement for large-scale pre-training (ImageNet-21k / JFT-300M) is replaced by ...",
-      "resolution": null
-    },
     {
       "id": "c021",
       "claim": "RandAugment at magnitude 9 and probability 0.5",
@@ -612,90 +656,6 @@
       "resolution": null
     },
     {
-      "id": "c054",
-      "claim": "Training cost is a single node with 4 GPUs for three days — 53 hours of pre-training, optionally 20 hours of fine-tuning.",
-      "location": "Assessment, Strengths",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "In this paper, we train a vision transformer on a single 8-GPU node in two",
-      "sourceLocator": "Sec. 1",
-      "sourceId": "touvron2020-deit",
-      "quoteVerified": true,
-      "note": "Page attaches the 53 h + 20 h figures to a 4-GPU node. The paper gives 53 h pre-training for DeiT-B on a single 8-GPU node and 20 h fine-tuning on a single node (8 GPU); the 4-GPU / under-3-days figure is for DeiT-S and DeiT-Ti ('DeiT-S and DeiT-Ti are trained in less than 3 days on 4 GPU').",
-      "proposedFix": "Training cost: DeiT-B takes 53 hours of pre-training on a single 8-GPU node (optionally 20 hours of fine-tuning); DeiT-S and DeiT-Ti train in under 3 days on 4 GPUs.",
-      "resolution": null
-    },
-    {
-      "id": "c057",
-      "claim": "The reference RegNetY-16GF ... must itself be trained with matching data augmentation.",
-      "location": "Assessment, Limitations bullet 1",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The paper states that its teacher was trained with the same data and data augmentation as DeiT (Sec. 5.2) but never states this as a requirement or tests a teacher trained differently.",
-      "proposedFix": "The reference RegNetY-16GF teacher was itself trained with the same data and augmentation as DeiT.",
-      "resolution": null
-    },
-    {
-      "id": "c059",
-      "claim": "Disabling either stochastic depth or repeated augmentation while keeping everything else collapses training to 3.4–4.3% pre-training top-1 and 0.1% after fine-tuning.",
-      "location": "Assessment, Limitations bullet 2",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "adamw            adamw           3              7        3       3        3          3              7              7           7                  76.5                 77.4",
-      "sourceLocator": "Table 8 (PDF p. 15), regularization group",
-      "sourceId": "touvron2020-deit",
-      "quoteVerified": true,
-      "note": "Rendered PDF Table 8: the 4.3* row has Erasing ✗, the 3.4* row has Stoch. Depth ✗, and the row with Repeated Aug ✗ scores 76.5 / 77.4, not a collapse. So the collapse is from disabling random erasing (4.3%) or stochastic depth (3.4%); disabling repeated augmentation costs ~5 points. The paper also flags the starred runs as 'did not train well, possibly because hyper-parameters are not adapted'.",
-      "proposedFix": "Disabling random erasing or stochastic depth (others unchanged, hyper-parameters not re-tuned) made training fail (4.3% / 3.4% pre-training top-1, 0.1% after fine-tuning); disabling repeated augmentation drops DeiT-B to 76.5% / 77.4%.",
-      "resolution": null
-    },
-    {
-      "id": "c062",
-      "claim": "Fine-tuning at a different resolution requires bicubic interpolation of the positional embeddings.",
-      "location": "Assessment, Limitations bullet 4",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "scaling technique, like bilinear interpolation, could be used. However, a bilin-",
-      "sourceLocator": "Sec. 6, Fine-tuning at different resolution",
-      "sourceId": "touvron2020-deit",
-      "quoteVerified": true,
-      "note": "The paper says interpolation of the positional embeddings is needed and that 'in principle any classical image scaling technique ... could be used'; it adopts bicubic because it approximately preserves the norm. Bicubic is DeiT's choice, not a requirement.",
-      "proposedFix": "Fine-tuning at a different resolution requires interpolating the positional embeddings; DeiT uses bicubic interpolation because it approximately preserves their norm.",
-      "resolution": null
-    },
-    {
-      "id": "c064",
-      "claim": "The best DeiT variant at 85.2% still trails the cited ViT-H/14 JFT-300M result at 512 px (88.55%).",
-      "location": "Assessment, Limitations bullet 5",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "higher resolution: 512 for ViT-L/16 and 518 for ViT-H/14, and also used Polyak & Juditsky (1992)",
-      "sourceLocator": "ViT Sec. 4.2 (fine-tuning details for Table 2)",
-      "sourceId": "dosovitskiy2020-vit",
-      "quoteVerified": true,
-      "note": "88.55% matches (ViT Table 2, DeiT Sec. 5.2). The resolution: DeiT's text says 'ViT-H ... at resolution 512', but ViT's own paper fine-tuned ViT-H/14 at 518 for that result. The page copies DeiT's figure; the method's own source says 518.",
-      "proposedFix": "... trails the cited ViT-H/14 JFT-300M result (88.55%, fine-tuned at 518 px).",
-      "resolution": null
-    },
-    {
-      "id": "c065",
-      "claim": "The ablations are DeiT-B/ImageNet-1k specific and are not expected to transfer unmodified to other architectures or dataset scales.",
-      "location": "Assessment, Limitations bullet 5",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No statement in the paper about transferability of the ablations to other architectures or dataset scales. Closest: Table 8 caption 'hyper-parameters are fixed according to Table 9, and may be suboptimal'.",
-      "proposedFix": "Remove, or restate as the Table 8 caveat that ablation hyper-parameters are fixed and may be suboptimal.",
-      "resolution": null
-    },
-    {
       "id": "c068",
       "claim": "Touvron et al. ... ICML, 2021; Hinton et al. ... NeurIPS Deep Learning Workshop, 2014",
       "location": "References 1 and 3",
@@ -710,27 +670,6 @@
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "Distilled fine-tuning at 384 px (the DeiT-B⚗↑384 84.5%/85.2% results) uses a teacher at the same target resolution, obtained from the low-resolution teacher by FixRes; using true labels only at fine-tuning lowers performance. The page presents the ↑384 distilled numbers without this precondition.",
-      "location": "Architecture, Distillation token / Limitations bullet 1",
-      "sourceQuote": "same target resolution, typically obtained from the lower-resolution teacher by",
-      "sourceLocator": "Sec. 4, Fine-tuning with distillation",
-      "sourceId": "touvron2020-deit",
-      "proposedFix": "Add: distilled fine-tuning at higher resolution needs a teacher at the target resolution (obtained via FixRes).",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "The collapsed ablation runs (4.3*, 3.4*) are flagged by the paper as possibly due to hyper-parameters not being adapted, and all Table 8 ablations keep Table 9 hyper-parameters fixed ('may be suboptimal'). The page presents the collapse as proof that the recipe is load-bearing without this caveat.",
-      "location": "Assessment, Limitations bullet 2",
-      "sourceQuote": "indicates that the model did not train well, possibly because hyper-parameters are not adapted.",
-      "sourceLocator": "Table 8 caption",
-      "sourceId": "touvron2020-deit",
-      "proposedFix": "Add the caveat that ablation runs were not re-tuned.",
-      "resolution": null
-    }
-  ],
-  "runNote": "Batch 7 first pass"
+  "omissions": [],
+  "runNote": "Batch 7: first pass, two fix rounds, final check"
 }

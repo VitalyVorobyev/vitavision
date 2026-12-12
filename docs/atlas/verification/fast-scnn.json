@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "d5e28cb26dcf180b856ed460700cefd1e13568920253b7f4499f4cebc6322ba0",
+  "pageHash": "68d76f588abb8e6bf302c373cce10d88ade901cd76e2e7e36a04c207c68f8ddf",
   "sources": [
     {
       "id": "poudel2019-fast-scnn",
@@ -56,7 +56,7 @@
     "match": 36,
     "derived": 5,
     "mismatch": 0,
-    "not-in-source": 2,
+    "not-in-source": 1,
     "unverifiable": 2
   },
   "matches": [
@@ -342,7 +342,7 @@
     },
     {
       "id": "c043",
-      "claim": "relation compared_with deeplab-semantic-segmentation (confidence high)",
+      "claim": "relation compared_with deeplab-semantic-segmentation (confidence medium; caution: \"Fast-SCNN cites DeepLab only as an offline (non-real-time) accuracy reference.\")",
       "sourceQuote": "and offline methods (PSPNet",
       "sourceLocator": "§4.2",
       "sourceId": "poudel2019-fast-scnn",
@@ -427,7 +427,7 @@
     },
     {
       "id": "c044",
-      "claim": "relation compared_with segformer (confidence medium)",
+      "claim": "relation compared_with segformer (confidence low; caution: \"Both real-time Cityscapes options; never benchmarked together in either paper.\")",
       "location": "frontmatter relations[2]",
       "verdict": "not-in-source",
       "category": "relation",
@@ -435,25 +435,11 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Fast-SCNN (2019) predates SegFormer; the SegFormer cache never mentions Fast-SCNN or BiSeNet (its real-time comparison is against ICNet, FCN/PSPNet/DeepLabV3+ with MobileNetV2). No cached source positions the two.",
-      "proposedFix": "Lower to confidence low with a caution (both real-time Cityscapes options, never benchmarked together), or remove.",
-      "resolution": null
-    },
-    {
-      "id": "c045",
-      "claim": "relation compared_with hrnet (confidence medium)",
-      "location": "frontmatter relations[3]",
-      "verdict": "not-in-source",
-      "category": "relation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The hrnet page's cached primary (sun2019-hrnet) is 'Deep High-Resolution Representation Learning for Human Pose Estimation'; it has no segmentation or Cityscapes experiments and never mentions Fast-SCNN, and Fast-SCNN does not mention HRNet. Under Rule B (different problem class for the cited primary) and with no source comparing them, the edge is unsupported.",
-      "proposedFix": "Remove the relation.",
+      "note": "Still no cached source positions the two methods together: SegFormer never mentions Fast-SCNN (its real-time comparison is against ICNet and MobileNetV2-based FCN/PSPNet/DeepLabV3+), and Fast-SCNN predates SegFormer. Each paper does present itself as a real-time Cityscapes segmenter, and the caution states the gap accurately, so confidence low is appropriate; no further change proposed.",
+      "proposedFix": null,
       "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "Batch 6: first pass, two fix rounds, final check"
+  "runNote": "Batch 6 relations decisions applied; relation items re-judged"
 }

@@ -1369,9 +1369,7 @@ export const contentGraph: ContentGraph = {
       ]
     },
     "felzenszwalb-graph-segmentation": {
-      "prerequisites": [
-        "energy-minimization"
-      ],
+      "prerequisites": [],
       "failureModes": [],
       "relations": []
     },
@@ -2241,7 +2239,7 @@ export const contentGraph: ContentGraph = {
         {
           "type": "compared_with",
           "target": "segformer",
-          "confidence": "medium",
+          "confidence": "low",
           "caution": "Editorial real-time peer pairing; neither paper benchmarks the other."
         },
         {
@@ -2252,7 +2250,7 @@ export const contentGraph: ContentGraph = {
         {
           "type": "compared_with",
           "target": "hrnet",
-          "confidence": "medium",
+          "confidence": "low",
           "caution": "Both target spatial-detail loss in dense prediction — HRNet via a maintained high-resolution branch, BiSeNet via the Spatial/Detail Path."
         },
         {
@@ -2354,7 +2352,7 @@ export const contentGraph: ContentGraph = {
         {
           "type": "compared_with",
           "target": "unet-segmentation",
-          "confidence": "high",
+          "confidence": "medium",
           "caution": "Same task, different mechanism — atrous backbone + multi-scale head + dense CRF vs symmetric encoder-decoder with skip concatenation."
         },
         {
@@ -2372,7 +2370,8 @@ export const contentGraph: ContentGraph = {
         {
           "type": "compared_with",
           "target": "fast-scnn",
-          "confidence": "high",
+          "confidence": "medium",
+          "caution": "Fast-SCNN cites DeepLab only as an offline (non-real-time) accuracy reference.",
           "mirrored": true
         },
         {
@@ -2651,17 +2650,14 @@ export const contentGraph: ContentGraph = {
         {
           "type": "compared_with",
           "target": "deeplab-semantic-segmentation",
-          "confidence": "high"
+          "confidence": "medium",
+          "caution": "Fast-SCNN cites DeepLab only as an offline (non-real-time) accuracy reference."
         },
         {
           "type": "compared_with",
           "target": "segformer",
-          "confidence": "medium"
-        },
-        {
-          "type": "compared_with",
-          "target": "hrnet",
-          "confidence": "medium"
+          "confidence": "low",
+          "caution": "Both real-time Cityscapes options; never benchmarked together in either paper."
         },
         {
           "type": "compared_with",
@@ -2784,7 +2780,7 @@ export const contentGraph: ContentGraph = {
         {
           "type": "compared_with",
           "target": "mobilesam",
-          "confidence": "medium",
+          "confidence": "low",
           "caution": "Both target lightweight on-device interactive segmentation: MobileSAM distils SAM's encoder into TinyViT (zero-shot, no mask correction); FocalClick is a small two-stage net with mask refinement.",
           "mirrored": true
         },
@@ -2856,20 +2852,14 @@ export const contentGraph: ContentGraph = {
         {
           "type": "compared_with",
           "target": "bisenet",
-          "confidence": "medium",
+          "confidence": "low",
           "caution": "Both target spatial-detail loss in dense prediction — HRNet via a maintained high-resolution branch, BiSeNet via the Spatial/Detail Path.",
           "mirrored": true
         },
         {
           "type": "compared_with",
-          "target": "fast-scnn",
-          "confidence": "medium",
-          "mirrored": true
-        },
-        {
-          "type": "compared_with",
           "target": "segformer",
-          "confidence": "high",
+          "confidence": "medium",
           "mirrored": true
         }
       ]
@@ -2957,16 +2947,10 @@ export const contentGraph: ContentGraph = {
       "failureModes": [],
       "relations": [
         {
-          "type": "learned_alternative_of",
-          "target": "felzenszwalb-deformable-parts",
-          "confidence": "medium",
-          "caution": "Mask R-CNN's CNN backbone, region proposals, and RoIAlign replace DPM's HOG features, root + part filters, and latent-SVM scoring; it also outputs per-instance masks beyond DPM's boxes."
-        },
-        {
           "type": "feeds_into",
           "target": "pointrend",
           "confidence": "medium",
-          "caution": "PointRend is a generic refinement module; Mask R-CNN is its primary instance-segmentation base, not its only one."
+          "caution": "PointRend replaces Mask R-CNN's mask head for instance segmentation; it also plugs into DeepLabV3/SemanticFPN for semantic segmentation."
         },
         {
           "type": "compared_with",
@@ -2987,7 +2971,7 @@ export const contentGraph: ContentGraph = {
         {
           "type": "feeds_into",
           "target": "sam",
-          "confidence": "high",
+          "confidence": "medium",
           "caution": "SAM's mask decoder is inspired by MaskFormer (v1 of this family) and DETR; Mask2Former itself is not named as a component."
         },
         {
@@ -3146,7 +3130,7 @@ export const contentGraph: ContentGraph = {
         {
           "type": "compared_with",
           "target": "focalclick",
-          "confidence": "medium",
+          "confidence": "low",
           "caution": "Both target lightweight on-device interactive segmentation: MobileSAM distils SAM's encoder into TinyViT (zero-shot, no mask correction); FocalClick is a small two-stage net with mask refinement."
         }
       ]
@@ -3295,7 +3279,7 @@ export const contentGraph: ContentGraph = {
           "caution": "RITM replaces interactive (click-seeded) graph-cut workflows; not all energy-min segmentation."
         },
         {
-          "type": "extended_by",
+          "type": "feeds_into",
           "target": "focalclick",
           "confidence": "high",
           "caution": "FocalClick adds Focus Crop + Progressive Merge for CPU-feasible mask correction; RITM remains the foundational feedforward click-based reference."
@@ -3319,17 +3303,12 @@ export const contentGraph: ContentGraph = {
         {
           "type": "learned_alternative_of",
           "target": "grabcut-iterative-segmentation",
-          "confidence": "high"
+          "confidence": "medium"
         },
         {
           "type": "learned_alternative_of",
           "target": "graph-cut-segmentation",
-          "confidence": "high"
-        },
-        {
-          "type": "learned_alternative_of",
-          "target": "felzenszwalb-graph-segmentation",
-          "confidence": "high"
+          "confidence": "medium"
         },
         {
           "type": "compared_with",
@@ -3361,8 +3340,8 @@ export const contentGraph: ContentGraph = {
         {
           "type": "feeds_into",
           "target": "focalclick",
-          "confidence": "high",
-          "caution": "SegFormer-B0 and SegFormer-B3 are explicit Segmentor backbones in FocalClick Table 3; the MiT encoder + all-MLP decoder is reused intact and the decoder logits feed FocalClick's Refiner."
+          "confidence": "medium",
+          "caution": "SegFormer-B0 and SegFormer-B3 are explicit Segmentor backbones in FocalClick Table 3; the MiT encoder + all-MLP decoder is reused and the decoder logits feed FocalClick's Refiner."
         },
         {
           "type": "compared_with",
@@ -3376,14 +3355,8 @@ export const contentGraph: ContentGraph = {
         },
         {
           "type": "compared_with",
-          "target": "unet-segmentation",
-          "confidence": "medium",
-          "caution": "U-Net is the encoder-decoder ancestor; SegFormer keeps the multi-scale-fuse idea but drops skip connections in favour of MLP-aggregating decoder."
-        },
-        {
-          "type": "compared_with",
           "target": "hrnet",
-          "confidence": "high"
+          "confidence": "medium"
         },
         {
           "type": "compared_with",
@@ -3394,14 +3367,15 @@ export const contentGraph: ContentGraph = {
         {
           "type": "compared_with",
           "target": "bisenet",
-          "confidence": "medium",
+          "confidence": "low",
           "caution": "Editorial real-time peer pairing; neither paper benchmarks the other.",
           "mirrored": true
         },
         {
           "type": "compared_with",
           "target": "fast-scnn",
-          "confidence": "medium",
+          "confidence": "low",
+          "caution": "Both real-time Cityscapes options; never benchmarked together in either paper.",
           "mirrored": true
         },
         {
@@ -3511,15 +3485,8 @@ export const contentGraph: ContentGraph = {
         {
           "type": "compared_with",
           "target": "deeplab-semantic-segmentation",
-          "confidence": "high",
-          "caution": "Same task, different mechanism — atrous backbone + multi-scale head + dense CRF vs symmetric encoder-decoder with skip concatenation.",
-          "mirrored": true
-        },
-        {
-          "type": "compared_with",
-          "target": "segformer",
           "confidence": "medium",
-          "caution": "U-Net is the encoder-decoder ancestor; SegFormer keeps the multi-scale-fuse idea but drops skip connections in favour of MLP-aggregating decoder.",
+          "caution": "Same task, different mechanism — atrous backbone + multi-scale head + dense CRF vs symmetric encoder-decoder with skip concatenation.",
           "mirrored": true
         }
       ]
@@ -4037,11 +4004,6 @@ export const contentGraph: ContentGraph = {
           "caution": "Paradigm-level replacement; the paper contrasts DPM only qualitatively (pyramid of filters vs pyramid of anchors, §3.1.1), with no DPM benchmark."
         },
         {
-          "slug": "mask-rcnn",
-          "confidence": "medium",
-          "caution": "Mask R-CNN's CNN backbone, region proposals, and RoIAlign replace DPM's HOG features, root + part filters, and latent-SVM scoring; it also outputs per-instance masks beyond DPM's boxes."
-        },
-        {
           "slug": "yolo-v1",
           "confidence": "high",
           "caution": "Replaces sliding-window deformable templates with single-pass CNN regression; reframes detection as regression rather than classification of proposals."
@@ -4078,12 +4040,7 @@ export const contentGraph: ContentGraph = {
       "generalises": [],
       "extending": [],
       "fedBy": [],
-      "hasLearnedAlternative": [
-        {
-          "slug": "sam",
-          "confidence": "high"
-        }
-      ]
+      "hasLearnedAlternative": []
     },
     "fischler-bolles-ransac": {
       "usedBy": [],
@@ -4176,7 +4133,7 @@ export const contentGraph: ContentGraph = {
         },
         {
           "slug": "sam",
-          "confidence": "high"
+          "confidence": "medium"
         }
       ]
     },
@@ -4194,7 +4151,7 @@ export const contentGraph: ContentGraph = {
         },
         {
           "slug": "sam",
-          "confidence": "high"
+          "confidence": "medium"
         }
       ]
     },
@@ -4893,13 +4850,7 @@ export const contentGraph: ContentGraph = {
       "usedBy": [],
       "affects": [],
       "generalises": [],
-      "extending": [
-        {
-          "slug": "ritm-interactive-segmentation",
-          "confidence": "high",
-          "caution": "FocalClick adds Focus Crop + Progressive Merge for CPU-feasible mask correction; RITM remains the foundational feedforward click-based reference."
-        }
-      ],
+      "extending": [],
       "fedBy": [
         {
           "slug": "hrnet",
@@ -4907,9 +4858,14 @@ export const contentGraph: ContentGraph = {
           "caution": "FocalClick is Segmentor-agnostic; HRNet+OCR (three of six variants) and SegFormer are its two example backbones."
         },
         {
-          "slug": "segformer",
+          "slug": "ritm-interactive-segmentation",
           "confidence": "high",
-          "caution": "SegFormer-B0 and SegFormer-B3 are explicit Segmentor backbones in FocalClick Table 3; the MiT encoder + all-MLP decoder is reused intact and the decoder logits feed FocalClick's Refiner."
+          "caution": "FocalClick adds Focus Crop + Progressive Merge for CPU-feasible mask correction; RITM remains the foundational feedforward click-based reference."
+        },
+        {
+          "slug": "segformer",
+          "confidence": "medium",
+          "caution": "SegFormer-B0 and SegFormer-B3 are explicit Segmentor backbones in FocalClick Table 3; the MiT encoder + all-MLP decoder is reused and the decoder logits feed FocalClick's Refiner."
         }
       ],
       "hasLearnedAlternative": []
@@ -5126,7 +5082,7 @@ export const contentGraph: ContentGraph = {
         {
           "slug": "mask-rcnn",
           "confidence": "medium",
-          "caution": "PointRend is a generic refinement module; Mask R-CNN is its primary instance-segmentation base, not its only one."
+          "caution": "PointRend replaces Mask R-CNN's mask head for instance segmentation; it also plugs into DeepLabV3/SemanticFPN for semantic segmentation."
         }
       ],
       "hasLearnedAlternative": []
@@ -5209,7 +5165,7 @@ export const contentGraph: ContentGraph = {
         },
         {
           "slug": "mask2former",
-          "confidence": "high",
+          "confidence": "medium",
           "caution": "SAM's mask decoder is inspired by MaskFormer (v1 of this family) and DETR; Mask2Former itself is not named as a component."
         },
         {
@@ -5488,7 +5444,6 @@ export const contentGraph: ContentGraph = {
     },
     "energy-minimization": {
       "usedBy": [
-        "felzenszwalb-graph-segmentation",
         "grabcut-iterative-segmentation",
         "graph-cut-segmentation"
       ],
@@ -5964,8 +5919,7 @@ export const contentGraph: ContentGraph = {
     "epnp": 2,
     "fast-corner-detector": 2,
     "loy-fast-radial-symmetry": 2,
-    "energy-minimization": 0,
-    "felzenszwalb-graph-segmentation": 1,
+    "felzenszwalb-graph-segmentation": 0,
     "fischler-bolles-ransac": 1,
     "stereo-rectification": 3,
     "fusiello-compact-rectification": 4,
@@ -5975,6 +5929,7 @@ export const contentGraph: ContentGraph = {
     "convolutional-neural-network": 1,
     "geometric-bev": 2,
     "gp-checkerboard-enhancement": 2,
+    "energy-minimization": 0,
     "grabcut-iterative-segmentation": 1,
     "graph-cut-segmentation": 1,
     "harris-corner-detector": 3,

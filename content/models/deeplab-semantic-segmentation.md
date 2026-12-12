@@ -13,7 +13,7 @@ failureModes: []
 relations:
   - type: compared_with
     target: unet-segmentation
-    confidence: high
+    confidence: medium
     caution: "Same task, different mechanism — atrous backbone + multi-scale head + dense CRF vs symmetric encoder-decoder with skip concatenation."
   - type: feeds_into
     target: mobilenetv3

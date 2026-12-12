@@ -15,8 +15,8 @@ failureModes: []
 relations:
   - type: feeds_into
     target: focalclick
-    confidence: high
-    caution: "SegFormer-B0 and SegFormer-B3 are explicit Segmentor backbones in FocalClick Table 3; the MiT encoder + all-MLP decoder is reused intact and the decoder logits feed FocalClick's Refiner."
+    confidence: medium
+    caution: "SegFormer-B0 and SegFormer-B3 are explicit Segmentor backbones in FocalClick Table 3; the MiT encoder + all-MLP decoder is reused and the decoder logits feed FocalClick's Refiner."
   - type: compared_with
     target: fcn-semantic-segmentation
     confidence: high
@@ -24,12 +24,8 @@ relations:
     target: deeplab-semantic-segmentation
     confidence: high
   - type: compared_with
-    target: unet-segmentation
-    confidence: medium
-    caution: "U-Net is the encoder-decoder ancestor; SegFormer keeps the multi-scale-fuse idea but drops skip connections in favour of MLP-aggregating decoder."
-  - type: compared_with
     target: hrnet
-    confidence: high
+    confidence: medium
   - type: compared_with
     target: mask2former
     confidence: medium

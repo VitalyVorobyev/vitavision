@@ -14,13 +14,10 @@ failureModes: []
 relations:
   - type: learned_alternative_of
     target: grabcut-iterative-segmentation
-    confidence: high
+    confidence: medium
   - type: learned_alternative_of
     target: graph-cut-segmentation
-    confidence: high
-  - type: learned_alternative_of
-    target: felzenszwalb-graph-segmentation
-    confidence: high
+    confidence: medium
   - type: compared_with
     target: ritm-interactive-segmentation
     confidence: medium

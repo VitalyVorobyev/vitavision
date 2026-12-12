@@ -17,13 +17,12 @@ relations:
     confidence: high
   - type: compared_with
     target: deeplab-semantic-segmentation
-    confidence: high
+    confidence: medium
+    caution: "Fast-SCNN cites DeepLab only as an offline (non-real-time) accuracy reference."
   - type: compared_with
     target: segformer
-    confidence: medium
-  - type: compared_with
-    target: hrnet
-    confidence: medium
+    confidence: low
+    caution: "Both real-time Cityscapes options; never benchmarked together in either paper."
 sources:
   primary: poudel2019-fast-scnn
   references:

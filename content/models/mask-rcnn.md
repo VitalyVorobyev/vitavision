@@ -11,14 +11,10 @@ arch_family: cnn
 prerequisites: []
 failureModes: []
 relations:
-  - type: learned_alternative_of
-    target: felzenszwalb-deformable-parts
-    confidence: medium
-    caution: "Mask R-CNN's CNN backbone, region proposals, and RoIAlign replace DPM's HOG features, root + part filters, and latent-SVM scoring; it also outputs per-instance masks beyond DPM's boxes."
   - type: feeds_into
     target: pointrend
     confidence: medium
-    caution: "PointRend is a generic refinement module; Mask R-CNN is its primary instance-segmentation base, not its only one."
+    caution: "PointRend replaces Mask R-CNN's mask head for instance segmentation; it also plugs into DeepLabV3/SemanticFPN for semantic segmentation."
 sources:
   primary: he2017-maskrcnn
   references:

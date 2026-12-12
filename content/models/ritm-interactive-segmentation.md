@@ -21,7 +21,7 @@ relations:
     target: graph-cut-segmentation
     confidence: high
     caution: "RITM replaces interactive (click-seeded) graph-cut workflows; not all energy-min segmentation."
-  - type: extended_by
+  - type: feeds_into
     target: focalclick
     confidence: high
     caution: "FocalClick adds Focus Crop + Progressive Merge for CPU-feasible mask correction; RITM remains the foundational feedforward click-based reference."

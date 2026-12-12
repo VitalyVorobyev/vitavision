@@ -15,14 +15,14 @@ failureModes: []
 relations:
   - type: compared_with
     target: segformer
-    confidence: medium
+    confidence: low
     caution: "Editorial real-time peer pairing; neither paper benchmarks the other."
   - type: compared_with
     target: deeplab-semantic-segmentation
     confidence: high
   - type: compared_with
     target: hrnet
-    confidence: medium
+    confidence: low
     caution: "Both target spatial-detail loss in dense prediction — HRNet via a maintained high-resolution branch, BiSeNet via the Spatial/Detail Path."
 sources:
   primary: yu2018-bisenet

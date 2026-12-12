@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "d740ebb9954ac62cb0a8d271b49729e63bfa79bab86e25e58a24ca080ca312e4",
+  "pageHash": "47d969b946ca4655179e5bab366877cdeeffca00a56111cb71ab71019151a793",
   "sources": [
     {
       "id": "zhang2023-mobilesam",
@@ -49,9 +49,9 @@
   "status": "verified-with-findings",
   "counts": {
     "match": 50,
-    "derived": 11,
+    "derived": 12,
     "mismatch": 0,
-    "not-in-source": 2,
+    "not-in-source": 1,
     "unverifiable": 2
   },
   "matches": [
@@ -555,6 +555,15 @@
       "sourceId": "zhang2023-mobilesam",
       "quoteVerified": true,
       "note": "Checked: v1's only ablation (Table 4) varies batch size/epochs/iterations; no stride ablation appears. Correct."
+    },
+    {
+      "id": "c067",
+      "claim": "relation compared_with focalclick (confidence low); caution: 'Both target lightweight on-device interactive segmentation: MobileSAM distils SAM's encoder into TinyViT (zero-shot, no mask correction); FocalClick is a small two-stage net with mask refinement.'",
+      "sourceQuote": "Fig. 7d shows additional baselines, SimpleClick [65] and",
+      "sourceLocator": "SAM §7.1 (Fig. 7d: SAM vs SimpleClick and FocalClick, point-prompted interactive segmentation)",
+      "sourceId": "kirillov2023-sam",
+      "quoteVerified": true,
+      "note": "No cached source compares MobileSAM and FocalClick directly. Derived: SAM's paper benchmarks SAM against FocalClick for point-prompted segmentation, and MobileSAM keeps SAM's pipeline and only swaps the encoder (v1 §5: 'pipeline of the original SAM and just replaces the image encoder'), so a peer practitioner choice holds indirectly; confidence low matches this indirect support. The caution is accurate per chen2022-focalclick ('two fast inferences on small crops'; Interactive Mask Correction; low-power devices)."
     }
   ],
   "findings": [
@@ -599,22 +608,8 @@
       "note": "Still unsupported by the source, but now explicitly labelled as editorial inference with the source's silence stated; acceptable as written.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c067",
-      "claim": "relation compared_with focalclick (confidence medium); caution: 'Both target lightweight on-device interactive segmentation: MobileSAM distils SAM's encoder into TinyViT (zero-shot, no mask correction); FocalClick is a small two-stage net with mask refinement.'",
-      "location": "frontmatter relations[0]",
-      "verdict": "not-in-source",
-      "category": "relation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "kirillov2023-sam",
-      "quoteVerified": null,
-      "note": "Neither MobileSAM paper mentions FocalClick or click-based interactive segmentation; FocalClick (2022) predates MobileSAM. The only cached source placing the two families together is SAM itself ('Fig. 7d shows additional baselines, SimpleClick [65] and FocalClick [17]', §7.1), i.e. SAM vs FocalClick, not MobileSAM. The caution's FocalClick description is accurate per chen2022-focalclick ('we decompose the slow prediction on the entire image into two fast inferences on small crops'; Interactive Mask Correction; aimed at low-power devices), so the practitioner-choice framing (both lightweight point/click-prompted segmentation on low-power devices) is plausible but unsupported by any source comparing them.",
-      "proposedFix": "Lower to confidence: low (no source compares them), or move the compared_with edge to the sam page where SAM's own paper benchmarks against FocalClick.",
-      "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "Batch 6: first pass, two fix rounds, final check"
+  "runNote": "Batch 6 relations decisions applied; relation items re-judged"
 }

@@ -38,14 +38,14 @@ For PASCAL VOC: S=7, B=2, C=20, giving a prediction tensor of
 7×7×(2·5+20) = 7×7×30 (paper §2, Figure 2 caption / §2.1).
 
 The backbone is a GoogLeNet-inspired CNN: 24 conv layers + 2 FC layers,
-with alternating 1×1 reduction layers followed by 3×3 conv layers (paper §2.1,
-Figure 3). Fast YOLO uses 9 conv layers. The final layer uses a linear
+with 1×1 reduction layers alternating with 3×3 conv layers after a 7×7 stem
+(paper §2.1, Figure 3). Fast YOLO uses 9 conv layers. The final layer uses a linear
 activation; all other layers use a leaky ReLU:
 
   φ(x) = x         if x > 0
           0.1x      otherwise          (paper §2.2, eq. 2)
 
-At test time, per-cell class-specific confidence scores are:
+At test time, per-box class-specific confidence scores are:
 Pr(Class_i) × IOU_pred^truth = Pr(Class_i | Object) × Pr(Object) × IOU_pred^truth
 (paper §2, eq. 1)
 
@@ -55,7 +55,8 @@ size (√w, √h) errors for responsible predictors; one term penalizes
 confidence errors for object-containing cells; one term with weight
 λ_noobj=0.5 penalizes confidence errors for empty cells; one term penalizes
 class probability errors. Width and height are parametrized as √w and √h to
-reduce the gradient imbalance between large and small boxes (paper §2.2).
+partially address the equal weighting of large and small box errors (paper §2.2);
+the loss still treats them alike (paper §2.4).
 
 Pretraining uses the first 20 conv layers on ImageNet 224×224, then detection
 fine-tuning doubles input resolution to 448×448 (paper §2.1 Figure 3 caption
@@ -174,7 +175,7 @@ Primary source: this paper
 **Architecture**
 - S×S grid (S=7 for VOC), B=2 boxes per cell, C=20 classes → 7×7×30 output
   tensor.
-- 24 conv layers + 2 FC layers; alternating 1×1 reduction + 3×3 conv blocks
+- 24 conv layers + 2 FC layers; 1×1 reduction layers alternating with 3×3 conv layers after a 7×7 stem
   (GoogLeNet-inspired, no Inception modules).
 - Fast YOLO variant: 9 conv layers, same output head.
 - Confidence score: Pr(Object) × IOU_pred^truth; class-specific score at test
@@ -211,7 +212,7 @@ relations:
   - type: compared_with
     target: faster-rcnn
     confidence: high
-    caution: "YOLO trades localization accuracy and small-object recall for ~3× throughput; same era, different design point."
+    caution: "YOLO trades ~10 mAP for ~6× the speed of VGG-16 Faster R-CNN (2.5× vs the ZF variant); same era, different design point."
   - type: learned_alternative_of
     target: felzenszwalb-deformable-parts
     confidence: high

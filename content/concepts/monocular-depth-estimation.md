@@ -26,16 +26,16 @@ Monocular depth estimation recovers a dense per-pixel depth map from a single RG
 - **Relative (affine-invariant) depth** — the output is defined up to an unknown per-image scale $s > 0$ and shift $t \in \mathbb{R}$, typically expressed in disparity space $d = 1/z$ to linearise the relationship with stereo annotations. Predictions are meaningful for scene understanding, surface-distance ranking, and novel-view synthesis, but cannot serve metric measurement without post-hoc calibration.
 - **Metric depth** — the output carries absolute scale in metres. This requires either camera conditioning (injecting known intrinsics into the model) or supervised fine-tuning on metric ground truth (LiDAR, structured light) with a known camera.
 
-MiDaS, Depth Anything, and Depth Anything V2 produce relative depth by design. Depth Anything 3 extends the framework to jointly predict depth and per-pixel ray maps, enabling metrically consistent reconstruction from any number of views.
+MiDaS, Depth Anything, and Depth Anything V2 produce relative depth by design. Depth Anything 3 extends the framework to jointly predict depth and per-pixel ray maps, enabling spatially consistent reconstruction (up to a global scale) from any number of views; metric output comes from a separate DA3-metric model that uses canonical camera-space focal-length rescaling (lin2025-depth-anything-3, §4.4).
 
 **Decision table.** The four models surveyed here chart the lineage from MiDaS through the Depth Anything family:
 
 | Model | Output | Training signal | When to reach for it |
 |---|---|---|---|
-| MiDaS | Relative affine-invariant disparity | Pareto-mixed datasets (stereo, SfM, LiDAR, RGB-D) | General-purpose relative depth; heterogeneous GT formats; no metric requirement |
+| MiDaS | Relative affine-invariant disparity | Pareto-mixed datasets (stereo, SfM, RGB-D) | General-purpose relative depth; heterogeneous GT formats; no metric requirement |
 | Depth Anything | Relative affine-invariant disparity | 1.5 M labeled + 62 M pseudo-labeled unlabeled images | Zero-shot generalization across domains; ViT encoder drop-in for metric pipelines |
-| Depth Anything V2 | Relative affine-invariant disparity (metric variant available) | Synthetic-only DINOv2-G teacher → pseudo-labels on 62 M real images | Best open-world relative depth, especially on transparent/reflective surfaces; >10× faster than diffusion-based alternatives |
-| Depth Anything 3 | Affine-invariant depth + per-pixel ray map (metric-consistent geometry) | Distillation from DA3-based teacher + real multi-view data | Any-view depth + camera pose; feed-forward 3D reconstruction; unified monocular and multi-view geometry |
+| Depth Anything V2 | Relative affine-invariant disparity (metric variant available) | Synthetic-only DINOv2-G teacher → pseudo-labels on 62 M real images | Best on DA-2K and fine detail (comparable to V1 on standard benchmarks), especially on transparent/reflective surfaces; >10× faster than diffusion-based alternatives |
+| Depth Anything 3 | Depth (up to a global scale) + per-pixel ray map (spatially consistent multi-view geometry) | Distillation from DA3-based teacher + real multi-view data | Any-view depth + camera pose; feed-forward 3D reconstruction; unified monocular and multi-view geometry |
 
 # Mathematical Description
 
@@ -81,19 +81,19 @@ Depth Anything inherits this affine-invariant formulation unchanged, normalising
 
 The per-image scale-and-shift alignment discards absolute scale by design. Converting affine-invariant output to metric depth requires camera intrinsics and a physical scale anchor, or supervised fine-tuning on metric data. Depth Anything achieves KITTI $\delta_1 = 0.982$ and NYUv2 $\delta_1 = 0.984$ after domain-specific metric fine-tuning, while producing only relative depth from its base model (yang2024-depth-anything, Tables 3–4). Depth Anything V2 releases separate metric variants fine-tuned on Hypersim (indoor) and VKITTI2 (outdoor); these inherit the base-model's synthetic teacher lineage but add metric supervision.
 
-Depth Anything 3 introduces explicit camera conditioning. A per-view camera token $c_i = E_c(f_i, q_i, t_i)$ encoding focal length, rotation quaternion, and translation is prepended to patch tokens and participates in all attention layers. When camera parameters are unavailable, a shared learnable token provides a consistent but geometry-free placeholder. The 3-D point at pixel $(u, v)$ is recovered element-wise as
+Depth Anything 3 introduces camera conditioning for posed multi-view input (pose conditioning; it does not by itself give metric scale). A per-view camera token $c_i = E_c(f_i, q_i, t_i)$ encoding field-of-view parameters $f_i \in \mathbb{R}^2$, rotation quaternion, and translation is prepended to patch tokens and participates in all attention layers. When camera parameters are unavailable, a shared learnable token provides a consistent but geometry-free placeholder. The 3-D point at pixel $(u, v)$ is recovered element-wise as
 
 $$
 P(u,v) = t + D(u,v) \cdot d,
 $$
 
-where $t \in \mathbb{R}^3$ is the ray origin (camera centre) and $d \in \mathbb{R}^3$ is the backprojected ray direction $d = R K^{-1} p$ stored in the per-pixel ray map $M \in \mathbb{R}^{H \times W \times 6}$ (lin2025-depth-anything-3, §3.1). This depth-ray representation encodes camera pose implicitly: intrinsics and extrinsics can be recovered from $M$ via DLT fitting followed by QR decomposition, though an auxiliary lightweight camera head adds only ~0.1 % of total FLOPs and is used in practice.
+where $t \in \mathbb{R}^3$ is the ray origin (camera centre) and $d \in \mathbb{R}^3$ is the backprojected ray direction $d = R K^{-1} p$ stored in the per-pixel ray map $M \in \mathbb{R}^{H \times W \times 6}$ (lin2025-depth-anything-3, §3.1). This depth-ray representation encodes camera pose implicitly: intrinsics and extrinsics can be recovered from $M$ via DLT fitting followed by RQ decomposition (camera centre from averaged ray origins), though an auxiliary lightweight camera head adds only ~0.1 % of total FLOPs and is used in practice.
 
 ## Scaling with pseudo-labels
 
 Both Depth Anything generations use a **teacher-student data engine** to leverage unlabeled imagery at scale without the expense of sensor-collected ground truth.
 
-Depth Anything V1 trains a teacher on 1.5 M labeled images (six complementary datasets spanning indoor RGB-D, outdoor SfM, and large-scale video) and applies it to 62 M unlabeled images drawn from eight public corpora (SA-1B, Open Images V7, ImageNet-21K, BDD100K, LSUN, Objects365, Places365, Google Landmarks) to generate pseudo-labels. Two refinements prevent the student from collapsing to teacher imitation: (a) **strong perturbations** — CutMix at 50 % probability, color jitter, and Gaussian blur — are applied to unlabeled inputs before feeding them to the student, while the teacher labels from clean images; (b) a **DINOv2 feature alignment** loss
+Depth Anything V1 trains a teacher on 1.5 M labeled images (six public datasets: BlendedMVS, DIML, HRWSI, IRS and TartanAir, listed as stereo, plus MegaDepth SfM) and applies it to 62 M unlabeled images drawn from eight public corpora (SA-1B, Open Images V7, ImageNet-21K, BDD100K, LSUN, Objects365, Places365, Google Landmarks) to generate pseudo-labels. Two refinements prevent the student from collapsing to teacher imitation: (a) **strong perturbations** — CutMix at 50 % probability, color jitter, and Gaussian blur — are applied to unlabeled inputs before feeding them to the student, while the teacher labels from clean images; (b) a **DINOv2 feature alignment** loss
 
 $$
 \mathcal{L}_\text{feat} = 1 - \frac{1}{HW} \sum_i \cos\!\bigl(f_i,\, f_i'\bigr) \qquad \text{(DA Eq. 9)}
@@ -105,11 +105,11 @@ Depth Anything V2 identifies the root cause of V1's remaining limitations — ov
 
 # Numerical Concerns
 
-**Alignment before evaluation.** Affine-invariant models produce output that is undefined up to a per-image scale and shift. Standard depth metrics — AbsRel, $\delta_1$, RMSE — require aligning predicted and ground-truth maps by the same median-based scale-and-shift before computing any residuals. Evaluation without explicit alignment inflates all error figures and is not comparable between relative-depth and metric-depth models.
+**Alignment before evaluation.** Affine-invariant models produce output that is undefined up to a per-image scale and shift. Standard depth metrics — AbsRel, $\delta_1$, RMSE — require aligning predicted and ground-truth maps by a per-image least-squares scale-and-shift in inverse-depth space (MiDaS §6) before computing any residuals.
 
-**Disparity compression at long range.** Working in disparity space $d = 1/z$ concentrates the dynamic range near the camera, where stereo training data is most dense, but compresses value differences for distant objects. Evaluation datasets impose per-dataset depth caps before computing metrics (ETH3D: 72 m, KITTI: 80 m, NYU and TUM: 10 m); results are not comparable across different cap choices.
+**Disparity compression at long range.** Working in disparity space $d = 1/z$ concentrates the dynamic range near the camera, but compresses value differences for distant objects. Evaluation datasets impose per-dataset depth caps before computing metrics (ETH3D: 72 m, KITTI: 80 m, NYU and TUM: 10 m); results are not comparable across different cap choices.
 
-**Edge sharpness versus metric accuracy.** Increasing the gradient-matching weight $\mathcal{L}_\text{gm}$ monotonically improves boundary sharpness in V2 (ablation weight range 0.5 to 4.0, optimal 2.0). However, the teacher pseudo-labels introduce a precision-vs-sharpness tradeoff: teacher supervision in DA3 slightly degrades metric accuracy on clean NYUv2 and KITTI benchmarks ($\delta_1$ 0.969 vs 0.966; 0.965 vs 0.947) while improving visual quality on thin structures (lin2025-depth-anything-3, §7.4, Table 11).
+**Edge sharpness versus metric accuracy.** Increasing the gradient-matching weight $\mathcal{L}_\text{gm}$ monotonically improves boundary sharpness in V2 (ablation weight range 0.5 to 4.0, 2.0 chosen as a trade-off between sharpness and metric accuracy). However, the teacher pseudo-labels introduce a precision-vs-sharpness tradeoff: teacher supervision in DA3 slightly degrades metric accuracy on clean NYUv2 and KITTI benchmarks ($\delta_1$ 0.969 vs 0.966; 0.965 vs 0.947) while improving visual quality on thin structures (lin2025-depth-anything-3, §7.4, Table 11).
 
 **Synthetic-to-real domain gap.** The DINOv2-G teacher in V2 still misassigns near depth to sky regions and produces inconsistent body-vs-head depth for humans in some configurations, because these patterns are underrepresented in the synthetic training corpus. The 62 M pseudo-labeled real images largely resolve these cases, but edge cases persist for domains absent from both synthetic data and the real unlabeled pool.
 
@@ -119,12 +119,12 @@ Depth Anything V2 identifies the root cause of V1's remaining limitations — ov
 
 The following model pages in the Atlas cover the four methods surveyed above:
 
-- [MiDaS](/atlas/midas) — the foundational affine-invariant monocular depth model; introduced the scale-and-shift-invariant loss family and Pareto multi-dataset mixing that all subsequent models inherit.
+- [MiDaS](/atlas/midas) — the foundational affine-invariant monocular depth model; introduced the scale-and-shift-invariant loss family that all subsequent models inherit, and Pareto multi-dataset mixing.
 - [Depth Anything](/atlas/depth-anything) — extended MiDaS with 62 M pseudo-labeled unlabeled images and a DINOv2 ViT encoder, establishing the data-engine recipe for monocular depth at foundation-model scale.
 - [Depth Anything V2](/atlas/depth-anything-v2) — replaced labeled real data with a synthetic-only teacher to eliminate annotation noise; the practical relative-depth foundation model as of mid-2024, with ViT-S/B/L variants spanning 25 M to 335 M parameters at 60–213 ms on V100.
-- [Depth Anything 3](/atlas/depth-anything-3) — extends the framework to any number of views; jointly predicts depth and per-pixel ray maps to recover metrically consistent 3D geometry and camera pose without bundle adjustment, while also surpassing Depth Anything V2 in the single-image (monocular) setting, with an average rank of 2.20 versus 2.60 across five standard benchmarks.
+- [Depth Anything 3](/atlas/depth-anything-3) — extends the framework to any number of views; jointly predicts depth and per-pixel ray maps to recover spatially consistent 3D geometry and camera pose in a single feed-forward pass, while also surpassing Depth Anything V2 in the single-image (monocular) setting, with an average rank of 2.20 versus 2.60 across five standard benchmarks.
 
-DA3 is notable for dissolving the boundary between monocular depth estimation and multi-view reconstruction. The same plain DINOv2 transformer — partitioned into within-view and cross-view attention blocks at a $2{:}1$ ratio — handles both the N = 1 monocular case and the any-view reconstruction case with identical weights, unifying what were previously separate model families under a single architecture.
+DA3 is notable for dissolving the boundary between monocular depth estimation and multi-view reconstruction. The same plain DINOv2 transformer — split $2{:}1$ into within-view-only layers and a final group alternating cross-view and within-view attention — handles both the N = 1 monocular case and the any-view reconstruction case with identical weights, unifying what were previously separate model families under a single architecture.
 
 # References
 

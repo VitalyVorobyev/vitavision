@@ -20,13 +20,13 @@ Three orthogonal contributions compound to produce a very fast detector.
 
 **2. AdaBoost feature selection.** Of the ~180,000 possible rectangle features defined over a 24 × 24 sub-window, AdaBoost iteratively selects the single feature with lowest weighted-error at each round and assigns it a log-odds coefficient. After $T$ rounds the result is a strong classifier — a weighted sign threshold over $T$ weak classifiers — that uses only a small fraction of the available features.
 
-**3. Attentional cascade.** A sequence of increasingly complex strong classifiers is arranged so that each stage can quickly reject sub-windows that are clearly non-face. A sub-window passes to stage $k+1$ only if it is accepted by stage $k$. Because negative sub-windows vastly outnumber positives in any real image, the cascade amortises the cost of deep evaluation over the rare positive case. The first two-feature stage alone achieves ~100% detection rate at ~40% false-positive rate; only the small fraction of sub-windows that survive all 38 stages are reported as detections.
+**3. Attentional cascade.** A sequence of increasingly complex strong classifiers is arranged so that each stage can quickly reject sub-windows that are clearly non-face. A sub-window passes to stage $k+1$ only if it is accepted by stage $k$. Because negative sub-windows vastly outnumber positives in any real image, the cascade amortises the cost of deep evaluation over the rare positive case. An illustrative two-feature stage with a lowered threshold achieves ~100% detection rate at ~40% false-positive rate (the trained cascade's first layer has one feature); only the small fraction of sub-windows that survive all 38 stages are reported as detections.
 
 The combined system can process a 384 × 288 image in approximately 0.067 seconds on a 700 MHz Pentium III, running at roughly 15 fps.
 
 # Assumptions
 
-1. **Frontal, roughly upright pose (hard).** The classifier is trained on frontal faces aligned to a 24 × 24 pixel template. Profile or strongly rotated faces are not detected; the paper makes no claim of pose invariance.
+1. **Frontal, roughly upright pose (hard).** The classifier is trained on frontal faces aligned to a 24 × 24 pixel template. The paper does not address profile or rotated faces and makes no claim of pose invariance.
 2. **Grayscale input (hard).** The method works only with luminance. Colour information is not used (and the abstract explicitly notes this as a design constraint).
 3. **Sufficient contrast / bounded illumination variation (soft).** Sub-windows are variance-normalised before training and during scanning; without this step, lighting extremes degrade performance. The normalisation itself assumes that the sub-window has non-zero variance.
 4. **Fixed sub-window aspect ratio (hard).** Features are defined relative to the 24 × 24 grid; changing aspect ratio would require retraining.
@@ -46,7 +46,7 @@ The combined system can process a 384 × 288 image in approximately 0.067 second
 - **Variance normalisation.** The paper normalises pixel values in each sub-window by the standard deviation: $\sigma = \sqrt{\mu_2 - \mu^2}$, where $\mu_2$ is the mean of squared pixel values and $\mu$ is the mean. Both $\mu$ and $\mu_2$ are computed with integral images (requiring a second integral image over squared pixels). Division by $\sigma$ is unstable when $\sigma \approx 0$; in practice, sub-windows with near-zero variance are safe to reject as non-face.
 - **Integral image overflow.** The prefix sum accumulates over all pixels above-left. For a 384 × 288 8-bit image the maximum pixel sum is $384 \times 288 \times 255 \approx 28 \times 10^6$, comfortably within a 32-bit integer. For large high-bit-depth images, 64-bit accumulators may be needed.
 - **Scale-step choice.** Results in the paper use a scale factor of 1.25 between successive detector sizes. A step of 1.5 is also tested and described as yielding "significant speedup with only a slight decrease in accuracy" (Section 5, "Scanning the Detector").
-- **Location-shift step.** The sub-window is shifted by $\lfloor s \cdot p \rfloor$ pixels at scale $s$, where $p$ is a step parameter. The paper evaluates at $p = 1.0$; larger $p$ trades recall for speed.
+- **Location-shift step.** The sub-window is shifted by $\mathrm{round}(s \cdot p)$ pixels at scale $s$, where $p$ is a step parameter. The paper evaluates at $p = 1.0$; larger $p$ trades recall for speed.
 
 # Applicability
 
@@ -75,10 +75,10 @@ Relations: none — integral-image reuse captured via sources.references on targ
 **Algorithm**
 - Three interlocking components: integral image, AdaBoost feature selection, attentional cascade.
 - **Integral image:** $ii(x,y) = \sum_{x' \le x,\, y' \le y} i(x', y')$, computed in one pass using the recurrences $s(x,y) = s(x,y-1) + i(x,y)$ and $ii(x,y) = ii(x-1,y) + s(x,y)$ (Section 2.1, Eq. 1–2). Any rectangular sum is recovered in four array reads.
-- **Rectangle features:** three kinds — two-rectangle (difference of two adjacent same-size rectangles), three-rectangle (two outer minus centre), four-rectangle (difference of diagonal pairs). Base sub-window is 24 × 24 pixels; total rectangle features over this window: >180,000 (Section 2, paragraph 3).
+- **Rectangle features:** three kinds — two-rectangle (difference of two adjacent same-size rectangles), three-rectangle (centre minus two outer), four-rectangle (difference of diagonal pairs). Base sub-window is 24 × 24 pixels; total rectangle features over this window: >180,000 (Section 2, paragraph 3).
 - **AdaBoost weak classifier:** for feature $f_j$, threshold $\theta_j$, and parity $p_j \in \{-1,+1\}$: $h_j(x) = 1$ if $p_j f_j(x) < p_j \theta_j$, else $0$ (Section 3, Table 1).
-- **AdaBoost strong classifier:** $H(x) = \text{sign}\!\left(\sum_{t=1}^{T} \alpha_t h_t(x) - \frac{1}{2}\sum_{t=1}^T \alpha_t\right)$, where $\alpha_t = \log(1/\beta_t)$ and $\beta_t = \epsilon_t / (1 - \epsilon_t)$ (Section 3, Table 1).
-- **Cascade:** stages are added greedily; each stage is a strong classifier targeting a per-stage minimum detection rate $d_i$ and maximum false-positive rate $f_i$. Overall rates satisfy $D = \prod_i d_i$ and $F = \prod_i f_i$ (Section 4). First two-feature stage: ~100% detection rate, ~40% false-positive rate (Section 4, paragraph after Figure 3).
+- **AdaBoost strong classifier:** $H(x) = 1$ if $\sum_{t=1}^{T} \alpha_t h_t(x) \ge \frac{1}{2}\sum_{t=1}^T \alpha_t$, else $0$, where $\alpha_t = \log(1/\beta_t)$ and $\beta_t = \epsilon_t / (1 - \epsilon_t)$ (Section 3, Table 1).
+- **Cascade:** stages are added greedily; each stage is a strong classifier targeting a per-stage minimum detection rate $d_i$ and maximum false-positive rate $f_i$. Overall rates satisfy $D = \prod_i d_i$ and $F = \prod_i f_i$ (a consequence of the cascade structure; not stated in the CVPR paper). Illustrative two-feature stage: ~100% detection rate, ~40% false-positive rate (Section 4, paragraph after Figure 3).
 - Final cascade: 38 layers, 6,061 features total; layers 1–5 contain 1, 10, 25, 25, 50 features respectively (Section 5).
 
 **Implementation**
@@ -127,7 +127,7 @@ All citations are to the CVPR 2001 conference version as rendered in the pdftote
 11. **Four array references for rectangular sum** — Section 2.1, Figure 2 caption: "The sum of the pixels within rectangle can be computed with four array references."
 12. **Weak classifier form** — Section 3, Table 1: $h_j(x) = 1$ if $p_j f_j(x) < p_j \theta_j$ else $0$.
 13. **Strong classifier form** — Section 3, Table 1: sign-and-threshold combining $\alpha_t h_t(x)$ terms.
-14. **Cascade rate equations $D = \prod_i d_i$, $F = \prod_i f_i$** — Section 4 (implied by the per-stage multiplicative structure described in Section 4.1; explicit product form stated in Section 4 discussion of overall detection and false-positive rate).
+14. **Cascade rate equations $D = \prod_i d_i$, $F = \prod_i f_i$** — Section 4 (implied by the per-stage multiplicative structure described in Section 4.1; the explicit product form is not in the CVPR paper).
 15. **Variance normalisation via squared integral image** — Section 5 "Image Processing": "The sum of squared pixels is computed using an integral image of the image squared (i.e. two integral images are used in the scanning process)."
 16. **Scale step 1.25, location step $p$** — Section 5 "Scanning the Detector": "Good results were obtained using a set of scales a factor of 1.25 apart"; step parameter discussion with $p = 1.0$ vs $p = 1.5$.
 17. **Two-feature classifier, ~60 microprocessor instructions** — Section 4: "Computation of the two feature classifier amounts to about 60 microprocessor instructions."

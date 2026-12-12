@@ -16,16 +16,16 @@ relations:
   - type: feeds_into
     target: felzenszwalb-deformable-parts
     confidence: high
-    caution: "DPM uses HOG cells (k=8 px, α=0.2) with an analytic 31-dim projection of the 36-dim HOG vector as its base feature pyramid."
+    caution: "DPM uses HOG cells (k=8 px, α=0.2) with an analytic 31-dim projection of a 108-dim contrast-sensitive + insensitive HOG vector as its feature pyramid."
 sources:
   primary: dalal2005-hog
   references: [lowe2004-sift]
   notes: |
-    HOG descriptor for a 64×128 detection window: gradient via centred $[-1, 0, 1]$ (no smoothing, $\sigma = 0$); 8×8-pixel cells; 9 unsigned (0°–180°) orientation bins with bilinear interpolation in orientation and position; 2×2-cell (16×16-pixel) blocks at 8-pixel stride (50% overlap); Gaussian spatial window $\sigma = 0.5 \times$ block width $= 8$ px; L2-Hys normalisation (L2-norm, clip to 0.2, renormalise — from Lowe SIFT); descriptor dimension $7 \times 15 \times 4 \times 9 = 3780$; soft linear SVM at $C = 0.01$ with hard-example mining (§4, §6, Fig. 4–5). Empirical breakers: any prior Gaussian smoothing ($\sigma = 2$ drops recall 89%→80% at $10^{-4}$ FPPW); omitting block normalisation (−27%); fewer than 9 orientation bins; signed gradients for pedestrians; non-overlapping blocks (−4%); shrinking the 16-px window border to 8 px (−6%).
+    HOG descriptor for a 64×128 detection window: gradient via centred $[-1, 0, 1]$ (no smoothing, $\sigma = 0$); 8×8-pixel cells; 9 unsigned (0°–180°) orientation bins with bilinear interpolation in orientation and position; 2×2-cell (16×16-pixel) blocks at 8-pixel stride (50% overlap); Gaussian spatial window $\sigma = 0.5 \times$ block width $= 8$ px; L2-Hys normalisation (L2-norm, clip to 0.2, renormalise — from Lowe SIFT); descriptor dimension $7 \times 15 \times 4 \times 9 = 3780$; soft linear SVM at $C = 0.01$ with hard-example mining (§4, §6, Fig. 4–5). Empirical breakers: any prior Gaussian smoothing ($\sigma = 2$ drops recall 89%→80% at $10^{-4}$ FPPW); omitting block normalisation (−27%); fewer than 9 orientation bins; signed gradients for pedestrians; non-overlapping blocks (about −5%, Fig. 4(d)); shrinking the 16-px window border to 8 px (−6%).
 ---
 # Goal
 
-Compute a dense, locally-normalised gradient-orientation histogram descriptor from a fixed-size image window and produce a single real-valued feature vector for linear SVM classification. Input: an RGB (or grayscale or LAB) image window, default 64×128 pixels for pedestrian detection. Output: a 3780-dimensional descriptor vector formed by concatenating normalised per-block histograms over a regular grid. The defining property is the combination of magnitude-weighted unsigned-orientation histograms over 8×8 px cells, grouped into overlapping 2×2 cell blocks with L2-Hys normalisation, without any prior image smoothing — a design shown by ablation to be jointly necessary for high detection accuracy at $10^{-4}$ false positives per window (FPPW).
+Compute a dense, locally-normalised gradient-orientation histogram descriptor from a fixed-size image window and produce a single real-valued feature vector for linear SVM classification. Input: an RGB (or grayscale or LAB) image window, default 64×128 pixels for pedestrian detection. Output: a 3780-dimensional descriptor vector formed by concatenating normalised per-block histograms over a regular grid. The defining property is the combination of magnitude-weighted unsigned-orientation histograms over 8×8 px cells, grouped into overlapping 2×2 cell blocks with L2-Hys normalisation, without any prior image smoothing — the paper's default detector; its ablations show that fine-scale (unsmoothed) gradients, fine orientation binning, coarse spatial binning and strong overlapping-block normalisation are each important for accuracy at $10^{-4}$ false positives per window (FPPW). The 8×8 cells, 2×2 blocks and L2-Hys are defaults, not the unique optimum (3×3 blocks of 6×6 px cells score slightly better in Fig. 5, §6.4).
 
 # Algorithm
 
@@ -57,10 +57,10 @@ For colour images, the gradient vector is taken from the colour channel with the
 Each pixel $p$ in cell $c$ casts a magnitude-weighted vote into the 9-bin unsigned-orientation histogram over $[0, \pi)$. Votes are bilinearly interpolated across the two adjacent bin centres in orientation and across adjacent cell boundaries in position:
 
 $$
-h_{c,b}[k] = \sum_{p \in c} \|g(p)\| \cdot w_{\text{orient}}(p, k) \cdot w_{\text{spatial}}(p),
+h_{c,b}[k] = \sum_{p \in b} \|g(p)\| \cdot w_{\text{orient}}(p, k) \cdot w_{\text{cell}}(p, c) \cdot w_{\text{spatial}}(p),
 $$
 
-where $w_{\text{orient}}$ is the bilinear weight for bin $k$ from the orientation $\theta(p)$, and $w_{\text{spatial}}$ is the Gaussian weight $\exp\!\bigl(-\|p - p_c\|^2 / (2\sigma_w^2)\bigr)$ with $\sigma_w = 8$ px centred on the block centre $p_c$.
+where $w_{\text{orient}}$ is the bilinear weight for bin $k$ from the orientation $\theta(p)$, $w_{\text{cell}}(p, c)$ is the bilinear weight of pixel $p$ for cell $c$ from its position (zero outside the neighbouring cells), and $w_{\text{spatial}}$ is the Gaussian weight $\exp\!\bigl(-\|p - p_c\|^2 / (2\sigma_w^2)\bigr)$ with $\sigma_w = 8$ px centred on the block centre $p_c$.
 :::
 
 :::definition[L2-Hys block normalisation]
@@ -119,12 +119,12 @@ fn accumulate_bin(hist: &mut [f32; BINS], theta: f32, mag: f32) {
 /// L2-Hys normalisation of a 36-element raw block vector in-place.
 fn l2_hys(v: &mut [f32; BLOCK_DIM]) {
     // First L2 normalise
-    let norm = v.iter().map(|x| x * x).sum::<f32>().sqrt() + EPS;
+    let norm = (v.iter().map(|x| x * x).sum::<f32>() + EPS * EPS).sqrt();
     for x in v.iter_mut() { *x /= norm; }
     // Clip to τ = 0.2
     for x in v.iter_mut() { *x = x.min(CLIP); }
     // Renormalise
-    let norm2 = v.iter().map(|x| x * x).sum::<f32>().sqrt() + EPS;
+    let norm2 = (v.iter().map(|x| x * x).sum::<f32>() + EPS * EPS).sqrt();
     for x in v.iter_mut() { *x /= norm2; }
 }
 ```
@@ -132,12 +132,12 @@ fn l2_hys(v: &mut [f32; BLOCK_DIM]) {
 # Remarks
 
 - Descriptor extraction is $O(W \cdot H)$ per window in image area; a full sliding-window scale pyramid adds a factor of $O(N_{\text{pyr}})$ pyramid levels.
-- Prior Gaussian smoothing before gradient computation damages performance: moving from $\sigma = 0$ to $\sigma = 2$ reduces recall from 89% to 80% at $10^{-4}$ FPPW. The no-smoothing rule is the single most damaging parameter to violate.
+- Prior Gaussian smoothing before gradient computation damages performance: moving from $\sigma = 0$ to $\sigma = 2$ reduces recall from 89% to 80% at $10^{-4}$ FPPW. Smoothing is among the most damaging choices; only omitting block normalisation (−27%) or orientation information (−33%) costs more (§6.4, §5).
 - HOG is not rotation-invariant; orientation is computed in image coordinates, so the descriptor encodes absolute image-plane direction rather than object-relative direction.
 - Hard-example mining — retraining the linear SVM on its own false positives from the negative set — adds approximately 5% detection rate at $10^{-4}$ FPPW.
 - Unsigned orientation ($[0, \pi)$, 9 bins) suits pedestrian detection because clothing contrast polarity is variable; signed orientation ($[0, 2\pi)$) is preferable for object classes with consistent contrast polarity.
 - Deformable Part Models (Felzenszwalb et al., 2010) build a deformable mixture of HOG filters on top of this descriptor.
-- The HOG + linear-SVM and HOG + DPM sliding-window pipelines were superseded for general object detection by [Faster R-CNN](/atlas/faster-rcnn), which replaces handcrafted gradient histograms with shared convolutional features and a learned Region Proposal Network.
+- Modern CNN detectors such as [Faster R-CNN](/atlas/faster-rcnn) replace handcrafted gradient histograms with shared convolutional features and a learned Region Proposal Network.
 
 # References
 

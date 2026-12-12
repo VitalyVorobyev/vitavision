@@ -18,9 +18,9 @@ transformer as the encoder in place of a convolutional backbone.
 paper uses $p = 16$ throughout). No calibration or auxiliary sensor data required.
 
 **Outputs**: for monocular depth, a dense **affine-invariant inverse-depth (disparity) map**
-at half the input resolution before the final upsample — inherits MiDaS's scale/shift
+(the fusion decoder ends at half resolution; the depth head upsamples to input resolution after its first conv layer, Fig. A1(b)) — inherits MiDaS's scale/shift
 ambiguity, not metric depth (§4.1, following [30]). For semantic segmentation, a per-pixel
-class-logit map, also predicted at half resolution then bilinearly upsampled to full
+class-logit map, predicted at half resolution then bilinearly upsampled to full
 resolution (§4.2).
 
 **Preconditions**: the transformer backbone (ViT) is pretrained on a large image-classification
@@ -84,7 +84,7 @@ introduction's own framing, verbatim/paraphrase-anchored.)*
   (Abstract)
 - C2: "For monocular depth estimation, we observe an improvement of up to 28% in relative
   performance when compared to a state-of-the-art fully-convolutional network." (Abstract;
-  quantified in §4.1 as the average relative improvement of DPT-Large over MiDaS on Table 1's
+  quantified in §4.1 as the average relative improvement over the original MiDaS (MIX 5) on Table 1's
   zero-shot cross-dataset transfer protocol — "more than 23% for DPT-Hybrid and 28% for
   DPT-Large".)
 - C3: "When applied to semantic segmentation, dense vision transformers set a new state of the
@@ -136,7 +136,7 @@ introduction's own framing, verbatim/paraphrase-anchored.)*
 - **Feature taps must mix shallow and deep layers.** Table 6 (top): tapping only late layers
   ($\{9,10,11,12\}$, mean 0.0828) is worse than mixing shallow+deep ($\{3,6,9,12\}$, mean
   0.0822); for ViT-Hybrid, using only transformer-stage taps (no ResNet low-level features,
-  mean 0.0787) is worse than adding $R_0, R_1$ (mean 0.0733) — "it is not clear at which points
+  mean 0.0787) is worse than replacing the shallow taps with $R_0, R_1$ (printed mean 0.0733; the row's per-dataset values average 0.0783, so the printed figure appears to be a typo) — "it is not clear at which points
   in the backbone features should be tapped" without this ablation (§4.3).
 
 # Numerical sensitivity
@@ -209,9 +209,9 @@ Not committed: dpt↔segformer — no textual evidence of citation between DPT a
   - Touvron et al., DeiT [38] (2020) — used only in the backbone ablation (Table 8), not a
     named architectural component of any canonical DPT variant.
 - Enables:
-  - `yang2024-depth-anything`, `yang2024-depth-anything-v2` — DPT decoder reused unmodified as
+  - `yang2024-depth-anything`, `yang2024-depth-anything-v2` — DPT decoder reused as
     the dense-prediction head.
-  - `lin2025-depth-anything-3` — "Dual-DPT" head, a duplicated DPT Reassemble+Fusion decoder.
+  - `lin2025-depth-anything-3` — "Dual-DPT" head: shared reassembly modules, two fusion branches.
   - `wang2023-dust3r` — DPT-style per-view regression heads for pointmap regression.
   - `wang2025-vggt` — DPT upsampler as the dense (depth/point/tracking) head.
 

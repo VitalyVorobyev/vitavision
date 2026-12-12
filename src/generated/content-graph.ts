@@ -540,7 +540,7 @@ export const contentGraph: ContentGraph = {
       "slug": "detr",
       "type": "model",
       "title": "DETR",
-      "summary": "End-to-end object detector that recasts detection as direct set prediction — CNN backbone (ResNet-50/101) extracts $H/32 \\times W/32$ feature map; transformer encoder-decoder with 6+6 layers and $N=100$ learned object queries outputs (class, box) pairs; bipartite-matching loss via Hungarian algorithm eliminates anchor boxes, region proposals, and NMS. Comparable COCO AP to Faster R-CNN at simpler pipeline; better large-object AP, worse small-object AP, and ~10× slower convergence (300+ epochs).",
+      "summary": "End-to-end object detector that recasts detection as direct set prediction — CNN backbone (ResNet-50/101) extracts $H/32 \\times W/32$ feature map; transformer encoder-decoder with 6+6 layers and $N=100$ learned object queries outputs (class, box) pairs; bipartite-matching loss via Hungarian algorithm eliminates anchor boxes, region proposals, and NMS. Comparable COCO AP to Faster R-CNN at simpler pipeline; better large-object AP, worse small-object AP, and a much longer training schedule (300–500 epochs vs 36–109 for the Faster R-CNN baselines in Table 1).",
       "path": "/atlas/detr",
       "draft": false
     },
@@ -1314,8 +1314,8 @@ export const contentGraph: ContentGraph = {
         {
           "type": "compared_with",
           "target": "viola-jones-detector",
-          "confidence": "medium",
-          "caution": "Different operational regimes — VJ is real-time cascade for rigid faces; DPM is offline part-based for general deformable objects."
+          "confidence": "low",
+          "caution": "Never compared head-to-head: VJ is a real-time boosted cascade shown on frontal faces; DPM is a slower (~2 s/image) part-based detector for general PASCAL categories."
         }
       ]
     },
@@ -1606,7 +1606,7 @@ export const contentGraph: ContentGraph = {
           "type": "feeds_into",
           "target": "felzenszwalb-deformable-parts",
           "confidence": "high",
-          "caution": "DPM uses HOG cells (k=8 px, α=0.2) with an analytic 31-dim projection of the 36-dim HOG vector as its base feature pyramid."
+          "caution": "DPM uses HOG cells (k=8 px, α=0.2) with an analytic 31-dim projection of a 108-dim contrast-sensitive + insensitive HOG vector as its feature pyramid."
         }
       ]
     },
@@ -2140,8 +2140,8 @@ export const contentGraph: ContentGraph = {
         {
           "type": "compared_with",
           "target": "felzenszwalb-deformable-parts",
-          "confidence": "medium",
-          "caution": "Different operational regimes — VJ is real-time cascade for rigid faces; DPM is offline part-based for general deformable objects.",
+          "confidence": "low",
+          "caution": "Never compared head-to-head: VJ is a real-time boosted cascade shown on frontal faces; DPM is a slower (~2 s/image) part-based detector for general PASCAL categories.",
           "mirrored": true
         },
         {
@@ -2440,8 +2440,8 @@ export const contentGraph: ContentGraph = {
         {
           "type": "generalized_by",
           "target": "depth-anything-3",
-          "confidence": "high",
-          "caution": "DA3 generalizes DA2 to any-view geometry and surpasses it on monocular depth; DA2 is also DA3's distillation teacher."
+          "confidence": "medium",
+          "caution": "DA3 extends DA2's recipe to any-view geometry with a new larger synthetic teacher and surpasses it on monocular depth; DA2 remains a practical monocular baseline."
         }
       ]
     },
@@ -2461,8 +2461,8 @@ export const contentGraph: ContentGraph = {
         {
           "type": "feeds_into",
           "target": "sam",
-          "confidence": "high",
-          "caution": "SAM's mask decoder two-way cross-attention is inspired by DETR's transformer decoder; SAM 3's concept detector is explicitly DETR-based."
+          "confidence": "medium",
+          "caution": "SAM's mask decoder two-way cross-attention is inspired by DETR and MaskFormer."
         },
         {
           "type": "feeds_into",
@@ -2474,7 +2474,7 @@ export const contentGraph: ContentGraph = {
           "type": "feeds_into",
           "target": "mask2former",
           "confidence": "high",
-          "caution": "Mask2Former inherits DETR's set-prediction objective via MaskFormer and its zero-initialised learnable queries (Mask2Former §3.2.3)."
+          "caution": "Mask2Former inherits DETR's set-prediction objective via MaskFormer; it replaces DETR's zero-initialised query features with learnable, supervised ones (§3.2.3)."
         }
       ]
     },
@@ -2682,7 +2682,7 @@ export const contentGraph: ContentGraph = {
         {
           "type": "learned_alternative_of",
           "target": "viola-jones-detector",
-          "confidence": "medium",
+          "confidence": "low",
           "caution": "Viola-Jones targets real-time face detection on CPUs; Faster R-CNN is general multi-class detection on GPUs — replacement is paradigm-level, not drop-in."
         },
         {
@@ -2706,7 +2706,7 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "yolo-v1",
           "confidence": "high",
-          "caution": "YOLO trades localization accuracy and small-object recall for ~3× throughput; same era, different design point.",
+          "caution": "YOLO trades ~10 mAP for ~6× the speed of VGG-16 Faster R-CNN (2.5× vs the ZF variant); same era, different design point.",
           "mirrored": true
         }
       ]
@@ -3500,10 +3500,10 @@ export const contentGraph: ContentGraph = {
       "failureModes": [],
       "relations": [
         {
-          "type": "extended_by",
+          "type": "feeds_into",
           "target": "efficientad",
           "confidence": "high",
-          "caution": "EfficientAD keeps the student-teacher principle but replaces the pretrained-backbone ensemble with a single distilled patch description network and loss-induced asymmetry."
+          "caution": "EfficientAD keeps the student-teacher principle but uses a single lightweight patch description network pair, not an ensemble, with loss-induced asymmetry."
         }
       ]
     },
@@ -3642,7 +3642,7 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "faster-rcnn",
           "confidence": "high",
-          "caution": "YOLO trades localization accuracy and small-object recall for ~3× throughput; same era, different design point."
+          "caution": "YOLO trades ~10 mAP for ~6× the speed of VGG-16 Faster R-CNN (2.5× vs the ZF variant); same era, different design point."
         },
         {
           "type": "learned_alternative_of",
@@ -3995,7 +3995,7 @@ export const contentGraph: ContentGraph = {
         {
           "slug": "hog-descriptor",
           "confidence": "high",
-          "caution": "DPM uses HOG cells (k=8 px, α=0.2) with an analytic 31-dim projection of the 36-dim HOG vector as its base feature pyramid."
+          "caution": "DPM uses HOG cells (k=8 px, α=0.2) with an analytic 31-dim projection of a 108-dim contrast-sensitive + insensitive HOG vector as its feature pyramid."
         }
       ],
       "hasLearnedAlternative": [
@@ -4497,7 +4497,7 @@ export const contentGraph: ContentGraph = {
       "hasLearnedAlternative": [
         {
           "slug": "faster-rcnn",
-          "confidence": "medium",
+          "confidence": "low",
           "caution": "Viola-Jones targets real-time face detection on CPUs; Faster R-CNN is general multi-class detection on GPUs — replacement is paradigm-level, not drop-in."
         }
       ]
@@ -4644,8 +4644,8 @@ export const contentGraph: ContentGraph = {
       "generalises": [
         {
           "slug": "depth-anything-v2",
-          "confidence": "high",
-          "caution": "DA3 generalizes DA2 to any-view geometry and surpasses it on monocular depth; DA2 is also DA3's distillation teacher."
+          "confidence": "medium",
+          "caution": "DA3 extends DA2's recipe to any-view geometry with a new larger synthetic teacher and surpasses it on monocular depth; DA2 remains a practical monocular baseline."
         }
       ],
       "extending": [],
@@ -4775,14 +4775,14 @@ export const contentGraph: ContentGraph = {
       "usedBy": [],
       "affects": [],
       "generalises": [],
-      "extending": [
+      "extending": [],
+      "fedBy": [
         {
           "slug": "uninformed-students",
           "confidence": "high",
-          "caution": "EfficientAD keeps the student-teacher principle but replaces the pretrained-backbone ensemble with a single distilled patch description network and loss-induced asymmetry."
+          "caution": "EfficientAD keeps the student-teacher principle but uses a single lightweight patch description network pair, not an ensemble, with loss-induced asymmetry."
         }
       ],
-      "fedBy": [],
       "hasLearnedAlternative": []
     },
     "fast-scnn": {
@@ -4968,7 +4968,7 @@ export const contentGraph: ContentGraph = {
         {
           "slug": "detr",
           "confidence": "high",
-          "caution": "Mask2Former inherits DETR's set-prediction objective via MaskFormer and its zero-initialised learnable queries (Mask2Former §3.2.3)."
+          "caution": "Mask2Former inherits DETR's set-prediction objective via MaskFormer; it replaces DETR's zero-initialised query features with learnable, supervised ones (§3.2.3)."
         },
         {
           "slug": "pointrend",
@@ -5157,8 +5157,8 @@ export const contentGraph: ContentGraph = {
         },
         {
           "slug": "detr",
-          "confidence": "high",
-          "caution": "SAM's mask decoder two-way cross-attention is inspired by DETR's transformer decoder; SAM 3's concept detector is explicitly DETR-based."
+          "confidence": "medium",
+          "caution": "SAM's mask decoder two-way cross-attention is inspired by DETR and MaskFormer."
         },
         {
           "slug": "mae",

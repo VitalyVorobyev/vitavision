@@ -116,8 +116,8 @@ where θ are shared model parameters. This dominates naive equal-parts mixing; s
    image regions are closer to the camera). Hard failure on 90°-rotated inputs.
 4. **Scene is optically opaque**: mirrors and framed artwork fool the network — it
    reads the depicted scene's depth, not the physical reflector plane.
-5. **Encoder benefits from ImageNet pretraining**: random-init encoder performs ~35%
-   worse on average; pretraining is treated as mandatory. Soft — random init works but
+5. **Encoder benefits from ImageNet pretraining**: a ResNet-50 encoder with random init performs ~35%
+   worse on average than its ImageNet-pretrained counterpart; pretraining is treated as mandatory. Soft — random init works but
    is dominated.
 6. **Static background in training sets**: SfM-based ground truth (MegaDepth) misses
    independently moving objects. Soft — 3D movies, WSVD, and ReDWeb partially
@@ -131,7 +131,7 @@ where θ are shared model parameters. This dominates naive equal-parts mixing; s
   are predicted as closer even when they are not (§6, Fig. 9 first row).
 - **Mirrors and framed pictures**: depth follows the depicted scene, not the reflector
   surface (§6, Fig. 9 second row).
-- **Thin structures**: can be missed entirely; likely due to limited training resolution.
+- **Thin structures**: can be missed entirely (no cause attributed).
 - **Far-background blurring**: background depth maps become blurry, attributed to
   limited input resolution (384×384) and imperfect ground truth at long range.
 - **Disconnected-object relative order**: relative depth between spatially separated
@@ -205,7 +205,7 @@ complementary datasets, with a loss that handles all annotation types, generaliz
 held-out datasets without fine-tuning?
 
 **Architecture**: Multi-scale encoder-decoder from Xian et al. [32]. The encoder is a
-ResNeXt-101 [61] pretrained first on ~900M weakly-supervised Instagram images (WSL, [63])
+ResNeXt-101 [61] pretrained first on a massive weakly-supervised corpus (WSL, [63])
 then on ImageNet — providing a 15% relative improvement over a ResNet-50-ImageNet baseline
 (Fig. 4). The decoder produces a dense disparity map. Input images are resized so the
 larger axis = 384 px, shorter axis = multiple of 32. The paper finds that ImageNet
@@ -213,8 +213,8 @@ classification accuracy of an encoder strongly predicts monocular depth accuracy
 DPT (Dense Prediction Transformer) encoder variant is a later addition (MiDaS v3, not in
 this paper).
 
-**Training — affine-invariant loss**: Prediction and ground truth are aligned per-image by
-solving for scale s and shift t (Eq. 2–4, LS; or Eq. 5–6, robust median-based), then the
+**Training — affine-invariant loss**: Prediction and ground truth are normalised per-image with
+robust median / mean-absolute-deviation estimators (Eq. 5–6; the LS alignment of Eq. 2–4 defines only L_ssimse), then the
 trimmed MAE (L_ssitrim, Eq. 7) removes the 20% largest residuals. A multi-scale gradient
 matching term L_reg (Eq. 11, K=4 scales, α=0.5) enforces sharp depth boundaries. This
 loss family works on all three annotation types (metric, scale-only, scale+shift) in a
@@ -223,8 +223,8 @@ unified disparity-space training loop.
 **Training — multi-dataset mixing**: Five complementary datasets mixed with Pareto-optimal
 multi-objective optimization [12] (Eq. 13): ReDWeb (3.6K, curated stereo), MegaDepth
 (130K, SfM), 3D Movies (75K, novel data source from Blu-ray stereo films), WSVD (1.5M,
-web stereo video), DIML Indoor (220K, RGB-D). Pareto mixing consistently outperforms
-naive equal-parts mixing (Tables 6 vs. 8). Test protocol is zero-shot cross-dataset
+web stereo video), DIML Indoor (220K, RGB-D). Pareto mixing outperforms
+naive equal-parts mixing for MIX 2-5 (Tables 6 vs. 8). Test protocol is zero-shot cross-dataset
 transfer: no fine-tuning on any of the six evaluation datasets (DIW, ETH3D, Sintel,
 KITTI, NYU, TUM).
 

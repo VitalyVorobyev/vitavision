@@ -1,7 +1,7 @@
 ---
 title: "DETR"
 date: 2026-05-27
-summary: "End-to-end object detector that recasts detection as direct set prediction — CNN backbone (ResNet-50/101) extracts $H/32 \\times W/32$ feature map; transformer encoder-decoder with 6+6 layers and $N=100$ learned object queries outputs (class, box) pairs; bipartite-matching loss via Hungarian algorithm eliminates anchor boxes, region proposals, and NMS. Comparable COCO AP to Faster R-CNN at simpler pipeline; better large-object AP, worse small-object AP, and ~10× slower convergence (300+ epochs)."
+summary: "End-to-end object detector that recasts detection as direct set prediction — CNN backbone (ResNet-50/101) extracts $H/32 \\times W/32$ feature map; transformer encoder-decoder with 6+6 layers and $N=100$ learned object queries outputs (class, box) pairs; bipartite-matching loss via Hungarian algorithm eliminates anchor boxes, region proposals, and NMS. Comparable COCO AP to Faster R-CNN at simpler pipeline; better large-object AP, worse small-object AP, and a much longer training schedule (300–500 epochs vs 36–109 for the Faster R-CNN baselines in Table 1)."
 tags: ["deep-learning"]
 domain: detection
 author: "Vitaly Vorobyev"
@@ -18,8 +18,8 @@ relations:
     caution: "DETR vs Faster R-CNN is the headline detection comparison; DETR removes hand-designed RPN + anchor boxes + NMS in favour of bipartite matching + transformer decoder at comparable COCO AP."
   - type: feeds_into
     target: sam
-    confidence: high
-    caution: "SAM's mask decoder two-way cross-attention is inspired by DETR's transformer decoder; SAM 3's concept detector is explicitly DETR-based."
+    confidence: medium
+    caution: "SAM's mask decoder two-way cross-attention is inspired by DETR and MaskFormer."
   - type: feeds_into
     target: rf-detr
     confidence: high
@@ -27,7 +27,7 @@ relations:
   - type: feeds_into
     target: mask2former
     confidence: high
-    caution: "Mask2Former inherits DETR's set-prediction objective via MaskFormer and its zero-initialised learnable queries (Mask2Former §3.2.3)."
+    caution: "Mask2Former inherits DETR's set-prediction objective via MaskFormer; it replaces DETR's zero-initialised query features with learnable, supervised ones (§3.2.3)."
 sources:
   primary: carion2020-detr
   references:
@@ -47,7 +47,7 @@ sources:
 
     Set-prediction loss (Eq. 1-2, §3.1):
     $$\hat{\sigma} = \arg\min_{\sigma \in \mathfrak{S}_N} \sum_i \mathcal{L}_\text{match}(y_i, \hat{y}_{\sigma(i)})$$
-    Hungarian algorithm solves the assignment in $O(N^3)$. Matching
+    Hungarian algorithm solves the assignment. Matching
     cost combines class probability + box L1 + box GIoU. Hungarian
     loss applied per matched pair: $-\log \hat{p}_{\hat{\sigma}(i)}(c_i)
     + \mathbb{1}_{c_i \neq \emptyset}[\lambda_\text{L1}\|b_i - \hat{b}_{\hat{\sigma}(i)}\|_1
@@ -58,8 +58,7 @@ sources:
     AdamW, transformer LR $10^{-4}$, backbone LR $10^{-5}$, weight
     decay $10^{-4}$, batch size 64 across 16 V100s, 300-epoch schedule
     (or 500 for the "long" config). LR drops ×0.1 at epoch 200 (300
-    schedule) or 400 (500 schedule). Augmentation: random horizontal
-    flip, random scale, random crop (shortest side 480-800, longest
+    schedule) or 400 (500 schedule). Augmentation: random scale, random crop (shortest side 480-800, longest
     1333). Dropout 0.1 in transformer.
 
     Headline benchmarks (Table 1, §4.2):
@@ -69,21 +68,22 @@ sources:
       params, 187 GFLOPs, 12 FPS.
     - DETR (R101): 43.5 AP; 60M params.
     - DETR-DC5 (R101): 44.9 AP; 60M params.
-    - Faster R-CNN-R50-FPN (3× schedule): 42.0 AP, 26.6 AP_S, 45.4
-      AP_M, 53.4 AP_L; 42M params, 180 GFLOPs.
-    - Faster R-CNN-R101-FPN (3× schedule): 44.0 AP, 27.2 AP_S.
+    - Faster R-CNN-R50-FPN+ (9× schedule, ~109 epochs, + GIoU + random
+      crop): 42.0 AP, 26.6 AP_S, 45.4 AP_M, 53.4 AP_L; 42M params,
+      180 GFLOPs.
+    - Faster R-CNN-R101-FPN+ (9× schedule): 44.0 AP, 27.2 AP_S.
     DETR matches Faster R-CNN on overall AP at lower FLOPs; large-object
     AP_L 61.1 vs 53.4 = +7.7 (large-object advantage from global
     attention); small-object AP_S 20.5 vs 26.6 = −6.1 (small-object
     disadvantage from the coarse single-scale feature map).
 
-    Convergence: DETR 300 epochs vs Faster R-CNN 12-36 epochs — 10-25×
-    slower convergence (§4.1, Fig. 4). Later work (Deformable DETR)
-    reduces this dramatically.
+    Convergence: DETR needs 300-500 epochs; the Faster R-CNN baselines in
+    Table 1 use 36 (3×) or 109 (9×) epochs — roughly 5-8× more epochs
+    at matched AP (§4.1, Table 1).
 
-    Panoptic segmentation extension (§5): per-query mask head produces
+    Panoptic segmentation extension (§4.4): per-query mask head produces
     binary masks; argmax across queries gives panoptic output. 45.1
-    PQ on COCO panoptic val.
+    PQ with DETR-R101 (43.4 with R50) on COCO panoptic val (Table 5).
 implementations:
   - role: official
     repo: https://github.com/facebookresearch/detr
@@ -95,13 +95,13 @@ draft: false
 
 # Motivation
 
-Direct **set prediction** for object detection — the model outputs a fixed-size set of $N$ (class, box) pairs in one forward pass, supervised by a bipartite-matching loss; eliminates hand-designed components (anchor boxes, region proposal network, non-maximum suppression) that prior detectors required. Input: RGB image $x_{\rm img} \in \mathbb{R}^{3 \times H_0 \times W_0}$ (variable size, batches zero-padded to a shared spatial extent). Output: a fixed-size set of $N = 100$ predictions, each a tuple of a class-probability vector over $C+1$ classes (including the special "no-object" class $\varnothing$) and a normalized box $(c_x, c_y, w, h) \in [0,1]^4$; predictions matched to $\varnothing$ for unfilled slots.
+Direct **set prediction** for object detection — the model outputs a fixed-size set of $N$ (class, box) pairs in one forward pass, supervised by a bipartite-matching loss; eliminates hand-designed components (anchor boxes, region proposal network, non-maximum suppression) that prior detectors required. Input: RGB image $x_{\rm img} \in \mathbb{R}^{3 \times H_0 \times W_0}$ (variable size, batches zero-padded to a shared spatial extent). Output: a fixed-size set of $N = 100$ predictions, each a tuple of a class-probability vector over $K+1$ classes (including the special "no-object" class $\varnothing$) and a normalized box $(c_x, c_y, w, h) \in [0,1]^4$; predictions matched to $\varnothing$ for unfilled slots.
 
 # Architecture
 
 **Family & shape.** Hybrid (CNN + transformer encoder-decoder). A ResNet-50 or ResNet-101 backbone extracts a feature map $f \in \mathbb{R}^{C \times H \times W}$ where $C = 2048$, $H = H_0/32$, $W = W_0/32$ (§3.2.1). A 1×1 convolution projects channels from $C$ to model dimension $d = 256$, producing $z_0 \in \mathbb{R}^{d \times H \times W}$. The spatial map is flattened to a sequence of $HW$ tokens, augmented with fixed 2D sinusoidal positional encodings, and passed through a 6-layer transformer encoder. A 6-layer transformer decoder then takes $N = 100$ learned object queries as input and produces one (class, box) prediction per query in parallel.
 
-**Blocks.** Five named components constitute the pipeline: backbone, 1×1 conv projection, transformer encoder, transformer decoder, and prediction heads (§3.2). The encoder applies standard multi-head self-attention + FFN over all $HW$ spatial tokens; fixed sinusoidal positional encodings are added before every self-attention layer (§3.2.2). The novel architectural element is the **transformer decoder with object queries**: the queries are $N = 100$ learnable positional embeddings that initialize the decoder input. Each query attends to all encoder tokens via cross-attention and to all other queries via self-attention; decoding is **non-autoregressive** — all $N$ queries are transformed in parallel across 6 decoder layers (§3.2.3). Auxiliary decoding losses are applied at every decoder layer with shared FFN weights (§3.2.5).
+**Blocks.** Three main components (§3.2): a CNN backbone, an encoder-decoder transformer (preceded by a 1×1 projection), and FFN prediction heads. The encoder applies standard multi-head self-attention + FFN over all $HW$ spatial tokens; fixed sinusoidal positional encodings are added before every self-attention layer (§3.2.2). The novel architectural element is the **transformer decoder with object queries**: the queries are $N = 100$ learnable positional embeddings added at every decoder attention layer; the decoder input itself is initialised to zero (App. A.3). Each query attends to all encoder tokens via cross-attention and to all other queries via self-attention; decoding is **non-autoregressive** — all $N$ queries are transformed in parallel across 6 decoder layers (§3.2.3). Auxiliary decoding losses are applied at every decoder layer with shared FFN weights (§3.2.5).
 
 The DETR decoder layer in PyTorch:
 
@@ -150,9 +150,9 @@ $$
 $$
 :::
 
-Optimiser: AdamW with transformer LR $10^{-4}$, backbone LR $10^{-5}$, weight decay $10^{-4}$. Batch size 64 across 16 V100 GPUs. The default schedule trains for 300 epochs with a ×0.1 LR drop at epoch 200 (~3 days on 16 V100s); an extended 500-epoch schedule drops at epoch 400 and adds ~1.5 AP. Augmentation: random horizontal flip, random scale (shortest side 480–800 px, longest $\leq$ 1333 px), random crop (+1 AP). Dropout 0.1 in all transformer components (§4.0.2). Headline metric on COCO val: DETR-R50 reaches **42.0 AP** at 500 epochs, matching Faster R-CNN-R50-FPN+ at 42.0 AP (Table 1, §4.2).
+Optimiser: AdamW with transformer LR $10^{-4}$, backbone LR $10^{-5}$, weight decay $10^{-4}$. Batch size 64 across 16 V100 GPUs. The default schedule trains for 300 epochs with a ×0.1 LR drop at epoch 200 (~3 days on 16 V100s); an extended 500-epoch schedule drops at epoch 400 and adds ~1.5 AP. Augmentation: random scale (shortest side 480–800 px, longest $\leq$ 1333 px), random crop (+1 AP). Dropout 0.1 in all transformer components (§4.0.2). Headline metric on COCO val: DETR-R50 reaches **42.0 AP** at 500 epochs, matching Faster R-CNN-R50-FPN+ at 42.0 AP (Table 1, §4.2). AP is computed with an inference trick: slots predicting "no object" are overridden with their second-highest scoring class, which improves AP by 2 points over filtering empty slots (§4).
 
-**Complexity.** DETR-R50: 41 M params, 86 GFLOPs, 28 FPS. DETR-R101: 60 M params, 152 GFLOPs, 20 FPS. DETR-DC5 (dilated C5, stride 16 instead of 32): 41 M params, 187 GFLOPs, 12 FPS — doubles spatial token count, incurs ~16× encoder self-attention cost and ~2× total FLOPs, raises small-object AP by ~2 points (Table 1, §4.0.2).
+**Complexity.** DETR-R50: 41 M params, 86 GFLOPs, 28 FPS. DETR-R101: 60 M params, 152 GFLOPs, 20 FPS. DETR-DC5 (dilated C5, stride 16 instead of 32): 41 M params, 187 GFLOPs, 12 FPS — quadruples the spatial token count (2× per side), incurs ~16× encoder self-attention cost and ~2× total FLOPs, raises small-object AP by ~2 points (Table 1, §4.0.2).
 
 # Implementations
 
@@ -162,24 +162,24 @@ Official PyTorch release from Facebook AI; the reference repository ships pretra
 
 **Novelty.**
 
-- **Bipartite-matching set-prediction loss** eliminates NMS at inference: each prediction is supervised only by its uniquely assigned ground-truth instance via the Hungarian algorithm, so the model learns to produce diverse, non-duplicate predictions without any post-processing. This replaces the anchor-matching and NMS pipeline of Faster R-CNN, Mask R-CNN, and the one-stage detector family (YOLO, SSD, RetinaNet).
+- **Bipartite-matching set-prediction loss** eliminates NMS at inference: each prediction is supervised only by its uniquely assigned ground-truth instance via the Hungarian algorithm, so the model learns to produce diverse, non-duplicate predictions without any post-processing. This replaces the non-unique assignment + NMS pipeline of Faster R-CNN and one-stage detectors such as RetinaNet (§2.3).
 - **Transformer encoder-decoder applied to detection as a complete end-to-end pipeline** — not merely as an attention module bolted onto CNN features. The decoder uses $N = 100$ learnable object queries decoded non-autoregressively (all queries in parallel), a structural departure from autoregressive transformers used in language modelling.
 - **Zero spatial hyperparameters**: no anchors, no region proposals, no IoU thresholds, no scale or aspect-ratio priors — the object queries learn implicit spatial distributions from data (§3.1).
-- **Natural extension to panoptic segmentation** via a small segmentation head trained on top of frozen DETR (§5) — the same set-prediction interface accommodates instance + stuff segmentation without architectural redesign.
+- **Natural extension to panoptic segmentation** via a small segmentation head trained on top of frozen DETR (§4.4) — the same set-prediction interface accommodates instance + stuff segmentation without architectural redesign.
 
 **Strengths.**
 
 - COCO val AP: DETR-R50 42.0 (500 ep, 86 GFLOPs) vs Faster R-CNN-R50-FPN+ 42.0 (180 GFLOPs) — comparable accuracy at 2.1× fewer FLOPs (Table 1).
 - Large-object AP: DETR-R50 AP$_{\rm L}$ 61.1 vs Faster R-CNN-R50-FPN+ 53.4 — a 7.7-point absolute lead, attributed to global encoder self-attention where every spatial token attends to every other (§4.1).
 - Conceptual simplicity: the detector is fully end-to-end differentiable from image pixels to (class, box) set, with no anchor boxes, no NMS, no RPN, and no IoU-threshold hyperparameters.
-- Direct extensibility to other set-prediction tasks (panoptic segmentation, instance segmentation, 3D detection) by replacing the per-query prediction head, with no changes to the encoder or decoder.
+- Extends to panoptic segmentation by adding a mask head on top of a frozen DETR (§4.4).
 
 **Limitations.**
 
-- **Slow training convergence**: DETR requires 300–500 epochs vs 12–36 for Faster R-CNN (§4.0.2, §4.1) — 10–25× more wall-clock training compute to reach equal accuracy. Deformable DETR (2020) was motivated specifically by this deficit and achieves competitive AP in ~50 epochs via sparse attention.
+- **Slow training convergence**: DETR requires 300–500 epochs; the Faster R-CNN baselines in Table 1 use 36 (3×) or 109 (9×) epochs — roughly 5–8× more epochs at matched AP (§4.1).
 - **Small-object AP underperforms Faster R-CNN**: DETR-R50 AP$_{\rm S}$ 20.5 vs Faster R-CNN-FPN+ 26.6 — a 6.1-point absolute deficit (Table 1). The stride-32 feature map gives small objects very few spatial tokens in the encoder; DETR-DC5 partially closes the gap (AP$_{\rm S}$ 22.5) at the cost of doubled compute.
-- **Quadratic encoder self-attention cost** $O((HW)^2)$: DETR-DC5's stride-16 backbone quadruples the token count, producing 16× higher encoder attention cost and 2× total FLOPs, making very-high-resolution inputs impractical without windowed-attention variants (§4.0.2).
-- **Fixed cap of $N = 100$ predictions per image**: images with more than $N$ objects will silently miss detections. COCO has up to 63 instances per image (§4.0.1), leaving the current cap adequate for that dataset but not for dense-scene applications.
+- **Quadratic encoder self-attention cost** $O((HW)^2)$: DETR-DC5's stride-16 backbone quadruples the token count, producing 16× higher encoder attention cost and 2× total FLOPs (§4.0.2).
+- **Fixed cap of $N = 100$ predictions per image**: images with more than $N$ objects will silently miss detections. COCO has up to 63 instances per image (§4.0.1). In the paper's synthetic test DETR detects all instances only up to ~50 per image and finds ~30 on average when 100 are present (App. A.5).
 
 # References
 

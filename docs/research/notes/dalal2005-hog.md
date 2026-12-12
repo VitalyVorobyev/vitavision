@@ -43,10 +43,10 @@ HOG divides a detection window into a dense, overlapping grid of small spatial r
 
 # Failure regime
 
-- **No smoothing rule is violated**: any pre-gradient Gaussian smoothing — even σ=0.5 — visibly degrades detection; σ=2 drops recall from 89% to 80% at 10⁻⁴ FPPW (§6.2, Fig. 4a). This is the single most damaging parameter choice.
+- **No smoothing rule is violated**: any pre-gradient Gaussian smoothing — even σ=0.5 — visibly degrades detection; σ=2 drops recall from 89% to 80% at 10⁻⁴ FPPW (§6.2, Fig. 4a). Omitting block normalisation (−27%) or orientation information (−33%) costs more (§6.4, §5).
 - **Block normalization omitted**: omitting normalization entirely reduces performance by 27% at 10⁻⁴ FPPW. Simple L1-norm alone loses 5% relative to L2-Hys (§6.4, Fig. 4c).
 - **Too few orientation bins**: performance degrades sharply below 9 bins; 4 bins are substantially worse than 9 (§6.3, Fig. 4b). Benefits plateau at 9 unsigned bins.
-- **Non-overlapping blocks**: non-overlapping blocks (stride = 16, 0% overlap) are 4% worse than 50% overlap (stride = 8) at 10⁻⁴ FPPW; 75% overlap (stride = 4) gives marginal further gain (§6.4, Fig. 4d).
+- **Non-overlapping blocks**: non-overlapping blocks (stride = 16, 0% overlap) are around 5% worse than the default 50% overlap (Fig. 4d caption; §6.7: 84% → 89% recall); the text's 4% is the gain from stride 16 to stride 4 at 10⁻⁴ FPPW (§6.4, Fig. 4d).
 - **Binary edge voting instead of magnitude-weighted voting**: replacing gradient-magnitude-weighted votes with binary edge presence (EC-HOG) reduces performance by 5% at 10⁻⁴ FPPW (§5).
 - **Cells too large or too small**: 6–8 px cells work best (matching average human limb width in training images); larger cells lose fine spatial resolution, smaller cells degrade normalization quality (§6.4, Fig. 5).
 - **Signed gradients for pedestrians**: including gradient sign (0°–360°) decreases performance owing to clothing colour variability (§6.3).
@@ -142,7 +142,7 @@ All claims below are anchored to specific paper sections, figures, or tables.
 | Block = 2×2 cells = 16×16 px | §6 default descriptor |
 | Block stride 8 px (50% overlap) | §6 default descriptor; Fig. 4(d) |
 | Gaussian block window σ = 0.5 × block width (= 8 px) | §6.4 |
-| Overlap improves perf by 4% (stride 8 vs 16) at 10⁻⁴ FPPW | §6.4, Fig. 4(d) |
+| Overlap improves perf by 4% (stride 16 to stride 4) at 10⁻⁴ FPPW; Fig. 4(d) caption: around 5% | §6.4, Fig. 4(d) |
 | L2-Hys = L2-norm + clip to 0.2 + renormalize, from Lowe [12] | §6.4 |
 | L2-Hys ≈ L2-norm ≈ L1-sqrt; L1-norm –5%; no-norm –27% at 10⁻⁴ FPPW | §6.4, Fig. 4(c) |
 | Descriptor dimension 3780 for 64×128 window | Derived from §6 default params: 7×15 blocks × 4 cells × 9 bins |

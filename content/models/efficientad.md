@@ -60,11 +60,11 @@ Detect and localize anomalies in industrial images from normal-only training dat
 
 # Architecture
 
-**Family & shape.** Two parallel fully-convolutional branches over the same $256\times256$ input, both built from small CNNs rather than one shared backbone. The local branch is a patch description network (PDN) pair — a frozen teacher and a trainable student sharing one architecture. The global branch is a convolutional autoencoder. Both branches emit dense per-pixel output in the same 384-channel feature space, computed in a single forward pass over the whole image with no cropping or striding.
+**Family & shape.** Two parallel fully-convolutional branches over the same $256\times256$ input, both built from small CNNs rather than one shared backbone. The local branch is a patch description network (PDN) pair — a frozen teacher and a trainable student sharing one architecture. The global branch is a convolutional autoencoder. Both branches output 384×64×64 feature maps in the teacher's feature space, computed fully convolutionally in one pass (no patch cropping); the student's hidden layers are shared between the local and global maps, which are bilinearly resized to the input size.
 
 **Blocks.**
 
-- **Patch description network (PDN).** A compact CNN with a deliberately small receptive field: 33×33 pixels per output location. EfficientAD-S uses 4 conv layers plus 2 strided-average-pool layers; EfficientAD-M uses 6 conv layers, 2 strided-average-pool layers, and two extra 1×1 convs. The teacher is frozen and trained once, by distilling features from a pretrained WideResNet-101 classifier — the same feature space PatchCore uses — and outputs 384 channels. The student shares the teacher's architecture exactly but outputs 768 channels: 384 for the local student-teacher head, 384 for a second head that predicts the autoencoder's output (below). The receptive field is kept small on purpose: it keeps the branch fast and confines it to local, structural deviations, leaving compositional and long-range structure to the autoencoder branch.
+- **Patch description network (PDN).** A compact CNN with a deliberately small receptive field: 33×33 pixels per output location. EfficientAD-S uses 4 conv layers plus 2 strided-average-pool layers; EfficientAD-M uses 6 conv layers (the S layout with doubled hidden kernels plus two inserted 1×1 convs) and 2 strided-average-pool layers. The teacher is frozen and trained once, by distilling features from a pretrained WideResNet-101 classifier — the same feature space PatchCore uses — and outputs 384 channels. The student shares the teacher's architecture exactly but outputs 768 channels: 384 for the local student-teacher head, 384 for a second head that predicts the autoencoder's output (below). The receptive field is bounded on purpose: it ensures an anomaly in one part of the image cannot trigger anomalous feature vectors in other, distant parts, which would impair localization (§3.1).
 
 - **Loss-induced student-teacher asymmetry.** The student and teacher share the identical PDN architecture. The asymmetry that keeps the student from reproducing the teacher on anomalous input at test time comes entirely from the training loss, not from any structural difference between the two networks.
 
@@ -75,7 +75,7 @@ $$
 D_{c,w,h} = (T(I)_{c,w,h} - S(I)_{c,w,h})^2, \qquad L_{hard} = \text{mean of } D_{c,w,h} \ge d_{hard},
 $$
 
-where $d_{hard}$ is the $p_{hard}$-quantile of $D$. $p_{hard} = 0.999$, corresponding to using, on average, ten percent of the values.
+where $d_{hard}$ is the $p_{hard}$-quantile of $D$. The teacher output $T(I)$ is first standardised per channel with mean and standard deviation computed over the scenario's training images (Algorithm 1, lines 3–10; Algorithm 2, line 2). $p_{hard} = 0.999$, corresponding to using, on average, ten percent of the values in each of the three dimensions (i.e. the top 0.1 % of elements of $D$).
 :::
 
 The hard feature loss in PyTorch:
@@ -90,6 +90,8 @@ def hard_feature_loss(teacher_out: torch.Tensor,
     """Hard feature loss (Sec. 3.2). Restricts the student's regression
     loss to the p_hard-quantile hardest per-channel, per-pixel elements.
     teacher_out, student_out: [C, H, W] feature maps for one image.
+    teacher_out is the teacher output standardised per channel with mean/std
+    over the training images (Algorithm 1 lines 3-10, 15).
     """
     d = (teacher_out - student_out) ** 2      # D_{c,w,h}
     d_hard = torch.quantile(d, p_hard)        # d_hard
@@ -98,7 +100,7 @@ def hard_feature_loss(teacher_out: torch.Tensor,
 
 A separate pretraining penalty adds a term on a random ImageNet image $P$ at each training step, penalizing the norm of the student's output on that out-of-distribution input: $L_{ST} = L_{hard} + (CWH)^{-1}\sum_c \|S(P)_c\|_F^2$. The local anomaly map at inference is the channel-averaged discrepancy, $M_{w,h} = C^{-1}\sum_c D_{c,w,h}$.
 
-- **Autoencoder branch.** A standard convolutional autoencoder — strided convolutions in the encoder, bilinear upsampling in the decoder — not a U-Net; its layer table has no skip connections. A 6-layer strided-conv encoder compresses the image to a 64-dimensional bottleneck; a 6-stage bilinear-upsample-and-conv decoder (dropout 0.2 per stage) reconstructs not the image but the teacher's 384-channel feature output: $L_{AE} = (CWH)^{-1}\sum_c \|T(I)_c - A(I)_c\|_F^2$. Because the 64-dimensional bottleneck cannot carry fine texture, the autoencoder's reconstructions are flawed on normal images too — using the raw autoencoder-versus-teacher residual directly would false-positive on ordinary background texture.
+- **Autoencoder branch.** A standard convolutional autoencoder — strided convolutions in the encoder, bilinear upsampling in the decoder — not a U-Net; its layer table has no skip connections. A 6-layer conv encoder (five stride-2 layers, then an 8×8 conv) compresses the image to a 64-dimensional bottleneck; a 6-stage bilinear-upsample-and-conv decoder (dropout 0.2 per stage) reconstructs not the image but the teacher's 384-channel feature output: $L_{AE} = (CWH)^{-1}\sum_c \|T(I)_c - A(I)_c\|_F^2$. Because the 64-dimensional bottleneck cannot carry fine texture, the autoencoder's reconstructions are flawed on normal images too — using the raw autoencoder-versus-teacher residual directly would false-positive on ordinary background texture.
 
 - **Second student head.** Instead of scoring the raw autoencoder residual, the student's second output head is trained to predict the autoencoder's output ($L_{STAE}$). The student learns the autoencoder's systematic reconstruction errors on normal images, which cancel out at inference, but does not generalize that prediction to images with unseen logical anomalies. The global anomaly map $M^{AE}$ is the squared difference between the autoencoder's output and this second student head.
 
@@ -118,7 +120,7 @@ Under the paper's clean evaluation protocol (early stopping disabled), MVTec AD 
 
 # Implementations
 
-No official open-source implementation accompanies this paper, unlike its baselines, whose repositories are linked from Appendix B.
+No official open-source implementation accompanies this paper, unlike most of its baselines (AST, DSR, FastFlow, PatchCore, SimpleNet), whose repositories are linked from Appendix B.
 
 # Assessment
 
@@ -126,20 +128,20 @@ No official open-source implementation accompanies this paper, unlike its baseli
 
 - Loss-induced, not architectural, student-teacher asymmetry: student and teacher share one PDN architecture, and the hard feature loss plus pretraining penalty alone keep the student from generalizing to anomalies. This directly disagrees with AST (Rudolph et al. 2023), which argues architectural asymmetry — a bijective normalizing-flow teacher paired with a non-bijective CNN student — is required, stating that "a student with similar architecture tends to undesired generalization, such that it extrapolates similar outputs as the teacher for inputs that are out of the training distribution."
 - Two-branch design covering both anomaly classes in one model: extends the plain student-teacher framework of Uninformed Students (Bergmann et al. 2020) with a second, autoencoder-based branch — in the spirit of MVTec LOCO's GCAD baseline — that targets the logical and compositional anomalies the local branch's 33×33 receptive field cannot see.
-- Hard feature loss, analogized to Online Hard Example Mining: restricting the student's loss to the $p_{hard}=0.999$-quantile hardest elements moves MVTec AD AU-ROC from 94.9 (no mining) to 96.0 — an ablated design choice, not an incidental detail (Table 3).
+- Hard feature loss, analogized to Online Hard Example Mining: restricting the student's loss to the $p_{hard}=0.999$-quantile hardest elements moves EfficientAD-M's mean AU-ROC over MVTec AD, VisA and MVTec LOCO from 94.9 (no mining) to 96.0 — an ablated design choice, not an incidental detail (Table 3).
 - Quantile-based anomaly-map normalization outperforms a Gaussian mean/variance baseline by 0.7 AU-ROC points (95.4 → 94.7 without it), by being distribution-free across scenarios whose raw score distributions differ in shape (Table 5).
 
 **Strengths.**
 
 - Millisecond latency: 2.2 ms (EfficientAD-S) and 4.5 ms (EfficientAD-M) per image on an RTX A6000; 614 and 269 img/s throughput at batch 16 (Table 1).
-- Leads its own clean-protocol comparison table across MVTec AD, VisA, and MVTec LOCO, ahead of GCAD, SimpleNet, S-T, FastFlow, DSR, PatchCore, and AST under the same evaluation protocol (Table 1, Table 2).
+- Leads the overall mean and the VisA and MVTec LOCO columns of its clean-protocol comparison (Tables 1–2); on MVTec AD alone, PatchCoreEns (99.3) is ahead of EfficientAD-M (99.1).
 - Per the paper's own conclusion, EfficientAD-S reduces latency by a factor of 24 and increases throughput by a factor of 15 relative to AST — "the second-best method" — though AST reports no comparable end-to-end throughput figure of its own to independently verify this against.
-- More robust to the choice of distillation backbone than PatchCore is to its own feature extractor, on MVTec LOCO specifically (Table 9): EfficientAD-M varies 88.3–90.7 AU-ROC across WideResNet-101/ResNeXt-101/DenseNet-201, versus PatchCore's 76.5–80.3 over the same three backbones.
+- Similarly robust to the distillation backbone as PatchCore is to its own feature extractor (Table 9); on MVTec LOCO its spread is smaller: EfficientAD-M varies 88.3–90.7 AU-ROC across WideResNet-101/ResNeXt-101/DenseNet-201, versus PatchCore's 76.5–80.3 over the same three backbones.
 - Robust to float16 inference precision — detection results are unchanged across all 32 evaluated scenarios (Appendix E); the reported latency figures use float16.
 
 **Limitations.**
 
-- Requires training per scenario (about twenty minutes, §5) — in contrast to kNN-based methods, which require no training pass at all.
+- Requires training per scenario (about twenty minutes, §5) — in contrast to kNN-based methods such as PatchCore, which need only a feature-extraction and memory-bank pass, no gradient training.
 - Compared with PatchCore: see [When to choose PatchCore over EfficientAD](/atlas/patchcore#when-to-choose-patchcore-over-efficientad). The PatchCore page hosts the comparison.
 - Logical anomalies remain the method's weakest slice even while leading the field: 85.8 / 86.8 AU-ROC on MVTec LOCO's logical-anomaly split (EfficientAD-S/M), against 98.8 / 99.1 on MVTec AD's largely-structural anomalies (Table 2).
 - Fine-grained logical anomalies below the branches' resolving power — the paper's own example is "a screw that is two millimeters too long" — are out of scope; the paper directs practitioners to metrology methods instead (§5).

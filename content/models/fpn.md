@@ -24,12 +24,12 @@ sources:
     Paper-grounded facts: bottom-up C2–C5 (strides 4–32), top-down
     2× nearest upsampling + 1×1 lateral add, 3×3 smoothing, d = 256 (§3); RoI level assignment
     k = ⌊k0 + log2(√(wh)/224)⌋, k0 = 4 (Eq. 1, §4.2); anchors {32²…512²} × 3 ratios (§4.1);
-    RPN AR 48.3 → 56.3 (Table 1); Fast R-CNN AP 31.6 → 33.9 (Table 3); test-dev AP 36.2 (Table 4).
+    RPN AR 48.3 → 56.3 (Table 1); Faster R-CNN AP 31.6 → 33.9 (Table 3); test-dev AP 36.2 (Table 4).
 implementations:
   - role: official
     repo: https://github.com/facebookresearch/Detectron
     commit: 04155a01a6ea68f22ac27c79a822066457941ece
-    framework: caffe
+    framework: other
     license: Apache-2.0
   - role: community
     repo: https://github.com/facebookresearch/detectron2
@@ -67,11 +67,12 @@ class FPNMerge(nn.Module):
         self.smooth = nn.Conv2d(out_channels, out_channels, kernel_size=3, padding=1)
 
     def forward(self, top_down: torch.Tensor, bottom_up: torch.Tensor) -> torch.Tensor:
-        # top_down: coarser pyramid map P_{k+1}, already at out_channels
+        # top_down: coarser merged top-down map (before 3×3 smoothing), at out_channels
         # bottom_up: matching backbone stage output C_k, at lateral_channels
         upsampled = F.interpolate(top_down, size=bottom_up.shape[-2:], mode="nearest")
         merged = upsampled + self.lateral(bottom_up)
-        return self.smooth(merged)
+        # merged feeds the next, finer step; smooth(merged) is the pyramid map P_k
+        return merged, self.smooth(merged)
 ```
 
 The single-scale region-proposal head ($3\times3$ conv plus two sibling $1\times1$ convs) is attached, with shared weights, to every pyramid level; each level receives a single anchor scale instead of the original multi-scale set — areas $\{32^2, 64^2, 128^2, 256^2, 512^2\}$ px on $\{P_2, \dots, P_6\}$ respectively, each with 3 aspect ratios, 15 anchors total over the pyramid. $P_6$ is a stride-two subsampling of $P_5$, introduced only to cover the $512^2$ anchor scale.
@@ -84,7 +85,7 @@ $$
 
 where $224$ is the canonical ImageNet pretraining size and $k_0 = 4$, chosen analogous to the ResNet [Faster R-CNN](/atlas/faster-rcnn) baseline's use of $C_4$ as its single-scale feature map. RoI-pooled $7\times7$ features from the assigned level feed a lightweight 2-fc (1024-d) head, replacing the ResNet conv5 subnetwork used as the head in the single-scale baseline.
 
-**Training.** Backbones are ImageNet-1k-pretrained before COCO fine-tuning. Region-proposal and detection losses are unchanged from Faster R-CNN; training uses synchronized SGD on 8 GPUs at 2 images/GPU, weight decay $0.0001$, momentum $0.9$, learning rate $0.02$ for the first 30k mini-batches then $0.002$ for the next 10k. Unlike the Faster R-CNN baseline, where anchor boxes outside the image are ignored, FPN training includes them in the region-proposal loss. Headline result: COCO test-dev single-model AP 36.2 inside an otherwise basic Faster R-CNN system, versus the prior best entry's AP 35.7 and AP@0.5 59.1 versus 55.7 (Table 4).
+**Training.** Backbones are ImageNet-1k-pretrained before COCO fine-tuning. Region-proposal and detection losses are unchanged from Faster R-CNN; training uses synchronized SGD on 8 GPUs at 2 images/GPU, weight decay $0.0001$, momentum $0.9$, learning rate $0.02$ for the first 30k mini-batches then $0.002$ for the next 10k for the region-proposal network, and $0.02$ for 60k then $0.002$ for 20k for the Fast R-CNN detector. Unlike the original Faster R-CNN, where anchor boxes outside the image are ignored, all region-proposal training here (FPN and baselines alike) includes them. Headline result: COCO test-dev single-model AP 36.2 inside an otherwise basic Faster R-CNN system, versus the best prior results, AP 35.7 (AttractioNet) and AP@0.5 55.7 (Faster R-CNN +++), with AP@0.5 59.1 (Table 4).
 
 **Complexity.** The extra pyramid layers add "marginal extra cost" over the backbone (Abstract): every lateral and smoothing conv outputs $d=256$ channels. The full detection system runs at 6 FPS on a GPU.
 
@@ -97,22 +98,22 @@ Official Caffe2 release inside Facebook AI Research's Detectron; the PyTorch imp
 **Novelty.**
 
 - Builds a pyramid entirely from a ConvNet's own feedforward hierarchy, via a top-down pathway and lateral connections, removing the need for a true featurized image pyramid at train or test time.
-- Reuses the Faster R-CNN region-proposal and Fast R-CNN detection heads unmodified, re-attaching each with shared weights per pyramid level and a single anchor scale per level, rather than proposing a new detection head.
+- Adapts the Faster R-CNN region-proposal and Fast R-CNN detection heads with minimal modification — shared weights across levels, a single anchor scale per level for the region-proposal head, and a lighter 2-fc detection head in place of the conv5 head — rather than proposing a new detection architecture.
 - Generalizes past detection to instance-segmentation mask-proposal generation on the same backbone, in contrast to DeepMask and SharpMask, which require an image pyramid at inference.
 
 **Strengths.**
 
 - Region-proposal average recall AR$^{1k}$ +8.0 points over a strong single-scale $C_4$ baseline (Table 1, 48.3→56.3), with small-object AR$^{1k}_s$ +12.9.
 - Faster R-CNN AP +2.3 and AP@0.5 +3.8 over a strong single-scale ResNet baseline (Table 3: AP 31.6→33.9, AP@0.5 53.1→56.9).
-- COCO test-dev single-model AP 36.2 versus the prior best entry's AP 35.7, AP@0.5 59.1 versus 55.7 (Table 4), inside an otherwise basic Faster R-CNN system.
+- COCO test-dev single-model AP 36.2 versus the best prior results, AP 35.7 (AttractioNet) and AP@0.5 55.7 (Faster R-CNN +++), with AP@0.5 59.1 (Table 4), inside an otherwise basic Faster R-CNN system.
 - Mask-proposal average recall 48.1 versus SharpMask 39.8 and DeepMask 37.1 (Table 6), at several times the inference speed since no image pyramid is needed.
 
 **Limitations.**
 
-- Requires a backbone with a clean, factor-2, multi-stage feedforward hierarchy; a non-hierarchical or single-resolution feature extractor cannot supply the bottom-up pathway.
-- The top-down pathway and the lateral connections are both independently necessary: removing the top-down pathway drops region-proposal AR$^{1k}$ from 56.3 to 49.5, and removing the lateral connections drops it further to 46.1 (Table 1).
+- The bottom-up pathway is defined as a feedforward hierarchy with a scaling step of 2 (§3), so a backbone without such a hierarchy would not directly supply it (inference from §3).
+- The top-down pathway and the lateral connections are both independently necessary: removing the top-down pathway drops region-proposal AR$^{1k}$ from 56.3 to 49.5, and removing only the lateral connections drops it to 46.1 (Table 1(d), (e)).
 - A single finest-level map with far more anchors (750k versus 200k for the full pyramid) still underperforms the full pyramid (AR$^{1k}$ 51.3, Table 1) — anchor density alone does not substitute for the pyramid structure.
-- The original release ships as a component of the now-archived, Caffe-based Detectron repository; current use goes through the community-maintained Detectron2 port.
+- The original release ships as a component of the Caffe2-based Detectron repository; a PyTorch port exists in Detectron2.
 
 # References
 

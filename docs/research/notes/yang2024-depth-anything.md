@@ -12,7 +12,7 @@ relevant_atlas_pages: [vit, mae]
 
 **Problem class**: Zero-shot monocular depth estimation (MDE) — predict relative depth from a single RGB image without test-domain supervision.
 
-**Inputs**: single RGB image, arbitrary resolution (shorter side resized to 518 during training; inference pads both sides to multiples of 14 for DINOv2 patch compatibility). No prior on camera intrinsics or scene scale.
+**Inputs**: single RGB image, arbitrary resolution (shorter side resized to 518 during training; inference makes both sides multiples of 14 for DINOv2 patch compatibility). No prior on camera intrinsics or scene scale.
 
 **Outputs**: dense affine-invariant depth map (disparity-space, normalized per-image); no absolute scale guarantee from the base model. A separate fine-tuning step onto NYUv2 or KITTI recovers metric scale for indoor / outdoor scenes respectively.
 
@@ -30,13 +30,13 @@ The result is a relative-depth foundation model that transfers zero-shot to unse
 2. **Affine ambiguity is acceptable**: the base model produces relative depth up to per-image scale and shift; downstream applications that require absolute scale must fine-tune with metric data (soft for relative use-cases; hard for robotics/AR without fine-tuning).
 3. **Teacher quality sufficient for pseudo-labels**: the initial MiDaS-style teacher (ViT-L, trained on 1.5M labeled images) produces dense depth maps reliable enough for the student to improve from — this holds empirically but collapses in domains completely absent from the labeled set (hard failure mode).
 4. **DINOv2 features are semantically rich**: the feature alignment loss assumes DINOv2's frozen features encode scene semantics better than discrete segmentation masks; violated if DINOv2 fails on a domain (e.g. heavily synthetic or medical imagery).
-5. **Patch size 14**: training crops must be multiples of 14 to match DINOv2's ViT patch size; inference images are padded accordingly (hard; other patch sizes require a different backbone).
+5. **Patch size 14**: training crops must be multiples of 14 to match DINOv2's ViT patch size; inference images are made multiples of 14 accordingly (hard; other patch sizes require a different backbone).
 6. **Sky has maximum depth**: a pre-trained semantic segmentation model (SegFormer [70]) detects sky and forces its disparity to 0 (farthest) — assumes sky is always the farthest object (soft; fails for aerial imagery looking down).
 
 # Failure regime
 
 - **No metric scale from base model**: zero-shot metric depth on held-out domains (Table 5) shows significant error on some — SUN RGB-D AbsRel=0.500, DIODE Outdoor AbsRel=0.794. The relative-depth output requires metric fine-tuning for any scale-sensitive application.
-- **Naïve self-training fails**: adding unlabeled images without strong perturbations does not improve over the labeled-only baseline (Table 9, rows 1 vs 2: mean AbsRel 0.180 vs 0.180). The student simply imitates the teacher and learns no new knowledge.
+- **Naïve self-training fails**: adding unlabeled images without strong perturbations does not improve over the labeled-only baseline (Table 9, rows 1 vs 2: mean AbsRel computed 0.180 vs 0.179). The student simply imitates the teacher and learns no new knowledge.
 - **Semantically similar but depth-varying regions**: DINOv2 produces similar features for different parts of the same object (e.g. car front and rear) that have different depths. Without the tolerance margin α, enforcing identical features hurts depth discrimination (Table 12: α=1.0 gives mean AbsRel 0.188 vs 0.175 at α=0.85).
 - **Feature alignment on labeled data is neutral or harmful**: applying L_feat to labeled images does not help (Table 13, "L" column), presumably because high-quality manual labels are already informative enough without the auxiliary semantic constraint.
 - **MegaDepth specialises on ultra-remote scenes**: the MegaDepth dataset alone generalises poorly to the six standard evaluation domains (Table 6, AbsRel 0.274 vs ensemble 0.180) — diversity of scene geometry within a dataset matters more than raw image count.
@@ -46,7 +46,7 @@ The result is a relative-depth foundation model that transfers zero-shot to unse
 - **Normalization**: t(d) = median(d), s(d) = (1/HW) Σ|dᵢ − t(d)| (Eq. 3). This is a median-based scale–shift normalisation. The MAD-like scale is sensitive to outliers in sparse ground truth; maps with large textureless background (e.g. sky in MegaDepth) are explicitly handled by zeroing sky disparity before loss.
 - **Tolerance margin α**: ablated in Table 12. α=0.85 is optimal; α=1.00 (no margin) raises mean AbsRel by 0.013; α=0.70 is slightly worse than 0.85. This hyperparameter is not robust to large distribution shift — should be re-tuned if adapting to a new domain.
 - **Learning rate asymmetry**: encoder LR = 5e-6, decoder LR = 5e-5 (10× larger). When fine-tuning to metric depth (ZoeDepth codebase), the ratio increases to 1:50 (encoder 1/50 of decoder) because the Depth Anything encoder is a much stronger initialisation than the MiDaS encoder.
-- **Patch constraint at inference**: both image dimensions must be multiples of 14; the paper pads to the nearest multiple and evaluates at original resolution by interpolating predictions. Failure to pad causes misaligned feature grids.
+- **Patch constraint at inference**: both image dimensions must be multiples of 14; the paper only states both sides are multiples of 14 (method not specified) and evaluates at original resolution by interpolating predictions. Failure to do so causes misaligned feature grids.
 - **CutMix 50% probability**: applied stochastically; reducing probability weakens the perturbation effect (not ablated directly, but the binary on/off ablation in Table 9 shows S is critical).
 
 # Applicability
@@ -103,7 +103,7 @@ All facts below trace to the cached plain-text copy of arXiv 2401.10891v2 (7 Apr
 - **Table 4**: KITTI fine-tuned — δ1=0.982, AbsRel=0.046.
 - **Table 5**: Zero-shot metric — SUN RGB-D AbsRel=0.500; DIODE Outdoor AbsRel=0.794.
 - **Tables 7–8**: Semantic segmentation — Cityscapes 86.2 mIoU (multi-scale); ADE20K 59.4 mIoU.
-- **Table 9**: Ablation — naïve self-training (no S, no L_feat): mean AbsRel=0.180; +unlabeled only: 0.180; +S: 0.169; +S+L_feat: 0.160 (values computed from the six-column AbsRel rows).
+- **Table 9**: Ablation — naïve self-training (no S, no L_feat): mean AbsRel=0.180; +unlabeled only: 0.179; +S: 0.173; +S+L_feat: 0.167 (values computed from the six-column AbsRel rows).
 - **Table 12**: Tolerance margin α — α=1.00: mean AbsRel=0.188; α=0.85: 0.175 (optimal); α=0.70: 0.178.
 - **Table 13**: L_feat on labeled vs unlabeled — unlabeled only is best; labeled only neutral.
 - **§6 (Supplementary)**: Metric fine-tuning resolution: NYUv2 392×518, KITTI 384×768; batch size 16; 5 epochs; encoder LR = 1/50 of decoder LR. Semantic segmentation fine-tuning: 896×896, Mask2Former, 160K iters (ADE20K) / 80K (Cityscapes).

@@ -14,7 +14,11 @@ const NAV_ITEMS = [
         active: (pathname: string) =>
             pathname.startsWith("/atlas") || pathname.startsWith("/algorithms") || pathname.startsWith("/concepts"),
     },
-    { to: "/demos", label: "Demos", active: (pathname: string) => pathname.startsWith("/demos") },
+    {
+        to: "/labs",
+        label: "Labs",
+        active: (pathname: string) => pathname.startsWith("/labs") || pathname.startsWith("/demos"),
+    },
     { to: "/editor", label: "Editor", active: (pathname: string) => pathname.startsWith("/editor") },
     { to: "/tools/target-generator", label: "Targets", active: (pathname: string) => pathname.startsWith("/tools") },
     { to: "/about", label: "About", active: (pathname: string) => pathname === "/about" },

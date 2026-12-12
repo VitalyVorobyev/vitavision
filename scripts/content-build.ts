@@ -16,6 +16,7 @@ import {
     blogFrontmatterSchema,
     algorithmFrontmatterSchema,
     demoFrontmatterSchema,
+    labFrontmatterSchema,
     modelFrontmatterSchema,
     conceptFrontmatterSchema,
     narrativeFrontmatterSchema,
@@ -24,6 +25,7 @@ import type {
     BlogEntry,
     AlgorithmEntry,
     DemoEntry,
+    LabEntry,
     ModelEntry,
     ConceptEntry,
     NarrativeEntry,
@@ -33,7 +35,13 @@ import type {
 } from "../src/lib/content/schema.ts";
 
 import { processDirectory, createShikiHighlighter } from "./build/render.ts";
-import { serializeFilterSort, serializeNarrativeFrontmatter, byTitleAsc, byDateDesc } from "./build/serialize.ts";
+import {
+    serializeFilterSort,
+    serializeNarrativeFrontmatter,
+    byTitleAsc,
+    byDateDesc,
+    byOrderAsc,
+} from "./build/serialize.ts";
 import { checkEmptyDivGuard } from "./build/guards.ts";
 import { generateOutput, emitPapersIndex } from "./build/emit.ts";
 import {
@@ -61,7 +69,7 @@ import { emitAuthorsIndex } from "./authors-build.ts";
 import { CONTENT_DIR, GENERATED_DIR, PAPERS_INDEX_PATH } from "./lib/paths.ts";
 import { loadIndexEntries, paperRefRecords, paperCites } from "./lib/papers-index.ts";
 import type { PaperRefRecord } from "./lib/papers-index.ts";
-import { algoSlug, modelSlug, conceptSlug, narrativeSlug, demoSlug, blogSlug } from "./lib/content-kinds.ts";
+import { algoSlug, modelSlug, conceptSlug, narrativeSlug, demoSlug, labSlug, blogSlug } from "./lib/content-kinds.ts";
 
 /** Loads docs/papers/index.yaml once and projects it into both shapes
  *  content-build.ts needs: the display records for papers-index.json, and the
@@ -115,6 +123,9 @@ async function main(): Promise<void> {
         highlighter,
     );
     const demoPages = serializeFilterSort<DemoEntry>(rawDemoPages, includeDrafts, byTitleAsc);
+
+    const rawLabPages = await processDirectory(join(CONTENT_DIR, "labs"), labFrontmatterSchema, labSlug, highlighter);
+    const labPages = serializeFilterSort<LabEntry>(rawLabPages, includeDrafts, byOrderAsc);
 
     const rawModelPages = await processDirectory(
         join(CONTENT_DIR, "models"),
@@ -182,6 +193,7 @@ async function main(): Promise<void> {
         ...rawBlogPosts,
         ...rawAlgorithmPages,
         ...rawDemoPages,
+        ...rawLabPages,
         ...rawModelPages,
         ...rawConceptPages,
         ...rawNarrativePages,
@@ -212,6 +224,7 @@ async function main(): Promise<void> {
         blogPosts,
         algorithmPages,
         demoPages,
+        labPages,
         modelPages,
         conceptPages,
         algorithmPublished,
@@ -325,7 +338,7 @@ async function main(): Promise<void> {
     emitContentSearch(searchRecords, GENERATED_DIR);
 
     console.log(
-        `content:build — ${blogPosts.length} blog post(s), ${algorithmPages.length} algorithm page(s), ${demoPages.length} demo page(s), ${modelPages.length} model page(s), ${conceptPages.length} concept page(s), ${narrativePages.length} narrative(s) → ${GENERATED_DIR}`,
+        `content:build — ${blogPosts.length} blog post(s), ${algorithmPages.length} algorithm page(s), ${demoPages.length} demo page(s), ${labPages.length} lab page(s), ${modelPages.length} model page(s), ${conceptPages.length} concept page(s), ${narrativePages.length} narrative(s) → ${GENERATED_DIR}`,
     );
 
     highlighter.dispose();

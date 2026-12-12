@@ -18,6 +18,7 @@ import { buildAlgorithmJsonLd } from "../lib/content/publication.ts";
 import { useArticleIllustrations } from "../lib/content/useArticleIllustrations.tsx";
 import { useArticleImageZoom } from "../lib/content/useArticleImageZoom.tsx";
 import { useIsAdmin } from "../lib/auth/useIsAdmin.ts";
+import { buildEditorLink } from "../lib/editorLink.ts";
 import NotFound from "./NotFound.tsx";
 import LoadingIndicator from "../components/shared/LoadingIndicator.tsx";
 
@@ -143,33 +144,16 @@ export default function AlgorithmPost() {
                     </ErrorBoundary>
                 )}
 
-                {frontmatter.editorAlgorithmId &&
-                    (() => {
-                        const id = frontmatter.editorAlgorithmId;
-                        // Default sample image per algorithm — keeps the CTA runnable in one click.
-                        const sample = (
-                            {
-                                "chess-corners": "chessboard",
-                                chessboard: "chessboard",
-                                charuco: "charuco",
-                                markerboard: "markerboard",
-                                ringgrid: "ringgrid",
-                                radsym: "ringgrid",
-                                puzzleboard: "puzzleboard",
-                            } as Record<string, string>
-                        )[id];
-                        const qs = sample ? `algo=${id}&sample=${sample}` : `algo=${id}`;
-                        return (
-                            <div className="mt-10">
-                                <Link
-                                    to={`/editor?${qs}`}
-                                    className="inline-flex items-center gap-2 px-4 py-2 rounded-control bg-signal text-signal-fg hover:bg-signal/90 transition-colors text-sm font-medium"
-                                >
-                                    Try in the editor →
-                                </Link>
-                            </div>
-                        );
-                    })()}
+                {frontmatter.editorAlgorithmId && (
+                    <div className="mt-10">
+                        <Link
+                            to={buildEditorLink(frontmatter.editorAlgorithmId)}
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-control bg-signal text-signal-fg hover:bg-signal/90 transition-colors text-sm font-medium"
+                        >
+                            Try in the editor →
+                        </Link>
+                    </div>
+                )}
 
                 <div className="lg:hidden">
                     <RelatedPosts slugs={frontmatter.relatedPosts} type="blog" />

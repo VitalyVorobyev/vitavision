@@ -28,6 +28,7 @@ import { schemasRule } from "./rules/schemas.ts";
 import { imagesRule } from "./rules/images.ts";
 import { linksRule } from "./rules/links.ts";
 import { crossRefsRule } from "./rules/cross-refs.ts";
+import { labsRule } from "./rules/labs.ts";
 import { authorsRule } from "./rules/authors.ts";
 
 export type { ValidateContentOptions };
@@ -57,6 +58,7 @@ export async function validateContent(options?: ValidateContentOptions): Promise
     all.push(...linksRule(ctx)); // Rule 14: internal links (all kinds)
     all.push(...crossRefsRule(ctx)); // Rule 15: relatedPosts/relatedDemos/relatedAlgorithms
     all.push(...authorsRule(ctx)); // Rule 16: author registry integrity
+    all.push(...labsRule(ctx)); // Rule 17: lab editor-algorithm ids
 
     const errors = all.filter((d) => d.level === "error").map((d) => d.message);
     const warnings = all.filter((d) => d.level === "warning").map((d) => d.message);
@@ -67,7 +69,7 @@ export async function validateContent(options?: ValidateContentOptions): Promise
     // ── Summary ───────────────────────────────────────────────────────────────
     if (errors.length === 0) {
         console.log(
-            `content:validate — ${totalChecked} page(s) validated (${ctx.algoFiltered.length} algo, ${ctx.modelFiltered.length} model, ${ctx.conceptFiltered.length} concept, ${ctx.narrativeFiltered.length} narrative, ${ctx.blogEntries.length} blog, ${ctx.demoEntries.length} demo), no errors`,
+            `content:validate — ${totalChecked} page(s) validated (${ctx.algoFiltered.length} algo, ${ctx.modelFiltered.length} model, ${ctx.conceptFiltered.length} concept, ${ctx.narrativeFiltered.length} narrative, ${ctx.blogEntries.length} blog, ${ctx.demoEntries.length} demo, ${ctx.labEntries.length} lab), no errors`,
         );
     }
     if (warnings.length > 0) {

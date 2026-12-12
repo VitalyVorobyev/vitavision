@@ -29,7 +29,8 @@ const AtlasPost = lazy(() => import("./pages/AtlasPost"));
 const NarrativePage = lazy(() => import("./pages/NarrativePage"));
 const AuthorPage = lazy(() => import("./pages/AuthorPage"));
 const PaperPage = lazy(() => import("./pages/PaperPage"));
-const DemoIndex = lazy(() => import("./pages/DemoIndex"));
+const LabsIndex = lazy(() => import("./pages/LabsIndex"));
+const LabPage = lazy(() => import("./pages/LabPage"));
 const DemoPage = lazy(() => import("./pages/DemoPage"));
 const Editor = lazy(() => import("./pages/Editor"));
 const TargetGenerator = lazy(() => import("./pages/TargetGenerator"));
@@ -79,7 +80,10 @@ function AppLayout() {
                         <Route path="/algorithms/models/:slug" element={<LegacyAtlasRedirect />} />
                         <Route path="/algorithms/:slug" element={<LegacyAtlasRedirect />} />
                         <Route path="/concepts/:slug" element={<LegacyAtlasRedirect />} />
-                        <Route path="/demos" element={<DemoIndex />} />
+                        {/* The Demos index became the Labs hub; individual demo pages keep their URLs. */}
+                        <Route path="/demos" element={<Navigate to="/labs" replace />} />
+                        <Route path="/labs" element={<LabsIndex />} />
+                        <Route path="/labs/:slug" element={<LabPage />} />
                         <Route path="/demos/:slug" element={<DemoPage />} />
                         <Route path="/editor" element={<Editor />} />
                         <Route path="/tools/target-generator" element={<TargetGenerator />} />

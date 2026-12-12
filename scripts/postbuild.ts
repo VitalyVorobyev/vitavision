@@ -5,6 +5,7 @@ import {
     blogPosts,
     algorithmPages,
     demoPages,
+    labPages,
     modelPages,
     conceptPages,
     narrativePages,
@@ -12,6 +13,7 @@ import {
 import { blogHtmlLoaders } from "../src/generated/blog-loaders.ts";
 import { algorithmHtmlLoaders } from "../src/generated/algorithm-loaders.ts";
 import { demoHtmlLoaders } from "../src/generated/demo-loaders.ts";
+import { labHtmlLoaders } from "../src/generated/lab-loaders.ts";
 import { modelHtmlLoaders } from "../src/generated/model-loaders.ts";
 import { conceptHtmlLoaders } from "../src/generated/concept-loaders.ts";
 import { narrativeLoaders } from "../src/generated/narrative-loaders.ts";
@@ -137,6 +139,7 @@ async function main(): Promise<void> {
         blogHtmlBySlug: await loadHtmlMap(blogHtmlLoaders),
         algorithmHtmlBySlug: await loadHtmlMap(algorithmHtmlLoaders),
         demoHtmlBySlug: await loadHtmlMap(demoHtmlLoaders),
+        labHtmlBySlug: await loadHtmlMap(labHtmlLoaders),
         modelHtmlBySlug: await loadHtmlMap(modelHtmlLoaders),
         conceptHtmlBySlug: await loadHtmlMap(conceptHtmlLoaders),
         narrativeHtmlBySlug: await loadHtmlMap(publishedNarrativeLoaders),
@@ -242,14 +245,15 @@ async function main(): Promise<void> {
         count++;
     }
 
-    // Demo index
+    // Labs hub (/demos redirects here — see public/_redirects)
     writePage(
         template,
-        "/demos",
-        "demos",
+        "/labs",
+        "labs",
         {
-            title: "Demos",
-            description: "Interactive demos of computer vision algorithms.",
+            title: "Labs",
+            description:
+                "Open-source computer vision libraries, each with a page and a live demo: detection, calibration, metrology, guidance and cameras.",
         },
         staticContent,
         papers,
@@ -257,6 +261,28 @@ async function main(): Promise<void> {
         scholarly,
     );
     count++;
+
+    // Individual lab pages
+    for (const lab of labPages) {
+        const { frontmatter } = lab;
+        writePage(
+            template,
+            `/labs/${lab.slug}`,
+            `labs/${lab.slug}`,
+            {
+                title: frontmatter.title,
+                description: frontmatter.summary,
+                ogType: "article",
+                url: `/labs/${lab.slug}`,
+                ...(frontmatter.cover !== undefined && { ogImage: `/content/${frontmatter.cover}` }),
+            },
+            staticContent,
+            papers,
+            authors,
+            scholarly,
+        );
+        count++;
+    }
 
     // Individual demo pages
     for (const demo of demoPages) {
@@ -431,7 +457,8 @@ async function main(): Promise<void> {
         ...publishedNarratives.map((n) => `/atlas/narratives/${n.slug}`),
         ...authorIds.map((a) => `/authors/${a}`),
         ...paperIds.map((p) => `/papers/${p}`),
-        "/demos",
+        "/labs",
+        ...labPages.map((l) => `/labs/${l.slug}`),
         ...demoPages.map((d) => `/demos/${d.slug}`),
         "/tools/target-generator",
     ];

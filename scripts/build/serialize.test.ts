@@ -5,6 +5,7 @@ import {
     serializeNarrativeFrontmatter,
     byTitleAsc,
     byDateDesc,
+    byOrderAsc,
     serializeFilterSort,
 } from "./serialize.ts";
 
@@ -113,5 +114,22 @@ describe("serializeFilterSort", () => {
             html: string;
         }>(raw, true, byTitleAsc);
         expect(out).toHaveLength(1);
+    });
+});
+
+describe("undated entries", () => {
+    it("serializeContentEntry adds no date when the frontmatter has none", () => {
+        const out = serializeContentEntry<{ slug: string; frontmatter: { title: string }; html: string }>({
+            slug: "lab",
+            frontmatter: { title: "Lab" },
+            html: "",
+        });
+        expect(out.frontmatter).toEqual({ title: "Lab" });
+    });
+
+    it("byOrderAsc sorts by order, then title", () => {
+        const e = (title: string, order: number) => ({ frontmatter: { title, order } });
+        const sorted = [e("B", 2), e("C", 1), e("A", 2)].sort(byOrderAsc).map((x) => x.frontmatter.title);
+        expect(sorted).toEqual(["C", "A", "B"]);
     });
 });

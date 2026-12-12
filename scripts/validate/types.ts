@@ -50,7 +50,7 @@ export interface AtlasLookup {
 
 /** Content kinds carrying a markdown body — the set `rules/images.ts`,
  *  `rules/links.ts`, and `rules/cross-refs.ts` scan uniformly. */
-export type BodyEntryKind = "algorithm" | "model" | "concept" | "narrative" | "blog" | "demo";
+export type BodyEntryKind = "algorithm" | "model" | "concept" | "narrative" | "blog" | "demo" | "lab";
 
 /**
  * One page's body + raw frontmatter data, normalized across every content
@@ -113,8 +113,11 @@ export interface ValidationContext {
      *  checks, matching the old content-validate.ts's behaviour. */
     blogEntries: MarkdownDirEntry[];
     demoEntries: MarkdownDirEntry[];
+    /** Raw (not zod-parsed) lab entries — rules/schemas.ts validates them, so a malformed lab still gets image/link checks. */
+    labEntries: MarkdownDirEntry[];
     blogSlugs: Set<string>;
     demoSlugs: Set<string>;
+    labSlugs: Set<string>;
     /** Narrative slugs, UNFILTERED (drafts included) — links may target a draft narrative. */
     narrativeSlugs: Set<string>;
 

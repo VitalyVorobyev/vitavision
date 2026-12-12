@@ -9,7 +9,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import matter from "gray-matter";
 
-export type ContentKind = "algorithm" | "model" | "concept" | "narrative" | "demo" | "blog";
+export type ContentKind = "algorithm" | "model" | "concept" | "narrative" | "demo" | "lab" | "blog";
 
 function stripMdExt(filename: string): string {
     return basename(filename, ".md");
@@ -38,6 +38,9 @@ export function narrativeSlug(filename: string): string {
 }
 export function demoSlug(filename: string): string {
     return slugFromFile("demo", filename);
+}
+export function labSlug(filename: string): string {
+    return slugFromFile("lab", filename);
 }
 export function blogSlug(filename: string): string {
     return slugFromFile("blog", filename);
@@ -76,6 +79,12 @@ export const HTML_LOADER_KIND_DESCRIPTORS: Record<HtmlLoaderKind, HtmlLoaderKind
         htmlDirName: "demos",
         loaderFileName: "demo-loaders.ts",
         loaderExportName: "demoHtmlLoaders",
+    },
+    lab: {
+        kind: "lab",
+        htmlDirName: "labs",
+        loaderFileName: "lab-loaders.ts",
+        loaderExportName: "labHtmlLoaders",
     },
     model: {
         kind: "model",

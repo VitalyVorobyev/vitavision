@@ -53,7 +53,7 @@ Learned positional embeddings were tested against the sinusoidal form in the sam
 
 Position-aware variants were ablated at patch level. Reported ImageNet 5-shot accuracy: no positional embedding 0.614; 1D learned 0.642; 2D learned 0.640; relative 0.640. The difference between positional encoding strategies is negligible; the large gap is only between none and any. The 1D table nevertheless learns row–column structure from data.
 
-Pre-training runs at a fixed resolution of 224×224. Fine-tuning at other resolutions requires 2D interpolation of the positional embeddings, and fine-tuning is always done at higher resolution than pre-training — 384 standard, up to 518 for ViT-H/14.
+Pre-training runs at a fixed resolution of 224×224. Fine-tuning at other resolutions requires 2D interpolation of the positional embeddings. Fine-tuning at higher resolution than pre-training is often beneficial; the default fine-tuning resolution is 384, with 512 for ViT-L/16 and 518 for ViT-H/14 in the headline ImageNet results.
 
 ## Rotary (relative) encodings
 
@@ -89,13 +89,13 @@ The structural contrast with the sinusoidal scheme is the load-bearing distincti
 
 Long-term decay follows from the frequency schedule. Written as a sum of $d/2$ per-pair complex terms, the inner product is bounded via an Abel summation-by-parts transformation by $\max_i|h_{i+1}-h_i| \cdot \sum_i |S_{i+1}|$, where $S_j = \sum_{i<j} e^{i(m-n)\theta_i}$. Under $\theta_i = 10000^{-2i/d}$ the average partial-sum magnitude $\frac{1}{d/2}\sum_i|S_i|$ empirically decays as $|m-n|$ grows, plotted against relative distance up to 250. Decay is a property of the chosen schedule, not of rotary encoding in general.
 
-Because rotation preserves norm, the scheme composes with kernelised linear attention: the non-negative feature maps $\phi(q_m), \phi(k_n)$ are rotated before the kernel product, rather than $q,k$ themselves. Additive relative-position schemes alter the expanded bilinear terms of the score decomposition and do not factor through a linear kernel.
+Because rotation preserves norm, the scheme composes with kernelised linear attention: the non-negative feature maps $\phi(q_m), \phi(k_n)$ are rotated before the kernel product, rather than $q,k$ themselves. The denominator is left unrotated, so the weights are not strictly normalised (the numerator may contain negative terms).
 
 ## When absolute vs relative matters
 
 Reported comparisons are mixed and task-dependent.
 
-On WMT14 En-De machine translation, Transformer-base with sinusoidal absolute encoding reaches 27.3 BLEU against 27.5 for the rotary variant. On GLUE fine-tuning against a learned-absolute BERT baseline, the rotary model wins on MRPC, STS-B and QQP but underperforms on SST-2, QNLI and both MNLI splits — the paper's own characterisation is "significantly outperform… in three out of six datasets". Pairing rotary encoding with a Performer linear-attention backbone on Enwik8 gives faster convergence and lower loss. On the CAIL2019-SCM long-text task, the 1024-token rotary model gives an absolute improvement of 1.5%. The source paper states its own open gaps: no theoretical explanation for the faster convergence, and no faithful explanation for the long-text advantage beyond the decay property shared with prior relative schemes.
+On WMT14 En-De machine translation, Transformer-base with sinusoidal absolute encoding reaches 27.3 BLEU against 27.5 for the rotary variant. On GLUE fine-tuning against a BERT baseline, the rotary model wins on MRPC, STS-B and QQP but underperforms on SST-2, QNLI and both MNLI splits — the paper's own characterisation is "significantly outperform… in three out of six datasets". Pairing rotary encoding with a Performer linear-attention backbone on Enwik8 gives faster convergence and lower loss. On the CAIL2019-SCM long-text task, the 1024-token rotary model gives an absolute improvement of 1.5%. The source paper states its own open gaps: no theoretical explanation for the faster convergence, and no faithful explanation for the long-text advantage beyond the decay property shared with prior relative schemes.
 
 At patch level in image classification the choice is close to free, as the ablation above shows: the encoding family barely matters, its presence does.
 
@@ -103,15 +103,15 @@ In sparse feature matching, [lightglue](/atlas/lightglue) adopts a rotary encodi
 
 # Numerical Concerns
 
-**Frequency schedule range.** Both schemes use base 10000. Sinusoidal wavelengths run from $2\pi$ to $10000 \cdot 2\pi$ across the $d_{model}$ dimensions, so changing $d_{model}$ changes the spectrum. The rotary schedule $\theta_i = 10000^{-2(i-1)/d}$ spans the corresponding dynamic range across $i = 1,\dots,d/2$: near 1 for low $i$, near $10^{-4\cdot(d/2-1)/d}$ for high $i$.
+**Frequency schedule range.** Both schemes use base 10000. Sinusoidal wavelengths run from $2\pi$ to $10000 \cdot 2\pi$ across the $d_{model}$ dimensions, so changing $d_{model}$ changes the spectrum. The rotary schedule $\theta_i = 10000^{-2(i-1)/d}$ spans the corresponding dynamic range across $i = 1,\dots,d/2$: $\theta_1 = 1$ for $i = 1$, down to $10000^{-(d-2)/d} \approx 10^{-4}$ for $i = d/2$.
 
-**Additive encoding perturbs embedding scale.** In the original transformer the embedding weights are multiplied by $\sqrt{d_{model}}$, while each sinusoid is $O(1)$ per dimension. The two magnitudes must match for the sum to be well-conditioned. Residual dropout is applied to sub-layer outputs pre-residual-add and to embedding+PE sums, so the dropout rate also acts on the position signal.
+**Additive encoding perturbs embedding scale.** In the original transformer the embedding weights are multiplied by $\sqrt{d_{model}}$, while each sinusoid is $O(1)$ per dimension. Residual dropout is applied to sub-layer outputs pre-residual-add and to embedding+PE sums, so the dropout rate also acts on the position signal.
 
-**Rotation cannot rescale.** $R^d_{\Theta,m}$ is exactly orthogonal by construction, so it cannot inflate or shrink vector norms regardless of position magnitude $m$. This is the stated stability argument for encoding position by rotation at long sequence lengths, against an additive position vector whose norm perturbs the embedding scale directly.
+**Rotation cannot rescale.** $R^d_{\Theta,m}$ is exactly orthogonal by construction, so it cannot inflate or shrink vector norms regardless of position magnitude $m$. RoFormer notes that orthogonality ensures stability while encoding position.
 
 **Do not materialise the rotation matrix.** $R^d_{\Theta,m}$ is sparse block-diagonal; direct dense matrix multiplication is flagged as not computationally efficient. The intended realisation splits the embedding into interleaved channel pairs and multiplies against precomputed $\cos m\theta_i$ / $\sin m\theta_i$ vectors.
 
-**Coordinate normalisation for 2D rotary encodings.** In the sparse-matching setting, keypoint positions are normalised to $[0,1]^2$ by image dimensions. Passing raw pixel coordinates breaks the rotary encoding, since the rotation angles are computed from those coordinates against learned basis vectors $b_k \in \mathbb{R}^2$, one per 2D subspace, fixed after training.
+**Coordinate normalisation for 2D rotary encodings.** In the sparse-matching setting, keypoint positions are normalised to $[0,1]^2$ by image dimensions. The rotation angles are computed from those coordinates against learned basis vectors $b_k \in \mathbb{R}^2$, one per 2D subspace, fixed after training.
 
 **Resolution change is a deployment concern for learned tables.** A learned 1D table is defined only for the sequence length it was trained at. Changing the patch grid requires 2D interpolation of the table onto the new length, which is a required step when fine-tuning or serving at a resolution other than the pre-training one.
 
@@ -123,7 +123,7 @@ In sparse feature matching, [lightglue](/atlas/lightglue) adopts a rotary encodi
 - [loftr](/atlas/loftr) — 2D sinusoidal positional encoding added once to the coarse feature maps at backbone output.
 - [detr](/atlas/detr) — fixed 2D sinusoidal encodings added before every encoder self-attention layer, with 100 learned object queries acting as decoder-side positional embeddings.
 - [mae](/atlas/mae) — the decoder receives all positions, each encoded visible token and each shared mask token summed with its positional embedding.
-- [sam](/atlas/sam) — prompt encoder sums positional encodings with learned type embeddings for points and boxes; SAM 2 applies temporal position embeddings to recent-frame memories.
+- [sam](/atlas/sam) — prompt encoder sums positional encodings with learned type embeddings for points and boxes.
 - [mask2former](/atlas/mask2former) — sinusoidal positional and learnable scale-level embeddings added at each of the three decoder feature scales.
 - [rf-detr](/atlas/rf-detr) — positional embeddings pre-allocated and interpolated across the 11 searched input resolutions.
 - [segformer](/atlas/segformer) — the counter-example: positional encodings are removed entirely, with a $3\times3$ depthwise convolution inside the feed-forward block supplying position implicitly.

@@ -33,7 +33,7 @@ $$
 \mathrm{Attention}(Q,K,V) = \mathrm{softmax}(QK^T/\sqrt{d_k})V
 $$
 
-Queries and keys have dimension $d_k$; values have dimension $d_v$. For query and key components modelled as independent, zero-mean, unit-variance random variables, $q \cdot k$ has variance $d_k$. Unscaled dot products therefore grow in magnitude with $d_k$ and push softmax into small-gradient regions. The factor $1/\sqrt{d_k}$ counteracts that growth.
+Queries and keys have dimension $d_k$; values have dimension $d_v$. For query and key components modelled as independent, zero-mean, unit-variance random variables, $q \cdot k$ has variance $d_k$. Unscaled dot products therefore grow in magnitude with $d_k$. Vaswani et al. suspect this pushes the softmax into regions with extremely small gradients, and scale by $1/\sqrt{d_k}$ to counteract it.
 :::
 
 The operation imposes no locality or ordering constraint. Every query attends to every key in a single step, at any distance.
@@ -58,7 +58,7 @@ $$
 
 The context vector is an expected annotation, where the expectation is over possible alignments. In current terminology the query is the decoder hidden state $s_{i-1}$; the keys and values are both the encoder annotations $h_j$. This formulation uses one representation for both roles, unlike later architectures that project separate key and value vectors.
 
-The compatibility function is the part that changed. Replacing the single-hidden-layer network with a dot product is "faster and more space-efficient in practice due to optimized matrix multiplication", but requires the $1/\sqrt{d_k}$ scaling to match additive attention's behaviour at large $d_k$.
+The compatibility function is the part that changed. Replacing the single-hidden-layer network with a dot product is "much faster and more space-efficient in practice, since it can be implemented using highly optimized matrix multiplication code", but requires the $1/\sqrt{d_k}$ scaling to match additive attention's behaviour at large $d_k$.
 
 ## Scaled dot-product and multi-head
 
@@ -101,15 +101,15 @@ $$
 
 vectorised as $\varphi(Q)(\varphi(K)^\top V)$. The inner sums do not depend on the query index, so they are computed once and reused, taking attention from $O(N^2)$ time and memory to $O(N)$. The feature map used is $\varphi(x) = \mathrm{elu}(x) + 1$, chosen over $\mathrm{relu}$ to avoid zero gradients for negative inputs. Exact softmax cannot be linearised this way: the exponential kernel's feature map is infinite-dimensional, which makes the linearisation of exact softmax attention infeasible. Under causal masking the shared sums become cumulative states $S_i = \sum_{j=1}^i \varphi(K_j)V_j^\top$ and $Z_i = \sum_{j=1}^i \varphi(K_j)$, updated in constant time per step.
 
-The substitution is not free. On WSJ speech recognition, softmax attention reaches PER 5.12 at 2711 s/epoch against linear attention's PER 8.08 at 824 s/epoch — faster, but worse at equal epochs. The source paper credits its own kernel as an engineering choice, not a faithful softmax approximation. This formulation is due to Katharopoulos et al. [3]; [loftr](/atlas/loftr) adopts the same $\varphi(x) = \mathrm{elu}(x) + 1$ map in its coarse-level transformer.
+The substitution is not free. On WSJ speech recognition, softmax attention reaches PER 5.12 at 2711 s/epoch against linear attention's PER 8.08 at 824 s/epoch — about 3x faster per epoch, but worse at convergence. The source paper credits its own kernel as an engineering choice, not a faithful softmax approximation. This formulation is due to Katharopoulos et al. [3]; [loftr](/atlas/loftr) adopts the same $\varphi(x) = \mathrm{elu}(x) + 1$ map in its coarse-level transformer.
 
-Three later lines of work change the cost of attention without changing what it computes, or change only how position enters the score. FlashAttention reorders the computation to be IO-aware, producing exact attention while avoiding materialisation of the full score matrix in high-bandwidth memory [6]. Grouped-query attention shares key and value heads across groups of query heads, shrinking the key–value state read at inference [7]. Rotary position embeddings rotate queries and keys so that each score depends on the relative offset between positions rather than on additive absolute encodings; this is the dominant positional treatment in current transformer implementations [5].
+Three later lines of work change the cost of attention or how position enters the score. FlashAttention reorders the computation to be IO-aware, producing exact attention while avoiding materialisation of the full score matrix in high-bandwidth memory [6]. Grouped-query attention changes the parameterisation: it shares key and value heads across groups of query heads, shrinking the key–value state read at inference, with quality close to (not identical to) multi-head attention after uptraining from a multi-head checkpoint; it targets decoder inference and is not applied to the encoder [7]. Rotary position embeddings rotate queries and keys so that each score depends on the relative offset between positions rather than on additive absolute encodings [5].
 
 ## Attention in vision
 
 The Vision Transformer applies this architecture's encoder to image patches, with each patch a token and every layer a global self-attention over the patch set; [vit](/atlas/vit) carries the architecture details.
 
-Softmax normalisation forces each query's weights to sum to 1 across the sequence, so a query with no genuinely relevant key must still place mass somewhere. In large, sufficiently trained ViTs this surfaces as artifact tokens: roughly 2% of patch tokens acquire an approximately 10x higher norm at output, sitting on low-information background patches. Linear probes show these tokens have discarded local (position and pixel) information in favour of aggregated global information, which corrupts dense-prediction and attention-map readout. The remedy is architectural. A small number of extra learnable register tokens are appended to the sequence after patch embedding, treated like `[CLS]` inside the transformer but discarded at output; $N = 4$ registers is the setting used in every non-ablation experiment of the source paper. Registers do not create the behaviour, they isolate it away from patch tokens.
+In large, sufficiently trained ViTs, Darcet et al. observe artifact tokens, which they interpret as redundant tokens that the model learns to use as places to store, process and retrieve global information: roughly 2% of patch tokens acquire an approximately 10x higher norm at output, sitting on low-information background patches. Linear probes show these tokens have discarded local (position and pixel) information in favour of aggregated global information, which corrupts dense-prediction and attention-map readout. The remedy is architectural. A small number of extra learnable register tokens are appended to the sequence after patch embedding, treated like `[CLS]` inside the transformer but discarded at output; $N = 4$ registers is the setting used in every non-ablation experiment of the source paper. Registers do not create the behaviour, they isolate it away from patch tokens.
 
 Cross-attention is the correspondence primitive in learned feature matching. SuperGlue alternates layers of self-attention (intra-image) and cross-attention (inter-image) over keypoint tokens; LoFTR runs interleaved self-attention and cross-attention layers with the linear transformer approximation over dense coarse feature maps; LightGlue keeps the same alternation and injects rotary relative-position encoding at every self-attention layer.
 
@@ -117,9 +117,9 @@ Cross-attention is the correspondence primitive in learned feature matching. Sup
 
 **Softmax overflow.** Direct exponentiation of the score row overflows in single precision once scores are large. The stable evaluation subtracts the per-row maximum before exponentiating, which leaves the normalised weights unchanged.
 
-**Scaling is variance control, not cosmetics.** The $1/\sqrt{d_k}$ factor exists to cancel the variance-$d_k$ growth of the raw dot product. Omitting it, or dividing by $\sqrt{d_{model}}$ instead of the per-head $\sqrt{d_k}$, reintroduces the vanishing-softmax-gradient failure directly.
+**Scaling is variance control, not cosmetics.** The $1/\sqrt{d_k}$ factor exists to cancel the variance-$d_k$ growth of the raw dot product. Omitting it reintroduces the large-logit saturation of the softmax. Dividing by $\sqrt{d_{model}}$ instead of the per-head $\sqrt{d_k}$ over-shrinks the logits (variance $d_k/d_{model}=1/h$) and flattens the attention distribution.
 
-**Reduced-precision accumulation.** The product $QK^T$ is accumulated over $d_k$ terms before the scale factor is applied, so a reduced-precision accumulator sees the unscaled magnitude, whose variance is $d_k$. Accumulate the dot product in higher precision and apply the scale before the softmax.
+**Reduced-precision accumulation (implementation convention, not from the cited sources).** The product $QK^T$ is accumulated over $d_k$ terms before the scale factor is applied, so a reduced-precision accumulator sees the unscaled magnitude, whose variance is $d_k$. Accumulate the dot product in higher precision and apply the scale before the softmax.
 
 **Masking order.** The causal mask is additive $-\infty$ on the softmax input. Zeroing attention weights after the softmax leaves the normaliser contaminated by illegal positions and does not reproduce the masked distribution.
 
@@ -140,10 +140,10 @@ Backbones and pretraining:
 Detection and segmentation:
 
 - [detr](/atlas/detr) — encoder self-attention over all spatial tokens plus a decoder where learnable object queries cross-attend to encoder tokens and self-attend to each other.
-- [rf-detr](/atlas/rf-detr) — searches the number of windowed attention blocks per encoder layer as an architecture knob over a DINOv2 backbone.
+- [rf-detr](/atlas/rf-detr) — searches the number of windows per windowed-attention block as an architecture knob over a DINOv2 backbone.
 - [mask2former](/atlas/mask2former) — masked attention, restricting each query's cross-attention to its previously predicted mask foreground.
 - [segformer](/atlas/segformer) — efficient self-attention that reduces the key sequence per stage before scoring.
-- [sam](/atlas/sam) — two-way cross-attention mask decoder; SAM 2 adds a memory attention stack that self-attends on the current frame then cross-attends to past-frame memories.
+- [sam](/atlas/sam) — two-way cross-attention mask decoder.
 - [mobilesam](/atlas/mobilesam) — distils SAM's ViT-H attention encoder into a TinyViT encoder while keeping the attention-based mask decoder frozen.
 - [bisenet](/atlas/bisenet) — SE-style channel attention in the Attention Refinement and Feature Fusion modules, gating channels rather than positions.
 - [mobilenetv3](/atlas/mobilenetv3) — Squeeze-and-Excitation channel gating inside the inverted-residual block; also a channel-attention, not a query–key form.

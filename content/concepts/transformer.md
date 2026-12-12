@@ -34,13 +34,13 @@ $$
 All sublayers, including the embedding layers, produce outputs of dimension $d_{model}$ so the residual sum is well-formed.
 :::
 
-Vision applications use the encoder stack alone, over a sequence of image patch tokens.
+Vision backbones such as ViT use the encoder stack alone over a sequence of image patch tokens; detection and segmentation models (DETR, Mask2Former, SAM) add a decoder.
 
 # Mathematical Description
 
 ## Encoder and decoder stacks
 
-The original configuration stacks $N = 6$ identical layers in the encoder and $N = 6$ in the decoder. An encoder layer has two sublayers: self-attention and the feedforward network. A decoder layer has three: masked self-attention, an encoder-attending sublayer, and the feedforward network.
+The original (base-model) configuration stacks $N = 6$ identical layers in the encoder and $N = 6$ in the decoder. An encoder layer has two sublayers: self-attention and the feedforward network. A decoder layer has three: masked self-attention, an encoder-attending sublayer, and the feedforward network.
 
 Attention appears in three distinct placements, differing only in where $Q$, $K$, and $V$ come from:
 
@@ -60,7 +60,7 @@ $$
 \mathrm{FFN}(x) = \max(0, xW_1 + b_1)W_2 + b_2.
 $$
 
-The inner dimension is $d_{ff} = 2048$ against a model dimension $d_{model} = 512$, so the transformation expands and then projects back: $512 \to 2048 \to 512$. The same operation is equivalently described as two convolutions with kernel size 1. Parameters are shared across positions within a layer and differ between layers.
+In the base model the inner dimension is $d_{ff} = 2048$ against a model dimension $d_{model} = 512$ (the big model uses 4096 and 1024), so the transformation expands and then projects back: $512 \to 2048 \to 512$. The same operation is equivalently described as two convolutions with kernel size 1. Parameters are shared across positions within a layer and differ between layers.
 
 ## Residual connections and normalisation
 
@@ -100,23 +100,23 @@ $$
 lrate = d_{model}^{-0.5} \cdot \min\!\left(step\_num^{-0.5},\; step\_num \cdot warmup\_steps^{-1.5}\right),
 $$
 
-with $warmup\_steps = 4000$: linear increase for the first $warmup\_steps$ steps, then decay proportional to the inverse square root of the step number. Regularisation is dual. Residual dropout $P_{drop} = 0.1$ is applied to each sublayer's output before the residual add and to the embedding-plus-positional-encoding sum; label smoothing uses $\epsilon_{ls} = 0.1$.
+with $warmup\_steps = 4000$: linear increase for the first $warmup\_steps$ steps, then decay proportional to the inverse square root of the step number. The paper announces three types of regularisation; two are described. Residual dropout $P_{drop} = 0.1$ (base model) is applied to each sublayer's output before the residual add and to the embedding-plus-positional-encoding sum; label smoothing uses $\epsilon_{ls} = 0.1$.
 
 ## The encoder in vision
 
-The Vision Transformer feeds the encoder stack a sequence of image patch tokens. A 2D image is cut into $N = HW/P^2$ non-overlapping $P \times P$ patches, each flattened to $\mathbb{R}^{P^2 C}$ and projected by a learned matrix $\mathbf{E} \in \mathbb{R}^{(P^2C) \times D}$ to a $D$-dimensional token. A single learnable [class] token is prepended, and its final-layer state $\mathbf{z}_0^L$ carries the image representation. Learned 1D positional embeddings $\mathbf{E}_{\text{pos}} \in \mathbb{R}^{(N+1)\times D}$ are added to all $N+1$ tokens. No decoder is used. The base configuration is ViT-B/16: $L = 12$ layers, $D = 768$, MLP size 3072, $H = 12$ heads, 86M parameters, $N = (224/16)^2 = 196$ patch tokens at 224×224 input. Details are on [vit](/atlas/vit).
+The Vision Transformer feeds the encoder stack a sequence of image patch tokens. A 2D image is cut into $N = HW/P^2$ non-overlapping $P \times P$ patches, each flattened to $\mathbb{R}^{P^2 C}$ and projected by a learned matrix $\mathbf{E} \in \mathbb{R}^{(P^2C) \times D}$ to a $D$-dimensional token. A single learnable [class] token is prepended, and its final-layer state $\mathbf{z}_L^0$ carries the image representation. Learned 1D positional embeddings $\mathbf{E}_{\text{pos}} \in \mathbb{R}^{(N+1)\times D}$ are added to all $N+1$ tokens. No decoder is used. The base configuration is ViT-B/16: $L = 12$ layers, $D = 768$, MLP size 3072, $H = 12$ heads, 86M parameters, $N = (224/16)^2 = 196$ patch tokens at 224×224 input. Details are on [vit](/atlas/vit).
 
 # Numerical Concerns
 
 **Uniform residual width.** Every sublayer and every embedding layer must emit $d_{model} = 512$ outputs to facilitate the residual connections. A width mismatch anywhere in the stack breaks the residual sum rather than degrading it.
 
-**Warmup is part of the optimiser, not a convenience.** The schedule increases the learning rate linearly over the first 4000 steps and then decays as $step\_num^{-0.5}$. Training is sensitive to the warmup phase because the stack is trained from scratch with no pretrained initialisation. The Vision Transformer also uses linear warmup followed by decay.
+**Warmup is part of the optimiser, not a convenience.** The schedule increases the learning rate linearly over the first 4000 steps and then decays as $step\_num^{-0.5}$. The Vision Transformer also uses linear warmup followed by decay.
 
 **LayerNorm has no stated $\epsilon$.** The source's own operator is $\mathrm{LN}(z;\alpha,\beta) = \frac{z-\mu}{\sigma}\odot\alpha+\beta$, with no explicit stabilising term in the denominator; behaviour as $\sigma \to 0$ is not addressed there. A related effect is documented: under layer normalisation, growing the weight-vector norm implicitly shrinks the effective learning rate along that direction, an implicit early stopping that stabilises learning.
 
-**Embedding scale must match the encoding scale.** Embedding-layer weights are multiplied by $\sqrt{d_{model}}$ before the positional encoding is added. Each sinusoid is $O(1)$, so the two terms are only commensurate when that factor is applied.
+**Embedding scale must match the encoding scale.** Embedding-layer weights are multiplied by $\sqrt{d_{model}}$ before the positional encoding is added.
 
-**The encoding spectrum is tied to $d_{model}$.** Wavelengths span a geometric progression from $2\pi$ to $10000 \cdot 2\pi$ across the dimensions. Changing $d_{model}$ changes the spectrum, and the extrapolation-to-longer-sequences property holds only for the closed-form sinusoid, not for a learned embedding table.
+**The encoding spectrum is tied to $d_{model}$.** Wavelengths span a geometric progression from $2\pi$ to $10000 \cdot 2\pi$ across the dimensions. Changing $d_{model}$ changes the spectrum, and the hoped-for extrapolation to longer sequences is argued only for the closed-form sinusoid; a learned table has no entries beyond the training length.
 
 **Normalisation choice depends on layer type.** Layer normalisation assumes all hidden units in a layer make similar contributions. The source states this assumption is no longer true for convolutional networks, where the large number of hidden units whose receptive fields lie near the boundary of the image are rarely turned on and thus have very different statistics; batch normalisation outperforms it there.
 
@@ -133,10 +133,10 @@ Backbones and pretraining:
 Detection and segmentation:
 
 - [detr](/atlas/detr) — 6-layer transformer encoder over flattened CNN feature tokens plus a 6-layer decoder taking $N = 100$ learned object queries, model dimension $d = 256$.
-- [rf-detr](/atlas/rf-detr) — DINOv2 ViT backbone feeding an LW-DETR-derived transformer encoder–decoder with learned object queries.
+- [rf-detr](/atlas/rf-detr) — DINOv2 ViT backbone (windowed and non-windowed attention blocks) feeding an LW-DETR-derived deformable-attention transformer decoder with object queries.
 - [segformer](/atlas/segformer) — hierarchical Mix Transformer encoder whose per-stage blocks use efficient self-attention and no positional encodings.
 - [mask2former](/atlas/mask2former) — DETR-style transformer decoder over pixel-decoder features, with cross-attention restricted to each query's predicted mask foreground.
-- [sam](/atlas/sam) — two-way cross-attention transformer mask decoder; SAM 2 adds a memory attention stack of $L$ transformer blocks over past-frame memories.
+- [sam](/atlas/sam) — two-way cross-attention transformer mask decoder.
 - [mobilesam](/atlas/mobilesam) — TinyViT encoder using transformer blocks in stages 2–4, 5.78M parameters, distilled from the ViT-H teacher.
 
 Matching and 3D:

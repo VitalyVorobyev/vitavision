@@ -15,7 +15,7 @@ sources:
 
 # Definition
 
-Knowledge distillation trains a small model to reproduce a larger model's output distribution rather than only its hard labels. The large model is the teacher, called the "cumbersome" model in the original formulation — a single strongly-regularized net or an ensemble of nets. The small model is the student, or distilled model. Training runs over a transfer set: the original training set, a subset of it, or unlabeled data, on which the teacher is run in inference mode to produce targets.
+Knowledge distillation trains a small model to reproduce a larger model's output distribution rather than only its hard labels. The large model is the teacher, called the "cumbersome" model in the original formulation — a single strongly-regularized net or an ensemble of nets. The small model is the student, or distilled model. Training runs over a transfer set: the original training set, a subset of it, or unlabeled data, on which the teacher, run with a raised softmax temperature, produces the targets.
 
 The mechanism that exposes the teacher's knowledge is a temperature applied inside the softmax.
 
@@ -127,13 +127,13 @@ A KL of zero indicates collapse. The entropy $h$ converges to 0 with no centerin
 
 **The logit-matching equivalence requires zero-meaned logits.** Without $\sum_j z_j = \sum_j v_j = 0$ per transfer case, the reduction to $\frac{1}{NT^2}(z_i - v_i)$ does not hold and only the exact and high-$T$ gradient forms apply. Intermediate temperatures are reported to work best when the student is too small to capture all of the teacher's knowledge, which suggests that ignoring the large negative logits can be helpful.
 
-**Soft/hard weighting.** A relative weight of $0.5$ on the hard-target cross-entropy is used in the speech experiment, against the general guidance of a considerably lower weight on the hard-label term. Hard-label distillation sidesteps the choice with a fixed $\tfrac{1}{2}$ / $\tfrac{1}{2}$ split.
+**Soft/hard weighting.** A relative weight of $0.5$ on the hard-target cross-entropy is used in the speech experiment. Hard-label distillation sidesteps the choice with a fixed $\tfrac{1}{2}$ / $\tfrac{1}{2}$ split.
 
-**EMA-teacher schedules have narrow collapse boundaries.** Centering rate $m \in \{0, 0.9, 0.99, 0.999\}$ gives k-NN top-1 of 69.1 / 69.7 / 69.4 / 0.1, collapsing when the update is too slow. Fixed sharpening temperature $\tau_t \in \{0, 0.02, 0.04, 0.06, 0.08\}$ gives 43.9 / 66.7 / 69.6 / 68.7 / collapse; the linear warm-up of $\tau_t$ from 0.04 to 0.07 over the first 30 epochs is what makes the higher final value trainable, so the schedule is load-bearing rather than the endpoint alone.
+**The teacher temperature has a sharp collapse boundary; centering is robust.** Centering rate $m \in \{0, 0.9, 0.99, 0.999\}$ gives k-NN top-1 of 69.1 / 69.7 / 69.4 / 0.1, collapsing only when the update is too slow ($m = 0.999$). Fixed sharpening temperature $\tau_t \in \{0, 0.02, 0.04, 0.06, 0.08\}$ gives 43.9 / 66.7 / 69.6 / 68.7 / collapse; the linear warm-up of $\tau_t$ from 0.04 to 0.07 over the first 30 epochs is what makes the higher final value trainable, so the schedule is load-bearing rather than the endpoint alone.
 
 **The teacher construction itself is a stability parameter.** Without a momentum teacher the framework collapses completely to 0.1 k-NN. Copying the student weights fails, using the previous-iteration student does not converge, and a previous-epoch teacher works but reaches only 66.6 k-NN against the momentum teacher's 72.8.
 
-**Missing transfer-set classes shift biases, not shapes.** When a class is absent from the transfer set the failure is a miscalibrated class bias, correctable post hoc. On MNIST with digit 3 omitted, the raw distilled model made 206 test errors; increasing the learned bias for class 3 by $+3.5$ left 109 total errors and only 14 on 3s. With only 7s and 8s in the transfer set, the error rate fell from 47.3% to 13.2% after reducing the 7/8 biases by $-7.6$.
+**Missing transfer-set classes.** When a class is absent from the transfer set, most of the resulting errors come from a miscalibrated class bias; a bias offset tuned on the test set recovers most of them. On MNIST with digit 3 omitted, the raw distilled model made 206 test errors; increasing the learned bias for class 3 by $+3.5$ (tuned on the test set) left 109 total errors and only 14 on 3s. With only 7s and 8s in the transfer set, the error rate fell from 47.3% to 13.2% after reducing the 7/8 biases by $7.6$ (tuned on the test set).
 
 # Where it appears
 
@@ -142,6 +142,9 @@ Self-distillation lineage, where the teacher is an EMA copy of the student rathe
 - [dino](/atlas/dino) — the framework itself, self-distillation with no labels, with a momentum teacher, centering and sharpening.
 - [dinov2](/atlas/dinov2) — keeps the student/teacher cross-entropy loss and additionally trains ViT-S/B/L by distillation from a frozen ViT-g/14 teacher rather than from scratch.
 - [dinov3](/atlas/dinov3) — continues the same lineage as a further extension of DINOv2.
+
+External-teacher distillation into a transformer student:
+
 - [deit](/atlas/deit) — hard-label distillation through a dedicated distillation token, with a convnet teacher (RegNetY-16GF, 84M params, 82.9% top-1).
 
 Student–teacher discrepancy used as a signal rather than as a compression objective:
@@ -152,7 +155,10 @@ Student–teacher discrepancy used as a signal rather than as a compression obje
 Distillation for deployment-size compression of a foundation model:
 
 - [mobilesam](/atlas/mobilesam) — distils SAM's heavy ViT-H image encoder into a lightweight TinyViT student under an MSE loss on image embeddings.
-- [depth-anything](/atlas/depth-anything) — uses a teacher-labeled large unlabeled corpus to train smaller student depth models.
+
+Pseudo-label self-training:
+
+- [depth-anything](/atlas/depth-anything) — a ViT-L teacher pseudo-labels about 62M unlabeled images to train student models (ViT-S/B/L) on labeled plus pseudo-labeled data.
 
 # References
 

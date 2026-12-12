@@ -492,7 +492,7 @@ export const contentGraph: ContentGraph = {
       "slug": "clip",
       "type": "model",
       "title": "CLIP",
-      "summary": "Contrastive image–text pretraining on 400M web pairs: dual encoders in one embedding space make natural language the classifier — zero-shot ImageNet at 76.2% via prompts, with unmatched robustness under distribution shift.",
+      "summary": "Contrastive image–text pretraining on 400M web pairs: dual encoders in one embedding space make natural language the classifier — zero-shot ImageNet at 76.2% via prompts, with much higher effective robustness than equal-accuracy ImageNet models under distribution shift.",
       "path": "/atlas/clip",
       "draft": false
     },
@@ -1052,7 +1052,7 @@ export const contentGraph: ContentGraph = {
       "slug": "normalization",
       "type": "concept",
       "title": "Normalization",
-      "summary": "Standardises intermediate activations over a chosen index set, then restores capacity with a learned affine transform; batch, layer, instance, and group normalization differ only in which indices are pooled.",
+      "summary": "Standardises intermediate activations over a chosen index set, then restores capacity with a learned affine transform; batch, layer, instance, and group normalization differ mainly in which indices are pooled.",
       "path": "/atlas/normalization",
       "draft": false
     },
@@ -2932,7 +2932,7 @@ export const contentGraph: ContentGraph = {
           "type": "feeds_into",
           "target": "sam",
           "confidence": "high",
-          "caution": "SAM v1's ViT-H image encoder is MAE-pretrained; SAM 2's Hiera (hierarchical ViT) is also MAE-pretrained. MAE is the SSL recipe that makes the SAM-family foundation segmenters' large encoders feasible."
+          "caution": "SAM v1's ViT-H image encoder is initialised from MAE pretraining; SAM reports that the vast majority of its capabilities come from large-scale supervised training."
         },
         {
           "type": "compared_with",
@@ -5161,7 +5161,7 @@ export const contentGraph: ContentGraph = {
         {
           "slug": "mae",
           "confidence": "high",
-          "caution": "SAM v1's ViT-H image encoder is MAE-pretrained; SAM 2's Hiera (hierarchical ViT) is also MAE-pretrained. MAE is the SSL recipe that makes the SAM-family foundation segmenters' large encoders feasible."
+          "caution": "SAM v1's ViT-H image encoder is initialised from MAE pretraining; SAM reports that the vast majority of its capabilities come from large-scale supervised training."
         },
         {
           "slug": "mask2former",

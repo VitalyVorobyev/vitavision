@@ -1,7 +1,7 @@
 ---
 title: "CLIP"
 date: 2026-08-23
-summary: "Contrastive image–text pretraining on 400M web pairs: dual encoders in one embedding space make natural language the classifier — zero-shot ImageNet at 76.2% via prompts, with unmatched robustness under distribution shift."
+summary: "Contrastive image–text pretraining on 400M web pairs: dual encoders in one embedding space make natural language the classifier — zero-shot ImageNet at 76.2% via prompts, with much higher effective robustness than equal-accuracy ImageNet models under distribution shift."
 tags: ["deep-learning"]
 domain: representation-learning
 tasks: [image-classification]
@@ -87,8 +87,8 @@ The full batch-level computation, following the paper's pseudocode:
 ```python
 logits = I_e @ T_e.T * exp(t)          # [N, N] scaled cosine similarities
 labels = arange(N)
-loss_i = cross_entropy(logits, labels, axis=0)   # image -> text direction
-loss_t = cross_entropy(logits, labels, axis=1)   # text -> image direction
+loss_i = cross_entropy(logits, labels, axis=0)   # text -> image direction (softmax over images)
+loss_t = cross_entropy(logits, labels, axis=1)   # image -> text direction (softmax over texts)
 loss   = (loss_i + loss_t) / 2
 ```
 
@@ -100,9 +100,9 @@ The objective is not claimed as novel. It is the multi-class N-pair loss, popula
 
 To classify an image against a candidate class set, the image and every candidate name are encoded, cosine similarities are temperature-scaled, and a softmax is applied. The prediction layer is a multinomial logistic regression classifier with L2-normalized inputs, L2-normalized weights, no bias, and temperature scaling. The synthesized classifier is cached once per dataset and reused across predictions.
 
-The text side of that construction is part of the interface, not a fixed detail. Embedding class names in the template `A photo of a {label}.` instead of using a bare class-name string improves ImageNet accuracy by 1.3%, closing the distribution gap between single-word labels and the mostly full-sentence captions in WIT and helping resolve polysemy — "boxer" as dog breed versus athlete, "crane" as bird versus construction equipment. Task-specific customization helps further: `{label}, a type of pet` for Oxford-IIIT Pets, `a type of food` for Food101, `a satellite photo of a {label}` for satellite imagery, and quoted text for OCR tasks.
+The text side of that construction is part of the interface, not a fixed detail. Embedding class names in the template `A photo of a {label}.` instead of using a bare class-name string improves ImageNet accuracy by 1.3%, closing the distribution gap between single-word labels and the mostly full-sentence captions in WIT. Polysemy — "boxer" as dog breed versus athlete, "crane" as bird versus construction equipment — is a separate problem, addressed by task-specific customization, which helps further: `{label}, a type of pet` for Oxford-IIIT Pets, `a type of food` for Food101, `a satellite photo of a {label}` for satellite imagery, and quoted text for OCR tasks.
 
-Multiple prompt-generated classifiers can be ensembled in embedding space rather than probability space, so the amortized inference cost remains that of a single classifier. On ImageNet, ensembling 80 different context prompts adds 3.5% over the single default prompt. Prompt engineering and ensembling together improve ImageNet accuracy by almost 5% — comparable to a 4x compute increase under the non-engineered baseline.
+Multiple prompt-generated classifiers can be ensembled in embedding space rather than probability space, so the amortized inference cost remains that of a single classifier. On ImageNet, ensembling 80 different context prompts adds 3.5% over the single default prompt. Prompt engineering and ensembling together improve ImageNet accuracy by almost 5%; averaged over 36 datasets the gain (almost 5 points) is similar to using 4x more compute with the baseline method.
 
 Zero-shot transfer requires that target classes be nameable and that the dataset expose those names. Several datasets in their released form omit a class-name mapping entirely, preventing zero-shot transfer.
 
@@ -116,7 +116,7 @@ Code and pre-trained weights are released by the authors, providing inference co
 
 - **Natural-language supervision at scale.** A 400M-pair (image, text) corpus replaces crowd-labeled category IDs; the claim is that predicting which caption goes with which image is an efficient and scalable way to learn state-of-the-art image representations from scratch.
 - **Zero-shot-by-prompt as an evaluation paradigm.** The text encoder generates classifier weights from class descriptions, making transfer to a new dataset a text-authoring task rather than a training task. Evaluation spans over 30 existing computer vision datasets covering OCR, video action recognition, geo-localization, and fine-grained classification.
-- **Robustness as evidence about task-agnostic models.** Across 7 natural-distribution-shift datasets, a ResNet-101 makes 5x as many errors as on the ImageNet validation set. Zero-shot CLIP shrinks the robustness gap — accuracy under shift versus accuracy predicted from ImageNet accuracy — by up to 75%. Fitting a supervised linear probe on CLIP features raises ImageNet accuracy by 9.2% to 85.4% but *decreases* accuracy under shift on 4 of 7 datasets (-4.7% ImageNet-R, -3.8% ObjectNet, -2.8% ImageNet-Sketch, -1.9% ImageNet-A).
+- **Robustness as evidence about task-agnostic models.** Across 7 natural-distribution-shift datasets, a ResNet-101 makes 5x as many errors as on the ImageNet validation set. Zero-shot CLIP shrinks the robustness gap — the difference between ImageNet accuracy and accuracy under shift — by up to 75%. Fitting a supervised linear probe on CLIP features raises ImageNet accuracy by 9.2% to 85.4% but *decreases* accuracy under shift on 4 of 7 datasets (-4.7% ImageNet-R, -3.8% ObjectNet, -2.8% ImageNet-Sketch, -1.9% ImageNet-A).
 - **Prompt engineering as part of the model.** The wording of the class template is a tunable component with a measured effect size comparable to a large compute increase, not a presentation detail.
 
 **Strengths.**
@@ -135,10 +135,10 @@ Code and pre-trained weights are released by the authors, providing inference co
 - **Zero-shot remains below task-specific supervision.** On most datasets zero-shot underperforms a fully-supervised linear classifier on the same features by 10% to 25%; only 5/27 come within 3 points, all cases where both numbers already exceed 90%.
 - **Scaling cost.** The paper estimates around a 1000x increase in compute is required for zero-shot CLIP to reach overall state-of-the-art performance, and calls that infeasible on 2021 hardware. Data efficiency is poor rather than solved: at one image per second, iterating the 12.8 billion images seen over 32 epochs would take 405 years.
 - **Zero-to-few-shot dip.** Fitting a linear classifier on a few labeled examples initially underperforms the zero-shot classifier, surpassing it only around 4-shot on average.
-- **Data provenance and bias.** WIT is scraped from the public internet without curation for representational balance; the paper devotes a dedicated section to bias probes of the resulting model. Development itself repeatedly queried full validation sets, which is not a realistic zero-shot deployment scenario.
+- **Data provenance and bias.** WIT is scraped from the public internet without curation for representational balance; the paper devotes a dedicated section to bias probes of the resulting model. Development itself repeatedly queried full validation sets, which is not a realistic zero-shot deployment scenario. The 27-dataset evaluation suite is, by the authors' account, co-adapted with CLIP's development.
 - **Fixed candidate set.** The zero-shot classifier can only choose among a supplied list of text candidates. Open-ended generative output is outside its interface.
 
-**Relation to image-only self-supervision.** [dinov2](/atlas/dinov2) takes the opposite position on the supervision source: no text, no captions, discriminative self-distillation on curated images alone. On image-level benchmarks the two families converge — DINOv2 ViT-g/14 reaches 86.5% ImageNet linear and 83.5% kNN against 86.4%/83.5% for EVA-CLIP/OpenCLIP-G — while DINOv2 leads on retrieval and fine-grained recognition (Oxford-Hard 52.3 mAP, +34% versus OpenCLIP-G; iNaturalist-2021 85.7%, +9.7% versus OpenCLIP-G) and on dense pixel-level tasks. The capability CLIP retains and image-only backbones cannot supply is text-conditioned inference: zero-shot text-image matching requires a jointly trained text encoder. The frozen CLIP text encoder appears in exactly that role inside [sam](/atlas/sam), as the free-form-text path of its prompt encoder.
+**Relation to image-only self-supervision.** [dinov2](/atlas/dinov2) takes the opposite position on the supervision source: no text, no captions, discriminative self-distillation on curated images alone. On image-level benchmarks the two families converge — DINOv2 ViT-g/14 reaches 86.5% ImageNet linear and 83.5% kNN against 86.4%/83.5% for EVA-CLIP ViT-g/14 (OpenCLIP-G: 86.2%/83.2%) — while DINOv2 leads on retrieval and fine-grained recognition (Oxford-Hard 54.0 mAP with ViT-L/14, +34% versus OpenCLIP-G; iNaturalist-2021 85.7%, +9.7% versus OpenCLIP-G) and on dense pixel-level tasks. The capability CLIP retains and image-only backbones cannot supply is text-conditioned inference: zero-shot text-image matching requires a jointly trained text encoder. The frozen CLIP text encoder appears in exactly that role inside [sam](/atlas/sam), as the free-form-text path of its prompt encoder.
 
 # References
 

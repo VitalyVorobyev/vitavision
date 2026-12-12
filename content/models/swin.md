@@ -42,7 +42,7 @@ The design targets two properties that [vit](/atlas/vit) lacks as a general-purp
 
 # Architecture
 
-**Family & shape.** The input is tiled into non-overlapping $4\times4$ patches, each a raw feature vector of dimension $4\times4\times3=48$, linearly embedded to $C$ channels. Four stages follow. Between stages a patch-merging layer concatenates each $2\times2$ neighbourhood of tokens into a $4C$-dimensional vector and linearly projects it to $2C$, halving spatial resolution and doubling channel width. Stage resolutions are $H/4\times W/4$, $H/8\times W/8$, $H/16\times W/16$, $H/32\times W/32$ with channel widths $C\to2C\to4C\to8C$. Window and patch sizes must evenly divide the feature-map resolution at each stage; bottom-right padding is applied when they do not.
+**Family & shape.** The input is tiled into non-overlapping $4\times4$ patches, each a raw feature vector of dimension $4\times4\times3=48$, linearly embedded to $C$ channels. Four stages follow. Between stages a patch-merging layer concatenates each $2\times2$ neighbourhood of tokens into a $4C$-dimensional vector and linearly projects it to $2C$, halving spatial resolution and doubling channel width. Stage resolutions are $H/4\times W/4$, $H/8\times W/8$, $H/16\times W/16$, $H/32\times W/32$ with channel widths $C\to2C\to4C\to8C$. Bottom-right padding is applied to the feature map if needed to fit the window size $M$ (Sec. 3.2, footnote 4).
 
 **Blocks.** Each block is a standard Transformer block (see [transformer](/atlas/transformer)) with the multi-head self-attention module replaced by a window-based variant, "with other layers kept the same". Self-attention is computed inside non-overlapping windows of $M\times M$ patches, with $M=7$ by default and window size $7\times7$ fixed across all stages and variants. Window-local attention alone has no cross-window connectivity, so consecutive blocks alternate two partitionings.
 
@@ -82,7 +82,7 @@ $$
 with $B\in\mathbb R^{M^2\times M^2}$ and $\hat B\in\mathbb R^{(2M-1)\times(2M-1)}$.
 :::
 
-$\hat B$ is sized for a fixed window size. Fine-tuning at a different window size requires bi-cubic interpolation of $\hat B$.
+$\hat B$ is sized for a fixed window size. The pretrained $\hat B$ can initialize a model with a different window size via bi-cubic interpolation (Sec. 3.2).
 
 **Variants.** Query/key dimension per head is fixed at $d=32$ and MLP expansion ratio at $\alpha=4$ across all variants; only the base channel width $C$ and the per-stage layer counts change. Head counts follow the channel doubling — Swin-T uses dim 96/head 3, dim 192/head 6, dim 384/head 12, dim 768/head 24 across its four stages.
 
@@ -91,9 +91,9 @@ $\hat B$ is sized for a fixed window size. Fine-tuning at a different window siz
 | Swin-T | 96 | 2, 2, 6, 2 | 29M | 4.5G |
 | Swin-S | 96 | 2, 2, 18, 2 | 50M | 8.7G |
 | Swin-B | 128 | 2, 2, 18, 2 | 88M | 15.4G |
-| Swin-L | 192 | 2, 2, 18, 2 | — | — |
+| Swin-L | 192 | 2, 2, 18, 2 | 197M | — |
 
-Parameters and FLOPs are quoted at $224^2$ input. Swin-L is reported only under ImageNet-22K pretraining. The complexity of Swin-T and Swin-S "are similar to those of ResNet-50 (DeiT-S) and ResNet-101" respectively.
+Parameters and FLOPs are quoted at $224^2$ input. Swin-L is reported only under ImageNet-22K pretraining, at $384^2$ input with 103.9G FLOPs (Table 1(b)). The complexity of Swin-T and Swin-S "are similar to those of ResNet-50 (DeiT-S) and ResNet-101" respectively.
 
 **Training.** The recipe is borrowed from [deit](/atlas/deit) — most of its augmentation and regularization strategies are included in training. Stochastic-depth ratio is scaled with capacity, 0.2/0.3/0.5 for Swin-T/S/B. All reported results use ImageNet-1K or ImageNet-22K pretraining before downstream fine-tuning; no from-scratch-on-small-data results are reported.
 
@@ -115,7 +115,7 @@ Official PyTorch release from Microsoft; ships training code, configs, and pretr
 
 - ImageNet-1K, 22K-pretrained — Swin-L at $384^2$ reaches 87.3% top-1; Swin-B reaches 85.2% at $224^2$ and 86.4% at $384^2$.
 - ImageNet-1K, trained from scratch — Swin-T 81.3% top-1 versus DeiT-S 79.8% at comparable complexity; Swin-S 83.0%; Swin-B $384^2$ 84.5% versus DeiT-B 83.1%. Swin-B at $224^2$ is reported as 83.5% in Table 1(a) and as 83.3% in the paper's own prose and Table 8 for the identical configuration (throughput 278.1 img/s in both), an internal inconsistency; Table 1's 83.5% is the citable figure, but the discrepancy matters if precision below 0.5pp does.
-- COCO — Swin-T with Cascade [mask-rcnn](/atlas/mask-rcnn) reaches 50.5 box AP / 43.7 mask AP against 46.3 / 40.1 for a ResNet-50 backbone in the same framework. Swin-L with HTC++ and multi-scale testing reaches 58.7 box AP and 51.1 mask AP on test-dev, "surpassing the previous best results by +2.7 box AP (Copy-paste without external data) and +2.6 mask AP (DetectoRS)".
+- COCO — Swin-T with Cascade [mask-rcnn](/atlas/mask-rcnn) reaches 50.5 box AP / 43.7 mask AP against 46.3 / 40.1 for a ResNet-50 backbone in the same framework. Swin-L with HTC++ (with an extra global self-attention layer appended to stage 4, ImageNet-22K pretraining) and multi-scale testing reaches 58.7 box AP and 51.1 mask AP on test-dev, "surpassing the previous best results by +2.7 box AP (Copy-paste without external data) and +2.6 mask AP (DetectoRS)".
 - ADE20K — Swin-L with UperNet reaches 53.5 mIoU on val, "surpassing the previous best model by +3.2 mIoU (50.3 mIoU by SETR)". Swin-S reaches 49.3 mIoU against 44.0 mIoU for DeiT-S.
 - The shift is load-bearing. Removing it drops the model to 80.2 top-1 / 47.7 box AP / 41.5 mask AP / 43.3 mIoU against 81.3 / 50.5 / 43.7 / 46.1 with shifting — "+1.1% top-1 accuracy on ImageNet-1K, +2.8 box AP/+2.2 mask AP on COCO, and +2.8 mIoU on ADE20K".
 - Relative position bias likewise. Against no position encoding and against absolute position embedding it gives "+1.2%/+0.8% top-1", "+1.3/+1.5 box AP and +1.1/+1.3 mask AP on COCO, and +2.3/+2.9 mIoU on ADE20K".
@@ -123,16 +123,15 @@ Official PyTorch release from Microsoft; ships training code, configs, and pretr
 
 **Limitations.**
 
-- Window size is fixed at $7\times7$ across all stages and variants, and $\hat B$ is sized for it. Changing $M$ at fine-tuning time requires bi-cubic interpolation of $\hat B$ — an explicit extra step, not automatic. No ablation of window sizes below or above 7 is reported.
-- Attention never spans the whole feature map inside a block. Cross-window connectivity exists only through the alternating shift, so a query's effective receptive field grows with depth rather than being global from the first layer.
-- $M$ must evenly divide the feature-map size at every stage; bottom-right padding is applied when it does not. Extreme aspect ratios are not studied.
-- Absolute position embedding added on top of the relative bias flips sign by task — "+0.4%" top-1 but "-0.2 box/mask AP on COCO and -0.6 mIoU on ADE20K". Position encoding choices cannot be tuned on classification alone.
+- Window size is fixed at $7\times7$ across all stages and variants, and $\hat B$ is sized for it. The pretrained $\hat B$ can initialize a model with a different window size via bi-cubic interpolation. No ablation of window sizes below or above 7 is reported.
+- Attention spans the whole feature map only when it fits in one window (e.g. stage 4 at $224^2$ input). Elsewhere cross-window connectivity exists only through the alternating shift, so a query's effective receptive field grows with depth rather than being global from the first layer.
+- Bottom-right padding is applied when the feature map does not fit the window size. Extreme aspect ratios are not studied.
+- Absolute position embedding alone (vs none) helps classification (+0.4% top-1) but hurts COCO (-0.2 box/mask AP) and ADE20K (-0.6 mIoU), so position-encoding choices cannot be tuned on classification alone. Adding it on top of the relative bias gives no top-1 gain and costs 0.3 AP and 2.1 mIoU (Table 4).
 - All results assume ImageNet-1K or ImageNet-22K pretraining; the low-data regime is not evaluated.
-- The windowing and patch-merging machinery adds no benefit when only image-level classification at fixed resolution is needed and a single-scale backbone suffices.
 
 ## When to choose Swin over SegFormer
 
-Swin is a general-purpose backbone: the same pretrained hierarchy is reused across ImageNet-1K/22K classification, COCO detection and instance segmentation, and ADE20K semantic segmentation, but semantic segmentation still requires pairing it with a separately-designed decoder — the paper reports its ADE20K headline with UperNet, reaching 53.5 mIoU on val with Swin-L (ImageNet-22K pretrained). [SegFormer](/atlas/segformer) is a segmentation-only design: its MiT encoder ships with a purpose-built lightweight all-MLP decoder, reaching 51.8 mIoU (multi-scale) on ADE20K val with SegFormer-B5 at 84.7M total encoder+decoder parameters. Choose Swin when one backbone must serve classification and detection as well as segmentation from a single set of pretrained weights, or when the absolute mIoU ceiling matters more than parameter/decoder overhead. Choose SegFormer when the task is semantic segmentation only and a compact, self-contained encoder-decoder pair — without sourcing and tuning a separate dense-prediction head such as UperNet — is preferred.
+Swin is a general-purpose backbone: the same pretrained hierarchy is reused across ImageNet-1K/22K classification, COCO detection and instance segmentation, and ADE20K semantic segmentation, but semantic segmentation still requires pairing it with a separately-designed decoder — the paper reports its ADE20K headline with UperNet, reaching 53.5 mIoU on val with Swin-L (ImageNet-22K pretrained). [SegFormer](/atlas/segformer) is a segmentation-only design: its MiT encoder ships with a purpose-built lightweight all-MLP decoder, reaching 51.8 mIoU (multi-scale) on ADE20K val with SegFormer-B5 at 84.7M total encoder+decoder parameters. Choose Swin when one backbone must serve classification and detection as well as segmentation from a single set of pretrained weights. Swin-L's higher mIoU comes with ImageNet-22K pretraining and about 3x the parameters, so the two headline numbers are not like-for-like. Choose SegFormer when the task is semantic segmentation only and a compact, self-contained encoder-decoder pair — without sourcing and tuning a separate dense-prediction head such as UperNet — is preferred.
 
 # References
 

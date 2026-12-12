@@ -33,7 +33,7 @@ MAE is an asymmetric masked autoencoder. The two design pivots that distinguish 
 
 2. **Asymmetric encoder-decoder: mask tokens enter only the decoder.** The encoder receives only the visible 25% of patches (no mask-token placeholders). After encoding, a list of mask tokens — each a single shared learnable vector plus its positional encoding — is inserted, and the full set (encoded visible + mask tokens) is passed to a lightweight decoder. This means the encoder processes only 25% of the full sequence, yielding a 3–4× FLOPs reduction. The decoder is small: 8 Transformer blocks, 512-d hidden dim, less than 10% of the per-token compute of ViT-L (§3, §4.1).
 
-Reconstruction target: per-pixel MSE loss, applied only to masked patches. Pixel values are normalized per-patch (mean and variance computed over each patch's pixels) before computing the loss. Without per-patch normalization, accuracy drops by approximately 0.5% top-1 (§4.1).
+Reconstruction target: per-pixel MSE loss, applied only to masked patches. Pixel values are normalized per-patch (mean and variance computed over each patch's pixels) before computing the loss. Without per-patch normalization, ImageNet-1K fine-tuning top-1 is approximately 0.5% lower (Table 1d, ViT-L, 800 epochs).
 
 The complete pretraining sequence: (a) embed all patches via a linear projection; (b) randomly shuffle the token list and drop the last (1 − 0.25) fraction — no sparse ops, just index manipulation; (c) run the encoder on the remaining 25%; (d) append mask tokens at their original positions (unshuffle); (e) run the lightweight decoder on the full sequence; (f) compute MSE on masked patches only; (g) discard the decoder before fine-tuning.
 
@@ -57,7 +57,7 @@ where $\mathcal{M}$ is the set of masked patch indices, $x_i$ is the raw pixel v
 
 # Failure regime
 
-- **Low masking ratios.** At ≤50% masking, linear-probe accuracy drops sharply: the gap between 50% and 75% masking is approximately 8 percentage points on linear probing for ViT-L (Fig. 5, §4.1). The model learns low-level texture copying rather than scene semantics. Fine-tuning is more robust (the gap is smaller), but accuracy still degrades below 40%.
+- **Low masking ratios.** At ≤50% masking, linear-probe accuracy drops sharply: the gap between 50% and 75% masking is 3.6 points on linear probing for ViT-L (69.9 vs 73.5; Fig. 5, §4.1). The model learns low-level texture copying rather than scene semantics. Fine-tuning is more robust (the gap is smaller), but accuracy still degrades below 40%.
 
 - **Block-wise masking at 75%.** Removing large contiguous blocks creates a task that is too hard — high training loss, blurry reconstructions, degraded fine-tuning accuracy relative to random masking at the same ratio (§4.1, Fig. 6).
 
@@ -79,13 +79,13 @@ where $\mathcal{M}$ is the set of masked patch indices, $x_i$ is the raw pixel v
 
 ViT-H/14 at 448 with MAE pretraining sets a new SOTA among ImageNet-1K-only methods (previous best 87.1% from advanced networks using 512-size input) (§4.2).
 
-**Linear probing accuracy (Table 1, ViT-L, 1600 epochs):** 73.5%. For comparison, MoCo v3 achieves higher linear-probe accuracy on ViT-L (84.1% fine-tune vs. MAE's 85.9%, but linear-probe is not reported comparably; partial fine-tuning in Fig. 9 shows MAE beats MoCo v3 for ≥1 tuned block).
+**Linear probing accuracy (ViT-L):** 73.5% in the 800-epoch ablation default (Table 1); 75.8% at 1600 epochs (Table 12). For comparison, MoCo v3 achieves higher linear-probe accuracy on ViT-L (84.1% fine-tune vs. MAE's 85.9%, but linear-probe is not reported comparably; partial fine-tuning in Fig. 9 shows MAE beats MoCo v3 for ≥1 tuned block).
 
 **Masking ratio ablation (Fig. 5, ViT-L, 800 epochs):**
-- Optimal for both fine-tuning and linear probing: **75%**
+- 75% is good for both; linear probing peaks at 75% (73.5), fine-tuning peaks at 60% (85.0 vs 84.9 at 75%)
 - Fine-tuning range 40–80% all outperform scratch (82.5%)
-- Linear-probe gap from 50% to 75%: approximately 8%
-- Linear-probe gap from no masking (~0%) to 75%: approximately 20% (54.6% → 73.5%)
+- Linear-probe gap from 50% to 75%: 3.6 points (69.9 → 73.5)
+- Linear-probe gap from the lowest ratio tested (10%) to 75%: approximately 20% (54.6% → 73.5%)
 
 **Decoder architecture (Table 1a, 1b):**
 - Default: **8 blocks, 512-d hidden dim**, <10% per-token FLOPs vs. ViT-L encoder
@@ -121,7 +121,7 @@ ViT-H/14 at 448 with MAE pretraining sets a new SOTA among ImageNet-1K-only meth
 # Connections
 
 - Builds on: ViT (Dosovitskiy et al. 2020, [16]); BERT masked language modeling (Devlin et al. 2018, [14]); denoising autoencoders (Vincent et al. 2008, [58]); iGPT (pixel autoregression, [6])
-- Enables: SAM v1 (Kirillov et al. 2023) — SAM's ViT-H image encoder is MAE-pretrained; SAM 2's Hiera (hierarchical ViT) is also MAE-pretrained; DINOv2 comparisons use MAE as SSL baseline; BEiT v2/v3 build on the pixel reconstruction insight. Conceptually enables any large-scale ViT pretraining recipe without labels.
+- Enables: SAM v1 (Kirillov et al. 2023) — SAM's ViT-H image encoder is initialised from MAE pretraining; DINOv2 comparisons use MAE as SSL baseline; BEiT v2/v3 build on the pixel reconstruction insight. Conceptually enables any large-scale ViT pretraining recipe without labels.
 - Refutes / supersedes: naive masked-ViT with mask tokens in encoder (14% linear-probe drop, 3.3× slower); dVAE tokenization as a necessary component (tokenization is unnecessary given per-patch normalization)
 
 # Atlas update plan
@@ -148,7 +148,7 @@ Primary source: this paper (he2021-mae)
 
 **Implementations:**
 - Official PyTorch: https://github.com/facebookresearch/mae (CC-BY-NC-4.0 — research use only; commercial use prohibited)
-- SAM's MAE-pretrained ViT-H weights (via segment-anything repo) inherit this license
+- SAM states it is released under Apache 2.0 (SAM §1); it does not inherit the MAE repo licence
 
 **Assessment.Novelty:**
 - 75% masking ratio (far higher than BERT's 15% or prior vision SSL at 20–50%)
@@ -157,7 +157,7 @@ Primary source: this paper (he2021-mae)
 - No contrastive pairs, no momentum encoder, no data augmentation dependency
 
 **Assessment.Strengths:**
-- ViT-H/14 achieves 87.8% ImageNet-1K top-1 (448-size fine-tune, IN1K only) — outperforms JFT-300M supervised ViT-L/16 (85.2%) at the time of publication
+- ViT-H/14 achieves 87.8% ImageNet-1K top-1 (448-size fine-tune, IN1K only) — ImageNet-1K-only; the paper says its scaling follows a trend similar to JFT-300M supervised pre-training (Fig. 8)
 - COCO AP_box: 53.3 (ViT-L), +4.0 over supervised IN1K pretraining
 - ADE20K mIoU: 53.6 (ViT-L), +3.7 over supervised IN1K pretraining
 - ViT-L pretraining takes 31h at 1600 epochs (128 TPU-v3) vs. MoCo v3's 36h at 300 epochs
@@ -165,7 +165,7 @@ Primary source: this paper (he2021-mae)
 
 **Assessment.Limitations:**
 - CC-BY-NC-4.0 license on official weights — research only, no commercial use
-- SAM v1's ViT-H encoder (and downstream SAM weights) inherit this constraint
+- SAM states it is released under Apache 2.0 (SAM §1)
 - Linear-probe accuracy is lower than contrastive methods (e.g., MoCo v3) — representations are strongly non-linear; partial or full fine-tuning is required
 - No benefit demonstrated below ~1M-image datasets
 - ViT-specific; does not apply directly to convolutional architectures
@@ -173,12 +173,12 @@ Primary source: this paper (he2021-mae)
 ## UPDATE: sam
 Section: Architecture / Image Encoder
 Bullets to add:
-- SAM v1's image encoder is ViT-H/14, pretrained using MAE (he2021-mae) on ImageNet-1K. The MAE pretraining is the SSL recipe that makes training large ViTs on ImageNet-1K-scale data without labels feasible. CC-BY-NC-4.0 license of MAE weights propagates to SAM's ViT-H encoder weights.
+- SAM v1's image encoder is ViT-H/14, pretrained using MAE (he2021-mae) on ImageNet-1K. SAM initialises its ViT-H encoder from MAE pretraining and reports that the vast majority of its capabilities come from large-scale supervised training (SAM §5, §8). SAM is released under Apache 2.0 (SAM §1).
 
 ## UPDATE: vit
 Section: Remarks or Relations
 Bullets to add:
-- MAE (he2021-mae) shows that ViT-H trained with MAE pretraining on ImageNet-1K achieves 87.8% top-1 — surpassing supervised JFT-300M ViT-L/16 (85.2%). MAE is the SSL recipe that unlocked practical pretraining of large ViTs without billion-image supervised datasets.
+- MAE (he2021-mae) shows that ViT-H trained with MAE pretraining on ImageNet-1K achieves 87.8% top-1 with ImageNet-1K only; the paper says its scaling follows a trend similar to JFT-300M supervised pre-training (Fig. 8).
 
 # Provenance
 

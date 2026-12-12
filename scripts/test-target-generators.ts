@@ -767,12 +767,14 @@ async function runScreenRoundTrip(
             const d = geom.drawnMarkerDiameterPx;
             detector.update_config(
                 JSON.stringify({
-                    marker_scale: { diameter_min_px: Math.floor(d * 0.7), diameter_max_px: Math.ceil(d * 1.3) },
+                    scale: {
+                        mode: "fixed",
+                        diameter_min_px: Math.floor(d * 0.7),
+                        diameter_max_px: Math.ceil(d * 1.3),
+                    },
                 }),
             );
-            const result = JSON.parse(
-                detector.detect_adaptive_rgba(new Uint8Array(img.data), img.width, img.height),
-            ) as {
+            const result = JSON.parse(detector.detect_rgba(new Uint8Array(img.data), img.width, img.height)) as {
                 detected_markers?: { id: number }[];
             };
             const ids = (result.detected_markers ?? []).map((m) => m.id);
@@ -1297,7 +1299,7 @@ async function runHarness(mod: typeof CalibTargetsModule, ringgridMod: typeof Ri
         // verified empirically that a 0mm margin clips the outer ring of
         // every edge-column marker exactly at the page boundary (their draw
         // circle is tangent to the page edge), costing 16/203 markers on
-        // this board regardless of detector marker_scale — a real
+        // this board regardless of detector scale — a real
         // rasterisation-edge effect, not a detection-sensitivity one. A
         // margin_mm of 2 or more was sufficient in that sweep; 10 is used
         // here to match the margin the app's own default `PageConfig` uses
@@ -1337,7 +1339,7 @@ async function runHarness(mod: typeof CalibTargetsModule, ringgridMod: typeof Ri
 
         const detector = new ringgridMod.RinggridDetector(targetJson);
         try {
-            // The default detector `marker_scale` (14-66 px diameter) is
+            // The default detector `scale` (`fixed`, 14-66 px diameter) is
             // tuned for images at a much lower render DPI than this
             // harness's 300 — at 300 dpi this board's marker diameter is
             // ~142 px, well outside that window, so completeness is
@@ -1350,9 +1352,11 @@ async function runHarness(mod: typeof CalibTargetsModule, ringgridMod: typeof Ri
             // the same way a real caller would size it to their capture
             // setup. Do not "fix" a future regression here by widening this
             // further or dropping the exact-match assertion instead.
-            detector.update_config(JSON.stringify({ marker_scale: { diameter_min_px: 60, diameter_max_px: 180 } }));
+            detector.update_config(
+                JSON.stringify({ scale: { mode: "fixed", diameter_min_px: 60, diameter_max_px: 180 } }),
+            );
 
-            const resultJson = detector.detect_adaptive_rgba(new Uint8Array(png.data), png.width, png.height);
+            const resultJson = detector.detect_rgba(new Uint8Array(png.data), png.width, png.height);
             const result = JSON.parse(resultJson) as { detected_markers?: { id: number }[] };
             const detectedIds = (result.detected_markers ?? []).map((m) => m.id);
 

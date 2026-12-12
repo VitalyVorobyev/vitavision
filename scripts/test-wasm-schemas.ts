@@ -264,14 +264,20 @@ for (const path of derived) {
 // ringgrid 0.18 stopped deriving two of the ten fields (completion.roi_radius_px, decode.codebook_profile):
 // they are gone from the detection config altogether.
 if (derived.length !== 8) throw new Error('expected 8 readOnly detection fields, got ' + derived.length + ': ' + derived.join(', '));
+// The one deliberate difference: the library default scale is fixed (14-66 px); the editor starts in adaptive
+// (what its pre-0.20 worker ran), which is a complete scale value on its own.
+if (stripped.scale.mode !== 'fixed' || stripped.self_undistort !== null)
+    throw new Error('library default scale/self_undistort changed: ' + JSON.stringify([stripped.scale, stripped.self_undistort]));
+stripped.scale = { mode: 'adaptive', hint_diameter_px: null };
 assertSame('RINGGRID_DEFAULT_CONFIG', RINGGRID_DEFAULT_CONFIG, stripped);
-console.log('PASS: RINGGRID_DEFAULT_CONFIG equals default_config_json(board) without its ' + derived.length + ' readOnly fields');
+console.log('PASS: RINGGRID_DEFAULT_CONFIG equals default_config_json(board) (scale: adaptive) without its ' + derived.length + ' readOnly fields');
 
 // 3. What the worker builds (src/lib/wasm/worker/ringgrid.ts): the config merged over
 // default_config_json(board), then with_config. Every stored config constructs a detector.
 function build(config) {
     const boardJson = JSON.stringify(config.board);
-    const effective = mergeConfig(JSON.parse(mod.default_config_json(boardJson)), config.config);
+    // as handleRinggrid: a stored scale replaces the default one (the variants must not be merged)
+    const effective = { ...mergeConfig(JSON.parse(mod.default_config_json(boardJson)), config.config), scale: config.config.scale };
     const det = mod.RinggridDetector.with_config(boardJson, JSON.stringify(effective));
     const loaded = JSON.parse(det.config_json());
     det.free();
@@ -303,14 +309,11 @@ console.log('PASS: initialConfig and the sample default load to every value the 
 // detector ends up with the value for the board. (This is why the form can hide them.)
 const lied = structuredClone(ringgridAlgorithm.initialConfig);
 lied.config.advanced.proposal = { ...lied.config.advanced.proposal, r_min: 999, r_max: 1000, min_distance: 555 };
-lied.config.advanced.completion = { ...lied.config.advanced.completion, roi_radius_px: 777 };
 const loadedLied = build(lied);
 const loadedTrue = build(ringgridAlgorithm.initialConfig);
 for (const k of ['r_min', 'r_max', 'min_distance'])
     if (loadedLied.advanced.proposal[k] !== loadedTrue.advanced.proposal[k])
         throw new Error('advanced.proposal.' + k + ' was not re-derived from the board: ' + loadedLied.advanced.proposal[k]);
-if (loadedLied.advanced.completion.roi_radius_px !== loadedTrue.advanced.completion.roi_radius_px)
-    throw new Error('advanced.completion.roi_radius_px was not re-derived from the board');
 console.log('PASS: readOnly fields are re-derived from the board on load');
 
 // 6. The codebook profile lives on the board only. ringgrid 0.18 dropped

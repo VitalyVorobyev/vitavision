@@ -1,0 +1,644 @@
+{
+  "slug": "kumar-generalized-rac",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "4c06deadcf95c6e9c8530d609eb20154969d1a2561be6a09eefcd7def2ba5bc2",
+  "sources": [
+    {
+      "id": "kumar2014-grac",
+      "cacheFile": "docs/papers/.cache/kumar2014-grac.txt",
+      "cacheHash": "e21e068377468c6c51f830edca4bd1c3e08f3becbef72fd6b3be7f1554170fa2",
+      "reason": "equation_typo: Eq. 29 as printed (PDF p. 4) gives rho = +/- cos^-1(fraction); the fraction equals cos^2(rho), so a square root is missing. The page uses the correct cos^2 form (c029, c060).; internal_inconsistency: Sec. IV says Eq. 7 is solvable 'given four or more observations', but Eq. 7 has seven unknowns and one row per observation (and Sec. V-C states rank seven); at least seven observations are needed (c004, c020, c043).; flag_mismatch_with_brief: The brief said the primary's text cache is empty; it is not: kumar2014-grac.txt has 71,930 chars and was used for all quotes, with equations cross-checked on PDF pp. 3-4. The text-empty FLAG is on tsai1987-versatile.; missing_venue: Cached PDF has no venue or year, so the 'ICPR, 2014' attribution cannot be confirmed from the cache (c055)."
+    },
+    {
+      "id": "kumar2014-grac",
+      "cacheFile": "docs/papers/.cache/kumar2014-grac.pdf",
+      "cacheHash": "2c5d57749aae064a3a684a62e5090855d0166b4680a4c407f1fbae915b54f517",
+      "reason": "equation_typo: Eq. 29 as printed (PDF p. 4) gives rho = +/- cos^-1(fraction); the fraction equals cos^2(rho), so a square root is missing. The page uses the correct cos^2 form (c029, c060).; internal_inconsistency: Sec. IV says Eq. 7 is solvable 'given four or more observations', but Eq. 7 has seven unknowns and one row per observation (and Sec. V-C states rank seven); at least seven observations are needed (c004, c020, c043).; flag_mismatch_with_brief: The brief said the primary's text cache is empty; it is not: kumar2014-grac.txt has 71,930 chars and was used for all quotes, with equations cross-checked on PDF pp. 3-4. The text-empty FLAG is on tsai1987-versatile.; missing_venue: Cached PDF has no venue or year, so the 'ICPR, 2014' attribution cannot be confirmed from the cache (c055)."
+    },
+    {
+      "id": "tsai1987-versatile",
+      "cacheFile": "docs/papers/.cache/tsai1987-versatile.txt",
+      "cacheHash": "ddaf6072011c8b22992fd52acc953b742c630bbc4af67f17b989640a3684a515",
+      "reason": "text_empty: Scanned PDF, empty .txt. Read PDF pages 1, 10, 11. The quote in c051 is transcribed from the page image and will not be found by grep; locators given. Tsai facts used in c020, c044, c052, c056 notes come from those pages."
+    },
+    {
+      "id": "tsai1987-versatile",
+      "cacheFile": "docs/papers/.cache/tsai1987-versatile.pdf",
+      "cacheHash": "78b0fe6c59cab752dd77b5e61a4d8a57e144243c8fc4b61e1894174deedc55bf",
+      "reason": "text_empty: Scanned PDF, empty .txt. Read PDF pages 1, 10, 11. The quote in c051 is transcribed from the page image and will not be found by grep; locators given. Tsai facts used in c020, c044, c052, c056 notes come from those pages."
+    },
+    {
+      "id": "weng1992-camera",
+      "cacheFile": "docs/papers/.cache/weng1992-camera.txt",
+      "cacheHash": "d486c2b2661ecb353b0a002b0e052fc4ac0e138835be078790a0762c60c7e0ad"
+    },
+    {
+      "id": "weng1992-camera",
+      "cacheFile": "docs/papers/.cache/weng1992-camera.pdf",
+      "cacheHash": "bace8c8824076176b38eddb96d54a9426634585704b2bf1915c2138a50d989e0"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 41,
+    "derived": 6,
+    "mismatch": 7,
+    "not-in-source": 5,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "recover the intrinsic and extrinsic camera parameters of a perspective camera in which the image sensor is not perpendicular to the optic axis",
+      "sourceQuote": "relaxes the optic axis-sensor normality constraint by explicitly",
+      "sourceLocator": "Abstract",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "The parameter set is U = {I_0, J_0, s_x, s_y, rho, sigma, theta, phi, psi, t_x, t_y, t_z, lambda}",
+      "sourceQuote": "U2 = ( ρ, σ , θ, φ, ψ , tx , ty ).",
+      "sourceLocator": "Sec. IV, Eqs. 6, 8, 16 (U = {U1, U2, U3})",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Tsai's radial alignment constraint (RAC) assumes R = I; the generalized form relaxes that assumption and solves for R as part of the calibration.",
+      "sourceQuote": "was an identity matrix and their solution was derived based on",
+      "sourceLocator": "Sec. IV, after Eq. 15",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Given N >= 4 correspondences between known 3D world points and observed image points",
+      "sourceQuote": "sense given four or more observations of scene points to obtain",
+      "sourceLocator": "Sec. IV, after Eq. 15",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "P_l = S P_w + T with T = (t_x, t_y, t_z) and S in SO(3) parametrised by Euler angles (theta, phi, psi)",
+      "sourceQuote": "in lens coordinate system, where Pl = SPw + T . Thus,",
+      "sourceLocator": "Sec. IV, Eq. 2",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "x_dnf = (I + I_0) s_x, y_dnf = (J + J_0) s_y",
+      "sourceQuote": "xdnf = (I + I0 )sx ,     ydnf = (J + J0 )sy",
+      "sourceLocator": "Sec. IV, Eq. 3",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "R(rho, sigma) = [[cos s, sin r sin s, cos r sin s],[0, cos r, -sin r],[-sin s, sin r cos s, cos r cos s]]",
+      "sourceQuote": "0         cos(ρ)         − sin(ρ)",
+      "sourceLocator": "Sec. III, Eq. 1 (all nine entries confirmed on PDF p. 3)",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Rotation that takes the lens coordinate frame to the sensor coordinate frame. The lens is rotationally symmetric about its optic axis, so rotation about z is redundant; only two Euler angles are identifiable.",
+      "sourceQuote": "considered redundant as the lens is symmetric about its z",
+      "sourceLocator": "Sec. III, before Eq. 1",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Euler angles (rho, sigma) about the lens x and y axes (Eq. 1)",
+      "sourceQuote": "to clockwise rotations about its x and y axis respectively.",
+      "sourceLocator": "Sec. III, before Eq. 1",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "[x_df; y_df] = -lambda / (r13 x_dnf + r23 y_dnf - lambda) * [r11 x_dnf + r21 y_dnf; r12 x_dnf + r22 y_dnf]",
+      "sourceQuote": "λ between the lens and frontal sensor coordinate system along",
+      "sourceLocator": "Sec. IV, Eq. 4 (equation confirmed on PDF p. 3; the .txt mangles the fractions)",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Projection of P_nf through the lens centre O_l onto a hypothesized sensor plane normal to the optic axis at distance lambda.",
+      "sourceQuote": "frontal image point Pf of Pnf on a hypothesized frontal sensor",
+      "sourceLocator": "Sec. IV, para 1",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "P_oz = (0, 0, z_l) the foot of the perpendicular from P_l onto the optic axis",
+      "sourceQuote": "axis will be incident at Poz = (0, 0, zl ).",
+      "sourceLocator": "Sec. III (reused in Sec. IV)",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "The vectors O_pP_f and P_ozP_l are perpendicular to the same line (the optic axis) and lie in a common plane. Radial alignment requires them to be parallel.",
+      "sourceQuote": "and Poz Pl are coplanar lying on a plane formed by points",
+      "sourceLocator": "Sec. IV, before Eq. 5",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "gRAC: x_df y_l = y_df x_l",
+      "sourceQuote": "xdf · yl = ydf · xl .",
+      "sourceLocator": "Sec. IV, Eq. 5",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Row [x_dnf x_w, x_dnf y_w, x_dnf z_w, x_dnf, y_dnf x_w, y_dnf y_w, y_dnf z_w] q = y_dnf",
+      "sourceQuote": "[ xdnf xw xdnf yw xdnf zw xdnf",
+      "sourceLocator": "Sec. IV, Eq. 7 (confirmed on PDF p. 3)",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "q1..q3 = (r11 s2j - r12 s1j)/(r22 t_x); q4 = (r11 t_y - r12 t_x)/(r22 t_x)",
+      "sourceQuote": "r11 s21 − r12 s11                 r11 s22 − r12 s12",
+      "sourceLocator": "Sec. IV, Eqs. 9-12 (confirmed on PDF p. 3)",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "q5 = -s11/t_x, q6 = -s12/t_x, q7 = -s13/t_x",
+      "sourceQuote": "−s11                  −s12                    −s13",
+      "sourceLocator": "Sec. IV, Eqs. 13-15",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "The unknowns q_1..q_7 absorb the extrinsic rotation S, the tilt R, and the first two translation components t_x, t_y (summary: seven-parameter linear system for the extrinsic rotation and tilt)",
+      "sourceQuote": "seven calibration parameters denoted here as U2 :",
+      "sourceLocator": "Sec. IV, Eq. 8",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "|t_x| = 1 / sqrt(q5^2 + q6^2 + q7^2), with sign fixed later",
+      "sourceQuote": "1) Solving for tx : Squaring and adding Eq. (13-15) and",
+      "sourceLocator": "Sec. V-A, Eq. 17 (confirmed on PDF p. 4)",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "M = q1 q5 + q2 q6 + q3 q7, N = q1^2 + q2^2 + q3^2; L = r12/r22 = t_x^2 M",
+      "sourceQuote": "= t2x (q1 q5 + q2 q6 + q3 q7 )",
+      "sourceLocator": "Sec. V-A, Eqs. 19-20, 27",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "P = r11/r22 = cos(sigma)/cos(rho) = sqrt(N t_x^2 - M^2 t_x^4)",
+      "sourceQuote": "As r11 = cos(σ) > 0 and r22 = cos ρ > 0 from Eq. 1, the",
+      "sourceLocator": "Sec. V-A, Eqs. 21, 22, 28 (confirmed on PDF p. 4)",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "The first row of S is s_1j = -q_{4+j} t_x (j = 1, 2, 3)",
+      "sourceQuote": "s11 = −q5 tx     s12 = −q6 tx         s13 = −q7 tx",
+      "sourceLocator": "Sec. V-A, Eq. 18",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "s_2j = (q_j - t_x^2 M q_{4+j}) t_x / P",
+      "sourceQuote": "(q1 − t2x M q5 )tx",
+      "sourceLocator": "Sec. V-A, Eqs. 23-25 (confirmed on PDF p. 4)",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "t_y = (q4 + t_x^2 M) t_x / P",
+      "sourceQuote": "(q4 + t2x M )tx",
+      "sourceLocator": "Sec. V-A, Eq. 26",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "The third row of S is s_1 x s_2",
+      "sourceQuote": "second (Eq. (23-25)) row of S can be used to determine the",
+      "sourceLocator": "Sec. V-A, item 4",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "sin(sigma) = sqrt(1 - P^2 cos^2(rho))",
+      "sourceQuote": "1 − P 2 cos2 (ρ)",
+      "sourceLocator": "Sec. V-A, Eq. 30 (confirmed on PDF p. 4)",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "The individual signs of rho and sigma remain free; their relative sign equals sign(L).",
+      "sourceQuote": "the relative sign of (ρ, σ) with respect to each other can be",
+      "sourceLocator": "Sec. V-A, after Eq. 30",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Combined with sign(t_x), this leaves four candidate parameter sets.",
+      "sourceQuote": "there are four possible solution sets for {Ue , Ui }, corre-",
+      "sourceLocator": "Sec. V-B",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "lambda and t_z are recovered under a no-distortion assumption, with u = r13 x_dnf + r23 y_dnf, v = -(r11 x_dnf + r21 y_dnf), w = s31 x_w + s32 y_w + s33 z_w",
+      "sourceQuote": "u = r13 xdnf + r23 ydnf",
+      "sourceLocator": "Sec. V-B.1, Eqs. 31-32, 34",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "[-x_l  v] [lambda; t_z] = -u x_l - v w",
+      "sourceQuote": "[ −xl v ]           = −uxl − vw",
+      "sourceLocator": "Sec. V-B.1, Eq. 35 (confirmed on PDF p. 4)",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Two are rejected by lambda < 0",
+      "sourceQuote": "of λ obtained from Eq. 35 as λ cannot be negative. The correct",
+      "sourceLocator": "Sec. V-B.1, Fig. 4",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "symmetric radial-distortion model P_f = Q_f (1 + k1 r^2 + k2 r^4), Q_f the ideal distortion-free projection onto the frontal sensor, r^2 = x_f^2 + y_f^2",
+      "sourceQuote": "solving the linear equation Pf − Qf (1 + k1 r2 + k2 r4 ) = 0 for",
+      "sourceLocator": "Sec. V-B.2, Eq. 36",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "the remaining pair is disambiguated by which one admits a better fit to the radial-distortion model (pick the smaller residual)",
+      "sourceQuote": "The solution with least Erad is selected, e.g. in Fig. 4, solution",
+      "sourceLocator": "Sec. V-B.2",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Input: pixel sizes (s_x, s_y) known",
+      "sourceQuote": "Thus, we first assume (sx , sy ) are known.",
+      "sourceLocator": "Sec. V-C",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Use U from step 6 to initialise a nonlinear refinement that minimises reprojection error including radial distortion (k1, k2).",
+      "sourceQuote": "This process incorporates radial lens distortion",
+      "sourceLocator": "Sec. V-C, last paragraph",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "the paper's 2.5D dataset moves the calibration board along its surface normal",
+      "sourceQuote": "by moving the CB along its surface normal and imaging",
+      "sourceLocator": "Sec. VI-B",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "the projection from non-frontal sensor to frontal sensor is many-to-one in the tilt angles, and RAC fixes only the relative sign of (rho, sigma) through sign(L)",
+      "sourceQuote": "Since, this projection involves taking the cosine of tilt angles",
+      "sourceLocator": "Sec. V-A, after Eq. 30",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "CoD estimate (Sec. V-C) ... extends Lenz-Tsai's CoD search to the non-frontal case",
+      "sourceQuote": "(Eq. 6) is known. Later, we will show a technique similar",
+      "sourceLocator": "Sec. V intro; Sec. V-C (reference [5] Lenz and Tsai)",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "R. Y. Tsai ... IEEE Journal on Robotics and Automation 3(4):323-344, 1987",
+      "sourceQuote": "IJRA, 1987.",
+      "sourceLocator": "Kumar reference [4]; Tsai PDF p. 1 header 'VOL. RA-3, NO. 4, AUGUST 1987', p. 323, 22 pages (323-344)",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "J. Weng, P. Cohen, and M. Herniou ... IEEE TPAMI 14(10):965-980, 1992",
+      "sourceQuote": "ANALYSIS AND MACHINE INTELLIGENCE, VOL. 14, NO. 10, OCTOBER 1992",
+      "sourceLocator": "p. 965 header; last page header p. 980",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "grac_row returns [x_nf*xw, x_nf*yw, x_nf*zw, x_nf, y_nf*xw, y_nf*yw, y_nf*zw] with b = y_nf",
+      "sourceQuote": "[ xdnf xw xdnf yw xdnf zw xdnf",
+      "sourceLocator": "Sec. IV, Eq. 7",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c023",
+      "claim": "L = r12/r22 = tan(rho) sin(sigma)",
+      "sourceQuote": "r12   sin ρ sin σ",
+      "sourceLocator": "Sec. V-A, Eq. 27",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true,
+      "note": "Eq. 27 gives r12/r22 = sin rho sin sigma / cos rho = tan rho sin sigma; also consistent with Eq. 1 entries r12 = sin rho sin sigma, r22 = cos rho. Correct."
+    },
+    {
+      "id": "c029",
+      "claim": "cos^2(rho) = (L^2 + P^2 + 1 - sqrt((L^2 + P^2 + 1)^2 - 4 P^2)) / (2 P^2)",
+      "sourceQuote": "L2 + P 2 + 1 − (L2 + P 2 + 1)2 − 4P 2",
+      "sourceLocator": "Sec. V-A, Eqs. 27-29 (Eq. 29 confirmed on PDF p. 4)",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true,
+      "note": "Page departs from Eq. 29 as printed, which reads rho = +/- cos^-1(fraction), i.e. cos(rho) = fraction. Derivation from Eqs. 27-28: with c = cos^2 rho, cos^2 sigma = P^2 c and L^2 = (1-c)(1-P^2 c)/c, giving P^2 c^2 - (L^2+P^2+1) c + 1 = 0, so c = fraction (minus root). Numerical check rho = 0.3, sigma = 0.2: L = 0.061456, P = 1.025887, fraction = 0.912665 = cos^2(0.3) = 0.912668, whereas Eq. 29 as printed would give rho = acos(0.9127) = 0.42. The page's form is correct; the paper's Eq. 29 is missing a square root."
+    },
+    {
+      "id": "c050",
+      "claim": "Reduces to Tsai's RAC when R = I: q1, q2, q3, q4 depend only on S and (t_x, t_y)",
+      "sourceQuote": "r11 s21 − r12 s11                 r11 s22 − r12 s12",
+      "sourceLocator": "Sec. IV, Eqs. 9-12",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true,
+      "note": "With R = I (r11 = r22 = 1, r12 = 0): q_j = s2j/t_x, q4 = t_y/t_x. Correct."
+    },
+    {
+      "id": "c052",
+      "claim": "and Eq. 35 becomes Tsai's linear system for (lambda, t_z)",
+      "sourceQuote": "we adopt the technique of [4] as shown in Sec. V. Thus, from",
+      "sourceLocator": "Sec. IV, Eq. 16; Sec. V-B.1, Eqs. 31-35",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true,
+      "note": "With R = I: u = 0, v = -x_dnf, Eq. 35 becomes x_l lambda + x_dnf t_z = -x_dnf w, the x-axis analogue of Tsai's Eq. 15 [y_i, -d_y Y_i][f; T_z] = w_i d_y Y_i (Tsai PDF p. 10) under the paper's inverted-image sign convention (lambda <-> -f). Correct up to axis and sign convention."
+    },
+    {
+      "id": "c059",
+      "claim": "decompose_q: tx = 1/sqrt(q5^2+q6^2+q7^2), m, n, l = tx^2 m, p = sqrt(n tx^2 - m^2 tx^4), s1 = -q[4+j] tx, s2 = (q_j - tx^2 m q_{4+j}) tx / p, s3 = s1 x s2, ty = (q4 + tx^2 m) tx / p",
+      "sourceQuote": "(q1 − t2x M q5 )tx",
+      "sourceLocator": "Sec. V-A, Eqs. 17-26",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true,
+      "note": "Checked 0-based indexing (q[4..6] = q5..q7, q[3] = q4) and every formula against Eqs. 17-26: consistent. Returns only the +|t_x| branch, as the prose says the sign is fixed later."
+    },
+    {
+      "id": "c060",
+      "claim": "tilt_angles: cos_rho = sqrt((k - disc)/(2 p^2)), sigma = asin(sqrt(1 - p^2 cos_rho^2))",
+      "sourceQuote": "L2 + P 2 + 1 − (L2 + P 2 + 1)2 − 4P 2",
+      "sourceLocator": "Sec. V-A, Eqs. 29-30",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true,
+      "note": "Consistent with the page's (correct) cos^2(rho) form, see c029; it differs from Eq. 29 as printed (which omits the square root). Returns non-negative angles only, leaving the sign(L) relative-sign step to the caller."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c012",
+      "claim": "Let O_p = (0, 0, lambda) be the centre of the frontal sensor on the optic axis",
+      "location": "Algorithm, paragraph after the P_f definition",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "xdf = −λ",
+      "sourceLocator": "Sec. V-B, Eq. 33 (and Eq. 4)",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true,
+      "note": "The paper never gives O_p coordinates. Its own equations place the frontal sensor at z = -lambda: Eq. 4 is the central projection onto the plane z = -lambda of the sensor point R^T(x,y,0) + (0,0,-lambda) (lens-frame z = r13 x + r23 y - lambda, the Eq. 4 denominator), and Eq. 33 x_df = -lambda x_l / z_l is the inverted-image projection onto z = -lambda. With O_p = (0,0,+lambda) the page's Eq. 4 sign would not follow. Low severity (sign convention).",
+      "proposedFix": "Write O_p = (0, 0, -lambda) (image plane behind the lens, as Eqs. 4 and 33 imply), or drop the coordinates and just call O_p the CoD on the frontal sensor.",
+      "resolution": null
+    },
+    {
+      "id": "c020",
+      "claim": "The system has rank seven, so four or more correspondences determine q by linear least squares.",
+      "location": "Algorithm, paragraph after the linear form",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "the gRAC has rank seven which is same as the size of U2 ,",
+      "sourceLocator": "Sec. V-C; Eq. 7",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true,
+      "note": "The inference is wrong: Eq. 7 contributes ONE scalar row per correspondence, so a rank-seven 7-unknown system needs at least 7 correspondences in general position (more for least squares); four rows can have rank at most 4. The paper's 'four or more observations' (Sec. IV) is the paper's own slip, inconsistent with its rank-seven statement. Tsai's analogous 7-unknown non-coplanar RAC system (Eq. 16) is solved 'With N (the number of object points) much larger than seven' (Tsai 1987, PDF p. 11, p. 333; scanned, not greppable).",
+      "proposedFix": "Say: one row per correspondence and seven unknowns, so at least seven non-coplanar correspondences (in practice many more) are needed; change N >= 4 in Goal and the Algorithm-box input accordingly, or attribute the 'four or more' wording to the paper with a caveat.",
+      "resolution": null
+    },
+    {
+      "id": "c039",
+      "claim": "Refine (I_0, J_0) by iterative image-plane sampling: for each sampled location, re-run steps 1-5 and evaluate the residual RAC error on the resulting frontal coordinates; move the sampling window around the minimiser until convergence. (Repeated in Remarks: 'each candidate (I_0, J_0) re-runs steps 1-5 and evaluates residual RAC error'.)",
+      "location": "Algorithm box step 6; Remarks bullet 4",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "5)    Compute the difference error E = abs(I0 − I0∗ ) +",
+      "sourceLocator": "Sec. V-C, steps 1-6",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true,
+      "note": "Page scores each sampled CoD by its residual RAC error. Paper: for each sampled (I0, J0) it solves gRAC, forms frontal coordinates, then NONLINEARLY MINIMISES the residual RAC (Lenz-Tsai style) to get an optimal (I0*, J0*), and scores the sample by E = |I0 - I0*| + |J0 - J0*| (self-consistency), selecting the minimum-E point, stopping when E < threshold, else refining the sampling around it.",
+      "proposedFix": "Describe the per-sample step as: solve gRAC, project to frontal coordinates, minimise residual RAC to obtain (I0*, J0*), score by E = |I0 - I0*| + |J0 - J0*|; keep the min-E sample, stop when E is below a threshold, else refine the sampling around it.",
+      "resolution": null
+    },
+    {
+      "id": "c041",
+      "claim": "Input: initial guess for the centre of radial distortion (I_0, J_0); CoD search 'convergence depends on the seed accuracy'",
+      "location": "Algorithm box input; Remarks bullet 4",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": null,
+      "note": "The paper starts by uniformly sampling an image region for (I0, J0) ('Uniformly sample an image region for (I0 , J0 ).', Sec. V-C step 1) rather than from a single seed, and makes no statement about seed-dependent convergence.",
+      "proposedFix": "Replace 'initial guess' with 'an image region to sample for (I_0, J_0)' and drop the seed-accuracy clause or mark it as the page's own observation.",
+      "resolution": null
+    },
+    {
+      "id": "c042",
+      "claim": "in practice ten to twenty well-distributed points are used to damp the four-way sign disambiguation and the subsequent CoD search",
+      "location": "Remarks bullet 1",
+      "verdict": "not-in-source",
+      "category": "constant",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "No listed source gives a 10-20 point figure. The paper's real data use corners of a 20 x 20-square checkerboard over 2.5D stacks (hundreds of points); with seven unknowns and one row per point, 10 points is barely above the minimum.",
+      "proposedFix": "Remove the figure or replace with what the paper used (checkerboard corners over several board positions).",
+      "resolution": null
+    },
+    {
+      "id": "c043",
+      "claim": "Rank of A is seven, so the minimum sample size is four correspondences",
+      "location": "Remarks bullet 1",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "the gRAC has rank seven which is same as the size of U2 ,",
+      "sourceLocator": "Sec. V-C; Eq. 7",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true,
+      "note": "Same faulty inference as c020: seven unknowns, one scalar equation per correspondence (Eq. 7), so at least seven correspondences are required; four rows give rank <= 4.",
+      "proposedFix": "Minimum is seven non-coplanar correspondences (one row each); use many more in practice.",
+      "resolution": null
+    },
+    {
+      "id": "c044",
+      "claim": "The 2-DoF tilt parametrisation R(rho, sigma) is identifiable only when at least two correspondences have distinct world-depth z_w; coplanar targets leave lambda and t_z coupled in Eq. 35",
+      "location": "Remarks bullet 2",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "No listed source states this. The actual coplanar degeneracy is in Eq. 7: with z_w = 0 the columns x_dnf z_w and y_dnf z_w vanish, so A has rank <= 5 and the seven q's cannot be solved; 'two correspondences with distinct z_w' does not restore rank seven. Eq. 35 is not the issue: Tsai's analogous (f, T_z) system (Tsai Eq. 15) is solved from a single plane provided it is 'not exactly parallel to image plane' (Tsai 1987, PDF p. 10, p. 332).",
+      "proposedFix": "Say: a single coplanar target zeroes the z_w columns of Eq. 7 (rank <= 5), so the 7-unknown gRAC system needs non-coplanar points, e.g. the paper's 2.5D stacks.",
+      "resolution": null
+    },
+    {
+      "id": "c046",
+      "claim": "The four-way ambiguity is inherent to the constraint, not an artifact of the solver",
+      "location": "Remarks bullet 3",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "resulted from not knowing tx uniquely in Eq. 17, the ambiguity",
+      "sourceLocator": "Sec. V-B, para 1",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true,
+      "note": "Paper splits the four-way ambiguity: the sign of t_x comes from Eq. 17 (as in Tsai's RAC), only the (rho, sigma) sign ambiguity is 'inherent to the gRAC constraint'. The page attributes all four to the constraint.",
+      "proposedFix": "Say the (rho, sigma) half is inherent to gRAC (many-to-one frontal projection) and the t_x sign is the usual RAC sign ambiguity from Eq. 17.",
+      "resolution": null
+    },
+    {
+      "id": "c048",
+      "claim": "Disambiguation via radial-distortion-model fit degrades when the true distortion is small.",
+      "location": "Remarks bullet 3",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Plausible but not stated in any listed source.",
+      "proposedFix": "Mark as the page's own observation or remove.",
+      "resolution": null
+    },
+    {
+      "id": "c049",
+      "claim": "Cost is O(K * N) per iteration for K sampled CoD locations and N correspondences",
+      "location": "Remarks bullet 4",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "No source gives a cost. Per the paper each sample also runs a nonlinear minimisation of residual RAC (Sec. V-C step 4), whose cost is iteration-dependent, so O(K N) understates it.",
+      "proposedFix": "Remove, or state as O(K N) per linear solve plus a nonlinear RAC minimisation per sample.",
+      "resolution": null
+    },
+    {
+      "id": "c051",
+      "claim": "q5, q6, q7 are the unchanged Tsai quantities",
+      "location": "Remarks bullet 5",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "a5 = T_y^-1 r4, a6 = T_y^-1 r5, a7 = T_y^-1 r6",
+      "sourceLocator": "Tsai 1987, Sec. II-G stage 1 c), PDF p. 11 (journal p. 333); scanned, quote transcribed from the page image",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": false,
+      "note": "QUOTE NOT FOUND in cache: read the source passage before acting. Tsai's seven unknowns (Eq. 16) are normalised by T_y: T_y^-1 s_x r1..r3, T_y^-1 s_x T_x, T_y^-1 r4..r6 (second-row entries, positive), with b = X'_d. Kumar's q5..q7 are -s1j/t_x (first row, normalised by t_x, negative) with b = y_dnf. They are the analogous quantities with the x/y roles swapped, not the same quantities.",
+      "proposedFix": "Say 'q5..q7 do not depend on R and play the role of Tsai's T_y^-1 r4..r6 with the x/y roles swapped (normalised by t_x instead of T_y)'.",
+      "resolution": null
+    },
+    {
+      "id": "c053",
+      "claim": "Tsai's 1987 RAC targets frontal-sensor calibration; Kumar gRAC targets tilted-optics calibration. The two address different problem classes and are not directly comparable.",
+      "location": "Remarks bullet 6 (and the absence of any relations[] entry to tsai-rac)",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "Alignment Constraint (gRAC) to handle the more generic",
+      "sourceLocator": "Sec. I; Sec. VI and Table I",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true,
+      "note": "The source frames gRAC as a generalisation of RAC to the more generic non-frontal case (gRAC with R = I reduces to RAC, as the page's own preceding bullet states), and compares the two head-to-head on the same synthetic and real data ('present and compare the results of proposed analytical solution to gRAC ... with traditional RAC [4]', Sec. VI; Table I: reprojection error 0.082064 RAC vs 0.057119 gRAC). Same problem class (calibration of a perspective camera with radial distortion), with gRAC strictly more general. Note: the project's CLAUDE.md uses this pair as its Rule B worked example, so this is a source-vs-editorial-policy conflict for the editor to resolve.",
+      "proposedFix": "Drop the 'not comparable' bullet; state that gRAC generalises RAC (reduces to it at R = I). Consider a relations[] entry on the Tsai page of type generalized_by -> kumar-generalized-rac, confidence medium, with a caution that RAC remains the practical choice for frontal sensors.",
+      "resolution": null
+    },
+    {
+      "id": "c055",
+      "claim": "A. Kumar and N. Ahuja. Generalized Radial Alignment Constraint for Camera Calibration. ICPR, 2014.",
+      "location": "References 1",
+      "verdict": "unverifiable",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": null,
+      "note": "Title and authors match the cache; the cached PDF carries no venue or year. Needs the ICPR 2014 proceedings entry to confirm.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The method assumes image distortion is purely radial about the CoD on the physical optic axis (decentering or other non-radial distortion is not modelled); the page never states this precondition in Goal.",
+      "location": "Goal",
+      "sourceQuote": "Assuming radial distortion as the major source of image",
+      "sourceLocator": "Sec. I; Sec. III",
+      "sourceId": "kumar2014-grac",
+      "proposedFix": "Add to Goal: distortion is assumed purely radial about the intersection of the optic axis with the sensor (the CoD).",
+      "resolution": null
+    },
+    {
+      "id": "o002",
+      "description": "The closed-form recovery of P (and the relative sign of rho, sigma from sign(L)) relies on r11 = cos(sigma) > 0 and r22 = cos(rho) > 0, i.e. |rho|, |sigma| < 90 degrees.",
+      "location": "Algorithm, decomposition (P and sign(L) sentences)",
+      "sourceQuote": "As r11 = cos(σ) > 0 and r22 = cos ρ > 0 from Eq. 1, the",
+      "sourceLocator": "Sec. V-A, before Eq. 22",
+      "sourceId": "kumar2014-grac",
+      "proposedFix": "State the assumption cos(rho), cos(sigma) > 0 where P is taken as the positive root.",
+      "resolution": null
+    }
+  ],
+  "runNote": "batch 2, rubric v2"
+}

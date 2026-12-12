@@ -1,0 +1,554 @@
+{
+  "slug": "scaramuzza-omni-calibration",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "8f260f68faa19305d393f360d5a44f6cbf10d324abc88f6d3aace1d76e239c22",
+  "sources": [
+    {
+      "id": "scaramuzza2006-omni",
+      "cacheFile": "docs/papers/.cache/scaramuzza2006-omni.txt",
+      "cacheHash": "5e6262f8857c3608499ab91a51fecd440f3b2424c08ee3126185dc822c8cea04"
+    },
+    {
+      "id": "scaramuzza2006-omni",
+      "cacheFile": "docs/papers/.cache/scaramuzza2006-omni.pdf",
+      "cacheHash": "f2b638b14d253934212b5b8b227982427b20098e2d23acda5eb69b97df77e90c"
+    },
+    {
+      "id": "zhang2000-flexible",
+      "cacheFile": "docs/papers/.cache/zhang2000-flexible.txt",
+      "cacheHash": "35ee089e8ae8ddf1c1fbec3a8a68d1984e58c4ec7e7e683c65b24567a6fc5b2d",
+      "reason": "source_version_mismatch: Cache is Microsoft Research technical report MSR-TR-98-71 (updated 2008); the page cites IEEE TPAMI 22(11), 2000. No page claim was judged against Zhang's content; the TPAMI citation was confirmed via rufli2008-blurred ref [4]."
+    },
+    {
+      "id": "zhang2000-flexible",
+      "cacheFile": "docs/papers/.cache/zhang2000-flexible.pdf",
+      "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba",
+      "reason": "source_version_mismatch: Cache is Microsoft Research technical report MSR-TR-98-71 (updated 2008); the page cites IEEE TPAMI 22(11), 2000. No page claim was judged against Zhang's content; the TPAMI citation was confirmed via rufli2008-blurred ref [4]."
+    },
+    {
+      "id": "rufli2008-blurred",
+      "cacheFile": "docs/papers/.cache/rufli2008-blurred.txt",
+      "cacheHash": "76ae0e8a3c18ec877ac4f756c7386994d9c63e27aa9b3819c1e2dd4f54c9b4b6"
+    },
+    {
+      "id": "rufli2008-blurred",
+      "cacheFile": "docs/papers/.cache/rufli2008-blurred.pdf",
+      "cacheHash": "c3bc550e99a53f2b2747fc49179ad5353910b6b5713ef6ffdec68eb2cfb1d1fb"
+    },
+    {
+      "id": "kannala2006-generic",
+      "cacheFile": "docs/papers/.cache/kannala2006-generic.txt",
+      "cacheHash": "3b34ad7516477e0d6405fb9718c8e507871ab81d773ee51f7cd2a1ac00c7e7f8",
+      "reason": "source_version_mismatch: Cache is an undated preprint without venue or year; the publication year needed for the page's 'same-year' tiebreaker claim cannot be confirmed from it."
+    },
+    {
+      "id": "kannala2006-generic",
+      "cacheFile": "docs/papers/.cache/kannala2006-generic.pdf",
+      "cacheHash": "d864ba8ac007577ddf0ddb504ba0de52dc64e83e3ec9243f2066fc5620695f4d",
+      "reason": "source_version_mismatch: Cache is an undated preprint without venue or year; the publication year needed for the page's 'same-year' tiebreaker claim cannot be confirmed from it."
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 29,
+    "derived": 4,
+    "mismatch": 6,
+    "not-in-source": 6,
+    "unverifiable": 2
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Calibrate any central catadioptric or fisheye camera from a few planar checkerboard views",
+      "sourceQuote": "technique for calibrating any central omnidirectional cameras.",
+      "sourceLocator": "§VI Conclusions, p.4",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "fitting a radially-symmetric Taylor-polynomial imaging function with a linear estimate followed by maximum-likelihood refinement",
+      "sourceQuote": "minimization problem, followed by a non-linear refinement",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "§III defines the imaging function as the Taylor polynomial f(ρ) = a₀ + a₂ρ² + … + a_N ρ^N with the closure a₁ = 0",
+      "sourceQuote": "This allows us to assume a1 = 0 , and thus (3) can be rewritten",
+      "sourceLocator": "§III, eq. (5)-(6), p.3",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "§IV factors the calibration into a linear least-squares stage that recovers per-view extrinsics together with the Taylor coefficients followed by Levenberg–Marquardt refinement of the maximum-likelihood reprojection cost",
+      "sourceQuote": "To minimize (14), we used the Levenberg-Marquadt",
+      "sourceLocator": "§IV.E, p.4",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "The method requires no prior knowledge of the mirror or lens model",
+      "sourceQuote": "knowledge about the mirror or the camera model is required.",
+      "sourceLocator": "§II Related work, p.1",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "The output is a Taylor polynomial ..., an affine pixel-to-sensor transform (A, t_c), the image center O_c in pixel coordinates, and per-view rotation and translation",
+      "sourceQuote": "estimation of the parameters [A, t, a 0 , a 2 ,..., a N ]. In order to",
+      "sourceLocator": "§IV, p.3",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "u'' = Au' + t_c, A ∈ R^{2×2}, t_c ∈ R^2",
+      "sourceQuote": "which incorporates the digitizing process and small axes",
+      "sourceLocator": "§III, p.2 (u'' = Au' + t, A ∈ ℜ^{2x2}, t ∈ ℜ^{2x1})",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "ρ'' = sqrt(u''^2 + v''^2)",
+      "sourceQuote": "We assume that the function f depends on u’’ and v’’ only",
+      "sourceLocator": "§III after eq. (2), PDF p.2",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "g(u'', v'') = (u'', v'', f(ρ''))^T",
+      "sourceQuote": "g (u'',v'' ) = (u'',v'' , f (u'',v'' )) ,",
+      "sourceLocator": "§III, eq. (2), p.2",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "the rotationally-symmetric vector function",
+      "sourceQuote": "assume that the function g is rotationally symmetric with",
+      "sourceLocator": "§III, p.2",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "For all standard mirror and fisheye models df/dρ|ρ=0 = 0, forcing a1 = 0",
+      "sourceQuote": "hyperbolic and parabolic mirrors or fisheye cameras [10, 11,",
+      "sourceLocator": "§III, eq. (5), p.3",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "f(ρ'') = a0 + a2ρ''^2 + a3ρ''^3 + ... + aNρ''^N",
+      "sourceQuote": "f (u'',v'' ) = a 0 + a 2 ρ ,, + ... + a N ρ ,, .",
+      "sourceLocator": "§III, eq. (6), p.3",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "with N coefficients a0, a2, ..., aN to be estimated",
+      "sourceQuote": "thus, only N parameters ( a 0 , a 2 ,..., a N )",
+      "sourceLocator": "§IV, after eq. (7), p.3",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "[X_ij, Y_ij, 0]^T pattern coordinates (Z_ij = 0); R_i = [r1^i, r2^i, r3^i], t_i per-view rotation and translation",
+      "sourceQuote": "without loss of generality we have Z ij = 0",
+      "sourceLocator": "§IV, before eq. (8), p.3",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "collinearity of the back-projected ray and [r1 r2 t]·[X,Y,1]^T produces three scalar equations. The third is linear in the six unknowns H",
+      "sourceQuote": "that only (10.3) is linear in the unknown",
+      "sourceLocator": "§IV.A, eq. (9)-(10), p.3",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "H = [r11, r12, r21, r22, t1, t2]^T; M_i · H = 0, M_i ∈ R^{L×6}",
+      "sourceQuote": "H = [r11 , r12 , r21 , r22 ,t1 ,t 2 ]T ,",
+      "sourceLocator": "§IV.A, eq. (11)-(12), p.3",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "E = Σ_i Σ_j ||m_ij − m̂(R_i, T_i, A, O_c, a0, a2, ..., aN, M_j)||^2, m_ij observed pixel coordinate",
+      "sourceQuote": "where m (R i ,Ti ,A, O c , a 0 ,a 2 ,...,a N ,M j ) is the projection of the",
+      "sourceLocator": "§IV.E, eq. (14), p.4",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "solve M_i H = 0 by SVD with a unit-norm constraint to recover H",
+      "sourceQuote": "least-squares criterion min M ⋅ H , subject to H = 1",
+      "sourceLocator": "§IV.A, after eq. (12), p.3",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Apply orthonormality ||r1|| = ||r2|| and r1^T r2 = 0 to fix the scale and recover r31, r32",
+      "sourceQuote": "orthonormality, the unknown entries r31 , r32 can also be",
+      "sourceLocator": "§IV.A, p.4",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Substitute recovered extrinsics into the global system and solve by pseudoinverse to obtain a0, a2, ..., aN and per-view depths t3^i",
+      "sourceQuote": "system is obtained by using the pseudoinverse. Thus, the",
+      "sourceLocator": "§IV.B, p.3",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Select N by incrementing from N = 2 until the mean reprojection error reaches a local minimum",
+      "sourceQuote": "N, we actually start from N=2. Then, we increase N by unitary",
+      "sourceLocator": "§IV.B, p.3",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "coarse-to-fine grid search over candidate O_c; at each candidate evaluate SSRE; halt when successive candidates differ by ε < 0.5 pixels",
+      "sourceQuote": "reasonably set ε=0.5 pixels):",
+      "sourceLocator": "§IV.D, p.4",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Minimise E by Levenberg–Marquardt, initialised from the linear result with A = I",
+      "sourceQuote": "As a first guess for A, we used the unitary matrix,",
+      "sourceLocator": "§IV.E, p.4",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Solve in two sequential sub-steps: extrinsics first, then intrinsics",
+      "sourceQuote": "into two steps. The first one refines the extrinsic parameters,",
+      "sourceLocator": "§IV.E, p.4",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "H is the right singular vector for the smallest singular value (last row of V^T)",
+      "sourceQuote": "is accomplished by using the SVD.",
+      "sourceLocator": "§IV.A, p.3",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "The intrinsic stage stacks 2KL rows from equations (10.1) and (10.2) into Φ",
+      "sourceQuote": "estimated values in the equations (10.1) and (10.2), and solve",
+      "sourceLocator": "§IV.B, p.3",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "The algorithm does not recover pixel skew or non-unit aspect ratio in the linear phase — A is initialised to the identity and refined only by Levenberg–Marquardt",
+      "sourceQuote": "elements will be estimated using a non-linear refinement.",
+      "sourceLocator": "§IV, p.3",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "D. Scaramuzza, A. Martinelli, R. Siegwart. A Toolbox for Easily Calibrating Omnidirectional Cameras. IEEE/RSJ IROS, 2006.",
+      "sourceQuote": "In Proc. of IROS’06, pp. 5695",
+      "sourceLocator": "References [6]",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Z. Zhang. A Flexible New Technique for Camera Calibration. IEEE TPAMI 22(11), 2000.",
+      "sourceQuote": "Volume 22, Issue 11",
+      "sourceLocator": "References [4]",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c007",
+      "claim": "from a small set of images of a planar checkerboard pattern at unknown poses ... no 3-D calibration fixture",
+      "sourceQuote": "unknown positions. The user is only asked to collect a few",
+      "sourceLocator": "§II, p.1",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true,
+      "note": "Paper uses a planar checkerboard at unknown positions (Z_ij = 0, §IV); 'no 3-D fixture' follows directly. Correct."
+    },
+    {
+      "id": "c011",
+      "claim": "A is a stretch matrix and t_c is the image-center translation",
+      "sourceQuote": "and thus t = α ⋅ (O c − I c ) = 0 . Observe that, for A, the",
+      "sourceLocator": "§IV, p.3",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true,
+      "note": "Paper: A captures digitizing process and small axis misalignments; t = α(O_c − I_c), i.e. the centre offset. Characterisation is consistent."
+    },
+    {
+      "id": "c024",
+      "claim": "ξ = [a0, a2, ..., aN, t3^1, ..., t3^K]^T, Φ ∈ R^{2KL×(N+K)}; the intrinsic step solves 2KL linear equations in N+K unknowns",
+      "sourceQuote": "compute the unknown t 3i for each pose of the calibration",
+      "sourceLocator": "§IV.B, eq. (13), p.3",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true,
+      "note": "Check: each view contributes L rows from (10.1) (A_i block) and L rows from (10.2) (C_i block) → 2L per view, 2KL total; unknowns are N coefficients (a0, a2..aN, a1 excluded) plus one t3 per view → N+K. Correct."
+    },
+    {
+      "id": "c034",
+      "claim": "Code row of M: [v·x, v·y, −u·x, −u·y, v, −u] for H = [r11, r12, r21, r22, t1, t2] ('Third row of the cross product (Eq. 10.3)')",
+      "sourceQuote": "u j ⋅ ( r21 X j + r22Y j + t 2 ) − v j ⋅ ( r11 X j + r12Y j + t1 ) = 0",
+      "sourceLocator": "§IV.A, eq. (10.3) and (12), p.3",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true,
+      "note": "Eq. (10.3) gives coefficients [−vX, −vY, uX, uY, −v, u], which is eq. (12)'s row. The code's row is exactly −1 times this; the null space of M is unchanged, so the code is equivalent. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c005",
+      "claim": "§V adds an iterative coarse-to-fine search for the image center O_c that minimises the sum of squared reprojection errors",
+      "location": "frontmatter sources.notes",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "D. Iterative center detection",
+      "sourceLocator": "§IV.D, p.4",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true,
+      "note": "Page attributes the centre search to §V; in the paper it is §IV.D. §V is 'Experimental Results'. The note's 'Page follows ... §III–V' framing is therefore also off: the method is §III–IV.",
+      "proposedFix": "Change '§V adds' to '§IV.D adds' (and 'follows the IROS 2006 paper §III–V' to '§III–IV').",
+      "resolution": null
+    },
+    {
+      "id": "c008",
+      "claim": "the central-projection constraint — all 3-D rays passing through a single effective viewpoint — is the only governing assumption",
+      "location": "# Goal, last sentence",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "sensor. It only assumes that the imaging function can be",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true,
+      "note": "Page says single viewpoint is the only assumption. The paper states its only assumption is that the imaging function is a Taylor series expansion, and additionally assumes f depends only on ρ'' (rotational symmetry, §III) and a1 = 0 (eq. 5). The paper also says the model is chosen to hold approximately where the single-viewpoint property is not exactly verified, so it is not presented as the sole hard assumption.",
+      "proposedFix": "Replace with: 'The method assumes a (approximately) central camera whose imaging function is rotationally symmetric and expressible as a polynomial in ρ'' with a₁ = 0.'",
+      "resolution": null
+    },
+    {
+      "id": "c018",
+      "claim": "Typical degree N = 4 / N = 4 is typical for both catadioptric and fisheye sensors",
+      "location": "Definition 'Taylor imaging polynomial'; # Remarks bullet 2",
+      "verdict": "not-in-source",
+      "category": "constant",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": null,
+      "note": "The only 4th-order mention is the simulator setup in §V.A ('As a camera model, we choose a 4th order polynomial'); the paper selects N per dataset by the increment-from-2 rule and gives no typical degree, and says nothing about fisheye vs catadioptric degrees.",
+      "proposedFix": "Remove 'typical' claims, or say 'the paper's simulation uses N = 4'.",
+      "resolution": null
+    },
+    {
+      "id": "c019",
+      "claim": "K ≥ 3 calibration views; K ≥ 3 is the minimum for rank-sufficiency",
+      "location": "# Algorithm (K definition); Procedure ::input; # Remarks bullet 1",
+      "verdict": "not-in-source",
+      "category": "constant",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": null,
+      "note": "The paper states no minimum number of views; its real experiment simply used 'Only three images of a checker board'. A rank argument for K ≥ 3 is not given, and the page's own counting (2KL equations, N+K unknowns) does not imply K ≥ 3.",
+      "proposedFix": "Drop the minimum-for-rank claim; optionally note the paper's real-data calibration used three images.",
+      "resolution": null
+    },
+    {
+      "id": "c023",
+      "claim": "Φ · ξ = 0 (the intrinsic linear system is homogeneous)",
+      "location": "Definition 'Intrinsic linear system'; Procedure step 2 ('global system Φξ = 0')",
+      "verdict": "mismatch",
+      "category": "equation",
+      "sourceQuote": "Bi = vi ⋅ ( r31i X i + r32i Y i )",
+      "sourceLocator": "§IV.B, eq. (13), p.3",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true,
+      "note": "Page writes a homogeneous system Φξ = 0. Eq. (13) is inhomogeneous: the matrix times [a0..aN, t3^1..t3^K]^T equals [B1; D1; ...; BK; DK], with B_i = v_i(r31 X + r32 Y) and D_i = u_i(r31 X + r32 Y) (the known r31, r32 terms moved to the right-hand side). That is why it is solved by pseudoinverse rather than SVD; a homogeneous version would have the trivial/scale-ambiguous solution.",
+      "proposedFix": "Write Φ ξ = β, β = [B_1; D_1; …; B_K; D_K] with B_i = v_i(r_31^i X + r_32^i Y), D_i = u_i(r_31^i X + r_32^i Y); fix Procedure step 2 likewise.",
+      "resolution": null
+    },
+    {
+      "id": "c030",
+      "claim": "two-pass linear refinement: re-estimate extrinsics with the updated intrinsics (Step 1), then re-estimate intrinsics with the updated extrinsics (Step 2)",
+      "location": "Procedure step 3",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "by solving all together equations (10.1), (10.2) and (10.3).",
+      "sourceLocator": "§IV.C, p.4",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true,
+      "note": "Page says the extrinsic re-estimate repeats Step 1 (which uses only eq. 10.3). Paper's refinement re-solves extrinsics from all three equations (10.1)-(10.3) together, using the estimated a-coefficients, then rescales by orthonormality. The intrinsic re-estimate does match Step 2.",
+      "proposedFix": "Replace '(Step 1)' with 'solving (10.1)–(10.3) jointly with the current Taylor coefficients, scale fixed by orthonormality'.",
+      "resolution": null
+    },
+    {
+      "id": "c036",
+      "claim": "the r31, r32, t3 recovery from orthonormality closes the per-view rotation",
+      "location": "# Implementation, closing paragraph",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "the calibration pattern, except for the translation parameter t 3 .",
+      "sourceLocator": "§IV.A end, p.4",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true,
+      "note": "Page groups t3 with the orthonormality recovery. In the paper orthonormality yields the scale and r31, r32 only; t3 is not recoverable there and is solved jointly with the Taylor coefficients in the intrinsic system (13) (§IV.B: 'compute the unknown t3 for each pose').",
+      "proposedFix": "Say 'the r31, r32 recovery from orthonormality closes the per-view rotation; t3 comes out of Φ together with the Taylor coefficients'.",
+      "resolution": null
+    },
+    {
+      "id": "c038",
+      "claim": "Conditioning improves with more views and more corners per view",
+      "location": "# Remarks bullet 1",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": null,
+      "note": "No conditioning analysis in the paper. Plausible general statement, unsupported.",
+      "proposedFix": "Remove or cite a source.",
+      "resolution": null
+    },
+    {
+      "id": "c039",
+      "claim": "The increment-and-stop heuristic ... provides modest protection against overfitting",
+      "location": "# Remarks bullet 2",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": null,
+      "note": "Paper gives the rule (c029) but no assessment of overfitting protection.",
+      "proposedFix": "Remove the evaluative clause.",
+      "resolution": null
+    },
+    {
+      "id": "c040",
+      "claim": "The central-projection assumption (a1 = 0, single effective viewpoint) is a hard constraint. Non-central catadioptric systems with significant misalignment between mirror focus and camera optical centre violate it and produce irreducible systematic residuals that the Levenberg–Marquardt stage cannot eliminate.",
+      "location": "# Remarks bullet 3",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "is that we want this model to compensate for any",
+      "sourceLocator": "§III, p.2",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true,
+      "note": "The paper says the generalized polynomial f is chosen precisely 'to compensate for any misalignment between the focus point of the mirror (or the fisheye lens) and the camera optical center' and to 'approximately hold with the sensors where the single viewpoint property is not exactly verified'. The page states the opposite (misalignment produces irreducible residuals). Also, a1 = 0 is justified in the paper by eq. (5) holding for mirror/fisheye f definitions, not as part of the single-viewpoint assumption. The 'irreducible residuals' claim has no support in the source.",
+      "proposedFix": "Rewrite: 'The model assumes a single effective viewpoint; the paper chooses the polynomial f to absorb small mirror/lens–camera misalignment and to hold approximately for near-central sensors (e.g. fisheye). a₁ = 0 follows from df/dρ|₀ = 0 for standard mirror and fisheye models.' Drop the irreducible-residual sentence or source it.",
+      "resolution": null
+    },
+    {
+      "id": "c041",
+      "claim": "Near-coplanar viewing geometries make M_i ill-conditioned: the per-view SVD approaches rank deficiency when corner configurations across views span a low-dimensional subspace.",
+      "location": "# Remarks bullet 4",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": null,
+      "note": "No degeneracy analysis in the paper. The statement is also internally inconsistent: M_i is built from a single view, so configurations 'across views' cannot affect its conditioning.",
+      "proposedFix": "Remove, or restate a sourced per-view degeneracy.",
+      "resolution": null
+    },
+    {
+      "id": "c043",
+      "claim": "Sensors with strong axis misalignment or large aspect ratio degrade the linear initialisation",
+      "location": "# Remarks bullet 5",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": null,
+      "note": "Paper only says assuming A unitary 'is reasonable because the eccentricity of the external boundary ... is usually close to 0'; it does not report degradation for large aspect ratios. Plausible inference, not stated.",
+      "proposedFix": "Rephrase as the paper's justification (A ≈ I because boundary eccentricity is usually near 0) or remove the degradation claim.",
+      "resolution": null
+    },
+    {
+      "id": "c044",
+      "claim": "Compared with Kannala–Brandt ... the Kannala–Brandt page hosts the comparison per the same-year, broader-scope tiebreaker",
+      "location": "# Remarks bullet 6",
+      "verdict": "unverifiable",
+      "category": "relation",
+      "sourceQuote": "shown to be suitable for different kind of omnidirectional cameras as well as for conventional",
+      "sourceLocator": "§I Introduction, p.2",
+      "sourceId": "kannala2006-generic",
+      "quoteVerified": true,
+      "note": "Broader scope is supported (Kannala's model covers conventional, wide-angle and fisheye; Scaramuzza covers central omnidirectional only). Same year cannot be confirmed: the kannala2006-generic cache is an undated preprint with no venue/year line (latest cited ref 2005). Scaramuzza's 2006 date is confirmed via rufli2008-blurred ref [6]. Need the published Kannala TPAMI 2006 front matter.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c047",
+      "claim": "M. Rufli, D. Scaramuzza, R. Siegwart. Automatic Detection of Checkerboards on Blurred and Distorted Images. IEEE/RSJ IROS, 2008.",
+      "location": "# References 3",
+      "verdict": "unverifiable",
+      "category": "attribution",
+      "sourceQuote": "Automatic Detection of Checkerboards on Blurred and Distorted Images",
+      "sourceLocator": "title block, p.1",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true,
+      "note": "Title and authors match the cache; venue (IROS) and year (2008) do not appear in the cached text. Need the published front matter.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The linear stages (Steps 1-3) are only valid when the true image centre O_c is the origin of the pixel coordinates; they first assume O_c = I_c (t = 0, u'' = αu'), and the centre search re-runs the full linear calibration at every candidate. The page presents the linear stages as operating on sensor-plane coordinates and the centre search as a separate later step, hiding that dependency.",
+      "location": "Procedure steps 1 and 4; # Implementation code comment '(u'', v'')'",
+      "sourceQuote": "correctly estimates the intrinsic parametric model only if O c is",
+      "sourceLocator": "§IV.D, p.4",
+      "sourceId": "scaramuzza2006-omni",
+      "proposedFix": "State in step 1 that pixel coordinates are taken relative to an assumed centre (initially the image centre, A = I), and in step 4 that each candidate centre re-runs steps 1-3 before computing SSRE.",
+      "resolution": null
+    },
+    {
+      "id": "o002",
+      "description": "Fisheye lenses are in general not central; the paper says the single-viewpoint property holds only approximately for some fisheye models. The page lists dioptric fisheye lenses as plain members of 'any central omnidirectional camera'.",
+      "location": "# Goal; frontmatter summary",
+      "sourceQuote": "viewpoint property holds approximately true for some camera",
+      "sourceLocator": "§I Introduction, p.1",
+      "sourceId": "scaramuzza2006-omni",
+      "proposedFix": "Add: 'fisheye lenses are only approximately central; the model is intended to hold approximately for them.'",
+      "resolution": null
+    }
+  ],
+  "runNote": "batch 2, rubric v2"
+}

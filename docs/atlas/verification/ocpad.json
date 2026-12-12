@@ -1,0 +1,502 @@
+{
+  "slug": "ocpad",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "7980cad823e726b427b2e6ec7a49af0030fb2b3a09f59cd8491a496709b0ee81",
+  "sources": [
+    {
+      "id": "fuersattel2016-ocpad",
+      "cacheFile": "docs/papers/.cache/fuersattel2016-ocpad.txt",
+      "cacheHash": "d2973fa12831e572be8fbdc3f77dba744cae5940f57196a64c339b7bf9764659",
+      "reason": "internal_inconsistency: Algorithm 1's break test 'if N_i >= N_i - 1' (and its 'N_{n-1}' index) contradicts the prose ('repeated until N_i converges') and the Fig. 3 walk-through. The Fig. 3 caption writes N_1 = round(N_0 + 2^-1 N) = 8 where the text has the correct minus sign."
+    },
+    {
+      "id": "fuersattel2016-ocpad",
+      "cacheFile": "docs/papers/.cache/fuersattel2016-ocpad.pdf",
+      "cacheHash": "e4f2bed7baf4c468ce4a9ab26d3c0b36c95bc0051be22269e068e3a52588fd07",
+      "reason": "internal_inconsistency: Algorithm 1's break test 'if N_i >= N_i - 1' (and its 'N_{n-1}' index) contradicts the prose ('repeated until N_i converges') and the Fig. 3 walk-through. The Fig. 3 caption writes N_1 = round(N_0 + 2^-1 N) = 8 where the text has the correct minus sign."
+    },
+    {
+      "id": "placht2014-rochade",
+      "cacheFile": "docs/papers/.cache/placht2014-rochade.txt",
+      "cacheHash": "a1bf62904951c87cafa8ea60716e1c087ef6c444ab24783f0e966027f83535ae"
+    },
+    {
+      "id": "placht2014-rochade",
+      "cacheFile": "docs/papers/.cache/placht2014-rochade.pdf",
+      "cacheHash": "e728d43008d9cd5b07e0e0e51c623aee72e20151c7a0d4d5d630de981a5c8b56"
+    },
+    {
+      "id": "cordella2004-vf2",
+      "cacheFile": null,
+      "cacheHash": null,
+      "reason": "no cache file present (expected docs/papers/.cache/cordella2004-vf2.txt, docs/papers/.cache/cordella2004-vf2.pdf); cache_missing: No .txt/.pdf cached; VF2 claims checked only via the OCPAD paper's description and reference list."
+    },
+    {
+      "id": "hillen2023-enhanced",
+      "cacheFile": "docs/papers/.cache/hillen2023-enhanced.txt",
+      "cacheHash": "4fb013c5fdb17739e5bfdeb91e5fa8456c8eb84ac7380efda13d7ba1ab6d153c"
+    },
+    {
+      "id": "hillen2023-enhanced",
+      "cacheFile": "docs/papers/.cache/hillen2023-enhanced.pdf",
+      "cacheHash": "e8ed6850497a7654e81ca43904838786c8346f362718a481f19e1678569bd9e7"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 35,
+    "derived": 4,
+    "mismatch": 5,
+    "not-in-source": 3,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Recover the largest visible checkerboard subgraph ... by running VF2 subgraph isomorphism against a model graph under a binary-search driver over vertex counts, then closing gaps by breadth-first region growing from a quad-density anchor.",
+      "sourceQuote": "perform a binary search over the nodes of the subgraph, and",
+      "sourceLocator": "Sec. 4.1, p. 4",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Output: a partial, non-injective, non-surjective mapping M : V_d -> V_m",
+      "sourceQuote": "non-injective, non-surjective mapping between the detected",
+      "sourceLocator": "Sec. 4.1, requirement a), p. 4",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "tolerating missing and extra vertices and edges",
+      "sourceQuote": "graph structure, e.g., missing or additional edges or vertices.",
+      "sourceLocator": "Sec. 4.1, requirement b), p. 4",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "when the pattern is partially occluded, leaves the field of view",
+      "sourceQuote": "are partially occluded or not fully contained in the field of",
+      "sourceLocator": "Sec. 1, p. 1",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Input is a candidate graph G_d produced by an upstream corner-graph builder (Placht 2014 ROCHADE ...)",
+      "sourceQuote": "PAD plugs behind the graph construction of ROCHADE,",
+      "sourceLocator": "Sec. 4, p. 3",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "ROCHADE: Scharr gradient -> magnitude threshold -> centreline thinning -> saddle points -> graph",
+      "sourceQuote": "is computed by using the Scharr kernel [17]. Threshold-",
+      "sourceLocator": "Sec. 3.1, p. 2",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Reject if |V_d| < 0.5 |V_m|.",
+      "sourceQuote": "that the candidate graph must consist of at least 50%",
+      "sourceLocator": "Sec. 4, step 1, p. 3",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Let w denote the subpixel-refinement window size of the upstream refiner, which doubles as the lower bound on corner-to-corner distance.",
+      "sourceQuote": "as the window size in Sec. 3.2, since it effectively rep-",
+      "sourceLocator": "Sec. 4, step 2, p. 3",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "the sample standard deviation of edge lengths is smaller than the sample mean: sigma(|E_d|) < mu(|E_d|)",
+      "sourceQuote": "edges is smaller than the average length of the edges",
+      "sourceLocator": "Sec. 4, step 2, p. 3",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Quad density: the number of BFS_3 neighbours of v that belong to at least one 4-cycle of G_d",
+      "sourceQuote": "adjacent vertices which are part of a quad cycle via breadth-",
+      "sourceLocator": "Sec. 4.1, p. 4-5",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "The anchor is a = argmax_v rho(v).",
+      "sourceQuote": "density is then selected as anchor. This approach reduces",
+      "sourceLocator": "Sec. 4.1, p. 5",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "The quad filter restricts V_d to vertices that are corners of some 4-cycle",
+      "sourceQuote": "detected. We remove all nodes that are not a corner of",
+      "sourceLocator": "Sec. 4, step 3, p. 3",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Triangles and isolated edges are discarded; the surviving graph may split into several connected components.",
+      "sourceQuote": "a quad. This filter removes isolated lines and triangles",
+      "sourceLocator": "Sec. 4, steps 3-4, p. 3",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Keep only the largest connected component of (V_d', E_d'); discard the rest.",
+      "sourceQuote": "this ambiguity, we only consider the largest remain-",
+      "sourceLocator": "Sec. 4, step 4, p. 3",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "the vertices of V_d are totally ordered by BFS distance D_a. The first N_i in this order induce G_i",
+      "sourceQuote": "are ordered via breadth-first search with respect to their dis-",
+      "sourceLocator": "Sec. 4.1, p. 5",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "N_i = round(N_{i-1} +/- 2^{-i} N), where the sign is + when the previous iteration matched and - when it did not.",
+      "sourceQuote": "Ni ← round(Nn−1 + 2−i N )",
+      "sourceLocator": "Algorithm 1, p. 5",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Initialise N_0 = N, i = 0, M <- bot. Repeat: build G_i ...; call M_i <- VF2(G_i, G_m); increment i. On success, commit M <- M_i",
+      "sourceQuote": "Mi ← V F 2 match(Gi , Gm )",
+      "sourceLocator": "Algorithm 1, p. 5",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Stop when N_i stops moving.",
+      "sourceQuote": "This process is repeated until Ni converges.",
+      "sourceLocator": "Sec. 4.1, p. 5",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "If |M| < |M_target|, grow the match by BFS from M's frontier: for each unassigned neighbour of a matched vertex, add it to G_i, re-run VF2, keep the extension iff it succeeds.",
+      "sourceQuote": "add single vertices in a breadth-first manner with respect to",
+      "sourceLocator": "Sec. 4.1, p. 5",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "it treats VF2 as a black-box exact-match engine",
+      "sourceQuote": "algorithm is limited to finding exact matches of a subgraph,",
+      "sourceLocator": "Sec. 4.1, p. 4",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "it does not detect corners, refine subpixel locations, or estimate intrinsics. Those stages live in the upstream detector and the downstream calibration solver.",
+      "sourceQuote": "tion algorithm. We pass the matching result to the subpixel",
+      "sourceLocator": "Sec. 4, p. 3",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Runtime is dominated by the inner VF2 calls.",
+      "sourceQuote": "majority of the processing time is used for graph matching.",
+      "sourceLocator": "Sec. 5.4, p. 7",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "the spatial-consistency check ... reject[s] garbage before VF2 runs",
+      "sourceQuote": "(i.e., bad graph candidates) before the relatively costly",
+      "sourceLocator": "Sec. 4, step 2, p. 3",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "A spurious diagonal inside an otherwise valid quad is tolerated downstream by the error-tolerant driver.",
+      "sourceQuote": "shown in black. Due to the diagonal edge, which does not",
+      "sourceLocator": "Sec. 4.1, Fig. 3, p. 4",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "The GP method is regression — it learns the board-to-pixel map from a partial allocated set",
+      "sourceQuote": "This mapping is learned via Gaussian processes.",
+      "sourceLocator": "Sec. 2.2",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "predicts missing corners by interpolation/extrapolation",
+      "sourceQuote": "The GP enhancement method can be used to interpolate and extrapolate point locations",
+      "sourceLocator": "Sec. 3 (unwarping)",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "requiring at least a partial board fragment as training data",
+      "sourceQuote": "Our algorithm takes as input a partially detected checkerboard",
+      "sourceLocator": "Sec. 2.2",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "extending naturally beyond the image border",
+      "sourceQuote": "expand the board beyond the image borders",
+      "sourceLocator": "Abstract",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "The two are complementary: OCPAD recovers a partial visible subgraph; GP enhancement fills in occluded or out-of-frame corners with smooth refinement.",
+      "sourceQuote": "We show that our method can improve the performance of other publicly available state-of-the-art checkerboard detectors",
+      "sourceLocator": "Abstract",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "GP enhancement (Hillen 2023)",
+      "sourceQuote": "Published: 7 November 2023",
+      "sourceLocator": "article header",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "P. Fürsattel, S. Dotenco, S. Placht, M. Balda, A. Maier, C. Riess. OCPAD — Occluded Checkerboard Pattern Detector. IEEE WACV, 2016.",
+      "sourceQuote": "Proceedings of the 2016 IEEE Winter Conference on Applications of Computer Vision (WACV)",
+      "sourceLocator": "References list",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "S. Placht, P. Fürsattel, E. A. Mengue, H. Hofmann, C. Schaller, M. Balda, E. Angelopoulou. ROCHADE ... ECCV, 2014.",
+      "sourceQuote": "ECCV 2014, Part IV, LNCS 8692, pp. 766–779, 2014.",
+      "sourceLocator": "p. 1 footer",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "L. P. Cordella, P. Foggia, C. Sansone, M. Vento. A (Sub)Graph Isomorphism Algorithm for Matching Large Graphs. IEEE TPAMI, 2004.",
+      "sourceQuote": "graph isomorphism algorithm for matching large graphs.",
+      "sourceLocator": "References [5]",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Pipeline (§4) ... Algorithm 1 gives the driver.",
+      "sourceQuote": "Algorithm 1: Binary search for error-tolerant matching",
+      "sourceLocator": "Algorithm 1, p. 5",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "a candidate graph G_d of detected saddle-point corners with edges between grid-neighbour corners",
+      "sourceQuote": "puted. The latter two are used to construct a graph.",
+      "sourceLocator": "Sec. 3.1, p. 2",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c027",
+      "claim": "Because the checkerboard graph is strongly connected, the binary search usually converges in a number of iterations logarithmic in N; on fragmented inputs it degenerates to linear region-growing.",
+      "sourceQuote": "ever, due to the strong connectivity of checkerboard graphs,",
+      "sourceLocator": "Sec. 4.1, p. 5",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true,
+      "note": "Source: theoretical maximum iterations proportional to vertex count; strong connectivity lets the binary-search phase cover most of the board; detected graph usually not strongly fragmented. Step 2^{-i}N drops below 0.5 after about log2(2N) iterations, so the binary phase is O(log N) (Fig. 3: N = 15, 4 iterations); region growing adds one vertex per VF2 call, i.e. linear. Correct."
+    },
+    {
+      "id": "c034",
+      "claim": "multiple disconnected components of the candidate graph are resolved by keeping only the largest, which drops real corners on the smaller side",
+      "sourceQuote": "This graph might get separated by the quad filter as shown in (d)",
+      "sourceLocator": "Fig. 2 caption, p. 4",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true,
+      "note": "Follows from step 4 and Fig. 2(d)/(e), where the board graph splits and only the largest component is matched. Hillen 2023 likewise notes detectors 'fail when a large occlusion completely divides the checkerboard'. Correct."
+    },
+    {
+      "id": "c035",
+      "claim": "VF2 can be swapped for any exact subgraph-isomorphism routine; the binary-search driver and the region-growing step are independent of the matcher.",
+      "sourceQuote": "In the current implementation, we use the popular VF2",
+      "sourceLocator": "Sec. 4.1, p. 4",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true,
+      "note": "The source frames VF2 as the current implementation choice and the driver only calls it as an exact-match oracle (Algorithm 1). Reasonable deduction."
+    },
+    {
+      "id": "c036",
+      "claim": "OCPAD is combinatorial — it matches the detected corner graph against the model graph by exact subgraph isomorphism and requires no training.",
+      "sourceQuote": "algorithm is limited to finding exact matches of a subgraph,",
+      "sourceLocator": "Sec. 4.1, p. 4",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true,
+      "note": "No learned component appears anywhere in the method description; correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c009",
+      "claim": "every edge length is at least w: min_{e in E_d} |e| >= w",
+      "location": "Definition [Spatial consistency]",
+      "verdict": "mismatch",
+      "category": "equation",
+      "sourceQuote": "uated here are: a minimum inter-node distance and",
+      "sourceLocator": "Sec. 4, step 2, p. 3",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true,
+      "note": "Page restricts the criterion to edge lengths; the source states a minimum inter-node distance ('the lower bound for the minimum distance between corners'), which is not limited to node pairs joined by an edge. Minor, but the formalised inequality is narrower than the source criterion.",
+      "proposedFix": "State the first criterion as a minimum distance between any two nodes (corners) of G_d being at least w, or mark the edge-only form as an interpretation.",
+      "resolution": null
+    },
+    {
+      "id": "c017",
+      "claim": "Ties in D_a are broken arbitrarily but deterministically.",
+      "location": "Definition [Nearest-to-anchor subgraph]",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": null,
+      "note": "The paper does not discuss tie-breaking in the BFS order.",
+      "proposedFix": "Attribute as an implementation convention or remove.",
+      "resolution": null
+    },
+    {
+      "id": "c023",
+      "claim": "let step = ((n as f64) * 2f64.powi(-(i as i32))).round() ...; n_i = (n_i as isize +/- step)",
+      "location": "# Implementation, code",
+      "verdict": "mismatch",
+      "category": "code",
+      "sourceQuote": "Ni ← round(Nn−1 + 2−i N )",
+      "sourceLocator": "Algorithm 1, p. 5; Fig. 3 caption, p. 4",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true,
+      "note": "The code rounds the step separately and then adds it; the source rounds the sum N_{i-1} +/- 2^{-i} N. Results differ: for the paper's own example N = 15, i = 1 after failure, source gives round(15 - 7.5) = 8, code gives 15 - round(7.5) = 15 - 8 = 7 (Rust rounds half away from zero); next step source 8 + 3.75 -> 12, code 7 + 4 = 11. The page's own equation (round of the sum) is contradicted by its snippet.",
+      "proposedFix": "Compute n_i = ((n_i as f64) +/- (n as f64) * 2f64.powi(-(i as i32))).round() and clamp.",
+      "resolution": null
+    },
+    {
+      "id": "c024",
+      "claim": "if n_i >= n_prev && best.is_some() { break; } (with n_prev = n_i set on success before n_i is increased)",
+      "location": "# Implementation, code",
+      "verdict": "mismatch",
+      "category": "code",
+      "sourceQuote": "This process is repeated until Ni converges.",
+      "sourceLocator": "Sec. 4.1, p. 5; Fig. 3",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true,
+      "note": "On every success the code sets n_prev = n_i and then n_i = n_i + step >= n_prev, so the loop breaks after the first successful VF2 call. In the paper's Fig. 3 example it would stop with the 8-vertex match, whereas the source continues to 12 (match) and 14 (fail) until N_i converges. The snippet transcribes Algorithm 1's garbled 'if Ni >= Ni - 1 then break' literally and contradicts both the source prose and the page's 'Stop when N_i stops moving'. The unused 'anchor' parameter is a minor further inconsistency.",
+      "proposedFix": "Terminate only when the step size rounds to zero (or N_i repeats), not after the first success.",
+      "resolution": null
+    },
+    {
+      "id": "c028",
+      "claim": "The 50% vertex threshold and the spatial-consistency check are pre-filters that reject garbage before VF2 runs. They do not help a valid partial pattern — they cheapen the rejection of wrong candidates.",
+      "location": "# Remarks bullet 3",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "board pose becomes unreliable, which may lead to in-",
+      "sourceLocator": "Sec. 4, step 1, p. 3",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true,
+      "note": "For the spatial check the source agrees (removes bad candidates before costly matching). For the 50% threshold the source gives a different rationale: with few feature points the pose estimate becomes unreliable and calibration inaccurate. It is a quality gate that also rejects genuine partial patterns with under 50% of corners visible, not merely a cost saver.",
+      "proposedFix": "State that the 50% threshold guards calibration accuracy (unreliable pose with few points) and discards genuine but small partial views; keep the cost-saving description for the spatial-consistency check.",
+      "resolution": null
+    },
+    {
+      "id": "c030",
+      "claim": "The quad filter excises every triangle and isolated edge",
+      "location": "# Remarks bullet 4",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "not removed by the quad filter as it belongs to multiple com-",
+      "sourceLocator": "Sec. 5.1, Fig. 4a, p. 5",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true,
+      "note": "The source says the filter removes isolated lines and triangles 'which may be present', but its own Fig. 4a example shows a wrongly merged vertex that belongs to complete quads surviving the filter 'even though it creates triangle structures'. 'every triangle' overstates it: only vertices not on any 4-cycle are removed.",
+      "proposedFix": "Say the filter removes vertices on no 4-cycle (isolated lines, stand-alone triangles); triangle structures touching valid quads survive.",
+      "resolution": null
+    },
+    {
+      "id": "c031",
+      "claim": "which removes most background clutter before matching",
+      "location": "# Remarks bullet 4",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": null,
+      "note": "The source attributes background removal to the spatial-consistency check, not the quad filter; no quantitative statement that the quad filter removes most clutter.",
+      "proposedFix": "Remove the 'most background clutter' claim or attribute background rejection to the spatial-consistency step.",
+      "resolution": null
+    },
+    {
+      "id": "c033",
+      "claim": "genuine patterns with ambiguous anchor placement (no clear quad-density maximum, e.g. a uniform fragment) yield slower, less reliable matches",
+      "location": "# Remarks bullet 5",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": null,
+      "note": "The source says the anchor should ideally lie in a densely populated region, but makes no claim about speed or reliability under ambiguous anchor placement.",
+      "proposedFix": "Remove or mark as editorial expectation.",
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The source states that matching the largest component to the model may give non-unique solutions and that this is acceptable only because intrinsic calibration needs a mapping that preserves the board structure, not a unique one. The page presents M as the correspondence to the model with no ambiguity caveat. A reader could use it where a unique board frame is needed (extrinsics, multi-camera), which the method does not guarantee.",
+      "location": "# Goal (output) or # Remarks",
+      "sourceQuote": "also lead to non-unique solutions, this is not an issue:",
+      "sourceLocator": "Sec. 4, step 4, p. 3",
+      "sourceId": "fuersattel2016-ocpad",
+      "proposedFix": "Add: the mapping is unique only up to the board's symmetries and partial-view ambiguity; this suffices for intrinsic calibration but not where a consistent board frame is required.",
+      "resolution": null
+    }
+  ],
+  "runNote": "batch 2, rubric v2"
+}

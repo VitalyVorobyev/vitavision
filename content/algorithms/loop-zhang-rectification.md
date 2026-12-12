@@ -136,6 +136,7 @@ The projective-distortion criterion (Eq. 11) and its degree-7 stationary-point s
 - The joint two-image projective-distortion criterion has no closed form: it requires an iterative degree-7 polynomial root-find, with no proven bound on distance from the optimum.
 - Because the projective component is constructed to send the epipole to a point at infinity, an epipole located inside the image frame would require an infinitely large rectified image, so planar homography rectification fails (Pollefeys et al. 1999, Sec. 1); an epipole outside but near the image still produces very large rectified images (Pollefeys et al. 1999, Sec. 1).
 - Comparison with other rectification approaches is on the [stereo rectification decision table](/atlas/stereo-rectification#decision-table).
+- The practitioner comparison against Hartley projective rectification is hosted on the Hartley page. See [When to choose Hartley over Loop-Zhang](/atlas/hartley-projective-rectification#when-to-choose-hartley-over-loop-zhang).
 
 # References
 

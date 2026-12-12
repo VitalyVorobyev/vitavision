@@ -28,7 +28,7 @@ $$\max_m \; \mathrm{ACC}(m) \times \left[\frac{\mathrm{LAT}(m)}{T}\right]^{w}, \
 
 The constants $\alpha = \beta = -0.07$ are chosen so that doubling latency trades for roughly 5% relative accuracy gain (derived empirically in Sec. 3): solving $a(1+5\%) \cdot (2l/T)^{\beta} \approx a \cdot (l/T)^{\beta}$ gives $\beta \approx -0.07$.
 
-**Factorized hierarchical search space.** A CNN is partitioned into $B = 7$ predefined blocks with fixed input resolutions and filter-size schedules (Figure 4). Within each block $i$, the search selects independently: ConvOp $\in$ \{conv, dconv, MBConv\}, KernelSize $\in$ \{3, 5\}, SERatio $\in$ \{0, 0.25\}, SkipOp $\in$ \{pool, identity, none\}, output filter size $F_i$, and layer count $N_i$. All layers within a block share the same architecture. Total search space $\approx S^B = 432^5 \approx 10^{13}$, compared with $10^{39}$ for a flat per-layer approach (Sec. 4.1).
+**Factorized hierarchical search space.** A CNN is partitioned into $B = 7$ predefined blocks with fixed input resolutions and filter-size schedules (Figure 4). Within each block $i$, the search selects independently: ConvOp $\in$ \{conv, dconv, MBConv\}, KernelSize $\in$ \{3, 5\}, SERatio $\in$ \{0, 0.25\}, SkipOp $\in$ \{pool, identity, none\}, output filter size $F_i$, and layer count $N_i$. All layers within a block share the same architecture. For the paper's illustrative case ($S = 432$, $B = 5$, $N = 3$), $S^B \approx 10^{13}$ versus $S^{B\cdot N} \approx 10^{39}$ for a flat per-layer approach (Sec. 4.1).
 
 **Direct real-device latency.** Latency is measured by running each sampled model on the single-thread big CPU core of a Pixel 1 phone (batch size 1). This is motivated by the observation that FLOPs are an unreliable proxy: MobileNetV1 (575 M MAdds, 113 ms) and NASNet (564 M MAdds, 183 ms) have nearly identical FLOPs but very different latency (Table 1, Sec. 1).
 
@@ -44,10 +44,10 @@ The constants $\alpha = \beta = -0.07$ are chosen so that doubling latency trade
 
 # Failure regime
 
-- **Wrong hardware target**: an architecture tuned for Pixel 1 may not be Pareto-optimal on GPU or DSP backends; the search must be re-run per hardware class.
+- **Wrong hardware target**: an architecture tuned for Pixel 1 may not be Pareto-optimal on GPU or DSP backends; the paper measures latency only on Pixel 1, so optimality elsewhere is not established.
 - **Proxy-task mismatch at scale**: for COCO detection the authors search on ImageNet then transfer (only 1 model transferred, Sec. 5); a mismatch in feature distribution could degrade detection performance even when classification accuracy is high.
 - **Fixed block skeleton**: the 7-block partition with fixed stride positions is a hard prior. If the optimal architecture for a new domain requires a different macro-skeleton, the search cannot find it.
-- **SE availability assumption**: Table 2 shows that removing SE from the search space degrades MnasNet-A1 from 75.2% to 74.5% (MnasNet-B1 at 77 ms). Deploying on hardware that does not support efficient SE (e.g. hardware without efficient global pooling) negates this gain.
+- **SE availability assumption**: Table 2 shows that searching without SE in the space yields MnasNet-B1 (74.5% at 77 ms) versus MnasNet-A1 (75.2%).
 - **Search cost**: 8K model evaluations on real devices is expensive; cannot be reproduced without substantial TPU and mobile-device infrastructure.
 
 # Numerical sensitivity
@@ -84,7 +84,7 @@ Relations (feeds_into authored ON THIS antecedent page - A->B, chronology A<=B h
 
 **Architecture.**
 - *Multi-objective latency-aware reward* (Sec. 3, Eq. 2-3): $\max_m \mathrm{ACC}(m) \times [\mathrm{LAT}(m)/T]^w$ with $w = \alpha$ if $\mathrm{LAT}(m) \le T$ else $\beta$; paper selects $\alpha = \beta = -0.07$ calibrated so doubling latency trades ~5% relative accuracy.
-- *Factorized hierarchical search space* (Sec. 4.1, Figure 4): network partitioned into 7 predefined blocks; each block independently searches ConvOp, KernelSize (3x3/5x5), SERatio (0/0.25), SkipOp, FilterSize, and LayerCount. Total space ~$10^{13}$, drastically smaller than flat per-layer space (~$10^{39}$).
+- *Factorized hierarchical search space* (Sec. 4.1, Figure 4): network partitioned into 7 predefined blocks; each block independently searches ConvOp, KernelSize (3x3/5x5), SERatio (0/0.25), SkipOp, FilterSize, and LayerCount. Illustrative case (S=432, B=5, N=3): $S^B \approx 10^{13}$ versus flat per-layer $S^{B\cdot N} \approx 10^{39}$.
 - *MBConv + optional SE*: primary building block is mobile inverted bottleneck conv from MobileNetV2 [29], optionally augmented with Squeeze-and-Excitation [13]. MnasNet-A1 (with SE) achieves 75.2% vs 74.5% for MnasNet-B1 (without SE, Table 2).
 - *Direct real-device latency*: every sampled model measured on big CPU core of Pixel 1, batch size 1. FLOPs rejected as proxy.
 - *RL/RNN controller*: RNN maps architecture to token sequence; trained with PPO. ~8K models sampled per search, 4.5 days on 64 TPUv2 devices. Top 15 transferred to full ImageNet training (Sec. 5).
@@ -95,7 +95,7 @@ Relations (feeds_into authored ON THIS antecedent page - A->B, chronology A<=B h
 **Assessment.**
 - *Novelty*: first NAS method to embed direct (not FLOPs-approximated) mobile latency into the search reward and to use a factorized hierarchical space enabling layer diversity.
 - *Strengths*: MnasNet-A1 achieves 75.2% top-1 / 92.5% top-5, 78 ms on Pixel 1, 3.9M params, 312M MAdds (Table 1). 1.8x faster than MobileNetV2 (1.4x) at 0.5% higher accuracy; 2.3x faster than NASNet-A at 1.2% higher accuracy. On COCO, MnasNet-A1 + SSDLite achieves 23.0 mAP at 203 ms with 4.9M params and 0.8B MAdds, comparable to SSD300 (23.2 mAP) at 42x fewer MAdds (Table 3).
-- *Limitations*: search cost is high (64 TPUv2-days); architecture is device-specific and must be re-searched for different hardware; macro-skeleton (7-block partition) is hand-specified.
+- *Limitations*: search cost is high (4.5 days on 64 TPUv2); latency measured on one device (Pixel 1), with no transfer to other hardware reported; macro-skeleton (7-block partition) is hand-specified.
 
 **References.** Tan et al., "MnasNet: Platform-Aware Neural Architecture Search for Mobile," CVPR 2019. arXiv:1807.11626.
 

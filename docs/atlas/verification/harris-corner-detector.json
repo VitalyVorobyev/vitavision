@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "e01bc85c4ae89c8fb8a2b76bbd3a9368a1212c74bce1fdf45f4ecbf00f7e139a",
+  "pageHash": "d58dafbcaccd8909cfba3c01be913a0942e4c8c4c8a5f02fa91722695508504d",
   "sources": [
     {
       "id": "harris1988-corner",
@@ -116,9 +116,9 @@
     },
     {
       "id": "c005",
-      "claim": "relation compared_with chess-corners (high)",
-      "sourceQuote": "competing solution to the use of the Harris and Stephens detector",
-      "sourceLocator": "Bennett & Lasenby, Sec. 2",
+      "claim": "relation compared_with chess-corners (confidence high), caution: \"Peer choice only for chessboard vertex detection; ChESS responds exclusively to X-junctions and is not a general corner detector.\"",
+      "sourceQuote": "to exclusively respond to chess-board vertices",
+      "sourceLocator": "Bennett & Lasenby abstract; Sec. 2",
       "sourceId": "bennett2013-chess",
       "quoteVerified": true
     },
@@ -548,12 +548,12 @@
     },
     {
       "id": "c042",
-      "claim": "Shi-Tomasi: eigendecomposition required at every pixel; Harris skips the per-pixel sqrt",
+      "claim": "Shi-Tomasi eigendecomposition: 'not required either: the smaller eigenvalue of the 2 × 2 matrix has a closed form (no iterative eigendecomposition)'; Choose-Harris (1): Harris skips the per-pixel sqrt for eigenvalue extraction",
       "sourceQuote": "we accept a window if",
-      "sourceLocator": "eq. (8)",
+      "sourceLocator": "Shi & Tomasi 1994, Sec. 4, eq. (8)",
       "sourceId": "shi-tomasi1994-features",
       "quoteVerified": true,
-      "note": "min eigenvalue of a 2x2 symmetric matrix = (A+B)/2 − sqrt(((A−B)/2)² + C²): needs one sqrt per pixel; Harris needs none. Correct."
+      "note": "Check: for symmetric M = [[A, C], [C, B]], lambda_min = (A+B)/2 - sqrt(((A-B)/2)^2 + C^2): closed form, one sqrt per pixel, no iterative eigensolver. Harris's R uses det and tr only (Harris: 'explicit eigenvalue decomposition of M, thus' avoided). Both table cells and the sqrt remark are correct."
     },
     {
       "id": "c044",
@@ -627,5 +627,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "batch 1, after fixes (targeted re-verification)"
+  "runNote": "refresh after the relations review and comparison sections"
 }

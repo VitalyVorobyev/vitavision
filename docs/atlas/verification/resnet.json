@@ -1,0 +1,719 @@
+{
+  "slug": "resnet",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "59eb1a75feeb158ae339dfef05bb507d643e913c0824807b21677d3938e41339",
+  "sources": [
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.txt",
+      "cacheHash": "0f1be1d5737f27511355591fc9e1aca3946715bc647b2e15b12f539d499b0257"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.html",
+      "cacheHash": "f985001547df5c5d0246c0bbf0e6f2a1c1ae9d44acd72fe790a67fb067bef998"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.pdf",
+      "cacheHash": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+    },
+    {
+      "id": "krizhevsky2012-alexnet",
+      "cacheFile": "docs/papers/.cache/krizhevsky2012-alexnet.txt",
+      "cacheHash": "2613bf983213acde6724396d8df9fd60bedbfd8064e2d8a1b54a1f0341ae8bf0"
+    },
+    {
+      "id": "krizhevsky2012-alexnet",
+      "cacheFile": "docs/papers/.cache/krizhevsky2012-alexnet.pdf",
+      "cacheHash": "90137160c57217953d5f61857e64ca58e85f06e1b13b4f475c918b1b582b9771"
+    },
+    {
+      "id": "simonyan2014-vgg",
+      "cacheFile": "docs/papers/.cache/simonyan2014-vgg.txt",
+      "cacheHash": "95308db2a3c2bd52d132f36d5c213c1519555a4f7f8709ee82004e602ddef132"
+    },
+    {
+      "id": "simonyan2014-vgg",
+      "cacheFile": "docs/papers/.cache/simonyan2014-vgg.html",
+      "cacheHash": "07218bf9de78cd51bd9410dcd7de4e4f72a5ed7e0836172e0ac735df81005df1"
+    },
+    {
+      "id": "simonyan2014-vgg",
+      "cacheFile": "docs/papers/.cache/simonyan2014-vgg.pdf",
+      "cacheHash": "83728f9efc21081792902b4c17a4657022d1e4a92ec81655c2427f4ef0755e50"
+    },
+    {
+      "id": "szegedy2015-inception",
+      "cacheFile": "docs/papers/.cache/szegedy2015-inception.txt",
+      "cacheHash": "9573377424b3f0119bb20c297c24cfbb820241df3710a65a27ca43902cf41534"
+    },
+    {
+      "id": "szegedy2015-inception",
+      "cacheFile": "docs/papers/.cache/szegedy2015-inception.html",
+      "cacheHash": "e78b8f8396ff2bea37384c5f83ff035b763e903a67610284bef00c4813ed96a9"
+    },
+    {
+      "id": "szegedy2015-inception",
+      "cacheFile": "docs/papers/.cache/szegedy2015-inception.pdf",
+      "cacheHash": "66a9f13f2635290ca3900a87a6548badbe8fba154a0478555a16e15a8c907c96"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.txt",
+      "cacheHash": "7652680b25a564c02929e53e135f221048e13a2f2a19d147863b62ac1d44f739"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.html",
+      "cacheHash": "52366eaf4615ec1ab098106cc1b37ee82b53d3120ea765752323b00c88d44589"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.pdf",
+      "cacheHash": "c6396bd8405157633a81da8d38bfd15fe8cf804d03fa37d7f0a022451149c372"
+    },
+    {
+      "id": "chen2018-deeplab",
+      "cacheFile": "docs/papers/.cache/chen2018-deeplab.txt",
+      "cacheHash": "f31bfe51d366222da6fed672464bc6c0b074a8e9c181cfcba5bfc053ce03fd80"
+    },
+    {
+      "id": "chen2018-deeplab",
+      "cacheFile": "docs/papers/.cache/chen2018-deeplab.html",
+      "cacheHash": "94a3c24c5efe5f193ab77b68365eb436ca662d4b2e66f8f475ef7c3a6f74d339"
+    },
+    {
+      "id": "chen2018-deeplab",
+      "cacheFile": "docs/papers/.cache/chen2018-deeplab.pdf",
+      "cacheHash": "b80b304869e8dbd0ce9505b4f874ca4b18dca354967348cd104aff62a6dcd25d"
+    },
+    {
+      "id": "lin2017-fpn",
+      "cacheFile": "docs/papers/.cache/lin2017-fpn.txt",
+      "cacheHash": "db90f2e11e518d134aac90d063d62f885006a47218842a8eb570b975020ea8bd"
+    },
+    {
+      "id": "lin2017-fpn",
+      "cacheFile": "docs/papers/.cache/lin2017-fpn.html",
+      "cacheHash": "79b638dda6368e4de4c639656c61fb1b11455e94559d18e86a97991542065280"
+    },
+    {
+      "id": "lin2017-fpn",
+      "cacheFile": "docs/papers/.cache/lin2017-fpn.pdf",
+      "cacheHash": "3a33e7ad38c17037624defde57f380f49dee918c1c14abd5dbcad032bae91428"
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.txt",
+      "cacheHash": "39dd980739af5cb652edef0b4f00113ca089a9e07ebde0266d49ae430d9c4ef7"
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.html",
+      "cacheHash": "eb72e74d9b2b554d4c32e202b872e01945e720f3f0f1e6bd8dd945ed159ee035"
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.pdf",
+      "cacheHash": "6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5"
+    },
+    {
+      "id": "he2017-maskrcnn",
+      "cacheFile": "docs/papers/.cache/he2017-maskrcnn.txt",
+      "cacheHash": "7fe2151357084bd595a38d1130ec6104e149ee5d526704aa8247f55577a797dd"
+    },
+    {
+      "id": "he2017-maskrcnn",
+      "cacheFile": "docs/papers/.cache/he2017-maskrcnn.html",
+      "cacheHash": "581b7dcc177891e6246d509733dd88d231404d581f01a351022a04611028f24a"
+    },
+    {
+      "id": "he2017-maskrcnn",
+      "cacheFile": "docs/papers/.cache/he2017-maskrcnn.pdf",
+      "cacheHash": "bce24de6a1084ca80629e940d86a88187537ef18d6fd90df78dffba7b9dc9cc7"
+    },
+    {
+      "id": "sun2021-loftr",
+      "cacheFile": "docs/papers/.cache/sun2021-loftr.txt",
+      "cacheHash": "250e0f09e87c58dbe3b92493d3b0bdf2bee050c63278fe88314a81b308f3449e"
+    },
+    {
+      "id": "sun2021-loftr",
+      "cacheFile": "docs/papers/.cache/sun2021-loftr.html",
+      "cacheHash": "fc3f952255db8584f379f8dc7bb3d703a231c09d870a85db82382e4212d3452d"
+    },
+    {
+      "id": "sun2021-loftr",
+      "cacheFile": "docs/papers/.cache/sun2021-loftr.pdf",
+      "cacheHash": "d2f18e76fd92f234362f72d01ecf99d37d144f488360aca809bdeefed7fd2cef"
+    },
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.txt",
+      "cacheHash": "9eb7d9ea7a6d5242131c8660343f407a803951d477ade7f7b742d80eb70ef97d"
+    },
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.html",
+      "cacheHash": "0f9221caa3d6ae69d427c567469ffb0a7a0b61ed90e25e54e5d837e2ab26cf88"
+    },
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.pdf",
+      "cacheHash": "d7658c53a9ccdbcd3a5bc56f1943b42c912f74c4a792c6498985a52b9135b5b6"
+    },
+    {
+      "id": "sun2019-hrnet",
+      "cacheFile": "docs/papers/.cache/sun2019-hrnet.txt",
+      "cacheHash": "56efcbb0dfdf381244b0d63c3a1e304e99a8d2441c166633e3207e1ee038d6f5"
+    },
+    {
+      "id": "sun2019-hrnet",
+      "cacheFile": "docs/papers/.cache/sun2019-hrnet.html",
+      "cacheHash": "aafd125a1d61feae2a62457631340300a4308a8e5074425483b1dd1c62e96106"
+    },
+    {
+      "id": "sun2019-hrnet",
+      "cacheFile": "docs/papers/.cache/sun2019-hrnet.pdf",
+      "cacheHash": "a940b9a5799981a9e2210875c9b1c4fc6063f499f31b1ec4bea06407ac95b23d"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.txt",
+      "cacheHash": "419157a1a3add8a8250698c7e9bdb24d99664b8eadcdf085021eca29622d0d67"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.html",
+      "cacheHash": "e52115fc50525e7271b509028806dac66155a5dd593b7a2990bf7c0bef4db4ca"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.pdf",
+      "cacheHash": "d4b846bd44896e1d21527f48eddc422c263c9a4f8a3fa4be249750956882698d"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 52,
+    "derived": 2,
+    "mismatch": 1,
+    "not-in-source": 0,
+    "unverifiable": 4
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Family of very deep CNN image classifiers (18 to 152 layers)",
+      "sourceQuote": "evaluate residual nets with a depth of up to 152 layers",
+      "sourceLocator": "Abstract; Table 1 (18/34/50/101/152-layer columns)",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "residual blocks y = F(x, {W_i}) + x (Eq. 1, §3.2)",
+      "sourceQuote": "y = F(x, {Wi }) + x.",
+      "sourceLocator": "§3.2, Eq. (1)",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "each building block approximates the residual F(x) := H(x) - x, so the full mapping is realised as F(x) + x",
+      "sourceQuote": "another mapping of F(x) := H(x) − x",
+      "sourceLocator": "§1 / §3.1",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "ILSVRC-2015 classification winner (3.57% top-5 test ensemble)",
+      "sourceQuote": "This entry won the 1st place in ILSVRC 2015.",
+      "sourceLocator": "§4.1 Comparisons with State-of-the-art; Table 5 (ResNet (ILSVRC'15) 3.57)",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "a widely used backbone for downstream detection and segmentation (e.g. Faster R-CNN, FPN, Mask R-CNN, DeepLab)",
+      "sourceQuote": "We adopt Faster R-CNN [32] as the de-",
+      "sourceLocator": "§4.3",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "flops: 1.8 GMAC (18), 3.8 GMAC (50), 7.6 GMAC (101), 11.3 GMAC (152) @ 224x224 (Table 1); table row FLOPs 1.8B / 3.6B / 3.8B / 7.6B / 11.3B",
+      "sourceQuote": "FLOPs 1.8×109 3.6×109 3.8×109 7.6×109 11.3×109",
+      "sourceLocator": "Table 1, FLOPs row",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "all below VGG-16 (15.3B) and VGG-19 (19.6B)",
+      "sourceQuote": "has lower complexity than VGG-16/19 nets (15.3/19.6 bil-",
+      "sourceLocator": "§4.1, 101-layer and 152-layer ResNets",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "ResNet takes a (3, 224, 224) RGB image as input and produces a (1000,) softmax probability vector",
+      "sourceQuote": "fully-connected layer with softmax. The total number of",
+      "sourceLocator": "§3.3 Plain Network; §3.4 (224×224 crop)",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "This reformulation resolves the degradation problem ... a problem distinct from vanishing gradients, as plain nets trained with BatchNorm exhibit healthy gradient norms yet still reach worse optima",
+      "sourceQuote": "backward propagated gradients exhibit healthy norms with",
+      "sourceLocator": "§4.1 Plain Networks",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "worse optima as depth increases (e.g. a 34-layer plain net has higher training error than an 18-layer one, Fig. 4, Table 2)",
+      "sourceQuote": "34-layer plain net has higher training error throughout the",
+      "sourceLocator": "§4.1 Plain Networks; Fig. 4; Table 2",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "five depth variants ... ResNet-18 and ResNet-34 use the basic block (two stacked 3x3 convolutions); ResNet-50, -101, -152 use the bottleneck block (1x1 -> 3x3 -> 1x1)",
+      "sourceQuote": "building block for ResNet-50/101/152.",
+      "sourceLocator": "Fig. 5 caption; Table 1",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "the identity shortcut is parameter-free (§3.2, Eq. 1)",
+      "sourceQuote": "The shortcut connections in Eqn.(1) introduce neither ex-",
+      "sourceLocator": "§3.2",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "When channel count or spatial resolution changes between stages, a linear projection W_s is applied via a 1x1 convolution with stride 2 (§3.2, Eq. 2): y = F(x, {W_i}) + W_s x",
+      "sourceQuote": "y = F(x, {Wi }) + Ws x.",
+      "sourceLocator": "§3.2 Eq. (2); §3.3 Residual Network (1×1, stride 2)",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Three shortcut options (A) zero-padding, (B) projection only when dimensions change, (C) all projections; Option B selected as the default",
+      "sourceQuote": "We use option B for increasing",
+      "sourceLocator": "§4.1 Identity vs. Projection Shortcuts; 50-layer ResNet; Table 3",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "option A leaves zero-padded dimensions without residual learning, and option C approximately doubles complexity for bottleneck architectures",
+      "sourceQuote": "show that the time complexity and model size are doubled,",
+      "sourceLocator": "§4.1 Identity vs. Projection Shortcuts; Deeper Bottleneck Architectures",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Section locators: Option B / Table 3 '(§4.1, Table 3)', bottleneck '(§4.1, Fig. 5)', dataset sizes '(§4.1)', warm-up '(§4.2, fn. 5)'",
+      "sourceQuote": "Deeper Bottleneck Architectures. Next we describe our",
+      "sourceLocator": "§4.1",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "bottleneck: a 1x1 convolution reducing channels, then a 3x3 convolution, then a 1x1 convolution restoring channels (Fig. 5); 4x channel expansion",
+      "sourceQuote": "are responsible for reducing and then increasing (restoring)",
+      "sourceLocator": "§4.1 Deeper Bottleneck Architectures; Fig. 5; Table 1",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "BatchNorm is applied after each convolution and before the ReLU activation throughout",
+      "sourceQuote": "normalization (BN) [16] right after each convolution and",
+      "sourceLocator": "§3.4",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Table rows: conv1 112x112 7x7/2, 64; conv2_x 56x56 ... ×2/×3/×3/×3/×3; conv3_x 28x28 ×2/×4/×4/×4/×8; conv4_x 14x14 ×2/×6/×6/×23/×36; conv5_x 7x7 ×2/×3/×3/×3/×3; avg pool, FC-1000",
+      "sourceQuote": "3×3, 256 ×23",
+      "sourceLocator": "Table 1",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Table conv2_x row: '3×3 max pool, 2; [...]×n' for all five variants",
+      "sourceQuote": "3×3 max pool, stride 2",
+      "sourceLocator": "Table 1, conv2_x row",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Bottleneck code: conv1x1(inplanes,width)+BN+ReLU -> conv3x3(width,width,stride)+BN+ReLU -> conv1x1(width, planes*4)+BN; out += identity (downsample projection when given); ReLU after addition",
+      "sourceQuote": "ond nonlinearity after the addition (i.e., σ(y), see Fig. 2).",
+      "sourceLocator": "§3.2; §3.4; Fig. 5; Table 1",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Trained on ILSVRC ImageNet: 1.28 million training images, 50k validation images, 100k test images, 1000 classes",
+      "sourceQuote": "are trained on the 1.28 million training images, and evalu-",
+      "sourceLocator": "§4.1 ImageNet Classification",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "SGD with momentum 0.9, weight decay 10^-4, mini-batch 256, initial learning rate 0.1 divided by 10 when error plateaus, up to 60x10^4 iterations",
+      "sourceQuote": "starts from 0.1 and is divided by 10 when the error plateaus,",
+      "sourceLocator": "§3.4",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Augmentation: 224x224 random crops from images rescaled with shorter side in [256, 480], per-pixel mean subtraction, standard colour augmentation",
+      "sourceQuote": "domly sampled in [256, 480] for scale augmentation [40].",
+      "sourceLocator": "§3.4",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Weights initialised as in He et al. 2015 (the paper's ref. [12])",
+      "sourceQuote": "We initialize the weights",
+      "sourceLocator": "§3.4; ref. [12] 'Delving deep into rectifiers ... ICCV, 2015'",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "no dropout",
+      "sourceQuote": "do not use dropout [13], following the practice in [16].",
+      "sourceLocator": "§3.4",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Test: 10-crop standard for comparison; fully-convolutional multi-scale {224, 256, 384, 480, 640} for best results",
+      "sourceQuote": "side is in {224, 256, 384, 480, 640}).",
+      "sourceLocator": "§3.4",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Plain-18 top-1 val 27.94%; plain-34 28.54% — the 34-layer plain net is worse than the 18-layer plain net (Table 2); ResNet-18 27.88%, ResNet-34 25.03%",
+      "sourceQuote": "34 layers 28.54 25.03",
+      "sourceLocator": "Table 2 (top-1, 10-crop, ImageNet val)",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "ResNet-152 single model: 19.38% top-1 / 4.49% top-5 validation (Table 4); BN-Inception 21.99% / 5.81%",
+      "sourceQuote": "ResNet-152 19.38 4.49",
+      "sourceLocator": "Table 4",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Table 5 ensemble test: VGG (v5) 6.8%; GoogLeNet (ILSVRC'14) 6.66%; BN-Inception 4.82%",
+      "sourceQuote": "BN-inception [16] 4.82",
+      "sourceLocator": "Table 5",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "CIFAR-10: ResNet-110 6.43% test error (1.7M params); ResNet-1202 7.93% (19.4M params)",
+      "sourceQuote": "ResNet 1202 19.4M 7.93",
+      "sourceLocator": "Table 6",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "The 110-layer CIFAR-10 net uses a warm-up at LR 0.01 until training error is below 80% (~400 iterations), then 0.1; without it training starts converging only after several epochs but reaches similar accuracy (§4.2, fn. 5); notes: '110-layer warm-up ... (a convenience: LR 0.1 still reaches similar accuracy)'",
+      "sourceQuote": "after several epochs, but still reaches similar accuracy.",
+      "sourceLocator": "§4.2, footnote 5",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Transfer to detection — PASCAL VOC 2007: ResNet-101 76.4% mAP vs VGG-16 73.2% (Table 7); COCO mAP@[.5,.95]: ResNet-101 27.2% vs VGG-16 21.2% (Table 8), in Faster R-CNN",
+      "sourceQuote": "ResNet-101 76.4 73.8",
+      "sourceLocator": "Tables 7, 8; §4.3",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "COCO VGG-16 21.2% -> ResNet-101 27.2% — 28% relative improvement",
+      "sourceQuote": ".95]), which is a 28% relative improvement. This gain is",
+      "sourceLocator": "§4.3",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Identified the degradation problem as an optimization difficulty — not vanishing gradients — by demonstrating that plain nets trained with BatchNorm still degrade with depth (§1, Fig. 1, Fig. 4)",
+      "sourceQuote": "be caused by vanishing gradients. These plain networks are",
+      "sourceLocator": "§4.1 Plain Networks; Fig. 1; Fig. 4",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Introduced residual shortcuts as parameter-free identity connections",
+      "sourceQuote": "contrast to our identity shortcuts that are parameter-free.",
+      "sourceLocator": "§2 Shortcut Connections",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "enabling systematic depth scaling from 8 layers (AlexNet) and 19 layers (VGG) to 152 layers",
+      "sourceQuote": "contains eight layers with weights; the first five are convolutional and the remaining three are fully-",
+      "sourceLocator": "AlexNet §3.5",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "the bottleneck block keeps FLOPs comparable to the shallower basic block (ResNet-50 at 3.8B FLOPs is below VGG-19 at 19.6B)",
+      "sourceQuote": "both designs have similar time complexity.",
+      "sourceLocator": "§4.1 Deeper Bottleneck Architectures; Fig. 5",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "the residual formulation yields improvements from CIFAR-10 through ImageNet detection and segmentation benchmarks",
+      "sourceQuote": "the residual learning principle is generic, and we expect that",
+      "sourceLocator": "§1",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Depth scaling yields monotone improvement up to 152 layers: ResNet-152 single model 4.49% top-5 val beats BN-Inception 5.81%, PReLU-net 5.71%, and GoogLeNet 7.89% all single-model (Table 4)",
+      "sourceQuote": "GoogLeNet [43] (ILSVRC’14) - 7.89",
+      "sourceLocator": "Table 4",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Depth without dataset scale overfits: 1202-layer 7.93% worse than 110-layer 6.43%, training error below 0.1%, 19.4M parameters exceed the capacity of a 50k-image training set without strong regularisation",
+      "sourceQuote": "large (19.4M) for this small dataset. Strong regularization",
+      "sourceLocator": "§4.2 Exploring Over 1000 layers",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Spatial downsampling leaves a 7x7 final feature map; fine-grained localisation requires FPN or dilated convolutions",
+      "sourceQuote": "significantly reduced spatial resolution when the DCNN is",
+      "sourceLocator": "DeepLab §1",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "The original Caffe release accompanies the paper; implementations[0] official repo https://github.com/KaimingHe/deep-residual-networks",
+      "sourceQuote": "https://github.com/kaiminghe/deep-residual-networks",
+      "sourceLocator": "FPN footnote 2",
+      "sourceId": "lin2017-fpn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "relation feeds_into clip (confidence high)",
+      "sourceQuote": "coder. For the first, we use ResNet-50 (He et al., 2016a)",
+      "sourceLocator": "CLIP §2.4 Choosing and Scaling a Model",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "relation compared_with googlenet (confidence high); caution: 'GoogLeNet 22 layers via Inception modules, ResNet up to 152 via residual blocks; single-model top-5 val 4.49% vs 7.89% (Tab. 4), ensemble test 3.57% vs 6.66% (Tab. 5).'",
+      "sourceQuote": "GoogLeNet [43] (ILSVRC’14) 6.66",
+      "sourceLocator": "Tables 4, 5; Inception paper ('GoogLeNet, a 22 layers deep network')",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "relation feeds_into mask-rcnn (confidence high); caution: 'Mask R-CNN's headline backbones are ResNet-50/101 and ResNeXt-101 paired with FPN.'",
+      "sourceQuote": "and ResNeXt [35] networks of depth 50 or 101 layers. The",
+      "sourceLocator": "Mask R-CNN §3.1 Network Architecture; Table 1",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "relation feeds_into deeplab-semantic-segmentation (confidence high); caution: 'DeepLab v2 onward uses ResNet-101 as the dense-prediction backbone; v1 used VGG-16.'",
+      "sourceQuote": "of DeepLab by adapting the state-of-art ResNet [11] image",
+      "sourceLocator": "DeepLab v2 §1",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "relation feeds_into loftr (confidence medium); caution: 'LoFTR's local-feature CNN is a ResNet-like backbone with FPN structure.'",
+      "sourceQuote": "sion of ResNet-18 [12] as the backbone. The entire model",
+      "sourceLocator": "LoFTR §3.6 Implementation Details; §3.1",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "relation feeds_into fpn (confidence high)",
+      "sourceQuote": "Specifically, for ResNets [16] we use the feature activa-",
+      "sourceLocator": "FPN §3 Bottom-up pathway",
+      "sourceId": "lin2017-fpn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "relation feeds_into hrnet (confidence high); caution: 'HRNet's first stage is built from ResNet-50 bottleneck units and follows ResNet's depth-per-stage rule (HRNet §3); the two also remain peer backbones.'",
+      "sourceQuote": "the ResNet-50, is formed by a bottleneck with the width 64,",
+      "sourceLocator": "HRNet §3 Network instantiation",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "relation feeds_into detr (confidence high); caution: 'DETR's CNN backbone is an ImageNet-pretrained ResNet-50/101 feeding the transformer encoder (DETR §3.2, §4).'",
+      "sourceQuote": "is with ImageNet-pretrained ResNet model [15] from torchvision with frozen",
+      "sourceLocator": "DETR §4 Technical details; §3.2 Backbone",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "CIFAR-10 models use a separate 6n+2-layer design with 16/32/64 filters and option-A shortcuts (§4.2), not the ImageNet family tabulated above",
+      "sourceQuote": "There are totally 6n+2 stacked weighted",
+      "sourceLocator": "§4.2",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c047",
+      "claim": "6-model ensemble 3.57% top-5 versus GoogLeNet (ILSVRC-2014) ensemble 6.66% top-5 (Table 5), a 46% relative reduction",
+      "sourceQuote": "GoogLeNet [43] (ILSVRC’14) 6.66",
+      "sourceLocator": "Table 5",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true,
+      "note": "Check: (6.66 − 3.57)/6.66 = 0.464 → 46%. Correct."
+    },
+    {
+      "id": "c053",
+      "claim": "ResNet-152 carries 60.2M parameters, about 2.4× fewer than VGG-19 (144M); at float32 the weights alone take ~240 MB (230 MiB)",
+      "sourceQuote": "Number of parameters 133 133 134 138 144",
+      "sourceLocator": "VGG Table 2 (config E = 144M)",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true,
+      "note": "Check: 144/60.2 = 2.39 → 2.4×; 60.2e6 × 4 B = 240.8 MB = 229.6 MiB. Correct. Input 60.2M is torchvision-sourced (unverifiable, c006); 144M from VGG Table 2."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c006",
+      "claim": "params: 11.7M (ResNet-18), 25.6M (ResNet-50), 44.5M (ResNet-101), 60.2M (ResNet-152) — torchvision",
+      "location": "frontmatter params; Complexity paragraph; Limitations (60.2M)",
+      "verdict": "unverifiable",
+      "category": "constant",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "he2016-resnet",
+      "quoteVerified": null,
+      "note": "The paper gives no ImageNet parameter counts; the figures are attributed to torchvision, which is not cached. Needs the torchvision model card / repo.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c022",
+      "claim": "# torchvision places the stride at conv2 (3×3).",
+      "location": "Architecture code comment",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "he2016-resnet",
+      "quoteVerified": null,
+      "note": "The 'not as in the paper' comparison was removed. The remaining statement is a torchvision fact (repo not cached); it is self-consistent with the snippet, where stride is passed only to conv3x3 (conv2).",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c050",
+      "claim": "Pretrained torchvision weights are BSD-3-Clause licensed and cover five depth variants; the architecture supports replace_stride_with_dilation",
+      "location": "Assessment > Strengths bullet 4; Implementations section",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "he2016-resnet",
+      "quoteVerified": null,
+      "note": "torchvision repo/licence facts; not cached. (DETR's source confirms torchvision ships an ImageNet-pretrained ResNet, but not the licence or the dilation flag.)",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c055",
+      "claim": "implementations[1]: pytorch/vision @ afc54f7, BSD-3-Clause, weights_url resnet50-0676ba61.pth, weights_license BSD-3-Clause; 'de-facto practical reference'",
+      "location": "frontmatter implementations[1]; Implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "he2016-resnet",
+      "quoteVerified": null,
+      "note": "Repo, commit, weights and licence facts; not cached.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c061",
+      "claim": "relation feeds_into efficientad (confidence medium); caution: 'EfficientAD distils its patch description network from a WideResNet-101 teacher; the wide variant is not this page's subject, hence medium confidence.'",
+      "location": "frontmatter relations[5]",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "a deep pretrained classification network into it. For a con-",
+      "sourceLocator": "EfficientAD §3.1 Efficient Patch Descriptors; App. A",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true,
+      "note": "EfficientAD's architecture is a 4-layer PDN ('It consists of only four convolutional layers'); WideResNet-101 (Zagoruyko & Komodakis, a separate work) is only a training-time feature source distilled into the PDN teacher ('distill the WideResNet-101 [70] features used by PatchCore [51] into the teacher'). ResNet is not a named internal component of EfficientAD, so feeds_into (intellectual build-on with A as a component) is not supported; the caution also mislabels WRN-101 as 'the teacher' (the PDN is the teacher).",
+      "proposedFix": "Remove the edge (or at most low confidence); if kept, caution: 'EfficientAD's PDN teacher is distilled from WideResNet-101 features (a ResNet variant) at training time; ResNet is not part of the deployed network.'",
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "batch 5, after two fix rounds"
+}

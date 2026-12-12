@@ -1,0 +1,679 @@
+{
+  "slug": "hrnet",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "7e709fdecd7b6fcd5d51ce8088094a0ca5628eee41e6f1997d518f86fa0a9747",
+  "sources": [
+    {
+      "id": "sun2019-hrnet",
+      "cacheFile": "docs/papers/.cache/sun2019-hrnet.txt",
+      "cacheHash": "56efcbb0dfdf381244b0d63c3a1e304e99a8d2441c166633e3207e1ee038d6f5"
+    },
+    {
+      "id": "sun2019-hrnet",
+      "cacheFile": "docs/papers/.cache/sun2019-hrnet.html",
+      "cacheHash": "aafd125a1d61feae2a62457631340300a4308a8e5074425483b1dd1c62e96106"
+    },
+    {
+      "id": "sun2019-hrnet",
+      "cacheFile": "docs/papers/.cache/sun2019-hrnet.pdf",
+      "cacheHash": "a940b9a5799981a9e2210875c9b1c4fc6063f499f31b1ec4bea06407ac95b23d"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.txt",
+      "cacheHash": "0f1be1d5737f27511355591fc9e1aca3946715bc647b2e15b12f539d499b0257"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.html",
+      "cacheHash": "f985001547df5c5d0246c0bbf0e6f2a1c1ae9d44acd72fe790a67fb067bef998"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.pdf",
+      "cacheHash": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+    },
+    {
+      "id": "sun2019-hrnetv2",
+      "cacheFile": "docs/papers/.cache/sun2019-hrnetv2.txt",
+      "cacheHash": "0a2df06f7d3137884c0f7a352805fe4acf879a12b64f649cd279645a5f1cdb01"
+    },
+    {
+      "id": "sun2019-hrnetv2",
+      "cacheFile": "docs/papers/.cache/sun2019-hrnetv2.html",
+      "cacheHash": "156b8ff6d34f30c5fc5a206e5f28e6eaaa6c912f5933132ddf09d88379166d84"
+    },
+    {
+      "id": "sun2019-hrnetv2",
+      "cacheFile": "docs/papers/.cache/sun2019-hrnetv2.pdf",
+      "cacheHash": "4699889f3060a02195e3807820ee245cf43e4adc14adecc50383f52aee8f10ca"
+    },
+    {
+      "id": "wang2020-hrnet-journal",
+      "cacheFile": "docs/papers/.cache/wang2020-hrnet-journal.txt",
+      "cacheHash": "88d14bc25e8715b8b63b990ff6dfeb3251977a3de4fb3e1ab521a7839d2cbbe7"
+    },
+    {
+      "id": "wang2020-hrnet-journal",
+      "cacheFile": "docs/papers/.cache/wang2020-hrnet-journal.html",
+      "cacheHash": "5fd00c4cce48cf4c0b319006ad33b65cba2fb22a3def2d206d8bfe309eb9c296"
+    },
+    {
+      "id": "wang2020-hrnet-journal",
+      "cacheFile": "docs/papers/.cache/wang2020-hrnet-journal.pdf",
+      "cacheHash": "b0890a61b4e80cf108c4f44665c7315ca9491fd51eb0f7ee37d2a44a140a48f2"
+    },
+    {
+      "id": "sofiiuk2021-ritm",
+      "cacheFile": "docs/papers/.cache/sofiiuk2021-ritm.txt",
+      "cacheHash": "b758cd2906de5f4a068d546414a8fc1cbb770da291721fbcaf2127e0629fc799"
+    },
+    {
+      "id": "sofiiuk2021-ritm",
+      "cacheFile": "docs/papers/.cache/sofiiuk2021-ritm.html",
+      "cacheHash": "67dadc1454ce86fb54c30003be4ea69bf20d36e7f05b9fe5930bbac914a3a9b4"
+    },
+    {
+      "id": "sofiiuk2021-ritm",
+      "cacheFile": "docs/papers/.cache/sofiiuk2021-ritm.pdf",
+      "cacheHash": "f5af2f7049fd6c6ccc314cccbe9cc0a5c1b6164fd807fb32473697931ad56cee"
+    },
+    {
+      "id": "chen2022-focalclick",
+      "cacheFile": "docs/papers/.cache/chen2022-focalclick.txt",
+      "cacheHash": "89a37ebdf3b045bddb40dce4e6cee74890cbc73fc0d682a2e35faa1d52a306f1"
+    },
+    {
+      "id": "chen2022-focalclick",
+      "cacheFile": "docs/papers/.cache/chen2022-focalclick.html",
+      "cacheHash": "2c119ba12ca3882ea49ec3bc2c0d2c3abe77b4152f0651d81dd7f6138a514cc0"
+    },
+    {
+      "id": "chen2022-focalclick",
+      "cacheFile": "docs/papers/.cache/chen2022-focalclick.pdf",
+      "cacheHash": "3af693f1989c44060730f5abac1c6eccd33c638738eee5d48880959fc12ff72d"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 63,
+    "derived": 2,
+    "mismatch": 1,
+    "not-in-source": 0,
+    "unverifiable": 2
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Four parallel multi-resolution streams with eight repeated cross-resolution fusions",
+      "sourceQuote": "i.e., 8 multi-scale fusions are conducted.",
+      "sourceLocator": "§3 Network instantiation",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Stream widths C, 2C, 4C, 8C",
+      "sourceQuote": "C, 2C, 4C, and 8C, respectively.",
+      "sourceLocator": "§3 Instantiation",
+      "sourceId": "sun2019-hrnetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "V1 = high-resolution stream only for pose heatmaps; V2 = all four streams upsampled+concatenated for segmentation/face landmarks; V2p = FPN-style multi-level output for detection and instance segmentation",
+      "sourceQuote": "HRNetV1 to human pose estimation, HRNetV2 to semantic",
+      "sourceLocator": "§3.3 Representation Head",
+      "sourceId": "wang2020-hrnet-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "HRNet-W48: 63.6M params, 14.6 GFLOPs, COCO val AP 75.1 at 256x192 (ImageNet-pretrained)",
+      "sourceQuote": "HRNet-W48 HRNet-W48 Y 256 × 192 63.6M 14.6 75.1",
+      "sourceLocator": "Table 1",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "HRNet-W32: 28.5M params, 7.10 GFLOPs, COCO val AP 74.4 at 256x192 (ImageNet-pretrained)",
+      "sourceQuote": "HRNet-W32 HRNet-W32 Y 256 × 192 28.5M 7.10 74.4",
+      "sourceLocator": "Table 1",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "W48 32.9 GFLOPs at 384x288",
+      "sourceQuote": "HRNet-W48 HRNet-W48 Y 384 × 288 63.6M 32.9 76.3",
+      "sourceLocator": "Table 1",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Streams at 1x, 1/2, 1/4, 1/8 of post-stem resolution (1/4 of input)",
+      "sourceQuote": "The resolutions are 1/4, 1/8, 1/16, and",
+      "sourceLocator": "§3.4 Instantiation",
+      "sourceId": "wang2020-hrnet-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "W32 uses C=32 (32/64/128/256); W48 uses C=48 (48/96/192/384) (§3, Table 1 ablations)",
+      "sourceQuote": "parallel subnetworks are 64, 128, 256 for HRNet-W32, and",
+      "sourceLocator": "§3 Network instantiation",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Exchange unit: strided 3x3 for downsampling, 1x1 conv + nearest-neighbour upsample for upsampling, identity for same resolution",
+      "sourceQuote": "we adopt the simple nearest neighbor sampling following a",
+      "sourceLocator": "§3 Repeated multi-scale fusion",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Y_k = sum_{i=1}^{s} a(X_i, k), k = 1..s",
+      "sourceQuote": "\\mathbf{Y}_{k}=\\sum_{i=1}^{s}a(\\mathbf{X}_{i},k)",
+      "sourceLocator": "§3 Repeated multi-scale fusion (ar5iv alttext)",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Stage 1 = 4 residual bottleneck units (width 64), then one 3x3 conv reducing width to C; Stage 2 = 1 exchange block; Stage 3 = 4; Stage 4 = 3; 8 fusions total",
+      "sourceQuote": "of feature maps to C. The 2nd, 3rd, 4th stages contain 1, 4,",
+      "sourceLocator": "§3 Network instantiation",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Stage 1: four residual bottleneck units (ResNet-50 style, width 64) followed by a 3x3 convolution reducing channels to C",
+      "sourceQuote": "the ResNet-50, is formed by a bottleneck with the width 64,",
+      "sourceLocator": "§3 Network instantiation",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Each exchange block contains four residual units (two 3x3 convolutions per branch, with batch normalisation and ReLU) followed by one exchange unit",
+      "sourceQuote": "is followed by batch normalization and the nonlinear ac",
+      "sourceLocator": "§3.4 Instantiation",
+      "sourceId": "wang2020-hrnet-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Stem: two stride-2 3x3 convolutions reduce spatial resolution to H/4 x W/4",
+      "sourceQuote": "that consists of two strided 3 × 3 convolutions decreasing",
+      "sourceLocator": "§3 Instantiation",
+      "sourceId": "sun2019-hrnetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Head: high-resolution branch output -> K keypoint heatmaps",
+      "sourceQuote": "from the high-resolution representations output by the last",
+      "sourceLocator": "§3 Heatmap estimation",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "ExchangeUnit PyTorch snippet (fuse[i][j] = _branch(channels[j], channels[i], j, i); every strided conv is Conv2d(ci, c, 3, 2, 1); ReLU after the sum) implements Y_k = sum_i a(X_i, k)",
+      "sourceQuote": "\\mathbf{Y}_{k}=\\sum_{i=1}^{s}a(\\mathbf{X}_{i},k)",
+      "sourceLocator": "§3 Repeated multi-scale fusion (ar5iv alttext)",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "MSE loss against 2D Gaussian ground-truth heatmaps with sigma = 1 px",
+      "sourceQuote": "2D Gaussian with standard deviation of 1 pixel",
+      "sourceLocator": "§3 Heatmap estimation",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "L = (1/K) sum_k ||M_hat_k - G_k||^2 with G_k(x,y) = exp(-((x-p_x)^2+(y-p_y)^2)/(2 sigma^2))",
+      "sourceQuote": "function, defined as the mean squared error, is applied",
+      "sourceLocator": "§3 Heatmap estimation",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Adam, base LR 1e-3, decayed to 1e-4 at epoch 170 and 1e-5 at epoch 200, 210 epochs",
+      "sourceQuote": "1e−3, and is dropped to 1e−4 and 1e−5 at the 170th and",
+      "sourceLocator": "§4.1 Training",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Pose augmentation: random rotation, random scale, random flip",
+      "sourceQuote": "([0.65, 1.35]), and flipping. Following [68], half body data",
+      "sourceLocator": "§4.1 Training",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "COCO train2017; AI Challenger extra data for the top-line test-dev result",
+      "sourceQuote": "AI Challenger [70] for training, our single big network can",
+      "sourceLocator": "§4.1 Results on the test-dev set",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "COCO test-dev: W48 75.5 AP; W48 + extra data 77.0 AP (Table 2)",
+      "sourceQuote": "HRNet-W48 + extra data HRNet-W48 384 × 288 63.6M 32.9 77.0",
+      "sourceLocator": "Table 2",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "77.0 AP - best entry in Table 2",
+      "sourceQuote": "HRNet-W48 + extra data HRNet-W48 384 × 288 63.6M 32.9 77.0",
+      "sourceLocator": "Table 2",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "MPII PCKh@0.5: W32 92.3, W48 92.3 (Table 3/4)",
+      "sourceQuote": "obtained the same result 92.3",
+      "sourceLocator": "§4.2 Results on the test set; Table 3",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Fusion ablation: 1 fusion 70.8, 3 fusions 71.9, 8 fusions 73.4 AP (W32 from scratch, Table 6)",
+      "sourceQuote": "(c) X X X 73.4",
+      "sourceLocator": "Table 6; §4.4",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "ImageNet pretraining adds +1.0 AP on COCO val for W32 (73.4 -> 74.4)",
+      "sourceQuote": "is 1.0 points for HRNet-W32",
+      "sourceLocator": "§4.1 Results on the validation set",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "At 384x288, W32 outperforms SimpleBaseline-ResNet152 by 1.5 AP at ~45% of the GFLOPs",
+      "sourceQuote": "W48 attain 1.5 and 2.0 points gain in terms of AP at 45%",
+      "sourceLocator": "§4.1",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "W32 74.4 vs SimpleBaseline-ResNet152 72.0 at 256x192 at substantially lower compute",
+      "sourceQuote": "SimpleBaseline [72] ResNet-152 Y 256 × 192 68.6M 15.7 72.0",
+      "sourceLocator": "Table 1",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Against SimpleBaseline-ResNet-50 the margin is 4.0 points at 256x192, widening to 6.3 points at 128x96 input (§4.4, Figure 6)",
+      "sourceQuote": "the improvement is 4.0 points for 256 × 192 and 6.3 points",
+      "sourceLocator": "§4.4 Representation resolution; Figure 6",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "HRNetV2 head: upsample all four streams to 1/4 resolution, concatenate (15C channels), 1x1 convolution",
+      "sourceQuote": "representations, followed by a 1 × 1 convolution to mix the",
+      "sourceLocator": "§3.3 Representation Head",
+      "sourceId": "wang2020-hrnet-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "For segmentation an additional 4x bilinear upsample restores full input resolution",
+      "sourceQuote": "pled (4 times) to the input size by bilinear upsampling for",
+      "sourceLocator": "§3 Instantiation",
+      "sourceId": "sun2019-hrnetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "HRNetV2p: project to 256 channels via 1x1 conv",
+      "sourceQuote": "tion to 256, similar to FPN [62], through a 1×1 convolution",
+      "sourceLocator": "§3 Instantiation",
+      "sourceId": "sun2019-hrnetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "HRNetV2p: 1x1 to 256 channels, then downsampled by average pooling into five pyramid levels (as in FPN)",
+      "sourceQuote": "resolution representation with average pooling to multiple",
+      "sourceLocator": "§3 Modification",
+      "sourceId": "sun2019-hrnetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "HRNetV2p head - V2 output downsampled to 5 pyramid levels",
+      "sourceQuote": "Same as FPN [63], we also use 5 levels.",
+      "sourceLocator": "footnote 4, §4.2",
+      "sourceId": "sun2019-hrnetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "HRNet-C classification head first reported in the sun2019-hrnetv2 appendix and reprinted in the 2020 TPAMI journal; classification variants W18/W30/W40/W44/W76/W96",
+      "sourceQuote": "The proposed method is named HRNet-Wx-C.",
+      "sourceLocator": "Appendix: Network Pretraining; Table 14",
+      "sourceId": "sun2019-hrnetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "HRNet-C head: per-resolution bottlenecks to 128/256/512/1024, then cascaded stride-2 3x3 convolutions adding each map into the next lower resolution to reach 1024 channels; 1x1 to 2048; global average pool",
+      "sourceQuote": "resolution representation by a 2-strided 3 × 3 convolution outputting 256 channels and add it to the representation of the",
+      "sourceLocator": "Appendix B",
+      "sourceId": "wang2020-hrnet-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "ImageNet recipe: 224x224 single-crop, SGD Nesterov 0.9, weight decay 1e-4, LR 0.1 /10 at 30/60/90, 100 epochs, batch 256",
+      "sourceQuote": "with a weight decay of 0.0001 and a Nesterov momentum of 0.9.",
+      "sourceLocator": "Appendix B",
+      "sourceId": "wang2020-hrnet-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "HRNet-W44-C (21.9M, 3.90 GFLOPs) 23.0% vs ResNet-50 (25.6M, 3.82) 23.3%; HRNet-W76-C (40.8M, 7.30) 21.5% vs ResNet-101 (44.6M, 7.30) 21.6%",
+      "sourceQuote": "HRNet-W44-C 21.9M 3.90 23.0% 6.5%",
+      "sourceLocator": "Table 15",
+      "sourceId": "wang2020-hrnet-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "HRNet-W18-C (21.3M, 3.99 GFLOPs) 23.1% top-1 vs ResNet-38 (28.3M, 3.80) 24.6%",
+      "sourceQuote": "HRNet-W18-C 21.3M 3.99 23.1% 6.5%",
+      "sourceLocator": "Table 15",
+      "sourceId": "wang2020-hrnet-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Classification-style tasks where global-context reasoning dominates do not benefit meaningfully from the high-resolution stream; notes: 'no clear accuracy gain'",
+      "sourceQuote": "that under similar #parameters and GFLOPs, our results are comparable to and slightly better than ResNets.",
+      "sourceLocator": "Appendix B",
+      "sourceId": "wang2020-hrnet-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Width nomenclature: W18/W30/W40/W44/W76/W96 for classification; W18/W32/W40/W48 for dense prediction",
+      "sourceQuote": "R-50 H-18 R-101 H-32 R-152 H-40 X-101 H-48",
+      "sourceLocator": "Table 5 (dense widths); Table 14 (classification widths)",
+      "sourceId": "sun2019-hrnetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Semantic segmentation training: Cityscapes 512x1024 crop; random flip; random scale [0.5, 2.0]",
+      "sourceQuote": "to 512 × 1024), random scaling in the range of [0.5, 2], and",
+      "sourceLocator": "§4.1 Cityscapes",
+      "sourceId": "sun2019-hrnetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "PASCAL Context (resized to 480x480)",
+      "sourceQuote": "we resize the images to 480×480 and set",
+      "sourceLocator": "§4.1 PASCAL context",
+      "sourceId": "sun2019-hrnetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Segmentation loss: per-pixel cross-entropy",
+      "sourceQuote": "with the softmax/MSE loss",
+      "sourceLocator": "§3 Instantiation",
+      "sourceId": "sun2019-hrnetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Segmentation optimiser: SGD with polynomial LR decay, 120K iterations, batch 12 on 4 GPUs with syncBN (Cityscapes)",
+      "sourceQuote": "size of 12 on 4 GPUs and syncBN.",
+      "sourceLocator": "§4.1 Cityscapes",
+      "sourceId": "sun2019-hrnetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Cityscapes val single-scale no-flip mIoU HRNetV2-W48 81.1 (sun2019-hrnetv2 Table 1)",
+      "sourceQuote": "Our approach HRNetV2-W48 65.9M 747.3 81.1",
+      "sourceLocator": "Table 1",
+      "sourceId": "sun2019-hrnetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "PASCAL Context test 59-class HRNetV2-W48 54.0 mIoU vs EncNet 52.6 (sun2019-hrnetv2 Table 3)",
+      "sourceQuote": "Our approach HRNetV2-W48 54.0 48.3",
+      "sourceLocator": "Table 3",
+      "sourceId": "sun2019-hrnetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "HRNetV2-W48 81.1 vs DeepLabv3+ 79.6 using roughly half the GFLOPs (747.3 vs 1444.6) (sun2019-hrnetv2 Tables 1 and 3)",
+      "sourceQuote": "Our approach HRNetV2-W48 65.9M 747.3 81.1",
+      "sourceLocator": "Table 1",
+      "sourceId": "sun2019-hrnetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Detection recipe: MMDetection, Faster R-CNN / Mask R-CNN, 2x schedule (24 epochs), shorter edge 800, horizontal flip (journal §6)",
+      "sourceQuote": "are resized such that the shorter edge is 800 pixels",
+      "sourceLocator": "§6; Table 8 caption ('1× = 12e, 2× = 24e')",
+      "sourceId": "wang2020-hrnet-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "HRNetV2p-W32 outperforms ResNet-101-FPN; HRNetV2p-W40 outperforms ResNet-152-FPN (Faster R-CNN, 2x, COCO)",
+      "sourceQuote": "putation complexity: HRNetV2p-W32 vs. ResNet-101-FPN,",
+      "sourceLocator": "§6; Table 11",
+      "sourceId": "wang2020-hrnet-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "V1h control (V1 head with widened 1x1 to match V2 dimension) gives marginal improvement over V1 but far less than V2 (sun2019-hrnetv2 §4.4)",
+      "sourceQuote": "the variant achieves slight improvement to HRNetV1",
+      "sourceLocator": "§4.4 Empirical Analysis; Figure 4",
+      "sourceId": "sun2019-hrnetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Encode-then-decode designs (Stacked Hourglass, SimpleBaseline with transposed convolutions, CPN) recover resolution by upsampling; HRNet keeps high resolution throughout",
+      "sourceQuote": "Hourglass [40]. (b) Cascaded pyramid networks [11]. (c) SimpleBaseline [72]: transposed convolutions for low-to-high processing.",
+      "sourceLocator": "Figure 2 caption",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "The high-resolution (1/4-input) stream is never discarded",
+      "sourceQuote": "the resolution to 1/4. The 1st stage contains 4 residual units",
+      "sourceLocator": "§3 Instantiation",
+      "sourceId": "sun2019-hrnetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Same backbone reused for pose, segmentation, instance segmentation, face alignment, detection; 'position-sensitive task' claim",
+      "sourceQuote": "position-sensitive vision problems, such as human pose estimation,",
+      "sourceLocator": "Abstract",
+      "sourceId": "wang2020-hrnet-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "HRNetV2p plugs into two-stage detection frameworks as a backbone replacement",
+      "sourceQuote": "Faster R-CNN object detection framework and its extended",
+      "sourceLocator": "§1",
+      "sourceId": "sun2019-hrnetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Memory is comparable to or lower than ResNet-based baselines for pose and segmentation, and slightly higher for detection training (HRNetV2p-W32 8.5G vs ResNet-101 5.4G) (journal Tables 17-19)",
+      "sourceQuote": "(1) The HRNet consumes smaller memory for both training and inference for",
+      "sourceLocator": "Appendix C, Table 17 caption; §7 Discussions",
+      "sourceId": "wang2020-hrnet-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Heatmaps read from the lowest-resolution branch alone score below 10 AP at 256x192 input, so the high-resolution branch is necessary (§4.4)",
+      "sourceQuote": "work outputs four response maps from high-to-low solu",
+      "sourceLocator": "§4.4 Representation resolution",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "The smallest width the HRNet papers report is W18; the W18-small variant (HRNet-W18-C-Small-v2) used by RITM is not reported in them",
+      "sourceQuote": "work we employ HRNet-W18-C-Small-v2, HRNet-W18-C, HRNet-W32-C, referring to them as HRNet-18s, HRNet-",
+      "sourceLocator": "RITM §5 Segmentation backbones",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "implementations[0]: official repo leoxiaobin/deep-high-resolution-net.pytorch, framework pytorch",
+      "sourceQuote": "available at https://github.com/leoxiaobin/",
+      "sourceLocator": "Abstract",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "relation feeds_into ritm-interactive-segmentation (confidence high)",
+      "sourceQuote": "We consider the DeepLabV3+ [32] and HRNet+OCR [33, 34] semantic segmentation architectures as a backbone",
+      "sourceLocator": "§3.1",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "relation compared_with resnet (confidence medium); caution: 'Peer backbone choice; HRNet keeps a 1/4-resolution stream for dense prediction at similar or lower memory than ResNet baselines (journal Tables 17-18).'",
+      "sourceQuote": "(1) The HRNet consumes smaller memory for both training and inference for",
+      "sourceLocator": "Appendix C, Table 17 caption",
+      "sourceId": "wang2020-hrnet-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Top-down single-person setting: keypoints are estimated on person-detector crops, and params/FLOPs exclude the detector (sun2019-hrnet, Table 2 caption, §4.1)",
+      "sourceQuote": "detection and keypoint grouping are not included.",
+      "sourceLocator": "Table 2 caption; §4.1 Testing",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "PASCAL Context test 59-class 54.0 mIoU, six-scale + flip testing",
+      "sourceQuote": "our approach and other approaches using six scales and flipping.",
+      "sourceLocator": "§4.1 PASCAL context",
+      "sourceId": "sun2019-hrnetv2",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c011",
+      "claim": "(k - i) consecutive stride-2 3x3 convolutions for i<k; upsample by factor 2^{i-k} for i>k",
+      "sourceQuote": "two consecutive strided 3 × 3 convolutions",
+      "sourceLocator": "§3 Repeated multi-scale fusion",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true,
+      "note": "Source gives 1 conv for 2x and 2 consecutive for 4x; generalisation to (k-i) convs and factor 2^{i-k} follows from resolution index r having resolution 1/2^{r-1}. Correct."
+    },
+    {
+      "id": "c042",
+      "claim": "ImageNet top-1 advantage over ResNet at matched FLOPs is at most 1.6 pp across all tested widths",
+      "sourceQuote": "ResNet-106 64.9M 11.1 22.7% 6.4%",
+      "sourceLocator": "Table 15",
+      "sourceId": "wang2020-hrnet-journal",
+      "quoteVerified": true,
+      "note": "Fixed. Check of Table 15 differences: 1.5, 1.4, 1.6, 0.3, 0.1, 0.2 -> max 1.6 pp. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c016",
+      "claim": "Downsample/upsample BN and ReLU placement (ReLU omitted on the final step) and the BN-ReLU around the HRNetV2 head's 1x1 are labelled 'implementation conventions of the official code, not stated in the paper'",
+      "location": "body Architecture a(X_i,k) list; HRNetV2 head equation",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Now explicitly attributed as an implementation convention, as proposed. 'Not stated in the paper' is correct. Whether these are the official code's conventions cannot be checked: the repo is not cached.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c063",
+      "claim": "implementations[0]: commit 6f69e46..., license MIT; 'Official PyTorch release by co-author Bin Xiao; widely ported (mmsegmentation, mmdetection, timm); HRNet-Maintainers organisation'",
+      "location": "frontmatter implementations; body Implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "No cached source gives the commit, licence, repo ownership, ports or organisation name. The journal mentions only github.com/HRNet and MMDetection. Needs the repo itself.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c065",
+      "claim": "relation feeds_into focalclick (confidence high); caution unchanged",
+      "location": "frontmatter relations[1]",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "could be any segmentation network [4, 28, 32, 41, 47] for",
+      "sourceLocator": "§3 Coarse segmentation",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true,
+      "note": "The caution is accurate: three HRNet variants (hrnet18s-S1/S2, hrnet32-S2) of six; S1 128x128 and S2 256x256 inputs; S2 'suitable for CPU laptops'. But FocalClick treats the Segmentor as interchangeable ('could be any segmentation network') and picks HRNet+OCR and SegFormer as examples 'to show the universality of our pipeline'. So HRNet is a plug-in choice, not a building block the method was conceived around, and 'high' confidence is not earned under the feeds_into rule. Unchanged in the fix round.",
+      "proposedFix": "Lower confidence to low/medium and add a caution that FocalClick is Segmentor-agnostic (HRNet is one of two example backbones), or drop the edge.",
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "batch 5, after two fix rounds"
+}

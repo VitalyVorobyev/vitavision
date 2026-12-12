@@ -1,0 +1,578 @@
+{
+  "slug": "loftr",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "af9ec381af22eb623a5b867dec69bcba7ec6772c691be8cc53ef9bb35f904ffe",
+  "sources": [
+    {
+      "id": "sun2021-loftr",
+      "cacheFile": "docs/papers/.cache/sun2021-loftr.txt",
+      "cacheHash": "250e0f09e87c58dbe3b92493d3b0bdf2bee050c63278fe88314a81b308f3449e"
+    },
+    {
+      "id": "sun2021-loftr",
+      "cacheFile": "docs/papers/.cache/sun2021-loftr.html",
+      "cacheHash": "fc3f952255db8584f379f8dc7bb3d703a231c09d870a85db82382e4212d3452d"
+    },
+    {
+      "id": "sun2021-loftr",
+      "cacheFile": "docs/papers/.cache/sun2021-loftr.pdf",
+      "cacheHash": "d2f18e76fd92f234362f72d01ecf99d37d144f488360aca809bdeefed7fd2cef"
+    },
+    {
+      "id": "sarlin2020-superglue",
+      "cacheFile": "docs/papers/.cache/sarlin2020-superglue.txt",
+      "cacheHash": "0efdf9b766727361715c7bc58b73b91915f27ff57d316fd4cfd8e08c467004d5"
+    },
+    {
+      "id": "sarlin2020-superglue",
+      "cacheFile": "docs/papers/.cache/sarlin2020-superglue.html",
+      "cacheHash": "731308d88b71a824ed99e06ea69e9024bd8be29844f3ad2937b75fe4dc93091b"
+    },
+    {
+      "id": "sarlin2020-superglue",
+      "cacheFile": "docs/papers/.cache/sarlin2020-superglue.pdf",
+      "cacheHash": "ecda479b69be527724305cd748869f450fc635b9718d198e4e8c59a5ba8c5543"
+    },
+    {
+      "id": "detone2018-superpoint",
+      "cacheFile": "docs/papers/.cache/detone2018-superpoint.txt",
+      "cacheHash": "0733e653f8b37ca11c0a74ae7f0074a38dc3ce88d7498d866250b9fe3668b882"
+    },
+    {
+      "id": "detone2018-superpoint",
+      "cacheFile": "docs/papers/.cache/detone2018-superpoint.html",
+      "cacheHash": "50dbd58d022cbd7f27c8f0fc32f51d84967023bcff22aab045c043dcc52c44b2"
+    },
+    {
+      "id": "detone2018-superpoint",
+      "cacheFile": "docs/papers/.cache/detone2018-superpoint.pdf",
+      "cacheHash": "69ec3dfaab5d6b6a4f6b21379c47d657b8889150811637684a39a487c813be62"
+    },
+    {
+      "id": "potje2024-xfeat",
+      "cacheFile": "docs/papers/.cache/potje2024-xfeat.txt",
+      "cacheHash": "bde7ee8550a16d9d97cc1f54d46090f71339a8a7005a656327369223657bf533"
+    },
+    {
+      "id": "potje2024-xfeat",
+      "cacheFile": "docs/papers/.cache/potje2024-xfeat.html",
+      "cacheHash": "181091c44886cf5ab18c5b0f9a0a11e48377f053199924fa97f8cf5167997bef"
+    },
+    {
+      "id": "potje2024-xfeat",
+      "cacheFile": "docs/papers/.cache/potje2024-xfeat.pdf",
+      "cacheHash": "cbd26c13d29aafdcfc473f6eeba870ccc90325b264e5b974acff7fbc3a56ef43"
+    },
+    {
+      "id": "lindenberger2023-lightglue",
+      "cacheFile": "docs/papers/.cache/lindenberger2023-lightglue.txt",
+      "cacheHash": "0ddde9eab2c3600675cc2477af343e1e29cab5312d116f2dce1206dd2f8cfc0a"
+    },
+    {
+      "id": "lindenberger2023-lightglue",
+      "cacheFile": "docs/papers/.cache/lindenberger2023-lightglue.html",
+      "cacheHash": "f1d4ac0f3d81c6f0d1bc8a1f5990fb66f867b170287bd8fbf71db1ec52f971e3"
+    },
+    {
+      "id": "lindenberger2023-lightglue",
+      "cacheFile": "docs/papers/.cache/lindenberger2023-lightglue.pdf",
+      "cacheHash": "2d77fcdfdc38cc4704bee343092502f819e9c7119ca4fd907ef10f2efa47891f"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.txt",
+      "cacheHash": "0f1be1d5737f27511355591fc9e1aca3946715bc647b2e15b12f539d499b0257"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.html",
+      "cacheHash": "f985001547df5c5d0246c0bbf0e6f2a1c1ae9d44acd72fe790a67fb067bef998"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.pdf",
+      "cacheHash": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+    },
+    {
+      "id": "katharopoulos2020-linear-attention",
+      "cacheFile": "docs/papers/.cache/katharopoulos2020-linear-attention.txt",
+      "cacheHash": "75798aec2b542e20eeac8bf3c1f6a40d962adbeab16c07a0023a860235e41fa5"
+    },
+    {
+      "id": "katharopoulos2020-linear-attention",
+      "cacheFile": "docs/papers/.cache/katharopoulos2020-linear-attention.html",
+      "cacheHash": "256190b1c53e337ec5454c9d6acdc87ac0f9b863fedb9a2b11a163c95d9895c8"
+    },
+    {
+      "id": "katharopoulos2020-linear-attention",
+      "cacheFile": "docs/papers/.cache/katharopoulos2020-linear-attention.pdf",
+      "cacheHash": "2e655ef4a8d85428b576c8e0827d68f1c97950318ba03c9887c5b019a9a332fd"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 44,
+    "derived": 6,
+    "mismatch": 1,
+    "not-in-source": 0,
+    "unverifiable": 2
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Detector-free dense feature matcher: shared CNN backbone produces coarse and fine feature maps, a Linear Transformer with interleaved self- and cross-attention establishes confidence-thresholded mutual nearest-neighbour correspondences, and a fine module refines each match to sub-pixel accuracy.",
+      "sourceQuote": "The matches in Pc are selected according to the confidence threshold and mutual-nearest-neighbor",
+      "sourceLocator": "Fig. 2 caption",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "§3 four sub-modules: (1) FPN-ResNet backbone → coarse maps at 1/8, fine maps at 1/2",
+      "sourceQuote": "We use a standard convolutional architecture with FPN",
+      "sourceLocator": "§3.1",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Section locators in sources.notes: '§3.3 score matrix', '§3.6 runtime 116 ms (DS) / 130 ms (OT)', '§3.6 training: 64 GTX 1080Ti GPUs, 24 h (ScanNet)'",
+      "sourceQuote": "3.3 Establishing Coarse-level Matches",
+      "sourceLocator": "§3.3; §3.6",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "§4.2 MegaDepth (Table 3) pose AUC@10° improves SuperGlue by 13%, DRC-Net by 61%.",
+      "sourceQuote": "LoFTR outperforms the detector-free method DRC-Net by 61% at AUC@10°",
+      "sourceLocator": "§4.2 'Results of Outdoor Pose Estimation', Table 3 (MegaDepth)",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "coarse matching via dual-softmax (LoFTR-DS) or Sinkhorn (LoFTR-OT, 3 iters) + MNN + confidence threshold",
+      "sourceQuote": "Under the optimal transport setup, we use three sinkhorn iterations",
+      "sourceLocator": "§3.6",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Input: a pair of images $(I^A, I^B)$.",
+      "sourceQuote": "Given the image pair",
+      "sourceLocator": "§3",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "consumed by pose estimators, SfM pipelines, or visual localisation engines",
+      "sourceQuote": "including structure from motion (SfM), simultaneous localization and mapping (SLAM), visual localization",
+      "sourceLocator": "§1",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Output: a set of matched positions $\\mathcal{M}_f = \\{(\\hat{i}, \\hat{j}')\\}$, where only the image-$B$ position $\\hat{j}'$ is refined to sub-pixel accuracy (the image-$A$ position stays on the $1/2$-resolution fine grid) ... a fine-level module refines each selected match to sub-pixel accuracy on image $B$.",
+      "sourceQuote": "with sub-pixel accuracy on",
+      "sourceLocator": "§3.4",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "The global attention mechanism allows the model to establish correspondences in low-texture and homogeneous regions where repeatability-based keypoint detectors fail to find interest points.",
+      "sourceQuote": "The global receptive field provided by Transformer enables our method to produce dense matches in low-texture areas",
+      "sourceLocator": "Abstract",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Family & shape. CNN (FPN) feature extractor followed by Transformer encoder layers with self- and cross-attention.",
+      "sourceQuote": "(a) Transformer encoder layer.",
+      "sourceLocator": "§3.1; Fig. 3(a)",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Stage 1 extracts coarse feature maps at 1/8 resolution and fine feature maps at 1/2 resolution via a shared CNN backbone (ResNet-like with FPN structure).",
+      "sourceQuote": "The local feature CNN uses a modified version of ResNet-18",
+      "sourceLocator": "§3.6; §3.1",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "2D sinusoidal positional encoding (DETR-style) is added once to the coarse maps at backbone output.",
+      "sourceQuote": "Different from DETR, we only add them to the backbone output once.",
+      "sourceLocator": "§3.2 Positional Encoding",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "The coarse maps are flattened to 1D sequences and processed by $N_c$ interleaved self-attention and cross-attention layers.",
+      "sourceQuote": "The coarse feature maps are flattened to 1-D vectors and added with the",
+      "sourceLocator": "Fig. 2 caption; §3.2 (N_c = 4, §3.6)",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "To reduce complexity from $O(N^2)$ to $O(N)$, each attention operation uses the linear-attention kernel $\\phi(\\cdot) = \\mathrm{elu}(\\cdot) + 1$ introduced by Katharopoulos et al.",
+      "sourceQuote": "\\phi\\left(x\\right)=\\text{elu}(x)+1",
+      "sourceLocator": "§3.2 eq. (7)",
+      "sourceId": "katharopoulos2020-linear-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "$\\mathrm{Attention}(Q, K, V)_i = \\frac{\\phi(Q_i)^\\top\\bigl(\\phi(K)^\\top V\\bigr)}{\\phi(Q_i)^\\top \\sum_j \\phi(K_j)}$",
+      "sourceQuote": "V^{\\prime}_{i}=\\frac{\\phi\\left(Q_{i}\\right)^{T}\\sum_{j=1}^{N}\\phi\\left(K_{j}\\right)V_{j}^{T}}{\\phi\\left(Q_{i}\\right)^{T}\\sum_{j=1}^{N}\\phi\\left(K_{j}\\right)}",
+      "sourceLocator": "Katharopoulos §3.2, eq. (5)",
+      "sourceId": "katharopoulos2020-linear-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "reducing per-sequence complexity from $O(N^2)$ to $O(N)$ when the feature dimension $D \\ll N$",
+      "sourceQuote": "the computation cost is reduced to",
+      "sourceLocator": "§3.2 Linear Transformer",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Self-attention layers aggregate context within one image; cross-attention layers aggregate context across the image pair. Outputs are context- and position-dependent representations.",
+      "sourceQuote": "passed through the LoFTR module to extract position and context dependent local features",
+      "sourceLocator": "§3.2",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "$\\mathcal{S}(i, j) = \\frac{1}{\\tau} \\cdot \\langle \\tilde{F}^A_{tr}(i),\\, \\tilde{F}^B_{tr}(j) \\rangle$, where $\\tau$ is a temperature parameter.",
+      "sourceQuote": "\\mathcal{S}\\left(i,j\\right)=\\frac{1}{\\tau}\\cdot\\langle\\tilde{F}_{tr}^{A}(i),\\tilde{F}_{tr}^{B}(j)\\rangle",
+      "sourceLocator": "§3.3",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "dual-softmax (LoFTR-DS) — applies row-wise and column-wise softmax and multiplies pointwise to form the confidence matrix $\\mathcal{P}_c$",
+      "sourceQuote": "\\mathcal{P}_{c}(i,j)=\\operatorname{softmax}\\left(\\mathcal{S}\\left(i,\\cdot\\right)\\right)_{j}\\cdot\\operatorname{softmax}\\left(\\mathcal{S}\\left(\\cdot,j\\right)\\right)_{i}",
+      "sourceLocator": "§3.3 eq. (3)",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "optimal transport (LoFTR-OT) — applies the Sinkhorn algorithm with 3 iterations",
+      "sourceQuote": "Under the optimal transport setup, we use three sinkhorn iterations",
+      "sourceLocator": "§3.6",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Coarse matches $\\mathcal{M}_c$ are selected by a confidence threshold combined with a mutual-nearest-neighbour (MNN) criterion.",
+      "sourceQuote": "and further enforce the mutual nearest neighbor (MNN) criteria",
+      "sourceLocator": "§3.3 Match Selection",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Code snippet LinearAttention, captioned 'A simplified single-head linear attention (normaliser and feed-forward sublayer omitted; the paper's encoder layer, Fig. 3(a), is multi-head attention, Cat&Linear&Norm, concatenation with the input, and Feed-Forward&Norm)': q from x, k,v from source, phi=elu+1, kv=einsum('bmd,bme->bde'), out=einsum('bnd,bde->bne'), return x + to_out(out)",
+      "sourceQuote": "Cat&Linear&Norm",
+      "sourceLocator": "Fig. 3(a)",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "For each coarse match, a $w \\times w$ window is cropped from the fine feature maps. A smaller LoFTR module ($N_f = 1$) transforms both windows; the centre feature of the $A$ window is correlated with every feature of the $B$ window to give a $w \\times w$ heatmap ($w = 5$), whose expectation gives the refined position $\\hat{j}'$ on image $B$, yielding $\\mathcal{M}_f$.",
+      "sourceQuote": "A smaller LoFTR module then transforms the cropped features within each window by",
+      "sourceLocator": "§3.4; §3.6 (N_f = 1, w = 5)",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "The indoor model is trained on ScanNet; the outdoor model on MegaDepth — the same protocol as SuperGlue.",
+      "sourceQuote": "We train the indoor model of LoFTR on the ScanNet",
+      "sourceLocator": "§3.6",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Ground-truth coarse matches are derived from camera poses and depth maps: mutual nearest neighbours of the 1/8-resolution grids projected through known depth.",
+      "sourceQuote": "The distance between two grids is measured by the re-projection distance of their central locations.",
+      "sourceLocator": "§3.5 Coarse-level Supervision",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "The coarse loss is negative log-likelihood on $\\mathcal{P}_c$ over $\\mathcal{M}_c^{gt}$ (NLL for dual-softmax; same formulation as SuperGlue for OT).",
+      "sourceQuote": "With the optimal transport layer, we use the same loss formulation as in",
+      "sourceLocator": "§3.5 eq. (5)",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "The fine loss is an $\\ell_2$ loss on the refined position $\\hat{j}'$, weighted by the inverse total variance $1/\\sigma^2(\\hat{i})$ of the heatmap so uncertain predictions contribute less.",
+      "sourceQuote": "\\mathcal{L}_{f}=\\frac{1}{\\lvert\\mathcal{M}_{f}\\rvert}\\sum_{(\\hat{i},\\hat{j}^{\\prime})\\in\\mathcal{M}_{f}}\\frac{1}{\\sigma^{2}(\\hat{i})}\\left\\|\\hat{j}^{\\prime}-\\hat{j}^{\\prime}_{gt}\\right\\|_{2}",
+      "sourceLocator": "§3.5 eq. (6)",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Training runs end-to-end from random initialisation on 64 GTX 1080Ti GPUs, converging in 24 hours on ScanNet.",
+      "sourceQuote": "The entire model is trained end-to-end with randomly initialized weights.",
+      "sourceLocator": "§3.6",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Images are resized to 840 long-side for training on MegaDepth and to 640×480 for ScanNet; MegaDepth evaluation uses 1200 long-side.",
+      "sourceQuote": "All images and depth maps are resized to 640 × 480.",
+      "sourceLocator": "§4.2 Datasets",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Headline results: on MegaDepth outdoor relative pose estimation (Table 3), LoFTR improves AUC@10° by 13% over SuperGlue and by 61% over DRC-Net.",
+      "sourceQuote": "LoFTR outperforms SuperGlue by a large margin (13% at AUC@10°)",
+      "sourceLocator": "§4.2 Results of Outdoor Pose Estimation, Table 3",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "On HPatches homography estimation, LoFTR-DS achieves state-of-the-art AUC across the @3 px, @5 px, and @10 px corner-error thresholds.",
+      "sourceQuote": "LoFTR notably outperforms other baselines under all error thresholds by a significant margin",
+      "sourceLocator": "§4.1, Table 1",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Runtime: 116 ms per 640×480 image pair for LoFTR-DS, 130 ms for LoFTR-OT (3 Sinkhorn iterations), measured on RTX 2080Ti.",
+      "sourceQuote": "the model runs at 130 ms",
+      "sourceLocator": "§3.6",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Indoor and outdoor weights are distributed separately.",
+      "sourceQuote": "We train the indoor model of LoFTR on the ScanNet",
+      "sourceLocator": "§3.6",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Replaces the conventional detect-describe-match pipeline with an end-to-end dense matching architecture that requires no keypoint detector at any stage.",
+      "sourceQuote": "Instead of performing image feature detection, description, and matching sequentially",
+      "sourceLocator": "Abstract",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Cross-attention ... enabling matches in textureless regions where CNN-based detectors find no repeatable interest points — a persistent blind spot of classical and learned detector-based methods since SIFT.",
+      "sourceQuote": "a feature detector may fail to extract enough interest points that are repeatable between images",
+      "sourceLocator": "§1",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Coarse-to-fine refinement combines Transformer-style global reasoning at 1/8 resolution with sub-pixel correlation-based refinement at 1/2 resolution",
+      "sourceQuote": "we use a correlation-based approach for this purpose",
+      "sourceLocator": "§3.4",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "On MegaDepth outdoor relative pose estimation, LoFTR improves AUC@10° by 13% over SuperGlue and by 61% over DRC-Net (§4.2, Table 3).",
+      "sourceQuote": "LoFTR outperforms the detector-free method DRC-Net by 61% at AUC@10°",
+      "sourceLocator": "§4.2, Table 3",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Strong in ... low-texture surfaces, wide-baseline indoor scenes (ScanNet), and outdoor landmark scenes with illumination variation (MegaDepth).",
+      "sourceQuote": "This dataset contains image pairs with wide baselines and extensive texture-less regions.",
+      "sourceLocator": "§4.2 Datasets; Fig. 5",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Slower per pair than sparse SuperPoint+SuperGlue at modest keypoint counts: 116 ms (LoFTR-DS) or 130 ms (LoFTR-OT) per 640×480 pair on RTX 2080Ti, whereas SuperGlue at 512 keypoints runs at approximately 69 ms on GTX 1080.",
+      "sourceQuote": "It is competitive with dense matchers for a fraction of the inference time",
+      "sourceLocator": "LightGlue Table 2",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "The newer SuperPoint+LightGlue widens this gap further — Lindenberger et al. Fig. 1 reports accuracy approaching LoFTR at about 8× the speed in typical outdoor conditions.",
+      "sourceQuote": "delivers an accuracy closer to the dense matcher LoFTR at an 8",
+      "sourceLocator": "LightGlue Fig. 1 caption",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "References 1–5: LoFTR (Sun, Shen, Wang, Bao, Zhou; arXiv 2104.00680), SuperGlue, SuperPoint, XFeat (Potje, Cadar, Araujo, Martins, Nascimento; arXiv 2404.19174), LightGlue (Lindenberger, Sarlin, Pollefeys; arXiv 2306.13643)",
+      "sourceQuote": "arXiv:2104.00680v1",
+      "sourceLocator": "LoFTR p.1",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "relation compared_with lightglue (confidence high); caution: 'Different paradigm: LoFTR is detector-free dense; LightGlue is detector-based sparse with adaptive depth. LoFTR wins in textureless regions; LightGlue on speed (~8× faster, Lindenberger Fig. 1).'",
+      "sourceQuote": "LightGlue is competitive with dense matchers like LoFTR.",
+      "sourceLocator": "LightGlue Fig. 1; Table 1; Table 2",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "The denominator is the per-query normaliser of Katharopoulos et al. (eq. 5)",
+      "sourceQuote": "\\displaystyle V^{\\prime}_{i}=\\frac{\\phi\\left(Q_{i}\\right)^{T}\\sum_{j=1}^{N}\\phi\\left(K_{j}\\right)V_{j}^{T}}{\\phi\\left(Q_{i}\\right)^{T}\\sum_{j=1}^{N}\\phi\\left(K_{j}\\right)}",
+      "sourceLocator": "Katharopoulos §3.2, eq. (5)",
+      "sourceId": "katharopoulos2020-linear-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "LoFTR's Fig. 3(c) omits the scale factor for simplicity.",
+      "sourceQuote": "The scale factor is omitted for simplicity.",
+      "sourceLocator": "Fig. 3 caption",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c016",
+      "claim": "the key–value product $\\phi(K)^\\top V \\in \\mathbb{R}^{D \\times D}$ is computed once and shared across all queries",
+      "sourceQuote": "once and reuse them for every",
+      "sourceLocator": "Katharopoulos §3.2",
+      "sourceId": "katharopoulos2020-linear-attention",
+      "quoteVerified": true,
+      "note": "With phi(K) in R^{N x D} and V in R^{N x D}, phi(K)^T V is D x D; it does not depend on the query index, so it is computed once. Correct."
+    },
+    {
+      "id": "c034",
+      "claim": "The LoFTR module operates on sequences of length $N = (H/8)(W/8)$; at 640×480, $N = 4800$",
+      "sourceQuote": "the coarse-level features at",
+      "sourceLocator": "§3.1",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true,
+      "note": "Fixed. (640/8)(480/8) = 80 × 60 = 4800; coarse features at 1/8 of the image dimension (§3.1). Correct."
+    },
+    {
+      "id": "c043",
+      "claim": "Coarse matching forms a full $N_A \\times N_B$ score matrix ($N = HW/64$), so memory grows quadratically with image area even though the linear-attention layers are $O(N)$. At 640×480 the coarse sequence length is 4800.",
+      "sourceQuote": "\\mathcal{S}\\left(i,j\\right)=\\frac{1}{\\tau}\\cdot\\langle\\tilde{F}_{tr}^{A}(i),\\tilde{F}_{tr}^{B}(j)\\rangle",
+      "sourceLocator": "§3.3 eq. (2)-(3); §3.2",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true,
+      "note": "S is defined for every coarse pair (i, j) and dual-softmax normalises over both dimensions (eq. 3), so the full N_A×N_B matrix is formed: N = (H/8)(W/8) = HW/64, entries ∝ (HW)^2/4096 (4800² ≈ 23M at 640×480). Linear attention is O(N) per §3.2. Correct; the paper itself does not discuss this memory cost."
+    },
+    {
+      "id": "c044",
+      "claim": "SuperGlue at 512 keypoints runs at approximately 69 ms on GTX 1080.",
+      "sourceQuote": "For 512 and 1024 keypoints per image, SuperGlue runs at",
+      "sourceLocator": "SuperGlue App. C, Fig. 11",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true,
+      "note": "Fig. 11 caption continues '14.5 and 11.5 FPS'; 1000/14.5 = 69 ms; measured on 'NVIDIA GeForce GTX 1080 GPU'. Correct. This is the SuperGlue matcher only (excludes SuperPoint)."
+    },
+    {
+      "id": "c047",
+      "claim": "Two separate model weights exist for indoor (ScanNet) and outdoor (MegaDepth) scenes; inference-time domain mismatch between trained weights and scene type degrades performance.",
+      "sourceQuote": "indicates models trained on MegaDepth.",
+      "sourceLocator": "Table 2",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true,
+      "note": "Table 2 (ScanNet): LoFTR-OT† (MegaDepth-trained) 16.88/33.62/50.62 vs LoFTR-OT (ScanNet-trained) 21.51/40.39/57.96 AUC@5/10/20° — a drop of ~6.8 points at AUC@10°. Correct, though the paper itself frames the cross-dataset result as demonstrating 'the generalizability of our model across datasets'."
+    },
+    {
+      "id": "c054",
+      "claim": "Refinement only corrects within this window around the coarse match; a wrong coarse match stays wrong (§3.5, §3.6).",
+      "sourceQuote": "falls out of the local window of",
+      "sourceLocator": "§3.4; §3.5 Fine-level Supervision",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true,
+      "note": "ĵ′ is the expectation of a heatmap over the w×w window of B centred on ĵ (§3.4), so it cannot leave the window; training ignores pairs whose true location falls outside it (§3.5). Correct. Section cite: the window mechanism is §3.4 (§3.5/§3.6 give the loss and w = 5)."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c035",
+      "claim": "The paper does not report a parameter count.",
+      "location": "# Architecture, Complexity",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": null,
+      "note": "No parameter count appears in the cached main text (the ablation only mentions 'a comparable number of parameters'); the supplementary material, to which the paper defers training and timing details, is not cached.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c036",
+      "claim": "implementations[0]: official repo https://github.com/zju3dv/LoFTR @ df7ca80, pytorch, license Apache-2.0, weights_url Google Drive, weights_license Apache-2.0; 'Official PyTorch release with Apache-2.0 code and Apache-2.0 pretrained weights'; 'Apache-2.0 code and weights license — commercial deployment is unrestricted.'",
+      "location": "frontmatter implementations; # Implementations; # Assessment Strengths",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": null,
+      "note": "The paper says only 'Code is available at our project page: https://zju3dv.github.io/loftr/'. Repo URL, commit, framework, licences and weights URL are not covered by any cached source.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c050",
+      "claim": "relation compared_with xfeat (confidence high); caution: 'XFeat is later and lighter; LoFTR is the heavyweight reference for the detector-free paradigm.'",
+      "location": "frontmatter relations[0]",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "it fundamentally differs in its methodology from learned matchers, being only comparable to Patch2Pix",
+      "sourceLocator": "XFeat Appendix F",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true,
+      "note": "XFeat does benchmark against LoFTR (App. F Table 6: LoFTR 80.0 vs XFeat* 65.4 AUC@10°, 0.06 vs 1.33 pairs/s on CPU) and names dense matchers like LoFTR as the better choice 'for relative camera pose estimation in poorly textured scenes', so a practitioner-choice link is defensible. But the XFeat authors explicitly say XFeat* is comparable only to coarse-to-fine methods and is 'complementary to learned matchers'; XFeat is a local feature extractor, LoFTR a detector-free matcher. High confidence is not earned. Caution facts (later, lighter) are right.",
+      "proposedFix": "Keep compared_with but set confidence: medium; caution e.g. 'XFeat is a lightweight local-feature extractor (CPU-fast); LoFTR is a heavier detector-free matcher, more accurate on hard pairs.'",
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "batch 5, after two fix rounds"
+}

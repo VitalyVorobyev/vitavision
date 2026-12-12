@@ -1,0 +1,834 @@
+{
+  "slug": "superpoint",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "27155ea84f36d005c51d53049bcd67eb2bff5c33fa63d93e2b2a314a2a9ce256",
+  "sources": [
+    {
+      "id": "detone2018-superpoint",
+      "cacheFile": "docs/papers/.cache/detone2018-superpoint.txt",
+      "cacheHash": "0733e653f8b37ca11c0a74ae7f0074a38dc3ce88d7498d866250b9fe3668b882"
+    },
+    {
+      "id": "detone2018-superpoint",
+      "cacheFile": "docs/papers/.cache/detone2018-superpoint.html",
+      "cacheHash": "50dbd58d022cbd7f27c8f0fc32f51d84967023bcff22aab045c043dcc52c44b2"
+    },
+    {
+      "id": "detone2018-superpoint",
+      "cacheFile": "docs/papers/.cache/detone2018-superpoint.pdf",
+      "cacheHash": "69ec3dfaab5d6b6a4f6b21379c47d657b8889150811637684a39a487c813be62"
+    },
+    {
+      "id": "rosten2006-fast",
+      "cacheFile": "docs/papers/.cache/rosten2006-fast.txt",
+      "cacheHash": "1ea1d4ea513eb986208db2131d120287595e6ab3d78b95b5780278381ee801dc"
+    },
+    {
+      "id": "rosten2006-fast",
+      "cacheFile": "docs/papers/.cache/rosten2006-fast.pdf",
+      "cacheHash": "40886d4bd0993a48d46ee2e72312b9b79e8e1507ba6120cbe7fcb8d6d00a871c"
+    },
+    {
+      "id": "harris1988-corner",
+      "cacheFile": "docs/papers/.cache/harris1988-corner.txt",
+      "cacheHash": "ef1cdbe8a7203e5ddf0e76c9ef41a632b302b6ca63ef5c0b8ec2fa8baa72b599"
+    },
+    {
+      "id": "harris1988-corner",
+      "cacheFile": "docs/papers/.cache/harris1988-corner.pdf",
+      "cacheHash": "bcb99d041482940429b81fe7fa832670dc94099fb4eb8f9dad481b9b62842b0b"
+    },
+    {
+      "id": "shi-tomasi1994-features",
+      "cacheFile": "docs/papers/.cache/shi-tomasi1994-features.txt",
+      "cacheHash": "e8bc40e60ed5fe899ee30ac13e981c81ee28fe0a9a3cba8dee5534769d45562f"
+    },
+    {
+      "id": "shi-tomasi1994-features",
+      "cacheFile": "docs/papers/.cache/shi-tomasi1994-features.pdf",
+      "cacheHash": "644976855e1176f73d0b96a6684e80d8260b80cb8119b841b474a8057e368e6b"
+    },
+    {
+      "id": "lowe2004-sift",
+      "cacheFile": "docs/papers/.cache/lowe2004-sift.txt",
+      "cacheHash": "3deffd466c5bb52ce8544fc405c1533b95e3a0dcca4f7d7b8a43dc3ff79f64ad"
+    },
+    {
+      "id": "lowe2004-sift",
+      "cacheFile": "docs/papers/.cache/lowe2004-sift.pdf",
+      "cacheHash": "1353e3b23429c20b5245094f3d2132dc48a867c0c90263e12b2aabcf316b5184"
+    },
+    {
+      "id": "rublee2011-orb",
+      "cacheFile": "docs/papers/.cache/rublee2011-orb.txt",
+      "cacheHash": "bb6941516d6de3ee75dec21b3e9223cd27ed2b8ddc7716e132f253e3a57291e9"
+    },
+    {
+      "id": "rublee2011-orb",
+      "cacheFile": "docs/papers/.cache/rublee2011-orb.pdf",
+      "cacheHash": "1b2018118468edf9f29fea42ad1cf9579ff3cd63a7c4e836bfc18d16cacd95b7"
+    },
+    {
+      "id": "potje2024-xfeat",
+      "cacheFile": "docs/papers/.cache/potje2024-xfeat.txt",
+      "cacheHash": "bde7ee8550a16d9d97cc1f54d46090f71339a8a7005a656327369223657bf533"
+    },
+    {
+      "id": "potje2024-xfeat",
+      "cacheFile": "docs/papers/.cache/potje2024-xfeat.html",
+      "cacheHash": "181091c44886cf5ab18c5b0f9a0a11e48377f053199924fa97f8cf5167997bef"
+    },
+    {
+      "id": "potje2024-xfeat",
+      "cacheFile": "docs/papers/.cache/potje2024-xfeat.pdf",
+      "cacheHash": "cbd26c13d29aafdcfc473f6eeba870ccc90325b264e5b974acff7fbc3a56ef43"
+    },
+    {
+      "id": "sarlin2020-superglue",
+      "cacheFile": "docs/papers/.cache/sarlin2020-superglue.txt",
+      "cacheHash": "0efdf9b766727361715c7bc58b73b91915f27ff57d316fd4cfd8e08c467004d5"
+    },
+    {
+      "id": "sarlin2020-superglue",
+      "cacheFile": "docs/papers/.cache/sarlin2020-superglue.html",
+      "cacheHash": "731308d88b71a824ed99e06ea69e9024bd8be29844f3ad2937b75fe4dc93091b"
+    },
+    {
+      "id": "sarlin2020-superglue",
+      "cacheFile": "docs/papers/.cache/sarlin2020-superglue.pdf",
+      "cacheHash": "ecda479b69be527724305cd748869f450fc635b9718d198e4e8c59a5ba8c5543"
+    },
+    {
+      "id": "lindenberger2023-lightglue",
+      "cacheFile": "docs/papers/.cache/lindenberger2023-lightglue.txt",
+      "cacheHash": "0ddde9eab2c3600675cc2477af343e1e29cab5312d116f2dce1206dd2f8cfc0a"
+    },
+    {
+      "id": "lindenberger2023-lightglue",
+      "cacheFile": "docs/papers/.cache/lindenberger2023-lightglue.html",
+      "cacheHash": "f1d4ac0f3d81c6f0d1bc8a1f5990fb66f867b170287bd8fbf71db1ec52f971e3"
+    },
+    {
+      "id": "lindenberger2023-lightglue",
+      "cacheFile": "docs/papers/.cache/lindenberger2023-lightglue.pdf",
+      "cacheHash": "2d77fcdfdc38cc4704bee343092502f819e9c7119ca4fd907ef10f2efa47891f"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 65,
+    "derived": 9,
+    "mismatch": 2,
+    "not-in-source": 2,
+    "unverifiable": 3
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Fully-convolutional CNN that jointly detects interest points and computes 256-D descriptors in a single forward pass, trained without human annotations via Homographic Adaptation on synthetic shapes and MS-COCO images.",
+      "sourceQuote": "tions and associated descriptors in one forward pass. We",
+      "sourceLocator": "Abstract",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Shared VGG-style encoder of eight 3×3 convolutions with channel widths 64-64-64-64-128-128-128-128",
+      "sourceQuote": "eight 3x3 convolution layers sized 64-64-64-64-128-",
+      "sourceLocator": "§6",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "three poolings yield H_c = H/8, W_c = W/8 at the encoder output (§3.1)",
+      "sourceQuote": "encoder uses three max-pooling layers, letting us define",
+      "sourceLocator": "§3.1",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "a 2×2 max-pool after every pair of convolutions",
+      "sourceQuote": "Every two layers there is a 2x2 max pool layer.",
+      "sourceLocator": "§6",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Every conv layer is followed by ReLU + BatchNorm.",
+      "sourceQuote": "ReLU non-linear activation and BatchNorm",
+      "sourceLocator": "§6",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Each decoder head is a single 3×3 conv (256 channels) followed by a 1×1 conv to 65 (detector) or 256 (descriptor) channels.",
+      "sourceQuote": "256 units followed by a 1x1 convolution layer with 65 units",
+      "sourceLocator": "§6",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "A 65-channel softmax per cell — 64 positions inside an 8×8 image-cell plus a 65th \"no-keypoint\" dustbin class (§3.2)",
+      "sourceQuote": "regions of pixels plus an extra “no interest point” dustbin.",
+      "sourceLocator": "§3.2",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "No learned upsampling: the 64 spatial classes are reshaped into the 8×8 block via depth-to-space (\"pixel shuffle\"), recovering the H×W resolution exactly.",
+      "sourceQuote": "This decoder has no parameters, and is known as",
+      "sourceLocator": "§3.2 footnote 1",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "A semi-dense 256-D map at the encoder resolution H/8 × W/8 is bicubic-upsampled to H × W and L2-normalised at every spatial position (§3.3).",
+      "sourceQuote": "cubic interpolation of the descriptor and then L2-normalizes",
+      "sourceLocator": "§3.3",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Inspired by UCN (Choy et al. 2016).",
+      "sourceQuote": "lar to UCN [3] to first output a semi-dense grid",
+      "sourceLocator": "§3.3",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Input: grayscale image I ∈ R^{H×W} ... In Eq. 1 below, X ∈ R^{H/8×W/8×65} denotes the detector-head output (§3.2).",
+      "sourceQuote": "coder maps the input image I ∈ RH×W to an intermediate",
+      "sourceLocator": "§3.1, §3.2",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "F̂(I; f_θ) = (1/N_h) Σ_{i=1}^{N_h} H_i^{-1} f_θ(H_i(I)) (Eq. 10)",
+      "sourceQuote": "tation is to perform an empirical sum over a sufficiently",
+      "sourceLocator": "§5.1 Eq. 10",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Apply N_h random homographies to an unlabelled image, run the current detector on each warped copy, back-project detections through the inverse homography, and aggregate",
+      "sourceQuote": "that applies random homographies to warped copies of the",
+      "sourceLocator": "§5",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Repeatability saturates at N_h = 100 — diminishing returns beyond that (§5.2).",
+      "sourceQuote": "experiments suggest that there is diminishing returns when",
+      "sourceLocator": "§5.2",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Synthetic Shapes (rendered triangles, quadrilaterals, lines, ellipses, cubes, checkerboards, stars)",
+      "sourceQuote": "dataset consists of rendered triangles, quadrilaterals, lines, cubes,",
+      "sourceLocator": "Fig. 9 caption; §4.1",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "with full supervision since corner ground truth is unambiguous on these primitives (§4)",
+      "sourceQuote": "sists of simple geometric shapes with no ambiguity in the",
+      "sourceLocator": "§1 / §4.1",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "200,000 iterations on-the-fly.",
+      "sourceQuote": "model is trained for 200,000 iterations of synthetic data.",
+      "sourceLocator": "§6",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "MS-COCO 2014 (80k grayscale images at 240 × 320) under Homographic Adaptation with N_h = 100",
+      "sourceQuote": "COCO 2014 [13] training dataset split which has 80,000",
+      "sourceLocator": "§6",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "(2) SuperPoint — ... Homographic Adaptation with N_h = 100 to generate pseudo-labels, then jointly train ... The labelling is repeated a second time using the model trained on the first-round labels (§5.3, §6).",
+      "sourceQuote": "from Section 5.2. We repeat the Homographic Adaptation a",
+      "sourceLocator": "§6, §5.3",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "L = L_p(X, Y) + L_p(X', Y') + λ L_d(D, D', S) (Eq. 1)",
+      "sourceQuote": "The final loss is the sum of two intermediate losses: one",
+      "sourceLocator": "§3.4 Eq. 1",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "λ = 0.0001",
+      "sourceQuote": "factor of λ = 0.0001 to balance the two losses.",
+      "sourceLocator": "§6",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "The detector loss L_p is a cell-wise cross-entropy over the 65 classes (Eq. 2–3)",
+      "sourceQuote": "convolutional cross-entropy loss over the cells",
+      "sourceLocator": "§3.4 Eqs. 2-3",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "the descriptor loss L_d is a hinge loss on cell-pair correspondences induced by the homography (Eq. 5–6)",
+      "sourceQuote": "We use a hinge loss with positive margin mp and",
+      "sourceLocator": "§3.4 Eqs. 4-6",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "margins m_p = 1, m_n = 0.2",
+      "sourceQuote": "margin mp = 1 and negative margin mn = 0.2. We use a",
+      "sourceLocator": "§6",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "class-balance weight λ_d = 250",
+      "sourceQuote": "use a weighting term of λd = 250 to keep the descriptor",
+      "sourceLocator": "§6",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Optimiser: Adam, lr = 0.001, batch 32.",
+      "sourceQuote": "sizes of 32 and the ADAM solver with default parameters of",
+      "sourceLocator": "§6",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Augmentation: Gaussian noise, motion blur, brightness changes.",
+      "sourceQuote": "augmentation techniques such as random Gaussian noise,",
+      "sourceLocator": "§6",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Inference: forward pass ~11 ms per image on Titan X GPU at 480 × 640; with descriptor sampling at N = 1000 detected points (~1.5 ms on CPU) the paper estimates ~13 ms in total → 70 FPS (§7.1).",
+      "sourceQuote": "to be about 13 ms or 70 FPS.",
+      "sourceLocator": "§7.1",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "descriptor sampling at N = 1000 detected points (~1.5 ms on CPU)",
+      "sourceQuote": "locations, which takes about 1.5 ms on a CPU implementa-",
+      "sourceLocator": "§7.1",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Among the methods it compares against (Table 1), the only one to jointly detect keypoints and compute descriptors in a single fully-convolutional forward pass over full images (not patches), with no human keypoint annotations and no SfM supervision",
+      "sourceQuote": "perPoint method is the only one to compute both interest points",
+      "sourceLocator": "Table 1 caption",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "LIFT requires SfM-derived labels",
+      "sourceQuote": "supervision from a classical SfM system",
+      "sourceLocator": "§2",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "SIFT uses handcrafted DoG ... SIFT's DoG + 128-D descriptor",
+      "sourceQuote": "using scale-space extrema in the difference-of-Gaussian function convolved with the image,",
+      "sourceLocator": "Lowe 2004 §3",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "ORB uses oFAST + rBRIEF",
+      "sourceQuote": "tests leading to the better descriptor rBRIEF, for which we",
+      "sourceLocator": "ORB §4",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "65-class cell softmax with dustbin as a parameter-free upsampling scheme that avoids the checkerboard artefacts of learned deconvolution (§3.2).",
+      "sourceQuote": "can introduce unwanted checkerboard artifacts [18], thus",
+      "sourceLocator": "§3.2",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Descriptor discriminability: NN mAP 0.821 on HPatches (all sequences, ε = 3 px, ≤ 1000 points) vs SIFT 0.694, LIFT 0.664, ORB 0.735 (Table 4).",
+      "sourceQuote": "SuperPoint .310 .684 .829 .581 1.158 .821 .470",
+      "sourceLocator": "Table 4",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Homography accuracy is comparable to SIFT rather than uniformly better: at the strictest threshold ε = 1 SIFT is better (.424 vs .310) likely because it localises at sub-pixel precision, while SuperPoint leads at ε = 3 and 5 (.684 vs .676, .829 vs .759; Table 4, §7.3).",
+      "sourceQuote": "SIFT .424 .676 .759 .495 0.833 .694 .313",
+      "sourceLocator": "Table 4; §7.3",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Real-time on GPU: 70 FPS at 480 × 640 on Titan X (§7.1)",
+      "sourceQuote": "pass and runs at 70 FPS on 480 × 640 images with a Titan X GPU.",
+      "sourceLocator": "Fig. 1 caption; §7.1",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Self-supervised — re-training on a new domain requires only unlabelled images and a re-run of Homographic Adaptation; no manual annotation.",
+      "sourceQuote": "a large set of unlabeled images from the target",
+      "sourceLocator": "§5",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Foundational influence: the two-head (shared encoder + 65-class detector + descriptor) design is the starting point for XFeat, which reuses SuperPoint's 65-class cell-softmax-with-dustbin keypoint parameterisation but on a separate keypoint branch rather than the shared encoder.",
+      "sourceQuote": "with a major difference. We introduce a novel approach",
+      "sourceLocator": "XFeat §3.2 Keypoint head",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "MLE 1.158 px on HPatches vs SIFT 0.833 px (Table 4).",
+      "sourceQuote": "SIFT .424 .676 .759 .495 0.833 .694 .313",
+      "sourceLocator": "Table 4",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "The integer-pixel softmax output has no subpixel correction (notes: \"SuperPoint outputs integer-pixel positions, no subpixel refinement\")",
+      "sourceQuote": "tra sub-pixel localization, while other methods do not per-",
+      "sourceLocator": "§7.3",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Fails on extreme in-plane rotation outside the training homography distribution (§7.3, Figure 8 caption: \"failure case … due to extreme in-plane rotation not seen in the training examples\")",
+      "sourceQuote": "to extreme in-plane rotation not seen in the training examples.",
+      "sourceLocator": "Fig. 8 caption",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "ORB's oFAST + rBRIEF handles this regime better.",
+      "sourceQuote": "rotation invariant and resistant to noise",
+      "sourceLocator": "ORB abstract",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Training-label density. Training labels keep at most one ground-truth point per 8 × 8 cell (footnote 2); the paper evaluates at N = 1000 points.",
+      "sourceQuote": "domly select one ground truth corner location.",
+      "sourceLocator": "§3.4 footnote 2",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "the paper evaluates at N = 1000 points",
+      "sourceQuote": "compute a maximum of 1000 points for all systems at",
+      "sourceLocator": "§7.3",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "XFeat (Potje 2024) is the direct architectural successor to SuperPoint, inheriting the 65-class cell-softmax-with-dustbin keypoint parameterisation; unlike SuperPoint, its keypoint head is a separate branch rather than a head on the shared encoder.",
+      "sourceQuote": "it separates keypoint detection into a distinct branch",
+      "sourceLocator": "XFeat Fig. 3 caption",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "XFeat's keypoint head operates on unfolded 8 × 8 raw-pixel blocks rather than the deep encoder output",
+      "sourceQuote": "1 × 1 convolutions on an 8 × 8 tensor-block-transformed image for fast processing.",
+      "sourceLocator": "XFeat Fig. 3 caption",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "XFeat: Featherweight, 6 basic blocks, channel widths {4, 8, 24, 64, 64, 128}",
+      "sourceQuote": "quence: {4, 8, 24, 64, 64, 128}, plus a fusion block for",
+      "sourceLocator": "XFeat §3.1",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Descriptor dim 256 (SuperPoint) vs 64 (XFeat)",
+      "sourceQuote": "XFeat extracts a keypoint heatmap K, a compact 64-D dense descriptor",
+      "sourceLocator": "XFeat Fig. 3 caption",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "XFeat: 27 FPS on i5-1135G7 CPU at 480 × 640",
+      "sourceQuote": "XFeat 42.6 56.4 67.7 74.9 0.55 892 64-f 27.1 ± 0.33",
+      "sourceLocator": "XFeat Table 1 (VGA, i5-1135G7)",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "XFeat training data: MegaDepth + synthetic COCO warps (6:4)",
+      "sourceQuote": "warped COCO [18] images, using a 6:4 ratio",
+      "sourceLocator": "XFeat §4",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "HPatches MLE (XFeat): \"not reported (XFeat reports HPatches MHA, not MLE)\"",
+      "sourceQuote": "Mean Homography Accuracy (MHA)",
+      "sourceLocator": "XFeat §4.2",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Match refinement: MLP head on coarse-NN descriptor pair (§3.2)",
+      "sourceQuote": "(MLP) to perform coarse-to-fine matching without high-",
+      "sourceLocator": "XFeat §3.2",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "XFeat uses MegaDepth supervision and does not provide a self-supervised retrain recipe",
+      "sourceQuote": "We train XFeat in a supervised manner with pixel-level",
+      "sourceLocator": "XFeat §3.3",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "On MegaDepth-1500 relative pose, XFeat's own benchmark reports sparse XFeat ahead of SuperPoint (AUC@5 42.6 vs 37.3) at about 9× the speed, SuperPoint running at 3.0 FPS on the same CPU (XFeat Table 1).",
+      "sourceQuote": "SuperPoint [7] 37.3 50.1 61.5 67.4 0.35 495 256-f 3.0 ± 0.07",
+      "sourceLocator": "XFeat Table 1",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "XFeat is purpose-built for hardware-constrained deployment (Orange Pi Zero 3, mobile robots) where SuperPoint's encoder is impractical.",
+      "sourceQuote": "SuperPoint at 0.16 FPS, and ALIKE at 0.58 FPS, respec-",
+      "sourceLocator": "XFeat supplementary (Orange Pi Zero 3)",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "FAST — the prior art that \"cast high-speed corner detection as a machine learning problem.\"",
+      "sourceQuote": "first system to cast high-speed corner detection as a machine",
+      "sourceLocator": "§2",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "LIFT ... Supervised SfM-trained competitor; superseded on HPatches.",
+      "sourceQuote": "Quantitatively we outperform LIFT in almost all",
+      "sourceLocator": "§7.3",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "The detector head produces a sparse keypoint set (after threshold + NMS)",
+      "sourceQuote": "Suppression (NMS) applied to the detections. We use a",
+      "sourceLocator": "§7.2",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "The system replaces sequential detect-then-describe pipelines ... with a single shared VGG-style encoder feeding two parallel decoder heads",
+      "sourceQuote": "detect interest points, then compute descriptors and lack the",
+      "sourceLocator": "§3",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "relation compared_with xfeat (confidence high)",
+      "sourceQuote": "outperforming SuperPoint at 9× speedup",
+      "sourceLocator": "XFeat Table 1 caption",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "relation learned_alternative_of harris-corner-detector (confidence high)",
+      "sourceQuote": "as well as FAST [21], Harris [8]",
+      "sourceLocator": "§7.2 Table 3; §4.2 Table 2",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "relation learned_alternative_of shi-tomasi-corner-detector (confidence high)",
+      "sourceQuote": "and Shi [25], all implemented using OpenCV. Repeatabil-",
+      "sourceLocator": "§7.2 Table 3",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "relation learned_alternative_of sift (confidence high); caution: replaces SIFT's hand-crafted DoG + 128-D descriptor with a single learned encoder + dual decoder heads",
+      "sourceQuote": "perPoint against three well-known detector and descrip-",
+      "sourceLocator": "§7.3",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "relation learned_alternative_of orb (confidence high); caution: replaces ORB's oFAST + rBRIEF bundle; descriptor matching is float-valued L2 instead of Hamming",
+      "sourceQuote": "perPoint against three well-known detector and descrip-",
+      "sourceLocator": "§7.3 Table 4",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c002",
+      "claim": "params: \"~1.3M (estimate; not stated in paper)\"; Complexity: ~1.3M trainable parameters (estimate from eight VGG-style conv layers + two decoder heads)",
+      "sourceQuote": "eight 3x3 convolution layers sized 64-64-64-64-128-",
+      "sourceLocator": "§6",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true,
+      "note": "Check: encoder 640+3*36928+73856+3*147584 = 628,032; heads 2*295,168 + 16,705 + 65,792 = 672,833; total ~1,300,865 weights+biases (BatchNorm adds ~2.5k). ~1.3M correct and correctly labelled as an estimate."
+    },
+    {
+      "id": "c013",
+      "claim": "encoder output \"H/8 × W/8 × 128\"",
+      "sourceQuote": "eight 3x3 convolution layers sized 64-64-64-64-128-",
+      "sourceLocator": "§6",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true,
+      "note": "Last encoder conv has 128 channels and three pools give H/8×W/8; correct."
+    },
+    {
+      "id": "c016",
+      "claim": "The aggregated heatmap promotes points consistently detected across many viewpoints; isolated false positives wash out.",
+      "sourceQuote": "we use the average response across a large number of ho-",
+      "sourceLocator": "§5.2",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true,
+      "note": "Follows from averaging the unwarped responses over N_h warps; consistent with the paper's covariance argument (Eqs. 8-9)."
+    },
+    {
+      "id": "c033",
+      "claim": "No FLOPs figure reported.",
+      "sourceQuote": "the model runs in approximately 11.15 ms with inputs sized",
+      "sourceLocator": "§7.1",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true,
+      "note": "Searched the full cache: runtime is the only cost figure; no FLOPs/GFLOPs reported. Correct."
+    },
+    {
+      "id": "c040",
+      "claim": "The recipe is general — not tied to any specific architecture.",
+      "sourceQuote": "Let fθ (·) represent the initial interest point function we",
+      "sourceLocator": "§5.1",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true,
+      "note": "Eq. 10 is stated for an arbitrary detector f_θ; correct reading."
+    },
+    {
+      "id": "c050",
+      "claim": "downstream tasks requiring sub-pixel accuracy must add a refinement step at the detected positions.",
+      "sourceQuote": "tra sub-pixel localization, while other methods do not per-",
+      "sourceLocator": "§7.3",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true,
+      "note": "Follows from the paper: SuperPoint has no sub-pixel step, and SIFT's sub-pixel step is the paper's explanation for SIFT's lower MLE. Correct."
+    },
+    {
+      "id": "c053",
+      "claim": "Not scale-invariant by construction. No scale-space, no orientation normalisation. Scale coverage is empirical, limited to the training homography range.",
+      "sourceQuote": "for translation, scale, in-plane rotation, and symmetric per-",
+      "sourceLocator": "§5.2",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true,
+      "note": "The architecture (§3) is single-scale with no orientation step; scale variation enters only through the sampled homographies. Correct."
+    },
+    {
+      "id": "c054",
+      "claim": "Supervision from homographies only. Generalisation to non-planar parallax scenes is unverified by the paper's HPatches-centric evaluation protocol.",
+      "sourceQuote": "Homographies give exact or almost exact image-to-",
+      "sourceLocator": "§5.1",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true,
+      "note": "The paper says homographies are exact only for rotation-only motion, distant scenes or planar scenes, and evaluates only on HPatches (§7.2-7.3). Correct."
+    },
+    {
+      "id": "c065",
+      "claim": "Choose SuperPoint when (1) you have GPU inference and want maximum descriptor capacity",
+      "sourceQuote": "XFeat extracts a keypoint heatmap K, a compact 64-D dense descriptor",
+      "sourceLocator": "XFeat Fig. 3 caption",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true,
+      "note": "'Capacity' = descriptor dimension, 256 (SuperPoint §6) vs 64. The page makes no accuracy claim. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c034",
+      "claim": "implementations[]: official magicleap/SuperPointPretrainedNetwork @1fda796, pytorch, license noncommercial-research-only, weights superpoint_v1.pth noncommercial-research-only",
+      "location": "frontmatter implementations; # Implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": null,
+      "note": "No cached repo source; the paper does not name the repository, commit or licence (it states training was done in PyTorch, §6).",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c035",
+      "claim": "Restrictive code and weights license ... custom \"academic or non-profit organization noncommercial research use only\" agreement — the pretrained weights inherit the same restriction.",
+      "location": "Assessment > Limitations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": null,
+      "note": "Licence facts need the repo LICENSE at the pinned commit; not cached.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c069",
+      "claim": "D. DeTone, T. Malisiewicz, A. Rabinovich. SuperPoint ... CVPR Workshops, 2018.",
+      "location": "References 1",
+      "verdict": "unverifiable",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": null,
+      "note": "Cache is arXiv:1712.07629v4. Authors match; the CVPRW venue is not stated in the cache.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c075",
+      "claim": "relation feeds_into superglue (confidence high); caution: \"SuperGlue borrows the dustbin idea and reports flagship results with SuperPoint, but it is detector-agnostic and is also run with SIFT features.\"",
+      "location": "frontmatter relations[1]",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "works with SIFT or SuperPoint local features",
+      "sourceLocator": "SuperGlue Fig. 5 caption",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true,
+      "note": "The caution is now accurate (dustbin borrowing; SuperGlue is run with SIFT and SuperPoint). But by its own caution the link is lineage through one borrowed idea plus a detector-agnostic pairing, so confidence: high is not earned (Rule C).",
+      "proposedFix": "Set confidence: medium (caution as is).",
+      "resolution": null
+    },
+    {
+      "id": "c076",
+      "claim": "relation feeds_into lightglue (confidence high); caution: \"LightGlue is trained and evaluated with SuperPoint (and SIFT) features; it is compatible with any local features.\"",
+      "location": "frontmatter relations[2]",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "SIFT [41] local features but it is compatible with any other",
+      "sourceLocator": "LightGlue §3 / training",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true,
+      "note": "The caution is now accurate, but it describes exactly the Rule C data-flow case: LightGlue builds on SuperGlue, not SuperPoint, and takes any features. SuperPoint is an input, not a component, so feeds_into/high is not supported.",
+      "proposedFix": "Remove the edge (or set confidence: low).",
+      "resolution": null
+    },
+    {
+      "id": "c080",
+      "claim": "relation learned_alternative_of surf (confidence high); caution: replaces SURF's box-filter Hessian detector + 64-D Haar-wavelet descriptor",
+      "location": "frontmatter relations[6]",
+      "verdict": "not-in-source",
+      "category": "relation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": null,
+      "note": "SuperPoint never discusses or evaluates SURF (it appears only in the ORB reference title), and SURF (2006) cannot position SuperPoint. The caution's SURF facts are correct per bay2006-surf (box filters, Hessian, 64 dims), but no source supports the learned-alternative relation at high confidence.",
+      "proposedFix": "Remove the edge, or lower to confidence: low.",
+      "resolution": null
+    },
+    {
+      "id": "c081",
+      "claim": "relation learned_alternative_of brief (confidence high); caution: \"SuperPoint replaces the FAST+BRIEF / SIFT / ORB classical pipeline ...\"",
+      "location": "frontmatter relations[7]",
+      "verdict": "not-in-source",
+      "category": "relation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": null,
+      "note": "SuperPoint never mentions BRIEF. BRIEF is a descriptor only, and its paper pairs it with SURF/CenSurE keypoints, not FAST. The ORB edge already covers the FAST+BRIEF lineage.",
+      "proposedFix": "Remove the edge (covered by the orb relation), or lower to low and fix the caution.",
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "batch 5, after two fix rounds"
+}

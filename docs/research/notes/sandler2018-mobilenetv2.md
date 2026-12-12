@@ -24,11 +24,11 @@ MobileNetV2 introduces two coupled innovations that jointly reduce cost while pr
 2. 3×3 depthwise conv2d, stride s, + ReLU6 — spatial filtering in the expanded space
 3. linear 1×1 conv2d (no nonlinearity) — project back to k′ bottleneck channels
 
-The final projection is linear (no ReLU) because ReLU applied to a low-dimensional manifold destroys information: if the manifold of interest can be embedded in a lower-dimensional subspace, ReLU collapses it to a ray (in the 1D case) or piecewise-linear curve, losing information that cannot be recovered (Section 3.2). Removing the nonlinearity in the narrow projection avoids this collapse. The paper shows empirically that adding a nonlinearity in the bottleneck projection hurts performance by several percent (Section 3.2, Figure 6).
+The final projection is linear (no ReLU) because ReLU applied in a narrow (low-dimensional) layer destroys information (e.g. a line in 1D becomes a ray); ReLU preserves the information only if the manifold lies in a low-dimensional subspace of a much wider space (Section 3.2). Removing the nonlinearity in the narrow projection avoids this collapse. The paper shows empirically that adding a nonlinearity in the bottleneck projection hurts performance by several percent (Section 3.2, Figure 6).
 
 The default expansion factor is t = 6 (Section 4): a 64-channel bottleneck expands to 64·6 = 384 channels before depthwise filtering. Total MAdds per block: h·w·d′·t·(d′ + k² + d″) (Section 3.3). Shortcuts exist only when stride s = 1 and input/output channel dimensions match.
 
-The architecture starts with a standard 32-filter conv2d (stride 2), then 19 bottleneck layers tabulated in Table 2, followed by a 1×1 conv2d to 1280 channels, 7×7 avgpool, and a classifier. All spatial convolutions use 3×3 kernels and ReLU6. Width multiplier α and input-resolution multiplier ρ scale down both channels and spatial dimensions uniformly for smaller/faster variants.
+The architecture starts with a standard 32-filter conv2d (stride 2), then 19 bottleneck layers tabulated in Table 2, followed by a 1×1 conv2d to 1280 channels, 7×7 avgpool, and a classifier. All spatial convolutions use 3×3 kernels and ReLU6. Width multiplier (0.35–1.4) and input resolution (96–224) scale the model; for multipliers below 1 the width multiplier applies to all layers except the last conv layer (Section 4).
 
 # Assumptions
 
@@ -40,7 +40,7 @@ The architecture starts with a standard 32-filter conv2d (stride 2), then 19 bot
 
 # Failure regime
 
-- **Very narrow bottlenecks (t close to 1 or width multiplier α << 1):** At very small widths the linear bottleneck assumption — that the manifold fits comfortably in the reduced-dimension space — breaks down, and accuracy degrades more steeply than MAdds savings justify. The paper notes small networks benefit from slightly smaller t but does not quantify a hard floor.
+- **Very narrow bottlenecks (t close to 1 or small width multiplier):** The paper notes small networks are better off with slightly smaller t (Section 4); it does not describe a steep degradation or quantify a floor.
 - **High-resolution, high-accuracy tasks without architectural modification:** The pooling-based classifier discards spatial detail; applying this backbone to dense prediction tasks (segmentation, detection) requires modifying strides or using atrous convolution and attaching task-specific heads. The architecture is not designed for pixel-wise output at full resolution.
 - **Extreme quantisation:** While ReLU6 is chosen for robustness in low-precision computation, integer-only quantisation of the linear bottleneck projection can introduce rounding error that degrades accuracy; requires careful per-layer scale calibration.
 - **Removing the linear bottleneck (adding ReLU to the projection):** Experimentally shown to hurt performance by several percent (Section 3.2, Figure 6). This is a design constraint, not merely a hyperparameter.
@@ -48,7 +48,7 @@ The architecture starts with a standard 32-filter conv2d (stride 2), then 19 bot
 # Numerical sensitivity
 
 - The expansion factor t is kept constant at 6 across all main experiments. Values in the range 5–10 produce nearly identical performance curves (Section 4), so t is not a sensitive hyperparameter in that range; values below 5 or above 10 are less well characterised.
-- Width multiplier α and resolution multiplier ρ scale MAdds quadratically and the number of parameters linearly in α. A 1.4× width multiplier increases MAdds from 300M to 585M (+95%) while raising top-1 from 72.0% to 74.7% (Table 4).
+- Width multiplier 1.4 roughly doubles both MAdds (300M→585M, +95%) and parameters (3.4M→6.9M), raising top-1 72.0%→74.7% (Table 4).
 - Batch normalisation is applied after every layer; weight decay is set to 0.00004 (Section 6.1). Without BN or with incorrect BN momentum, training instability can occur.
 - ReLU6 clips values at 6, making activations bounded; this is beneficial for 8-bit fixed-point representation but has no effect at float32 training in practice.
 
@@ -56,7 +56,7 @@ The architecture starts with a standard 32-filter conv2d (stride 2), then 19 bot
 
 - Use when: mobile inference on CPU/GPU with hard MAdds or latency budgets; 300 MAdds / 3.4M parameters / 75ms on Pixel 1 large core at 72% top-1 is the baseline operating point. Attach SSDLite head for detection or Mobile DeepLabv3 head for segmentation on mobile devices.
 - Use when: the inverted-residual block (MBConv) is needed as a composable module — MobileNetV3, EfficientNet, and MnasNet all inherit it.
-- Don't use when: highest possible accuracy on server hardware is required; ResNets or ViT-family models dominate that regime. Don't use when depth-wise separable convolution is not well-supported in the target hardware backend (some FPGA or custom ASICs prefer standard convolutions).
+- Don't use when: highest possible accuracy on server hardware is required; ResNets or ViT-family models dominate that regime.
 - Compared against: MobileNetV1 (70.6% top-1, 575M MAdds, 4.2M params), ShuffleNet 1.5 (71.5%, 292M MAdds, 3.4M params), ShuffleNet ×2 (73.7%, 524M MAdds), NASNet-A (74.0%, 564M MAdds, 5.3M params). MobileNetV2 1.0 achieves 72.0% at 300M MAdds in 75ms vs MobileNetV1's 113ms (Table 4). MobileNetV2 1.4 (74.7%) surpasses NASNet-A at comparable MAdds.
 
 # Connections
@@ -82,7 +82,7 @@ Relations (feeds_into authored ON THIS antecedent page — A→B, chronology A�
 
 **Architecture:**
 - *Inverted residual block:* The shortcut (residual) connection joins the thin bottleneck (narrow) layers, not the wide expanded layers, which is the inverse of a classic ResNet bottleneck that connects wide layers. This allows the skip path to operate on small tensors, reducing memory pressure during inference (Section 3.3, Figure 3).
-- *Linear bottleneck:* The final 1×1 projection back to bottleneck width is linear (no ReLU). Motivation from Section 3.2: activations lie on a low-dimensional manifold of interest; ReLU applied to a low-dimensional projection destroys information by collapsing the manifold to a ray or zero (Figure 1 demonstrates the spiral experiment). The linear projection preserves this manifold. Ablation (Section 3.2, Figure 6) shows adding ReLU to the bottleneck hurts several percent.
+- *Linear bottleneck:* The final 1×1 projection back to bottleneck width is linear (no ReLU). Motivation from Section 3.2: activations lie on a low-dimensional manifold of interest; ReLU applied in a narrow layer destroys information by collapsing parts of the manifold (a 1D line becomes a ray) (Figure 1 demonstrates the spiral experiment). The linear projection preserves this manifold. Ablation (Section 3.2, Figure 6) shows adding ReLU to the bottleneck hurts several percent.
 - *Expansion factor t = 6:* Default expansion ratio for all experiments. For a 64-channel input, the intermediate expanded tensor has 384 channels (64 × 6 = 384; Section 4). Expansion rates 5–10 give near-identical performance.
 - *Depthwise separable conv:* 3×3 depthwise (single filter per channel) followed by 1×1 pointwise. Saves approximately k² = 9× MAdds vs standard conv at 8–9× in practice (Section 3.1, Eq. 1, footnote 1 with the exact factor k²·d_j/(k²+d_j)).
 - *ReLU6:* min(max(x,0),6). Used after the expand and depthwise layers; chosen for robustness in low-precision computation (Section 4, citing MobileNetV1).
@@ -97,7 +97,7 @@ Relations (feeds_into authored ON THIS antecedent page — A→B, chronology A�
   - 7²×160 → bottleneck t=6, c=320, n=1, s=1
   - 7²×320 → conv2d 1×1 to 1280 → avgpool 7×7 → conv2d 1×1 to k classes
   - Total: 300M MAdds, 3.4M parameters (Table 4)
-- *Width/resolution multipliers:* α scales all channel widths; ρ scales input resolution. MobileNetV2 1.4 uses α=1.4 giving 585M MAdds / 6.9M params / 74.7% top-1 (Table 4).
+- *Width/resolution multipliers:* width multiplier scales channel widths (all layers except the last conv when <1); input resolution is varied separately. MobileNetV2 1.4 uses width multiplier 1.4 giving 585M MAdds / 6.9M params / 74.7% top-1 (Table 4).
 
 **Implementations:**
 - TensorFlow-Slim (official, Google Inc.): referenced in Section 1 [bib.bib4]
@@ -106,8 +106,8 @@ Relations (feeds_into authored ON THIS antecedent page — A→B, chronology A�
 
 **Assessment:**
 - *Novelty:* The linear bottleneck and the inverted shortcut topology are the key contributions. Prior mobile nets (MobileNetV1, ShuffleNet) did not combine the manifold-preservation argument with the inverted shortcut.
-- *Strengths:* Achieves 72.0% top-1 at 300M MAdds / 3.4M params / 75ms on Pixel 1 (Table 4), outperforming MobileNetV1 (70.6%, 575M MAdds, 113ms) with half the MAdds and latency. Composable: the block (MBConv) became the standard building primitive for later NAS-discovered and manually designed efficient models (MobileNetV3, EfficientNet, MnasNet). Memory-efficient inference: shortcut connects small tensors so intermediate expanded tensors can be discarded immediately (Section 5.1).
-- *Limitations:* The manifold-of-interest argument is heuristic; the linear projection is empirically justified rather than theoretically guaranteed. Depthwise convolutions are not always efficiently supported in hardware (some TPU/FPGA targets). At extreme compression (very small width multiplier) the accuracy cliff is steep. SSDLite mAP 22.1 (Table 6) matches MobileNetV1+SSDLite at 22.2 but both lag behind SSD300 (23.2) and SSD512 (26.8) by significant margins.
+- *Strengths:* Achieves 72.0% top-1 at 300M MAdds / 3.4M params / 75ms on Pixel 1 (Table 4), outperforming MobileNetV1 (70.6%, 575M MAdds, 113ms) with about half the MAdds (300M vs 575M) and ~34% lower latency (75 vs 113ms). Composable: the block (MBConv) became the standard building primitive for later NAS-discovered and manually designed efficient models (MobileNetV3, EfficientNet, MnasNet). Memory-efficient inference: the inner ReLU6 → depthwise → ReLU6 transform between the expansion and the projection is per-channel, so the expanded tensor can be computed in slices and never fully materialized (Section 5.1).
+- *Limitations:* The main-text manifold-of-interest argument is informal ("empirical hint"); a partial formal analysis is in Appendix A and the benefit is shown experimentally (Figure 6a). SSDLite mAP 22.1 (Table 6) matches MobileNetV1+SSDLite at 22.2 but both lag behind SSD300 (23.2) and SSD512 (26.8) by significant margins.
 
 **References:**
 - Sandler et al. (2018). MobileNetV2: Inverted Residuals and Linear Bottlenecks. CVPR 2018. arXiv:1801.04381.
@@ -132,5 +132,5 @@ Section: sources.references + # References
 10. **Table 4 (Section 6.1):** ImageNet top-1 accuracy comparisons: MobileNetV1 70.6% / 575M MAdds / 4.2M params / 113ms; ShuffleNet 1.5 71.5% / 292M MAdds / 3.4M params; ShuffleNet ×2 73.7% / 524M MAdds; NASNet-A 74.0% / 564M MAdds / 5.3M params / 183ms; **MobileNetV2 1.0 72.0% / 300M MAdds / 3.4M params / 75ms**; MobileNetV2 1.4 74.7% / 585M MAdds / 6.9M params / 143ms. Source: ar5iv HTML lines 707–768.
 11. **Table 5 (Section 6.2):** SSDLite vs SSD (with MobileNetV2 backbone, 80 classes): SSD = 14.8M params / 1.25B MAdds; **SSDLite = 2.1M params / 0.35B MAdds**. Source: ar5iv HTML lines 787–812.
 12. **Table 6 (Section 6.2):** COCO mAP (test-dev, 320×320): SSD300=23.2, SSD512=26.8, YOLOv2=21.6, MobileNetV1+SSDLite=22.2 (5.1M, 1.3B, 270ms), **MobileNetV2+SSDLite=22.1 (4.3M, 0.8B, 200ms)**. Source: ar5iv HTML lines 825–884.
-13. **Section 6.3 / Table 7 (Semantic Segmentation):** Mobile DeepLabv3 on PASCAL VOC 2012. MobileNetV2* (second-to-last feature map) + DeepLabv3, output_stride=16, ASPP: **75.70% mIOU, 4.52M params, 5.8B MAdds**. Best mobile candidate identified: 75.32% mIOU at 2.75B MAdds (bold in Table 7). Source: ar5iv HTML lines 886–901.
+13. **Section 6.3 / Table 7 (Semantic Segmentation):** Mobile DeepLabv3 on PASCAL VOC 2012. MobileNetV2* (second-to-last feature map) + DeepLabv3, output_stride=16, ASPP: **75.70% mIOU, 4.52M params, 5.8B MAdds**. Best mobile candidate identified: 75.32% mIOU at 2.11M params / 2.75B MAdds, no ASPP (bold in Table 7). Source: ar5iv HTML lines 886–901.
 14. **Training setup (Section 6.1):** RMSPropOptimizer, decay=momentum=0.9; batch normalisation after every layer; weight decay 0.00004; initial LR 0.045, decay 0.98 per epoch; 16 GPU asynchronous workers, batch size 96. Source: ar5iv HTML lines 692–697.

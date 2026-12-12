@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "b48b367fed49f150407d539c51d31ba0f40be95df2bbbed94e0085f0d0753d36",
+  "pageHash": "67d376adf3c3ffc262a3104d130588c30692cd0b1cdf0814935a766dc3524894",
   "sources": [
     {
       "id": "bay2006-surf",
@@ -58,10 +58,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 50,
+    "match": 52,
     "derived": 7,
-    "mismatch": 1,
-    "not-in-source": 3,
+    "mismatch": 0,
+    "not-in-source": 1,
     "unverifiable": 0
   },
   "matches": [
@@ -434,6 +434,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c055",
+      "claim": "relation compared_with sift (confidence high)",
+      "sourceQuote": "SURF-128 with 85.7% recognition rate, followed by U-SURF (83.8%) and SURF",
+      "sourceLocator": "Bay 2006 §5 (object recognition; Table 2; Fig. 4, 7)",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
       "id": "c057",
       "claim": "relation compared_with harris-corner-detector (confidence medium)",
       "sourceQuote": "However, Harris corners are not scale-invariant.",
@@ -463,6 +471,14 @@
       "sourceQuote": "outperforms SURF, which shows quantization effects at 45-",
       "sourceLocator": "Rublee 2011 §4, Fig. 7 (PDF p.6)",
       "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "The practitioner comparison of SURF against SIFT is hosted on the SIFT page (Lowe 2004 is the older paper). See When to choose SIFT over SURF (/atlas/sift#when-to-choose-sift-over-surf).",
+      "sourceQuote": "ing approach. IJCV 60 (2004) 91 – 110",
+      "sourceLocator": "References [2]",
+      "sourceId": "bay2006-surf",
       "quoteVerified": true
     }
   ],
@@ -545,50 +561,8 @@
       "note": "Now explicitly attributed as an implementation note, as proposed. Arithmetic is correct: 255·4104² ≈ 2^32. The snippet's box_sum still uses non-wrapping i32 subtraction (see c051), which is fine in release but panics in debug past 2^31.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c055",
-      "claim": "relation alternative_formulation_of sift (confidence high)",
-      "location": "frontmatter relations[0]",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "approximates or even outperforms previously proposed",
-      "sourceLocator": "Abstract; §2; §5 (Table 2, Fig. 4)",
-      "sourceId": "bay2006-surf",
-      "quoteVerified": true,
-      "note": "SURF presents itself as a faster competitor to SIFT/DoG, tested head to head (detector speed, descriptor recall, recognition rate), and ORB calls SURF a cheaper 'replacement' for SIFT. The two detectors (Hessian determinant vs DoG) and descriptors (Haar sums vs gradient histograms) give different keypoints and vectors, so they are not one method formulated two ways. This is a peer practitioner choice.",
-      "proposedFix": "type: compared_with, confidence: high (SIFT is older, so the SIFT page should host 'When to choose SIFT over SURF').",
-      "resolution": null
-    },
-    {
-      "id": "c056",
-      "claim": "relation compared_with fast-corner-detector (confidence medium), caution 'FAST is detector-only; SURF bundles a descriptor.'",
-      "location": "frontmatter relations[1]",
-      "verdict": "not-in-source",
-      "category": "relation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Bay et al. 2006 never mention FAST. Rosten & Drummond 2006 compare FAST with Harris, DoG (SIFT) and SUSAN, not SURF. ORB (a related source, not FAST's) pairs FAST with a pyramid. No cached source positions SURF and FAST as a practitioner choice. The caution itself is accurate, and FAST is a single-scale corner detector.",
-      "proposedFix": "Remove the relation, or lower it to confidence: low with a caution that FAST is single-scale.",
-      "resolution": null
-    },
-    {
-      "id": "c058",
-      "claim": "relation compared_with shi-tomasi-corner-detector (confidence medium)",
-      "location": "frontmatter relations[3]",
-      "verdict": "not-in-source",
-      "category": "relation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Neither Bay et al. 2006 nor Shi & Tomasi 1994 mention the other method, and no other cached source compares them.",
-      "proposedFix": "Remove the relation, or lower it to confidence: low.",
-      "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "batch 4, after two fix rounds"
+  "runNote": "refresh after the relations review and comparison sections"
 }

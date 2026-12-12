@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "e90916c12d6a86074169603a3b3d9b83943b1b756dfe6878d9e77c69f011f779",
+  "pageHash": "709e3f8f3226040bb638525ac77a64ec12658ccf8ef80f88df839e0e4a2680ad",
   "sources": [
     {
       "id": "hillen2023-enhanced",
@@ -369,9 +369,9 @@
     },
     {
       "id": "c041",
-      "claim": "relations: compared_with ocpad, confidence high; notes 'Complementary to OCPAD (subgraph isomorphism)'; Remarks: 'The two approaches address complementary failure modes.'",
-      "sourceQuote": "While some detectors are able to handle partially occluded checkerboards, they fail when a large occlusion completely divides the checkerboard.",
-      "sourceLocator": "§1 Introduction (preceding the paragraph that names OCPAD as an occlusion-capable detector)",
+      "claim": "relations: compared_with ocpad (confidence medium); caution 'GP enhancement post-processes another detector's partial board (paper uses Geiger 2012); OCPAD is a full occlusion-tolerant detector. Hillen cites OCPAD but does not benchmark it.'; notes 'Complementary to OCPAD (subgraph isomorphism)'; Remarks 'The two approaches address complementary failure modes.'",
+      "sourceQuote": "which can be performed after standard checkerboard detection.",
+      "sourceLocator": "§1/§2 (GP enhancement after detection); §2 related work (OCPAD [18]); §4 ('Four different methods were compared')",
       "sourceId": "hillen2023-enhanced",
       "quoteVerified": true
     },
@@ -462,5 +462,5 @@
   ],
   "findings": [],
   "omissions": [],
-  "runNote": "batch 2, after fixes (targeted re-verification)"
+  "runNote": "refresh after the relations review and comparison sections"
 }

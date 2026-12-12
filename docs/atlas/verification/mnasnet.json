@@ -1,0 +1,388 @@
+{
+  "slug": "mnasnet",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "27d4fc164b59ea397e80d7ed4f4e57f41acfe4f2f103bba0d62ed33c0bb2b24d",
+  "sources": [
+    {
+      "id": "tan2019-mnasnet",
+      "cacheFile": "docs/papers/.cache/tan2019-mnasnet.txt",
+      "cacheHash": "d0ef08c3e1a3a1cf394340636c26c908ef231503871ec4f289190396874506be"
+    },
+    {
+      "id": "tan2019-mnasnet",
+      "cacheFile": "docs/papers/.cache/tan2019-mnasnet.html",
+      "cacheHash": "10f5f994d5b4390fdb874d8244186da94015ddc00db85db0ec5e812ee4d5e41a"
+    },
+    {
+      "id": "tan2019-mnasnet",
+      "cacheFile": "docs/papers/.cache/tan2019-mnasnet.pdf",
+      "cacheHash": "2fc643814c9822a63ebf97fb55933a2b4995f627d54870ca880e9e97d47aa2b2"
+    },
+    {
+      "id": "sandler2018-mobilenetv2",
+      "cacheFile": "docs/papers/.cache/sandler2018-mobilenetv2.txt",
+      "cacheHash": "d393ea42201734d1be88db36f0454468214515c694bb256863ca2d21996dbdf2"
+    },
+    {
+      "id": "sandler2018-mobilenetv2",
+      "cacheFile": "docs/papers/.cache/sandler2018-mobilenetv2.html",
+      "cacheHash": "a1f7123477a577bcd5139da8a3e5e35f846583ceaf23cd699d72aa834b2e0f1a"
+    },
+    {
+      "id": "sandler2018-mobilenetv2",
+      "cacheFile": "docs/papers/.cache/sandler2018-mobilenetv2.pdf",
+      "cacheHash": "1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736"
+    },
+    {
+      "id": "howard2019-mobilenetv3",
+      "cacheFile": "docs/papers/.cache/howard2019-mobilenetv3.txt",
+      "cacheHash": "c2ea55cda1749eec214e8d283b8243b45cea759549de24ca9f58faa87e888655"
+    },
+    {
+      "id": "howard2019-mobilenetv3",
+      "cacheFile": "docs/papers/.cache/howard2019-mobilenetv3.html",
+      "cacheHash": "45d7663455519bd5509bb945b7b91ba150a16f193d37470ca7e69d564e63392f"
+    },
+    {
+      "id": "howard2019-mobilenetv3",
+      "cacheFile": "docs/papers/.cache/howard2019-mobilenetv3.pdf",
+      "cacheHash": "12bd89cf0d8309bf130b77bda626c495e4bceea0acfcc4f571d0828e6f62c78f"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 34,
+    "derived": 2,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 2
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "an RNN controller trained with reinforcement learning samples architectures from a factorized hierarchical search space and maximizes a multi-objective reward trading ImageNet top-1 accuracy against latency measured directly on a phone",
+      "sourceQuote": "three components: a recurrent neural network (RNN) based",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "params: \"3.9M (MnasNet-A1)\"; flops: \"312M MAdds (MnasNet-A1)\"",
+      "sourceQuote": "MnasNet-A1 auto 3.9M 312M 75.2 92.5 78ms",
+      "sourceLocator": "Table 1",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "the network is partitioned into predefined blocks (Figure 4 draws 7) ... For the paper's illustrative case (S = 432, B = 5 blocks, N = 3 layers per block), S^B ≈ 10^13 versus S^{B·N} ≈ 10^39 for a flat per-layer space (Sec. 4.1) (also notes: 'illustrative S=432, B=5, N=3: S^B ≈ 1e13 vs S^(B·N) ≈ 1e39')",
+      "sourceQuote": "A typical case is S = 432, B = 5, N = 3,",
+      "sourceLocator": "Sec. 4.1 (last paragraph)",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "predefined blocks with fixed input resolutions and filter-size schedules",
+      "sourceQuote": "Network layers are grouped into a number of predefined skeletons, called",
+      "sourceLocator": "Figure 4 caption",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "ConvOp ∈ {conv, dconv, MBConv}",
+      "sourceQuote": "conv (dconv), and mobile inverted bottleneck conv [29].",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "KernelSize ∈ {3, 5}",
+      "sourceQuote": "Convolutional kernel size KernelSize: 3x3, 5x5.",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "SERatio ∈ {0, 0.25}",
+      "sourceQuote": "Squeeze-and-excitation [13] ratio SERatio: 0, 0.25.",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "SkipOp ∈ {pool, identity, none}",
+      "sourceQuote": "Skip ops SkipOp: pooling, identity residual, or no skip.",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "output filter size F_i, and layer count N_i; all layers within a block share one architecture",
+      "sourceQuote": "then the same layer is repeated",
+      "sourceLocator": "Figure 4 caption; Sec. 4.1",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Rather than stacking identical repeated cells (NASNet-style), MnasNet uses a factorized hierarchical search space (Sec. 4.1, Figure 4)",
+      "sourceQuote": "only search for a few complex cells and then repeatedly",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "The building block is the mobile inverted-bottleneck convolution (MBConv) inherited from MobileNetV2",
+      "sourceQuote": "search options using MobileNetV2 as a reference",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "latency is measured by running each sampled model on the single-thread big CPU core of a Pixel 1 phone (batch size 1)",
+      "sourceQuote": "Inference Latency is measured on the big CPU core of a Pixel 1 Phone with batch size 1.",
+      "sourceLocator": "Table 1 caption; Sec. 5",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "MobileNetV1 (575M MAdds, 113ms) and NASNet (564M MAdds, 183ms) have nearly identical FLOPs (Table 1, Sec. 1)",
+      "sourceQuote": "ferent (113ms vs. 183ms, details in Table 1)",
+      "sourceLocator": "Sec. 1; Table 1",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "An RNN controller maps each architecture to a token sequence and is trained with Proximal Policy Optimization (PPO) to maximize the expected multi-objective reward",
+      "sourceQuote": "using Proximal Policy Optimization [30].",
+      "sourceLocator": "Sec. 4.2, Eq. 5",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "max_m ACC(m) × [LAT(m)/T]^w, w = α if LAT(m) ≤ T, β otherwise",
+      "sourceQuote": "α, if LAT (m) ≤ T",
+      "sourceLocator": "Sec. 3, Eq. 2-3",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Trade accuracy against on-device latency via a weighted product that approximates Pareto-optimal solutions in a single search.",
+      "sourceQuote": "use a customized weighted product method1 to approximate",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "with α = β = −0.07, calibrated so that doubling latency trades for approximately 5% relative accuracy gain (Sec. 3, Eq. 2–3)",
+      "sourceQuote": "the latency usually brings about 5% relative accuracy gain.",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Approximately 8K models are sampled per search; the top 15 are transferred to full ImageNet training, and 1 is transferred to COCO. Each full search takes 4.5 days on 64 TPUv2 devices.",
+      "sourceQuote": "samples about 8K models during architecture search, but",
+      "sourceLocator": "Sec. 5",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Headline result: MnasNet-A1 achieves 75.2% top-1 at 78ms on a Pixel phone (Table 1); 75.2% top-1 / 92.5% top-5 at 78ms on Pixel 1 with 3.9M parameters and 312M MAdds",
+      "sourceQuote": "MnasNet-A1 auto 3.9M 312M 75.2 92.5 78ms",
+      "sourceLocator": "Table 1",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "~1.8× faster than MobileNetV2 (1.4×) at 0.5% higher accuracy (Table 1, Sec. 1)",
+      "sourceQuote": "bileNetV2 (1.4) [29] on the same Pixel phone with 0.5%",
+      "sourceLocator": "Sec. 6.1; Abstract; Table 1",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "~2.3× faster than NASNet-A at 1.2% higher accuracy (Table 1, Sec. 1)",
+      "sourceQuote": "mobile-size NASNet-A [36] with 1.2% higher top-1 ac-",
+      "sourceLocator": "Sec. 6.1; Table 1",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "The headline model is MnasNet-A1 (the paper's baseline; A2 and A3 are other models from the same search). MnasNet-B1 is an ablation searched without SE in the search space (Table 2).",
+      "sourceQuote": "MnasNet-A1 is our baseline model",
+      "sourceLocator": "Table 1 caption; Table 2 caption",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Takes an RGB image (224×224) as input and produces 1000-way ImageNet class logits",
+      "sourceQuote": "ing with image size 224×224",
+      "sourceLocator": "Sec. 5; Figure 7(a)",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "producing architectures that are Pareto-near-optimal for a specified latency target on a given mobile CPU",
+      "sourceQuote": "use a customized weighted product method1 to approximate",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Embeds direct real-device latency in the NAS reward in place of FLOPs proxies used by NASNet and DARTS",
+      "sourceQuote": "Unlike in previous work [36, 26, 21] that",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Introduces the factorized hierarchical search space — independently searching each predefined block rather than repeating a single cell — enabling per-block layer diversity.",
+      "sourceQuote": "factorized hierarchical search space that factorizes a CNN",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "On COCO object detection (MnasNet-A1 + SSDLite): 23.0 mAP at 203ms with 4.9M parameters and 0.8B MAdds — comparable to SSD300 (23.2 mAP) at far fewer MAdds (Table 3)",
+      "sourceQuote": "comparable mAP quality (23.0 vs 23.2) as SSD300 with",
+      "sourceLocator": "Sec. 6.3; Table 3",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "SE ablation (Table 2): searching without SE in the space yields MnasNet-B1 (74.5% at 77ms) vs MnasNet-A1 (75.2% at 78ms); even without SE the searched model beats MobileNetV2 and NASNet. (notes: 'search without SE gives B1 74.5%/77ms vs A1 75.2%')",
+      "sourceQuote": "search space in Table 2; our automated approach still",
+      "sourceLocator": "Table 2 caption; Sec. 6.1",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Latency is measured on one device (Pixel 1 big core); the paper reports no transfer to other hardware, so optimality elsewhere is not established.",
+      "sourceQuote": "big CPU core of Pixel 1 phones.",
+      "sourceLocator": "Sec. 5; Table 1 and Table 3 captions",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Search cost is high: ~8K model evaluations over 4.5 days on 64 TPUv2 devices; not reproducible without substantial TPU and device infrastructure.",
+      "sourceQuote": "each architecture search takes 4.5 days on 64 TPUv2 de-",
+      "sourceLocator": "Sec. 5",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "The reward exponent α = β = −0.07 encodes a fixed accuracy-latency preference; different application requirements require recalibration, and the two regimes produce qualitatively different Pareto curves (Figure 6, Sec. 7.1).",
+      "sourceQuote": "tency is T =75ms. Top figure shows the Pareto curve (blue",
+      "sourceLocator": "Figure 6 caption; Sec. 3; Sec. 7.1",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Authors' TPU/TensorFlow release (implementations[0]: role official, repo https://github.com/tensorflow/tpu, framework tensorflow)",
+      "sourceQuote": "is at https://github.com/tensorflow/tpu/",
+      "sourceLocator": "Abstract",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Pipeline diagram: RNN controller samples architecture -> proxy-train ImageNet -> measure latency on Pixel phone -> reward ACC × (LAT/T)^w -> PPO update -> controller",
+      "sourceQuote": "ture search on the ImageNet training set but with fewer",
+      "sourceLocator": "Sec. 4.2; Sec. 5",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "relation feeds_into mobilenetv3 (confidence high); caution: \"MobileNetV3 uses MnasNet-style platform-aware NAS and the SE-augmented search space as the basis of its block-level search.\"",
+      "sourceQuote": "Since we use the same RNN-based controller and the same",
+      "sourceLocator": "MobileNetV3 Sec. 4.1",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c014",
+      "claim": "but a 1.6× latency difference",
+      "sourceQuote": "ferent (113ms vs. 183ms, details in Table 1)",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true,
+      "note": "183 / 113 = 1.62 -> 1.6×. Correct."
+    },
+    {
+      "id": "c032",
+      "claim": "The 7-block macro-skeleton with fixed stride positions is a hard prior; the search cannot discover architectures requiring a different block partition.",
+      "sourceQuote": "Blocks are predefined Skeletons.",
+      "sourceLocator": "Figure 4",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true,
+      "note": "Follows from the predefined block skeleton (Figure 4) and per-block #layers searched only in {0, +1, −1} around MobileNetV2. Correct as an inference; '7' is the Figure 4 drawing (see c003)."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c035",
+      "claim": "implementations[0] commit 6da032f02921a26284d7d95a4f122d41ab927c21, license Apache-2.0",
+      "location": "frontmatter implementations[0]",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": null,
+      "note": "Commit SHA and licence are not covered by any cached source; needs the repo at that commit.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c036",
+      "claim": "torchvision provides the de-facto PyTorch port (implementations[1]: community, pytorch/vision @78839c2, BSD-3-Clause)",
+      "location": "Implementations; frontmatter implementations[1]",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": null,
+      "note": "No cached source covers torchvision, its commit or licence; 'de-facto' is an editorial judgment.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "batch 5, after two fix rounds"
+}

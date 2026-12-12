@@ -636,7 +636,7 @@ export const contentGraph: ContentGraph = {
       "slug": "googlenet",
       "type": "model",
       "title": "GoogLeNet",
-      "summary": "Twenty-two-layer CNN built from Inception modules — parallel 1×1, 3×3, 5×5 convolutions and 3×3 max-pool concatenated along the channel axis, with 1×1 bottlenecks reducing dimensionality before the larger spatial convs. ILSVRC-2014 classification winner at 6.67% top-5 error with 7M parameters (12× fewer than AlexNet).",
+      "summary": "Twenty-two-layer CNN built from Inception modules — parallel 1×1, 3×3, 5×5 convolutions and 3×3 max-pool concatenated along the channel axis, with 1×1 bottlenecks reducing dimensionality before the larger spatial convs. ILSVRC-2014 classification winner at 6.67% top-5 error with 7M parameters (the paper reports 12× fewer than AlexNet).",
       "path": "/atlas/googlenet",
       "draft": false
     },
@@ -772,7 +772,7 @@ export const contentGraph: ContentGraph = {
       "slug": "resnet",
       "type": "model",
       "title": "ResNet",
-      "summary": "Family of very deep CNN image classifiers (18 to 152 layers) built from residual blocks $y = \\mathcal{F}(x, \\{W_i\\}) + x$ that reformulate each block as learning a residual mapping rather than a direct one, resolving the depth-degradation problem and enabling 152-layer training. ILSVRC-2015 classification winner (3.57% top-5 test ensemble) and the default backbone for downstream detection and segmentation.",
+      "summary": "Family of very deep CNN image classifiers (18 to 152 layers) built from residual blocks $y = \\mathcal{F}(x, \\{W_i\\}) + x$ that reformulate each block as learning a residual mapping rather than a direct one, resolving the depth-degradation problem and enabling 152-layer training. ILSVRC-2015 classification winner (3.57% top-5 test ensemble) and a widely used backbone for downstream detection and segmentation (e.g. Faster R-CNN, FPN, Mask R-CNN, DeepLab).",
       "path": "/atlas/resnet",
       "draft": false
     },
@@ -1242,7 +1242,7 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "pyramidal-blur-aware-xcorner",
           "confidence": "medium",
-          "caution": "Abeles does not cite ChESS; its 16-sample x-corner score is a different formula (credited to Geiger 2012). The peer is its x-corner stage; Pyramidal is a full board detector."
+          "caution": "Abeles does not cite ChESS; its 16-sample x-corner score is a different formula (inspired by Geiger 2012's likelihood). The peer is its x-corner stage; Pyramidal is a full board detector."
         },
         {
           "type": "compared_with",
@@ -1888,7 +1888,7 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "chess-corners",
           "confidence": "medium",
-          "caution": "Abeles does not cite ChESS; its 16-sample x-corner score is a different formula (credited to Geiger 2012). The peer is its x-corner stage; Pyramidal is a full board detector.",
+          "caution": "Abeles does not cite ChESS; its 16-sample x-corner score is a different formula (inspired by Geiger 2012's likelihood). The peer is its x-corner stage; Pyramidal is a full board detector.",
           "mirrored": true
         },
         {
@@ -2226,7 +2226,7 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "googlenet",
           "confidence": "high",
-          "caution": "22 layers vs AlexNet's 8; 7M vs 60M parameters; 56.5% relative reduction in top-5 error vs AlexNet (16.4% → 6.67%) over two ILSVRC years.",
+          "caution": "22 vs 8 weight layers; paper reports 12× fewer parameters; 6.67% vs SuperVision 2012 (15.3%, external data) = 56.5% relative top-5 reduction.",
           "mirrored": true
         }
       ]
@@ -2265,7 +2265,7 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "mobilenetv3",
           "confidence": "medium",
-          "caution": "Peer comparison in the real-time mobile segmentation regime.",
+          "caution": "No head-to-head; BiSeNet targets desktop-GPU real time, MobileNetV3 LR-ASPP mobile CPU.",
           "mirrored": true
         }
       ]
@@ -2813,19 +2813,19 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "alexnet",
           "confidence": "high",
-          "caution": "22 layers vs AlexNet's 8; 7M vs 60M parameters; 56.5% relative reduction in top-5 error vs AlexNet (16.4% → 6.67%) over two ILSVRC years."
+          "caution": "22 vs 8 weight layers; paper reports 12× fewer parameters; 6.67% vs SuperVision 2012 (15.3%, external data) = 56.5% relative top-5 reduction."
         },
         {
           "type": "feeds_into",
           "target": "fcn-semantic-segmentation",
           "confidence": "medium",
-          "caution": "One of three backbones explored in FCN; FCN-GoogLeNet 42.5 mean IU vs FCN-VGG16 56.0 (FCN Table 1) — aggressive early downsampling hurts dense prediction."
+          "caution": "One of three backbones explored in FCN; FCN-GoogLeNet (FCN's own reimplementation) 42.5 mean IU vs FCN-VGG16 56.0 (FCN Table 1)."
         },
         {
           "type": "compared_with",
           "target": "resnet",
           "confidence": "high",
-          "caution": "Both push depth beyond VGG: GoogLeNet 22 layers via Inception modules, ResNet up to 152 via residual blocks. ResNet-152 single model 4.49% top-5 val vs GoogLeNet ensemble 6.66% top-5 test (Tab. 4/5).",
+          "caution": "GoogLeNet 22 layers via Inception modules, ResNet up to 152 via residual blocks; single-model top-5 val 4.49% vs 7.89% (Tab. 4), ensemble test 3.57% vs 6.66% (Tab. 5).",
           "mirrored": true
         }
       ]
@@ -2851,7 +2851,7 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "resnet",
           "confidence": "medium",
-          "caution": "ResNet is the dominant backbone for dense prediction; HRNet trades higher activation memory for better keypoint/segmentation accuracy via parallel high-resolution streams."
+          "caution": "Peer backbone choice; HRNet keeps a 1/4-resolution stream for dense prediction at similar or lower memory than ResNet baselines (journal Tables 17-18)."
         },
         {
           "type": "compared_with",
@@ -3132,7 +3132,7 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "bisenet",
           "confidence": "medium",
-          "caution": "Peer comparison in the real-time mobile segmentation regime."
+          "caution": "No head-to-head; BiSeNet targets desktop-GPU real time, MobileNetV3 LR-ASPP mobile CPU."
         }
       ]
     },
@@ -3210,7 +3210,7 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "googlenet",
           "confidence": "high",
-          "caution": "Both push depth beyond VGG: GoogLeNet 22 layers via Inception modules, ResNet up to 152 via residual blocks. ResNet-152 single model 4.49% top-5 val vs GoogLeNet ensemble 6.66% top-5 test (Tab. 4/5)."
+          "caution": "GoogLeNet 22 layers via Inception modules, ResNet up to 152 via residual blocks; single-model top-5 val 4.49% vs 7.89% (Tab. 4), ensemble test 3.57% vs 6.66% (Tab. 5)."
         },
         {
           "type": "feeds_into",
@@ -3257,7 +3257,7 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "hrnet",
           "confidence": "medium",
-          "caution": "ResNet is the dominant backbone for dense prediction; HRNet trades higher activation memory for better keypoint/segmentation accuracy via parallel high-resolution streams.",
+          "caution": "Peer backbone choice; HRNet keeps a 1/4-resolution stream for dense prediction at similar or lower memory than ResNet baselines (journal Tables 17-18).",
           "mirrored": true
         },
         {
@@ -3454,13 +3454,13 @@ export const contentGraph: ContentGraph = {
           "type": "feeds_into",
           "target": "superglue",
           "confidence": "high",
-          "caution": "SuperGlue is the canonical learned matcher paired with SuperPoint; SuperPoint keypoints + descriptors are SuperGlue's typical front-end."
+          "caution": "SuperGlue borrows the dustbin idea and reports flagship results with SuperPoint, but it is detector-agnostic and is also run with SIFT features."
         },
         {
           "type": "feeds_into",
           "target": "lightglue",
           "confidence": "high",
-          "caution": "LightGlue ships SuperPoint-paired pretrained weights as the default configuration; recommended over SuperGlue for new pipelines (faster, Apache-2.0)."
+          "caution": "LightGlue is trained and evaluated with SuperPoint (and SIFT) features; it is compatible with any local features."
         },
         {
           "type": "learned_alternative_of",
@@ -3579,13 +3579,13 @@ export const contentGraph: ContentGraph = {
           "type": "feeds_into",
           "target": "deeplab-semantic-segmentation",
           "confidence": "high",
-          "caution": "DeepLab v1 uses VGG-16 backbone; later versions switched to ResNet/Xception."
+          "caution": "DeepLab v1 uses VGG-16 backbone; DeepLab v2 adds ResNet-101."
         },
         {
           "type": "extended_by",
           "target": "resnet",
           "confidence": "high",
-          "caution": "ResNet reformulates VGG-style plain depth scaling: identity shortcuts let 152-layer nets train where 19-layer plain nets already plateau (ResNet §1, Fig. 1)."
+          "caution": "ResNet's plain baselines follow VGG design rules; identity shortcuts remove the degradation seen in deeper plain nets (ResNet Fig. 1, §4.1)."
         },
         {
           "type": "parallel_foundation_with",
@@ -4698,7 +4698,7 @@ export const contentGraph: ContentGraph = {
         {
           "slug": "vgg",
           "confidence": "high",
-          "caution": "DeepLab v1 uses VGG-16 backbone; later versions switched to ResNet/Xception."
+          "caution": "DeepLab v1 uses VGG-16 backbone; DeepLab v2 adds ResNet-101."
         }
       ],
       "hasLearnedAlternative": []
@@ -4926,7 +4926,7 @@ export const contentGraph: ContentGraph = {
         {
           "slug": "googlenet",
           "confidence": "medium",
-          "caution": "One of three backbones explored in FCN; FCN-GoogLeNet 42.5 mean IU vs FCN-VGG16 56.0 (FCN Table 1) — aggressive early downsampling hurts dense prediction."
+          "caution": "One of three backbones explored in FCN; FCN-GoogLeNet (FCN's own reimplementation) 42.5 mean IU vs FCN-VGG16 56.0 (FCN Table 1)."
         },
         {
           "slug": "vgg",
@@ -5015,7 +5015,7 @@ export const contentGraph: ContentGraph = {
         {
           "slug": "superpoint",
           "confidence": "high",
-          "caution": "LightGlue ships SuperPoint-paired pretrained weights as the default configuration; recommended over SuperGlue for new pipelines (faster, Apache-2.0)."
+          "caution": "LightGlue is trained and evaluated with SuperPoint (and SIFT) features; it is compatible with any local features."
         }
       ],
       "hasLearnedAlternative": []
@@ -5217,7 +5217,7 @@ export const contentGraph: ContentGraph = {
         {
           "slug": "vgg",
           "confidence": "high",
-          "caution": "ResNet reformulates VGG-style plain depth scaling: identity shortcuts let 152-layer nets train where 19-layer plain nets already plateau (ResNet §1, Fig. 1)."
+          "caution": "ResNet's plain baselines follow VGG design rules; identity shortcuts remove the degradation seen in deeper plain nets (ResNet Fig. 1, §4.1)."
         }
       ],
       "fedBy": [],
@@ -5312,7 +5312,7 @@ export const contentGraph: ContentGraph = {
         {
           "slug": "superpoint",
           "confidence": "high",
-          "caution": "SuperGlue is the canonical learned matcher paired with SuperPoint; SuperPoint keypoints + descriptors are SuperGlue's typical front-end."
+          "caution": "SuperGlue borrows the dustbin idea and reports flagship results with SuperPoint, but it is detector-agnostic and is also run with SIFT features."
         }
       ],
       "hasLearnedAlternative": []

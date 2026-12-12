@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "c4a60b1a31840119720d528ccac2f36b81d6f029ed02e112c02fa047b40ff95f",
+  "pageHash": "7c45b605fbe35c862bce2624566686e61aa0ae8815a9677f0370c6c2710c5621",
   "sources": [
     {
       "id": "stelldinger2024-puzzleboard",
@@ -41,11 +41,11 @@
       "cacheHash": "12641c186ea88b528629954a495ef276d2a63fc3c0f11cc86312b6440a96e158"
     }
   ],
-  "status": "verified-with-findings",
+  "status": "verified",
   "counts": {
     "match": 40,
-    "derived": 10,
-    "mismatch": 1,
+    "derived": 9,
+    "mismatch": 0,
     "not-in-source": 0,
     "unverifiable": 0
   },
@@ -452,33 +452,9 @@
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true,
       "note": "Fixed: one mod-3 per axis in the §4.3 formula and in decode_position."
-    },
-    {
-      "id": "c052",
-      "claim": "ChESS is a corner detector of the kind §4.1 says can be applied to PuzzleBoards in place of the Hessian step; the decoder's step 5 then needs corner orientation, which ChESS would have to supply. It does no grid recovery or position decoding.",
-      "sourceQuote": "filters can directly be applied to PuzzleBoards as well and may significantly",
-      "sourceLocator": "§4.1, p. 8",
-      "sourceId": "stelldinger2024-puzzleboard",
-      "quoteVerified": true,
-      "note": "Correct after round 2. §4.1: 'one could alternatively use other sub-pixel accurate checkerboard corner detectors' ... 'Such filters can directly be applied to PuzzleBoards as well'. ChESS is not named in the paper, but 'of the kind' makes this a class statement, and bennett2013-chess is a sub-pixel chess-board vertex detector (5×5 centre of mass) that defers grouping 'to a later stage'. The step-5 orientation caveat matches §4.1 ('the Hessian provides the basis for other relevant values such as the Eigenvector direction')."
     }
   ],
-  "findings": [
-    {
-      "id": "c045",
-      "claim": "See [When to choose ChESS over PuzzleBoard](/atlas/chess-corners#when-to-choose-chess-over-puzzleboard). (Remarks bullet 7 link; authored relation on the chess-corners side, left for owner)",
-      "location": "Remarks bullet 7 (inline /atlas/chess-corners link; authored relation lives on the chess-corners side)",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "filters can directly be applied to PuzzleBoards as well and may significantly",
-      "sourceLocator": "§4.1, p. 8",
-      "sourceId": "stelldinger2024-puzzleboard",
-      "quoteVerified": true,
-      "note": "Unchanged peer-comparison framing via the link anchor; left for the owner. Roles: the PuzzleBoard paper does not cite ChESS and treats sub-pixel checkerboard corner detectors as replaceable components of its corner-detection step; ChESS (bennett2013-chess) is a detector \"to exclusively respond to chess-board vertices\" with no grid recovery or decoding. Detector vs target+decoder, not peer practitioner choice; no feeds_into either (neither built on the other).",
-      "proposedFix": "Drop the peer comparison (Rule B / no compared_with). If kept, reword as 'ChESS is a corner detector that could stand in for PuzzleBoard's Hessian step (1); it does no grid recovery or position decoding.'",
-      "resolution": null
-    }
-  ],
+  "findings": [],
   "omissions": [],
-  "runNote": "batch 2, after fixes (targeted re-verification)"
+  "runNote": "refresh after the relations review and comparison sections"
 }

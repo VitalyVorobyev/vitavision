@@ -1,0 +1,433 @@
+{
+  "slug": "mobilenetv2",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "e231c04620f099f9ded1e452fd9c030106aabdc5ce07365b715fe0f1ea202556",
+  "sources": [
+    {
+      "id": "sandler2018-mobilenetv2",
+      "cacheFile": "docs/papers/.cache/sandler2018-mobilenetv2.txt",
+      "cacheHash": "d393ea42201734d1be88db36f0454468214515c694bb256863ca2d21996dbdf2"
+    },
+    {
+      "id": "sandler2018-mobilenetv2",
+      "cacheFile": "docs/papers/.cache/sandler2018-mobilenetv2.html",
+      "cacheHash": "a1f7123477a577bcd5139da8a3e5e35f846583ceaf23cd699d72aa834b2e0f1a"
+    },
+    {
+      "id": "sandler2018-mobilenetv2",
+      "cacheFile": "docs/papers/.cache/sandler2018-mobilenetv2.pdf",
+      "cacheHash": "1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.txt",
+      "cacheHash": "0f1be1d5737f27511355591fc9e1aca3946715bc647b2e15b12f539d499b0257"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.html",
+      "cacheHash": "f985001547df5c5d0246c0bbf0e6f2a1c1ae9d44acd72fe790a67fb067bef998"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.pdf",
+      "cacheHash": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+    },
+    {
+      "id": "tan2019-mnasnet",
+      "cacheFile": "docs/papers/.cache/tan2019-mnasnet.txt",
+      "cacheHash": "d0ef08c3e1a3a1cf394340636c26c908ef231503871ec4f289190396874506be"
+    },
+    {
+      "id": "tan2019-mnasnet",
+      "cacheFile": "docs/papers/.cache/tan2019-mnasnet.html",
+      "cacheHash": "10f5f994d5b4390fdb874d8244186da94015ddc00db85db0ec5e812ee4d5e41a"
+    },
+    {
+      "id": "tan2019-mnasnet",
+      "cacheFile": "docs/papers/.cache/tan2019-mnasnet.pdf",
+      "cacheHash": "2fc643814c9822a63ebf97fb55933a2b4995f627d54870ca880e9e97d47aa2b2"
+    },
+    {
+      "id": "howard2019-mobilenetv3",
+      "cacheFile": "docs/papers/.cache/howard2019-mobilenetv3.txt",
+      "cacheHash": "c2ea55cda1749eec214e8d283b8243b45cea759549de24ca9f58faa87e888655"
+    },
+    {
+      "id": "howard2019-mobilenetv3",
+      "cacheFile": "docs/papers/.cache/howard2019-mobilenetv3.html",
+      "cacheHash": "45d7663455519bd5509bb945b7b91ba150a16f193d37470ca7e69d564e63392f"
+    },
+    {
+      "id": "howard2019-mobilenetv3",
+      "cacheFile": "docs/papers/.cache/howard2019-mobilenetv3.pdf",
+      "cacheHash": "12bd89cf0d8309bf130b77bda626c495e4bceea0acfcc4f571d0828e6f62c78f"
+    },
+    {
+      "id": "poudel2019-fast-scnn",
+      "cacheFile": "docs/papers/.cache/poudel2019-fast-scnn.txt",
+      "cacheHash": "28fd43931f6eed595db7993a843d22b62997e06c16e79b213a712e72b95c216b"
+    },
+    {
+      "id": "poudel2019-fast-scnn",
+      "cacheFile": "docs/papers/.cache/poudel2019-fast-scnn.html",
+      "cacheHash": "73401866edda7c05d8af4199fd15c65e964753f62693f4a1c2d80938c73107d6"
+    },
+    {
+      "id": "poudel2019-fast-scnn",
+      "cacheFile": "docs/papers/.cache/poudel2019-fast-scnn.pdf",
+      "cacheHash": "693009951b82a621eb051606fe3780ab547b05dca171a7082021ee3b6ad0f611"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 40,
+    "derived": 0,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Efficient mobile CNN backbone built from inverted-residual blocks with a linear bottleneck ... for on-device classification, detection (SSDLite), and segmentation (Mobile DeepLabv3).",
+      "sourceQuote": "inverted residual with linear bottleneck",
+      "sourceLocator": "Abstract / Sec 1 Introduction",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "params: \"3.4M (1.0/224)\"; flops: \"300M MAdds @ 224×224\"; Complexity: approximately 3.4M parameters and 300M MAdds (Table 4)",
+      "sourceQuote": "uses 3.4 million parameters",
+      "sourceLocator": "Sec 4 Trade-off hyper parameters; Table 4 row MobileNetV2 (72.0 / 3.4M / 300M / 75ms)",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Inverted residual + linear bottleneck (Sec 3.2–3.3, Table 1)",
+      "sourceQuote": "3.3. Inverted residuals",
+      "sourceLocator": "Sec 3.2 Linear Bottlenecks; Sec 3.3 Inverted residuals; Table 1",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "The inverted-residual block expands a k-channel bottleneck to t·k channels via a 1×1 conv with ReLU6, applies a 3×3 depthwise conv with ReLU6, then projects back to k' bottleneck channels via a 1×1 conv with no nonlinearity (Table 1).",
+      "sourceQuote": "1x1 conv2d , ReLU6",
+      "sourceLocator": "Table 1 (rows: 1x1 conv2d, ReLU6 -> h×w×(tk); 3x3 dwise s=s, ReLU6; linear 1x1 conv2d -> k')",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "The residual skip connects the narrow bottleneck tensors — the inverse of a classic residual, which connects wide layers.",
+      "sourceQuote": "we use shortcuts directly between the bottlenecks.",
+      "sourceLocator": "Sec 3.3; Figure 3 caption",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "The projection is linear because activations of each layer lie on a manifold of interest embeddable in a low-dimensional subspace; ReLU applied in a narrow (low-dimensional) layer collapses parts of the manifold and destroys information; it preserves the information only when the manifold occupies a low-dimensional subspace of a much wider space, so the non-linearities sit in the expanded layer and the narrow projection is linear (Section 3.2). [notes: 'ReLU in a narrow (low-dim) layer destroys information']",
+      "sourceQuote": "ReLU is capable of preserving complete",
+      "sourceLocator": "Sec 3.2 insight 2; Sec 6.4 ('non-linearity destroys information in low-dimensional space')",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Adding ReLU to the bottleneck projection hurts performance by several percent (Section 3.2, Figure 6).",
+      "sourceQuote": "layers in bottlenecks indeed hurts the performance by",
+      "sourceLocator": "Sec 3.2 ('...several percent'); Figure 6a",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "The default expansion factor is t = 6: a 64-channel bottleneck expands to 64 × 6 = 384 channels before depthwise filtering (Section 4).",
+      "sourceQuote": "For all our main experiments we use expansion factor",
+      "sourceLocator": "Sec 4 ('...of 6 applied to the size of the input tensor ... 64 · 6 = 384 channels')",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "The skip connection exists only when stride s = 1 and input and output bottleneck channel counts match.",
+      "sourceQuote": "output are connected with a residual connection if and only",
+      "sourceLocator": "MobileNetV3 Sec 2 Related Work ('...if they have the same number of channels'); stride condition: MobileNetV2 Figure 4d (Stride=1 block has Add, Stride=2 block has none)",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "PyTorch InvertedResidual snippet: 1×1 expand (hidden = in·t) + BN + ReLU6 -> 3×3 depthwise (groups=hidden, stride) + BN + ReLU6 -> 1×1 linear project + BN with no nonlinearity; residual when stride==1 and in==out.",
+      "sourceQuote": "We use batch normalization after every layer",
+      "sourceLocator": "Sec 6.1; Table 1; Table 2 caption ('The expansion factor t is always applied to the input size')",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "if expand_ratio != 1: # 1×1 pointwise expand (skipped when t=1: torchvision convention, not in the paper)",
+      "sourceQuote": "1x1 conv2d , ReLU6",
+      "sourceLocator": "Table 1 (the expansion conv is always listed); Table 2 first bottleneck t=1",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "This block differs from the MobileNetV3 block: there is no squeeze-and-excitation attention and no h-swish activation here.",
+      "sourceQuote": "MobileNetV2 + Squeeze-and-Excite [20]",
+      "sourceLocator": "MobileNetV3 Figure 4 caption; Sec 2 ('Layers are also upgraded with modified swish nonlinearities'); Sec 5.2 h-swish",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Width multiplier (0.35–1.4) and input resolution (96–224) are the trade-off knobs; for multipliers below 1 the width multiplier is applied to all layers except the last convolutional layer (Section 4).",
+      "sourceQuote": "plier to all layers except the very last convolutional layer.",
+      "sourceLocator": "Sec 4 Trade-off hyper parameters ('for input resolutions from 96 to 224, and width multipliers of 0.35 to 1.4')",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "input RGB at 224×224×3; output 1000-way logits.",
+      "sourceQuote": "mary network (width multiplier 1, 224 × 224), has a",
+      "sourceLocator": "Sec 4; Table 2 (input 224²×3, final conv2d 1x1 -> k)",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "SSDLite and Mobile DeepLabv3 heads attach to intermediate feature maps for detection (COCO, 320×320) and segmentation (PASCAL VOC 2012).",
+      "sourceQuote": "input resolution of both models is 320",
+      "sourceLocator": "Sec 6.2; Sec 6.3 ('on the PASCAL VOC 2012 dataset')",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "ImageNet-1k, ReLU6 throughout, with dropout and batch normalization during training (Section 4).",
+      "sourceQuote": "utilize dropout and batch nor",
+      "sourceLocator": "Sec 4 ('...utilize dropout and batch normalization during training')",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "ReLU6 throughout.",
+      "sourceQuote": "We use ReLU6 as the non-linearity because of",
+      "sourceLocator": "Sec 4",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Optimizer: RMSProp with decay and momentum both 0.9",
+      "sourceQuote": "timizer with both decay and momentum set to 0.9.",
+      "sourceLocator": "Sec 6.1 Training setup",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "initial learning rate 0.045 decaying by 0.98 per epoch",
+      "sourceQuote": "0.045, and learning rate decay rate of 0.98 per epoch.",
+      "sourceLocator": "Sec 6.1 Training setup",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "batch normalization after every layer; weight decay 0.00004",
+      "sourceQuote": "standard weight decay is set to 0.00004",
+      "sourceLocator": "Sec 6.1 Training setup",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "batch size 96 across 16 GPU workers (Section 6.1)",
+      "sourceQuote": "We use 16 GPU asynchronous workers, and a batch size",
+      "sourceLocator": "Sec 6.1 Training setup ('...of 96')",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "MobileNetV2 1.0/224 achieves 72.0% top-1 at 300M MAdds and 3.4M parameters in 75ms on Pixel 1 (Table 4)",
+      "sourceQuote": "MobileNetV2           72.0    3.4M      300M     75ms",
+      "sourceLocator": "Table 4 (ImageNet; latency on one large core of Google Pixel 1, TF-Lite)",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "versus MobileNetV1's 70.6% at 575M MAdds and 113ms on the same device (Table 4)",
+      "sourceQuote": "MobileNetV1           70.6    4.2M      575M     113ms",
+      "sourceLocator": "Table 4",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "1.4/224: 74.7% / 585M MAdds",
+      "sourceQuote": "MobileNetV2 (1.4)     74.7    6.9M      585M     143ms",
+      "sourceLocator": "Table 4",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "SSDLite with a MobileNetV2 backbone: 22.1 mAP on COCO at 4.3M parameters, 0.8B MAdds and 200ms (Table 6)",
+      "sourceQuote": "MNet V2 + SSDLite    22.1   4.3M      0.8B   200ms",
+      "sourceLocator": "Table 6 (COCO, trained on trainval35k, evaluated on test-dev)",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "compared to MobileNetV1+SSDLite at 22.2 mAP, 1.3B MAdds, and 270ms (Table 6): comparable accuracy at far fewer MAdds and lower latency.",
+      "sourceQuote": "MNet V1 + SSDLite    22.2    5.1M     1.3B   270ms",
+      "sourceLocator": "Table 6",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "SSDLite mAP 22.1 (Table 6) falls below SSD300 (23.2 mAP) and SSD512 (26.8 mAP), reflecting the accuracy ceiling of a mobile-scale backbone.",
+      "sourceQuote": "SSD300[34]         23.2   36.1M    35.2B     -",
+      "sourceLocator": "Table 6 (SSD512 row: 26.8 / 36.1M / 99.5B)",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Mobile DeepLabv3 on PASCAL VOC 2012 with output stride 16 and ASPP reaches 75.70% mIOU at 4.52M parameters and 5.8B MAdds (Table 7; VOC 2012 validation set, COCO-pretrained).",
+      "sourceQuote": "MNet V2*    16     X           75.70   4.52M     5.8B",
+      "sourceLocator": "Table 7 caption ('on the PASCAL VOC 2012 validation set'; 'All of the models have been pretrained on COCO')",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "The paper's on-device candidate drops ASPP: 75.32% mIOU at 2.11M parameters and 2.75B MAdds (Table 7).",
+      "sourceQuote": "MNet V2*    16                 75.32   2.11M      2.75B",
+      "sourceLocator": "Table 7; Sec 6.3 ('which attains 75.32% mIOU and only requires 2.75B MAdds')",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Depthwise-separable convolution reduces cost relative to a standard k×k convolution by a factor of k²·d_j/(k²+d_j), which at k=3 is roughly 8–9× (Section 3.1, Eq. 1).",
+      "sourceQuote": "tational cost is 8 to 9 times smaller than that of standard",
+      "sourceLocator": "Sec 3.1, Eq. (1) and footnote 1 ('more precisely, by a factor k²d_j/(k²+d_j)')",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Official TensorFlow-Slim release (implementations[0]: role official, repo https://github.com/tensorflow/models)",
+      "sourceQuote": "TensorFlow-Slim model library in [4].",
+      "sourceLocator": "Sec 1; reference [4] (github.com/tensorflow/models/tree/master/research/slim/nets/mobilenet)",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "The inverted-residual topology inverts the ResNet bottleneck pattern (He et al. 2016): the residual skip connects narrow bottleneck tensors rather than wide expanded tensors, reducing inference memory pressure.",
+      "sourceQuote": "as the shortcut is connected to the two high-dimensional",
+      "sourceLocator": "ResNet Sec 4.1 Deeper Bottleneck Architectures; MobileNetV2 Figure 3 caption and Sec 3.3 ('the inverted design is considerably more memory efficient')",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "The linear bottleneck — a projection with no nonlinearity — is novel relative to both ResNet (nonlinear bottleneck projection) and MobileNetV1 (no residuals at all); it rests on the manifold-of-interest argument from Section 3.2.",
+      "sourceQuote": "important to remove non-linearities in the narrow layers",
+      "sourceLocator": "Abstract; Sec 3.2; Figure 4b (MobileNetV1 block has no Add)",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Both innovations build on the depthwise-separable convolution efficiency primitive introduced in MobileNetV1.",
+      "sourceQuote": "MobileNetV1 [19] introduced depth",
+      "sourceLocator": "MobileNetV3 Sec 2 Related Work",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "The inverted-residual block (MBConv) became the composable search primitive for MnasNet and MobileNetV3",
+      "sourceQuote": "conv (dconv), and mobile inverted bottleneck conv [29].",
+      "sourceLocator": "MnasNet Sec 4.1 search space; MobileNetV3 Sec 2 ('For MobileNetV3, we use a combination of these layers as building blocks')",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Memory-efficient inference: because the inner ReLU6 → depthwise → ReLU6 transform between the expansion and the projection is per-channel, the expanded tensor can be computed in slices and never fully materialized, so peak memory is set by the bottleneck tensors (Section 5.1, Table 3).",
+      "sourceQuote": "For our networks N = ReLU6",
+      "sourceLocator": "Sec 5.1 ('N = ReLU6 ◦ dwise ◦ ReLU6'; 'the inner transformation (which includes non-linearity and depthwise) is per-channel'; 'only require one intermediate block of size n/t')",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "The manifold-of-interest argument for the linear bottleneck is informal (the paper calls it an \"empirical hint\"); a partial formal analysis of ReLU invertibility is in Appendix A, and the linear bottleneck's benefit is shown experimentally (Figure 6a).",
+      "sourceQuote": "These two insights provide us with an empirical hint",
+      "sourceLocator": "Sec 3.2; Appendix A (Lemma 2 (Invertibility of ReLU), Theorem 1); Figure 6a",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "relation feeds_into mobilenetv3 (confidence high); caution: \"MobileNetV3 inherits the inverted-residual + linear-bottleneck block as its core building primitive.\"",
+      "sourceQuote": "MobileNetV2 [39] introduced the linear bottleneck and",
+      "sourceLocator": "MobileNetV3 Sec 2 Related Work; Figure 3/4 ('MobileNetV2 + Squeeze-and-Excite'); 'For MobileNetV3, we use a combination of these layers as building blocks'",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "relation feeds_into fast-scnn (confidence high); caution: \"Fast-SCNN's Global Feature Extractor is built from MobileNetV2 inverted-residual bottlenecks.\"",
+      "sourceQuote": "bottleneck residual block introduced by MobileNet-V2 [28]",
+      "sourceLocator": "Fast-SCNN Sec 3.2.2 Global Feature Extractor; Table 1/2",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "relation feeds_into mnasnet (confidence medium); caution: \"MnasNet's MBConv search space is built on MobileNetV2's inverted-residual block.\"",
+      "sourceQuote": "search options using MobileNetV2 as a reference",
+      "sourceLocator": "MnasNet Sec 4.1 ('mobile inverted bottleneck conv [29]' as a ConvOp; layer counts and filter sizes discretized relative to MobileNetV2)",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [],
+  "findings": [
+    {
+      "id": "c031",
+      "claim": "implementations: tensorflow/models commit 451906e, license Apache-2.0; pytorch/vision commit 78839c2, license BSD-3-Clause, role community ('de-facto PyTorch reference')",
+      "location": "frontmatter implementations; # Implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": null,
+      "note": "No cached source covers the commit SHAs, licences or torchvision. They need the repos themselves.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "batch 5, after two fix rounds"
+}

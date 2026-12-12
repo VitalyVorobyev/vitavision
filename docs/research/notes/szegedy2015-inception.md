@@ -36,13 +36,13 @@ Two **auxiliary classifiers** are branched off intermediate Inception layers (4a
 2. **(Soft) Sparse-correlation structure in activations.** The Arora et al. theoretical justification requires that the data distribution is representable by a sparse deep net. The paper explicitly flags that this assumption may not hold strictly in practice; GoogLeNet works empirically but the theory is not proven to apply exactly. [§3]
 3. **(Soft) Fixed input spatial resolution.** Training uses $224 \times 224$ crops; test-time multi-scale evaluation resizes to 4 scales (shorter side $\in \{256, 288, 320, 352\}$). Classification performance degrades at very small or non-square inputs not covered by the training distribution.
 4. **(Hard) Sufficient labelled data.** With only 7M parameters, GoogLeNet is less prone to overfitting than AlexNet (60M) at ILSVRC scale, but performance still depends on the 1.2M ILSVRC training images with multi-scale augmentation.
-5. **(Soft) Auxiliary classifiers help.** The paper claims they encourage discrimination in lower layers and inject gradient, but subsequent work (Inception v3) showed their regularisation benefit was the primary effect; gradient boosting was secondary. [§5, and see Szegedy et al. 2016 for revision]
+5. **(Soft) Auxiliary classifiers help.** The paper claims they encourage discrimination in lower layers and inject gradient, but later work (Inception v3, not a cached source) argues their benefit is mainly regularisation; the paper found their effect minor (~0.5%), one sufficient. [§5]
 
 # Failure regime
 
-- **Detection without bounding-box regression.** The paper notes GoogLeNet's detection approach did not use bounding-box regression "due to lack of time." [§8] R-CNN with regression produces better localisation; this was an engineering limitation, not a fundamental one.
-- **Dense prediction backbone.** As a backbone for FCN semantic segmentation, GoogLeNet (FCN-GoogLeNet: mean IU 42.5 on PASCAL VOC 2011 val) significantly underperformed FCN-VGG16 (56.0 mean IU). [Referenced in Long et al. 2015, FCN Table 1] The Inception architecture's early aggressive spatial downsampling (stride-2 conv1 + two stride-2 max-pools before the Inception modules) and heterogeneous branching make it harder to repurpose for dense pixel-level prediction than VGG's regular stride-1 $3 \times 3$ blocks.
-- **Gradient flow in very deep configurations.** The motivation for auxiliary classifiers is explicitly the concern that gradient would not flow effectively back through 22 layers. [§5] Without auxiliary losses during training the network is susceptible to vanishing gradients — later resolved by batch normalisation in BN-Inception (2015).
+- **Detection without bounding-box regression.** The paper notes GoogLeNet's detection approach did not use bounding-box regression "due to lack of time." [§8] R-CNN uses bounding-box regression; this was an engineering limitation, not a fundamental one.
+- **Dense prediction backbone.** As a backbone for FCN semantic segmentation, GoogLeNet (FCN-GoogLeNet: mean IU 42.5 on PASCAL VOC 2011 val) significantly underperformed FCN-VGG16 (56.0 mean IU). [Referenced in Long et al. 2015, FCN Table 1] FCN used its own GoogLeNet reimplementation and states it "did not match the VGG16 segmentation result"; it gives no causal explanation (FCN §4.1, footnote 4).
+- **Gradient flow in very deep configurations.** The motivation for auxiliary classifiers is explicitly the concern that gradient would not flow effectively back through 22 layers. [§5] The paper's later control experiments found the auxiliary classifiers' effect relatively minor (around 0.5%), with one sufficient. [§5]
 - **Training instability across hyperparameter variants.** The paper reports that the sampling strategy and hyperparameters (dropout, learning rate) were changed substantially during training, and converged models were retrained under different conditions. No single canonical training recipe was fixed before competition. [§6]
 - **Aspect-ratio and scale sensitivity.** Test-time crops from 4 scales and 3 square crops each, plus 6 crops per square plus mirroring ($4 \times 3 \times 6 \times 2 = 144$ crops) are needed to reach peak accuracy. Single-crop performance is notably below ensemble. [§7]
 
@@ -52,19 +52,19 @@ Two **auxiliary classifiers** are branched off intermediate Inception layers (4a
 
 **Dropout ratio in auxiliary classifier.** 70% ratio (very high, compared with AlexNet/VGG's 50%) used in auxiliary classifier heads. The main network's dropout is applied only at the final classification layer. [§5 item list]
 
-**Learning rate schedule.** Asynchronous SGD, momentum **0.9**, learning rate decreased by **4%** every **8 epochs** (polynomial schedule). Polyak averaging over iterates used to produce the final inference model. [§6] The exact initial LR is not specified in the publicly accessible text — described only as "a modestly small learning rate." [§6]
+**Learning rate schedule.** Asynchronous SGD, momentum **0.9**, learning rate decreased by **4%** every **8 epochs** (fixed step schedule). Polyak averaging over iterates used to produce the final inference model. [§6] The initial learning rate is not stated.
 
 **Average pooling improvement.** Switching from fully-connected to average pooling improved top-1 accuracy by approximately **0.6%**. [§5]
 
-**Compute budget.** GoogLeNet operates within approximately **1.5 billion multiply-adds** at inference. [§1] The stem (7×7/2 conv + max-pool + 3×3/1 conv + max-pool) accounts for ~400M ops; the Inception modules account for the remainder. [§5, Table 1 "ops" column]
+**Compute budget.** GoogLeNet operates within approximately **1.5 billion multiply-adds** at inference. [§1] The stem (7×7/2 conv + max-pool + 1×1/64 reduce + 3×3/1 conv + max-pool) accounts for ~400M ops; the Inception modules account for the remainder. [§5, Table 1 "ops" column]
 
 **Test-time crop formula.** $4 \text{ scales} \times 3 \text{ squares} \times 6 \text{ crops} \times 2 \text{ mirrors} = 144$ crops. Averaging softmax probabilities across all 144 crops gives the best classification performance. [§7]
 
 # Applicability
 
 - **Use when:** compute budget is constrained at inference (mobile, embedded); classification or detection on ImageNet-scale data; multi-scale feature aggregation is desired without explicit feature pyramid structure; parameter count must be kept low (7M vs 60M AlexNet, 138M VGG-16).
-- **Don't use when:** pixel-level dense prediction is the primary task — the aggressive downsampling and heterogeneous branch structure make FCN-style adaptations less effective than VGG (FCN-GoogLeNet 42.5 vs FCN-VGG16 56.0 mean IU); when batch normalisation and residual connections are available (use BN-Inception / Inception v3 / ResNet instead).
-- **Compared against:** AlexNet (8 layers, 60M params, 16.4% top-5 ILSVRC 2012); VGG-16 (16 layers, 138M params, 7.0% top-5 ILSVRC 2014 single model — beats GoogLeNet single model at 7.9%); R-CNN (detection baseline from Girshick et al. 2014).
+- **Don't use when:** pixel-level dense prediction is the primary task — FCN's own GoogLeNet reimplementation scored 42.5 vs 56.0 mean IU (FCN Table 1; FCN gives no cause); when batch normalisation and residual connections are available (use BN-Inception / Inception v3 / ResNet instead).
+- **Compared against:** AlexNet (8 layers, 60M params, 16.4% top-5 ILSVRC 2012); VGG (best single model, config E / VGG-19, 7.0% top-5 ILSVRC 2014 — beats GoogLeNet single model at 7.9%); R-CNN (detection baseline from Girshick et al. 2014).
 
 # Connections
 
@@ -90,7 +90,7 @@ Primary source: szegedy2015-inception
 
 **Architecture.**
 - Input: $224 \times 224 \times 3$ RGB; output: 1000-class softmax.
-- Stem: $7\times7/2$ conv → $3\times3/2$ max-pool → $3\times3/1$ conv → $3\times3/2$ max-pool (traditional, not Inception, for memory efficiency). [§4, §5, Table 1]
+- Stem: $7\times7/2$ conv → $3\times3/2$ max-pool → $1\times1/64$ reduce → $3\times3/1$ conv (192) → $3\times3/2$ max-pool (traditional, not Inception, for memory efficiency). [§4, §5, Table 1]
 - 9 stacked Inception modules (3a, 3b, 4a–4e, 5a, 5b) with stride-2 max-pool between groups 3→4 and 4→5.
 - Each Inception module (Figure 2(b)): four parallel branches — (1) $1\times1$ conv; (2) $1\times1$ reduce → $3\times3$ conv; (3) $1\times1$ reduce → $5\times5$ conv; (4) $3\times3$ max-pool → $1\times1$ proj — concatenated on the channel axis.
 - Global average pooling before the final classifier (not FC layers), plus a single linear + softmax head. Average pooling improves top-1 by ~0.6% over FC-only. [§5]
@@ -100,15 +100,15 @@ Primary source: szegedy2015-inception
 
 **Training.**
 - DistBelief distributed system; CPU-based; asynchronous SGD with momentum 0.9. [§6]
-- Learning rate schedule: polynomial decrease by 4% every 8 epochs. [§6]
+- Learning rate schedule: fixed schedule decreasing the rate by 4% every 8 epochs. [§6]
 - Polyak averaging of iterates for the final inference model. [§6]
 - Data augmentation: aspect-ratio sampling with area 8%–100% of image, aspect ratio $\in [3/4, 4/3]$; photometric distortions (Howard 2013); random interpolation (bilinear, area, nearest-neighbour, cubic with equal probability). [§6]
 - Test-time: $4 \times 3 \times 6 \times 2 = 144$ crops per image, softmax probabilities averaged. [§7]
 
 **Results.**
-- ILSVRC 2014 classification: ensemble top-5 error **6.67%** (7 models, 144 crops) — first place. [§7, Table 2 / Table 3] Single model: 7.9% top-5 (vs single VGG-16: 7.0%).
+- ILSVRC 2014 classification: ensemble top-5 error **6.67%** (7 models, 144 crops) — first place. [§7, Table 2 / Table 3] Single model: 7.9% top-5 (vs single VGG-19, config E: 7.0%).
 - ILSVRC 2014 detection: ensemble mAP **43.9%** (6 ConvNet ensemble) — first place. [§8, Table 4] Single model: **38.02%** mAP. [§8, Table 5]
-- 56.5% relative top-5 error reduction compared to ILSVRC 2012 winner (AlexNet 16.4%). [§7]
+- 56.5% relative top-5 error reduction compared to SuperVision 2012 with external data (15.3%); about 59% vs its 16.4% no-external-data entry. [§7, Table 2]
 
 **Implementations.** ?? — open-source implementations to be gathered at page-authoring time; check `torchvision.models.googlenet` (BSD-3-Clause, available since torchvision 0.4) and `timm`/`inception_v1` as starting points. Do not invent URLs or commit SHAs here.
 
@@ -121,15 +121,15 @@ Primary source: szegedy2015-inception
 
 Section: `# Assessment` → **Limitations** (or add a **Successors / lineage** bullet).
 
-Bullet to add: GoogLeNet (Szegedy et al. 2015) raised ILSVRC top-5 to 6.67% (from AlexNet's 16.4% in 2012, a 56.5% relative reduction) with approximately $12\times$ fewer parameters (7M vs ~60M), demonstrating that architectural efficiency rather than raw parameter count drives accuracy. [szegedy2015-inception §1, §7]
+Bullet to add: GoogLeNet (Szegedy et al. 2015) raised ILSVRC top-5 to 6.67% (from AlexNet's 16.4% in 2012; 56.5% relative to SuperVision's 15.3% external-data entry) with 12× fewer parameters as stated in §1 (Table 1 sums to ≈6.8M vs AlexNet's 60M, ≈9×), demonstrating that architectural efficiency rather than raw parameter count drives accuracy. [szegedy2015-inception §1, §7]
 
 ## UPDATE: vgg
 
-Section: `# Assessment` → **Strengths** or **Limitations** — wherever ILSVRC 2014 comparison context lives. The VGG page notes in `sources.notes` (§4.5 / Table 7) that single VGG-16 achieves 7.0% top-5 vs single GoogLeNet 7.9%, and 7-net VGG ensemble 7.3% vs GoogLeNet 7-net ensemble 6.7%.
+Section: `# Assessment` → **Strengths** or **Limitations** — wherever ILSVRC 2014 comparison context lives. The VGG page notes in `sources.notes` (§4.5 / Table 7) that single VGG-19 (config E) achieves 7.0% top-5 vs single GoogLeNet 7.9%, and 7-net VGG ensemble 7.3% vs GoogLeNet 7-net ensemble 6.7%.
 
 The existing `sources.notes` already contains the relevant numbers from Table 7. The public `# Assessment` section should add a bullet in the context of ILSVRC 2014 results:
 
-Bullet to add under **Strengths**: At ILSVRC 2014 GoogLeNet won the classification track (6.67% top-5, 7-model ensemble) ahead of VGG (7.3% top-5, 7-model ensemble); VGG won localisation. Single-model comparison favours VGG-16 (7.0%) over GoogLeNet (7.9%), illustrating a trade-off: GoogLeNet achieves lower parameter count (7M vs 138M VGG-16) at the cost of single-model classification accuracy; VGG's simpler homogeneous $3\times3$ architecture generalises better to dense prediction (FCN-VGG16 56.0 vs FCN-GoogLeNet 42.5 mean IU). [szegedy2015-inception §1; VGG paper Table 7]
+Bullet to add under **Strengths**: At ILSVRC 2014 GoogLeNet won the classification track (6.67% top-5, 7-model ensemble) ahead of VGG (7.3% top-5, 7-model ensemble); VGG won localisation. Single-model comparison favours VGG-19 (7.0%) over GoogLeNet (7.9%), illustrating a trade-off: GoogLeNet achieves lower parameter count (7M vs 138M VGG-16) at the cost of single-model classification accuracy; FCN's GoogLeNet reimplementation did not match FCN-VGG16 (42.5 vs 56.0). [szegedy2015-inception §1; VGG paper Table 7; FCN Table 1]
 
 ## UPDATE: fcn-semantic-segmentation
 
@@ -148,5 +148,5 @@ No new content needed — the existing FCN page already states in `sources.notes
 - [§5 | GoogLeNet] Table 1: full layer-by-layer architecture. 22 weight layers (27 with pooling); ~100 building blocks. Global average pooling before classifier; +0.6% top-1 over FC layers.
 - [§5 | GoogLeNet] Auxiliary classifiers at Inception (4a) and (4d): $5\times5$ avg-pool stride 3 → $1\times1/128$ conv → FC-1024 → dropout 70% → softmax-1000. Loss weight **0.3** at training; discarded at inference.
 - [§6 | Training Methodology] DistBelief, asynchronous SGD, momentum **0.9**, LR decreasing by **4%** every **8 epochs**. Polyak averaging for inference model. Aspect-ratio sampling: area 8%–100%, ratio $\in [3/4, 4/3]$. Photometric distortions. Random interpolation methods.
-- [§7 | ILSVRC 2014 Classification Challenge] $4 \times 3 \times 6 \times 2 = 144$ crops per image. Top-5 error **6.67%** on both val and test (Table 2 / Table 3), ranking first. 56.5% relative reduction vs ILSVRC 2012 SuperVision (AlexNet).
-- [§8 | ILSVRC 2014 Detection Challenge] Detection ensemble (6 ConvNets) mAP **43.9%** (Table 4, 1st place). Single model mAP **38.02%** (Table 5). Bounding-box regression not used. Multi-box + Selective Search proposal pipeline; ~60% of R-CNN proposals with 92→93% coverage.
+- [§7 | ILSVRC 2014 Classification Challenge] $4 \times 3 \times 6 \times 2 = 144$ crops per image. Top-5 error **6.67%** on both val and test (Table 2 / Table 3), ranking first. 56.5% relative reduction vs SuperVision 2012 with external data (15.3%).
+- [§8 | ILSVRC 2014 Detection Challenge] Detection ensemble (6 ConvNets) mAP **43.9%** (Table 4, 1st place). Single model mAP **38.02%** (Table 5). Bounding-box regression not used. Multi-box + Selective Search proposal pipeline (Selective Search combined with 200 multibox proposals).

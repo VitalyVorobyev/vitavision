@@ -80,7 +80,7 @@ Official PyTorch release from ByteDance Seed under Apache-2.0 code and weights l
 
 **Strengths.**
 
-- On the visual geometry benchmark, DA3-Giant (1.10 B params) surpasses VGGT (1.19 B) by an average 44.3 % in camera pose accuracy (AUC3 per setting, Table 2: HiRoom 80.3 vs 49.1, ETH3D 48.4 vs 26.3, DTU 94.1 vs 79.2, 7Scenes 28.5 vs 23.9, ScanNet++ 85.0 vs 62.6) and by 25.1 % in geometric accuracy (F1 pose-free, Table 3, §7.1). (Provenance: Table 2–3.)
+- On the visual geometry benchmark, DA3-Giant (1.10 B params) surpasses VGGT (1.19 B) by an average of 35.7 % in camera pose accuracy and 23.6 % in geometric accuracy (abstract); §7.1 states a 25.1 % average geometry gain (Table 3, F1, Chamfer distance on DTU). Per-setting pose AUC3 (Table 2): HiRoom 80.3 vs 49.1, ETH3D 48.4 vs 26.3, DTU 94.1 vs 79.2, 7Scenes 28.5 vs 23.9, ScanNet++ 85.0 vs 62.6.
 - Pose-optional operation from a single set of weights: known poses inject a camera token; unknown poses fall back to the shared learnable token $c_l$, with no architectural change or model swap required.
 - As a 3DGS backbone for feed-forward novel view synthesis, DA3 improves VGGT on DL3DV PSNR (21.33 vs 20.96) and LPIPS (0.241 vs 0.253), and on out-of-domain MegaDepth PSNR (17.89 vs 16.45) (Table 5).
 
@@ -89,6 +89,7 @@ Official PyTorch release from ByteDance Seed under Apache-2.0 code and weights l
 - Training the Giant variant requires 128 H100 GPUs for approximately 10 days, out of reach for most academic compute budgets.
 - Teacher supervision introduces a precision-vs-sharpness tradeoff: for the metric model, removing teacher pseudo-labels improves NYUv2 $\delta_1$ (0.969 vs 0.966) and KITTI $\delta_1$ (0.965 vs 0.947) at the cost of visibly less sharp depth, since teacher supervision improves sharpness (§7.4, Table 11, Fig. 10).
 - Dynamic scenes violate the single-world-frame depth-ray consistency assumption; this is acknowledged as future work (§8).
+- Compared with VGGT: see [When to choose VGGT over Depth Anything 3](/atlas/vggt#when-to-choose-vggt-over-depth-anything-3) on the VGGT page, which hosts the comparison per the older-paper-hosts rule.
 
 # References
 

@@ -23,7 +23,7 @@ SuperGlue recasts feature matching as an optimal transport problem whose cost is
 The first block — the **Attentional GNN** — enriches each keypoint's initial representation $x_i^{(0)} = d_i + \text{MLP}_{\text{enc}}(p_i)$ (Eq. 2) by alternating $L = 9$ layers of self-attention (intra-image) and cross-attention (inter-image). At each layer $\ell$, the residual update is:
 
 $$
-x_i^{(\ell+1)} = x_i^{(\ell)} + \text{MLP}\!\left(x_i^{(\ell)} \,\|\, m_{\mathcal{E} \to i}\right), \quad m_{\mathcal{E} \to i} = \sum_{j:(i,j)\in\mathcal{E}} \alpha_{ij} v_j \quad \text{(Eqs. 3–4)}
+x_i^{(\ell+1)} = x_i^{(\ell)} + \text{MLP}\!\left(x_i^{(\ell)} \,\|\, m_{\mathcal{E} \to i}\right) \;\text{(Eq. 3)}, \quad m_{\mathcal{E} \to i} = \sum_{j:(i,j)\in\mathcal{E}} \alpha_{ij} v_j \;\text{(Eq. 4)}
 $$
 
 where $\alpha_{ij} = \text{Softmax}_j(q_i^\top k_j)$ are attention weights and $(q_i, k_j, v_j)$ are query/key/value projections with independent parameters per layer (Eq. 5). Multi-head attention (4 heads) is used in practice.
@@ -94,7 +94,7 @@ Primary source: sarlin2020-superglue
 - **Architecture.**
   - Two-block architecture (Fig. 3): (1) Attentional Graph Neural Network, (2) Optimal Matching Layer.
   - **Keypoint Encoder** (Eq. 2): a 5-layer MLP maps the 3-D position $p_i = (x, y, c)$ (image coordinates + detection confidence) to a $D$-dimensional embedding added to the visual descriptor $d_i$, producing the initial node state $x_i^{(0)} = d_i + \text{MLP}_{\text{enc}}(p_i)$. MLP has layers mapping to dimensions $(32, 64, 128, 256, D)$, ~100k parameters.
-  - **Multiplex GNN** (Eqs. 3–5): $L = 9$ alternating attention layers. Odd layers aggregate self-edges (intra-image, self-attention); even layers aggregate cross-edges (inter-image, cross-attention). Each layer is a residual message-passing update with multi-head attention (4 heads, $D = 256$). Per-layer parameters: ~0.66M. Total GNN parameters: ~12M.
+  - **Multiplex GNN** (Eqs. 3–5): $L = 9$ alternating self-/cross-attention layer pairs (18 attention layers, Appendix C). Each layer is a residual message-passing update with multi-head attention (4 heads, $D = 256$). Per-layer parameters: ~0.66M. Total model parameters: ~12M (Appendix C).
   - **Optimal Matching Layer** (Eqs. 7–9): scores all $M \times N$ keypoint pairs as inner products $S_{i,j} = \langle f_i^A, f_j^B \rangle$ of (non-normalised) final matching descriptors. Score matrix augmented with dustbin row/column (a single learned scalar $z$, Eq. 8). **Sinkhorn algorithm** ($T = 100$ iterations) solves the entropy-regularised optimal transport problem, producing the soft partial assignment $\bar{P}$; dustbins are dropped to yield $P = \bar{P}_{1:M,\,1:N}$.
 
 - **Training.** Supervised negative log-likelihood loss (Eq. 10) on ground-truth correspondences derived from: (a) synthetic homographies + 1M Oxford/Paris distractor images for homography estimation, (b) ScanNet poses + depth maps for indoor, (c) MegaDepth poses + MVS depth for outdoor. Adam optimiser, lr $10^{-4}$, decayed exponentially after 200k/100k/50k iterations depending on dataset. SuperPoint descriptor weights are frozen during SuperGlue training by default; end-to-end training through SuperPoint improves indoor AUC@20° from 51.84 to 53.38 (§5.4).
@@ -125,7 +125,7 @@ Section: Relations / typed relations
 - §3 (Architecture overview): Fig. 3 caption — "L times" alternating self/cross attention; "Sinkhorn Algorithm (for T iterations)"; "dustbin"; keypoint encoder maps $p_i$ and $d_i$ to initial representation; M, N keypoints in images A, B.
 - Eq. 1: partial assignment constraints $P\mathbf{1}_N \leq \mathbf{1}_M$ and $P^\top\mathbf{1}_M \leq \mathbf{1}_N$
 - Eq. 2: keypoint encoder $x_i^{(0)} = d_i + \text{MLP}_{\text{enc}}(p_i)$
-- Eqs. 3–4: residual GNN update and attention-weighted message aggregation
+- Eq. 3: residual GNN update; Eq. 4: attention-weighted message aggregation
 - Eq. 5: query/key/value linear projections
 - Eq. 6: final matching descriptor $f_i^A = W \cdot {}^{(L)}x_i^A + b$
 - Eq. 7: score $S_{i,j} = \langle f_i^A, f_j^B \rangle$

@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "f2a50d7045523eb1b2a59b0557b832ba46045848058b37e52811941d8e1b8bd0",
+  "pageHash": "9fa6ab5024135094056a587d0624816393006271621b133d000929c38094f59f",
   "sources": [
     {
       "id": "wang2025-vggt",
@@ -113,11 +113,11 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 68,
-    "derived": 1,
-    "mismatch": 1,
+    "match": 79,
+    "derived": 5,
+    "mismatch": 0,
     "not-in-source": 0,
-    "unverifiable": 1
+    "unverifiable": 2
   },
   "matches": [
     {
@@ -625,6 +625,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c067",
+      "claim": "relation compared_with depth-anything-3 (confidence medium); caution: \"DA3 reports +35.7% pose and +23.6% geometry over VGGT on its any-view benchmark and adds pose-conditioned input; VGGT remains a widely used feed-forward baseline.\"",
+      "sourceQuote": "but adopts a new architecture and a different camera representation",
+      "sourceLocator": "DA3 Sec. 7.1 Baselines",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
       "id": "c068",
       "claim": "J. Wang, M. Chen, N. Karaev, A. Vedaldi, C. Rupprecht, D. Novotný. VGGT: Visual Geometry Grounded Transformer. CVPR, 2025. arXiv 2503.11651",
       "sourceQuote": "VGGT: Visual Geometry Grounded Transformer",
@@ -663,6 +671,86 @@
       "sourceLocator": "§3.4 Ground Truth Coordinate Normalization",
       "sourceId": "wang2025-vggt",
       "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Only DA3's paper evaluates the pair (VGGT is its baseline on DA3's visual-geometry benchmark)",
+      "sourceQuote": "Baselines. VGGT [91] is an end-to-end transformer that jointly predicts camera parameters, depth, and",
+      "sourceLocator": "DA3 Sec. 7.1 Baselines",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Backbone. VGGT: 24 alternating frame-wise and global attention blocks on DINOv2 patch tokens.",
+      "sourceQuote": "default, we employ L = 24 layers of global and frame-wise",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "DA3: a vanilla DINOv2 ViT with input-adaptive cross-view token rearrangement, no new attention kernel.",
+      "sourceQuote": "Cross-view reasoning is enabled without architectural changes via an",
+      "sourceLocator": "DA3 Sec. 3.2 Single transformer backbone",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Outputs. VGGT: camera, depth, point map and tracking heads, with separate point-map and track outputs.",
+      "sourceQuote": "era parameters, point maps, depth maps, and 3D point",
+      "sourceLocator": "Abstract; Sec. 3.3 Tracking",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "DA3: depth plus per-pixel ray map, with an optional lightweight camera head.",
+      "sourceQuote": "is an optional output, included primarily for practical convenience.",
+      "sourceLocator": "DA3 Sec. 3.3 Training objectives",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Accuracy. DA3 reports average gains over VGGT of 35.7% in camera pose and 23.6% in geometry (abstract)",
+      "sourceQuote": "surpassing prior SOTA VGGT by an average of 35.7% in camera pose accuracy and 23.6%",
+      "sourceLocator": "DA3 Abstract (arXiv v1)",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "per-setting pose AUC3, e.g. HiRoom 80.3 vs 49.1, ETH3D 48.4 vs 26.3 (DA3 Table 2)",
+      "sourceQuote": "DA3-Giant 1.10B 80.3 95.9 48.4 91.2",
+      "sourceLocator": "DA3 Table 2",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Pose input. DA3 accepts known poses through a camera token; VGGT takes images only.",
+      "sourceQuote": "Camera condition injection. To seamlessly handle both posed and unposed inputs, we prepend each view with",
+      "sourceLocator": "DA3 Sec. 3.2",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Cost. DA3-Giant (1.10 B) is smaller than VGGT (1.19 B) but needs 128 H100 GPUs for about 10 days to train.",
+      "sourceQuote": "Training our DA3-Giant model requires 128×H100 GPUs for approximately 10 days.",
+      "sourceLocator": "DA3 Sec. 7.2; Table 2 params",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "Choose VGGT when its tracking head, or VGGT+BA (IMC AUC@10° 84.91%, VGGT paper Appendix C), is needed",
+      "sourceQuote": "VGGT + BA (ours) ✓ 66.37 75.16 84.91 1.8s",
+      "sourceLocator": "VGGT Table 10, Appendix C",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -674,6 +762,42 @@
       "sourceId": "wang2025-vggt",
       "quoteVerified": true,
       "note": "The source lists 17 datasets: Co3Dv2, BlendMVS, DL3DV, MegaDepth, Kubric, WildRGB, ScanNet, HyperSim, Mapillary, Habitat, Replica, MVS-Synth, PointOdyssey, Virtual KITTI, Aria Synthetic Environments, Aria Digital Twin and an Objaverse-like synthetic set. '15+' is correct, and every named dataset is in the list."
+    },
+    {
+      "id": "c073",
+      "claim": "VGGT (2025) is the older paper; this page hosts the comparison",
+      "sourceQuote": "arXiv:2503.11651v1 [cs.CV] 14 Mar 2025",
+      "sourceLocator": "VGGT cache header",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true,
+      "note": "Check: VGGT arXiv v1 is 14 Mar 2025; DA3 cache header 'arXiv:2511.10647v1 [cs.CV] 13 Nov 2025'. VGGT is older; older-paper-hosts rule applied correctly."
+    },
+    {
+      "id": "c075",
+      "claim": "every figure below is DA3's; VGGT's paper does not evaluate DA3",
+      "sourceQuote": "arXiv:2503.11651v1 [cs.CV] 14 Mar 2025",
+      "sourceLocator": "VGGT cache header",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true,
+      "note": "Check: VGGT (Mar 2025) predates DA3 (Nov 2025) and its cache has no mention of Depth Anything 3. Note the closing paragraph's VGGT+BA figure (84.91%) is from VGGT's own paper, not DA3's, but it is labelled 'VGGT paper Appendix C', and it is not a VGGT-vs-DA3 figure, so 'every figure below is DA3's' is slightly loose but not misleading."
+    },
+    {
+      "id": "c084",
+      "claim": "Choose DA3 when accuracy on the any-view benchmark or pose-conditioned input matters.",
+      "sourceQuote": "surpassing prior SOTA VGGT by an average of 35.7% in camera pose accuracy and 23.6%",
+      "sourceLocator": "DA3 Abstract",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true,
+      "note": "Editorial recommendation following from c080 and c082; premises sourced."
+    },
+    {
+      "id": "c086",
+      "claim": "DA3's paper reports no BA or tracking comparison",
+      "sourceQuote": "detection and matching, robust relative pose estimation, incremental or global SfM with bundle adjustment,",
+      "sourceLocator": "DA3 Sec. 2 Related work",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true,
+      "note": "Check: in the DA3 cache 'bundle adjustment' occurs only in related work and a reference title, and 'track' only in 'track progress' and a reference title; Tables 2-3 and the NVS benchmark contain no BA or point-tracking evaluation. Correct."
     }
   ],
   "findings": [
@@ -692,20 +816,20 @@
       "resolution": null
     },
     {
-      "id": "c067",
-      "claim": "relation generalized_by depth-anything-3 (confidence medium); caution: \"DA3 surpasses VGGT on the any-view benchmark (+35.7% pose, +23.6% geometry) and adds pose-conditioned input; VGGT remains a strong, widely-used feed-forward baseline.\"",
-      "location": "frontmatter relations[0]",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "but adopts a new architecture and a different camera representation",
-      "sourceLocator": "DA3 §7.1 Baselines",
-      "sourceId": "lin2025-depth-anything-3",
-      "quoteVerified": true,
-      "note": "The caution numbers now match the DA3 abstract ('surpassing prior SOTA VGGT by an average of 35.7% in camera pose accuracy and 23.6% in geometric accuracy'). Pose-conditioned input is confirmed by DA3 'Camera condition injection'. The type is still contested. DA3 calls itself 'similar to VGGT, but adopts a new architecture and a different camera representation', has no point-track output, and does not win everywhere: VGGT is ahead on DTU Auc30 (99.8 vs 99.4) and DTU CD w/ pose (1.44 vs 1.85). Rule A's 'recovers everything A recovers' therefore fails; compared_with fits better.",
-      "proposedFix": "Change type to compared_with (confidence medium) and keep the corrected caution; or keep generalized_by/medium and add 'no point-track output' to the caution.",
+      "id": "c087",
+      "claim": "and VGGT's license is non-commercial",
+      "location": "## When to choose VGGT over Depth Anything 3, closing paragraph",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": null,
+      "note": "Same as c064: the paper says only that code and models are released; no cached LICENSE for facebookresearch/vggt to confirm the non-commercial terms.",
+      "proposedFix": null,
       "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "batch 3, after fixes (targeted re-verification)"
+  "runNote": "refresh after the relations review and comparison sections"
 }

@@ -1,0 +1,615 @@
+{
+  "slug": "mobilenetv3",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "5dfb8cf3ad5dcdf094b9a04799deb374f67d745554fafaeaf3edc7a6e990546a",
+  "sources": [
+    {
+      "id": "howard2019-mobilenetv3",
+      "cacheFile": "docs/papers/.cache/howard2019-mobilenetv3.txt",
+      "cacheHash": "c2ea55cda1749eec214e8d283b8243b45cea759549de24ca9f58faa87e888655"
+    },
+    {
+      "id": "howard2019-mobilenetv3",
+      "cacheFile": "docs/papers/.cache/howard2019-mobilenetv3.html",
+      "cacheHash": "45d7663455519bd5509bb945b7b91ba150a16f193d37470ca7e69d564e63392f"
+    },
+    {
+      "id": "howard2019-mobilenetv3",
+      "cacheFile": "docs/papers/.cache/howard2019-mobilenetv3.pdf",
+      "cacheHash": "12bd89cf0d8309bf130b77bda626c495e4bceea0acfcc4f571d0828e6f62c78f"
+    },
+    {
+      "id": "sandler2018-mobilenetv2",
+      "cacheFile": "docs/papers/.cache/sandler2018-mobilenetv2.txt",
+      "cacheHash": "d393ea42201734d1be88db36f0454468214515c694bb256863ca2d21996dbdf2"
+    },
+    {
+      "id": "sandler2018-mobilenetv2",
+      "cacheFile": "docs/papers/.cache/sandler2018-mobilenetv2.html",
+      "cacheHash": "a1f7123477a577bcd5139da8a3e5e35f846583ceaf23cd699d72aa834b2e0f1a"
+    },
+    {
+      "id": "sandler2018-mobilenetv2",
+      "cacheFile": "docs/papers/.cache/sandler2018-mobilenetv2.pdf",
+      "cacheHash": "1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736"
+    },
+    {
+      "id": "tan2019-mnasnet",
+      "cacheFile": "docs/papers/.cache/tan2019-mnasnet.txt",
+      "cacheHash": "d0ef08c3e1a3a1cf394340636c26c908ef231503871ec4f289190396874506be"
+    },
+    {
+      "id": "tan2019-mnasnet",
+      "cacheFile": "docs/papers/.cache/tan2019-mnasnet.html",
+      "cacheHash": "10f5f994d5b4390fdb874d8244186da94015ddc00db85db0ec5e812ee4d5e41a"
+    },
+    {
+      "id": "tan2019-mnasnet",
+      "cacheFile": "docs/papers/.cache/tan2019-mnasnet.pdf",
+      "cacheHash": "2fc643814c9822a63ebf97fb55933a2b4995f627d54870ca880e9e97d47aa2b2"
+    },
+    {
+      "id": "chen2018-deeplab",
+      "cacheFile": "docs/papers/.cache/chen2018-deeplab.txt",
+      "cacheHash": "f31bfe51d366222da6fed672464bc6c0b074a8e9c181cfcba5bfc053ce03fd80"
+    },
+    {
+      "id": "chen2018-deeplab",
+      "cacheFile": "docs/papers/.cache/chen2018-deeplab.html",
+      "cacheHash": "94a3c24c5efe5f193ab77b68365eb436ca662d4b2e66f8f475ef7c3a6f74d339"
+    },
+    {
+      "id": "chen2018-deeplab",
+      "cacheFile": "docs/papers/.cache/chen2018-deeplab.pdf",
+      "cacheHash": "b80b304869e8dbd0ce9505b4f874ca4b18dca354967348cd104aff62a6dcd25d"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.txt",
+      "cacheHash": "7652680b25a564c02929e53e135f221048e13a2f2a19d147863b62ac1d44f739"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.html",
+      "cacheHash": "52366eaf4615ec1ab098106cc1b37ee82b53d3120ea765752323b00c88d44589"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.pdf",
+      "cacheHash": "c6396bd8405157633a81da8d38bfd15fe8cf804d03fa37d7f0a022451149c372"
+    },
+    {
+      "id": "poudel2019-fast-scnn",
+      "cacheFile": "docs/papers/.cache/poudel2019-fast-scnn.txt",
+      "cacheHash": "28fd43931f6eed595db7993a843d22b62997e06c16e79b213a712e72b95c216b"
+    },
+    {
+      "id": "poudel2019-fast-scnn",
+      "cacheFile": "docs/papers/.cache/poudel2019-fast-scnn.html",
+      "cacheHash": "73401866edda7c05d8af4199fd15c65e964753f62693f4a1c2d80938c73107d6"
+    },
+    {
+      "id": "poudel2019-fast-scnn",
+      "cacheFile": "docs/papers/.cache/poudel2019-fast-scnn.pdf",
+      "cacheHash": "693009951b82a621eb051606fe3780ab547b05dca171a7082021ee3b6ad0f611"
+    },
+    {
+      "id": "yu2018-bisenet",
+      "cacheFile": "docs/papers/.cache/yu2018-bisenet.txt",
+      "cacheHash": "f7abb6ea580f3209b9e261f534dffdc8abb94545eb9672b372a387e537b1d677"
+    },
+    {
+      "id": "yu2018-bisenet",
+      "cacheFile": "docs/papers/.cache/yu2018-bisenet.html",
+      "cacheHash": "663cd378f0ed8bc91128c991f24d8aa39783eb22ee6ff0fb9789e1b032e81e06"
+    },
+    {
+      "id": "yu2018-bisenet",
+      "cacheFile": "docs/papers/.cache/yu2018-bisenet.pdf",
+      "cacheHash": "fd90c8558fecf108be8159aa7eae1234a097153d36973f142d98bf318b4d4cb4"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 49,
+    "derived": 1,
+    "mismatch": 0,
+    "not-in-source": 3,
+    "unverifiable": 3
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Mobile-CPU-latency-targeted CNN backbone found by combined platform-aware NAS and NetAdapt",
+      "sourceQuote": "aware network architecture search (NAS) complemented by",
+      "sourceLocator": "Abstract",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "trained on ImageNet-1k and adapted to detection and segmentation",
+      "sourceQuote": "models are then adapted and applied to the tasks of ob",
+      "sourceLocator": "Abstract; §6.1 (ImageNet for classification)",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "the Large variant starts from MnasNet-A1, searched for a target latency around 80 ms (Section 4.1)",
+      "sourceQuote": "for Large mobile models with target latency around",
+      "sourceLocator": "§4.1",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "MobileNetV3-Small 1.0 runs at 15.8 ms on Pixel 1 (Table 3)",
+      "sourceQuote": "V3-Small 1.0       67.4     56       2.5M     15.8   19.4   14.4",
+      "sourceLocator": "Table 3 (P-1 column)",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "latency on a single Pixel-phone CPU core",
+      "sourceQuote": "All latencies were measured on a single large core of the",
+      "sourceLocator": "Figure 1 caption",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "two-stage search - platform-aware NAS establishes the coarse block structure and NetAdapt trims per-layer filter counts",
+      "sourceQuote": "rithm to search per layer for the number of filters",
+      "sourceLocator": "§4",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "then completed by two hand-crafted fixes to known high-cost layers / layer redesigns reduce latency outside the NAS search space (Section 5.1)",
+      "sourceQuote": "modifications are outside of the scope of the current search",
+      "sourceLocator": "§5.1",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "canonical evaluation at 224 x 224, with optional width multipliers (0.35, 0.5, 0.75, 1.0, 1.25) and resolution sweeps (96-256 px)",
+      "sourceQuote": "224, and resolutions 96, 128, 160, 192, 224 and 256 with a fixed",
+      "sourceLocator": "Figure 7 caption",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Output: ... bounding-box predictions (SSDLite) or per-pixel class scores (LR-ASPP). Two released sizes: MobileNetV3-Large and MobileNetV3-Small.",
+      "sourceQuote": "backbone feature extractor in SSDLite [39] and compare",
+      "sourceLocator": "§6.3; §5.4",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "inverted-residual + linear-bottleneck block inherited from MobileNetV2: a 1x1 expansion convolution, a depthwise ... convolution, and a 1x1 projection, with a residual skip when input and output channel counts match",
+      "sourceQuote": "output are connected with a residual connection if and only",
+      "sourceLocator": "§3",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "a depthwise 3x3 or 5x5 convolution",
+      "sourceQuote": "bneck, 5x5      72        40    X    RE   2",
+      "sourceLocator": "Table 1",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Inside the expansion, after the depthwise convolution, a Squeeze-and-Excitation module gates the feature map",
+      "sourceQuote": "module is placed after the depthwise filters in the expansion",
+      "sourceLocator": "§3, Figure 4",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "global-average-pool collapses the expanded channels to a vector, a fully connected reduction to 1/4 of the expansion-layer channels with ReLU, then a second fully connected layer back to the expansion width followed by a hard-sigmoid, produces a per-channel weight",
+      "sourceQuote": "Relu hard-σ",
+      "sourceLocator": "Figure 4 (Pool -> FC, Relu -> FC, hard-sigma); §5.3",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "reduction to 1/4 of the expansion-layer channels (Section 5.3); SE bottleneck = 1/4 of expansion-layer channels (§5.3)",
+      "sourceQuote": "fixed to be 1/4 of the number",
+      "sourceLocator": "§5.3",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "hard-sigmoid(x) = ReLU6(x + 3) / 6",
+      "sourceQuote": "\\frac{\\operatorname{ReLU6}(x+3)}{6}",
+      "sourceLocator": "§5.2 (ar5iv alttext)",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "h-swish[x] = x · ReLU6(x + 3) / 6",
+      "sourceQuote": "\\operatorname{h-swish}[x]=x\\frac{\\operatorname{ReLU6}(x+3)}{6}",
+      "sourceLocator": "§5.2 (ar5iv alttext)",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "The deeper half of the network uses h-swish in place of ReLU ... Earlier layers retain ReLU for speed",
+      "sourceQuote": "chitectures we only use h-swish at the second half of the",
+      "sourceLocator": "§5.2",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "the constants were chosen for simplicity and closeness to the smooth sigmoid, and building on ReLU6 makes the function cheap on virtually all software and hardware frameworks (Section 5.2)",
+      "sourceQuote": "choice of constants was motivated by simplicity and be",
+      "sourceLocator": "§5.2",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Code: InvertedResidualSE - 1x1 expand + BN + act, depthwise + BN + act, SE (mean -> 1x1 reduce to exp_ch//4 -> ReLU -> 1x1 expand -> relu6(x+3)/6 -> multiply), linear 1x1 project + BN, h-swish lambda x*relu6(x+3)/6",
+      "sourceQuote": "Relu hard-σ",
+      "sourceLocator": "Figure 4; §5.2; §5.3",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Code: __init__(..., kernel_size, stride, use_hs, use_se); use_residual = stride == 1 and in_ch == out_ch; depthwise Conv2d(exp_ch, exp_ch, kernel_size, stride=stride, padding=kernel_size // 2, groups=exp_ch)",
+      "sourceQuote": "bneck, 3x3      16        16    X    RE   2",
+      "sourceLocator": "Tables 1-2 (column s); MobileNetV2 Fig. 4 (shortcut only in the stride-1 block)",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "The final feature expansion is moved past global-average-pool to operate at 1 x 1 spatial resolution",
+      "sourceQuote": "we move this layer past the final average pooling",
+      "sourceLocator": "§5.1, Figure 5",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "eliminating a preceding bottleneck projection",
+      "sourceQuote": "lows us to remove the projection and filtering layers in the",
+      "sourceLocator": "§5.1",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "saving 7 ms / 30 M MAdds (11% of runtime)",
+      "sourceQuote": "by 7 milliseconds which is 11% of the running time and re",
+      "sourceLocator": "§5.1",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "The initial 3x3 stem is reduced from 32 to 16 filters (using h-swish), saving a further 2 ms and 10 M MAdds",
+      "sourceQuote": "or swish. This saves an additional 2 milliseconds and 10",
+      "sourceLocator": "§5.1",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "LR-ASPP segmentation decoder, which improves on MobileNetV2's R-ASPP / LR-ASPP improves on R-ASPP (MobileNetV2's reduced ASPP, which has a 1x1 convolution branch and global pooling but no multi-rate branches): the pooling branch becomes an SE-style gate (large-kernel, large-stride average pool, one 1x1 convolution, sigmoid) on the 1x1 branch",
+      "sourceQuote": "which adopts only two branches consisting of a 1 × 1 con",
+      "sourceLocator": "§6.4, Figure 10",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "LR-ASPP keeps R-ASPP's 1x1 branch and turns its pooling branch into an SE-style sigmoid gate (large-kernel, large-stride pooling and one 1x1 convolution), plus a low-level skip (Section 6.4, Figure 10).",
+      "sourceQuote": "computation) and only one 1 × 1 convolution in the module.",
+      "sourceLocator": "§6.4, Figure 10",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "global-average-pool context branch with large-kernel large-stride pooling",
+      "sourceQuote": "ploy a large pooling kernel with a large stride (to save some",
+      "sourceLocator": "§6.4",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "plus a skip connection from low-level features",
+      "sourceQuote": "a skip connection [30] from low-level features to capture",
+      "sourceLocator": "§6.4",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Atrous convolution in the last backbone block preserves output stride 16.",
+      "sourceQuote": "When OS = 16, atrous convolution is ap",
+      "sourceLocator": "Table 8 caption; §6.4",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "ImageNet-1k classification, using RMSProp with momentum 0.9, initial learning rate 0.1, batch size 4096, learning-rate decay 0.01 every 3 epochs, dropout 0.8, l2 weight decay 1e-5 and an exponential moving average with decay 0.9999 (Section 6.1.1)",
+      "sourceQuote": "of 0.1, with batch size 4096 (128 images per chip), and",
+      "sourceLocator": "§6.1.1",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "a platform-aware NAS controller (MnasNet-style RL with a factorized hierarchical search space) finds the coarse block structure",
+      "sourceQuote": "Since we use the same RNN-based controller and the same",
+      "sourceLocator": "§4.1",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "NetAdapt iteratively trims per-layer filter counts, each proposal cutting latency by at least delta = 0.01|L| and fine-tuned for T = 10000 steps, choosing the proposal that maximizes dAcc/|dlatency| (MobileNetV3's change to NetAdapt's original accuracy-only criterion; Section 4.2)",
+      "sourceQuote": "We modify this algorithm and minimize the ratio between",
+      "sourceLocator": "§4.2",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "V3-Large reuses MnasNet-A1 (searched with w = -0.07) as its seed; only V3-Small was searched from scratch, with w = -0.15, after which both went through NetAdapt (Section 4.1).",
+      "sourceQuote": "Therefore, we simply reuse the same MnasNet-A1",
+      "sourceLocator": "§4.1",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "ACC(m) x [LAT(m)/TAR]^w",
+      "sourceQuote": "ACC(m)\\times\\left[LAT(m)/TAR\\right]^{w}",
+      "sourceLocator": "§4.1 (ar5iv alttext)",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "The weight is w = -0.07 for Large and w = -0.15 for Small",
+      "sourceQuote": "w = −0.15 (vs the original w = −0.07 in [43])",
+      "sourceLocator": "§4.1",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "(the steeper penalty accounts for the sharper accuracy-latency tradeoff at small scale)",
+      "sourceQuote": "curacy changes much more dramatically with latency for",
+      "sourceLocator": "§4.1",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Table 3, floating-point, 224 px, Pixel 1: MobileNetV3-Large 1.0 achieves 75.2% top-1 at 51 ms, versus MobileNetV2 1.0 at 72.0% top-1 and 64 ms",
+      "sourceQuote": "V3-Large 1.0       75.2    219       5.4M      51     61     44",
+      "sourceLocator": "Table 3",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "(+3.2% accuracy, -20% latency)",
+      "sourceQuote": "tion and segmentation. MobileNetV3-Large is 3.2% more",
+      "sourceLocator": "Abstract",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "MobileNetV3-Small 1.0 achieves 67.4% top-1 at 15.8 ms, versus MobileNetV2-0.35 at 60.8% top-1 and 16.6 ms (+6.6% accuracy at comparable latency)",
+      "sourceQuote": "V3-Small 1.0       67.4     56       2.5M     15.8   19.4   14.4",
+      "sourceLocator": "Table 3",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Fuses MobileNetV2's inverted-residual + linear-bottleneck block, MnasNet-style platform-aware NAS ..., NetAdapt per-layer filter trimming, and Squeeze-and-Excitation channel gating, then adds two original contributions: h-swish and LR-ASPP.",
+      "sourceQuote": "duce a new nonlinearity, h-swish, a modified version of the",
+      "sourceLocator": "§5; §3; §6.4",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "The SE bottleneck ratio (1/4 of expansion channels) is fixed globally; MnasNet sized SE relative to the convolutional bottleneck.",
+      "sourceQuote": "In [43], the size of the squeeze-and-excite bottleneck",
+      "sourceLocator": "§5.3",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "h-swish replaces the soft sigmoid in swish, avoiding the numerically unstable fixed-point sigmoid in INT8 runtimes (Section 5.2).",
+      "sourceQuote": "tized mode, it eliminates potential numerical precision loss",
+      "sourceLocator": "§5.2",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Cityscapes segmentation: MobileNetV3-Large + LR-ASPP (F=128) reaches 72.36% mIOU in 657 ms ... versus MobileNetV2 + R-ASPP (F=256) at 72.56% mIOU in 793 ms (Table 7)",
+      "sourceQuote": "8     V3         X       X    128     72.36      1.51M   9.74B       2.47s      657ms",
+      "sourceLocator": "Table 7 rows 2 and 8 (Cityscapes val)",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "These Table 7 models were trained from scratch (no ImageNet pretraining), with the backbone's last-block filters halved (RF2; Section 6.4).",
+      "sourceQuote": "All our models are trained from scratch without pretraining",
+      "sourceLocator": "§6.4; Table 7 (RF2 column)",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "on Pixel 3 CPU at half-resolution",
+      "sourceQuote": "measured w.r.t. a half-resolution input (i.e., 512 × 1024)",
+      "sourceLocator": "Table 7 caption",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "The abstract reports a 34% latency reduction at similar accuracy",
+      "sourceQuote": "ASPP is 34% faster than MobileNetV2 R-ASPP at similar",
+      "sourceLocator": "Abstract",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "h-swish is piecewise-linear and representable exactly in quantized runtimes that support ReLU6, reducing INT8 quantization loss relative to soft sigmoid.",
+      "sourceQuote": "mized implementations of ReLU6 are available on virtually",
+      "sourceLocator": "§5.2",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "The NAS latency reward is measured on Pixel-family CPUs via TFLite",
+      "sourceQuote": "big CPU core of Pixel 1 phones. In total, our controller",
+      "sourceLocator": "MnasNet §5 (search setup)",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "The NAS latency reward is measured on Pixel-family CPUs via TFLite; Pareto-optimality on GPU or NPU targets is not tested (editorial caveat).",
+      "sourceQuote": "We use single-threaded large core in all our",
+      "sourceLocator": "§6.1.2",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c049",
+      "claim": "rows 2 vs 8 give about 17% lower half-resolution CPU time, and the paper does not say which configuration its 34% compares",
+      "sourceQuote": "2     V2         X       ×    256     72.56      1.15M   13.68B      3.03s      793ms",
+      "sourceLocator": "Table 7, CPU (h) column; Abstract",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true,
+      "note": "Correct: (793-657)/793 = 17.2%. No passage in the cache ties the abstract's 34% to particular rows."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c017",
+      "claim": "ReLU6(x) = min(max(x, 0), 6)",
+      "location": "Architecture, Blocks; frontmatter notes",
+      "verdict": "not-in-source",
+      "category": "definition",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": null,
+      "note": "Neither the MobileNetV3 nor the MobileNetV2 cache defines ReLU6 explicitly. The definition is the standard one and is correct.",
+      "proposedFix": "Keep as a standard definition (no citation needed) or drop it from the cited notes.",
+      "resolution": null
+    },
+    {
+      "id": "c040",
+      "claim": "Official TensorFlow-slim release; torchvision's port is the de-facto PyTorch reference.",
+      "location": "Implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": null,
+      "note": "The paper names no code release (it only mentions contributing an h-swish op to TFLite). Repo facts need the repos themselves.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c041",
+      "claim": "implementations[0]: official, tensorflow/models @451906e, tensorflow, Apache-2.0",
+      "location": "frontmatter implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": null,
+      "note": "No cached source covers the repo, commit or licence.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c042",
+      "claim": "implementations[1]: community, pytorch/vision @78839c2, pytorch, BSD-3-Clause",
+      "location": "frontmatter implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": null,
+      "note": "No cached source covers the repo, commit or licence.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c056",
+      "claim": "relation compared_with fast-scnn (confidence medium); caution: Peer comparison is specific to the real-time Cityscapes segmentation regime.",
+      "location": "frontmatter relations[0]",
+      "verdict": "not-in-source",
+      "category": "relation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": null,
+      "note": "Neither paper cites or benchmarks the other. Fast-SCNN (Feb 2019) predates MobileNetV3 and compares against BiSeNet, ICNet and ContextNet on a Titan X/Xp GPU. MobileNetV3 compares LR-ASPP against R-ASPP, ESPNet/ESPNetv2 and CCC2 on a Pixel-3 CPU. Both report Cityscapes, but on different hardware and with different roles: MobileNetV3 is a classification backbone with a segmentation head. A peer comparison is editorial only.",
+      "proposedFix": "Downgrade to confidence low with a caution like 'No head-to-head; MobileNetV3 times are Pixel-3 CPU, Fast-SCNN GPU', or remove the relation and let a real-time-segmentation concept page carry the link.",
+      "resolution": null
+    },
+    {
+      "id": "c057",
+      "claim": "relation compared_with bisenet (confidence medium); caution: No head-to-head; BiSeNet targets desktop-GPU real time, MobileNetV3 LR-ASPP mobile CPU.",
+      "location": "frontmatter relations[1]",
+      "verdict": "not-in-source",
+      "category": "relation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": null,
+      "note": "Neither paper positions the other, and BiSeNet (2018) predates MobileNetV3. The corrected caution is accurate: BiSeNet reports '105 FPS on one NVIDIA Titan XP card' and MobileNetV3 times Pixel-3 CPU. Still no source-backed peer comparison, so medium confidence is unearned.",
+      "proposedFix": "Set confidence: low, or remove the relation.",
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "batch 5, after two fix rounds"
+}

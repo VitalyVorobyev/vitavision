@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "c1ac9864033b962ba08150ee208b1318ec8794ba5e871ee5265a910b4f6a12f6",
+  "pageHash": "2b2945541e0c037cc1a1986472d1aaeb67d7deb599c855fd4eb07d771ba15ba7",
   "sources": [
     {
       "id": "zhang2000-flexible",
@@ -80,7 +80,7 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 56,
+    "match": 55,
     "derived": 5,
     "mismatch": 0,
     "not-in-source": 1,
@@ -377,25 +377,17 @@
     },
     {
       "id": "c041",
-      "claim": "relations: feeds_into kannala-brandt-model (high); caution 'Kannala–Brandt reuses Zhang's homography-initialise-then-refine calibration structure with a spherical back-projection.'",
+      "claim": "relation feeds_into kannala-brandt-model (confidence low), caution: \"Kannala–Brandt cites Zhang only for Step 3 (extrinsics from the plane homography, SVD-orthogonalised R); intrinsics come from nominal lens data, not Zhang's IAC solve.\"",
       "sourceQuote": "orthogonal matrices in the sense of Frobenius norm [4] and use them as initial guess for each",
-      "sourceLocator": "Kannala-Brandt §IV-A Step 3; ref [4]",
+      "sourceLocator": "Kannala-Brandt Sec. IV-A Step 3; ref [4] = Zhang TPAMI 2000; Step 1",
       "sourceId": "kannala2006-generic",
       "quoteVerified": true
     },
     {
       "id": "c042",
-      "claim": "relations: parallel_foundation_with sturm-plane-based-calibration (high)",
+      "claim": "relation parallel_foundation_with sturm-plane-based-calibration (confidence high), caution: 'Sturm-Maybank remains theoretically broader on singularity analysis.'",
       "sourceQuote": "where hi is the ith column of H. These are our basic calibration equations.",
       "sourceLocator": "Sturm-Maybank §3, Eq. 4",
-      "sourceId": "sturm2003-plane-based",
-      "quoteVerified": true
-    },
-    {
-      "id": "c044",
-      "claim": "caution: 'Sturm-Maybank remains theoretically broader on singularity analysis.'",
-      "sourceQuote": "and it is easy to incorporate known values of intrinsic parameters. For some minimal cases, we describe all singularities,",
-      "sourceLocator": "Sturm-Maybank Abstract",
       "sourceId": "sturm2003-plane-based",
       "quoteVerified": true
     },
@@ -589,12 +581,12 @@
       "claim": "Generalises Tsai 1987: the planar method recovers everything Tsai recovers from a 3D fixture",
       "location": "# Remarks",
       "verdict": "unverifiable",
-      "category": "relation",
+      "category": "other",
       "sourceQuote": null,
       "sourceLocator": "Tsai 1987 PDF p.1 (abstract)",
       "sourceId": "tsai1987-versatile",
       "quoteVerified": null,
-      "note": "Tsai's cache is text-empty, so it cannot be grepped. PDF p.1 lists what Tsai computes: external position and orientation, effective focal length, radial lens distortion and image scanning parameters. Whether each of these is covered by Zhang's parameters is an inference. Zhang's TR cites Tsai only for the precisely-known-translation setup and never claims to generalise it. Confirming this needs Tsai's full method section (image centre and the coplanar variant).",
+      "note": "Tsai's cache is text-empty, so it cannot be grepped. PDF p.1 lists what Tsai computes: external position and orientation, effective focal length, radial lens distortion and image scanning parameters. Whether each of these is covered by Zhang's parameters is an inference. Zhang's TR cites Tsai only for the precisely-known-translation setup and never claims to generalise it. Confirming this needs Tsai's full method section (image centre and the coplanar variant). (Body statement in Remarks; the generalized_by edge itself is authored on the Tsai page, not in this page's relations[].)",
       "proposedFix": null,
       "resolution": null
     },
@@ -614,5 +606,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "batch 1, after fixes (targeted re-verification)"
+  "runNote": "refresh after the relations review and comparison sections"
 }

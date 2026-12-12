@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "51e6bacfdc37d655fa5f2ef1f33c64f98a9df4195d74c19713b332b8838d359c",
+  "pageHash": "17fda7ca4528e0196662a266ca3a90259ebc5db6c06dd55c7204e238414ee0a9",
   "sources": [
     {
       "id": "abeles2021-pyramidal",
@@ -62,12 +62,12 @@
       "cacheHash": "644976855e1176f73d0b96a6684e80d8260b80cb8119b841b474a8057e368e6b"
     }
   ],
-  "status": "verified-with-findings",
+  "status": "verified",
   "counts": {
     "match": 47,
-    "derived": 6,
+    "derived": 8,
     "mismatch": 0,
-    "not-in-source": 2,
+    "not-in-source": 0,
     "unverifiable": 0
   },
   "matches": [
@@ -486,6 +486,24 @@
       "note": "Fixed: the factor-2 assumption is now flagged as the page's own. Check: the per-level pass is per pixel, so it is O(|Omega_l|). For a 2x-per-axis pyramid, sum_l 4^-l < 4/3. Correct."
     },
     {
+      "id": "c044",
+      "claim": "Editorial comparison (neither paper evaluates the other): compared with ChESS, see When to choose ChESS over Pyramidal on the ChESS page, which hosts the comparison per the older-paper-hosts rule.",
+      "sourceQuote": "Proposed DelChe Geiger OCamCalib Binary ChessSB",
+      "sourceLocator": "Abeles Sec. IV (benchmark set, Fig. 9 / tables); reference list",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true,
+      "note": "Bullet is labelled editorial and states only checkable facts. (a) Neither evaluates the other: Abeles benchmarks only DelChe, Geiger, OCamCalib, Binary, ChessSB, and its reference list has no Bennett/ChESS; Bennett 2013 (arXiv:1301.5491, Jan 2013) predates Abeles (arXiv:2110.13793, Oct 2021). Correct. (b) Host rule: 2013 < 2021, ChESS hosts. Correct. No performance claim is made here."
+    },
+    {
+      "id": "c045",
+      "claim": "Editorial comparison (neither paper evaluates the other): compared with ROCHADE, see When to choose ROCHADE over Pyramidal on the ROCHADE page, which hosts the comparison per the older-paper-hosts rule.",
+      "sourceQuote": "In [20] x-corners are found",
+      "sourceLocator": "Abeles Sec. I (related work); ref [20] = Placht et al. ROCHADE; benchmark set Sec. IV",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true,
+      "note": "Bullet is labelled editorial and states only checkable facts. (a) Neither evaluates the other: Abeles cites ROCHADE [20] only in related work and its benchmark set ('Proposed DelChe Geiger OCamCalib Binary ChessSB') excludes it; ROCHADE (ECCV 2014) predates Abeles (2021). Correct. (b) Host rule: 2014 < 2021, ROCHADE hosts. Correct. No performance claim is made here."
+    },
+    {
       "id": "c048",
       "claim": "Each call performs sixteen ring reads, eight three-element sums, two xscore evaluations, and one max - no trigonometry, no interpolation, no branches; run once per pyramid level.",
       "sourceQuote": "Compute x-corner intensity",
@@ -504,36 +522,7 @@
       "note": "The replacement and its better rotational invariance are stated in the source. That the revised value is the intensity(c, level) of Eq. 2 is an inference from Alg. 1, where line 8 (revised intensity) runs before line 11 (select level). Sound, though not explicit in Eq. 2."
     }
   ],
-  "findings": [
-    {
-      "id": "c044",
-      "claim": "Compared with ChESS: see When to choose ChESS over Pyramidal on the ChESS page, which hosts the comparison per the older-paper-hosts rule.",
-      "location": "Remarks bullet 7",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No cached source positions the two methods: Abeles 2021 neither cites nor benchmarks ChESS (tested: DelChe, Geiger, OCamCalib, Binary, ChessSB), and Bennett 2013 predates it. The host-rule part is correct (2013 < 2021). This page has no relations[]; the comparison is presumably authored on chess-corners and should be judged there. Left unchanged by the fix round for an owner decision. Finding stands.",
-      "proposedFix": "Keep only if the chess-corners page's comparison is source-backed; otherwise drop the bullet.",
-      "resolution": null
-    },
-    {
-      "id": "c045",
-      "claim": "Compared with ROCHADE: see When to choose ROCHADE over Pyramidal on the ROCHADE page, which hosts the comparison per the older-paper-hosts rule.",
-      "location": "Remarks bullet 8",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Abeles cites ROCHADE [20] only in related work ('x-corners are found by looking at binary centerlines [21]' and saddle-point fitting [15],[20],[10]) and does not benchmark it, so the cited sources position ROCHADE as an alternative x-corner detector but contain no head-to-head comparison. Host rule correct (2014 < 2021). Left unchanged by the fix round for an owner decision. Finding stands.",
-      "proposedFix": "Keep the pointer only if the ROCHADE page's comparison is limited to what the two papers state.",
-      "resolution": null
-    }
-  ],
+  "findings": [],
   "omissions": [],
-  "runNote": "batch 4, after two fix rounds"
+  "runNote": "refresh after the relations review and comparison sections"
 }

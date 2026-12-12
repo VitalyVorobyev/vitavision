@@ -8,7 +8,7 @@ tasks: [image-classification]
 author: "Vitaly Vorobyev"
 difficulty: intermediate
 arch_family: cnn
-params: "60M (paper §3.5); 61.1M (torchvision impl)"
+params: "60M (paper Abstract and §4); 61.1M (torchvision impl)"
 flops: "~720 MMAC @ 224×224 (torchvision impl)"
 prerequisites: [convolutional-neural-network]
 failureModes: []
@@ -37,9 +37,10 @@ sources:
     conv4, conv5, FC6, FC7 (0 elsewhere). Results: Table 1 (ILSVRC-2010)
     top-1 37.5% / top-5 17.0% vs prior best 45.7% / 25.7%; Table 2 (ILSVRC-2012)
     top-5 15.3% ensemble vs 26.2% second place. Section 7: removing a middle
-    conv layer costs ~2% top-1. Note: practical implementations use 227×227
-    input to make the §3.5 stride-4 11×11 first conv produce a 55×55 feature
-    map; the paper's stated 224×224 is a typographical inconsistency.
+    conv layer costs ~2% top-1. Note: the paper uses 224×224 throughout and does not state conv1
+    padding; with no padding, a 224 input and Fig. 2's 55×55 map are
+    inconsistent. Caffe uses a 227 input and torchvision uses padding 2 to
+    reach 55×55.
 implementations:
   - role: community
     repo: https://github.com/pytorch/vision
@@ -59,13 +60,13 @@ implementations:
 
 # Motivation
 
-AlexNet takes a fixed-size $224 \times 224 \times 3$ RGB image and produces a 1000-dimensional probability vector via a softmax output layer, trained end-to-end on the ILSVRC ImageNet subset with approximately 1.2 million labeled images. The defining property is the combination of four techniques — ReLU nonlinearity, Local Response Normalisation (LRN), overlapping max-pooling, and dropout — applied to a deep CNN with 5 convolutional and 3 fully-connected layers, trained across two GPUs. The model achieved top-5 error of 15.3% on ILSVRC-2012 against 26.2% for the second-place entry, a margin that displaced all hand-engineered feature pipelines from the top of large-scale image classification.
+AlexNet takes a fixed-size $224 \times 224 \times 3$ RGB image and produces a 1000-dimensional probability vector via a softmax output layer, trained end-to-end on the ILSVRC ImageNet subset with approximately 1.2 million labeled images. The defining property is the combination of four techniques — ReLU nonlinearity, Local Response Normalisation (LRN), overlapping max-pooling, and dropout — applied to a deep CNN with 5 convolutional and 3 fully-connected layers, trained across two GPUs. The model achieved top-5 error of 15.3% on ILSVRC-2012 against 26.2% for the second-place entry (the 15.3% is a 7-CNN ensemble, two of whose members were pre-trained on ImageNet Fall 2011; the single CNN reaches 18.2% top-5 on validation, Table 2), a margin that displaced all hand-engineered feature pipelines from the top of large-scale image classification.
 
 # Architecture
 
-**Family & shape.** CNN. Input: $(3, 224, 224)$ RGB image (practical implementations use $227 \times 227$; the paper's stated $224 \times 224$ is a typographical inconsistency with the stride-4 first convolution). Output: $(1000,)$ probability vector from a softmax layer.
+**Family & shape.** CNN. Input: $(3, 224, 224)$ RGB image (the paper does not state conv1 padding; with no padding, a $224 \times 224$ input and Fig. 2's $55 \times 55$ map are inconsistent. Caffe uses a $227 \times 227$ input and torchvision uses padding 2 to reach $55 \times 55$). Output: $(1000,)$ probability vector from a softmax layer.
 
-**Blocks.** The network has 8 learned layers: 5 convolutional and 3 fully-connected (Section 3.5). The two-GPU paper architecture uses per-GPU kernel widths of 48–128–192–192–128 (totals 96–256–384–384–256 across both GPUs); FC widths are 4096–4096–1000. The torchvision single-GPU port merges the per-GPU channels to 64–192–384–256–256, which differs from the paper's split. ReLU ($f(x) = \max(0, x)$) follows every convolutional and fully-connected layer. LRN is applied after conv1 and conv2. Overlapping max-pooling (window $z=3$, stride $s=2$) follows conv1, conv2, and conv5. Dropout ($p=0.5$) is applied in FC6 and FC7 only.
+**Blocks.** The network has 8 learned layers: 5 convolutional and 3 fully-connected (Section 3.5). The two-GPU paper architecture uses per-GPU kernel widths of 48–128–192–192–128 (totals 96–256–384–384–256 across both GPUs); FC widths are 4096–4096–1000. The torchvision single-GPU port uses different channel widths, 64–192–384–256–256, which differs from the paper's split. ReLU ($f(x) = \max(0, x)$) follows every convolutional and fully-connected layer. LRN is applied after conv1 and conv2. Overlapping max-pooling (window $z=3$, stride $s=2$) follows conv1, conv2, and conv5. Dropout ($p=0.5$) is applied in FC6 and FC7 only.
 
 The torchvision single-GPU `AlexNet` (channels 64–192–384–256–256, adaptive average pool to $6 \times 6$):
 
@@ -107,21 +108,21 @@ class AlexNet(nn.Module):
         return self.classifier(x)
 ```
 
-Note: this is the "One Weird Trick 2014" single-GPU variant. The original 2012 paper uses a two-GPU split with per-GPU widths 48–128–192–192–128 and cross-GPU connections only at conv3 and the FC layers.
+Unlike the paper, this port has no LRN, applies dropout to the inputs of FC6/FC7 instead of their outputs, and adds an adaptive $6 \times 6$ average pool. The original 2012 paper uses a two-GPU split with per-GPU widths 48–128–192–192–128 and cross-GPU connections only at conv3 and the FC layers.
 
-**Training.** Trained on ILSVRC (roughly 1.2 million training images, 1000 classes) with SGD, batch size 128, momentum 0.9, weight decay 0.0005. Initial learning rate $\epsilon = 0.01$, divided by 10 three times when validation error stops improving; 90 epochs over 5–6 days on two GTX 580 3 GB GPUs (Section 5). Data augmentation: random $224 \times 224$ crops from $256 \times 256$ images, horizontal flips, and PCA colour jitter ($\alpha_i \sim \mathcal{N}(0, 0.1^2)$). Test-time prediction averages 10 patches (5 crops × 2 flips). Results: top-1 37.5% / top-5 17.0% on ILSVRC-2010 (Table 1), against prior best of 45.7% / 25.7% (SIFT+Fisher Vectors); top-5 15.3% (7-CNN pre-trained ensemble) on ILSVRC-2012 (Table 2) against 26.2% for second place.
+**Training.** Trained on ILSVRC (roughly 1.2 million training images, 1000 classes) with SGD, batch size 128, momentum 0.9, weight decay 0.0005. Initial learning rate $\epsilon = 0.01$, divided by 10 three times when validation error stops improving; 90 epochs over 5–6 days on two GTX 580 3 GB GPUs (Section 5). Data augmentation: random $224 \times 224$ crops from $256 \times 256$ images, horizontal flips, and PCA colour jitter ($\alpha_i \sim \mathcal{N}(0, 0.1^2)$). Test-time prediction averages 10 patches (5 crops × 2 flips). Results: top-1 37.5% / top-5 17.0% on ILSVRC-2010 (Table 1), against prior best of 45.7% / 25.7% (SIFT+Fisher Vectors); top-5 15.3% (7-CNN ensemble, two of which were pre-trained on ImageNet Fall 2011) on ILSVRC-2012 (Table 2) against 26.2% for second place.
 
-**Complexity.** 60 million parameters, 650,000 neurons (paper Abstract and Section 3.5). Torchvision reports 61.1 M parameters; approximately 720 MMAC at $224 \times 224$ input.
+**Complexity.** 60 million parameters, 650,000 neurons (paper Abstract; parameters also in Section 4). Torchvision reports 61.1 M parameters; approximately 720 MMAC at $224 \times 224$ input.
 
 # Implementations
 
-Official Caffe Model Zoo release and widely-used PyTorch torchvision port; both are community redistributions, as no single authoritative authors' repository has been maintained.
+Caffe Model Zoo release and widely-used PyTorch torchvision port; both are community redistributions. The authors' original code is the cuda-convnet release cited in the paper (footnote 1).
 
 # Assessment
 
 **Novelty.**
 
-- Demonstrated that a deep CNN with ReLU nonlinearities ($f(x) = \max(0, x)$, from Nair & Hinton 2010) trained end-to-end on GPU can outperform all hand-engineered feature pipelines (BoW + SIFT, sparse coding) by a large margin on million-image-scale classification.
+- Demonstrated that a deep CNN with ReLU nonlinearities ($f(x) = \max(0, x)$, from Nair & Hinton 2010) trained end-to-end on GPU can outperform all hand-engineered feature pipelines (SIFT + Fisher Vectors, sparse coding) by a large margin on million-image-scale classification.
 - Introduced Local Response Normalisation across adjacent kernel maps as a form of lateral inhibition, contributing a 1.4% / 1.2% top-1 / top-5 error reduction (Section 3.3).
 - Applied dropout ($p=0.5$, from Hinton et al. 2012) to the two hidden FC layers, making deep networks with 60 million parameters trainable without catastrophic overfitting at 1.2 million training images.
 - Established the overlapping max-pooling convention ($z=3$, $s=2$) that reduces top-1 / top-5 by 0.4% / 0.3% over non-overlapping pooling (Section 3.4).
@@ -130,15 +131,13 @@ Official Caffe Model Zoo release and widely-used PyTorch torchvision port; both 
 
 - Top-5 15.3% on ILSVRC-2012 vs 26.2% for second place (Table 2): the margin over all contemporary methods is unambiguous at the year of publication.
 - Top-1 37.5% / top-5 17.0% on ILSVRC-2010 (Table 1) vs prior best of 45.7% / 25.7%, confirming the result across two benchmark years.
-- Architecture straightforwardly serves as a transfer-learning backbone for downstream dense-prediction tasks (FCN-style segmentation, R-CNN detection) due to the clearly separable conv feature stack and FC classification head.
+- Depth matters: removing any middle convolutional layer costs approximately 2% top-1 accuracy (Section 7).
 
 **Limitations.**
 
-- Brittle to depth reduction: removing any middle convolutional layer costs approximately 2% top-1 accuracy (Section 7), indicating each layer is load-bearing with no redundancy.
-- GoogLeNet (Szegedy et al. 2015) reached 6.67% top-5 on ILSVRC-2014 — a 56.5% relative reduction from AlexNet's 16.4% on ILSVRC-2012 — with approximately $12\times$ fewer parameters (7M vs ~60M), demonstrating that architectural efficiency rather than raw parameter count drives ImageNet classification accuracy.
-- Superseded for practical classification by VGG, ResNet, and EfficientNet, which consistently outperform AlexNet at lower or comparable parameter counts.
+- GoogLeNet (Szegedy et al. 2015) reached 6.67% top-5 on ILSVRC-2014 — a 56.5% relative reduction from AlexNet's 15.3% (external-data ensemble) on ILSVRC-2012 — with approximately $12\times$ fewer parameters, demonstrating that architectural efficiency rather than raw parameter count drives ImageNet classification accuracy.
+- Superseded for practical classification by VGG and GoogLeNet, which outperform AlexNet on ImageNet classification.
 - The two-GPU split of the 2012 architecture is an artefact of 3 GB GTX 580 GPU memory constraints and is not a principled design choice; the torchvision port collapses the split, producing a topology that diverges from the paper's Section 3.5 figures.
-- Both listed implementations carry BSD-licensed weights (torchvision: BSD-3-Clause; Caffe Model Zoo: unrestricted), which permits commercial use, but neither ships the authors' original CUDA training code from `code.google.com/p/cuda-convnet`.
 
 # References
 

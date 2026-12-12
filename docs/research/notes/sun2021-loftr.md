@@ -10,7 +10,7 @@ relevant_atlas_pages: [superpoint, sift, orb, xfeat, superglue, ransac, fischler
 
 # Setting
 
-Local image feature matching: given two grayscale images $I^A$ and $I^B$, produce a set of pixel-level correspondences $\mathcal{M}_f = \{(p^A_k, p^B_k)\}$ where $p^A_k$ and $p^B_k$ are sub-pixel positions in the respective images. Output correspondences may then be consumed by pose estimators (essential/homography matrix solvers via RANSAC), structure-from-motion pipelines, or visual localization engines.
+Local image feature matching: given two images $I^A$ and $I^B$, produce a set of pixel-level correspondences $\mathcal{M}_f = \{(p^A_k, p^B_k)\}$ where only $p^B_k$ is refined to sub-pixel accuracy ($p^A_k$ stays on the 1/2-resolution fine grid). Output correspondences may then be consumed by pose estimators (essential/homography matrix solvers via RANSAC), structure-from-motion pipelines, or visual localization engines.
 
 Preconditions: overlapping viewpoints with shared scene content; images may differ substantially in illumination, viewpoint angle, and scale. No detector-required input: the method does not expect pre-computed keypoints or descriptors. Operates on image pairs; no batch-level scene consistency is assumed. Does not require calibrated cameras during inference.
 
@@ -22,7 +22,7 @@ LoFTR replaces the conventional detect-describe-match pipeline with a coarse-to-
 
 $$\mathcal{S}(i,j) = \frac{1}{\tau} \cdot \langle \tilde{F}^A_{tr}(i),\, \tilde{F}^B_{tr}(j) \rangle$$
 
-where $\tau$ is a temperature parameter. Coarse matches $\mathcal{M}_c$ are selected from $\mathcal{P}_c$ by a confidence threshold plus mutual-nearest-neighbor (MNN) criterion. Each selected coarse match is then refined by cropping a local $w \times w$ window from the fine feature maps and computing an expected sub-pixel location via a correlation-based correlation volume — the final output $\mathcal{M}_f$ has sub-pixel precision.
+where $\tau$ is a temperature parameter. Coarse matches $\mathcal{M}_c$ are selected from $\mathcal{P}_c$ by a confidence threshold plus mutual-nearest-neighbor (MNN) criterion. Each selected coarse match is then refined by cropping a local $w \times w$ window from the fine feature maps and computing an expected sub-pixel location on image $B$ from a heatmap correlating the centre feature of the $A$ window with the $B$ window (§3.4) — only the image-$B$ position is refined.
 
 The key insight is that the global receptive field of the Transformer, combined with 2D sinusoidal positional encoding added once at the backbone output, allows the representations to encode relative spatial position even over texture-less, homogeneous regions where CNN-based detectors find no repeatable interest points.
 
@@ -39,8 +39,8 @@ The key insight is that the global receptive field of the Transformer, combined 
 - **Completely textureless scenes with no geometric context** (e.g., blank walls with no nearby edges): the positional encoding embeds absolute grid coordinates, so the transformer can still distinguish positions, but if the scene is truly featureless the transformer must rely entirely on position rather than appearance — this produces geometrically spaced but appearance-ambiguous matches that may be inlier-poor after RANSAC.
 - **Large scale change exceeding the training range**: the $\nicefrac{1}{8}$ coarse level must find the correct coarse match; a scale ratio that makes the matching pixel cover a large area in the other image will degrade coarse precision and the fine module cannot recover.
 - **Repetitive textures at the coarse scale** (e.g., regular tile grids with pitch $\leq 8$ pixels at coarse resolution): dual-softmax or OT will distribute probability mass across ambiguous repetitions, causing multi-modal $\mathcal{P}_c$ and MNN failures.
-- **Inference-time domain mismatch**: models trained on ScanNet (indoor) show degraded outdoor performance and vice versa. Two separate model weights (indoor and outdoor) are required for robust cross-domain use.
-- **Runtime on high-resolution images**: the LoFTR module operates on $(H/8 \times W/8)^2$ feature sequences. A 640×480 image pair runs at 116 ms (dual-softmax) or 130 ms (OT, 3 Sinkhorn iterations) on RTX 2080Ti. Images significantly larger than 640×480 at inference time will be substantially slower.
+- **Inference-time domain mismatch**: a MegaDepth-trained model scores lower on ScanNet (Table 2: 33.62 vs 40.39 AUC@10°). Two separate model weights (indoor and outdoor) are required for robust cross-domain use.
+- **Runtime on high-resolution images**: the LoFTR module operates on sequences of length $N=(H/8)(W/8)$. A 640×480 image pair runs at 116 ms (dual-softmax) or 130 ms (OT, 3 Sinkhorn iterations) on RTX 2080Ti. Images significantly larger than 640×480 at inference time will be substantially slower.
 
 # Numerical sensitivity
 
@@ -78,13 +78,13 @@ Primary source: sun2021-loftr
 - Stage 1 — CNN backbone (ResNet-like with FPN): extracts coarse feature maps at $1/8$ resolution ($\tilde{F}^A$, $\tilde{F}^B$) and fine feature maps at $1/2$ resolution ($\hat{F}^A$, $\hat{F}^B$).
 - Stage 2 — LoFTR module: coarse maps are flattened to 1D sequences; 2D sinusoidal positional encoding (DETR-style, added once at backbone output) is appended. $N_c$ interleaved self-attention and cross-attention layers with Linear Transformer approximation ($O(N)$ complexity, kernel $\phi(\cdot) = \mathrm{elu}(\cdot)+1$) transform features into context- and position-dependent representations $\tilde{F}^A_{tr}$, $\tilde{F}^B_{tr}$.
 - Stage 3 — Differentiable matching layer: score matrix $\mathcal{S}(i,j) = \frac{1}{\tau}\langle \tilde{F}^A_{tr}(i), \tilde{F}^B_{tr}(j) \rangle$. Two options: (a) Sinkhorn optimal transport (LoFTR-OT), or (b) dual-softmax operator (LoFTR-DS). Coarse matches $\mathcal{M}_c$ selected by confidence threshold + MNN criterion.
-- Stage 4 — Coarse-to-fine refinement: for each coarse match $(\tilde{i},\tilde{j})\in\mathcal{M}_c$, crop a $w \times w$ local window from the fine feature maps; compute a correlation volume; the expected sub-pixel displacement refines to the final match $\mathcal{M}_f$.
+- Stage 4 — Coarse-to-fine refinement: for each coarse match $(\tilde{i},\tilde{j})\in\mathcal{M}_c$, crop a $w \times w$ local window from the fine feature maps; a smaller LoFTR module transforms both windows, the $A$-window centre feature is correlated with the $B$ window, and the expectation of the heatmap gives $\hat{j}'$ on image $B$ (§3.4).
 
 **Training**
 - Indoor model trained on ScanNet; outdoor model on MegaDepth (same protocol as SuperGlue).
 - Ground-truth coarse matches $\mathcal{M}_c^{gt}$ derived from camera poses and depth maps: mutual nearest neighbors of the $1/8$-resolution grids projected via known depth.
 - Coarse loss: negative log-likelihood on $\mathcal{P}_c$ over $\mathcal{M}_c^{gt}$ (NLL for dual-softmax; same formulation as SuperGlue for OT).
-- Fine loss: weighted negative log-likelihood on fine-level window predictions; uncertainty-weighted so low-confidence predictions contribute less.
+- Fine loss: $\ell_2$ loss on the refined position $\hat{j}'$, weighted by the inverse total variance $1/\sigma^2(\hat{i})$ of the heatmap so uncertain predictions contribute less.
 - End-to-end training from random initialization; 64 GTX 1080Ti GPUs; convergence ~24 hours for indoor model.
 - Images resized to 840 long-side for training (MegaDepth), 640×480 for ScanNet; validation at 1200 long-side for MegaDepth.
 
@@ -94,8 +94,8 @@ Primary source: sun2021-loftr
 
 **Assessment**
 - HPatches homography estimation (AUC): LoFTR-DS achieves state-of-the-art across @3px, @5px, and @10px corner error thresholds against SuperGlue and other detector-based/free methods.
-- ScanNet indoor pose estimation (AUC of pose error): LoFTR improves the state-of-the-art by a large margin; outperforms DRC-Net by 61% at AUC@10° and SuperGlue by 13% at AUC@10°.
-- MegaDepth outdoor pose estimation: LoFTR-DS outperforms LoFTR-OT on outdoor scenes; competitive against SuperGlue+SuperPoint.
+- MegaDepth outdoor pose estimation (Table 3, AUC of pose error): LoFTR outperforms DRC-Net by 61% at AUC@10° and SuperGlue by 13% at AUC@10°.
+- MegaDepth outdoor pose estimation: LoFTR-DS outperforms LoFTR-OT on outdoor scenes; outperforms SuperPoint+SuperGlue (69.19 vs 61.16 AUC@10°).
 - Aachen Day-Night v1.1 visual localization: LoFTR-OT performs on par with SuperPoint+SuperGlue on night queries; ranks first among published methods at the time of submission on two public visual localization benchmarks.
 - Runtime: 116 ms per 640×480 pair (LoFTR-DS), 130 ms (LoFTR-OT, 3 Sinkhorn iterations) on RTX 2080Ti.
 
@@ -126,5 +126,5 @@ Relations:
 - §3.5 Supervision (HTML lines 369–375): NLL loss on confidence matrix; depth-map+pose derived ground-truth; training follows SuperGlue protocol.
 - §3.6 Implementation Details (HTML lines 408–419): ScanNet indoor / MegaDepth outdoor; 64 GTX 1080Ti, ~24 h; 116 ms (DS), 130 ms (OT) on RTX 2080Ti; 3 Sinkhorn iterations.
 - §4.1 Homography Estimation (HTML lines 433, 440, 443): HPatches dataset, RANSAC homography, AUC of corner error at @3px, @5px, @10px.
-- §4.2 Relative Pose Estimation (HTML lines 713–820): ScanNet indoor AUC@5°/10°/20°, MegaDepth outdoor, 61% improvement over DRC-Net at AUC@10°, 13% over SuperGlue.
+- §4.2 Relative Pose Estimation (HTML lines 713–820): ScanNet indoor AUC@5°/10°/20°, MegaDepth outdoor (Table 3: 61% improvement over DRC-Net at AUC@10°, 13% over SuperGlue).
 - §4.3 Visual Localization (HTML lines 830–966): Aachen Day-Night v1.1, InLoc; ranks first among published methods; on par with SuperPoint+SuperGlue on night queries.

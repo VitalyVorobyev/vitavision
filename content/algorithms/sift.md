@@ -24,7 +24,7 @@ relations:
     confidence: high
 sources:
   primary: lowe2004-sift
-  references: [harris1988-corner]
+  references: [harris1988-corner, bay2006-surf]
   notes: |
     Four-stage cascade. Stage 1 (§3): Gaussian pyramid with s=3 intervals/octave
     (k=2^(1/3)), σ=1.6 initial blur, optional 2× upsampling for fine-scale
@@ -197,6 +197,17 @@ SIFT (2004) is the older method; this page hosts the comparison.
 **Descriptor capacity.** SIFT emits a 128-D float descriptor with gradient-histogram cells; ORB emits a 256-bit binary descriptor with rotated pixel-pair tests. ORB's Hamming-distance matching is integer-only. Rublee et al. report ORB matching on par with SIFT in most of their tests and better in nearest-neighbour search over large databases using LSH (§5); they also find ORB relatively immune to Gaussian image noise, unlike SIFT, whose inlier rate drops steadily with noise (§4.4, Fig. 8). SIFT's advantages in that study are continuous scale and graffiti-type (blob) content.
 
 **Compute and storage.** ORB is roughly two orders of magnitude faster than SIFT on the same CPU at $640 \times 480$ — its integer-only pipeline (FAST + integral-image box-sums + bitwise tests + popcount) suits real-time tracking, embedded vision, and mobile devices. Storage is 32 bytes per ORB descriptor against 512 bytes per SIFT descriptor (128 floats). Use ORB when frame budget, descriptor storage, or matching throughput dominates the decision.
+
+## When to choose SIFT over SURF
+
+SIFT (2004) is the older method; this page hosts the comparison. SURF's authors evaluate against SIFT (Bay et al. 2006, §5); the figures below are theirs, measured on 2006 hardware, and Lowe's paper does not evaluate SURF.
+
+- **Detector.** SIFT finds DoG extrema in a Gaussian pyramid; SURF evaluates box-filter approximations of the Hessian determinant on an integral image, enlarging the filter rather than downsampling the image.
+- **Descriptor.** SIFT: 128-D gradient-orientation histograms ($4 \times 4 \times 8$), with about 15% of keypoints receiving multiple orientations. SURF: 64-D Haar-wavelet sums, plus a 128-D variant.
+- **Speed.** On an 800×640 Graffiti image (Pentium IV 3 GHz), SURF takes 354 ms against SIFT's 1036 ms (Bay et al., Table 2).
+- **Distinctiveness.** On the museum recognition test, SURF-128 reaches 85.7% and SURF 82.6% against SIFT's 78.1% (Bay et al., §5); SURF also reports higher recall on the Mikolajczyk benchmark sequences, with all descriptors computed on Fast-Hessian keypoints.
+
+Use SURF when CPU time and descriptor size dominate and rotation plus scale invariance suffice. Use SIFT when multiple orientations per keypoint matter and speed does not: about 15% of SIFT keypoints get more than one orientation, which Lowe reports contribute significantly to matching stability (§5), while SURF assigns a single dominant orientation. Viewpoint tolerance does not separate them: Lowe reports matching above 50% out to a 50° viewpoint change (§6.3), and Bay et al. report Fast-Hessian at least as repeatable as DoG on their 50° Wall sequence.
 
 # References
 

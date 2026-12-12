@@ -3,25 +3,25 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "915b1da735d624f6477e070645f73295cc31376f5bd5f190f1b7c57d999c6597",
+  "pageHash": "77dd650bcf744085dc12b1206fa1c391852ab56646cfd02a9cd36cfc4935063c",
   "sources": [
     {
       "id": "chen2023-ccdn",
       "cacheFile": "docs/papers/.cache/chen2023-ccdn.txt",
       "cacheHash": "be67ad776053ec1d9d24eb1a9c3f65491cd028f1cfffc281973970e4f4d5c0bb",
-      "reason": "index_metadata: index year 2023 / venue arXiv reflect the 2023 arXiv posting; the arXiv comments say 'ICIRA 2018 oral' and CCS cites it as Intelligent Robotics and Applications, Aug. 2018, pp. 324-334. Affects the older-paper-hosts decision (c051)."
+      "reason": "index_metadata: index year 2023 / venue arXiv reflect the 2023 arXiv posting; the arXiv comments say 'ICIRA 2018 oral' and CCS cites it as Intelligent Robotics and Applications, Aug. 2018, pp. 324-334. This is why CCDN (older) hosts the CCS comparison."
     },
     {
       "id": "chen2023-ccdn",
       "cacheFile": "docs/papers/.cache/chen2023-ccdn.html",
       "cacheHash": "840eec2e06a29fe827f9d161da6d986805185942e18bd92d99d6b4948e21126c",
-      "reason": "index_metadata: index year 2023 / venue arXiv reflect the 2023 arXiv posting; the arXiv comments say 'ICIRA 2018 oral' and CCS cites it as Intelligent Robotics and Applications, Aug. 2018, pp. 324-334. Affects the older-paper-hosts decision (c051)."
+      "reason": "index_metadata: index year 2023 / venue arXiv reflect the 2023 arXiv posting; the arXiv comments say 'ICIRA 2018 oral' and CCS cites it as Intelligent Robotics and Applications, Aug. 2018, pp. 324-334. This is why CCDN (older) hosts the CCS comparison."
     },
     {
       "id": "chen2023-ccdn",
       "cacheFile": "docs/papers/.cache/chen2023-ccdn.pdf",
       "cacheHash": "c8e6ec92afc229cac2f925b2e0b3695f255c92700980964d8eab13a4db20363f",
-      "reason": "index_metadata: index year 2023 / venue arXiv reflect the 2023 arXiv posting; the arXiv comments say 'ICIRA 2018 oral' and CCS cites it as Intelligent Robotics and Applications, Aug. 2018, pp. 324-334. Affects the older-paper-hosts decision (c051)."
+      "reason": "index_metadata: index year 2023 / venue arXiv reflect the 2023 arXiv posting; the arXiv comments say 'ICIRA 2018 oral' and CCS cites it as Intelligent Robotics and Applications, Aug. 2018, pp. 324-334. This is why CCDN (older) hosts the CCS comparison."
     },
     {
       "id": "donne2016-mate",
@@ -85,10 +85,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 50,
+    "match": 57,
     "derived": 8,
     "mismatch": 0,
-    "not-in-source": 3,
+    "not-in-source": 4,
     "unverifiable": 2
   },
   "matches": [
@@ -413,22 +413,6 @@
       "quoteVerified": true
     },
     {
-      "id": "c051",
-      "claim": "CCDN was published at ICIRA 2018 (arXiv 2302.05097 is a 2023 posting), earlier than CCS (2022)",
-      "sourceQuote": "ICIRA 2018 oral. 11 pages, 4 figures, 2 tables",
-      "sourceLocator": "chen2023-ccdn.html, arXiv abstract page 'Comments' field; 'Submitted on 10 Feb 2023' on the same page",
-      "sourceId": "chen2023-ccdn",
-      "quoteVerified": true
-    },
-    {
-      "id": "c052",
-      "claim": "CCS embeds a UNet detector with sub-pixel Gaussian surface fitting inside a calibration pipeline that also performs CNN distortion correction and image-level RANSAC",
-      "sourceQuote": "these heatmaps to train the classical UNet [30] with",
-      "sourceLocator": "§III.B Chessboard Corner Detection; Abstract ('leverages CNN to perform efficient distortion correction', 'image-level RANSAC-based calibration'); 'we apply Gaussian surface fitting'",
-      "sourceId": "zhang2022-learning-based",
-      "quoteVerified": true
-    },
-    {
       "id": "c053",
       "claim": "B. Chen, C. Xiong, Q. Zhang. CCDN ... arXiv 2302.05097, 2023",
       "sourceQuote": "Ben Chen, Caihua Xiong*, Qi Zhang",
@@ -477,18 +461,90 @@
       "quoteVerified": true
     },
     {
-      "id": "c061",
-      "claim": "arXiv 2302.05097 is a 2023 posting",
-      "sourceQuote": "[Submitted on 10 Feb 2023]",
-      "sourceLocator": "chen2023-ccdn.html arXiv abstract page",
-      "sourceId": "chen2023-ccdn",
-      "quoteVerified": true
-    },
-    {
       "id": "c063",
       "claim": "MATE figures in both tables are MATE's own best published results, not a re-run (§4)",
       "sourceQuote": "not available, we used the best published results shown in [16]. The results of these",
       "sourceLocator": "§4, p.9",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "CCDN is a standalone per-pixel corner detector: it takes a grayscale image and produces a corner response map, post-processed with adaptive thresholding + NMS + k-means++ to yield a sparse corner set; table: Scope 'Standalone corner detector only', Parameter estimation 'Not included'",
+      "sourceQuote": "The output of this network is a response map with a corner score on each pixel location,",
+      "sourceLocator": "§2.2",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "CCS is a complete calibration pipeline: CNN distortion correction, a UNet heatmap detector with SVD-based Gaussian surface fitting for sub-pixel refinement, fed into a RANSAC-stabilised Zhang calibration; table rows Scope, Sub-pixel refinement 'SVD-based 2D Gaussian surface fit (§III-B)', Distortion correction 'CNN stage corrects radial distortion before detection', Parameter estimation 'Built-in RANSAC + Zhang calibration'",
+      "sourceQuote": "framework containing three parts: distortion",
+      "sourceLocator": "§V Conclusions; Abstract; §III-B; §III-C",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "CCS detection output: sub-pixel (x, y) coordinates; per-corner σ used for outlier rejection",
+      "sourceQuote": "wrong detection according to σ compared with the",
+      "sourceLocator": "§III-B",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "CCDN detection output: per-pixel response map; integer-grid accuracy without external refinement; Sub-pixel refinement: 'None built in; requires separate saddle-point or gradient step'",
+      "sourceQuote": "be better by using sub-pixel precision approaches [13, 25]. By adopting threshold re-",
+      "sourceLocator": "§4 ([25] = Lucchese & Mitra saddle points)",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "CCDN distortion correction: none; detector handles distorted inputs via training augmentation",
+      "sourceQuote": "tions without much noise, so we artificially added both radial and tangential distortion",
+      "sourceLocator": "§3 datasets",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Framework / license: CCDN 'TensorFlow'",
+      "sourceQuote": "TensorFlow [23].",
+      "sourceLocator": "§2 training",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Published detection accuracy (Table III synthetic): CCS 0.78 / 0.51 / 0.71 px (noise / lighting / distortion)",
+      "sourceQuote": "Ours         0.78       0.51          0.71",
+      "sourceLocator": "Table III",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "CCDN not benchmarked by CCS: the 0.93 / 1.21 / 0.94 px Table III baseline and the Table I baseline are Chen et al. 2021 (ICME); prose 'CCS does not benchmark CCDN; its Table I and Table III baseline is Chen et al. 2021 (ICME)'",
+      "sourceQuote": "Chen et al. [14]  0.93       1.21          0.94",
+      "sourceLocator": "Table III; Table I; ref [14]",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Published E_IP (Table I distortion level 1 / 2): CCS 0.60 / 1.12 px; 'CCS reports E_IP 0.60 vs 1.16 (level 1) and 1.12 vs 2.69 (level 2)'",
+      "sourceQuote": "distortion level 2 0.98 1.26   1.12 0.53 0.42",
+      "sourceLocator": "Table I",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Choose CCDN ... when the checkerboard's size is unknown (no prior knowledge of the pattern dimensions is needed)",
+      "sourceQuote": "mentioned algorithms need to know the number of squares of the calibration pattern in",
+      "sourceLocator": "§1 Introduction; Abstract",
       "sourceId": "chen2023-ccdn",
       "quoteVerified": true
     }
@@ -558,13 +614,13 @@
       "note": "The pipeline (per-pixel score map → threshold → 4×4 NMS → clustering) has no sub-pixel step, and §4 says sub-pixel methods would improve accuracy. So pixel-resolution localisation follows. Correct."
     },
     {
-      "id": "c062",
-      "claim": "[CCDN 2018] earlier than CCS (2022)",
-      "sourceQuote": "Springer, Cham, Aug. 2018, pp. 324–334.",
-      "sourceLocator": "CCS reference [12] (CCDN); CCS cache header 'arXiv:2202.00158v3'",
+      "id": "c075",
+      "claim": "Editorial comparison (neither paper evaluates the other): choose CCS when the goal is end-to-end intrinsic calibration ... Choose CCDN when only a corner detector is needed ... or when an explicit three-stage post-processing pipeline ... is preferred over the Gaussian heatmap formulation.",
+      "sourceQuote": "Compared with both feature-based [5], [10] and",
+      "sourceLocator": "§IV-B / Table III (compared methods); Tables I-II",
       "sourceId": "zhang2022-learning-based",
       "quoteVerified": true,
-      "note": "CCS cites CCDN as an Aug. 2018 publication. CCS's own arXiv id 2202.00158 dates its first posting to Feb 2022. 2018 < 2022: correct. CCS's RA-L 2022 venue is not in the cache (see c058)."
+      "note": "Fix applied: the recommendation is now labelled editorial. 'Neither paper evaluates the other' checks out: CCS compares only feature-based [5], [10] and learning-based [27], [14] detectors (plus Matlab/OpenCV calibration), never CCDN [12]; CCDN (2018) predates CCS. The per-method facts are judged individually (c064-c068, c074; CCS §I distortion motivation)."
     }
   ],
   "findings": [
@@ -637,8 +693,22 @@
       "note": "Authors match the cache, but the cache is arXiv 2202.00158v3 titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection' with no RA-L venue, volume or page data. Needs the RA-L version.",
       "proposedFix": null,
       "resolution": null
+    },
+    {
+      "id": "c069",
+      "claim": "Framework / license: CCS 'PyTorch / MIT (per repo README)'",
+      "location": "## When to choose CCDN over CCS, table row 'Framework / license' (line 112)",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Now explicitly attributed to the repo README (fix applied). Still no cached source states framework or licence (no repo cache), same status as CCS page c046.",
+      "proposedFix": "Optional: register the CCS repo as a repo:…@sha source; otherwise leave as README-attributed implementation metadata.",
+      "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "batch 2, after fixes (targeted re-verification)"
+  "runNote": "refresh after the relations review and comparison sections"
 }

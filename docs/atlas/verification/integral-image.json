@@ -1,0 +1,385 @@
+{
+  "slug": "integral-image",
+  "kind": "concept",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "e05de880a7c481f2c126956b91d0017638685c7d1afaea6542a4c674ae908e15",
+  "sources": [
+    {
+      "id": "crow1984-summed-area",
+      "cacheFile": "docs/papers/.cache/crow1984-summed-area.txt",
+      "cacheHash": "507337b4f369dcf01812ef20615b7a83ffbc87c5481362eaf938e6ae1fde36b5"
+    },
+    {
+      "id": "crow1984-summed-area",
+      "cacheFile": "docs/papers/.cache/crow1984-summed-area.pdf",
+      "cacheHash": "cefc3e62a00b751fe33c953b598b02ef97a1a5e24f807886ccd96d89e97b63fd"
+    },
+    {
+      "id": "viola2001-detector",
+      "cacheFile": "docs/papers/.cache/viola2001-detector.txt",
+      "cacheHash": "9357457a617ddab1ae2bcddcb34f6db2c3e0af857bbb5cdfa7644a8ba5ec324d"
+    },
+    {
+      "id": "viola2001-detector",
+      "cacheFile": "docs/papers/.cache/viola2001-detector.pdf",
+      "cacheHash": "f5cd97ab447857694bce52c7bef16d436068f4e3f52a264ee5fe63e78223d3f1"
+    },
+    {
+      "id": "bay2006-surf",
+      "cacheFile": "docs/papers/.cache/bay2006-surf.txt",
+      "cacheHash": "dc38da6eb79bd0d467817fc38eb4959ef68c6df6f0a6d942bc233d5e19f6c7ff"
+    },
+    {
+      "id": "bay2006-surf",
+      "cacheFile": "docs/papers/.cache/bay2006-surf.pdf",
+      "cacheHash": "d30b7b02071b1ec0f1854189e087b073619b8de22504ac8c6a6431d9f1d4368f"
+    },
+    {
+      "id": "calonder2010-brief",
+      "cacheFile": "docs/papers/.cache/calonder2010-brief.txt",
+      "cacheHash": "ba11a027bb8616954b7fe366081d99735fbe9154c655826b57d0fd65527a615c"
+    },
+    {
+      "id": "calonder2010-brief",
+      "cacheFile": "docs/papers/.cache/calonder2010-brief.pdf",
+      "cacheHash": "f177ff997117d98439f5f65cd3a6606b4068e011696c7eb9b28baa52c937321b"
+    },
+    {
+      "id": "rublee2011-orb",
+      "cacheFile": "docs/papers/.cache/rublee2011-orb.txt",
+      "cacheHash": "bb6941516d6de3ee75dec21b3e9223cd27ed2b8ddc7716e132f253e3a57291e9"
+    },
+    {
+      "id": "rublee2011-orb",
+      "cacheFile": "docs/papers/.cache/rublee2011-orb.pdf",
+      "cacheHash": "1b2018118468edf9f29fea42ad1cf9579ff3cd63a7c4e836bfc18d16cacd95b7"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 29,
+    "derived": 4,
+    "mismatch": 0,
+    "not-in-source": 3,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "A precomputed prefix-sum array that returns the sum of pixel values over any axis-aligned rectangle in constant time with four array reads.",
+      "sourceQuote": "computed in four array references (see Figure 2).",
+      "sourceLocator": "Sec. 2.1, p.3",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Every entry stores the sum of all pixel values above and to the left of that position, inclusive.",
+      "sourceQuote": "the sum of the pixels above and to the left of",
+      "sourceLocator": "Sec. 2.1, p.2 (\"... of x,y, inclusive\"; symbols confirmed on PDF page 2)",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "II(x, y) = sum_{x' <= x, y' <= y} I(x', y')",
+      "sourceQuote": "the sum of the pixels above and to the left of",
+      "sourceLocator": "Sec. 2.1, unnumbered equation ii(x,y) = sum_{x'<=x,y'<=y} i(x',y'), p.2 (equation read from PDF; text layer drops it)",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "For a rectangle with corners A (top-left), B (top-right), C (bottom-left), D (bottom-right), the pixel sum S over the rectangle is S = II(D) - II(B) - II(C) + II(A).",
+      "sourceQuote": "T[xr, yt] - T[xr, yb] - T[xl,yt] + T[xl,yb]",
+      "sourceLocator": "Sec. 2.1, p.209 (also Viola-Jones Fig. 2: sum within D = 4 + 1 - (2 + 3), PDF p.3)",
+      "sourceId": "crow1984-summed-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "The evaluation cost is O(1) regardless of rectangle dimensions / in time independent of the rectangle's area.",
+      "sourceQuote": "over any upright, rectangular area, independent of its size.",
+      "sourceLocator": "Sec. 2, p.4",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Frank Crow introduced it in 1984 as the summed-area table, a texture-map antialiasing technique",
+      "sourceQuote": "Additional Keywords and Phrases: antialiasing, texture",
+      "sourceLocator": "Title / keywords, p.207 (Computer Graphics 18(3), July 1984)",
+      "sourceId": "crow1984-summed-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "it let a renderer average a texture over an arbitrary axis-aligned rectangle in constant time",
+      "sourceQuote": "Dividing the sum by the area of the rectangle gives the average",
+      "sourceLocator": "Sec. 2.1, p.208",
+      "sourceId": "crow1984-summed-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "lifting the square-only restriction of mip-mapping so the filter footprint could match a perspective-projected pixel",
+      "sourceQuote": "represented by the average over a square region of texture.",
+      "sourceLocator": "Sec. 1.0, p.208 (and 'by allowing rectangular regions of texture to be used')",
+      "sourceId": "crow1984-summed-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Viola and Jones reintroduced the identical construction to computer vision in 2001 under the name integral image",
+      "sourceQuote": "We choose a different name here in order to emphasize its use for the",
+      "sourceLocator": "Footnote 2, p.2 ('There is a close relation to \"summed area tables\" as used in graphics [3]')",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "using it to evaluate Haar-like features for face detection at every scale and position in constant time: four reads per rectangle sum, six to nine per feature",
+      "sourceQuote": "be computed in six array references, eight in the case of",
+      "sourceLocator": "Sec. 2.1, p.3",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Later uses such as SURF's box filters and ORB's patch smoothing (proposed in BRIEF) build on that 2001 reintroduction",
+      "sourceQuote": "cept of integral images, as deﬁned by [23].",
+      "sourceLocator": "Sec. 2, p.4 ([23] = Viola-Jones)",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "the table itself, and the four-corner sum, are Crow's",
+      "sourceQuote": "sufficient to take a sum and two differences of values from",
+      "sourceLocator": "Sec. 2.1, p.208",
+      "sourceId": "crow1984-summed-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "A column accumulator s(x, y) holds the running column sum, s(x, y) = s(x, y-1) + I(x, y), s(x, -1) = 0",
+      "sourceQuote": "Using the following pair of recurrences:",
+      "sourceLocator": "Sec. 2.1, Eq. (1), p.3 (equation read from PDF page 3; text layer drops it)",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "II(x, y) = II(x-1, y) + s(x, y), II(-1, y) = 0",
+      "sourceQuote": "is the cumulative row sum,",
+      "sourceLocator": "Sec. 2.1, Eq. (2), p.3 (equation read from PDF page 3)",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "The integral image is computed in a single scan over the input ... These two recurrences traverse the image once",
+      "sourceQuote": "one pass over the original image.",
+      "sourceLocator": "Sec. 2.1, p.3",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "writing O(WH) values with O(1) arithmetic per pixel",
+      "sourceQuote": "of two adds per entry.",
+      "sourceLocator": "Sec. 3.0, p.210",
+      "sourceId": "crow1984-summed-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "In row-major order the accumulators s(., y) form one row-length buffer; Crow's scanline variant instead keeps only a running row sum and adds it to the entry below.",
+      "sourceQuote": "pixel intensity to the sum for the scanline then adding that to",
+      "sourceLocator": "Sec. 3.0, p.210",
+      "sourceId": "crow1984-summed-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "The cost is independent of (x2 - x1) and (y2 - y1), which is what makes box-filter convolutions at multiple scales practical on a CPU.",
+      "sourceQuote": "but instead can apply such ﬁlters of any size at exactly",
+      "sourceLocator": "Sec. 3, p.5",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "A squared integral image accumulates I(x', y')^2 using the same two-pass recurrence.",
+      "sourceQuote": "is computed using an integral image of the image squared",
+      "sourceLocator": "Sec. 5, Image Processing, p.6",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "which Viola and Jones use to variance-normalise each sub-window; during scanning the normalisation is applied by rescaling the feature values rather than the pixels.",
+      "sourceQuote": "achieved by post-multiplying the feature values rather than",
+      "sourceLocator": "Sec. 5, Image Processing, p.6",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "The recurrence requires the sentinels II(-1, y) = 0 and s(x, -1) = 0.",
+      "sourceQuote": "the integral image can be computed in",
+      "sourceLocator": "Sec. 2.1, p.3 ('(where s(x,y) is the cumulative row sum, s(x,-1) = 0, and ii(-1,y) = 0)'; symbols read from PDF page 3)",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "viola-jones-detector: each two-, three-, or four-rectangle Haar feature over a 24 x 24 sub-window is retrieved in six, eight or nine reads (four per rectangle sum) regardless of rectangle size",
+      "sourceQuote": "be computed in six array references, eight in the case of",
+      "sourceLocator": "Sec. 2.1, p.3",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Haar features over a 24 x 24 sub-window",
+      "sourceQuote": "Given that the base resolution of the detector is 24x24,",
+      "sourceLocator": "Sec. 2, p.2",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "a second squared integral image supplies the sub-window variance used for contrast normalisation",
+      "sourceQuote": "(i.e. two integral images are used in the scanning process).",
+      "sourceLocator": "Sec. 5, Image Processing, p.6",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Both tables are computed once per image and reused across all scales and positions.",
+      "sourceQuote": "detector itself, rather than scaling the image.",
+      "sourceLocator": "Sec. 5, Scanning the Detector, p.6",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "surf: replaces continuous Gaussian second-derivative filters with box-filter approximations Dxx, Dyy, Dxy evaluated on the integral image in O(1) per pixel",
+      "sourceQuote": "evaluated very fast using integral images, independently of size.",
+      "sourceLocator": "Sec. 3, p.4",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "the box-filter size grows across octaves while the image stays at full resolution, so all filter sizes are equally cheap",
+      "sourceQuote": "the scale space is analysed by up-scaling",
+      "sourceLocator": "Sec. 3, p.5",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "brief: BRIEF suggests integral-image box filtering as a fast approximation to the Gaussian patch smoothing that precedes the binary tests, the step that dominates BRIEF's descriptor-computation time.",
+      "sourceQuote": "the most CPU time with smoothing, approximate smoothing techniques based on",
+      "sourceLocator": "Sec. 5 (timings), p.13",
+      "sourceId": "calonder2010-brief",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "orb: reads 5 x 5 sub-window mean intensities from an integral image for its steered binary tests.",
+      "sourceQuote": "where each test point is a 5 × 5 sub-",
+      "sourceLocator": "Sec. 4, p.3 ('smoothing is achieved using an integral image, where each test point is a 5 x 5 sub-window of a 31 x 31 pixel patch')",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c018",
+      "claim": "A = II(x1-1, y1-1), B = II(x2, y1-1), C = II(x1-1, y2), D = II(x2, y2), S = D - B - C + A over columns [x1, x2] and rows [y1, y2]",
+      "sourceQuote": "T[xr, yt] - T[xr, yb] - T[xl,yt] + T[xl,yb]",
+      "sourceLocator": "Sec. 2.1, p.209",
+      "sourceId": "crow1984-summed-area",
+      "quoteVerified": true,
+      "note": "Check by inclusion-exclusion with the inclusive II: II(x2,y2) - II(x2,y1-1) removes rows < y1, - II(x1-1,y2) removes columns < x1, + II(x1-1,y1-1) restores the doubly removed block. Correct."
+    },
+    {
+      "id": "c024",
+      "claim": "Var(R) = S2(R)/|R| - (S1(R)/|R|)^2, recovered in O(1)",
+      "sourceQuote": "can be computed quickly using a pair of integral images.",
+      "sourceLocator": "Sec. 5, Image Processing, p.6",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true,
+      "note": "Correct textbook identity Var = E[x^2] - (E[x])^2 with E[x] = S1/|R|, E[x^2] = S2/|R|; each from four reads. The VJ PDF (p.6) prints sigma^2 = m^2 - (1/N) sum x^2, which has the sign reversed; the page's version is the correct one, so no change needed."
+    },
+    {
+      "id": "c026",
+      "claim": "a 32-bit unsigned accumulator overflows once 255WH > 2^32 - 1, i.e. for images larger than roughly 4100 x 4100 pixels",
+      "sourceQuote": "then a 1024 by 1024 entry table could require entries as long",
+      "sourceLocator": "Sec. 3.0, p.210 ('as 28 bits')",
+      "sourceId": "crow1984-summed-area",
+      "quoteVerified": true,
+      "note": "Check: (2^32 - 1)/255 = 16,843,009 pixels; sqrt = 4104. Correct. Consistent with Crow's 8 + 20 = 28 bits for 1024 x 1024."
+    },
+    {
+      "id": "c027",
+      "claim": "The squared integral image reaches 255^2 WH and overflows a 32-bit accumulator at roughly 257 x 257 pixels (about 66 000 pixels)",
+      "sourceQuote": "then a 1024 by 1024 entry table could require entries as long",
+      "sourceLocator": "Sec. 3.0, p.210",
+      "sourceId": "crow1984-summed-area",
+      "quoteVerified": true,
+      "note": "Fixed. Check: (2^32 - 1)/255^2 = 4,294,967,295/65,025 = 66,051 pixels; sqrt = 257.0. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c028",
+      "claim": "(Editorial numerics note, not from the cited sources.) The four-tap formula subtracts two large, nearly equal quantities ... catastrophic cancellation when D ~ B + C; integer implementations are exact provided the accumulator is wide enough. Floating-point integral images should use 64-bit doubles when sub-pixel precision is required.",
+      "location": "# Numerical Concerns, Loss of significance",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Now explicitly labelled as editorial, not from the sources. Qualitatively correct general numerics; no source covers it.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c029",
+      "claim": "(Implementation note, not from the cited sources.) Computing sigma = sqrt(mu2 - mu^2) ... rounding can drive the argument slightly negative, producing a NaN. Implementations should clamp the argument to zero before the square root.",
+      "location": "# Numerical Concerns, Variance-normalisation instability",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Now explicitly labelled as an implementation note. Correct general numerics; no source covers it.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c031",
+      "claim": "As an implementation convention (not the papers'), implementations typically pad the array with one zero row and column and offset all lookups by one; a missing border silently corrupts every rectangle sum that touches the top or left image edge.",
+      "location": "# Numerical Concerns, Border initialisation",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Fixed: now attributed as an implementation convention and restricted to top/left edges (only x1 = 0 or y1 = 0 reads the sentinels), which is correct. No source states it.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "batch 5, after two fix rounds"
+}

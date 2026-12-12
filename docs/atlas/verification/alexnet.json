@@ -1,0 +1,513 @@
+{
+  "slug": "alexnet",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "13157dd06893304fb3d881cc5a66063700fba425287863c930bd31ecab8e1f4b",
+  "sources": [
+    {
+      "id": "krizhevsky2012-alexnet",
+      "cacheFile": "docs/papers/.cache/krizhevsky2012-alexnet.txt",
+      "cacheHash": "2613bf983213acde6724396d8df9fd60bedbfd8064e2d8a1b54a1f0341ae8bf0"
+    },
+    {
+      "id": "krizhevsky2012-alexnet",
+      "cacheFile": "docs/papers/.cache/krizhevsky2012-alexnet.pdf",
+      "cacheHash": "90137160c57217953d5f61857e64ca58e85f06e1b13b4f475c918b1b582b9771"
+    },
+    {
+      "id": "szegedy2015-inception",
+      "cacheFile": "docs/papers/.cache/szegedy2015-inception.txt",
+      "cacheHash": "9573377424b3f0119bb20c297c24cfbb820241df3710a65a27ca43902cf41534"
+    },
+    {
+      "id": "szegedy2015-inception",
+      "cacheFile": "docs/papers/.cache/szegedy2015-inception.html",
+      "cacheHash": "e78b8f8396ff2bea37384c5f83ff035b763e903a67610284bef00c4813ed96a9"
+    },
+    {
+      "id": "szegedy2015-inception",
+      "cacheFile": "docs/papers/.cache/szegedy2015-inception.pdf",
+      "cacheHash": "66a9f13f2635290ca3900a87a6548badbe8fba154a0478555a16e15a8c907c96"
+    },
+    {
+      "id": "simonyan2014-vgg",
+      "cacheFile": "docs/papers/.cache/simonyan2014-vgg.txt",
+      "cacheHash": "95308db2a3c2bd52d132f36d5c213c1519555a4f7f8709ee82004e602ddef132"
+    },
+    {
+      "id": "simonyan2014-vgg",
+      "cacheFile": "docs/papers/.cache/simonyan2014-vgg.html",
+      "cacheHash": "07218bf9de78cd51bd9410dcd7de4e4f72a5ed7e0836172e0ac735df81005df1"
+    },
+    {
+      "id": "simonyan2014-vgg",
+      "cacheFile": "docs/papers/.cache/simonyan2014-vgg.pdf",
+      "cacheHash": "83728f9efc21081792902b4c17a4657022d1e4a92ec81655c2427f4ef0755e50"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 44,
+    "derived": 6,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 3
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "the first deep CNN to win ILSVRC by a large margin",
+      "sourceQuote": "codings (Perronnin et al., 2010) (the winner of ILSVRC-2011) to deep ConvNets (Krizhevsky et al.,",
+      "sourceLocator": "VGG §1 Introduction",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "The network has 8 learned layers: 5 convolutional and 3 fully-connected (Section 3.5).",
+      "sourceQuote": "contains eight layers with weights; the first five are convolutional and the remaining three are fully-",
+      "sourceLocator": "§3.5",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "60 million parameters, 650,000 neurons",
+      "sourceQuote": "neural network, which has 60 million parameters and 650,000 neurons, consists",
+      "sourceLocator": "Abstract",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "60M (paper Abstract and §4)",
+      "sourceQuote": "Our neural network architecture has 60 million parameters.",
+      "sourceLocator": "§4 (and Abstract)",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "totals 96–256–384–384–256 across both GPUs",
+      "sourceQuote": "convolutional layer has 384 kernels of size 3 × 3 × 192 , and the fifth convolutional layer has 256",
+      "sourceLocator": "§3.5",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "FC widths are 4096–4096–1000",
+      "sourceQuote": "The fully-connected layers have 4096 neurons each.",
+      "sourceLocator": "§3.5; Fig. 2 caption '4096–4096–1000'",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "two-GPU split with cross-GPU connectivity only at conv3 and FC layers",
+      "sourceQuote": "convolutional layer are connected to all kernel maps in the second layer. The neurons in the fully-",
+      "sourceLocator": "§3.5",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "ReLU (f(x) = max(0, x)) follows every convolutional and fully-connected layer",
+      "sourceQuote": "non-linearity is applied to the output of every convolutional and fully-connected layer.",
+      "sourceLocator": "§3.5; §3.1 'f (x) = max(0, x)'",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "LRN is applied after conv1 and conv2",
+      "sourceQuote": "follow the first and second convolutional layers.",
+      "sourceLocator": "§3.5",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Overlapping max-pooling (window z=3, stride s=2) follows conv1, conv2, and conv5",
+      "sourceQuote": "3.4, follow both response-normalization layers as well as the fifth convolutional layer.",
+      "sourceLocator": "§3.5",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "overlapping max-pooling convention (z=3, s=2) that reduces top-1 / top-5 by 0.4% / 0.3% over non-overlapping pooling (Section 3.4)",
+      "sourceQuote": "network, with s = 2 and z = 3. This scheme reduces the top-1 and top-5 error rates by 0.4% and",
+      "sourceLocator": "§3.4",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "LRN with k=2, n=5, α=1e-4, β=0.75",
+      "sourceQuote": "we used k = 2, n = 5, α = 10−4 , and β = 0.75",
+      "sourceLocator": "§3.3",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Introduced Local Response Normalisation across adjacent kernel maps as a form of lateral inhibition, contributing a 1.4% / 1.2% top-1 / top-5 error reduction (Section 3.3).",
+      "sourceQuote": "mean activity. Response normalization reduces our top-1 and top-5 error rates by 1.4% and 1.2%,",
+      "sourceLocator": "§3.3",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Dropout (p=0.5) is applied in FC6 and FC7 only.",
+      "sourceQuote": "We use dropout in the first two fully-connected layers of Figure 2.",
+      "sourceLocator": "§4.2",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Applied dropout (p=0.5, from Hinton et al. 2012)",
+      "sourceQuote": "The recently-introduced technique, called “dropout” [10], consists",
+      "sourceLocator": "§4.2; ref [10] Hinton et al. 2012 arXiv:1207.0580",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "making deep networks with 60 million parameters trainable without catastrophic overfitting at 1.2 million training images",
+      "sourceQuote": "hibits substantial overfitting. Dropout roughly doubles the number of iterations required to converge.",
+      "sourceLocator": "§4.2",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "ReLU nonlinearities (f(x) = max(0, x), from Nair & Hinton 2010)",
+      "sourceQuote": "f (x) = max(0, x). Following Nair and Hinton [20],",
+      "sourceLocator": "§3.1; ref [20]",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "SGD, batch size 128, momentum 0.9, weight decay 0.0005",
+      "sourceQuote": "with a batch size of 128 examples, momentum of 0.9, and",
+      "sourceLocator": "§5",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Initial learning rate ε = 0.01, divided by 10 three times when validation error stops improving",
+      "sourceQuote": "The heuristic which we followed was to divide the learning rate by 10 when the validation error",
+      "sourceLocator": "§5",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "90 epochs over 5–6 days on two GTX 580 3 GB GPUs (Section 5)",
+      "sourceQuote": "reduced three times prior to termination. We trained the network for roughly 90 cycles through the",
+      "sourceLocator": "§5",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "weight init N(0, 0.01²)",
+      "sourceQuote": "We initialized the weights in each layer from a zero-mean Gaussian distribution with standard de-",
+      "sourceLocator": "§5",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "bias init 1 for conv2, conv4, conv5, FC6, FC7 (0 elsewhere)",
+      "sourceQuote": "biases in the second, fourth, and fifth convolutional layers,",
+      "sourceLocator": "§5",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Data augmentation: random 224 × 224 crops from 256 × 256 images, horizontal flips",
+      "sourceQuote": "tions. We do this by extracting random 224 × 224 patches (and their horizontal reflections) from the",
+      "sourceLocator": "§4.1",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "PCA colour jitter (α_i ∼ N(0, 0.1²))",
+      "sourceQuote": "a Gaussian with mean zero and standard deviation 0.1.",
+      "sourceLocator": "§4.1",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Test-time prediction averages 10 patches (5 crops × 2 flips).",
+      "sourceQuote": "reflections (hence ten patches in all), and averaging the predictions made by the network’s softmax",
+      "sourceLocator": "§4.1",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Trained on ILSVRC (roughly 1.2 million training images, 1000 classes)",
+      "sourceQuote": "1000 categories. In all, there are roughly 1.2 million training images, 50,000 validation images, and",
+      "sourceLocator": "§2",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "top-1 37.5% / top-5 17.0% on ILSVRC-2010 (Table 1), against prior best of 45.7% / 25.7% (SIFT+Fisher Vectors)",
+      "sourceQuote": "lished results are 45.7% and 25.7% with an approach that averages the predictions of two classi-",
+      "sourceLocator": "§6, Table 1 (ILSVRC-2010 test set)",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "top-5 15.3% on ILSVRC-2012 (Table 2) against 26.2% for second place",
+      "sourceQuote": "ILSVRC-2012 competition and achieved a winning top-5 test error rate of 15.3%,",
+      "sourceLocator": "Abstract; Table 2 (test column)",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "top-5 15.3% (7-CNN ensemble, two of which were pre-trained on ImageNet Fall 2011)",
+      "sourceQuote": "16.6%. Averaging the predictions of two CNNs that were pre-trained on the entire Fall 2011 re-",
+      "sourceLocator": "§6, Table 2",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Input: (3, 224, 224) RGB image",
+      "sourceQuote": "The first convolutional layer filters the 224 × 224 × 3 input image with 96 kernels of size 11 × 11 × 3",
+      "sourceLocator": "§3.5",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "can outperform all hand-engineered feature pipelines (SIFT + Fisher Vectors, sparse coding)",
+      "sourceQuote": "lished results are 45.7% and 25.7% with an approach that averages the predictions of two classi-",
+      "sourceLocator": "§6, Table 1",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "a margin that displaced all hand-engineered feature pipelines from the top of large-scale image classification",
+      "sourceQuote": "codings (Perronnin et al., 2010) (the winner of ILSVRC-2011) to deep ConvNets (Krizhevsky et al.,",
+      "sourceLocator": "VGG §1",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Depth matters: removing any middle convolutional layer costs approximately 2% top-1 accuracy (Section 7).",
+      "sourceQuote": "removing any of the middle layers results in a loss of about 2% for the top-1 performance of the",
+      "sourceLocator": "§7",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "GoogLeNet (Szegedy et al. 2015) reached 6.67% top-5 on ILSVRC-2014",
+      "sourceQuote": "ror of 6.67% on both the validation and testing data, ranking",
+      "sourceLocator": "Inception §7, Table 2",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "a 56.5% relative reduction from AlexNet's 15.3% (external-data ensemble) on ILSVRC-2012",
+      "sourceQuote": "the first among other participants. This is a 56.5% relative",
+      "sourceLocator": "Inception §7",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "with approximately 12× fewer parameters",
+      "sourceQuote": "times fewer parameters than the winning architecture of",
+      "sourceLocator": "Inception §1",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "demonstrating that architectural efficiency rather than raw parameter count drives ImageNet classification accuracy",
+      "sourceQuote": "algorithms and improved network architectures. No new",
+      "sourceLocator": "Inception §1",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Superseded for practical classification by VGG and GoogLeNet, which outperform AlexNet on ImageNet classification (VGG part)",
+      "sourceQuote": "Krizhevsky et al. (Krizhevsky et al., 2012) (5 nets)        38.1                 16.4                  16.4",
+      "sourceLocator": "VGG Table 7",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "The two-GPU split of the 2012 architecture is an artefact of 3 GB GTX 580 GPU memory constraints and is not a principled design choice",
+      "sourceQuote": "A single GTX 580 GPU has only 3GB of memory, which limits the maximum size of the networks",
+      "sourceLocator": "§3.2",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "relation extended_by vgg (confidence high); caution: \"VGG extends AlexNet's CNN classifier paradigm from 8 to 16/19 weight layers via stacked 3×3 conv blocks; same task, deeper architecture, same training framework.\"",
+      "sourceQuote": "tempts have been made to improve the original architecture of Krizhevsky et al. (2012) in a",
+      "sourceLocator": "VGG §1; §3.1; §5",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "the single CNN reaches 18.2% top-5 on validation, Table 2 (Motivation parenthetical: the 15.3% is a 7-CNN ensemble, two of whose members were pre-trained on ImageNet Fall 2011)",
+      "sourceQuote": "a top-5 error rate of 18.2%. Averaging the predictions",
+      "sourceLocator": "§6, Table 2 (1 CNN, Top-5 val)",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "60 million parameters, 650,000 neurons (paper Abstract; parameters also in Section 4)",
+      "sourceQuote": "neural network, which has 60 million parameters and 650,000 neurons, consists",
+      "sourceLocator": "Abstract",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "The authors' original code is the cuda-convnet release cited in the paper (footnote 1).",
+      "sourceQuote": "training convolutional neural networks, which we make available publicly1 .",
+      "sourceLocator": "§1, footnote 1 (http://code.google.com/p/cuda-convnet/)",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Superseded for practical classification by ... GoogLeNet, which outperform[s] AlexNet on ImageNet classification",
+      "sourceQuote": "ror of 6.67% on both the validation and testing data, ranking",
+      "sourceLocator": "Inception §7, Table 2",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c005",
+      "claim": "per-GPU kernel widths of 48–128–192–192–128",
+      "sourceQuote": "and pooled) output of the first convolutional layer and filters it with 256 kernels of size 5 × 5 × 48.",
+      "sourceLocator": "§3.5",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true,
+      "note": "Correct: kernel depths 5×5×48 (conv1 per GPU = 48), 3×3×192 for conv4/conv5 (conv3, conv4 per GPU = 192), conv2 256/2 = 128, conv5 256/2 = 128. Halving is supported by §3.2 'puts half of the kernels (or neurons) on each GPU'."
+    },
+    {
+      "id": "c032",
+      "claim": "the paper does not state conv1 padding; with no padding, a 224 × 224 input and Fig. 2's 55 × 55 map are inconsistent. Caffe uses a 227 × 227 input and torchvision uses padding 2 to reach 55 × 55 (same text in sources.notes)",
+      "sourceQuote": "The first convolutional layer filters the 224 × 224 × 3 input image with 96 kernels of size 11 × 11 × 3",
+      "sourceLocator": "§3.5; Fig. 2 (PDF p.5 shows 55)",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true,
+      "note": "Correct: §3.5 gives no padding; (224−11)/4+1 = 54.25 is non-integer while Fig. 2 shows 55. Torchvision padding 2 checks against the page's snippet: floor((224+4−11)/4)+1 = 55. Caffe's 227 input is an implementation fact that no cached source covers."
+    },
+    {
+      "id": "c033",
+      "claim": "The torchvision single-GPU port uses different channel widths, 64–192–384–256–256, which differs from the paper's split; ... producing a topology that diverges from the paper's Section 3.5 figures",
+      "sourceQuote": "convolutional layer has 384 kernels of size 3 × 3 × 192 , and the fifth convolutional layer has 256",
+      "sourceLocator": "§3.5",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true,
+      "note": "Correct: the page's snippet uses 64, 192, 384, 256, 256 and the paper's totals are 96, 256, 384, 384, 256. The misleading 'merges' wording is gone."
+    },
+    {
+      "id": "c034",
+      "claim": "torchvision AlexNet snippet plus: \"Unlike the paper, this port has no LRN, applies dropout to the inputs of FC6/FC7 instead of their outputs, and adds an adaptive 6 × 6 average pool.\"",
+      "sourceQuote": "We use dropout in the first two fully-connected layers of Figure 2.",
+      "sourceLocator": "§3.5, §4.2",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true,
+      "note": "Re-traced from scratch. Kernels 11/5/3/3/3 with stride 4, and 3/2 pooling after conv1, conv2, conv5, match §3.4/§3.5. No LRN module, though the paper puts LRN after conv1 and conv2. Dropout comes before Linear(9216→4096) and before Linear(4096→4096), i.e. on the pool5 output and the FC6 output; the paper drops FC6 and FC7 outputs (§4.2). AdaptiveAvgPool2d((6,6)) is not in the paper. The new disclosure sentence is accurate."
+    },
+    {
+      "id": "c036",
+      "claim": "61.1M (torchvision impl) parameters",
+      "sourceQuote": "The fully-connected layers have 4096 neurons each.",
+      "sourceLocator": "§3.5 (FC widths); counts from the page's own snippet",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true,
+      "note": "Count from the page's snippet: conv 23,296 + 307,392 + 663,936 + 884,992 + 590,080 = 2,469,696; FC 37,752,832 + 16,781,312 + 4,097,000 = 58,631,144; total 61,100,840, about 61.1M. Correct. The torchvision source is not cached, so this checks only the snippet."
+    },
+    {
+      "id": "c037",
+      "claim": "~720 MMAC @ 224×224 (torchvision impl)",
+      "sourceQuote": "The first convolutional layer filters the 224 × 224 × 3 input image with 96 kernels of size 11 × 11 × 3",
+      "sourceLocator": "§3.5 (input size); counts from the page's snippet",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true,
+      "note": "Snippet at 224 input: conv1 55²·64·363 = 70.3M; conv2 27²·192·1600 = 224.0M; conv3 13²·384·1728 = 112.1M; conv4 13²·256·3456 = 149.5M; conv5 13²·256·2304 = 99.7M; FC 58.6M. Total about 714M MACs, so '~720 MMAC' is roughly right ('~715' would be closer)."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c052",
+      "claim": "Caffe Model Zoo release and widely-used PyTorch torchvision port; both are community redistributions.",
+      "location": "Implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": null,
+      "note": "Repo facts: no cached source. The 'Official' contradiction is gone.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c053",
+      "claim": "implementations[0]: pytorch/vision @ 336d36e, BSD-3-Clause, weights alexnet-owt-7be5be79.pth, weights_license BSD-3-Clause",
+      "location": "frontmatter implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Repo, commit, licence and weights facts: no cached source.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c054",
+      "claim": "implementations[1]: BVLC/caffe @ eeebdab, BSD-2-Clause, weights bvlc_alexnet.caffemodel, weights_license unrestricted",
+      "location": "frontmatter implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Repo, commit, licence and weights facts: no cached source.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "batch 5, after two fix rounds"
+}

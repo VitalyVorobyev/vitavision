@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "152f9a062b2736b8e5589d5081a339a2425f8fdb7b826d7aac2382e526cc3dff",
+  "pageHash": "c5c1f7b24ddbc815da85c486bdb71376ce2358daffe3c9dff49b0add822579f6",
   "sources": [
     {
       "id": "lowe2004-sift",
@@ -24,6 +24,16 @@
       "id": "harris1988-corner",
       "cacheFile": "docs/papers/.cache/harris1988-corner.pdf",
       "cacheHash": "bcb99d041482940429b81fe7fa832670dc94099fb4eb8f9dad481b9b62842b0b"
+    },
+    {
+      "id": "bay2006-surf",
+      "cacheFile": "docs/papers/.cache/bay2006-surf.txt",
+      "cacheHash": "dc38da6eb79bd0d467817fc38eb4959ef68c6df6f0a6d942bc233d5e19f6c7ff"
+    },
+    {
+      "id": "bay2006-surf",
+      "cacheFile": "docs/papers/.cache/bay2006-surf.pdf",
+      "cacheHash": "d30b7b02071b1ec0f1854189e087b073619b8de22504ac8c6a6431d9f1d4368f"
     },
     {
       "id": "rublee2011-orb",
@@ -48,8 +58,8 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 48,
-    "derived": 7,
+    "match": 63,
+    "derived": 8,
     "mismatch": 0,
     "not-in-source": 3,
     "unverifiable": 0
@@ -438,6 +448,126 @@
       "sourceLocator": "§4, p.11",
       "sourceId": "rosten2006-fast",
       "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "SIFT (2004) is the older method; this page hosts the comparison [with SURF].",
+      "sourceQuote": "ing approach. IJCV 60 (2004) 91 – 110",
+      "sourceLocator": "Bay 2006 References [2]",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "SURF's authors evaluate against SIFT (Bay et al. 2006, §5); the figures below are theirs, measured on 2006 hardware",
+      "sourceQuote": "timings were evaluated on a standard Linux PC (Pentium IV, 3GHz).",
+      "sourceLocator": "Bay 2006 §5 Experimental Results",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "SIFT finds DoG extrema in a Gaussian pyramid",
+      "sourceQuote": "and image locations. It is implemented efficiently by using a difference-of-Gaussian",
+      "sourceLocator": "Lowe §1 stage 1; §3",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "SURF evaluates box-filter approximations of the Hessian determinant on an integral image, enlarging the filter rather than downsampling the image.",
+      "sourceQuote": "the ﬁlter size rather than iteratively reducing the image size. The output of the",
+      "sourceLocator": "Bay 2006 §3 (Eq. 2; scale-space paragraph)",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "SIFT: 128-D gradient-orientation histograms (4 × 4 × 8)",
+      "sourceQuote": "Therefore, the experiments in this paper use a 4x4x8 = 128 element feature vector for each",
+      "sourceLocator": "Lowe §6.2",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "about 15% of [SIFT] keypoints receiving multiple orientations",
+      "sourceQuote": "the same location and scale but different orientations. Only about 15% of points are assigned",
+      "sourceLocator": "Lowe §5",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "SURF: 64-D Haar-wavelet sums, plus a 128-D variant.",
+      "sourceQuote": "sub-regions of length 64. The wavelet responses are invariant to a bias in illumi-",
+      "sourceLocator": "Bay 2006 §4.2",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "On an 800×640 Graffiti image (Pentium IV 3 GHz), SURF takes 354 ms against SIFT's 1036 ms (Bay et al., Table 2).",
+      "sourceQuote": "time (ms): 255 354 391 1036",
+      "sourceLocator": "Bay 2006 Table 2; Table 1 caption (800 × 640); §5 (Pentium IV, 3GHz)",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "On the museum recognition test, SURF-128 reaches 85.7% and SURF 82.6% against SIFT's 78.1% (Bay et al., §5)",
+      "sourceQuote": "SURF-128 with 85.7% recognition rate, followed by U-SURF (83.8%) and SURF",
+      "sourceLocator": "Bay 2006 §5, Object Recognition",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "SURF also reports higher recall on the Mikolajczyk benchmark sequences, with all descriptors computed on Fast-Hessian keypoints.",
+      "sourceQuote": "based on interest points detected with our ’Fast-Hessian’ detector. SURF out-",
+      "sourceLocator": "Bay 2006 §5, Standard Evaluation; Fig. 4, 7",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Use SURF when CPU time and descriptor size dominate and rotation plus scale invariance suffice.",
+      "sourceQuote": "rotation- and scale invariant. Hence, these deformations have to be tackled by",
+      "sourceLocator": "Bay 2006 §5",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Use SIFT when multiple orientations per keypoint matter and speed does not: about 15% of SIFT keypoints get more than one orientation, which Lowe reports contribute significantly to matching stability (§5)",
+      "sourceQuote": "multiple orientations, but these contribute significantly to the stability of matching. Finally, a",
+      "sourceLocator": "Lowe §5",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "while SURF assigns a single dominant orientation",
+      "sourceQuote": "vector lends its orientation to the interest point. The size of the sliding window",
+      "sourceLocator": "Bay 2006 §4.1",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Viewpoint tolerance does not separate them: Lowe reports matching above 50% out to a 50° viewpoint change (§6.3)",
+      "sourceQuote": "ing affine distortion, but that the final matching accuracy remains above 50% out to a 50",
+      "sourceLocator": "Lowe §6.3",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Bay et al. report Fast-Hessian at least as repeatable as DoG on their 50° Wall sequence.",
+      "sourceQuote": "is comparable (Graﬃti, Leuven, Boats) or even better (Wall) than for the com-",
+      "sourceLocator": "Bay 2006 §5; Fig. 6 (PDF p. 12)",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -503,6 +633,15 @@
       "sourceId": "rublee2011-orb",
       "quoteVerified": true,
       "note": "256 bits / 8 = 32 bytes, correct. 128 × 4-byte float = 512 bytes is correct under a float32 assumption, but Lowe does not specify the storage type (his reference implementation quantises to one byte per element, i.e. 128 bytes); the factor depends on the encoding."
+    },
+    {
+      "id": "c062",
+      "claim": "Lowe's paper does not evaluate SURF",
+      "sourceQuote": "Accepted for publication in the International Journal of Computer Vision, 2004.",
+      "sourceLocator": "Lowe 2004, title page",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "Correct by chronology: Lowe 2004 predates SURF (2006), and SURF cites Lowe 2004 as [2]."
     }
   ],
   "findings": [
@@ -550,5 +689,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "batch 4, after two fix rounds"
+  "runNote": "refresh after the relations review and comparison sections"
 }

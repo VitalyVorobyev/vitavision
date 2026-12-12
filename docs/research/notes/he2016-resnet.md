@@ -10,7 +10,7 @@ relevant_atlas_pages: [alexnet, vgg, googlenet, fcn-semantic-segmentation, mask-
 
 # Setting
 
-Image classification on the ImageNet Large Scale Visual Recognition Challenge (ILSVRC) 2012 dataset: 1.28 million training images, 50k validation images, 100k test images across 1000 object categories. Inputs are 224×224 RGB crops randomly sampled from images whose shorter side is in [256, 480], with per-pixel mean subtracted and standard color augmentation applied (§3.4). Outputs are 1000-way softmax class probabilities; evaluation metrics are top-1 and top-5 error rates.
+Image classification on the ImageNet Large Scale Visual Recognition Challenge (ILSVRC) 2012 dataset: 1.28 million training images, 50k validation images, 100k test images across 1000 object categories. Inputs are 224×224 RGB crops randomly sampled from images whose shorter side is in [256, 480], with per-pixel mean subtracted and standard color augmentation applied (crops/augmentation: §3.4; dataset sizes: §4.1). Outputs are 1000-way softmax class probabilities; evaluation metrics are top-1 and top-5 error rates.
 
 Secondary settings: CIFAR-10 (50k training / 10k test, 10 classes, 32×32 inputs) for architecture analysis (§4.2); PASCAL VOC 2007/2012 and MS COCO object detection as transfer targets with Faster R-CNN replacing the VGG-16 backbone with ResNet-101 (§4.3, Tables 7/8).
 
@@ -28,17 +28,17 @@ When dimensions differ (e.g., when channel count or spatial resolution changes b
 
 $y = \mathcal{F}(x, \{W_i\}) + W_s x$
 
-with $W_s$ implemented as a 1×1 convolution with stride 2. The paper evaluates three shortcut options for dimension-changing connections: (A) zero-padding (no extra parameters), (B) projection only when dimensions change, (C) all projections. Option B is selected as the default because A leaves zero-padded dimensions without residual learning, and C doubles complexity for bottleneck designs (§3.3, Table 3).
+with $W_s$ implemented as a 1×1 convolution with stride 2. The paper evaluates three shortcut options for dimension-changing connections: (A) zero-padding (no extra parameters), (B) projection only when dimensions change, (C) all projections. Option B is selected as the default because A leaves zero-padded dimensions without residual learning, and C doubles complexity for bottleneck designs (§4.1, Table 3).
 
-For ResNet-50/101/152, each residual function $\mathcal{F}$ uses a *bottleneck* design: a 1×1 convolution to reduce channels, followed by a 3×3 convolution, followed by a 1×1 convolution to restore channels (§3.3, Fig. 5). This keeps time complexity comparable to the two-layer 3×3 basic block used in ResNet-18/34 while allowing much greater depth. The 50-layer ResNet has 3.8B FLOPs, the 152-layer 11.3B FLOPs — both below VGG-19's 19.6B FLOPs (Table 1, §3.3).
+For ResNet-50/101/152, each residual function $\mathcal{F}$ uses a *bottleneck* design: a 1×1 convolution to reduce channels, followed by a 3×3 convolution, followed by a 1×1 convolution to restore channels (§4.1, Fig. 5). This keeps time complexity comparable to the two-layer 3×3 basic block used in ResNet-18/34 while allowing much greater depth. The 50-layer ResNet has 3.8B FLOPs, the 152-layer 11.3B FLOPs — both below VGG-19's 19.6B FLOPs (Table 1, §3.3).
 
 # Assumptions
 
 1. **[hard] Degradation is an optimization problem, not a vanishing-gradient problem.** The paper trains plain nets with BatchNorm (BN), verifies healthy gradient norms, yet still observes degradation. The authors conjecture deep plain nets may have exponentially low convergence rates (§4.1). The residual reformulation addresses this; BN alone does not.
 
-2. **[hard] Identity shortcuts suffice for dimension-matching blocks.** When input and output have the same spatial dimensions and channel count, a parameter-free identity shortcut resolves the degradation problem. Projection shortcuts add marginal accuracy (option C slightly better than B, B slightly better than A) but are not essential (§3.3, Table 3).
+2. **[hard] Identity shortcuts suffice for dimension-matching blocks.** When input and output have the same spatial dimensions and channel count, a parameter-free identity shortcut resolves the degradation problem. Projection shortcuts add marginal accuracy (option C slightly better than B, B slightly better than A) but are not essential (§4.1, Table 3).
 
-3. **[soft] Projection shortcuts are used only for dimension changes.** Option B (projection shortcuts only when dimensions change) is the default; option C (all projections) is marginally better but doubles memory/time for bottleneck architectures (§3.3). The choice is a practical tradeoff, not a theoretical requirement.
+3. **[soft] Projection shortcuts are used only for dimension changes.** Option B (projection shortcuts only when dimensions change) is the default; option C (all projections) is marginally better but doubles memory/time for bottleneck architectures (§4.1). The choice is a practical tradeoff, not a theoretical requirement.
 
 4. **[hard] BatchNorm is applied after each convolution, before activation.** This is required for the very deep nets (50–152 layers) to converge stably. Without BN, even residual shortcuts are insufficient (§3.4, implicit; BN is a hard prerequisite for all ResNet results in the paper, following Ioffe & Szegedy [16]).
 
@@ -145,7 +145,7 @@ Section: sources.references
 - **§3.1 (Residual Learning):** Defines $H(x)$ as the desired mapping and $F(x) := H(x) - x$ as the residual. States the reformulation hypothesis: residual is easier to optimize than unreferenced mapping. Notes that if identity is optimal, it is easier to push $F \to 0$ than to fit identity via nonlinear layers.
 - **Eq. 1 (§3.2):** $y = \mathcal{F}(x, \{W_i\}) + x$ — identity shortcut, parameter-free.
 - **Eq. 2 (§3.2):** $y = \mathcal{F}(x, \{W_i\}) + W_s x$ — projection shortcut for dimension mismatch; $W_s$ implemented as 1×1 conv.
-- **§3.3 (Network Architectures):** Describes plain and residual variants; options A (zero-padding), B (projection for dim-change only), C (all projections); B selected as default. Bottleneck design: 1×1 → 3×3 → 1×1 for ResNet-50/101/152.
+- **§3.3 (Network Architectures):** Describes plain and residual variants. (Options A and B are introduced in §3.3; option C, Table 3 and the bottleneck design are in §4.1.) Options A (zero-padding), B (projection for dim-change only), C (all projections); B selected as default. Bottleneck design: 1×1 → 3×3 → 1×1 for ResNet-50/101/152.
 - **Table 1:** Layer configurations for ResNet-18/34/50/101/152. conv1: 7×7/stride-2/64; conv2_x through conv5_x block counts per depth variant; global avg pool + FC-1000. FLOPs: 1.8B (18-layer), 3.6B (34-layer), 3.8B (50-layer), 7.6B (101-layer), 11.3B (152-layer).
 - **§3.4 (Implementation):** Training details — 224×224 crops from images with shorter side in [256, 480]; per-pixel mean subtracted; BN after each conv before activation; He 2015 init [12]; SGD momentum 0.9, weight decay $10^{-4}$ (0.0001), batch 256, LR 0.1 ÷10 at plateau, up to $60 \times 10^4$ iterations; no dropout. Test: 10-crop standard; fully-convolutional multi-scale for best results.
 - **Table 2:** Top-1 error (10-crop, ImageNet val): plain-18 27.94%, plain-34 28.54%, ResNet-18 27.88%, ResNet-34 25.03%. Documents plain-net degradation and residual-net improvement.
@@ -153,10 +153,10 @@ Section: sources.references
 - **Table 4:** Single-model results on ImageNet val — BN-Inception 21.99%/5.81%; ResNet-34 B 21.84%/5.71%; ResNet-50 20.74%/5.25%; ResNet-101 19.87%/4.60%; ResNet-152 19.38%/4.49%. GoogLeNet (ILSVRC'14) –/7.89%.
 - **Table 5:** Ensemble top-5 error on ImageNet test set — GoogLeNet (ILSVRC'14) 6.66%; VGG (v5) 6.8%; BN-Inception 4.82%; ResNet (ILSVRC'15) **3.57%**.
 - **§4.2 / Table 6 (CIFAR-10):** ResNet-110 (1.7M params): 6.43% (best; mean±std 6.61±0.16); ResNet-1202 (19.4M params): 7.93%. Confirms depth-overfitting at 1202 layers on 50k training images without strong regularization.
-- **§4.2 LR warm-up (footnote 5):** For 110-layer ResNet on CIFAR-10, initial LR 0.1 is too large; warm up with 0.01 until training error < 80% (~400 iterations), then revert to 0.1.
+- **§4.2 LR warm-up (footnote 5):** For 110-layer ResNet on CIFAR-10, initial LR 0.1 is slightly too large to start converging; warm up with 0.01 until training error < 80% (~400 iterations), then revert to 0.1 (footnote 5: with 0.1 it still starts converging after several epochs and reaches similar accuracy).
 - **§4.2 CIFAR-10 training schedule:** batch 128 on two GPUs, LR 0.1 ÷10 at 32k and 48k iterations, terminate at 64k; 45k/5k train/val split for schedule determination.
 - **Fig. 4 (§4.1):** Training curves on ImageNet — left (plain): 34-layer has higher training and validation error than 18-layer throughout; right (residual): 34-layer ResNet dominates 18-layer ResNet, confirming residual learning resolves degradation.
-- **Fig. 5 (§3.3):** Building blocks — left: basic 2×(3×3 conv) block for ResNet-34 (64-d feature maps); right: bottleneck 1×1/64 → 3×3/64 → 1×1/256 for ResNet-50+ (256-d feature maps).
+- **Fig. 5 (§4.1):** Building blocks — left: basic 2×(3×3 conv) block for ResNet-34 (64-d feature maps); right: bottleneck 1×1/64 → 3×3/64 → 1×1/256 for ResNet-50+ (256-d feature maps).
 - **Fig. 7 (§4.2):** Standard deviations of layer responses on CIFAR-10: ResNets have generally smaller responses than plain counterparts, supporting §3.1 hypothesis that residual functions are close to zero.
 - **Table 7 (§4.3):** PASCAL VOC object detection mAP — VGG-16 73.2% (VOC 07 test), ResNet-101 76.4%.
 - **Table 8 (§4.3):** COCO detection — VGG-16 mAP@.5 41.5% / mAP@[.5,.95] 21.2%; ResNet-101 48.4% / 27.2%. Relative improvement in mAP@[.5,.95]: $(27.2 - 21.2) / 21.2 \approx 28\%$, matching the "28% relative improvement" claimed in the Abstract.

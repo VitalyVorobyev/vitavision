@@ -29,15 +29,15 @@ sources:
     > α). §3 / Eq. 11 deep-supervision loss averaged over L layers. §4
     L=9 layers, 4 attention heads, d=256, 2k keypoints/img, batch 32 on
     24 GB GPU with mixed precision + gradient checkpointing. §4 pre-train
-    on synthetic homographies from 1M images, fine-tune on MegaDepth
+    on synthetic homographies of 170k Oxford-Paris 1M-distractor images (App. C.3), fine-tune on MegaDepth
     (196 landmarks, 1M images). Table 2 (MegaDepth-1500) LightGlue+SP
     LO-RANSAC AUC 66.7/79.3/87.9 @ 5°/10°/20°, 44.2 ms; adaptive variant
     66.3/79.0/87.9 @ 31.4 ms; SuperGlue 65.8/78.7/87.5 @ 70.0 ms. Table 4
     LightGlue precision 86.8 / recall 96.3 / 19.4 ms vs SuperGlue
     74.6 / 90.5 / 29.1 ms. Table 5 average stopping layer 5.7 (easy 4.7,
     medium 5.5, hard 6.9), per-difficulty speedup 1.86×/1.33×/1.16×,
-    aggregate 33% runtime reduction. Figure 1 caption: accuracy "closer to
-    the dense matcher LoFTR at an 8× higher speed."
+    adaptive depth and width together reduce run time by 33%. Figure 1 caption: accuracy "closer to
+    the dense matcher LoFTR at an 8× higher speed" (optimized model, Fig. 1).
 implementations:
   - role: official
     repo: https://github.com/cvg/LightGlue
@@ -50,7 +50,7 @@ implementations:
 
 # Motivation
 
-Match two sets of sparse local features — keypoint positions and visual descriptors — across an image pair with compute that adapts to the difficulty of the pair. Input: image $A$ with $M$ keypoints and image $B$ with $N$ keypoints, each described by a 2D normalised position $\mathbf{p}_i \in [0,1]^2$ and a descriptor $\mathbf{d}_i \in \mathbb{R}^d$. Output: a soft partial assignment $\mathbf{P} \in [0,1]^{M \times N}$; a correspondence $(i,j)$ is reported when $P_{ij} > \tau$ and $P_{ij}$ is maximal in both its row and column. The defining property is **adaptive depth and width**: after each of $L=9$ identical self+cross-attention layers, a per-point confidence head estimates whether each token's representation is already reliable enough to contribute to the assignment. When the fraction of confident tokens exceeds a threshold $\alpha$, the network exits early — no subsequent layers are computed. Tokens that are both confident and classified as unmatchable are pruned before the next layer, reducing the quadratic attention cost at each step. Easy image pairs exit after roughly 4–5 layers; hard pairs run all 9, matching SuperGlue's depth at no extra cost. Replacing SuperGlue's Sinkhorn optimal-transport solver with a lightweight dual-softmax and matchability head allows supervision at every layer, which stabilises training and enables the early-exit mechanism.
+Match two sets of sparse local features — keypoint positions and visual descriptors — across an image pair with compute that adapts to the difficulty of the pair. Input: image $A$ with $M$ keypoints and image $B$ with $N$ keypoints, each described by a 2D normalised position $\mathbf{p}_i \in [0,1]^2$ and a descriptor $\mathbf{d}_i \in \mathbb{R}^d$. Output: a soft partial assignment $\mathbf{P} \in [0,1]^{M \times N}$; a correspondence $(i,j)$ is reported when $P_{ij} > \tau$ and $P_{ij}$ is maximal in both its row and column. The defining property is **adaptive depth and width**: after each of $L=9$ identical self+cross-attention layers, a per-point confidence head estimates whether each token's representation is already reliable enough to contribute to the assignment. When the fraction of confident tokens exceeds a threshold $\alpha$, the network exits early — no subsequent layers are computed. Tokens that are both confident and classified as unmatchable are pruned before the next layer, reducing the quadratic attention cost at each step. Easy pairs stop on average at layer 4.7 and hard pairs at layer 6.9 of 9 (Table 5); in the worst case the confidence head adds about 2% inference time (Sec. 3.3). Replacing SuperGlue's Sinkhorn optimal-transport solver with a lightweight dual-softmax and matchability head allows supervision at every layer, which stabilises training and enables the early-exit mechanism.
 
 # Architecture
 
@@ -99,9 +99,9 @@ def assign(x_a: torch.Tensor, x_b: torch.Tensor,
     return P                                        # (B, M, N)
 ```
 
-**Training.** Pre-training uses synthetic homographies applied to 1M images; fine-tuning uses MegaDepth (196 landmarks, 1M images) with ground-truth correspondences from camera poses and depth (§4). Training is performed with mixed precision (FP16/FP32) and gradient checkpointing on a single 24 GB GPU with a batch size of 32 image pairs (§4). The loss (Eq. 11) is the negative log-likelihood of correct matches plus $\log(1 - \sigma_i)$ for unmatchable points, averaged over all $L=9$ layers (deep supervision). Two training phases: first the transformer layers are trained with supervision at the final layer only; then the matchability and confidence classifiers are trained with per-layer supervision while the transformer layers are frozen. On MegaDepth-1500 (Table 2), LightGlue+SuperPoint achieves LO-RANSAC AUC of 66.7 / 79.3 / 87.9 at pose thresholds 5° / 10° / 20°, at a mean matching time of 44.2 ms. The adaptive variant reaches 66.3 / 79.0 / 87.9 at 31.4 ms — over 2× faster than SuperGlue's 65.8 / 78.7 / 87.5 at 70.0 ms (Table 2). Ablation results (Table 4) show LightGlue at precision 86.8, recall 96.3, time 19.4 ms versus SuperGlue at 74.6 / 90.5 / 29.1 ms.
+**Training.** Pre-training uses synthetic homographies of 170k images from the Oxford-Paris 1M-distractors dataset (§4, App. C.3); fine-tuning uses MegaDepth (196 landmarks, 1M images) with ground-truth correspondences from camera poses and depth (§4). Training is performed with mixed precision (FP16/FP32) and gradient checkpointing on a single 24 GB GPU with a batch size of 32 image pairs (§4). The loss (Eq. 11) is the negative log-likelihood of correct matches plus $\log(1 - \sigma_i)$ for unmatchable points, averaged over all $L=9$ layers (deep supervision). Two training stages: first the network (transformer layers and assignment/matchability head) is trained with the per-layer loss of Eq. 11; then the confidence classifier is trained with binary cross-entropy at layers 1..L−1, with gradients not propagated into the states (§3.4, App. C.1). On MegaDepth-1500 (Table 2), LightGlue+SuperPoint achieves LO-RANSAC AUC of 66.7 / 79.3 / 87.9 at pose thresholds 5° / 10° / 20°, at a mean matching time of 44.2 ms, with the inlier threshold tuned per method on the test data (§5.2); times are matcher-only, excluding feature extraction (App. D). The adaptive variant reaches 66.3 / 79.0 / 87.9 at 31.4 ms — over 2× faster than SuperGlue's 65.8 / 78.7 / 87.5 at 70.0 ms (Table 2). Ablation results (Table 4, synthetic homographies, equal 5M-sample training budget) show LightGlue at precision 86.8, recall 96.3, time 19.4 ms versus SuperGlue at 74.6 / 90.5 / 29.1 ms.
 
-**Complexity.** The model has $L=9$ layers, 4 attention heads, and $d=256$ throughout (§4). No explicit parameter count is stated in the paper. Adaptive depth reduces mean run time by 33% across a MegaDepth test set (Table 5): average stopping layer is 5.7 out of 9 (easy pairs: 4.7, medium: 5.5, hard: 6.9), yielding per-difficulty speedups of 1.86×, 1.33×, and 1.16× respectively. For up to 2K keypoints per image, LightGlue is faster than both SuperGlue and SGMNet (§5.4). Cross-attention memory scales as $O(NMd)$; at $N=M=4096$ and $d=256$, the similarity matrix alone requires approximately 272 MB in float32.
+**Complexity.** The model has $L=9$ layers, 4 attention heads, and $d=256$ throughout (§4). No explicit parameter count is stated in the paper. Adaptive depth and width (early exit plus point pruning) together reduce mean run time by 33% across a MegaDepth test set (Table 5): average stopping layer is 5.7 out of 9 (easy pairs: 4.7, medium: 5.5, hard: 6.9), yielding per-difficulty speedups of 1.86×, 1.33×, and 1.16× respectively. For up to 2K keypoints per image, LightGlue is faster than both SuperGlue and SGMNet (§5.4). Cross-attention costs $O(NMd)$ compute (§3.1); its similarity matrix needs $O(hNM)$ memory. At $N=M=4096$ one float32 $N \times M$ score matrix is about 67 MB, about 268 MB across the 4 heads.
 
 # Implementations
 
@@ -111,29 +111,29 @@ The official `cvg/LightGlue` PyTorch package ships pretrained matcher weights fo
 
 **Novelty.**
 
-- Replaces SuperGlue's Sinkhorn optimal-transport solver with a dual-softmax product gated by per-token matchability scores (Eq. 8), disentangling similarity from matchability and enabling per-layer supervision via the lightweight head (Eq. 11) — a capability the Sinkhorn dustbin forecloses.
-- Introduces adaptive depth (Eq. 10 exit criterion) and per-layer token pruning as first-class mechanisms in a learned sparse matcher; prior work (including SGMNet) applied clustering-based pruning without per-layer depth control.
+- Replaces SuperGlue's Sinkhorn optimal-transport solver with a dual-softmax product gated by per-token matchability scores (Eq. 8), disentangling similarity from matchability and enabling per-layer supervision via the lightweight head (Eq. 11) — which the cost of SuperGlue's Sinkhorn iterations forecloses (§3.5).
+- Introduces adaptive depth (Eq. 10 exit criterion) and per-layer token pruning as first-class mechanisms in a learned sparse matcher; prior efficient matchers restricted attention to seed matches (SGMNet) or keypoint clusters (ClusterGNN), with no per-layer depth control (§2).
 - Replaces the absolute MLP positional encoding from SuperGlue with rotary encoding of relative keypoint coordinates (Eq. 3–4), providing persistent geometric signal at every self-attention layer rather than a one-time injection at input.
 
 **Strengths.**
 
 - On MegaDepth-1500, the adaptive LightGlue+SuperPoint variant matches SuperGlue's pose accuracy (LO-RANSAC AUC 66.3 / 79.0 / 87.9 vs SuperGlue 65.8 / 78.7 / 87.5) at 31.4 ms vs 70.0 ms — over 2× faster (Table 2).
-- Ablation (Table 4) shows a substantial quality improvement over SuperGlue on precision (86.8 vs 74.6) and recall (96.3 vs 90.5), confirming that the architectural changes improve accuracy and not only speed.
-- Adaptive compute is most effective on easy pairs: average stopping layer 4.7 on easy inputs yields a 1.86× speedup per pair; Figure 1 reports accuracy "closer to the dense matcher LoFTR at an 8× higher speed."
+- Ablation (Table 4, synthetic homographies, equal 5M-sample training budget) shows higher precision (86.8 vs 74.6) and recall (96.3 vs 90.5) than SuperGlue; the authors attribute this to faster convergence and note SuperGlue reaches similar accuracy with long-enough training (§5.4).
+- Adaptive compute is most effective on easy pairs: average stopping layer 4.7 on easy inputs yields a 1.86× speedup per pair; Figure 1 reports accuracy "closer to the dense matcher LoFTR at an 8× higher speed" for the optimized model (efficient self-attention); Table 2's default timings give 181 ms vs 44.2 ms (about 4×)
 - The LightGlue matcher itself (code + the five released matcher checkpoints `*_lightglue.pth`) is Apache-2.0, removing the SuperGlue Magic-Leap restriction on the matcher half of the pipeline. Front-end licenses are heterogeneous and must be reviewed separately — see Limitations.
 
 **Limitations.**
 
-- Trained per front-end: a model trained on SuperPoint descriptors cannot be applied to SIFT descriptors without retraining; zero-shot transfer across front-end types is not supported (§4 and Assumption 4 in the note).
-- Cross-attention memory at high keypoint counts: at $N=M=4096$, the similarity matrix alone occupies approximately 272 MB float32; FlashAttention is used for self-attention but cross-attention memory remains a constraint (§ Numerical sensitivity).
-- Inherits the failure mode of all sparse matchers: repeated or periodic textures cause precision to collapse because attention cannot disambiguate mutually similar token sets; the matchability head mitigates but does not eliminate this.
+- One model is trained per feature type (App. C.2).
+- Cross-attention memory at high keypoint counts: at $N=M=4096$, one float32 score matrix is about 67 MB, about 268 MB across 4 heads. Efficient self-attention (FlashAttention) is used only in the paper's "optimized" configuration (App. C.1).
+- On InLoc, LightGlue sometimes matches repeated, strongly textured objects instead of the scene geometry (Fig. 10).
 - Front-end licenses are heterogeneous and override the matcher's Apache-2.0 grant for the affected pipeline. Per the official `cvg/LightGlue` README "License" section: DISK is Apache-2.0; ALIKED is BSD-3-Clause; SuperPoint (both the inference file [`lightglue/superpoint.py`](https://github.com/cvg/LightGlue/blob/v0.2/lightglue/superpoint.py) bundled in this repo and the Magic Leap pretrained weights it loads) is **noncommercial-research-only**. Commercial pipelines using LightGlue+SuperPoint inherit the SuperPoint restriction; commercial deployments should pair LightGlue with DISK, ALIKED, or a freely-licensed SIFT/DoG implementation.
 
 ## When to choose LightGlue over SuperGlue
 
 LightGlue is the default choice for any new pipeline using a sparse detector front-end. Its adaptive depth delivers over 2× reduction in mean matching time at equivalent or better accuracy (Table 2), and the Apache-2.0 license on the matcher half removes the noncommercial-research-only restriction inherited from the official SuperGlue weights. The SuperPoint front-end retains its Magic-Leap restriction whether paired with SuperGlue or LightGlue (see Limitations); pairing LightGlue with DISK or ALIKED is the unrestricted commercial path. SuperGlue remains a well-understood reference baseline for ablation studies and for teams whose infrastructure is already built around the Magic Leap release.
 
-Choose LoFTR (detector-free, dense) over LightGlue when matching must succeed in textureless or homogeneous regions where a sparse front-end finds no repeatable keypoints, and a per-pair latency of 116 ms on RTX 2080Ti is acceptable. LightGlue's 8× speed advantage over LoFTR (Figure 1) is decisive in tracking, large-scale mapping, and video applications; LoFTR's detector-free paradigm wins on featureless surfaces.
+Choose LoFTR (detector-free, dense) over LightGlue when matching must succeed in textureless or homogeneous regions where a sparse front-end finds no repeatable keypoints, and a per-pair latency of 116 ms on RTX 2080Ti is acceptable. LightGlue's speed advantage over LoFTR (about 8× for the optimized model in Figure 1; about 4× at Table 2's default timings, where LightGlue's time excludes SuperPoint extraction) is decisive in tracking, large-scale mapping, and video applications; LoFTR's detector-free paradigm wins on featureless surfaces.
 
 # References
 

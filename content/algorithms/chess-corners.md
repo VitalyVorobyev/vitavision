@@ -20,7 +20,7 @@ relations:
   - type: compared_with
     target: pyramidal-blur-aware-xcorner
     confidence: medium
-    caution: "Abeles does not cite ChESS; its 16-sample x-corner score is a different formula (credited to Geiger 2012). The peer is its x-corner stage; Pyramidal is a full board detector."
+    caution: "Abeles does not cite ChESS; its 16-sample x-corner score is a different formula (inspired by Geiger 2012's likelihood). The peer is its x-corner stage; Pyramidal is a full board detector."
   - type: compared_with
     target: duda-radon-corners
     confidence: high
@@ -180,7 +180,7 @@ Choose ChESS when latency matters more than precision: a single-pass ring detect
 
 ## When to choose ChESS over Pyramidal
 
-[Pyramidal blur-aware X-corner](/atlas/pyramidal-blur-aware-xcorner) (Abeles 2021) computes a 16-sample x-corner score at **every** level of an image pyramid and selects per corner the level that maximises intensity/(level + 1), trading response against resolution. Abeles credits the x-corner score to Geiger et al. 2012; it is a different formula from ChESS's response, not a ChESS variant. ChESS is single-scale.
+[Pyramidal blur-aware X-corner](/atlas/pyramidal-blur-aware-xcorner) (Abeles 2021) computes a 16-sample x-corner score at **every** level of an image pyramid and selects per corner the level that maximises intensity/(level + 1), trading response against resolution. Abeles proposes this x-corner score as new, citing Geiger et al. 2012's "likelihood" function as its inspiration; it is a different formula from ChESS's response, not a ChESS variant. ChESS is single-scale.
 
 Editorial comparison (neither paper evaluates the other): choose ChESS when the image is in focus and the corners' apparent size is comparable to the canonical ring radius (5 px) — the single-scale detector avoids the per-level overhead of running the operator on a pyramid. Choose Pyramidal when blur is heavy or when the same pipeline must work across a wide range of corner sizes (close-range vs long-range) without per-image scale tuning. Pyramidal also adds a blur-aware edge validation that ChESS lacks.
 
@@ -195,7 +195,7 @@ Editorial comparison (neither paper evaluates the other): choose ChESS when the 
 | Subpixel accuracy | not built in (paper uses $5 \times 5$ centre of mass) | mean calibration re-projection residual 0.0332 px indoor / 0.0459 px outdoor |
 | Cost | 16 reads | two image rotations + four box filters |
 
-Choose ChESS for low-latency single-pass detection — the per-pixel cost is much lower. Choose Duda-Radon where subpixel accuracy is the primary requirement — the paper reports the re-projection residuals in the table above and an advantage over OpenCV's implementation in the authors' tests.
+Editorial comparison (neither paper evaluates the other): choose ChESS for low-latency single-pass detection — the per-pixel cost is much lower. Choose Duda-Radon where subpixel accuracy is the primary requirement — the paper reports the re-projection residuals in the table above and an advantage over OpenCV's implementation in the authors' tests.
 
 # References
 

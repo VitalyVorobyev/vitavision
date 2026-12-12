@@ -43,6 +43,36 @@ export const PUZZLEPOLE_PERIODS: readonly (readonly [number, number])[] = [
     [24, 75],
 ];
 
+/**
+ * The names `list_aruco_dictionaries()` returns on calib-targets 0.18, in the library's order.
+ * In the app they come from the WASM worker; a design passes a list like this as
+ * `arucoDictionaries` to `TargetConfigPanel`.
+ */
+export const ARUCO_DICTIONARIES: readonly string[] = [
+    "DICT_4X4_100",
+    "DICT_4X4_1000",
+    "DICT_4X4_250",
+    "DICT_4X4_50",
+    "DICT_5X5_100",
+    "DICT_5X5_1000",
+    "DICT_5X5_250",
+    "DICT_5X5_50",
+    "DICT_6X6_100",
+    "DICT_6X6_1000",
+    "DICT_6X6_250",
+    "DICT_6X6_50",
+    "DICT_7X7_100",
+    "DICT_7X7_1000",
+    "DICT_7X7_250",
+    "DICT_7X7_50",
+    "DICT_APRILTAG_16h5",
+    "DICT_APRILTAG_25h9",
+    "DICT_APRILTAG_36h10",
+    "DICT_APRILTAG_36h11",
+    "DICT_ARUCO_MIP_36h12",
+    "DICT_ARUCO_ORIGINAL",
+];
+
 const INK = "#000";
 const PAPER = "#fff";
 

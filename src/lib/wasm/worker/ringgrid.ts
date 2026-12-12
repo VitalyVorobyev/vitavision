@@ -1,5 +1,7 @@
 import { mapTargetBundle, mergeConfig, type TargetBundle, type RinggridScreenBundle } from "./util";
 import { getRinggridModule } from "./modules";
+import { ringgridCountErrors } from "../../../components/targetgen/ringgridTarget";
+import type { RingGridConfig } from "../../../components/targetgen/types";
 
 export function adaptRinggridResult(jsonStr: string, width: number, height: number, runtimeMs: number) {
     const raw = JSON.parse(jsonStr) as Record<string, unknown>;
@@ -115,15 +117,94 @@ export async function handleRinggrid(
     }
 }
 
+/** The slice of the ringgrid module the target builder needs (see `RinggridScreenModule`). */
+export interface RinggridTargetModule {
+    coded_hex_target_json(
+        pitch_mm: number,
+        rows: number,
+        long_row_cols: number,
+        outer_radius_mm: number,
+        inner_radius_mm: number,
+        ring_width_mm: number,
+        code_period?: number | null,
+    ): string;
+    coded_rect_target_json(
+        pitch_mm: number,
+        rows: number,
+        cols: number,
+        outer_radius_mm: number,
+        inner_radius_mm: number,
+        ring_width_mm: number,
+        code_period?: number | null,
+    ): string;
+    plain_hex_target_json(
+        pitch_mm: number,
+        rows: number,
+        long_row_cols: number,
+        outer_radius_mm: number,
+        inner_radius_mm: number,
+        origin_dots: boolean,
+    ): string;
+    plain_rect_target_json(
+        pitch_mm: number,
+        rows: number,
+        cols: number,
+        outer_radius_mm: number,
+        inner_radius_mm: number,
+        origin_dots: boolean,
+    ): string;
+    canonical_target_spec_json(target_json: string): string;
+}
+
 /**
- * Render a `ringgrid.target.v6` target (see
- * `src/components/targetgen/ringgridTarget.ts`) via `@vitavision/ringgrid`'s
- * own renderer, returning the full JSON/SVG/PNG/DXF bundle.
+ * The `ringgrid.target.v6` spec of a ring-grid config, built by the library's own
+ * constructors (which validate it and derive what the app must not guess). Throws the
+ * library's message for a spec it rejects, e.g. markers that overlap or too few cells for
+ * the origin dots.
+ *
+ * The constructors have no codebook-profile argument and check the number of coded cells
+ * against the base codebook (893 codewords). The extended profile (2180) is therefore built
+ * with a code period that codes a single cell, after which its real code period and the
+ * profile are set on the constructed spec and the result is re-validated by
+ * `canonical_target_spec_json`, which counts the cells against the extended codebook.
+ */
+export function buildRinggridTarget(mod: RinggridTargetModule, c: RingGridConfig): string {
+    const problems = ringgridCountErrors(c);
+    if (problems.length > 0) throw new Error(problems.join(" "));
+
+    const { pitchMm, rows, markerOuterRadiusMm: outer, markerInnerRadiusMm: inner } = c;
+    const hex = c.lattice === "hex";
+    const columns = hex ? c.longRowCols : c.cols;
+    if (c.marking === "plain") {
+        return hex
+            ? mod.plain_hex_target_json(pitchMm, rows, columns, outer, inner, c.originDots)
+            : mod.plain_rect_target_json(pitchMm, rows, columns, outer, inner, c.originDots);
+    }
+    const extended = c.profile === "extended";
+    const codePeriod = extended ? Math.max(rows, columns) : c.codePeriod;
+    const json = hex
+        ? mod.coded_hex_target_json(pitchMm, rows, columns, outer, inner, c.markerRingWidthMm, codePeriod)
+        : mod.coded_rect_target_json(pitchMm, rows, columns, outer, inner, c.markerRingWidthMm, codePeriod);
+    if (!extended) return json;
+
+    const spec = JSON.parse(json) as { coding: Record<string, unknown> };
+    spec.coding.codebook_profile = "extended";
+    if (c.codePeriod > 1) spec.coding.code_period = c.codePeriod;
+    else delete spec.coding.code_period;
+    return mod.canonical_target_spec_json(JSON.stringify(spec));
+}
+
+export async function handleRinggridTarget(c: RingGridConfig): Promise<string> {
+    return buildRinggridTarget(await getRinggridModule(), c);
+}
+
+/**
+ * Render a `ringgrid.target.v6` target (built by `buildRinggridTarget`) via
+ * `@vitavision/ringgrid`'s own renderer, returning the full JSON/SVG/PNG/DXF bundle.
  *
  * Unlike `handleRenderTargetBundle` (calib-targets), `render_target_bundle_json`
  * here takes TWO JSON STRING arguments and runs through the ringgrid WASM
- * module (`getRinggridModule()`) — verified against the real 0.13.0 module,
- * see `ringgridTarget.ts`'s header comment for the verification method.
+ * module (`getRinggridModule()`), see `ringgridTarget.ts`'s header comment.
  */
 export async function handleRenderRinggridBundle(targetJson: string, optionsJson: string): Promise<TargetBundle> {
     const mod = await getRinggridModule();

@@ -1,10 +1,11 @@
 import { useReducer } from "react";
 import { TargetConfigPanel } from "vitcv";
-import { targetGeneratorReducer } from "../../src/components/targetgen/reducer";
+import { DEFAULT_RINGGRID, targetGeneratorReducer } from "../../src/components/targetgen/reducer";
 import { CHARUCO_PRESETS, PUZZLEPOLE_PRESETS } from "../../src/components/targetgen/presets";
 import type { TargetGeneratorState, ChessboardConfig } from "../../src/components/targetgen/types";
 import {
     A4_LANDSCAPE,
+    ARUCO_DICTIONARIES,
     PUZZLEPOLE_PERIODS,
     SCREEN_GRID_RESULT,
     SCREEN_RINGGRID_RESULT,
@@ -43,7 +44,12 @@ export const CharucoPatternOnly = () => {
     const [state, dispatch] = usePanelState(settledState(preset.target, preset.page));
     return (
         <Rail>
-            <TargetConfigPanel state={state} dispatch={dispatch} sections={["pattern"]} />
+            <TargetConfigPanel
+                state={state}
+                dispatch={dispatch}
+                sections={["pattern"]}
+                arucoDictionaries={ARUCO_DICTIONARIES}
+            />
         </Rail>
     );
 };
@@ -53,15 +59,7 @@ export const RingGridPageOnly = () => {
         settledState(
             {
                 targetType: "ringgrid",
-                config: {
-                    rows: 15,
-                    longRowCols: 14,
-                    pitchMm: 8.0,
-                    markerOuterRadiusMm: 5.6,
-                    markerInnerRadiusMm: 3.2,
-                    markerRingWidthMm: 0.8,
-                    profile: "baseline",
-                },
+                config: DEFAULT_RINGGRID,
             },
             A4_LANDSCAPE,
         ),
@@ -144,15 +142,7 @@ export const ScreenRingGridExport = () => {
         settledScreenState(
             {
                 targetType: "ringgrid",
-                config: {
-                    rows: 15,
-                    longRowCols: 14,
-                    pitchMm: 8.0,
-                    markerOuterRadiusMm: 5.6,
-                    markerInnerRadiusMm: 3.2,
-                    markerRingWidthMm: 0.8,
-                    profile: "baseline",
-                },
+                config: DEFAULT_RINGGRID,
             },
             SCREEN_RINGGRID_RESULT,
         ),

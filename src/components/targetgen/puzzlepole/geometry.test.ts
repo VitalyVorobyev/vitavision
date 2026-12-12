@@ -25,15 +25,28 @@ describe("puzzlepole geometry", () => {
     it("measures the printed strip as axial columns by circumference + 2 rows", () => {
         // Measured on 0.15.1: 24 x 8 at 10 mm -> 80 x 260 mm; 12 x 5 at 20 mm -> 100 x 280 mm.
         expect(
-            puzzlepoleBoardSizeMm({ circumferenceSquares: 24, startRow: 75, axialSquares: 8, squareSizeMm: 10 }),
+            puzzlepoleBoardSizeMm({
+                ...DEFAULT_PUZZLEPOLE,
+                circumferenceSquares: 24,
+                startRow: 75,
+                axialSquares: 8,
+                squareSizeMm: 10,
+            }),
         ).toEqual({ widthMm: 80, heightMm: 260 });
         expect(
-            puzzlepoleBoardSizeMm({ circumferenceSquares: 12, startRow: 73, axialSquares: 5, squareSizeMm: 20 }),
+            puzzlepoleBoardSizeMm({
+                ...DEFAULT_PUZZLEPOLE,
+                circumferenceSquares: 12,
+                startRow: 73,
+                axialSquares: 5,
+                squareSizeMm: 20,
+            }),
         ).toEqual({ widthMm: 100, heightMm: 280 });
     });
 
     it("derives the cylinder diameter from the circumference", () => {
         const d = puzzlepoleCylinderDiameterMm({
+            ...DEFAULT_PUZZLEPOLE,
             circumferenceSquares: 24,
             startRow: 75,
             axialSquares: 8,
@@ -83,8 +96,10 @@ describe("puzzlepole geometry", () => {
             kind: "puzzlepole",
             circumference_squares: 24,
             start_row: 75,
+            axial_start_col: 0,
             axial_squares: 8,
             square_size_mm: 10,
+            dot_diameter_rel: 1 / 3,
         });
         expect(doc.page.orientation).toBe("portrait");
     });

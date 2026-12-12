@@ -335,6 +335,22 @@ export async function handlePuzzlepolePeriods(): Promise<Array<[number, number]>
 }
 
 /**
+ * Every built-in ArUco / AprilTag dictionary name (`list_aruco_dictionaries()`), as a
+ * plain array of strings. Shape verified against the real module on 0.18: a JS array of
+ * `DICT_...` strings in the library's own order.
+ */
+export async function handleArucoDictionaries(): Promise<string[]> {
+    const mod = await getCalibModule();
+    const raw = mod.list_aruco_dictionaries() as unknown;
+    if (!Array.isArray(raw) || raw.length === 0 || !raw.every((n) => typeof n === "string")) {
+        throw new Error(
+            `list_aruco_dictionaries() returned an unexpected shape: ${JSON.stringify(raw)?.slice(0, 120)}`,
+        );
+    }
+    return raw;
+}
+
+/**
  * Render a `PrintableTargetDocument` (see
  * `src/components/targetgen/printableDocument.ts`) via the library's own
  * renderer, returning the full JSON/SVG/PNG/DXF bundle.

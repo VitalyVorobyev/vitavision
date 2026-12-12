@@ -5,6 +5,7 @@ import { validateConfig, validateScreenConfig, screenGeometryWarnings } from "./
 import { renderScreenViaWasm } from "./renderScreenViaWasm";
 import type { TargetGeneratorState, TargetGeneratorAction } from "./types";
 import { loadPuzzlepolePeriods } from "./puzzlepole/periods";
+import { arucoDictionariesWasm } from "../../lib/wasm/wasmWorkerProxy";
 import type { PuzzlepolePeriod } from "./puzzlepole/geometry";
 
 const SCREEN_RENDER_DEBOUNCE_MS = 250;
@@ -14,9 +15,12 @@ export function useTargetGenerator(): {
     dispatch: React.Dispatch<TargetGeneratorAction>;
     /** The library's supported PuzzlePole periods; `undefined` until loaded. */
     puzzlepolePeriods: readonly PuzzlepolePeriod[] | undefined;
+    /** The library's ArUco / AprilTag dictionary names; `undefined` until loaded. */
+    arucoDictionaries: readonly string[] | undefined;
 } {
     const [state, dispatch] = useReducer(targetGeneratorReducer, INITIAL_STATE);
     const [puzzlepolePeriods, setPuzzlepolePeriods] = useState<readonly PuzzlepolePeriod[]>();
+    const [arucoDictionaries, setArucoDictionaries] = useState<readonly string[]>();
 
     useEffect(() => {
         let cancelled = false;
@@ -25,6 +29,18 @@ export function useTargetGenerator(): {
                 if (!cancelled) setPuzzlepolePeriods(periods);
             })
             .catch((err) => console.error("Could not load PuzzlePole periods:", err));
+        return () => {
+            cancelled = true;
+        };
+    }, []);
+
+    useEffect(() => {
+        let cancelled = false;
+        arucoDictionariesWasm()
+            .then((names) => {
+                if (!cancelled) setArucoDictionaries(names);
+            })
+            .catch((err) => console.error("Could not load ArUco dictionaries:", err));
         return () => {
             cancelled = true;
         };
@@ -94,5 +110,5 @@ export function useTargetGenerator(): {
         };
     }, [state.medium, state.target, state.screen]);
 
-    return { state, dispatch, puzzlepolePeriods };
+    return { state, dispatch, puzzlepolePeriods, arucoDictionaries };
 }

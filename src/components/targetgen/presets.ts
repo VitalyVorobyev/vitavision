@@ -208,13 +208,13 @@ export const RINGGRID_PRESETS: Preset[] = [
         target: {
             targetType: "ringgrid",
             config: {
+                ...DEFAULT_RINGGRID,
                 rows: 9,
                 longRowCols: 8,
                 pitchMm: 10,
                 markerOuterRadiusMm: 6.5,
                 markerInnerRadiusMm: 3.0,
                 markerRingWidthMm: 1.0,
-                profile: "baseline",
             },
         },
         page: A4_LANDSCAPE,
@@ -227,6 +227,7 @@ export const RINGGRID_PRESETS: Preset[] = [
         target: {
             targetType: "ringgrid",
             config: {
+                ...DEFAULT_RINGGRID,
                 rows: 34,
                 longRowCols: 38,
                 pitchMm: 3.5,
@@ -237,6 +238,46 @@ export const RINGGRID_PRESETS: Preset[] = [
             },
         },
         page: A4_LANDSCAPE,
+    },
+    // The two built-in presets of `@vitavision/ringgrid` (`target_preset_json`), as the config
+    // fields that rebuild them. `scripts/test-target-generators.ts` pins both to the library's
+    // output, so a changed preset upstream fails there rather than drifting here.
+    {
+        id: "ringgrid-library-default-hex",
+        label: "Library default hex",
+        description: "The library's default_hex preset: 15×14 coded hex grid at 8 mm pitch (~200 mm board)",
+        targetType: "ringgrid",
+        target: {
+            targetType: "ringgrid",
+            config: {
+                ...DEFAULT_RINGGRID,
+                markerOuterRadiusMm: 4.8,
+                markerInnerRadiusMm: 3.2,
+                markerRingWidthMm: 1.152,
+            },
+        },
+        page: A4_LANDSCAPE,
+    },
+    {
+        id: "ringgrid-library-rect-24x24",
+        label: "24×24 plain rect",
+        description: "The library's rect_24x24 preset: plain 24×24 square lattice with origin dots, on a 360 mm sheet",
+        targetType: "ringgrid",
+        target: {
+            targetType: "ringgrid",
+            config: {
+                ...DEFAULT_RINGGRID,
+                lattice: "rect",
+                marking: "plain",
+                rows: 24,
+                cols: 24,
+                pitchMm: 14,
+                markerOuterRadiusMm: 5.6,
+                markerInnerRadiusMm: 2.8,
+                originDots: true,
+            },
+        },
+        page: { ...A4_LANDSCAPE, sizeKind: "custom", customWidthMm: 360, customHeightMm: 360 },
     },
 ];
 
@@ -273,7 +314,7 @@ export const PUZZLEPOLE_PRESETS: Preset[] = [
         targetType: "puzzlepole",
         target: {
             targetType: "puzzlepole",
-            config: { circumferenceSquares: 24, startRow: 75, axialSquares: 8, squareSizeMm: 10 },
+            config: { ...DEFAULT_PUZZLEPOLE, circumferenceSquares: 24, startRow: 75, axialSquares: 8 },
         },
         page: A4_PORTRAIT,
     },

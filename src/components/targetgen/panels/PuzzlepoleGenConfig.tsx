@@ -1,5 +1,6 @@
-import { Field, InfoHint, NumberInput, Section, Select } from "@vitavision/ui";
+import { Disclosure, Field, InfoHint, NumberInput, Section, Select } from "@vitavision/ui";
 import { fieldGridClass, numberInputProps } from "../../../lib/fieldBindings";
+import { PUZZLE_DEFAULT_DOT_DIAMETER_REL, PUZZLE_MASTER_SQUARES } from "../puzzleboard/constants";
 import type { PuzzlepoleConfig, TargetGeneratorAction } from "../types";
 import {
     PUZZLEPOLE_MAX_AXIAL_SQUARES,
@@ -134,11 +135,54 @@ export default function PuzzlepoleGenConfig({ config, dispatch, periods }: Props
                     </Field>
                 </div>
             </Section>
+            <Disclosure summary="Advanced">
+                <div className={fieldGridClass(2)}>
+                    <Field
+                        label="Start col"
+                        as="group"
+                        annotation={
+                            <InfoHint label="About start column">
+                                Column of the {PUZZLE_MASTER_SQUARES} × {PUZZLE_MASTER_SQUARES} master pattern the strip
+                                is cut from. Start column plus squares along plus one must stay within{" "}
+                                {PUZZLE_MASTER_SQUARES}.
+                            </InfoHint>
+                        }
+                    >
+                        <NumberInput
+                            aria-label="Start column"
+                            {...numberInputProps(config.axialStartCol, (v) => update({ axialStartCol: v ?? 0 }))}
+                            min={0}
+                            max={PUZZLE_MASTER_SQUARES - config.axialSquares - 1}
+                            step={1}
+                        />
+                    </Field>
+                    <Field
+                        label="Dot diameter"
+                        as="group"
+                        annotation={
+                            <InfoHint label="About dot diameter">
+                                Edge-dot diameter as a fraction of the piece side, above 0 and at most 1. The library
+                                default is 1/3.
+                            </InfoHint>
+                        }
+                    >
+                        <NumberInput
+                            aria-label="Dot diameter"
+                            {...numberInputProps(Number(config.dotDiameterRel.toFixed(4)), (v) =>
+                                update({ dotDiameterRel: v ?? PUZZLE_DEFAULT_DOT_DIAMETER_REL }),
+                            )}
+                            min={0.05}
+                            max={1}
+                            step={0.05}
+                        />
+                    </Field>
+                </div>
+            </Disclosure>
             <p className="text-xs text-fg-muted px-1">
                 Wraps a cylinder of about {diameterMm.toFixed(1)} mm diameter (circumference{" "}
                 {config.circumferenceSquares} × {config.squareSizeMm} mm). The printed strip is{" "}
                 {board.widthMm.toFixed(0)} × {board.heightMm.toFixed(0)} mm: print at 100 % scale, then roll it around
-                the cylinder. Margin (5 mm) and dot diameter (1/3 edge) are fixed by the upstream pattern.
+                the cylinder. The margin (5 mm) is fixed by the upstream pattern.
             </p>
         </>
     );

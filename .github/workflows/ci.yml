@@ -75,3 +75,8 @@ jobs:
 
       - name: WASM schema tests
         run: bun run scripts/test-wasm-schemas.ts
+
+      # Renders every target generator variant with the real WASM libraries and reads it back
+      # with their own detectors. Needs no browser.
+      - name: Target generator round trips
+        run: bun run targets:test

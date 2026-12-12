@@ -12,17 +12,20 @@ import {
     geometryFromCalibSidecar,
     geometryFromRinggridMetadata,
     toRinggridScreenOptions,
-    toRinggridScreenTargetJson,
     toScreenOptions,
     toScreenRenderResult,
     toScreenTargetSpec,
     type RinggridScreenMetadata,
 } from "./screenTarget";
-import { renderRinggridScreenTargetWasm, renderScreenTargetWasm } from "../../lib/wasm/wasmWorkerProxy";
+import {
+    renderRinggridScreenTargetWasm,
+    renderScreenTargetWasm,
+    ringgridTargetJsonWasm,
+} from "../../lib/wasm/wasmWorkerProxy";
 
 async function renderRinggridScreen(c: RingGridConfig, screen: ScreenSettings): Promise<ScreenRenderResult> {
     const bundle = await renderRinggridScreenTargetWasm(
-        toRinggridScreenTargetJson(c),
+        await ringgridTargetJsonWasm(c),
         JSON.stringify(toRinggridScreenOptions(c, screen)),
     );
     const metadata = bundle.metadata as RinggridScreenMetadata;

@@ -2,8 +2,8 @@ import type { TargetConfig, PageConfig } from "../types";
 import { resolvePageDimensions } from "../svg/paperConstants";
 import { dxfLine } from "./dxfWriter";
 import { renderTargetViaWasm } from "../renderViaWasm";
-import { toRinggridTarget, toRinggridRenderOptions } from "../ringgridTarget";
-import { renderRinggridBundleWasm } from "../../../lib/wasm/wasmWorkerProxy";
+import { toRinggridRenderOptions } from "../ringgridTarget";
+import { renderRinggridBundleWasm, ringgridTargetJsonWasm } from "../../../lib/wasm/wasmWorkerProxy";
 
 function scaleLineDxfEntities(pageW: number, marginMm: number): string[] {
     const available = pageW - 2 * marginMm;
@@ -79,7 +79,7 @@ export async function generateDxf(target: TargetConfig, page: PageConfig): Promi
     const dims = resolvePageDimensions(page);
 
     if (target.targetType === "ringgrid") {
-        const targetJson = JSON.stringify(toRinggridTarget(target.config));
+        const targetJson = await ringgridTargetJsonWasm(target.config);
         const optionsJson = JSON.stringify(toRinggridRenderOptions(page));
         const bundle = await renderRinggridBundleWasm(targetJson, optionsJson);
         let dxf = bundle.dxf;

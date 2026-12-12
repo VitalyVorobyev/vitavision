@@ -100,16 +100,14 @@ export interface PrintablePuzzleBoardSpec {
     dot_diameter_rel: number;
 }
 
-/**
- * `axial_start_col` (default 0) and `dot_diameter_rel` (default 1/3) are
- * optional upstream and deliberately not sent: the app has no field for them.
- */
 export interface PrintablePuzzlePoleSpec {
     kind: "puzzlepole";
     circumference_squares: number;
     start_row: number;
+    axial_start_col: number;
     axial_squares: number;
     square_size_mm: number;
+    dot_diameter_rel: number;
 }
 
 export type PrintableTargetSpec =
@@ -125,19 +123,6 @@ export interface PrintableTargetDocument {
     page: PrintablePageSpec;
     render: PrintableRenderOptions;
 }
-
-// ── constants ────────────────────────────────────────────────────────────────
-
-/**
- * PuzzleBoard edge-dot diameter, as a fraction of the square side.
- *
- * The app has no config field for this — `svg/puzzleboardSvg.ts` hard-codes
- * the dot RADIUS as `sq / 6` (`const dotR = sq / 6;`), which is a diameter of
- * `sq / 3`, i.e. exactly `1/3` of the square side. Written out as a fraction
- * (rather than `sq / 6 / (sq / 2)` or similar) so it reads as the constant it
- * is rather than a computed coincidence.
- */
-const PUZZLEBOARD_DOT_DIAMETER_REL = 1 / 3;
 
 // ── page / render mapping ────────────────────────────────────────────────────
 
@@ -266,9 +251,9 @@ function toPuzzleBoardSpec(cfg: PuzzleboardConfig): PrintablePuzzleBoardSpec {
         // The app names this field `cellSizeMm`; the library's field is
         // `square_size_mm` — same quantity, different name.
         square_size_mm: cfg.cellSizeMm,
-        origin_row: 0,
-        origin_col: 0,
-        dot_diameter_rel: PUZZLEBOARD_DOT_DIAMETER_REL,
+        origin_row: cfg.originRow,
+        origin_col: cfg.originCol,
+        dot_diameter_rel: cfg.dotDiameterRel,
     };
 }
 
@@ -277,8 +262,10 @@ function toPuzzlePoleSpec(cfg: PuzzlepoleConfig): PrintablePuzzlePoleSpec {
         kind: "puzzlepole",
         circumference_squares: cfg.circumferenceSquares,
         start_row: cfg.startRow,
+        axial_start_col: cfg.axialStartCol,
         axial_squares: cfg.axialSquares,
         square_size_mm: cfg.squareSizeMm,
+        dot_diameter_rel: cfg.dotDiameterRel,
     };
 }
 

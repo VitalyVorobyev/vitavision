@@ -1,3 +1,4 @@
+import { PUZZLE_DEFAULT_DOT_DIAMETER_REL } from "./puzzleboard/constants";
 import type {
     TargetGeneratorState,
     TargetGeneratorAction,
@@ -5,6 +6,7 @@ import type {
     CharucoConfig,
     MarkerBoardConfig,
     RingGridConfig,
+    RingGridLattice,
     PuzzleboardConfig,
     PuzzlepoleConfig,
     CircleSpec,
@@ -48,19 +50,41 @@ const DEFAULT_MARKERBOARD: MarkerBoardConfig = {
 };
 
 export const DEFAULT_RINGGRID: RingGridConfig = {
+    lattice: "hex",
+    marking: "coded",
     rows: 15,
     longRowCols: 14,
+    cols: 12,
     pitchMm: 8.0,
     markerOuterRadiusMm: 5.6,
     markerInnerRadiusMm: 3.2,
     markerRingWidthMm: 0.8,
     profile: "baseline",
+    codePeriod: 1,
+    originDots: true,
+};
+
+/**
+ * The grid a lattice starts from when the user switches to it. The two lattices space their
+ * markers differently (a hex pitch is an axial step, a rect pitch the centre spacing), so
+ * carrying one lattice's pitch over would overlap the markers the library then rejects, or
+ * overrun the page. 14 mm is the pitch of the library's own `rect_24x24` preset.
+ */
+export const RINGGRID_LATTICE_DEFAULTS: Record<
+    RingGridLattice,
+    Pick<RingGridConfig, "lattice" | "rows" | "longRowCols" | "cols" | "pitchMm">
+> = {
+    hex: { lattice: "hex", rows: 15, longRowCols: 14, cols: 12, pitchMm: 8 },
+    rect: { lattice: "rect", rows: 10, longRowCols: 14, cols: 12, pitchMm: 14 },
 };
 
 export const DEFAULT_PUZZLEBOARD: PuzzleboardConfig = {
     rows: 7,
     cols: 10,
     cellSizeMm: 15,
+    originRow: 0,
+    originCol: 0,
+    dotDiameterRel: PUZZLE_DEFAULT_DOT_DIAMETER_REL,
 };
 
 // 12 pieces round at 10 mm is a ~38 mm cylinder and a 100 x 140 mm strip, so the
@@ -71,6 +95,8 @@ export const DEFAULT_PUZZLEPOLE: PuzzlepoleConfig = {
     startRow: 73,
     axialSquares: 10,
     squareSizeMm: 10,
+    axialStartCol: 0,
+    dotDiameterRel: PUZZLE_DEFAULT_DOT_DIAMETER_REL,
 };
 
 export function defaultConfigForType(targetType: string) {

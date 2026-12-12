@@ -32,7 +32,6 @@ import type {
     TargetType,
 } from "./types";
 import { toPrintableDocument, type PrintableTargetSpec } from "./printableDocument";
-import { toRinggridTarget } from "./ringgridTarget";
 
 /** Kinds the screen renderers support. Marker board and PuzzlePole do not. */
 export const SCREEN_TARGET_TYPES: readonly TargetType[] = ["chessboard", "charuco", "puzzleboard", "ringgrid"];
@@ -92,9 +91,14 @@ export function toScreenTargetSpec(target: TargetConfig): PrintableTargetSpec {
     }
 }
 
-/** Drawn marker diameter (outer ring edge to outer ring edge) of a ring-grid config, in mm. */
+/**
+ * Drawn marker diameter (outer edge to outer edge) of a ring-grid config, in mm: a coded
+ * ring is stroked about its centreline radius, a plain marker is the filled annulus out to
+ * the outer radius. Measured: with this diameter the library leaves the template's radii
+ * untouched, for both markings.
+ */
 export function ringgridDrawnMarkerDiameterMm(c: RingGridConfig): number {
-    return 2 * (c.markerOuterRadiusMm + c.markerRingWidthMm / 2);
+    return c.marking === "plain" ? 2 * c.markerOuterRadiusMm : 2 * (c.markerOuterRadiusMm + c.markerRingWidthMm / 2);
 }
 
 export interface RinggridScreenOptionsJson extends ScreenOptionsJson {
@@ -103,10 +107,6 @@ export interface RinggridScreenOptionsJson extends ScreenOptionsJson {
 
 export function toRinggridScreenOptions(c: RingGridConfig, screen: ScreenSettings): RinggridScreenOptionsJson {
     return { ...toScreenOptions(screen), marker_diameter_mm: ringgridDrawnMarkerDiameterMm(c) };
-}
-
-export function toRinggridScreenTargetJson(c: RingGridConfig): string {
-    return JSON.stringify(toRinggridTarget(c));
 }
 
 // ── library outputs ──────────────────────────────────────────────────────────
@@ -221,4 +221,66 @@ export function detectDisplayPx(): { widthPx: number; heightPx: number } | undef
     const heightPx = Math.round(window.screen.height * dpr);
     if (!(widthPx > 0 && heightPx > 0)) return undefined;
     return { widthPx, heightPx };
+}
+
+// ── showing the target 1:1 ───────────────────────────────────────────────────
+
+/** What the browser reports about the display the page is on (`screen.width|height`, `devicePixelRatio`). */
+export interface DisplayMetrics {
+    screenWidth: number;
+    screenHeight: number;
+    devicePixelRatio: number;
+}
+
+/**
+ * CSS size at which an image of `widthPx` x `heightPx` pixels covers exactly that many device
+ * pixels: one image pixel per physical pixel. Exact only when `devicePixelRatio` is a whole number.
+ */
+export function oneToOneCssSize(
+    image: { widthPx: number; heightPx: number },
+    devicePixelRatio: number,
+): { width: number; height: number } {
+    return { width: image.widthPx / devicePixelRatio, height: image.heightPx / devicePixelRatio };
+}
+
+/** `devicePixelRatio` is "whole" to within float noise (a ratio of 1.0000000002 is still 1). */
+function isWholeRatio(devicePixelRatio: number): boolean {
+    return Math.abs(devicePixelRatio - Math.round(devicePixelRatio)) < 1e-3;
+}
+
+/**
+ * Reasons the image cannot be shown at one pixel per physical pixel on this display. Empty
+ * when it can. A warning, never a block: the user may be showing it on a display other than
+ * the one the page is on, or accept the compromise.
+ *
+ * - A non-whole `devicePixelRatio` means browser zoom or OS display scaling is active: a CSS
+ *   pixel then covers a fractional number of device pixels, so no CSS size maps the image
+ *   onto whole device pixels.
+ * - A size that differs from the display's native size (`screen.width|height` x
+ *   `devicePixelRatio`) means the image is rendered for a different display.
+ */
+export function fullscreenWarnings(image: { widthPx: number; heightPx: number }, display: DisplayMetrics): string[] {
+    const warnings: string[] = [];
+    const { devicePixelRatio } = display;
+
+    if (!isWholeRatio(devicePixelRatio)) {
+        warnings.push(
+            `This page is scaled by ${Number(devicePixelRatio.toFixed(3))}× (browser zoom or OS display scaling), ` +
+                `so one image pixel cannot land on exactly one screen pixel and the pattern will be resampled. ` +
+                `Reset the browser zoom to 100 % and set the display scaling to a whole number (100 %, 200 %).`,
+        );
+    }
+
+    const nativeWidth = Math.round(display.screenWidth * devicePixelRatio);
+    const nativeHeight = Math.round(display.screenHeight * devicePixelRatio);
+    if (image.widthPx !== nativeWidth || image.heightPx !== nativeHeight) {
+        const smaller = image.widthPx <= nativeWidth && image.heightPx <= nativeHeight;
+        warnings.push(
+            `The target is ${image.widthPx} × ${image.heightPx} px but this display is ${nativeWidth} × ${nativeHeight} px. ` +
+                (smaller
+                    ? "It will be shown 1:1 and centred, leaving a plain border."
+                    : "It will be shown 1:1 and centred, so its edges will be cropped."),
+        );
+    }
+    return warnings;
 }

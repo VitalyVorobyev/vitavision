@@ -6,6 +6,7 @@
  */
 
 import type { AlgorithmType, WorkerCommand, WorkerResponse } from "./worker/protocol";
+import type { RingGridConfig } from "../../components/targetgen/types";
 
 let worker: Worker | null = null;
 let nextId = 0;
@@ -168,6 +169,16 @@ export async function renderTargetBundleWasm(
 
 export async function puzzlepolePeriodsWasm(): Promise<Array<[number, number]>> {
     return postCommand("puzzlepole-periods", new Uint8Array(0), 0, 0, {}) as Promise<Array<[number, number]>>;
+}
+
+/** Every ArUco / AprilTag dictionary name the library can print (`list_aruco_dictionaries()`). */
+export async function arucoDictionariesWasm(): Promise<string[]> {
+    return postCommand("aruco-dictionaries", new Uint8Array(0), 0, 0, {}) as Promise<string[]>;
+}
+
+/** The library-built `ringgrid.target.v6` spec (JSON text) of a ring-grid config; rejects with the library's message. */
+export async function ringgridTargetJsonWasm(config: RingGridConfig): Promise<string> {
+    return postCommand("ringgrid-target", new Uint8Array(0), 0, 0, config) as Promise<string>;
 }
 
 export async function renderRinggridBundleWasm(

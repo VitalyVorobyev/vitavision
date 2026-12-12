@@ -3,6 +3,7 @@ import { Grid3X3, QrCode, CircleDot, Target, Puzzle, Cylinder, Upload } from "lu
 import type { TargetType, TargetGeneratorAction, TargetConfig, PageConfig, Medium } from "../types";
 import { isScreenSupported } from "../screenTarget";
 import { presetsForType } from "../presets";
+import { defaultConfigForType } from "../reducer";
 import { Button, cn, Select, toast } from "@vitavision/ui";
 
 /** Shape of a config file previously exported via `exportFeaturesAsJson`-style
@@ -40,7 +41,7 @@ const TARGET_TYPES: {
     {
         id: "ringgrid",
         label: "Ring Grid",
-        description: "Hex-lattice concentric ring markers with binary code bands",
+        description: "Concentric ring markers on a hex or square lattice, coded or plain",
         icon: <Target size={24} />,
     },
     {
@@ -91,9 +92,13 @@ export default function TargetTypeSelector({
                 if (data.target?.targetType && data.target.config && data.page) {
                     // Ensure new fields exist for configs from older versions
                     const page = { pngDpi: 300, showScaleLine: true, ...data.page } as PageConfig;
+                    const target = {
+                        targetType: data.target.targetType,
+                        config: { ...defaultConfigForType(data.target.targetType), ...data.target.config },
+                    } as TargetConfig;
                     dispatch({
                         type: "LOAD_PRESET",
-                        target: data.target,
+                        target,
                         page,
                     });
                 } else {

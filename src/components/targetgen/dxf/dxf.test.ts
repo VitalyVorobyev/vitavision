@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { DEFAULT_RINGGRID } from "../reducer";
+import type { RingGridConfig } from "../types";
 
 // Path to the repo root — four levels up from src/components/targetgen/dxf/
 const REPO_ROOT = resolve(import.meta.dirname, "../../../..");
@@ -30,7 +32,10 @@ vi.mock("../../../lib/wasm/wasmWorkerProxy", async () => {
         module: readFileSync(resolve(REPO_ROOT, "node_modules/@vitavision/ringgrid/ringgrid_wasm_bg.wasm")),
     });
 
+    const { buildRinggridTarget } = await import("../../../lib/wasm/worker/ringgrid");
+
     return {
+        ringgridTargetJsonWasm: (config: RingGridConfig) => Promise.resolve(buildRinggridTarget(ringgrid, config)),
         renderTargetBundleWasm: (doc: unknown) => {
             const bundle = calibTargets.render_target_bundle_json(doc) as {
                 svg_text: string;
@@ -76,17 +81,30 @@ function count(haystack: string, needle: string): number {
 const RINGGRID_TARGET = {
     targetType: "ringgrid",
     config: {
+        ...DEFAULT_RINGGRID,
         rows: 1,
         longRowCols: 2,
-        pitchMm: 8,
-        markerOuterRadiusMm: 5.6,
-        markerInnerRadiusMm: 3.2,
-        markerRingWidthMm: 0.8,
-        profile: "baseline",
     },
 } as const;
 
+// A plain target has no code sectors, so its last entity is a CIRCLE rather than a
+// POLYLINE and the document has no SEQEND before ENDSEC.
+const PLAIN_RINGGRID_TARGET = {
+    targetType: "ringgrid",
+    config: { ...DEFAULT_RINGGRID, marking: "plain", originDots: false, rows: 2, longRowCols: 3 },
+} as const;
+
 describe("generateDxf", () => {
+    it("splices the scale line into a plain ring-grid DXF, which has no SEQEND", async () => {
+        const withoutScale = await generateDxf(PLAIN_RINGGRID_TARGET, { ...PAGE, showScaleLine: false });
+        const withScale = await generateDxf(PLAIN_RINGGRID_TARGET, { ...PAGE, showScaleLine: true });
+
+        expect(withoutScale.endsWith("0\nENDSEC\n0\nEOF\n")).toBe(true);
+        expect(withoutScale).not.toContain("0\nSEQEND\n");
+        expect(withScale.endsWith("0\nENDSEC\n0\nEOF\n")).toBe(true);
+        expect(count(withScale, "\n0\nLINE\n") - count(withoutScale, "\n0\nLINE\n")).toBe(3);
+    });
+
     it("renders a ring-grid target via the real @vitavision/ringgrid renderer", async () => {
         const dxf = await generateDxf(RINGGRID_TARGET, PAGE);
 

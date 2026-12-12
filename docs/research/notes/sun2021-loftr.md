@@ -10,7 +10,7 @@ relevant_atlas_pages: [superpoint, sift, orb, xfeat, superglue, ransac, fischler
 
 # Setting
 
-Local image feature matching: given two images $I^A$ and $I^B$, produce a set of pixel-level correspondences $\mathcal{M}_f = \{(p^A_k, p^B_k)\}$ where $p^A_k$ and $p^B_k$ are sub-pixel positions in the respective images. Output correspondences may then be consumed by pose estimators (essential/homography matrix solvers via RANSAC), structure-from-motion pipelines, or visual localization engines.
+Local image feature matching: given two images $I^A$ and $I^B$, produce a set of pixel-level correspondences $\mathcal{M}_f = \{(p^A_k, p^B_k)\}$ where only $p^B_k$ is refined to sub-pixel accuracy ($p^A_k$ stays on the 1/2-resolution fine grid). Output correspondences may then be consumed by pose estimators (essential/homography matrix solvers via RANSAC), structure-from-motion pipelines, or visual localization engines.
 
 Preconditions: overlapping viewpoints with shared scene content; images may differ substantially in illumination, viewpoint angle, and scale. No detector-required input: the method does not expect pre-computed keypoints or descriptors. Operates on image pairs; no batch-level scene consistency is assumed. Does not require calibrated cameras during inference.
 
@@ -39,7 +39,7 @@ The key insight is that the global receptive field of the Transformer, combined 
 - **Completely textureless scenes with no geometric context** (e.g., blank walls with no nearby edges): the positional encoding embeds absolute grid coordinates, so the transformer can still distinguish positions, but if the scene is truly featureless the transformer must rely entirely on position rather than appearance — this produces geometrically spaced but appearance-ambiguous matches that may be inlier-poor after RANSAC.
 - **Large scale change exceeding the training range**: the $\nicefrac{1}{8}$ coarse level must find the correct coarse match; a scale ratio that makes the matching pixel cover a large area in the other image will degrade coarse precision and the fine module cannot recover.
 - **Repetitive textures at the coarse scale** (e.g., regular tile grids with pitch $\leq 8$ pixels at coarse resolution): dual-softmax or OT will distribute probability mass across ambiguous repetitions, causing multi-modal $\mathcal{P}_c$ and MNN failures.
-- **Inference-time domain mismatch**: models trained on ScanNet (indoor) show degraded outdoor performance and vice versa. Two separate model weights (indoor and outdoor) are required for robust cross-domain use.
+- **Inference-time domain mismatch**: a MegaDepth-trained model scores lower on ScanNet (Table 2: 33.62 vs 40.39 AUC@10°). Two separate model weights (indoor and outdoor) are required for robust cross-domain use.
 - **Runtime on high-resolution images**: the LoFTR module operates on sequences of length $N=(H/8)(W/8)$. A 640×480 image pair runs at 116 ms (dual-softmax) or 130 ms (OT, 3 Sinkhorn iterations) on RTX 2080Ti. Images significantly larger than 640×480 at inference time will be substantially slower.
 
 # Numerical sensitivity
@@ -95,7 +95,7 @@ Primary source: sun2021-loftr
 **Assessment**
 - HPatches homography estimation (AUC): LoFTR-DS achieves state-of-the-art across @3px, @5px, and @10px corner error thresholds against SuperGlue and other detector-based/free methods.
 - MegaDepth outdoor pose estimation (Table 3, AUC of pose error): LoFTR outperforms DRC-Net by 61% at AUC@10° and SuperGlue by 13% at AUC@10°.
-- MegaDepth outdoor pose estimation: LoFTR-DS outperforms LoFTR-OT on outdoor scenes; competitive against SuperGlue+SuperPoint.
+- MegaDepth outdoor pose estimation: LoFTR-DS outperforms LoFTR-OT on outdoor scenes; outperforms SuperPoint+SuperGlue (69.19 vs 61.16 AUC@10°).
 - Aachen Day-Night v1.1 visual localization: LoFTR-OT performs on par with SuperPoint+SuperGlue on night queries; ranks first among published methods at the time of submission on two public visual localization benchmarks.
 - Runtime: 116 ms per 640×480 pair (LoFTR-DS), 130 ms (LoFTR-OT, 3 Sinkhorn iterations) on RTX 2080Ti.
 

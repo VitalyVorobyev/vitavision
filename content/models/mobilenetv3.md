@@ -18,7 +18,7 @@ relations:
   - type: compared_with
     target: bisenet
     confidence: medium
-    caution: "Peer comparison in the real-time mobile segmentation regime."
+    caution: "No head-to-head; BiSeNet targets desktop-GPU real time, MobileNetV3 LR-ASPP mobile CPU."
 sources:
   primary: howard2019-mobilenetv3
   references:

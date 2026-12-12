@@ -63,7 +63,7 @@ $$
 
 The encoder MLP contributes approximately 100k parameters (§4).
 
-The **Multiplex GNN** runs $L = 9$ alternating attention layers — odd layers aggregate self-edges (intra-image), even layers aggregate cross-edges (inter-image) (§4). Each layer $\ell$ applies a residual message-passing update with multi-head attention (4 heads, $D = 256$) (Eqs. 3–5):
+The **Multiplex GNN** runs $L = 9$ alternating self-/cross-attention layer pairs (18 attention layers, Appendix C) — self layers aggregate intra-image edges, cross layers inter-image edges (§4). Each layer $\ell$ applies a residual message-passing update with multi-head attention (4 heads, $D = 256$) (Eqs. 3–5):
 
 $$
 \begin{aligned}

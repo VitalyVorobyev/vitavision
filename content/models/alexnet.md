@@ -66,7 +66,7 @@ AlexNet takes a fixed-size $224 \times 224 \times 3$ RGB image and produces a 10
 
 **Family & shape.** CNN. Input: $(3, 224, 224)$ RGB image (the paper does not state conv1 padding; with no padding, a $224 \times 224$ input and Fig. 2's $55 \times 55$ map are inconsistent. Caffe uses a $227 \times 227$ input and torchvision uses padding 2 to reach $55 \times 55$). Output: $(1000,)$ probability vector from a softmax layer.
 
-**Blocks.** The network has 8 learned layers: 5 convolutional and 3 fully-connected (Section 3.5). The two-GPU paper architecture uses per-GPU kernel widths of 48–128–192–192–128 (totals 96–256–384–384–256 across both GPUs); FC widths are 4096–4096–1000. The torchvision single-GPU port merges the per-GPU channels to 64–192–384–256–256, which differs from the paper's split. ReLU ($f(x) = \max(0, x)$) follows every convolutional and fully-connected layer. LRN is applied after conv1 and conv2. Overlapping max-pooling (window $z=3$, stride $s=2$) follows conv1, conv2, and conv5. Dropout ($p=0.5$) is applied in FC6 and FC7 only.
+**Blocks.** The network has 8 learned layers: 5 convolutional and 3 fully-connected (Section 3.5). The two-GPU paper architecture uses per-GPU kernel widths of 48–128–192–192–128 (totals 96–256–384–384–256 across both GPUs); FC widths are 4096–4096–1000. The torchvision single-GPU port uses different channel widths, 64–192–384–256–256, which differs from the paper's split. ReLU ($f(x) = \max(0, x)$) follows every convolutional and fully-connected layer. LRN is applied after conv1 and conv2. Overlapping max-pooling (window $z=3$, stride $s=2$) follows conv1, conv2, and conv5. Dropout ($p=0.5$) is applied in FC6 and FC7 only.
 
 The torchvision single-GPU `AlexNet` (channels 64–192–384–256–256, adaptive average pool to $6 \times 6$):
 
@@ -112,7 +112,7 @@ Unlike the paper, this port has no LRN, applies dropout to the inputs of FC6/FC7
 
 **Training.** Trained on ILSVRC (roughly 1.2 million training images, 1000 classes) with SGD, batch size 128, momentum 0.9, weight decay 0.0005. Initial learning rate $\epsilon = 0.01$, divided by 10 three times when validation error stops improving; 90 epochs over 5–6 days on two GTX 580 3 GB GPUs (Section 5). Data augmentation: random $224 \times 224$ crops from $256 \times 256$ images, horizontal flips, and PCA colour jitter ($\alpha_i \sim \mathcal{N}(0, 0.1^2)$). Test-time prediction averages 10 patches (5 crops × 2 flips). Results: top-1 37.5% / top-5 17.0% on ILSVRC-2010 (Table 1), against prior best of 45.7% / 25.7% (SIFT+Fisher Vectors); top-5 15.3% (7-CNN ensemble, two of which were pre-trained on ImageNet Fall 2011) on ILSVRC-2012 (Table 2) against 26.2% for second place.
 
-**Complexity.** 60 million parameters, 650,000 neurons (paper Abstract and Section 4 for parameters; Section 3.5 for neurons). Torchvision reports 61.1 M parameters; approximately 720 MMAC at $224 \times 224$ input.
+**Complexity.** 60 million parameters, 650,000 neurons (paper Abstract; parameters also in Section 4). Torchvision reports 61.1 M parameters; approximately 720 MMAC at $224 \times 224$ input.
 
 # Implementations
 
@@ -136,7 +136,7 @@ Caffe Model Zoo release and widely-used PyTorch torchvision port; both are commu
 **Limitations.**
 
 - GoogLeNet (Szegedy et al. 2015) reached 6.67% top-5 on ILSVRC-2014 — a 56.5% relative reduction from AlexNet's 15.3% (external-data ensemble) on ILSVRC-2012 — with approximately $12\times$ fewer parameters, demonstrating that architectural efficiency rather than raw parameter count drives ImageNet classification accuracy.
-- Superseded for practical classification by VGG, ResNet, and EfficientNet, which outperform AlexNet on ImageNet classification.
+- Superseded for practical classification by VGG and GoogLeNet, which outperform AlexNet on ImageNet classification.
 - The two-GPU split of the 2012 architecture is an artefact of 3 GB GTX 580 GPU memory constraints and is not a principled design choice; the torchvision port collapses the split, producing a topology that diverges from the paper's Section 3.5 figures.
 
 # References

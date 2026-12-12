@@ -76,7 +76,7 @@ which Viola and Jones use to variance-normalise each sub-window; during scanning
 
 - [viola-jones-detector](/atlas/viola-jones-detector) — the integral image is the enabling primitive: each two-, three-, or four-rectangle Haar feature over a $24 \times 24$ sub-window is retrieved in six, eight or nine reads (four per rectangle sum) regardless of rectangle size, and a second squared integral image supplies the sub-window variance used for contrast normalisation. Both tables are computed once per image and reused across all scales and positions.
 - [surf](/atlas/surf) — replaces continuous Gaussian second-derivative filters with box-filter approximations $D_{xx}, D_{yy}, D_{xy}$ evaluated on the integral image in $O(1)$ per pixel; the box-filter size grows across octaves while the image stays at full resolution, so all filter sizes are equally cheap.
-- [brief](/atlas/brief) — integral-image box filtering is a fast approximation to the Gaussian patch smoothing that precedes the binary tests, the step that dominates BRIEF's descriptor-computation time.
+- [brief](/atlas/brief) — BRIEF suggests integral-image box filtering as a fast approximation to the Gaussian patch smoothing that precedes the binary tests, the step that dominates BRIEF's descriptor-computation time.
 - [orb](/atlas/orb) — reads $5 \times 5$ sub-window mean intensities from an integral image for its steered binary tests.
 
 # References

@@ -44,10 +44,10 @@ The constants $\alpha = \beta = -0.07$ are chosen so that doubling latency trade
 
 # Failure regime
 
-- **Wrong hardware target**: an architecture tuned for Pixel 1 may not be Pareto-optimal on GPU or DSP backends; the search must be re-run per hardware class.
+- **Wrong hardware target**: an architecture tuned for Pixel 1 may not be Pareto-optimal on GPU or DSP backends; the paper measures latency only on Pixel 1 and tests no other hardware (GPU, DSP), so optimality elsewhere is not established.
 - **Proxy-task mismatch at scale**: for COCO detection the authors search on ImageNet then transfer (only 1 model transferred, Sec. 5); a mismatch in feature distribution could degrade detection performance even when classification accuracy is high.
 - **Fixed block skeleton**: the 7-block partition with fixed stride positions is a hard prior. If the optimal architecture for a new domain requires a different macro-skeleton, the search cannot find it.
-- **SE availability assumption**: Table 2 shows that searching without SE in the space yields MnasNet-B1 (74.5% at 77 ms) versus MnasNet-A1 (75.2%). Deploying on hardware that does not support efficient SE (e.g. hardware without efficient global pooling) negates this gain.
+- **SE availability assumption**: Table 2 shows that searching without SE in the space yields MnasNet-B1 (74.5% at 77 ms) versus MnasNet-A1 (75.2%).
 - **Search cost**: 8K model evaluations on real devices is expensive; cannot be reproduced without substantial TPU and mobile-device infrastructure.
 
 # Numerical sensitivity
@@ -95,7 +95,7 @@ Relations (feeds_into authored ON THIS antecedent page - A->B, chronology A<=B h
 **Assessment.**
 - *Novelty*: first NAS method to embed direct (not FLOPs-approximated) mobile latency into the search reward and to use a factorized hierarchical space enabling layer diversity.
 - *Strengths*: MnasNet-A1 achieves 75.2% top-1 / 92.5% top-5, 78 ms on Pixel 1, 3.9M params, 312M MAdds (Table 1). 1.8x faster than MobileNetV2 (1.4x) at 0.5% higher accuracy; 2.3x faster than NASNet-A at 1.2% higher accuracy. On COCO, MnasNet-A1 + SSDLite achieves 23.0 mAP at 203 ms with 4.9M params and 0.8B MAdds, comparable to SSD300 (23.2 mAP) at 42x fewer MAdds (Table 3).
-- *Limitations*: search cost is high (64 TPUv2-days); architecture is device-specific and must be re-searched for different hardware; macro-skeleton (7-block partition) is hand-specified.
+- *Limitations*: search cost is high (4.5 days on 64 TPUv2); latency measured on one device (Pixel 1), with no transfer to other hardware reported; macro-skeleton (7-block partition) is hand-specified.
 
 **References.** Tan et al., "MnasNet: Platform-Aware Neural Architecture Search for Mobile," CVPR 2019. arXiv:1807.11626.
 

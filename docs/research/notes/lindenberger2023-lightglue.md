@@ -56,7 +56,7 @@ Cross-attention uses bidirectional attention (Eq. 5): a_{ij}^{IS} = k_i^I · (k_
 - **Extreme viewpoint changes (>90°) or scale changes:** The model is trained on MegaDepth outdoor scenes; large appearance changes outside this distribution degrade accuracy. Night-time queries (Aachen benchmark) still succeed due to the SuperPoint pre-training, but are harder (stopping layer averages higher ?).
 - **Non-overlapping image pairs:** When there is zero visual overlap, all points should be classified unmatchable (σ→0). If the classifier is not confident quickly, all 9 layers are computed. The early-exit then fires only at the end, so there is no efficiency benefit for completely non-overlapping pairs.
 - **Large input sizes (memory):** Cross-attention costs O(NMd) compute (§3.1); the similarity matrix is h×N×M. For N=M=4096 one float32 N×M matrix is ~67 MB (~268 MB for 4 heads). FlashAttention is used only for the paper's "optimized" timings (App. C.1).
-- **Front-end / trained weight mismatch:** Using SIFT descriptors with a SuperPoint-trained LightGlue model produces incorrect matches. This is a hard failure.
+- **Front-end / trained weight mismatch:** The paper trains one model per feature type (App. C.2); cross-front-end use is untested.
 
 # Numerical sensitivity
 
@@ -72,7 +72,7 @@ Cross-attention uses bidirectional attention (Eq. 5): a_{ij}^{IS} = k_i^I · (k_
 
 - **Use when:** sparse feature matching is needed and latency or throughput is a concern; image pairs vary in difficulty (video frames vs. wide-baseline pairs) and adaptive compute is valuable; a drop-in replacement for SuperGlue with better speed/accuracy is needed; front-end is SuperPoint, DISK, SIFT, or ALIKED.
 - **Don't use when:** a binary descriptor front-end (ORB, BRIEF) is required; GPU is unavailable (the model is not designed for CPU inference, though community ports exist); matching descriptors from a front-end with no trained LightGlue weights and retraining is not an option; memory is severely constrained (very high keypoint counts with limited GPU VRAM).
-- **Compared against:** SuperGlue (direct predecessor, same family — slower, Sinkhorn head), LoFTR (detector-free dense matcher — more robust in textureless regions; ~8× slower for the optimized model in Fig. 1, ~4× at Table 2 default timings), SGMNet (reduced attention by seed-match clustering — faster only at >4k keypoints but less accurate than LightGlue at standard sizes), XFeat+MNN (fast front-end with its own matcher — faster but lower accuracy ceiling).
+- **Compared against:** SuperGlue (direct predecessor, same family — slower, Sinkhorn head), LoFTR (detector-free dense matcher — more robust in textureless regions; ~8× slower for the optimized model in Fig. 1, ~4× at Table 2 default timings), SGMNet (reduced attention by restricting attention to seed matches — faster only at >4k keypoints but less accurate than LightGlue at standard sizes), XFeat+MNN (fast front-end with its own matcher — faster but lower accuracy ceiling).
 
 # Connections
 
@@ -149,4 +149,4 @@ Section: Remarks
 - **Table 4 (Ablation):** LightGlue full: precision 86.8, recall 96.3, time 19.4 ms; SuperGlue: 74.6 / 90.5 / 29.1 ms.
 - **Table 5 (Adaptive depth/width):** Average stopping layer: easy 4.7, medium 5.5, hard 6.9, average 5.7; speedup: easy 1.86×, medium 1.33×, hard 1.16×, average 1.45× (→ adaptive depth and width together "reduce the run time by 33%").
 - **§5.4 "Efficiency":** "For up to 2K keypoints per image, LightGlue is faster than both SuperGlue and SGMNet."
-- **Figure 1 caption:** "accuracy closer to the dense matcher LoFTR at an 8× higher speed."
+- **Figure 1 caption:** "accuracy closer to the dense matcher LoFTR at an 8× higher speed." (optimized model)

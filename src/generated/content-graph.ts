@@ -2265,7 +2265,7 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "mobilenetv3",
           "confidence": "medium",
-          "caution": "Peer comparison in the real-time mobile segmentation regime.",
+          "caution": "No head-to-head; BiSeNet targets desktop-GPU real time, MobileNetV3 LR-ASPP mobile CPU.",
           "mirrored": true
         }
       ]
@@ -3132,7 +3132,7 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "bisenet",
           "confidence": "medium",
-          "caution": "Peer comparison in the real-time mobile segmentation regime."
+          "caution": "No head-to-head; BiSeNet targets desktop-GPU real time, MobileNetV3 LR-ASPP mobile CPU."
         }
       ]
     },

@@ -51,7 +51,7 @@ Two GPUs are used, each holding half the kernels; cross-GPU communication occurs
 
 # Failure regime
 
-- **Removing any convolutional layer costs $\sim$2% top-1** (Section 7). The paper reads this as evidence that depth matters; each middle layer contributes $\le 1\%$ of parameters but a disproportionate share of performance.
+- **Removing any middle convolutional layer costs $\sim$2% top-1** (Section 7). The paper reads this as evidence that depth matters; each middle layer contributes $\le 1\%$ of parameters but a disproportionate share of performance.
 - **No unsupervised pre-training.** The paper explicitly defers this, expecting gains on smaller labeled sets (Section 7).
 - **Highly inter-dependent augmentation patches.** The $2048\times$ training-set expansion from crops and flips produces highly correlated examples, so effective sample diversity is much lower than the raw count suggests.
 - **GPU specialisation is unpredictable.** The two GPU branches spontaneously specialise (colour-agnostic vs colour-specific kernels); this is an emergent artefact of the architecture, not a designed property (Section 6.1).
@@ -80,7 +80,7 @@ Two GPUs are used, each holding half the kernels; cross-GPU communication occurs
 # Connections
 
 - Builds on: ReLU units from Nair & Hinton 2010 [20]; dropout from Hinton et al. 2012 [10]; earlier CNN architectures from LeCun et al. [15, 16, 17]
-- Enables: deep detection pipelines (HOG+SVM replaced by CNN features); modern image classification and representation learning
+- Enables: deep detection pipelines (R-CNN-style detectors built on its ConvNet); modern image classification and representation learning
 - Refutes / supersedes: SIFT + Fisher Vector pipelines and sparse coding approaches for large-scale image classification (historical displacement, not a formal typed relation)
 
 

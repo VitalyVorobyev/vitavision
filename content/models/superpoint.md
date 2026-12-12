@@ -142,7 +142,7 @@ The official Magic Leap PyTorch release ships pretrained weights (`superpoint_v1
 
 - Descriptor discriminability: NN mAP 0.821 on HPatches (all sequences, $\epsilon = 3$ px, $\leq 1000$ points) vs SIFT 0.694, LIFT 0.664, ORB 0.735 (Table 4).
 - Real-time on GPU: 70 FPS at $480 \times 640$ on Titan X (§7.1).
-- Homography accuracy is comparable to SIFT rather than uniformly better: at the strictest threshold $\epsilon = 1$ SIFT is better (.424 vs .310) because it localises at sub-pixel precision, while SuperPoint leads at $\epsilon = 3$ and $5$ (.684 vs .676, .829 vs .759; Table 4, §7.3).
+- Homography accuracy is comparable to SIFT rather than uniformly better: at the strictest threshold $\epsilon = 1$ SIFT is better (.424 vs .310) likely because it localises at sub-pixel precision, while SuperPoint leads at $\epsilon = 3$ and $5$ (.684 vs .676, .829 vs .759; Table 4, §7.3).
 - Self-supervised — re-training on a new domain requires only unlabelled images and a re-run of Homographic Adaptation; no manual annotation.
 - Foundational influence: the two-head (shared encoder + 65-class detector + descriptor) design is the starting point for [XFeat](/atlas/xfeat), which reuses SuperPoint's 65-class cell-softmax-with-dustbin keypoint parameterisation but on a separate keypoint branch rather than the shared encoder.
 

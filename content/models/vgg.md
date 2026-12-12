@@ -55,7 +55,7 @@ sources:
     §4.2 / Table 4: best single-network val 24.8% top-1 / 7.5% top-5 (D or E,
     multi-scale). §4.5 / Table 7: single VGG-19 (config E) 7.0% top-5 vs single
     GoogLeNet 7.9%; 7-net VGG ensemble 7.3% (2nd place classification); post-submission 2-net VGG ensemble 6.8%; GoogLeNet 7-net
-    6.7%. §3.1 training time: 2–3 weeks per net on 4 NVIDIA Titan Black GPUs.
+    6.7%. §3.3 training time: 2–3 weeks per net on 4 NVIDIA Titan Black GPUs.
     App. B generalisation: VGG features transfer strongly to PASCAL VOC and other
     recognition tasks.
 implementations:
@@ -81,7 +81,7 @@ VGG takes a fixed-size $224 \times 224$ RGB image (mean-subtracted per pixel) an
 
 # Architecture
 
-**Family & shape.** CNN. Input: $(3, 224, 224)$ RGB image. Output: $(1000,)$ probability vector from a softmax layer. The convolutional feature stack and three-layer FC head are the complete architecture;
+**Family & shape.** CNN. Input: $(3, 224, 224)$ RGB image. Output: $(1000,)$ probability vector from a softmax layer. The convolutional feature stack and three-layer FC head are the complete architecture.
 
 **Blocks.** The network alternates conv blocks and $2 \times 2$ max-pool stages (stride 2). Each conv block contains one to four $3 \times 3$ convolutions (stride 1, padding 1), each followed by ReLU. Five pool stages halve the spatial dimensions while doubling the channel count on the doubling schedule 64 → 128 → 256 → 512 → 512. Three fully-connected layers cap the stack: FC-4096, FC-4096, FC-1000-softmax. Dropout (ratio 0.5) is applied in the first two FC layers only; LRN is present only in the A-LRN variant and confirmed to give no accuracy benefit (Section 4.1).
 
@@ -131,7 +131,7 @@ classifier = nn.Sequential(
 )
 ```
 
-**Training.** Trained on ILSVRC (ILSVRC-2012: approximately 1.3 million training images, 1000 classes; Section 4). SGD with batch size 256, momentum 0.9, weight decay $5 \cdot 10^{-4}$, dropout ratio 0.5 in the first two FC layers (Section 3.1). Initial learning rate $10^{-2}$, divided by 10 three times on validation plateau; total 370K iterations / 74 epochs. Initialisation: config A weights sampled from $\mathcal{N}(0, 10^{-2})$ with biases zero; deeper configs seed their first 4 conv and last 3 FC layers from trained config A and initialise remaining layers from the same Gaussian. Training-scale variants: fixed $S \in \{256, 384\}$ and multi-scale $S \in [256, 512]$; test-time dense evaluation reinterprets the FC layers as $7 \times 7$ and $1 \times 1$ convolutions, optionally combined with multi-crop fusion. Error decreases monotonically A → B → C → D and saturates at E (Section 4.1, Table 3); best single-network val 24.8% top-1 / 7.5% top-5 (D or E, multi-scale, Table 4). On the ILSVRC-2014 test set: single VGG-19 (config E) post-submission 7.0% top-5 (multi-scale, multi-crop & dense evaluation) beats single GoogLeNet at 7.9%; the 7-net VGG ensemble achieves 7.3% top-5 (classification runner-up); a separate D-based localisation net won the localisation track at 25.3% (Appendix A, Table 10); a post-submission 2-net VGG ensemble reaches 6.8% versus GoogLeNet's 7-net ensemble at 6.7% (Table 7). Training time: 2–3 weeks per net on 4 NVIDIA Titan Black GPUs.
+**Training.** Trained on ILSVRC (ILSVRC-2012: approximately 1.3 million training images, 1000 classes; Section 4). SGD with batch size 256, momentum 0.9, weight decay $5 \cdot 10^{-4}$, dropout ratio 0.5 in the first two FC layers (Section 3.1). Initial learning rate $10^{-2}$, divided by 10 three times on validation plateau; total 370K iterations / 74 epochs. Initialisation: config A weights sampled from $\mathcal{N}(0, 10^{-2})$ with biases zero; deeper configs seed their first 4 conv and last 3 FC layers from trained config A and initialise remaining layers from the same Gaussian. Training-scale variants: fixed $S \in \{256, 384\}$ and multi-scale $S \in [256, 512]$; test-time dense evaluation reinterprets the FC layers as $7 \times 7$ and $1 \times 1$ convolutions, optionally combined with multi-crop fusion. Error decreases monotonically A → B → C → D and saturates at E (Section 4.1, Table 3); best single-network val 24.8% top-1 / 7.5% top-5 (D or E, multi-scale, Table 4). On the ILSVRC-2014 test set: single VGG-19 (config E) post-submission 7.0% top-5 (multi-scale, multi-crop & dense evaluation) beats single GoogLeNet at 7.9%; the 7-net VGG ensemble achieves 7.3% top-5 (classification runner-up); separate D-based localisation ConvNets (two-net fusion) won the localisation track at 25.3% (Appendix A, Table 10); a post-submission 2-net VGG ensemble reaches 6.8% versus GoogLeNet's 7-net ensemble at 6.7% (Table 7). Training time: 2–3 weeks per net on 4 NVIDIA Titan Black GPUs.
 
 **Complexity.** VGG-16 (config D): 138M parameters; VGG-19 (config E): 144M parameters (Table 2). Approximately 15.5 GMAC at $224 \times 224$ for VGG-16 (torchvision). The three FC layers alone carry about 124M of the 138M VGG-16 parameters.
 
@@ -150,7 +150,7 @@ Original Caffe model files were released by the authors at the Oxford VGG group 
 **Strengths.**
 
 - Single VGG-19 (config E) achieves 7.0% top-5 test (multi-scale, multi-crop & dense evaluation), surpassing single GoogLeNet at 7.9% — a single-model comparison at ILSVRC-2014 (Table 7).
-- ILSVRC-2014 localisation winner: while GoogLeNet won the classification track at 6.67% top-5 (7-model × 144-crop ensemble), a D-based localisation ConvNet won the localisation challenge at 25.3% top-5 (Appendix A, Table 10).
+- ILSVRC-2014 localisation winner: while GoogLeNet won the classification track at 6.67% top-5 (7-model × 144-crop ensemble), D-based localisation ConvNets (two-net fusion) won the localisation challenge at 25.3% top-5 (Appendix A, Tables 9–10).
 - VGG-16 conv4/conv5 features transfer to dense prediction with exceptional fidelity: FCN-VGG16 achieves 56.0 mean IU vs FCN-AlexNet at 39.8 (FCN Table 1), making VGG-16 the canonical FCN and DeepLab v1 backbone.
 - Architectural simplicity — one block type, one kernel size, one pooling size, one design rule — keeps VGG easy to reuse as a feature extractor.
 

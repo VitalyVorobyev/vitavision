@@ -76,13 +76,13 @@ An HRNet-W18 variant is referenced in later work but the primary paper reports W
 
 3. **(Soft) Position-sensitive task.** The architecture is designed for tasks where spatial precision matters. For image-level classification tasks, the parallel high-resolution streams give no clear accuracy gain — the paper's own ImageNet classification experiment shows only comparable performance to ResNet (§Appendix, "Results on the ImageNet Validation Set"), with HRNet-W32 achieving 22.7% top-1 error vs. ResNet's roughly comparable number.
 
-4. **(Soft) Input resolution ≥ 128×96 for meaningful use of all four streams.** At the paper's smallest input size tested (128×96), AP is ~62% (Figure 6); the lowest-resolution parallel stream (1/8 scale = 16×12 spatial) carries very limited spatial information. The paper notes explicitly that "the quality of heatmap prediction over the lowest-resolution response map is too low and the AP score is below 10 points" (§4.4, "Representation resolution").
+4. **(Soft) Input resolution ≥ 128×96 for meaningful use of all four streams.** At the paper's smallest input size tested (128×96), AP is ~62% (Figure 6); the lowest-resolution parallel stream (1/32 of input) carries very limited spatial information. The paper's "below 10 points" remark concerns the lowest-resolution branch's heatmap quality at 256×192, not small inputs (§4.4, "Representation resolution").
 
 5. **(Soft) ImageNet pretraining helps but is not required.** HRNet-W32 trained from scratch achieves 73.4 AP vs. 74.4 AP with ImageNet pretraining (Table 1), a +1.0 point gain — pretraining is beneficial but the architecture is not dependent on it.
 
 # Failure regime
 
-**Very small inputs.** At 128×96, AP drops to ~62% and HRNet-W32 still outperforms SimpleBaseline-ResNet50 at the same size, but the absolute accuracy is low (Figure 6). Below this, the eight-times-downsampled stream is spatially degenerate.
+**Very small inputs.** At 128×96, AP drops to ~62% and HRNet-W32 still outperforms SimpleBaseline-ResNet50 at the same size, but the absolute accuracy is low (Figure 6).
 
 **Global-context tasks.** Image classification accuracy is only comparable to ResNet, not better (Appendix, ImageNet results). HRNet's design specifically targets *position-sensitive* dense prediction; for tasks that require only global reasoning (scene classification, image-level labels), maintaining four resolutions provides no clear benefit.
 
@@ -178,7 +178,8 @@ Bullets per public-page section:
 - HRNet's central thesis: if the high-resolution representation is never discarded, the network can simultaneously accumulate semantic context (via lower-resolution parallel branches) and preserve spatial precision. The result is heatmaps that are "more accurate and spatially more precise" (§Abstract).
 
 **Architecture:**
-- Stem: two stride-2 3×3 convolutions reduce spatial dimensions to ¼ of input.- Stage 1: 4 residual bottleneck units (width 64), then a 3×3 conv to $C$ channels. One stream at full post-stem resolution.
+- Stem: two stride-2 3×3 convolutions reduce spatial dimensions to ¼ of input.
+- Stage 1: 4 residual bottleneck units (width 64), then a 3×3 conv to $C$ channels. One stream at full post-stem resolution.
 - Stages 2–4: each stage adds one lower-resolution branch. Final network has four parallel streams at $\frac{1}{4}, \frac{1}{8}, \frac{1}{16}, \frac{1}{32}$ of input resolution (i.e., $1\times, \frac{1}{2}\times, \frac{1}{4}\times, \frac{1}{8}\times$ post-stem).
 - Stream widths: $C, 2C, 4C, 8C$ channels. W32: $C$=32 (32/64/128/256); W48: $C$=48 (48/96/192/384).
 - Exchange unit: strided 3×3 for downsampling; 1×1 conv + nearest-neighbour upsample for upsampling; identity for same-resolution paths. Each output is a sum of all transformed inputs.

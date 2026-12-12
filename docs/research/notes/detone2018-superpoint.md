@@ -48,7 +48,7 @@ where $\lambda = 0.0001$ balances the two terms. The detector loss $\mathcal{L}_
 3. (hard) Input is grayscale. The model is trained on grayscale images (§6); no colour channel is used. RGB inputs must be converted before inference.
 4. (soft) No explicit scale invariance. The shared encoder uses fixed $3 \times 3$ kernels and the training homographies include moderate scale changes — coverage is empirical. The paper makes no scale-invariance claim. Unlike SIFT, no scale-space is built and no orientation normalisation is applied.
 5. (soft) No explicit rotation invariance. Training homographies include in-plane rotation within a limited range. The paper explicitly shows failure at "extreme in-plane rotation not seen in the training examples" (§7.3, Figure 8 caption). ORB, which applies oFAST + rBRIEF, handles in-plane rotation; SuperPoint does not.
-6. (hard) At most one ground-truth corner per $8 \times 8$ cell. If two corners land in the same cell, one is randomly discarded (§6, footnote 2). This applies to the training labels only.
+6. (hard) At most one ground-truth corner per $8 \times 8$ cell. If two corners land in the same cell, one is randomly discarded (§3.4, footnote 2). This applies to the training labels only.
 
 # Failure regime
 

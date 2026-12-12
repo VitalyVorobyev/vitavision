@@ -73,7 +73,7 @@ $$
 \mathrm{Attention}(Q, K, V)_i = \frac{\phi(Q_i)^\top\bigl(\phi(K)^\top V\bigr)}{\phi(Q_i)^\top \sum_j \phi(K_j)},
 $$
 
-where the key–value product $\phi(K)^\top V \in \mathbb{R}^{D \times D}$ is computed once and shared across all queries. The denominator is the per-query normaliser of Katharopoulos et al. (eq. 6); LoFTR's Fig. 3(c) omits the scale factor for simplicity.
+where the key–value product $\phi(K)^\top V \in \mathbb{R}^{D \times D}$ is computed once and shared across all queries. The denominator is the per-query normaliser of Katharopoulos et al. (eq. 5); LoFTR's Fig. 3(c) omits the scale factor for simplicity.
 :::
 
    Self-attention layers aggregate context within one image; cross-attention layers aggregate context across the image pair. Outputs are context- and position-dependent representations $\tilde{F}^A_{tr}$, $\tilde{F}^B_{tr}$.
@@ -139,7 +139,7 @@ Official PyTorch release with Apache-2.0 code and Apache-2.0 pretrained weights.
 **Limitations.**
 
 - Coarse matching forms a full $N_A \times N_B$ score matrix ($N = HW/64$), so memory grows quadratically with image area even though the linear-attention layers are $O(N)$. At 640×480 the coarse sequence length is 4800.
-- Slower per pair than sparse SuperPoint+SuperGlue at modest keypoint counts: 116 ms (LoFTR-DS) or 130 ms (LoFTR-OT) per 640×480 pair on RTX 2080Ti, whereas SuperGlue at 512 keypoints runs at approximately 69 ms on GTX 1080. The newer SuperPoint+[LightGlue](/atlas/lightglue) widens this gap further — Lindenberger et al. Fig. 1 reports accuracy approaching LoFTR at about 8× the speed in an outdoor (MegaDepth) setting.
+- Slower per pair than sparse SuperPoint+SuperGlue at modest keypoint counts: 116 ms (LoFTR-DS) or 130 ms (LoFTR-OT) per 640×480 pair on RTX 2080Ti, whereas SuperGlue at 512 keypoints runs at approximately 69 ms on GTX 1080. The newer SuperPoint+[LightGlue](/atlas/lightglue) widens this gap further — Lindenberger et al. Fig. 1 reports accuracy approaching LoFTR at about 8× the speed in typical outdoor conditions.
 - Two separate model weights exist for indoor (ScanNet) and outdoor (MegaDepth) scenes; inference-time domain mismatch between trained weights and scene type degrades performance.
 
 # References

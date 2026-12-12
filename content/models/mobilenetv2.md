@@ -117,7 +117,7 @@ Official TensorFlow-Slim release; torchvision provides the de-facto PyTorch refe
 - MobileNetV2 1.0/224 achieves 72.0% top-1 at 300M MAdds and 3.4M parameters in 75ms on Pixel 1, versus MobileNetV1's 70.6% at 575M MAdds and 113ms on the same device (Table 4): fewer MAdds, lower latency, higher accuracy.
 - SSDLite with a MobileNetV2 backbone achieves 22.1 mAP on COCO at 0.8B MAdds and 200ms, compared to MobileNetV1+SSDLite at 22.2 mAP, 1.3B MAdds, and 270ms (Table 6): comparable accuracy at far fewer MAdds and lower latency.
 - The inverted-residual block (MBConv) became the composable search primitive for MnasNet and MobileNetV3, extending its impact beyond classification.
-- Memory-efficient inference: because the inner expansion→depthwise→ReLU6 transform is per-channel, the expanded tensor can be computed in slices and never fully materialized, so peak memory is set by the bottleneck tensors (Section 5.1, Table 3).
+- Memory-efficient inference: because the inner ReLU6 → depthwise → ReLU6 transform between the expansion and the projection is per-channel, the expanded tensor can be computed in slices and never fully materialized, so peak memory is set by the bottleneck tensors (Section 5.1, Table 3).
 
 **Limitations.**
 

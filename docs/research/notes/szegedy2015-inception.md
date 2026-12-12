@@ -36,7 +36,7 @@ Two **auxiliary classifiers** are branched off intermediate Inception layers (4a
 2. **(Soft) Sparse-correlation structure in activations.** The Arora et al. theoretical justification requires that the data distribution is representable by a sparse deep net. The paper explicitly flags that this assumption may not hold strictly in practice; GoogLeNet works empirically but the theory is not proven to apply exactly. [§3]
 3. **(Soft) Fixed input spatial resolution.** Training uses $224 \times 224$ crops; test-time multi-scale evaluation resizes to 4 scales (shorter side $\in \{256, 288, 320, 352\}$). Classification performance degrades at very small or non-square inputs not covered by the training distribution.
 4. **(Hard) Sufficient labelled data.** With only 7M parameters, GoogLeNet is less prone to overfitting than AlexNet (60M) at ILSVRC scale, but performance still depends on the 1.2M ILSVRC training images with multi-scale augmentation.
-5. **(Soft) Auxiliary classifiers help.** The paper claims they encourage discrimination in lower layers and inject gradient, but subsequent work (Inception v3) showed their regularisation benefit was the primary effect; the paper itself found their effect minor (~0.5%). [§5]
+5. **(Soft) Auxiliary classifiers help.** The paper claims they encourage discrimination in lower layers and inject gradient, but later work (Inception v3, not a cached source) argues their benefit is mainly regularisation; the paper found their effect minor (~0.5%), one sufficient. [§5]
 
 # Failure regime
 
@@ -52,7 +52,7 @@ Two **auxiliary classifiers** are branched off intermediate Inception layers (4a
 
 **Dropout ratio in auxiliary classifier.** 70% ratio (very high, compared with AlexNet/VGG's 50%) used in auxiliary classifier heads. The main network's dropout is applied only at the final classification layer. [§5 item list]
 
-**Learning rate schedule.** Asynchronous SGD, momentum **0.9**, learning rate decreased by **4%** every **8 epochs** (fixed step schedule). Polyak averaging over iterates used to produce the final inference model. [§6] The exact initial LR is not specified in the publicly accessible text — described only as "a modestly small learning rate." [§6]
+**Learning rate schedule.** Asynchronous SGD, momentum **0.9**, learning rate decreased by **4%** every **8 epochs** (fixed step schedule). Polyak averaging over iterates used to produce the final inference model. [§6] The initial learning rate is not stated.
 
 **Average pooling improvement.** Switching from fully-connected to average pooling improved top-1 accuracy by approximately **0.6%**. [§5]
 
@@ -63,7 +63,7 @@ Two **auxiliary classifiers** are branched off intermediate Inception layers (4a
 # Applicability
 
 - **Use when:** compute budget is constrained at inference (mobile, embedded); classification or detection on ImageNet-scale data; multi-scale feature aggregation is desired without explicit feature pyramid structure; parameter count must be kept low (7M vs 60M AlexNet, 138M VGG-16).
-- **Don't use when:** pixel-level dense prediction is the primary task — the aggressive downsampling and heterogeneous branch structure make FCN-style adaptations less effective than VGG (FCN-GoogLeNet 42.5 vs FCN-VGG16 56.0 mean IU); when batch normalisation and residual connections are available (use BN-Inception / Inception v3 / ResNet instead).
+- **Don't use when:** pixel-level dense prediction is the primary task — FCN's own GoogLeNet reimplementation scored 42.5 vs 56.0 mean IU (FCN Table 1); FCN gives no cause; when batch normalisation and residual connections are available (use BN-Inception / Inception v3 / ResNet instead).
 - **Compared against:** AlexNet (8 layers, 60M params, 16.4% top-5 ILSVRC 2012); VGG (best single model, config E / VGG-19, 7.0% top-5 ILSVRC 2014 — beats GoogLeNet single model at 7.9%); R-CNN (detection baseline from Girshick et al. 2014).
 
 # Connections
@@ -121,7 +121,7 @@ Primary source: szegedy2015-inception
 
 Section: `# Assessment` → **Limitations** (or add a **Successors / lineage** bullet).
 
-Bullet to add: GoogLeNet (Szegedy et al. 2015) raised ILSVRC top-5 to 6.67% (from AlexNet's 16.4% in 2012; 56.5% relative to SuperVision's 15.3% external-data entry) with approximately $12\times$ fewer parameters (7M vs ~60M), demonstrating that architectural efficiency rather than raw parameter count drives accuracy. [szegedy2015-inception §1, §7]
+Bullet to add: GoogLeNet (Szegedy et al. 2015) raised ILSVRC top-5 to 6.67% (from AlexNet's 16.4% in 2012; 56.5% relative to SuperVision's 15.3% external-data entry) with 12× fewer parameters (§1); Table 1 ≈6.8M vs 60M ≈9×, demonstrating that architectural efficiency rather than raw parameter count drives accuracy. [szegedy2015-inception §1, §7]
 
 ## UPDATE: vgg
 
@@ -129,7 +129,7 @@ Section: `# Assessment` → **Strengths** or **Limitations** — wherever ILSVRC
 
 The existing `sources.notes` already contains the relevant numbers from Table 7. The public `# Assessment` section should add a bullet in the context of ILSVRC 2014 results:
 
-Bullet to add under **Strengths**: At ILSVRC 2014 GoogLeNet won the classification track (6.67% top-5, 7-model ensemble) ahead of VGG (7.3% top-5, 7-model ensemble); VGG won localisation. Single-model comparison favours VGG-19 (7.0%) over GoogLeNet (7.9%), illustrating a trade-off: GoogLeNet achieves lower parameter count (7M vs 138M VGG-16) at the cost of single-model classification accuracy; VGG's simpler homogeneous $3\times3$ architecture generalises better to dense prediction (FCN-VGG16 56.0 vs FCN-GoogLeNet 42.5 mean IU). [szegedy2015-inception §1; VGG paper Table 7]
+Bullet to add under **Strengths**: At ILSVRC 2014 GoogLeNet won the classification track (6.67% top-5, 7-model ensemble) ahead of VGG (7.3% top-5, 7-model ensemble); VGG won localisation. Single-model comparison favours VGG-19 (7.0%) over GoogLeNet (7.9%), illustrating a trade-off: GoogLeNet achieves lower parameter count (7M vs 138M VGG-16) at the cost of single-model classification accuracy; FCN's GoogLeNet reimplementation did not match FCN-VGG16 (42.5 vs 56.0). [szegedy2015-inception §1; VGG paper Table 7]
 
 ## UPDATE: fcn-semantic-segmentation
 

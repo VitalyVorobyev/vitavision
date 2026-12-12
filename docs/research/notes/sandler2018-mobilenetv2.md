@@ -48,7 +48,7 @@ The architecture starts with a standard 32-filter conv2d (stride 2), then 19 bot
 # Numerical sensitivity
 
 - The expansion factor t is kept constant at 6 across all main experiments. Values in the range 5–10 produce nearly identical performance curves (Section 4), so t is not a sensitive hyperparameter in that range; values below 5 or above 10 are less well characterised.
-- Width multiplier α and resolution multiplier ρ scale MAdds quadratically and the number of parameters linearly in α. A 1.4× width multiplier increases MAdds from 300M to 585M (+95%) while raising top-1 from 72.0% to 74.7% (Table 4).
+- Width multiplier 1.4 roughly doubles both MAdds (300M→585M, +95%) and parameters (3.4M→6.9M), raising top-1 72.0%→74.7% (Table 4).
 - Batch normalisation is applied after every layer; weight decay is set to 0.00004 (Section 6.1). Without BN or with incorrect BN momentum, training instability can occur.
 - ReLU6 clips values at 6, making activations bounded; this is beneficial for 8-bit fixed-point representation but has no effect at float32 training in practice.
 
@@ -106,7 +106,7 @@ Relations (feeds_into authored ON THIS antecedent page — A→B, chronology A�
 
 **Assessment:**
 - *Novelty:* The linear bottleneck and the inverted shortcut topology are the key contributions. Prior mobile nets (MobileNetV1, ShuffleNet) did not combine the manifold-preservation argument with the inverted shortcut.
-- *Strengths:* Achieves 72.0% top-1 at 300M MAdds / 3.4M params / 75ms on Pixel 1 (Table 4), outperforming MobileNetV1 (70.6%, 575M MAdds, 113ms) with half the MAdds and latency. Composable: the block (MBConv) became the standard building primitive for later NAS-discovered and manually designed efficient models (MobileNetV3, EfficientNet, MnasNet). Memory-efficient inference: the inner transform is per-channel, so the expanded tensor can be computed in slices and never fully materialized (Section 5.1).
+- *Strengths:* Achieves 72.0% top-1 at 300M MAdds / 3.4M params / 75ms on Pixel 1 (Table 4), outperforming MobileNetV1 (70.6%, 575M MAdds, 113ms) with about half the MAdds (300M vs 575M) and ~34% lower latency (75 vs 113ms). Composable: the block (MBConv) became the standard building primitive for later NAS-discovered and manually designed efficient models (MobileNetV3, EfficientNet, MnasNet). Memory-efficient inference: because the inner ReLU6 → depthwise → ReLU6 transform between the expansion and the projection is per-channel, so the expanded tensor can be computed in slices and never fully materialized (Section 5.1).
 - *Limitations:* The main-text manifold-of-interest argument is informal ("empirical hint"); a partial formal analysis is in Appendix A and the benefit is shown experimentally (Figure 6a). SSDLite mAP 22.1 (Table 6) matches MobileNetV1+SSDLite at 22.2 but both lag behind SSD300 (23.2) and SSD512 (26.8) by significant margins.
 
 **References:**

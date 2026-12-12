@@ -141,7 +141,7 @@ class ExchangeUnit(nn.Module):
             layers = []
             for k in range(j - i):
                 c = co if k == j - i - 1 else ci
-                layers += [nn.Conv2d(ci if k == 0 else c, c, 3, 2, 1, bias=False),
+                layers += [nn.Conv2d(ci, c, 3, 2, 1, bias=False),
                            nn.BatchNorm2d(c)]
                 if k < j - i - 1:
                     layers.append(nn.ReLU(inplace=True))

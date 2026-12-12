@@ -74,7 +74,7 @@ Empirical claim of the paper: FAST-9 outperforms Harris, Shi-Tomasi, DoG, Harris
 - Don't use when: image noise is high. FAST's repeatability collapses under additive Gaussian noise; DoG or Harris is preferred. The paper identifies this in §4 and §5.
 - Don't use when: features span more than a few pixels (heavy blur, low resolution). The fixed-radius ring has no scale adaptation. Use a pyramidal extension (e.g. abeles2021-pyramidal) or DoG.
 - Don't use when: subpixel accuracy below 0.5 pixels is required. Same as Harris and Shi-Tomasi.
-- Don't use when: the input is a calibration target. Specialized X-corner detectors (ChESS, ROCHADE, OCPAD) exploit 4-fold symmetry; ChESS in particular reuses the FAST-16 ring pattern at scale 5 (RING5) for the same reason — the geometric argument for the ring sample positions is the same — but with X-junction-specific response functions.
+- Don't use when: the input is a calibration target. Specialized X-corner detectors (ChESS, ROCHADE, OCPAD) exploit 4-fold symmetry; ChESS uses its own 16-sample ring of radius 5 px, chosen so samples are spaced 21.8°/23.2°, close to the ideal 22.5°; it calls this circle 'quite similar' to the FAST ring used in PTAM, but it is not the FAST offset table scaled.
 - Compared against (paper's own comparisons in §4):
   - **Harris (1988):** different mechanism (continuous gradient response over a Gaussian-weighted window vs binary segment test). FAST is ~10–100× faster on commodity 2006-era hardware. Harris is more noise-tolerant. FAST-9 has higher repeatability on box and maze datasets at >200 corners/frame.
   - **Shi-Tomasi (1994):** different mechanism (smaller eigenvalue of structure tensor). On bas-relief (non-affine deformation), Harris outperforms Shi-Tomasi (paper §4) — a finding worth flagging because popular narrative usually presents Shi-Tomasi as strictly better.
@@ -88,8 +88,8 @@ Empirical claim of the paper: FAST-9 outperforms Harris, Shi-Tomasi, DoG, Harris
 - Builds on: harris1988-corner (cited as the canonical alternative), shi-tomasi1994-features (cited as the structure-tensor-based alternative). Both are explicit comparison baselines in §4.
 - Enables (in the atlas):
   - fast-corner-detector — primary source.
-  - chess-corners — RING5 = FAST-16 scaled to r=5; the geometric ring pattern is reused for X-corner detection.
-  - laureano-topological-chessboard — positions itself as "a specification of FAST" (per the page's `sources.notes`); reuses the 16-pixel ring with a sign-alternation count instead of a contiguous-arc check.
+  - chess-corners — ChESS uses a 16-sample radius-5 ring, similar to the FAST ring PTAM uses for grid corners; its spacing is designed independently.
+  - laureano-topological-chessboard — positions itself as "a specification of FAST" (per the page's `sources.notes`); reuses a Bresenham-circle neighbourhood with a sign-alternation count instead of a contiguous-arc check.
   - pyramidal-blur-aware-xcorner — abeles2021-pyramidal uses a pyramid of FAST-style ring evaluations to handle blur (page already cites rosten2006-fast as a reference).
 - Enables (outside the atlas, not actionable here): every modern visual-SLAM and structure-from-motion frontend that uses FAST or its variants — ORB-SLAM, ORB feature detector (FAST + Harris score), SVO, DSO frontends.
 - Refutes / supersedes: the original FAST n=12 detector (improved by the decision-tree generalisation to n=9). SUSAN (older segment-of-similar-pixels approach, slower).

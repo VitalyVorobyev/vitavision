@@ -64,7 +64,7 @@ The paper evaluates five spatial sampling distributions for the test pairs
 - **G I** — $(X, Y) \sim \text{i.i.d. Uniform}(-S/2,\, S/2)$: locations drawn
   independently and uniformly over the full patch, tests can lie near the border.
 - **G II** — $(X, Y) \sim \text{i.i.d. Gaussian}(0,\, \tfrac{1}{25}S^2)$: isotropic
-  Gaussian centred at the patch origin; experimentally best overall (used in all
+  Gaussian centred at the patch origin; small advantage in most Wall pairs (used in all
   further experiments).
 - **G III** — $X \sim \text{Gaussian}(0,\, \tfrac{1}{25}S^2)$, $Y \sim \text{Gaussian}(x_i,\, \tfrac{1}{100}S^2)$: a two-stage
   sample that forces tests to be more local; locations outside the patch are
@@ -118,10 +118,10 @@ which modern CPUs can execute as a single instruction (SSE4.2 POPCNT).
 Fig. 9-right) matches the first Wall image against a rotated copy of itself. Both
 BRIEF-32 and U-SURF (which also omits orientation correction) show little
 degradation up to 10–15° then a precipitous drop, approaching 0 % recognition
-rate near 90°. SURF, which does correct for orientation, does better for large
+rate by about 40° (Fig. 9-right). SURF, which does correct for orientation, does better for large
 rotations.
 
-**Graffiti sequence**: BRIEF-64 is the only dataset where BRIEF is outperformed
+**Graffiti sequence**: Graffiti is the only sequence where BRIEF-64 is outperformed
 by SURF (§4, Fig. 6c). Two causes are identified: (a) the Graffiti scene involves
 strong in-plane rotation, and (b) the large monochrome colour areas make
 intensity tests frequently uninformative — a condition that inherently favours
@@ -129,7 +129,7 @@ gradient-histogram descriptors such as SURF.
 
 **Very short bit lengths**: BRIEF-16 (128 bits) shows clear limits relative to
 BRIEF-32 and BRIEF-64 in Fig. 6 and Fig. 8; the saturation curve in Fig. 8
-suggests diminishing returns beyond 512 tests for easy pairs but continuing
+suggests diminishing returns beyond 200 tests for easy pairs but continuing
 improvement up to 512 bits for hard pairs (wide-baseline Wall 1|5, 1|6).
 
 **Scale change without scale-aware detector**: BRIEF is not designed for scale
@@ -199,8 +199,7 @@ and inference is required for correct bit packing.
   [`bay2006-surf`] (primary comparator for recognition rate and timing),
   [`lowe2004-sift`] (motivation for fast alternatives to SIFT)
 - Enables: binary descriptor matching pipelines; ORB (not in this paper's scope,
-  but explicitly extends BRIEF with orientation, as noted in the Conclusion's
-  future-work paragraph); downstream feature-matching stages in image stitching,
+  but ORB later adds the orientation invariance the Conclusion leaves to future work); downstream feature-matching stages in image stitching,
   SLAM, object recognition.
 - Refutes / supersedes: the pattern of first computing a full float descriptor
   then applying dimensionality reduction (PCA/LDA/quantisation approaches);
@@ -311,7 +310,7 @@ All citations are to the cached pdftotext of Calonder et al., ECCV 2010
 - **Patch size S**: §3.2, line 184: "a patch of size S × S". The paper gives no
   numerical value for S; 48 is a later implementation convention, not stated in
   the cached text.
-- **Gaussian smoothing σ = 2**: §3.1 "Smoothing Kernels", lines 176–178:
+- **Gaussian smoothing, value 2 (text: variance)**: §3.1 "Smoothing Kernels", lines 176–178:
   "in practice, we use a value of 2".
 - **9 × 9 discrete kernel window**: §3.1, lines 177–178: "For the corresponding
   discrete kernel window we found a size of 9 × 9 pixels be necessary and
@@ -321,7 +320,7 @@ All citations are to the cached pdftotext of Calonder et al., ECCV 2010
   range".
 - **G I** distribution: §3.2, lines 186–187: "i.i.d. Uniform(−S/2, S/2)".
 - **G II** distribution: §3.2, lines 227–228: "i.i.d. Gaussian(0, 1/25 · S²)",
-  experimentally best.
+  small advantage in most Wall pairs.
 - **G III** distribution: §3.2, lines 231–238: two-step Gaussian; σ² = S²/100
   for second Gaussian.
 - **G IV** distribution: §3.2, lines 240–241: "randomly sampled from discrete

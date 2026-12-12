@@ -34,8 +34,8 @@ sources:
     tanh(ρx), ρ chosen empirically (§3.2, Fig. 3 compares 1.0/1.1/1.2); residual Δ(u,v) from the
     integration-by-parts surrogate is compensated explicitly (Eq. 8–9).
     Sub-pixel output c_s = c_p − [μ, υ]ᵀ (Eq. 10). Self-check (§3.3,
-    Eq. 11–12): per-corner RMSE Ẽ_{m,n} compared against the modified
-    boxplot interval [2.5Q₁ − 1.5Q₃, 2.5Q₃ − 1.5Q₁]; failing corners
+    Eq. 11–12): per-corner RMSE Ẽ_{m,n} compared against the standard
+    boxplot (Tukey 1.5·IQR) interval [2.5Q₁ − 1.5Q₃, 2.5Q₃ − 1.5Q₁]; failing corners
     receive PnP weight w_{m,n} = 0 (Eq. 15, Rodrigues recommended).
 ---
 

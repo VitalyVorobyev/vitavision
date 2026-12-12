@@ -55,7 +55,7 @@ An important finding is the **uncertainty principle**: improving detection (wide
 4. **Texture and clutter.** In textured regions the noise model breaks down (texture acts as coloured noise). Canny sketches a correction — replace $n_0^2$ with the power spectrum of texture, leading to a whitened filter — but notes "for good discrimination between known texture types, a better approach would involve a Markov image model" (Section V, p. 765).
 5. **Low-contrast edges with poor threshold selection.** If the high threshold $T_h$ is too high, genuine low-contrast edges are dropped entirely; if $T_l$ is too low, noise chains are connected to real contours. The noise-estimation scheme (Wiener filtering + global histogram percentile, Section VI) is sensitive to the density and strength of edges (Section VI, p. 789–790 in the text).
 6. **Non-Gaussian noise (impulse, quantisation).** Shot noise or quantisation artifacts produce large derivative responses not modelled by the white Gaussian assumption, causing false edges or missed edges.
-7. **Performance of the first-derivative-of-Gaussian approximation.** The FDoG (filter 6) achieves only $r \approx 0.51$ (multiple-response criterion value) vs. the ideal $r = 1$ (Section V, p. 729), and the $\Sigma\Lambda$ product is about 20% below optimal (Eq. 44, Section V, p. 688). This is acceptable in practice but not optimal.
+7. **Performance of the first-derivative-of-Gaussian approximation.** The FDoG (an approximation of filter 6) achieves only $r \approx 0.51$ (multiple-response criterion value) vs. the ideal $r = 1$ (Section V, p. 688), and the $\Sigma\Lambda$ product is about 20% below optimal (Eq. 44, Section V, p. 688). This is acceptable in practice but not optimal.
 
 # Numerical sensitivity
 
@@ -63,12 +63,12 @@ An important finding is the **uncertainty principle**: improving detection (wide
 
 **The constant $k$.** The multiple-response constraint (Eq. 13) is parameterised by $k$, which sets the expected number of noise maxima per operator support ($N_n = 2/k$, Eq. 14). Setting $p_m = p_f$ (Eq. 40, p. 687) would give $|f'(0)|/\sigma_s = \Sigma$, but no filter satisfies it; the paper instead seeks $|f'(0)|/\sigma_s = r\Sigma$ (Eq. 41) with $r$ as close to 1 as possible, and the best achieved is $r \approx 0.576$ (filter 6, Fig. 4, p. 687).
 
-**First-derivative-of-Gaussian integrals.** The performance terms for the FDoG operator (Eq. 43, p. 636 in text) are:
+**First-derivative-of-Gaussian integrals.** The performance terms for the FDoG operator (Eq. 43, p. 687) are:
 $$\int_{-\infty}^{0} f(x)\,dx = 1, \quad \int_{-\infty}^{+\infty} f^2(x)\,dx = \frac{\sqrt{\pi}}{2\sigma}, \quad \int_{-\infty}^{+\infty} f'^2(x)\,dx = \frac{3\sqrt{\pi}}{4\sigma^3}, \quad \int_{-\infty}^{+\infty} f''^2(x)\,dx = \frac{15\sqrt{\pi}}{8\sigma^5}.$$
 
 This yields the composite criterion value $\Sigma\Lambda = \sqrt{8/(3\pi)} \approx 0.92$ (Eq. 44, p. 688), independent of $\sigma$, and $r = \sqrt{4/15} \approx 0.51$ (from Eq. 41, p. 688).
 
-**Separability.** The 2D Gaussian $G(x,y) = \exp\!\bigl(-\frac{x^2+y^2}{2\sigma^2}\bigr)$ is separable, so the 2D convolution decomposes into two 1D passes (one horizontal, one vertical), giving $O(N\sigma)$ cost per pixel for an image of $N$ pixels (Section VII, p. 893).
+**Separability.** The 2D Gaussian $G(x,y) = \exp\!\bigl(-\frac{x^2+y^2}{2\sigma^2}\bigr)$ is separable, so the 2D convolution decomposes into two 1D passes (one horizontal, one vertical), giving $O(\sigma)$ cost per pixel, $O(N\sigma)$ total (Section VII, p. 893).
 
 **Threshold ratio.** The paper gives $T_h/T_l \in [2, 3]$ as an empirical guideline (Section VI, p. 822). No derivation is provided; this range is reported from experiments on the reference implementation.
 
@@ -145,8 +145,8 @@ Remarks:
 | Optimal step edge: unique shape up to scaling | Section IV, pp. 685–686 |
 | FDoG as efficient approximation, $G'(x)$, Eq. 42 | Section V, p. 688 |
 | FDoG integrals ($\int_{-\infty}^0 f=1$, $\int f^2=\sqrt{\pi}/2\sigma$, etc.), Eq. 43 | Section V, p. 636 (text line) |
-| FDoG composite criterion value $\Sigma\Lambda = \sqrt{8/(3\pi)} \approx 0.92$, Eq. 44 | Section V, p. 723–724 |
-| FDoG multiple-response value $r = \sqrt{4/15} \approx 0.51$ (from Eq. 41) | Section V, p. 729–730 |
+| FDoG composite criterion value $\Sigma\Lambda = \sqrt{8/(3\pi)} \approx 0.92$, Eq. 44 | Section V, p. 688 |
+| FDoG multiple-response value $r = \sqrt{4/15} \approx 0.51$ (from Eq. 41) | Section V, p. 688 |
 | FDoG ~20% below optimal in $\Sigma\Lambda$, ~10% below in $r$ | Section V, p. 722–730 |
 | Largest achievable $r$ from constrained optimisation $\approx 0.576$ (filter 6) | Section IV, p. 638–639 |
 | NMS as zero-crossing of directional second derivative, Eq. 47 | Section VII, p. 886 |
@@ -165,5 +165,5 @@ Remarks:
 | Filter parameter table (Fig. 4): $r, \Sigma\Lambda, a, \omega$ for filters 1–7 | Section IV, p. 687 (Fig. 4) |
 | Step edge model $G(x) = Au_{-1}(x)$, Eq. 16 | Section IV, p. 684 |
 | Setting: edges locally constant cross-section | Section II, p. 680 |
-| Probability of multiple response $p_m$ comparable to $p_f$ (equality unattainable), Eqs. 38–41 | Section IV, pp. 601–622 |
+| Probability of multiple response $p_m$ comparable to $p_f$ (equality unattainable), Eqs. 38–41 | Section IV, p. 687 |
 | Global histogram percentile for noise estimation | Section VI, p. 788–790 |

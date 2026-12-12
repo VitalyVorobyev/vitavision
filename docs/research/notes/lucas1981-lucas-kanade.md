@@ -64,10 +64,10 @@ The photometric extension (§4.6) absorbs scalar contrast $\alpha$ and brightnes
 
 - **Gradient estimation kernel.** The paper proposes the symmetric forward difference $F'(x) \approx [F(x+\Delta x) - F(x-\Delta x)] / \Delta x$ with $\Delta x$ "appropriately small (e.g. one pixel)" (§4.4). It remarks that more sophisticated estimators "are equivalent to first smoothing the function" and acknowledges this is desirable for other reasons too — the same observation that motivates Sobel/Gaussian-derivative kernels in later work.
 - **Normal-equation conditioning.** The $n\times n$ coefficient matrix $\sum_x [\partial F/\partial \mathbf{x}]^T[\partial F/\partial \mathbf{x}]$ has eigenvalues that span the squared singular values of the gradient field over $R$. Small minimum eigenvalue ⇒ aperture problem; tiny condition number ⇒ flat region. The Shi-Tomasi (1994) selection criterion $\min(\lambda_1, \lambda_2) > \tau$ is *directly motivated* by the conditioning of this LK matrix.
-- **Iteration count.** §4.3 reports `O(M^2 log N)` average iterations to converge for translation on an $N\times N$ image with $M\times M$ disparity range. The §5.4 stereo demo reports 7 depth-adjustment iterations at the coarsest band and 5 at one octave finer — within an order of magnitude of the asymptotic estimate.
+- **Iteration count.** §3 reports `O(M^2 log N)` average iterations to converge for translation on an $N\times N$ image with $M\times M$ disparity range. The §5.4 stereo demo reports 7 depth-adjustment iterations at the coarsest band and 5 at one octave finer — within an order of magnitude of the asymptotic estimate.
 - **Smoothing trade-off (§4.3).** Smoothing widens the basin of attraction (linearisation valid over larger $\mathbf{h}$) but suppresses small features (objects smaller than the kernel are erased and unmatchable). The coarse-fine pyramid trades smoothing scale against detail recovery in a principled way.
 - **Floating point.** Not discussed in the paper; in modern implementations the gradient-outer-product sums on 8-bit images need ≥ 32-bit accumulators to avoid overflow on windows of more than ~16² pixels.
-- **Weighting function $w(x) = 1/|F'(x) - G'(x)|$ (eq 5).** Goes to infinity where the two gradients match exactly; goes to zero where they differ. The §4.2 least-squares derivation implicitly weights per-pixel estimates by $F'(x)^2$ (already contained in the $F'$ factors of eq 9); the iterative form (10) keeps the eq (5) weight.
+- **Weighting function $w(x) = 1/|F'(x) - G'(x)|$ (eq 5).** Goes to infinity where the two gradients match exactly; becomes small where they differ strongly. The §4.2 least-squares derivation implicitly weights per-pixel estimates by $F'(x)^2$ (already contained in the $F'$ factors of eq 9); the iterative form (10) keeps the eq (5) weight.
 
 # Applicability
 
@@ -109,10 +109,10 @@ $$\Delta\mathbf{h} = \Bigl(\sum_x [\partial F/\partial \mathbf{x}]^T[\partial F/
 Note the $n\times n$ coefficient matrix is the gradient outer-product sum — same matrix as the structure tensor $M$ in Harris (1988) and gradient covariance $Z$ in Shi-Tomasi (1994).
 
 **Implementation notes.**
-- Gradient kernel: central differences (eq in §4.4) or Sobel; in practice Gaussian-derivative for smoothness ↔ basin trade-off.
+- Gradient kernel: forward difference (F(x+Δx)−F(x))/Δx (§4.4) or Sobel; in practice Gaussian-derivative for smoothness ↔ basin trade-off.
 - Coarse-fine pyramid (§4.3): apply LK at the coarsest level, upsample $\mathbf{h}$ to the next level, repeat. (Gaussian pyramid and x2 upsampling are an implementation convention, not the paper's.)
 - Weighting (eq 5): $F'(x)^2$ is the weight implicit in eq (9)'s least-squares form (w = 1 in the N-D update); the paper's iterative form (10) uses the eq (5) weight.
-- Affine variant (§4.6): solve a $6\times 6$ system per iteration in 2-D; uses 21 weighted sums vs 5 for the translation case.
+- Affine variant (§4.6): solve a $6\times 6$ system per iteration in 2-D; uses 27 weighted sums (21 matrix + 6 right-hand side) vs 5 for the translation case.
 - Photometric correction (§4.6): solve jointly for $\alpha, \beta$ when exposure/gain differs between $F$ and $G$.
 
 **Remarks.**

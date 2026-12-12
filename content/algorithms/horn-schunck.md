@@ -1,7 +1,7 @@
 ---
 title: "Horn-Schunck Optical Flow"
 date: 2026-05-13
-summary: "Dense optical flow recovered by minimising a variational energy that combines the brightness-constancy constraint with a global smoothness prior on the velocity field, solved by per-pixel Gauss-Seidel relaxation."
+summary: "Dense optical flow recovered by minimising a variational energy that combines the brightness-constancy constraint with a global smoothness prior on the velocity field, solved by iterative Jacobi-style relaxation (the paper suggests Gauss-Seidel-type methods)."
 tags: ["optical-flow", "variational"]
 domain: features
 author: "Vitaly Vorobyev"
@@ -34,7 +34,7 @@ relations:
 
 # Goal
 
-Compute a dense 2-D optical flow field $(u, v)$ at every pixel from two consecutive grayscale frames. Input: a spatiotemporal brightness function $E(x, y, t)$ sampled on a square spatial grid with uniform time steps. Output: velocity vectors $(u_{i,j}, v_{i,j})$ in units of picture cells per frame interval at every pixel. The algorithm minimises a global variational energy combining a brightness-constancy fit term with a spatial smoothness penalty on the flow field, then recovers the flow via per-pixel Gauss-Seidel relaxation. The smoothness prior resolves the aperture problem — one brightness-constancy equation, two unknowns per pixel — by propagating boundary velocity information across uniform regions through iterated local averaging.
+Compute a dense 2-D optical flow field $(u, v)$ at every pixel from two consecutive grayscale frames. Input: a spatiotemporal brightness function $E(x, y, t)$ sampled on a square spatial grid with uniform time steps. Output: velocity vectors $(u_{i,j}, v_{i,j})$ in units of picture cells per frame interval at every pixel. The algorithm minimises a global variational energy combining a brightness-constancy fit term with a spatial smoothness penalty on the flow field, then recovers the flow via iterative Jacobi-style relaxation. The smoothness prior resolves the aperture problem — one brightness-constancy equation, two unknowns per pixel — by propagating boundary velocity information across uniform regions through iterated local averaging.
 
 # Algorithm
 

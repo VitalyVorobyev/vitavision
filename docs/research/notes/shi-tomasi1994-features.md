@@ -88,7 +88,7 @@ The paper's second contribution is a $6 \times 6$ affine extension of Lucas-Kana
 
 # Connections
 
-- Builds on: harris1988-corner (same $M$, different response derivation; the paper does not cite Harris by name; §4 contrasts the tracking-quality criterion with "interest operators" generally).
+- Related (not cited by the paper): harris1988-corner (same $M$ when $w$ is Gaussian, different response; the paper cites Kitchen-Rosenfeld [9] and Dreschler-Nagel [5] for corners; §4 contrasts the tracking-quality criterion with "interest operators" generally).
 - Builds on: lucas-kanade 1981 (same Newton-Raphson tracker for translation; Shi-Tomasi extends the formulation to affine deformation). lucas-kanade is not currently in `docs/papers/index.yaml`; would warrant addition if a KLT-tracker page is created.
 - Enables (in the atlas):
   - shi-tomasi-corner-detector — primary source for the existing page.

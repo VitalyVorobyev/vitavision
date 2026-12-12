@@ -26,12 +26,12 @@ The closed form of $C_f$ requires evaluating a Gaussian error function inside a 
 
 The seven free parameters $(\mu, \upsilon, \alpha, \beta, \lambda, \kappa, \sigma)$ are found by minimizing the sum of squared residuals between the model and the observed ROI patch — a **nonlinear LSQ fit** solved by Gauss–Newton iteration (Eq. 7). Initialization: $\mu = \upsilon = 0$; $\sigma = 1$; $\alpha, \beta$ from an edge extraction step (ref. [28]); $\kappa, \lambda$ from mean gray levels in the black and white areas near $c_p$ (§3.2).
 
-A **self-check** (§3.3) uses the RMSE of fit residuals $\tilde{E}_{m,n}$ (Eq. 11) as a per-corner quality metric. Corners are accepted ($w_{m,n}=1$) only when their $\tilde{E}_{m,n}$ falls inside the modified boxplot interval $[2.5Q_1 - 1.5Q_3,\ 2.5Q_3 - 1.5Q_1]$ computed across all detected corners in the board (Eq. 12). Outlier corners (e.g. from light pollution) are down-weighted to zero in the subsequent PnP estimator (Eq. 15, Rodrigues parameterisation recommended).
+A **self-check** (§3.3) uses the RMSE of fit residuals $\tilde{E}_{m,n}$ (Eq. 11) as a per-corner quality metric. Corners are accepted ($w_{m,n}=1$) only when their $\tilde{E}_{m,n}$ falls inside the standard boxplot (Tukey 1.5·IQR) interval $[2.5Q_1 - 1.5Q_3,\ 2.5Q_3 - 1.5Q_1]$ computed across all detected corners in the board (Eq. 12). Outlier corners (e.g. from light pollution) are down-weighted to zero in the subsequent PnP estimator (Eq. 15, Rodrigues parameterisation recommended).
 
 # Assumptions
 
 1. **Linear photometric response.** The vision system responds linearly to light intensity within the operating range; $\kappa$ and $\lambda$ are sufficient to account for brightness variation (§3.1, Eq. 5). Hard failure when the sensor is strongly nonlinear.
-2. **Locally straight edges.** Edge lines $E_1$ and $E_2$ are approximately straight within the ROI; the model degrades for very large ROI radii where lens distortion curves the edges noticeably (§3.1, note after Eq. 3). The authors state $r \approx 14\text{–}15$ pixels is a practical sweet spot (§3.2).
+2. **Locally straight edges.** Edge lines $E_1$ and $E_2$ are approximately straight within the ROI; the model degrades for very large ROI radii where lens distortion curves the edges noticeably (§3.1, note after Eq. 3). §3.2 recommends $r \approx 14$; experiments use 31×31 ($r = 15$).
 3. **Gaussian blur PSF.** The optics blur is modelled as a 2-D isotropic Gaussian (Eq. 4, citing [26]). A strongly anisotropic PSF (e.g. motion blur, astigmatism) would violate this assumption.
 4. **Pixel-level initialisation provided.** The method is a refinement step; it requires a reasonably accurate $c_p$ (within the ROI) from an upstream detector. No built-in coarse detection.
 5. **Adequate contrast.** Gain $\lambda > 0$; completely overexposed or underexposed corners cannot be refined reliably (mentioned implicitly by robustness experiments in §4.2 and Fig. 15).
@@ -47,7 +47,7 @@ A **self-check** (§3.3) uses the RMSE of fit residuals $\tilde{E}_{m,n}$ (Eq. 1
 
 # Numerical sensitivity
 
-- **ROI size $r$:** The authors recommend $r \approx 14\text{–}15$ (§3.2). Larger $r$ increases sensitivity to lens distortion; smaller $r$ reduces the usable information. No sensitivity curve is published.
+- **ROI size $r$:** §3.2 recommends $r \approx 14$; experiments use 31×31 ($r = 15$). Larger $r$ increases sensitivity to lens distortion; smaller $r$ reduces the usable information. No sensitivity curve is published.
 - **$\tanh(\rho x)$ approximation of erf:** The paper plots the approximation error in Fig. 3b for $\rho \in \{1.0, 1.1, 1.2\}$; the residual $\Delta(u,v)$ is also explicitly estimated and compensated (Eq. 9), making the surrogate tighter than prior polynomial-based approaches.
 - **Boxplot self-check threshold:** The interval $[2.5Q_1 - 1.5Q_3,\ 2.5Q_3 - 1.5Q_1]$ in Eq. 12 is algebraically the standard Tukey fence $[Q_1 - 1.5\cdot\text{IQR},\ Q_3 + 1.5\cdot\text{IQR}]$ (Fig. 4); [29] is cited only for preferring a boxplot to the 3-sigma rule, and no skewness adjustment is made.
 - **Initialization of $\alpha, \beta$:** Taken from edge extraction (citing Wang & Wu 2007 [28]); convergence quality depends on the quality of this initial angle estimate. No sensitivity analysis is provided.

@@ -77,7 +77,7 @@ $$
 h \;\approx\; \frac{\sum_{x \in R} F'(x)\,[G(x) - F(x)]}{\sum_{x \in R} F'(x)^{2}}.
 $$
 
-The $F'^2$ weighting of the paper's eq (6) is implicit in the least-squares solution ($w = 1$ in the update above); the paper's iterative form (eq 10) additionally uses $w(x) = 1/|G'(x) - F'(x)|$ (eq 5) to speed convergence for large disparities (§4.2-4.3).
+Eq (9) is the weighted average of eq (6) with weight $F'(x)^2$ in place of eq (5); that weighting is implicit in the least-squares solution ($w = 1$ in the update above). The paper's iterative form (eq 10) additionally uses $w(x) = 1/|G'(x) - F'(x)|$ (eq 5) to speed convergence for large disparities (§4.2-4.3).
 
 :::algorithm[Lucas-Kanade iterative registration]
 ::input[Images $F, G$ on shared domain $\Omega$; region $R \subset \Omega$; initial parameter vector $\mathbf{h}_0 \in \mathbb{R}^n$; convergence tolerance $\varepsilon$; iteration cap $K$.]

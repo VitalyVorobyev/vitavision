@@ -154,7 +154,7 @@ fn fast_hessian(ii: &[u32], w: usize, x: i32, y: i32, l: i32) -> f32 {
 - Implementation note (not from the paper): at 8-bit input a 32-bit unsigned cumulative sum overflows beyond approximately $4100 \times 4100$ pixels, so use 64-bit or wrapping arithmetic.
 - Affine and large out-of-plane viewpoint changes are out of scope — the detector is scale- and rotation-invariant only.
 - U-SURF drops the orientation-assignment step for additional speed at the cost of in-plane rotation invariance; valid only when the camera stays approximately upright.
-- Rotation invariance is approximate; matching dips at 45° multiples because the descriptor is built from axis-aligned Haar wavelets (Rublee et al. 2011, Fig. 7).
+- Rotation invariance is approximate: matching peaks at multiples of 90° and drops in between, lowest near 45°, 135°, … — a quantisation effect Rublee et al. attribute to SURF's Haar-wavelet composition (Rublee et al. 2011, Fig. 7).
 - ORB (2011) replaces SURF's box-filter Hessian detector and 64-D Haar-wavelet descriptor with a FAST-9 + Harris-ranked detector and a 256-bit rBRIEF binary descriptor, yielding an order-of-magnitude speedup at comparable inlier rates on textured indoor scenes and higher ones on the outdoor set (Rublee et al. 2011) — at the cost of SURF's continuous scale estimate. See [§When to choose SURF over ORB](#when-to-choose-surf-over-orb).
 
 ## When to choose SURF over ORB

@@ -151,7 +151,7 @@ fn hamming(a: &Descriptor, b: &Descriptor) -> u32 {
 - Storage is 16, 32, or 64 bytes per descriptor for $n_d \in \{128, 256, 512\}$, against 256 bytes for a 64-D float SURF descriptor.
 - The descriptor is rotation-sensitive: recognition rate is approximately constant up to $10$–$15^\circ$ in-plane rotation and drops steeply beyond, because no orientation normalisation is applied.
 - Not scale-invariant either: the patch size is fixed; the paper's experiments used SURF keypoints and leave scale invariance to future work (§5).
-- The intensity-difference tests are uninformative on large uniform (monochrome) regions, which is why BRIEF underperforms SURF on the Graffiti sequence (§4).
+- The intensity-difference tests are uninformative on large uniform (monochrome) regions; together with Graffiti's strong rotation, this is why BRIEF underperforms SURF on the Graffiti sequence (§4).
 - Distribution G II (i.i.d. Gaussian, $\sigma^2 = S^2/25$) has a small advantage over G I, G III and G IV in most Wall pairs (Fig. 3); the regular polar design G V is the worst.
 - A constant offset table is required for any two descriptors to be comparable — resampling between query and database is a silent match failure.
 - ORB extends BRIEF by steering the offset table $S$ to the keypoint orientation $\theta$ via a 30-bin angle lookup table ($2\pi/30$ resolution), then replaces the i.i.d. Gaussian sampling of the offsets with 256 tests selected by greedy uncorrelated-test search over $\sim 205\,590$ candidate pairs on $\sim 300\,000$ PASCAL 2006 keypoints. Naive steering alone collapses descriptor variance; the learned offset table is what restores it. ORB uses a $31 \times 31$ patch with $5 \times 5$ sub-windows — the two descriptors are not bit-for-bit comparable.

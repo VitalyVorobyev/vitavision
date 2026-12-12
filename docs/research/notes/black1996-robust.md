@@ -46,7 +46,7 @@ with respect to the six affine parameters **a**, solved by Simultaneous Over-Rel
 
 # Failure regime
 
-- **Motions beyond pyramid range.** GNC begins at the coarsest level with flow = 0; if the true displacement exceeds what the pyramid can resolve at that level, the solution drifts. Hard failure.
+- **Motions beyond pyramid range.** GNC begins at the coarsest level with flow = 0; if the true displacement exceeds what the pyramid can resolve at that level, the solution drifts (general coarse-to-fine limitation; not stated in the paper).
 - **Near-equal competing motions.** When the distractor occupies ~40% or more of the regression window the robust estimator can no longer cleanly separate the two motions (Fig. 11, §5.1). Empirically demonstrated: at 40% distractor the robust estimate begins to deviate from the dominant motion.
 - **Wrong σ schedule.** If the initial σ is too small, the objective is already non-convex at iteration 0 and convergence to the global minimum is not guaranteed. The paper's rule (σ_init ≥ max_residual / √2 for Lorentzian) makes the initial objective convex, but max_residual must be estimated a priori, and GNC is not guaranteed to reach the global minimum (§4.1.1).
 - **Fully transparent superposition.** The paper explicitly notes (§5.3) that for general transparency a brightness-constancy-based approach is insufficient; a phase-based or transparency model is needed. The standard brightness constancy assumption "will not work for general transparent motion."
@@ -163,7 +163,7 @@ Relations:
 Section: Remarks (and Relations)
 Bullets:
   - Add one Remarks bullet: "Black & Anandan (1996, §5–6) derive a robust
-    variant for parametric motion (planar affine, plane+parallax) by
+    variant for parametric motion (constant and affine) by
     replacing the L2 residual with a Lorentzian / Geman-McClure
     M-estimator solved by SOR within a Graduated Non-Convexity schedule.
     The same machinery extends to the piecewise-smooth dense flow case.
@@ -197,4 +197,4 @@ Relations:
 - **§6.1, Table 1:** Both-terms-robust achieves RMS flow error 0.0986 vs 0.1814 (both quadratic) and 0.2208 (quadratic data + robust smoothness).
 - **§6.4, Table 2:** Yosemite benchmark comparison: robust dense 4.46°/4.21° at 100%; HS 32.43° at 100%; LK 4.10° at 35.1%; Fleet-Jepson 4.29° at 34.1%.
 - **Appendix A:** Partial derivatives of robust regression objective for affine parameters a_0…a_5; scale bounds T_{a_0} = I_x² max ρ'', T_{a_1} = I_x² x² max ρ'', T_{a_2} = I_x² y² max ρ'', and likewise with I_y² for a_3…a_5; max ρ'' = 1/σ² (Lorentzian), 2/σ (Geman-McClure).
-- **Appendix B, Eq. (29–34):** Backward-warp formula for affine image warping.
+- **Appendix B, Eq. (30–34):** Backward-warp formula for affine image warping.

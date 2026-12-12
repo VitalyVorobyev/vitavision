@@ -32,9 +32,9 @@ Three coordinated innovations:
 
    $$I = \max\bigl(\mathrm{xscore}(a, b, c, d),\ \mathrm{xscore}(e, f, g, h)\bigr),$$
 
-   where $a, b, c, d, e, f, g, h$ are 8 three-sample group sums on a 16-pixel ring (Figure 1 of the paper) — four cardinal-aligned, four offset by $45°$. Each `xscore(v_1, v_2, v_3, v_4)` subtracts the local mean and multiplies opposite pairs to produce affine lighting invariance. Partial rotation invariance comes from the $\max$ of two $45°$-offset templates; full rotation invariance comes from the later spoke-orientation pass.
+   where $a, b, c, d, e, f, g, h$ are 8 three-sample group sums on a 16-pixel ring (Figure 1 of the paper) — four cardinal-aligned, four offset by $45°$. Each `xscore(v_1, v_2, v_3, v_4)` subtracts the local mean and multiplies opposite pairs to produce affine lighting invariance. Partial rotation invariance comes from the $\max$ of two $45°$-offset templates; better rotational invariance than Eq. 1 comes from the later spoke-orientation pass.
 
-3. **Blur-aware edge validation.** Edge sample spacing is set per edge from the pyramid levels of its endpoints (§III-D, eq 3). Level-dependent spacing keeps samples in well-resolved regions. Score:
+3. **Blur-aware edge validation.** Edge sample spacing is set per edge from the pyramid levels of its endpoints (§III-C, eq 3). Level-dependent spacing keeps samples in well-resolved regions. Score:
 
    $$L_{ij} = \frac{\sum_k E_k^\perp - E_k^\parallel}{\mathrm{contrast}(c_i) + \mathrm{contrast}(c_j)}.$$
 

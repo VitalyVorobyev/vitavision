@@ -158,7 +158,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Optical flow that replaces the quadratic data and smoothness penalties of variational flow with redescending M-estimators, solved by SOR within a graduated non-convexity continuation; recovers piecewise-smooth flow without explicit line processes and a robust affine variant for multiple parametric motions.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 11,
+      "readingTimeMinutes": 12,
       "access": "public",
       "prerequisites": [
         "image-gradient",
@@ -1131,7 +1131,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     "slug": "horn-schunck",
     "frontmatter": {
       "title": "Horn-Schunck Optical Flow",
-      "summary": "Dense optical flow recovered by minimising a variational energy that combines the brightness-constancy constraint with a global smoothness prior on the velocity field, solved by per-pixel Gauss-Seidel relaxation.",
+      "summary": "Dense optical flow recovered by minimising a variational energy that combines the brightness-constancy constraint with a global smoothness prior on the velocity field, solved by iterative Jacobi-style relaxation (the paper suggests Gauss-Seidel-type methods).",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 5,
@@ -2240,7 +2240,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "harris1988-corner",
           "chen2005-xcorner"
         ],
-        "notes": "Seven-parameter ideal continuous chessboard corner model\nC_s(u,v; μ, υ, α, β, λ, κ, σ) = λ·G_σ ⊛ [E(α)·E(β)] + κ\nfit by Gauss–Newton over a (2r+1)² ROI, r ≈ 14–15 px (§3.1–3.2,\nEq. 3–7). Gaussian erf inside the convolution is replaced by\ntanh(ρx), ρ chosen empirically (§3.2, Fig. 3 compares 1.0/1.1/1.2); residual Δ(u,v) from the\nintegration-by-parts surrogate is compensated explicitly (Eq. 8–9).\nSub-pixel output c_s = c_p − [μ, υ]ᵀ (Eq. 10). Self-check (§3.3,\nEq. 11–12): per-corner RMSE Ẽ_{m,n} compared against the modified\nboxplot interval [2.5Q₁ − 1.5Q₃, 2.5Q₃ − 1.5Q₁]; failing corners\nreceive PnP weight w_{m,n} = 0 (Eq. 15, Rodrigues recommended).\n"
+        "notes": "Seven-parameter ideal continuous chessboard corner model\nC_s(u,v; μ, υ, α, β, λ, κ, σ) = λ·G_σ ⊛ [E(α)·E(β)] + κ\nfit by Gauss–Newton over a (2r+1)² ROI, r ≈ 14–15 px (§3.1–3.2,\nEq. 3–7). Gaussian erf inside the convolution is replaced by\ntanh(ρx), ρ chosen empirically (§3.2, Fig. 3 compares 1.0/1.1/1.2); residual Δ(u,v) from the\nintegration-by-parts surrogate is compensated explicitly (Eq. 8–9).\nSub-pixel output c_s = c_p − [μ, υ]ᵀ (Eq. 10). Self-check (§3.3,\nEq. 11–12): per-corner RMSE Ẽ_{m,n} compared against the standard\nboxplot (Tukey 1.5·IQR) interval [2.5Q₁ − 1.5Q₃, 2.5Q₃ − 1.5Q₁]; failing corners\nreceive PnP weight w_{m,n} = 0 (Eq. 15, Rodrigues recommended).\n"
       },
       "date": "2026-05-10",
       "year": 2018

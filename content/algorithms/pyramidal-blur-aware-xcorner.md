@@ -102,7 +102,7 @@ Level-dependent spacing keeps samples away from the smeared centre of edges inci
    4. Apply non-maximum suppression to $I$.
    5. Cascade filters: (a) reject pixels with $I$ below $\theta$ times the maximum on the top pyramid level; (b) reject if too many neighbours have positive $I$; (c) reject if the local up-down grayscale pattern around the corner is wrong; (d) Shi-Tomasi eigenvalue test on the structure tensor.
    6. Mean-shift refinement of each surviving corner in the intensity image.
-   7. Compute orientation by integrating along $32$ spokes; pair each spoke with the one offset by $90°$ and smooth the resulting array with a Gaussian kernel; the orientation is the smoothed maximum, and the corner contrast is the magnitude of the best-orientation spoke difference. The spoke score at the best orientation replaces the Eq. 1 intensity (better rotational invariance) and is the $I(c, \ell)$ used in the level-selection rule.
+   7. Compute orientation by integrating along $32$ spokes; pair each spoke with the one offset by $90°$ and smooth the resulting array with a Gaussian kernel; the orientation is the smoothed maximum, refined by fitting a quadratic; and the corner contrast is the magnitude of the best-orientation spoke difference. The spoke score at the best orientation replaces the Eq. 1 intensity (better rotational invariance) and is the $I(c, \ell)$ used in the level-selection rule.
 3. For each persistent corner $c$, set $\ell^\ast(c)$ from the level-selection rule.
 4. For each corner $c_i$, find its $k$ nearest neighbours $C_n$ in the same pyramid level or higher. For each $c_j \in C_n$:
    1. Discard if the orientations of $c_i$ and $c_j$ are not perpendicular.

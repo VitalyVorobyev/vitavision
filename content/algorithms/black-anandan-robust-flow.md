@@ -48,7 +48,7 @@ The weight is $w_L(x, \sigma) = \psi_L(x, \sigma) / x = 2 / (2\sigma^2 + x^2)$. 
 
 $$\rho_{GM}(x, \sigma) = \frac{x^2}{\sigma + x^2}, \qquad \psi_{GM}(x, \sigma) = \frac{2\sigma\,x}{(\sigma + x^2)^2}.$$
 
-The weight is $w_{GM}(x, \sigma) = 2\sigma / (\sigma + x^2)^2$. The outlier threshold is $\tau_{GM} = \sigma / \sqrt{3}$.
+The weight is $w_{GM}(x, \sigma) = 2\sigma / (\sigma + x^2)^2$. The outlier threshold is $\tau_{GM} = \sigma / \sqrt{3}$ as stated in §5; with $\rho_{GM}$ as written, $\psi_{GM}$ peaks at $|x| = \sqrt{\sigma/3}$, so $\sigma/\sqrt{3}$ corresponds to the form $x^2/(\sigma^2 + x^2)$.
 
 :::
 
@@ -193,7 +193,7 @@ def sor_update_u(r, ix, u, u_nbrs, sigma_d, sigma_s, lam, omega, t_upper):
 
 - $O(K \cdot M \cdot N)$ work per pyramid level for the dense variant, where $K$ is the number of GNC continuation stages, $M$ is the SOR iteration count per stage, and $N$ is the number of pixels. Reference values are $K = 6$, $M = 20$ for the dense variant, and $M = 30$ per pyramid level for the parametric variant.
 - Both the data term and the smoothness term must use robust penalties. Robustifying the smoothness term alone — the approach taken by classical line-process methods — leaves the data term quadratic and can increase flow error relative to the fully-quadratic baseline.
-- The Lorentzian outlier threshold is $\tau_L = \sqrt{2}\,\sigma$, derived from where $\rho_L'' = 0$. The Geman-McClure threshold is $\tau_{GM} = \sigma / \sqrt{3}$. Sites where the final residual magnitude exceeds $\tau$ are classified as motion outliers; this yields an explicit outlier map as a by-product of estimation.
+- The Lorentzian outlier threshold is $\tau_L = \sqrt{2}\,\sigma$, derived from where $\rho_L'' = 0$. The Geman-McClure threshold is $\tau_{GM} = \sigma / \sqrt{3}$ as stated in §5; with $\rho_{GM}$ as written, $\psi_{GM}$ peaks at $|x| = \sqrt{\sigma/3}$, so $\sigma/\sqrt{3}$ corresponds to the form $x^2/(\sigma^2 + x^2)$. Sites where the final residual magnitude exceeds $\tau$ are classified as motion outliers; this yields an explicit outlier map as a by-product of estimation.
 - Sensitivity to local minima of the non-convex energy is reduced via the GNC $\sigma$-schedule: $\sigma$ is initialised at $\sigma_{\mathrm{init}} \geq r_{\max} / \sqrt{2}$ (Lorentzian, §4.1.1) so the objective is convex, then lowered until the true non-convex penalty is recovered; this works well in practice but does not guarantee the global minimum. A geometric schedule $\sigma_{i+1} = 0.95\,\sigma_i$ is used for the parametric variant; a linear ramp is preferred for the dense variant.
 - The Gaussian pyramid handles displacements larger than one pixel per frame. Transparency that does not yield a dominant motion in a local region is not handled by the brightness-constancy data term.
 - The redescending M-estimator is equivalent to an analog (continuous-valued) outlier process: an explicit line-process layer on the flow field is therefore unnecessary when a redescending $\rho$ is used.

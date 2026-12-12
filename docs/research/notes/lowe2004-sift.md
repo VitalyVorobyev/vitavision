@@ -42,7 +42,7 @@ The key insight is that DoG with s = 3 intervals per octave (k = 2^(1/3)) balanc
 
 - **Low-texture or uniform regions:** No DoG extrema → zero keypoints. Examples: sky, painted walls, out-of-focus backgrounds.
 - **Repetitive patterns (hard):** Periodic textures (brickwork, fabric, gratings) generate many keypoints that match ambiguously across repetition periods; the ratio test identifies such ambiguity and rejects these matches (§7.1), leaving few correspondences.
-- **Large affine distortion (>50° viewpoint tilt for planar surfaces):** Matching accuracy remains above 50% out to 50° (§6.3, Fig. 9); larger tilts were not tested. The scale-invariant stage handles scale change and rotation; it does not estimate a consistent affine frame.
+- **Large affine distortion (beyond the tested 50° planar tilt):** Matching accuracy remains above 50% out to 50° (§6.3, Fig. 9); larger tilts were not tested. The scale-invariant stage handles scale change and rotation; it does not estimate a consistent affine frame.
 - **Severe non-linear illumination (specular, HDR scene):** The 0.2 clamp reduces but does not eliminate descriptor sensitivity to large gradient-magnitude changes caused by saturation or physically different lighting directions on 3D surfaces (§6.1).
 - **Motion blur:** Blurs gradient structure inside the descriptor window; produces wide, flat orientation histograms; degrades peak stability in orientation assignment and descriptor distinctiveness.
 - **Very small images or very fine features:** Pyramid downsampling discards sub-σ structure. The image is upsampled 2× before the first octave to partially recover fine features, but below ~4 px the detector produces no reliable response (§3.3).

@@ -228,7 +228,7 @@ export const contentGraph: ContentGraph = {
       "slug": "horn-schunck",
       "type": "algorithm",
       "title": "Horn-Schunck Optical Flow",
-      "summary": "Dense optical flow recovered by minimising a variational energy that combines the brightness-constancy constraint with a global smoothness prior on the velocity field, solved by per-pixel Gauss-Seidel relaxation.",
+      "summary": "Dense optical flow recovered by minimising a variational energy that combines the brightness-constancy constraint with a global smoothness prior on the velocity field, solved by iterative Jacobi-style relaxation (the paper suggests Gauss-Seidel-type methods).",
       "path": "/atlas/horn-schunck",
       "draft": false
     },

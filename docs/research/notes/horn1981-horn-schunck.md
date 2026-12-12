@@ -40,7 +40,7 @@ $$u^{n+1} = \bar{u}^n - \frac{E_x\!\left[E_x \bar{u}^n + E_y \bar{v}^n + E_t\rig
 
 $$v^{n+1} = \bar{v}^n - \frac{E_y\!\left[E_x \bar{u}^n + E_y \bar{v}^n + E_t\right]}{\alpha^2 + E_x^2 + E_y^2}$$
 
-This is a Gauss-Seidel-style relaxation: new estimates at a point depend only on the *previous iteration's* local averages, not the point's own previous value (Section 12, note in brackets). Information propagates spatially across many iterations, filling uniform regions by solving the Laplace equation at the boundary (Section 13).
+This is a Jacobi-style relaxation (the paper suggests Gauss-Seidel-type methods): new estimates at a point depend only on the *previous iteration's* local averages, not the point's own previous value (Section 12, note in brackets). Information propagates spatially across many iterations, filling uniform regions by solving the Laplace equation at the boundary (Section 13).
 
 # Assumptions
 
@@ -58,7 +58,7 @@ This is a Gauss-Seidel-style relaxation: new estimates at a point depend only on
 
 # Failure regime
 
-- **Large displacements:** The Taylor expansion in Appendix A is inaccurate for large inter-frame displacement; the worst errors in the vortex/sink tests occur where velocities are much larger than one picture cell per time step (Section 17). The method was tested only up to 1.0 picture-cell/frame displacement (Fig. 6 caption). Multi-scale (pyramid) extensions are needed for real-world motions.
+- **Large displacements:** The Taylor expansion in Appendix A is inaccurate for large inter-frame displacement; the worst errors in the vortex/sink tests occur where velocities are much larger than one picture cell per time step (Section 17). The translation test used 0.5 and 1.0 picture cells per frame in x and y (Fig. 6 caption). Multi-scale (pyramid) extensions are needed for real-world motions.
 
 - **Occlusion boundaries:** The global smoothness term over-regularizes flow discontinuities at object boundaries. The experiments on a rotating cylinder and sphere show that "the worst errors occur on the occluding boundary" where "the Laplacian for one of the velocity components becomes infinite on the occluding bound" (Section 17). The fraction of badly estimated points decreases with finer resolution because boundaries are one-dimensional (Section 17).
 

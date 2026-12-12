@@ -52,9 +52,9 @@ A single edge, viewed through any finite aperture, determines only the gradient-
 
 The aperture problem can be resolved by penalising spatial variation in the flow field. The variational energy minimised over the image domain is
 
-$$\mathcal{E}^2 = \iint \!\left[\alpha^2 (I_x u + I_y v + I_t)^2 + \|\nabla u\|^2 + \|\nabla v\|^2 \right] dx\, dy,$$
+$$\mathcal{E}^2 = \iint \!\left[(I_x u + I_y v + I_t)^2 + \alpha^2\left(\|\nabla u\|^2 + \|\nabla v\|^2\right) \right] dx\, dy,$$
 
-where $\alpha^2$ weights data fidelity against the smoothness penalty $\|\nabla u\|^2 + \|\nabla v\|^2$. Applying the Euler-Lagrange equations and approximating the Laplacian as $\nabla^2 u \approx K(\bar{u} - u)$ with proportionality factor $K = 3$ for the weighted 3×3 stencil yields the per-pixel iterative update
+where $\alpha^2$ weights the smoothness penalty $\|\nabla u\|^2 + \|\nabla v\|^2$ against data fidelity. Applying the Euler-Lagrange equations and approximating the Laplacian as $\nabla^2 u \approx K(\bar{u} - u)$ with proportionality factor $K = 3$ for the weighted 3×3 stencil yields the per-pixel iterative update
 
 $$u^{n+1} = \bar{u}^n - \frac{I_x\!\left[I_x \bar{u}^n + I_y \bar{v}^n + I_t\right]}{\alpha^2 + I_x^2 + I_y^2}, \qquad v^{n+1} = \bar{v}^n - \frac{I_y\!\left[I_x \bar{u}^n + I_y \bar{v}^n + I_t\right]}{\alpha^2 + I_x^2 + I_y^2},$$
 
@@ -90,9 +90,9 @@ Because $\rho$ is non-convex, a graduated non-convexity (GNC) continuation is ap
 
 **Smoothness weight and conditioning.** The denominator $\alpha^2 + I_x^2 + I_y^2$ of the variational update prevents division by zero in uniform regions and controls how strongly boundary conditions propagate inward. Too small an $\alpha^2$ produces haphazard updates in low-gradient regions; too large an $\alpha^2$ blurs flow discontinuities. The quantity $\alpha^2$ has units of squared gradient and is not transferable between images of different exposure or resolution without rescaling.
 
-**GNC scale schedule.** The robust objective is convex only when the continuation scale $\sigma$ is initialised large enough — for the Lorentzian, $\sigma_\text{init} = r_\text{max}/\sqrt{2}$, where $r_\text{max}$ is the maximum expected residual. An incorrect initialisation leaves the objective non-convex from the start with no global-minimum guarantee. A slow geometric schedule (for example $\sigma_{i+1} = 0.95\,\sigma_i$) trades iteration count for the reliability of the outlier identification.
+**GNC scale schedule.** The robust objective is convex only when the continuation scale $\sigma$ is initialised large enough — for the Lorentzian, $\sigma_\text{init} = r_\text{max}/\sqrt{2}$, where $r_\text{max}$ is the maximum expected residual. An initialisation that is too small loses the convex starting point, and even from a convex start GNC is not guaranteed to converge to the global minimum, because the initial convex solution may be arbitrarily bad. Black and Anandan use a geometric schedule $\sigma_{i+1} = 0.95\,\sigma_i$ for parametric regression, where a rapid continuation suffices; for regularised dense flow they lower the scale parameters linearly, which is more gradual.
 
-**Warping and interpolation bias.** Iterative refinement across pyramid levels evaluates gradients at non-integer positions after warping. Bilinear interpolation introduces a smoothing bias proportional to the local intensity Hessian; sub-pixel accuracy demands accurate gradient estimation at each warp step.
+**Warping and interpolation bias.** Iterative refinement across pyramid levels evaluates gradients at non-integer positions after warping. Tomasi and Kanade resample the images by bilinear interpolation at each iteration to achieve sub-pixel accuracy, and note that the linearisation errs at high-curvature points of the intensity function.
 
 # Where it appears
 

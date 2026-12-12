@@ -7,7 +7,7 @@ domain: features
 author: "Vitaly Vorobyev"
 difficulty: intermediate
 arch_family: hybrid
-params: "4.8M total; 2.7M in the tied update operator (Table 2, 'Tying' ablation)"
+params: "5.3M total (4.8M without the convex-upsampling module; Table 2, Table 4); 2.7M in the tied update operator (§1)"
 prerequisites: [optical-flow, convolutional-neural-network]
 failureModes: []
 implementations:
@@ -102,13 +102,13 @@ $$
 L = \sum_{i=1}^{N} \gamma^{N-i} \lVert f_{gt} - f_i \rVert_1, \qquad \gamma = 0.8.
 $$
 
-Training proceeds on FlyingChairs then FlyingThings3D, with optional finetuning on Sintel, KITTI-2015, and HD1K; the optimizer is AdamW with gradients clipped to $[-1, 1]$, unrolling 12 updates during training. On Sintel (final pass), RAFT reaches an end-point error of 2.855 px, a 30% reduction from the best published result of 4.098 px; on KITTI it reaches an F1-all error of 5.10%, a 16% reduction from 6.10% (Abstract). Trained only on synthetic data (FlyingChairs + FlyingThings3D), it reaches KITTI F1-epe 5.04, a 40% reduction from the best prior network trained on the same data (8.36, Table 1, "C+T" row).
+Training proceeds on FlyingChairs then FlyingThings3D, with optional finetuning on Sintel, KITTI-2015, and HD1K; the optimizer is AdamW with gradients clipped to $[-1, 1]$, unrolling 12 updates during training. On Sintel (final pass), RAFT reaches an end-point error of 2.855 px, a 30% reduction from the best published result of 4.098 px (the warm-start variant, which initialises from the previous frame pair's flow; the two-frame result is 3.18 px, Table 1); on KITTI it reaches an F1-all error of 5.10%, a 16% reduction from 6.10% (Abstract). Trained only on synthetic data (FlyingChairs + FlyingThings3D), it reaches KITTI F1-epe 5.04, a 40% reduction from the best prior network trained on the same data (8.36, Table 1, "C+T" row).
 
-**Complexity.** The update operator has 2.7M parameters; removing weight tying across iterations raises the total parameter count 7x, from 4.8M to 32.5M, and *decreases* Sintel-clean accuracy (1.96 vs 1.63 EPE, Table 2 "Tying"). A reduced variant with roughly 1M parameters ("Ours-S") runs at 20 fps on Sintel-scale imagery while still outperforming prior methods there. The full model processes 1088×436 video at 10 frames per second on a 1080Ti GPU.
+**Complexity.** The update operator has 2.7M parameters; removing weight tying across iterations raises the total parameter count 7x, from 4.8M to 32.5M (Table 2 "Tying"), and *decreases* Sintel-clean accuracy (1.96 vs 1.63 EPE, Table 2 "Tying"). A reduced variant with roughly 1M parameters ("Ours-S") runs at 20 fps on Sintel-scale imagery while still outperforming prior methods there. The full model processes 1088×436 video at 10 frames per second on a 1080Ti GPU.
 
 # Implementations
 
-Official PyTorch release under a BSD-3-Clause license, pinned at the commit verified below.
+Official PyTorch release under a BSD-3-Clause license, pinned at the commit given in the frontmatter.
 
 # Assessment
 
@@ -121,7 +121,7 @@ Official PyTorch release under a BSD-3-Clause license, pinned at the commit veri
 
 **Strengths.**
 
-- State-of-the-art at publication: KITTI F1-all 5.10% (16% error reduction from the best published 6.10%); Sintel-final EPE 2.855 px (30% reduction from 4.098 px).
+- State-of-the-art at publication: KITTI F1-all 5.10% (16% error reduction from the best published 6.10%); Sintel-final EPE 2.855 px (warm-start; 3.18 px two-frame, Table 1; 30% reduction from 4.098 px).
 - Strong synthetic-to-real generalization: trained only on FlyingChairs + FlyingThings3D, reaches KITTI F1-epe 5.04 versus VCN's 8.36 under the same training data (Table 1, "C+T" row) — a 40% reduction.
 - Robust to inference-time iteration count far beyond the training unroll depth of 12: iterations from 1 to 200 improve Sintel-clean EPE monotonically (4.04 → 1.40) without divergence (Table 2, "Inference Updates").
 - Efficient: 10 fps at 1088×436 on a 1080Ti; a ~1M-parameter variant runs at 20 fps while still outperforming all prior methods on Sintel.
@@ -129,9 +129,9 @@ Official PyTorch release under a BSD-3-Clause license, pinned at the commit veri
 **Limitations.**
 
 - Correlation-lookup radius matters: restricting the local lookup to a single point ($r=0$) degrades Sintel-clean EPE from 1.63 to 3.41 and KITTI F1-all from 19.8 to 44.8 (Table 2, "Lookup Radius").
-- The all-pairs correlation formulation specifically matters on KITTI's larger, discontinuous motion: replacing it with a warping-layer alternative is "still competitive" on Sintel (2.27 vs 1.63 EPE) but degrades sharply on KITTI (32.1 vs 19.8 F1-all, Table 2 "Features for Refinement").
-- Requires large labeled or synthetic training data (FlyingChairs, FlyingThings3D, optional Sintel/KITTI/HD1K finetuning) and roughly 250k total training iterations across two GPUs.
-- No formal proof of fixed-point convergence for the recurrent update operator; the 1-to-200-iteration stability (Table 2) is empirical evidence toward that design goal, not a guarantee.
+- Correlation lookup, not warping, carries the KITTI accuracy: replacing the correlation volume with a warping layer stays "still competitive" on Sintel (2.27 vs 1.63 EPE) but degrades KITTI F1-all to 32.1 vs 19.8 (Table 2, "Features for Refinement").
+- Requires large labeled or synthetic training data (FlyingChairs, FlyingThings3D, optional Sintel/KITTI/HD1K finetuning) and 200k pretraining iterations (FlyingChairs + FlyingThings) on two 2080Ti GPUs, plus 100k Sintel and 50k KITTI finetuning.
+- No formal proof of fixed-point convergence for the recurrent update operator; the 1-to-200-iteration stability (Table 2) is empirical evidence toward the fixed-point design goal stated in §3.3, not a guarantee (reviewer assessment).
 
 # References
 

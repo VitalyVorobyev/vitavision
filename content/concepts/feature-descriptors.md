@@ -28,7 +28,7 @@ $$\phi : \mathcal{P}(I, x, y, \sigma, \theta) \;\longrightarrow\; \mathbb{R}^d \
 where $\mathcal{P}$ denotes the normalized image patch extracted at the keypoint's support region. The invariance goal is that $\|\phi(I_1) - \phi(I_2)\|$ is small when $I_1$ and $I_2$ depict the same physical point under viewpoint change, illumination change, or noise, and large otherwise. Matching is performed by nearest-neighbour search under the descriptor's native distance — Euclidean ($L_2$) for float vectors, Hamming for binary strings.
 :::
 
-Descriptors differ in what they encode and how they achieve invariance. Gradient-orientation-histogram descriptors (SIFT, HOG) accumulate image gradient directions into spatial bins and normalize each bin block to remove contrast variation. Binary descriptors (BRIEF, ORB) replace the float vector with a bit string produced by pairwise pixel-intensity comparisons, enabling Hamming-distance matching via bitwise XOR and hardware popcount.
+Descriptors differ in what they encode and how they achieve invariance. Gradient-orientation-histogram descriptors (SIFT, HOG) accumulate image gradient directions into spatial bins and normalize the histogram vector (SIFT: the whole descriptor; HOG: each overlapping block) to remove contrast variation. Binary descriptors (BRIEF, ORB) replace the float vector with a bit string produced by pairwise pixel-intensity comparisons, enabling Hamming-distance matching via bitwise XOR and hardware popcount.
 
 # Mathematical Description
 
@@ -44,7 +44,7 @@ Votes are weighted by gradient magnitude and by a Gaussian spatial window; trili
 
 $$\hat{\phi} = \frac{\phi}{\|\phi\|_2}, \quad \hat{\phi}_i \leftarrow \min(\hat{\phi}_i,\ 0.2), \quad \hat{\phi} \leftarrow \frac{\hat{\phi}}{\|\hat{\phi}\|_2}.$$
 
-The $4 \times 4 \times 8$ configuration was determined by an experimental sweep over descriptor widths and orientation counts; configurations beyond it degrade performance due to increased sensitivity to geometric distortion.
+The $4 \times 4 \times 8$ configuration was determined by an experimental sweep over descriptor widths and orientation counts; on hard viewpoint changes, more orientations or a larger grid can hurt matching by making the descriptor more sensitive to distortion (in some simpler cases $5 \times 5$ and larger arrays still improved slightly).
 
 ### HOG descriptor
 
@@ -66,11 +66,11 @@ where $p(x)$ is the smoothed intensity at location $x$. Packing $n_d$ tests yiel
 
 $$f_{n_d}(p) = \sum_{1 \le i \le n_d} 2^{i-1}\,\tau(p;\, x_i, y_i).$$
 
-$n_d \in \{128, 256, 512\}$ bits correspond to BRIEF-16, BRIEF-32, BRIEF-64 (trailing number is storage in bytes); BRIEF-32 is the standard operating point. The pixel-pair offset table is drawn once from a zero-mean isotropic Gaussian with variance $\sigma^2 = S^2/25$, which outperforms four alternative sampling geometries empirically. Patch smoothing (Gaussian $\sigma = 2$, $9 \times 9$ kernel) is mandatory — without it, each test evaluates a single noisy pixel. Matching uses Hamming distance,
+$n_d \in \{128, 256, 512\}$ bits correspond to BRIEF-16, BRIEF-32, BRIEF-64 (trailing number is storage in bytes); BRIEF-32 is the standard operating point. The pixel-pair offset table is drawn once from a zero-mean isotropic Gaussian with variance $\sigma^2 = S^2/25$, which holds a small advantage over the other random sampling geometries in most cases and clearly beats a regular polar layout. Patch smoothing (Gaussian $\sigma = 2$, $9 \times 9$ kernel) is mandatory — without it, each test evaluates a single noisy pixel. Matching uses Hamming distance,
 
 $$d_H(\mathbf{b}_1, \mathbf{b}_2) = \text{popcount}(\mathbf{b}_1 \oplus \mathbf{b}_2),$$
 
-executable as a single hardware `POPCNT` instruction. No orientation correction is applied; BRIEF is rotation-sensitive by design.
+computable with XOR and hardware `POPCNT` instructions (four 64-bit words for BRIEF-32). No orientation correction is applied; BRIEF is rotation-sensitive by design.
 
 ### ORB: steered BRIEF with learned uncorrelated tests
 
@@ -82,15 +82,15 @@ The orientation is discretized to a $12°$ step, enabling a precomputed lookup t
 
 # Numerical Concerns
 
-**Histogram normalization and clamping.** Both SIFT and HOG $L_2$-normalize, clip each element at $0.2$, then renormalize. The clip threshold was determined experimentally for $L_2$-normalized float descriptors; it suppresses large gradient magnitudes from specular reflections or shadow boundaries without discarding orientation information. It does not transfer to $L_1$ or RootSIFT normalizations. Omitting normalization entirely costs HOG roughly 27% recall at $10^{-4}$ false positives per window.
+**Histogram normalization and clamping.** Both SIFT and HOG $L_2$-normalize, clip each element at $0.2$, then renormalize. The clip threshold was determined experimentally for $L_2$-normalized float descriptors; it suppresses large gradient magnitudes caused by camera saturation or by illumination that affects differently oriented 3D surfaces unequally, without discarding orientation information. Omitting normalization entirely costs HOG roughly 27% recall at $10^{-4}$ false positives per window.
 
 **Orientation quantization.** SIFT uses 8 orientation bins per cell; HOG uses 9 unsigned bins. Performance degrades sharply with fewer bins, and finer quantization yields diminishing returns while increasing dimension. Both interpolate votes across bin boundaries — trilinear for SIFT, bilinear for HOG — to remove discontinuities as the patch rotates.
 
 **Rotation and scale handling.** SIFT achieves rotation invariance by rotating the descriptor grid to the dominant orientation and scale invariance by sampling the grid at the keypoint's scale. HOG achieves neither — it is a fixed-window, upright descriptor for sliding-window detection. BRIEF is rotation-sensitive above $10$–$15°$ in-plane rotation; ORB recovers rotation invariance through the intensity-centroid orientation discretized to $12°$ steps.
 
-**Dimensionality and distance metric.** SIFT is a 128-D float vector (512 bytes); BRIEF-32 is 32 bytes — a $4$–$16\times$ storage reduction. Hamming distance over binary strings differs fundamentally from Euclidean distance over float vectors: non-matching BRIEF-32 distances are roughly Gaussian about 128 (of a maximum 256), giving clear separation from matching pairs at short to moderate baselines. Mixing metric and descriptor type produces meaningless distances and catastrophic matching failure.
+**Dimensionality and distance metric.** SIFT is a 128-D float vector (512 bytes); BRIEF-32 is 32 bytes — a $16\times$ storage reduction relative to 4-byte-float SIFT. Hamming distance over binary strings differs fundamentally from Euclidean distance over float vectors: non-matching BRIEF-32 distances are roughly Gaussian about 128 (of a maximum 256), giving clear separation from matching pairs at short to moderate baselines. Use the descriptor's native metric.
 
-**Patch-smoothing consistency.** BRIEF's smoothing kernel and pixel-pair offset table must be identical at test-pattern generation and at descriptor computation; a mismatch silently degrades all matches. HOG's constraint is inverted — any Gaussian smoothing before gradient computation damages performance.
+**Patch-smoothing consistency.** Descriptors are comparable only if computed with the same test pattern and the same smoothing kernel (an implementation convention). HOG's constraint is inverted — any significant Gaussian smoothing before gradient computation damages performance.
 
 # Where it appears
 

@@ -89,6 +89,7 @@ Official PyTorch release from ByteDance Seed under Apache-2.0 code and weights l
 - Training the Giant variant requires 128 H100 GPUs for approximately 10 days, out of reach for most academic compute budgets.
 - Teacher supervision introduces a precision-vs-sharpness tradeoff: for the metric model, removing teacher pseudo-labels improves NYUv2 $\delta_1$ (0.969 vs 0.966) and KITTI $\delta_1$ (0.965 vs 0.947) at the cost of visibly less sharp depth, since teacher supervision improves sharpness (§7.4, Table 11, Fig. 10).
 - Dynamic scenes violate the single-world-frame depth-ray consistency assumption; this is acknowledged as future work (§8).
+- Compared with VGGT: see [When to choose VGGT over Depth Anything 3](/atlas/vggt#when-to-choose-vggt-over-depth-anything-3) on the VGGT page, which hosts the comparison per the older-paper-hosts rule.
 
 # References
 

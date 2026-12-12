@@ -103,6 +103,18 @@ Official PyTorch release from Facebook Research; all code and weights are distri
 - The non-commercial VGGT License v1 prohibits commercial deployment, restricting practical adoption in product contexts.
 - Subsequently surpassed on the any-view 3D geometry benchmark by Depth Anything 3 (average +35.7% camera-pose accuracy and +23.6% geometric accuracy on DA3's visual-geometry benchmark); VGGT was the prior SOTA at CVPR 2025 publication.
 
+## When to choose VGGT over Depth Anything 3
+
+VGGT (2025) is the older paper; this page hosts the comparison. Only DA3's paper evaluates the pair (VGGT is its baseline on DA3's visual-geometry benchmark), so every figure below is DA3's; VGGT's paper does not evaluate DA3.
+
+- **Backbone.** VGGT: 24 alternating frame-wise and global attention blocks on DINOv2 patch tokens. DA3: a vanilla DINOv2 ViT with input-adaptive cross-view token rearrangement, no new attention kernel.
+- **Outputs.** VGGT: camera, depth, point map and tracking heads, with separate point-map and track outputs. DA3: depth plus per-pixel ray map, with an optional lightweight camera head.
+- **Accuracy.** DA3 reports average gains over VGGT of 35.7% in camera pose and 23.6% in geometry (abstract); per-setting pose AUC3, e.g. HiRoom 80.3 vs 49.1, ETH3D 48.4 vs 26.3 (DA3 Table 2).
+- **Pose input.** DA3 accepts known poses through a camera token; VGGT takes images only.
+- **Cost.** DA3-Giant (1.10 B) is smaller than VGGT (1.19 B) but needs 128 H100 GPUs for about 10 days to train.
+
+Choose DA3 when accuracy on the any-view benchmark or pose-conditioned input matters. Choose VGGT when its tracking head, or VGGT+BA (IMC AUC@10° 84.91%, VGGT paper Appendix C), is needed; DA3's paper reports no BA or tracking comparison, and VGGT's license is non-commercial.
+
 # References
 
 1. J. Wang, M. Chen, N. Karaev, A. Vedaldi, C. Rupprecht, D. Novotný. *VGGT: Visual Geometry Grounded Transformer.* CVPR, 2025. [arXiv 2503.11651](https://arxiv.org/abs/2503.11651)

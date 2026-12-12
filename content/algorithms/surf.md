@@ -149,6 +149,7 @@ fn fast_hessian(ii: &[u32], w: usize, x: i32, y: i32, l: i32) -> f32 {
 - U-SURF drops the orientation-assignment step for additional speed at the cost of in-plane rotation invariance; valid only when the camera stays approximately upright.
 - Rotation invariance is approximate: matching peaks at multiples of 90° and drops in between, lowest near 45°, 135°, … — a quantisation effect Rublee et al. attribute to SURF's Haar-wavelet composition (Rublee et al. 2011, Fig. 7).
 - ORB (2011) replaces SURF's box-filter Hessian detector and 64-D Haar-wavelet descriptor with a FAST-9 + Harris-ranked detector and a 256-bit rBRIEF binary descriptor, yielding an order-of-magnitude speedup at comparable inlier rates on textured indoor scenes and higher ones on the outdoor set (Rublee et al. 2011) — at the cost of SURF's continuous scale estimate. See [§When to choose SURF over ORB](#when-to-choose-surf-over-orb).
+- The practitioner comparison of SURF against SIFT is hosted on the SIFT page (Lowe 2004 is the older paper). See [When to choose SIFT over SURF](/atlas/sift#when-to-choose-sift-over-surf).
 
 ## When to choose SURF over ORB
 

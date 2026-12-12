@@ -198,6 +198,17 @@ SIFT (2004) is the older method; this page hosts the comparison.
 
 **Compute and storage.** ORB is roughly two orders of magnitude faster than SIFT on the same CPU at $640 \times 480$ — its integer-only pipeline (FAST + integral-image box-sums + bitwise tests + popcount) suits real-time tracking, embedded vision, and mobile devices. Storage is 32 bytes per ORB descriptor against 512 bytes per SIFT descriptor (128 floats). Use ORB when frame budget, descriptor storage, or matching throughput dominates the decision.
 
+## When to choose SIFT over SURF
+
+SIFT (2004) is the older method; this page hosts the comparison. SURF's authors evaluate against SIFT (Bay et al. 2006, §5); the figures below are theirs, measured on 2006 hardware, and Lowe's paper does not evaluate SURF.
+
+- **Detector.** SIFT finds DoG extrema in a Gaussian pyramid; SURF evaluates box-filter approximations of the Hessian determinant on an integral image, enlarging the filter rather than downsampling the image.
+- **Descriptor.** SIFT: 128-D gradient-orientation histograms ($4 \times 4 \times 8$), with about 15% of keypoints receiving multiple orientations. SURF: 64-D Haar-wavelet sums, plus a 128-D variant.
+- **Speed.** On an 800×640 Graffiti image (Pentium IV 3 GHz), SURF takes 354 ms against SIFT's 1036 ms (Bay et al., Table 2).
+- **Distinctiveness.** On the museum recognition test, SURF-128 reaches 85.7% and SURF 82.6% against SIFT's 78.1% (Bay et al., §5); SURF also reports higher recall on the Mikolajczyk benchmark sequences.
+
+Use SURF when CPU time and descriptor size dominate and rotation plus scale invariance suffice. Use SIFT when its multi-orientation handling and widely tested stability under up to 50° planar tilt (Lowe §6.3) matter more than speed.
+
 # References
 
 1. D. G. Lowe. *Distinctive Image Features from Scale-Invariant Keypoints.* International Journal of Computer Vision, 60(2), 2004. [PDF](https://www.cs.ubc.ca/~lowe/papers/ijcv04.pdf)

@@ -138,6 +138,19 @@ fn fit_matching_affine(pts: &[(f64, f64)], xp: &[f64]) -> (f64, f64, f64) {
 - The rectified pair carries no metric information: reconstruction from $(H, H')$ recovers scene structure only up to an unknown 3-D projectivity, not up to a similarity or Euclidean transform.
 - See the [stereo rectification](/atlas/stereo-rectification#decision-table) survey for a comparison against Loop-Zhang and polar rectification.
 
+## When to choose Hartley over Loop-Zhang
+
+Both papers appear in 1999 and address the same problem; Hartley's is hosted here as the broader method, since it also covers estimating $F$ from the correspondences. Editorial comparison (neither paper evaluates the other): the points below are structural differences stated in each paper's own text.
+
+| | Hartley | Loop-Zhang |
+|---|---|---|
+| Inputs | point correspondences; $F$ estimated linearly (optionally refined) | $F$ assumed known; no correspondences used |
+| Image-1 transform | fitted by linear least squares, minimising disparity over matched points | fixed by an iterative degree-7 polynomial root-find on a projective-distortion criterion |
+| Distortion control | $G$ is rigid to first order near a chosen point $u_0$ | projective, similarity and shear stages with explicit distortion criteria |
+| Epipole inside the view window | no construction proved; shrink the window | not discussed |
+
+Choose Hartley when only correspondences are available or when disparity minimisation on the matched set is the goal. Choose Loop-Zhang when $F$ is already known and an explicit, quantified distortion criterion is wanted.
+
 # References
 
 1. R. I. Hartley. *Theory and Practice of Projective Rectification.* International Journal of Computer Vision, 1999. [pdf](https://users.cecs.anu.edu.au/~hartley/Papers/joint-epipolar/journal/joint3.pdf)

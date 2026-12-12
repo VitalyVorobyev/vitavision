@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "ebb2c5d9f9b7870deb2a021c2190a3b44b05fb6a0f99a474f46ec0bbb45b2c5b",
+  "pageHash": "b48b367fed49f150407d539c51d31ba0f40be95df2bbbed94e0085f0d0753d36",
   "sources": [
     {
       "id": "bay2006-surf",
@@ -58,10 +58,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 42,
-    "derived": 4,
-    "mismatch": 9,
-    "not-in-source": 5,
+    "match": 50,
+    "derived": 7,
+    "mismatch": 1,
+    "not-in-source": 3,
     "unverifiable": 0
   },
   "matches": [
@@ -110,6 +110,14 @@
       "claim": "det(H_approx) = D_xx D_yy − (0.9 D_xy)^2",
       "sourceQuote": "det(Happrox ) = Dxx Dyy − (0.9Dxy )2",
       "sourceLocator": "§3 Eq. (2), p.5",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "balancing factor 0.9 ≈ |L_xy(1.2)|_F |D_xx(9)|_F / (|L_xx(1.2)|_F |D_xy(9)|_F) = 0.912, a ratio of Frobenius norms of the Gaussian and box-filter kernels",
+      "sourceQuote": "= 0.912... ≃ 0.9, where |x|F is",
+      "sourceLocator": "§3, p.5 (formula confirmed on PDF page)",
       "sourceId": "bay2006-surf",
       "quoteVerified": true
     },
@@ -226,6 +234,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c024",
+      "claim": "v = (Σ d_x, Σ d_y, Σ |d_x|, Σ |d_y|)",
+      "sourceQuote": "v = ( dx , dy , |dx |, |dy |)",
+      "sourceLocator": "§4.2 p.7 (confirmed on PDF page)",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
       "id": "c025",
       "claim": "concatenate the sixteen 4-vectors into a 64-D descriptor; L2-normalize to a unit vector",
       "sourceQuote": "Invariance to contrast (a scale factor) is achieved by turning the descriptor into a unit vector.",
@@ -282,6 +298,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c033",
+      "claim": "the Laplacian-sign index restricts matching to features of the same contrast polarity, which speeds matching (Bay et al. §4.2)",
+      "sourceQuote": "information allows for faster matching and gives a slight increase in performance",
+      "sourceLocator": "§4.2 p.9",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
       "id": "c035",
       "claim": "the smallest detectable structures are bounded by the 9×9 filter (σ = 1.2)",
       "sourceQuote": "derivatives with σ = 1.2 and represent our lowest scale",
@@ -314,6 +338,22 @@
       "quoteVerified": true
     },
     {
+      "id": "c040",
+      "claim": "at comparable inlier rates on textured indoor scenes and higher ones on the outdoor set (Rublee et al. 2011)",
+      "sourceQuote": "ORB outperforms SIFT and SURF on the outdoor dataset.",
+      "sourceLocator": "§4 real-world test (inlier table)",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "at the cost of SURF's continuous scale estimate",
+      "sourceQuote": "a scale pyramid of the image, and produce FAST features",
+      "sourceLocator": "§3.1",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
       "id": "c042",
       "claim": "SURF carries a continuous scale σ per keypoint via quadratic interpolation in (x, y, σ) across the box-filter response stack",
       "sourceQuote": "image space with the method proposed by Brown et al.",
@@ -338,6 +378,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c047",
+      "claim": "Rublee et al. report that ORB's descriptor performs as well as SIFT's and better than SURF's on their tasks, so a larger float descriptor is not borne out as an advantage in their tests.",
+      "sourceQuote": "Our descriptor performs as well as SIFT on these tasks (and",
+      "sourceLocator": "§1 Introduction",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
       "id": "c048",
       "claim": "ORB is roughly an order of magnitude faster than SURF on the same CPU at 640×480",
       "sourceQuote": "than SURF, and over two orders faster than SIFT.",
@@ -359,6 +407,14 @@
       "sourceQuote": "computed with four array references",
       "sourceLocator": "Viola-Jones §2.1",
       "sourceId": "viola2001-detector",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "fast_hessian D_xx = box(x−half..x+half, y−lobe+1..y+lobe−1) − 3·box(x−lobe/2..x+lobe/2, y−lobe+1..y+lobe−1); D_yy transposed (lobe = l/3, half = l/2)",
+      "sourceQuote": "The 9 × 9 box ﬁlters in Fig. 1 are approximations for Gaussian second order",
+      "sourceLocator": "§3 Fig. 1 (PDF p.5)",
+      "sourceId": "bay2006-surf",
       "quoteVerified": true
     },
     {
@@ -400,6 +456,14 @@
       "sourceLocator": "Title page",
       "sourceId": "bay2006-surf",
       "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Rotation invariance is approximate: matching peaks at multiples of 90° and drops in between, lowest near 45°, 135°, … — a quantisation effect Rublee et al. attribute to SURF's Haar-wavelet composition (Rublee et al. 2011, Fig. 7).",
+      "sourceQuote": "outperforms SURF, which shows quantization effects at 45-",
+      "sourceLocator": "Rublee 2011 §4, Fig. 7 (PDF p.6)",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -422,6 +486,33 @@
       "note": "Joint detector+descriptor times U-SURF 255 ms vs SURF 354 ms: (354−255)/354 = 28% time reduction (a 1.39× speed-up). Correct as a time reduction; 'speed gain' is loose wording."
     },
     {
+      "id": "c031",
+      "claim": "Detector cost is O(N) pixels per scale layer, independent of filter size, because each box-filter response is a fixed number of rectangle sums (two for D_xx/D_yy, four for D_xy), each four integral-image lookups regardless of l",
+      "sourceQuote": "it only takes four additions to calculate the sum of the intensities",
+      "sourceLocator": "§2 p.4",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true,
+      "note": "Fixed. Each rectangle sum is four lookups (source). The code uses 2 rectangles for D_xx/D_yy and 4 for D_xy, so the per-pixel cost is constant in l and O(N) per layer. Correct."
+    },
+    {
+      "id": "c034",
+      "claim": "Adjacent filter sizes are far apart in scale (σ = 1.2 → 2.0 in the first octave), which is why sub-scale interpolation matters (Bay et al. §3)",
+      "sourceQuote": "pecially important in our case, as the diﬀerence in scale between",
+      "sourceLocator": "§3 p.5-6",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true,
+      "note": "Fixed. σ scales linearly with filter size (27×27 ↔ 3×1.2 = 3.6), so 15×15 ↔ 1.2·15/9 = 2.0. Correct; the source's reason for interpolation is reproduced."
+    },
+    {
+      "id": "c044",
+      "claim": "Use SURF when downstream geometry needs a continuous per-keypoint scale (editorial guidance; ORB also assigns a discrete scale).",
+      "sourceQuote": "image space with the method proposed by Brown et al.",
+      "sourceLocator": "Bay §3 p.5; Rublee §3.1",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true,
+      "note": "Fixed. The guidance now follows directly from the two sourced facts (SURF interpolates scale; ORB detects per pyramid level), is labelled editorial, and no longer names untested applications."
+    },
+    {
       "id": "c046",
       "claim": "On graffiti-style monochromatic regions with sparse corners but visible blobs (illumination gradients, painted shapes), SURF localises keypoints where ORB does not",
       "sourceQuote": "keypoints like SIFT tend to be better on graffiti-",
@@ -442,78 +533,8 @@
   ],
   "findings": [
     {
-      "id": "c007",
-      "claim": "an empirical balancing factor that compensates for the difference in lobe weights (notes: 'empirical balancing'; 'The factor 0.9 ≈ ratio of Frobenius norms of the lobes')",
-      "location": "Algorithm, definition Approximated Hessian determinant; frontmatter notes",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "but we need to further balance the relative weights in the expression for the",
-      "sourceLocator": "§3, p.5",
-      "sourceId": "bay2006-surf",
-      "quoteVerified": true,
-      "note": "Page calls 0.9 an empirical factor / a ratio of the lobes' Frobenius norms. Source (PDF p.5) computes it as |Lxy(1.2)|_F |Dxx(9)|_F / (|Lxx(1.2)|_F |Dxy(9)|_F) = 0.912... ≈ 0.9, a ratio of whole-kernel Frobenius norms of the Gaussian second derivatives and box filters at σ=1.2 / 9×9, not an empirical tuning and not a per-lobe ratio.",
-      "proposedFix": "Replace with: 'balancing factor 0.9 ≈ |L_xy(1.2)|_F |D_xx(9)|_F / (|L_xx(1.2)|_F |D_xy(9)|_F) = 0.912, a ratio of Frobenius norms of the Gaussian and box-filter kernels'.",
-      "resolution": null
-    },
-    {
-      "id": "c024",
-      "claim": "v = (Σ d_x, Σ |d_x|, Σ d_y, Σ |d_y|)",
-      "location": "Algorithm definition Sub-region descriptor vector; step 9; notes",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "v = ( dx , dy , |dx |, |dy |)",
-      "sourceLocator": "§4.2 p.7 (confirmed on PDF page)",
-      "sourceId": "bay2006-surf",
-      "quoteVerified": true,
-      "note": "Page orders the components (Σdx, Σ|dx|, Σdy, Σ|dy|); source orders them (Σdx, Σdy, Σ|dx|, Σ|dy|). Same content, different layout of the 64-D vector.",
-      "proposedFix": "Write v = (Σ d_x, Σ d_y, Σ |d_x|, Σ |d_y|) in the definition, step 9 and notes.",
-      "resolution": null
-    },
-    {
-      "id": "c031",
-      "claim": "Detector cost is O(N) pixels per scale layer, independent of filter size, because each box-filter response is four integral-image lookups regardless of l",
-      "location": "Remarks bullet 1",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "it only takes four additions to calculate the sum of the intensities",
-      "sourceLocator": "§2 p.4",
-      "sourceId": "bay2006-surf",
-      "quoteVerified": true,
-      "note": "O(N) per layer and size independence are correct, but four lookups give one rectangle sum. A D_xx/D_yy response needs two rectangles (8 lookups) and D_xy four (16), as the page's own code shows.",
-      "proposedFix": "'... because each box-filter response is a fixed number of rectangle sums (two for D_xx/D_yy, four for D_xy), each four integral-image lookups regardless of l.'",
-      "resolution": null
-    },
-    {
-      "id": "c033",
-      "claim": "the Laplacian-sign index halves the candidate set for nearest-neighbour matching by polarity",
-      "location": "Remarks bullet 2",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Source only says the sign 'allows for faster matching and gives a slight increase in performance'; halving assumes an equal bright/dark blob split, which no source states.",
-      "proposedFix": "'... restricts matching to features of the same contrast polarity, which speeds matching (Bay et al. §4.2).'",
-      "resolution": null
-    },
-    {
-      "id": "c034",
-      "claim": "Box-filter quantisation in scale σ is roughly ±0.1 at the smallest scales; sub-scale quadratic refinement partially absorbs this",
-      "location": "Remarks bullet 3",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "pecially important in our case, as the diﬀerence in scale between",
-      "sourceLocator": "§3 p.5-6",
-      "sourceId": "bay2006-surf",
-      "quoteVerified": true,
-      "note": "Source stresses the opposite: scale interpolation is 'especially important ... as the difference in scale between the first layers of every octave is relatively large'. The first-octave steps are σ = 1.2, 2.0, 2.8, 3.6 (Δσ = 0.8; 1.2×15/9 = 2.0), and coarser in later octaves; ±0.1 has no source.",
-      "proposedFix": "Replace with: 'Adjacent filter sizes are far apart in scale (σ = 1.2 → 2.0 in the first octave), which is why sub-scale interpolation matters (Bay et al. §3).'",
-      "resolution": null
-    },
-    {
       "id": "c036",
-      "claim": "Integral-image precision must be 64-bit for image dimensions beyond approximately 4100×4100 pixels; 32-bit unsigned overflows on the cumulative sum at 8-bit input",
+      "claim": "Implementation note (not from the paper): at 8-bit input a 32-bit unsigned cumulative sum overflows beyond approximately 4100×4100 pixels, so use 64-bit or wrapping arithmetic.",
       "location": "Remarks bullet 4",
       "verdict": "not-in-source",
       "category": "implementation-detail",
@@ -521,78 +542,8 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No source states this. Arithmetic is right (255·4104² ≈ 2^32), but 'must be 64-bit' is overstated: wrapping u32 arithmetic still gives exact rectangle sums while each rectangle's sum is < 2^32. The page's own snippet also casts u32 to i32 and subtracts with non-wrapping ops, which overflow (panic in debug) once integral values pass 2^31 (≈2900×2900 at 8-bit).",
-      "proposedFix": "Attribute it as an implementation note ('use 64-bit or wrapping arithmetic') or remove it.",
-      "resolution": null
-    },
-    {
-      "id": "c040",
-      "claim": "at comparable inlier rates on textured outdoor scenes",
-      "location": "Remarks bullet 7",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "ORB outperforms SIFT and SURF on the outdoor dataset.",
-      "sourceLocator": "§4 real-world test (inlier table)",
-      "sourceId": "rublee2011-orb",
-      "quoteVerified": true,
-      "note": "Page says comparable inlier rates on textured outdoor scenes. Source: inlier rates are comparable on the indoor textured magazines set (ORB 36.2% vs SURF 38.3%); on the outdoor Boat set ORB clearly beats SURF (45.8% vs 28.6%).",
-      "proposedFix": "'... at comparable inlier rates on textured indoor scenes and higher ones on the outdoor set (Rublee et al. 2011)'.",
-      "resolution": null
-    },
-    {
-      "id": "c041",
-      "claim": "at the cost of SURF's continuous scale estimate and float descriptor capacity",
-      "location": "Remarks bullet 7",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "Our descriptor performs as well as SIFT on these tasks (and",
-      "sourceLocator": "§1 Introduction",
-      "sourceId": "rublee2011-orb",
-      "quoteVerified": true,
-      "note": "Source: ORB's descriptor 'performs as well as SIFT on these tasks (and better than SURF)'; in the rotation test SIFT outperforms SURF and ORB is best. No source shows a loss of matching performance from giving up SURF's float descriptor. The scale part is supported (ORB uses a discrete pyramid).",
-      "proposedFix": "Drop 'and float descriptor capacity', or say it is not borne out by Rublee et al.'s tests.",
-      "resolution": null
-    },
-    {
-      "id": "c044",
-      "claim": "Use SURF when downstream geometry — wide-baseline reconstruction, scale-precise stitching — needs an explicit per-keypoint scale",
-      "location": "When to choose SURF over ORB — Subpixel scale",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No cached source evaluates either method for wide-baseline reconstruction or stitching precision as a function of scale accuracy; ORB also assigns each keypoint an explicit (discrete) scale.",
-      "proposedFix": "Present as editorial guidance, or drop the specific applications.",
-      "resolution": null
-    },
-    {
-      "id": "c047",
-      "claim": "SURF's float-valued Haar-wavelet responses retain more discriminative information per keypoint, helping in dense or repetitive scenes where binary tests collide. Use SURF when descriptor capacity dominates the decision",
-      "location": "When to choose SURF over ORB — Descriptor capacity",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "Our descriptor performs as well as SIFT on these tasks (and",
-      "sourceLocator": "§1 Introduction",
-      "sourceId": "rublee2011-orb",
-      "quoteVerified": true,
-      "note": "Page claims SURF's descriptor is more discriminative than ORB's. The only head-to-head source says the reverse: ORB is 'better than SURF' on its tasks, and wins the rotation and outdoor inlier tests. No source tests dense or repetitive scenes, fine-grained recognition or retrieval.",
-      "proposedFix": "Remove the paragraph, or restate it as an untested expectation that Rublee et al.'s results contradict.",
-      "resolution": null
-    },
-    {
-      "id": "c052",
-      "claim": "fast_hessian D_xx / D_yy box geometry: dxx = box(x−l+1..x+l−1, y−lobe..y+lobe) − 3·box(x−lobe+1..x+lobe−1, y−lobe..y+lobe); dyy symmetric",
-      "location": "Implementation code",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "The 9 × 9 box ﬁlters in Fig. 1 are approximations for Gaussian second order",
-      "sourceLocator": "§3 Fig. 1 (PDF p.5)",
-      "sourceId": "bay2006-surf",
-      "quoteVerified": true,
-      "note": "Fig. 1 D_yy for l=9 is 5 wide × 9 tall with lobes +1/−2/+1 of height 3 (zero-sum). The page's code (simulated, l=9) builds D_xx over x∈[−8,8], y∈[−3,3] (17×7) with a −2 centre band 5 px wide, and D_yy as the transpose. The stencil goes past the 9×9 support, has the wrong lobe widths, and sums to 14, not 0, so it responds to uniform intensity. `half` is computed but never used. Correct (lobe = l/3, half = l/2): dxx = box(x−half, y−lobe+1, x+half, y+lobe−1) − 3·box(x−lobe/2, y−lobe+1, x+lobe/2, y+lobe−1); dyy transposed.",
-      "proposedFix": "Use dxx = box_sum(x-half, y-lobe+1, x+half, y+lobe-1) - 3*box_sum(x-lobe/2, y-lobe+1, x+lobe/2, y+lobe-1) and the transposed dyy.",
+      "note": "Now explicitly attributed as an implementation note, as proposed. Arithmetic is correct: 255·4104² ≈ 2^32. The snippet's box_sum still uses non-wrapping i32 subtraction (see c051), which is fine in release but panics in debug past 2^31.",
+      "proposedFix": null,
       "resolution": null
     },
     {
@@ -638,17 +589,6 @@
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "Rublee et al. report that SURF shows quantisation effects at 45° in-plane rotations because its orientation and descriptor are built from Haar wavelets, and they call its block-pattern orientation a poor approximation. The page says 'rotation-invariant' with no qualification.",
-      "location": "Remarks (rotation-invariance / U-SURF bullet)",
-      "sourceQuote": "outperforms SURF, which shows quantization effects at 45-",
-      "sourceLocator": "Rublee 2011 §4, Fig. 7",
-      "sourceId": "rublee2011-orb",
-      "proposedFix": "Add: 'Rotation invariance is approximate; matching dips at 45° multiples because the descriptor is built from axis-aligned Haar wavelets (Rublee et al. 2011, Fig. 7).'",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 4, first pass"
+  "omissions": [],
+  "runNote": "batch 4, after two fix rounds"
 }

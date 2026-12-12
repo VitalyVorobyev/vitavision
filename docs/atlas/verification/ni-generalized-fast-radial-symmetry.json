@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "5c77527cf6bac0b2ec2c1cf593ed4f8aee66283249613b2b905ee1c57d7550a0",
+  "pageHash": "c413446b976a4b5a428fd4524d3fd7f906d16a4499bda78cc7bab157d13c83b0",
   "sources": [
     {
       "id": "ni2012-gfrs",
@@ -30,10 +30,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 19,
+    "match": 26,
     "derived": 5,
-    "mismatch": 2,
-    "not-in-source": 7,
+    "mismatch": 0,
+    "not-in-source": 2,
     "unverifiable": 0
   },
   "matches": [
@@ -62,6 +62,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c004",
+      "claim": "$M = \\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$ 'denote[s] the 90° rotation that relates the tangent and normal spaces of the unit circle (the sign is immaterial because votes are cast at $p \\pm$ offset)'; '$G^{-1}$ maps the ellipse tangent to the circle tangent, $M$ rotates it to the circle normal, and $G$ maps that to the ellipse voting direction, while $M^{-1}$ first turns the image gradient $g(p)$, a normal estimate, into a tangent estimate (Sec. 2.2, Eqs. 8–9)'",
+      "sourceQuote": "second from the fact that M relates the tangent and",
+      "sourceLocator": "Sec. 2.2, proof of Prop. 3 and Eq. (8), p.3",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true
+    },
+    {
       "id": "c008",
       "claim": "$p^{\\pm}(p) = p \\pm \\mathrm{round}(\\hat V/\\|\\hat V\\| \\cdot n)$ replace the FRS votes $p \\pm \\mathrm{round}(g/\\|g\\| \\cdot n)$",
       "sourceQuote": "and modify the voting scheme as described by Eqs (1)",
@@ -74,6 +82,22 @@
       "claim": "$S_{n,G_i} = F_{n,G_i} * A_{n,G_i}$ with $F = \\frac{M}{k_n}(\\frac{|\\tilde O|}{k_n})^\\alpha$, $\\tilde O$ the clipped orientation projection",
       "sourceQuote": "the radial strictness parameter, and kn is a scaling fac-",
       "sourceLocator": "Sec. 2.1, Eqs. (3)-(5), p.3 (confirmed on rendered PDF)",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "'Following FRST's sum over ranges (Loy and Zelinsky), the per-$G_i$ response is written as a sum over radii (the GFRS paper itself describes one response map per $G_i$ and does not state how $n$ relates to $G_i$)': $S_{G_i} = \\sum_{n\\in N} S_{n,G_i}$",
+      "sourceQuote": "The full transform is defined as the sum of the symmetry contributions over",
+      "sourceLocator": "Sec. 2, Eq. (3) (ECCV 2002 cache)",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "'Cost is linear in the image size $K$ per sampled $G_i$ (the paper reports about 20 ms per $G_i$ against about 16 ms for FRS on a 375×250 image), so $O(K\\cdot|\\{G_i\\}|)$ in total; the radius loop below is the FRST construction and its coupling to $G_i$ is not specified in the paper' (Goal; Remarks bullet 1 repeats it)",
+      "sourceQuote": "each sampled affine transform, Gi , to generate a re-",
+      "sourceLocator": "Sec. 3.3, p.4",
       "sourceId": "ni2012-gfrs",
       "quoteVerified": true
     },
@@ -151,8 +175,32 @@
     },
     {
       "id": "c024",
-      "claim": "'with camera-geometry priors available (surveillance, fixed-magnification scanners) the grid collapses toward the FRS 1-D scale space and the runtime multiplier approaches 1'",
+      "claim": "'with camera-geometry priors available (e.g. known camera height and viewing angle in a static surveillance or traffic camera) the grid collapses toward the FRS 1-D scale space and the runtime multiplier approaches 1'",
       "sourceQuote": "reduces to almost the same sampling set size as FRS",
+      "sourceLocator": "Sec. 3.3, p.4",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "'The paper reports effective detection of touching/overlapping nuclei (Sec. 3.2); GFRS outputs centres plus ellipse parameters, not segmentations.'",
+      "sourceQuote": "various shapes, even in challenging cases of touch-",
+      "sourceLocator": "Sec. 3.2, p.4",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "'The paper calls GFRS invariant to bounded perspective, but that invariance is achieved by sampling a discrete $(\\theta, a, b)$ grid rather than by a local fitting process as in Harris-Affine; coverage therefore depends on grid design.'",
+      "sourceQuote": "of the 3D parameter space of A(2), compute the GFRS",
+      "sourceLocator": "Sec. 2.2 after Eq. (11), p.4; Sec. 1.1, p.2; Abstract",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "'The paper states GFRS is highly parallelizable (as is FRS), so multicore-CPU/GPU implementations can make it practically real-time (Sec. 3.3).'",
+      "sourceQuote": "(as is FRS), multicore-CPU/ GPU targeted implemen-",
       "sourceLocator": "Sec. 3.3, p.4",
       "sourceId": "ni2012-gfrs",
       "quoteVerified": true
@@ -188,6 +236,14 @@
       "sourceLocator": "References [1], p.5",
       "sourceId": "ni2012-gfrs",
       "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "notes: 'M … is the 90° rotation between tangent and normal spaces of the unit circle'",
+      "sourceQuote": "second from the fact that M relates the tangent and",
+      "sourceLocator": "Sec. 2.2, proof of Prop. 3, p.3",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -220,12 +276,12 @@
     },
     {
       "id": "c014",
-      "claim": "'up to $144$ hypotheses' / 'The histopathology nuclei detector uses up to 144 samples'",
+      "claim": "'The histopathology nuclei detector samples a grid of up to 144 combinations (the paper states 50 to 200 sampled parameters per image)'; notes 'up to 144 hypotheses'",
       "sourceQuote": "eter values: a=[6, 8, 10, 12, 14, 16], b=[4, 6, 8], θ",
       "sourceLocator": "Sec. 3.2, p.4",
       "sourceId": "ni2012-gfrs",
       "quoteVerified": true,
-      "note": "6 × 3 × 8 = 144. Correct; the full product is exactly 144, and pairs with a = b (6,6) and (8,8) make θ redundant. Sec. 3.3 separately says 'The number of parameters sampled from 3d affine space for each image varies from 50 to 200', which the page does not mention."
+      "note": "6 × 3 × 8 = 144. Correct. The 50–200 figure is in the source ('The number of parameters sampled from 3d affine' / 'space for each image varies from 50 to 200', Sec. 3.3), but it is stated generally in the complexity section, not specifically for the nuclei detector. Its placement in parentheses is acceptable."
     },
     {
       "id": "c023",
@@ -239,64 +295,8 @@
   ],
   "findings": [
     {
-      "id": "c004",
-      "claim": "$M = \\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$ is 'the 90° rotation that relates an ellipse tangent to the inward normal direction'; 'the chain $G M G^{-1}$ maps the circular-symmetry voting direction back through the ellipse parametrisation, and $M^{-1}$ accounts for the fact that the image gradient $g(p)$ already estimates the local normal rather than the tangent'",
-      "location": "# Algorithm symbol list line 53; definition Corrected voting direction line 75; sources.notes",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "second from the fact that M relates the tangent and",
-      "sourceLocator": "Sec. 2.2, proof of Prop. 3 and Eq. (8), p.3",
-      "sourceId": "ni2012-gfrs",
-      "quoteVerified": true,
-      "note": "M's value matches Eq. (8). But in the paper M acts on the CIRCLE tangent T_p (V_q = G·N_p = G·M·T_p = G·M·G^{-1}·T_q), not on the ellipse tangent; on the ellipse the tangent-to-voting-direction map is G M G^{-1}. The M^{-1} explanation (g estimates the normal, M^{-1} turns it into a tangent estimate for Eq. 8) is consistent with Eqs. (8)-(9). Sign: with T_p = ∂φ p = (−sin φ, cos φ), M·T_p = (cos φ, sin φ), which points outward, while Prop. 2 defines N_p = c − p(φ) (inward); the paper's sign convention is internally loose. This is harmless because FRS votes at both p±, but the page's 'inward' is not reproduced by the stated M.",
-      "proposedFix": "Line 53: 'M = [[0,1],[-1,0]] denotes the 90° rotation that relates the tangent and normal spaces of the unit circle (sign immaterial since votes are cast at p ± offset)'; line 75: 'G^{-1} maps the ellipse tangent to the circle tangent, M rotates it to the circle normal, G maps that to the ellipse voting direction; M^{-1} first turns the gradient (a normal estimate) into a tangent estimate.'",
-      "resolution": null
-    },
-    {
-      "id": "c010",
-      "claim": "$S_{G_i} = \\sum_{n \\in N} S_{n,G_i}$: a separate radius set $N$ is looped inside each $G_i$ and summed (also Procedure step 3.4)",
-      "location": "definition Per-G_i FRS response; ## Procedure step 3.4",
-      "verdict": "not-in-source",
-      "category": "equation",
-      "sourceQuote": null,
-      "sourceLocator": "Sec. 2.2 after Eq. (11), p.4; Sec. 3.3",
-      "sourceId": "ni2012-gfrs",
-      "quoteVerified": null,
-      "note": "The radius sum S = Σ_n S_n is FRST's (loy2003-frst Eq. 3: 'The full transform is defined as the sum of the symmetry contributions over all the ranges considered'), but GFRS never says it sums over a radius set per G. The GFRS paper says 'each value of G provides us with a response map, which captures evidence for ellipses of that particular size, shape, and orientation' and 'it takes around 20ms for each sampled affine transform, Gi, to generate a response map'. G already carries size: a, b are pixel semi-axes, a = 6..16, b = 4..8. A second radius set N on top of the (a,b) grid parametrises scale twice. How n relates to G in Eqs. (10)-(11) is left unstated in the paper.",
-      "proposedFix": "Drop the Σ_n over an independent radius set, or state explicitly that how n is tied to G_i is not specified by the paper (one response map per G_i in the source), and label the nested radius loop as an implementation choice.",
-      "resolution": null
-    },
-    {
-      "id": "c011",
-      "claim": "Cost is $O(K \\cdot |N| \\cdot |\\{G_i\\}|)$; 'The per-$G_i$ accumulation is $O(K\\cdot|N|)$, identical to FRS; the grid is the sole additional multiplier'",
-      "location": "# Goal last sentence; # Remarks bullet 1",
-      "verdict": "not-in-source",
-      "category": "figure",
-      "sourceQuote": null,
-      "sourceLocator": "Sec. 3.3 and Sec. 4, p.4-5",
-      "sourceId": "ni2012-gfrs",
-      "quoteVerified": null,
-      "note": "The source states linear cost in image size per sampled G: 'it takes around 20ms for each sampled affine transform, Gi , to generate a re-' / 'sponse map for a 375x250 image (~16ms for FRS).' and 'ance while retaining linear complexity in image size.' That gives O(K·|{G_i}|). The |N| factor depends on the nested-radius structure flagged in c010, which the source does not describe. 'Identical to FRS' is fine asymptotically, but the paper measures about 20 ms vs about 16 ms.",
-      "proposedFix": "State the cost as linear in K per sampled G_i (paper: ~20 ms per G_i vs ~16 ms for FRS on 375×250), total O(K·|{G_i}|); drop |N| unless the radius loop is attributed as an implementation choice.",
-      "resolution": null
-    },
-    {
-      "id": "c017",
-      "claim": "'an isotropic kernel over-smooths along the minor axis and under-smooths along the major axis for elongated ellipses'",
-      "location": "definition Per-G_i FRS response, line 112",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "ni2012-gfrs",
-      "quoteVerified": null,
-      "note": "The paper only says the kernel is chosen to match θ, a, b because the voting deviation is proportional to ||V||. The over/under-smoothing statement is the page's own inference.",
-      "proposedFix": "Remove, or mark as an editorial inference.",
-      "resolution": null
-    },
-    {
       "id": "c025",
-      "claim": "'Degradation as the true $(\\theta,a,b)$ moves away from the nearest sampled $G_i$ is smooth, not catastrophic — … attenuated, possibly displaced peak — but targets whose parameters fall outside the sampled range are missed silently'",
+      "claim": "'The paper reports no analysis of off-grid degradation; as an editorial expectation, a target whose parameters lie between samples may yield an attenuated or displaced peak, and targets outside the sampled range are likely missed.'",
       "location": "# Remarks bullet 2",
       "verdict": "not-in-source",
       "category": "other",
@@ -304,27 +304,13 @@
       "sourceLocator": null,
       "sourceId": "ni2012-gfrs",
       "quoteVerified": null,
-      "note": "The paper reports no analysis of off-grid degradation. The nearest relevant statement is 'the range of scales of the sampling points from A(2) is chosen to not target very small objects' (Sec. 3.1).",
-      "proposedFix": "Mark as editorial expectation, or remove the 'smooth, not catastrophic' characterisation.",
-      "resolution": null
-    },
-    {
-      "id": "c026",
-      "claim": "'Fragmented or touching ellipse boundaries (e.g. overlapping nuclei) produce diffuse rather than peaked responses; the method localises ellipse centres but does not segment overlapping structures'",
-      "location": "# Remarks bullet 4",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "various shapes, even in challenging cases of touch-",
-      "sourceLocator": "Sec. 3.2, p.4",
-      "sourceId": "ni2012-gfrs",
-      "quoteVerified": true,
-      "note": "The source says the opposite for overlapping nuclei: 'observe that GFRS can effectively detect nuclei with various shapes, even in challenging cases of touching/overlapping nuclei.' The page presents overlapping nuclei as a failure regime. The 'does not segment' half is fair: the paper presents the ellipse as side information 'to facilitate follow-up processing and analysis for segmentation'.",
-      "proposedFix": "Remove 'overlapping nuclei' as a failure example; say instead 'the paper reports effective detection of touching/overlapping nuclei; GFRS outputs centres plus ellipse parameters, not segmentations'.",
+      "note": "Fixed in substance: the statement is now explicitly labelled an editorial expectation, and 'the paper reports no analysis' is accurate (none in the cache). It is still not a source statement, so the verdict stays not-in-source, but it is acceptable as labelled.",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c027",
-      "claim": "'Failure regime: severe perspective foreshortening or out-of-plane rotation that places the true ellipse parameters outside the sampled $A(2)$ grid causes the method to miss detections silently'",
+      "claim": "'Failure regime (an inference from the paper's \"bounded perspective\" scope, not a reported analysis): perspective foreshortening beyond the sampled $A(2)$ grid would be missed.'",
       "location": "# Remarks bullet 4",
       "verdict": "not-in-source",
       "category": "other",
@@ -332,39 +318,11 @@
       "sourceLocator": null,
       "sourceId": "ni2012-gfrs",
       "quoteVerified": null,
-      "note": "The paper restricts the claim to 'invariant to (bounded) cases of perspective projection' but reports no failure analysis. Reasonable inference, not a source statement.",
-      "proposedFix": "Phrase as an inference from the 'bounded perspective' scope.",
-      "resolution": null
-    },
-    {
-      "id": "c028",
-      "claim": "'GFRS is a hypothesis-search detector over a discrete affine grid, not an invariant detector in the SIFT / Harris-Affine sense … there is no analytic guarantee that an arbitrary affine distortion within the bounded-perspective assumption will be covered'",
-      "location": "# Remarks bullet 5",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": "Sec. 1.1, p.2; Abstract",
-      "sourceId": "ni2012-gfrs",
-      "quoteVerified": null,
-      "note": "The paper does contrast GFRS with Harris-Affine/Hessian-Affine ('These detectors only use the very local differential properties of the image. GFRS uses the local differential image properties but agglomerates them using an underlying elliptical model'). But it explicitly calls GFRS 'invariant to (bounded) cases of perspective projection', which the page's 'not an invariant detector' framing contradicts in tone. The 'no analytic guarantee' statement is editorial.",
-      "proposedFix": "Phrase as: 'the paper calls GFRS invariant to bounded perspective, but that invariance is achieved by sampling a discrete (θ, a, b) grid rather than by local affine normalisation as in Harris-Affine.'",
-      "resolution": null
-    },
-    {
-      "id": "c029",
-      "claim": "'The per-$G_i$ accumulations are mutually independent and trivially data-parallel; parallelising across the grid reduces wall-clock time proportionally to the number of available cores without any synchronisation overhead'",
-      "location": "# Remarks bullet 6",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": "Sec. 3.3, p.4",
-      "sourceId": "ni2012-gfrs",
-      "quoteVerified": null,
-      "note": "The source only says 'Since GFRS is highly parallelizable (as is FRS), multicore-CPU/ GPU targeted implementations can make the algorithm practically real-time.' Linear speed-up 'without any synchronisation overhead' is not stated, and the final per-pixel max over the stack is a reduction that does need synchronisation.",
-      "proposedFix": "Replace with the paper's claim: highly parallelizable across G_i; multicore/GPU implementations can be practically real-time.",
+      "note": "Fixed in substance: now labelled an inference. The scope phrase is in the source ('FRS transform to make it invariant to (bounded) cases', Abstract). The verdict stays not-in-source as an inference, but it is acceptable as labelled.",
+      "proposedFix": null,
       "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "batch 4, first pass"
+  "runNote": "batch 4, after two fix rounds"
 }

@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "20a65ceee9581512e5081dd5067eb941e95e2a36ba7d57de468a418d10a9a880",
+  "pageHash": "b23b06e442990f8bd2ff0f70b9711e144e514eb909cbe3879640e39978290bfa",
   "sources": [
     {
       "id": "rublee2011-orb",
@@ -54,24 +54,14 @@
       "id": "lowe2004-sift",
       "cacheFile": "docs/papers/.cache/lowe2004-sift.pdf",
       "cacheHash": "1353e3b23429c20b5245094f3d2132dc48a867c0c90263e12b2aabcf316b5184"
-    },
-    {
-      "id": "crow1984-summed-area",
-      "cacheFile": "docs/papers/.cache/crow1984-summed-area.txt",
-      "cacheHash": "507337b4f369dcf01812ef20615b7a83ffbc87c5481362eaf938e6ae1fde36b5"
-    },
-    {
-      "id": "crow1984-summed-area",
-      "cacheFile": "docs/papers/.cache/crow1984-summed-area.pdf",
-      "cacheHash": "cefc3e62a00b751fe33c953b598b02ef97a1a5e24f807886ccd96d89e97b63fd"
     }
   ],
-  "status": "verified-with-findings",
+  "status": "verified",
   "counts": {
-    "match": 38,
+    "match": 51,
     "derived": 2,
-    "mismatch": 6,
-    "not-in-source": 7,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 0
   },
   "matches": [
@@ -108,6 +98,30 @@
       "quoteVerified": true
     },
     {
+      "id": "c005",
+      "claim": "run the FAST-9 segment test with threshold t set low enough to produce more than N candidate keypoints ... retain the top N candidates ranked by R_H (the paper applies the Harris filtering at each pyramid level)",
+      "sourceQuote": "For a target number N of keypoints, we first set the",
+      "sourceLocator": "§3.1",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "m_{pq} = \\sum_{x^2 + y^2 \\le r^2} x^p y^q I(x, y), x, y ∈ [-r, r] — moments over the circular region of radius r",
+      "sourceQuote": "maining within a circular region of radius r",
+      "sourceLocator": "§3.2, after Eq. 3",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Let r denote the radius of the circular orientation region, with x, y ∈ [-r, r]; the paper sets r to the patch size, and r = 15, matching the 31×31 descriptor patch, is the usual choice (notes: radius r chosen as the patch size, x, y ∈ [−r, r])",
+      "sourceQuote": "choose r to be the patch size, so that that x and y run from",
+      "sourceLocator": "§3.2",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
       "id": "c008",
       "claim": "C = (m10/m00, m01/m00) (Eq. 2)",
       "sourceQuote": "and with these moments we may find the centroid:",
@@ -136,6 +150,14 @@
       "claim": "discretised to 2π/30 (12°) increments via a precomputed lookup table — 30 LUT entries; quantised to the nearest of 30 bins",
       "sourceQuote": "We discretize the angle to increments of 2π/30 (12 de-",
       "sourceLocator": "§4.1 Steered BRIEF",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "For each surviving keypoint, accumulate m00, m10, m01 by summing over the circular region of radius r.",
+      "sourceQuote": "maining within a circular region of radius r",
+      "sourceLocator": "§3.2",
       "sourceId": "rublee2011-orb",
       "quoteVerified": true
     },
@@ -183,6 +205,14 @@
       "id": "c018",
       "claim": "w_p = 31 ... w_t = 5",
       "sourceQuote": "as wp = 31 and the width of the test sub-window as wt = 5,",
+      "sourceLocator": "§4.3",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "The candidate test pool is drawn from the (w_p − w_t)^2 = 676 possible 5×5 sub-window positions inside the 31×31 patch.",
+      "sourceQuote": "then we have N = (wp − wt )2 possible sub-windows.",
       "sourceLocator": "§4.3",
       "sourceId": "rublee2011-orb",
       "quoteVerified": true
@@ -248,6 +278,14 @@
       "claim": "The defining property is a rotation-invariant binary descriptor pipeline (oFAST + rBRIEF)",
       "sourceQuote": "rotation invariant and resistant to noise.",
       "sourceLocator": "Abstract",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "operates at video rate in a single CPU thread (about 15 ms per 640×480 frame on an i7)",
+      "sourceQuote": "in a single thread running on an Intel i7 2.8 GHz processor:",
+      "sourceLocator": "§6.1",
       "sourceId": "rublee2011-orb",
       "quoteVerified": true
     },
@@ -348,8 +386,32 @@
       "quoteVerified": true
     },
     {
+      "id": "c042",
+      "claim": "a keypoint's scale is the pyramid level at which it was detected (and survived Harris top-N filtering)",
+      "sourceQuote": "(filtered by Harris) at each level in the pyramid.",
+      "sourceLocator": "§3.1",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Naively rotating the BRIEF test set collapses descriptor variance: the PCA eigenvalues of steered BRIEF are uniformly lower than BRIEF's (Fig. 4 of the paper), so it is less discriminative.",
+      "sourceQuote": "icantly lower variance, however, since the eigenvalues are",
+      "sourceLocator": "§4.2, Fig. 4",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
       "id": "c044",
       "claim": "The greedy decorrelated selection is what restores the variance",
+      "sourceQuote": "To recover from the loss of variance in steered BRIEF,",
+      "sourceLocator": "§4.3",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "steering alone costs variance and discriminability, and the learned offset table recovers it",
       "sourceQuote": "To recover from the loss of variance in steered BRIEF,",
       "sourceLocator": "§4.3",
       "sourceId": "rublee2011-orb",
@@ -360,6 +422,38 @@
       "claim": "ORB is in-plane rotation invariant only",
       "sourceQuote": "We would like to allow BRIEF to be invariant to in-plane",
       "sourceLocator": "§4.1 Steered BRIEF",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "orientation compensates only in-plane rotation, and viewpoint robustness comes from the descriptor's tolerance, not from explicit modelling",
+      "sourceQuote": "including robustness to lighting, blur, and perspective dis-",
+      "sourceLocator": "§2 Related Work (Descriptors)",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "The paper lists as future work per-keypoint scale from depth cues, tuning the number of octaves, and GPU/SSE optimisation (§7).",
+      "sourceQuote": "depth cues, tuning the number of octaves, etc.. Future work",
+      "sourceLocator": "§7 Conclusion",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "box_sum on a zero-padded (w+1)×(h+1) integral image (ii[y*stride+x] = sum of pixels with row < y, col < x): x0 = cx − r, y0 = cy − r, x1 = cx + r + 1, y1 = cy + r + 1; returns the (2r+1)×(2r+1) = 5×5 window sum",
+      "sourceQuote": "ing an integral image, where each test point is a 5 × 5 sub-",
+      "sourceLocator": "§4.1",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "compute τ_i as a single integer comparison of the sub-window sums (equal areas, so equivalent to comparing means; this implementation convention assumes every steered sub-window lies inside the image, and keypoints that violate this are skipped); code: s1 < s2, no clamping",
+      "sourceQuote": "1 : p(x) < p(y)",
+      "sourceLocator": "§4.1 Eq. 4",
       "sourceId": "rublee2011-orb",
       "quoteVerified": true
     },
@@ -400,190 +494,7 @@
       "note": "256/64 = 4: correct. Word layout itself is an implementation choice."
     }
   ],
-  "findings": [
-    {
-      "id": "c005",
-      "claim": "run the FAST-9 segment test with threshold t set adaptively so that at least N/L candidate keypoints are produced ... retain the top N/L candidates per level",
-      "location": "oFAST keypoint detection, steps 2-3",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The paper gives only a target number N with Harris top-N filtering at each pyramid level; the N/L per-level budget is not in the source. It also contradicts the page's own notes ('top-N per level survive', N per level vs. N total).",
-      "proposedFix": "State the paper's rule (target N, threshold lowered to get more than N, top N by Harris, applied at each level) and either drop N/L or label it an implementation convention; make notes and body agree.",
-      "resolution": null
-    },
-    {
-      "id": "c006",
-      "claim": "m_{pq} = \\sum_{x \\in [-r, r]} \\sum_{y \\in [-r, r]} x^p y^q I(x, y) — moments 'integrated over the circular patch of radius r'",
-      "location": "oFAST: Intensity moment definition",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "maining within a circular region of radius r",
-      "sourceLocator": "§3.2, after Eq. 3",
-      "sourceId": "rublee2011-orb",
-      "quoteVerified": true,
-      "note": "Page's equation sums over the full square [-r,r]×[-r,r] while its own caption says circular; the paper restricts the moment sums to x, y within a circular region of radius r 'to improve the rotation invariance'. The square bound loses exactly the rotation-invariance property the paper adds.",
-      "proposedFix": "Write the sum over {(x,y): x^2 + y^2 ≤ r^2} (or state the circular restriction explicitly under the equation).",
-      "resolution": null
-    },
-    {
-      "id": "c007",
-      "claim": "circular patch of radius r equal to the patch half-width; Let r = 15 denote the half-width of the 31-pixel orientation patch",
-      "location": "sources.notes (oFAST); Algorithm symbol list; oFAST input",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "choose r to be the patch size, so that that x and y run from",
-      "sourceLocator": "§3.2",
-      "sourceId": "rublee2011-orb",
-      "quoteVerified": true,
-      "note": "Paper says r is chosen as 'the patch size' with x, y in [-r, r]; it gives no numeric r and does not say half-width. r = 15 is an interpretation that makes the orientation window match the 31×31 descriptor patch, not a stated value.",
-      "proposedFix": "Say 'the paper sets r to the patch size (x, y ∈ [-r, r]); r = 15, matching the 31×31 descriptor patch, is the usual choice' or drop the number.",
-      "resolution": null
-    },
-    {
-      "id": "c012",
-      "claim": "For each surviving keypoint, build the integral image of I_ℓ over the [-r, r] window and accumulate m00, m10, m01.",
-      "location": "oFAST keypoint detection, step 4",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The paper uses the integral image only for smoothing the rBRIEF test sub-windows (§4.1), not for moments. A plain integral image of I yields only m00 over rectangles; m10/m01 need x- and y-weighted tables, and the paper's circular region is not a rectangle, so the step as written does not compute the paper's moments.",
-      "proposedFix": "Replace with 'accumulate m00, m10, m01 by summing over the circular region of radius r' or label the integral-image route as an implementation choice with weighted tables.",
-      "resolution": null
-    },
-    {
-      "id": "c019",
-      "claim": "The candidate test pool is drawn from the (w_p − w_t)^2 = 676 possible non-overlapping 5×5 sub-window positions inside the 31×31 patch.",
-      "location": "rBRIEF, paragraph after Steered descriptor",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "then we have N = (wp − wt )2 possible sub-windows.",
-      "sourceLocator": "§4.3",
-      "sourceId": "rublee2011-orb",
-      "quoteVerified": true,
-      "note": "Arithmetic (31−5)^2 = 676 is right, but the 676 positions are all sub-window positions and overlap one another; the paper eliminates overlap at the level of test pairs, not positions. 'Non-overlapping positions' misdescribes the count.",
-      "proposedFix": "Drop 'non-overlapping': '(w_p − w_t)^2 = 676 possible 5×5 sub-window positions'.",
-      "resolution": null
-    },
-    {
-      "id": "c028",
-      "claim": "operates at video rate on a single CPU core without GPU or SIMD acceleration",
-      "location": "Goal",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Single-thread i7 timing (15.3 ms/frame, §6.1) supports 'video rate on a single core'. 'Without SIMD' is not stated: the paper's matching uses an 'SSE 4.2 optimized popcount' (§5.3) and lists GPU/SSE optimisation as future work; it never says detection/description is SIMD-free.",
-      "proposedFix": "'... at video rate in a single CPU thread (≈15 ms per 640×480 frame on an i7)'; drop 'without ... SIMD'.",
-      "resolution": null
-    },
-    {
-      "id": "c042",
-      "claim": "a keypoint's scale is the pyramid level at which it survived non-maximum suppression",
-      "location": "Remarks bullet 2",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The paper never mentions non-maximum suppression; it says FAST features are Harris-filtered at each level.",
-      "proposedFix": "'... the pyramid level at which it was detected (and survived Harris top-N filtering)'.",
-      "resolution": null
-    },
-    {
-      "id": "c043",
-      "claim": "the eigenvalue spectrum after PCA on steered-but-unlearned BRIEF is far sharper than for unsteered BRIEF",
-      "location": "Remarks bullet 3",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "icantly lower variance, however, since the eigenvalues are",
-      "sourceLocator": "§4.2, Fig. 4",
-      "sourceId": "rublee2011-orb",
-      "quoteVerified": true,
-      "note": "Paper: both BRIEF and steered BRIEF have high initial eigenvalues (information in first 10-15 components); steered BRIEF has significantly lower variance because its eigenvalues are lower. It does not describe the steered spectrum as 'far sharper'.",
-      "proposedFix": "'... the PCA eigenvalues of steered BRIEF are uniformly lower than BRIEF's (Fig. 4), i.e. lower variance and less discriminative'.",
-      "resolution": null
-    },
-    {
-      "id": "c045",
-      "claim": "without the learned offset table, steering hurts more than it helps",
-      "location": "Remarks bullet 3",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The paper shows steered BRIEF has lower variance, more inlier/outlier overlap (Fig. 5) and uneven LSH buckets, but never compares steered vs unsteered BRIEF matching under rotation; unsteered BRIEF collapses beyond ~10° rotation, so the net claim is unsupported.",
-      "proposedFix": "Replace with 'steering alone costs variance and discriminability (Figs. 4-5); the learned table recovers it'.",
-      "resolution": null
-    },
-    {
-      "id": "c047",
-      "claim": "out-of-plane rotation degrades matching, and the binary descriptor provides no recovery mechanism",
-      "location": "Remarks bullet 4",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No source states this. The ORB paper describes BRIEF as similar to SIFT in 'robustness to lighting, blur, and perspective distortion' and evaluates ORB on real data with viewpoint change.",
-      "proposedFix": "Drop or soften to 'orientation compensates only in-plane rotation; viewpoint robustness comes from the descriptor's tolerance, not from explicit modelling'.",
-      "resolution": null
-    },
-    {
-      "id": "c048",
-      "claim": "Common extensions include per-keypoint scale interpolation across pyramid levels, GPU and SIMD popcount acceleration, and learned descriptor stacks that replace the entire oFAST + rBRIEF pipeline",
-      "location": "Remarks bullet 5",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The paper lists as future work per-keypoint scale from depth cues, tuning octaves and GPU/SSE optimisation; 'learned descriptor stacks' and 'scale interpolation' are not in any listed source.",
-      "proposedFix": "Cite a source or reduce to the paper's stated future work.",
-      "resolution": null
-    },
-    {
-      "id": "c049",
-      "claim": "box_sum(..., r = half_wt = 2) returns the 5×5 sub-window sum: ii[y1,x1] − ii[y0,x1] − ii[y1,x0] + ii[y0,x0] with x0 = cx − r, x1 = cx + r",
-      "location": "Implementation, box_sum / rbrief",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "T[xr, yt] - T[xr, yb] - T[xl,yt] + T[xl,yb]",
-      "sourceLocator": "Crow 1984 §2.0; ORB §4.1 (5 × 5 sub-window)",
-      "sourceId": "crow1984-summed-area",
-      "quoteVerified": true,
-      "note": "Off-by-one: with an inclusive summed-area table the four-corner formula sums (x0, x1]×(y0, y1], i.e. a 4×4 box (simulated: all-ones image gives 16, not 25). The paper's test points are 5×5 sub-windows ('each test point is a 5 × 5 sub-window').",
-      "proposedFix": "Use x0 = cx − r − 1, y0 = cy − r − 1 (with a zero-padded (w+1)×(h+1) table to avoid negative indices).",
-      "resolution": null
-    },
-    {
-      "id": "c050",
-      "claim": "compute τ_i as a single integer comparison of the sub-window means (code: s1 < s2 on box sums with border clamping)",
-      "location": "rBRIEF step 3; box_sum clamping",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "1 : p(x) < p(y)",
-      "sourceLocator": "§4.1 Eq. 4",
-      "sourceId": "rublee2011-orb",
-      "quoteVerified": true,
-      "note": "Comparing sums equals comparing means only when the boxes have equal area. box_sum clamps corners to the image, so near borders the two boxes can have different areas and s1 < s2 no longer implements Eq. 4 on smoothed intensities.",
-      "proposedFix": "Skip keypoints whose steered tests leave the image (border margin) instead of clamping, or divide by the actual area.",
-      "resolution": null
-    }
-  ],
+  "findings": [],
   "omissions": [],
-  "runNote": "batch 4, first pass"
+  "runNote": "batch 4, after two fix rounds"
 }

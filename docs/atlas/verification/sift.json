@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "313956de5f98ff24a980370278f3206b85b15cfdad22fb00b7b0c80542386909",
+  "pageHash": "152f9a062b2736b8e5589d5081a339a2425f8fdb7b826d7aac2382e526cc3dff",
   "sources": [
     {
       "id": "lowe2004-sift",
@@ -48,10 +48,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 39,
-    "derived": 6,
-    "mismatch": 5,
-    "not-in-source": 7,
+    "match": 48,
+    "derived": 7,
+    "mismatch": 0,
+    "not-in-source": 3,
     "unverifiable": 0
   },
   "matches": [
@@ -240,6 +240,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c027",
+      "claim": "refine_keypoint returns None when x_hat.amax() > 0.5 ('caller relocates to the neighbouring sample and refits'), before the contrast test",
+      "sourceQuote": "If the offset x̂ is larger than 0.5 in any dimension, then it means that the ex-",
+      "sourceLocator": "§4, p.11",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
       "id": "c029",
       "claim": "A 500×500 image typically yields approximately 2000 stable keypoints.",
       "sourceQuote": "500x500 pixels will give rise to about 2000 stable features",
@@ -248,10 +256,26 @@
       "quoteVerified": true
     },
     {
+      "id": "c030",
+      "claim": "s = 3 ... maximises repeatability (Lowe §3.2, Fig. 3) and was chosen with computational cost in mind: more intervals detect more but less stable extrema, and the total number of correct matches still rises with s, so s = 3 is a repeatability/cost trade-off rather than an optimum for match count.",
+      "sourceQuote": "keypoints rises with increased sampling of scales and the total number of correct matches also",
+      "sourceLocator": "§3.2, Fig. 3, p.9",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
       "id": "c031",
       "claim": "Changing s materially affects keypoint count and stability.",
       "sourceQuote": "The number of",
       "sourceLocator": "§3.2, p.9",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Matching accuracy remains above 50% out to a 50° planar viewpoint change (Lowe §6.3, Fig. 9); larger tilts were not tested.",
+      "sourceQuote": "neighbor matching to a database as a function of rotation in depth of a plane away from a",
+      "sourceLocator": "§6.3, p.17; Fig. 9 (axis 0–50°)",
       "sourceId": "lowe2004-sift",
       "quoteVerified": true
     },
@@ -265,9 +289,25 @@
     },
     {
       "id": "c037",
-      "claim": "ORB (2011) couples FAST-9 with a steered, learned binary descriptor and matches via Hamming distance",
+      "claim": "ORB (2011) couples FAST-9 with a steered, learned binary descriptor and matches via Hamming distance, eliminating the floating-point gradient histograms.",
       "sourceQuote": "the Hamming distance.",
       "sourceLocator": "§2 (FAST-9), §4.3 (learned rBRIEF), §5.1 (Hamming)",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "(ORB) eliminating the floating-point gradient histograms",
+      "sourceQuote": "binary descriptor based on BRIEF, called ORB, which is",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Rublee et al. (§4.4), citing Calonder et al., note that blob-detection keypoints like SIFT's tend to be better on graffiti-type images; on their own indoor textured set ORB and SIFT performed about the same, and on the outdoor set ORB was better.",
+      "sourceQuote": "detection keypoints like SIFT tend to be better on graffiti-",
+      "sourceLocator": "§4.4 Evaluation, p.5; ref [6] = Calonder et al. BRIEF",
       "sourceId": "rublee2011-orb",
       "quoteVerified": true
     },
@@ -296,6 +336,22 @@
       "quoteVerified": true
     },
     {
+      "id": "c044",
+      "claim": "FAST was developed for real-time tracking (Rosten and Drummond).",
+      "sourceQuote": "real-time tracking [2] and AR label placement [3].",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "on Rosten and Drummond's repeatability benchmark of 3D scenes with perspective and scale change (Fig. 6, §4), FAST-9 was more repeatable than DoG (given more than about 200 corners per frame) ... the descriptor comparison against FAST + lightweight descriptors is not tested in the cited sources.",
+      "sourceQuote": "being designed only for speed, outperform the other feature detectors on these",
+      "sourceLocator": "§4 Results, p.11; Fig. 6",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
       "id": "c046",
       "claim": "ORB detects FAST-9 corners at five discrete pyramid levels and ranks them by Harris cornerness.",
       "sourceQuote": "computed separately",
@@ -316,6 +372,14 @@
       "claim": "ORB emits a 256-bit binary descriptor with rotated pixel-pair tests",
       "sourceQuote": "choose a vector length n = 256.",
       "sourceLocator": "§4.1, p.3",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Rublee et al. report ORB matching on par with SIFT in most of their tests and better in nearest-neighbour search over large databases using LSH (§5); ... ORB relatively immune to Gaussian image noise, unlike SIFT, whose inlier rate drops steadily with noise (§4.4, Fig. 8). SIFT's advantages in that study are continuous scale and graffiti-type (blob) content.",
+      "sourceQuote": "In this section we show that ORB outperforms",
+      "sourceLocator": "§5 Scalable Matching of Binary Features, p.5",
       "sourceId": "rublee2011-orb",
       "quoteVerified": true
     },
@@ -366,6 +430,14 @@
       "sourceLocator": "Title, p.1",
       "sourceId": "rublee2011-orb",
       "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Noise. In the same study (§4) the DoG detector is remarkably robust to additive noise, since DoG is matched filtering, which is optimal for additive Gaussian noise; FAST is not very robust, because analysing the fewest pixels possible reduces its ability to average out noise.",
+      "sourceQuote": "The DoG detector is remarkably robust to the presence of noise. Since convo-",
+      "sourceLocator": "§4, p.11",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -407,12 +479,21 @@
     },
     {
       "id": "c043",
-      "claim": "FAST is an order of magnitude faster than SIFT on CPU",
+      "claim": "FAST-9 is roughly 45× faster than SIFT's DoG detection stage (Rosten and Drummond, Table 1)",
       "sourceQuote": "DoG                                            60.1     301     345        1280",
       "sourceLocator": "Table 1, p.7",
       "sourceId": "rosten2006-fast",
       "quoteVerified": true,
-      "note": "FAST-9 (nms) 1.33 ms vs DoG 60.1 ms on Opteron → ≈45×; 5.29 vs 345 ms on Pentium III → ≈65×. Comparison is against the SIFT detection stage only (DoG), not full SIFT. 'An order of magnitude' understates it (closer to 1.5 orders); acceptable as a lower bound but should say 'detection stage'."
+      "note": "Fixed. 60.1 / 1.33 = 45.2 (Opteron, FAST n=9 with non-max suppression vs DoG). Correct."
+    },
+    {
+      "id": "c050",
+      "claim": "ORB's Hamming-distance matching is integer-only.",
+      "sourceQuote": "ming distance between two descriptors using an SSE 4.2",
+      "sourceLocator": "§5.3, p.5",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true,
+      "note": "Fixed ('order of magnitude faster' removed). Hamming distance on bitsets via popcount is integer-only. Correct."
     },
     {
       "id": "c053",
@@ -426,50 +507,8 @@
   ],
   "findings": [
     {
-      "id": "c027",
-      "claim": "Code 'corresponding line-by-line to the Taylor-expansion localization' (Procedure step 5: if |x̂_i| > 0.5, relocate and refit, then contrast test)",
-      "location": "# Implementation, refine_keypoint",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "If the offset x̂ is larger than 0.5 in any dimension, then it means that the ex-",
-      "sourceLocator": "§4, p.11",
-      "sourceId": "lowe2004-sift",
-      "quoteVerified": true,
-      "note": "Page procedure (and source) relocates and refits when |x̂_i| > 0.5 before the contrast test; the snippet has no such check, so it applies the 0.03 test and returns an offset that may exceed 0.5 (an extrapolated D value) without signalling it.",
-      "proposedFix": "Add `if x_hat.amax() > 0.5 { return None /* caller relocates and refits */ }` (or document that the caller must perform the relocation loop) before the contrast test.",
-      "resolution": null
-    },
-    {
-      "id": "c028",
-      "claim": "Gaussian pyramid construction is O(N) per pixel (fixed number of convolutions per octave); descriptor computation is O(1) per keypoint.",
-      "location": "# Remarks, bullet 1",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "lowe2004-sift",
-      "quoteVerified": null,
-      "note": "No complexity statement in the source. 'O(N) per pixel' is also self-contradictory (O(N) in the number of pixels, i.e. O(1) per pixel for fixed kernel sizes, is presumably meant).",
-      "proposedFix": "Rephrase as 'O(N) in the number of pixels N' and mark as an editorial observation, or remove.",
-      "resolution": null
-    },
-    {
-      "id": "c030",
-      "claim": "s = 3 ... is empirically optimal: fewer intervals miss extrema; more intervals detect increasingly unstable ones without improving correct-match count.",
-      "location": "# Remarks, bullet 2",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "keypoints rises with increased sampling of scales and the total number of correct matches also",
-      "sourceLocator": "§3.2, Fig. 3, p.9",
-      "sourceId": "lowe2004-sift",
-      "quoteVerified": true,
-      "note": "Page says more intervals do not improve the correct-match count; the source says the total number of correct matches rises with more scale samples ('for many applications it will be optimal to use a larger number of scale samples'), and s = 3 was chosen because it maximises repeatability (percentage) and for computational cost.",
-      "proposedFix": "s = 3 maximises repeatability (Fig. 3); more intervals detect more but less stable extrema — the total number of correct matches still rises, so s = 3 is a repeatability/cost trade-off rather than an optimum for match count.",
-      "resolution": null
-    },
-    {
       "id": "c033",
-      "claim": "Low-texture or uniform regions produce no DoG extrema and thus no keypoints. Repetitive periodic patterns (brickwork, fabric, gratings) produce many ambiguous matches that the ratio test fails to disambiguate.",
+      "claim": "Low-texture or uniform regions produce no DoG extrema and thus no keypoints.",
       "location": "# Remarks, bullet 4",
       "verdict": "not-in-source",
       "category": "other",
@@ -477,144 +516,39 @@
       "sourceLocator": null,
       "sourceId": "lowe2004-sift",
       "quoteVerified": null,
-      "note": "Plausible but not stated in any listed source. Lowe §7.1 describes the ratio test as identifying feature ambiguity (rejecting such matches), not as failing on it.",
-      "proposedFix": "Cite a source or mark as practitioner observation; rephrase periodic-pattern failure as 'the ratio test rejects most of these matches, leaving few correspondences'.",
-      "resolution": null
-    },
-    {
-      "id": "c034",
-      "claim": "Viewpoint changes beyond approximately 50° tilt for planar surfaces cause matching reliability to fall below 50%.",
-      "location": "# Remarks, bullet 4",
-      "verdict": "not-in-source",
-      "category": "figure",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "lowe2004-sift",
-      "quoteVerified": null,
-      "note": "Source states only 'the final matching accuracy remains above 50% out to a 50 degree change in viewpoint' (§6.3, Fig. 9 ends at 50°); behaviour beyond 50° is not measured, so the page's converse is an extrapolation.",
-      "proposedFix": "Matching accuracy remains above 50% up to a 50° planar tilt (Lowe §6.3, Fig. 9); larger tilts were not tested and affine-invariant detectors are preferable there.",
+      "note": "Plausible, not stated in any listed source (repetitive-pattern sentence removed).",
+      "proposedFix": "Mark as practitioner observation or cite.",
       "resolution": null
     },
     {
       "id": "c035",
-      "claim": "Color extensions (RootSIFT, ColorSIFT) exist but are not part of this algorithm. For dense per-pixel correspondence, SIFT is not applicable — it is a sparse detector by design.",
+      "claim": "The descriptor encodes gradient magnitude and orientation from a grayscale image only. The detector is sparse by design and does not provide dense per-pixel correspondence.",
       "location": "# Remarks, bullet 5",
       "verdict": "not-in-source",
-      "category": "attribution",
+      "category": "other",
       "sourceQuote": null,
       "sourceLocator": null,
       "sourceId": "lowe2004-sift",
       "quoteVerified": null,
-      "note": "No listed source mentions RootSIFT/ColorSIFT or dense use. Flag for correction: RootSIFT (Arandjelović & Zisserman 2012) is a Hellinger-kernel re-normalisation of the grayscale descriptor, not a colour extension; dense-SIFT descriptors (computed on a grid) are widely used, so 'not applicable' is too strong for the descriptor.",
-      "proposedFix": "Remove RootSIFT from the colour list (or describe it correctly with a citation); restrict the dense remark to the detector.",
+      "note": "RootSIFT/ColorSIFT error removed. Remaining sentence is editorial and not stated in the source (Lowe in fact stresses features that 'densely cover the image', meaning many features, not per-pixel). Harmless.",
+      "proposedFix": null,
       "resolution": null
     },
     {
-      "id": "c038",
-      "claim": "eliminating the floating-point gradient histograms that dominate SIFT's per-keypoint cost",
-      "location": "# Remarks, bullet 7",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "rublee2011-orb",
-      "quoteVerified": null,
-      "note": "ORB reports total SIFT time per frame (5228.7 ms) but no breakdown showing descriptor histograms dominate; Lowe gives no cost breakdown either.",
-      "proposedFix": "Drop 'that dominate SIFT's per-keypoint cost' or cite a timing breakdown.",
-      "resolution": null
-    },
-    {
-      "id": "c039",
-      "claim": "SIFT's DoG blob detector localises better on graffiti-style monochromatic regions where FAST corners are sparse. / On graffiti-style monochromatic regions where corner responses are sparse, SIFT's blob detector finds keypoints that ORB does not.",
-      "location": "# Remarks, bullet 7; ## When to choose SIFT over ORB, 'Detector regime'",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "detection keypoints like SIFT tend to be better on graffiti-",
-      "sourceLocator": "§4.4 (real-world matching results), p.5",
-      "sourceId": "rublee2011-orb",
-      "quoteVerified": true,
-      "note": "Source (second-hand, attributing BRIEF [6]): blob-detection keypoints like SIFT 'tend to be better on graffiti-type images' (a matching-inlier statement). The page adds an unsupported mechanism ('localises better', 'monochromatic regions', 'corner responses are sparse', 'finds keypoints that ORB does not').",
-      "proposedFix": "Per Rublee et al. (citing Calonder et al.), blob-type keypoints such as SIFT's tend to match better on graffiti-type images.",
-      "resolution": null
-    },
-    {
-      "id": "c044",
-      "claim": "FAST was designed for real-time video tracking under bounded scale change.",
-      "location": "## When to choose SIFT over FAST, 'Computational cost'",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "rosten2006-fast",
-      "quoteVerified": null,
-      "note": "Real-time tracking purpose is in the source ('which we currently use for real-time tracking [2] and AR label placement [3]'), but 'under bounded scale change' is not stated; the FAST evaluation datasets explicitly include 'significant changes of scale'.",
-      "proposedFix": "Drop 'under bounded scale change'.",
-      "resolution": null
-    },
-    {
-      "id": "c045",
-      "claim": "When images are taken from significantly different viewpoints (different zoom, different distance) and the scene is textured and approximately rigid, SIFT keypoints repeat more reliably and descriptors disambiguate matches more accurately than FAST + lightweight descriptors.",
+      "id": "c059",
+      "claim": "Use SIFT for wide-baseline matching, panorama assembly, and structure-from-motion pipelines when scale change and a bundled descriptor are the concern.",
       "location": "## When to choose SIFT over FAST, 'Wide-baseline accuracy'",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "being designed only for speed, outperform the other feature detectors on these",
-      "sourceLocator": "§4 Results, p.11; Fig. 6",
-      "sourceId": "rosten2006-fast",
-      "quoteVerified": true,
-      "note": "The FAST paper's repeatability test on 3D scenes with perspective and scale change (box, maze, bas-relief) finds FAST-9 more repeatable than DoG and the other detectors (provided > ~200 corners/frame); DoG wins only under added noise. The page claims the opposite for keypoint repeatability; the descriptor half ('FAST + lightweight descriptors') is not tested by any listed source.",
-      "proposedFix": "Restate as: SIFT keeps an explicit scale and a distinctive descriptor, which matters under large scale change; on Rosten & Drummond's 3D repeatability benchmark FAST-9 was in fact more repeatable than DoG, while DoG was markedly more robust to image noise.",
-      "resolution": null
-    },
-    {
-      "id": "c049",
-      "claim": "SIFT's higher descriptor capacity disambiguates more aggressively in dense scenes; ORB ... trades absolute discriminability for compute. Use SIFT when descriptor capacity matters more than match cost — bag-of-words retrieval over million-image corpora, re-identification, fine-grained classification.",
-      "location": "## When to choose SIFT over ORB, 'Descriptor capacity'",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "In this section we show that ORB outperforms",
-      "sourceLocator": "§5 Scalable Matching of Binary Features, p.5",
-      "sourceId": "rublee2011-orb",
-      "quoteVerified": true,
-      "note": "§5 continues 'SIFT/SURF in nearest-neighbor matching over large databases of images', and the abstract says ORB performs 'as well [as SIFT] in many situations'; ORB beats SIFT on the outdoor Boat set (45.8% vs 30.2% inliers). The page's recommendation of SIFT for large-corpus retrieval contradicts the only listed source that tests it; 'disambiguates more aggressively in dense scenes', re-identification and fine-grained classification are untested by any listed source.",
-      "proposedFix": "Remove the large-corpus retrieval recommendation (or cite a source showing SIFT wins); state that Rublee et al. report ORB matching on par with SIFT in most tests and better in large-database NN search with LSH.",
-      "resolution": null
-    },
-    {
-      "id": "c050",
-      "claim": "ORB's Hamming-distance matching is integer-only and an order of magnitude faster",
-      "location": "## When to choose SIFT over ORB, 'Descriptor capacity'",
       "verdict": "not-in-source",
-      "category": "figure",
+      "category": "other",
       "sourceQuote": null,
       "sourceLocator": null,
-      "sourceId": "rublee2011-orb",
+      "sourceId": "lowe2004-sift",
       "quoteVerified": null,
-      "note": "ORB reports LSH being faster than FLANN kd-trees for SIFT (Fig. 11) but gives no 'order of magnitude' matching-speed figure.",
-      "proposedFix": "Drop the factor or cite it.",
+      "note": "Editorial practitioner advice; Lowe lists structure from multiple images and recognition as applications but no listed source compares SIFT and FAST for these pipelines. Low severity now that the paragraph states repeatability does not favour SIFT.",
+      "proposedFix": null,
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The SIFT-vs-FAST comparison omits the one axis on which the FAST source finds DoG clearly superior: noise robustness (DoG 'remarkably robust to the presence of noise'; FAST 'not very robust'). As written, the section credits SIFT with repeatability (contradicted, c045) and omits the documented advantage.",
-      "location": "## When to choose SIFT over FAST",
-      "sourceQuote": "The DoG detector is remarkably robust to the presence of noise. Since convo-",
-      "sourceLocator": "§4, p.11",
-      "sourceId": "rosten2006-fast",
-      "proposedFix": "Add a 'Noise' paragraph: DoG is robust to additive noise (matched filtering), FAST degrades because it samples few pixels.",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "The SIFT-vs-ORB comparison omits that the ORB source reports SIFT degrading faster under Gaussian image noise than ORB, and that ORB matched as well as or better than SIFT on its real-image tests; the section reads as if SIFT is the accuracy choice throughout.",
-      "location": "## When to choose SIFT over ORB",
-      "sourceQuote": "ORB is relatively immune to Gaussian image noise, un-",
-      "sourceLocator": "§4.4, p.5; Fig. 8",
-      "sourceId": "rublee2011-orb",
-      "proposedFix": "Note that in Rublee et al. ORB is more noise-robust than SIFT and matches on par overall; SIFT's advantages are continuous scale and graffiti-type (blob) content.",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 4, first pass"
+  "omissions": [],
+  "runNote": "batch 4, after two fix rounds"
 }

@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "cd4b1588895d84027952c6928ca8ccef6c7d203712c966048ba6a30b799a463c",
+  "pageHash": "51e6bacfdc37d655fa5f2ef1f33c64f98a9df4195d74c19713b332b8838d359c",
   "sources": [
     {
       "id": "abeles2021-pyramidal",
@@ -64,10 +64,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 39,
-    "derived": 3,
-    "mismatch": 6,
-    "not-in-source": 6,
+    "match": 47,
+    "derived": 6,
+    "mismatch": 0,
+    "not-in-source": 2,
     "unverifiable": 0
   },
   "matches": [
@@ -92,6 +92,14 @@
       "claim": "Single-scale x-corner intensity functions degrade rapidly as the X-junction smears across pixels; this method evaluates the same intensity over every level of an image pyramid and selects, per corner, the level at which the corner is best resolved.",
       "sourceQuote": "Corners are poorly defined under heavy blur and local-",
       "sourceLocator": "Sec. III-B",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "I_l pyramid image at level l, with l = 0 at full resolution and higher levels at lower resolution.",
+      "sourceQuote": "Higher levels have lower",
+      "sourceLocator": "Fig. 4 caption",
       "sourceId": "abeles2021-pyramidal",
       "quoteVerified": true
     },
@@ -208,6 +216,22 @@
       "quoteVerified": true
     },
     {
+      "id": "c022",
+      "claim": "Convolve I with a 2x2 box kernel and apply a (0.5, 0.5) pixel offset to obtain a unique local maximum at the symmetric ideal X-junction (Eq. 1 alone has none), with the offset undoing the half-pixel shift the box filter introduces.",
+      "sourceQuote": "and apply (0.5, 0.5) pixels offset to undo box filter induced",
+      "sourceLocator": "Sec. III-A; Fig. 2",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "At an ideal, undistorted X-junction Eq. 1 has no unique local maximum because of the corner's symmetry; the 2x2 box filter breaks the tie, and in typical situations gives sub-pixel refinement a better initial estimate.",
+      "sourceQuote": "In the absence of noise and perspective distortion, Eq. 1",
+      "sourceLocator": "Sec. III-A; Sec. III contributions item 2",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true
+    },
+    {
       "id": "c024",
       "claim": "Apply non-maximum suppression to I.",
       "sourceQuote": "Non-maximum suppression",
@@ -257,7 +281,7 @@
     },
     {
       "id": "c030",
-      "claim": "Orientation by integrating along 32 spokes; pair each spoke with the one offset by 90 degrees and smooth with a Gaussian kernel; orientation is the smoothed maximum.",
+      "claim": "Orientation by integrating along 32 spokes; pair each spoke with the one offset by 90 degrees and smooth with a Gaussian kernel; the orientation is the smoothed maximum, refined by fitting a quadratic.",
       "sourceQuote": "found using the line integral along 32 spokes centered on the corner",
       "sourceLocator": "Fig. 3 caption; Sec. III-A",
       "sourceId": "abeles2021-pyramidal",
@@ -312,8 +336,24 @@
       "quoteVerified": true
     },
     {
+      "id": "c037",
+      "claim": "Enforce grid graph properties: all corners must be mutually connected, every corner must have 2, 3, or 4 neighbours, and two adjacent neighbours must share exactly one common corner. Prune connections or corners that violate these properties. (Same three properties in frontmatter notes.)",
+      "sourceQuote": "All corners must be mutually",
+      "sourceLocator": "Sec. III-D",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Reorder each grid graph into a counter-clockwise chessboard graph: assign axes from corner orientation, anchor (0, 0) to a corner square, and optionally trim outer rows or columns with missing corners.",
+      "sourceQuote": "a single complete grid can be enforced by removing stray",
+      "sourceLocator": "Sec. III-E",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true
+    },
+    {
       "id": "c039",
-      "claim": "If the pattern shape (r, c) is given, return only chessboard graphs of that shape; otherwise return all valid graphs.",
+      "claim": "If the pattern shape (r, c) is given, return only chessboard graphs of that shape; otherwise return all valid graphs (Procedure step 9). The detector returns one or more chessboard graphs and rejects graphs that do not match the requested shape (Remarks).",
       "sourceQuote": "chessboard shape is known in advance then only graphs",
       "sourceLocator": "Sec. III-E",
       "sourceId": "abeles2021-pyramidal",
@@ -323,6 +363,14 @@
       "id": "c041",
       "claim": "The level-selection rule is the central blur-handling mechanism; a corner that responds weakly at level 0 because of blur is recovered at the level where response per resolution is maximal; choosing level 0 unconditionally yields noise-dominated subpixel coordinates.",
       "sourceQuote": "ization is dominated by noise. Naively assuming higher",
+      "sourceLocator": "Sec. III-B",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Output metadata includes the levels at which each corner was observed; the first observed level indicates local blur/noise and can be used for autofocus, corner-accuracy estimates, or fault detection during calibration.",
+      "sourceQuote": "The first observed level indicates the",
       "sourceLocator": "Sec. III-B",
       "sourceId": "abeles2021-pyramidal",
       "quoteVerified": true
@@ -376,11 +424,27 @@
       "quoteVerified": true
     },
     {
+      "id": "c053",
+      "claim": "L. Lucchese, S. K. Mitra. Using saddle points for subpixel feature detection in camera calibration targets. Asia Pacific Conference on Circuits and Systems, 2002. DOI 10.1109/APCCAS.2002.1115151.",
+      "sourceQuote": "Circuits and Systems, vol. 2. IEEE, 2002, pp. 191–195.",
+      "sourceLocator": "Abeles ref. [15]",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true
+    },
+    {
       "id": "c054",
       "claim": "J. Shi, C. Tomasi. Good Features to Track. IEEE CVPR, 1994.",
       "sourceQuote": "(CVPR94) Seattle, June 1994",
       "sourceLocator": "title block",
       "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "The paper describes its graph-formation stage (Sec. III-C to III-E) as simplified and defers specifics to its source code (BoofCV).",
+      "sourceQuote": "details in this section have been simplified for conciseness.",
+      "sourceLocator": "end of Sec. III-E",
+      "sourceId": "abeles2021-pyramidal",
       "quoteVerified": true
     }
   ],
@@ -404,6 +468,24 @@
       "note": "Correct reading: (l+1) grows with level, so a coarser level must have proportionally larger intensity to win."
     },
     {
+      "id": "c019",
+      "claim": "Constant spacing would sample poorly defined edge regions near blurred corners.",
+      "sourceQuote": "based on level avoids sampling poorly defined edges near",
+      "sourceLocator": "Sec. III-C",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true,
+      "note": "Fixed: now the direct contrapositive of the source statement that level-based spacing avoids sampling poorly defined edges near blurry corners. The 'uniformly low score' claim is gone from both the definition and Remarks."
+    },
+    {
+      "id": "c040",
+      "claim": "Complexity per pyramid level is O(|Omega_l|) for the intensity pass; for a factor-2 pyramid (an assumption, not stated in the paper) the total is at most 4/3 |Omega_0| pixels.",
+      "sourceQuote": "Compute x-corner intensity",
+      "sourceLocator": "Alg. 1 lines 2-3 (per-level loop)",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true,
+      "note": "Fixed: the factor-2 assumption is now flagged as the page's own. Check: the per-level pass is per pixel, so it is O(|Omega_l|). For a 2x-per-axis pyramid, sum_l 4^-l < 4/3. Correct."
+    },
+    {
       "id": "c048",
       "claim": "Each call performs sixteen ring reads, eight three-element sums, two xscore evaluations, and one max - no trigonometry, no interpolation, no branches; run once per pyramid level.",
       "sourceQuote": "Compute x-corner intensity",
@@ -411,135 +493,18 @@
       "sourceId": "abeles2021-pyramidal",
       "quoteVerified": true,
       "note": "Counts checked against the snippet: 16 reads, 8 sums, 2 xscore, 1 max. Correct as a description of the snippet."
+    },
+    {
+      "id": "c055",
+      "claim": "The spoke score at the best orientation replaces the Eq. 1 intensity (better rotational invariance) and is the I(c, l) used in the level-selection rule.",
+      "sourceQuote": "intensity is set to the orientation’s best score and exhibits",
+      "sourceLocator": "Sec. III-A; Alg. 1 lines 8 and 11",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true,
+      "note": "The replacement and its better rotational invariance are stated in the source. That the revised value is the intensity(c, level) of Eq. 2 is an inference from Alg. 1, where line 8 (revised intensity) runs before line 11 (select level). Sound, though not explicit in Eq. 2."
     }
   ],
   "findings": [
-    {
-      "id": "c004",
-      "claim": "I_{l+1} a 2x downsample of I_l (l = 0 at full resolution).",
-      "location": "Algorithm, Symbols",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "abeles2021-pyramidal",
-      "quoteVerified": null,
-      "note": "Source only says 'Higher levels have lower resolution' (Fig. 4 caption); the downsampling factor is never stated. l = 0 full resolution is consistent with Fig. 4.",
-      "proposedFix": "Drop '2x' or attribute it as an implementation convention.",
-      "resolution": null
-    },
-    {
-      "id": "c019",
-      "claim": "Constant spacing produces a uniformly low score regardless of whether an edge exists.",
-      "location": "Algorithm, definition Edge intensity score; Remarks bullet 4",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The source only says dynamic spacing 'avoids sampling poorly defined edges near blurry corners'; it never characterises the score under constant spacing, and no experiment is reported. Stated twice on the page.",
-      "proposedFix": "Replace both occurrences with the source statement: constant spacing would sample poorly defined edge regions near blurred corners.",
-      "resolution": null
-    },
-    {
-      "id": "c022",
-      "claim": "Convolve I with a 2x2 box kernel and apply a (0.5, 0.5) pixel offset to break the symmetric two-maximum pattern of an ideal X-junction.",
-      "location": "Procedure step 2.3",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "and apply (0.5, 0.5) pixels offset to undo box filter induced",
-      "sourceLocator": "Sec. III-A; Fig. 2",
-      "sourceId": "abeles2021-pyramidal",
-      "quoteVerified": true,
-      "note": "Source: the box filter breaks the symmetry; the (0.5,0.5) offset only undoes the half-pixel shift the box filter introduces. Also the source says Eq. 1 has 'no unique local maximums', and Fig. 2(b) (PDF p.2) shows a 2x2 block of equal maxima, not a 'two-maximum pattern'.",
-      "proposedFix": "'Convolve I with a 2x2 box kernel to obtain a unique local maximum at the symmetric ideal X-junction, and apply a (0.5, 0.5) pixel offset to undo the box-filter shift.'",
-      "resolution": null
-    },
-    {
-      "id": "c023",
-      "claim": "The 2x2 box filter step is necessary because the two-template max admits two adjacent local maxima at an ideal X-junction; without it, non-maximum suppression picks one arbitrarily and subpixel refinement is unstable.",
-      "location": "Remarks bullet 3",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "In the absence of noise and perspective distortion, Eq. 1",
-      "sourceLocator": "Sec. III-A; Sec. III contributions item 2",
-      "sourceId": "abeles2021-pyramidal",
-      "quoteVerified": true,
-      "note": "Source attributes the non-unique maximum to x-corner symmetry ('Explicit handling of x-corner symmetry'), not to the two-template max; Fig. 2(b) shows a 2x2 plateau, not two maxima. The source's stated benefit is milder: 'In typical situations, this helps sub-pixel estimation converge by providing a better initial estimate.' 'Necessary' and 'unstable' overstate it.",
-      "proposedFix": "'At an ideal, undistorted X-junction Eq. 1 has no unique local maximum because of the corner's symmetry; the 2x2 box filter breaks the tie, stabilising non-maximum suppression and giving sub-pixel refinement a better initial estimate.'",
-      "resolution": null
-    },
-    {
-      "id": "c037",
-      "claim": "Enforce grid graph properties: every corner must have 2, 3, or 4 neighbours, and two adjacent neighbours must share exactly one common corner. Prune connections that violate either property. (Same two-property list in frontmatter notes.)",
-      "location": "Procedure step 7; frontmatter notes",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "All corners must be mutually",
-      "sourceLocator": "Sec. III-D",
-      "sourceId": "abeles2021-pyramidal",
-      "quoteVerified": true,
-      "note": "The two listed properties match, but the source lists three: '1) All corners must be mutually connected. 2) Every corner must have 2, 3, or 4 neighbors. 3) There must be one and only one other common corner...' and prunes 'Any connection or corner not meeting these conditions', not only connections.",
-      "proposedFix": "Add the mutual-connectivity property and 'prune connections or corners'.",
-      "resolution": null
-    },
-    {
-      "id": "c038",
-      "claim": "Reorder each grid graph into a counter-clockwise chessboard graph: assign axes from corner orientation, anchor (0,0) to a corner square, and trim outer rows or columns with missing corners.",
-      "location": "Procedure step 8",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "a single complete grid can be enforced by removing stray",
-      "sourceLocator": "Sec. III-E",
-      "sourceId": "abeles2021-pyramidal",
-      "quoteVerified": true,
-      "note": "CCW order, orientation-based axes and (0,0) on a corner square match. The trimming of outer rows/columns is optional in the source ('Optionally, a single complete grid can be enforced...'); the page makes it unconditional.",
-      "proposedFix": "'... and optionally trim outer rows or columns with missing corners (repeated as required).'",
-      "resolution": null
-    },
-    {
-      "id": "c040",
-      "claim": "Complexity per pyramid level is O(|Omega_l|) for the intensity pass; summed across the pyramid this is O(4/3 |Omega_0|).",
-      "location": "Remarks bullet 1",
-      "verdict": "not-in-source",
-      "category": "derivation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No complexity statement in the source. Arithmetic: with a 2x-per-axis pyramid, sum_l 4^-l < 4/3, so the total is bounded by (4/3)|Omega_0| - correct, but the 2x factor is itself not in the source (see c004) and a constant inside O() is notationally empty.",
-      "proposedFix": "State as '(at most 4/3 |Omega_0| pixels for a factor-2 pyramid)' and attribute the factor as an assumption, or drop.",
-      "resolution": null
-    },
-    {
-      "id": "c042",
-      "claim": "Self-identifying patterns are out of scope and must be decoded by a downstream stage.",
-      "location": "Remarks bullet 5",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The source mentions chessboards used 'with self-identifying patterns [3], as done in CALTag [4] and ChArUco [5]' only as background; it never scopes them or prescribes a downstream decoder. Benign but unsupported.",
-      "proposedFix": "Drop the sentence or present it as the page's remark, not the paper's.",
-      "resolution": null
-    },
-    {
-      "id": "c043",
-      "claim": "Output metadata includes the chosen pyramid level per corner. This can be repurposed for autofocus diagnostics, per-corner uncertainty estimates, or rejection of blur-induced false positives.",
-      "location": "Remarks bullet 6",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "The first observed level indicates the",
-      "sourceLocator": "Sec. III-B",
-      "sourceId": "abeles2021-pyramidal",
-      "quoteVerified": true,
-      "note": "Source: the FIRST OBSERVED level (not the selected level l*) indicates local blur/noise, and the uses given are 'autofocus a camera on chessboard patterns, estimate corner accuracy, or detect faults during calibration'. 'Rejection of blur-induced false positives' is not stated.",
-      "proposedFix": "'Output metadata includes the levels at which each corner was observed; the first observed level indicates local blur/noise and can be used for autofocus, corner-accuracy estimates, or fault detection during calibration.'",
-      "resolution": null
-    },
     {
       "id": "c044",
       "claim": "Compared with ChESS: see When to choose ChESS over Pyramidal on the ChESS page, which hosts the comparison per the older-paper-hosts rule.",
@@ -550,7 +515,7 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No cached source positions the two methods: Abeles 2021 neither cites nor benchmarks ChESS (tested: DelChe, Geiger, OCamCalib, Binary, ChessSB), and Bennett 2013 predates it. The host-rule part is correct (2013 < 2021). This page has no relations[]; the comparison is presumably authored on chess-corners and should be judged there.",
+      "note": "No cached source positions the two methods: Abeles 2021 neither cites nor benchmarks ChESS (tested: DelChe, Geiger, OCamCalib, Binary, ChessSB), and Bennett 2013 predates it. The host-rule part is correct (2013 < 2021). This page has no relations[]; the comparison is presumably authored on chess-corners and should be judged there. Left unchanged by the fix round for an owner decision. Finding stands.",
       "proposedFix": "Keep only if the chess-corners page's comparison is source-backed; otherwise drop the bullet.",
       "resolution": null
     },
@@ -564,46 +529,11 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Abeles cites ROCHADE [20] only in related work ('x-corners are found by looking at binary centerlines [21]' and saddle-point fitting [15],[20],[10]) and does not benchmark it, so the cited sources position ROCHADE as an alternative x-corner detector but contain no head-to-head comparison. Host rule correct (2014 < 2021).",
+      "note": "Abeles cites ROCHADE [20] only in related work ('x-corners are found by looking at binary centerlines [21]' and saddle-point fitting [15],[20],[10]) and does not benchmark it, so the cited sources position ROCHADE as an alternative x-corner detector but contain no head-to-head comparison. Host rule correct (2014 < 2021). Left unchanged by the fix round for an owner decision. Finding stands.",
       "proposedFix": "Keep the pointer only if the ROCHADE page's comparison is limited to what the two papers state.",
       "resolution": null
-    },
-    {
-      "id": "c053",
-      "claim": "L. Lucchese, S. K. Mitra. Using saddle points for subpixel feature detection in camera calibration targets. Asia Pacific Conference on Circuits and Systems, 2003. DOI 10.1109/APCCAS.2002.1115151.",
-      "location": "References 4",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "Circuits and Systems, vol. 2. IEEE, 2002, pp. 191–195.",
-      "sourceLocator": "Abeles ref. [15]",
-      "sourceId": "abeles2021-pyramidal",
-      "quoteVerified": true,
-      "note": "lucchese2003-saddle cache is MISSING; judged on the primary's bibliography, which dates the conference paper 2002 (consistent with the DOI's 'APCCAS.2002'). Page says 2003 (possibly the Xplore posting year).",
-      "proposedFix": "Change year to 2002, or note '2002 (IEEE Xplore 2003)'.",
-      "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "Before level selection the Eq. 1 intensity is replaced by a revised, more rotation-invariant spoke-based intensity (Alg. 1 line 8). The page defines I(c,l) as the Eq. 1 x-corner intensity and never mentions the revision, so a reader implementing Eq. 2 on the raw Eq. 1 response diverges from the paper.",
-      "location": "Algorithm, Symbols (I(c,l)) and Procedure step 2.7",
-      "sourceQuote": "intensity is set to the orientation’s best score and exhibits",
-      "sourceLocator": "Sec. III-A",
-      "sourceId": "abeles2021-pyramidal",
-      "proposedFix": "In step 2.7 add: 'the spoke score at the best orientation replaces the Eq. 1 intensity and is the I(c,l) used in Eq. 2'; also mention the quadratic angle refinement.",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "The paper says the graph-construction description (Sec. III-C to III-E) is simplified and defers specifics to the BoofCV source. The page presents steps 4-9 as the complete algorithm.",
-      "location": "Procedure steps 4-9 or Remarks",
-      "sourceQuote": "details in this section have been simplified for conciseness.",
-      "sourceLocator": "Sec. III-E (end)",
-      "sourceId": "abeles2021-pyramidal",
-      "proposedFix": "Add a remark that the paper's graph-formation stage is a simplified description and the reference implementation (BoofCV) holds the specifics.",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 4, first pass"
+  "omissions": [],
+  "runNote": "batch 4, after two fix rounds"
 }

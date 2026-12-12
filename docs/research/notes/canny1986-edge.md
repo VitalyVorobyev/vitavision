@@ -68,7 +68,7 @@ $$\int_{-\infty}^{0} f(x)\,dx = 1, \quad \int_{-\infty}^{+\infty} f^2(x)\,dx = \
 
 This yields the composite criterion value $\Sigma\Lambda = \sqrt{8/(3\pi)} \approx 0.92$ (Eq. 44, p. 688), independent of $\sigma$, and $r = \sqrt{4/15} \approx 0.51$ (from Eq. 41, p. 688).
 
-**Separability.** The 2D Gaussian $G(x,y) = \exp\!\bigl(-\frac{x^2+y^2}{2\sigma^2}\bigr)$ is separable, so the 2D convolution decomposes into two 1D passes (one horizontal, one vertical), giving $O(\sigma)$ cost per pixel, $O(N\sigma)$ total (Section VII, p. 893).
+**Separability.** The 2D Gaussian $G(x,y) = \exp\!\bigl(-\frac{x^2+y^2}{2\sigma^2}\bigr)$ is separable, so the 2D convolution decomposes into two 1D passes (one horizontal, one vertical), giving $O(\sigma)$ cost per pixel, $O(N\sigma)$ total (Section VII, p. 691).
 
 **Threshold ratio.** The paper gives $T_h/T_l \in [2, 3]$ as an empirical guideline (Section VI, p. 822). No derivation is provided; this range is reported from experiments on the reference implementation.
 
@@ -144,11 +144,11 @@ Remarks:
 | Uncertainty principle: $\Sigma(f_w) = \sqrt{w}\Sigma(f)$, $\Lambda(f'_w) = \Lambda(f')/\sqrt{w}$, Eq. 21 | Section IV, p. 684 |
 | Optimal step edge: unique shape up to scaling | Section IV, pp. 685–686 |
 | FDoG as efficient approximation, $G'(x)$, Eq. 42 | Section V, p. 688 |
-| FDoG integrals ($\int_{-\infty}^0 f=1$, $\int f^2=\sqrt{\pi}/2\sigma$, etc.), Eq. 43 | Section V, p. 636 (text line) |
+| FDoG integrals ($\int_{-\infty}^0 f=1$, $\int f^2=\sqrt{\pi}/2\sigma$, etc.), Eq. 43 | Section V, p. 687 |
 | FDoG composite criterion value $\Sigma\Lambda = \sqrt{8/(3\pi)} \approx 0.92$, Eq. 44 | Section V, p. 688 |
 | FDoG multiple-response value $r = \sqrt{4/15} \approx 0.51$ (from Eq. 41) | Section V, p. 688 |
-| FDoG ~20% below optimal in $\Sigma\Lambda$, ~10% below in $r$ | Section V, p. 722–730 |
-| Largest achievable $r$ from constrained optimisation $\approx 0.576$ (filter 6) | Section IV, p. 638–639 |
+| FDoG ~20% below optimal in $\Sigma\Lambda$, ~10% below in $r$ | Section V, p. 688 |
+| Largest achievable $r$ from constrained optimisation $\approx 0.576$ (filter 6) | Section IV, p. 687 |
 | NMS as zero-crossing of directional second derivative, Eq. 47 | Section VII, p. 886 |
 | Gradient direction estimate $\hat{n} = \nabla(G*I)/|\nabla(G*I)|$, Eq. 46 | Section VII, p. 866 |
 | Edge strength = $|\nabla(G*I)|$, Eq. 48 | Section VII, p. 890 |

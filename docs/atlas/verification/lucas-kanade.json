@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "5d01bbb90273542126ca679b53a1862d7604393fd5532583720110d559a857bf",
+  "pageHash": "d0d31ec4f9ea727922ffebc618d73a461493703146da9f2eac49e29e5ad88ed2",
   "sources": [
     {
       "id": "lucas1981-lucas-kanade",
@@ -38,10 +38,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 21,
-    "derived": 4,
-    "mismatch": 9,
-    "not-in-source": 9,
+    "match": 36,
+    "derived": 5,
+    "mismatch": 1,
+    "not-in-source": 0,
     "unverifiable": 0
   },
   "matches": [
@@ -70,10 +70,42 @@
       "quoteVerified": true
     },
     {
+      "id": "c004",
+      "claim": "with the gradient outer-product sum — the same matrix as Shi-Tomasi's $Z$ (the structure tensor).",
+      "sourceQuote": "matrix Z of the system must be both above the image",
+      "sourceLocator": "Shi-Tomasi §3 eq (6)-(7), §4",
+      "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": true
+    },
+    {
       "id": "c005",
       "claim": "Affine extension (§4.6, eq 11) and joint photometric ($\\alpha, \\beta$) estimation are sketched in the paper",
       "sourceQuote": "s F(xA+h) + (xAA + An) F(x). (11)",
       "sourceLocator": "§4.6 eq (11), p.677",
+      "sourceId": "lucas1981-lucas-kanade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "convergence for $F=\\sin x$ is stated (not proved in the paper) for initial misregistration $|h - h_0| < \\pi$, i.e. half a wavelength (§4.3).",
+      "sourceQuote": "converge to the correct h for [h| < 7, that is, for",
+      "sourceLocator": "§4.3, p.676 (PDF: '|h| < π')",
+      "sourceId": "lucas1981-lucas-kanade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "reducing each iteration to accumulating a few gradient-weighted sums over $R$ and one $n \\times n$ linear solve",
+      "sourceQuote": "the weighted sum of five products",
+      "sourceLocator": "§4.5, p.677",
+      "sourceId": "lucas1981-lucas-kanade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "replacing exhaustive search, which takes $O(M^2 N^2)$ time, with an iteration that, when it converges, takes $O(M^2 \\log N)$ steps on average for an $N \\times N$ image with $M \\times M$ disparity range.",
+      "sourceQuote": "will do so in O(M? log N) steps on the average",
+      "sourceLocator": "§3, p.675 (PDF: 'O(M² log N) steps on the average'; exhaustive search 'O(M²N²) time')",
       "sourceId": "lucas1981-lucas-kanade",
       "quoteVerified": true
     },
@@ -94,8 +126,16 @@
       "quoteVerified": true
     },
     {
+      "id": "c044",
+      "claim": "Symmetric positive-semidefinite $n \\times n$ matrix (translation case) formed by summing the outer product of the gradient over $R$, evaluated at $\\mathbf{x} + \\mathbf{h}_k$ in each iteration.",
+      "sourceQuote": "The iterative form with weighting corresponding to (7) is",
+      "sourceLocator": "§4.2 eq (10), p.676",
+      "sourceId": "lucas1981-lucas-kanade",
+      "quoteVerified": true
+    },
+    {
       "id": "c013",
-      "claim": "The matrix $M(R)$ is identical to the structure tensor used by ... Shi-Tomasi corner detectors",
+      "claim": "The matrix $M(R)$ is identical to the structure tensor used by the Shi-Tomasi corner detector",
       "sourceQuote": "matrix Z of the system must be both above the image",
       "sourceLocator": "Shi-Tomasi §3 eq (6)-(7) and §4",
       "sourceId": "shi-tomasi1994-features",
@@ -114,6 +154,54 @@
       "claim": "In one dimension this reduces to the scalar form (eq 9 of the paper): $h \\approx \\frac{\\sum F'(x)[G(x) - F(x)]}{\\sum F'(x)^{2}}$.",
       "sourceQuote": "This is essentially the same solution that we derived in (6), but with",
       "sourceLocator": "§4.2 eq (9), p.676 (equation confirmed on the PDF page)",
+      "sourceId": "lucas1981-lucas-kanade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Eq (9) is the weighted average of eq (6) with weight $F'(x)^2$ in place of eq (5); that weighting is implicit in the least-squares solution ($w = 1$ in the update above). The paper's iterative form (eq 10) additionally uses $w(x) = 1/|G'(x) - F'(x)|$ (eq 5) to speed convergence for large disparities (§4.2-4.3).",
+      "sourceQuote": "This is essentially the same solution that we derived in (6), but with",
+      "sourceLocator": "§4.1 eq (5)-(6), §4.2 after eq (9), eq (10), §4.3; pp.675-676",
+      "sourceId": "lucas1981-lucas-kanade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "2. Compute the spatial gradient $\\partial F / \\partial \\mathbf{x}$ on $R$ at $\\mathbf{x} + \\mathbf{h}_k$ (the warped $F$; eq 10). 3. Form the gradient outer-product matrix $M(R)$ and the right-hand side ... 7. Otherwise set $k \\leftarrow k + 1$ and return to step 2.",
+      "sourceQuote": "The iterative form with weighting corresponding to (7) is",
+      "sourceLocator": "§4.2 eq (10), p.676",
+      "sourceId": "lucas1981-lucas-kanade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "6. (Stopping rule is an implementation convention, not the paper's.) If $\\|\\Delta \\mathbf{h}_k\\| < \\varepsilon$ or $k = K$, return",
+      "sourceQuote": "Ideally, our sequence of estimates of fA",
+      "sourceLocator": "§4.1, p.675",
+      "sourceId": "lucas1981-lucas-kanade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "for the canonical sinusoid $F(x) = \\sin x$ the basin is an initial misregistration $|h - h_0| < \\pi$, half a wavelength.",
+      "sourceQuote": "initial misregistrations as farge as one-half wavelength",
+      "sourceLocator": "§4.3, p.676",
+      "sourceId": "lucas1981-lucas-kanade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Smoothing $F$ and $G$ with a low-pass kernel can improve the range of convergence, at the cost of suppressing small details (§4.3).",
+      "sourceQuote": "smoothing suppresses small details, and thus makes the",
+      "sourceLocator": "§4.3, p.676",
+      "sourceId": "lucas1981-lucas-kanade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "The paper's remedy is a coarse-fine strategy on a low-resolution smoothed version of the image; the common implementation convention (not the paper's) is a Gaussian pyramid: solve at the coarsest level, upsample $\\mathbf{h}$ by two, repeat.",
+      "sourceQuote": "resolution smoothed version of the image to obtain an",
+      "sourceLocator": "§4.3, p.676",
       "sourceId": "lucas1981-lucas-kanade",
       "quoteVerified": true
     },
@@ -142,11 +230,27 @@
       "quoteVerified": true
     },
     {
+      "id": "c030",
+      "claim": "Convergence is guaranteed only when the initial estimate lies within the basin of attraction of the linearisation; the bound for a sinusoid is half a wavelength; for real images the high-frequency content limits it, which is why smoothing and coarse-to-fine extend the range.",
+      "sourceQuote": "algorithm by suppressing high spatial frequencies in the image,",
+      "sourceLocator": "§4.3, p.676",
+      "sourceId": "lucas1981-lucas-kanade",
+      "quoteVerified": true
+    },
+    {
       "id": "c031",
       "claim": "The normal-equation matrix is rank-deficient on 1-D edges (aperture problem) and on textureless regions; both cases produce an ill-defined update. Feature-selection criteria based on the smaller eigenvalue of the same matrix avoid both.",
       "sourceQuote": "value correspond to a unidirectional texture pattern.",
       "sourceLocator": "Shi-Tomasi §4, eq (8)",
       "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "The estimate assumes a single coherent motion over $R$; windows straddling depth discontinuities or multiple motions land between the motions (Black-Anandan §2.1, generalized aperture problem).",
+      "sourceQuote": "which lies between the two motions.",
+      "sourceLocator": "Black-Anandan §2.1.1-2.1.2; Shi-Tomasi §1 (window straddling a depth discontinuity)",
+      "sourceId": "black1996-robust",
       "quoteVerified": true
     },
     {
@@ -174,10 +278,26 @@
       "quoteVerified": true
     },
     {
+      "id": "c036",
+      "claim": "the dense counterpart built on the same brightness-constancy constraint is Horn-Schunck (a separate, globally regularised method).",
+      "sourceQuote": "becomes the gradient-based constraint used in the Horn",
+      "sourceLocator": "Black-Anandan §2.1 (after eq 4) and §2 regularization approach",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
       "id": "c037",
       "claim": "Replacing the squared photometric residual with a redescending M-estimator (Lorentzian or Geman-McClure) ... yields a robust parametric-motion variant that handles multiple motions and outliers within $R$",
       "sourceQuote": "regression techniques can be made robust to multiple mo-",
       "sourceLocator": "Black-Anandan §3 (ρ-functions, Figs. 8c-d), §4 eq (12), §5, conclusion",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "and minimising it by simultaneous over-relaxation within a graduated non-convexity (continuation) schedule",
+      "sourceQuote": "over-relaxation (SOR)). Also, many robust p-functions",
+      "sourceLocator": "Black-Anandan §4.1 (Minimization, SOR eq 15-16; GNC), §5 eq (19)",
       "sourceId": "black1996-robust",
       "quoteVerified": true
     },
@@ -216,13 +336,22 @@
   ],
   "derived": [
     {
+      "id": "c011",
+      "claim": "Let $\\mathbf{h} \\in \\mathbb{R}^n$ denote the warp parameter vector — for pure translation $n = 2$ ... In the paper (§4.5) $n$ is the spatial dimension; the matrix $M(R)$ below is defined for that translation case, and for other warps the gradient is replaced by the Jacobian of $F$ with respect to the warp parameters.",
+      "sourceQuote": "where x and h are n-dimensional row vectors",
+      "sourceLocator": "§4.5, p.676; §4.6 eq (11), p.677",
+      "sourceId": "lucas1981-lucas-kanade",
+      "quoteVerified": true,
+      "note": "'n is the spatial dimension' matches §4.5. The Jacobian statement is derived from eq (11): the linear term (xΔA + Δh)·∂F/∂x is linear in the parameters (ΔA, Δh) with coefficients x_i ∂F/∂x_j and ∂F/∂x_j, i.e. the derivative of F(xA+h) with respect to the warp parameters. Correct. The page now uses n both as parameter count and (in the paper's sense) spatial dimension, but states that it coincides only for translation, so no longer misleading."
+    },
+    {
       "id": "c012",
       "claim": "$\\Delta \\mathbf{h} = M(R)^{-1} \\sum w(\\mathbf{x}) (\\partial F/\\partial \\mathbf{x}) [G(\\mathbf{x}) - F(\\mathbf{x} + \\mathbf{h}_{k})]$",
       "sourceQuote": "The discussions above of iteration, weighting, smoothing, and",
       "sourceLocator": "§4.5 (n-D solution) with §4.2 eq (10) (weighted iteration), pp.676-677",
       "sourceId": "lucas1981-lucas-kanade",
       "quoteVerified": true,
-      "note": "Check: linearising Σ w [F(x+h_k) + Δh·∇F − G]^2 and setting the derivative to zero gives Δh = (Σ w ∇F∇F^T)^{-1} Σ w ∇F [G − F(x+h_k)] — correct, and it is the n-D analogue of eq (10). As in (10), the gradient must be evaluated at x + h_k; the page leaves the evaluation point unstated (see c018)."
+      "note": "Check: linearising Σ w [F(x+h_k) + Δh·∇F − G]^2 and setting the derivative to zero gives Δh = (Σ w ∇F∇F^T)^{-1} Σ w ∇F [G − F(x+h_k)] — correct, the n-D analogue of eq (10). The evaluation point x + h_k of the gradient is now stated in the M(R) definition and in procedure step 2, though not in the displayed update itself (acceptable)."
     },
     {
       "id": "c025",
@@ -240,7 +369,7 @@
       "sourceLocator": "§4.5, p.677; eq (10), p.676",
       "sourceId": "lucas1981-lucas-kanade",
       "quoteVerified": true,
-      "note": "Traced: the five accumulators are the paper's five products (with w = 1); r = G(x) − F(x+dx) and Δ = M^{-1} b has the correct sign for minimising Σ[F(x+dx+Δ) − G(x)]^2; the closed-form 2x2 inverse [a22 −a12; −a12 a11]/det is correct; bilinear sampling with edge clamping is correct. The gradient is evaluated at x + dx, consistent with eq (10) but not with procedure step 1 (c018). Implementation choices not from the paper: central differences (the paper's §4.4 uses the forward difference (F(x+Δx) − F(x))/Δx and allows smoother estimators), and no guard for det ≈ 0 (textureless/edge ROI returns inf/NaN, which the Remarks discuss)."
+      "note": "Code unchanged; re-traced: the five accumulators are the paper's five products (w = 1); r = G(x) − F(x+dx) and Δ = M^{-1} b has the correct sign for minimising Σ[F(x+dx+Δ) − G(x)]^2; the closed-form 2x2 inverse [a22 −a12; −a12 a11]/det is correct; bilinear sampling with edge clamping is correct. The gradient is evaluated at x + dx, now consistent with procedure step 2 and eq (10). Implementation choices not from the paper: central differences (§4.4 uses the forward difference (F(x+Δx) − F(x))/Δx and allows smoother estimators) and no guard for det ≈ 0 (discussed in Remarks)."
     },
     {
       "id": "c028",
@@ -253,244 +382,6 @@
     }
   ],
   "findings": [
-    {
-      "id": "c004",
-      "claim": "the same matrix later called the structure tensor",
-      "location": "frontmatter sources.notes",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Neither listed source uses the name 'structure tensor'; Shi-Tomasi calls the 2x2 matrix Z. The identification is reasonable but the naming history is uncited.",
-      "proposedFix": "Say 'the same matrix as Shi-Tomasi's Z (the structure tensor)' without the 'later called' history, or cite a source for the name.",
-      "resolution": null
-    },
-    {
-      "id": "c006",
-      "claim": "convergence basin proved for $F=\\sin x$ is $|h_0| < \\pi$ (§4.3).",
-      "location": "frontmatter sources.notes",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "converge to the correct h for [h| < 7, that is, for",
-      "sourceLocator": "§4.3, p.676 (PDF: '|h| < π')",
-      "sourceId": "lucas1981-lucas-kanade",
-      "quoteVerified": true,
-      "note": "Page bounds the initial estimate h_0; the paper bounds the true disparity h, with the iteration started at h_0 = 0 (eq 7/10), i.e. the initial misregistration |h − h_0| < π ('initial misregistrations as large as one-half wavelength'). The paper also says only 'It can be shown', so 'proved' overstates what the paper presents.",
-      "proposedFix": "convergence for $F=\\sin x$ is stated (not proved in the paper) for initial misregistration $|h - h_0| < \\pi$, i.e. half a wavelength (§4.3).",
-      "resolution": null
-    },
-    {
-      "id": "c007",
-      "claim": "reducing the per-iteration cost to one $n \\times n$ linear solve",
-      "location": "# Goal",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "the weighted sum of five products",
-      "sourceLocator": "§4.5, p.677",
-      "sourceId": "lucas1981-lucas-kanade",
-      "quoteVerified": true,
-      "note": "Each iteration must accumulate weighted sums over R (five products in 2-D) before the small solve; the page's own Remarks say O(|R|) + O(n^3). The Goal sentence drops the dominant O(|R|) term.",
-      "proposedFix": "reducing each iteration to accumulating a few gradient-weighted sums over $R$ and one $n \\times n$ linear solve",
-      "resolution": null
-    },
-    {
-      "id": "c008",
-      "claim": "lowering the average complexity from $O(M^2 N^2)$ to $O(M^2 \\log N)$ for an $N \\times N$ image with $M \\times M$ disparity range.",
-      "location": "# Goal",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "will do so in O(M? log N) steps on the average",
-      "sourceLocator": "§3, p.675 (PDF: 'O(M² log N) steps on the average'; exhaustive search 'O(M²N²) time')",
-      "sourceId": "lucas1981-lucas-kanade",
-      "quoteVerified": true,
-      "note": "The paper gives O(M^2 N^2) as the time of exhaustive search but O(M^2 log N) as the average number of steps (iterations) when the iteration converges, not total time; each step costs a pass over R. The page compares a time bound to a step count as if both were complexities. The Remarks bullet ('Average iteration count is O(M^2 log N)') states it correctly.",
-      "proposedFix": "replacing exhaustive search, which takes $O(M^2N^2)$ time, with an iteration that, when it converges, takes $O(M^2 \\log N)$ steps on average",
-      "resolution": null
-    },
-    {
-      "id": "c011",
-      "claim": "Let $\\mathbf{h} \\in \\mathbb{R}^n$ denote the warp parameter vector ... Symmetric positive-semidefinite $n \\times n$ matrix formed by summing the outer product of the gradient over $R$: $M(R) = \\sum w (\\partial F/\\partial \\mathbf{x})(\\partial F/\\partial \\mathbf{x})^T$",
-      "location": "# Algorithm, symbol list and definition 'Gradient outer-product matrix'",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "where x and h are n-dimensional row vectors",
-      "sourceLocator": "§4.5, p.676",
-      "sourceId": "lucas1981-lucas-kanade",
-      "quoteVerified": true,
-      "note": "In the paper n is the spatial dimension (x and h both n-dimensional), so the gradient outer product is n x n only because h is a translation. The page redefines n as the number of warp parameters (translation, affine, affine+photometric per the Goal), for which the gradient outer product is still 2x2 in 2-D; the affine/photometric normal matrix is built from the parameter Jacobian (Shi-Tomasi's 6x6 T), not from ∂F/∂x ∂F/∂x^T. The generic n x n statement (and the Remarks' O(n^3) solve tied to it) holds only for pure translation.",
-      "proposedFix": "Define M(R) for the translation case (n = spatial dimension, 2x2 in images) and state that for other warps the gradient is replaced by the Jacobian of F with respect to the warp parameters.",
-      "resolution": null
-    },
-    {
-      "id": "c014",
-      "claim": "The matrix $M(R)$ is identical to the structure tensor used by Harris ... corner detectors",
-      "location": "# Algorithm, paragraph after update equation",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No Harris source is listed for this page; the Harris half of the claim cannot be checked against the page's sources.",
-      "proposedFix": "Cite the Harris paper in sources.references or limit the statement to Shi-Tomasi.",
-      "resolution": null
-    },
-    {
-      "id": "c017",
-      "claim": "The natural least-squares weighting $w(\\mathbf{x}) = \\|\\partial F / \\partial \\mathbf{x}\\|^{2}$ falls out of the derivation and is the form used in practice.",
-      "location": "# Algorithm, paragraph after 1-D equation",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "the weighting function w(x) = F/(x)®",
-      "sourceLocator": "§4.2 after eq (9), eq (10), eq (5); §4.3, pp.675-676",
-      "sourceId": "lucas1981-lucas-kanade",
-      "quoteVerified": true,
-      "note": "In the paper w = F'(x)^2 is the weight that eq (9) implicitly applies to the per-pixel estimates (G−F)/F' of eq (6); it is already contained in the F' factors of (9). The paper's explicit weight in the iterative form (10) is w(x) from eq (5), 1/|G'(x) − F'(x)| ('where w(x) is given by (5)'), which §4.3 credits with faster convergence. In the page's own update, w multiplies the gradient terms, so setting w = ||∇F||^2 there would give Σ F'^3(G−F)/Σ F'^4 — not the paper's estimator. The page's code uses w = 1.",
-      "proposedFix": "Say that the F'^2 weighting of eq (6) is implicit in the least-squares solution (w = 1 in the update above), and that the paper's iterative form (10) additionally uses w(x) = 1/|G'(x) − F'(x)| (eq 5) to speed convergence for large disparities.",
-      "resolution": null
-    },
-    {
-      "id": "c018",
-      "claim": "1. Compute the spatial gradient $\\partial F / \\partial \\mathbf{x}$ on $R$. ... 3. Form the gradient outer-product matrix $M(R)$ and the right-hand side $\\mathbf{b}_k$ ... [G(x) − F(x + h_k)]",
-      "location": "# Algorithm, procedure block steps 1 and 3",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "The iterative form with weighting corresponding to (7) is",
-      "sourceLocator": "§4.2 eq (10), p.676",
-      "sourceId": "lucas1981-lucas-kanade",
-      "quoteVerified": true,
-      "note": "Eq (10) evaluates the derivative at the current estimate, F'(x + h_k), in both numerator and denominator, so M and the gradient change every iteration. The procedure computes the gradient once (step 1, at x) and re-forms M from it in step 3, which is a fixed-gradient approximation not in the paper; the page's own Rust code, described as 'mirroring the procedure block', recomputes the gradient at x + dx each call, contradicting step 1.",
-      "proposedFix": "Move the gradient computation into step 3: evaluate ∂F/∂x at x + h_k (i.e. on the warped F) each iteration, as in eq (10).",
-      "resolution": null
-    },
-    {
-      "id": "c019",
-      "claim": "convergence tolerance $\\varepsilon$; iteration cap $K$ ... If $\\|\\Delta \\mathbf{h}_k\\| < \\varepsilon$ or $k = K$, return",
-      "location": "# Algorithm, procedure block input and step 6",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The paper gives no stopping rule (only 'Ideally, our sequence of estimates of h will converge'); the tolerance/iteration-cap test is a generic implementation convention.",
-      "proposedFix": "Mark the stopping rule as an implementation convention.",
-      "resolution": null
-    },
-    {
-      "id": "c020",
-      "claim": "for the canonical sinusoid $F(x) = \\sin x$ the basin is $|h_0| < \\pi$, that is, half a wavelength.",
-      "location": "## Coarse-to-fine extension",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "initial misregistrations as farge as one-half wavelength",
-      "sourceLocator": "§4.3, p.676",
-      "sourceId": "lucas1981-lucas-kanade",
-      "quoteVerified": true,
-      "note": "Half a wavelength matches, but the bound is on the true disparity / initial misregistration (|h| < π with h_0 = 0), not on the initial estimate h_0 (same issue as c006).",
-      "proposedFix": "the basin is an initial misregistration $|h - h_0| < \\pi$, half a wavelength.",
-      "resolution": null
-    },
-    {
-      "id": "c021",
-      "claim": "Smoothing $F$ and $G$ with a low-pass kernel widens the basin in proportion to the suppressed bandwidth, at the cost of attenuating fine-scale detail.",
-      "location": "## Coarse-to-fine extension",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The paper says suppressing high spatial frequencies 'can improve the range of convergence' and that 'smoothing suppresses small details, and thus makes the match less accurate' (§4.3), but gives no proportionality between basin width and suppressed bandwidth.",
-      "proposedFix": "Drop 'in proportion to the suppressed bandwidth' or state it as an inference from the sinusoid case.",
-      "resolution": null
-    },
-    {
-      "id": "c022",
-      "claim": "The standard remedy applies the update at successively finer levels of a Gaussian pyramid: solve at the coarsest level, upsample $\\mathbf{h}$ by two, repeat.",
-      "location": "## Coarse-to-fine extension",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Lucas-Kanade §4.3 only proposes a coarse-fine strategy using 'a low-resolution smoothed version of the image'; no Gaussian pyramid or factor-of-two scaling. (Black-Anandan §4.2/§5 use a Gaussian pyramid with translation doubled per level, but that is their method, not this paper's.)",
-      "proposedFix": "Attribute the Gaussian pyramid with x2 upsampling as a later/common implementation convention, keeping the paper's coarse-fine idea.",
-      "resolution": null
-    },
-    {
-      "id": "c023",
-      "claim": "The pyramid extends the usable disparity to approximately half the image width.",
-      "location": "## Coarse-to-fine extension",
-      "verdict": "not-in-source",
-      "category": "figure",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No listed source gives a usable-disparity figure for a pyramid.",
-      "proposedFix": "Remove the figure or cite a source.",
-      "resolution": null
-    },
-    {
-      "id": "c030",
-      "claim": "Convergence is guaranteed only when the initial estimate lies within the basin of attraction of the linearisation; the canonical sinusoid bound is half a wavelength of the dominant spatial frequency. Coarse-to-fine pyramids extend the usable disparity range.",
-      "location": "# Remarks, bullet 2",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The sinusoid half-wavelength bound and the coarse-fine remedy are in §4.3, but the generalisation to 'the dominant spatial frequency' of an arbitrary image is not; the paper's argument (suppress high frequencies to extend the range) points to the highest frequencies present, not the dominant one.",
-      "proposedFix": "the bound for a sinusoid is half a wavelength; for real images the high-frequency content limits it, which is why smoothing and coarse-to-fine extend the range.",
-      "resolution": null
-    },
-    {
-      "id": "c035",
-      "claim": "and the gradient-based stage of many direct visual-odometry frontends",
-      "location": "# Remarks, bullet 6",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No listed source discusses visual odometry.",
-      "proposedFix": "Cite a direct-VO source or remove.",
-      "resolution": null
-    },
-    {
-      "id": "c036",
-      "claim": "the dense variant is Horn-Schunck rather than Lucas-Kanade.",
-      "location": "# Remarks, bullet 6",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No listed source calls Horn-Schunck a dense variant of Lucas-Kanade. Black-Anandan (§2) presents area-based regression (LK) and regularization (Horn-Schunck) as distinct standard approaches that share the gradient constraint: 'this error measure becomes the gradient-based constraint used in the Horn and Schunck algorithm' as the region shrinks to a point. Horn-Schunck is a separate global method, not a variant of LK.",
-      "proposedFix": "the dense counterpart built on the same brightness-constancy constraint is Horn-Schunck (a separate, globally regularised method).",
-      "resolution": null
-    },
-    {
-      "id": "c038",
-      "claim": "and solving by IRLS within a graduated non-convexity schedule",
-      "location": "# Remarks, bullet 7",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "over-relaxation (SOR)). Also, many robust p-functions",
-      "sourceLocator": "Black-Anandan §4.1 (Minimization, SOR eq 15-16; GNC), §5 eq (19)",
-      "sourceId": "black1996-robust",
-      "quoteVerified": true,
-      "note": "Black-Anandan minimise the robust objectives with simultaneous over-relaxation (SOR) updates (eq 15, ω = 1.995 for the affine regression, eq 19) inside a GNC/continuation schedule (σ lowered by 0.95 per iteration); IRLS is not the method used in the cited source.",
-      "proposedFix": "and minimising it by simultaneous over-relaxation within a graduated non-convexity (continuation) schedule",
-      "resolution": null
-    },
     {
       "id": "c040",
       "claim": "relation extended_by shi-tomasi-corner-detector (confidence high); caution: \"Shi-Tomasi derives the feature-selection threshold from the conditioning of the LK normal-equation matrix and adds a 6-DOF affine variant with dissimilarity monitoring.\"",
@@ -506,17 +397,6 @@
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The least-squares estimate assumes a single parametric motion over R; when R straddles a motion boundary, occlusion or multiple motions, the estimate lands between the motions rather than on either. The Remarks list brightness consistency and texture conditions but not this single-motion (window-size) precondition; it appears only implicitly via the robust variant.",
-      "location": "# Remarks (assumptions bullets)",
-      "sourceQuote": "which lies between the two motions.",
-      "sourceLocator": "Black-Anandan §2.1.1-2.1.2 (generalized aperture problem); also Shi-Tomasi §1 (windows straddling depth discontinuities)",
-      "sourceId": "black1996-robust",
-      "proposedFix": "Add a Remarks bullet: R must contain one coherent motion; windows straddling depth discontinuities or multiple motions bias the estimate (generalized aperture problem).",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 4, first pass"
+  "omissions": [],
+  "runNote": "batch 4, after two fix rounds"
 }

@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "92b35930af527e34fbfbb0b43ba0382ab7da49e9cac32b81c534a6c7a469e2bd",
+  "pageHash": "0bd8ed5f13900d7aea40e9130d9f3ea0d16cf05d01d701cdbcba5f5ad80c1fcf",
   "sources": [
     {
       "id": "geiger2012-automatic",
@@ -39,7 +39,7 @@
       "id": "lucchese2003-saddle",
       "cacheFile": null,
       "cacheHash": null,
-      "reason": "no cache file present (expected docs/papers/.cache/lucchese2003-saddle.txt, docs/papers/.cache/lucchese2003-saddle.pdf); missing_cache: No cache file. Index year 2003 conflicts with its own DOI (apccas.2002) and with Geiger's ref [20] (2002)."
+      "reason": "no cache file present (expected docs/papers/.cache/lucchese2003-saddle.txt, docs/papers/.cache/lucchese2003-saddle.pdf); missing_cache: No cache file. The index id/year (2003) conflicts with its DOI (apccas.2002) and with the page's corrected year (2002)."
     },
     {
       "id": "rufli2008-blurred",
@@ -55,13 +55,13 @@
       "id": "zhang2000-flexible",
       "cacheFile": "docs/papers/.cache/zhang2000-flexible.txt",
       "cacheHash": "35ee089e8ae8ddf1c1fbec3a8a68d1984e58c4ec7e7e683c65b24567a6fc5b2d",
-      "reason": "source_version_mismatch: Cache is Microsoft Research tech report MSR-TR-98-71 (updated 2008), not the TPAMI 2000 article the page cites. Geiger itself cites the ICCV 1999 version."
+      "reason": "source_version_mismatch: Cache is the MSR-TR-98-71 tech report. The index id is the TPAMI 2000 article, but the page's reference text now cites the ICCV 1999 version (what Geiger cites as [24]), so the reference text and the source id point to different editions."
     },
     {
       "id": "zhang2000-flexible",
       "cacheFile": "docs/papers/.cache/zhang2000-flexible.pdf",
       "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba",
-      "reason": "source_version_mismatch: Cache is Microsoft Research tech report MSR-TR-98-71 (updated 2008), not the TPAMI 2000 article the page cites. Geiger itself cites the ICCV 1999 version."
+      "reason": "source_version_mismatch: Cache is the MSR-TR-98-71 tech report. The index id is the TPAMI 2000 article, but the page's reference text now cites the ICCV 1999 version (what Geiger cites as [24]), so the reference text and the source id point to different editions."
     },
     {
       "id": "hillen2023-enhanced",
@@ -116,10 +116,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 49,
-    "derived": 2,
-    "mismatch": 15,
-    "not-in-source": 9,
+    "match": 68,
+    "derived": 5,
+    "mismatch": 0,
+    "not-in-source": 1,
     "unverifiable": 0
   },
   "matches": [
@@ -129,6 +129,14 @@
       "sourceQuote": "prototypes: One for axis-aligned corners (Fig. 2(a)) and one",
       "sourceLocator": "§III-A, p. 2",
       "sourceId": "geiger2012-automatic",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "— the libcbdetect detector.",
+      "sourceQuote": "The Geiger detector we used is a lightly modified version of the implementation in the libcbdetect library",
+      "sourceLocator": "Hillen 2023 §4",
+      "sourceId": "hillen2023-enhanced",
       "quoteVerified": true
     },
     {
@@ -145,6 +153,14 @@
       "sourceQuote": "library is Geiger with an F1-score of 0.92. The proposed and",
       "sourceLocator": "Abeles 2021 §V Results, p. 5",
       "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Mean reprojection error 0.18 px across 10 calibration settings (§V-B).",
+      "sourceQuote": "average, we obtain a corner reprojection error of 0.18 pixels",
+      "sourceLocator": "§V-B, p. 5",
+      "sourceId": "geiger2012-automatic",
       "quoteVerified": true
     },
     {
@@ -324,6 +340,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c028",
+      "claim": "Apply this to each seed; overlapping candidates (sharing at least one corner) are then suppressed greedily, keeping the lowest-energy board first (§III-C).",
+      "sourceQuote": "in common) are removed greedily by keeping only the top",
+      "sourceLocator": "§III-C, p. 3",
+      "sourceId": "geiger2012-automatic",
+      "quoteVerified": true
+    },
+    {
       "id": "c029",
       "claim": "Open source: libcbdetect (C++)",
       "sourceQuote": "The Geiger detector we used is a lightly modified version of the implementation in the libcbdetect library",
@@ -332,10 +356,42 @@
       "quoteVerified": true
     },
     {
+      "id": "c030",
+      "claim": "at cvlibs.net, released by the authors at Karlsruhe Institute of Technology",
+      "sourceQuote": "DelChe: [10] SHA eed7e86, Geiger: [18] libomnical and",
+      "sourceLocator": "Abeles 2021 §IV",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "The paper's toolbox (web interface) also covers the camera-to-range calibration pipeline (§IV of the paper).",
+      "sourceQuote": "present a toolbox with web interface for fully automatic camera-",
+      "sourceLocator": "Abstract, p. 1",
+      "sourceId": "geiger2012-automatic",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Hillen et al. 2023 wrap a lightly modified libcbdetect in a Python pipeline (PyCBD).",
+      "sourceQuote": "The checkerboard detector pipeline is contained within our Python checkerboard detection library, called PyCBD.",
+      "sourceLocator": "Hillen 2023 Abstract; §4",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
       "id": "c033",
       "claim": "The structure-recovery energy function discovers an unknown number of checkerboards in one image ... calibration rigs that place multiple targets in the scene at different orientations.",
       "sourceQuote": "a single shot of multiple checkerboards placed at different",
       "sourceLocator": "§III, p. 2",
+      "sourceId": "geiger2012-automatic",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "the paper calls this \"a modest level of scale invariance\", and Abeles 2021 reports that Geiger falls behind in degraded (blurred) scenarios",
+      "sourceQuote": "all experiments. To obtain a modest level of scale invariance",
+      "sourceLocator": "§V, p. 4",
       "sourceId": "geiger2012-automatic",
       "quoteVerified": true
     },
@@ -388,6 +444,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c046",
+      "claim": "Mean reprojection error 0.18 px across 10 calibration settings (§V-B)",
+      "sourceQuote": "lengths to ground truth in all 10 calibration settings. On",
+      "sourceLocator": "§V-B, p. 5",
+      "sourceId": "geiger2012-automatic",
+      "quoteVerified": true
+    },
+    {
       "id": "c047",
       "claim": "F1 = 0.92 on the abeles 2021 benchmark — second-best after the pyramidal detector at 0.97",
       "sourceQuote": "an F1-score of 0.97 using a 5 pixel threshold. The next best",
@@ -404,11 +468,27 @@
       "quoteVerified": true
     },
     {
+      "id": "c049",
+      "claim": "but credits its likelihood as an inspiration for `xscore`",
+      "sourceQuote": "[18] is an inspiration, but their formulation has many more",
+      "sourceLocator": "Abeles 2021 §III-A",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true
+    },
+    {
       "id": "c050",
       "claim": "The four-quadrant likelihood is specifically tuned to X-junctions; it is not a general-purpose corner detector.",
       "sourceQuote": "many non-checkerboard style corners as possible from the",
       "sourceLocator": "§III-A, p. 3",
       "sourceId": "geiger2012-automatic",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Pyramidal blur-aware X-corner (Abeles 2021) is a later per-pixel X-corner detector whose score was inspired by Geiger's likelihood.",
+      "sourceQuote": "[18] is an inspiration, but their formulation has many more",
+      "sourceLocator": "Abeles 2021 §III-A",
+      "sourceId": "abeles2021-pyramidal",
       "quoteVerified": true
     },
     {
@@ -420,11 +500,27 @@
       "quoteVerified": true
     },
     {
+      "id": "c054",
+      "claim": "Pyramidal per-pixel response: xscore from 16 ring samples, two templates offset by 45° per level",
+      "sourceQuote": "invariance is achieved in Eq. 1 by using two templates offset",
+      "sourceLocator": "Abeles 2021 Eq. 1, §III-A",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true
+    },
+    {
       "id": "c055",
       "claim": "Geiger multi-scale: 3 fixed window sizes (4×4, 8×8, 12×12); per-pixel max",
       "sourceQuote": "A and take the maximum of the three scores. Our C++",
       "sourceLocator": "§V, p. 4",
       "sourceId": "geiger2012-automatic",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Pyramidal: full image pyramid; per-corner level selection",
+      "sourceQuote": "max intensity(c, level)/(level + 1)",
+      "sourceLocator": "Abeles 2021 Eq. 2, Algorithm 1",
+      "sourceId": "abeles2021-pyramidal",
       "quoteVerified": true
     },
     {
@@ -444,10 +540,34 @@
       "quoteVerified": true
     },
     {
+      "id": "c059",
+      "claim": "Per-pixel cost: Geiger higher (8 convolutions × 3 scales + gradient verification); Pyramidal lower (two 45°-offset templates per pyramid level)",
+      "sourceQuote": "logical branches making it expensive to compute.",
+      "sourceLocator": "Abeles 2021 §III-A",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Pyramidal open source: BoofCV (Java), since 2019",
+      "sourceQuote": "Detector and source code has been available since 2019 in BoofCV, with",
+      "sourceLocator": "Abeles 2021 footnote 1",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true
+    },
+    {
       "id": "c061",
       "claim": "Choose Geiger when (1) the image is in focus and the corner sizes fall within the three preset window scales — the simpler 3-scale pipeline is well-tuned for the standard indoor calibration case",
       "sourceQuote": "Geiger have comparable performance in nominal situations,",
       "sourceLocator": "Abeles 2021 §V",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Choose Geiger when ... (2) the libcbdetect C++ implementation is the reference — e.g. Hillen's GP enhancement consumes a lightly modified libcbdetect as its upstream detector. (Multi-board output is not a differentiator: Abeles's detector also returns multiple arbitrary chessboards.)",
+      "sourceQuote": "size is returned. In summary, output can be multiple arbi-",
+      "sourceLocator": "Abeles 2021 §III-E",
       "sourceId": "abeles2021-pyramidal",
       "quoteVerified": true
     },
@@ -500,11 +620,35 @@
       "quoteVerified": true
     },
     {
+      "id": "c071",
+      "claim": "L. Lucchese, S. K. Mitra. Using saddle points for subpixel feature detection in camera calibration targets. IEEE Asia-Pacific Conference on Circuits and Systems, 2002. (Cited [20] as motivation for subpixel-accurate corner localisation.)",
+      "sourceQuote": "Circuits and Systems, 2002.",
+      "sourceLocator": "Geiger ref [20]",
+      "sourceId": "geiger2012-automatic",
+      "quoteVerified": true
+    },
+    {
       "id": "c072",
       "claim": "Rufli, Scaramuzza, Siegwart, IROS 2008. (Cited [7] as an OpenCV-checkerboard-detector extension that Geiger notes only returns a single checkerboard per image.)",
       "sourceQuote": "directly return a single checkerboard per image.",
       "sourceLocator": "§V-A, p. 5",
       "sourceId": "geiger2012-automatic",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Z. Zhang. Flexible camera calibration by viewing a plane from unknown orientations. ICCV 1999. (Cited [24]: Geiger uses its homographies for extrinsic initialisation and finds its own intrinsic initialisation more robust than Zhang's closed form.)",
+      "sourceQuote": "form solutions, such as the one proposed by Zhang et al.",
+      "sourceLocator": "§III-E, p. 3; ref [24]",
+      "sourceId": "geiger2012-automatic",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "P. Abeles. Pyramidal Blur Aware X-Corner Chessboard Detector. 2021 (arXiv:2110.13793). (Later detector inspired by Geiger's likelihood; benchmarks Geiger as second-best F1 = 0.92.)",
+      "sourceQuote": "arXiv:2110.13793v1 [cs.CV] 26 Oct 2021",
+      "sourceLocator": "Abeles 2021 cache, arXiv stamp",
+      "sourceId": "abeles2021-pyramidal",
       "quoteVerified": true
     },
     {
@@ -514,9 +658,26 @@
       "sourceLocator": "Abeles 2021 §V",
       "sourceId": "abeles2021-pyramidal",
       "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "in Hillen 2023's synthetic tests Geiger is more blur- and noise-sensitive than OpenCV's detectors and has slightly worse mean pixel error",
+      "sourceQuote": "The mean pixel error is similar for all methods but worst for the Geiger detector.",
+      "sourceLocator": "Hillen 2023 §4.1",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
     }
   ],
   "derived": [
+    {
+      "id": "c037",
+      "claim": "Geiger uses two four-kernel prototypes, i.e. eight quadrant-kernel convolutions per scale.",
+      "sourceQuote": "four filter kernels {A, B, C, D}, which are convolved with",
+      "sourceLocator": "§III-A, p. 2",
+      "sourceId": "geiger2012-automatic",
+      "quoteVerified": true,
+      "note": "2 prototypes × 4 kernels {A,B,C,D} = 8 convolutions per scale. Correct."
+    },
     {
       "id": "c039",
       "claim": "The 11 × 11 window in Eq. 3 integrates over 121 pixels",
@@ -534,138 +695,30 @@
       "sourceId": "placht2014-rochade",
       "quoteVerified": true,
       "note": "Fit window spans i,j ∈ [−κ, κ] (2κ+1 pixels); κ = 2 px (Mesa) and 5 px (Ensenso and a third setup); the cone half-size γ is set to κ. So 2κ+1 with κ = 2–5 is consistent. Strictly, that is the polynomial-fit window, and the cone filter is sized to match it."
+    },
+    {
+      "id": "c053",
+      "claim": "Geiger per-pixel response: two four-quadrant prototypes, 8 quadrant convolutions per scale",
+      "sourceQuote": "four filter kernels {A, B, C, D}, which are convolved with",
+      "sourceLocator": "§III-A, p. 2",
+      "sourceId": "geiger2012-automatic",
+      "quoteVerified": true,
+      "note": "2 prototypes × 4 kernels = 8. Correct."
+    },
+    {
+      "id": "c066",
+      "claim": "the pyramidal detector outperforms Geiger by 5 percentage points in F1 on Abeles's 2021 combined benchmark",
+      "sourceQuote": "library is Geiger with an F1-score of 0.92. The proposed and",
+      "sourceLocator": "Abeles 2021 §IV-V",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true,
+      "note": "0.97 − 0.92 = 0.05, i.e. 5 points. The benchmark is now named correctly (Abeles: 'A diverse performance study is conducted by combining' several datasets)."
     }
   ],
   "findings": [
     {
-      "id": "c002",
-      "claim": "the libcbdetect detector that anchors many subsequent calibration pipelines",
-      "location": "frontmatter summary",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "hillen2023-enhanced",
-      "quoteVerified": null,
-      "note": "Only one downstream pipeline (Hillen 2023 GP enhancement, using a lightly modified libcbdetect) is attested in the listed sources; 'many subsequent calibration pipelines' is unsupported.",
-      "proposedFix": "Drop 'that anchors many subsequent calibration pipelines' or cite the pipelines.",
-      "resolution": null
-    },
-    {
-      "id": "c005",
-      "claim": "Mean reprojection error 0.18 px across 10 calibration settings (Table I).",
-      "location": "frontmatter sources.notes",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "average, we obtain a corner reprojection error of 0.18 pixels",
-      "sourceLocator": "§V-B, p. 5",
-      "sourceId": "geiger2012-automatic",
-      "quoteVerified": true,
-      "note": "The 0.18 px figure is stated in the §V-B text; Table I reports only ground-truth vs estimated focal length and baseline per setting, not reprojection error. The value and the '10 settings' scope are right; the locator is wrong.",
-      "proposedFix": "Cite §V-B instead of Table I.",
-      "resolution": null
-    },
-    {
-      "id": "c028",
-      "claim": "Apply this to each seed; merge duplicates greedily.",
-      "location": "Stage 3",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "in common) are removed greedily by keeping only the top",
-      "sourceLocator": "§III-C, p. 3",
-      "sourceId": "geiger2012-automatic",
-      "quoteVerified": true,
-      "note": "Page says duplicates are merged; the paper removes overlapping candidates (sharing at least one corner), keeping only the best-scoring checkerboard by E(X, Y). Nothing is merged.",
-      "proposedFix": "Overlapping candidates (sharing any corner) are suppressed greedily, keeping the lowest-energy board first.",
-      "resolution": null
-    },
-    {
-      "id": "c030",
-      "claim": "at cvlibs.net, maintained by the original authors at Karlsruhe Institute of Technology",
-      "location": "# Implementation",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "geiger2012-automatic",
-      "quoteVerified": null,
-      "note": "cvlibs.net and the KIT affiliation are in the paper, but no source says the library is maintained, or by whom.",
-      "proposedFix": "Drop 'maintained by'; say 'released by the authors at cvlibs.net'.",
-      "resolution": null
-    },
-    {
-      "id": "c031",
-      "claim": "The toolbox also implements the camera-to-range calibration pipeline (§IV of the paper).",
-      "location": "# Implementation",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "abeles2021-pyramidal",
-      "quoteVerified": null,
-      "note": "The paper's toolbox (web interface) covers camera-to-range, but the sources do not say libcbdetect contains it; Abeles names two separate libraries ('libomnical and libcbdetect').",
-      "proposedFix": "Distinguish the corner detector library from the full calibration toolbox, or drop the sentence.",
-      "resolution": null
-    },
-    {
-      "id": "c032",
-      "claim": "MATLAB and Python ports exist downstream.",
-      "location": "# Implementation",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "hillen2023-enhanced",
-      "quoteVerified": null,
-      "note": "Only Hillen's PyCBD (a Python pipeline wrapping a modified libcbdetect) is attested; no MATLAB port is named.",
-      "proposedFix": "Name PyCBD (Hillen 2023) or remove.",
-      "resolution": null
-    },
-    {
-      "id": "c034",
-      "claim": "severe blur peaking between these scales degrades detection",
-      "location": "# Remarks, three fixed scales",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "abeles2021-pyramidal",
-      "quoteVerified": null,
-      "note": "Abeles reports Geiger degrades in blurred/degraded scenarios but never attributes it to blur falling between the three window sizes; Geiger calls the three windows 'a modest level of scale invariance'.",
-      "proposedFix": "State the reported fact (Abeles: Geiger falls behind in degraded/blurred scenarios) without the between-scales mechanism.",
-      "resolution": null
-    },
-    {
-      "id": "c037",
-      "claim": "Geiger uses two full quadrant-kernel convolutions per scale.",
-      "location": "# Remarks, distinct from ChESS and ROCHADE",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "four filter kernels {A, B, C, D}, which are convolved with",
-      "sourceLocator": "§III-A, p. 2",
-      "sourceId": "geiger2012-automatic",
-      "quoteVerified": true,
-      "note": "Two prototypes × four kernels = eight quadrant-kernel convolutions per scale. 'Two ... convolutions' undercounts, and it disagrees with the table's '4 quadrant convolutions per scale'.",
-      "proposedFix": "Two four-kernel prototypes, i.e. eight quadrant-kernel convolutions per scale.",
-      "resolution": null
-    },
-    {
-      "id": "c040",
-      "claim": "significantly larger than Harris's typical 5–9 px",
-      "location": "# Remarks, subpixel neighbourhood",
-      "verdict": "not-in-source",
-      "category": "constant",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "harris1988-corner",
-      "quoteVerified": null,
-      "note": "Harris 1988 specifies a Gaussian window with no size. It is a detector, not a subpixel-refinement window, so the comparison is between different things.",
-      "proposedFix": "Remove the Harris comparison or cite a source for the window size.",
-      "resolution": null
-    },
-    {
       "id": "c042",
-      "claim": "Larger neighbourhood reduces single-pixel noise sensitivity but can cross checkerboard edges on small fields.",
+      "claim": "Editorial reasoning, not from a source: a larger neighbourhood reduces single-pixel noise sensitivity but can cross checkerboard edges on small fields.",
       "location": "# Remarks, subpixel neighbourhood",
       "verdict": "not-in-source",
       "category": "other",
@@ -673,218 +726,11 @@
       "sourceLocator": null,
       "sourceId": "geiger2012-automatic",
       "quoteVerified": null,
-      "note": "Plausible but stated by no listed source.",
-      "proposedFix": "Mark it as editorial reasoning or remove it.",
-      "resolution": null
-    },
-    {
-      "id": "c046",
-      "claim": "Mean reprojection error 0.18 px across 10 calibration settings (Table I of paper)",
-      "location": "# Remarks, empirical accuracy",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "lengths to ground truth in all 10 calibration settings. On",
-      "sourceLocator": "§V-B, p. 5",
-      "sourceId": "geiger2012-automatic",
-      "quoteVerified": true,
-      "note": "Same as c005: the 0.18 px figure is in the §V-B text, not in Table I, which reports focal length and baseline only.",
-      "proposedFix": "Change '(Table I of paper)' to '(§V-B)'.",
-      "resolution": null
-    },
-    {
-      "id": "c049",
-      "claim": "but credits it as the foundational design",
-      "location": "# Remarks, empirical accuracy",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "[18] is an inspiration, but their formulation has many more",
-      "sourceLocator": "Abeles 2021 §III-A",
-      "sourceId": "abeles2021-pyramidal",
-      "quoteVerified": true,
-      "note": "Abeles calls Geiger's likelihood 'an inspiration' for xscore and lists it among several custom x-corner intensity functions ([18], [17], [10], [19]). 'The foundational design' overstates this.",
-      "proposedFix": "'but credits its likelihood as an inspiration for xscore'.",
-      "resolution": null
-    },
-    {
-      "id": "c051",
-      "claim": "Pyramidal blur-aware X-corner (Abeles 2021) is the direct successor to Geiger in the per-pixel X-corner detector family.",
-      "location": "## When to choose Geiger over Pyramidal; References item 7",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "[18] is an inspiration, but their formulation has many more",
-      "sourceLocator": "Abeles 2021 §III-A",
-      "sourceId": "abeles2021-pyramidal",
-      "quoteVerified": true,
-      "note": "Abeles presents itself as a new detector whose x-corner score was inspired by Geiger's likelihood, among other prior work, and uses Geiger as the strongest benchmark competitor. It does not claim to be Geiger's successor. 'Direct successor' also conflicts with the page's own compared_with (peer) relation.",
-      "proposedFix": "'a later per-pixel X-corner detector whose score was inspired by Geiger's likelihood'.",
-      "resolution": null
-    },
-    {
-      "id": "c053",
-      "claim": "Geiger per-pixel response: four-quadrant prototype, 4 quadrant convolutions per scale",
-      "location": "comparison table, Per-pixel response",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "four filter kernels {A, B, C, D}, which are convolved with",
-      "sourceLocator": "§III-A, p. 2",
-      "sourceId": "geiger2012-automatic",
-      "quoteVerified": true,
-      "note": "The paper uses two prototypes (axis-aligned and 45°), each of four kernels: 8 quadrant convolutions per scale, not 4.",
-      "proposedFix": "'two four-quadrant prototypes, 8 quadrant convolutions per scale'.",
-      "resolution": null
-    },
-    {
-      "id": "c054",
-      "claim": "Pyramidal per-pixel response: xscore from 16 ring samples, single template per level",
-      "location": "comparison table, Per-pixel response",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "invariance is achieved in Eq. 1 by using two templates offset",
-      "sourceLocator": "Abeles 2021 Eq. 1, §III-A",
-      "sourceId": "abeles2021-pyramidal",
-      "quoteVerified": true,
-      "note": "I = max(xscore(a,b,c,d), xscore(e,f,g,h)): two templates offset by 45°, not one.",
-      "proposedFix": "'xscore from 16 ring samples, two templates offset by 45° per level'.",
-      "resolution": null
-    },
-    {
-      "id": "c056",
-      "claim": "Pyramidal: full image pyramid (4–6 levels); per-corner level selection",
-      "location": "comparison table, Multi-scale strategy",
-      "verdict": "not-in-source",
-      "category": "constant",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "abeles2021-pyramidal",
-      "quoteVerified": null,
-      "note": "Per-corner level selection is supported (Eq. 2), but no level count is given. Fig. 4 shows one example with levels 0–4; '4–6 levels' is not stated.",
-      "proposedFix": "Drop '(4–6 levels)'.",
-      "resolution": null
-    },
-    {
-      "id": "c059",
-      "claim": "Per-pixel cost: Geiger higher (4 convolutions × 3 scales + gradient verification); Pyramidal lower (single template, accumulated across pyramid levels)",
-      "location": "comparison table, Per-pixel cost",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "logical branches making it expensive to compute.",
-      "sourceLocator": "Abeles 2021 §III-A",
-      "sourceId": "abeles2021-pyramidal",
-      "quoteVerified": true,
-      "note": "The direction (Geiger costlier) is supported, but the counts are wrong. Geiger runs 2 prototypes × 4 kernels = 8 convolutions per scale (24 over three scales), and Pyramidal uses two templates, not one. No source measures per-pixel cost; Abeles's '1.9x faster than next fastest' is a whole-detector runtime.",
-      "proposedFix": "'8 convolutions × 3 scales + gradient verification' vs 'two 45°-offset templates per pyramid level'.",
-      "resolution": null
-    },
-    {
-      "id": "c060",
-      "claim": "Pyramidal open source: implementation distributed with the paper",
-      "location": "comparison table, Open source",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "Detector and source code has been available since 2019 in BoofCV, with",
-      "sourceLocator": "Abeles 2021 footnote 1",
-      "sourceId": "abeles2021-pyramidal",
-      "quoteVerified": true,
-      "note": "The code ships in the BoofCV library (Java), not with the paper.",
-      "proposedFix": "'BoofCV (Java), since 2019'.",
-      "resolution": null
-    },
-    {
-      "id": "c062",
-      "claim": "Choose Geiger when (2) you need the single-shot multi-board structure recovery — Geiger's energy-minimisation finds an unknown number of checkerboards in one image",
-      "location": "## When to choose Geiger over Pyramidal",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "size is returned. In summary, output can be multiple arbi-",
-      "sourceLocator": "Abeles 2021 §III-E",
-      "sourceId": "abeles2021-pyramidal",
-      "quoteVerified": true,
-      "note": "Not a differentiator: Abeles's detector also returns multiple arbitrary chessboards without a known shape ('output can be multiple arbitrary chessboards or a single known chessboard').",
-      "proposedFix": "Drop reason (2), or rephrase it as something Geiger and Pyramidal share.",
-      "resolution": null
-    },
-    {
-      "id": "c063",
-      "claim": "many downstream tools (Kalibr, ROS calibration packages, Hillen GP enhancement) consume Geiger output as their de-facto upstream baseline",
-      "location": "## When to choose Geiger over Pyramidal",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "hillen2023-enhanced",
-      "quoteVerified": null,
-      "note": "Hillen's use of libcbdetect is supported (c029). Kalibr and ROS calibration packages appear in no listed source.",
-      "proposedFix": "Keep Hillen; drop Kalibr/ROS unless cited.",
-      "resolution": null
-    },
-    {
-      "id": "c066",
-      "claim": "the pyramidal detector outperforms Geiger by 5 percentage points in F1 on the standard ROCHADE benchmark",
-      "location": "## When to choose Geiger over Pyramidal",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "A diverse performance study is conducted by combining",
-      "sourceLocator": "Abeles 2021 §IV",
-      "sourceId": "abeles2021-pyramidal",
-      "quoteVerified": true,
-      "note": "0.97 − 0.92 = 5 points is correct, but the benchmark is Abeles's own study, which combines several external datasets with new scenarios. It is not 'the standard ROCHADE benchmark', and ROCHADE is not among the listed datasets.",
-      "proposedFix": "'on Abeles's 2021 combined benchmark'.",
-      "resolution": null
-    },
-    {
-      "id": "c071",
-      "claim": "L. Lucchese, S. K. Mitra. Using saddle points for subpixel feature detection in camera calibration targets. IEEE Asia-Pacific Conference on Circuits and Systems, 2003. (Cited [20] as motivation for subpixel-accurate corner localisation.)",
-      "location": "# References item 4",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "Circuits and Systems, 2002.",
-      "sourceLocator": "Geiger ref [20]",
-      "sourceId": "geiger2012-automatic",
-      "quoteVerified": true,
-      "note": "Citation context matches ('accurate corner locations [20], [21], [2]'), but Geiger's ref [20] dates it 2002, not 2003. The index DOI (10.1109/apccas.2002.1115151) also points to 2002. The Lucchese cache is MISSING, so only the citation was checked.",
-      "proposedFix": "Year 2002 (index id/year also need correcting).",
-      "resolution": null
-    },
-    {
-      "id": "c073",
-      "claim": "Z. Zhang. A Flexible New Technique for Camera Calibration. IEEE TPAMI 22(11):1330–1334, 2000. (Cited [24] as the calibration framework Geiger feeds.)",
-      "location": "# References item 6",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "form solutions, such as the one proposed by Zhang et al.",
-      "sourceLocator": "§III-E, p. 3; ref [24]",
-      "sourceId": "geiger2012-automatic",
-      "quoteVerified": true,
-      "note": "Geiger's [24] is the ICCV 1999 paper, not TPAMI 2000. Geiger does not feed Zhang's framework. It extends Bouguet's Matlab toolbox [1], finds its own exhaustive-search initialisation 'more robust ... than closed-form solutions, such as the one proposed by Zhang et al. [24]', and uses Zhang only for averaging checkerboard-to-image homographies at extrinsic initialisation.",
-      "proposedFix": "'(Cited [24], ICCV 1999 version: Geiger uses its homographies for extrinsic initialisation and finds its own intrinsic initialisation more robust than Zhang's closed form.)'",
-      "resolution": null
-    },
-    {
-      "id": "c074",
-      "claim": "F. Abeles. A Pyramidal Blur-Aware X-Corner Detector. IEEE ICCAR 2021.",
-      "location": "# References item 7",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "Peter Abeles1",
-      "sourceLocator": "Abeles 2021 title block",
-      "sourceId": "abeles2021-pyramidal",
-      "quoteVerified": true,
-      "note": "The author is Peter Abeles (P.), not F. The title is 'Pyramidal Blur Aware X-Corner Chessboard Detector'. ICCAR appears nowhere in the cache (the index records arXiv).",
-      "proposedFix": "P. Abeles. Pyramidal Blur Aware X-Corner Chessboard Detector. 2021 (arXiv:2110.13793).",
+      "note": "Fix round: now explicitly labelled as editorial. Still unsourced, but no longer presented as the paper's claim; acceptable as is.",
+      "proposedFix": null,
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "Hillen 2023, a listed source, finds Geiger's detector loses corners at lower blur and shot-noise levels than the OpenCV detectors and has the worst mean pixel error of the methods compared on synthetic data. The page reports only favourable accuracy figures and recommends Geiger for the standard case.",
-      "location": "# Remarks, empirical accuracy",
-      "sourceQuote": "The mean pixel error is similar for all methods but worst for the Geiger detector.",
-      "sourceLocator": "Hillen 2023 §4.1",
-      "sourceId": "hillen2023-enhanced",
-      "proposedFix": "Add a clause: in Hillen 2023's synthetic tests Geiger is more blur- and noise-sensitive than OpenCV's detectors and has slightly worse corner error.",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 4, first pass"
+  "omissions": [],
+  "runNote": "batch 4, after two fix rounds"
 }

@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "6483821df5643d14c34ed9aba7d6cdf437a1f030203e2bb358700c8468133a4b",
+  "pageHash": "33ba8ad19afcd4ba37cca0a1847593117eb7f6174163ee13534e4597799e26bc",
   "sources": [
     {
       "id": "rosten2006-fast",
@@ -26,12 +26,12 @@
       "cacheHash": "1b2018118468edf9f29fea42ad1cf9579ff3cd63a7c4e836bfc18d16cacd95b7"
     }
   ],
-  "status": "verified-with-findings",
+  "status": "verified",
   "counts": {
-    "match": 21,
-    "derived": 10,
-    "mismatch": 6,
-    "not-in-source": 6,
+    "match": 32,
+    "derived": 11,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 0
   },
   "matches": [
@@ -52,10 +52,34 @@
       "quoteVerified": true
     },
     {
+      "id": "c004",
+      "claim": "The high-speed early-rejection test on the four cardinal points (indices 1, 5, 9, 13) is the speed device of the original hand-written FAST-12; it does not generalise well for n < 12 (§2.1), and the paper's learned decision tree replaces it and is up to twice as fast (§2.4).",
+      "sourceQuote": "The high-speed test does not generalise well for n < 12.",
+      "sourceLocator": "Sec. 2.1, p.5; Sec. 2.4, p.7",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "The decision-tree variant trained via ID3 on labeled corners is described in §2.2 of the paper",
+      "sourceQuote": "2.2   Machine learning a corner detector",
+      "sourceLocator": "Sec. 2.2, p.5",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
       "id": "c007",
       "claim": "the high-speed cardinal-point early rejection reads only four ring pixels to discard the majority of candidates before the full ring is examined",
       "sourceQuote": "non-corners: the test examines only the four pixels at 1, 5, 9 and 13 (the four",
       "sourceLocator": "Sec. 2.1, p.5",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "S_n = +1 if I_n >= I(p) + t (brighter); -1 if I_n <= I(p) - t (darker); 0 otherwise; Goal and criterion add '(non-strict, as in Eq. 5)'",
+      "sourceQuote": "Ip + t ≤ Ip→x",
+      "sourceLocator": "Eq. (5), p.5",
       "sourceId": "rosten2006-fast",
       "quoteVerified": true
     },
@@ -69,7 +93,7 @@
     },
     {
       "id": "c011",
-      "claim": "FAST-9 has higher repeatability under noise",
+      "claim": "FAST-9 is the most repeatable of the FAST detectors",
       "sourceQuote": "A: A comparison of the FAST detectors shown that n = 9 is the most",
       "sourceLocator": "Figure 6 caption, p.14",
       "sourceId": "rosten2006-fast",
@@ -77,8 +101,8 @@
     },
     {
       "id": "c012",
-      "claim": "FAST-12 admits a more aggressive cardinal-point early rejection",
-      "sourceQuote": "n was chosen to be twelve because it",
+      "claim": "FAST-12 admits the cardinal-point early rejection of the original hand-written detector",
+      "sourceQuote": "The original detector [2,3] classifies p as a corner",
       "sourceLocator": "Sec. 2.1, p.5",
       "sourceId": "rosten2006-fast",
       "quoteVerified": true
@@ -100,6 +124,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c017",
+      "claim": "Corner score V: a modified sum-of-absolute-differences score (Eq. 8 of the paper, §2.3), used for non-maximum suppression",
+      "sourceQuote": "The sum of the absolute difference between the pixels in the contiguous arc",
+      "sourceLocator": "Sec. 2.3, p.6",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
       "id": "c018",
       "claim": "V = max( sum_{x in S_bright} |I_x - I(p)| - t, sum_{x in S_dark} |I(p) - I_x| - t )",
       "sourceQuote": "For speed of computation, a slightly modified version",
@@ -112,6 +144,14 @@
       "claim": "S_bright = {x | I_x >= I(p) + t} and S_dark = {x | I_x <= I(p) - t}",
       "sourceQuote": "Sbright ={x|Ip→x ≥ Ip + t}",
       "sourceLocator": "Eq. (9), p.7",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Compute the corner score V for each candidate by equation (8) of the paper.",
+      "sourceQuote": "of 3 is used. V is given by:",
+      "sourceLocator": "Eq. (8), p.6",
       "sourceId": "rosten2006-fast",
       "quoteVerified": true
     },
@@ -132,8 +172,24 @@
       "quoteVerified": true
     },
     {
+      "id": "c029",
+      "claim": "The paper's learned FAST-9 and FAST-12 run at comparable speed (Table 1); the cardinal-point advantage applies only to the hand-written n = 12 detector.",
+      "sourceQuote": "Fast n = 9 (non-max suppression) 1.33 6.65 5.29 26.5",
+      "sourceLocator": "Table 1, p.7",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
       "id": "c031",
       "claim": "Threshold t: a fixed integer offset in pixel intensity units.",
+      "sourceQuote": "It is dependent on a threshold.",
+      "sourceLocator": "Sec. 5 Conclusions, p.11",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "The detector's output depends on t, which the paper lists as a disadvantage (§5).",
       "sourceQuote": "It is dependent on a threshold.",
       "sourceLocator": "Sec. 5 Conclusions, p.11",
       "sourceId": "rosten2006-fast",
@@ -149,7 +205,7 @@
     },
     {
       "id": "c035",
-      "claim": "The detector also responds to one-pixel-wide lines at certain angles where the quantised circle misses the line.",
+      "claim": "Limitation: the detector responds to one-pixel-wide lines at certain angles where the quantised circle misses the line.",
       "sourceQuote": "It can respond to 1 pixel wide lines at certain angles, when the quantisation",
       "sourceLocator": "Sec. 5 Conclusions, p.11",
       "sourceId": "rosten2006-fast",
@@ -201,6 +257,38 @@
       "sourceQuote": "Our proposed feature builds on the well-known FAST",
       "sourceLocator": "ORB Sec. 1",
       "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "for N <= 8 the detector starts to respond strongly to edges (Figure 6 caption), so use N >= 9",
+      "sourceQuote": "repeatable. For n ≤ 8, the detector starts to respond strongly to edges. B, C, D:",
+      "sourceLocator": "Figure 6 caption, p.14",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "The paper designs this test for n = 12 and notes it does not generalise well for n < 12 (§2.1); it replaces it with an ID3-learned decision tree (§2.2).",
+      "sourceQuote": "The high-speed test does not generalise well for n < 12.",
+      "sourceLocator": "Sec. 2.1, p.5; Sec. 2.2",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Limitation: FAST is not very robust to image noise; it analyses as few pixels as possible, so its ability to average out noise is reduced (§4), and its repeatability drops with added noise (Figure 6).",
+      "sourceQuote": "FAST, however, is not very robust to the presence of noise.",
+      "sourceLocator": "Sec. 4, p.11; Figure 6E",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Limitation: patch-based detectors such as FAST tend to perform poorly on images with only large-scale features such as blurred images (§1.1).",
+      "sourceQuote": "tend to perform poorly on images with only large-scale features such as blurred",
+      "sourceLocator": "Sec. 1.1, p.3",
+      "sourceId": "rosten2006-fast",
       "quoteVerified": true
     }
   ],
@@ -261,12 +349,21 @@
     },
     {
       "id": "c023",
-      "claim": "Rust is_fast_corner: RING16 table, strict-threshold classification, cyclic run search over 16 + n - 1 indices",
+      "claim": "Rust is_fast_corner: RING16 table, non-strict (>= / <=) classification, cyclic run search over 16 + n - 1 indices",
       "sourceQuote": "if there exists a set of n contiguous pixels in the circle which are all brighter",
       "sourceLocator": "Sec. 2.1, p.5",
       "sourceId": "rosten2006-fast",
       "quoteVerified": true,
-      "note": "Simulated in Python against a brute-force cyclic arc test (200k random ring states per n): identical results for 4 <= n <= 16; wrap-around arcs found correctly. Uses strict > / < (page S_n), not the paper's non-strict Eq. (5) (see c009). Fails for n <= 3 (see next item), irrelevant in practice."
+      "note": "Re-simulated from scratch (100k random ring states per n against a brute-force cyclic arc test): identical for 2 <= n <= 16; wrap-around arcs found. Classification checked at boundaries |d| in {t-1, t, t+1}: agrees with Eq. (5). Only n = 1 fails (the else branch sets run = 1 without testing run >= n); irrelevant since the page now requires N >= 9."
+    },
+    {
+      "id": "c024",
+      "claim": "// Min cardinals in any N-arc on the 16-cycle: floor(N/4) (3 for N=12, 2 for N=9).  let card_min = n / 4;",
+      "sourceQuote": "If p is a corner then at least three of these must all be",
+      "sourceLocator": "Sec. 2.1, p.5",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true,
+      "note": "Enumerated all 16 start positions for every N in 1..16: min cardinals in an N-arc equals floor(N/4) exactly, so card_min = n/4 is a tight, correct necessary condition (never falsely rejects) and reproduces the paper's 'at least three' for n = 12. The paper's 'does not generalise well for n < 12' is about rejection power, not correctness: with n = 9 only 2 of 4 cardinals are required, so far fewer non-corners are rejected. The page's cardinal-test definition now says this."
     },
     {
       "id": "c025",
@@ -296,217 +393,7 @@
       "note": "Harris 1988 predates Rosten-Drummond 2006, so the Harris page hosts under the older-paper rule. Correct."
     }
   ],
-  "findings": [
-    {
-      "id": "c004",
-      "claim": "The high-speed early-rejection test on the four cardinal points (indices 1, 5, 9, 13) is what makes the detector fast in practice; the full segment test runs only on candidates that pass it.",
-      "location": "frontmatter notes",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "the learned FAST performs up to twice as fast as the handwritten version",
-      "sourceLocator": "Sec. 2.4, p.7; Sec. 2.1 weakness list p.5",
-      "sourceId": "rosten2006-fast",
-      "quoteVerified": true,
-      "note": "The source describes the cardinal test as the speed device of the ORIGINAL (handwritten) n=12 detector, then lists 'The high-speed test does not generalise well for n < 12' as a weakness; the paper's FAST (Table 1) gets its speed from the ID3 decision tree, which is up to 2x faster than the cardinal-test version. The note presents the cardinal test as what makes FAST fast in general, including FAST-9.",
-      "proposedFix": "Say the cardinal test is the speed device of the original hand-written FAST-12; the paper's learned decision tree replaces it and is up to 2x faster, and the cardinal test does not generalise well for n < 12.",
-      "resolution": null
-    },
-    {
-      "id": "c005",
-      "claim": "The decision-tree variant trained via ID3 on labeled corners is described in §3 of the paper",
-      "location": "frontmatter notes",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "2.2   Machine learning a corner detector",
-      "sourceLocator": "Sec. 2.2, p.5",
-      "sourceId": "rosten2006-fast",
-      "quoteVerified": true,
-      "note": "The ID3 decision tree is Section 2.2; Section 3 is 'A comparison of detector repeatability'.",
-      "proposedFix": "Change '§3' to '§2.2'.",
-      "resolution": null
-    },
-    {
-      "id": "c009",
-      "claim": "S_n = +1 if I_n > I(p) + t (brighter); -1 if I_n < I(p) - t (darker); 0 otherwise",
-      "location": "Algorithm, Ternary ring classification",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "Ip − t < Ip→x < Ip + t (similar)",
-      "sourceLocator": "Eq. (5), p.5",
-      "sourceId": "rosten2006-fast",
-      "quoteVerified": true,
-      "note": "Eq. (5) (confirmed on PDF p.5): darker is Ip->x <= Ip - t, similar is strictly between, brighter is Ip + t <= Ip->x (non-strict). The page uses strict > / < for brighter/darker, so a pixel exactly at Ip +/- t is 'similar' on the page but brighter/darker in the paper. The page is also internally inconsistent: its own S_bright/S_dark (score definition) use >= / <=, matching Eq. (9). The Rust code follows the page's strict version.",
-      "proposedFix": "Use I_n >= I(p) + t and I_n <= I(p) - t (Eq. 5), and change the code's comparisons to >= / <=, or state that strict inequalities are an implementation convention.",
-      "resolution": null
-    },
-    {
-      "id": "c017",
-      "claim": "Corner score V: the maximum threshold t for which p still passes the segment test, used for non-maximum suppression. Computed in closed form as: V = max(sum_bright |I_x - I(p)| - t, sum_dark |I(p) - I_x| - t)",
-      "location": "Algorithm, Corner score (V)",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "The maximum value of t for which p is still a corner.",
-      "sourceLocator": "Sec. 2.3, p.6",
-      "sourceId": "rosten2006-fast",
-      "quoteVerified": true,
-      "note": "The paper lists 'maximum t' as intuitive definition 2 and rejects it as 'very highly quantised'; Eq. (8) is 'a slightly modified version of 3' (sum of absolute differences over the arc), not a closed form of the maximum t. The page conflates definitions 2 and 3; the sum in Eq. (8) is in general not equal to the maximum passing threshold.",
-      "proposedFix": "Define V as Eq. (8), a modified sum-of-absolute-differences score (definition 3 of Sec. 2.3), and drop 'the maximum threshold t ... computed in closed form'.",
-      "resolution": null
-    },
-    {
-      "id": "c021",
-      "claim": "Compute the corner score V for each candidate via binary search on t or the closed-form sum in equation (8) of the paper.",
-      "location": "Procedure step 5",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "rosten2006-fast",
-      "quoteVerified": null,
-      "note": "The paper does not mention binary search on t; it computes V by Eq. (8) only. 'closed-form sum' is fine as a description of Eq. (8), but pairing it with a max-t binary search repeats the c016 conflation.",
-      "proposedFix": "Compute V by Eq. (8); drop 'binary search on t' or label it as an alternative score (definition 2) that the paper rejects as highly quantised.",
-      "resolution": null
-    },
-    {
-      "id": "c024",
-      "claim": "// Min cardinals in any N-arc on the 16-cycle: 3 for N>=12, 2 for N>=9, 1 otherwise.  (card_min = 1 for n < 9)",
-      "location": "Implementation, code comment and card_min",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "If p is a corner then at least three of these must all be",
-      "sourceLocator": "Sec. 2.1, p.5",
-      "sourceId": "rosten2006-fast",
-      "quoteVerified": true,
-      "note": "Enumeration: M_N = 0 for N <= 3, 1 for 4..7, 2 for 8..11, 3 for 12..15, 4 for 16. The comment's '1 otherwise' is wrong for N <= 3 (code then falsely rejects; brute force confirms mismatches for n = 1..3) and the values for N=8 and N=16 are conservative (correct, not tight). Low severity: meaningful N is 9..12.",
-      "proposedFix": "Comment 'a lower bound on min cardinals (floor(N/4)) ...' or compute card_min = n / 4; or assert 9 <= n <= 16.",
-      "resolution": null
-    },
-    {
-      "id": "c027",
-      "claim": "The inner loop vectorizes over rows.",
-      "location": "Remarks",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No source discusses vectorisation; the paper's learned detector is a branchy if-else tree.",
-      "proposedFix": "Remove, or attribute as an implementation note.",
-      "resolution": null
-    },
-    {
-      "id": "c029",
-      "claim": "FAST-12 is faster per pixel because the cardinal-point test rejects more aggressively",
-      "location": "Remarks, Choice of N",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "Examining the decision tree shows that on average, 2.26 (for n = 9) and 2.39",
-      "sourceLocator": "Sec. 2.4, p.7; Table 1",
-      "sourceId": "rosten2006-fast",
-      "quoteVerified": true,
-      "note": "The paper's FAST detectors are learned trees with no cardinal test: n=9 asks fewer questions per pixel (2.26 vs 2.39). Table 1 is mixed: Opteron raw 1.08 ms (n=9) vs 1.17 ms (n=12); Pentium III raw 4.34 vs 4.31; with NMS 1.33 vs 1.34 and 5.29 vs 4.60. The source does not support FAST-12 being faster per pixel, nor the causal 'because'.",
-      "proposedFix": "State that the paper's learned FAST-9 and FAST-12 run at comparable speed (Table 1); the cardinal-test advantage applies only to the hand-written n=12 detector.",
-      "resolution": null
-    },
-    {
-      "id": "c030",
-      "claim": "but [FAST-12] produces fewer detections under noise",
-      "location": "Remarks, Choice of N",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "rosten2006-fast",
-      "quoteVerified": null,
-      "note": "The paper reports repeatability, not detection counts, under noise; Fig. 6 notes the FAST feature count 'can not be chosen arbitrarily' and is held near 500.",
-      "proposedFix": "Remove, or replace with 'lower repeatability under added noise (Fig. 6E)'.",
-      "resolution": null
-    },
-    {
-      "id": "c032",
-      "claim": "The detector's recall–precision tradeoff is controlled directly by t; no implicit sensitivity parameter exists.",
-      "location": "Remarks, Threshold t",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "rosten2006-fast",
-      "quoteVerified": null,
-      "note": "The paper only lists threshold dependence as a disadvantage; it says nothing about recall-precision or other sensitivity parameters. ORB treats t as the only parameter ('FAST takes one parameter, the intensity threshold'), which partially supports the 'no other parameter' part (N is also a parameter, though).",
-      "proposedFix": "Remove or rephrase as 'FAST's output depends on t (a listed disadvantage in the paper)'.",
-      "resolution": null
-    },
-    {
-      "id": "c034",
-      "claim": "Limitation: not rotation-invariant in the strict sense — the discrete ring breaks rotation symmetry.",
-      "location": "Remarks",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "rosten2006-fast",
-      "quoteVerified": null,
-      "note": "The paper does not discuss rotation invariance of FAST. ORB says FAST lacks an orientation component, which is a different statement.",
-      "proposedFix": "Cite a source or remove.",
-      "resolution": null
-    },
-    {
-      "id": "c036",
-      "claim": "The 16-pixel ring offset table Delta is reused by the ChESS corner detector at a scaled radius of 5 pixels (see related algorithms).",
-      "location": "Remarks",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No ChESS source is listed or related; neither cached source mentions ChESS. Also 'reused ... at a scaled radius' implies the same offset table scaled, which needs a ChESS source to check.",
-      "proposedFix": "Remove, or cite the ChESS paper (bennett2014) and check the ring definition against it.",
-      "resolution": null
-    }
-  ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "FAST is not robust to noise: the paper lists it as a main disadvantage, and repeatability drops quickly with added noise (Fig. 6E). The page says nothing about this, and its 'FAST-9 has higher repeatability under noise' wording reads as if noise were a strength.",
-      "location": "Remarks (Limitations) and the Segment-test criterion's FAST-9 remark",
-      "sourceQuote": "FAST, however, is not very robust to the presence of noise.",
-      "sourceLocator": "Sec. 4, p.11",
-      "sourceId": "rosten2006-fast",
-      "proposedFix": "Add a limitation: not robust to image noise; it examines few pixels and does not average out noise (Sec. 4, Sec. 5).",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "The cardinal high-speed test does not generalise well for n < 12. The paper's practical FAST-9 relies on the learned decision tree, not on the cardinal test. The page presents the cardinal test with M_9 = 2 as the standard fast path for FAST-9.",
-      "location": "Cardinal-point high-speed test definition",
-      "sourceQuote": "The high-speed test does not generalise well for n < 12.",
-      "sourceLocator": "Sec. 2.1, p.5",
-      "sourceId": "rosten2006-fast",
-      "proposedFix": "State that the cardinal test was designed for n = 12 and rejects far fewer pixels for n = 9; the paper replaces it with an ID3-learned decision tree.",
-      "resolution": null
-    },
-    {
-      "id": "o003",
-      "description": "For n <= 8 the segment test responds strongly to edges. The page's code and Procedure accept any n without saying so.",
-      "location": "Segment-test corner criterion",
-      "sourceQuote": "repeatable. For n ≤ 8, the detector starts to respond strongly to edges. B, C, D:",
-      "sourceLocator": "Figure 6 caption, p.14",
-      "sourceId": "rosten2006-fast",
-      "proposedFix": "Add: N <= 8 makes the detector respond strongly to edges; use N >= 9.",
-      "resolution": null
-    },
-    {
-      "id": "o004",
-      "description": "Patch-based detectors like FAST perform poorly on images with only large-scale features, such as blurred images.",
-      "location": "Remarks (Limitations)",
-      "sourceQuote": "tend to perform poorly on images with only large-scale features such as blurred",
-      "sourceLocator": "Sec. 1.1, p.3",
-      "sourceId": "rosten2006-fast",
-      "proposedFix": "Add a limitation: no smoothing or scale selection, so it performs poorly on blurred or large-scale-only images.",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 4, first pass"
+  "findings": [],
+  "omissions": [],
+  "runNote": "batch 4, after two fix rounds"
 }

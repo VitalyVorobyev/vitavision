@@ -1,0 +1,534 @@
+{
+  "slug": "uninformed-students",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "4061c3084c3e43a5cdecc9d4b9288ae0315e9124b03c9cc7b4243c058a23d9ae",
+  "sources": [
+    {
+      "id": "bergmann2020-uninformed-students",
+      "cacheFile": "docs/papers/.cache/bergmann2020-uninformed-students.txt",
+      "cacheHash": "983dfbaa0492dbe38a60b467de5c3cbf39321eea4c4fec2a4dde445272c31b3a"
+    },
+    {
+      "id": "bergmann2020-uninformed-students",
+      "cacheFile": "docs/papers/.cache/bergmann2020-uninformed-students.html",
+      "cacheHash": "c25c723a931586ee46f42b284d13aea89b12825860b8a68b7a41fb3e11482e8b"
+    },
+    {
+      "id": "bergmann2020-uninformed-students",
+      "cacheFile": "docs/papers/.cache/bergmann2020-uninformed-students.pdf",
+      "cacheHash": "710631a562d345b2eb52fd50e4b09dc063ceab38cba8f5e2b87aeb52c7d477f9"
+    },
+    {
+      "id": "bergmann2019-mvtec-ad",
+      "cacheFile": "docs/papers/.cache/bergmann2019-mvtec-ad.txt",
+      "cacheHash": "33cb8dac2663959f68f8eb17255ba9a7cf3e3898513429b5f921011c13e8cd1d"
+    },
+    {
+      "id": "bergmann2019-mvtec-ad",
+      "cacheFile": "docs/papers/.cache/bergmann2019-mvtec-ad.pdf",
+      "cacheHash": "5fd70366e9c0b1b3574b236ee7d83bfd5e7cd8f55394ad6e9e33dfb0959a85ea"
+    },
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.txt",
+      "cacheHash": "9eb7d9ea7a6d5242131c8660343f407a803951d477ade7f7b742d80eb70ef97d"
+    },
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.html",
+      "cacheHash": "0f9221caa3d6ae69d427c567469ffb0a7a0b61ed90e25e54e5d837e2ab26cf88"
+    },
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.pdf",
+      "cacheHash": "d7658c53a9ccdbcd3a5bc56f1943b42c912f74c4a792c6498985a52b9135b5b6"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 49,
+    "derived": 7,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Pixel-precise anomaly segmentation from an ensemble of student networks trained only on anomaly-free images to regress a fixed off-domain teacher's dense descriptors, scoring each pixel by regression error against the mixture mean plus the ensemble's predictive variance, across three receptive-field scales.",
+      "sourceQuote": "Student networks are trained to regress",
+      "sourceLocator": "Abstract; Sec. 3.2-3.3",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "at test time, a single image J in R^{w x h x C}. Output: a dense per-pixel anomaly score map of the same spatial size as the input, thresholded downstream into a binary anomaly segmentation.",
+      "sourceQuote": "At each scale, an anomaly map with the same",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "The teacher is pretrained entirely off-domain and does not observe the evaluated dataset's images during its own training, to avoid an unfair bias in the evaluation.",
+      "sourceQuote": "avoid an unfair bias",
+      "sourceLocator": "Sec. 4, end of first paragraph",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "A single forward pass yields one d-dimensional descriptor per pixel, each summarizing a p x p receptive-field patch centered at that pixel — avoiding strided patch-by-patch evaluation.",
+      "sourceQuote": "size p allows us to obtain dense predictions for each",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Teacher and students output d = 128-dimensional descriptors.",
+      "sourceQuote": "outputs descriptors of dimension d = 128 and is trained",
+      "sourceLocator": "Sec. 4 (setup)",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Three receptive-field sizes ... p in {17, 33, 65}",
+      "sourceQuote": "p ∈ {17, 33, 65}",
+      "sourceLocator": "Sec. 4 (setup)",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Three receptive-field sizes are trained as separate (T, S_1..M) pairs ... and combined at inference for multi-scale anomaly segmentation.",
+      "sourceQuote": "multiple student–teacher ensemble pairs with varying",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "The teacher T is built from a patch-descriptor (embedding) network T-hat: R^{p x p x C} -> R^d by a deterministic dense-evaluation transform that converts patch-by-patch descriptor extraction into a single fully-convolutional forward pass.",
+      "sourceQuote": "to embed patch-sized images",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "by a deterministic dense-evaluation transform ... (fast dense feature extraction)",
+      "sourceQuote": "be achieved by a deterministic network transformation",
+      "sourceLocator": "Sec. 3.1 (cites Bailer et al. [4])",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "T-hat is trained with a three-term loss combining knowledge distillation, metric learning, and descriptor decorrelation, then held frozen for the rest of the pipeline.",
+      "sourceQuote": "However, it remains",
+      "sourceLocator": "Sec. 3 ('However, it remains constant'); Eq. 6",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "The students S_i share T's architecture but are randomly initialized and trained independently, only on the target domain's anomaly-free images.",
+      "sourceQuote": "randomly initialized student",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Distills a pretrained ResNet-18 classification network's 512-dimensional feature output P(p) for patch p into the patch descriptor T-hat(p), through a decoder D.",
+      "sourceQuote": "distillation, we extract 512-dimensional feature vectors",
+      "sourceLocator": "Sec. 4 (setup); Sec. 3.1",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "L_k(T-hat) = || D(T-hat(p)) - P(p) ||^2",
+      "sourceQuote": "\\mathcal{L}_{k}(\\hat{T})=||D(\\hat{T}(\\textbf{p}))-P(\\textbf{p})||^{2}",
+      "sourceLocator": "Eq. 1 (ar5iv)",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "L_m(T-hat) = max{0, delta + delta^+ - delta^-}",
+      "sourceQuote": "\\mathcal{L}_{m}(\\hat{T})=\\max\\{0,\\delta+\\delta^{+}-\\delta^{-}\\}",
+      "sourceLocator": "Eq. 2 (ar5iv)",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "delta^+ = || T-hat(p) - T-hat(p^+) ||^2",
+      "sourceQuote": "\\displaystyle=||\\hat{T}(\\textbf{p})-\\hat{T}(\\textbf{p}^{+})||^{2}",
+      "sourceLocator": "Eq. 3 (ar5iv; confirmed on PDF p. 4)",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "delta^- = min{ ||T-hat(p) - T-hat(p^-)||^2, ||T-hat(p^+) - T-hat(p^-)||^2 }",
+      "sourceQuote": "\\displaystyle=\\min\\{||\\hat{T}(\\textbf{p})-\\hat{T}(\\textbf{p}^{-})||^{2},||\\hat{T}(\\textbf{p}^{+})-\\hat{T}(\\textbf{p}^{-})||^{2}\\}",
+      "sourceLocator": "Eq. 4 (ar5iv)",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Triplet loss over a patch p, a positive p^+ (p randomly translated, luminance-changed, noised), and a negative p^- cropped from a different image.",
+      "sourceQuote": "are obtained by small random translations",
+      "sourceLocator": "Sec. 3.1, Metric Learning",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Sums the off-diagonal entries c_ij of the correlation matrix computed over all descriptors T-hat(p) in the current minibatch ... L_c = sum_{i != j} c_ij",
+      "sourceQuote": "denotes the entries of the correlation matrix",
+      "sourceLocator": "Eq. 5 and following text",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "L(T-hat) = lambda_k L_k + lambda_m L_m + lambda_c L_c",
+      "sourceQuote": "are weighting factors for the indi",
+      "sourceLocator": "Eq. 6",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "The configuration used for MVTec AD sets lambda_k = lambda_c = 1, lambda_m = 0 — the metric-learning term is disabled.",
+      "sourceQuote": "λk = λc = 1 and λm = 0",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Each student S_i is then trained with a squared-l2 regression loss against the teacher's per-pixel descriptor, normalized by the training-set descriptor mean mu and standard deviation sigma computed once over all training descriptors.",
+      "sourceQuote": "\\mathcal{L}(S_{i})=\\frac{1}{wh}\\sum_{(r,c)}||\\bm{\\mu}_{(r,c)}^{S_{i}}-(\\textbf{y}_{(r,c)}^{T}-\\bm{\\mu})\\mathrm{diag}(\\bm{\\sigma})^{-1}||_{2}^{2}",
+      "sourceLocator": "Eq. 7 (ar5iv); Sec. 3.2",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Each student's output at a pixel is treated as the mean of a Gaussian component with constant scalar covariance s; equally weighting the M students' Gaussians gives a Gaussian mixture, whose mean is the average of the students' means.",
+      "sourceQuote": "can be obtained at each image pixel by equally",
+      "sourceLocator": "Sec. 3.2, Scoring Functions",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "e_(r,c) = || (1/M) sum_i mu^{S_i}_(r,c) - (y^T_(r,c) - mu) diag(sigma)^{-1} ||^2",
+      "sourceQuote": "\\frac{1}{M}\\sum_{i=1}^{M}\\bm{\\mu}^{S_{i}}_{(r,c)}-(\\textbf{y}_{(r,c)}^{T}-\\bm{\\mu})\\mathrm{diag}(\\bm{\\sigma})^{-1}",
+      "sourceLocator": "Eqs. 8-9 (ar5iv)",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "v_(r,c) = (1/M) sum_i ||mu^{S_i}_(r,c)||_2^2 - ||mu_(r,c)||_2^2",
+      "sourceQuote": "v_{(r,c)}=\\frac{1}{M}\\sum_{i=1}^{M}||\\bm{\\mu}_{(r,c)}^{S_{i}}||_{2}^{2}-||\\bm{\\mu}_{(r,c)}||_{2}^{2}",
+      "sourceLocator": "Eq. 10 (ar5iv)",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Both terms are z-normalized over a held-out anomaly-free validation set — statistics e_mu, v_mu, e_sigma, v_sigma — and summed into a per-pixel combined score.",
+      "sourceQuote": "\\tilde{e}_{(r,c)}+\\tilde{v}_{(r,c)}=\\frac{e_{(r,c)}-e_{\\mu}}{e_{\\sigma}}+\\frac{v_{(r,c)}-v_{\\mu}}{v_{\\sigma}}",
+      "sourceLocator": "Eq. 11 (ar5iv)",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Combined scores from the three receptive-field scales are then averaged, unweighted, into the final multi-scale anomaly map.",
+      "sourceQuote": "\\frac{1}{L}\\sum_{l=1}^{L}\\left(\\tilde{e}^{(l)}_{(r,c)}+\\tilde{v}^{(l)}_{(r,c)}\\right)",
+      "sourceLocator": "Eq. 12 (ar5iv)",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Teacher pretraining uses ImageNet patch crops, unrelated to any evaluation domain",
+      "sourceQuote": "Here, we use ImageNet",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "[Teacher] Optimizer: Adam, initial learning rate 2e-4, weight decay 1e-5, batch size 64, 5e4 iterations.",
+      "sourceQuote": "with an initial learning rate of 2 × 10−4 , a weight decay",
+      "sourceLocator": "Sec. 4 (setup)",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Student-ensemble training on MVTec AD: input zoomed to 256x256, 100 epochs, batch size 1",
+      "sourceQuote": "free images for 100 epochs with batch size 1",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "[Students] Adam initial learning rate 1e-4, weight decay 1e-5",
+      "sourceQuote": "We use Adam with initial learning rate 10−4 and",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "M=3 students per scale",
+      "sourceQuote": "Ensembles contain M = 3",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "(M=5 for the MNIST/CIFAR-10 experiments)",
+      "sourceQuote": "dents are trained on only a single class of the dataset",
+      "sourceLocator": "Sec. 4.1 ('Five students are trained')",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Activation is leaky ReLU with slope 5e-3 throughout.",
+      "sourceQuote": "using leaky rectified linear units with slope 5×10−3",
+      "sourceLocator": "Sec. 4 (setup); Table 4 caption",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "On MVTec AD, mean normalized area under the PRO-curve ... is 0.857 at p=65 and 0.914 combining all three scales (Table 1, Table 3).",
+      "sourceQuote": "Mean 0.866 0.900 0.857 0.914",
+      "sourceLocator": "Table 3 (and Table 1 mean 0.857)",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "integrated up to an average per-pixel false-positive rate of 30%",
+      "sourceQuote": "per-pixel false-positive rate of 30% for the entire",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Combines two complementary per-pixel anomaly signals computed from a single ensemble — regression error and predictive variance — rather than either signal alone.",
+      "sourceQuote": "We introduce scoring functions based on the stu",
+      "sourceLocator": "Sec. 1, contributions",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Trains the teacher entirely off-domain, on ImageNet patch crops, and never exposes it to the evaluated dataset's images, to avoid an unfair bias.",
+      "sourceQuote": "avoid an unfair bias",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Trains multiple (T, S_1..M) pairs at different receptive-field sizes and averages their combined scores",
+      "sourceQuote": "scribe how to extend our approach to segment",
+      "sourceLocator": "Sec. 1, contributions; Sec. 3.3",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Mean normalized area under the PRO-curve on MVTec AD reaches 0.857 at p=65, ahead of every evaluated baseline's mean, including the deterministic l2-autoencoder (0.790) and the VAE (0.639) (Table 1).",
+      "sourceQuote": "Mean 0.857 0.640 0.479 0.423 0.790 0.639 0.694 0.443 0.515",
+      "sourceLocator": "Table 1 (column order confirmed on PDF p. 5)",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Combining all three receptive-field scales (mean 0.914) beats every single scale evaluated alone (0.866, 0.900, 0.857 for p=17,33,65) (Table 3).",
+      "sourceQuote": "Mean 0.866 0.900 0.857 0.914",
+      "sourceLocator": "Table 3",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "best teacher-loss configuration (distillation + compactness, no metric-learning term) reaches 0.9935 / 0.8196 mean, ahead of a 1-NN baseline (0.9753 / 0.8189) and a deterministic autoencoder baseline (0.9832 / 0.7898) (Table 2).",
+      "sourceQuote": "1-NN 0.9753 0.8189",
+      "sourceLocator": "Table 2 (checkmark columns confirmed on PDF p. 6)",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "A single receptive-field scale under- or over-segments anomalies whose size differs from p",
+      "sourceQuote": "the segmentation performance for the larger anomaly increases while it decreases",
+      "sourceLocator": "Figure 5 caption; Sec. 3.3",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Wood's score drops from 0.943 (p=17) to 0.725 (p=65), while Cable's rises from 0.671 to 0.865 over the same range (Table 3).",
+      "sourceQuote": "Wood 0.943 0.929 0.725 0.911",
+      "sourceLocator": "Table 3",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "The PRO-based metric is capped at 30% average per-pixel false-positive rate, since beyond that point even a perfect score becomes uninformative",
+      "sourceQuote": "would be wrongly labeled as anomalous and even perfect",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "On MNIST/CIFAR-10, a 1-NN baseline that stores every training vector comes close (CIFAR-10 mean 0.8189 vs 0.8196) and wins on some individual classes; the ensemble's margin over nearest-neighbour lookup is small on these small datasets (Tables 2, 7).",
+      "sourceQuote": "1-NN 0.9753 0.8189",
+      "sourceLocator": "Table 2; per-class Table 7; Sec. 4.1",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "EfficientAD builds on this student-teacher framework with a single lightweight student-teacher pair (distilled patch description network teacher, no ensemble) and loss-induced asymmetry, plus an autoencoder for logical anomalies.",
+      "sourceQuote": "given by our distilled PDN. Since we can execute the PDN",
+      "sourceLocator": "EfficientAD Sec. 3.2; Sec. 1; Sec. 3.3",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "relation feeds_into efficientad (confidence high); caution: \"EfficientAD keeps the student-teacher principle but uses a single lightweight patch description network pair, not an ensemble, with loss-induced asymmetry.\"",
+      "sourceQuote": "ensembling multiple teachers and stu",
+      "sourceLocator": "EfficientAD Sec. 3.2 (also Sec. 1: 'we use a student–teacher approach [10, 54, 66]')",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "This paper never uses the term \"AU-PRO\". It reports \"normalized area under the PRO-curve\" up to a 30% per-pixel false-positive rate.",
+      "sourceQuote": "the normalized area under the PRO-curve",
+      "sourceLocator": "Table 1 caption",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "anomalib's stfpm model implements Wang et al., \"Student-Teacher Feature Pyramid Matching\" (BMVC 2021) — a descendant of this paper",
+      "sourceQuote": "ous modifications of S–T have been proposed [54, 57, 66]",
+      "sourceLocator": "EfficientAD Sec. 2 and ref. [66]",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c024",
+      "claim": "[Regression error is] High when the ensemble's mean prediction misses the teacher's descriptor, regardless of the students' agreement.",
+      "sourceQuote": "\\frac{1}{M}\\sum_{i=1}^{M}\\bm{\\mu}^{S_{i}}_{(r,c)}-(\\textbf{y}_{(r,c)}^{T}-\\bm{\\mu})\\mathrm{diag}(\\bm{\\sigma})^{-1}",
+      "sourceLocator": "Eq. 9 (ar5iv)",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true,
+      "note": "Correct: Eq. 9 depends only on the mixture mean and the normalized teacher target; student agreement does not enter."
+    },
+    {
+      "id": "c026",
+      "claim": "[Predictive variance is] High when students diverge from each other, independent of whether their mean is close to the teacher's target.",
+      "sourceQuote": "v_{(r,c)}=\\frac{1}{M}\\sum_{i=1}^{M}||\\bm{\\mu}_{(r,c)}^{S_{i}}||_{2}^{2}-||\\bm{\\mu}_{(r,c)}||_{2}^{2}",
+      "sourceLocator": "Eq. 10",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true,
+      "note": "Correct: Eq. 10 equals the mean squared deviation of the student means from their average and contains no teacher term y^T."
+    },
+    {
+      "id": "c027",
+      "claim": "The constant per-component covariance s ... does not appear here. Being uniform across pixels, students, and the ensemble, it contributes only a fixed offset and cancels under the normalisation below.",
+      "sourceQuote": "with constant covariance",
+      "sourceLocator": "Sec. 3.2; Eqs. 10-11",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true,
+      "note": "Check: total variance of an equal-weight mixture of N(mu_i, s I) is d*s + v (trace form); adding the constant d*s shifts v and v_mu equally and leaves v_sigma unchanged, so (v - v_mu)/v_sigma is unchanged. Correct."
+    },
+    {
+      "id": "c030",
+      "claim": "anomaly_score(): mixture_mean = mean over students; e = sum((mixture_mean - teacher_target)^2); v = sum(student_means^2 over M and d)/M - sum(mixture_mean^2); return z(e) + z(v)",
+      "sourceQuote": "over a validation set of anomaly-free",
+      "sourceLocator": "Eqs. 9-11",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true,
+      "note": "Traced: e matches Eq. 9 (target pre-normalized as in Eq. 7/8); v = (1/M) sum_i ||mu_i||^2 - ||mean||^2 matches Eq. 10 (axis=(0,-1) sum over students and channels, divided by M); return value matches Eq. 11. Shapes (M,H,W,d) -> (H,W) consistent. Docstring's 'Eq. 11' reference correct."
+    },
+    {
+      "id": "c040",
+      "claim": "Neither total parameter count nor FLOPs are reported.",
+      "sourceQuote": "General outline of our network architecture for training",
+      "sourceLocator": "Table 4 caption; Tables 4-5",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true,
+      "note": "Checked: Tables 4/5 list layer output sizes, kernels and strides only; no total parameter count or FLOPs anywhere in the paper. Correct."
+    },
+    {
+      "id": "c041",
+      "claim": "one teacher plus M student forward passes per receptive-field scale ... M x 3 = 9 student network evaluations per image in the MVTec AD configuration (M=3).",
+      "sourceQuote": "Ensembles contain M = 3",
+      "sourceLocator": "Sec. 4.2; Sec. 3.3",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true,
+      "note": "3 students x 3 scales = 9 student passes (+3 teacher passes). Arithmetic correct."
+    },
+    {
+      "id": "c053",
+      "claim": "Training cost scales with ensemble size and scale count: a full CNN ensemble is trained separately at each receptive-field scale.",
+      "sourceQuote": "multiple student–teacher ensemble pairs with varying",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true,
+      "note": "Follows from training one teacher + M students per p. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c057",
+      "claim": "MVTec released no official code. The most-used third-party reimplementation carries no LICENSE file ...; the only permissively licensed alternative is unmaintained and low-traction.",
+      "location": "frontmatter notes; Implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": null,
+      "note": "Repository and licence facts are not covered by any cached source. Weak support only: the paper gives no code link, and EfficientAD (App. B.7) says 'We implement the original multi-scale Student–Teacher (S–T) method' while using official implementations where available. Needs a repo check.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "Batch 8: first pass, two fix rounds, final check"
+}

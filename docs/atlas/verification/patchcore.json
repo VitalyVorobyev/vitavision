@@ -1,0 +1,587 @@
+{
+  "slug": "patchcore",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "c7b4fe123dbdda178c0aff86c81681ff9744ac5fcaf5bef86097e8361fb803a2",
+  "sources": [
+    {
+      "id": "roth2022-patchcore",
+      "cacheFile": "docs/papers/.cache/roth2022-patchcore.txt",
+      "cacheHash": "59226f5911b58c3877324adcb5ce8d132c35afde1fa6d47bd031a9c605e80d8d"
+    },
+    {
+      "id": "roth2022-patchcore",
+      "cacheFile": "docs/papers/.cache/roth2022-patchcore.html",
+      "cacheHash": "7cb0c1bdab6d24f1f7eea1533146b07a875782a2fea366024a08de714b830586"
+    },
+    {
+      "id": "roth2022-patchcore",
+      "cacheFile": "docs/papers/.cache/roth2022-patchcore.pdf",
+      "cacheHash": "371ef2388859aa2a102442c37f55cc6f4a87350ae83036b3174ea0726c3ccddd"
+    },
+    {
+      "id": "bergmann2019-mvtec-ad",
+      "cacheFile": "docs/papers/.cache/bergmann2019-mvtec-ad.txt",
+      "cacheHash": "33cb8dac2663959f68f8eb17255ba9a7cf3e3898513429b5f921011c13e8cd1d"
+    },
+    {
+      "id": "bergmann2019-mvtec-ad",
+      "cacheFile": "docs/papers/.cache/bergmann2019-mvtec-ad.pdf",
+      "cacheHash": "5fd70366e9c0b1b3574b236ee7d83bfd5e7cd8f55394ad6e9e33dfb0959a85ea"
+    },
+    {
+      "id": "bergmann2020-uninformed-students",
+      "cacheFile": "docs/papers/.cache/bergmann2020-uninformed-students.txt",
+      "cacheHash": "983dfbaa0492dbe38a60b467de5c3cbf39321eea4c4fec2a4dde445272c31b3a"
+    },
+    {
+      "id": "bergmann2020-uninformed-students",
+      "cacheFile": "docs/papers/.cache/bergmann2020-uninformed-students.html",
+      "cacheHash": "c25c723a931586ee46f42b284d13aea89b12825860b8a68b7a41fb3e11482e8b"
+    },
+    {
+      "id": "bergmann2020-uninformed-students",
+      "cacheFile": "docs/papers/.cache/bergmann2020-uninformed-students.pdf",
+      "cacheHash": "710631a562d345b2eb52fd50e4b09dc063ceab38cba8f5e2b87aeb52c7d477f9"
+    },
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.txt",
+      "cacheHash": "9eb7d9ea7a6d5242131c8660343f407a803951d477ade7f7b742d80eb70ef97d"
+    },
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.html",
+      "cacheHash": "0f9221caa3d6ae69d427c567469ffb0a7a0b61ed90e25e54e5d837e2ab26cf88"
+    },
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.pdf",
+      "cacheHash": "d7658c53a9ccdbcd3a5bc56f1943b42c912f74c4a792c6498985a52b9135b5b6"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 52,
+    "derived": 7,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 2
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Training-free industrial anomaly detection: a single forward pass over defect-free images builds a coreset-subsampled memory bank of locally aware mid-level CNN patch features, and test images are scored by reweighted nearest-neighbour distance in that feature space.",
+      "sourceQuote": "requiring training on the dataset at hand",
+      "sourceLocator": "§1 Introduction",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "No trained parameters — frozen ImageNet-pretrained WideResNet-50",
+      "sourceQuote": "PatchCore uses a WideResNet50-backbone [57] for direct comparability",
+      "sourceLocator": "Supp. A",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Input: an RGB image, resized to 256×256 and center-cropped to 224×224 for the standard configuration.",
+      "sourceQuote": "center cropped to 256 × 256 and 224 × 224",
+      "sourceLocator": "§4.1 Datasets",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "the ImageNet-pretrained backbone weights are never updated, and there is no learned detection head. The only fitting step is a single forward pass ... followed by a deterministic, non-gradient coreset-selection step",
+      "sourceQuote": "without any adaptation to the data at hand",
+      "sourceLocator": "§2 Related Works",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "pixel-level anomaly map, produced by bilinear upsampling of per-patch scores followed by Gaussian smoothing (σ = 4, not tuned by the authors)",
+      "sourceQuote": "kernel width σ = 4, but did not optimize this parameter",
+      "sourceLocator": "§3.3",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Patch features are aggregated from blocks 2 and 3 of the backbone's feature hierarchy.",
+      "sourceQuote": "taken from feature map aggregation of the final outputs in blocks 2 and 3",
+      "sourceLocator": "Supp. A",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "for ResNet-like architectures j ∈ {1, 2, 3, 4}",
+      "sourceQuote": "with j ∈ {1, 2, 3, 4} indicating",
+      "sourceLocator": "§3.1",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "The deepest level loses localized nominal information and is biased towards the ImageNet-classification task the backbone was pretrained on.",
+      "sourceQuote": "Firstly, it loses more localized nominal information [14].",
+      "sourceLocator": "§3.1",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "A too-shallow hierarchy loses semantic abstraction; a too-deep hierarchy is over-biased toward ImageNet classification. The default is the mid-level pair j ∈ {2, 3}.",
+      "sourceQuote": "2+3, which is chosen as the default setting",
+      "sourceLocator": "§4.4.1",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "adaptive-average-pooling the feature map over a p × p neighbourhood centered at that spatial location (p = 3 default)",
+      "sourceQuote": "thus motivating the neighbourhood size p = 3",
+      "sourceLocator": "§4.4.1",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "collected on a grid with stride s (s = 1 default, changed only for the stride ablation)",
+      "sourceQuote": "to 1 except for ablation experiments done in §4.4.2",
+      "sourceLocator": "§3.1 Eq. 3",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "The memory bank M is the union of every such patch feature from every nominal training image.",
+      "sourceQuote": "PatchCore memory bank M is then simply defined as",
+      "sourceLocator": "§3.1 Eq. 4",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "M_C^* = argmin_{M_C ⊂ M} max_{m∈M} min_{n∈M_C} ||m − n||_2 (minimax facility-location coreset selection)",
+      "sourceQuote": "\\mathcal{M}_{C}^{*}=\\operatorname*{arg\\,min}_{\\mathcal{M}_{C}\\subset\\mathcal{M}}\\max_{m\\in\\mathcal{M}}\\min_{n\\in\\mathcal{M}_{C}}\\left\\|m-n\\right\\|_{2}.",
+      "sourceLocator": "§3.2 Eq. 5 (ar5iv)",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Exact computation of M_C^* is NP-hard. PatchCore uses an iterative greedy approximation (Algorithm 1).",
+      "sourceQuote": "is NP-Hard [54], we use the",
+      "sourceLocator": "§3.2",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "a random linear projection ψ: R^d → R^{d*}, d* < d, is applied first, justified by the Johnson–Lindenstrauss theorem",
+      "sourceQuote": "Johnson-Lindenstrauss theorem [11] to reduce di",
+      "sourceLocator": "§3.2",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "At test time, every patch feature of the test image is matched to its nearest neighbour in M_C by L2 distance.",
+      "sourceQuote": "by the maximum distance score s",
+      "sourceLocator": "§3.3 Eq. 6",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "s^* = max_{m^test ∈ P^test} min_{n ∈ M_C} ||m^test − n||_2",
+      "sourceQuote": "s∗ = mtest,∗ − m∗ 2 .",
+      "sourceLocator": "§3.3 Eq. 6",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "s = (1 − exp||m^{test,*} − m^*||_2 / Σ_{m∈N_b(m^*)} exp||m^{test,*} − m||_2) s^*, using unstabilised exponentials of the raw L2 distances",
+      "sourceQuote": "s=\\left(1-\\frac{\\exp{\\left\\|m^{\\text{test},*}-m^{*}\\right\\|_{2}}}{\\sum_{m\\in\\mathcal{N}_{b}(m^{*})}\\exp{\\left\\|m^{\\text{test},*}-m\\right\\|_{2}}}\\right)\\cdot s^{*},",
+      "sourceLocator": "§3.3 Eq. 7 (ar5iv)",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "reweights s^* by the isolation of m^* among its own b nearest neighbours N_b(m^*) in the memory bank",
+      "sourceQuote": "the b nearest patch-features in M for test",
+      "sourceLocator": "§3.3",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "The same per-patch nearest-neighbour distances, realigned to their spatial position and upsampled, give the segmentation map.",
+      "sourceQuote": "by realigning computed patch anomaly scores based",
+      "sourceLocator": "§3.3",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Evaluated per-category on MVTec AD: 15 sub-datasets, 5354 images total, defect-free training sets only.",
+      "sourceQuote": "MVTec AD contains 15 sub-datasets with a total of 5354",
+      "sourceLocator": "§4.1",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Headline image-level AUROC with the default single WideResNet-50 backbone: 99.1% at 25% coreset subsampling, 99.0% at 10%, and 99.0% at 1% (Table 1).",
+      "sourceQuote": "AUROC ↑ 85.5 92.1 94.9 95.3 95.8 97.9 99.1 99.0 99.0",
+      "sourceLocator": "Table 1",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Up to 99.6% with a three-backbone ensemble (DenseNet-201 + ResNeXt-101 + WideResNet-101, blocks 2+3, 320 px input) (Table 4).",
+      "sourceQuote": "DenseN-201 & RNext-101 & WRN-101 (2+3), Imagesize 320",
+      "sourceLocator": "Table 4",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "reduced to a chosen coreset percentage (25%/10%/1% evaluated, Table 1)",
+      "sourceQuote": "levels of memory bank subsampling (25%, 10% and",
+      "sourceLocator": "§4.2",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "image AUROC drops to 97.6% at s = 2 and 96.8% at s = 3, versus the default s = 1 (§4.4.2)",
+      "sourceQuote": "AUROC of 97.6%, and stride s = 3 an AUROC of 96.8%",
+      "sourceLocator": "§4.4.2",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Nearest-neighbour retrieval and distance computation, both at fitting time and test time, use faiss.",
+      "sourceQuote": "we use faiss [27]",
+      "sourceLocator": "Supp. A",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Per-image inference time is 0.17–0.6 s depending on coreset percentage (Table 5).",
+      "sourceQuote": "Time (s) 0.6 0.22 0.17",
+      "sourceLocator": "Table 5",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Official PyTorch repository from the paper's Amazon Science authors; implementations[0] role official, repo https://github.com/amazon-science/patchcore-inspection",
+      "sourceQuote": "https://github.com/amazon-science/patchcore-inspection/tree/6a9a281fc34cb1b13c54b318f71e6f1f371536bb",
+      "sourceLocator": "EfficientAD Appendix B.5 footnote",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "implementations[0] framework: pytorch",
+      "sourceQuote": "We implemented our models in Python 3.7 [51] and PyTorch [37].",
+      "sourceLocator": "Supp. A",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "in contrast to density-estimation methods that fit a per-position statistical model to pretrained features (PaDiM)",
+      "sourceQuote": "patch-level feature distribution moments (mean and covari",
+      "sourceLocator": "§2 Related Works",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "or to student-teacher ensembles that require gradient-based training (Uninformed Students)",
+      "sourceQuote": "An ensemble of M student networks is trained to regress the output of the teacher on anomaly-free data.",
+      "sourceLocator": "Fig. 2 caption",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "random subsampling loses significant information and can miss entire clusters of a multi-modal feature distribution",
+      "sourceQuote": "will lose significant information available in M",
+      "sourceLocator": "§3.2; Fig. 3",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "The nearest-neighbour anomaly score is reweighted by how isolated the matched memory-bank feature is among its own neighbours, a match to a nominal feature that is itself rare increases the anomaly score.",
+      "sourceQuote": "nominal occurrence, we increase the anomaly score",
+      "sourceLocator": "§3.3",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "§4.2 prose labels the comparison figure 'PaDiM' while Table 1 attributes the same number to the backbone-selected 'PaDiM*' variant (also frontmatter notes)",
+      "sourceQuote": "PaDiM∗ denotes a result from [14] with problem-specific",
+      "sourceLocator": "Table 1 caption; §4.2",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Matches prior state of the art using about one-fifth of the full nominal training set, and stays competitive down to 1–5 shots (§4.5)",
+      "sourceQuote": "and detection performance with only 5/1 nominal shots.",
+      "sourceLocator": "§4.5",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Pixel-level AUROC 98.1% (PatchCore-25%) versus PaDiM's 97.5% (Table 2); PRO 93.5% (PatchCore-10%) versus PaDiM's 92.1% (Table 3).",
+      "sourceQuote": "sus 97.5 for PaDiM) and PRO metric (Table 3, 93.5 versus",
+      "sourceLocator": "§4.2; Tables 2-3",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "it applies directly to the Magnetic Tile Defects dataset, whose images vary in size, where spatially-rigid patch-position-indexed models like PaDiM cannot be applied directly (§4.6)",
+      "sourceQuote": "like PaDiM cannot be applied directly",
+      "sourceLocator": "§4.6",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Image AUROC 97.9% on MTD and pixelwise AUROC 91.8% on mSTC (Table 6; mSTC with hierarchy levels 3+4).",
+      "sourceQuote": "of deeper network feature maps at hierarchy levels 3 and",
+      "sourceLocator": "§4.6; Table 6",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Accuracy is bounded by how well the frozen ImageNet-pretrained backbone transfers to the inspected domain ... The paper states this directly as its own core limitation.",
+      "sourceQuote": "is generally limited by the transferability of the pretrained",
+      "sourceLocator": "§5 Limitations",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "The image-level score is the reweighted maximum patch distance (Eqs. 6-7). Of the 23 false negatives at the F1-optimal threshold, a large part are anomalies localised in the score map but with too little weight to cross the image-level threshold (Supp. C.4).",
+      "sourceQuote": "regions, and could potentially be addressed by some means of postprocessing",
+      "sourceLocator": "Supp. C.4",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Per-image inference time is 0.17–0.6 s on the authors' GPU (Table 5); on an RTX A6000, EfficientAD measures PatchCore at 32 ms vs 2.2–4.5 ms for EfficientAD (Batzner et al., Table 1).",
+      "sourceQuote": "PatchCore 91.1 80.9 32 76",
+      "sourceLocator": "EfficientAD Table 1; Roth Table 5",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "On MVTec AD, the two methods are close. Under EfficientAD's uncropped evaluation (Batzner et al., Table 2), MVTec AD AU-ROC is 98.7% for PatchCore, 99.3% for the PatchCore ensemble, 98.8% for EfficientAD-S and 99.1% for EfficientAD-M.",
+      "sourceQuote": "PatchCore 98.7 80.3 94.3 91.1 75.8 84.8",
+      "sourceLocator": "EfficientAD Table 2; §4 (cropping disabled)",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "EfficientAD reports 98.8% (EfficientAD-S) and 99.1% (EfficientAD-M) under its early-stopping-disabled, methodologically clean protocol (Table 2 of Batzner et al.).",
+      "sourceQuote": "EfficientAD-S 98.8 90.0 97.5 95.4 85.8 94.1",
+      "sourceLocator": "EfficientAD Table 2",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "EfficientAD's own combined benchmark — spanning MVTec AD, VisA, and MVTec LOCO ... names AST, not PatchCore, as its closest competitor: 'the second-best method.' That ranking places PatchCore below both EfficientAD and AST",
+      "sourceQuote": "Compared to AST, the second-best method,",
+      "sourceLocator": "EfficientAD §5; Table 1",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "2.2 ms (EfficientAD-S) and 4.5 ms (EfficientAD-M) per image on an RTX A6000 at batch size 1 (Table 1 of Batzner et al.)",
+      "sourceQuote": "We measure the latency with a batch size of",
+      "sourceLocator": "EfficientAD §4; Table 1",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "against 32 ms for PatchCore and 148 ms for the PatchCore ensemble on the same GPU and batch size (Table 1 of Batzner et al.)",
+      "sourceQuote": "PatchCoreEns 92.1 80.7 148 13",
+      "sourceLocator": "EfficientAD Table 1; §4 latency batch size 1",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "EfficientAD requires roughly twenty minutes of training per new scenario, chiefly so its autoencoder can learn that scenario's logical constraints.",
+      "sourceQuote": "twenty minutes in our experimental setup.",
+      "sourceLocator": "EfficientAD §5 Limitations",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "PatchCore's advantage is deployment cost, not accuracy or speed.",
+      "sourceQuote": "tion methods: In contrast to kNN-based methods, our ap",
+      "sourceLocator": "EfficientAD §5 Limitations",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "\"Nvidia Tesla V4\" (Appendix A) is the paper's own text and names no real GPU model; the page does not repeat it as fact.",
+      "sourceQuote": "Tesla V4 GPUs.",
+      "sourceLocator": "Supp. A (ar5iv html and pdftotext)",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "relation compared_with efficientad (confidence high); caution: \"Peer choice, not supersession — EfficientAD leads on accuracy and latency, but PatchCore requires no per-scenario training.\"",
+      "sourceQuote": "Flow [69], GCAD [8], PatchCore [51], SimpleNet [36], and",
+      "sourceLocator": "EfficientAD §4",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "PatchCore's own 99.1% (Roth et al., Table 1) uses a 224-px centre crop of 256-px images; its 99.6% (Table 4) is a three-backbone ensemble at 320-px input.",
+      "sourceQuote": "DenseN-201 & RNext-101 & WRN-101 (2+3), Imagesize 320",
+      "sourceLocator": "Table 4; §4.1",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "The 256→224 centre crop discards image borders: PatchCore's error analysis lists one miss caused by cropping out the anomalous region (Supp. C.4), and EfficientAD disables custom cropping as it \"implies knowledge about the anomalies in the test set\" (Batzner et al., §4).",
+      "sourceQuote": "in one case caused by image preprocessing cropping out the actual anomalous region.",
+      "sourceLocator": "Supp. C.4; EfficientAD §4",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c005",
+      "claim": "Adding a new product category costs one forward pass over its nominal images, not a training run.",
+      "sourceQuote": "requiring training on the dataset at hand",
+      "sourceLocator": "§1; Algorithm 1",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true,
+      "note": "Follows from Alg. 1 (forward pass to fill M, then greedy coreset selection). Correct, with the coreset step as the additional cost, which the preceding sentence states."
+    },
+    {
+      "id": "c014",
+      "claim": "M grows linearly with training-set size and becomes too large to search or store cheaply.",
+      "sourceQuote": "M becomes exceedingly",
+      "sourceLocator": "§3.2",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true,
+      "note": "Linear growth follows from Eq. 4 (union of a fixed number of patches per image); the paper states M becomes 'exceedingly large' with inference time and storage. Correct."
+    },
+    {
+      "id": "c018",
+      "claim": "The paper defines d* but does not assign it a numeric value. (also frontmatter notes; # Assessment Limitations bullet 4)",
+      "sourceQuote": "\\psi:\\mathbb{R}^{d}\\rightarrow\\mathbb{R}^{d^{*}}",
+      "sourceLocator": "§3.2 (ar5iv)",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true,
+      "note": "Checked: the only occurrences of d^{*} in the ar5iv and pdftotext caches are the projection definition and 'd^{*}<d'; no numeric value is given in main text or supplementary. Correct."
+    },
+    {
+      "id": "c023",
+      "claim": "The paper defines b but does not assign it a numeric value. (also frontmatter notes; Limitations bullet 4)",
+      "sourceQuote": "the b nearest patch-features in M for test",
+      "sourceLocator": "§3.3",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true,
+      "note": "Checked: b appears only in the definition of N_b(m^*); no numeric value anywhere in main text or supplementary of the cached arXiv v2. Correct."
+    },
+    {
+      "id": "c024",
+      "claim": "patchcore_score(test_patches, memory_bank, b) code snippet implementing Eqs. 6-7",
+      "sourceQuote": "the b nearest patch-features in M for test",
+      "sourceLocator": "§3.3 Eqs. 6-7",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true,
+      "note": "Traced: dists [N,K]; nn_dist = min over bank; idx_star = argmax -> m^{test,*}, s^*; m_star = argmin of that row -> m^*; neighbourhood = b nearest bank entries to m_star (includes m_star itself at distance 0, consistent with 'b nearest patch-features in M'); num/den and weight follow Eq. 7 exactly; returns weight*s^*. Consistent with the page's equations. Minor: exp of raw distances can overflow for large feature distances, which the page acknowledges by 'unstabilised'."
+    },
+    {
+      "id": "c041",
+      "claim": "beating the next-best competitor PaDiM* at 97.9%, a reduction in error from 2.1% to 0.9%, a 57% relative reduction as stated in §4.2",
+      "sourceQuote": "from an error of 2.1% (PaDiM) to 0.9% for Patch",
+      "sourceLocator": "§4.2; Table 1",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true,
+      "note": "(2.1 − 0.9)/2.1 = 0.571 → 57%. Correct; §4.2 states 57%."
+    },
+    {
+      "id": "c058",
+      "claim": "This page hosts the comparison; the older paper hosts (PatchCore 2022 vs EfficientAD 2023)",
+      "sourceQuote": "arXiv:2106.08265v2 [cs.CV] 5 May 2022",
+      "sourceLocator": "title page",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true,
+      "note": "PatchCore arXiv 2106.08265 (2021, CVPR 2022) precedes EfficientAD arXiv 2303.14535 (2023). Correct per the older-paper-hosts rule."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c035",
+      "claim": "implementations[0] license Apache-2.0, commit fcaa92f1...",
+      "location": "frontmatter implementations[0]",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Licence and commit are repo facts no cached source covers.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c036",
+      "claim": "implementations[1]: community reimplementation inside Intel's Anomalib toolkit (open-edge-platform/anomalib, Apache-2.0, commit 091ca6ac...)",
+      "location": "frontmatter implementations[1]; # Implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "EfficientAD cites 'the Intel anomalib [1]' but no cached source states that Anomalib contains a PatchCore implementation, its repo location or licence.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "Batch 8: first pass, two fix rounds, final check"
+}

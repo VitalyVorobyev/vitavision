@@ -18,9 +18,9 @@ transformer as the encoder in place of a convolutional backbone.
 paper uses $p = 16$ throughout). No calibration or auxiliary sensor data required.
 
 **Outputs**: for monocular depth, a dense **affine-invariant inverse-depth (disparity) map**
-at half the input resolution before the final upsample — inherits MiDaS's scale/shift
+(the fusion decoder ends at half resolution; the depth head upsamples to input resolution after its first conv layer, Fig. A1(b)) — inherits MiDaS's scale/shift
 ambiguity, not metric depth (§4.1, following [30]). For semantic segmentation, a per-pixel
-class-logit map, also predicted at half resolution then bilinearly upsampled to full
+class-logit map, predicted at half resolution then bilinearly upsampled to full
 resolution (§4.2).
 
 **Preconditions**: the transformer backbone (ViT) is pretrained on a large image-classification
@@ -84,7 +84,7 @@ introduction's own framing, verbatim/paraphrase-anchored.)*
   (Abstract)
 - C2: "For monocular depth estimation, we observe an improvement of up to 28% in relative
   performance when compared to a state-of-the-art fully-convolutional network." (Abstract;
-  quantified in §4.1 as the average relative improvement of DPT-Large over MiDaS on Table 1's
+  quantified in §4.1 as the average relative improvement over the original MiDaS (MIX 5) on Table 1's
   zero-shot cross-dataset transfer protocol — "more than 23% for DPT-Hybrid and 28% for
   DPT-Large".)
 - C3: "When applied to semantic segmentation, dense vision transformers set a new state of the
@@ -136,7 +136,7 @@ introduction's own framing, verbatim/paraphrase-anchored.)*
 - **Feature taps must mix shallow and deep layers.** Table 6 (top): tapping only late layers
   ($\{9,10,11,12\}$, mean 0.0828) is worse than mixing shallow+deep ($\{3,6,9,12\}$, mean
   0.0822); for ViT-Hybrid, using only transformer-stage taps (no ResNet low-level features,
-  mean 0.0787) is worse than adding $R_0, R_1$ (mean 0.0733) — "it is not clear at which points
+  mean 0.0787) is worse than replacing the shallow taps with $R_0, R_1$ (printed mean 0.0733; the row's per-dataset values average 0.0783, so the printed figure appears to be a typo) — "it is not clear at which points
   in the backbone features should be tapped" without this ablation (§4.3).
 
 # Numerical sensitivity
@@ -183,7 +183,7 @@ introduction's own framing, verbatim/paraphrase-anchored.)*
 |---|---|---|---|---|
 | `dosovitskiy2020-vit` / slug `vit` | "we use the recently proposed vision transformer (ViT) [11] as a backbone architecture" (§1 Introduction) | `feeds_into` (author on `vit` page, target `dpt`) | high | ViT is the literal, named encoder component of all three DPT variants; chronology holds (ViT 2020 ≤ DPT 2021 arXiv). Matches CLAUDE.md's `feeds_into` example pattern (A's paper predates B's, A is a named building block). |
 | `ranftl2019-midas` / slug `midas` | "We closely follow the protocol of Ranftl et al. [30]. We learn a monocular depth prediction network using a scale- and shift-invariant trimmed loss... We construct a meta-dataset that includes the original datasets that were used in [30] (referred to as MIX 5 in that work) and extend it" (§4.1); "Relative performance is computed with respect to the original MiDaS model [30]" (Table 1 caption) | `feeds_into` (author on `midas` page, target `dpt`) | high | **Argued below** — DPT is a *different* method (transformer encoder + Reassemble/Fusion decoder vs. MiDaS's fully-convolutional encoder-decoder) that incorporates MiDaS's affine-invariant loss, dataset-mixing recipe (MIX 5 → MIX 6), and zero-shot evaluation protocol wholesale as a named component, without extending MiDaS's own architecture. This is `feeds_into` (different method, A's idea as building block), not `extended_by` (which CLAUDE.md reserves for "B is the *same* method improved" — DPT is architecturally unrelated to MiDaS's network, only the training recipe is shared). Not proposing `generalized_by`/historical: Table 1 shows DPT strictly dominating a MiDaS-architecture retrained on the same MIX 6 data, but MiDaS's own encoder-decoder family remains a live citation subject in 2025 work (`lin2025-depth-anything-3`'s note lists "MiDaS [ranftl2020-midas]" as a still-current baseline), so a strong supersession claim (`quality: historical`) is not evidenced here — orchestrator's call. |
-| `yang2024-depth-anything` | Depth Anything page body (`content/models/depth-anything.md` line 36): "The decoder is the Dense Prediction Transformer (DPT) from MiDaS." Depth Anything's own research note (`docs/research/notes/yang2024-depth-anything.md` line 100): "DPT decoder [47=Ranftl 2021]" | `feeds_into` (author on `dpt` page, target `depth-anything`) | high | DPT decoder used unmodified as Depth Anything's dense-prediction head; confirmed in both the public page and the counterpart's research note. |
+| `yang2024-depth-anything` | Depth Anything page body (`content/models/depth-anything.md` line 36): "The decoder is the Dense Prediction Transformer (DPT) from MiDaS." Depth Anything's own research note (`docs/research/notes/yang2024-depth-anything.md` line 100): "DPT decoder [47=Ranftl 2021]" | `feeds_into` (author on `dpt` page, target `depth-anything`) | high | DPT decoder used as Depth Anything's dense-prediction head; confirmed in both the public page and the counterpart's research note. |
 | `yang2024-depth-anything-v2` | `content/models/depth-anything-v2.md` line 40: "The DPT decoder fuses multi-scale encoder features into a dense prediction head." Counterpart note line 102: "DPT [55] depth decoder." | `feeds_into` (author on `dpt` page, target `depth-anything-v2`) | high | Same DPT decoder, unmodified from V1 per the page's own text ("Architecture is identical to V1"). |
 | `lin2025-depth-anything-3` | `content/models/depth-anything-3.md` line 50: "Dual-DPT head. Shared DPT reassembly modules feed into two separate sets of fusion layers, one branch predicting depth $\hat D$ and the other predicting ray map $\hat M$." Counterpart note lines 93/97: "Dual-DPT head: shared reassembly modules → two branch sets of fusion layers..." | `feeds_into` (author on `dpt` page, target `depth-anything-3`) | high | DA3 names its head "Dual-DPT" and explicitly reuses DPT's Reassemble+Fusion structure, duplicated into two output branches. Ablation in DA3's own note shows removing the dual-DPT head collapses pose accuracy 86% — a load-bearing, named component. |
 | `wang2023-dust3r` | `content/models/dust3r.md` line 54: "DPT-style regression heads. One Dense Prediction Transformer head per view converts the final decoder tokens to a full-resolution pointmap..." Counterpart note line 84: "Builds on: ... DPT (regression head architecture, ref [91])." | `feeds_into` (author on `dpt` page, target `dust3r`) | high | DUSt3R's own paper cites DPT [91] directly as the source of its regression-head architecture (per its research note); two per-view DPT-style heads replace DPT's single dense head. |
@@ -209,9 +209,9 @@ Not committed: dpt↔segformer — no textual evidence of citation between DPT a
   - Touvron et al., DeiT [38] (2020) — used only in the backbone ablation (Table 8), not a
     named architectural component of any canonical DPT variant.
 - Enables:
-  - `yang2024-depth-anything`, `yang2024-depth-anything-v2` — DPT decoder reused unmodified as
+  - `yang2024-depth-anything`, `yang2024-depth-anything-v2` — DPT decoder reused as
     the dense-prediction head.
-  - `lin2025-depth-anything-3` — "Dual-DPT" head, a duplicated DPT Reassemble+Fusion decoder.
+  - `lin2025-depth-anything-3` — "Dual-DPT" head: shared reassembly modules, two fusion branches.
   - `wang2023-dust3r` — DPT-style per-view regression heads for pointmap regression.
   - `wang2025-vggt` — DPT upsampler as the dense (depth/point/tracking) head.
 

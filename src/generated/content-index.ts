@@ -453,7 +453,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Detect a target object class in arbitrary images by scoring every position and scale in a HOG feature pyramid with a mixture of star-structured part-based templates — a coarse root filter and $n=6$ finer-resolution part filters with quadratic deformation costs — trained as a latent SVM with hard-negative mining.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 8,
+      "readingTimeMinutes": 9,
       "access": "public",
       "prerequisites": [
         "image-gradient"
@@ -463,8 +463,8 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         {
           "type": "compared_with",
           "target": "viola-jones-detector",
-          "confidence": "medium",
-          "caution": "Different operational regimes — VJ is real-time cascade for rigid faces; DPM is offline part-based for general deformable objects."
+          "confidence": "low",
+          "caution": "Never compared head-to-head: VJ is a real-time boosted cascade shown on frontal faces; DPM is a slower (~2 s/image) part-based detector for general PASCAL categories."
         }
       ],
       "tags": [
@@ -1084,10 +1084,10 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     "slug": "hog-descriptor",
     "frontmatter": {
       "title": "HOG: Histograms of Oriented Gradients",
-      "summary": "Compute a fixed-length descriptor for an image window by binning pixel gradients into 8×8 cells of 9 unsigned-orientation histograms, normalising overlapping 2×2-cell blocks with L2-Hys, and concatenating the 3780 block values into a single vector fed to a linear SVM — the canonical pre-CNN pedestrian detector.",
+      "summary": "Compute a fixed-length descriptor for an image window by binning pixel gradients into 8×8 cells of 9 unsigned-orientation histograms, normalising overlapping 2×2-cell blocks with L2-Hys, and concatenating the 3780 block values into a single vector fed to a linear SVM — the Dalal–Triggs pedestrian detector, which won the 2006 PASCAL object detection challenge.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 5,
+      "readingTimeMinutes": 6,
       "access": "public",
       "prerequisites": [
         "image-gradient",
@@ -1105,7 +1105,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "type": "feeds_into",
           "target": "felzenszwalb-deformable-parts",
           "confidence": "high",
-          "caution": "DPM uses HOG cells (k=8 px, α=0.2) with an analytic 31-dim projection of the 36-dim HOG vector as its base feature pyramid."
+          "caution": "DPM uses HOG cells (k=8 px, α=0.2) with an analytic 31-dim projection of a 108-dim contrast-sensitive + insensitive HOG vector as its feature pyramid."
         }
       ],
       "tags": [
@@ -1118,7 +1118,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         "references": [
           "lowe2004-sift"
         ],
-        "notes": "HOG descriptor for a 64×128 detection window: gradient via centred $[-1, 0, 1]$ (no smoothing, $\\sigma = 0$); 8×8-pixel cells; 9 unsigned (0°–180°) orientation bins with bilinear interpolation in orientation and position; 2×2-cell (16×16-pixel) blocks at 8-pixel stride (50% overlap); Gaussian spatial window $\\sigma = 0.5 \\times$ block width $= 8$ px; L2-Hys normalisation (L2-norm, clip to 0.2, renormalise — from Lowe SIFT); descriptor dimension $7 \\times 15 \\times 4 \\times 9 = 3780$; soft linear SVM at $C = 0.01$ with hard-example mining (§4, §6, Fig. 4–5). Empirical breakers: any prior Gaussian smoothing ($\\sigma = 2$ drops recall 89%→80% at $10^{-4}$ FPPW); omitting block normalisation (−27%); fewer than 9 orientation bins; signed gradients for pedestrians; non-overlapping blocks (−4%); shrinking the 16-px window border to 8 px (−6%).\n"
+        "notes": "HOG descriptor for a 64×128 detection window: gradient via centred $[-1, 0, 1]$ (no smoothing, $\\sigma = 0$); 8×8-pixel cells; 9 unsigned (0°–180°) orientation bins with bilinear interpolation in orientation and position; 2×2-cell (16×16-pixel) blocks at 8-pixel stride (50% overlap); Gaussian spatial window $\\sigma = 0.5 \\times$ block width $= 8$ px; L2-Hys normalisation (L2-norm, clip to 0.2, renormalise — from Lowe SIFT); descriptor dimension $7 \\times 15 \\times 4 \\times 9 = 3780$; soft linear SVM at $C = 0.01$ with hard-example mining (§4, §6, Fig. 4–5). Empirical breakers: any prior Gaussian smoothing ($\\sigma = 2$ drops recall 89%→80% at $10^{-4}$ FPPW); omitting block normalisation (−27%); fewer than 9 orientation bins; signed gradients for pedestrians; non-overlapping blocks (about −5%, Fig. 4(d)); shrinking the 16-px window border to 8 px (−6%).\n"
       },
       "date": "2026-05-12",
       "year": 2005
@@ -2161,7 +2161,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "domain": "detection",
       "sources": {
         "primary": "viola2001-detector",
-        "notes": "Three orthogonal contributions: (1) integral image $ii(x,y) = \\sum_{x' \\le x, y' \\le y} i(x',y')$ allowing any axis-aligned rectangular sum in four array reads (Section 2.1, Eq. 1–2); (2) AdaBoost weak classifier $h_j(x) = [\\![ p_j f_j(x) < p_j \\theta_j ]\\!]$ over ~180,000 rectangle features on a 24×24 sub-window (Section 3, Table 1); (3) attentional cascade with per-stage detection rate $d_i$ and false-positive rate $f_i$ giving $D = \\prod_i d_i$ and $F = \\prod_i f_i$ (Section 4). Final cascade: 38 layers, 6,061 features, layer 1–5 sizes 1, 10, 25, 25, 50. Average ~10 feature evaluations per sub-window. Frame rate 15 fps on 700 MHz Pentium III, 384×288 images. Trained on 4,916 hand-labelled faces; non-face training via bootstrapping on 9,544 images (~350 million sub-windows). Sub-windows variance-normalised by $\\sigma = \\sqrt{\\mu_2 - \\mu^2}$ computed from two integral images (one over pixels, one over squared pixels).\n"
+        "notes": "Three orthogonal contributions: (1) integral image $ii(x,y) = \\sum_{x' \\le x, y' \\le y} i(x',y')$ allowing any axis-aligned rectangular sum in four array reads (Section 2.1, Eq. 1–2); (2) AdaBoost weak classifier $h_j(x) = [\\![ p_j f_j(x) < p_j \\theta_j ]\\!]$ over ~180,000 rectangle features on a 24×24 sub-window (Section 3, Table 1); (3) attentional cascade with per-stage detection rate $d_i$ and false-positive rate $f_i$ giving, as a consequence of the cascade structure, $D = \\prod_i d_i$ and $F = \\prod_i f_i$. Final cascade: 38 layers, 6,061 features, layer 1–5 sizes 1, 10, 25, 25, 50. Average ~10 feature evaluations per sub-window. Frame rate 15 fps on 700 MHz Pentium III, 384×288 images. Trained on 4,916 hand-labelled faces plus their vertical mirror images (9,832 positives); non-face training via bootstrapping on 9,544 images (~350 million sub-windows). Sub-windows variance-normalised by $\\sigma = \\sqrt{\\mu_2 - \\mu^2}$ computed from two integral images (one over pixels, one over squared pixels).\n"
       },
       "date": "2026-05-12",
       "year": 2001
@@ -3215,7 +3215,7 @@ export const modelPages: ModelIndexEntry[] = [
       "summary": "A monocular depth foundation model that trains its teacher purely on synthetic images for label precision, then distills to a student over 62M pseudo-labeled real images, sharpening detail over V1 while staying far faster than diffusion-based depth.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 6,
+      "readingTimeMinutes": 7,
       "access": "public",
       "prerequisites": [
         "monocular-depth-estimation",
@@ -3225,8 +3225,8 @@ export const modelPages: ModelIndexEntry[] = [
         {
           "type": "generalized_by",
           "target": "depth-anything-3",
-          "confidence": "high",
-          "caution": "DA3 generalizes DA2 to any-view geometry and surpasses it on monocular depth; DA2 is also DA3's distillation teacher."
+          "confidence": "medium",
+          "caution": "DA3 extends DA2's recipe to any-view geometry with a new larger synthetic teacher and surpasses it on monocular depth; DA2 remains a practical monocular baseline."
         }
       ],
       "tags": [
@@ -3235,7 +3235,7 @@ export const modelPages: ModelIndexEntry[] = [
       ],
       "domain": "depth",
       "arch_family": "vit",
-      "params": "ViT-S 25M / ViT-L 335M / ViT-G 1.3B (teacher)",
+      "params": "ViT-S 25M / ViT-L 335M / ViT-G 1.3B (teacher; also a student)",
       "sources": {
         "primary": "yang2024-depth-anything-v2",
         "references": [
@@ -3263,7 +3263,7 @@ export const modelPages: ModelIndexEntry[] = [
     "slug": "detr",
     "frontmatter": {
       "title": "DETR",
-      "summary": "End-to-end object detector that recasts detection as direct set prediction — CNN backbone (ResNet-50/101) extracts $H/32 \\times W/32$ feature map; transformer encoder-decoder with 6+6 layers and $N=100$ learned object queries outputs (class, box) pairs; bipartite-matching loss via Hungarian algorithm eliminates anchor boxes, region proposals, and NMS. Comparable COCO AP to Faster R-CNN at simpler pipeline; better large-object AP, worse small-object AP, and ~10× slower convergence (300+ epochs).",
+      "summary": "End-to-end object detector that recasts detection as direct set prediction — CNN backbone (ResNet-50/101) extracts $H/32 \\times W/32$ feature map; transformer encoder-decoder with 6+6 layers and $N=100$ learned object queries outputs (class, box) pairs; bipartite-matching loss via Hungarian algorithm eliminates anchor boxes, region proposals, and NMS. Comparable COCO AP to Faster R-CNN at simpler pipeline; better large-object AP, worse small-object AP, and a much longer training schedule (300–500 epochs vs 36–109 for the Faster R-CNN baselines in Table 1).",
       "author": "Vitaly Vorobyev",
       "draft": false,
       "difficulty": "intermediate",
@@ -3284,8 +3284,8 @@ export const modelPages: ModelIndexEntry[] = [
         {
           "type": "feeds_into",
           "target": "sam",
-          "confidence": "high",
-          "caution": "SAM's mask decoder two-way cross-attention is inspired by DETR's transformer decoder; SAM 3's concept detector is explicitly DETR-based."
+          "confidence": "medium",
+          "caution": "SAM's mask decoder two-way cross-attention is inspired by DETR and MaskFormer."
         },
         {
           "type": "feeds_into",
@@ -3297,7 +3297,7 @@ export const modelPages: ModelIndexEntry[] = [
           "type": "feeds_into",
           "target": "mask2former",
           "confidence": "high",
-          "caution": "Mask2Former inherits DETR's set-prediction objective via MaskFormer and its zero-initialised learnable queries (Mask2Former §3.2.3)."
+          "caution": "Mask2Former inherits DETR's set-prediction objective via MaskFormer; it replaces DETR's zero-initialised query features with learnable, supervised ones (§3.2.3)."
         }
       ],
       "tags": [
@@ -3312,7 +3312,7 @@ export const modelPages: ModelIndexEntry[] = [
         "references": [
           "he2016-resnet"
         ],
-        "notes": "Architecture (§3.2): CNN backbone (ResNet-50 or -101) extracts feature\nmap $f \\in \\mathbb{R}^{C \\times H/32 \\times W/32}$ with $C=2048$. 1×1\nconv projects to $d=256$ channels; flatten to $HW/32^2$ tokens; add\nfixed 2D sinusoidal positional encoding. Transformer encoder: 6\nlayers of standard multi-head self-attention (8 heads, $d_\\text{ff}=2048$).\nTransformer decoder: 6 layers, takes $N=100$ learnable **object\nqueries** as positional embeddings; cross-attends to encoder\noutput; non-autoregressive (all $N$ queries decoded in parallel).\nTwo prediction heads per query: 3-layer MLP for box (cx, cy, w, h\nrelative to image); single linear for class (over $K+1$ classes\nincluding \"no object\").\n\nSet-prediction loss (Eq. 1-2, §3.1):\n$$\\hat{\\sigma} = \\arg\\min_{\\sigma \\in \\mathfrak{S}_N} \\sum_i \\mathcal{L}_\\text{match}(y_i, \\hat{y}_{\\sigma(i)})$$\nHungarian algorithm solves the assignment in $O(N^3)$. Matching\ncost combines class probability + box L1 + box GIoU. Hungarian\nloss applied per matched pair: $-\\log \\hat{p}_{\\hat{\\sigma}(i)}(c_i)\n+ \\mathbb{1}_{c_i \\neq \\emptyset}[\\lambda_\\text{L1}\\|b_i - \\hat{b}_{\\hat{\\sigma}(i)}\\|_1\n+ \\lambda_\\text{GIoU}\\mathcal{L}_\\text{GIoU}(b_i, \\hat{b}_{\\hat{\\sigma}(i)})]$.\nNo-object class weight ×0.1 for class imbalance.\n\nTraining (§4.1): COCO 2017 detection (118k train, 5k val).\nAdamW, transformer LR $10^{-4}$, backbone LR $10^{-5}$, weight\ndecay $10^{-4}$, batch size 64 across 16 V100s, 300-epoch schedule\n(or 500 for the \"long\" config). LR drops ×0.1 at epoch 200 (300\nschedule) or 400 (500 schedule). Augmentation: random horizontal\nflip, random scale, random crop (shortest side 480-800, longest\n1333). Dropout 0.1 in transformer.\n\nHeadline benchmarks (Table 1, §4.2):\n- DETR (R50): 42.0 AP, 20.5 AP_S, 45.8 AP_M, 61.1 AP_L; 41M params,\n  86 GFLOPs, 28 FPS.\n- DETR-DC5 (R50, dilated C5 stride-1): 43.3 AP, 22.5 AP_S; 41M\n  params, 187 GFLOPs, 12 FPS.\n- DETR (R101): 43.5 AP; 60M params.\n- DETR-DC5 (R101): 44.9 AP; 60M params.\n- Faster R-CNN-R50-FPN (3× schedule): 42.0 AP, 26.6 AP_S, 45.4\n  AP_M, 53.4 AP_L; 42M params, 180 GFLOPs.\n- Faster R-CNN-R101-FPN (3× schedule): 44.0 AP, 27.2 AP_S.\nDETR matches Faster R-CNN on overall AP at lower FLOPs; large-object\nAP_L 61.1 vs 53.4 = +7.7 (large-object advantage from global\nattention); small-object AP_S 20.5 vs 26.6 = −6.1 (small-object\ndisadvantage from the coarse single-scale feature map).\n\nConvergence: DETR 300 epochs vs Faster R-CNN 12-36 epochs — 10-25×\nslower convergence (§4.1, Fig. 4). Later work (Deformable DETR)\nreduces this dramatically.\n\nPanoptic segmentation extension (§5): per-query mask head produces\nbinary masks; argmax across queries gives panoptic output. 45.1\nPQ on COCO panoptic val.\n"
+        "notes": "Architecture (§3.2): CNN backbone (ResNet-50 or -101) extracts feature\nmap $f \\in \\mathbb{R}^{C \\times H/32 \\times W/32}$ with $C=2048$. 1×1\nconv projects to $d=256$ channels; flatten to $HW/32^2$ tokens; add\nfixed 2D sinusoidal positional encoding. Transformer encoder: 6\nlayers of standard multi-head self-attention (8 heads, $d_\\text{ff}=2048$).\nTransformer decoder: 6 layers, takes $N=100$ learnable **object\nqueries** as positional embeddings; cross-attends to encoder\noutput; non-autoregressive (all $N$ queries decoded in parallel).\nTwo prediction heads per query: 3-layer MLP for box (cx, cy, w, h\nrelative to image); single linear for class (over $K+1$ classes\nincluding \"no object\").\n\nSet-prediction loss (Eq. 1-2, §3.1):\n$$\\hat{\\sigma} = \\arg\\min_{\\sigma \\in \\mathfrak{S}_N} \\sum_i \\mathcal{L}_\\text{match}(y_i, \\hat{y}_{\\sigma(i)})$$\nHungarian algorithm solves the assignment. Matching\ncost combines class probability + box L1 + box GIoU. Hungarian\nloss applied per matched pair: $-\\log \\hat{p}_{\\hat{\\sigma}(i)}(c_i)\n+ \\mathbb{1}_{c_i \\neq \\emptyset}[\\lambda_\\text{L1}\\|b_i - \\hat{b}_{\\hat{\\sigma}(i)}\\|_1\n+ \\lambda_\\text{GIoU}\\mathcal{L}_\\text{GIoU}(b_i, \\hat{b}_{\\hat{\\sigma}(i)})]$.\nNo-object class weight ×0.1 for class imbalance.\n\nTraining (§4.1): COCO 2017 detection (118k train, 5k val).\nAdamW, transformer LR $10^{-4}$, backbone LR $10^{-5}$, weight\ndecay $10^{-4}$, batch size 64 across 16 V100s, 300-epoch schedule\n(or 500 for the \"long\" config). LR drops ×0.1 at epoch 200 (300\nschedule) or 400 (500 schedule). Augmentation: random scale, random crop (shortest side 480-800, longest\n1333). Dropout 0.1 in transformer.\n\nHeadline benchmarks (Table 1, §4.1):\n- DETR (R50): 42.0 AP, 20.5 AP_S, 45.8 AP_M, 61.1 AP_L; 41M params,\n  86 GFLOPs, 28 FPS.\n- DETR-DC5 (R50, dilated C5 stride-1): 43.3 AP, 22.5 AP_S; 41M\n  params, 187 GFLOPs, 12 FPS.\n- DETR (R101): 43.5 AP; 60M params.\n- DETR-DC5 (R101): 44.9 AP; 60M params.\n- Faster R-CNN-R50-FPN+ (9× schedule, ~109 epochs, + GIoU + random\n  crop): 42.0 AP, 26.6 AP_S, 45.4 AP_M, 53.4 AP_L; 42M params,\n  180 GFLOPs.\n- Faster R-CNN-R101-FPN+ (9× schedule): 44.0 AP, 27.2 AP_S.\nDETR matches Faster R-CNN on overall AP at lower FLOPs; large-object\nAP_L 61.1 vs 53.4 = +7.7 (large-object advantage from global\nattention); small-object AP_S 20.5 vs 26.6 = −6.1 (small-object\ndisadvantage from the coarse single-scale feature map).\n\nConvergence: DETR needs 300-500 epochs; the Faster R-CNN baselines in\nTable 1 use 36 (3×) or 109 (9×) epochs — roughly 5-8× more epochs\nat matched AP (§4.1, Table 1).\n\nPanoptic segmentation extension (§4.4): per-query mask head produces\nbinary masks; argmax across queries gives panoptic output. 45.1\nPQ with DETR-R101 (43.4 with R50) on COCO panoptic val (Table 5).\n"
       },
       "implementations": [
         {
@@ -3776,7 +3776,7 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "draft": false,
       "difficulty": "intermediate",
-      "readingTimeMinutes": 6,
+      "readingTimeMinutes": 7,
       "access": "public",
       "prerequisites": [],
       "failureModes": [],
@@ -3786,12 +3786,6 @@ export const modelPages: ModelIndexEntry[] = [
           "target": "felzenszwalb-deformable-parts",
           "confidence": "medium",
           "caution": "Paradigm-level replacement; the paper contrasts DPM only qualitatively (pyramid of filters vs pyramid of anchors, §3.1.1), with no DPM benchmark."
-        },
-        {
-          "type": "learned_alternative_of",
-          "target": "viola-jones-detector",
-          "confidence": "medium",
-          "caution": "Viola-Jones targets real-time face detection on CPUs; Faster R-CNN is general multi-class detection on GPUs — replacement is paradigm-level, not drop-in."
         },
         {
           "type": "extended_by",
@@ -3810,7 +3804,7 @@ export const modelPages: ModelIndexEntry[] = [
       ],
       "domain": "detection",
       "arch_family": "cnn",
-      "params": "≈138M (VGG-16 backbone) or ≈62M (ZF backbone); RPN head adds ≈2.4M atop VGG-16",
+      "params": "RPN head adds ≈2.4M atop VGG-16",
       "sources": {
         "primary": "ren2015-faster",
         "references": [
@@ -3819,7 +3813,7 @@ export const modelPages: ModelIndexEntry[] = [
           "he2016-resnet",
           "he2017-maskrcnn"
         ],
-        "notes": "Two-stage detector: RPN (3×3 sliding conv → 1×1 cls/reg branches, k=9 anchors:\n3 scales {128², 256², 512²} px × 3 ratios {1:1, 1:2, 2:1}) shares conv features\nwith a Fast R-CNN head. Multi-task loss (Eq. 1): L = (1/N_cls) Σ L_cls + λ (1/N_reg) Σ p* L_reg,\nwith λ=10, N_cls=256 mini-batch, N_reg≈2400 anchor locations (§3.1.2).\nAnchor parameterisation (Eq. 2): log-space for w,h, linear for centre offsets.\nPositive IoU ≥0.7, negative IoU <0.3 (§3.1.2). 4-step alternating training\n(§3.2); approximate joint training 25–50% faster.\nHeadline results: VGG-16 + 07+12 trainval → 73.2% mAP PASCAL VOC 2007 test\nat 5 fps (198 ms/image, K40, Tables III, V); VGG-16 → 42.1% mAP@0.5 /\n21.5% mAP@[.5,.95] COCO test-dev (Table XI); ResNet-101 → 48.4%/27.2%\nCOCO val, 1st place ILSVRC & COCO 2015 detection (§4).\n"
+        "notes": "Two-stage detector: RPN (3×3 sliding conv → 1×1 cls/reg branches, k=9 anchors:\n3 scales {128², 256², 512²} px × 3 ratios {1:1, 1:2, 2:1}) shares conv features\nwith a Fast R-CNN head. Multi-task loss (Eq. 1): L = (1/N_cls) Σ L_cls + λ (1/N_reg) Σ p* L_reg,\nwith λ=10, N_cls=256 mini-batch, N_reg≈2400 anchor locations (§3.1.2).\nAnchor parameterisation (Eq. 2): log-space for w,h, linear for centre offsets.\nPositive IoU >0.7 or highest-IoU anchor per ground-truth box, negative IoU <0.3 (§3.1.2). 4-step alternating training\n(§3.2); approximate joint training 25–50% faster.\nHeadline results: VGG-16 + 07+12 trainval → 73.2% mAP PASCAL VOC 2007 test\nat 5 fps (198 ms/image, K40, Tables III, V); VGG-16 (COCO train) → 42.1% mAP@0.5 /\n21.5% mAP@[.5,.95] COCO test-dev (Table XI); ResNet-101 → 48.4%/27.2%\nCOCO val; basis of the 1st-place ILSVRC & COCO 2015 detection entries (§4.2).\n"
       },
       "implementations": [
         {
@@ -3966,14 +3960,14 @@ export const modelPages: ModelIndexEntry[] = [
           "ren2015-faster",
           "he2017-maskrcnn"
         ],
-        "notes": "Paper-grounded facts: bottom-up C2–C5 (strides 4–32), top-down\n2× nearest upsampling + 1×1 lateral add, 3×3 smoothing, d = 256 (§3); RoI level assignment\nk = ⌊k0 + log2(√(wh)/224)⌋, k0 = 4 (Eq. 1, §4.2); anchors {32²…512²} × 3 ratios (§4.1);\nRPN AR 48.3 → 56.3 (Table 1); Fast R-CNN AP 31.6 → 33.9 (Table 3); test-dev AP 36.2 (Table 4).\n"
+        "notes": "Paper-grounded facts: bottom-up C2–C5 (strides 4–32), top-down\n2× nearest upsampling + 1×1 lateral add, 3×3 smoothing, d = 256 (§3); RoI level assignment\nk = ⌊k0 + log2(√(wh)/224)⌋, k0 = 4 (Eq. 1, §4.2); anchors {32²…512²} × 3 ratios (§4.1);\nRPN AR 48.3 → 56.3 (Table 1); Faster R-CNN AP 31.6 → 33.9 (Table 3); test-dev AP 36.2 (Table 4).\n"
       },
       "implementations": [
         {
           "role": "official",
           "repo": "https://github.com/facebookresearch/Detectron",
           "commit": "04155a01a6ea68f22ac27c79a822066457941ece",
-          "framework": "caffe",
+          "framework": "other",
           "license": "Apache-2.0"
         },
         {
@@ -4907,7 +4901,7 @@ export const modelPages: ModelIndexEntry[] = [
       "summary": "Training-free industrial anomaly detection: a single forward pass over defect-free images builds a coreset-subsampled memory bank of locally aware mid-level CNN patch features, and test images are scored by reweighted nearest-neighbour distance in that feature space.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 10,
+      "readingTimeMinutes": 11,
       "access": "public",
       "prerequisites": [
         "visual-anomaly-detection",
@@ -4940,7 +4934,7 @@ export const modelPages: ModelIndexEntry[] = [
           "bergmann2020-uninformed-students",
           "batzner2023-efficientad"
         ],
-        "notes": "This page hosts the `## When to choose PatchCore over EfficientAD`\ncomparison; the older paper hosts, per docs/README.md §4. The\nefficientad page carries only a back-pointer to the anchor\n#when-to-choose-patchcore-over-efficientad.\n\nTwo values the paper never assigns numerically: the reweighting\nneighbourhood size b, and the Johnson-Lindenstrauss target\ndimensionality d*. Both are stated as unspecified rather than guessed.\n\nThe paper is internally inconsistent about one figure: §4.2 prose says\n\"PaDiM\" where Table 1 says \"PaDiM*\" (the backbone-selected variant).\nThe page attributes it as the table does.\n\n\"Nvidia Tesla V4\" in Appendix A is an OCR artifact of the cached PDF\nand is not repeated as fact anywhere on the page.\n"
+        "notes": "This page hosts the `## When to choose PatchCore over EfficientAD`\ncomparison; the older paper hosts, per docs/README.md §4. The\nefficientad page carries only a back-pointer to the anchor\n#when-to-choose-patchcore-over-efficientad.\n\nTwo values the paper never assigns numerically: the reweighting\nneighbourhood size b, and the Johnson-Lindenstrauss target\ndimensionality d*. Both are stated as unspecified rather than guessed.\n\nThe paper is internally inconsistent about one figure: §4.2 prose says\n\"PaDiM\" where Table 1 says \"PaDiM*\" (the backbone-selected variant).\nThe page attributes it as the table does.\n\n\"Nvidia Tesla V4\" (Appendix A) is the paper's own text and names no\nreal GPU model; the page does not repeat it as fact.\n"
       },
       "implementations": [
         {
@@ -5196,7 +5190,7 @@ export const modelPages: ModelIndexEntry[] = [
           "carion2020-detr",
           "dosovitskiy2020-vit"
         ],
-        "notes": "Weight-sharing NAS (OFA-inspired, first end-to-end for detection/segmentation):\none base net trained once on the target dataset; each step samples a random\nsub-net config; after training, 6,468 configs grid-searched on val to trace the\naccuracy-latency Pareto frontier with no retraining. Five tunable knobs: image\nresolution (11 values 320-960), ViT patch size (7 values {8,10,12,16,20,24,32},\nFlexiVIT interpolation), decoder layers (<=6, each supervised independently so\ntruncatable), query tokens ({50,100,200,300}, lowest-confidence dropped), windowed\nattention blocks per encoder layer ({1,2,4}). Backbone: DINOv2 ViT-S/B replacing\nLW-DETR's CAEv2; layer-norm projector (not batch norm) for consumer-GPU training.\nNMS-free set prediction. lr 1e-4 (vs 4e-4 LW-DETR), per-layer backbone decay 0.8,\ngrad clip 0.1, scheduler-free + minimal aug. Results (T4, TensorRT, FP-16): nano\n48.0 AP @ 2.3 ms / 30.5M (+5.3 AP over D-FINE nano @ 2.1 ms); 2x-large 60.1 AP @\n17.2 ms / 126.9M (first real-time >60 AP on COCO); 2XL fine-tuned 63.5 AP on\nRF100-VL vs GroundingDINO tiny +1.2 AP at ~20x lower latency (15.6 vs 309.9 ms).\nFP-16-robust where D-FINE collapses 55.1 -> 0.5 AP. Code Apache-2.0; XL/2XL\nweights PML 1.0.\n"
+        "notes": "Weight-sharing NAS (OFA-inspired, first end-to-end for detection/segmentation):\none base net trained once on the target dataset; each step samples a random\nsub-net config (resolution, patch size, windows; decoder depth and queries vary only at inference); after training, 6,468 configs grid-searched on val to trace the\naccuracy-latency Pareto frontier with no retraining. Five tunable knobs: image\nresolution (11 values 320-960), ViT patch size (7 values {8,10,12,16,20,24,32},\nFlexiViT-style interpolation), decoder layers (<=6, each supervised independently so\ntruncatable), query tokens ({50,100,200,300}, lowest-confidence dropped), windows per\nwindowed-attention block ({1,2,4}). Backbone: DINOv2 ViT-S/B replacing\nLW-DETR's CAEv2; layer-norm projector (not batch norm) for consumer-GPU training.\nNMS-free set prediction. lr 1e-4 (vs 4e-4 LW-DETR), per-layer backbone decay 0.8,\ngrad clip 0.1, scheduler-free + minimal aug. Results (T4, TensorRT, FP-16): nano\n48.0 AP @ 2.3 ms / 30.5M (+5.3 AP over D-FINE nano @ 2.1 ms); 2x-large 60.1 AP @\n17.2 ms / 126.9M (first real-time >60 AP on COCO); 2XL fine-tuned 63.5 AP on\nRF100-VL vs GroundingDINO tiny +1.2 AP at ~20x lower latency (15.6 vs 309.9 ms).\nRF-DETR (M) loses 0.1 AP from FP-32 to FP-16 (Table 1). Code Apache-2.0; XL/2XL\nweights PML 1.0.\n"
       },
       "implementations": [
         {
@@ -5729,10 +5723,10 @@ export const modelPages: ModelIndexEntry[] = [
       ],
       "relations": [
         {
-          "type": "extended_by",
+          "type": "feeds_into",
           "target": "efficientad",
           "confidence": "high",
-          "caution": "EfficientAD keeps the student-teacher principle but replaces the pretrained-backbone ensemble with a single distilled patch description network and loss-induced asymmetry."
+          "caution": "EfficientAD keeps the student-teacher principle but uses a single lightweight patch description network pair, not an ensemble, with loss-induced asymmetry."
         }
       ],
       "tags": [
@@ -6057,13 +6051,13 @@ export const modelPages: ModelIndexEntry[] = [
           "type": "compared_with",
           "target": "faster-rcnn",
           "confidence": "high",
-          "caution": "YOLO trades localization accuracy and small-object recall for ~3× throughput; same era, different design point."
+          "caution": "YOLO trades ~10 mAP for ~6× the speed of VGG-16 Faster R-CNN (2.5× vs the ZF variant); same era, different design point."
         },
         {
           "type": "learned_alternative_of",
           "target": "felzenszwalb-deformable-parts",
           "confidence": "high",
-          "caution": "Replaces sliding-window deformable templates with single-pass CNN regression; reframes detection as regression rather than classification of proposals."
+          "caution": "Replaces sliding-window deformable templates with single-pass CNN regression; reframes detection as regression rather than classification of sliding windows."
         }
       ],
       "tags": [
@@ -6081,7 +6075,7 @@ export const modelPages: ModelIndexEntry[] = [
           "felzenszwalb2010-detection",
           "dalal2005-hog"
         ],
-        "notes": "Detection as a single regression from a 448×448 RGB image to a 7×7×30 tensor\nfor VOC (S=7 grid, B=2 boxes per cell, C=20 classes; per-cell layout =\nB·5 + C). Confidence (§2, eq. 1): Pr(Object)·IOU_pred^truth; class-specific\nscore: Pr(Class_i)·IOU_pred^truth. Backbone is GoogLeNet-style (§2.1,\nFigure 3): 24 conv (alternating 1×1 reduction + 3×3) + 2 FC, leaky ReLU\nslope 0.1 (eq. 2), linear output. Fast YOLO is 9 conv + 2 FC. Multi-part\nSSE loss (§2.2, eq. 3) with λ_coord=5, λ_noobj=0.5, and (√w, √h)\nparametrization to balance large/small box gradients. Pretrain 20 conv on\nImageNet 224×224 (top-5 88%, GoogLeNet-comparable), fine-tune all layers\nat 448×448; LR warmup 10⁻³→10⁻², then 10⁻² × 75 ep, 10⁻³ × 30 ep,\n10⁻⁴ × 30 ep; batch 64, momentum 0.9, weight decay 5×10⁻⁴; dropout 0.5\nafter first FC; data aug ±20% scale/translate, HSV jitter ×1.5.\nHeadline: YOLO 63.4% mAP @ 45 fps; Fast YOLO 52.7% @ 155 fps on VOC 2007\ntest (Table 1). 98 boxes per image at test (§2.3, S·S·B = 7·7·2 = 98);\nNMS adds 2–3% mAP. Error analysis (§4.2): localization-dominant for YOLO;\nFast R-CNN makes almost 3× more background false positives. Ensemble\nrescoring (§4.3): Fast R-CNN 71.8% → 75.0% with YOLO. Generalization to\nartwork (§4.5). VOC 2012 mAP 57.9% with an 8–10% gap on bottle/sheep/\ntv-monitor (§4.4).\n"
+        "notes": "Detection as a single regression from a 448×448 RGB image to a 7×7×30 tensor\nfor VOC (S=7 grid, B=2 boxes per cell, C=20 classes; per-cell layout =\nB·5 + C). Confidence (§2, eq. 1): Pr(Object)·IOU_pred^truth; class-specific\nscore: Pr(Class_i)·IOU_pred^truth. Backbone is GoogLeNet-style (§2.1,\nFigure 3): 24 conv (1×1 reduction layers alternating with 3×3, after a 7×7 stem; Figure 3) + 2 FC, leaky ReLU\nslope 0.1 (eq. 2), linear output. Fast YOLO uses 9 conv layers (instead of 24) with fewer filters. Multi-part\nSSE loss (§2.2, eq. 3) with λ_coord=5, λ_noobj=0.5, and (√w, √h)\nparametrization to balance large/small box gradients. Pretrain 20 conv on\nImageNet 224×224 (top-5 88%, GoogLeNet-comparable), fine-tune all layers\nat 448×448; LR warmup 10⁻³→10⁻², then 10⁻² × 75 ep, 10⁻³ × 30 ep,\n10⁻⁴ × 30 ep; batch 64, momentum 0.9, weight decay 5×10⁻⁴; dropout 0.5\nafter first FC; data aug ±20% scale/translate, HSV jitter ×1.5.\nHeadline: YOLO 63.4% mAP @ 45 fps; Fast YOLO 52.7% @ 155 fps on VOC 2007\ntest (Table 1). 98 boxes per image at test (§2.3, S·S·B = 7·7·2 = 98);\nNMS adds 2–3% mAP. Error analysis (§4.2): localization-dominant for YOLO;\nFast R-CNN makes almost 3× more background false positives. Ensemble\nrescoring (§4.3): Fast R-CNN 71.8% → 75.0% with YOLO. Generalization to\nartwork (§4.5). VOC 2012 mAP 57.9% with an 8–10% gap on bottle/sheep/\ntv-monitor (§4.4).\n"
       },
       "implementations": [
         {
@@ -7071,7 +7065,7 @@ export const conceptPages: ConceptIndexEntry[] = [
           "roth2022-patchcore",
           "batzner2023-efficientad"
         ],
-        "notes": "Survey concept page per docs/README.md §4: three surveyed methods\n(uninformed-students, patchcore, efficientad), decision table near the\ntop, >=800 words. AST and GCAD appear as context only — neither has a\npage.\n\nMetric attribution is deliberate. AU-PRO is defined in none of the\ncited papers: MVTec AD 2019 never uses the term, MVTec LOCO always\nspells out \"area under the sPRO curve\" and credits plain PRO to prior\nwork, and VisA argues for AU-PR over AU-ROC without using AU-PRO. The\nAU-PRO definition lives in the 2021 IJCV MVTec AD extension, which is\nnot ingested — the page must not attribute it to a source it cites.\n\nLatency figures are not cross-comparable: AST reports student-only\ninference on an RTX 1080 Ti, EfficientAD end-to-end on an RTX A6000,\nPatchCore seconds-per-image on unstated hardware. The decision table\ncarries the measurement basis per row rather than ranking a single\nlatency axis.\n"
+        "notes": "Survey concept page per docs/README.md §4: three surveyed methods\n(uninformed-students, patchcore, efficientad), decision table near the\ntop, >=800 words. AST and GCAD appear as context only — neither has a\npage.\n\nMetric attribution is deliberate. AU-PRO is defined in none of the\ncited papers: MVTec AD 2019 never uses the term, EfficientAD uses \"AU-PRO\" and attributes it to the 2021 IJCV paper [7], MVTec LOCO always\nspells out \"area under the sPRO curve\" and credits plain PRO to prior\nwork, and VisA argues for AU-PR over AU-ROC without using AU-PRO. The\nAU-PRO definition lives in the 2021 IJCV MVTec AD extension, which is\nnot ingested — the page must not attribute it to a source it cites.\n\nLatency figures are not cross-comparable: EfficientAD reports end-to-end\ninference on an RTX A6000, PatchCore seconds-per-image on Nvidia Tesla\nGPUs (supplement). The decision table\ncarries the measurement basis per row rather than ranking a single\nlatency axis.\n"
       },
       "date": "2026-08-06"
     }

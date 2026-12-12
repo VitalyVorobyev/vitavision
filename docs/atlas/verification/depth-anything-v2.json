@@ -1,0 +1,548 @@
+{
+  "slug": "depth-anything-v2",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "34ff8b73a423677cc0fdbf354a8fd567626db38b1eb97c8fa08bb9e714bff748",
+  "sources": [
+    {
+      "id": "yang2024-depth-anything-v2",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything-v2.txt",
+      "cacheHash": "05c523848c4a73b8d8814165665f4c44aa2677475b8397f7c424f6c7fa19d978"
+    },
+    {
+      "id": "yang2024-depth-anything-v2",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything-v2.html",
+      "cacheHash": "5288b32d76990a17276f928037290c59b5e9f7b0a5f01c92714149d8c6fad71c"
+    },
+    {
+      "id": "yang2024-depth-anything-v2",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything-v2.pdf",
+      "cacheHash": "b156a023aa9a5e33bda60489962af809a67e748797d4357c790d063739fed2d7"
+    },
+    {
+      "id": "yang2024-depth-anything",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything.txt",
+      "cacheHash": "78c3da2362fad99b86c655594dfb43ed3d81360a584fcc8c54f304cb7e01e840"
+    },
+    {
+      "id": "yang2024-depth-anything",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything.html",
+      "cacheHash": "843e57307b55b1e03cea76e4d16e2ea7c24e4ebc705fe24d17718767286fcff2"
+    },
+    {
+      "id": "yang2024-depth-anything",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything.pdf",
+      "cacheHash": "0722925c00359fb560135cb3ed3d3fef53c43c90ccea43526a52ec12338331aa"
+    },
+    {
+      "id": "ranftl2019-midas",
+      "cacheFile": "docs/papers/.cache/ranftl2019-midas.txt",
+      "cacheHash": "87e573c57c74e6d3891a37b8d8a82b6a40d15cc882daeccd87738d2657f3fb17"
+    },
+    {
+      "id": "ranftl2019-midas",
+      "cacheFile": "docs/papers/.cache/ranftl2019-midas.html",
+      "cacheHash": "3e579d14087b9a673b2d99bf7e14caca11b9d5dd2552b201a35d23167c05b1f4"
+    },
+    {
+      "id": "ranftl2019-midas",
+      "cacheFile": "docs/papers/.cache/ranftl2019-midas.pdf",
+      "cacheHash": "91c30c3e45b2bd70f3670090828cc245526ab6b9a09a959100965cad946890eb"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.txt",
+      "cacheHash": "39492f106201fc1faebe7b4253e1cc733824deb04a00bd630ca88079d7d9db0e"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.html",
+      "cacheHash": "7942eafba1efe8c7ba263eb633da731450a38b8f9de77216392d361c66fa8ce6"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.pdf",
+      "cacheHash": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91"
+    },
+    {
+      "id": "ranftl2021-dpt",
+      "cacheFile": "docs/papers/.cache/ranftl2021-dpt.txt",
+      "cacheHash": "66f85a7535e7dc3c1eb6b20522306d1ff93608a949321e1370f11dad4459cb4f"
+    },
+    {
+      "id": "ranftl2021-dpt",
+      "cacheFile": "docs/papers/.cache/ranftl2021-dpt.html",
+      "cacheHash": "dd01db9bbf68bb018cc98ae476d0bc9a0417e7a03724fc5990df0e1abc3b93b6"
+    },
+    {
+      "id": "ranftl2021-dpt",
+      "cacheFile": "docs/papers/.cache/ranftl2021-dpt.pdf",
+      "cacheHash": "ecd8826047fcd4e5e36ead0e1eb72e884c2e0a01cf62f01d247473d91beeb403"
+    },
+    {
+      "id": "lin2025-depth-anything-3",
+      "cacheFile": "docs/papers/.cache/lin2025-depth-anything-3.txt",
+      "cacheHash": "ac6e9fd4c783e24f4563c9e3bef9c3c894ccf94fcb06c9e1c3c309030f4ab9de"
+    },
+    {
+      "id": "lin2025-depth-anything-3",
+      "cacheFile": "docs/papers/.cache/lin2025-depth-anything-3.html",
+      "cacheHash": "2be1e0c4c9f80f2ddcfac4ec33c0ecd4cf224dbf793b693d11ca9843078fc65e"
+    },
+    {
+      "id": "lin2025-depth-anything-3",
+      "cacheFile": "docs/papers/.cache/lin2025-depth-anything-3.pdf",
+      "cacheHash": "afa74735e20b667b91183f604224abbcd61d4f927c23a3c635015d0c9d83d083"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 49,
+    "derived": 3,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "summary: trains its teacher purely on synthetic images ... then distills to a student over 62M pseudo-labeled real images, sharpening detail over V1 while staying far faster than diffusion-based depth",
+      "sourceQuote": "our models are significantly more efficient (more than 10× faster)",
+      "sourceLocator": "Abstract; also §5.1 bullets and Table 7",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "params: \"ViT-S 25M / ViT-L 335M / ViT-G 1.3B (teacher; also a student)\"; Architecture: \"ViT-G (1.3B, the teacher; a ViT-G student is also released)\"; mermaid: \"ViT-S/B/L/G students\"",
+      "sourceQuote": "We will release four student models, based on DINOv2 small, base, large, and giant, respectively.",
+      "sourceLocator": "§5.1; Table 3 lists V2 ViT-G 97.4",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Takes a single RGB image and produces a dense affine-invariant inverse depth map (disparity space).",
+      "sourceQuote": "our models produce affine-invariant inverse depth",
+      "sourceLocator": "§5.2",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "A separately released metric-depth variant — fine-tuned on Hypersim for indoor scenes and VKITTI2 for outdoor — adds absolute scale",
+      "sourceQuote": "our powerful encoder on Hypersim [58] and Virtual KITTI [9] synthetic datasets, for indoor and",
+      "sourceLocator": "§7.3",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "the base model's output is defined only up to an unknown per-image scale and shift in disparity",
+      "sourceQuote": "our models produce affine-invariant inverse depth",
+      "sourceLocator": "§5.2",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "annotations carry systematic noise on transparent objects, repetitive textures, and dynamic regions, producing over-smoothed and imprecise predictions",
+      "sourceQuote": "of depth sensors to accurately capture the depth of transparent objects (Figure 3a), the vulnerability",
+      "sourceLocator": "§2, Figure 3, Figure 4c",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "training the teacher exclusively on 595K synthetic images where every thin structure, reflective mirror, and transparent vase is annotated precisely from the graphics renderer",
+      "sourceQuote": "the actual depth of challenging transparent objects and reflective surfaces, e.g., the vase on the table",
+      "sourceLocator": "§2 'Advantages of synthetic images'; §5.2 (595K)",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "pseudo-labels that are more fine-grained and complete than the manual labels of existing real datasets (Table 6, DIML)",
+      "sourceQuote": "Compared with manually annotated images, our auto-generated pseudo labels are much",
+      "sourceLocator": "§4; Table 6",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "DINOv2-pretrained ViT encoders ... coupled to a DPT depth decoder inherited from V1",
+      "sourceQuote": "Follow Depth Anything V1 [89], we use DPT [55] as our depth decoder, built on DINOv2 encoders.",
+      "sourceLocator": "§7.1",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "ViT-S (25M params) ... ViT-L (335M) ... ViT-G (1.3B)",
+      "sourceQuote": "resource-intensive DINOv2-G model (1.3B) in terms of storage and inference efficiency",
+      "sourceLocator": "§3; Figure 1 ('Ours-Small 60ms | 25M', 'Ours-Large 213ms | 335M')",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "shorter side resized to 518 during training ... aspect-ratio preserved and random-cropped to 518×518",
+      "sourceQuote": "All images are trained at the resolution of 518×518 by resizing the shorter size to 518 followed by a",
+      "sourceLocator": "§7.1; §B.8 ('size to 518 with the aspect ratio kept')",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Output: dense disparity map d = 1/t, normalised per image by scale and shift to remove absolute depth ambiguity — the same affine-invariant formulation as MiDaS and V1",
+      "sourceQuote": "into the disparity space by d = 1/t and then normalized",
+      "sourceLocator": "V1 §3.1, Eq. 1–3; MiDaS §'Scale- and shift-invariant losses'",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "The encoder is a standard DINOv2 ViT with 14-pixel patch embeddings and no architectural modification. The DPT decoder fuses multi-scale encoder features into a dense prediction head.",
+      "sourceQuote": "Fusion modules (purple) progressively fuse and upsample the representations to generate a fine-grained",
+      "sourceLocator": "DPT Figure 1 caption; V2 §7.1",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "The decoder and encoder family are unchanged from V1; the gains come from the data recipe plus scaling the teacher to ViT-G.",
+      "sourceQuote": "replacing all labeled real images with synthetic images, 2) scaling up the capacity",
+      "sourceLocator": "Abstract; §8 ('we adopt both data-driven ... and model-driven (scaling up the teacher model) strategies')",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "DINOv2-G is trained exclusively on 595K precise synthetic images (BlendedMVS 115K, Hypersim 60K, IRS 103K, TartanAir 306K, VKITTI2 20K). Real labeled data is explicitly excluded",
+      "sourceQuote": "Precise Synthetic Images (595K)",
+      "sourceLocator": "Table 7; §5.1",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "even mixing in 5% of a real dataset (HRWSI) visibly degrades sharpness (§B.9)",
+      "sourceQuote": "we find although it only accounts for 5% of the total training images, its coarse depth labels have a",
+      "sourceLocator": "§B.9, Figure 12",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Loss: scale-and-shift-invariant L_ssi plus gradient-matching L_gm, both inherited from MiDaS",
+      "sourceQuote": "We use two loss terms for optimization on labeled images: a scale- and shift-invariant loss Lssi and",
+      "sourceLocator": "§5.2 ('they are proposed by MiDaS [56]')",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "at weight ratio 1:2",
+      "sourceQuote": "The weight ratio of Lssi and Lgm is set as 1:2.",
+      "sourceLocator": "§7.1; §B.7 (weight 2.0)",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "L_gm is critical for sharpness specifically on synthetic data; it was found ineffective on real labels whose coarseness removes fine-grained gradient signal",
+      "sourceQuote": "we find this loss term fails to bring evident improvement when the model is trained on labeled real",
+      "sourceLocator": "§B.7, Figure 10",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Teacher training: batch size 64, 160K iterations, Adam optimizer (encoder LR 5e-6, decoder LR 5e-5)",
+      "sourceQuote": "the encoder and the decoder as 5e-6 and 5e-5, respectively.",
+      "sourceLocator": "§7.1 ('we use a batch size of 64 for 160K iterations'; 'We use the Adam optimizer')",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "teacher inference runs over 62M unlabeled real images from eight public datasets (BDD100K 8.2M, Google Landmarks 4.1M, ImageNet-21K 13.1M, LSUN 9.8M, Objects365 1.7M, Open Images V7 7.8M, Places365 6.5M, SA-1B 11.1M)",
+      "sourceQuote": "Pseudo-labeled Real Images (62M)",
+      "sourceLocator": "Table 7; Appendix A",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "The teacher's predictions serve as pseudo-labels, bridging the synthetic-to-real domain gap while preserving annotation precision.",
+      "sourceQuote": "Bridge the domain gap. As aforementioned, due to the distribution shift, directly transferring",
+      "sourceLocator": "§4",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "A per-sample top-10% highest-loss pixel mask is ignored to suppress the noisiest pseudo-label regions.",
+      "sourceQuote": "sample, we ignore its top-n-largest-loss regions during training, where n is set as 10%. We consider",
+      "sourceLocator": "§5.2",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Student models (ViT-S/B/L/G) train purely on the pseudo-labeled real images ... removing synthetic from the student stage improves ViT-S and ViT-B (Table 5)",
+      "sourceQuote": "We find this can even lead to slightly better results for smaller models",
+      "sourceLocator": "§7.4, Table 5",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "The L_ssi + L_gm loss is retained for labeled images; a DINOv2 feature-alignment loss from V1 is added on pseudo-labeled images to preserve semantic priors.",
+      "sourceQuote": "On pseudo-labeled images, we follow V1 to add an additional feature",
+      "sourceLocator": "§5.2",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Student training: batch size 192, 480K iterations, same Adam schedule.",
+      "sourceQuote": "with a batch size of 192 for 480K iterations.",
+      "sourceLocator": "§7.1",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "DA-2K: 1K high-resolution images (~1500×2000), 2K sparse relative-depth pixel-pair annotations",
+      "sourceQuote": "Finally, we annotate 1K images with 2K pixel pairs in total.",
+      "sourceLocator": "§6.2; §C.2 ('provide mostly 1500×2000 high-resolution images')",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "eight scenario categories (Indoor, Outdoor, Non-real, Transparent/Reflective, Adverse style, Aerial, Underwater, Object)",
+      "sourceQuote": "we first summarize eight important application scenarios of MDE (Figure 9b)",
+      "sourceLocator": "§6.2, Figure 9b, Table 15",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Annotation uses SAM to generate candidate pairs; four depth models vote; human annotators triple-check disagreed pairs.",
+      "sourceQuote": "four expert models ([89, 31, 20] and ours) to vote on their relative depth. If there is disagreement, the",
+      "sourceLocator": "§6.2, Figure 9a",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Existing benchmarks (NYU-D, KITTI) contain noisy annotations that penalise better models and do not reflect V2's fine-grained gains (Figure 8 shows incorrect mirror and thin-structure depths in NYU-D).",
+      "sourceQuote": "annotations for mirrors and thin structures on NYU-D [70] despite using specialized depth sensors.",
+      "sourceLocator": "§6.1, Figure 8",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "ViT-S: 25M params, 60 ms per image on V100. ViT-L: 335M params, 213 ms.",
+      "sourceQuote": "Ours-Large 213ms | 335M",
+      "sourceLocator": "Figure 1 (latency on V100)",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Test-time 2× or 4× resolution upscaling further improves sharpness with no retraining (§B.8).",
+      "sourceQuote": "when gradually adjusting the resolution by 2× and 4× of the",
+      "sourceLocator": "§B.8, Figure 11",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Identifies labeled real-image noise as the root cause of V1's over-smoothed predictions, not the discriminative architecture — and resolves it structurally by substituting synthetic labels for all real labels in the teacher stage.",
+      "sourceQuote": "modification is replacing all labeled real images with precise synthetic images.",
+      "sourceLocator": "§1 A1; Abstract (three practices incl. scaling up the teacher)",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Depth Anything V1 and MiDaS both train on real labeled images and inherit their systematic annotation failures.",
+      "sourceQuote": "make similar mistakes (Figure 3d). For example, MiDaS and Depth Anything V1 obtain poor scores",
+      "sourceLocator": "§2",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Table 6 shows pseudo-labels beat DIML manual annotations on every metric.",
+      "sourceQuote": "Our produced pseudo labels are of much higher quality than the manual labels provided by DIML.",
+      "sourceLocator": "§7.4, Table 6",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "BEiT-L, SAM-L, SynCLR-L, DINOv2-S/B/L all fail when trained purely on synthetic depth data; only DINOv2-G achieves satisfying transfer — Figure 5, §3",
+      "sourceQuote": "DINOv2-G achieves satisfying results. All other model serials, as well as smaller DINOv2 models,",
+      "sourceLocator": "§3, Figure 5",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "V2 ViT-B achieves 97.0% DA-2K accuracy and ViT-L achieves 97.1%, versus Marigold 86.8%, DepthFM 85.8%, and Depth Anything V1 88.5% (Table 3, Figure 1).",
+      "sourceQuote": "Accuracy (%) 86.8 88.1 85.8 88.5 95.3 97.0 97.1 97.4",
+      "sourceLocator": "Table 3",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Marigold-LCM requires 5.2 s with 948M parameters — more than 10× faster per the paper abstract",
+      "sourceQuote": "Marigold(LCM) 5.2s 948M 86.8%",
+      "sourceLocator": "Figure 1; Abstract ('more than 10× faster')",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "The ViT-L encoder transfers strongly to semantic segmentation: 85.6 mIoU on Cityscapes, the highest among all methods in Table 8.",
+      "sourceQuote": "Depth Anything V2 Large 85.6",
+      "sourceLocator": "§B.1, Table 8a",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "absolute metric depth requires a separate fine-tuning step on domain-specific data (Hypersim / VKITTI2)",
+      "sourceQuote": "our powerful encoder on Hypersim [58] and Virtual KITTI [9] synthetic datasets, for indoor and",
+      "sourceLocator": "§7.3",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Sky and human-head depth are failure cases of the synthetic-only DINOv2-G teacher; pseudo-labeled real images are the paper's fix (Figure 6, §4). §D lists other limitations: training on 62M images is computationally heavy, and the synthetic sets are not diverse enough.",
+      "sourceQuote": "Figure 6: Failure cases of the most capable DINOv2-G model when purely trained on synthetic",
+      "sourceLocator": "§3 Figure 6; §4; §D",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Later generalised by Depth Anything 3, which follows DA2's teacher–student recipe with a new, larger synthetic-trained teacher and surpasses it on monocular depth benchmarks while extending to any-view geometry.",
+      "sourceQuote": "The synthetic datasets used in DA2 are relatively limited.",
+      "sourceLocator": "DA3 §4.1; Abstract; §3.3",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "relation generalized_by depth-anything-3 (confidence medium); caution: \"DA3 extends DA2's recipe to any-view geometry with a new larger synthetic teacher and surpasses it on monocular depth; DA2 remains a practical monocular baseline.\"",
+      "sourceQuote": "Moreover, it outperforms DA2 in monocular depth estimation.",
+      "sourceLocator": "DA3 Abstract; footnote 1 ('expanding from monocular to any-view inputs'); §4.1",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Reference 1: L. Yang, B. Kang, Z. Huang, Z. Zhao, X. Xu, J. Feng, H. Zhao. Depth Anything V2. NeurIPS, 2024.",
+      "sourceQuote": "38th Conference on Neural Information Processing Systems (NeurIPS 2024).",
+      "sourceLocator": "title page",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Reference 2: L. Yang, B. Kang, Z. Huang, X. Xu, J. Feng, H. Zhao. Depth Anything: Unleashing the Power of Large-Scale Unlabeled Data. CVPR, 2024.",
+      "sourceQuote": "Depth Anything: Unleashing the Power of Large-Scale Unlabeled Data",
+      "sourceLocator": "title page",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Reference 3: R. Ranftl, K. Lasinger, D. Hafner, K. Schindler, V. Koltun. Towards Robust Monocular Depth Estimation ... TPAMI, 2020.",
+      "sourceQuote": "IEEE TRANSACTIONS ON PATTERN ANALYSIS AND MACHINE INTELLIGENCE, VOL. XX, NO. XX, 2020",
+      "sourceLocator": "title page",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Reference 4: M. Oquab et al. DINOv2: Learning Robust Visual Features without Supervision. TMLR, 2024.",
+      "sourceQuote": "Published in Transactions on Machine Learning Research (01/2024)",
+      "sourceLocator": "title page header",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "On the conventional zero-shot benchmarks (KITTI, NYU-D, Sintel, ETH3D, DIODE) V2 is only comparable to V1, slightly worse on two datasets (§7.2, Table 2); its advantage shows on DA-2K and in qualitative detail.",
+      "sourceQuote": "We are slightly inferior to V1 in metrics on two of the datasets.",
+      "sourceLocator": "§7.2, Table 2",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "DA-2K figures are relative-order accuracy on 2K pixel pairs, selected partly by disagreement among four models, and do not replace dense benchmarks (§6.2).",
+      "sourceQuote": "Despite the advantages, we do not expect DA-2K to replace current benchmarks.",
+      "sourceLocator": "§6.2 'Position of DA-2K'; Figure 9a",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c006",
+      "claim": "V1 trained on about 1.5M labeled images (about 1.07M of them real: DIML, HRWSI, MegaDepth) whose sensor, stereo, and SfM annotations carry noise",
+      "sourceQuote": "collect 1.5M labeled images from 6 public datasets. Details",
+      "sourceLocator": "V1 §3.1 and Table 1; V2 §2",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true,
+      "note": "Fixed. V1 Table 1 gives DIML 927K + HRWSI 20K + MegaDepth 128K = 1,075K ≈ 1.07M real images. The other three sets (BlendedMVS, IRS, TartanAir) are the ones V2 Table 7 lists as precise synthetic."
+    },
+    {
+      "id": "c013",
+      "claim": "518 = 37 × 14 patches, matching DINOv2's patch size",
+      "sourceQuote": "We train a ViT-g/14 on each dataset",
+      "sourceLocator": "DINOv2 §6 (ViT-g/14 notation, patch size 14)",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true,
+      "note": "37 × 14 = 518, so the arithmetic is correct. DINOv2 models are /14, so the patch size is 14."
+    },
+    {
+      "id": "c042",
+      "claim": "the ViT-S vs Marigold-LCM ratio approaching 86×",
+      "sourceQuote": "Ours-Small 60ms | 25M",
+      "sourceLocator": "Figure 1",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true,
+      "note": "5.2 s / 60 ms = 86.7×, so the figure is correct. 'Approaching 86×' slightly understates it; '≈87×' would be more exact."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c035",
+      "claim": "Official PyTorch release under Apache-2.0 code; ViT-S weights Apache-2.0, ViT-B/L/G weights CC-BY-NC-4.0 (implementations[] repo, commit a561b849, framework pytorch, license, weights_license)",
+      "location": "frontmatter implementations[]; # Implementations; # Assessment, Limitations bullet 2",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": null,
+      "note": "The paper gives only the project page URL and states no licence, framework or repository commit. No repo README is cached. The page itself says this split comes from the README.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "Batch 8: first pass, two fix rounds, final check"
+}

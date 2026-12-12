@@ -1,0 +1,481 @@
+{
+  "slug": "felzenszwalb-deformable-parts",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "e501a2747b024083e9d397f486c7698c5f57c400e6d90566e649962aa73b5026",
+  "sources": [
+    {
+      "id": "felzenszwalb2010-detection",
+      "cacheFile": "docs/papers/.cache/felzenszwalb2010-detection.txt",
+      "cacheHash": "1073cea5a075ea8f8144f12c7382dfdf5804c9e42c8bacf99fdb2715c046b345"
+    },
+    {
+      "id": "felzenszwalb2010-detection",
+      "cacheFile": "docs/papers/.cache/felzenszwalb2010-detection.pdf",
+      "cacheHash": "0b8fad8932f71d65f1839d541a2027a899c46a2e6c62483cb907b889b4e1c056"
+    },
+    {
+      "id": "dalal2005-hog",
+      "cacheFile": "docs/papers/.cache/dalal2005-hog.txt",
+      "cacheHash": "95f7b9f82f1052e475b122f61251da7d123a5bd60a0581a89b643da9f548ed69"
+    },
+    {
+      "id": "dalal2005-hog",
+      "cacheFile": "docs/papers/.cache/dalal2005-hog.pdf",
+      "cacheHash": "eb2bad4bc1e30c9a467a135100ba2be4d12fd8736675af0268e98ebd179c46f0"
+    },
+    {
+      "id": "viola2001-detector",
+      "cacheFile": "docs/papers/.cache/viola2001-detector.txt",
+      "cacheHash": "9357457a617ddab1ae2bcddcb34f6db2c3e0af857bbb5cdfa7644a8ba5ec324d"
+    },
+    {
+      "id": "viola2001-detector",
+      "cacheFile": "docs/papers/.cache/viola2001-detector.pdf",
+      "cacheHash": "f5cd97ab447857694bce52c7bef16d436068f4e3f52a264ee5fe63e78223d3f1"
+    },
+    {
+      "id": "ren2015-faster",
+      "cacheFile": "docs/papers/.cache/ren2015-faster.txt",
+      "cacheHash": "848e1f42b51a0e983dcd3f67ff6835f7f914bae0f1412af20a69e5495de34e97"
+    },
+    {
+      "id": "ren2015-faster",
+      "cacheFile": "docs/papers/.cache/ren2015-faster.html",
+      "cacheHash": "04e222eba934273d838cb506d3de27aa3a8a9660dcb86fcaa6f086835ccc5aa2"
+    },
+    {
+      "id": "ren2015-faster",
+      "cacheFile": "docs/papers/.cache/ren2015-faster.pdf",
+      "cacheHash": "f2630182ccfabd6fc89ac20270b4daf15a0ca849298a7db1e5d124ca443051f1"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 47,
+    "derived": 4,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "a coarse root filter and $n=6$ finer-resolution part filters",
+      "sourceQuote": "fix the number of parts at six per component",
+      "sourceLocator": "Sec. 5.2 Phase 3, p.12",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "$\\lambda = 10$ levels per octave at test time, $\\lambda = 5$ at training time",
+      "sourceQuote": "λ = 5 in training and λ = 10 at test time",
+      "sourceLocator": "Sec. 3, p.5",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Part filters at pyramid level $l_i = l_0 - \\lambda$, twice the spatial resolution of the root",
+      "sourceQuote": "twice the resolution of the root level, li = l0 − λ for i > 0.",
+      "sourceLocator": "Sec. 3.1, p.5",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Eq. 2: score = sum_{i=0}^n F_i'·phi(H,p_i) − sum_{i=1}^n d_i·phi_d(dx_i,dy_i) + b",
+      "sourceQuote": "di · φd (dxi , dyi ) + b, (2)",
+      "sourceLocator": "Eq. 2, p.6",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Eq. 3: (dx_i, dy_i) = (x_i, y_i) − (2(x_0, y_0) + v_i)",
+      "sourceQuote": "(dxi , dyi ) = (xi , yi ) − (2(x0 , y0 ) + vi )",
+      "sourceLocator": "Eq. 3, p.6",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Eq. 4: phi_d(dx, dy) = (dx, dy, dx^2, dy^2)",
+      "sourceQuote": "φd (dx, dy) = (dx, dy, dx , dy )",
+      "sourceLocator": "Eq. 4, p.6",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Eq. 8: D_{i,l}(x,y) = max_{dx,dy}[R_{i,l}(x+dx,y+dy) − d_i·phi_d(dx,dy)]",
+      "sourceQuote": "Di,l (x, y) = max (Ri,l (x + dx, y + dy) − di · φd (dx, dy))",
+      "sourceLocator": "Eq. 8, p.6",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "$D_{i,l}(x,y)$ gives the maximum score achievable by part $i$ when the root is placed at the corresponding pyramid location",
+      "sourceQuote": "value Di,l (x, y) is the maximum contribution of the i-th",
+      "sourceLocator": "Sec. 3.2, p.6",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "total cost $O(nk)$ once filter responses are computed",
+      "sourceQuote": "taking O(nk) time once filter responses are computed,",
+      "sourceLocator": "Sec. 3.2, p.6",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Inference is $O(nk)$ after filter response maps are computed, where $n$ is the number of parts and $k$ is the total number of locations in the feature pyramid (Sec. 3.2).",
+      "sourceQuote": "the total number of locations in the feature pyramid",
+      "sourceLocator": "Sec. 3.2, p.6",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "aggregate the root response with all part distance-transform values sampled at anchor positions $2(x_0,y_0)+v_i$ (Eq. 9)",
+      "sourceQuote": "Di,l0 −λ (2(x0 , y0 ) + vi ) + b. (9)",
+      "sourceLocator": "Eq. 9, p.6",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "A mixture of $m$ star models is trained jointly as one latent SVM, with the component label latent (Eq. 11–12); at detection, each component is matched independently and the highest-scoring component and configuration is reported.",
+      "sourceQuote": "and retrain the parameters of the combined model us-",
+      "sourceLocator": "Sec. 5.2 Phase 2, p.12; Sec. 3.3 Eq. 11-12",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "All PASCAL VOC experiments use $m = 2$ components",
+      "sourceQuote": "We trained a two component model for each class in",
+      "sourceLocator": "Sec. 8, p.15",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "[m = 2 components] initialised by splitting the positives by bounding-box aspect ratio (Sec. 5.2); the learned components often capture different viewpoints, e.g. side and frontal bicycles (Fig. 2)",
+      "sourceQuote": "boxes in P by their aspect ratio and split them into m",
+      "sourceLocator": "Sec. 5.2 Phase 1, p.11",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "The latent variable $z$ encodes both the component label and the full configuration",
+      "sourceQuote": "z, specifies a component label and a configuration for",
+      "sourceLocator": "Sec. 1, p.2",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Eq. 13: f_beta(x) = max_{z in Z(x)} beta·Phi(x,z)",
+      "sourceQuote": "fβ (x) = max β · Φ(x, z). (13)",
+      "sourceLocator": "Eq. 13, p.8",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Eq. 14: L_D(beta) = 1/2||beta||^2 + C sum_i max(0, 1 − y_i f_beta(x_i))",
+      "sourceQuote": "LD (β) = ||β||2 + C max(0, 1 − yi fβ (xi )), (14)",
+      "sourceLocator": "Eq. 14, p.8",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "The hinge loss is convex in $\\beta$ for negative examples ($y_i = -1$) — the semi-convex property",
+      "sourceQuote": "is convex in β when yi = −1",
+      "sourceLocator": "Sec. 4.1, p.8",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "coordinate-descent procedure that alternates between relabelling positive latent values and solving the resulting convex problem over $\\beta$ (positives with fixed latent values plus all negatives), in practice by stochastic gradient descent on a cache of hard negatives (Sec. 4.2–4.3, 4.5)",
+      "sourceQuote": "Optimize beta: Optimize LD (β, Zp ) over β by solv-",
+      "sourceLocator": "Sec. 4.2-4.3, p.8-9",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Training: coordinate descent (relabel positives → SGD on $\\beta$) plus hard-negative mining (Theorem 1)",
+      "sourceQuote": "Relabel positive examples: Optimize LD (β, Zp ) over",
+      "sourceLocator": "Sec. 4.2, p.8",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Hard-negative mining iteratively removes easy negatives ($y_i f_\\beta(x_i) > 1$) from the cache and adds new hard examples",
+      "sourceQuote": "E(β, D) = {hx, yi ∈ D | yfβ (x) > 1}",
+      "sourceLocator": "Eq. 19, Sec. 4.4, p.9",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "convergence to $\\beta^*(D)$ is guaranteed when the cache eventually contains all hard examples (Theorem 1)",
+      "sourceQuote": "Theorem 1: Let C ⊆ D and β = β ∗ (C). If H(β, D) ⊆ C",
+      "sourceLocator": "Sec. 4.4 Theorem 1, p.9",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "in practice data-mining runs a fixed number of iterations rather than to convergence (Sec. 5.1), and the negative cache is capped by a memory limit",
+      "sourceQuote": "data-mining a fixed number of times rather than until",
+      "sourceLocator": "Sec. 5.1, p.11",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "HOG cell size $k = 8$ px, truncation $\\alpha = 0.2$, $p = 9$ contrast-insensitive orientations",
+      "sourceQuote": "with B2 ), a cell size of k = 8 and truncation α = 0.2.",
+      "sourceLocator": "Sec. 6.1.3, p.13",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "31-dimensional feature: 9 contrast-insensitive + 18 contrast-sensitive orientation channels + 4 energy channels, replacing the 36-dimensional HOG vector (Section 6.2)",
+      "sourceQuote": "feature map has 31-dimensional vectors G(i, j), with 27",
+      "sourceLocator": "Sec. 6.2, p.14",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Part initialisation $d_i = (0, 0, 0.1, 0.1)$",
+      "sourceQuote": "rameters for each part are initialized to di = (0, 0, .1, .1).",
+      "sourceLocator": "Sec. 5.2 Phase 3, p.12",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "quadratic floor $\\geq 0.01$",
+      "sourceQuote": "models to be above 0.01. This ensures the deformation",
+      "sourceLocator": "Sec. 5.1, p.11",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "PASCAL VOC IoU threshold $0.5$",
+      "sourceQuote": "overlaps more than 50% with a ground-truth bounding",
+      "sourceLocator": "Sec. 8, p.15",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "bounding-box prediction by least-squares regression on a $2n+3$-dimensional configuration vector (Section 7.1)",
+      "sourceQuote": "For a model with n parts, g(z) is a 2n + 3 dimensional",
+      "sourceLocator": "Sec. 7.1, p.14",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Runtime ~2 s/image on an 8-core desktop; test-time average approximately 2 seconds per image",
+      "sourceQuote": "image is around 2 seconds. All of the experiments were",
+      "sourceLocator": "Sec. 8, p.16",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Training one class model on PASCAL 2007 trainval takes about 4 hours, and evaluating it on the test set about 3 hours (8-core 2.8 GHz Xeon)",
+      "sourceQuote": "Desktop computer it takes about 4 hours to train a model",
+      "sourceLocator": "Sec. 8, p.16",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "A mixture of $m = 2$ components handles aspect-ratio and viewpoint variation; bird AP is 0.006 in PASCAL VOC 2007 Table 2.",
+      "sourceQuote": "a) base .290 .546 .006",
+      "sourceLocator": "Table 2 row (a), p.19",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "star topology: each part connects only to the root, not to other parts",
+      "sourceQuote": "a set of deformation costs (“springs”) connecting each",
+      "sourceLocator": "Sec. 2, p.4",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "The paper notes that large shape and appearance changes, such as those caused by extreme viewpoint changes, are not well captured by a 2D deformable model (Sec. 2), which motivates the mixture.",
+      "sourceQuote": "Significant variations in shape and appearance, such as",
+      "sourceLocator": "Sec. 2, p.4",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "On PASCAL VOC 2008 it ranked first in 9 and second in 8 of the 20 categories against the 2008 challenge entries (Table 3); it remained a reference detector until CNN-based detectors.",
+      "sourceQuote": "in 9 out of the 20 categories and the second best in 8.",
+      "sourceLocator": "Sec. 8, p.16; Table 3 row (d)",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Faster R-CNN folds proposal generation into a shared-conv RPN head",
+      "sourceQuote": "Region Proposal Network (RPN) that shares full-image",
+      "sourceLocator": "ren2015 abstract",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "supersedes the sliding-window + deformable-template pipeline on PASCAL VOC 2007 (... vs Faster R-CNN VGG-16 73.2%)",
+      "sourceQuote": "on VOC07+12 (73.2%) by a good margin",
+      "sourceLocator": "ren2015 Sec. 4 (Table 3/6)",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Apply non-maximum suppression to the (predicted) boxes (suppress any box overlapping a higher-scoring box by $\\geq 50\\%$).",
+      "sourceQuote": "boxes that are at least 50% covered by a bounding box",
+      "sourceLocator": "Sec. 7.2, p.15",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Procedure order: candidate thresholding with optional bounding-box regression (step 6), then NMS on the predicted boxes (step 7)",
+      "sourceQuote": "After applying the bounding box prediction method",
+      "sourceLocator": "Sec. 7.2, p.15",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "deformation_cost(d, dx, dy) = d0*dx + d1*dy + d2*dx^2 + d3*dy^2",
+      "sourceQuote": "φd (dx, dy) = (dx, dy, dx , dy )",
+      "sourceLocator": "Eq. 4, p.6",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "root_score = root_resp + sum(dt_values) + bias (labelled 'Eq. 9'; lead-in '(Eq. 8 + Eq. 9)')",
+      "sourceQuote": "Di,l0 −λ (2(x0 , y0 ) + vi ) + b. (9)",
+      "sourceLocator": "Eq. 9, p.6",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "dt_1d(resp, lin, quad) brute force O(n·n): out[x] = max_dx [ resp[x+dx] − (lin·dx + quad·dx²) ] over in-array dx; apply twice (x then y) for Eq. 8; comment: 'Clarity only: the paper uses the linear-time generalised distance transform of Felzenszwalb–Huttenlocher [14], which gives the O(|R_{i,l}|) and O(nk) bounds above.'",
+      "sourceQuote": "Di,l (x, y) = max (Ri,l (x + dx, y + dy) − di · φd (dx, dy))",
+      "sourceLocator": "Eq. 8, p.6",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "all parameters — filter weights, deformation costs, and bias — are trained ... from bounding-box supervision alone",
+      "sourceQuote": "a discriminative procedure that only requires bounding",
+      "sourceLocator": "Sec. 1, p.1",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "the best configuration at each root location is recovered by dynamic programming over pre-computed distance-transform arrays",
+      "sourceQuote": "We use dynamic programming and generalized dis-",
+      "sourceLocator": "Sec. 3.2, p.6",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Input: an RGB or greyscale image",
+      "sourceQuote": "use the color channel with the largest gradient magni-",
+      "sourceLocator": "Sec. 6.1.1, p.12",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "relation compared_with viola-jones-detector (confidence low); caution: 'Never compared head-to-head: VJ is a real-time boosted cascade shown on frontal faces; DPM is a slower (~2 s/image) part-based detector for general PASCAL categories.'",
+      "sourceQuote": "methods, such as the Viola-Jones [41] and Dalal-Triggs",
+      "sourceLocator": "Sec. 2, p.4; viola2001 abstract",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Coordinate descent is susceptible to local minima, so the paper initialises in three phases: root filters by aspect-ratio split, merging into a mixture, then greedy part placement by interpolating the root filter to twice the resolution (Sec. 5.2).",
+      "sourceQuote": "The LSVM coordinate descent algorithm is susceptible to",
+      "sourceLocator": "Sec. 5.2, p.11",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c012",
+      "claim": "Because $d_i \\cdot \\phi_d$ is a separable quadratic, the maximisation in Eq. 8 is computed in $O(|R_{i,l}|)$ time by a 1-D pass in $x$ followed by a 1-D pass in $y$",
+      "sourceQuote": "general the deformation cost is an arbitrary separable",
+      "sourceLocator": "Sec. 3.1, p.6",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true,
+      "note": "Separability lets you split max over (dx,dy) into nested 1-D maxima, so the two-pass decomposition is correct. The paper says linear time ('can be computed in linear time ... generalized distance transform algorithm from [14]'). The 1-D linear-time algorithm itself is in [14], which is not cached."
+    },
+    {
+      "id": "c034",
+      "claim": "test-time ... approximately 2 seconds per image. The method is unsuitable for real-time use.",
+      "sourceQuote": "image is around 2 seconds. All of the experiments were",
+      "sourceLocator": "Sec. 8, p.16",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true,
+      "note": "About 2 s per image is about 0.5 fps, so the method is not real-time; the deduction is fine. Note that the paper itself calls the system 'fairly efficient'."
+    },
+    {
+      "id": "c042",
+      "claim": "DPM ≈29% mAP [on VOC 2007] with bounding-box prediction and context rescoring, Table 2",
+      "sourceQuote": "c) context .328 .568 .025",
+      "sourceLocator": "Table 2, p.19",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true,
+      "note": "Fixed. The mean of the 20 Table 2 row (c) entries is 0.2909, so ≈29% is correct (base row 26.3%, BB row 26.8%)."
+    },
+    {
+      "id": "c055",
+      "claim": "[DPM dominant] until CNN-based detectors",
+      "sourceQuote": "on VOC07+12 (73.2%) by a good margin",
+      "sourceLocator": "ren2015 Sec. 4",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true,
+      "note": "This replaces the removed R-CNN attribution. A CNN detector at 73.2% against DPM's own best ≈29% on VOC 2007 supports a generic 'until CNN-based detectors'."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "Batch 8: first pass, two fix rounds, final check"
+}

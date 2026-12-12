@@ -30,7 +30,7 @@ where each descriptor summarizes a square receptive-field patch of side
 length $p$ centered at that pixel (§3, "each student $S_i$ ... outputs
 $S_i(I) \in \mathbb{R}^{w\times h\times d}$"; the teacher $T$ shares the
 student architecture but is held constant). $T$ is built from a
-patch-classification network $\hat T: \mathbb{R}^{p\times p\times C} \to
+patch-descriptor network $\hat T: \mathbb{R}^{p\times p\times C} \to
 \mathbb{R}^d$ by a deterministic "fast dense" network transformation
 (patch-net → fully-convolutional net, citing Huang & Ramanan-style
 receptive-field tiling — ref [4] in the paper; **the transformation itself is
@@ -41,14 +41,15 @@ An **ensemble of $M$ students** $S_i$, $i \in \{1,\dots,M\}$, sharing the
 teacher's architecture but randomly initialized, are trained **only on
 anomaly-free images** to regress the teacher's (normalized) output at every
 pixel (§3.2, Eq. 7). Each student's output at a pixel is treated as the mean
-of a unit-mixture-weight Gaussian component; averaging the $M$ students'
-per-pixel means gives a Gaussian-mixture prediction. Two complementary
+of a unit-mixture-weight Gaussian component; equally weighting the $M$
+students' Gaussians gives a Gaussian mixture, whose mean is the average of
+the students' per-pixel means. Two complementary
 per-pixel anomaly signals are derived from this mixture at inference:
 
 1. **Regression error** $e_{(r,c)}$ — squared distance between the mixture
-   mean and the (normalized) teacher target (Eq. 8–9). High when all
-   students agree but agree *wrongly* — the classic failure mode of an
-   ensemble that has not seen the input's local statistics during training.
+   mean and the (normalized) teacher target (Eq. 8–9). High when the
+   ensemble's mean prediction misses the teacher's descriptor, regardless of
+   the students' agreement.
 2. **Predictive variance** $v_{(r,c)}$ — the ensemble's *disagreement* about
    its own prediction, computed as the trace-style mixture variance from
    Kendall et al.'s formula for the variance of a Gaussian mixture with
@@ -132,14 +133,11 @@ pretraining to avoid an unfair bias").
   perfect PRO values would no longer be meaningful" (§4.2). This is a
   measurement-validity boundary, not strictly a model failure, but it bounds
   what the reported numbers can be trusted to say.
-- **1-NN baseline beats the proposed method on small, low-diversity
-  datasets** (MNIST/CIFAR-10, Table 2): "for 1-NN, every single training
-  vector can be stored, it performs exceptionally well on these small
-  datasets" — i.e., when the anomaly-free class's variability is small
-  enough to memorize by nearest-neighbor lookup, the ensemble-regression
-  approach's generalization advantage is not needed and a much simpler
-  baseline wins on that axis (still loses on the harder/larger MVTec AD
-  set, Table 1).
+- **1-NN baseline comes close on small datasets** (MNIST/CIFAR-10, Table 2):
+  "for 1-NN, every single training vector can be stored, it performs
+  exceptionally well on these small datasets", but the proposed method still
+  outperforms it on average (0.9935 vs 0.9753 MNIST, 0.8196 vs 0.8189
+  CIFAR-10); 1-NN wins only on some individual classes.
 - **No formal "Limitations" or "Discussion of failure modes" section
   exists in the paper** — the above are drawn from ablation-table trends and
   incidental remarks in §3.3/§4, not a dedicated limitations discussion.
@@ -205,8 +203,8 @@ pretraining to avoid an unfair bias").
   extraction task).
 - Enables: `efficientad` (2023) — a later paper (not yet ingested in this
   repo as of this note) that keeps the student-teacher principle but
-  replaces this paper's pretrained-backbone ensemble with a single
-  distilled patch-description network and loss-induced asymmetry. See
+  uses a single lightweight patch-description network pair, not an
+  ensemble, with loss-induced asymmetry. See
   Atlas update plan below for the planned typed relation.
 - Refutes / supersedes: none identified within this paper's own scope (it
   positions itself as outperforming prior generative/shallow baselines,
@@ -237,7 +235,7 @@ Primary source: this paper (`bergmann2020-uninformed-students`)
 
 **Architecture**
 - Teacher $T$: fully-convolutional descriptor network, built from a
-  patch-classification network $\hat T$ via a deterministic dense-evaluation
+  patch-descriptor network $\hat T$ via a deterministic dense-evaluation
   transform; outputs $d=128$-dim descriptors per pixel (§4, "Each teacher
   network outputs descriptors of dimension $d=128$").
 - Teacher training loss (Eq. 1–6): knowledge distillation
@@ -322,7 +320,7 @@ Primary source: this paper (`bergmann2020-uninformed-students`)
 **Relations** (planned, to add to the page's frontmatter when drafted):
 ```
 Relations:
-  { type: extended_by, target: efficientad, confidence: high, caution: "EfficientAD keeps the student-teacher principle but replaces the pretrained-backbone ensemble with a single distilled patch description network and loss-induced asymmetry." }
+  { type: feeds_into, target: efficientad, confidence: high, caution: "EfficientAD keeps the student-teacher principle but uses a single lightweight patch description network pair, not an ensemble, with loss-induced asymmetry." }
 ```
 Note: `efficientad` is a planned page in this same authoring batch and does
 NOT exist on disk yet — this relation cannot be validated against an
@@ -356,7 +354,7 @@ authored, per the batch-authoring forward-reference workflow.
 - "Knowledge Distillation" subsubsection header: HTML line 178.
 - "Metric Learning" subsubsection header: HTML line 195; Eq. 2–4
   (triplet loss $\mathcal L_m = \max\{0,\delta+\delta^+-\delta^-\}$,
-  $\delta^+ = \lVert \hat T(p)-\hat T(p^+)\rVert_2$,
+  $\delta^+ = \lVert \hat T(p)-\hat T(p^+)\rVert^2$,
   $\delta^- = \min\{\lVert\hat T(p)-\hat T(p^-)\rVert^2,
   \lVert\hat T(p^+)-\hat T(p^-)\rVert^2\}$): `.txt` lines ~220–228.
 - "Descriptor Compactness" subsubsection header: HTML line 229; Eq. 5

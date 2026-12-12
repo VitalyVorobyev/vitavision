@@ -11,8 +11,8 @@ failureModes: []
 relations:
   - type: compared_with
     target: viola-jones-detector
-    confidence: medium
-    caution: "Different operational regimes — VJ is real-time cascade for rigid faces; DPM is offline part-based for general deformable objects."
+    confidence: low
+    caution: "Never compared head-to-head: VJ is a real-time boosted cascade shown on frontal faces; DPM is a slower (~2 s/image) part-based detector for general PASCAL categories."
 sources:
   primary: felzenszwalb2010-detection
   references: [dalal2005-hog, viola2001-detector]
@@ -82,7 +82,7 @@ The root score aggregation adds all part distance-transform values evaluated at 
 
 ## Mixture model
 
-A model with $m$ components trains $m$ independent star models; detection reports the component and configuration with the highest score. All PASCAL VOC experiments use $m = 2$ components, covering frontal and side aspects. The latent variable $z$ encodes both the component label and the full configuration $(p_0, \ldots, p_n)$.
+A mixture of $m$ star models is trained jointly as one latent SVM, with the component label latent (Eq. 11–12); at detection, each component is matched independently and the highest-scoring component and configuration is reported. All PASCAL VOC experiments use $m = 2$ components, initialised by splitting the positives by bounding-box aspect ratio (Sec. 5.2); the learned components often capture different viewpoints, e.g. side and frontal bicycles (Fig. 2). The latent variable $z$ encodes both the component label and the full configuration $(p_0, \ldots, p_n)$.
 
 ## Latent SVM training
 
@@ -93,7 +93,7 @@ $$
 L_D(\beta) = \tfrac{1}{2}\|\beta\|^2 + C \sum_i \max\!\bigl(0,\; 1 - y_i f_\beta(x_i)\bigr). \tag{Eq. 14}
 $$
 
-The hinge loss is convex in $\beta$ for negative examples ($y_i = -1$) — the semi-convex property — enabling a coordinate-descent procedure that alternates between relabelling positive latent values and solving a convex QP over negatives.
+The hinge loss is convex in $\beta$ for negative examples ($y_i = -1$) — the semi-convex property — enabling a coordinate-descent procedure that alternates between relabelling positive latent values and solving the resulting convex problem over $\beta$ (positives with fixed latent values plus all negatives), in practice by stochastic gradient descent on a cache of hard negatives (Sec. 4.2–4.3, 4.5). Coordinate descent is susceptible to local minima, so the paper initialises in three phases: root filters by aspect-ratio split, merging into a mixture, then greedy part placement by interpolating the root filter to twice the resolution (Sec. 5.2).
 :::
 
 Hard-negative mining iteratively removes easy negatives ($y_i f_\beta(x_i) > 1$) from the cache and adds new hard examples; convergence to $\beta^*(D)$ is guaranteed when the cache eventually contains all hard examples (Theorem 1).
@@ -109,13 +109,13 @@ Hard-negative mining iteratively removes easy negatives ($y_i f_\beta(x_i) > 1$)
 3. For each part $i = 1, \ldots, n$, compute the part response map $R_{i, l_0 - \lambda}$ at the corresponding finer pyramid level.
 4. For each part $i$, compute the distance-transform array $D_{i,l_0-\lambda}$ by two 1-D passes ($x$ then $y$) over $R_{i,l_0-\lambda}$ using the quadratic cost $d_i \cdot \phi_d$.
 5. At each root position $(x_0, y_0)$, aggregate the root response with all part distance-transform values sampled at anchor positions $2(x_0, y_0) + v_i$ to obtain $\operatorname{score}(z^*)$ (Eq. 9).
-6. Collect all positions with $\operatorname{score}(z^*) > t$ as candidate detections; apply non-maximum suppression (suppress any box overlapping a higher-scoring box by $\geq 50\%$).
-7. Optionally apply bounding-box regression: fit output boxes via least-squares regression on the $2n+3$-dimensional configuration feature $g(z^*)$.
+6. Collect all positions with $\operatorname{score}(z^*) > t$ as candidate detections; optionally apply bounding-box regression: predict output boxes via least-squares regression on the $2n+3$-dimensional configuration feature $g(z^*)$.
+7. Apply non-maximum suppression to the (predicted) boxes (suppress any box overlapping a higher-scoring box by $\geq 50\%$).
 :::
 
 # Implementation
 
-The per-root-position score in Rust — combining root filter response with pre-computed part distance-transform values (Eq. 2 + Eq. 8):
+The per-root-position score in Rust — combining root filter response with pre-computed part distance-transform values (Eq. 8 + Eq. 9):
 
 ```rust
 /// Quadratic deformation cost: d · φ_d(dx, dy).
@@ -127,35 +127,40 @@ fn deformation_cost(d_coeffs: [f32; 4], dx: i32, dy: i32) -> f32 {
         + d_coeffs[2] * fx * fx + d_coeffs[3] * fy * fy
 }
 
-/// Eq. 2: aggregate root response with part distance-transform values at the
+/// Eq. 9: aggregate root response with part distance-transform values at the
 /// anchors. Deformation costs are already folded into `dt_values` by Eq. 8.
 #[inline]
 fn root_score(root_resp: f32, dt_values: &[f32], bias: f32) -> f32 {
     root_resp + dt_values.iter().sum::<f32>() + bias
 }
 
-/// One-axis quadratic distance transform.
-/// Fills out[x] = max_dx [ resp[x + dx] − (c · dx + e · dx²) ] for each x.
+/// One-axis quadratic distance transform (brute force, O(n · n)).
+/// Fills out[x] = max_dx [ resp[x + dx] − (lin · dx + quad · dx²) ] for each x,
+/// over all dx with x + dx inside the array.
 /// Apply twice (x then y) to realise the full 2-D maximisation in Eq. 8.
-fn dt_1d(resp: &[f32], c: f32, e: f32, out: &mut [f32]) {
-    let n = resp.len();
-    let mut best = f32::NEG_INFINITY;
-    for x in 0..n as i32 {
-        let cand = resp[x as usize] - c * (x as f32) - e * (x * x) as f32;
-        if cand > best { best = cand; }
-        out[x as usize] = best + c * (x as f32) + e * (x * x) as f32;
+/// Clarity only: the paper uses the linear-time generalised distance transform of Felzenszwalb and Huttenlocher (ref. [14] in the paper), which gives the O(|R_{i,l}|) and O(nk) bounds stated on this page.
+fn dt_1d(resp: &[f32], lin: f32, quad: f32, out: &mut [f32]) {
+    let n = resp.len() as i32;
+    for x in 0..n {
+        let mut best = f32::NEG_INFINITY;
+        for dx in -x..(n - x) {
+            let fd = dx as f32;
+            let cand = resp[(x + dx) as usize] - (lin * fd + quad * fd * fd);
+            if cand > best { best = cand; }
+        }
+        out[x as usize] = best;
     }
 }
 ```
 
 # Remarks
 
-- Inference is $O(nk)$ per pyramid level after filter response maps are computed, where $n$ is the number of parts and $k$ is the number of positions at each pyramid level; the dominant cost is convolution of root and part filters over the pyramid.
-- Training is offline and expensive: PASCAL experiments require approximately 4 hours to train and 3 hours to evaluate on an 8-core 2.8 GHz Xeon; test-time average is approximately 2 seconds per image. The method is unsuitable for real-time use.
-- A mixture of $m = 2$ components handles aspect-ratio and viewpoint variation; categories with three or more distinct aspects are poorly served — bird AP is 0.006 in PASCAL VOC 2007 Table 2.
-- The deformable assumption is a star topology: each part connects only to the root, not to other parts. Within-part articulation and joint-chain kinematics (e.g. extreme limb foreshortening) violate the quadratic deformation model.
-- Hard-negative mining requires multiple passes over the training set; convergence to $\beta^*(D)$ is guaranteed only when the cache contains all hard examples, but memory limits in practice impose a fixed iteration count rather than full convergence.
-- Dominant on PASCAL VOC 2007/2008 — first or second place in 17 of 20 categories (Table 3) — until the R-CNN family (Girshick et al., 2014) replaced HOG + latent SVM with CNN features. The end-to-end learned replacement in general object detection is [Faster R-CNN](/atlas/faster-rcnn), which folds proposal generation into a shared-conv RPN head and supersedes the sliding-window + deformable-template pipeline on PASCAL VOC 2007 (DPM ≈33% mAP vs Faster R-CNN VGG-16 73.2%, ResNet-101 76.4%).
+- Inference is $O(nk)$ after filter response maps are computed, where $n$ is the number of parts and $k$ is the total number of locations in the feature pyramid (Sec. 3.2).
+- Training is offline and expensive: Training one class model on PASCAL 2007 trainval takes about 4 hours, and evaluating it on the test set about 3 hours (8-core 2.8 GHz Xeon); test-time average is approximately 2 seconds per image. The method is unsuitable for real-time use.
+- A mixture of $m = 2$ components handles aspect-ratio and viewpoint variation; bird AP is 0.006 in PASCAL VOC 2007 Table 2.
+- The deformable assumption is a star topology: each part connects only to the root, not to other parts. The paper notes that large shape and appearance changes, such as those caused by extreme viewpoint changes, are not well captured by a 2D deformable model (Sec. 2), which motivates the mixture.
+- Hard-negative mining requires multiple passes over the training set; convergence to $\beta^*(D)$ is guaranteed only when the cache contains all hard examples, but in practice data-mining runs a fixed number of iterations rather than to convergence (Sec. 5.1), and the negative cache is capped by a memory limit.
+- On PASCAL VOC 2008 it ranked first in 9 and second in 8 of the 20 categories against the 2008 challenge entries (Table 3); it remained a reference detector until CNN-based detectors. The end-to-end learned replacement in general object detection is [Faster R-CNN](/atlas/faster-rcnn), which folds proposal generation into a shared-conv RPN head and supersedes the sliding-window + deformable-template pipeline on PASCAL VOC 2007 (DPM ≈29% mAP with bounding-box prediction and context rescoring, Table 2, vs Faster R-CNN VGG-16 73.2%).
 
 # References
 

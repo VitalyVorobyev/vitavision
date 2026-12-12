@@ -50,23 +50,23 @@ $$L(\{p_i\}, \{t_i\}) = \frac{1}{N_\text{cls}} \sum_i L_\text{cls}(p_i, p_i^*) +
 
 # Failure regime
 
-- **Small objects**: the backbone stride of 16 pixels for both ZF and VGG-16 sets a minimum detectable object scale; an object whose box is smaller than roughly one stride unit produces a very weak activation at the RPN head. The COCO experiment adds a $64^2$ anchor scale specifically to address this (§4.2).
-- **Extreme aspect ratios**: the three aspect ratios $\{2{:}1, 1{:}1, 1{:}2\}$ do not cover very wide (e.g., $8{:}1$) or very tall objects. The anchor regressor degrades gracefully (mAP drops 3–4% when reduced to a single aspect ratio, Table VIII), but misses become hard when the true shape is completely outside the template set.
+- **Small objects**: the backbone stride of 16 pixels for both ZF and VGG-16 is noted by the paper (accuracy may improve with a smaller stride, §3.3). The COCO experiment adds a $64^2$ anchor scale specifically to address this (§4.2).
+- **Anchor configuration**: the three aspect ratios $\{2{:}1, 1{:}1, 1{:}2\}$ are the default; mAP drops 3–4% with a single anchor per position (1 scale, 1 ratio; ~0.1% for 1 ratio with 3 scales, Table VIII).
 - **Crowded instances**: NMS at IoU 0.7 fuses overlapping proposals; the Fast R-CNN head further applies detection NMS. Dense scenes with heavily overlapping same-class objects (typical in pedestrian datasets) generate systematically suppressed detections.
 - **Domain shift**: the backbone conv features are tuned for natural ImageNet textures. Aerial, medical, or infrared imagery with different texture statistics degrades proposal recall substantially without domain-specific fine-tuning.
-- **Slow convergence and sensitivity to training schedule**: alternating 4-step training is empirically stable but slow (~60k + 20k iterations on PASCAL VOC, §3.1.3). Approximate joint training reduces time by 25–50% but the gradient approximation can cause subtle degradation for very deep backbones.
+- **Slow convergence and sensitivity to training schedule**: alternating 4-step training is empirically stable but slow (RPN training: 60k + 20k mini-batches on PASCAL VOC, §3.1.3). Approximate joint training reduces time by 25–50% but the solver ignores gradients w.r.t. proposal box coordinates yet produces close results (§3.2).
 
 # Numerical sensitivity
 
 - **Anchor scales and aspect ratios**: $k = 9$ ($3 \times 3$). Reducing to $k = 1$ costs 3–4% mAP; reducing aspect ratios from 3 to 1 while keeping 3 scales costs ~0.1% (Table VIII). The system is robust to moderate anchor over-specification.
-- **IoU thresholds**: positive anchor label if IoU $\geq 0.7$ with any GT box; negative if IoU $< 0.3$ for all GT boxes; anchors in $(0.3, 0.7)$ contribute nothing to the loss (§3.1.2). These two thresholds are the most sensitive hyper-parameters in proposal quality.
-- **NMS IoU for proposals**: fixed at 0.7 (§3.3). Removing NMS entirely (using all 6000 raw proposals) costs only ~0.5% mAP (Table II), suggesting NMS is more important for speed than accuracy.
+- **IoU thresholds**: positive anchor label if IoU $> 0.7$ with any GT box or highest-IoU anchor for a GT box; negative if IoU $< 0.3$ for all GT boxes; anchors in $(0.3, 0.7)$ contribute nothing to the loss (§3.1.2).
+- **NMS IoU for proposals**: fixed at 0.7 (§3.3). Removing NMS entirely (using all 6000 raw proposals) gives 55.2% vs 56.8% for top-300 with NMS (SS-trained detector, Table II); the paper calls it comparable, suggesting NMS is more important for speed than accuracy.
 - **Loss balance $\lambda$**: default $\lambda = 10$ makes cls and reg terms roughly equal after normalisation by $N_\text{cls} = 256$ (mini-batch size) and $N_\text{reg} \approx 2400$ (number of anchor locations). mAP changes by ~1% across $\lambda \in [1, 100]$ (Table IX); robust to this parameter.
-- **Sliding window size**: $n = 3$ (§3.1). Effective receptive field is 171 pixels (ZF) or 228 pixels (VGG-16). The large effective receptive field is why $3 \times 3$ with $512^2$ anchors can produce proposals larger than the direct receptive field.
-- **Mini-batch sampling**: 256 anchors per image, up to 128 positive, rest negative (1:1 ratio padded with negatives if fewer than 128 positives, §3.1.3). Biasing toward negatives without this balance causes training divergence.
+- **Sliding window size**: $n = 3$ (§3.1). Effective receptive field is 171 pixels (ZF) or 228 pixels (VGG-16). Proposals can be larger than the receptive field because an object's extent can be inferred from its visible middle (§3.3).
+- **Mini-batch sampling**: 256 anchors per image, up to 128 positive, rest negative (1:1 ratio padded with negatives if fewer than 128 positives, §3.1.3). Without this sampling the loss would be biased toward the dominant negatives (§3.1.3).
 - **Learning rate schedule** (PASCAL VOC): lr = 0.001 for 60k mini-batches, 0.0001 for 20k; momentum 0.9, weight decay 0.0005 (§3.1.3).
 - **Learning rate schedule** (COCO, 8-GPU): lr = 0.003 for 240k iterations, 0.0003 for 80k; effective mini-batch 8 for RPN, 16 for Fast R-CNN (§4.2).
-- **Bounding-box parameterisation**: log-space for width and height (Eq. 2) — critical for well-conditioned regression across large scale variation. Linear parameterisation would produce an ill-conditioned loss dominated by large boxes.
+- **Bounding-box parameterisation**: log-space for width and height (Eq. 2) with normalised linear centre offsets, following R-CNN.
 
 # Applicability
 
@@ -132,8 +132,8 @@ Results:
 - VGG-16 + PASCAL VOC 2007: 69.9% mAP (300 proposals, VOC07 trainval); 73.2% (07+12); 78.8% (COCO+07+12). (Table III/VI)
 - VGG-16 inference: 198 ms total on K40 GPU = 5 fps (Table V).
 - ZF inference: 59 ms total on K40 GPU = 17 fps (Table V).
-- VGG-16 + COCO test-dev: 42.1% mAP@0.5, 21.5% mAP@[.5,.95] (Table XI).
-- ResNet-101 (competition): 48.4%/27.2% COCO val mAP — 1st place ILSVRC & COCO 2015 detection.
+- VGG-16 (COCO train) + COCO test-dev: 42.1% mAP@0.5, 21.5% mAP@[.5,.95] (Table XI).
+- ResNet-101: 48.4%/27.2% COCO val mAP; basis of the 1st-place ILSVRC & COCO 2015 detection entries (with further orthogonal improvements).
 
 Remarks:
 - Faster R-CNN is the canonical two-stage detector baseline in 2026; it remains the substrate for Mask R-CNN, FPN, and Cascade R-CNN.
@@ -142,7 +142,6 @@ Remarks:
 
 Relations:
 - { type: learned_alternative_of, target: felzenszwalb-deformable-parts, confidence: medium, caution: "Paradigm-level replacement; the paper contrasts DPM only qualitatively (pyramid of filters vs pyramid of anchors, §3.1.1), with no DPM benchmark." }  # was high; lowered (WS-H audit 2026-09-24, user-confirmed against # Stated relations)
-- { type: learned_alternative_of, target: viola-jones-detector, confidence: medium, caution: "Viola-Jones targets real-time face detection on CPUs; Faster R-CNN is general multi-class detection on GPUs — replacement is paradigm-level, not drop-in." }
 - { type: extended_by, target: mask-rcnn, confidence: high }
 
 ## UPDATE: mask-rcnn
@@ -158,10 +157,6 @@ Section: Remarks / References
 ## UPDATE: felzenszwalb-deformable-parts
 Section: Remarks
 - Faster R-CNN is the canonical learned alternative to DPM-style sliding-window detection. Add: "The end-to-end learned replacement for DPM in general object detection is Faster R-CNN (`faster-rcnn`), which supersedes the handcrafted HOG + DPM pipeline with a shared-conv RPN + Fast R-CNN head." (The page may already cite Mask R-CNN as a downstream descendant; Faster R-CNN is the more direct replacement.)
-
-## UPDATE: viola-jones-detector
-Section: Remarks
-- Faster R-CNN represents the paradigm-level transition from hand-engineered real-time face detectors to learned multi-class GPU detectors. Add a note: "At the deep-learning paradigm level, Faster R-CNN (`faster-rcnn`) replaces the Viola-Jones cascade with an RPN-based approach — though the two address different constraints: Viola-Jones runs on CPU for faces only, while Faster R-CNN requires GPU and detects 20–80 general categories."
 
 ## UPDATE: hog-descriptor
 Section: Remarks

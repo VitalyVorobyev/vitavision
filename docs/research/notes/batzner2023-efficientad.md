@@ -187,9 +187,8 @@ designed to detect anomalies of different types."
   across WideResNet-101/ResNeXt-101/DenseNet-201), MVTec LOCO is noticeably
   more sensitive (EfficientAD-M: 90.7/89.9/88.3), and PatchCore is *more*
   backbone-sensitive than EfficientAD on MVTec LOCO specifically (80.3/78.9/
-  76.5) — the paper frames this as evidence EfficientAD is comparably or more
-  robust to the distillation backbone choice than PatchCore is to its own
-  feature-extractor choice.
+  76.5) — the paper concludes EfficientAD is similarly robust to the distillation
+  backbone choice as PatchCore is to its own feature-extractor choice.
 
 # Applicability
 
@@ -201,7 +200,7 @@ designed to detect anomalies of different types."
   acceptable.
 - **Don't use when**: anomalies are defined by sub-millimeter dimensional
   tolerances that require metrology-grade measurement rather than
-  appearance-based scoring (§5); a kNN/no-training deployment model is
+  appearance-based scoring (§5); a kNN/no-gradient-training deployment model is
   required (PatchCore-style); anomalous *validation* examples are available
   and could be used for genuinely valid early-stopping (in that regime the
   paper's own early-stopped 99.8% MVTec-AD number suggests more headroom
@@ -239,7 +238,7 @@ designed to detect anomalies of different types."
 - **Refutes / supersedes**: none in the Atlas's `generalized_by` sense —
   EfficientAD is presented as a new Pareto point (accuracy *and* latency),
   not a strict generalization of any single prior method; it does not
-  subsume PatchCore's no-training kNN deployment property, for example.
+  subsume PatchCore's no-gradient-training kNN deployment property, for example.
 
 **Distillation-vocabulary honesty note (per authoring instructions):**
 EfficientAD's PDN is trained via feature distillation from a WideResNet-101
@@ -320,7 +319,7 @@ paper's claims):
 - `roth2022-patchcore` — "Towards Total Recall in Industrial Anomaly
   Detection", Roth et al., CVPR 2022. arxiv: ?. Why it matters: source of the
   WideResNet-101 feature space distilled into the PDN, and the strongest
-  no-training kNN baseline this paper compares against (ref [51]).
+  kNN baseline (no gradient training) this paper compares against (ref [51]).
 - `rudolph2023-ast` — "Asymmetric Student-Teacher Networks for Industrial
   Anomaly Detection", Rudolph et al., WACV 2023. arxiv: ?. Why it matters:
   explicitly named "the second-best method" in this paper's conclusion; the
@@ -420,12 +419,11 @@ Primary source: this paper
   operator's limb near a blade; production-rate-driven runtime limits).
 - **Architecture**: two-branch design —
   - PDN teacher/student (Table 6 for -S, Table 7 for -M): 4 conv + 2
-    strided-avg-pool layers (-S) / 6 conv + 2 strided-avg-pool + two extra
-    1×1 convs (-M); teacher outputs 384 channels, student outputs 768
+    strided-avg-pool layers (-S) / 6 conv (two of them inserted 1×1) + 2 strided-avg-pool (-M); teacher outputs 384 channels, student outputs 768
     channels (384 for the local S–T head + 384 for the global AE-matching
     head), both with a 33×33 receptive field per output neuron and a
     fully-convolutional forward pass over the whole image in a single pass.
-  - Autoencoder (Table 8): 6-layer strided-conv encoder to a 64-dim
+  - Autoencoder (Table 8): 6-layer conv encoder (five stride-2 layers, then an 8×8 conv) to a 64-dim
     bottleneck, then a bilinear-upsample + conv decoder with dropout 0.2 per
     stage, back up to a 384-channel feature-space reconstruction (not
     pixel-space) matching the teacher's output shape. **No skip connections
@@ -443,8 +441,7 @@ Primary source: this paper
   - S vs M variant table: params 8M / 21M, latency 2.2 ms / 4.5 ms, FLOPs
     76G / 235G, GPU memory 100MB / 161MB (Table 16, RTX A6000).
 - **Implementations**: no official open-source repo is cited in this paper
-  (unlike its baselines, which do link official repos in Appendix B
-  footnotes 3–7) — mark `noPublicImpl: true` unless a third-party
+  (unlike most baselines: footnotes 3–7 link AST, DSR, FastFlow, PatchCore, SimpleNet; GCAD and S–T were reimplemented) — mark `noPublicImpl: true` unless a third-party
   reimplementation with a verified license is separately found; do not
   invent a repo URL.
 - **Assessment**: reproduce Table 1 (AU-ROC/AU-PRO/latency/throughput vs.
@@ -532,7 +529,7 @@ created.)
   and equations ($D_{c,w,h}=(T(I)_{c,w,h}-S(I)_{c,w,h})^2$, $p_{hard}$-
   quantile $d_{hard}$, $L_{hard}$ = mean of $D_{c,w,h}\ge d_{hard}$);
   "Similar to Online Hard Example Mining [61]"; "we set $p_{hard}$ to 0.999,
-  which corresponds to using, on average, ten percent of the values"; anomaly
+  which corresponds to using, on average, ten percent of the values in each of the three dimensions"; anomaly
   score map $M_{w,h}=C^{-1}\sum_c D_{c,w,h}$; pretraining-penalty loss
   $L_{ST}=L_{hard}+(CWH)^{-1}\sum_c\|S(P)_c\|_F^2$.
 - §3.3 "Logical Anomaly Detection", p.5: autoencoder loss

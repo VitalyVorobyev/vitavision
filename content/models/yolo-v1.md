@@ -13,11 +13,11 @@ relations:
   - type: compared_with
     target: faster-rcnn
     confidence: high
-    caution: "YOLO trades localization accuracy and small-object recall for ~3× throughput; same era, different design point."
+    caution: "YOLO trades ~10 mAP for ~6× the speed of VGG-16 Faster R-CNN (2.5× vs the ZF variant); same era, different design point."
   - type: learned_alternative_of
     target: felzenszwalb-deformable-parts
     confidence: high
-    caution: "Replaces sliding-window deformable templates with single-pass CNN regression; reframes detection as regression rather than classification of proposals."
+    caution: "Replaces sliding-window deformable templates with single-pass CNN regression; reframes detection as regression rather than classification of sliding windows."
 sources:
   primary: redmon2016-yolo
   references:
@@ -31,8 +31,8 @@ sources:
     for VOC (S=7 grid, B=2 boxes per cell, C=20 classes; per-cell layout =
     B·5 + C). Confidence (§2, eq. 1): Pr(Object)·IOU_pred^truth; class-specific
     score: Pr(Class_i)·IOU_pred^truth. Backbone is GoogLeNet-style (§2.1,
-    Figure 3): 24 conv (alternating 1×1 reduction + 3×3) + 2 FC, leaky ReLU
-    slope 0.1 (eq. 2), linear output. Fast YOLO is 9 conv + 2 FC. Multi-part
+    Figure 3): 24 conv (1×1 reduction layers alternating with 3×3, after a 7×7 stem; Figure 3) + 2 FC, leaky ReLU
+    slope 0.1 (eq. 2), linear output. Fast YOLO uses 9 conv layers (instead of 24) with fewer filters. Multi-part
     SSE loss (§2.2, eq. 3) with λ_coord=5, λ_noobj=0.5, and (√w, √h)
     parametrization to balance large/small box gradients. Pretrain 20 conv on
     ImageNet 224×224 (top-5 88%, GoogLeNet-comparable), fine-tune all layers
@@ -70,13 +70,13 @@ Takes a full RGB image and produces, in a single CNN forward pass, a set of boun
 
 **Family & shape.** Single-stage CNN. Input: 448×448 RGB for detection, 224×224 for ImageNet pretraining. Output: 7×7×30 tensor for VOC (S=7, B=2, C=20, giving 7×7×(2·5+20)=7×7×30). Backbone is GoogLeNet-inspired (§2.1, Figure 3); it does not use Inception modules but adopts the same philosophy of alternating width reduction and spatial convolution.
 
-**Blocks.** 24 convolutional layers followed by 2 fully connected layers; alternating 1×1 reduction layers precede 3×3 conv layers throughout the backbone (§2.1). All layers except the final output use leaky ReLU:
+**Blocks.** 24 convolutional layers followed by 2 fully connected layers; after a 7×7 stem, 1×1 reduction layers alternate with 3×3 conv layers (§2.1, Figure 3). All layers except the final output use leaky ReLU:
 
 $$
 \phi(x) = \begin{cases} x & \text{if } x > 0 \\ 0.1x & \text{otherwise} \end{cases} \tag{eq. 2}
 $$
 
-The final layer uses a linear activation. At test time, class-specific confidence scores per cell are computed as $\Pr(\text{Class}_i) \times \text{IOU}_\text{pred}^\text{truth} = \Pr(\text{Class}_i \mid \text{Object}) \times \Pr(\text{Object}) \times \text{IOU}_\text{pred}^\text{truth}$ (§2, eq. 1). The YOLO head decode for a single cell in Python:
+The final layer uses a linear activation. At test time, class-specific confidence scores per box are computed as $\Pr(\text{Class}_i) \times \text{IOU}_\text{pred}^\text{truth} = \Pr(\text{Class}_i \mid \text{Object}) \times \Pr(\text{Object}) \times \text{IOU}_\text{pred}^\text{truth}$ (§2, eq. 1). The YOLO head decode for a single cell in Python:
 
 ```python
 import numpy as np
@@ -85,7 +85,8 @@ def decode_yolo_cell(raw: np.ndarray, cell_row: int, cell_col: int,
                      S: int = 7, B: int = 2, C: int = 20):
     """Decode one cell from the 7×7×30 YOLO output tensor.
 
-    raw: (S, S, B*5 + C) — raw network output, values in [0,1].
+    raw: (S, S, B*5 + C) — raw network output (linear final layer, not clamped).
+    The channel ordering below is an illustrative convention, not the paper's.
     Returns list of (x_img, y_img, w_img, h_img, class_conf[C]) per box.
     """
     results = []
@@ -98,8 +99,9 @@ def decode_yolo_cell(raw: np.ndarray, cell_row: int, cell_col: int,
         x_img = (cell_col + tx) / S
         y_img = (cell_row + ty) / S
         # (w, h) are relative to the full image
-        w_img = tw
-        h_img = th
+        # the network predicts sqrt(w), sqrt(h) (§2.2), so square to decode
+        w_img = tw ** 2
+        h_img = th ** 2
 
         # class-specific confidence: Pr(Class_i) × IOU (paper §2, eq. 1)
         class_conf = class_probs * conf                    # (C,)
@@ -129,7 +131,7 @@ $$
 \end{aligned}
 $$
 
-with $\lambda_\text{coord} = 5$, $\lambda_\text{noobj} = 0.5$. Width and height are parametrized as $(\sqrt{w}, \sqrt{h})$ to reduce gradient imbalance between large and small boxes (§2.2, eq. 3).
+with $\lambda_\text{coord} = 5$, $\lambda_\text{noobj} = 0.5$. Width and height are parametrized as $(\sqrt{w}, \sqrt{h})$ to partially address the equal weighting of errors in large and small boxes (§2.2, eq. 3); the sum-squared error still treats small-box and large-box errors alike (§2.4).
 :::
 
 Learning rate schedule: warmup 10⁻³→10⁻² over the first epochs, then 10⁻² for 75 epochs, 10⁻³ for 30 epochs, 10⁻⁴ for 30 epochs (§2.2). Batch 64, momentum 0.9, weight decay 5×10⁻⁴; dropout 0.5 after the first FC layer; data augmentation: random scaling and translations up to ±20%, exposure and saturation jitter ×1.5 in HSV. Headline: YOLO 63.4% mAP at 45 fps, Fast YOLO 52.7% mAP at 155 fps on VOC 2007 test (Table 1).
@@ -144,8 +146,8 @@ Official Darknet (C/CUDA) release by the paper authors; a widely-used PyTorch co
 
 **Novelty.**
 
-- Replaces the DPM sliding-window pipeline — hand-crafted deformable templates scored independently at each location — with a single CNN regression over the full image, eliminating the multi-step proposal-and-classify structure (§3).
-- Replaces the R-CNN / Fast R-CNN multi-stage pipeline — external proposal generator, per-region warped feature extraction, SVM classifier — with one forward pass that shares features across all boxes and all classes simultaneously (§3).
+- Replaces the DPM sliding-window pipeline — learned deformable templates over hand-crafted HOG features, scored independently at each location — with a single CNN regression over the full image, eliminating its disjoint feature-extraction, region-classification and box-prediction stages (§3).
+- Replaces the R-CNN multi-stage pipeline — external proposal generator, per-region feature extraction, SVM classifier — and Fast R-CNN's dependence on an external proposal stage (Selective Search) with one forward pass that shares features across all boxes and all classes simultaneously (§3).
 - Global image reasoning: each grid cell sees context from the full receptive field rather than a cropped proposal window, reducing background false positives relative to Fast R-CNN (§4.2).
 
 **Strengths.**
@@ -160,6 +162,7 @@ Official Darknet (C/CUDA) release by the paper authors; a widely-used PyTorch co
 - Localization is the dominant error source (§4.2); in contrast to proposal-based detectors, YOLO sacrifices per-box coordinate precision for throughput.
 - Small objects appearing in groups are poorly handled: the 7×7 grid imposes a hard constraint of at most B=2 detections per cell, so dense clusters (e.g. flocks of birds) exceed the grid's representational capacity (§2.4).
 - The coarse 7×7 spatial grid (effective stride 64 px on 448×448 input) limits localization precision for small-scale objects and cannot assign different classes to two objects whose centers land in the same cell (§2.4).
+- Box shapes are learned from data, so objects with new or unusual aspect ratios or configurations generalize poorly (§2.4).
 - VOC 2012 mAP is 57.9%, notably below the 63.4% on VOC 2007; small-object categories such as bottle, sheep, and tv/monitor are 8–10% below R-CNN or Feature Edit (§4.4).
 
 # References

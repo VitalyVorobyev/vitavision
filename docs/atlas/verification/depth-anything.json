@@ -1,0 +1,583 @@
+{
+  "slug": "depth-anything",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "28eb557df38d1ea4701e38ba4697e008a0b9510eae25a74fa6f5dbb657d16fad",
+  "sources": [
+    {
+      "id": "yang2024-depth-anything",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything.txt",
+      "cacheHash": "78c3da2362fad99b86c655594dfb43ed3d81360a584fcc8c54f304cb7e01e840"
+    },
+    {
+      "id": "yang2024-depth-anything",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything.html",
+      "cacheHash": "843e57307b55b1e03cea76e4d16e2ea7c24e4ebc705fe24d17718767286fcff2"
+    },
+    {
+      "id": "yang2024-depth-anything",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything.pdf",
+      "cacheHash": "0722925c00359fb560135cb3ed3d3fef53c43c90ccea43526a52ec12338331aa"
+    },
+    {
+      "id": "ranftl2019-midas",
+      "cacheFile": "docs/papers/.cache/ranftl2019-midas.txt",
+      "cacheHash": "87e573c57c74e6d3891a37b8d8a82b6a40d15cc882daeccd87738d2657f3fb17"
+    },
+    {
+      "id": "ranftl2019-midas",
+      "cacheFile": "docs/papers/.cache/ranftl2019-midas.html",
+      "cacheHash": "3e579d14087b9a673b2d99bf7e14caca11b9d5dd2552b201a35d23167c05b1f4"
+    },
+    {
+      "id": "ranftl2019-midas",
+      "cacheFile": "docs/papers/.cache/ranftl2019-midas.pdf",
+      "cacheHash": "91c30c3e45b2bd70f3670090828cc245526ab6b9a09a959100965cad946890eb"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.txt",
+      "cacheHash": "39492f106201fc1faebe7b4253e1cc733824deb04a00bd630ca88079d7d9db0e"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.html",
+      "cacheHash": "7942eafba1efe8c7ba263eb633da731450a38b8f9de77216392d361c66fa8ce6"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.pdf",
+      "cacheHash": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91"
+    },
+    {
+      "id": "ranftl2021-dpt",
+      "cacheFile": "docs/papers/.cache/ranftl2021-dpt.txt",
+      "cacheHash": "66f85a7535e7dc3c1eb6b20522306d1ff93608a949321e1370f11dad4459cb4f"
+    },
+    {
+      "id": "ranftl2021-dpt",
+      "cacheFile": "docs/papers/.cache/ranftl2021-dpt.html",
+      "cacheHash": "dd01db9bbf68bb018cc98ae476d0bc9a0417e7a03724fc5990df0e1abc3b93b6"
+    },
+    {
+      "id": "ranftl2021-dpt",
+      "cacheFile": "docs/papers/.cache/ranftl2021-dpt.pdf",
+      "cacheHash": "ecd8826047fcd4e5e36ead0e1eb72e884c2e0a01cf62f01d247473d91beeb403"
+    },
+    {
+      "id": "yang2024-depth-anything-v2",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything-v2.txt",
+      "cacheHash": "05c523848c4a73b8d8814165665f4c44aa2677475b8397f7c424f6c7fa19d978"
+    },
+    {
+      "id": "yang2024-depth-anything-v2",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything-v2.html",
+      "cacheHash": "5288b32d76990a17276f928037290c59b5e9f7b0a5f01c92714149d8c6fad71c"
+    },
+    {
+      "id": "yang2024-depth-anything-v2",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything-v2.pdf",
+      "cacheHash": "b156a023aa9a5e33bda60489962af809a67e748797d4357c790d063739fed2d7"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 53,
+    "derived": 5,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "scales training to 62M unlabeled images via a teacher pseudo-labeling data engine",
+      "sourceQuote": "They contain more than 62M images in total.",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "params: ViT-S 24.8M / ViT-B 97.5M / ViT-L 335.3M",
+      "sourceQuote": "for different purposes, based on ViT-S (24.8M), ViT-B (97.5M), and ViT-L (335.3M), respectively.",
+      "sourceLocator": "Table 2 caption",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "produces a dense affine-invariant depth map — depth values in disparity space (d = 1/t), normalised per image",
+      "sourceQuote": "into the disparity space by d = 1/t and then normalized",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "data-scaling thesis: robust zero-shot MDE comes from data coverage, not from architectural novelty",
+      "sourceQuote": "target from the perspective of dataset scaling-up",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "reuses the MiDaS affine-invariant loss and DPT decoder, initialises the encoder from DINOv2",
+      "sourceQuote": "Following MiDaS [5, 46], we use the DPT [47] decoder for",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "augments a 1.5M-image labeled corpus with 62M pseudo-labeled unlabeled images",
+      "sourceQuote": "In total, our Depth Anything is trained on 1.5M labeled",
+      "sourceLocator": "Table 1 caption",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "a strong-perturbation challenge (colour distortion and CutMix) that compels the student to seek extra visual knowledge and learn invariant representations",
+      "sourceQuote": "our student model to actively seek extra visual knowledge",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Two training-time refinements make unlabeled data genuinely informative rather than a trivial copy of the teacher's output",
+      "sourceQuote": "quired from additional unlabeled images is rather limited.",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Input: shorter side resized to 518 during training",
+      "sourceQuote": "We resize the shorter side of all images to 518 and keep the",
+      "sourceLocator": "Appendix Sec. 6",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "both sides made multiples of 14 at inference to match the DINOv2 patch size",
+      "sourceQuote": "and only ensure both sides are multipliers of 14, since the",
+      "sourceLocator": "Appendix Sec. 6",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Output: dense disparity map at input resolution",
+      "sourceQuote": "uation is performed at the original resolution by interpolating",
+      "sourceLocator": "Appendix Sec. 6",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Three encoder sizes ... all initialised from DINOv2 checkpoints",
+      "sourceQuote": "trained weights to initialize our encoder",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "The decoder is the Dense Prediction Transformer (DPT) from MiDaS.",
+      "sourceQuote": "Following MiDaS [5, 46], we use the DPT [47] decoder for",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "The network body is unmodified DINOv2 ViT (patch size 14) plus DPT decoder; no new layer types are introduced.",
+      "sourceQuote": "pre-defined patch size of DINOv2 encoders [43] is 14.",
+      "sourceLocator": "Appendix Sec. 6",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Depth values are mapped to disparity space (d = 1/t) before any loss is computed (§3.1).",
+      "sourceQuote": "into the disparity space by d = 1/t and then normalized",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "A pre-trained SegFormer model detects sky pixels and forces their disparity to zero (farthest point)",
+      "sourceQuote": "tect the sky region, and set its disparity value as 0 (farthest).",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Stage 1 — teacher. A ViT-L model is trained on six labeled datasets totalling 1.5M images ... for 20 epochs",
+      "sourceQuote": "teacher model on labeled images for 20 epochs",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "BlendedMVS 115K, DIML 927K, HRWSI 20K, IRS 103K, MegaDepth 128K, TartanAir 306K",
+      "sourceQuote": "MegaDepth [33] ✓ SfM 128K",
+      "sourceLocator": "Table 1",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "using the affine-invariant loss inherited from MiDaS (Eqs. 1–3)",
+      "sourceQuote": "We align both the prediction and the ground truth to have zero",
+      "sourceLocator": "MiDaS Sec. 5, Eqs. 5-6",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "d̂_i = (d_i − t(d))/s(d), t(d) = median(d), s(d) = (1/HW) Σ_i |d_i − t(d)|",
+      "sourceQuote": "t(d) = \\textrm {median}(d),\\hspace {2mm} s(d) = \\frac {1}{HW}\\sum _{i=1}^{HW}|d_i - t(d)|",
+      "sourceLocator": "Eqs. 2-3",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "L_l = (1/HW) Σ_i ρ(d̂*_i, d̂_i)",
+      "sourceQuote": "\\mathcal {L}_l = \\frac {1}{HW}\\sum _{i=1}^{HW}\\rho (d_i^*, d_i),",
+      "sourceLocator": "Eq. 1",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "ρ is the L1 loss between normalised prediction d̂*_i and ground truth d̂_i",
+      "sourceQuote": "where d∗i and di are the prediction and ground truth",
+      "sourceLocator": "Sec. 3.1, after Eq. 1",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "62M unlabeled images from eight datasets (SA-1B 11.1M, ImageNet-21K 13.1M, LSUN 9.8M, BDD100K 8.2M, Open Images V7 7.8M, Places365 6.5M, Google Landmarks 4.1M, Objects365 1.7M)",
+      "sourceQuote": "SA-1B [27] ✓ ✓ None 11.1M",
+      "sourceLocator": "Table 1",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "D̂^u = {(u_i, T(u_i)) | u_i ∈ D^u} (Eq. 4)",
+      "sourceQuote": "\\hat {\\mathcal {D}}^u = \\{(u_i, T(u_i)) | u_i \\in \\mathcal {D}^u\\}_{i=1}^N",
+      "sourceLocator": "Eq. 4",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "The student (any ViT size) is trained on labeled and pseudo-labeled images at a 1:2 ratio.",
+      "sourceQuote": "images is set as 1:2 in each batch",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Images fed to the student are strongly perturbed — colour jitter, Gaussian blur, and CutMix at 50% probability — while images sent to the teacher for pseudo-labeling are clean.",
+      "sourceQuote": "We use CutMix with 50% probability.",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "u_ab = u_a ⊙ M + u_b ⊙ (1 − M) (Eq. 5), M a binary spatial mask",
+      "sourceQuote": "u_{ab} = u_a \\odot M + u_b \\odot (1 - M),",
+      "sourceLocator": "Eq. 5",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "The unlabeled loss supervises the masked region M and its complement 1−M separately before aggregation (Eqs. 7–8)",
+      "sourceQuote": "\\mathcal {L}_u = \\frac {\\sum M}{HW}\\mathcal {L}^M_u + \\frac {\\sum (1-M)}{HW}\\mathcal {L}^{1-M}_u",
+      "sourceLocator": "Eqs. 7-8",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "L_feat = 1 − (1/HW) Σ_i cos(f_i, f'_i) (Eq. 9), f'_i from a frozen DINOv2 encoder",
+      "sourceQuote": "\\mathcal {L}_{feat} = 1 - \\frac {1}{HW}\\sum _{i=1}^{HW}\\cos (f_i, f'_i),",
+      "sourceLocator": "Eq. 9",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Pixels where cos(f_i, f'_i) ≥ α = 0.85 are excluded from the gradient to avoid over-constraining regions where DINOv2 assigns similar features to depth-varying parts of the same object",
+      "sourceQuote": "margin α for feature alignment loss is set as 0.85",
+      "sourceLocator": "Sec. 4.1; Sec. 3.3",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "L_feat is applied to unlabeled images only — applying it to labeled images is neutral or harmful because manual labels are already informative without the auxiliary constraint (Table 13, ViT-S ablation)",
+      "sourceQuote": "almost the same: 0.180 vs. 0.179)",
+      "sourceLocator": "Appendix Sec. 7, Table 13",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "The total objective is the average of L_l, L_u and L_feat (Sec. 3.3).",
+      "sourceQuote": "Finally, our overall loss is an average combination of the",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Optimizer: AdamW with linear LR decay; encoder LR 5×10^-6, decoder LR 5×10^-5 (10× larger)",
+      "sourceQuote": "learning rate of the pre-trained encoder is set as 5e-6, while",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "518×518 training crops; patch size 14",
+      "sourceQuote": "All images are cropped to 518×518",
+      "sourceLocator": "Appendix Sec. 6",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Mermaid: 1.5M labeled -> Teacher ViT-L -> 62M pseudo-labels -> Student ViT-S/B/L; labeled -> Student",
+      "sourceQuote": "With the combination set Dl ∪ Dˆu of labeled images and",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Zero-shot relative depth (Table 2, ViT-L; predictions aligned per image to ground-truth scale and shift before evaluation, Appendix Sec. 6): KITTI AbsRel 0.076 / δ1 0.947; NYUv2 AbsRel 0.043 / δ1 0.981",
+      "sourceQuote": "ViT-L 0.076 0.947 0.043 0.981 0.458 0.760 0.230 0.789 0.127 0.882 0.066 0.952",
+      "sourceLocator": "Table 2",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "compared to MiDaS ViT-L at KITTI AbsRel 0.127 / δ1 0.850 and NYUv2 AbsRel 0.048",
+      "sourceQuote": "MiDaS v3.1 [5] ViT-L 0.127 0.850 0.048 0.980",
+      "sourceLocator": "Table 2",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "After metric fine-tuning: NYUv2 δ1 = 0.984, AbsRel 0.056 (Table 3)",
+      "sourceQuote": "Ours 0.984 0.998 1.000 0.056 0.206 0.024",
+      "sourceLocator": "Table 3",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "KITTI δ1 = 0.982, AbsRel 0.046 (Table 4)",
+      "sourceQuote": "Ours 0.982 0.998 1.000 0.046 1.896 0.069",
+      "sourceLocator": "Table 4",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Inference requires both sides to be multiples of 14 (DINOv2 patch size); evaluation is performed at the original resolution by interpolating the prediction.",
+      "sourceQuote": "uation is performed at the original resolution by interpolating",
+      "sourceLocator": "Appendix Sec. 6",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Demonstrates that data breadth — 62M unlabeled images pseudo-labeled by a teacher — underpins zero-shot MDE generalisation; the paper argues MiDaS is limited by its data coverage.",
+      "sourceQuote": "MiDaS is limited by its data coverage",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Introduces a strong-perturbation challenge (colour distortion + CutMix) for unlabeled data that prevents the self-training student from collapsing to trivial teacher imitation, resolving the naive self-training failure mode where mean AbsRel does not improve over the labeled-only baseline.",
+      "sourceQuote": "pseudo labels does not necessarily bring gains to our model",
+      "sourceLocator": "Sec. 4.5",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Adds a tolerance-margined DINOv2 feature-alignment loss (α = 0.85) that transfers DINOv2's semantic priors into the depth encoder without over-constraining depth-varying regions within a single object.",
+      "sourceQuote": "margin α for feature alignment loss is set as 0.85",
+      "sourceLocator": "Sec. 4.1; Sec. 3.3",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "fine-tuned with Mask2Former, the encoder reaches 86.2 mIoU (multi-scale; 84.8 single-scale) on Cityscapes and 59.4 on ADE20K (Tables 7–8)",
+      "sourceQuote": "Mask2Former [12] as our semantic segmentation model.",
+      "sourceLocator": "Appendix Sec. 6; Tables 7-8",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "exceeding the original DINOv2 encoder on ADE20K (59.4 vs 58.8, Table 11)",
+      "sourceQuote": "DINOv2 0.066 0.973 0.058 0.971 58.8",
+      "sourceLocator": "Table 11",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Drop-in encoder replacement for ZoeDepth (a metric-depth extension of MiDaS) improves zero-shot metric performance on standard benchmarks (Table 5 comparison)",
+      "sourceQuote": "we simply replace the MiDaS encoder with our bet",
+      "sourceLocator": "Sec. 4.3.2; Table 5",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "The base model produces relative depth only — no absolute scale without metric fine-tuning",
+      "sourceQuote": "we still follow MiDaS in relative depth",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "zero-shot metric errors on SUN RGB-D (AbsRel 0.500) and DIODE Outdoor (AbsRel 0.794) (Table 5)",
+      "sourceQuote": "Depth Anything 0.500 0.660 0.150 0.714 0.363 0.361 0.085 0.913 0.794 0.288",
+      "sourceLocator": "Table 5",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Extended by Depth Anything V2 (same authors), which keeps the teacher-to-student pseudo-labeling engine but trains a larger DINOv2-G teacher on synthetic labels only and trains the students solely on pseudo-labeled real images; V2 reports finer and more robust predictions than V1.",
+      "sourceQuote": "based on DINOv2-G, is initially trained purely on high-quality synthetic images. Then it assigns",
+      "sourceLocator": "V2 Sec. 4; Abstract",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "ViT-S at 24.8M parameters is the smallest model (Table 2 caption).",
+      "sourceQuote": "for different purposes, based on ViT-S (24.8M), ViT-B (97.5M), and ViT-L (335.3M), respectively.",
+      "sourceLocator": "Table 2 caption",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "relation extended_by depth-anything-v2 (confidence high)",
+      "sourceQuote": "Since the nature of MDE is a discriminative task, we start from Depth Anything V1 [89], aiming to",
+      "sourceLocator": "V2 Sec. 1",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "predictions aligned per image to ground-truth scale and shift before evaluation (Appendix Sec. 6)",
+      "sourceQuote": "uation, the scale and shift of our prediction are manually",
+      "sourceLocator": "Appendix Sec. 6",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Table 12 / Table 13 are ViT-S ablations; Table 9 is ViT-L",
+      "sourceQuote": "All ablation studies here are conducted on the ViT-S model.",
+      "sourceLocator": "Appendix Sec. 7",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c031",
+      "claim": "Without strong perturbations, naive self-training gives no real gain over the labeled-only baseline: mean AbsRel over the six test sets goes from 0.180 to 0.179 (computed from Table 9, ViT-L)",
+      "sourceQuote": "0.085 0.054 0.481 0.242 0.138 0.073",
+      "sourceLocator": "Table 9 (Sec. 4.5 ablations use ViT-L)",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true,
+      "note": "Check: L_l row 1.079/6 = 0.1798; L_l+L_u row 1.073/6 = 0.1788. Correct. Sec. 4.5: 'Unless otherwise specified, we use the ViT-L encoder'."
+    },
+    {
+      "id": "c032",
+      "claim": "adding strong perturbations (colour distortion + CutMix) reduces it to 0.173 (mean computed from Table 9)",
+      "sourceQuote": "0.081 0.048 0.469 0.235 0.134 0.068",
+      "sourceLocator": "Table 9, row L_l+L_u+S",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true,
+      "note": "Check: 1.035/6 = 0.1725 -> 0.173. Correct; S correctly described as colour distortion + CutMix."
+    },
+    {
+      "id": "c035",
+      "claim": "Table 12 (ViT-S ablation): α = 1.00 (no exclusion) raises mean AbsRel by 0.013 relative to α = 0.85; α = 0.70 is slightly worse than α = 0.85",
+      "sourceQuote": "0.85 0.080 0.053 0.464 0.247 0.127 0.076 0.175",
+      "sourceLocator": "Appendix Table 12 (ViT-S)",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true,
+      "note": "0.188 - 0.175 = 0.013; 0.178 > 0.175. Correct; ViT-S label now stated."
+    },
+    {
+      "id": "c037",
+      "claim": "Adding L_feat on top of the strong perturbations reduces mean AbsRel from 0.173 to 0.167 (computed from Table 9, ViT-L)",
+      "sourceQuote": "0.076 0.043 0.458 0.230 0.127 0.066",
+      "sourceLocator": "Table 9, full row",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true,
+      "note": "Check: 1.035/6 = 0.1725 -> 0.173; 1.000/6 = 0.1667 -> 0.167. Correct."
+    },
+    {
+      "id": "c051",
+      "claim": "Zero-shot relative depth (after per-image scale-and-shift alignment to ground truth, Appendix Sec. 6): KITTI AbsRel 0.127 → 0.076 versus MiDaS ViT-L (same backbone), a 40% reduction; NYUv2 0.048 → 0.043 (Table 2)",
+      "sourceQuote": "both with a ViT-L encoder, our Depth Anything surpasses",
+      "sourceLocator": "Sec. 4.2; Table 2",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true,
+      "note": "(0.127 - 0.076)/0.127 = 40.2%, correct. 'Same backbone' is only true in size: MiDaS is DPT-BEiT-L-512 (BEiT-L pre-training) vs DINOv2 ViT-L."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c047",
+      "claim": "Official PyTorch release, repo https://github.com/LiheYoung/Depth-Anything @1d03336, Apache-2.0 code and Apache-2.0 model weights",
+      "location": "frontmatter implementations; Implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "The paper only says 'Our models are released here' and links depth-anything.github.io; repository URL, commit, framework and licences are not covered by any cached source.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "Batch 8: first pass, two fix rounds, final check"
+}

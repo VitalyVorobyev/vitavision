@@ -1,0 +1,506 @@
+{
+  "slug": "yolo-v1",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "456028c6ebe2bf8899e36c519a3a269746c1edd11af4c42ef0d24cf20c6c5935",
+  "sources": [
+    {
+      "id": "redmon2016-yolo",
+      "cacheFile": "docs/papers/.cache/redmon2016-yolo.txt",
+      "cacheHash": "ac268d16afecea9fc296bf64207e133f17f8dc51e63ed8c0bc544ccef2f8eb92"
+    },
+    {
+      "id": "redmon2016-yolo",
+      "cacheFile": "docs/papers/.cache/redmon2016-yolo.html",
+      "cacheHash": "5d5f328cabf5fe1b74ff645a5744f8608572e4c19c9e0b9f0a8153996927abf5"
+    },
+    {
+      "id": "redmon2016-yolo",
+      "cacheFile": "docs/papers/.cache/redmon2016-yolo.pdf",
+      "cacheHash": "956d7ab934fac9fcf157a4bddd32b42303ca1087993c005534cd4a1e93e8c940"
+    },
+    {
+      "id": "szegedy2015-inception",
+      "cacheFile": "docs/papers/.cache/szegedy2015-inception.txt",
+      "cacheHash": "9573377424b3f0119bb20c297c24cfbb820241df3710a65a27ca43902cf41534"
+    },
+    {
+      "id": "szegedy2015-inception",
+      "cacheFile": "docs/papers/.cache/szegedy2015-inception.html",
+      "cacheHash": "e78b8f8396ff2bea37384c5f83ff035b763e903a67610284bef00c4813ed96a9"
+    },
+    {
+      "id": "szegedy2015-inception",
+      "cacheFile": "docs/papers/.cache/szegedy2015-inception.pdf",
+      "cacheHash": "66a9f13f2635290ca3900a87a6548badbe8fba154a0478555a16e15a8c907c96"
+    },
+    {
+      "id": "simonyan2014-vgg",
+      "cacheFile": "docs/papers/.cache/simonyan2014-vgg.txt",
+      "cacheHash": "95308db2a3c2bd52d132f36d5c213c1519555a4f7f8709ee82004e602ddef132"
+    },
+    {
+      "id": "simonyan2014-vgg",
+      "cacheFile": "docs/papers/.cache/simonyan2014-vgg.html",
+      "cacheHash": "07218bf9de78cd51bd9410dcd7de4e4f72a5ed7e0836172e0ac735df81005df1"
+    },
+    {
+      "id": "simonyan2014-vgg",
+      "cacheFile": "docs/papers/.cache/simonyan2014-vgg.pdf",
+      "cacheHash": "83728f9efc21081792902b4c17a4657022d1e4a92ec81655c2427f4ef0755e50"
+    },
+    {
+      "id": "ren2015-faster",
+      "cacheFile": "docs/papers/.cache/ren2015-faster.txt",
+      "cacheHash": "848e1f42b51a0e983dcd3f67ff6835f7f914bae0f1412af20a69e5495de34e97",
+      "reason": "source_version_mismatch: Cache is arXiv 1506.01497v3 (Jan 2016, extended version with MS COCO, ILSVRC/COCO 2015 results and a residual-net discussion); the index entry cites NeurIPS 2015. Only c033 used it (the Fast R-CNN 'abandons the SVM step' statement, which holds in both versions)."
+    },
+    {
+      "id": "ren2015-faster",
+      "cacheFile": "docs/papers/.cache/ren2015-faster.html",
+      "cacheHash": "04e222eba934273d838cb506d3de27aa3a8a9660dcb86fcaa6f086835ccc5aa2",
+      "reason": "source_version_mismatch: Cache is arXiv 1506.01497v3 (Jan 2016, extended version with MS COCO, ILSVRC/COCO 2015 results and a residual-net discussion); the index entry cites NeurIPS 2015. Only c033 used it (the Fast R-CNN 'abandons the SVM step' statement, which holds in both versions)."
+    },
+    {
+      "id": "ren2015-faster",
+      "cacheFile": "docs/papers/.cache/ren2015-faster.pdf",
+      "cacheHash": "f2630182ccfabd6fc89ac20270b4daf15a0ca849298a7db1e5d124ca443051f1",
+      "reason": "source_version_mismatch: Cache is arXiv 1506.01497v3 (Jan 2016, extended version with MS COCO, ILSVRC/COCO 2015 results and a residual-net discussion); the index entry cites NeurIPS 2015. Only c033 used it (the Fast R-CNN 'abandons the SVM step' statement, which holds in both versions)."
+    },
+    {
+      "id": "felzenszwalb2010-detection",
+      "cacheFile": "docs/papers/.cache/felzenszwalb2010-detection.txt",
+      "cacheHash": "1073cea5a075ea8f8144f12c7382dfdf5804c9e42c8bacf99fdb2715c046b345"
+    },
+    {
+      "id": "felzenszwalb2010-detection",
+      "cacheFile": "docs/papers/.cache/felzenszwalb2010-detection.pdf",
+      "cacheHash": "0b8fad8932f71d65f1839d541a2027a899c46a2e6c62483cb907b889b4e1c056"
+    },
+    {
+      "id": "dalal2005-hog",
+      "cacheFile": "docs/papers/.cache/dalal2005-hog.txt",
+      "cacheHash": "95f7b9f82f1052e475b122f61251da7d123a5bd60a0581a89b643da9f548ed69"
+    },
+    {
+      "id": "dalal2005-hog",
+      "cacheFile": "docs/papers/.cache/dalal2005-hog.pdf",
+      "cacheHash": "eb2bad4bc1e30c9a467a135100ba2be4d12fd8736675af0268e98ebd179c46f0"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 44,
+    "derived": 2,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 2
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "regression from full-image pixels to a 7×7×30 tensor of grid-cell box offsets, objectness, and 20-class probabilities — trained end-to-end",
+      "sourceQuote": "Our final prediction is a 7 × 7 × 30 tensor.",
+      "sourceLocator": "§2",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "inferring 98 boxes per image at 45 fps on a Titan X",
+      "sourceQuote": "frames per second with no batch processing on a Titan X",
+      "sourceLocator": "§1 (45 fps); §2.3 (98 boxes)",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "448×448 RGB image ... S=7 grid, B=2 boxes per cell, C=20 classes; per-cell layout = B·5 + C",
+      "sourceQuote": "For evaluating YOLO on PASCAL VOC, we use S = 7,",
+      "sourceLocator": "§2, Figure 2 caption (S × S × (B ∗ 5 + C) tensor), Figure 1 (resize to 448 × 448)",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Confidence (§2, eq. 1): Pr(Object)·IOU_pred^truth; class-specific score: Pr(Class_i)·IOU_pred^truth",
+      "sourceQuote": "mally we define confidence as Pr(Object) ∗ IOUtruth",
+      "sourceLocator": "§2 text (confidence) and eq. 1 (class-specific score)",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "class-specific confidence scores per box are computed as Pr(Class_i) × IOU = Pr(Class_i | Object) × Pr(Object) × IOU (§2, eq. 1)",
+      "sourceQuote": "which gives us class-specific confidence scores for each",
+      "sourceLocator": "§2, eq. 1 ('... for each box')",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Backbone is GoogLeNet-inspired (§2.1, Figure 3); it does not use Inception modules",
+      "sourceQuote": "Our network architecture is inspired by the GoogLeNet",
+      "sourceLocator": "§2.1",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "but adopts the same philosophy of alternating width reduction and spatial convolution",
+      "sourceQuote": "1×1 convolutions are used to compute reductions before",
+      "sourceLocator": "GoogLeNet §4",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "24 convolutional layers followed by 2 fully connected layers",
+      "sourceQuote": "convolutional layers followed by 2 fully connected layers.",
+      "sourceLocator": "§2.1; Figure 3",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "after a 7×7 stem, 1×1 reduction layers alternate with 3×3 conv layers (§2.1, Figure 3)",
+      "sourceQuote": "7x7x64-s-2",
+      "sourceLocator": "Figure 3",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "All layers except the final output use leaky ReLU: φ(x)=x if x>0, 0.1x otherwise (eq. 2); final layer linear",
+      "sourceQuote": "We use a linear activation function for the final layer and",
+      "sourceLocator": "§2.2, eq. 2",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Fast YOLO uses 9 conv layers (instead of 24) with fewer filters",
+      "sourceQuote": "fewer convolutional layers (9 instead",
+      "sourceLocator": "§2.1",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "raw: (S, S, B*5 + C) — raw network output (linear final layer, not clamped).",
+      "sourceQuote": "We use a linear activation function for the final layer and",
+      "sourceLocator": "§2.2",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "The channel ordering below is an illustrative convention, not the paper's. (boxes at raw[..., b*5:b*5+5], classes at raw[..., B*5:])",
+      "sourceQuote": "S × S × (B ∗ 5 + C) tensor.",
+      "sourceLocator": "Figure 2 caption",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "x_img = (cell_col + tx) / S; y_img = (cell_row + ty) / S — (x, y) are offsets from cell top-left",
+      "sourceQuote": "of the box relative to the bounds of the grid cell. The width",
+      "sourceLocator": "§2; §2.2 ('offsets of a particular grid cell location')",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "w_img = tw ** 2; h_img = th ** 2  # the network predicts sqrt(w), sqrt(h) (§2.2), so square to decode",
+      "sourceQuote": "To partially address this we predict the square root",
+      "sourceLocator": "§2.2",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "class_conf = class_probs * conf  # class-specific confidence: Pr(Class_i) × IOU (eq. 1)",
+      "sourceQuote": "At test time we multiply the conditional class probabili-",
+      "sourceLocator": "§2, eq. 1",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "The first 20 conv layers are pretrained on ImageNet at 224×224 (top-5 accuracy 88%, comparable to GoogLeNet, §2.2)",
+      "sourceQuote": "top-5 accuracy of 88% on the ImageNet 2012",
+      "sourceLocator": "§2.2; Figure 3 caption (224 × 224)",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "the full detection head is fine-tuned at 448×448 (notes: fine-tune all layers at 448×448)",
+      "sourceQuote": "two fully connected layers with randomly initialized",
+      "sourceLocator": "§2.2",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Multi-part sum-squared-error loss (eq. 3) with the five terms as displayed (coord xy, √w √h, obj conf, λ_noobj noobj conf, class prob over cells with objects)",
+      "sourceQuote": "During training we optimize the following, multi-part",
+      "sourceLocator": "§2.2, eq. 3 (checked on PDF page 4)",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "1_ij^obj is 1 when cell i's j-th box is responsible for a ground-truth object; 1_i^obj is 1 when any object center falls in cell i",
+      "sourceQuote": "where ✶obji denotes if object appears in cell i",
+      "sourceLocator": "§2.2 below eq. 3",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "λ_coord = 5, λ_noobj = 0.5",
+      "sourceQuote": "set λcoord = 5 and λnoobj = .5.",
+      "sourceLocator": "§2.2",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Width and height are parametrized as (√w, √h) to partially address the equal weighting of errors in large and small boxes (§2.2, eq. 3); the sum-squared error still treats small-box and large-box errors alike (§2.4).",
+      "sourceQuote": "To partially address this we predict the square root",
+      "sourceLocator": "§2.2",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "LR warmup 10⁻³→10⁻² over the first epochs, then 10⁻² for 75 epochs, 10⁻³ for 30 epochs, 10⁻⁴ for 30 epochs",
+      "sourceQuote": "for 75 epochs, then 10−3 for 30 epochs, and finally 10−4",
+      "sourceLocator": "§2.2",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Batch 64, momentum 0.9, weight decay 5×10⁻⁴",
+      "sourceQuote": "size of 64, a momentum of 0.9 and a decay of 0.0005.",
+      "sourceLocator": "§2.2",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "dropout 0.5 after the first FC layer",
+      "sourceQuote": "A dropout layer with rate = .5 after the first",
+      "sourceLocator": "§2.2",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "data augmentation: random scaling and translations up to ±20%, exposure and saturation jitter ×1.5 in HSV",
+      "sourceQuote": "translations of up to 20% of the original image size.",
+      "sourceLocator": "§2.2",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Headline: YOLO 63.4% mAP at 45 fps (VOC 2007 test, Table 1)",
+      "sourceQuote": "YOLO                              2007+2012       63.4      45",
+      "sourceLocator": "Table 1",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Fast YOLO 52.7% mAP at 155 fps on VOC 2007 test (Table 1)",
+      "sourceQuote": "Fast YOLO                         2007+2012       52.7     155",
+      "sourceLocator": "Table 1",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "98 candidate bounding boxes per image (S×S×B = 7×7×2, §2.3)",
+      "sourceQuote": "network predicts 98 bounding boxes per image and class",
+      "sourceLocator": "§2.3",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "NMS adds 2–3% mAP",
+      "sourceQuote": "is for R-CNN or DPM, non-maximal suppression adds 2-",
+      "sourceLocator": "§2.3",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Replaces the DPM sliding-window pipeline — learned deformable templates over hand-crafted HOG features, scored independently at each location — with a single CNN regression over the full image",
+      "sourceQuote": "Our system relies on new methods for discriminative training with partially labeled data.",
+      "sourceLocator": "Felzenszwalb et al. abstract",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Replaces the R-CNN multi-stage pipeline — external proposal generator, per-region feature extraction, SVM classifier — and Fast R-CNN's dependence on an external proposal stage (Selective Search) with one forward pass (§3)",
+      "sourceQuote": "tional network extracts features, an SVM scores the boxes, a",
+      "sourceLocator": "§3 R-CNN; §4.1 ('it still relies on selective search')",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Global image reasoning ... reducing background false positives relative to Fast R-CNN (§4.2)",
+      "sourceQuote": "of background errors compared to Fast R-CNN.",
+      "sourceLocator": "§1 ('YOLO makes less than half the number of background errors'); §4.2",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "45 fps and 155 fps, versus 7 fps for Faster R-CNN VGG-16 and 0.5 fps for Fast R-CNN (Table 1)",
+      "sourceQuote": "Faster R-CNN VGG-16[27]           2007+2012        73.2       7",
+      "sourceLocator": "Table 1",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "localization is YOLO's dominant error type, while Fast R-CNN makes almost 3× more background errors (§4.2)",
+      "sourceQuote": "Fast R-CNN is almost 3x more likely to predict",
+      "sourceLocator": "§4.2, Figure 4",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "YOLO degrades less than R-CNN on artwork benchmarks (Picasso, People-Art), suggesting that global regression is less reliant on photographic-image statistics (§4.5)",
+      "sourceQuote": "degrades less than other methods when applied to artwork.",
+      "sourceLocator": "§4.5, Figure 5",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "using YOLO to rescore Fast R-CNN detections raises Fast R-CNN's VOC 2007 mAP from 71.8% to 75.0% (§4.3)",
+      "sourceQuote": "mAP increases by 3.2% to 75.0%.",
+      "sourceLocator": "§4.3, Table 2",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Localization is the dominant error source (§4.2); in contrast to proposal-based detectors, YOLO sacrifices per-box coordinate precision for throughput",
+      "sourceQuote": "YOLO struggles to localize objects correctly.",
+      "sourceLocator": "§4.2; §2.4 ('Our main source of error is incorrect localizations.')",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "the 7×7 grid imposes a hard constraint of at most B=2 detections per cell, so dense clusters (e.g. flocks of birds) exceed the grid's capacity (§2.4)",
+      "sourceQuote": "box predictions since each grid cell only predicts two boxes",
+      "sourceLocator": "§2.4",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "VOC 2012 mAP is 57.9%, notably below the 63.4% on VOC 2007; bottle, sheep, and tv/monitor are 8–10% below R-CNN or Feature Edit (§4.4)",
+      "sourceQuote": "tv/monitor YOLO scores 8-10% lower than R-CNN or",
+      "sourceLocator": "§4.4, Table 3",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "relation compared_with faster-rcnn (confidence high); caution: 'YOLO trades ~10 mAP for ~6× the speed of VGG-16 Faster R-CNN (2.5× vs the ZF variant); same era, different design point.'",
+      "sourceQuote": "higher but is also 6 times slower than YOLO. The Zeiler-",
+      "sourceLocator": "§4.1, Table 1",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "relation learned_alternative_of felzenszwalb-deformable-parts (confidence high); caution: 'Replaces sliding-window deformable templates with single-pass CNN regression; reframes detection as regression rather than classification of sliding windows.'",
+      "sourceQuote": "Our system replaces all of these disparate parts",
+      "sourceLocator": "§3 'Deformable parts models'",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "eliminating its disjoint feature-extraction, region-classification and box-prediction stages (§3) [DPM bullet]",
+      "sourceQuote": "[10]. DPM uses a disjoint pipeline to extract static features,",
+      "sourceLocator": "§3 'Deformable parts models'",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Box shapes are learned from data, so objects with new or unusual aspect ratios or configurations generalize poorly (§2.4).",
+      "sourceQuote": "data, it struggles to generalize to objects in new or unusual",
+      "sourceLocator": "§2.4",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c030",
+      "claim": "No parameter count or FLOPs figure is reported in the paper.",
+      "sourceQuote": "convolutional layers followed by 2 fully connected layers.",
+      "sourceLocator": "§2.1",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true,
+      "note": "Searched the full cache for 'parameter' and 'FLOP': only hyperparameter uses (λ, 'training and testing parameters'); no parameter count or FLOPs. Claim correct."
+    },
+    {
+      "id": "c041",
+      "claim": "coarse 7×7 spatial grid (effective stride 64 px on 448×448 input) ... cannot assign different classes to two objects whose centers land in the same cell (§2.4)",
+      "sourceQuote": "and can only have one class.",
+      "sourceLocator": "§2.4; Figure 3",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true,
+      "note": "448/7 = 64 checked. One class per cell matches §2.4. The paper ties coarse features to 'multiple downsampling layers', consistent."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c043",
+      "claim": "Official Darknet (C/CUDA) release by the paper authors (implementations[0]: pjreddie/darknet, commit, Public Domain licence, weights URL)",
+      "location": "Implementations; frontmatter implementations[0]",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": "§1",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": null,
+      "note": "The paper says 'All of our training and testing code is open source' and points to pjreddie.com/yolo, but does not name Darknet, the repo, commit, licence or weights URL; no cached repo source.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c044",
+      "claim": "community PyTorch port abeardear/pytorch-YOLO-v1, MIT",
+      "location": "frontmatter implementations[1]",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": null,
+      "note": "No cached source covers this repo or its licence.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "Batch 8: first pass, two fix rounds, final check"
+}

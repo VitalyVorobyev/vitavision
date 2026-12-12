@@ -1,0 +1,489 @@
+{
+  "slug": "faster-rcnn",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "055afe4ad49ce5e208f2cacc1ecf94b72ae69a3c98e7939cc61fd35b10e7bbfc",
+  "sources": [
+    {
+      "id": "ren2015-faster",
+      "cacheFile": "docs/papers/.cache/ren2015-faster.txt",
+      "cacheHash": "848e1f42b51a0e983dcd3f67ff6835f7f914bae0f1412af20a69e5495de34e97",
+      "reason": "source_version_mismatch: Index entry cites NeurIPS 2015, but the cache (.txt and .html) is arXiv 1506.01497v3 (Jan 2016), the extended journal version. The COCO experiments (Table 11), the one-stage vs two-stage study (Table 10), approximate joint training and the ILSVRC/COCO 2015 results exist only in this extended version; claims were judged against it. Page table locators use Roman numerals; the cache numbers the same tables 1–12 in Arabic."
+    },
+    {
+      "id": "ren2015-faster",
+      "cacheFile": "docs/papers/.cache/ren2015-faster.html",
+      "cacheHash": "04e222eba934273d838cb506d3de27aa3a8a9660dcb86fcaa6f086835ccc5aa2",
+      "reason": "source_version_mismatch: Index entry cites NeurIPS 2015, but the cache (.txt and .html) is arXiv 1506.01497v3 (Jan 2016), the extended journal version. The COCO experiments (Table 11), the one-stage vs two-stage study (Table 10), approximate joint training and the ILSVRC/COCO 2015 results exist only in this extended version; claims were judged against it. Page table locators use Roman numerals; the cache numbers the same tables 1–12 in Arabic."
+    },
+    {
+      "id": "ren2015-faster",
+      "cacheFile": "docs/papers/.cache/ren2015-faster.pdf",
+      "cacheHash": "f2630182ccfabd6fc89ac20270b4daf15a0ca849298a7db1e5d124ca443051f1",
+      "reason": "source_version_mismatch: Index entry cites NeurIPS 2015, but the cache (.txt and .html) is arXiv 1506.01497v3 (Jan 2016), the extended journal version. The COCO experiments (Table 11), the one-stage vs two-stage study (Table 10), approximate joint training and the ILSVRC/COCO 2015 results exist only in this extended version; claims were judged against it. Page table locators use Roman numerals; the cache numbers the same tables 1–12 in Arabic."
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.txt",
+      "cacheHash": "7652680b25a564c02929e53e135f221048e13a2f2a19d147863b62ac1d44f739"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.html",
+      "cacheHash": "52366eaf4615ec1ab098106cc1b37ee82b53d3120ea765752323b00c88d44589"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.pdf",
+      "cacheHash": "c6396bd8405157633a81da8d38bfd15fe8cf804d03fa37d7f0a022451149c372"
+    },
+    {
+      "id": "krizhevsky2012-alexnet",
+      "cacheFile": "docs/papers/.cache/krizhevsky2012-alexnet.txt",
+      "cacheHash": "2613bf983213acde6724396d8df9fd60bedbfd8064e2d8a1b54a1f0341ae8bf0"
+    },
+    {
+      "id": "krizhevsky2012-alexnet",
+      "cacheFile": "docs/papers/.cache/krizhevsky2012-alexnet.pdf",
+      "cacheHash": "90137160c57217953d5f61857e64ca58e85f06e1b13b4f475c918b1b582b9771"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.txt",
+      "cacheHash": "0f1be1d5737f27511355591fc9e1aca3946715bc647b2e15b12f539d499b0257"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.html",
+      "cacheHash": "f985001547df5c5d0246c0bbf0e6f2a1c1ae9d44acd72fe790a67fb067bef998"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.pdf",
+      "cacheHash": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+    },
+    {
+      "id": "he2017-maskrcnn",
+      "cacheFile": "docs/papers/.cache/he2017-maskrcnn.txt",
+      "cacheHash": "7fe2151357084bd595a38d1130ec6104e149ee5d526704aa8247f55577a797dd"
+    },
+    {
+      "id": "he2017-maskrcnn",
+      "cacheFile": "docs/papers/.cache/he2017-maskrcnn.html",
+      "cacheHash": "581b7dcc177891e6246d509733dd88d231404d581f01a351022a04611028f24a"
+    },
+    {
+      "id": "he2017-maskrcnn",
+      "cacheFile": "docs/papers/.cache/he2017-maskrcnn.pdf",
+      "cacheHash": "bce24de6a1084ca80629e940d86a88187537ef18d6fd90df78dffba7b9dc9cc7"
+    },
+    {
+      "id": "lin2017-fpn",
+      "cacheFile": "docs/papers/.cache/lin2017-fpn.txt",
+      "cacheHash": "db90f2e11e518d134aac90d063d62f885006a47218842a8eb570b975020ea8bd"
+    },
+    {
+      "id": "lin2017-fpn",
+      "cacheFile": "docs/papers/.cache/lin2017-fpn.html",
+      "cacheHash": "79b638dda6368e4de4c639656c61fb1b11455e94559d18e86a97991542065280"
+    },
+    {
+      "id": "lin2017-fpn",
+      "cacheFile": "docs/papers/.cache/lin2017-fpn.pdf",
+      "cacheHash": "3a33e7ad38c17037624defde57f380f49dee918c1c14abd5dbcad032bae91428"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 43,
+    "derived": 2,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "near-real-time multi-class detection on GPU (5 fps with VGG-16)",
+      "sourceQuote": "our detection system has a frame rate of 5fps (including all steps) on a GPU",
+      "sourceLocator": "Abstract",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "ImageNet-pretrained backbones swapped freely from ZF through ResNet-101",
+      "sourceQuote": "layer residual net (ResNet-101) [18], the Faster R-CNN",
+      "sourceLocator": "§4.2, 'Faster R-CNN in ILSVRC & COCO 2015 competitions'",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "params: RPN head adds ≈2.4M atop VGG-16; 3×3×512×512 + 1×1×512×(2×9+4×9) ≈ 2.4M parameters",
+      "sourceQuote": "parameter count is 3 × 3 × 512 × 512 + 512 × 6 × 9 = 2.4 × 106 ;",
+      "sourceLocator": "§3.1.1, footnote 6",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "k=9 anchors: 3 scales {128², 256², 512²} px × 3 ratios {1:1, 1:2, 2:1}",
+      "sourceQuote": "2562 , and 5122 pixels, and 3 aspect ratios of 1:1, 1:2,",
+      "sourceLocator": "§3.3 Implementation Details (and §3.1.1: 'yielding k = 9 anchors at each sliding')",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Multi-task loss (Eq. 1): L({p_i},{t_i}) = (1/N_cls) Σ L_cls(p_i,p_i*) + λ (1/N_reg) Σ p_i* L_reg(t_i,t_i*)",
+      "sourceQuote": "\\displaystyle+\\lambda\\frac{1}{N_{\\mathit{reg}}}\\sum_{i}p^{*}_{i}L_{\\mathit{reg}}(t_{i},t^{*}_{i}).",
+      "sourceLocator": "§3.1.2, Eq. (1) (html LaTeX)",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Binary log-loss on objectness L_cls plus smooth-L1 regression loss L_reg on box deltas, activated only for positive anchors",
+      "sourceQuote": "means the regression loss is activated only for positive",
+      "sourceLocator": "§3.1.2",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "λ=10, N_cls=256 mini-batch, N_reg≈2400 anchor locations; λ=10 makes cls and reg terms roughly equal",
+      "sourceQuote": "by the number of anchor locations (i.e., Nreg ∼ 2, 400).",
+      "sourceLocator": "§3.1.2",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Anchor parameterisation (Eq. 2): t_x=(x−x_a)/w_a, t_y=(y−y_a)/h_a, t_w=log(w/w_a), t_h=log(h/h_a)",
+      "sourceQuote": "\\displaystyle=\\log(w/w_{\\textrm{a}}),\\quad t_{\\textrm{h}}=\\log(h/h_{\\textrm{a}}),",
+      "sourceLocator": "§3.1.2, Eq. (2) (html LaTeX)",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Centre offsets normalised by anchor size and width/height offsets in log space, relative to anchor centre (x_a, y_a), width w_a, and height h_a; parameterisation adopted from R-CNN (§3.1.2, Eq. 2)",
+      "sourceQuote": "eterizations of the 4 coordinates following [5]:",
+      "sourceLocator": "§3.1.2 (ref [5] = Girshick et al., R-CNN)",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "positive label if IoU > 0.7 with any ground-truth box or if the anchor has the highest IoU for a ground-truth box, negative if IoU < 0.3 for all ground-truth boxes (also sources.notes)",
+      "sourceQuote": "anchor that has an IoU overlap higher than 0.7 with",
+      "sourceLocator": "§3.1.2",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Four-step alternating optimisation (§3.2): (1) train RPN from ImageNet initialisation; (2) train Fast R-CNN detector on step-1 proposals; (3) fine-tune RPN with shared conv layers frozen; (4) fine-tune Fast R-CNN unique layers only",
+      "sourceQuote": "detector network to initialize RPN training, but we",
+      "sourceLocator": "§3.2, '4-Step Alternating Training'",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Approximate joint training converges to comparable accuracy 25–50% faster",
+      "sourceQuote": "reduces the training time by about 25-50% comparing",
+      "sourceLocator": "§3.2 (ii)",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Mini-batch: 256 anchors per image, up to 128 positive, remainder negative",
+      "sourceQuote": "ratio of up to 1:1. If there are fewer than 128 positive",
+      "sourceLocator": "§3.1.3",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Learning rate 0.001 for 60k mini-batches, 0.0001 for 20k; momentum 0.9; weight decay 0.0005 (§3.1.3)",
+      "sourceQuote": "for 60k mini-batches, and 0.0001 for the next 20k",
+      "sourceLocator": "§3.1.3",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "RPN training uses 60k + 20k mini-batches on PASCAL VOC (§3.1.3)",
+      "sourceQuote": "for 60k mini-batches, and 0.0001 for the next 20k",
+      "sourceLocator": "§3.1.3 Training RPNs",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "VGG-16 + 07+12 trainval → 73.2% mAP PASCAL VOC 2007 test at 300 proposals (Table III)",
+      "sourceQuote": "RPN+VGG, shared 300 07+12 73.2",
+      "sourceLocator": "Table 3 (cache numbers tables in Arabic numerals)",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "ZF backbone: 59 ms/image (17 fps) (Table V)",
+      "sourceQuote": "ZF RPN + Fast R-CNN 31 3 25 59 17 fps",
+      "sourceLocator": "Table 5",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "VGG-16 trained on COCO train achieves 42.1% mAP@0.5 and 21.5% mAP@[.5,.95] on COCO test-dev (42.7% / 21.9% when trained on trainval; Table XI) (also sources.notes)",
+      "sourceQuote": "Faster R-CNN RPN, 300 COCO train 41.5 21.2 42.1 21.5",
+      "sourceLocator": "Table 11; §4.2",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "ResNet-101 backbone raises COCO val mAP to 48.4% / 27.2%; with further orthogonal improvements, ResNet-101 Faster R-CNN was the basis of the 1st-place ILSVRC and COCO 2015 detection entries (§4.2) (also sources.notes)",
+      "sourceQuote": "set. With other improvements orthogonal to Faster R-",
+      "sourceLocator": "§4.2, 'Faster R-CNN in ILSVRC & COCO 2015 competitions'",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Backbone-agnostic: substituting ResNet-101 raises COCO val mAP@0.5 from 41.5% to 48.4% and mAP@[.5,.95] from 21.2% to 27.2% without architectural change (§4.2)",
+      "sourceQuote": "system increases the mAP from 41.5%/21.2% (VGG-",
+      "sourceLocator": "§4.2; Table 11; he2016-resnet Table 8",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Input: RGB image, shorter side resized to s = 600 px (§3.3)",
+      "sourceQuote": "is s = 600 pixels [2].",
+      "sourceLocator": "§3.3",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Backbone options: ZF (5 shareable conv layers, 256-d feature map) or VGG-16 (13 shareable conv layers, 512-d feature map)",
+      "sourceQuote": "[32] (ZF), which has 5 shareable convolutional layers",
+      "sourceLocator": "§3.1",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "RPN head slides a 3×3 conv window over the last shared conv map, producing 256-d (ZF) / 512-d (VGG-16) intermediate feature; two parallel 1×1 convs give 2k objectness logits and 4k box-delta outputs",
+      "sourceQuote": "denoted as k. So the reg layer has 4k outputs encoding",
+      "sourceLocator": "§3.1, §3.1.1",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "approximately 20 000 anchors on a 1000 × 600 image (§3.1.1, §3.3)",
+      "sourceQuote": "will be roughly 20000 (≈ 60 × 40 × 9) anchors in",
+      "sourceLocator": "§3.3",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "RPNHead code: Conv2d(C,C,3,padding=1) + ReLU, then 1×1 convs to 2k cls logits and 4k bbox deltas; comment 'Anchors decoded: t_x=(x−x_a)/w_a, t_w=log(w/w_a), etc. (Eq. 2)'",
+      "sourceQuote": "plemented with an n × n convolutional layer followed",
+      "sourceLocator": "§3.1",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "RPN proposals are ranked by objectness score, deduplicated with NMS at IoU 0.7, and the top 300 are forwarded to the Fast R-CNN head",
+      "sourceQuote": "at 0.7, which leaves us about 2000 proposal regions",
+      "sourceLocator": "§3.3 (NMS); Table 3 (300 proposals)",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "replacing external proposal methods such as Selective Search (~1.5 s CPU); candidate box generation becomes a 10 ms learned forward pass",
+      "sourceQuote": "depending on content (on average about 1.5s), and",
+      "sourceLocator": "§4.1 timing paragraph; Table 5; §1 ('is small (e.g., 10ms per image).')",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "eliminating any test-time coupling to image or filter pyramids; anchors as translation-invariant references eliminate the need for image or filter pyramids (§3.1.1)",
+      "sourceQuote": "or filter pyramid to predict regions of multiple scales,",
+      "sourceLocator": "§3.3 (and §3.1.1 'Multi-Scale Anchors as Regression References')",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "same ZF backbone, one-stage dense sliding-window variant trails by 4.8% mAP on PASCAL VOC 2007 (Table X; 58.7% two-stage vs 53.9% one-stage)",
+      "sourceQuote": "lower than the two-stage system (58.7%) by 4.8%.",
+      "sourceLocator": "§4.1, Table 10",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "λ varies mAP by ~1% across λ ∈ [1, 100] (Table IX)",
+      "sourceQuote": "impacted just marginally (by ∼ 1%) when λ is within",
+      "sourceLocator": "§4.1, Table 9",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Anchor templates are fixed at design time — using a single anchor per position (1 scale, 1 ratio) costs 3–4% mAP (Table VIII); a single ratio with 3 scales costs ~0.1%",
+      "sourceQuote": "drops by a considerable margin of 3-4%.",
+      "sourceLocator": "§4.1, Table 8",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Total stride on the last shared conv layer is 16 px for ZF/VGG-16; the paper notes accuracy may improve with a smaller stride (§3.3). The COCO experiments add a 64² anchor scale (§4.2).",
+      "sourceQuote": "and VGG nets on the last convolutional layer is 16",
+      "sourceLocator": "§3.3; §4.2",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Original MATLAB + Caffe release by the paper authors; the Python + Caffe port by co-author Girshick",
+      "sourceQuote": "rbgirshick/py-faster-rcnn (in Python).",
+      "sourceLocator": "§1 (code links); §3.1.3 ('Our implementation uses Caffe [38].')",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Long, Shelhamer, Darrell — The FCN formulation the RPN adopts.",
+      "sourceQuote": "model this process with a fully convolutional network",
+      "sourceLocator": "§3.1 (ref [7] = Long et al.)",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Krizhevsky, Sutskever, Hinton — (Source of the SGD momentum / weight-decay settings.)",
+      "sourceQuote": "momentum of 0.9 and a weight decay of 0.0005 [37].",
+      "sourceLocator": "§3.1.3 (ref [37] = Krizhevsky et al.)",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "He, Zhang, Ren, Sun — ResNet-101 backbone for the 2015 competition wins",
+      "sourceQuote": "[5] and COCO [26]. We adopt Faster R-CNN [32] as the de-",
+      "sourceLocator": "he2016-resnet §4.3 / Table 8",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "relation learned_alternative_of felzenszwalb-deformable-parts (confidence medium)",
+      "sourceQuote": "the feature maps. For example, in DPM [8], models",
+      "sourceLocator": "§3.1.1 'Multi-Scale Anchors as Regression References'",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "relation extended_by mask-rcnn (confidence high)",
+      "sourceQuote": "stance. The method, called Mask R-CNN, extends Faster",
+      "sourceLocator": "he2017-maskrcnn Abstract",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "relation feeds_into fpn (confidence high)",
+      "sourceQuote": "We adapt RPN by replacing the single-scale feature map",
+      "sourceLocator": "lin2017-fpn §4.1 (and §4: 'we make minimal modifications to the original systems of')",
+      "sourceId": "lin2017-fpn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Cross-boundary anchors are ignored during training (~6000 remain per image); including them prevents convergence. At test time cross-boundary proposals are clipped (§3.3).",
+      "sourceQuote": "the objective, and training does not converge.",
+      "sourceLocator": "§3.3",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "73.2% mAP ... at 5 fps (Tables III, V) — faster and more accurate than Selective Search + Fast R-CNN (Tables III, V)",
+      "sourceQuote": "VGG SS + Fast R-CNN 146 1510 174 1830 0.5 fps",
+      "sourceLocator": "Tables 3, 5",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Real-time figures (5–17 fps) are measured on a K40 GPU (Table V).",
+      "sourceQuote": "Table 5: Timing (ms) on a K40 GPU, except SS proposal is evaluated in a CPU.",
+      "sourceLocator": "Table 5",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "approximate joint training reduces wall-clock by 25–50% but ignores gradients w.r.t. proposal box coordinates, yet produces close results (§3.2)",
+      "sourceQuote": "this solution ignores the derivative w.r.t. the proposal",
+      "sourceLocator": "§3.2 (ii)",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c019",
+      "claim": "VGG-16: 198 ms/image (5 fps) total on K40 — RPN forward 10 ms, Fast R-CNN forward 188 ms (Table V)",
+      "sourceQuote": "VGG RPN + Fast R-CNN 141 10 47 198 5 fps",
+      "sourceLocator": "Table 5",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true,
+      "note": "Table gives conv 141, proposal 10, region-wise 47, total 198. 198−10 = 188 = 141 (shared conv) + 47 (region-wise): arithmetic correct, but the 188 ms includes the shared conv layers used by both RPN and detector, so 'Fast R-CNN forward' is a loose label."
+    },
+    {
+      "id": "c035",
+      "claim": "reducing anchor aspect ratios from 3 to 1 while keeping 3 scales costs only ~0.1% mAP (Table VIII)",
+      "sourceQuote": "aspect ratio (69.8%) is as good as using 3 scales with",
+      "sourceLocator": "§4.1, Table 8",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true,
+      "note": "69.9 − 69.8 = 0.1 percentage points; correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c041",
+      "claim": "implementations[] commits, licences (MIT, MIT, Apache-2.0), Detectron2 as the modern PyTorch reference, py-faster-rcnn 'dominant reference for years'",
+      "location": "frontmatter implementations; Implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "ren2015-faster",
+      "quoteVerified": null,
+      "note": "No cached source covers repo licences, commit SHAs, Detectron2, or adoption history; needs the repos themselves.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "Batch 8: first pass, two fix rounds, final check"
+}

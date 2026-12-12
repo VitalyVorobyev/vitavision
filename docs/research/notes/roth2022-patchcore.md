@@ -40,8 +40,8 @@ test time, each patch feature of a test image is matched to its nearest
 neighbour in the (subsampled) memory bank by L2 distance; the maximum such
 distance over all patches is the raw image anomaly score, which is then
 **reweighted** by how isolated the matched nominal feature itself is relative
-to its own neighbours in the memory bank (rewarding matches to nominal
-regions that are themselves rare/borderline). The same per-patch distances,
+to its own neighbours in the memory bank (a match to a nominal feature
+that is itself rare increases the anomaly score). The same per-patch distances,
 realigned to their spatial position and upsampled, give the segmentation map.
 
 # Assumptions
@@ -85,8 +85,8 @@ realigned to their spatial position and upsampled, give the segmentation map.
   resembles an anomaly; the authors note (b) is in principle addressable by
   giving the memory bank some domain adaptation, which PatchCore
   deliberately omits.
-- **False negatives** (23 total, Fig. S2): most commonly the anomaly *is*
-  localized in the per-patch score map but receives insufficient aggregate
+- **False negatives** (23 total, Fig. S2): a large part of the anomalies are
+  localized in the per-patch score map but receive insufficient aggregate
   weight to cross the image-level threshold; other causes are high nominal
   variance masking a real anomaly, and fine-grained anomalies that need
   higher input resolution than the evaluated 224×224 to be resolved; one
@@ -161,9 +161,7 @@ realigned to their spatial position and upsampled, give the segmentation map.
 - Don't use when: the inspected domain is far enough from natural-image
   statistics that frozen ImageNet features carry little useful signal and
   no adaptation stage is acceptable (the paper's own stated limitation); or
-  when hard real-time latency well below the ~0.17–0.6 s/image range
-  reported (Table 5) is required at large memory-bank scale without adding
-  approximate nearest-neighbour search.
+  when per-image latency well below the 0.17–0.6 s/image of Table 5 is required: coreset subsampling is the paper's main latency lever (0.17 s at 1%), and approximate nearest-neighbour search (IVFPQ on PatchCore-100%) reaches only 0.2 s (Table 5, §4.3).
 - Compared against (within this paper): SPADE, PaDiM (incl. the
   problem-specific-backbone `PaDiM*` variant), PatchSVDD, DifferNet,
   Mahalanobis-AD — none of these currently have Atlas source entries in
@@ -251,7 +249,7 @@ Primary source: this paper
   (PatchCore-10%) vs. PaDiM 92.1% (Table 3). Inference time 0.17–0.6 s/image
   depending on coreset percentage, faster than SPADE and competitive with
   PaDiM at equal/better accuracy (Table 5). Low-shot: matches prior SOTA
-  using ~1/5 of nominal training data (§4.5). Cross-dataset: MTD AUROC 97.9%
+  using ~1/5 of nominal training data (§4.5). MTD AUROC 97.9%
   (Table 6), mSTC pixelwise AUROC 91.8% (Table 6). Note the paper's own
   labeling inconsistency between prose and Table 1: §4.2 attributes the
   "2.1% error" figure to "PaDiM" in running text, but Table 1 attributes
@@ -381,10 +379,8 @@ Primary source: this paper
   — §4.5 para 2.
 - **Implementation details**: "implemented our models in Python 3.7 [51]
   and PyTorch [37]. Experiments are run on Nvidia Tesla V4 GPUs" —
-  Appendix A (note: "Tesla V4" is not an existing Nvidia GPU model name in
-  either the ar5iv HTML or pdftotext rendering of this paper; likely a
-  LaTeXML/OCR artifact of "V100" or "T4" — marked `?`, do not repeat as
-  fact without independent confirmation). "By default... PatchCore uses a
+  Appendix A (note: "Tesla V4" is not an existing Nvidia GPU model name; both the ar5iv HTML and pdftotext read "Tesla V4", so it is the paper's own text; do not repeat as
+  fact). "By default... PatchCore uses a
   WideResNet50-backbone [57]... Patch-level features are taken from feature
   map aggregation of the final outputs in blocks 2 and 3. For all nearest
   neighbour retrieval and distance computations, we use faiss [27]" —

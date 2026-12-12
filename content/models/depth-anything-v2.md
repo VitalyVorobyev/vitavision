@@ -7,7 +7,7 @@ domain: depth
 author: "Vitaly Vorobyev"
 difficulty: advanced
 arch_family: vit
-params: "ViT-S 25M / ViT-L 335M / ViT-G 1.3B (teacher)"
+params: "ViT-S 25M / ViT-L 335M / ViT-G 1.3B (teacher; also a student)"
 prerequisites: [monocular-depth-estimation, vit]
 sources:
   primary: yang2024-depth-anything-v2
@@ -19,8 +19,8 @@ sources:
 relations:
   - type: generalized_by
     target: depth-anything-3
-    confidence: high
-    caution: "DA3 generalizes DA2 to any-view geometry and surpasses it on monocular depth; DA2 is also DA3's distillation teacher."
+    confidence: medium
+    caution: "DA3 extends DA2's recipe to any-view geometry with a new larger synthetic teacher and surpasses it on monocular depth; DA2 remains a practical monocular baseline."
 implementations:
   - role: official
     repo: https://github.com/DepthAnything/Depth-Anything-V2
@@ -32,13 +32,13 @@ implementations:
 
 # Motivation
 
-Takes a single RGB image and produces a dense affine-invariant inverse depth map (disparity space). A separately released metric-depth variant — fine-tuned on Hypersim for indoor scenes and VKITTI2 for outdoor — adds absolute scale; the base model guarantees only relative ordinal correctness per image. The defining property is a **synthetic-only teacher with large-scale pseudo-labeling**: V1 trained on approximately 1.5M labeled real images whose sensor, stereo, and SfM annotations carry systematic noise on transparent objects, repetitive textures, and dynamic regions, producing over-smoothed and imprecise predictions. V2 eliminates this root cause by training the teacher exclusively on 595K synthetic images where every thin structure, reflective mirror, and transparent vase is annotated precisely from the graphics renderer, then running that teacher over 62M unlabeled real images to produce pseudo-labels that are simultaneously more diverse and more accurate than any real-world annotation.
+Takes a single RGB image and produces a dense affine-invariant inverse depth map (disparity space). A separately released metric-depth variant — fine-tuned on Hypersim for indoor scenes and VKITTI2 for outdoor — adds absolute scale; the base model's output is defined only up to an unknown per-image scale and shift in disparity. The defining property is a **synthetic-only teacher with large-scale pseudo-labeling**: V1 trained on about 1.5M labeled images (about 1.07M of them real: DIML, HRWSI, MegaDepth) whose sensor, stereo, and SfM annotations carry noise on transparent objects, repetitive textures, and dynamic regions, producing over-smoothed and imprecise predictions. V2 eliminates this root cause by training the teacher exclusively on 595K synthetic images where every thin structure, reflective mirror, and transparent vase is annotated precisely from the graphics renderer, then running that teacher over 62M unlabeled real images to produce pseudo-labels that are more fine-grained and complete than the manual labels of existing real datasets (Table 6, DIML).
 
 # Architecture
 
-**Family & shape.** DINOv2-pretrained ViT encoders — ViT-S (25M params), ViT-B, ViT-L (335M), and ViT-G (1.3B, teacher only) — coupled to a [DPT](/atlas/dpt) depth decoder inherited from V1. Input: single RGB image, shorter side resized to 518 during training (518 = 37 × 14 patches, matching DINOv2's patch size); aspect-ratio preserved and random-cropped to 518×518. Output: dense disparity map $d = 1/t$, normalised per image by scale and shift to remove absolute depth ambiguity — the same affine-invariant formulation as MiDaS and V1.
+**Family & shape.** DINOv2-pretrained ViT encoders — ViT-S (25M params), ViT-B, ViT-L (335M), and ViT-G (1.3B, the teacher; a ViT-G student is also released) — coupled to a [DPT](/atlas/dpt) depth decoder inherited from V1. Input: single RGB image, shorter side resized to 518 during training (518 = 37 × 14 patches, matching DINOv2's patch size); aspect-ratio preserved and random-cropped to 518×518. Output: dense disparity map $d = 1/t$, normalised per image by scale and shift to remove absolute depth ambiguity — the same affine-invariant formulation as MiDaS and V1.
 
-**Blocks.** The encoder is a standard DINOv2 ViT with 14-pixel patch embeddings and no architectural modification. The DPT decoder fuses multi-scale encoder features into a dense prediction head. Architecture is identical to V1; all improvement over V1 comes from the data recipe.
+**Blocks.** The encoder is a standard DINOv2 ViT with 14-pixel patch embeddings and no architectural modification. The DPT decoder fuses multi-scale encoder features into a dense prediction head. The decoder and encoder family are unchanged from V1; the gains come from the data recipe plus scaling the teacher to ViT-G.
 
 **Training.** Three stages define the V2 recipe:
 
@@ -52,10 +52,10 @@ Takes a single RGB image and produces a dense affine-invariant inverse depth map
 flowchart LR
   Syn["595K synthetic images"] --> Teacher["DINOv2-G teacher"]
   Teacher --> PL["62M pseudo-labels"]
-  PL --> Student["ViT-S/B/L students"]
+  PL --> Student["ViT-S/B/L/G students"]
 ```
 
-**Evaluation — DA-2K benchmark.** V2 introduces DA-2K: 2K high-resolution images (~1500×2000), 2K sparse relative-depth pixel-pair annotations, eight scenario categories (Indoor, Outdoor, Non-real, Transparent/Reflective, Adverse style, Aerial, Underwater, Object). Annotation uses SAM to generate candidate pairs; four depth models vote; human annotators triple-check disagreed pairs. Existing benchmarks (NYU-D, KITTI) contain noisy annotations that penalise better models and do not reflect V2's fine-grained gains (Figure 8 shows incorrect mirror and thin-structure depths in NYU-D).
+**Evaluation — DA-2K benchmark.** V2 introduces DA-2K: 1K high-resolution images (~1500×2000), 2K sparse relative-depth pixel-pair annotations, eight scenario categories (Indoor, Outdoor, Non-real, Transparent/Reflective, Adverse style, Aerial, Underwater, Object). Annotation uses SAM to generate candidate pairs; four depth models vote; human annotators triple-check disagreed pairs. Existing benchmarks (NYU-D, KITTI) contain noisy annotations that penalise better models and do not reflect V2's fine-grained gains (Figure 8 shows incorrect mirror and thin-structure depths in NYU-D).
 
 **Complexity.** ViT-S: 25M params, 60 ms per image on V100. ViT-L: 335M params, 213 ms. ViT-G (teacher): 1.3B params. Test-time 2× or 4× resolution upscaling further improves sharpness with no retraining (§B.8).
 
@@ -67,9 +67,9 @@ Official PyTorch release under Apache-2.0 code; note the weights-license split: 
 
 **Novelty.**
 
-- Identifies **labeled real-image noise as the root cause** of V1's over-smoothed predictions, not the architecture or model scale — and resolves it structurally by substituting synthetic labels for all real labels in the teacher stage. Depth Anything V1 and MiDaS both train on real labeled images and inherit their systematic annotation failures.
+- Identifies **labeled real-image noise as the root cause** of V1's over-smoothed predictions, not the discriminative architecture — and resolves it structurally by substituting synthetic labels for all real labels in the teacher stage. Depth Anything V1 and MiDaS both train on real labeled images and inherit their systematic annotation failures.
 - Demonstrates that **pseudo-labels from a synthetic-trained teacher outperform human-annotated real labels**: Table 6 shows pseudo-labels beat DIML manual annotations on every metric.
-- Establishes that **DINOv2-G is uniquely capable of synthetic-to-real transfer** among tested backbone families (BEiT-L, SAM-L, SynCLR-L, DINOv2-S/B/L all fail when trained purely on synthetic depth data; only DINOv2-G achieves satisfying transfer — Table 13).
+- Establishes that **DINOv2-G is uniquely capable of synthetic-to-real transfer** among tested backbone families (BEiT-L, SAM-L, SynCLR-L, DINOv2-S/B/L all fail when trained purely on synthetic depth data; only DINOv2-G achieves satisfying transfer — Figure 5, §3).
 
 **Strengths.**
 
@@ -79,10 +79,11 @@ Official PyTorch release under Apache-2.0 code; note the weights-license split: 
 
 **Limitations.**
 
-- The base model outputs relative affine-invariant depth; absolute metric depth requires a separate fine-tuning step on domain-specific data (Hypersim / VKITTI2), inheriting synthetic biases.
+- The base model outputs relative affine-invariant depth; absolute metric depth requires a separate fine-tuning step on domain-specific data (Hypersim / VKITTI2).
 - ViT-B, ViT-L, and ViT-G pretrained weights are licensed **CC-BY-NC-4.0**, prohibiting commercial deployment; only ViT-S carries an Apache-2.0 weights license. This split is stated in the GitHub repository README only, not in the paper — confirm before use (?).
-- Sky and human-head depth remain occasional failure cases even after pseudo-labeling; these scene patterns are absent from the synthetic training distribution and not fully covered by the 62M real images (§D).
-- Later generalised by Depth Anything 3, which uses DA2 as its distillation teacher and surpasses it on monocular depth benchmarks while extending to any-view geometry.
+- Sky and human-head depth are failure cases of the synthetic-only DINOv2-G teacher; pseudo-labeled real images are the paper's fix (Figure 6, §4). §D lists other limitations: training on 62M images is computationally heavy, and the synthetic sets are not diverse enough.
+- On the conventional zero-shot benchmarks (KITTI, NYU-D, Sintel, ETH3D, DIODE) V2 is only comparable to V1, slightly worse on two datasets (§7.2, Table 2); its advantage shows on DA-2K and in qualitative detail. DA-2K figures are relative-order accuracy on 2K pixel pairs, selected partly by disagreement among four models, and do not replace dense benchmarks (§6.2).
+- Later generalised by Depth Anything 3, which follows DA2's teacher–student recipe with a new, larger synthetic-trained teacher and surpasses it on monocular depth benchmarks while extending to any-view geometry.
 
 # References
 

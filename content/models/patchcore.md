@@ -37,8 +37,8 @@ sources:
     "PaDiM" where Table 1 says "PaDiM*" (the backbone-selected variant).
     The page attributes it as the table does.
 
-    "Nvidia Tesla V4" in Appendix A is an OCR artifact of the cached PDF
-    and is not repeated as fact anywhere on the page.
+    "Nvidia Tesla V4" (Appendix A) is the paper's own text and names no
+    real GPU model; the page does not repeat it as fact.
 implementations:
   - role: official
     repo: https://github.com/amazon-science/patchcore-inspection
@@ -53,7 +53,7 @@ implementations:
 ---
 # Motivation
 
-PatchCore performs cold-start visual anomaly detection: it fits a detector using only nominal (defect-free) example images of a fixed product or scene category, with no anomalous examples and no fine-tuning on the target domain. Input: an RGB image, resized to 256×256 and center-cropped to 224×224 for the standard configuration. Output: a scalar image-level anomaly score and a same-resolution pixel-level anomaly segmentation map. The defining property is that PatchCore is training-free: the ImageNet-pretrained backbone weights are never updated, and there is no learned detection head. The only fitting step is a single forward pass over the nominal training images that populates a memory bank of patch features, followed by a deterministic, non-gradient coreset-selection step over that bank. Adding a new product category costs one forward pass over its nominal images, not a training run.
+PatchCore performs cold-start visual anomaly detection: it fits a detector using only nominal (defect-free) example images of a fixed product or scene category, with no anomalous examples and no fine-tuning on the target domain. Input: an RGB image, resized to 256×256 and center-cropped to 224×224 for the standard configuration. Output: a scalar image-level anomaly score and a same-resolution pixel-level anomaly segmentation map. The defining property is that PatchCore is training-free: the ImageNet-pretrained backbone weights are never updated, and there is no learned detection head. The only fitting step is a single forward pass over the nominal training images that populates a memory bank of patch features, followed by a deterministic, non-gradient coreset-selection step over that bank. Adding a new product category costs one forward pass over its nominal images, not a training run. The 256→224 centre crop discards image borders: PatchCore's error analysis lists one miss caused by cropping out the anomalous region (Supp. C.4), and EfficientAD disables custom cropping as it "implies knowledge about the anomalies in the test set" (Batzner et al., §4).
 
 # Architecture
 
@@ -140,28 +140,28 @@ Official PyTorch repository from the paper's Amazon Science authors; a community
 - PatchCore requires no training on the target domain: a single forward pass over nominal images populates the memory bank, and coreset selection is a deterministic, non-gradient step — in contrast to density-estimation methods that fit a per-position statistical model to pretrained features (PaDiM) or to student-teacher ensembles that require gradient-based training (Uninformed Students).
 - Locally aware, mid-level patch features avoid both extremes the paper argues against: the deepest backbone layer is biased toward ImageNet-classification semantics and loses localized detail, while a too-shallow layer lacks semantic abstraction.
 - Greedy minimax-facility-location coreset subsampling, made tractable by a Johnson–Lindenstrauss random projection, replaces naive random subsampling of the memory bank — random subsampling loses significant information and can miss entire clusters of a multi-modal feature distribution.
-- The nearest-neighbour anomaly score is reweighted by how isolated the matched memory-bank feature is among its own neighbours, rewarding matches to nominal regions that are themselves rare or borderline.
+- The nearest-neighbour anomaly score is reweighted by how isolated the matched memory-bank feature is among its own neighbours, a match to a nominal feature that is itself rare increases the anomaly score.
 
 **Strengths.**
 
 - Image-level AUROC up to 99.6% on the three-backbone ensemble configuration (Table 4); 99.1%/99.0%/99.0% at 25%/10%/1% coreset subsampling with the default single WideResNet-50 backbone (Table 1) — beating the next-best competitor PaDiM* at 97.9%, a reduction in error from 2.1% to 0.9%, a 57% relative reduction as stated in §4.2. That §4.2 passage labels the comparison figure "PaDiM" in prose, while Table 1 attributes the same number to the backbone-selected "PaDiM*" variant specifically; this page follows the table's label.
 - Matches prior state of the art using about one-fifth of the full nominal training set, and stays competitive down to 1–5 shots (§4.5) — a genuine advantage when only a handful of nominal images exist for a new category.
 - Pixel-level AUROC 98.1% (PatchCore-25%) versus PaDiM's 97.5% (Table 2); PRO 93.5% (PatchCore-10%) versus PaDiM's 92.1% (Table 3).
-- Position-agnostic shared memory bank tolerates size-varying inputs: it applies directly to the Magnetic Tile Defects dataset, whose images vary in size, where spatially-rigid patch-position-indexed models like PaDiM cannot be applied directly (§4.6). Cross-dataset AUROC 97.9% on MTD and pixelwise AUROC 91.8% on mSTC (Table 6).
+- Position-agnostic shared memory bank tolerates size-varying inputs: it applies directly to the Magnetic Tile Defects dataset, whose images vary in size, where spatially-rigid patch-position-indexed models like PaDiM cannot be applied directly (§4.6). Image AUROC 97.9% on MTD and pixelwise AUROC 91.8% on mSTC (Table 6; mSTC with hierarchy levels 3+4).
 
 **Limitations.**
 
 - Accuracy is bounded by how well the frozen ImageNet-pretrained backbone transfers to the inspected domain; PatchCore performs no target-domain feature adaptation. The paper states this directly as its own core limitation.
-- The image-level score is a max over per-patch distances (Eq. 6). Most of the paper's own false negatives are anomalies that are visible in the per-patch score map but whose aggregate contribution does not cross the image-level threshold.
+- The image-level score is the reweighted maximum patch distance (Eqs. 6-7). Of the 23 false negatives at the F1-optimal threshold, a large part are anomalies localised in the score map but with too little weight to cross the image-level threshold (Supp. C.4).
 - Random subsampling of the memory bank loses significant information and can miss whole clusters of a multi-modal feature distribution; greedy coreset selection is required, adding an extra offline step relative to a naive memory bank.
 - The Johnson–Lindenstrauss target dimensionality $d^*$ and the reweighting neighbourhood size $b$ are defined but never assigned numeric defaults in the paper, leaving both hyperparameters unspecified for reproduction.
-- Inference time is 0.17–0.6 s per image depending on coreset percentage (Table 5) — far from real-time relative to detectors with a fixed-cost forward pass.
+- Per-image inference time is 0.17–0.6 s on the authors' GPU (Table 5); on an RTX A6000, EfficientAD measures PatchCore at 32 ms vs 2.2–4.5 ms for EfficientAD (Batzner et al., Table 1).
 
 ## When to choose PatchCore over EfficientAD
 
-On MVTec AD, the two methods are close under each paper's own clean-protocol evaluation. PatchCore reaches 99.1% image-level AUROC at its single-backbone default configuration and 99.6% with a three-backbone ensemble (Table 4 of Roth et al.). EfficientAD reports 98.8% (EfficientAD-S) and 99.1% (EfficientAD-M) under its early-stopping-disabled, methodologically clean protocol (Table 2 of Batzner et al.). Beyond MVTec AD, EfficientAD's own combined benchmark — spanning MVTec AD, VisA, and MVTec LOCO, and covering both structural and logical anomaly types — names AST, not PatchCore, as its closest competitor: "the second-best method." That ranking places PatchCore below both EfficientAD and AST on that broader, mixed-anomaly-type evaluation.
+On MVTec AD, the two methods are close. Under EfficientAD's uncropped evaluation (Batzner et al., Table 2), MVTec AD AU-ROC is 98.7% for PatchCore, 99.3% for the PatchCore ensemble, 98.8% for EfficientAD-S and 99.1% for EfficientAD-M. PatchCore's own 99.1% (Roth et al., Table 1) uses a 224-px centre crop of 256-px images; its 99.6% (Table 4) is a three-backbone ensemble at 320-px input. Beyond MVTec AD, EfficientAD's own combined benchmark — spanning MVTec AD, VisA, and MVTec LOCO, and covering both structural and logical anomaly types — names AST, not PatchCore, as its closest competitor: "the second-best method." That ranking places PatchCore below both EfficientAD and AST on that broader, mixed-anomaly-type evaluation.
 
-EfficientAD is also decisively faster: 2.2 ms (EfficientAD-S) and 4.5 ms (EfficientAD-M) per image on an RTX A6000 at batch size 1 (Table 1 of Batzner et al.), against PatchCore's reported 0.17–0.6 s per image (Table 5 of Roth et al., coreset-percentage-dependent; the source paper does not reliably state the GPU used, so the two latency figures are not measured on a common, confirmed hardware basis).
+EfficientAD is also decisively faster: 2.2 ms (EfficientAD-S) and 4.5 ms (EfficientAD-M) per image on an RTX A6000 at batch size 1 (Table 1 of Batzner et al.), against 32 ms for PatchCore and 148 ms for the PatchCore ensemble on the same GPU and batch size (Table 1 of Batzner et al.).
 
 PatchCore's advantage is deployment cost, not accuracy or speed. EfficientAD requires roughly twenty minutes of training per new scenario, chiefly so its autoencoder can learn that scenario's logical constraints. PatchCore's equivalent step is a forward pass over the category's nominal images plus deterministic coreset selection — no gradient updates. Choose PatchCore over EfficientAD when new product or scene categories are added frequently and a per-category training run is operationally undesirable, or when only a handful of nominal images exist for a new category — PatchCore matches prior state of the art at about one-fifth of the full nominal training set and stays competitive down to 1–5 shots. Choose EfficientAD when best accuracy across a broad, mixed structural-and-logical-anomaly benchmark or a strict low-millisecond latency budget is the priority.
 

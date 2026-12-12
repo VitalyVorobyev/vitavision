@@ -1,0 +1,662 @@
+{
+  "slug": "detr",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "b8cc2a6e60f4e6ff13a8499795836831177fbae5e20b6c80fd70465255eadf98",
+  "sources": [
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.txt",
+      "cacheHash": "419157a1a3add8a8250698c7e9bdb24d99664b8eadcdf085021eca29622d0d67"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.html",
+      "cacheHash": "e52115fc50525e7271b509028806dac66155a5dd593b7a2990bf7c0bef4db4ca"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.pdf",
+      "cacheHash": "d4b846bd44896e1d21527f48eddc422c263c9a4f8a3fa4be249750956882698d"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.txt",
+      "cacheHash": "0f1be1d5737f27511355591fc9e1aca3946715bc647b2e15b12f539d499b0257"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.html",
+      "cacheHash": "f985001547df5c5d0246c0bbf0e6f2a1c1ae9d44acd72fe790a67fb067bef998"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.pdf",
+      "cacheHash": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+    },
+    {
+      "id": "kirillov2023-sam",
+      "cacheFile": "docs/papers/.cache/kirillov2023-sam.txt",
+      "cacheHash": "9b25206de5d1dda71e5243324d31705830e2128aed188f0f73235df76a732d58"
+    },
+    {
+      "id": "kirillov2023-sam",
+      "cacheFile": "docs/papers/.cache/kirillov2023-sam.pdf",
+      "cacheHash": "77992e7a518edcaf5200a750299b98f99de051066f7c1dac357e6baf8ce068bb"
+    },
+    {
+      "id": "cheng2022-mask2former",
+      "cacheFile": "docs/papers/.cache/cheng2022-mask2former.txt",
+      "cacheHash": "35e1849e2b9d6045eb2c2b304abd688d6ec99938639a76f43df0dbb704316abf"
+    },
+    {
+      "id": "cheng2022-mask2former",
+      "cacheFile": "docs/papers/.cache/cheng2022-mask2former.html",
+      "cacheHash": "2b422e5d97dfde027602917cebff29ca635193c8b6775bc8563f0e237d4e509a"
+    },
+    {
+      "id": "cheng2022-mask2former",
+      "cacheFile": "docs/papers/.cache/cheng2022-mask2former.pdf",
+      "cacheHash": "a360185a7682efb920247c916c448555a5262e3c52e0710192626592ea267d6f"
+    },
+    {
+      "id": "robinson2025-rf-detr",
+      "cacheFile": "docs/papers/.cache/robinson2025-rf-detr.txt",
+      "cacheHash": "7003fbe3febd981654ed7a4c7917a9993e1da431b85a29d21d6c9a62aaf4e798"
+    },
+    {
+      "id": "robinson2025-rf-detr",
+      "cacheFile": "docs/papers/.cache/robinson2025-rf-detr.html",
+      "cacheHash": "7b6630dea46b8bf6025045e0c7cabbefecbfd518ce720029881a3cf84cf672a7"
+    },
+    {
+      "id": "robinson2025-rf-detr",
+      "cacheFile": "docs/papers/.cache/robinson2025-rf-detr.pdf",
+      "cacheHash": "803f2189de2f705a5a7906537cb9ca93448a5352979e505cbd00e86ea5c9505f"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 59,
+    "derived": 9,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "End-to-end object detector that recasts detection as direct set prediction",
+      "sourceQuote": "We streamline the training pipeline by viewing object detection as a direct set prediction problem.",
+      "sourceLocator": "Sec. 1 Introduction",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "CNN backbone (ResNet-50/101) extracts H/32 x W/32 feature map ... f in R^{C x H x W} where C = 2048, H = H0/32, W = W0/32 (§3.2.1)",
+      "sourceQuote": "Typical values we use are C = 2048",
+      "sourceLocator": "Sec. 3.2 Backbone (ar5iv 3.2.1)",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "transformer encoder-decoder with 6+6 layers ... 1x1 conv projects to d = 256 ... 8 heads",
+      "sourceQuote": "model with 6 transformer and 6 decoder layers of width 256 with 8 attention heads",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "N = 100 learned object queries",
+      "sourceQuote": "All models were trained with N = 100 decoder query slots.",
+      "sourceLocator": "App. A.4 Losses",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "bipartite-matching loss via Hungarian algorithm eliminates anchor boxes, region proposals, and NMS",
+      "sourceQuote": "DETR simplifies the detection pipeline by dropping multiple hand-designed components that encode prior knowledge, like spatial anchors or non-maximal suppression",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Comparable COCO AP to Faster R-CNN at simpler pipeline; better large-object AP, worse small-object AP",
+      "sourceQuote": "having lower APS but greatly improved APL",
+      "sourceLocator": "Table 1 caption",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "params: 41M (DETR R50), 60M (DETR R101); flops: 86 GFLOPs (DETR R50), 152 GFLOPs (DETR R101); DETR-R101: 60 M params, 152 GFLOPs, 20 FPS",
+      "sourceQuote": "DETR-R101 152/20 60M 43.5 63.8 46.4 21.9 48.0 61.8",
+      "sourceLocator": "Table 1",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "DETR (R50): 42.0 AP, 20.5 AP_S, 45.8 AP_M, 61.1 AP_L; 41M params, 86 GFLOPs, 28 FPS",
+      "sourceQuote": "DETR 86/28 41M 42.0 62.4 44.2 20.5 45.8 61.1",
+      "sourceLocator": "Table 1",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "DETR-DC5 (R50): 43.3 AP, 22.5 AP_S; 41M params, 187 GFLOPs, 12 FPS",
+      "sourceQuote": "DETR-DC5 187/12 41M 43.3 63.1 45.9 22.5 47.3 61.1",
+      "sourceLocator": "Table 1",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "DETR (R101): 43.5 AP; 60M params. DETR-DC5 (R101): 44.9 AP; 60M params.",
+      "sourceQuote": "DETR-DC5-R101 253/10 60M 44.9 64.7 47.7 23.7 49.5 62.3",
+      "sourceLocator": "Table 1",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Faster R-CNN-R50-FPN+ (9× schedule, ~109 epochs, + GIoU + random crop): 42.0 AP, 26.6 AP_S, 45.4 AP_M, 53.4 AP_L; 42M params, 180 GFLOPs.",
+      "sourceQuote": "Faster RCNN-FPN+ 180/26 42M 42.0 62.1 45.5 26.6 45.4 53.4",
+      "sourceLocator": "Table 1",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Faster R-CNN-R101-FPN+ (9× schedule): 44.0 AP, 27.2 AP_S.",
+      "sourceQuote": "Faster RCNN-R101-FPN+ 246/20 60M 44.0 63.9 47.8 27.2 48.1 56.0",
+      "sourceLocator": "Table 1",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "1×1 conv projects to d=256 channels; flatten to HW tokens",
+      "sourceQuote": "of the high-level activation map f from C to a smaller dimension d",
+      "sourceLocator": "Sec. 3.2 Transformer encoder",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "fixed 2D sinusoidal positional encoding",
+      "sourceQuote": "We adopt a generalization of the original Transformer [47] encoding to the 2D case [31].",
+      "sourceLocator": "App. A.4 Spatial positional encoding",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "fixed sinusoidal positional encodings are added before every self-attention layer (§3.2.2)",
+      "sourceQuote": "positional encodings [31,3] that are added to the input of each attention layer",
+      "sourceLocator": "Sec. 3.2 Transformer encoder (ar5iv 3.2.2)",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Three main components (§3.2): a CNN backbone, an encoder-decoder transformer (preceded by a 1×1 projection), and FFN prediction heads.",
+      "sourceQuote": "contains three main components, which we describe below: a CNN backbone to",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "the queries are N = 100 learnable positional embeddings added at every decoder attention layer; the decoder input itself is initialised to zero (App. A.3)",
+      "sourceQuote": "Then, the decoder receives queries (initially set to zero),",
+      "sourceLocator": "App. A.3",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Transformer decoder: 6 layers, takes N=100 learnable object queries as positional embeddings",
+      "sourceQuote": "learnt positional encodings that we refer to as object queries",
+      "sourceLocator": "Sec. 3.2 Transformer decoder",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "decoding is non-autoregressive — all N queries are transformed in parallel across 6 decoder layers",
+      "sourceQuote": "our model decodes the N objects in parallel at each decoder layer",
+      "sourceLocator": "Sec. 3.2 Transformer decoder",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Each query attends to all encoder tokens via cross-attention and to all other queries via self-attention",
+      "sourceQuote": "Using self- and encoder-decoder attention over these embeddings,",
+      "sourceLocator": "Sec. 3.2 Transformer decoder",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Auxiliary decoding losses are applied at every decoder layer with shared FFN weights (§3.2.5)",
+      "sourceQuote": "We add prediction FFNs and Hungarian loss after each decoder layer. All predictions FFNs share their parameters.",
+      "sourceLocator": "Sec. 3.2 Auxiliary decoding losses",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "DETRDecoderLayer code: self-attn with q = queries + query_pos as Q,K and un-encoded queries as V; cross-attn with Q = queries + query_pos, K = memory + memory_pos, V = memory; post-LayerNorm after each sublayer; ReLU FFN",
+      "sourceQuote": "after adding the query and key positional encodings [7]",
+      "sourceLocator": "App. A.1 Eq. (7); Fig. 10",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "a shared 3-layer MLP (hidden dimension d = 256, ReLU activations) predicts a normalized bounding box (c_x, c_y, w, h) via a sigmoid output, and a linear layer with softmax predicts the class label over K + 1 classes including the special 'no-object' class",
+      "sourceQuote": "by a 3-layer perceptron with ReLU activation function",
+      "sourceLocator": "Sec. 3.2 Prediction feed-forward networks",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Output: ... a class-probability vector over K+1 classes (including the special 'no-object' class)",
+      "sourceQuote": "self.linear_class = nn.Linear(hidden_dim, num_classes + 1)",
+      "sourceLocator": "App. A.6 Listing 1",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Input: RGB image x_img in R^{3 x H0 x W0} (variable size, batches zero-padded to a shared spatial extent)",
+      "sourceQuote": "The input images are batched together, applying 0-padding adequately to ensure",
+      "sourceLocator": "Sec. 3.2 footnote 2",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "normalized box (c_x, c_y, w, h) in [0,1]^4; predictions matched to ∅ for unfilled slots",
+      "sourceQuote": "The FFN predicts the normalized center coordinates, height and width of the box w.r.t. the input image",
+      "sourceLocator": "Sec. 3.2 Prediction FFNs",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "sigma_hat = argmin_{sigma in S_N} sum_{i=1}^N L_match(y_i, y_hat_sigma(i)); ground truth padded to size N with ∅",
+      "sourceQuote": "This optimal assignment is computed efficiently with the Hungarian algorithm",
+      "sourceLocator": "Sec. 3.1 Eq. (1)",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Matching cost combines class probability + box L1 + box GIoU",
+      "sourceQuote": "In the matching cost we use probabil-",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "L_Hungarian = sum_i [ -log p_hat_{sigma_hat(i)}(c_i) + 1_{c_i != ∅}( lambda_L1 ||b_i - b_hat||_1 + lambda_GIoU L_GIoU(b_i, b_hat) ) ]",
+      "sourceQuote": "a linear combination of a negative log-likelihood for class prediction and a box loss",
+      "sourceLocator": "Sec. 3.1 Eq. (2); L_box defined in Sec. 3.1 / App. A.2 Eq. (9)",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "No-object class weight ×0.1 for class imbalance.",
+      "sourceQuote": "down-weight the log-probability term when ci = ∅ by a factor 10 to account for",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "COCO 2017 detection (118k train, 5k val)",
+      "sourceQuote": "containing 118k training images and 5k validation",
+      "sourceLocator": "Sec. 4 Dataset",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "AdamW with transformer LR 10^-4, backbone LR 10^-5, weight decay 10^-4",
+      "sourceQuote": "We train the transformer with a learning rate of 10−4",
+      "sourceLocator": "Sec. 4 Technical details; App. A.4",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Batch size 64 across 16 V100 GPUs. The default schedule trains for 300 epochs with a ×0.1 LR drop at epoch 200 (~3 days on 16 V100s)",
+      "sourceQuote": "takes 3 days, with 4 images per GPU (hence a total batch size of 64)",
+      "sourceLocator": "Sec. 4 Technical details",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "an extended 500-epoch schedule drops at epoch 400 and adds ~1.5 AP",
+      "sourceQuote": "with learning rate drop after 400 epochs. This schedule adds 1.5 AP compared",
+      "sourceLocator": "Sec. 4 Technical details",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "random scale (shortest side 480–800 px, longest ≤ 1333 px)",
+      "sourceQuote": "side is at least 480 and at most 800 pixels while the longest at most 1333",
+      "sourceLocator": "Sec. 4 Technical details",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "random crop (+1 AP)",
+      "sourceQuote": "by approximately 1 AP. Specifically, a train image is cropped with",
+      "sourceLocator": "Sec. 4 Technical details",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Dropout 0.1 in all transformer components",
+      "sourceQuote": "dropout of 0.1 is applied after every multi-head attention and FFN before layer",
+      "sourceLocator": "App. A.4 Transformer",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Headline metric on COCO val: DETR-R50 reaches 42.0 AP at 500 epochs, matching Faster R-CNN-R50-FPN+ at 42.0 AP (Table 1, §4.1)",
+      "sourceQuote": "achieves 40.6 and 42.0 AP on short and long schedules respectively",
+      "sourceLocator": "Sec. 4.2; Table 1",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "incurs ~16× encoder self-attention cost and ~2× total FLOPs ... DETR-DC5's stride-16 backbone quadruples the token count, producing 16× higher encoder attention cost and 2× total FLOPs",
+      "sourceQuote": "objects, at the cost of a 16x higher cost in the self-attentions of the encoder,",
+      "sourceLocator": "Sec. 4 Technical details",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "attributed to global encoder self-attention where every spatial token attends to every other (§1, §5)",
+      "sourceQuote": "a result likely enabled by the non-local computations of the transformer",
+      "sourceLocator": "Sec. 1 (also Sec. 5 Conclusion)",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "The stride-32 feature map gives small objects very few spatial tokens in the encoder (small-object disadvantage from the coarse single-scale feature map)",
+      "sourceQuote": "increases the resolution by a factor of two, thus improving performance for small",
+      "sourceLocator": "Sec. 4 Technical details",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Quadratic encoder self-attention cost O((HW)^2)",
+      "sourceQuote": "Every self-attention in the encoder has complex",
+      "sourceLocator": "App. A.3 Computational complexity",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Fixed cap of N = 100 predictions per image: images with more than N objects will silently miss detections. COCO has up to 63 instances per image (§4.0.1)",
+      "sourceQuote": "There are 7 instances per image on average, up to 63 instances in a single",
+      "sourceLocator": "Sec. 4 Dataset; App. A.5",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "In the paper's synthetic test DETR detects all instances only up to ~50 per image and finds ~30 on average when 100 are present (App. A.5).",
+      "sourceQuote": "when the image contains all 100 instances, the model only detects 30 on average",
+      "sourceLocator": "App. A.5 Increasing the number of instances; Fig. 12",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "This replaces the non-unique assignment + NMS pipeline of Faster R-CNN and one-stage detectors such as RetinaNet (§2.3).",
+      "sourceQuote": "detectors [37,23,53] use non-unique assignment rules between ground truth and",
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Transformer encoder-decoder applied to detection as a complete end-to-end pipeline ... decoder uses N = 100 learnable object queries decoded non-autoregressively, a structural departure from autoregressive transformers",
+      "sourceQuote": "DETR are the conjunction of the bipartite matching loss and transformers with",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Zero spatial hyperparameters ... the object queries learn implicit spatial distributions from data (§4.3, Fig. 7)",
+      "sourceQuote": "each slot learns to specialize on certain areas and box sizes with several operating",
+      "sourceLocator": "Sec. 4.3 Fig. 7",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Natural extension to panoptic segmentation via a small segmentation head trained on top of frozen DETR (§5)",
+      "sourceQuote": "we train DETR for boxes only, then freeze all the weights and train only the mask",
+      "sourceLocator": "Sec. 4.4",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Panoptic segmentation extension (§4.4): per-query mask head produces binary masks; argmax across queries gives panoptic output. 45.1 PQ with DETR-R101 (43.4 with R50) on COCO panoptic val (Table 5).",
+      "sourceQuote": "DETR-R101 R101 45.1 79.9 55.5 50.5 80.9 61.7 37.0 78.5 46.0 33.0",
+      "sourceLocator": "Sec. 4.4 Table 5",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Extends to panoptic segmentation by adding a mask head on top of a frozen DETR (§4.4).",
+      "sourceQuote": "we train DETR for boxes only, then freeze all the weights and train only the mask",
+      "sourceLocator": "Sec. 4.4",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Conceptual simplicity: the detector is fully end-to-end ... with no anchor boxes, no NMS, no RPN",
+      "sourceQuote": "once, and is trained end-to-end with a set loss function which performs bipar-",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Official PyTorch release from Facebook AI (repo https://github.com/facebookresearch/detr, framework pytorch)",
+      "sourceQuote": "We provide code and pretrained models to reproduce our experiments at",
+      "sourceLocator": "Sec. 4 (and abstract)",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "SAM's mask decoder two-way cross-attention is inspired by DETR and MaskFormer.",
+      "sourceQuote": "This design, inspired by [13, 19], employs a",
+      "sourceLocator": "SAM §3 Mask decoder",
+      "sourceId": "kirillov2023-sam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Mask2Former inherits DETR's set-prediction objective via MaskFormer; it replaces DETR's zero-initialised query features with learnable, supervised ones (§3.2.3).",
+      "sourceQuote": "query features are directly supervised before being used in",
+      "sourceLocator": "Mask2Former App. (Learnable queries); §3.2.3",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "relation compared_with faster-rcnn (confidence high)",
+      "sourceQuote": "COCO [24], against a very competitive Faster R-CNN baseline [37]",
+      "sourceLocator": "Sec. 1; Table 1",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "relation feeds_into sam (confidence medium)",
+      "sourceQuote": "This design, inspired by [13, 19], employs a",
+      "sourceLocator": "SAM §3 Mask decoder",
+      "sourceId": "kirillov2023-sam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "relation feeds_into rf-detr (confidence high)",
+      "sourceQuote": "In contrast, DETR (Carion et al., 2020) removes hand-crafted components like NMS and",
+      "sourceLocator": "RF-DETR §2 Related work",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "relation feeds_into mask2former (confidence high)",
+      "sourceQuote": "DETR [5], each segment in an image can be represented as",
+      "sourceLocator": "Mask2Former §3",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "AP is computed with an inference trick: slots predicting 'no object' are overridden with their second-highest scoring class, which improves AP by 2 points over filtering empty slots (§4).",
+      "sourceQuote": "This improves AP by 2 points compared to filtering out empty slots.",
+      "sourceLocator": "Sec. 4 Technical details",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c007",
+      "claim": "a much longer training schedule (300–500 epochs vs 36–109 for the Faster R-CNN baselines in Table 1)",
+      "sourceQuote": "with the 9x schedule (109 epochs) and the described enhancements",
+      "sourceLocator": "Sec. 4.1; Table 1",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true,
+      "note": "DETR: 300 (ablation) / 500 (comparison) epochs (Sec. 4). Baselines: Detectron2 3x schedule and 9x = ~109 epochs, so 3x ≈ 36 epochs (109/3). Correct."
+    },
+    {
+      "id": "c017",
+      "claim": "Transformer encoder: ... (8 heads, d_ff=2048)",
+      "sourceQuote": "which have M d input and output channels in our case",
+      "sourceLocator": "App. A.1 Feed-forward network (FFN) layers",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true,
+      "note": "The paper never writes 2048 for the FFN; it states the FFN has 'Md' channels with M = 8 heads and d = 256, i.e. 8 x 256 = 2048. The wording ('input and output channels') is ambiguous, so 2048 as the hidden width is a reasonable reading but not an explicit statement."
+    },
+    {
+      "id": "c043",
+      "claim": "DETR-DC5 (dilated C5, stride 16 instead of 32)",
+      "sourceQuote": "This modification increases the resolution by a factor of two",
+      "sourceLocator": "Sec. 4 Technical details",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true,
+      "note": "Doubling the resolution of a stride-32 map gives stride 16. Correct."
+    },
+    {
+      "id": "c044",
+      "claim": "DETR-DC5 ... quadruples the spatial token count (2× per side)",
+      "sourceQuote": "This modification increases the resolution by a factor of two",
+      "sourceLocator": "Sec. 4 Technical details",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true,
+      "note": "Resolution x2 per side -> HW x4; consistent with the paper's 16x attention cost (4^2). Correct."
+    },
+    {
+      "id": "c046",
+      "claim": "raises small-object AP by ~2 points; DETR-DC5 partially closes the gap (AP_S 22.5)",
+      "sourceQuote": "DETR-DC5 187/12 41M 43.3 63.1 45.9 22.5 47.3 61.1",
+      "sourceLocator": "Table 1",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true,
+      "note": "22.5 - 20.5 = 2.0. Correct."
+    },
+    {
+      "id": "c047",
+      "claim": "COCO val AP: DETR-R50 42.0 (500 ep, 86 GFLOPs) vs Faster R-CNN-R50-FPN+ 42.0 (180 GFLOPs) — comparable accuracy at 2.1× fewer FLOPs",
+      "sourceQuote": "Faster RCNN-FPN+ 180/26 42M 42.0 62.1 45.5 26.6 45.4 53.4",
+      "sourceLocator": "Table 1",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true,
+      "note": "180 / 86 = 2.09. Correct."
+    },
+    {
+      "id": "c048",
+      "claim": "Large-object AP: DETR-R50 AP_L 61.1 vs Faster R-CNN-R50-FPN+ 53.4 — a 7.7-point absolute lead",
+      "sourceQuote": "Faster RCNN-FPN+ 180/26 42M 42.0 62.1 45.5 26.6 45.4 53.4",
+      "sourceLocator": "Table 1",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true,
+      "note": "61.1 - 53.4 = 7.7, correct from Table 1. The paper's prose (§4.1) states '+7.8', which does not match its own table; the page's table arithmetic is right."
+    },
+    {
+      "id": "c050",
+      "claim": "Small-object AP: DETR-R50 AP_S 20.5 vs Faster R-CNN-FPN+ 26.6 — a 6.1-point absolute deficit (Table 1)",
+      "sourceQuote": "DETR 86/28 41M 42.0 62.4 44.2 20.5 45.8 61.1",
+      "sourceLocator": "Table 1",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true,
+      "note": "26.6 - 20.5 = 6.1, correct from Table 1 (the paper's prose says '-5.5', inconsistent with its own table)."
+    },
+    {
+      "id": "c052",
+      "claim": "Slow training convergence: DETR requires 300–500 epochs; the Faster R-CNN baselines in Table 1 use 36 (3×) or 109 (9×) epochs — roughly 5–8× more epochs at matched AP (§4.1); notes: same, (§4.1, Table 1)",
+      "sourceQuote": "with the 9x schedule (109 epochs) and the described enhancements",
+      "sourceLocator": "Sec. 4.1; Table 1",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true,
+      "note": "Matched pairs: DETR 500 ep 42.0 AP vs FPN+ 109 ep 42.0 AP -> 4.6x; DETR 300 ep 40.6 AP vs FPN 3x (~36 ep) 40.2 AP -> 8.3x. 'Roughly 5–8×' is a fair rounding."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c066",
+      "claim": "commit 29901c51d7fe8712168b8d0d64351170bc0f83e0; license Apache-2.0; ships pretrained checkpoints for DETR-R50, DETR-R101, DETR-DC5, and the COCO panoptic head",
+      "location": "frontmatter implementations; # Implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "No cached source covers the repository's licence, commit or the specific checkpoint list; the paper only says code and pretrained models are released.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "Batch 8: first pass, two fix rounds, final check"
+}

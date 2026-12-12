@@ -1,0 +1,481 @@
+{
+  "slug": "rf-detr",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "d7f9242e5c3dbf34f032cb1b8231ef00af9853aa9d163492f4d1e59a152762b9",
+  "sources": [
+    {
+      "id": "robinson2025-rf-detr",
+      "cacheFile": "docs/papers/.cache/robinson2025-rf-detr.txt",
+      "cacheHash": "7003fbe3febd981654ed7a4c7917a9993e1da431b85a29d21d6c9a62aaf4e798"
+    },
+    {
+      "id": "robinson2025-rf-detr",
+      "cacheFile": "docs/papers/.cache/robinson2025-rf-detr.html",
+      "cacheHash": "7b6630dea46b8bf6025045e0c7cabbefecbfd518ce720029881a3cf84cf672a7"
+    },
+    {
+      "id": "robinson2025-rf-detr",
+      "cacheFile": "docs/papers/.cache/robinson2025-rf-detr.pdf",
+      "cacheHash": "803f2189de2f705a5a7906537cb9ca93448a5352979e505cbd00e86ea5c9505f"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.txt",
+      "cacheHash": "419157a1a3add8a8250698c7e9bdb24d99664b8eadcdf085021eca29622d0d67"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.html",
+      "cacheHash": "e52115fc50525e7271b509028806dac66155a5dd593b7a2990bf7c0bef4db4ca"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.pdf",
+      "cacheHash": "d4b846bd44896e1d21527f48eddc422c263c9a4f8a3fa4be249750956882698d"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.txt",
+      "cacheHash": "6f00f0fd90f3f3da2945cdbb0b57968da5c14c5800e36c21bd3f836d96f2b632"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.html",
+      "cacheHash": "38433afece65ee3bcf76712d5d867efe3c6afad0e6a41dc495b38a0e4fbcf150"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.pdf",
+      "cacheHash": "8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 45,
+    "derived": 1,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 3
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Light-weight specialist real-time detection transformer that discovers an accuracy-latency Pareto frontier for any target dataset",
+      "sourceQuote": "a light-weight specialist detection transformer that discovers accuracy-latency",
+      "sourceLocator": "Abstract",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "weight-sharing NAS evaluates thousands of sub-network configurations without retraining",
+      "sourceQuote": "and evaluates thousands of network configurations with different accuracy-latency",
+      "sourceLocator": "Abstract",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "a DINOv2-ViT backbone feeds an LW-DETR-style set-prediction decoder; RF-DETR replaces LW-DETR's CAEv2 backbone with DINOv2",
+      "sourceQuote": "we replace LW-DETR’s CAEv2 (Zhang et al., 2022b) backbone with DINOv2",
+      "sourceLocator": "Sec. 3, Incorporating Internet-Scale Priors",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "First real-time detector to exceed 60 AP on COCO (RF-DETR 2x-large, 60.1 AP)",
+      "sourceQuote": "the first real-time detector to surpass 60 AP on COCO.",
+      "sourceLocator": "Appendix E, Table 12 caption",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "params: 30.5M (nano), 126.9M (2x-large)",
+      "sourceQuote": "RF-DETR (Ours) 2XL 126.9M 438.4 17.2 60.1",
+      "sourceLocator": "Table 2 (nano row: 30.5M, 31.9 GFLOPS, 2.3 ms, 48.0 AP)",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "After training, 6,468 configurations are grid-searched on the validation set (5 knobs: 11 resolutions, 7 patch sizes, decoder layers, 4 query settings, 3 window settings)",
+      "sourceQuote": "We evaluate 6,468 network configurations (11 resolutions * 7 patch sizes",
+      "sourceLocator": "Appendix A, Parameter Sampling Grid",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "At each training step a random sub-network configuration is sampled uniformly and updated (one base net trained once on the target dataset)",
+      "sourceQuote": "At every training iteration, we uniformly sample a random model",
+      "sourceLocator": "Sec. 3, End-to-End Neural Architecture Search",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "At each training step a random sub-network configuration (image resolution, patch size and window count) is sampled uniformly and updated; decoder depth and query count are varied only at inference",
+      "sourceQuote": "Importantly, we only drop decoder layers and queries during inference.",
+      "sourceLocator": "Appendix A, Parameter Sampling Grid (training config: 6 decoder layers, 300 queries)",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "inspired by OFA (Cai et al., 2019)",
+      "sourceQuote": "inspired by OFA (Cai et al., 2019)",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "first application [of end-to-end weight-sharing NAS] to detection and segmentation",
+      "sourceQuote": "end-to-end weight-sharing NAS applied to object detection and segmentation.",
+      "sourceLocator": "Sec. 3, End-to-End Neural Architecture Search",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Image resolution — 11 values from 320 to 960 px",
+      "sourceQuote": "Image Resolutions: 320, 384, 448, 512, 576, 640, 704, 768, 832, 896, 960",
+      "sourceLocator": "Appendix A, Training Configurations",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "positional embeddings pre-allocated and interpolated",
+      "sourceQuote": "We pre-allocate N positional embeddings",
+      "sourceLocator": "Sec. 3, Image Resolution bullet",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "ViT patch size — 7 values in {8, 10, 12, 16, 20, 24, 32}",
+      "sourceQuote": "Patch Sizes: 8, 10, 12, 16, 20, 24, 32",
+      "sourceLocator": "Appendix A, Training Configurations",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "FlexiViT-style interpolation of patch embeddings during training; unseen patch sizes generalise at inference",
+      "sourceQuote": "adopt a FlexiVIT-style (Beyer et al., 2023) transformation to interpolate between patch",
+      "sourceLocator": "Sec. 3, Patch Size bullet; Appendix F/L (unseen patch sizes 27, 18)",
+      "sourceId": null,
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Number of decoder layers — up to 6; each layer is independently supervised during training, so the decoder can be truncated at inference",
+      "sourceQuote": "layers can be pruned at test time, since each layer is supervised independently during training.",
+      "sourceLocator": "Appendix B",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Number of query tokens — {50, 100, 200, 300}; lowest-confidence queries are dropped without retraining (Q selected at inference)",
+      "sourceQuote": "time without retraining by discarding the lowest-confidence queries ordered by the confidence of",
+      "sourceLocator": "Appendix B; Appendix A Inference Configurations ('Number of Queries: 50, 100, 200, 300')",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Number of windows per windowed-attention block — {1, 2, 4}",
+      "sourceQuote": "Number of Windows per Windowed Attention Block",
+      "sourceLocator": "Sec. 3; Appendix A ('Number of Windows: 1, 2, 4')",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Architecture augmentation acts as a regularizer, improving generalisation to out-of-distribution datasets",
+      "sourceQuote": "we find that this “architecture augmentation” serves as a regularizer and",
+      "sourceLocator": "Fig. 3 caption",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "uses a layer-norm (not batch-norm) multi-scale projector for consumer-GPU training compatibility",
+      "sourceQuote": "facilitate training on consumer-grade GPUs via gradient accumulation by using layer norm instead",
+      "sourceLocator": "Sec. 3, Incorporating Internet-Scale Priors",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "NMS-free / end-to-end set prediction (DETR lineage)",
+      "sourceQuote": "direct set prediction problem. Our approach streamlines the detection",
+      "sourceLocator": "DETR Abstract",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "DINOv2 ViT backbone (the encoder, interleaving windowed and global attention) feeding a layer-norm multi-scale projector and a LW-DETR-style deformable-attention decoder with two-stage query selection",
+      "sourceQuote": "We interleave windowed and non-windowed attention blocks to",
+      "sourceLocator": "Fig. 2 caption; Appendix B ('initial query proposals from the two-stage DETR pipeline')",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Backbone: DINOv2 ViT-S or ViT-B",
+      "sourceQuote": "one based on a DINOv2-S backbone and another",
+      "sourceLocator": "Appendix E; Table 7 (N-L DINOv2-S, XL/2XL/Max DINOv2-B)",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Released as a size family from nano to 2x-large",
+      "sourceQuote": "we select target latencies for the N, S, M, L, XL, 2XL configurations, search for RF-DETR models",
+      "sourceLocator": "Fig. 1 caption",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Learning rate 1e-4 (vs. 4e-4 in LW-DETR)",
+      "sourceQuote": "We use a learning rate of 1e-4 (LW-DETR uses 4e-4), and",
+      "sourceLocator": "Appendix A",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "per-layer multiplicative backbone decay 0.8",
+      "sourceQuote": "decay of 0.8 to preserve information (especially the earlier layers) in the DINOv2 backbone. We",
+      "sourceLocator": "Appendix A",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "gradient clipping at 0.1",
+      "sourceQuote": "We clip all gradients greater than 0.1",
+      "sourceLocator": "Appendix A",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "cosine schedule dropped (scheduler-free)",
+      "sourceQuote": "cosine schedules assume a known (fixed) optimization horizon",
+      "sourceLocator": "Sec. 3, Training Schedulers",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "minimal augmentation (horizontal flip + random crop)",
+      "sourceQuote": "augmentations to horizontal flips and random crops",
+      "sourceLocator": "Sec. 3, Training Schedulers",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "exceeding D-FINE (nano) by 5.3 AP at comparable latency (2.1 ms)",
+      "sourceQuote": "beating D-FINE (nano) by 5.3 AP at similar latency",
+      "sourceLocator": "Abstract; Table 2 (D-FINE N 42.7 AP, 2.1 ms)",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "RF-DETR (2x-large): 126.9M parameters, 17.2 ms, 60.1 AP on COCO",
+      "sourceQuote": "RF-DETR (Ours) 2XL 126.9M 438.4 17.2 60.1",
+      "sourceLocator": "Table 2 / Table 12",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "RF-DETR (2XL, fine-tuned) 63.5 AP on RF100-VL, +1.2 AP over GroundingDINO (tiny) at ~20x lower latency (15.6 ms TensorRT vs. 309.9 ms PyTorch)",
+      "sourceQuote": "outperforms GroundingDINO (tiny) by 1.2 AP on Roboflow100-VL while run",
+      "sourceLocator": "Abstract; Table 4 (2XL w/ FT 63.5 AP 15.6 ms; GroundingDINO T 62.3 AP 309.9* ms)",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "RF-DETR (M) loses 0.1 AP from FP-32 to FP-16 (Table 1)",
+      "sourceQuote": "RF-DETR (M) - - 54.8 20.5 54.7 4.4",
+      "sourceLocator": "Table 1",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "RF-DETR-XL and RF-DETR-2XL weights (2XL is the first to exceed 60 AP; XL reaches 58.6 AP) are released under PML 1.0",
+      "sourceQuote": "RF-DETR (Ours) XL 126.4M 299.3 11.5 58.6",
+      "sourceLocator": "Table 12",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Latency figures are T4 / TensorRT 10.4 measurements (200 ms buffering); the Pareto search must be re-run for other hardware",
+      "sourceQuote": "significantly reducing the computational cost of optimizing for new hardware",
+      "sourceLocator": "Sec. 1; Sec. 4 ('NVIDIA T4 GPU with Tensor-RT 10.4'); Table 1 caption ('buffering for 200ms')",
+      "sourceId": null,
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Closed-vocabulary specialist detector: open-vocabulary detection requires GroundingDINO or comparable VLMs at roughly 20x higher latency (GroundingDINO's 309.9 ms is a PyTorch measurement, RF-DETR's a TensorRT one)",
+      "sourceQuote": "In contrast, specialist (i.e., closed-vocabulary) object detectors like D-FINE (Peng et al., 2024) and",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "DINOv2 initialisation is what makes it work on small datasets: it beats a CAEv2 backbone by about 2 AP (Table 6)",
+      "sourceQuote": "improves detection accuracy on small datasets",
+      "sourceLocator": "Sec. 3; Table 6 (CAEv2 52.3 vs DINOv2 54.3 AP)",
+      "sourceId": null,
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Reframes DETR inference as a choice over five tunable knobs, tracing the full Pareto frontier from a single training run",
+      "sourceQuote": "derived from a single training run.",
+      "sourceLocator": "Fig. 1 caption",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "inheriting internet-scale self-supervised features",
+      "sourceQuote": "Incorporating Internet-Scale Priors. RF-DETR modernizes LW-DETR (Chen et al., 2024a) by",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "optionally binary instance masks out",
+      "sourceQuote": "tation is also relatively straightforward and only requires adding a lightweight instance segmentation",
+      "sourceLocator": "Sec. 1 (RF-DETR-Seg)",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "The operating point is chosen at inference time; each choice yields a different latency and accuracy without any additional training",
+      "sourceQuote": "At inference time, we pick a specific model configuration to select an operating point on the",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Reference 1: Robinson et al., RF-DETR, arXiv 2025 (arXiv 2511.09554)",
+      "sourceQuote": "arXiv:2511.09554v2 [cs.CV] 3 Feb 2026",
+      "sourceLocator": "PDF header",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Reference 3: Dosovitskiy et al., ICLR 2021",
+      "sourceQuote": "Published as a conference paper at ICLR 2021",
+      "sourceLocator": "Header",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Training takes about 2-4x a non-NAS baseline and the full grid search costs about 10,000 T4 GPU-hours",
+      "sourceQuote": "We estimate that this search takes approximately 10,000 GPU Hours (200 T4 GPUs * 48 hours).",
+      "sourceLocator": "Appendix A",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "COCO numbers are validation-set results with configurations chosen on the same validation set",
+      "sourceQuote": "Following prior work, we report all COCO results on the validation set.",
+      "sourceLocator": "Sec. 4, Rethinking Standard Accuracy Benchmarking Practices",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "The COCO models are pre-trained on Objects-365 (SAM2 pseudo-masks for the segmentation head) before target-dataset training",
+      "sourceQuote": "we pseudo-label Objects-365 (Shao et al., 2019) with SAM2 (Ravi et al., 2024) to allow us to pre-train the segmenta",
+      "sourceLocator": "Appendix A",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c030",
+      "claim": "RF-DETR (nano) achieves 48.0 AP on COCO at 2.3 ms (T4, TensorRT, FP-16)",
+      "sourceQuote": "inference latency on an NVIDIA T4 GPU with Tensor-RT 10.4 and",
+      "sourceLocator": "Sec. 4 Datasets and Metrics; Table 2 nano row (48.0 AP, 2.3 ms)",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true,
+      "note": "48.0 AP / 2.3 ms are in Table 2. FP-16 is not stated for Table 2 but is implied: Table 1's FP-16 RF-DETR (M) row (54.7 AP, 4.4 ms) equals Table 2's M row. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c036",
+      "claim": "Official Roboflow repo https://github.com/roboflow/rf-detr at commit 6e1620e",
+      "location": "implementations[0]; Implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Paper says only 'Our code is available on GitHub' (authors at Roboflow); no URL or commit in the cached source and no repo cache listed.",
+      "proposedFix": "Needs a repo cache (bun sources:fetch-repo) to verify.",
+      "resolution": null
+    },
+    {
+      "id": "c037",
+      "claim": "framework: pytorch",
+      "location": "implementations[0]",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Paper does not state the training framework of its own code (it uses PyTorch only to time non-TensorRT baselines and FlopCounterMode for FLOPs).",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c038",
+      "claim": "license Apache-2.0; N/S/M/L weights Apache-2.0, XL/2XL weights proprietary PML 1.0",
+      "location": "implementations[0]; Implementations; Limitations bullet 1; frontmatter notes",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "No licence information in the cached paper; no repo cache.",
+      "proposedFix": "Needs repo LICENSE / README cache.",
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "Batch 8: first pass, two fix rounds, final check"
+}

@@ -1,0 +1,864 @@
+{
+  "slug": "visual-anomaly-detection",
+  "kind": "concept",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "20705ff2b4ccee8953e463dbf4f456cd99d73bad01081e768aba77f3303956b4",
+  "sources": [
+    {
+      "id": "bergmann2019-mvtec-ad",
+      "cacheFile": "docs/papers/.cache/bergmann2019-mvtec-ad.txt",
+      "cacheHash": "33cb8dac2663959f68f8eb17255ba9a7cf3e3898513429b5f921011c13e8cd1d"
+    },
+    {
+      "id": "bergmann2019-mvtec-ad",
+      "cacheFile": "docs/papers/.cache/bergmann2019-mvtec-ad.pdf",
+      "cacheHash": "5fd70366e9c0b1b3574b236ee7d83bfd5e7cd8f55394ad6e9e33dfb0959a85ea"
+    },
+    {
+      "id": "bergmann2022-mvtec-loco",
+      "cacheFile": "docs/papers/.cache/bergmann2022-mvtec-loco.txt",
+      "cacheHash": "dcdfbfc80bfb156878a15d708e9d22733f0129d36d115775cea4c3b12634ff94"
+    },
+    {
+      "id": "bergmann2022-mvtec-loco",
+      "cacheFile": "docs/papers/.cache/bergmann2022-mvtec-loco.pdf",
+      "cacheHash": "3db889a0f0a7db755f2d10d55ed5cfa256e9624b3ed7971e9723fb2f3a4185c6"
+    },
+    {
+      "id": "zou2022-visa",
+      "cacheFile": "docs/papers/.cache/zou2022-visa.txt",
+      "cacheHash": "94a3241df0af538f570dd4f42d4e34046064b32b9d6d1747296d078e89e337c5"
+    },
+    {
+      "id": "zou2022-visa",
+      "cacheFile": "docs/papers/.cache/zou2022-visa.html",
+      "cacheHash": "85f6a025afe8786902e5aab30eac8c6424ec9c15709519a9d55891bbd3ba44be"
+    },
+    {
+      "id": "zou2022-visa",
+      "cacheFile": "docs/papers/.cache/zou2022-visa.pdf",
+      "cacheHash": "8924ebdbf1d32373a9f221395a614ff912922b01d201aba91ad216c0e641c9b3"
+    },
+    {
+      "id": "bergmann2020-uninformed-students",
+      "cacheFile": "docs/papers/.cache/bergmann2020-uninformed-students.txt",
+      "cacheHash": "983dfbaa0492dbe38a60b467de5c3cbf39321eea4c4fec2a4dde445272c31b3a"
+    },
+    {
+      "id": "bergmann2020-uninformed-students",
+      "cacheFile": "docs/papers/.cache/bergmann2020-uninformed-students.html",
+      "cacheHash": "c25c723a931586ee46f42b284d13aea89b12825860b8a68b7a41fb3e11482e8b"
+    },
+    {
+      "id": "bergmann2020-uninformed-students",
+      "cacheFile": "docs/papers/.cache/bergmann2020-uninformed-students.pdf",
+      "cacheHash": "710631a562d345b2eb52fd50e4b09dc063ceab38cba8f5e2b87aeb52c7d477f9"
+    },
+    {
+      "id": "roth2022-patchcore",
+      "cacheFile": "docs/papers/.cache/roth2022-patchcore.txt",
+      "cacheHash": "59226f5911b58c3877324adcb5ce8d132c35afde1fa6d47bd031a9c605e80d8d"
+    },
+    {
+      "id": "roth2022-patchcore",
+      "cacheFile": "docs/papers/.cache/roth2022-patchcore.html",
+      "cacheHash": "7cb0c1bdab6d24f1f7eea1533146b07a875782a2fea366024a08de714b830586"
+    },
+    {
+      "id": "roth2022-patchcore",
+      "cacheFile": "docs/papers/.cache/roth2022-patchcore.pdf",
+      "cacheHash": "371ef2388859aa2a102442c37f55cc6f4a87350ae83036b3174ea0726c3ccddd"
+    },
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.txt",
+      "cacheHash": "9eb7d9ea7a6d5242131c8660343f407a803951d477ade7f7b742d80eb70ef97d"
+    },
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.html",
+      "cacheHash": "0f9221caa3d6ae69d427c567469ffb0a7a0b61ed90e25e54e5d837e2ab26cf88"
+    },
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.pdf",
+      "cacheHash": "d7658c53a9ccdbcd3a5bc56f1943b42c912f74c4a792c6498985a52b9135b5b6"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 86,
+    "derived": 8,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "a detector is fit to a training set D = {I_1, ..., I_N} containing only defect-free images ... The benchmark protocol that anchors this framework states it directly: \"The training set contains only images without defects.\"",
+      "sourceQuote": "ages without defects. The test set contains both: images",
+      "sourceLocator": "Sec. 3 Dataset Description (line split: 'The training set contains only im-/ages without defects.')",
+      "sourceId": "bergmann2019-mvtec-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "with no anomalous images available at training time and none in the validation set used to fit any hyperparameter or threshold ... Hyperparameters and thresholds are likewise estimated without the knowledge of any anomalous images.",
+      "sourceQuote": "timated without the knowledge of any anomalous im-",
+      "sourceLocator": "Sec. 1 contributions list",
+      "sourceId": "bergmann2019-mvtec-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Structural — a new, locally confined visual structure absent from the training distribution: a scratch, dent, contamination, or discoloration.",
+      "sourceQuote": "as new visual structures that occur in locally confined regions",
+      "sourceLocator": "Sec. 1 Introduction, p. 948",
+      "sourceId": "bergmann2022-mvtec-loco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Logical — a violation of a compositional constraint ...: a permissible object in an invalid location, or a required object missing or duplicated.",
+      "sourceQuote": "lying constraints, e.g., a permissible object being present",
+      "sourceLocator": "Sec. 1 contributions, p. 949; 'Additional objects' in Sec. 3.4",
+      "sourceId": "bergmann2022-mvtec-loco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "on a background showing exactly one black circle, a colour-altered circle is a structural anomaly, but a second circle elsewhere in the frame is a logical anomaly — no individual local region ... is anomalous on its own",
+      "sourceQuote": "constraint that there should always be exactly one circle in the",
+      "sourceLocator": "Sec. 1 Introduction, toy dataset, p. 948",
+      "sourceId": "bergmann2022-mvtec-loco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "The boundary is not always sharp, and corner cases exist where the label is ambiguous.",
+      "sourceQuote": "between structural and logical anomalies and corner cases",
+      "sourceLocator": "Sec. 1, p. 948",
+      "sourceId": "bergmann2022-mvtec-loco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "a detector that only compares small local patches to their nearest known-normal counterpart has no way to notice that a globally valid patch has appeared in the wrong place, or the wrong number of times",
+      "sourceQuote": "receptive field of their descriptors. This makes it difficult",
+      "sourceLocator": "Sec. 1, p. 948",
+      "sourceId": "bergmann2022-mvtec-loco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Uninformed Students: Trains M=3 students at each of typically 3 receptive-field scales p in {17, 33, 65}",
+      "sourceQuote": "best on MNIST and CIFAR-10. Ensembles contain M = 3",
+      "sourceLocator": "Sec. 4.2; receptive fields p in {17, 33, 65} in Sec. 4",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "one teacher per receptive-field scale is pretrained off-domain on ImageNet patches",
+      "sourceQuote": "Table 5: Network architectures for teacher networks T̂ with different receptive field sizes p.",
+      "sourceLocator": "Appendix A, Tables 4-5",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Mean normalized PRO-curve area 0.857 at a single scale (p=65), 0.914 with multiscale averaging (MVTec AD)",
+      "sourceQuote": "Mean       0.866    0.900    0.857    0.914",
+      "sourceLocator": "Table 3 (Mean row: p=17, 33, 65, Multiscale)",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "PatchCore — Use when: Genuinely cold-start deployment across many product categories with no gradient training per category",
+      "sourceQuote": "out requiring training on the dataset at hand",
+      "sourceLocator": "Sec. 1 Introduction",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "only a small number of nominal images exist for a new category",
+      "sourceQuote": "and also find competitive results in the few samples regime.",
+      "sourceLocator": "Abstract; Sec. 4.5",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Avoid when: The inspected domain is far from natural-image statistics, so frozen ImageNet features carry little signal and no feature adaptation is acceptable",
+      "sourceQuote": "is generally limited by the transferability of the pretrained",
+      "sourceLocator": "Sec. 5 Limitations",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "inference 0.17–0.6 s/image depending on the coreset subsampling percentage retained",
+      "sourceQuote": "Time (s)              0.6                     0.22                 0.17",
+      "sourceLocator": "Table 5 (PatchCore-100%, -10%, -1%)",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "MVTec AD image-level AU-ROC up to 99.6% (best multi-backbone ensemble)",
+      "sourceQuote": "DenseN-201 & RNext-101 & WRN-101 (2+3), Imagesize 320",
+      "sourceLocator": "Table 4 (Score 99.6)",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "99.1% at the default single-backbone, 25% coreset configuration",
+      "sourceQuote": "Error ↓              14.5             7.9             5.1            4.7          4.2           2.1             0.9             1.0             1.0",
+      "sourceLocator": "Table 1 (PatchCore-25% AUROC 99.1, error 0.9)",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "pixel-level AU-ROC 98.1%, PRO 93.5% at 10% coreset",
+      "sourceQuote": "(99.0, 98.1, 93.5)",
+      "sourceLocator": "Table 5 (PatchCore-10%); Tables 2-3",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "roughly 20 minutes of training per scenario",
+      "sourceQuote": "twenty minutes in our experimental setup.",
+      "sourceLocator": "Sec. 5 Limitations",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Avoid when: Anomalies are fine-grained dimensional or logical deviations (e.g. a screw 2 mm too long) that need metrology rather than appearance scoring",
+      "sourceQuote": "millimeters too long. To detect these, practitioners would",
+      "sourceLocator": "Sec. 5 Limitations",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "a no-training, kNN-style deployment (PatchCore-style) is required",
+      "sourceQuote": "tion methods: In contrast to kNN-based methods, our ap-",
+      "sourceLocator": "Sec. 5 Limitations",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "2.2 ms/image (EfficientAD-S) or 4.5 ms/image (EfficientAD-M), end-to-end, measured on an RTX A6000 at batch size 1",
+      "sourceQuote": "image, our timing begins with the transfer of the image from the CPU to the GPU.",
+      "sourceLocator": "Table 1; Sec. 4 ('latency with a batch size of 1'); Appendix E",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "95.4% (S) / 96.0% (M) mean AU-ROC across MVTec AD + MVTec LOCO + VisA; 98.8% (S) / 99.1% (M) AU-ROC on MVTec AD alone under the paper's own clean, non-early-stopped protocol",
+      "sourceQuote": "EfficientAD-S 98.8             90.0      97.5    95.4",
+      "sourceLocator": "Table 2 (MAD, LOCO, VisA, Mean); EfficientAD-M 99.1 ... 96.0",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "In Uninformed Students, T outputs descriptors of dimension d=128, distilled from a pretrained classification network on ImageNet crops the target domain never appears in.",
+      "sourceQuote": "outputs descriptors of dimension d = 128 and is trained",
+      "sourceLocator": "Sec. 4 experimental setup; 'the teacher has not observed images of the evaluated datasets during pretraining'",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "e_(r,c) = || (1/M) Σ_i μ^{S_i}_(r,c) − (y^T_(r,c) − μ) diag(σ)^{-1} ||_2^2 ; students share the teacher's architecture, randomly initialized, trained only on anomaly-free images, targets normalized by training descriptor mean/std",
+      "sourceQuote": "the vector of component-wise means µ ∈ Rd and",
+      "sourceLocator": "Sec. 3.2, Eqs. (7)-(9)",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "predictive variance v_(r,c), computed from the mixture-variance formula for a uniform-weight Gaussian mixture with constant per-component covariance",
+      "sourceQuote": "pixel the predictive uncertainty of the Gaussian mixture as",
+      "sourceLocator": "Sec. 3.2, Eq. (10)",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "The two terms are z-normalized against a held-out anomaly-free validation set and summed, then averaged across receptive-field scales p in {17, 33, 65}",
+      "sourceQuote": "v(r,c) , respectively, over a validation set of anomaly-free",
+      "sourceLocator": "Sec. 3.2 Eq. (11); Sec. 3.3 Eq. (12)",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Regression error measures how far the ensemble mean is from the teacher; predictive variance measures how much the students disagree with each other.",
+      "sourceQuote": "the mixture’s mean µ(r,c) with respect to the teacher’s",
+      "sourceLocator": "Sec. 3.2, Eqs. (8)-(10)",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "EfficientAD's local branch ... trains a single student — not an ensemble — with a hard feature loss ... and keeps the student architecturally identical to its teacher; the asymmetry is loss-induced, not structural",
+      "sourceQuote": "propose loss-induced asymmetry in the form of a training",
+      "sourceLocator": "Sec. 1; Sec. 3.2",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "D_{c,w,h} = (T(I)_{c,w,h} − S(I)_{c,w,h})^2",
+      "sourceQuote": "each tuple (c, w, h) as Dc,w,h = (T (I)c,w,h − S(I)c,w,h )2",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "p_hard=0.999 corresponding, on average, to ten percent of the values along each of the three dimensions of D",
+      "sourceQuote": "ten percent of the values in each of the three dimensions",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "a construction analogized to Online Hard Example Mining",
+      "sourceQuote": "to show the student enough data so that it can mimic the",
+      "sourceLocator": "Sec. 3.2 ('Similar to Online Hard Example Mining [61]')",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "The local anomaly map averages D over channels, M_{w,h} = C^{-1} Σ_c D_{c,w,h}",
+      "sourceQuote": "c Dc,w,h , i.e., by D averaged across chan-",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Asymmetric Student-Teacher (AST ...) is described by EfficientAD as using architectural asymmetry, restricting the teacher to an invertible neural network, rather than a loss-induced one. [Where it appears:] achieving a similar goal through an invertible teacher instead of a shaped training loss",
+      "sourceQuote": "performance on MVTec AD by restricting the teacher to be",
+      "sourceLocator": "Sec. 2.2; Sec. 1 ('Rudolph et al. [54] use architectural asymmetry')",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Both routes attack a failure mode of the standard student–teacher framework that EfficientAD observes: increasing the number of training images can improve the student's ability to imitate the teacher on anomalies.",
+      "sourceQuote": "We observe that in the standard S–T framework, increas-",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "patch features, extracted from an ImageNet-pretrained CNN backbone at mid-level hierarchy depth (WideResNet-50, blocks 2 and 3 by default); union over nominal images forms the memory bank M",
+      "sourceQuote": "taken from feature map aggregation of the final outputs in blocks 2 and 3",
+      "sourceLocator": "Supp. A; Eq. (4)",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "reduced by greedy coreset subsampling — a minimax facility-location selection ... made tractable ... by a Johnson–Lindenstrauss random projection to a lower dimension before the greedy search runs",
+      "sourceQuote": "use of the Johnson-Lindenstrauss theorem [11] to reduce di-",
+      "sourceLocator": "Sec. 3.2, Eq. (5), Algorithm 1",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "each patch feature of a query image is matched to its nearest neighbour in the (subsampled) memory bank by L2 distance; the maximum such distance over all patches is the raw image-level anomaly score",
+      "sourceQuote": "timate the image-level anomaly score s ∈ R for a test image",
+      "sourceLocator": "Sec. 3.3, Eq. (6)",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "The raw score is then reweighted by how isolated the matched nominal feature itself is relative to its own neighbours in the bank, raising the anomaly score when the matched nominal feature is itself a rare, poorly supported nominal occurrence.",
+      "sourceQuote": "nominal occurrence, we increase the anomaly score",
+      "sourceLocator": "Sec. 3.3, Eq. (7)",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "The same per-patch distances, realigned to their spatial position and upsampled, give the segmentation map.",
+      "sourceQuote": "on their respective spatial location. To match the original",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "the reconstruction target is the teacher's feature output, because raw-pixel reconstruction blurs high-frequency texture regardless of whether the input is normal or anomalous",
+      "sourceQuote": "struct images in the feature space of a pretrained network.",
+      "sourceLocator": "Sec. 2.2 (GCAD avoids false positives from blurry reconstructions)",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "EfficientAD's global branch trains a convolutional autoencoder A to reconstruct the teacher's feature map through a 64-dimensional bottleneck: L_AE = (CWH)^{-1} Σ_c ||T(I)_c − A(I)_c||_F^2",
+      "sourceQuote": "tleneck of 64 latent dimensions. On images with logical",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "the student network [gets] a second output head trained to predict A's output ... the global anomaly map is the squared difference between A's output and this second student head, because the student learns to reproduce the autoencoder's systematic errors on normal images",
+      "sourceQuote": "The student learns the systematic reconstruction errors",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "The two branches' score maps are combined after independent quantile normalization, M = 0.5 M̂^{ST} + 0.5 M̂^{AE}.",
+      "sourceQuote": "10: Compute the combined anomaly map M = 0.5M̂ST + 0.5M̂AE",
+      "sourceLocator": "Appendix A.1, Algorithm 2",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "GCAD ... a local branch E_loc/R_loc that reuses the Student-Teacher architecture and pretraining protocol covers structural anomalies, and a global branch compresses the whole image through a bottleneck encoder E_glo, matched by an unconstrained regression network R_glo",
+      "sourceQuote": "data. To make this possible, Rglo does not contain any bot-",
+      "sourceLocator": "Sec. 4 (local and global branch)",
+      "sourceId": "bergmann2022-mvtec-loco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "L_loc(I)=||E_loc(I)−R_loc(I)||_F^2, L_glo(I)=||E_glo(I)−R_glo(I)||_F^2",
+      "sourceQuote": "high-capacity network with skip connections for this task and",
+      "sourceLocator": "Sec. 4, Eqs. (2), (4)",
+      "sourceId": "bergmann2022-mvtec-loco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "L_kd(I)=||E_loc(I)−U(E_glo(I))||_F^2 ... L(I)=(1/d_loc)L_kd(I)+(1/d_glo)L_glo(I)+(1/d_loc)L_loc(I)",
+      "sourceQuote": "model end-to-end using the sum of the individual loss terms",
+      "sourceLocator": "Sec. 4, Eqs. (3), (5)",
+      "sourceId": "bergmann2022-mvtec-loco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Scores are combined ... with per-branch z-score normalization: A = (A_loc − μ_loc)/σ_loc + (A_glo − μ_glo)/σ_glo",
+      "sourceQuote": "respective means, μloc and μglo , and standard deviations,",
+      "sourceLocator": "Sec. 4, Combination of the Two Branches",
+      "sourceId": "bergmann2022-mvtec-loco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Image-level anomaly detection is scored by AU-ROC ... because it is threshold-independent",
+      "sourceQuote": "sured with the AU-ROC based on its predicted image-level",
+      "sourceLocator": "Sec. 4; MVTec AD 2019 Sec. 4.3 ('independent of the determined threshold')",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "a toy two-model comparison at a 1:1,000 imbalance ratio contrasts a model at AU-ROC 99.5% but AU-PR only 10.5% against a second model at a lower AU-ROC (98.5%) but far better AU-PR (90.6%)",
+      "sourceQuote": "Comparing with model A, model B has a worse AU-ROC (98.5% v.s. 99.5%).",
+      "sourceLocator": "Supp. B toy example",
+      "sourceId": "zou2022-visa",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "motivating AU-PR as a complementary pixel-level metric under imbalance",
+      "sourceQuote": "els (positives). Even for a bad model, the false positive rate can be small due",
+      "sourceLocator": "Sec. 4 metrics paragraph",
+      "sourceId": "zou2022-visa",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Pixel-level localization is scored by per-region overlap rather than raw pixel AU-ROC, because in a per-pixel score a single large, correctly segmented defect region can outweigh many missed small ones.",
+      "sourceQuote": "for which a single large region that is segmented correctly",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "sPRO(P) = (1/m) Σ min(|A_i ∩ P| / s_i, 1), with ground-truth regions {A_1..A_m}, predicted pixels P, and saturation thresholds 0 < s_i ≤ |A_i|",
+      "sourceQuote": "olds such that 0 < si ≤ |Ai | for all i ∈ {1, . . . , m}. For a set",
+      "sourceLocator": "Sec. 3.3, Eq. (1)",
+      "sourceId": "bergmann2022-mvtec-loco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "saturation thresholds: the full region area for structural defects, an area from the lower end of the estimated object-size distribution for a missing object, the area of the extraneous instance(s) for an additional object, and the minimal sufficient sub-region for other logical violations",
+      "sourceQuote": "value for s from the lower end of this distribution. In the",
+      "sourceLocator": "Sec. 3.4, Missing objects",
+      "sourceId": "bergmann2022-mvtec-loco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "When s_i=|A_i| for every region, sPRO(P)=PRO(P)",
+      "sourceQuote": "ric because sPRO(P) = PRO(P) if si = |Ai | for all",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "bergmann2022-mvtec-loco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "PRO — the earlier, unsaturated per-region overlap metric used by student–teacher-family papers before the structural/logical taxonomy required saturation",
+      "sourceQuote": "It is a generalization to the per-region overlap (PRO), an",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "bergmann2022-mvtec-loco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "The reported score is the normalized area under the (s)PRO curve, integrated only up to a bounded false-positive-rate limit, because segmentation results at high false-positive rates are not practically meaningful",
+      "sourceQuote": "fact that anomaly segmentation results at large false positive",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "bergmann2022-mvtec-loco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "MVTec LOCO integrates to L=0.05 by default",
+      "sourceQuote": "up to a false positive rate of 0.05. We chose this integration",
+      "sourceLocator": "Sec. 5 experimental setup",
+      "sourceId": "bergmann2022-mvtec-loco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Uninformed Students integrates its PRO curve to an average per-pixel false-positive rate of 30%",
+      "sourceQuote": "up to an average false positive rate per-pixel of 30% is given",
+      "sourceLocator": "Table 1 caption; Sec. 4.2",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Of the sources cited here, only EfficientAD uses the abbreviation \"AU-PRO\" (and \"AU-sPRO\" for LOCO), attributing it to the 2021 IJCV extension of MVTec AD.",
+      "sourceQuote": "formance using the AU-PRO segmentation metric up to a",
+      "sourceLocator": "Sec. 4; Table 1 header 'AU-PRO'; Appendix D.2 'The AU-PRO metric [7]'",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "MVTec AD's original benchmark protocol reports per-region overlap only at a single estimated threshold, not as an area under a PRO curve",
+      "sourceQuote": "mentation performance, we evaluate the relative per-region",
+      "sourceLocator": "Sec. 4.3 evaluation metric; Table 3 ('relative per-region overlap (top row)')",
+      "sourceId": "bergmann2019-mvtec-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Uninformed Students reports \"normalized area under the PRO-curve\" and does not use the term \"AU-PRO\" anywhere in its text",
+      "sourceQuote": "the normalized area under the PRO-curve",
+      "sourceLocator": "Table 1 caption",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "MVTec LOCO always spells out \"area under the sPRO curve\" and credits plain PRO to prior work rather than originating it",
+      "sourceQuote": "rithms (Bergmann et al. 2021; Cohen and Hoshen 2020;",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "bergmann2022-mvtec-loco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "VisA argues for AU-PR instead of any PRO-family metric and never mentions AU-PRO",
+      "sourceQuote": "For metrics, we report Area Under Precision-Recall curve (AU-PR) in combi-",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "zou2022-visa",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Later papers such as EfficientAD credit the AU-PRO metric to the 2021 IJCV extension of MVTec AD, a paper not covered by any note behind this page; the 30% false-positive-rate cutoff already appears in Uninformed Students.",
+      "sourceQuote": "rate (FPR) of 30 % in the main paper, as recommended by [7]. The AU-PRO metric [7] is similar to the pixel-wise AU-ROC.",
+      "sourceLocator": "EfficientAD Appendix D.2; US Table 1 caption (30%)",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "EfficientAD normalizes each map type independently, mapping the 0.9-quantile of its normal-image validation score distribution to a fixed output value of 0 and its 0.995-quantile to 0.1",
+      "sourceQuote": "56: Compute the 0.9-quantile qaST and the 0.995-quantile qbST of the elements of XST .",
+      "sourceLocator": "Appendix A.1, Algorithm 1; Sec. 3.4",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Replacing this quantile normalization with a mean/variance Gaussian normalization ... costs 0.7 AU-ROC points on EfficientAD-S (95.4 → 94.7)",
+      "sourceQuote": "Without map normalization           94.7      - 0.7     2.2",
+      "sourceLocator": "Table 5",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "raw score distributions vary in shape between deployment scenarios, and quantile normalization is distribution-free where a Gaussian assumption is not",
+      "sourceQuote": "the distribution of anomaly scores on normal images, which",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "MVTec AD's own benchmark documents this gap directly, noting that a high ROC AUC does not necessarily coincide with a high per-region overlap of the segmentation at the estimated threshold.",
+      "sourceQuote": "Table 3 shows that a high ROC AUC does not necessar-",
+      "sourceLocator": "Sec. 4.4 Results",
+      "sourceId": "bergmann2019-mvtec-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "SimpleNet: the model is repeatedly evaluated on all test images during training, and the maximum test score obtained is reported afterward — disabled because it overestimates performance and would require anomalous validation data",
+      "sourceQuote": "peatedly evaluated on all test images and the maximum of",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "With early stopping enabled, EfficientAD itself achieves an image-level detection AU-ROC of 99.8% on MVTec AD",
+      "sourceQuote": "abled, EfficientAD itself achieves an image-level detection",
+      "sourceLocator": "Sec. 4 (99.8 %)",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "switching inference from float32 to float16 does not change the anomaly detection results across the scenarios the paper evaluates, and float16 is what its headline latency numbers (2.2 ms / 4.5 ms) use",
+      "sourceQuote": "the computation of losses during inference, and use float16 precision for all networks.",
+      "sourceLocator": "Appendix E",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "99.1% / 99.0% / 99.0% image-level AU-ROC at 25% / 10% / 1% coreset subsampling",
+      "sourceQuote": "AUROC ↑               85.5            92.1            94.9           95.3         95.8          97.9            99.1            99.0            99.0",
+      "sourceLocator": "Table 1",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "naive, non-coreset random subsampling loses significant information available in the bank and can drop entire clusters of a multi-modal feature distribution",
+      "sourceQuote": "ter approximates the spatial support, random subsampling misses",
+      "sourceLocator": "Fig. 3 caption; Sec. 3.2",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "stride s=2 gives an image anomaly detection AUROC of 97.6%, and s=3 gives 96.8%, against the s=1 default's higher accuracy",
+      "sourceQuote": "worse performance due to the decrease in resolution con-",
+      "sourceLocator": "Sec. 4.4.2",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "PatchCore's accuracy has a clear optimum in backbone hierarchy depth — mid-level features (blocks 2+3) are the default, both shallower and deeper choices measurably hurt",
+      "sourceQuote": "1 - 3, Fig. 4 (bottom) again highlights an optimum between",
+      "sourceLocator": "Sec. 4.4.1, Fig. 4",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "for a pedestrian-surveillance dataset closer to ImageNet content, the authors choose deeper levels 3+4 instead of the industrial default 2+3, without tuning",
+      "sourceQuote": "4, but otherwise do not perform any hyperparameter tuning",
+      "sourceLocator": "Sec. 4.6 (mSTC)",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "EfficientAD is comparatively backbone-robust on MVTec AD (AU-ROC in the 98.8–99.2 range across WideResNet-101, ResNeXt-101, and DenseNet-201 distillation targets)",
+      "sourceQuote": "AD      EfficientAD-M      99.1                     99.0             99.2",
+      "sourceLocator": "Appendix C, Table 9",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "markedly more sensitive on MVTec LOCO (EfficientAD-M: 90.7% / 89.9% / 88.3% across the same three backbones)",
+      "sourceQuote": "LOCO     EfficientAD-M            90.7                89.9             88.3",
+      "sourceLocator": "Appendix C, Table 9",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Uninformed Students reports no backbone-choice ablation at all: its distillation source network (ResNet-18) is fixed; only the teacher's pretraining loss (distillation vs. triplet metric learning) is ablated, on MNIST/CIFAR-10.",
+      "sourceQuote": "works by varying the weights λk , λm , λc in the teacher’s",
+      "sourceLocator": "Sec. 4.1, Table 2",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "uninformed-students instantiates student–teacher residual scoring ...: M=3 students per receptive-field scale, trained by squared-ℓ2 regression against a fixed, off-domain teacher, scored by the sum of regression error and predictive variance",
+      "sourceQuote": "the students’ predictive uncertainty together with their",
+      "sourceLocator": "Sec. 1; Eqs. (7), (11)",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "patchcore instantiates memory-bank / kNN scoring: a coreset-subsampled bank of mid-level WideResNet-50 patch features, scored by reweighted nearest-neighbour distance at test time, with no gradient-based training on the target domain at all",
+      "sourceQuote": "We found this re-weighting to be more",
+      "sourceLocator": "Sec. 3.3; Supp. A",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "efficientad instantiates a hybrid ...: a loss-induced-asymmetric student–teacher pair for structural anomalies, and a teacher-feature autoencoder plus a second student head for logical ones, combined by quantile-normalized averaging",
+      "sourceQuote": "types. The autoencoder detects logical anomalies, while",
+      "sourceLocator": "Sec. 5 Limitations; Sec. 3.3-3.4",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "GCAD, from the MVTec LOCO benchmark paper, is the direct architectural predecessor to EfficientAD's global branch: a two-branch local/global design built specifically to separate structural from logical anomaly detection, using z-score rather than quantile score combination.",
+      "sourceQuote": "As recommended by the authors of the MVTec LOCO",
+      "sourceLocator": "Sec. 3.3; Sec. 2.2 ('GCAD [8] lets an autoencoder reconstruct images in the feature space')",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "frontmatter notes: \"AU-PRO is defined in none of the cited papers: MVTec AD 2019 never uses the term, EfficientAD uses \\\"AU-PRO\\\" and attributes it to the 2021 IJCV paper [7], ... The AU-PRO definition lives in the 2021 IJCV MVTec AD extension\"",
+      "sourceQuote": "rate (FPR) of 30 % in the main paper, as recommended by [7]. The AU-PRO metric [7] is similar to the pixel-wise AU-ROC.",
+      "sourceLocator": "Appendix D.2",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "frontmatter notes: \"Latency figures are not cross-comparable: EfficientAD reports end-to-end inference on an RTX A6000, PatchCore seconds-per-image on Nvidia Tesla GPUs (supplement).\"",
+      "sourceQuote": "Experiments are run on Nvidia Tesla V4 GPUs.",
+      "sourceLocator": "Supplementary A, Implementation Details",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "[PatchCore accuracy] all with the paper's center-crop protocol, whereas EfficientAD's re-evaluation without cropping gives 98.7% (single model) and 99.3% (ensemble) on MVTec AD.",
+      "sourceQuote": "PatchCoreEns         99.3     79.4      97.7    92.1         71.0      87.7",
+      "sourceLocator": "Table 2; Sec. 4 (cropping disabled); Appendix B.5",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c010",
+      "claim": "no official inference-latency figures are reported",
+      "sourceQuote": "We train on anomaly-free images for 100 epochs with batch size 1.",
+      "sourceLocator": "Sec. 4.2 (full text read)",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true,
+      "note": "Checked the whole cached paper: it reports training settings but no runtime/latency figure. Correct. (EfficientAD Table 1 measures S-T at 75 ms on an RTX A6000, a third-party figure.)"
+    },
+    {
+      "id": "c012",
+      "claim": "the paper does not report AU-ROC on MVTec AD",
+      "sourceQuote": "For each dataset category, the normalized area under the PRO-curve",
+      "sourceLocator": "Table 1 caption; Table 3 caption",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true,
+      "note": "MVTec AD results (Tables 1, 3) are PRO areas only; AU-ROC is reported only for MNIST/CIFAR-10 (Table 2). Correct."
+    },
+    {
+      "id": "c013",
+      "claim": "Avoid when: Training M full CNN ensembles per receptive-field scale is not affordable.",
+      "sourceQuote": "best on MNIST and CIFAR-10. Ensembles contain M = 3",
+      "sourceLocator": "Sec. 4.2; Sec. 3.3",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true,
+      "note": "Fixed: the 1-NN claim was removed. The remaining cell follows from M = 3 students per scale and one student-teacher ensemble pair per receptive field (Sec. 3.3). Correct."
+    },
+    {
+      "id": "c062",
+      "claim": "Scores computed at different integration limits are not directly comparable.",
+      "sourceQuote": "Table 7 We report the area under the sPRO curve for different integra-",
+      "sourceLocator": "Appendix, Table 7 (L = 0.01 ... 1.0)",
+      "sourceId": "bergmann2022-mvtec-loco",
+      "quoteVerified": true,
+      "note": "Table 7 reports different scores per integration limit for the same methods; EfficientAD Tables 12-13 show AU-PRO at FPR 30% vs 5% differ widely (e.g. EfficientAD-S 92.5 vs 76.5). Correct."
+    },
+    {
+      "id": "c072",
+      "claim": "sweeping either quantile across a wide range moves AU-ROC by only a few tenths of a point",
+      "sourceQuote": "AU-ROC         95.9     95.9     96.0       95.9        95.9          95.8",
+      "sourceLocator": "Table 3",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true,
+      "note": "Table 3 (EfficientAD-M): a in [0.5, 0.99] gives 95.8-96.0; b in [0.95, 0.999] gives 95.8-96.0. Max spread 0.2 points. Correct."
+    },
+    {
+      "id": "c073",
+      "claim": "GCAD's z-score combination and Uninformed Students' per-term z-normalization ... are both instances of the Gaussian-family alternative that EfficientAD's own ablation shows quantile normalization outperforming.",
+      "sourceQuote": "on the validation set have a mean of zero and a variance of",
+      "sourceLocator": "Sec. 4 ablation (Gaussian-based baseline)",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true,
+      "note": "EfficientAD's baseline is mean-0/variance-1 normalization, i.e. the same z-score form as GCAD (LOCO Sec. 4) and US Eq. (11). The ablation only tests it inside EfficientAD; the sentence is correct as worded but should not be read as a result about GCAD or US."
+    },
+    {
+      "id": "c079",
+      "claim": "No comparable precision-sensitivity study appears in the Uninformed Students or PatchCore sources.",
+      "sourceQuote": "We implemented our models in Python 3.7 [51] and PyTorch [37].",
+      "sourceLocator": "PatchCore Supp. A; US full text",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true,
+      "note": "Both caches read in full; neither contains a numeric-precision study. Correct."
+    },
+    {
+      "id": "c087",
+      "claim": "PatchCore is *more* backbone-sensitive than EfficientAD specifically on MVTec LOCO (80.3% / 78.9% / 76.5%) — a same-table, same-protocol comparison EfficientAD's own authors ran",
+      "sourceQuote": "MVTec      PatchCore              80.3                78.9             76.5",
+      "sourceLocator": "Appendix C, Table 9",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true,
+      "note": "Spread on LOCO: PatchCore 3.8 points vs EfficientAD-M 2.4, EfficientAD-S 0.6. Numerically correct. Note the authors' own summary is that EfficientAD is 'similarly robust to the choice of the backbone in comparison to the robustness of PatchCore'."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "Batch 8: first pass, two fix rounds, final check"
+}

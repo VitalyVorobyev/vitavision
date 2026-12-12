@@ -1,0 +1,411 @@
+{
+  "slug": "hog-descriptor",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "3582020ac19f116fb17a7a9bcced68cc1a64e934c8d0965a7ded1dfa5e260631",
+  "sources": [
+    {
+      "id": "dalal2005-hog",
+      "cacheFile": "docs/papers/.cache/dalal2005-hog.txt",
+      "cacheHash": "95f7b9f82f1052e475b122f61251da7d123a5bd60a0581a89b643da9f548ed69"
+    },
+    {
+      "id": "dalal2005-hog",
+      "cacheFile": "docs/papers/.cache/dalal2005-hog.pdf",
+      "cacheHash": "eb2bad4bc1e30c9a467a135100ba2be4d12fd8736675af0268e98ebd179c46f0"
+    },
+    {
+      "id": "lowe2004-sift",
+      "cacheFile": "docs/papers/.cache/lowe2004-sift.txt",
+      "cacheHash": "3deffd466c5bb52ce8544fc405c1533b95e3a0dcca4f7d7b8a43dc3ff79f64ad"
+    },
+    {
+      "id": "lowe2004-sift",
+      "cacheFile": "docs/papers/.cache/lowe2004-sift.pdf",
+      "cacheHash": "1353e3b23429c20b5245094f3d2132dc48a867c0c90263e12b2aabcf316b5184"
+    },
+    {
+      "id": "felzenszwalb2010-detection",
+      "cacheFile": "docs/papers/.cache/felzenszwalb2010-detection.txt",
+      "cacheHash": "1073cea5a075ea8f8144f12c7382dfdf5804c9e42c8bacf99fdb2715c046b345"
+    },
+    {
+      "id": "felzenszwalb2010-detection",
+      "cacheFile": "docs/papers/.cache/felzenszwalb2010-detection.pdf",
+      "cacheHash": "0b8fad8932f71d65f1839d541a2027a899c46a2e6c62483cb907b889b4e1c056"
+    },
+    {
+      "id": "ren2015-faster",
+      "cacheFile": "docs/papers/.cache/ren2015-faster.txt",
+      "cacheHash": "848e1f42b51a0e983dcd3f67ff6835f7f914bae0f1412af20a69e5495de34e97"
+    },
+    {
+      "id": "ren2015-faster",
+      "cacheFile": "docs/papers/.cache/ren2015-faster.html",
+      "cacheHash": "04e222eba934273d838cb506d3de27aa3a8a9660dcb86fcaa6f086835ccc5aa2"
+    },
+    {
+      "id": "ren2015-faster",
+      "cacheFile": "docs/papers/.cache/ren2015-faster.pdf",
+      "cacheHash": "f2630182ccfabd6fc89ac20270b4daf15a0ca849298a7db1e5d124ca443051f1"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 36,
+    "derived": 6,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "binning pixel gradients into 8×8 cells of 9 unsigned-orientation histograms, normalising overlapping 2×2-cell blocks with L2-Hys",
+      "sourceQuote": "pixel blocks of four 8×8 pixel cells",
+      "sourceLocator": "§6 default detector",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "fed to a linear SVM",
+      "sourceQuote": "By default we use a soft (C=0.01) linear SVM trained",
+      "sourceLocator": "§6.6",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "— the Dalal–Triggs pedestrian detector, which won the 2006 PASCAL object detection challenge.",
+      "sourceQuote": "The Dalal-Triggs detector [10], which won the 2006",
+      "sourceLocator": "Felzenszwalb 2010 §1",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "gradient via centred [−1, 0, 1] (no smoothing, σ = 0)",
+      "sourceQuote": "[−1, 0, 1] gradient filter with no smoothing",
+      "sourceLocator": "§6 default detector; §6.2",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "For colour images, the gradient vector is taken from the colour channel with the largest magnitude ‖g‖ at each pixel.",
+      "sourceQuote": "each colour channel, and take the one with the largest norm",
+      "sourceLocator": "§6.2",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "9 unsigned (0°–180°) orientation bins",
+      "sourceQuote": "voting into 9 orientation bins in",
+      "sourceLocator": "§6 default detector; §6.3",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Votes are bilinearly interpolated across the two adjacent bin centres in orientation and across adjacent cell boundaries in position",
+      "sourceQuote": "the neighbouring bin centres in both orientation and posi-",
+      "sourceLocator": "§6.3",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "magnitude-weighted vote",
+      "sourceQuote": "magnitude itself gives the best results.",
+      "sourceLocator": "§6.3",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "h_{c,b}[k] = Σ_{p∈b} ‖g(p)‖ · w_orient(p,k) · w_cell(p,c) · w_spatial(p), with w_cell the bilinear positional weight (zero outside neighbouring cells) and w_spatial the block-centred Gaussian",
+      "sourceQuote": "the neighbouring bin centres in both orientation and posi-",
+      "sourceLocator": "§6.3; §6.4 (Gaussian block window)",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Gaussian spatial window σ = 0.5 × block width = 8 px, applied within each block / centred on the block centre",
+      "sourceQuote": "with σ = 0.5 ∗ block width.",
+      "sourceLocator": "§6.4",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "2×2-cell (16×16-pixel) blocks at 8-pixel stride (50% overlap)",
+      "sourceQuote": "block normalization; block spacing stride of 8 pixels (hence",
+      "sourceLocator": "§6 default detector; Fig. 4(d) legend",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "default 64×128 pixels for pedestrian detection",
+      "sourceQuote": "4-fold coverage of each cell); 64×128 detection window;",
+      "sourceLocator": "§6 default detector",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Input: an RGB (or grayscale or LAB) image window",
+      "sourceQuote": "LAB colour spaces give comparable results, but restricting",
+      "sourceLocator": "§6.1",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "L2-Hys normalisation (L2-norm, clip to 0.2, renormalise — from Lowe SIFT)",
+      "sourceQuote": "L2-Hys, L2-norm followed by clipping (limiting the maxi-",
+      "sourceLocator": "§6.4 Block normalization schemes",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "v_B^(1) = v_B / sqrt(‖v_B‖² + ε²); v_B^(2) = min(v_B^(1), τ); v_B' = v_B^(2)/sqrt(‖v_B^(2)‖² + ε²)",
+      "sourceQuote": "The schemes are: (a) L2-norm,",
+      "sourceLocator": "§6.4 Block normalization schemes (a), (b)",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "τ = 0.2 denote the L2-Hys clip threshold (adopted from SIFT [2])",
+      "sourceQuote": "magnitudes by thresholding the values in the unit feature vector to each be no larger than",
+      "sourceLocator": "Lowe 2004 §6.1",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "ε > 0 a small regulariser preventing division by zero",
+      "sourceQuote": "results are insensitive to",
+      "sourceLocator": "§6.4",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "soft linear SVM at C = 0.01",
+      "sourceQuote": "By default we use a soft (C=0.01) linear SVM trained",
+      "sourceLocator": "§6.6",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "any prior Gaussian smoothing (σ = 2 drops recall 89%→80% at 1e-4 FPPW)",
+      "sourceQuote": "the recall rate from 89% to 80% at",
+      "sourceLocator": "§6.2",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "omitting block normalisation (−27%)",
+      "sourceQuote": "and omitting normalization entirely reduces it by 27%, at",
+      "sourceLocator": "§6.4, Fig. 4(c)",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "fewer than 9 orientation bins (empirical breaker)",
+      "sourceQuote": "about 9 bins, but makes little difference beyond this.",
+      "sourceLocator": "§6.3, Fig. 4(b)",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "signed gradients for pedestrians (empirical breaker)",
+      "sourceQuote": "performance, even when the number of bins is also doubled",
+      "sourceLocator": "§6.3",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "non-overlapping blocks (about −5%, Fig. 4(d))",
+      "sourceQuote": "formance. Fig. 4(d) shows that performance increases by 4%",
+      "sourceLocator": "Fig. 4(d) caption; §6.7",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "shrinking the 16-px window border to 8 px (−6%)",
+      "sourceQuote": "(48×112 detection window) decreases performance by 6%",
+      "sourceLocator": "§6.5",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "(§4, §6, Fig. 4–5)",
+      "sourceQuote": "Fig. 4 summarizes the effects of the various HOG param-",
+      "sourceLocator": "§6",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "The defining property is the combination of ... 8×8 px cells, 2×2 blocks, L2-Hys, no smoothing — the paper's default detector; its ablations show that fine-scale (unsmoothed) gradients, fine orientation binning, coarse spatial binning and strong overlapping-block normalisation are each important ... The 8×8 cells, 2×2 blocks and L2-Hys are defaults, not the unique optimum (3×3 blocks of 6×6 px cells score slightly better in Fig. 5, §6.4).",
+      "sourceQuote": "3×3 blocks of 6×6 pixel cells perform best, with 10.4% miss rate.",
+      "sourceLocator": "Abstract; Fig. 5 caption; §6.4",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Smoothing is costly but not the costliest choice: omitting block normalisation (−27%, §6.4) or orientation information (−33%, §5) costs more, as does coarse orientation binning (Fig. 4(b)).",
+      "sourceQuote": "and omitting normalization entirely reduces it by 27%, at",
+      "sourceLocator": "§6.4; §5; Fig. 4(b) (PDF p.5)",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "HOG is not rotation-invariant; orientation is computed in image coordinates, so the descriptor encodes absolute image-plane direction",
+      "sourceQuote": "computed in dense grids at a single scale without dominant",
+      "sourceLocator": "§6.4 R-HOG",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Hard-example mining — retraining the linear SVM on its own false positives from the negative set — adds approximately 5% detection rate at 1e-4 FPPW",
+      "sourceQuote": "ing process significantly improves the performance of each",
+      "sourceLocator": "§4 Methodology",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Unsigned orientation suits pedestrian detection because clothing contrast polarity is variable; signed orientation is preferable for object classes with consistent contrast polarity",
+      "sourceQuote": "note that including sign information does help substantially",
+      "sourceLocator": "§6.3",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Deformable Part Models (Felzenszwalb et al., 2010) build a deformable mixture of HOG filters on top of this descriptor.",
+      "sourceQuote": "we use a variation of the HOG features from [10], but the",
+      "sourceLocator": "Felzenszwalb 2010 §3",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Modern CNN detectors such as Faster R-CNN replace handcrafted gradient histograms with shared convolutional features and a learned Region Proposal Network.",
+      "sourceQuote": "multiple scales, and feature maps (HOG [8] or deep",
+      "sourceLocator": "Ren et al. 2015 §3.1.2 (multi-scale anchors)",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "N. Dalal, B. Triggs. Histograms of Oriented Gradients for Human Detection. CVPR, 2005.",
+      "sourceQuote": "Pattern Recognition, 2005.",
+      "sourceLocator": "Felzenszwalb 2010 reference [10]",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "D. G. Lowe. Distinctive Image Features from Scale-Invariant Keypoints. IJCV, 60(2):91–110, 2004.",
+      "sourceQuote": "keypoints. IJCV, 60(2):91–110, 2004.",
+      "sourceLocator": "Dalal reference [12]",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "relation compared_with viola-jones-detector (confidence medium); caution: 'Both classical sliding-window detectors. Viola-Jones: Haar + AdaBoost cascade on faces. HOG: gradient histograms + linear SVM on pedestrians.'",
+      "sourceQuote": "methods, such as the Viola-Jones [41] and Dalal-Triggs",
+      "sourceLocator": "Felzenszwalb 2010 §2",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "relation feeds_into felzenszwalb-deformable-parts (confidence high); caution: 'DPM uses HOG cells (k=8 px, α=0.2) with an analytic 31-dim projection of a 108-dim contrast-sensitive + insensitive HOG vector as its feature pyramid.'",
+      "sourceQuote": "In practice we use an analytic projection of these 108-",
+      "sourceLocator": "Felzenszwalb 2010 §6.2",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c002",
+      "claim": "concatenating the 3780 block values into a single vector; descriptor dimension 7 × 15 × 4 × 9 = 3780; 7 × 15 = 105 overlapping block positions",
+      "sourceQuote": "block normalization; block spacing stride of 8 pixels (hence",
+      "sourceLocator": "§6 default detector",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true,
+      "note": "Paper never states 3780 or 105. Check: 16-px blocks at stride 8 in a 64×128 window give (64−16)/8+1 = 7 by (128−16)/8+1 = 15 = 105 blocks; 105 × 36 = 3780. Correct."
+    },
+    {
+      "id": "c006",
+      "claim": "g_x(p) = I(p + x̂) − I(p − x̂), g_y(p) = I(p + ŷ) − I(p − ŷ)",
+      "sourceQuote": "[−1, 0, 1] gradient filter with no smoothing",
+      "sourceLocator": "§6 default detector",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true,
+      "note": "Correlating with the [−1, 0, 1] mask at p gives I(p+1) − I(p−1). Correct (sign convention matches correlation, not convolution; does not affect the unsigned orientation)."
+    },
+    {
+      "id": "c029",
+      "claim": "Rust snippet: gradient() computes plane[x+1] − plane[x−1] and plane[y+1] − plane[y−1]",
+      "sourceQuote": "[−1, 0, 1] gradient filter with no smoothing",
+      "sourceLocator": "§6 default detector",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true,
+      "note": "Traced: the indices are correct for a row-major plane and match the page's g_x/g_y equation. Only interior pixels are valid (x−1 underflows at x = 0), which is normal for a snippet. Per-channel only; the max-norm channel selection is not shown."
+    },
+    {
+      "id": "c030",
+      "claim": "Rust snippet accumulate_bin: bin_f = θ/(π/9); bin0 = floor % 9; bin1 = (bin0+1) % 9; linear weights (1−w1), w1",
+      "sourceQuote": "To reduce aliasing, votes are interpolated bilinearly between",
+      "sourceLocator": "§6.3",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true,
+      "note": "Traced: θ∈[0,π) gives bin_f∈[0,9); the wrap 8→0 is correct for unsigned orientation; the weights sum to the magnitude. It implicitly puts bin centres at k·20° (0°, 20°, …, 160°) rather than (k+½)·20°. That is a valid evenly-spaced convention, and the paper does not fix it. The snippet does orientation interpolation only: no spatial bilinear or Gaussian weight, although the lead-in calls it 'per-cell histogram accumulation'."
+    },
+    {
+      "id": "c031",
+      "claim": "Rust snippet l2_hys: norm = sqrt(Σx² + EPS²); clip x.min(0.2); renormalise with sqrt(Σx² + EPS²)",
+      "sourceQuote": "The schemes are: (a) L2-norm,",
+      "sourceLocator": "§6.4 (a), (b)",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true,
+      "note": "Re-traced after fix: both passes compute (Σx² + ε²)^½, exactly the page's v/sqrt(‖v‖² + ε²). Clip then renormalise is in the right order. Inputs are non-negative, so min(0.2) is the paper's 'limiting the maximum values of v to 0.2'. For an all-zero block the norm is ε and the output is 0 with no NaN. Correct."
+    },
+    {
+      "id": "c032",
+      "claim": "Descriptor extraction is O(W·H) per window in image area; a full sliding-window scale pyramid adds a factor of O(N_pyr) pyramid levels.",
+      "sourceQuote": "scriptor. Each pixel calculates a weighted vote for an edge",
+      "sourceLocator": "§6.3",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true,
+      "note": "Each pixel casts a constant number of votes and each block is normalised in constant time, so cost is linear in window area. Correct, but the paper states no complexity. (A dense detector reuses cell histograms across windows; the per-window bound is an upper bound.)"
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "Batch 8: first pass, two fix rounds, final check"
+}

@@ -1,0 +1,594 @@
+{
+  "slug": "monocular-depth-estimation",
+  "kind": "concept",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "29e8ee06f7308cee3067bceac977e791ae3c0b0281286d301a12a91dd1167c34",
+  "sources": [
+    {
+      "id": "ranftl2019-midas",
+      "cacheFile": "docs/papers/.cache/ranftl2019-midas.txt",
+      "cacheHash": "87e573c57c74e6d3891a37b8d8a82b6a40d15cc882daeccd87738d2657f3fb17"
+    },
+    {
+      "id": "ranftl2019-midas",
+      "cacheFile": "docs/papers/.cache/ranftl2019-midas.html",
+      "cacheHash": "3e579d14087b9a673b2d99bf7e14caca11b9d5dd2552b201a35d23167c05b1f4"
+    },
+    {
+      "id": "ranftl2019-midas",
+      "cacheFile": "docs/papers/.cache/ranftl2019-midas.pdf",
+      "cacheHash": "91c30c3e45b2bd70f3670090828cc245526ab6b9a09a959100965cad946890eb"
+    },
+    {
+      "id": "yang2024-depth-anything",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything.txt",
+      "cacheHash": "78c3da2362fad99b86c655594dfb43ed3d81360a584fcc8c54f304cb7e01e840"
+    },
+    {
+      "id": "yang2024-depth-anything",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything.html",
+      "cacheHash": "843e57307b55b1e03cea76e4d16e2ea7c24e4ebc705fe24d17718767286fcff2"
+    },
+    {
+      "id": "yang2024-depth-anything",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything.pdf",
+      "cacheHash": "0722925c00359fb560135cb3ed3d3fef53c43c90ccea43526a52ec12338331aa"
+    },
+    {
+      "id": "yang2024-depth-anything-v2",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything-v2.txt",
+      "cacheHash": "05c523848c4a73b8d8814165665f4c44aa2677475b8397f7c424f6c7fa19d978"
+    },
+    {
+      "id": "yang2024-depth-anything-v2",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything-v2.html",
+      "cacheHash": "5288b32d76990a17276f928037290c59b5e9f7b0a5f01c92714149d8c6fad71c"
+    },
+    {
+      "id": "yang2024-depth-anything-v2",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything-v2.pdf",
+      "cacheHash": "b156a023aa9a5e33bda60489962af809a67e748797d4357c790d063739fed2d7"
+    },
+    {
+      "id": "lin2025-depth-anything-3",
+      "cacheFile": "docs/papers/.cache/lin2025-depth-anything-3.txt",
+      "cacheHash": "ac6e9fd4c783e24f4563c9e3bef9c3c894ccf94fcb06c9e1c3c309030f4ab9de"
+    },
+    {
+      "id": "lin2025-depth-anything-3",
+      "cacheFile": "docs/papers/.cache/lin2025-depth-anything-3.html",
+      "cacheHash": "2be1e0c4c9f80f2ddcfac4ec33c0ecd4cf224dbf793b693d11ca9843078fc65e"
+    },
+    {
+      "id": "lin2025-depth-anything-3",
+      "cacheFile": "docs/papers/.cache/lin2025-depth-anything-3.pdf",
+      "cacheHash": "afa74735e20b667b91183f604224abbcd61d4f927c23a3c635015d0c9d83d083"
+    },
+    {
+      "id": "zhang2000-flexible",
+      "cacheFile": "docs/papers/.cache/zhang2000-flexible.txt",
+      "cacheHash": "35ee089e8ae8ddf1c1fbec3a8a68d1984e58c4ec7e7e683c65b24567a6fc5b2d"
+    },
+    {
+      "id": "zhang2000-flexible",
+      "cacheFile": "docs/papers/.cache/zhang2000-flexible.pdf",
+      "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 58,
+    "derived": 4,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c002",
+      "claim": "a monocular depth estimator cannot recover absolute metric depth without (a) known camera intrinsics and a physical scale reference in the scene, or (b) metric supervision during fine-tuning.",
+      "sourceQuote": "To offer capable metric depth models, we further fine-tune our basic models with metric depth",
+      "sourceLocator": "DA-V2 §5.2, footnote 2",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Metric depth ... requires either camera conditioning (injecting known intrinsics into the model) or supervised fine-tuning on metric ground truth (LiDAR, structured light) with a known camera.",
+      "sourceQuote": "we apply canonical camera space transformation to address",
+      "sourceLocator": "DA3 §4.4",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "MiDaS, Depth Anything, and Depth Anything V2 produce relative depth by design.",
+      "sourceQuote": "Similarly, our models produce affine-invariant inverse depth",
+      "sourceLocator": "DA-V2 §5.2",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Depth Anything 3 extends the framework to jointly predict depth and per-pixel ray maps, enabling spatially consistent reconstruction (up to a global scale) from any number of views",
+      "sourceQuote": "a model that predicts spatially consistent geometry from an",
+      "sourceLocator": "DA3 Abstract; §3.3 ('all ground-truth signals are normalized by a common scale factor')",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Decision table: MiDaS — Relative affine-invariant disparity; Pareto-mixed datasets (stereo, SfM, RGB-D)",
+      "sourceQuote": "Datasets used in our work. Top: Our training sets. Bottom: Our test sets.",
+      "sourceLocator": "MiDaS Table 1",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Decision table: Depth Anything — Relative affine-invariant disparity; 1.5 M labeled + 62 M pseudo-labeled unlabeled images",
+      "sourceQuote": "In total, our Depth Anything is trained on 1.5M labeled",
+      "sourceLocator": "DA Table 1 caption",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Depth Anything: ViT encoder drop-in for metric pipelines",
+      "sourceQuote": "we simply replace the MiDaS encoder with our bet-",
+      "sourceLocator": "DA §4.3.2",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Decision table: Depth Anything V2 — Relative affine-invariant disparity (metric variant available); Synthetic-only DINOv2-G teacher → pseudo-labels on 62 M real images",
+      "sourceQuote": "train a reliable teacher model based on DINOv2-G purely on high-quality synthetic images.",
+      "sourceLocator": "DA-V2 §5.1",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Depth Anything V2: Best on DA-2K and fine detail (comparable to V1 on standard benchmarks), especially on transparent/reflective surfaces; >10× faster than diffusion-based alternatives",
+      "sourceQuote": "We are slightly inferior to V1 in metrics on two of the datasets.",
+      "sourceLocator": "DA-V2 §7.2, Tables 2-3; Abstract ('more than 10× faster')",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Decision table: Depth Anything 3 — Depth (up to a global scale) + per-pixel ray map (spatially consistent multi-view geometry)",
+      "sourceQuote": "all ground-truth signals are normalized by a common scale factor",
+      "sourceLocator": "DA3 §3.3",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Depth Anything 3 training signal: Distillation from DA3-based teacher + real multi-view data",
+      "sourceQuote": "Supervision transitions from ground-truth depth to teacher-model labels at 120k steps.",
+      "sourceLocator": "DA3 §3.4",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "(s, t) = argmin_{s,t} Σ (s d_i + t − d_i^*)^2 ... MiDaS formalises this by working in disparity space and aligning each prediction to its ground truth per image before evaluating any loss.",
+      "sourceQuote": "The first approach aligns the prediction to the ground truth",
+      "sourceLocator": "MiDaS §5, Eq. 2",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "h_opt = (Σ d̃_i d̃_i^T)^{-1} (Σ d̃_i d_i^*) with d̃_i = (d_i, 1)^T (MiDaS Eq. 4)",
+      "sourceQuote": "which has the closed-form solution",
+      "sourceLocator": "MiDaS §5, Eq. 3-4",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Because ground-truth annotations contain outliers from sensor failures, stereo mismatches, and SfM instability around dynamic objects, MiDaS also provides a median-based alignment",
+      "sourceQuote": "The MSE is not robust to the presence of outliers.",
+      "sourceLocator": "MiDaS §5",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "t(d) = median(d), s(d) = (1/M) Σ |d_i − t(d)| (MiDaS Eq. 5); aligned d̂ = (d − t(d))/s(d), d̂* = (d* − t(d*))/s(d*)",
+      "sourceQuote": "We align both the prediction and the ground truth to have zero",
+      "sourceLocator": "MiDaS §5, Eq. 5-6",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "the loss applies a trimmed MAE that hard-excludes the 20 % largest residuals ... Large residuals are excluded entirely — not down-weighted — because they arise from annotation errors",
+      "sourceQuote": "outliers in the ground truth should never influence",
+      "sourceLocator": "MiDaS §5",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "L_ssitrim = (1/2M) Σ_{j=1}^{U_m} ρ_mae(d̂_j − d̂_j^*), U_m = ⌊0.8 M⌋, residuals sorted ascending, ρ_mae(x)=|x| (MiDaS Eq. 7)",
+      "sourceQuote": "We define two robust losses. The first, which we denote as",
+      "sourceLocator": "MiDaS §5, Eq. 7",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "The 20 % trim fraction was set empirically on the ReDWeb dataset.",
+      "sourceQuote": "based on experiments on the ReDWeb dataset)",
+      "sourceLocator": "MiDaS §5, below Eq. 7",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Multi-scale gradient matching regulariser L_reg = (1/M) Σ_{k=1}^{4} Σ_i (|∇x R_i^k| + |∇y R_i^k|), R_i = d̂_i − d̂_i^*, K = 4 halved-resolution levels (MiDaS Eq. 11)",
+      "sourceQuote": "We use K = 4 scale levels, halving the image",
+      "sourceLocator": "MiDaS §5, Eq. 11",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "The per-dataset training loss combines both terms with weight α = 0.5 (MiDaS Eq. 12).",
+      "sourceQuote": "where Nl is the training set size and α is set to 0.5.",
+      "sourceLocator": "MiDaS §5, Eq. 12",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Multiple datasets ... are mixed via a Pareto-optimal multi-objective criterion over per-dataset losses (MiDaS Eq. 13), which consistently outperforms naïve equal-parts mixing in cross-dataset evaluation.",
+      "sourceQuote": "Principled mixing dominates the solutions found by naive mixing.",
+      "sourceLocator": "MiDaS Table 8 caption; Eq. 13",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Depth Anything inherits the median/MAD alignment with a plain (untrimmed) affine-invariant MAE, normalising predictions by the same median shift t(d) = median(d) and MAD-like scale s(d) = (1/HW) Σ|d_i − t(d)| (DA Eq. 3).",
+      "sourceQuote": "s(d) = \\frac {1}{HW}\\sum _{i=1}^{HW}|d_i - t(d)|",
+      "sourceLocator": "DA §3.1, Eq. 3",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Depth Anything V2 retains both losses with a modified weight ratio: L_ssi : L_gm = 1:2",
+      "sourceQuote": "The weight ratio of Lssi and Lgm is set as 1:2.",
+      "sourceLocator": "DA-V2 §7.1",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "the gradient-matching term is found to be critical for edge sharpness specifically when training on synthetic data — a property not observed with noisy real-image labels (yang2024-depth-anything-v2, §B.7)",
+      "sourceQuote": "we find this loss term fails to bring evident improvement when the model is trained on labeled real",
+      "sourceLocator": "DA-V2 §B.7",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Depth Anything achieves KITTI δ1 = 0.982 and NYUv2 δ1 = 0.984 after domain-specific metric fine-tuning ... (yang2024-depth-anything, Tables 3–4)",
+      "sourceQuote": "from 0.978 → 0.982",
+      "sourceLocator": "DA §4.3.1, Tables 3-4",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Depth Anything V2 releases separate metric variants fine-tuned on Hypersim (indoor) and VKITTI2 (outdoor)",
+      "sourceQuote": "our powerful encoder on Hypersim [58] and Virtual KITTI [9] synthetic datasets, for indoor and",
+      "sourceLocator": "DA-V2 §7.3",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "A per-view camera token c_i = E_c(f_i, q_i, t_i) encoding field-of-view parameters f_i ∈ R², rotation quaternion, and translation is prepended to patch tokens and participates in all attention layers.",
+      "sourceQuote": "and FOV parameters fi ∈ R2",
+      "sourceLocator": "DA3 §3.1 and §3.2 (Camera condition injection)",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Depth Anything 3 introduces camera conditioning for posed multi-view input (pose conditioning; it does not by itself give metric scale).",
+      "sourceQuote": "these camera tokens participate in all attention operations, providing either explicit geometric context or a",
+      "sourceLocator": "DA3 §3.2; §4.4",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "When camera parameters are unavailable, a shared learnable token provides a consistent but geometry-free placeholder.",
+      "sourceQuote": "Otherwise, a shared learnable token cl is used.",
+      "sourceLocator": "DA3 §3.2",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "P(u,v) = t + D(u,v) · d, where t ∈ R^3 is the ray origin (camera centre) and d = R K^{-1} p stored in ray map M ∈ R^{H×W×6} (lin2025-depth-anything-3, §3.1)",
+      "sourceQuote": "simply P = t + D(u, v) · d.",
+      "sourceLocator": "DA3 §3.1",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "intrinsics and extrinsics can be recovered from M via DLT fitting followed by RQ decomposition (camera centre from averaged ray origins)",
+      "sourceQuote": "H∗ using RQ decomposition to obtain K, R.",
+      "sourceLocator": "DA3 §3.1, Eq. 2",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "an auxiliary lightweight camera head adds only ~0.1 % of total FLOPs and is used in practice",
+      "sourceQuote": "overhead, amounting to approximately 0.1% of the computation cost of the main backbone.",
+      "sourceLocator": "DA3 §7.2.1",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Depth Anything V1 trains a teacher on 1.5 M labeled images (six public datasets: BlendedMVS, DIML, HRWSI, IRS and TartanAir, listed as stereo, plus MegaDepth SfM)",
+      "sourceQuote": "DIML [13]                                   ✓                    ✓              Stereo           927K",
+      "sourceLocator": "DA Table 1",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "applies it to 62 M unlabeled images drawn from eight public corpora (SA-1B, Open Images V7, ImageNet-21K, BDD100K, LSUN, Objects365, Places365, Google Landmarks)",
+      "sourceQuote": "eight public large-scale datasets, e.g., SA-1B [27],",
+      "sourceLocator": "DA §1; Table 1",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "strong perturbations — CutMix at 50 % probability, color jitter, and Gaussian blur — are applied to unlabeled inputs before feeding them to the student, while the teacher labels from clean images",
+      "sourceQuote": "We use CutMix with 50% probability.",
+      "sourceLocator": "DA §3.2",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Two refinements prevent the student from collapsing to teacher imitation: (a) strong perturbations ...; (b) a DINOv2 feature alignment loss",
+      "sourceQuote": "they tend to make similar",
+      "sourceLocator": "DA §3.2-3.3",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "L_feat = 1 − (1/HW) Σ_i cos(f_i, f_i') (DA Eq. 9) is applied on unlabeled data",
+      "sourceQuote": "1 - \\frac {1}{HW}\\sum _{i=1}^{HW}\\cos (f_i, f'_i)",
+      "sourceLocator": "DA §3.3, Eq. 9; Appendix ('we enforce the feature alignment loss Lf eat on unlabeled')",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "tolerance margin α = 0.85 — pixels whose cosine similarity with the frozen DINOv2 teacher already exceeds the margin are excluded to avoid suppressing depth variation within a single object",
+      "sourceQuote": "margin α for feature alignment loss is set as 0.85.",
+      "sourceLocator": "DA §3.3, §4.1",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Ablations confirm that naïve self-training without these two ingredients yields no improvement over the labeled-only baseline (yang2024-depth-anything, Table 9).",
+      "sourceQuote": "pseudo labels does not necessarily bring gains to our model,",
+      "sourceLocator": "DA §4.5, Table 9",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Depth Anything V2 identifies the root cause of V1's remaining limitations — over-smooth predictions and failures on transparent and reflective objects — as label noise in real-world depth annotations: sensors fail on transparent glass, stereo matching fails on repetitive textures, and SfM is unstable around dynamic objects.",
+      "sourceQuote": "of depth sensors to accurately capture the depth of transparent objects (Figure 3a), the vulnerability",
+      "sourceLocator": "DA-V2 §3",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "595 K geometrically exact synthetic images across five datasets (BlendedMVS 115 K, Hypersim 60 K, IRS 103 K, TartanAir 306 K, VKITTI2 20 K)",
+      "sourceQuote": "five precise synthetic datasets (595K images)",
+      "sourceLocator": "DA-V2 §5.2, Table 7",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Among tested backbone families — BEiT, SAM, SynCLR, DINOv2 in all sizes — only DINOv2-Giant (1.3 B parameters) achieves satisfying synthetic-to-real transfer when trained purely on synthetic depth data (§3, Table 13)",
+      "sourceQuote": "DINOv2-G achieves satisfying results.",
+      "sourceLocator": "DA-V2 §3, Fig. 5; Table 13; '(1.3B)'",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Adding even 5 % real labeled images to synthetic teacher training visibly degrades edge sharpness (Fig. 12).",
+      "sourceQuote": "we find although it only accounts for 5% of the total training images, its coarse depth labels have a",
+      "sourceLocator": "DA-V2 §B.9, Fig. 12",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "The DINOv2-G teacher then pseudo-labels the same 62 M unlabeled real images as V1; student models (ViT-S through ViT-G) are trained exclusively on pseudo-labeled real images, omitting synthetic data at this stage.",
+      "sourceQuote": "So we finally choose to train student models purely on pseudo-labeled",
+      "sourceLocator": "DA-V2 §7.4; §5.1 (four students, DINOv2 S/B/L/G); App. A ('eight large-scale public datasets, comprising 62M')",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "The resulting V2 ViT-L achieves 97.1 % on DA-2K, compared to 88.5 % for V1 and 86.8 % for diffusion-based Marigold, at more than ten times the inference speed (Table 3, Figure 1).",
+      "sourceQuote": "Accuracy (%)         86.8                88.1                 85.8                   88.5             95.3    97.0    97.1     97.4",
+      "sourceLocator": "DA-V2 Table 3; Fig. 1; Abstract",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Standard depth metrics — AbsRel, δ1, RMSE — require aligning predicted and ground-truth maps by a per-image least-squares scale-and-shift in inverse-depth space (MiDaS §6) before computing any residuals.",
+      "sourceQuote": "We perform the alignment in inverse-depth space based",
+      "sourceLocator": "MiDaS §6, Test datasets and metrics",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Evaluation datasets impose per-dataset depth caps before computing metrics (ETH3D: 72 m, KITTI: 80 m, NYU and TUM: 10 m); results are not comparable across different cap choices.",
+      "sourceQuote": "maximum ground-truth depth value (72, 80, 10, and 10 meters,",
+      "sourceLocator": "MiDaS §6",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Increasing the gradient-matching weight L_gm monotonically improves boundary sharpness in V2 (ablation weight range 0.5 to 4.0, 2.0 chosen as a trade-off between sharpness and metric accuracy).",
+      "sourceQuote": "We finally set the weight as 2.0 to trade off between the metric results and sharpness.",
+      "sourceLocator": "DA-V2 §B.7, Fig. 10",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "teacher supervision in DA3 slightly degrades metric accuracy on clean NYUv2 and KITTI benchmarks (δ1 0.969 vs 0.966; 0.965 vs 0.947) while improving visual quality on thin structures (lin2025-depth-anything-3, §7.4, Table 11)",
+      "sourceQuote": "for supervision significantly improves the metric depth sharpness.",
+      "sourceLocator": "DA3 §7.4, Table 11, Fig. 10",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "The DINOv2-G teacher in V2 still misassigns near depth to sky regions and produces inconsistent body-vs-head depth for humans ... because these patterns are underrepresented in the synthetic training corpus.",
+      "sourceQuote": "Left: the sky should be ultra far. Right: the depth of the head is not consistent with the body.",
+      "sourceLocator": "DA-V2 §3, Fig. 6",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "The 62 M pseudo-labeled real images largely resolve these cases",
+      "sourceQuote": "models not only demonstrate stronger zero-shot MDE capability",
+      "sourceLocator": "DA-V2 §4, Fig. 6 '+ unlabeled real images'",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "The base models of MiDaS, Depth Anything V1, and Depth Anything V2 cannot be used for metric measurement ... without domain-specific metric fine-tuning or explicit camera conditioning.",
+      "sourceQuote": "in disparity space (inverse depth up to scale and shift)",
+      "sourceLocator": "MiDaS §5",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "[MiDaS] introduced the scale-and-shift-invariant loss family that all subsequent models inherit, and Pareto multi-dataset mixing.",
+      "sourceQuote": "These two objective functions are not new, as they are proposed by",
+      "sourceLocator": "DA-V2 §5.2; DA §3.1; MiDaS Eq. 13",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "[Depth Anything] extended MiDaS with 62 M pseudo-labeled unlabeled images and a DINOv2 ViT encoder",
+      "sourceQuote": "We adopt the DINOv2 encoder [43] for feature extraction.",
+      "sourceLocator": "DA §4.1",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "[Depth Anything V2] ViT-S/B/L variants spanning 25 M to 335 M parameters at 60–213 ms on V100",
+      "sourceQuote": "213ms | 335M",
+      "sourceLocator": "DA-V2 Fig. 1 ('60ms | 25M' for Small; latency on V100)",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "[DA3] surpassing Depth Anything V2 in the single-image (monocular) setting, with an average rank of 2.20 versus 2.60 across five standard benchmarks.",
+      "sourceQuote": "DA3            95.3      97.4       75.5       98.6           95.4          2.20",
+      "sourceLocator": "DA3 Table 4",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "The same plain DINOv2 transformer — split 2:1 into within-view-only layers and a final group alternating cross-view and within-view attention — handles both the N = 1 monocular case and the any-view reconstruction case with identical weights",
+      "sourceQuote": "In practice, we set Ls : Lg = 2 : 1",
+      "sourceLocator": "DA3 §3.2",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "metric output comes from a separate DA3-metric model that uses canonical camera-space focal-length rescaling (lin2025-depth-anything-3, §4.4)",
+      "sourceQuote": "we apply canonical camera space transformation to address",
+      "sourceLocator": "DA3 §4.4",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c001",
+      "claim": "If the true depth at pixel i is z_i, then the scene scaled by any factor λ > 0 — placing all objects at depth λ z_i — projects to the same image under a correspondingly scaled camera.",
+      "sourceQuote": "where s is an arbitrary scale factor, (R, t), called the extrinsic parameters, is the rotation and trans-",
+      "sourceLocator": "Zhang 2000, §2.1 (pinhole model, Eq. 1)",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true,
+      "note": "Correct: scaling all world points and the camera translation by λ multiplies the homogeneous projection by λ, absorbed by the arbitrary projective scale s; intrinsics unchanged. Only the camera position (not intrinsics) needs scaling, so 'correspondingly scaled camera' is acceptable."
+    },
+    {
+      "id": "c003",
+      "claim": "Relative (affine-invariant) depth ... typically expressed in disparity space d = 1/z to linearise the relationship with stereo annotations.",
+      "sourceQuote": "disparity only up to an unknown scale and global disparity shift",
+      "sourceLocator": "MiDaS §5",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true,
+      "note": "Stereo disparity is fB/z plus a principal-point shift, i.e. an affine function of inverse depth, so working in d = 1/z makes stereo labels an affine transform of the prediction. MiDaS's own stated rationale is different ('numerically stable and compatible with common representations of relative depth'), but the page's reason is correct."
+    },
+    {
+      "id": "c050",
+      "claim": "Working in disparity space d = 1/z concentrates the dynamic range near the camera, but compresses value differences for distant objects.",
+      "sourceQuote": "in disparity space (inverse depth up to scale and shift)",
+      "sourceLocator": "MiDaS §5",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true,
+      "note": "Check: |∂(1/z)/∂z| = 1/z², so a fixed depth difference gives a disparity difference that shrinks quadratically with distance. Correct. The unsupported stereo-density clause was removed."
+    },
+    {
+      "id": "c060",
+      "claim": "[DA3] jointly predicts depth and per-pixel ray maps to recover spatially consistent 3D geometry and camera pose in a single feed-forward pass",
+      "sourceQuote": "Depth Anything 3 formulates the above geometric reconstruction target as a dense prediction task.",
+      "sourceLocator": "DA3 §1, §3.1",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true,
+      "note": "DA3 is a dense-prediction network that outputs depth, ray maps and an optional camera token in one pass. Pose comes from the camera head or a closed-form DLT/RQ step, with no iterative optimisation. The source never says 'single feed-forward pass' of DA3 itself, but this follows from its design."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "Batch 8: first pass, two fix rounds, final check"
+}

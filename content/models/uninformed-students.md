@@ -13,10 +13,10 @@ prerequisites:
   - visual-anomaly-detection
   - convolutional-neural-network
 relations:
-  - type: extended_by
+  - type: feeds_into
     target: efficientad
     confidence: high
-    caution: "EfficientAD keeps the student-teacher principle but replaces the pretrained-backbone ensemble with a single distilled patch description network and loss-induced asymmetry."
+    caution: "EfficientAD keeps the student-teacher principle but uses a single lightweight patch description network pair, not an ensemble, with loss-induced asymmetry."
 sources:
   primary: bergmann2020-uninformed-students
   references:
@@ -45,13 +45,13 @@ sources:
 ---
 # Motivation
 
-Uninformed Students performs unsupervised, pixel-precise anomaly segmentation trained only on anomaly-free images. Input: a training set of anomaly-free images; at test time, a single image $J \in \mathbb{R}^{w \times h \times C}$. Output: a dense per-pixel anomaly score map of the same spatial size as the input, thresholded downstream into a binary anomaly segmentation. The defining property is an ensemble of $M$ student networks trained to regress the dense per-pixel feature descriptors of a fixed teacher network; the per-pixel anomaly score combines two signals — regression error between the ensemble's mixture mean and the teacher's target, and predictive variance, the ensemble's disagreement with itself. The teacher is pretrained entirely off-domain and does not observe the evaluated dataset's images during its own training, to avoid biasing the anomaly signal toward any specific target domain.
+Uninformed Students performs unsupervised, pixel-precise anomaly segmentation trained only on anomaly-free images. Input: a training set of anomaly-free images; at test time, a single image $J \in \mathbb{R}^{w \times h \times C}$. Output: a dense per-pixel anomaly score map of the same spatial size as the input, thresholded downstream into a binary anomaly segmentation. The defining property is an ensemble of $M$ student networks trained to regress the dense per-pixel feature descriptors of a fixed teacher network; the per-pixel anomaly score combines two signals — regression error between the ensemble's mixture mean and the teacher's target, and predictive variance, the ensemble's disagreement with itself. The teacher is pretrained entirely off-domain and does not observe the evaluated dataset's images during its own training, to avoid an unfair bias in the evaluation.
 
 # Architecture
 
 **Family & shape.** Fully-convolutional patch-descriptor network, used in three roles: a frozen teacher $T$, and an ensemble of $M$ students $S_i$ sharing the teacher's architecture. A single forward pass yields one $d$-dimensional descriptor per pixel, each summarizing a $p \times p$ receptive-field patch centered at that pixel — avoiding strided patch-by-patch evaluation. Teacher and students output $d = 128$-dimensional descriptors. Three receptive-field sizes are trained as separate $(T, S_{1..M})$ pairs — $p \in \{17, 33, 65\}$ — and combined at inference for multi-scale anomaly segmentation.
 
-**Blocks.** The teacher $T$ is built from a patch-classification network $\hat T: \mathbb{R}^{p \times p \times C} \to \mathbb{R}^d$ by a deterministic dense-evaluation transform that converts patch-by-patch classification into a single fully-convolutional forward pass. $\hat T$ is trained with a three-term loss combining knowledge distillation, metric learning, and descriptor decorrelation, then held frozen for the rest of the pipeline. The students $S_i$, $i \in \{1, \dots, M\}$, share $T$'s architecture but are randomly initialized and trained independently, only on the target domain's anomaly-free images.
+**Blocks.** The teacher $T$ is built from a patch-descriptor (embedding) network $\hat T: \mathbb{R}^{p \times p \times C} \to \mathbb{R}^d$ by a deterministic dense-evaluation transform that converts patch-by-patch descriptor extraction into a single fully-convolutional forward pass. $\hat T$ is trained with a three-term loss combining knowledge distillation, metric learning, and descriptor decorrelation, then held frozen for the rest of the pipeline. The students $S_i$, $i \in \{1, \dots, M\}$, share $T$'s architecture but are randomly initialized and trained independently, only on the target domain's anomaly-free images.
 
 :::definition[Knowledge distillation loss]
 Distills a pretrained ResNet-18 classification network's 512-dimensional feature output $P(p)$ for patch $p$ into the patch descriptor $\hat T(p)$, through a decoder $D$.
@@ -62,13 +62,13 @@ $$
 :::
 
 :::definition[Metric-learning loss]
-Triplet loss over a patch $p$, a same-class patch $p^+$, and a different-class patch $p^-$.
+Triplet loss over a patch $p$, a positive $p^+$ ($p$ randomly translated, luminance-changed, noised), and a negative $p^-$ cropped from a different image.
 
 $$
 \mathcal{L}_m(\hat T) = \max\{0,\ \delta + \delta^+ - \delta^-\},
 $$
 
-with $\delta^+ = \lVert \hat T(p) - \hat T(p^+) \rVert_2$ and $\delta^- = \min\{\lVert \hat T(p) - \hat T(p^-) \rVert^2,\ \lVert \hat T(p^+) - \hat T(p^-) \rVert^2\}$.
+with $\delta^+ = \lVert \hat T(p) - \hat T(p^+) \rVert^2$ and $\delta^- = \min\{\lVert \hat T(p) - \hat T(p^-) \rVert^2,\ \lVert \hat T(p^+) - \hat T(p^-) \rVert^2\}$.
 :::
 
 :::definition[Descriptor compactness loss]
@@ -79,10 +79,10 @@ $$
 $$
 :::
 
-The three terms combine as $\mathcal{L}(\hat T) = \lambda_k \mathcal{L}_k + \lambda_m \mathcal{L}_m + \lambda_c \mathcal{L}_c$. The configuration used for MVTec AD sets $\lambda_k = \lambda_c = 1$, $\lambda_m = 0$ — the metric-learning term is disabled. Each student $S_i$ is then trained with a squared-$\ell_2$ regression loss against the teacher's per-pixel descriptor, normalized by the training-set descriptor mean $\mu \in \mathbb{R}^d$ and standard deviation $\sigma \in \mathbb{R}^d$ computed once over all training descriptors. Each student's output at a pixel is treated as the mean of a Gaussian component with constant scalar covariance $s$; averaging the $M$ students' means gives a Gaussian-mixture prediction.
+The three terms combine as $\mathcal{L}(\hat T) = \lambda_k \mathcal{L}_k + \lambda_m \mathcal{L}_m + \lambda_c \mathcal{L}_c$. The configuration used for MVTec AD sets $\lambda_k = \lambda_c = 1$, $\lambda_m = 0$ — the metric-learning term is disabled. Each student $S_i$ is then trained with a squared-$\ell_2$ regression loss against the teacher's per-pixel descriptor, normalized by the training-set descriptor mean $\mu \in \mathbb{R}^d$ and standard deviation $\sigma \in \mathbb{R}^d$ computed once over all training descriptors. Each student's output at a pixel is treated as the mean of a Gaussian component with constant scalar covariance $s$; equally weighting the $M$ students' Gaussians gives a Gaussian mixture, whose mean is the average of the students' means.
 
 :::definition[Regression error]
-Squared distance between the ensemble's mixture mean and the normalized teacher target at pixel $(r,c)$. High when all students agree but agree wrongly.
+Squared distance between the ensemble's mixture mean and the normalized teacher target at pixel $(r,c)$. High when the ensemble's mean prediction misses the teacher's descriptor, regardless of the students' agreement.
 
 $$
 e_{(r,c)} = \left\lVert \frac{1}{M}\sum_{i=1}^{M} \mu^{S_i}_{(r,c)} - \left(y^T_{(r,c)} - \mu\right)\mathrm{diag}(\sigma)^{-1} \right\rVert^2.
@@ -157,9 +157,9 @@ No implementation is cited: MVTec released no official code, the most-used third
 
 - A single receptive-field scale under- or over-segments anomalies whose size differs from $p$; per-category sensitivity to $p$ is inconsistent in direction — Wood's score drops from 0.943 ($p=17$) to 0.725 ($p=65$), while Cable's rises from 0.671 to 0.865 over the same range (Table 3).
 - The PRO-based metric is capped at 30% average per-pixel false-positive rate, since beyond that point even a perfect score becomes uninformative — the reported numbers do not characterize behavior in the high-false-positive regime.
-- On small, low-diversity one-class datasets (MNIST, CIFAR-10), a 1-NN baseline that stores every training vector outperforms the ensemble-regression approach; the method's generalization advantage matters only once training-set variability exceeds what nearest-neighbor lookup can store.
+- On MNIST/CIFAR-10, a 1-NN baseline that stores every training vector comes close (CIFAR-10 mean 0.8189 vs 0.8196) and wins on some individual classes; the ensemble's margin over nearest-neighbour lookup is small on these small datasets (Tables 2, 7).
 - Training cost scales with ensemble size and scale count: a full CNN ensemble is trained separately at each receptive-field scale.
-- EfficientAD later extends this student-teacher framework, replacing the pretrained-backbone ensemble with a single distilled patch description network and loss-induced, rather than architectural, asymmetry.
+- EfficientAD builds on this student-teacher framework with a single lightweight student-teacher pair (distilled patch description network teacher, no ensemble) and loss-induced asymmetry, plus an autoencoder for logical anomalies.
 
 # References
 

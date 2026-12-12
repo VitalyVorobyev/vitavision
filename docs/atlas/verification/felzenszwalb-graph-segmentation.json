@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "846f02e7278bc4f3ca01baa304b50c84cd017d09790293c819a3aaeab75c530c",
+  "pageHash": "4e7b4e29b2ede5153c23a39f9aa4e1b6fba07a522393b477d7052e36c067c362",
   "sources": [
     {
       "id": "felzenszwalb2004-graph-segm",
@@ -21,7 +21,7 @@
     "match": 32,
     "derived": 2,
     "mismatch": 0,
-    "not-in-source": 1,
+    "not-in-source": 0,
     "unverifiable": 1
   },
   "matches": [
@@ -316,22 +316,8 @@
       "note": "Title and authors match the cache; the cached preprint carries no venue, volume or page numbers, so IJCV 59(2):167-181 cannot be checked from it.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c037",
-      "claim": "Prerequisite: energy-minimization",
-      "location": "frontmatter prerequisites",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "felzenszwalb2004-graph-segm",
-      "quoteVerified": null,
-      "note": "The primary source never formulates the method as energy minimisation; it is a greedy predicate-based (Kruskal-style) algorithm and mentions graph-cut/normalized-cut criteria only as related work. The prerequisite is not supported as a knowledge dependency by the cited sources (editorial choice; no relations[] entries on this page).",
-      "proposedFix": "Consider a prerequisite on graph/MST or segmentation concepts instead, or drop it.",
-      "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "Batch 6: first pass, two fix rounds, final check"
+  "runNote": "Batch 6 relations decisions applied; relation items re-judged"
 }

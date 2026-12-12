@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "2813a039be7881e423612bcb1cdbc7ab3e622c9eb6c23d6196dff0c5e1c16203",
+  "pageHash": "e70c08eb696897fd5feb68dcd0a72c03fd27d5776df692563882a0e9218f8bb3",
   "sources": [
     {
       "id": "yu2018-bisenet",
@@ -591,7 +591,7 @@
     },
     {
       "id": "c073",
-      "claim": "relation compared_with hrnet (confidence medium); caution: Both target spatial-detail loss in dense prediction — HRNet via a maintained high-resolution branch, BiSeNet via the Spatial/Detail Path",
+      "claim": "relation compared_with hrnet (confidence low); caution: Both target spatial-detail loss in dense prediction — HRNet via a maintained high-resolution branch, BiSeNet via the Spatial/Detail Path",
       "sourceQuote": "(Wang et al., 2019) adopts multi-branches to maintain",
       "sourceLocator": "V2 §2.1",
       "sourceId": "yu2020-bisenet",
@@ -681,7 +681,7 @@
     },
     {
       "id": "c071",
-      "claim": "relation compared_with segformer (confidence medium)",
+      "claim": "relation compared_with segformer (confidence low)",
       "location": "frontmatter relations[0]",
       "verdict": "not-in-source",
       "category": "relation",
@@ -689,11 +689,11 @@
       "sourceLocator": null,
       "sourceId": "xie2021-segformer",
       "quoteVerified": null,
-      "note": "Neither source positions the other. BiSeNet V1/V2 predate SegFormer, and SegFormer's real-time Cityscapes group (Table 2/3: FCN, ICNet, PSPNet, DeepLabV3+ on MobileNetV2) leaves BiSeNet out and does not cite it. The caution states this honestly. The pairing is editorial (same task and real-time niche), so medium is not earned.",
-      "proposedFix": "Keep compared_with with confidence low, or drop it.",
+      "note": "Neither source positions the other: BiSeNet V1/V2 predate SegFormer, and SegFormer's real-time Cityscapes group neither includes nor cites BiSeNet. The pairing is editorial (same task, same real-time niche). The caution says so, and low confidence is now appropriate; no source support is possible.",
+      "proposedFix": null,
       "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "Batch 6: first pass, two fix rounds, final check"
+  "runNote": "Batch 6 relations decisions applied; relation items re-judged"
 }

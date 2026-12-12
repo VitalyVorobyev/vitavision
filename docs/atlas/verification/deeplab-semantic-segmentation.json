@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "d2162244c60b1cdad3e1c0216a107a98fe8f2f225aa41947e51e81cdc996190b",
+  "pageHash": "46a31447f4886b70dccd37351a21f4ce1c66397757c4f7b6ff76706c090fec2a",
   "sources": [
     {
       "id": "chen2018-deeplab",
@@ -78,9 +78,9 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 44,
+    "match": 45,
     "derived": 1,
-    "mismatch": 1,
+    "mismatch": 0,
     "not-in-source": 1,
     "unverifiable": 2
   },
@@ -430,6 +430,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c047",
+      "claim": "relation compared_with unet-segmentation (confidence medium); caution: \"Same task, different mechanism — atrous backbone + multi-scale head + dense CRF vs symmetric encoder-decoder with skip concatenation.\"",
+      "sourceQuote": "We hypothesize the encoder-decoder structure of [100], [102]",
+      "sourceLocator": "§4.5 Failure Modes ([102] = Ronneberger et al., U-Net)",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
       "id": "c048",
       "claim": "relation feeds_into mobilenetv3 (confidence medium); caution: \"LR-ASPP is a lite, reduced reuse of DeepLab's ASPP as MobileNetV3's segmentation head.\"",
       "sourceQuote": "sign of the Atrous Spatial Pyramid Pooling module [7, 8, 9],",
@@ -491,22 +499,8 @@
       "note": "The Mask R-CNN / Panoptic FPN recommendation was removed. What remains is a definitional task-scope remark that no source states; the paper treats instance segmentation as a separate line of work ([49], [73]). Acceptable as editorial.",
       "proposedFix": "None required (definitional). Optionally add: 'the paper treats instance segmentation as a separate line of work (§2)'.",
       "resolution": null
-    },
-    {
-      "id": "c047",
-      "claim": "relation compared_with unet-segmentation (confidence high); caution: \"Same task, different mechanism — atrous backbone + multi-scale head + dense CRF vs symmetric encoder-decoder with skip concatenation.\"",
-      "location": "frontmatter relations[0]",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "We hypothesize the encoder-decoder structure of [100], [102]",
-      "sourceLocator": "§4.5 Failure Modes ([102] = Ronneberger et al., U-Net)",
-      "sourceId": "chen2018-deeplab",
-      "quoteVerified": true,
-      "note": "Neither source evaluates one method against the other. The U-Net cache never mentions DeepLab, atrous convolution or CRFs. DeepLab cites U-Net once, as an untested hypothesis that its encoder-decoder 'may alleviate' DeepLab's boundary failures, and leaves it to future work. That makes them plausible alternative mechanisms for the same task, so compared_with is defensible, but high confidence is not earned. The caution's mechanism contrast is accurate. 'Same task' glosses over domains: U-Net targets biomedical images with few training samples, DeepLab natural-scene benchmarks.",
-      "proposedFix": "Keep compared_with, set confidence: medium. Caution: 'DeepLab's authors suggest an encoder-decoder like U-Net may fix its boundary failures; never tested head-to-head.'",
-      "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "Batch 6: first pass, two fix rounds, final check"
+  "runNote": "Batch 6 relations decisions applied; relation items re-judged"
 }

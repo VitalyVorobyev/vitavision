@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "d01a13ad68ce6107441bb47b7f4d320d430ea52ead2ef48ddd5ffce55de6bf83",
+  "pageHash": "b7a07361bf02b2fd2affb8b5bb875a58be229e25cf0caa7bccf9e6bf16bd4eac",
   "sources": [
     {
       "id": "xie2021-segformer",
@@ -113,10 +113,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 43,
+    "match": 45,
     "derived": 2,
-    "mismatch": 2,
-    "not-in-source": 1,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 2
   },
   "matches": [
@@ -441,6 +441,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c051",
+      "claim": "relation feeds_into focalclick (confidence medium)",
+      "sourceQuote": "HRNet+OCR [38, 46] and SegFormer [42] as representa-",
+      "sourceLocator": "FocalClick Sec. 3 (Coarse segmentation); Table 3",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
       "id": "c052",
       "claim": "relation compared_with fcn-semantic-segmentation (confidence high)",
       "sourceQuote": "FCN [1] is the fundamental work of semantic segmentation",
@@ -453,6 +461,14 @@
       "claim": "relation compared_with deeplab-semantic-segmentation (confidence high)",
       "sourceQuote": "Compared to DeepLabV3+, SegFormer",
       "sourceLocator": "Appendix B; Tables 2, 4, 5; Fig. 3",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "relation compared_with hrnet (confidence medium)",
+      "sourceQuote": "OCRNet [23] HRNet-W48 70.5 164.8 17.0 45.6 1296.8 4.2 81.1",
+      "sourceLocator": "Table 2; Fig. 1; Table 4",
       "sourceId": "xie2021-segformer",
       "quoteVerified": true
     },
@@ -513,50 +529,8 @@
       "note": "The paper says it was built on the mmsegmentation codebase (Sec. 4.1); HF port, commits and licences are not in any cached source.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c051",
-      "claim": "relation feeds_into focalclick (confidence high)",
-      "location": "frontmatter relations[0]",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "could be any segmentation network [4, 28, 32, 41, 47] for",
-      "sourceLocator": "FocalClick Sec. 3 (Coarse segmentation)",
-      "sourceId": "chen2022-focalclick",
-      "quoteVerified": true,
-      "note": "FocalClick uses SegFormer (B0/B3) as one of two interchangeable Segmentors ('We select the current SOTA methods HRNet+OCR [38, 46] and SegFormer [42] as representatives'); its Refiner takes the Segmentor's RoiAligned feature and logits. Chronology OK (2021 <= 2022) and SegFormer is a named component of the model variants, but the paper says the Segmentor is pluggable, so 'high' overstates the build-on lineage. The caution's 'reused intact' is not stated by FocalClick; the feature+logits feeding the Refiner is.",
-      "proposedFix": "confidence: medium; caution: 'FocalClick's Segmentor is pluggable; SegFormer-B0/B3 and HRNet+OCR are its two instantiations (Table 3), and the Segmentor's feature and logits feed the Refiner.'",
-      "resolution": null
-    },
-    {
-      "id": "c054",
-      "claim": "relation compared_with unet-segmentation (confidence medium)",
-      "location": "frontmatter relations[3]",
-      "verdict": "not-in-source",
-      "category": "relation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Neither SegFormer nor the cached U-Net paper mentions the other; SegFormer never cites U-Net. The caution's 'drops skip connections' is also misleading: the all-MLP decoder takes features from all four encoder stages (Eq. 4), which is functionally a multi-level skip fusion.",
-      "proposedFix": "Remove the relation (no source positions the two), or at least rewrite the caution.",
-      "resolution": null
-    },
-    {
-      "id": "c055",
-      "claim": "relation compared_with hrnet (confidence high)",
-      "location": "frontmatter relations[4]",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "OCRNet [23] HRNet-W48 70.5 164.8 17.0 45.6 1296.8 4.2 81.1",
-      "sourceLocator": "Table 2; Fig. 1; Table 4",
-      "sourceId": "xie2021-segformer",
-      "quoteVerified": true,
-      "note": "SegFormer compares against HRNet only as the HRNet-W48 encoder of OCRNet. The target's primary (sun2019-hrnet) is the human-pose paper and never discusses segmentation. A peer backbone comparison exists but only indirectly, so 'high' is not earned.",
-      "proposedFix": "confidence: medium; caution: 'Compared via HRNet-W48 + OCR in SegFormer Table 2 and Fig. 1.'",
-      "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "Batch 6: first pass, two fix rounds, final check"
+  "runNote": "Batch 6 relations decisions applied; relation items re-judged"
 }

@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "2e79dcd87e2bf8382eb160dcf165c16ce028a1a30d452170c27ac6285ea8d07c",
+  "pageHash": "fdc53806eb42b4fcec310a167dd5a30d0b66773cd97ddfffc6a2d53633750b43",
   "sources": [
     {
       "id": "sofiiuk2021-ritm",
@@ -68,9 +68,9 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 49,
+    "match": 50,
     "derived": 1,
-    "mismatch": 1,
+    "mismatch": 0,
     "not-in-source": 1,
     "unverifiable": 1
   },
@@ -452,6 +452,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c054",
+      "claim": "relation feeds_into focalclick (confidence high); caution: FocalClick adds Focus Crop + Progressive Merge for CPU-feasible mask correction; RITM remains the foundational feedforward click-based reference.",
+      "sourceQuote": "As demonstrated in Fig. 3, we follow RITM [36]",
+      "sourceLocator": "FocalClick Sec. 3.1 (also: iterative training, NFL and hyper-parameters 'following RITM [36]')",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
       "id": "c055",
       "claim": "In FocalClick's DAVIS-585 mask-correction benchmark, however, RITM gains much less from an initial mask than FocalClick (NoC@90 5.96 from an initial mask vs 7.57 from scratch for HRNet-18s, against 3.34 vs 6.87 for FocalClick-hrnet18s-S2) (FocalClick Sec. 4.3, Table 4)",
       "sourceQuote": "RITM-hrnet18s [36] 3.71 5.96 11.83 49 80 235 5.34 7.57 12.94 52 91 257",
@@ -507,22 +515,8 @@
       "note": "The paper only gives the original URL (github.com/saic-vul/ritm_interactive_segmentation). Repo status, licence, commit and fork provenance are not covered by any cached source; needs a repo check.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c054",
-      "claim": "relation extended_by focalclick (confidence high); caution: FocalClick adds Focus Crop + Progressive Merge for CPU-feasible mask correction; RITM remains the foundational feedforward click-based reference.",
-      "location": "frontmatter relations[2]",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "As demonstrated in Fig. 3, we follow RITM [36]",
-      "sourceLocator": "FocalClick Sec. 3.1 (also: iterative training, NFL and hyper-parameters 'following RITM [36]')",
-      "sourceId": "chen2022-focalclick",
-      "quoteVerified": true,
-      "note": "Caution fixed ('Focus Crop' is FocalClick's term). Type unchanged and still wrong: FocalClick is a distinct pipeline (Target Crop -> coarse Segmentor -> Focus Crop -> Refiner -> Progressive Merge, 'a universal pipeline that could be adapted to various Segmentors') that reuses RITM's click fusion, iterative training, NFL and recipe as components. That is feeds_into (2021 <= 2022), not extended_by (the same method improved).",
-      "proposedFix": "type: feeds_into, confidence: high (caution can stay)",
-      "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "Batch 6: first pass, two fix rounds, final check"
+  "runNote": "Batch 6 relations decisions applied; relation items re-judged"
 }

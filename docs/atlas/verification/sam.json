@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "44ba4fe251ece33a1d8e0b22ec3379e6b2820112624d180586cc7729bdaa7de0",
+  "pageHash": "4edda9fd6aecce1e5f464ed2e7a045fe5240867ccc69cbc5537719388bc4c0d8",
   "sources": [
     {
       "id": "kirillov2023-sam",
@@ -68,7 +68,7 @@
     "match": 66,
     "derived": 4,
     "mismatch": 0,
-    "not-in-source": 3,
+    "not-in-source": 2,
     "unverifiable": 4
   },
   "matches": [
@@ -698,7 +698,7 @@
     },
     {
       "id": "c074",
-      "claim": "relation learned_alternative_of grabcut-iterative-segmentation (confidence high)",
+      "claim": "relation learned_alternative_of grabcut-iterative-segmentation (confidence medium)",
       "location": "frontmatter relations[0]",
       "verdict": "not-in-source",
       "category": "relation",
@@ -706,13 +706,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Neither the SAM v1/v2/v3 caches nor the GrabCut cache positions SAM against GrabCut. SAM's only positioning is generic: its first data-engine stage is 'similar to a classic interactive segmentation setup'. RITM's related work frames GrabCut as an early optimisation-based interactive method later displaced by CNN methods, but that is about RITM, not SAM. The problem class is close (box-prompted single-object foreground extraction vs SAM box prompts), so the type is plausible. 'high' confidence is not earned from the sources.",
-      "proposedFix": "Keep learned_alternative_of but lower confidence to medium, possibly with a caution that GrabCut is a per-image energy-minimisation tool with no learned prior.",
+      "note": "No cached source pairs SAM with GrabCut directly. SAM only positions its data-engine stage 1 as 'similar to a classic interactive segmentation setup'. RITM's related work places GrabCut among early optimisation-based interactive methods that CNN-based ones followed, which supports the paradigm-level replacement but not SAM specifically. The problem class matches (box-prompted single-object foreground extraction). The relation is editorial; medium confidence is now proportionate to that evidence.",
+      "proposedFix": "None needed beyond the downgrade already applied; optionally add a caution that the link is editorial (no source compares them).",
       "resolution": null
     },
     {
       "id": "c075",
-      "claim": "relation learned_alternative_of graph-cut-segmentation (confidence high)",
+      "claim": "relation learned_alternative_of graph-cut-segmentation (confidence medium)",
       "location": "frontmatter relations[1]",
       "verdict": "not-in-source",
       "category": "relation",
@@ -720,25 +720,11 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Boykov-Jolly is seed-based interactive segmentation ('The user marks certain pixels as \"object\" or \"background\"'), a close analogue of SAM's positive/negative point prompts. No cached SAM source mentions graph cuts, though. FocalClick's Table 2 benchmarks 'Graph cut [3]' against learned click-based segmenters, which supports the learned-replacement framing for that class but not SAM specifically.",
-      "proposedFix": "Lower confidence to medium.",
-      "resolution": null
-    },
-    {
-      "id": "c076",
-      "claim": "relation learned_alternative_of felzenszwalb-graph-segmentation (confidence high)",
-      "location": "frontmatter relations[2]",
-      "verdict": "not-in-source",
-      "category": "relation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Felzenszwalb-Huttenlocher is unprompted region over-segmentation ('This paper addresses the problem of segmenting an image into regions'). SAM is a promptable single-object segmenter whose automatic grid-prompt mode yields object proposals. The cached SAM main text never mentions it; reference [34] is cited only on appendix p. 19, which is not cached. The problem classes differ (Rule B risk), and nothing supports 'high'.",
-      "proposedFix": "Remove, or downgrade to low with a caution that the link applies only to SAM's automatic 'segment everything' mode vs unsupervised region segmentation.",
+      "note": "No cached SAM source mentions graph cuts. Boykov-Jolly seed-based interactive segmentation ('The user marks certain pixels as \"object\" or \"background\"') is the classical analogue of SAM's positive/negative clicks. FocalClick's Table 2 benchmarks 'Graph cut [3]' against learned click-based segmenters, which supports the paradigm-level replacement but not SAM specifically. The relation is editorial; medium confidence is now proportionate.",
+      "proposedFix": "None needed beyond the downgrade already applied; optionally add a caution that the link is editorial.",
       "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "Batch 6: first pass, two fix rounds, final check"
+  "runNote": "Batch 6 relations decisions applied; relation items re-judged"
 }

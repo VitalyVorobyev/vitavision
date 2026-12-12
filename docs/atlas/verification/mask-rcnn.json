@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "d933890045c3fc02cf0c107d887d39e1449c94046a878afed6dfdb827ccfafe3",
+  "pageHash": "40538e8070714780a2037fc90d360392f7f3fe5e46d20706decba3525acd4d28",
   "sources": [
     {
       "id": "he2017-maskrcnn",
@@ -101,7 +101,7 @@
     "match": 37,
     "derived": 2,
     "mismatch": 0,
-    "not-in-source": 1,
+    "not-in-source": 0,
     "unverifiable": 2
   },
   "matches": [
@@ -379,7 +379,7 @@
     },
     {
       "id": "c044",
-      "claim": "relation feeds_into pointrend (confidence medium); caution: PointRend is a generic refinement module; Mask R-CNN is its primary instance-segmentation base, not its only one",
+      "claim": "relation feeds_into pointrend (confidence medium); caution: PointRend replaces Mask R-CNN's mask head for instance segmentation; it also plugs into DeepLabV3/SemanticFPN for semantic segmentation.",
       "sourceQuote": "When used to replace Mask R-CNN’s default",
       "sourceLocator": "PointRend Figure 1 caption; §4 Architecture",
       "sourceId": "kirillov2020-pointrend",
@@ -450,22 +450,8 @@
       "note": "No cached source covers the repo, its licence or its popularity.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c043",
-      "claim": "relation learned_alternative_of felzenszwalb-deformable-parts (confidence medium)",
-      "location": "frontmatter relations[0]",
-      "verdict": "not-in-source",
-      "category": "relation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No cached source positions Mask R-CNN against DPM: Mask R-CNN does not cite Felzenszwalb 2010; the DPM paper (2010) has no CNN content; FPN and Faster R-CNN mention DPM only as an image-pyramid example. Mask R-CNN is an instance-segmentation extension of Faster R-CNN; any 'learned replacement of DPM' edge belongs on the detector lineage (R-CNN / Faster R-CNN), not on this page. The caution's 'latent-SVM scoring' and 'HOG features' replacement framing is likewise unsourced here.",
-      "proposedFix": "Remove the relation (or move it to the Faster R-CNN page if a source there supports it).",
-      "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "Batch 6: first pass, two fix rounds, final check"
+  "runNote": "Batch 6 relations decisions applied; relation items re-judged"
 }

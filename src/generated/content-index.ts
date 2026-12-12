@@ -5384,7 +5384,7 @@ export const modelPages: ModelIndexEntry[] = [
           "type": "feeds_into",
           "target": "focalclick",
           "confidence": "medium",
-          "caution": "SegFormer-B0 and SegFormer-B3 are explicit Segmentor backbones in FocalClick Table 3; the MiT encoder + all-MLP decoder is reused intact and the decoder logits feed FocalClick's Refiner."
+          "caution": "SegFormer-B0 and SegFormer-B3 are explicit Segmentor backbones in FocalClick Table 3; the MiT encoder + all-MLP decoder is reused and the decoder logits feed FocalClick's Refiner."
         },
         {
           "type": "compared_with",

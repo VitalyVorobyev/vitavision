@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "491f45423a5b6286205e4ff93afb2a032e099b45c9d3a283cddf9af79636ca2b",
+  "pageHash": "4f79d1c3c76288a83023f0f348108aa342b7f2b8c052e030c4350d06a83809c7",
   "sources": [
     {
       "id": "cheng2022-mask2former",
@@ -93,9 +93,9 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 63,
+    "match": 64,
     "derived": 3,
-    "mismatch": 1,
+    "mismatch": 0,
     "not-in-source": 0,
     "unverifiable": 1
   },
@@ -549,6 +549,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c061",
+      "claim": "relation feeds_into sam (confidence medium) — caution: 'SAM's mask decoder is inspired by MaskFormer (v1 of this family) and DETR; Mask2Former itself is not named as a component.'",
+      "sourceQuote": "This design, inspired by [13, 19], employs a",
+      "sourceLocator": "SAM §3 Mask decoder ([13] = DETR, [19] = MaskFormer)",
+      "sourceId": "kirillov2023-sam",
+      "quoteVerified": true
+    },
+    {
       "id": "c062",
       "claim": "relation compared_with mask-rcnn (confidence high) — caution: 'Mask R-CNN predicts masks from detected boxes; Mask2Former predicts them from learned queries with set-prediction loss, one architecture for semantic, instance and panoptic.'",
       "sourceQuote": "The pioneering work, Mask R-CNN [24], generates masks",
@@ -648,22 +656,8 @@
       "note": "Neither paper states a repository URL (only project pages) or a licence; licence, repo and commit facts need the repo LICENSE files, which no cached source covers.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c061",
-      "claim": "relation feeds_into sam (confidence high) — caution: 'SAM's mask decoder is inspired by MaskFormer (v1 of this family) and DETR; Mask2Former itself is not named as a component.'",
-      "location": "frontmatter relations[0]",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "This design, inspired by [13, 19], employs a",
-      "sourceLocator": "SAM §3 Mask decoder ([13] = DETR, [19] = MaskFormer)",
-      "sourceId": "kirillov2023-sam",
-      "quoteVerified": true,
-      "note": "The caution is now accurate, matching SAM §3 ('inspired by [13, 19]', [19] = MaskFormer), and the SAM 3 clause is gone. Confidence is still high. The caution itself says the link runs through v1 and an 'inspired by' design citation, which does not earn high confidence.",
-      "proposedFix": "Change confidence: high → medium; keep the type and the new caution.",
-      "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "Batch 6: first pass, two fix rounds, final check"
+  "runNote": "Batch 6 relations decisions applied; relation items re-judged"
 }

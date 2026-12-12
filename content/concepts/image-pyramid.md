@@ -19,7 +19,7 @@ sources:
 An image pyramid is a discrete multi-resolution representation of a single image: a finite sequence of images at progressively coarser spatial resolution, each derived from its predecessor by smoothing and downsampling.
 
 :::definition[Gaussian image pyramid]
-Given an input image $L_0 = I$, each successive pyramid level is formed by convolving with a Gaussian kernel $G_\sigma$ and then halving the spatial resolution. Each successive octave base is $L_{o+1}=\mathrm{down}(G_{\sqrt3\sigma_0}*L_o)$, the Gaussian raising the blur from $\sigma_0$ to $2\sigma_0$; $\mathrm{down}(\cdot)$ takes every second pixel in each row and column. Input: a 2-D image $I$ of size $W \times H$. Output: a stack of $K+1$ images at resolutions $W/2^k \times H/2^k$.
+Let $L_0$ be the input image $I$ blurred to the base scale $\sigma_0$. Each successive octave base is $L_{o+1}=\mathrm{down}(G_{\sqrt3\sigma_0}*L_o)$, the Gaussian raising the blur from $\sigma_0$ to $2\sigma_0$; $\mathrm{down}(\cdot)$ takes every second pixel in each row and column. Input: a 2-D image $I$ of size $W \times H$. Output: octave bases $L_0,\dots,L_K$ at resolutions $W/2^o \times H/2^o$.
 :::
 
 The pyramid groups levels into **octaves**: within an octave the resolution is fixed while the effective smoothing scale doubles; between octaves the image is downsampled by two. Each octave is divided into $s$ intra-octave sub-levels, giving a geometric progression of effective scales $\sigma_{o,j} = \sigma_0 \cdot 2^{o + j/s}$. The continuous object the pyramid samples is the [scale space](/atlas/scale-space) — the one-parameter family $L(x,y;\sigma) = G_\sigma * I$; the pyramid is its sampled, downsampled realisation.

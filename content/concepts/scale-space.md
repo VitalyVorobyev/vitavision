@@ -41,7 +41,7 @@ $$
 \frac{\partial L}{\partial t} = \nabla^2 L = L_{xx} + L_{yy}, \quad t = \tfrac{1}{2}\sigma^2.
 $$
 
-This identifies scale-space generation with isotropic heat diffusion, and makes the causality property transparent: the maximum principle for the heat equation means local extrema of $L$ are not enhanced as $t$ increases (maxima do not increase, minima do not decrease). In 1-D no new extrema are created, but in 2-D they can be.
+This identifies scale-space generation with isotropic heat diffusion, and makes the non-enhancement property transparent: the maximum principle for the heat equation means local extrema of $L$ are not enhanced as $t$ increases (maxima do not increase, minima do not decrease). In 1-D no new extrema are created, but in 2-D they can be.
 
 ## Scale-normalized derivatives
 

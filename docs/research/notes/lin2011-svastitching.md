@@ -102,7 +102,7 @@ Role: supplementary — SVA is already in `sources.references` of the apap-image
 # Provenance
 
 - Paper text: `docs/papers/.cache/lin2011-svastitching.txt` (8 pages + appendices, IEEE CVPR 2011, pp. 272–279 in conference numbering).
-- Index entry: `docs/papers/index.yaml`, id `lin2011-svastitching`. Index notes: "Replaces the global homography with a smoothly-varying affine field obtained by alternately fitting per-feature affines and smoothing them across the image. APAP (§2) describes SVA in §1.1 as "a recent work" in the spatially-varying-warp family, but notes SVA only models affine deformations and cannot represent perspective parallax."
+- Index entry: `docs/papers/index.yaml`, id `lin2011-svastitching` (no index notes). APAP §1.1 calls SVA "a recent work" and argues affine regularisation cannot achieve a fully perspective warp.
 - Abstract: "we introduce a smoothly varying affine stitching field which is flexible enough to handle parallax while retaining the good extrapolation and occlusion handling properties of parametric transforms."
 - §2, Eq. 1: deviation $(\Delta a_i)_{6\times 1} = v(b^0_{i(1)}, b^0_{i(2)})$; affine at feature $i$: $a_i = a_\text{global} + \Delta a_i$.
 - §2, Eq. 2: warped feature $b_i$ as affine applied to $b^0_i$ (6-parameter affine in block matrix form).

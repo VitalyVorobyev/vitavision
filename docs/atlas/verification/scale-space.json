@@ -1,0 +1,600 @@
+{
+  "slug": "scale-space",
+  "kind": "concept",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "a32aea3766e3de5abec6deef0ebf6e6854c82ddfe258e7393fb385b93ed55ef7",
+  "sources": [
+    {
+      "id": "lowe2004-sift",
+      "cacheFile": "docs/papers/.cache/lowe2004-sift.txt",
+      "cacheHash": "3deffd466c5bb52ce8544fc405c1533b95e3a0dcca4f7d7b8a43dc3ff79f64ad"
+    },
+    {
+      "id": "lowe2004-sift",
+      "cacheFile": "docs/papers/.cache/lowe2004-sift.pdf",
+      "cacheHash": "1353e3b23429c20b5245094f3d2132dc48a867c0c90263e12b2aabcf316b5184"
+    },
+    {
+      "id": "canny1986-edge",
+      "cacheFile": "docs/papers/.cache/canny1986-edge.txt",
+      "cacheHash": "265b7075e92a59967705a22f6b1009ac2939f1b036149bdb124c0e989ffad900"
+    },
+    {
+      "id": "canny1986-edge",
+      "cacheFile": "docs/papers/.cache/canny1986-edge.pdf",
+      "cacheHash": "2464c59390109588c4e505d66be833395290254d6e922e7a926912c88cb21c90"
+    },
+    {
+      "id": "bennett2013-chess",
+      "cacheFile": "docs/papers/.cache/bennett2013-chess.txt",
+      "cacheHash": "60cd7f8fee2ef2c139cf857d4062bad209bcf3f43f65cef5700c4606421fe544"
+    },
+    {
+      "id": "bennett2013-chess",
+      "cacheFile": "docs/papers/.cache/bennett2013-chess.html",
+      "cacheHash": "a6c236a751150554c4a97dd2aa4049c6553c98859c990c32a5f405c266b8ad77"
+    },
+    {
+      "id": "bennett2013-chess",
+      "cacheFile": "docs/papers/.cache/bennett2013-chess.pdf",
+      "cacheHash": "5232a8c6d0923cb73a46b5d297307679832cc9a0b8abeffd99da65b0acf9f482"
+    },
+    {
+      "id": "abeles2021-pyramidal",
+      "cacheFile": "docs/papers/.cache/abeles2021-pyramidal.txt",
+      "cacheHash": "391e084826cfb212a2c8daebf890138d043597f7fc144404d6ddfac49648813e"
+    },
+    {
+      "id": "abeles2021-pyramidal",
+      "cacheFile": "docs/papers/.cache/abeles2021-pyramidal.html",
+      "cacheHash": "504a447ab88e2e8ef4ce2d0d9f9f53be2cf7ebffebe796ab4e422bf025464e57"
+    },
+    {
+      "id": "abeles2021-pyramidal",
+      "cacheFile": "docs/papers/.cache/abeles2021-pyramidal.pdf",
+      "cacheHash": "828b2333421935e6a65f1396207c13c401a8c38b1ea1c6d5cbc5faf8a05e1b13"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 19,
+    "derived": 8,
+    "mismatch": 9,
+    "not-in-source": 11,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "The (linear) scale space of an image I(x, y) is the family of images L(x, y; σ) = G_σ(x, y) * I(x, y), indexed by the scale parameter σ ≥ 0",
+      "sourceQuote": "L(x, y, σ) = G(x, y, σ) ∗ I(x, y),",
+      "sourceLocator": "Lowe 2004, Section 3, p. 5",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "G_σ(x, y) = 1/(2πσ²) exp(−(x²+y²)/(2σ²))",
+      "sourceQuote": "1 −(x2 +y2 )/2σ2",
+      "sourceLocator": "Lowe 2004, Section 3, p. 5 (G(x, y, σ) definition; denominator 2πσ² on the next line)",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Algorithms that detect or describe image features at multiple scales operate by applying their feature operators to L(·; σ) for a discrete set of σ values, then selecting the scale at which each feature has the strongest or most stable response.",
+      "sourceQuote": "using a continuous function of scale known as scale space (Witkin,",
+      "sourceLocator": "Lowe 2004, Section 3, p. 5",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Lindeberg (1994) showed that under four modest axioms — linearity, spatial shift invariance, isotropic scale invariance (no preferred orientation), and causality — the Gaussian family is the unique one-parameter group of smoothing operators that can generate a scale space.",
+      "sourceQuote": "reasonable assumptions the only possible scale-space kernel is the Gaussian function",
+      "sourceLocator": "Lowe 2004, Section 3, p. 5",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "DoG(x, y; σ, k) = L(x, y; kσ) − L(x, y; σ) ≈ (k−1) σ² ∇²L",
+      "sourceQuote": "G(x, y, kσ) − G(x, y, σ) ≈ (k − 1)σ 2 ∇2 G.",
+      "sourceLocator": "Lowe 2004, Section 3, p. 6 (and Eq. 1)",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "The Laplacian of Gaussian ∇²G_σ is approximated efficiently by the difference of two Gaussians at adjacent scales",
+      "sourceQuote": "scale-normalized Laplacian of Gaussian, σ 2 ∇2 G, as studied by Lindeberg (1994). Lindeberg",
+      "sourceLocator": "Lowe 2004, Section 3, p. 6",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Lowe's SIFT keypoint detector finds 3-D extrema (over x, y, and σ) in the DoG pyramid.",
+      "sourceQuote": "to its eight neighbors in the current image and nine neighbors in the scale above and below",
+      "sourceLocator": "Lowe 2004, Section 3.1, p. 7",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "The DoG is preferred over the Laplacian because it is computed by subtraction rather than second-derivative convolution.",
+      "sourceQuote": "space feature description, and D can therefore be computed by simple image subtraction.",
+      "sourceLocator": "Lowe 2004, Section 3, p. 5",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "The continuous scale space is discretized by sampling σ at a geometric progression σ_s = σ0·k^s; an octave groups scales by a factor-of-2 range; between octaves the image is downsampled by 2",
+      "sourceQuote": "of scale space (i.e., doubling of σ) into an integer number, s, of intervals, so k = 2 1/s .",
+      "sourceLocator": "Lowe 2004, Section 3, p. 7",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Selecting features at their characteristic scale makes descriptors invariant to scale change between images.",
+      "sourceQuote": "The features are invariant to image scale and rotation",
+      "sourceLocator": "Lowe 2004, Abstract, p. 1",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "begins the first octave at σ0 = 1.6 pixels",
+      "sourceQuote": "there is a cost to using a large σ in terms of efficiency, so we have chosen to use σ = 1.6,",
+      "sourceLocator": "Lowe 2004, Section 3.3, p. 10",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "The 2-D Gaussian G_σ(x, y) is separable into g_σ(x)·g_σ(y) ... the separable implementation runs two 1-D passes",
+      "sourceQuote": "Gaussian is separable into n one-dimensional filters.",
+      "sourceLocator": "Canny 1986, Section VII (around Eq. 45), p. 690",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "At each scale step within an octave, the next blurred image is obtained by blurring the previous one (not blurring the original each time).",
+      "sourceQuote": "image is incrementally convolved with Gaussians to produce images separated by a constant",
+      "sourceLocator": "Lowe 2004, Section 3, p. 7",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Smaller k (more samples per octave) improves coverage at the cost of additional convolutions.",
+      "sourceQuote": "keypoints rises with increased sampling of scales and the total number of correct matches also",
+      "sourceLocator": "Lowe 2004, Section 3.2, p. 9",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "RING5 corresponds to a ring radius of 5 pixels",
+      "sourceQuote": "a radius 5 px ring will be considered henceforth",
+      "sourceLocator": "Bennett & Lasenby, Section 3, p. 4",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "pyramidal-blur-aware-xcorner — explicitly constructs a Gaussian image pyramid and runs its X-corner detector at each pyramid level; the 'pyramidal' in the name refers to this multi-scale search",
+      "sourceQuote": "Let L be the set of images in a pyramid",
+      "sourceLocator": "Abeles 2021, Algorithm 1, Section III-A",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Calibration-target corner detectors, in particular, use scale space to handle targets that appear at varying distances from the camera.",
+      "sourceQuote": "is based on ratio of marker size and distance.",
+      "sourceLocator": "Abeles 2021, Section III-B",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "sift — constructs a complete Gaussian pyramid before differencing adjacent levels — a direct practical instantiation of Lindeberg's scale-normalized Laplacian theory.",
+      "sourceQuote": "Adjacent image scales are subtracted to produce",
+      "sourceLocator": "Lowe 2004, Section 3 and Figure 1, p. 6-7",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "J. Koenderink. 'The Structure of Images.' Biological Cybernetics 50(5), 1984. Early scale-space paper showing that the Gaussian is the only kernel consistent with local image measurements.",
+      "sourceQuote": "Koenderink, J.J. 1984. The structure of images. Biological Cybernetics, 50:363-396.",
+      "sourceLocator": "Lowe 2004, References",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c003",
+      "claim": "At σ = 0, L = I (the original image).",
+      "sourceQuote": "L(x, y, σ) = G(x, y, σ) ∗ I(x, y),",
+      "sourceLocator": "Lowe 2004, Section 3, p. 5",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "Correct as the limit: the normalised Gaussian tends to the Dirac delta as σ → 0, so G_σ * I → I. Not stated by the source; standard limit."
+    },
+    {
+      "id": "c004",
+      "claim": "structure at spatial frequency f is attenuated by the factor exp(−2π²σ²f²)",
+      "sourceQuote": "1 −(x2 +y2 )/2σ2",
+      "sourceLocator": "Lowe 2004, Section 3, p. 5 (Gaussian kernel)",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "Check: the Fourier transform of a unit-mass Gaussian of standard deviation σ, with f in cycles per pixel, is exp(−2π²σ²f²) (equivalently exp(−σ²ω²/2) with ω = 2πf). Correct; no cited source states it."
+    },
+    {
+      "id": "c008",
+      "claim": "∂L/∂t = ∇²L = L_xx + L_yy, t = σ²/2",
+      "sourceQuote": "parameterized in terms of σ rather than the more usual t = σ 2",
+      "sourceLocator": "Lowe 2004, Section 3, p. 6 (∂G/∂σ = σ∇²G)",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "Check: a Gaussian of variance σ² solves ∂u/∂t = ∇²u when σ² = 2t, so t = σ²/2. Then dt = σ dσ gives ∂G/∂σ = σ∇²G, which is Lowe's equation. Correct. Lowe's 'usual t = σ²' belongs to the ½∇² convention; the page's convention is self-consistent."
+    },
+    {
+      "id": "c018",
+      "claim": "σ_{o,s} = σ0 · 2^{o + s/S}",
+      "sourceQuote": "of scale space (i.e., doubling of σ) into an integer number, s, of intervals, so k = 2 1/s .",
+      "sourceLocator": "Lowe 2004, Section 3, p. 7",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "Check: k = 2^{1/S} within an octave, and each octave doubles σ, so σ_{o,s} = σ0·2^o·k^s = σ0·2^{o+s/S}, measured in input-image pixels. Correct."
+    },
+    {
+      "id": "c023",
+      "claim": "For a circular blob of radius r, σ̂ = r/√2.",
+      "sourceQuote": "scale-normalized Laplacian of Gaussian, σ 2 ∇2 G, as studied by Lindeberg (1994). Lindeberg",
+      "sourceLocator": "Lowe 2004, Section 3, p. 6",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "Check for a binary disk of radius r, at its centre: L(0;σ) = 1 − exp(−r²/2σ²). From ∂G/∂σ = σ∇²G, σ²∇²L = σ∂L/∂σ = −(r²/σ²)exp(−r²/2σ²). Setting u = r²/σ², |u e^{−u/2}| is largest at u = 2, so σ̂ = r/√2. Correct (it is a minimum of the signed response, see c022)."
+    },
+    {
+      "id": "c025",
+      "claim": "Downsampling by 2 without prior blurring introduces aliasing. The input image at each octave must be pre-blurred to at least σ = 1.0 pixel before halving the resolution.",
+      "sourceQuote": "We assume that the original image has a blur of at least σ = 0.5",
+      "sourceLocator": "Lowe 2004, Section 3.3, p. 10",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "Check: σ = 1.0 before halving is σ = 0.5 after halving, which is Lowe's minimum to prevent significant aliasing. Consistent with Lowe, but inconsistent with c019 on the same page."
+    },
+    {
+      "id": "c031",
+      "claim": "σ_Δ = √(σ2² − σ1²), by the semigroup property G_a * G_b = G_{√(a²+b²)}",
+      "sourceQuote": "image is incrementally convolved with Gaussians to produce images separated by a constant",
+      "sourceLocator": "Lowe 2004, Section 3, p. 7",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "Check: variances add under convolution of Gaussians, σ1² + σ_Δ² = σ2², so σ_Δ = √(σ2² − σ1²). Correct. 'at the cost of accumulating quantization errors' is not in any source."
+    },
+    {
+      "id": "c033",
+      "claim": "For SIFT, S = 3 gives k = 2^{1/3} ≈ 1.26; between two adjacent DoG levels, the scale changes by 26%.",
+      "sourceQuote": "repeatability is obtained when sampling 3 scales per octave",
+      "sourceLocator": "Lowe 2004, Section 3.2, p. 9 (with k = 2^{1/s}, Section 3, p. 7)",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "Check: 2^{1/3} = 1.2599, so a 26% step. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c007",
+      "claim": "Any other rotationally symmetric kernel that satisfies these axioms is equivalent to a reparameterization of the Gaussian.",
+      "location": "Mathematical Description > Axiomatic characterization",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "No cached source states this. It is also circular as written: if the Gaussian is unique, there is no 'other' kernel.",
+      "proposedFix": "Remove, or rephrase as 'unique up to reparameterisation of the scale parameter' with a registered Lindeberg source.",
+      "resolution": null
+    },
+    {
+      "id": "c009",
+      "claim": "the maximum principle for the heat equation prevents the creation of local extrema in L as t increases",
+      "location": "Mathematical Description > Heat equation connection (also 'causality (no new features are created as σ increases)' in Axiomatic characterization)",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "No cached source states this. It is also wrong in 2-D: the maximum principle only gives non-enhancement (a local maximum does not increase, a local minimum does not decrease). Non-creation of local extrema holds only in 1-D, and 2-D Gaussian smoothing can create new local extrema. The page presents the 1-D result as general.",
+      "proposedFix": "Replace with 'local extrema are not enhanced (maxima do not increase, minima do not decrease); in 1-D no new extrema are created, but in 2-D they can be', with a registered source.",
+      "resolution": null
+    },
+    {
+      "id": "c010",
+      "claim": "The γ-normalized n-th order derivative is L_σ-norm = σ^{nγ} ∂^n L / ∂x^n.",
+      "location": "Mathematical Description > Scale-normalized derivatives",
+      "verdict": "not-in-source",
+      "category": "equation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Lowe has only the n = 2, γ = 1 case (σ²∇²G, c013). General γ-normalisation is Lindeberg's later scale-selection work, which is not cached. The form σ^{nγ}∂^n (= t^{nγ/2}∂^n) is the standard one, but no listed source supports it.",
+      "proposedFix": "Register and cite the Lindeberg scale-selection paper, or present only the σ²∇² case that Lowe supports.",
+      "resolution": null
+    },
+    {
+      "id": "c011",
+      "claim": "For γ = 1 (scale normalization), the response of a blob-like feature of characteristic size σ0 is constant across all scales σ = σ0, enabling automatic scale selection by finding extrema of the normalized response over σ.",
+      "location": "Mathematical Description > Scale-normalized derivatives",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "showed that the normalization of the Laplacian with the factor σ 2 is required for true scale",
+      "sourceLocator": "Lowe 2004, Section 3, p. 6",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "The page says the normalised response is 'constant across all scales σ = σ0'. That is incoherent: it is a single scale, and if the response were constant over σ there would be no extremum to select. The source says normalisation gives scale invariance: when the image is rescaled, the extremum over σ moves proportionally, so the normalised response at matching scales is equal. Separately, Lindeberg's blob-selection result uses γ = 1 for the Laplacian, but γ = 1 is not 'scale normalization' in general.",
+      "proposedFix": "'With γ = 1 the normalised response is invariant under image rescaling: the extremum over σ of a blob of size s0 occurs at σ ∝ s0 and moves proportionally when the image is rescaled, which enables automatic scale selection.'",
+      "resolution": null
+    },
+    {
+      "id": "c017",
+      "claim": "An octave at resolution level o contains S intermediate scale samples plus two overlapping samples, giving S+3 images per octave.",
+      "location": "Mathematical Description > Discrete scale-space pyramids, 'Octave structure' definition box",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "We must produce s + 3 images in the stack of blurred images for each octave, so that final",
+      "sourceLocator": "Lowe 2004, Section 3, p. 7",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "S+3 matches Lowe, but the breakdown does not add up: S samples plus two overlapping samples is S+2, not S+3. In Lowe, S intervals take S+1 Gaussian images to span one octave, and 2 more give the DoG levels above and below. That makes S+3 Gaussian images, which give S+2 DoG images, of which S are searched for extrema.",
+      "proposedFix": "'S+3 Gaussian images per octave (S+1 spanning the octave plus one extra at each end), giving S+2 DoG images of which the inner S are searched for extrema.'",
+      "resolution": null
+    },
+    {
+      "id": "c019",
+      "claim": "Anti-aliasing requires that before downsampling from octave o to o+1, the image be blurred to σ ≥ 1.0 pixel at the new resolution (Nyquist condition).",
+      "location": "Mathematical Description > Discrete scale-space pyramids",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "(the minimum needed to prevent significant aliasing), and that therefore the doubled image",
+      "sourceLocator": "Lowe 2004, Section 3.3, p. 10 (σ = 0.5 assumption on the preceding line)",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "Lowe gives σ = 0.5 at the sampling grid as the minimum blur that prevents significant aliasing. σ ≥ 1.0 at the new (halved) resolution is 2.0 in old pixels, four times Lowe's minimum. It also contradicts the page's own Numerical Concerns ('at least σ = 1.0 pixel before halving', which is 0.5 at the new resolution and so consistent with Lowe).",
+      "proposedFix": "'blurred to σ ≥ 0.5 pixel at the new resolution (σ ≥ 1.0 at the current resolution)'.",
+      "resolution": null
+    },
+    {
+      "id": "c020",
+      "claim": "In practice, the last image of octave o at σ = 2σ0 is used as the input to octave o+1.",
+      "location": "Mathematical Description > Discrete scale-space pyramids",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "processed, we resample the Gaussian image that has twice the initial value of σ (it will be 2",
+      "sourceLocator": "Lowe 2004, Section 3, p. 7",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "Lowe resamples the image with twice the initial σ, which is 2 images from the top of the s+3 stack (index s), not the last image. The σ = 2σ0 part is right; 'last image' is wrong, because the last image has σ0·2^{(s+2)/s}.",
+      "proposedFix": "'the image at σ = 2σ0 (index S, two below the top of the stack) is downsampled to start octave o+1.'",
+      "resolution": null
+    },
+    {
+      "id": "c021",
+      "claim": "The Laplacian pyramid of Burt and Adelson (1983) ... each level stores the difference between adjacent Gaussian-pyramid levels, giving a compact multi-scale bandpass decomposition. SIFT's DoG pyramid is the scale-space counterpart of the Laplacian pyramid.",
+      "location": "Mathematical Description > Discrete scale-space pyramids (and References item 2)",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Burt & Adelson 1983 is not registered or cached, and Lowe does not cite it. The bibliographic details (IEEE Trans. Commun. 31(4)) are unverified. References item 2 says the paper 'Introduces the image pyramid', which is probably an overclaim because earlier pyramid work exists; no source here settles it.",
+      "proposedFix": "Register burt1983-laplacian (or remove the attribution); change 'Introduces the image pyramid' to 'Introduces the Laplacian pyramid'.",
+      "resolution": null
+    },
+    {
+      "id": "c022",
+      "claim": "The characteristic scale of a feature is the scale σ̂ at which the scale-normalized Laplacian σ²∇²L achieves a local maximum over σ.",
+      "location": "Mathematical Description > Characteristic scale",
+      "verdict": "not-in-source",
+      "category": "definition",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Lowe credits the σ²∇²G operator to Lindeberg but never defines 'characteristic scale'. Also, a bright blob on a dark background gives a negative σ²∇²L, so the selection is on an extremum (a maximum of |σ²∇²L|), not a maximum. SIFT keeps both maxima and minima of D.",
+      "proposedFix": "'achieves a local extremum (maximum of |σ²∇²L|) over σ', and cite a registered Lindeberg source.",
+      "resolution": null
+    },
+    {
+      "id": "c026",
+      "claim": "SIFT pre-blurs the original image to σ = 0.5 pixel (assumed already present from camera optics)",
+      "location": "Numerical Concerns > Octave structure and anti-aliasing",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "We assume that the original image has a blur of at least σ = 0.5",
+      "sourceLocator": "Lowe 2004, Section 3.3, p. 10",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "SIFT does not pre-blur to 0.5. It assumes the input already has at least σ = 0.5 blur, justified as the minimum needed to prevent significant aliasing (not specifically camera optics). It then doubles the image (σ = 1.0 in the new pixel spacing) before smoothing to 1.6. The page's 'pre-blurs' contradicts its own parenthetical and leaves out the doubling.",
+      "proposedFix": "'SIFT assumes the input already carries σ ≥ 0.5 blur (the minimum to prevent significant aliasing), doubles the image by linear interpolation (σ = 1.0 at the new spacing), and smooths it to σ0 = 1.6 for the first octave.'",
+      "resolution": null
+    },
+    {
+      "id": "c029",
+      "claim": "Convolving with a 2-D kernel of size (6σ+1)² has complexity O(σ²) per pixel; the separable implementation runs two 1-D passes each of length 6σ+1, giving O(σ) per pixel. For σ = 4, this is a factor of ~24× speedup.",
+      "location": "Numerical Concerns > Separable implementation",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "Gaussian is separable into n one-dimensional filters.",
+      "sourceLocator": "Canny 1986, Section VII, p. 690",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true,
+      "note": "The arithmetic is wrong. For σ = 4 the kernel width is 6·4+1 = 25, so 2-D costs 625 multiply-adds per pixel and separable costs 2·25 = 50, a speedup of 12.5×, not ~24×. (625/25 = 25 counts only one pass.) The O(σ²) and O(σ) scaling is right. The 6σ+1 kernel width is a convention that no source states.",
+      "proposedFix": "'For σ = 4 (25-tap kernel) this is 625 vs 50 operations per pixel, a ~12× speedup.'",
+      "resolution": null
+    },
+    {
+      "id": "c032",
+      "claim": "For calibration-target corner detection, images are typically 8-bit; the DoG response is small (~1–5 gray-level units) and quantization can produce false extrema. Floating-point intermediate representations are preferred.",
+      "location": "Numerical Concerns > Integer vs floating-point pixels",
+      "verdict": "not-in-source",
+      "category": "constant",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "No cached source gives a DoG magnitude range for calibration targets or discusses integer quantization of the DoG.",
+      "proposedFix": "Remove the numeric range, or cite a source for it.",
+      "resolution": null
+    },
+    {
+      "id": "c034",
+      "claim": "Features whose characteristic scale falls between two sample levels are detected at neither, causing scale-sampling gaps.",
+      "location": "Numerical Concerns > Scale ratio k",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "a method (Brown and Lowe, 2002) for fitting a 3D quadratic function to the local sample",
+      "sourceLocator": "Lowe 2004, Section 4, p. 10; also Section 3.2, p. 9",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "Lowe does not describe such gaps. Extrema between samples still appear at the nearest sample level and are then interpolated in scale by the 3-D quadratic fit. Lowe also reports 'Fortunately, we can detect the most stable and useful subset even with a coarse sampling of' scales. What sparse sampling costs is detection completeness, not a blind band in scale.",
+      "proposedFix": "'Coarse sampling misses some (mostly unstable) extrema; detected extrema are refined in scale by quadratic interpolation.'",
+      "resolution": null
+    },
+    {
+      "id": "c036",
+      "claim": "chess-corners — ChESS computes its ring-pattern response on the image at multiple scales ... Applying the detector across scales and selecting the peak response makes detection robust to target scale variation.",
+      "location": "Where it appears > chess-corners",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "a radius 5 px ring will be considered henceforth",
+      "sourceLocator": "Bennett & Lasenby 2013/14, Section 3, p. 3-4",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true,
+      "note": "The ChESS paper is a single-scale detector. It uses one fixed ring of radius 5 px sized to the optics, with radius 10 px as an option for highly blurred images, and explicitly drops multiple inner rings ('it does not have multiple layers'). It never applies the detector across scales. Selecting a 'peak response' over scale is also questioned for corners by abeles2021-pyramidal: 'corners do not have a unique maximum in intensity across' scale-space (Sec. III-B). Any multi-scale ChESS is an implementation convention, not the paper's method.",
+      "proposedFix": "'ChESS (as published) uses a single radius-5 px ring sized to the image blur; multi-scale application over a pyramid is an implementation extension, and because corner responses are roughly constant across scale, the level is chosen by other criteria than a response peak.'",
+      "resolution": null
+    },
+    {
+      "id": "c038",
+      "claim": "which maps to a specific scale in the scale-space sense",
+      "location": "Where it appears > chess-corners",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Bennett relates the ring radius to escaping the blurred central region and avoiding neighbouring squares. It never maps the radius to a Gaussian scale.",
+      "proposedFix": "Remove, or state it as the page's own interpretation.",
+      "resolution": null
+    },
+    {
+      "id": "c040",
+      "claim": "blur-aware scale selection picks the pyramid level whose blur matches the detector's response model",
+      "location": "Where it appears > pyramidal-blur-aware-xcorner",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "intensity(c, level)/(level + 1)",
+      "sourceLocator": "Abeles 2021, Section III-B, Eq. 2",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true,
+      "note": "The paper selects the level by maximising intensity(c, level)/(level + 1), i.e. it 'maximizes resolution and intensity' ('Select lowest level with a strong response'). There is no blur-matching to a response model. 'Blur aware' in the paper refers to blur-aware edge validation (level-dependent edge-sample spacing), not to scale selection.",
+      "proposedFix": "'selects, per corner, the level maximising intensity/(level+1), i.e. the finest level with a strong response; blur awareness enters through level-dependent edge validation.'",
+      "resolution": null
+    },
+    {
+      "id": "c043",
+      "claim": "Border handling produces artifacts in the outermost 3σ pixels. Feature detection near borders at coarse scales is unreliable and should be masked.",
+      "location": "Numerical Concerns > Boundary effects in pyramids",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "No cached source discusses border handling for scale-space pyramids. The 3σ is consistent with the page's own 6σ+1 kernel convention.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c044",
+      "claim": "T. Lindeberg. Scale-Space Theory in Computer Vision. Kluwer, 1994. ... introduces γ-normalized derivatives and characteristic scale selection.",
+      "location": "References item 1",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": null,
+      "note": "The Kluwer book is not registered or cached. Lowe's 'Lindeberg (1994)', which the page uses for the uniqueness and σ²-normalisation results, is a different work: 'Lindeberg, T. 1994. Scale-space theory: A basic tool for analysing structures at different scales.' Journal of Applied Statistics 21(2). That the 1994 book 'introduces γ-normalized derivatives' is unsupported. γ-normalisation is usually credited to Lindeberg's later scale-selection papers.",
+      "proposedFix": "Register the Lindeberg work actually relied on (and its scale-selection paper for γ-normalisation) and correct the attribution.",
+      "resolution": null
+    },
+    {
+      "id": "c046",
+      "claim": "D. G. Lowe. 'Distinctive Image Features from Scale-Invariant Keypoints.' IJCV 60(2), 2004.",
+      "location": "References item 3",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": null,
+      "note": "The cache is the author preprint dated 5 January 2004 with the same title. It has no venue, volume or issue, so 'IJCV 60(2)' cannot be confirmed from the cache.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c047",
+      "claim": "R. Szeliski. Computer Vision: Algorithms and Applications. 2nd ed. 2022. §3.5 covers Gaussian pyramids and scale space; §7.1 covers SIFT and multi-scale feature detection.",
+      "location": "References item 4",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Szeliski is not registered or cached, so the section numbers cannot be checked.",
+      "proposedFix": "Register the book or drop the section numbers.",
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "SIFT doubles the input image by linear interpolation before building the first octave. Lowe's σ0 = 1.6 is in the doubled image's pixels, and the doubling raises the number of stable keypoints almost fourfold. Without it, the page's account of SIFT's octave structure (pre-blur, then 1.6) is misleading.",
+      "location": "Numerical Concerns > Octave structure and anti-aliasing",
+      "sourceQuote": "ble the size of the input image using linear interpolation prior to building the first level of",
+      "sourceLocator": "Lowe 2004, Section 3.3, p. 10",
+      "sourceId": "lowe2004-sift",
+      "proposedFix": "Add the image-doubling step and state that σ0 = 1.6 is measured in the doubled image.",
+      "resolution": null
+    },
+    {
+      "id": "o002",
+      "description": "Scale selection by response extremum applies to blob-like operators. For X-corners, the intensity is roughly constant across scale with no unique maximum, so detectors choose the level by other criteria. This matters because the page puts calibration-corner detectors forward as the main users of scale selection.",
+      "location": "Definition (last paragraph) and Where it appears",
+      "sourceQuote": "corners do not have a unique maximum in intensity across",
+      "sourceLocator": "Abeles 2021, Section III-B",
+      "sourceId": "abeles2021-pyramidal",
+      "proposedFix": "Add one sentence noting that characteristic-scale selection is a blob-detector notion and that corner detectors choose the pyramid level differently.",
+      "resolution": null
+    }
+  ],
+  "runNote": "Batch 9 first pass"
+}

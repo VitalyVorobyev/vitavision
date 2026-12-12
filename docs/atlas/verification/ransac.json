@@ -1,0 +1,905 @@
+{
+  "slug": "ransac",
+  "kind": "concept",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "ecc92dc2907e6d5f0ce57b33fcad31eb3fca56614b2ea769df54b793b5727083",
+  "sources": [
+    {
+      "id": "fischler1981-ransac",
+      "cacheFile": "docs/papers/.cache/fischler1981-ransac.txt",
+      "cacheHash": "754d77ad348fe306911ac4d765911f043d4c32fa1db1c47af9ad0bde0eee58c5"
+    },
+    {
+      "id": "fischler1981-ransac",
+      "cacheFile": "docs/papers/.cache/fischler1981-ransac.pdf",
+      "cacheHash": "4e9b54d87b08fe5a998339b543f532b08b60ac1ee91dbc408a9694c384a85969"
+    },
+    {
+      "id": "raguram2013-usac",
+      "cacheFile": "docs/papers/.cache/raguram2013-usac.txt",
+      "cacheHash": "5cf57a4a447b27b22ac7152ef02b37a79e25f27eba00099e80ec5da314a251b4"
+    },
+    {
+      "id": "raguram2013-usac",
+      "cacheFile": "docs/papers/.cache/raguram2013-usac.pdf",
+      "cacheHash": "230a67050e66554b83eecff71e6d32853db483d93e15995ca48337891e7a6c65"
+    },
+    {
+      "id": "barath2019-magsac",
+      "cacheFile": "docs/papers/.cache/barath2019-magsac.txt",
+      "cacheHash": "a55f472c48d4fa2a56e9e96678299d5616d018a2ecbb33c7d0e0a220c5f3b9a2"
+    },
+    {
+      "id": "barath2019-magsac",
+      "cacheFile": "docs/papers/.cache/barath2019-magsac.pdf",
+      "cacheHash": "fdcd5a3f1d368d2dd74772d622367e710d912de5384f7c616e908e1c901e3ff5"
+    },
+    {
+      "id": "chum2003-lo-ransac",
+      "cacheFile": "docs/papers/.cache/chum2003-lo-ransac.txt",
+      "cacheHash": "7beae5d8fe2e49b18e8c068c92e70c00df5f11ac7b9d63a225c69b46c36c6809"
+    },
+    {
+      "id": "chum2003-lo-ransac",
+      "cacheFile": "docs/papers/.cache/chum2003-lo-ransac.pdf",
+      "cacheHash": "0a37d34cd1203968e42978296f611139d695abee0c339679b5c9ee396a24fce7"
+    },
+    {
+      "id": "hartley1997-eight-point",
+      "cacheFile": "docs/papers/.cache/hartley1997-eight-point.txt",
+      "cacheHash": "aecce1194c3b2f6e868b0618d947b82efb5b2c56fb1230cfcbe61e3c9a36212c",
+      "reason": "source_version_mismatch: Cache is titled 'In Defence of the 8-point Algorithm' (GE CRD author block, conference-style), the index cites 'In Defense of the Eight-Point Algorithm' (1997). It may be the ICCV 1995 version. c061 was judged against the cached text."
+    },
+    {
+      "id": "hartley1997-eight-point",
+      "cacheFile": "docs/papers/.cache/hartley1997-eight-point.pdf",
+      "cacheHash": "2677b8165066f691b542170dd6c0c85e00b1ea735a729749f101b1739dc64a3d",
+      "reason": "source_version_mismatch: Cache is titled 'In Defence of the 8-point Algorithm' (GE CRD author block, conference-style), the index cites 'In Defense of the Eight-Point Algorithm' (1997). It may be the ICCV 1995 version. c061 was judged against the cached text."
+    },
+    {
+      "id": "zhang2000-flexible",
+      "cacheFile": "docs/papers/.cache/zhang2000-flexible.txt",
+      "cacheHash": "35ee089e8ae8ddf1c1fbec3a8a68d1984e58c4ec7e7e683c65b24567a6fc5b2d"
+    },
+    {
+      "id": "zhang2000-flexible",
+      "cacheFile": "docs/papers/.cache/zhang2000-flexible.pdf",
+      "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba"
+    },
+    {
+      "id": "tsai1989-handeye",
+      "cacheFile": "docs/papers/.cache/tsai1989-handeye.txt",
+      "cacheHash": "fa40e7f5e950618b4e1338377e1d4418afd4a15d17b31be92357a4266656e8e7"
+    },
+    {
+      "id": "tsai1989-handeye",
+      "cacheFile": "docs/papers/.cache/tsai1989-handeye.pdf",
+      "cacheHash": "31e4207e781342a53abe8cc6975740f901399b3b0d7a9429ae0cb21981a9f3cb"
+    },
+    {
+      "id": "daniilidis1999-hand-eye",
+      "cacheFile": null,
+      "cacheHash": null,
+      "reason": "no cache file present (expected docs/papers/.cache/daniilidis1999-hand-eye.txt, docs/papers/.cache/daniilidis1999-hand-eye.pdf)"
+    },
+    {
+      "id": "zaragoza2013-apap",
+      "cacheFile": "docs/papers/.cache/zaragoza2013-apap.txt",
+      "cacheHash": "fb35b289c7a5a19e87f38353ace619dc7dd3cdb3a483aa0dc238afdae7698036"
+    },
+    {
+      "id": "zaragoza2013-apap",
+      "cacheFile": "docs/papers/.cache/zaragoza2013-apap.pdf",
+      "cacheHash": "92b8877c1473e71a84e8bf92d150fb312e5f6445b75a2ea069b8ac5cf27b5de0"
+    },
+    {
+      "id": "gao2011-dual-homography",
+      "cacheFile": "docs/papers/.cache/gao2011-dual-homography.txt",
+      "cacheHash": "1bbed06cf2417aec1d6ebca04ce555bab0702b16efa7055d2c5f4fb51212f847"
+    },
+    {
+      "id": "gao2011-dual-homography",
+      "cacheFile": "docs/papers/.cache/gao2011-dual-homography.pdf",
+      "cacheHash": "429f472daff6f0369bf277374edfaad6f402c16316907916f4a4bf852c111a94"
+    },
+    {
+      "id": "lin2011-svastitching",
+      "cacheFile": "docs/papers/.cache/lin2011-svastitching.txt",
+      "cacheHash": "c068c243820c1085c80dfc06cd2f2e0d6bce3033205d7f9d5ab9e8d91b85f346"
+    },
+    {
+      "id": "lin2011-svastitching",
+      "cacheFile": "docs/papers/.cache/lin2011-svastitching.pdf",
+      "cacheHash": "e9851f8507baa3fcb7d8bd7536674ac74ed265d84784244628bdab48e38da0fa"
+    },
+    {
+      "id": "kumar2014-grac",
+      "cacheFile": "docs/papers/.cache/kumar2014-grac.txt",
+      "cacheHash": "e21e068377468c6c51f830edca4bd1c3e08f3becbef72fd6b3be7f1554170fa2"
+    },
+    {
+      "id": "kumar2014-grac",
+      "cacheFile": "docs/papers/.cache/kumar2014-grac.pdf",
+      "cacheHash": "2c5d57749aae064a3a684a62e5090855d0166b4680a4c407f1fbae915b54f517"
+    },
+    {
+      "id": "zhang2022-learning-based",
+      "cacheFile": "docs/papers/.cache/zhang2022-learning-based.txt",
+      "cacheHash": "f4fe39841ebd4d4441629c4f011be8e6b032a821c98995d062668825e1263d04",
+      "reason": "source_version_mismatch: Cache is arXiv:2202.00158v3 titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'; the index title is 'Learning-Based Distortion Correction and Feature Detection for High Precision and Robust Camera Calibration'. c070 was judged against the cached arXiv text."
+    },
+    {
+      "id": "zhang2022-learning-based",
+      "cacheFile": "docs/papers/.cache/zhang2022-learning-based.html",
+      "cacheHash": "02ade306cb75cb3cbe9268e448fccacedbaa147a45089affc0edf38c313588db",
+      "reason": "source_version_mismatch: Cache is arXiv:2202.00158v3 titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'; the index title is 'Learning-Based Distortion Correction and Feature Detection for High Precision and Robust Camera Calibration'. c070 was judged against the cached arXiv text."
+    },
+    {
+      "id": "zhang2022-learning-based",
+      "cacheFile": "docs/papers/.cache/zhang2022-learning-based.pdf",
+      "cacheHash": "8c65cd0aae1005e34500d0bfaa8ebf0031214357ccac6f6c959217bcf44ef0a5",
+      "reason": "source_version_mismatch: Cache is arXiv:2202.00158v3 titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'; the index title is 'Learning-Based Distortion Correction and Feature Detection for High Precision and Robust Camera Calibration'. c070 was judged against the cached arXiv text."
+    },
+    {
+      "id": "donne2016-mate",
+      "cacheFile": null,
+      "cacheHash": null,
+      "reason": "no cache file present (expected docs/papers/.cache/donne2016-mate.txt, docs/papers/.cache/donne2016-mate.pdf)"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 41,
+    "derived": 7,
+    "mismatch": 11,
+    "not-in-source": 11,
+    "unverifiable": 2
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "A minimal random subset of $s$ data points is drawn, a model is instantiated from it, and the size of the globally consistent subset — the consensus set — is measured. Iteration continues until a consensus set of sufficient size is found or a trial budget is exhausted.",
+      "sourceQuote": "If, after some predetermined number of trials, no",
+      "sourceLocator": "Sec. II, formal statement of the RANSAC paradigm (p. 383)",
+      "sourceId": "fischler1981-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "$N = \\frac{\\log(1 - p)}{\\log(1 - w^s)}$",
+      "sourceQuote": "k = [log(1 - z)]/[log(1 - b)].",
+      "sourceLocator": "Sec. II.B (p. 384), with b = w^n",
+      "sourceId": "fischler1981-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "$w$ is the inlier ratio (the fraction of data points consistent with the true model to within tolerance $\\varepsilon$)",
+      "sourceQuote": "probability that a n y selected data point is within the",
+      "sourceLocator": "Sec. II.B (p. 384)",
+      "sourceId": "fischler1981-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "$p$ is the desired success probability (typically 0.95 or 0.99)",
+      "sourceQuote": "is typically set to 0.95 or 0.99",
+      "sourceLocator": "Sec. 2.2.3, below eq. (3)",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "$E[k] = w^{-s}$",
+      "sourceQuote": "where E ( k ) is the expected value o f k, b = w n, and",
+      "sourceLocator": "Sec. II.B (p. 384): E(k) = 1/b = w^-n",
+      "sourceId": "fischler1981-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "$\\mathrm{SD}(k) = \\frac{\\sqrt{1 - w^s}}{w^s}$",
+      "sourceQuote": "S D ( k ) = [sqrt (1 -- w",
+      "sourceLocator": "Sec. II.B (p. 384): SD(k) = [sqrt(1 - w^n)]*(1/w^n)",
+      "sourceId": "fischler1981-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "For small $w^s$, $\\mathrm{SD}(k) \\approx E[k]$: the distribution of trials-to-success has a fat tail.",
+      "sourceQuote": "N o t e that generally S D ( k ) will be approximately",
+      "sourceLocator": "Sec. II.B (p. 384)",
+      "sourceId": "fischler1981-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "The three free parameters governing a RANSAC run are $\\varepsilon$ (the inlier-distance threshold), $N$ (the number of trials ...), and $t$ (the minimum consensus-set size required for acceptance).",
+      "sourceQuote": "The RANSAC paradigm contains three unspecified",
+      "sourceLocator": "Sec. II (p. 383)",
+      "sourceId": "fischler1981-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "The acceptance threshold is set so that $t - s = 5$ when the probability of an outlier lying within $\\varepsilon$ of an incorrect model is below 0.5; this gives greater than 95% probability of rejecting an incorrect model.",
+      "sourceQuote": "a value o f t - n equal to 5 will provide a better t h a n 95",
+      "sourceLocator": "Sec. II.C (p. 384)",
+      "sourceId": "fischler1981-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "The founding paper draws each minimal sample uniformly at random from the full data set.",
+      "sourceQuote": "randomly select a subset SI of",
+      "sourceLocator": "Sec. II (p. 383)",
+      "sourceId": "fischler1981-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "PROSAC sorts data points by a quality score (e.g., feature-match similarity) and draws progressively from the top-ranked subset, expanding toward the full set after $T_N$ total draws; this produces all-inlier samples far earlier in the sequence while retaining the same asymptotic guarantees.",
+      "sourceQuote": "PROSAC is designed to draw the same samples",
+      "sourceLocator": "Sec. 3.2.2",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "NAPSAC biases sampling toward spatially proximate points.",
+      "sourceQuote": "rithm [41] uses the observation that often inliers in the data",
+      "sourceLocator": "Sec. 3.2.1",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "USAC-1.0 uses PROSAC as its default sampler; the sampling stage is independently swappable.",
+      "sourceQuote": "In our implementation, we choose the PROSAC",
+      "sourceLocator": "Sec. 4.1; Fig. 2 caption",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Standard RANSAC evaluates all $N$ data points against each candidate model.",
+      "sourceQuote": "has been generated, its support is determined by verifying",
+      "sourceLocator": "Sec. 3.3, Stage 2b",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "$\\Lambda_j = \\prod_{r=1}^{j} \\frac{p(x_r \\mid H_b)}{p(x_r \\mid H_g)}$",
+      "sourceQuote": "on the likelihood ratio",
+      "sourceLocator": "Sec. 3.4.3, eq. (9)",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "$H_g$ is the hypothesis that the current model is correct (inlier probability $\\approx \\varepsilon$) and $H_b$ is the hypothesis that it is not (inlier probability $\\delta$).",
+      "sourceQuote": "with a good model, and this can be approximated by the",
+      "sourceLocator": "Sec. 3.4.3",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "When $\\Lambda_j$ exceeds a decision threshold $A$ derived from the acceptable type-I error $\\alpha$ and type-II error $\\beta$, the model is rejected early without evaluating the remaining points.",
+      "sourceQuote": "ratio (9) becomes greater than some threshold A, the model",
+      "sourceLocator": "Sec. 3.4.3",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "SPRT achieves a 2–9× runtime improvement over standard verification on homography and fundamental-matrix benchmarks.",
+      "sourceQuote": "procedure based on the SPRT test results in a factor 2-9",
+      "sourceLocator": "Sec. 3.4.3",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "USAC-1.0 reuses SPRT; MAGSAC also reuses it as a pre-screen.",
+      "sourceQuote": "For this purpose, we apply SPRT [2] with a τref",
+      "sourceLocator": "MAGSAC Sec. 4.1; USAC Sec. 4.3",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "The founding paper optionally re-fits the model by least squares on the accepted consensus set; the quality of the re-fit depends on the consensus set size.",
+      "sourceQuote": "(possibly using least squares) a new model MI *.",
+      "sourceLocator": "Sec. II (p. 383); Sec. II.C on t satisfying the final smoothing procedure",
+      "sourceId": "fischler1981-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "it identifies that the standard termination criterion implicitly assumes a minimal-sample model already matches every inlier — an assumption that \"rarely holds in practice\"",
+      "sourceQuote": "rarely holds in practice. The locally optimized RANSAC makes no new assumptions",
+      "sourceLocator": "Abstract; Sec. 2",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "corrects it by running a local-optimisation step whenever a new best hypothesis is found",
+      "sourceQuote": "4. If new maximum has occurred (Ik > Ij for all j < k), run local optimiza-",
+      "sourceLocator": "Algorithm 1",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "reaching the same termination guarantee in roughly two to three times fewer samples",
+      "sourceQuote": "the speed-up achieved is two to three fold",
+      "sourceLocator": "Abstract; Sec. 1",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "with only $O(\\log k)$ extra refinement steps per run",
+      "sourceQuote": "optimization is applied at most log k times, where k is the number of samples drawn. In",
+      "sourceLocator": "Sec. 1; Sec. 2 bound log k + 1",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "USAC-1.0 implements local optimisation as an outer-stage block built on this method, running 10–20 inner iterations",
+      "sourceQuote": "(typically 10-20), and the refined model with best support is",
+      "sourceLocator": "Sec. 3.5.1; Sec. 4.4",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Local optimisation reduces the number of required outer iterations by a factor of 2–3.",
+      "sourceQuote": "RANSAC by a factor of 2-3, bringing it to agreement with",
+      "sourceLocator": "Sec. 3.5.1",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "MAGSAC eliminates the fixed threshold by treating $\\sigma$ as a random variable with a uniform prior on $[0, \\sigma_\\mathrm{max}]$",
+      "sourceQuote": "distributed, σ ∼ U(0, σmax ). Thus",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "$Q^*(\\theta, P) = \\frac{1}{\\sigma_\\mathrm{max}} \\int_0^{\\sigma_\\mathrm{max}} Q(\\theta, \\sigma, P)\\, d\\sigma$",
+      "sourceQuote": "Q∗ (θ, P) = Q(θ, σ, P)dσ. (2)",
+      "sourceLocator": "Sec. 3.1, eq. (2)",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Per-point weights $L(p \\mid \\theta)$ are the marginalised inlier likelihoods; the final model is a weighted least-squares fit with those weights ($\\sigma$-consensus).",
+      "sourceQuote": "weighted least-squares, where the weight of point p ∈ P",
+      "sourceLocator": "Sec. 3.2, eq. (6)",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "The $\\sigma$ range is discretised into $d = 10$ uniform partitions, reducing cost from $O(K)$ to $O(d)$ model re-fits per hypothesis.",
+      "sourceQuote": "drops to d from K, where d ≪ K. In the experiments, d",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "For $\\chi^2(4)$ residuals (2D point correspondences), the effective inlier threshold at each $\\sigma_i$ is $\\tau(\\sigma_i) = 3.64\\,\\sigma_i$.",
+      "sourceQuote": "In case of χ2 (4) distribution, it is τ (σ) = 3.64σ. Then",
+      "sourceLocator": "Sec. 4.2; Sec. 2 'k = 4 for point correspondences'",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Decision table: Fischler–Bolles verifier 'full consensus count', threshold 'fixed scalar ε', degeneracy 'not bundled'",
+      "sourceQuote": "form, does not have a safeguard against degeneracy, this can",
+      "sourceLocator": "USAC Sec. 3.4 Stage 3b; Fischler Sec. II",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Decision table: USAC 'DEGENSAC for fundamental matrix'",
+      "sourceQuote": "The DEGENSAC module in USAC-1.0 (step 3b in",
+      "sourceLocator": "Sec. 5.2; Fig. 2",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Decision table MAGSAC 'Best for: ... geometric accuracy on real data'",
+      "sourceQuote": "that MAGSAC obtains significantly more accurate results",
+      "sourceLocator": "Sec. 5.1; Sec. 5.2 real-world experiments, Fig. 2",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "five correspondences on a common 3D plane when fitting the fundamental matrix ... The founding paper does not include a degeneracy rejection step",
+      "sourceQuote": "when five of the seven image correspondences",
+      "sourceLocator": "Sec. 3.4 Stage 3b",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "USAC-1.0 includes DEGENSAC, which detects when ≥ 5 of the 7 correspondences in a fundamental-matrix minimal sample are related by a homography and applies a model-completion step.",
+      "sourceQuote": "model completion step where the goal is to find, if possible,",
+      "sourceLocator": "Sec. 3.4 Stage 3b; Sec. 5.2",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "For $\\sigma_\\mathrm{max} = 10$ pixels the first partition boundary is 1 px, matching the SPRT pre-screen reference threshold $\\tau_\\mathrm{ref} = 1$ pixel.",
+      "sourceQuote": "were σmax /d, 2σmax /d, ..., (d − 1)σmax /d, and σmax .",
+      "sourceLocator": "Sec. 5 (sigma_max = 10 px, d = 10); Sec. 4.1 (tau_ref = 1 pixel)",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "homography and epipolar-geometry ... RANSAC is the standard outer loop for both.",
+      "sourceQuote": "RANSAC algorithm introduced by Fishler and Bolles in 1981 [3] is possibly the most",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "apap-image-stitching ... use[s] RANSAC to estimate a global or multi-model homography from feature matches before applying spatially-varying refinement.",
+      "sourceQuote": "using RANSAC [17] with DLT",
+      "sourceLocator": "APAP Sec. 3",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "gao-dual-homography-stitching ... use[s] RANSAC to estimate a global or multi-model homography from feature matches",
+      "sourceQuote": "Consensus (RANSAC) [10] is used to robustly estimate",
+      "sourceLocator": "Gao et al. Sec. 3 (one homography per feature group)",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Surveyed methods / References: Fischler–Bolles CACM 1981; Raguram, Chum, Pollefeys, Matas, Frahm, IEEE TPAMI 2013; Barath, Matas, Noskova, CVPR 2019; Chum, Matas, Kittler, DAGM 2003.",
+      "sourceQuote": "In Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition 2019",
+      "sourceLocator": "MAGSAC cache line 1; USAC page header (TPAMI vol. 35 no. 8, Aug 2013); Fischler footer (CACM June 1981, vol. 24 no. 6)",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c005",
+      "claim": "The derivation follows from the geometric series identity. The probability that a single draw of $s$ points is all-inlier is $w^s$. The probability that all $N$ draws fail is $(1 - w^s)^N$. Setting $1 - (1 - w^s)^N \\geq p$ and solving for $N$ gives the formula above.",
+      "sourceQuote": "where E ( k ) is the expected value o f k, b = w n, and",
+      "sourceLocator": "Sec. II.B (p. 384)",
+      "sourceId": "fischler1981-ransac",
+      "quoteVerified": true,
+      "note": "The derivation (1-b)^k = 1-z => k = log(1-z)/log(1-b) is correct. Minor: in Fischler the geometric-series identity is used to derive E(k) and SD(k), not N; N follows directly from the independence of draws."
+    },
+    {
+      "id": "c009",
+      "claim": "Setting $N = E[k]$ yields only approximately 63% success probability",
+      "sourceQuote": "k = [log(1 - z)]/[log(1 - b)].",
+      "sourceLocator": "Sec. II.B (p. 384)",
+      "sourceId": "fischler1981-ransac",
+      "quoteVerified": true,
+      "note": "Check: z = 1 - (1-b)^{1/b} -> 1 - e^{-1} = 0.632 for small b (for b = 1/16 it is 0.644). Correct."
+    },
+    {
+      "id": "c010",
+      "claim": "$p = 0.99$ requires $N \\approx 4.6 \\times E[k]$ in the worst case",
+      "sourceQuote": "w\" << 1, then k ~ 3.0E(k).",
+      "sourceLocator": "Sec. II.B (p. 384): if w^n << 1, k ~ -log(1-z) E(k)",
+      "sourceId": "fischler1981-ransac",
+      "quoteVerified": true,
+      "note": "Check: -ln(0.01) = 4.605; since -log(1-b) >= b, k <= -ln(1-p)/b, so 4.6 E(k) is the upper (small-w^s) limit. Correct."
+    },
+    {
+      "id": "c011",
+      "claim": "For $p = 0.99$, $w = 0.5$, $s = 4$: $N \\approx 72$, with $E[k] = 16$.",
+      "sourceQuote": "then E ( k ) -- 16 and S D ( k ) --- 15.5.",
+      "sourceLocator": "Sec. II.B (p. 384)",
+      "sourceId": "fischler1981-ransac",
+      "quoteVerified": true,
+      "note": "Check: log(0.01)/log(15/16) = 71.36 -> 72 trials; E(k) = 16 matches source. Correct."
+    },
+    {
+      "id": "c046",
+      "claim": "For $s = 4$, halving $w$ from 0.5 to 0.25 drives $E[k]$ from 16 to 256. At $w = 0.2$, $s = 4$: $E[k] = 625$. A 0.1 under-estimate of $w$ from 0.5 to 0.4 at $s = 4$ already doubles $E[k]$ from 16 to 39.",
+      "sourceQuote": "0.4 2.5 6.3 16 39",
+      "sourceLocator": "Sec. II.B, E(k) table",
+      "sourceId": "fischler1981-ransac",
+      "quoteVerified": true,
+      "note": "Check: 0.25^-4 = 256, 0.2^-4 = 625 (table row 0.2 lists 625), 0.4^-4 = 39.06 (table lists 39). 16 -> 39 is 2.4x ('more than doubles'). Correct."
+    },
+    {
+      "id": "c050",
+      "claim": "A $2\\times$ error in $\\sigma$ propagates to a $4\\times$ change in $t^2$",
+      "sourceQuote": "chi-square distribution can be used to determine a thresh-",
+      "sourceLocator": "Sec. 2.2.4, eq. (5): t^2 proportional to sigma^2",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true,
+      "note": "t^2 = F^-1(alpha) sigma^2, so doubling sigma multiplies t^2 by 4. Correct."
+    },
+    {
+      "id": "c053",
+      "claim": "Production implementations should budget at least $3$–$5\\times E[k]$ trials.",
+      "sourceQuote": "might want to try two or three times the expected n u m b e r",
+      "sourceLocator": "Sec. II.B (p. 384)",
+      "sourceId": "fischler1981-ransac",
+      "quoteVerified": true,
+      "note": "3-5x matches k ~ -ln(1-p) E(k) for p = 0.95 (3.0x) to p = 0.99 (4.6x). Fischler's own recommendation is 2-3x E(k) (z = 0.90-0.95). Defensible as a derivation, but not the founding paper's figure."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c017",
+      "claim": "Progressive NAPSAC combines quality ordering with spatial proximity. (Decision table, MAGSAC column, Sampler: 'uniform / Progressive NAPSAC')",
+      "location": "Four design axes > Sampling; Decision table, Sampler row",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": null,
+      "note": "No cached source mentions Progressive NAPSAC. The MAGSAC 2019 paper (barath2019-magsac) samples a minimal sample with a generic Sample(P) in Alg. 2 and cites NAPSAC/PROSAC only as related work; Progressive NAPSAC is not part of the cited MAGSAC paper. Attributing it to the MAGSAC column misattributes a later method.",
+      "proposedFix": "Decision table MAGSAC Sampler: 'uniform (any sampler)'. Drop the Progressive NAPSAC sentence or cite its own source.",
+      "resolution": null
+    },
+    {
+      "id": "c026",
+      "claim": "LO-RANSAC is the earliest widely-cited fix",
+      "location": "Four design axes > Local optimisation",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": null,
+      "note": "No cached source makes a priority/'earliest' claim; Fischler itself already suggests re-fitting on the enlarged consensus set.",
+      "proposedFix": "Drop 'earliest widely-cited'.",
+      "resolution": null
+    },
+    {
+      "id": "c031",
+      "claim": "Of its five compared variants, inner-RANSAC-with-iteration draws nonminimal samples from the current inlier set and refines each by iteratively reweighted least squares.",
+      "location": "Four design axes > Local optimisation",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "ference being that each sample of the inner RANSAC is processed by method 3.",
+      "sourceLocator": "Sec. 3, methods 3 and 5",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true,
+      "note": "Page says each inner sample is refined by IRLS. In LO-RANSAC, method 3 ('Iterative') takes all points with error < K*theta, refits with a linear algorithm, then shrinks the threshold and repeats until it reaches theta: iterative threshold-shrinking least squares, not reweighting. IRLS is USAC-1.0's own choice (USAC Sec. 4.4). 'Five variants' counts 'Standard' (no LO); the paper itself speaks of four local-optimisation methods.",
+      "proposedFix": "'... refines each by iterated least squares with a threshold shrinking from K*theta to theta (USAC-1.0 later pairs inner-RANSAC with IRLS).' Say 'four local-optimisation variants'.",
+      "resolution": null
+    },
+    {
+      "id": "c033",
+      "claim": "with an early exit when the inlier set overlaps the previous best by ≥95%",
+      "location": "Four design axes > Local optimisation",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "performing the local optimization step, a check is per-",
+      "sourceLocator": "Sec. 4.4",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true,
+      "note": "The 95% figure matches, but in USAC the overlap check is made BEFORE local optimisation: if the current inlier set overlaps the best so far by >=95%, the LO step is skipped entirely. It is not an early exit from the 10-20 inner iterations.",
+      "proposedFix": "'... and skips local optimisation when the new inlier set overlaps the best-so-far by >=95%.'",
+      "resolution": null
+    },
+    {
+      "id": "c038",
+      "claim": "MAGSAC local optimisation: 'IRLS on marginal-likelihood weights' (decision table) / 'IRLS-refits the model on per-point marginal-likelihood weights' (Surveyed methods)",
+      "location": "Decision table, Local optimisation row, MAGSAC column; Surveyed methods, barath-magsac bullet",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "14: θ ∗ ← F (I, {wi }i=1 ) ⊲ Weighted LSQ",
+      "sourceLocator": "Alg. 1 line 14; Sec. 4.2",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true,
+      "note": "MAGSAC 2019 performs a single weighted least-squares fit after accumulating the marginal weights (the page's own prose says so); it is not iteratively reweighted. IRLS is the cached USAC-1.0 LO choice, not MAGSAC's.",
+      "proposedFix": "Replace 'IRLS' with 'one weighted least-squares fit (sigma-consensus)' in both places.",
+      "resolution": null
+    },
+    {
+      "id": "c043",
+      "claim": "Decision table: MAGSAC degeneracy handling 'inherited from underlying solver'",
+      "location": "Decision table, Degeneracy row, MAGSAC column",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "degeneracy testing and tests which stop the evaluation of the",
+      "sourceLocator": "Sec. 4.3 (Validate step of Alg. 2)",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true,
+      "note": "MAGSAC's Validate step explicitly includes degeneracy testing; the paper does not say degeneracy is left to the minimal solver.",
+      "proposedFix": "'degeneracy test in the validation step (Alg. 2)'.",
+      "resolution": null
+    },
+    {
+      "id": "c045",
+      "claim": "Exponential growth of $N$ in $1/w$. The iteration count ... is exponentially sensitive to the inlier ratio $w$ and the minimal sample size $s$.",
+      "location": "Numerical Concerns, bullet 1",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "where E ( k ) is the expected value o f k, b = w n, and",
+      "sourceLocator": "Sec. II.B: E(k) = w^-n",
+      "sourceId": "fischler1981-ransac",
+      "quoteVerified": true,
+      "note": "E(k) = w^-s grows exponentially in s but polynomially (power law of degree s) in 1/w. The heading 'exponential in 1/w' is mathematically wrong; the page's own numbers (16 -> 256 when w halves at s = 4, i.e. 2^4) show the power law. USAC (Sec. 2.2.2) says contamination grows exponentially with sample size.",
+      "proposedFix": "'Exponential growth of N in s; power-law growth (degree s) in 1/w.'",
+      "resolution": null
+    },
+    {
+      "id": "c047",
+      "claim": "rendering the algorithm impractical in real time without guided sampling such as PROSAC",
+      "location": "Numerical Concerns, bullet 1",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "No cached source says E(k) = 625 (w = 0.2, s = 4) is impractical in real time. USAC reports USAC-1.0 well within real time even for very low inlier ratios.",
+      "proposedFix": "Drop or soften (e.g. 'costly; guided sampling such as PROSAC helps').",
+      "resolution": null
+    },
+    {
+      "id": "c048",
+      "claim": "The founding paper recommends setting $\\varepsilon$ to 1–2 standard deviations of the measurement noise",
+      "location": "Numerical Concerns, bullet 2",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "be set at one or two standard deviations beyond the",
+      "sourceLocator": "Sec. II.A (p. 383)",
+      "sourceId": "fischler1981-ransac",
+      "quoteVerified": true,
+      "note": "Fischler: estimate deviations experimentally by perturbing the data and refitting, then set the tolerance 'one or two standard deviations beyond the measured average error'. That is average error plus 1-2 SD of the model-implied deviations, not epsilon = 1-2 sigma of measurement noise. As written, epsilon = 1 sigma would reject about a third of the true inliers.",
+      "proposedFix": "'The founding paper sets epsilon empirically: one or two standard deviations beyond the measured average deviation obtained by perturbing the data.'",
+      "resolution": null
+    },
+    {
+      "id": "c049",
+      "claim": "for 2D symmetric transfer error with Gaussian noise $\\sigma \\approx 1\\,\\mathrm{px}$, the chi-square inversion gives $t \\approx 2.45\\,\\mathrm{px}$",
+      "location": "Numerical Concerns, bullet 2",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "point-model error d2 can be expressed as a sum of",
+      "sourceLocator": "Sec. 2.2.4, eq. (5)",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true,
+      "note": "USAC: t^2 = F^-1_n(alpha) sigma^2, with n the codimension and alpha typically 0.95. 2.45 sigma = sqrt(chi2_2(0.95)) = sqrt(5.99) holds for a 2-DoF residual (codimension-2 geometric/one-image transfer error). A symmetric transfer error sums squared residuals in both images (4 Gaussian components): sqrt(chi2_4(0.95)) = 3.08 sigma (MAGSAC uses chi2(4) for correspondences). The symbol t also clashes with t = consensus-set size defined earlier on the page.",
+      "proposedFix": "'for a codimension-2 residual (e.g. one-image transfer error) with sigma ~ 1 px, chi-square inversion at 0.95 gives epsilon ~ 2.45 px' (and use epsilon, not t).",
+      "resolution": null
+    },
+    {
+      "id": "c054",
+      "claim": "If $\\delta$ ... is over-estimated, $A$ is set too low, causing premature rejection of correct hypotheses and degrading the stopping criterion.",
+      "location": "Numerical Concerns, bullet 5",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": null,
+      "note": "USAC gives no sensitivity analysis of A with respect to delta. The direction stated is doubtful: over-estimating delta (closer to epsilon) makes each observation less discriminative and delays rejection of bad models rather than prematurely rejecting good ones.",
+      "proposedFix": "Remove, or replace with the sourced fact that epsilon and delta are initialised conservatively and re-estimated online (USAC Sec. 4.3).",
+      "resolution": null
+    },
+    {
+      "id": "c055",
+      "claim": "The online update in USAC-1.0 partly corrects mis-specified initial $\\delta$, but early iterations accumulate stopping-criterion error.",
+      "location": "Numerical Concerns, bullet 5",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": null,
+      "note": "Source only says the parameters 'can be initialized conservatively, and are automatically updated as the algorithm progresses' and that the stopping criterion accounts for SPRT's alpha (eq. 13-15). 'Early iterations accumulate stopping-criterion error' is not stated.",
+      "proposedFix": "Keep only the online-update fact.",
+      "resolution": null
+    },
+    {
+      "id": "c056",
+      "claim": "The nonrandomness significance level $\\gamma = 0.05$ used in USAC-1.0's stopping-criterion computation is a hard-coded constant; tightening to 0.01 requires more samples.",
+      "location": "Numerical Concerns, bullet 5",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "probability of randomness falls below (set to 0.05 for a",
+      "sourceLocator": "Sec. 4.5.1, eq. (12) (PDF p. 2031)",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true,
+      "note": "The value 0.05 matches, but the source symbol is psi (not gamma), it applies to the PROSAC (nonuniform-sampling) stopping length, and USAC states that parameters are specified through a common configuration file. Nothing says it is hard-coded.",
+      "proposedFix": "'The nonrandomness significance level psi (0.05 in USAC-1.0) of the PROSAC stopping rule ...'; drop 'hard-coded'.",
+      "resolution": null
+    },
+    {
+      "id": "c058",
+      "claim": "Values of $d$ below 5 may underweight high-$\\sigma$ components.",
+      "location": "Numerical Concerns, bullet 6",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": null,
+      "note": "MAGSAC only reports d = 10 and d << K; no sensitivity to d is given.",
+      "proposedFix": "Remove or mark as an unsourced heuristic.",
+      "resolution": null
+    },
+    {
+      "id": "c059",
+      "claim": "The integrand involves $\\exp(-D^2 / 2\\sigma_i^2)$, which underflows in float32 when $D^2/2\\sigma_i^2 > {\\sim}88$; for $\\sigma_i = \\sigma_\\mathrm{max}/10 = 1\\,\\mathrm{px}$ this occurs at $D > {\\sim}13\\,\\mathrm{px}$, safely beyond the $\\tau(\\sigma_\\mathrm{max})$ gate, so float32 is workable.",
+      "location": "Numerical Concerns, bullet 6",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "In case of χ2 (4) distribution, it is τ (σ) = 3.64σ. Then",
+      "sourceLocator": "Sec. 4.2 and Alg. 1 line 1 (points within tau(sigma_max)); eq. (6)",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true,
+      "note": "The underflow arithmetic is correct: ln(FLT_MIN) = -87.3, sqrt(2*88) = 13.3 px. But tau(sigma_max) = 3.64 x 10 = 36.4 px, so 13 px is well INSIDE the gate, not beyond it: points at 13-36 px enter sigma-consensus (Alg. 1 line 1) and their sigma_1 term underflows. The conclusion does not follow (it may still be harmless because the term is negligible, but that is a different argument).",
+      "proposedFix": "'... at D > ~13 px, which is inside the tau(sigma_max) = 36.4 px gate; the underflowed terms are negligible next to larger-sigma terms, so float32 is still workable (or accumulate in log space).'",
+      "resolution": null
+    },
+    {
+      "id": "c061",
+      "claim": "fundamental-matrix-eight-point uses RANSAC with the 8-point (or 7-point) minimal solver to reject wrong matches.",
+      "location": "Where it appears > Two-view geometry estimation",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": null,
+      "note": "The cached Hartley paper never mentions RANSAC; its experiments removed outliers 'based on least-median squares techniques'. LO-RANSAC uses the 7-point/linear algorithm inside RANSAC, but that is not the linked page's source.",
+      "proposedFix": "Rephrase as 'the 8-point (or 7-point) solver is commonly used as the minimal solver inside RANSAC' and cite chum2003-lo-ransac / raguram2013-usac.",
+      "resolution": null
+    },
+    {
+      "id": "c062",
+      "claim": "zhang-planar-calibration uses RANSAC to reject corner detections that are inconsistent with the estimated homography per view.",
+      "location": "Where it appears > Camera calibration",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": null,
+      "note": "The cached Zhang 2000 paper never mentions RANSAC or outlier rejection; Zhang's method assumes correctly detected corners. Likely false as a statement about the method.",
+      "proposedFix": "Remove, or rephrase as an implementation practice not part of Zhang's method.",
+      "resolution": null
+    },
+    {
+      "id": "c063",
+      "claim": "tsai-lenz-handeye ... depend[s] on robust estimation from correspondences that may include outlier motions.",
+      "location": "Where it appears > Camera calibration",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "tsai1989-handeye",
+      "quoteVerified": null,
+      "note": "The cached Tsai-Lenz 1989 paper contains no outlier handling or robust estimation; it is a closed-form least-squares solution over motion pairs.",
+      "proposedFix": "Remove the hand-eye pages from this list, or say RANSAC can be wrapped around them in practice without attributing it to the methods.",
+      "resolution": null
+    },
+    {
+      "id": "c064",
+      "claim": "daniilidis-dual-quaternion-handeye ... depend[s] on robust estimation from correspondences that may include outlier motions.",
+      "location": "Where it appears > Camera calibration",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": null,
+      "note": "Source cache MISSING (daniilidis1999-hand-eye). Needs the paper text.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c067",
+      "claim": "lin-sva-stitching ... use[s] RANSAC to estimate a global or multi-model homography from feature matches before applying spatially-varying refinement.",
+      "location": "Where it appears > Image stitching",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "is computed from SIFT correspondences using RANSAC",
+      "sourceLocator": "Lin et al. Sec. 3 Implementation",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true,
+      "note": "Lin uses RANSAC to estimate a global AFFINE (a_global), not a homography, as the regulariser and initialisation of the affine stitching field.",
+      "proposedFix": "'... a global homography or affine (Lin et al.) ...'",
+      "resolution": null
+    },
+    {
+      "id": "c068",
+      "claim": "spatially-varying-image-stitching ... use[s] RANSAC to estimate a global or multi-model homography",
+      "location": "Where it appears > Image stitching",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "The linked page has no primary source. The statement is plausible as a summary of APAP/Gao (both cached and supportive).",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c069",
+      "claim": "chessboard-x-corner-detection applies RANSAC to enforce grid consistency on detected corners. ... kumar-generalized-rac uses RANSAC in its outlier-filtering step.",
+      "location": "Where it appears > Other",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": null,
+      "note": "chessboard-x-corner-detection has no primary source. The cached Kumar 2014 gRAC paper contains no mention of RANSAC or an outlier-filtering step.",
+      "proposedFix": "Remove the Kumar claim; source or remove the chessboard claim.",
+      "resolution": null
+    },
+    {
+      "id": "c070",
+      "claim": "ccdn-checkerboard-detector and ccs-camera-calibration ... compare their accuracy against classical baselines that use RANSAC as the robust estimator.",
+      "location": "Where it appears > Other",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "level RANSAC-based calibration is integrated in this",
+      "sourceLocator": "zhang2022 Abstract; Sec. 1",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true,
+      "note": "CCS (zhang2022) uses RANSAC inside its OWN calibration pipeline; its baselines (OpenCV, Matlab, Chen et al.) are not described as RANSAC-based. The CCDN cache (chen2023-ccdn) never mentions RANSAC.",
+      "proposedFix": "'ccs-camera-calibration integrates an image-level RANSAC step in its own calibration stage'; drop CCDN from the sentence.",
+      "resolution": null
+    },
+    {
+      "id": "c071",
+      "claim": "mate-checkerboard-detector ... compare[s] accuracy against classical baselines that use RANSAC as the robust estimator.",
+      "location": "Where it appears > Other",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "donne2016-mate",
+      "quoteVerified": null,
+      "note": "Source cache MISSING (donne2016-mate).",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The N formula needs the inlier ratio w, which is unknown a priori. Practical RANSAC starts from a worst-case w and recomputes N adaptively from the largest consensus set found so far. Without this, the page reads as if w were an input. (The 'Definition' and 'Iteration count' sections present N as computed up front.)",
+      "location": "Mathematical Description > Iteration count",
+      "sourceQuote": "is more efficient to use an adaptive stopping criterion where",
+      "sourceLocator": "Sec. 2.2.3; Algorithm 1",
+      "sourceId": "raguram2013-usac",
+      "proposedFix": "Add one sentence: 'Since w is unknown, N is recomputed whenever a larger consensus set is found (adaptive stopping), starting from a worst-case w.'",
+      "resolution": null
+    }
+  ],
+  "runNote": "Batch 9 first pass"
+}

@@ -1,0 +1,639 @@
+{
+  "slug": "midas",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "5a0be1c6874a19a5f90bfe72e9b4b6f0ae2c486ddcadd3095355789c159a890a",
+  "sources": [
+    {
+      "id": "ranftl2019-midas",
+      "cacheFile": "docs/papers/.cache/ranftl2019-midas.txt",
+      "cacheHash": "87e573c57c74e6d3891a37b8d8a82b6a40d15cc882daeccd87738d2657f3fb17",
+      "reason": "html-conversion-failed: ranftl2019-midas.html is an ar5iv fatal-error stub ('Conversion to HTML had a Fatal error'); no LaTeX available. Equations were confirmed on PDF page 6 instead."
+    },
+    {
+      "id": "ranftl2019-midas",
+      "cacheFile": "docs/papers/.cache/ranftl2019-midas.html",
+      "cacheHash": "3e579d14087b9a673b2d99bf7e14caca11b9d5dd2552b201a35d23167c05b1f4",
+      "reason": "html-conversion-failed: ranftl2019-midas.html is an ar5iv fatal-error stub ('Conversion to HTML had a Fatal error'); no LaTeX available. Equations were confirmed on PDF page 6 instead."
+    },
+    {
+      "id": "ranftl2019-midas",
+      "cacheFile": "docs/papers/.cache/ranftl2019-midas.pdf",
+      "cacheHash": "91c30c3e45b2bd70f3670090828cc245526ab6b9a09a959100965cad946890eb",
+      "reason": "html-conversion-failed: ranftl2019-midas.html is an ar5iv fatal-error stub ('Conversion to HTML had a Fatal error'); no LaTeX available. Equations were confirmed on PDF page 6 instead."
+    },
+    {
+      "id": "ranftl2021-dpt",
+      "cacheFile": "docs/papers/.cache/ranftl2021-dpt.txt",
+      "cacheHash": "66f85a7535e7dc3c1eb6b20522306d1ff93608a949321e1370f11dad4459cb4f"
+    },
+    {
+      "id": "ranftl2021-dpt",
+      "cacheFile": "docs/papers/.cache/ranftl2021-dpt.html",
+      "cacheHash": "dd01db9bbf68bb018cc98ae476d0bc9a0417e7a03724fc5990df0e1abc3b93b6"
+    },
+    {
+      "id": "ranftl2021-dpt",
+      "cacheFile": "docs/papers/.cache/ranftl2021-dpt.pdf",
+      "cacheHash": "ecd8826047fcd4e5e36ead0e1eb72e884c2e0a01cf62f01d247473d91beeb403"
+    },
+    {
+      "id": "yang2024-depth-anything",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything.txt",
+      "cacheHash": "78c3da2362fad99b86c655594dfb43ed3d81360a584fcc8c54f304cb7e01e840"
+    },
+    {
+      "id": "yang2024-depth-anything",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything.html",
+      "cacheHash": "843e57307b55b1e03cea76e4d16e2ea7c24e4ebc705fe24d17718767286fcff2"
+    },
+    {
+      "id": "yang2024-depth-anything",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything.pdf",
+      "cacheHash": "0722925c00359fb560135cb3ed3d3fef53c43c90ccea43526a52ec12338331aa"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 38,
+    "derived": 0,
+    "mismatch": 10,
+    "not-in-source": 6,
+    "unverifiable": 2
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "predicting relative inverse depth up to an unknown global scale and shift",
+      "sourceQuote": "diction in disparity space (inverse depth up to scale and shift)",
+      "sourceLocator": "§5, Scale- and shift-invariant losses",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "trains simultaneously on five complementary datasets — each with a different ground-truth representation (metric depth, depth up to unknown scale, or disparity with unknown scale and shift)",
+      "sourceQuote": "disparity maps (from stereo cameras with unknown calibration).",
+      "sourceLocator": "§5 opening; Table 1 (Depth column: Metric / No scale / No scale & shift)",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "A Pareto-optimal multi-objective mixing strategy replaces naive equal-parts blending, yielding a single model that generalises to held-out datasets without any fine-tuning.",
+      "sourceQuote": "Pareto-optimal mixing yields our best-performing model.",
+      "sourceLocator": "§6, Training on diverse data (Tables 8-9)",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Input: a single RGB image resized so its longer axis equals 384 px, with the shorter axis rounded to the nearest multiple of 32.",
+      "sourceQuote": "multiple of 32 pixels (a constraint imposed by the encoder), while",
+      "sourceLocator": "§6, Input resolution for evaluation",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "The encoder is ResNeXt-101 pretrained on weakly-supervised data (WSL) and then on ImageNet",
+      "sourceQuote": "we additionally use a variant that was pretrained with a massive",
+      "sourceLocator": "§6, Comparison of encoders",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "the paper finds that ImageNet classification accuracy of an encoder is a strong predictor of monocular depth accuracy (§6, Fig. 4)",
+      "sourceQuote": "ImageNet performance of an encoder is predictive of",
+      "sourceLocator": "Fig. 4 caption; §6 Comparison of encoders",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "The decoder is the multi-scale encoder–decoder design of Xian et al.; the network body is the standard baseline from Xian et al.",
+      "sourceQuote": "use their ResNet-based [56] multi-scale architecture for single-",
+      "sourceLocator": "§6 opening",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "for wide-aspect-ratio inputs (e.g. KITTI) the shorter axis is set to 384 to avoid excessively small images",
+      "sourceQuote": "lead to very small input images. We thus resize the smaller axis to",
+      "sourceLocator": "§6, Input resolution for evaluation",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "ReDWeb (3 600 curated stereo images)",
+      "sourceQuote": "it only contains 3,600 images",
+      "sourceLocator": "§2; Table 1",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "MegaDepth (130 K SfM depth maps)",
+      "sourceQuote": "No scale         130K",
+      "sourceLocator": "Table 1, MegaDepth row",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "3D Movies (75 074 frames from 19 Blu-ray stereo films)",
+      "sourceQuote": "We use frames from 19 movies",
+      "sourceLocator": "§4; Table 2 (Training set 75074)",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "WSVD (1.5 M web stereo video frames)",
+      "sourceQuote": "No scale & shift    1.5M",
+      "sourceLocator": "Table 1, WSVD row",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "DIML Indoor (220 K RGB-D frames)",
+      "sourceQuote": "RGB-D          Metric          220K",
+      "sourceLocator": "Table 1, DIML Indoor row",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "The six evaluation datasets (DIW, ETH3D, Sintel, KITTI, NYU, TUM) are held out completely; no fine-tuning is performed.",
+      "sourceQuote": "Note that we never fine-tune models on",
+      "sourceLocator": "§3, Test datasets",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "t(d) = median(d), s(d) = (1/M) Σ_i |d_i − t(d)|  (Eq. 5)",
+      "sourceQuote": "t(d) = median(d),",
+      "sourceLocator": "Eq. 5, p. 6 (confirmed on PDF page)",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "d̂ = (d − t(d))/s(d), d̂* = (d* − t(d*))/s(d*)  (Eq. 6)",
+      "sourceQuote": "translation and unit scale:",
+      "sourceLocator": "Eq. 6, p. 6 (confirmed on PDF page)",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "L_ssi(d̂, d̂*) = (1/2M) Σ_{j=1}^{U_m} |d̂_j − d̂*_j|, residuals sorted ascending, U_m = 0.8M; removes the 20 % largest residuals (Eq. 7)",
+      "sourceQuote": "define the second robust loss by trimming the 20% largest residu-",
+      "sourceLocator": "Eq. 7, p. 6 (1/2M normalisation and ascending-sort condition confirmed on PDF page)",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "The trimming fraction U_m/M = 0.8 was set empirically on ReDWeb.",
+      "sourceQuote": "based on experiments on the ReDWeb dataset)",
+      "sourceLocator": "§5, after Eq. 7",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "L_reg(d̂, d̂*) = (1/M) Σ_{k=1}^{4} Σ_i (|∇x R_i^k| + |∇y R_i^k|), R_i = d̂_i − d̂*_i, K = 4 halved-resolution levels (Eq. 11)",
+      "sourceQuote": "We use K = 4 scale levels, halving the image",
+      "sourceLocator": "Eq. 11, p. 6 (confirmed on PDF page)",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "the regularizer biases depth discontinuities to align with those in the ground truth",
+      "sourceQuote": "space. This term biases discontinuities to be sharp and to coincide",
+      "sourceLocator": "§5, Final loss",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "L_l = (1/N_l) Σ_n [L_ssi + 0.5 · L_reg] (Eq. 12), α = 0.5",
+      "sourceQuote": "where Nl is the training set size and α is set to 0.5.",
+      "sourceLocator": "Eq. 12, p. 6",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Multi-dataset mixing (Eq. 13): each training dataset a separate task, Pareto-optimal solution via the multi-task learning algorithm of Sener & Koltun; min_θ (L_1(θ), …, L_L(θ))",
+      "sourceQuote": "Formally, we use the algorithm presented in [12] to minimize the",
+      "sourceLocator": "§5, Mixing strategies, Eq. 13; ref. [12]",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "MiDaS MIX 5 achieves an average rank of 2.0 versus 5.7 for the next best published zero-shot model (Tables 10–11, §6)",
+      "sourceQuote": "Li [11]            MD             23.15   0.181   0.385    36.29    27.52     29.54    5.7",
+      "sourceLocator": "Table 11",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Evaluation metrics are aligned to each dataset's annotation type",
+      "sourceQuote": "For each dataset, we use a single metric that fits the ground",
+      "sourceLocator": "§6, Test datasets and metrics",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "depth values are capped at dataset-specific maxima (ETH3D 72 m; KITTI 80 m; NYU/TUM 10 m)",
+      "sourceQuote": "maximum ground-truth depth value (72, 80, 10, and 10 meters,",
+      "sourceLocator": "§6, Test datasets and metrics",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Eigen et al.'s scale-invariant log-depth loss addresses scale but not shift; MiDaS extends to full affine ambiguity in disparity space.",
+      "sourceQuote": "predictions, but only Lssimse accounts for an unknown global",
+      "sourceLocator": "§5, Related loss functions, Eq. 8",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Introduces 3D Movies as a novel large-scale training source ... providing disparity ground truth with unknown baseline and post-production horizontal shifts",
+      "sourceQuote": "of the principal points due to post-processing [33].",
+      "sourceLocator": "§4 (To complement the existing datasets we propose a new data source); §5",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "achieves average rank 2.0, outperforming all contemporaneous zero-shot models (Tables 10–11, §6)",
+      "sourceQuote": "Our model outperforms the baselines by a comfortable margin",
+      "sourceLocator": "§6, Comparison to the state of the art; Table 11",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "a single training loop handles LiDAR metric depth, SfM scale-only depth, and stereo disparity with unknown baseline and shift",
+      "sourceQuote": "known calibration), laser scanners, and structured light sensors.",
+      "sourceLocator": "§1",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Relative depth only ... metric depth cannot be recovered from model output without a separate scale calibration step.",
+      "sourceQuote": "meters. For all our models and baselines, we align predictions and",
+      "sourceLocator": "§6, Test datasets and metrics",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Rotation and gravity bias. ... the network fails on 90°-rotated inputs and misorders foreground objects at the bottom of the frame as closer (§6, Fig. 9).",
+      "sourceQuote": "the input image was rotated by 90 degrees. In the right image,",
+      "sourceLocator": "§6, Failure cases; Fig. 9",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Mirrors and framed artwork produce depth maps that follow the depicted scene rather than the physical reflector plane (§6, Fig. 9)",
+      "sourceQuote": "as such. The network estimates depth based on the content that",
+      "sourceLocator": "§6, Failure cases; Fig. 9",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Depth Anything, using DINOv2 ViT backbones ..., showed that scaling the encoder and the unlabelled data pool dramatically extends zero-shot performance beyond what MiDaS achieves.",
+      "sourceQuote": "We adopt the DINOv2 encoder [43] for feature extraction.",
+      "sourceLocator": "Depth Anything §4; §1 (outperforms 'the strongest MiDaS model tremendously')",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "DPT is the transformer-encoder successor trained under the same MiDaS protocol — scale-and-shift-invariant loss, gradient-matching regularizer, and multi-dataset mixing — substituting a ViT backbone for the WSL-pretrained ResNeXt-101 CNN encoder used here.",
+      "sourceQuote": "Experimental protocol. We closely follow the protocol of",
+      "sourceLocator": "DPT §4.1",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "R. Ranftl, K. Lasinger, D. Hafner, K. Schindler, V. Koltun. Towards Robust Monocular Depth Estimation: Mixing Datasets for Zero-shot Cross-dataset Transfer. TPAMI, 2022 (arXiv 2019).",
+      "sourceQuote": "Katrin Lasinger*, David Hafner, Konrad Schindler, and Vladlen Koltun",
+      "sourceLocator": "title block",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "O. Sener, V. Koltun. Multi-Task Learning as Multi-Objective Optimization. NeurIPS, 2018.",
+      "sourceQuote": "O. Sener and V. Koltun",
+      "sourceLocator": "ref. [12]",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "relation feeds_into depth-anything (confidence high)",
+      "sourceQuote": "Therefore, we still follow MiDaS in relative depth",
+      "sourceLocator": "Depth Anything §2; §3.1 (Eqs. 1-3 reproduce MiDaS's affine-invariant loss and median/MAD normalisation)",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "relation feeds_into dpt (confidence high), caution: \"DPT reuses MiDaS's scale-and-shift-invariant loss and dataset mixing with a ViT encoder; later MiDaS releases (v3) ship DPT.\"",
+      "sourceQuote": "Experimental protocol. We closely follow the protocol of",
+      "sourceLocator": "DPT §4.1",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [],
+  "findings": [
+    {
+      "id": "c005",
+      "claim": "Output: a dense disparity map at the same spatial resolution.",
+      "location": "# Architecture, Family & shape",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": null,
+      "note": "The MiDaS paper does not state the network's output resolution; it says only that 'All predictions were rescaled to the resolution of the ground truth for evaluation.'",
+      "proposedFix": "Drop 'at the same spatial resolution' or cite a source for it.",
+      "resolution": null
+    },
+    {
+      "id": "c007",
+      "claim": "pretrained first on approximately 900 million weakly-supervised Instagram images (WSL)",
+      "location": "# Architecture, Family & shape",
+      "verdict": "not-in-source",
+      "category": "constant",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": null,
+      "note": "Neither listed source gives 900 million or Instagram. MiDaS says only 'a massive corpus of weakly-supervised data (WSL) [63]'; DPT (ranftl2021-dpt §4.1 ablations) says 'pretrained on a billion-scale corpus of weakly supervised data [25] in addition to ImageNet pretraining'.",
+      "proposedFix": "Replace with 'a billion-scale corpus of weakly-supervised data (WSL)' (DPT) or 'a massive weakly-supervised corpus', or cite Mahajan et al. 2018 for the 900M Instagram figure.",
+      "resolution": null
+    },
+    {
+      "id": "c009",
+      "claim": "random initialisation degrades average performance by approximately 35 % relative to the WSL-pretrained baseline",
+      "location": "# Architecture, Family & shape",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "with random initialization performs on average 35% worse than",
+      "sourceLocator": "§6, Comparison of encoders",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true,
+      "note": "Page compares random init against the WSL-pretrained (ResNeXt-101) baseline. Source: 'A network with a ResNet-50 encoder with random initialization performs on average 35% worse than its pretrained counterpart' — i.e. ResNet-50 random vs ResNet-50 ImageNet-pretrained, not vs ResNeXt-101-WSL.",
+      "proposedFix": "'a ResNet-50 encoder with random initialisation performs on average 35 % worse than its ImageNet-pretrained counterpart'.",
+      "resolution": null
+    },
+    {
+      "id": "c018",
+      "claim": "Prediction d and ground truth d* are aligned per-image by finding a scale s and shift t that minimise the mean squared alignment error; after alignment, a trimmed MAE loss removes the 20 % largest residuals",
+      "location": "# Architecture, :::definition[Scale-and-shift-invariant loss], first sentence",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "We align both the prediction and the ground truth to have zero",
+      "sourceLocator": "§5, Eqs. 2-7",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true,
+      "note": "Page says the trimmed loss uses least-squares (s, t) alignment of the prediction onto the ground truth. In the source the least-squares alignment (Eqs. 2-4) defines L_ssimse; the robust losses L_ssimae and L_ssitrim (the one MiDaS uses) instead normalise prediction and ground truth independently with median/mean-absolute-deviation estimators (Eqs. 5-6). The page's own displayed Eqs. 5-6 contradict its first sentence.",
+      "proposedFix": "'Prediction and ground truth are each normalised per image to zero translation and unit scale using robust median / mean-absolute-deviation estimators (Eqs. 5-6); a trimmed MAE then drops the 20 % largest residuals.'",
+      "resolution": null
+    },
+    {
+      "id": "c027",
+      "claim": "Pareto mixing consistently outperforms naive equal-parts mixing in ablation (Tables 6–9, §6).",
+      "location": "# Architecture, Training",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "It is also more consistently able",
+      "sourceLocator": "§6; Table 6 vs Table 8 (Mean [%] column)",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true,
+      "note": "Not consistent across mixes: MIX 1 mean relative improvement is 16.6 % with Pareto mixing (Table 8) vs 18.3 % with naive mixing (Table 6), so naive wins for MIX 1. Pareto wins for MIX 2-5 (19.8/20.8/21.6/22.4 vs 17.3/19.3/19.0/19.5). The source says Pareto mixing 'improves over the naive mixing strategy' and is 'more consistently able to leverage additional datasets'.",
+      "proposedFix": "'Pareto mixing outperforms naive equal-parts mixing for MIX 2-5 and is more consistently able to exploit added datasets (Tables 6-9).'",
+      "resolution": null
+    },
+    {
+      "id": "c031",
+      "claim": "ordinal accuracy metrics (WKDR, percentage of correctly ordered pairs) are used for scale-only ground truth",
+      "location": "# Architecture, Zero-shot evaluation protocol",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "truth in that dataset. For DIW we use the Weighted Human",
+      "sourceLocator": "§6, Test datasets and metrics",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true,
+      "note": "Page: WKDR on scale-only ground truth. Source: DIW (ordinal-pair ground truth, not scale-only) is evaluated with WHDR (Weighted Human Disagreement Rate); relative-depth sets (MV, RW, MD) with disparity-space RMSE; ETH3D and Sintel with AbsRel; KITTI, NYU, TUM with δ>1.25. WKDR is not used.",
+      "proposedFix": "'WHDR on DIW (ordinal pairs); AbsRel on ETH3D and Sintel; δ>1.25 on KITTI, NYU, TUM.'",
+      "resolution": null
+    },
+    {
+      "id": "c032",
+      "claim": "The paper does not report a parameter count; the ResNeXt-101 WSL encoder alone has approximately 89 M parameters.",
+      "location": "# Architecture, Complexity",
+      "verdict": "not-in-source",
+      "category": "figure",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": null,
+      "note": "The 89 M encoder figure is in no listed source. The MiDaS paper indeed reports no count, but the page's own reference DPT (Table 9, 'Parameters [million]') lists MiDaS at 105 M parameters.",
+      "proposedFix": "'The MiDaS paper reports no parameter count; DPT (Table 9) lists the MiDaS network at 105 M parameters.'",
+      "resolution": null
+    },
+    {
+      "id": "c033",
+      "claim": "Input is fixed at 384 × 384 (longer axis) with shorter axis rounded to a multiple of 32.",
+      "location": "# Architecture, Complexity",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "and resized to 384 × 384 to augment the data and maintain the",
+      "sourceLocator": "§6 (training augmentation) and Input resolution for evaluation",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true,
+      "note": "Input is not fixed at 384 × 384: training uses random 384 × 384 crops; at evaluation the larger axis is 384 and the smaller axis is a multiple of 32 (KITTI: smaller axis 384). The sentence contradicts itself.",
+      "proposedFix": "'Trained on random 384 × 384 crops; at inference the longer axis is resized to 384 px and the shorter to a multiple of 32.'",
+      "resolution": null
+    },
+    {
+      "id": "c034",
+      "claim": "Introduces the affine-invariant disparity-space loss (L_ssi) — the first loss function that absorbs per-image scale and shift at every training step, enabling datasets with fundamentally incompatible depth representations to be trained in a single loop.",
+      "location": "# Assessment, Novelty, bullet 1",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "gradient (NMG) loss. To achieve shift invariance in addition to",
+      "sourceLocator": "§5, Related loss functions",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true,
+      "note": "Page claims priority ('the first'). The source credits Wang et al. [33] NMG loss with scale and shift invariance in disparity space, and states 'While both the ordinal loss and NMG can, conceptually, be applied to arbitrary depth representations and are thus suited for mixing diverse datasets' — MiDaS claims its variants perform better, not that they are first.",
+      "proposedFix": "Drop 'the first'; say the scale-and-shift-invariant losses evaluated directly on disparity values outperform the earlier ordinal and NMG losses (Fig. 3).",
+      "resolution": null
+    },
+    {
+      "id": "c036",
+      "claim": "Establishes principled multi-dataset mixing via Pareto optimality as the recipe for robust monocular depth. Subsequent large-scale monocular depth foundation models (Depth Anything, Depth Anything V2, Depth Anything 3) directly inherit this training design.",
+      "location": "# Assessment, Novelty, bullet 2",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": null,
+      "note": "Depth Anything's cached text inherits MiDaS's affine-invariant loss and multi-dataset labeled training ('This process is similar to the training of MiDaS', §3.1) but never mentions Pareto / multi-objective mixing. Depth Anything V2 and 3 are in no listed source.",
+      "proposedFix": "'Depth Anything inherits the affine-invariant loss and multi-dataset joint training for its labeled stage (§3.1).' Drop V2/3 or cite them.",
+      "resolution": null
+    },
+    {
+      "id": "c038",
+      "claim": "MIX 5 ranks first or second on four of six held-out evaluation datasets",
+      "location": "# Assessment, Strengths, bullet 1",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "Fu [19]     NYU                   28.79   0.195   0.433    61.61     8.69     24.65    7.3",
+      "sourceLocator": "Table 11",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true,
+      "note": "Counting from Table 11: MIX 5 is first on DIW (12.46), ETH3D (0.129), Sintel (0.327) and TUM (14.29), second on NYU (9.55, behind Fu [19] NYU-trained 8.69), and sixth on KITTI (23.90; Godard 5.53, Fu 7.13, Casser 11.93, Casser CS 21.15, Ours-small 21.81 are better). That is first or second on five of six, first on four.",
+      "proposedFix": "'ranks first on four of six held-out datasets and second on NYU'.",
+      "resolution": null
+    },
+    {
+      "id": "c041",
+      "claim": "MIT license on both code and weights; commercially deployable. / Official PyTorch release under MIT license, with MIT-licensed pretrained weights.",
+      "location": "# Assessment, Strengths, bullet 3; # Implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": null,
+      "note": "No cached source states the licence or framework. The paper says only 'Our models are freely available at https://github.com/intel-isl/MiDaS.' Depth Anything (§3.1) says 'MiDaS did not release its code', so the release appears to be models and inference code, not training code. Needs the repo LICENSE file.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c042",
+      "claim": "implementations[0]: official repo https://github.com/isl-org/MiDaS @ 454597711a62eabcbf7d1e89f3fb9f569051ac9b, pytorch, license MIT, weights_license MIT",
+      "location": "frontmatter implementations[]",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": null,
+      "note": "The paper names https://github.com/intel-isl/MiDaS (the org has since been renamed; not checkable from cache). Commit, framework and licences are repo facts no cached source covers.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c045",
+      "claim": "The 384 × 384 input resolution limits boundary sharpness for thin structures and blurs distant background depth; a known artefact attributed to limited training resolution (§6).",
+      "location": "# Assessment, Limitations, bullet 3",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "the limited resolution of the input images and imperfect ground",
+      "sourceLocator": "§6, Failure cases",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true,
+      "note": "Source attributes only the background blur, and to two causes: 'limited resolution of the input images and imperfect ground truth in the far range'. Missed thin structures are listed as a failure without attribution to resolution.",
+      "proposedFix": "'Thin structures can be missed, and background regions blur — the latter possibly due to limited input resolution and imperfect far-range ground truth (§6).'",
+      "resolution": null
+    },
+    {
+      "id": "c047",
+      "claim": "because training data does not include reflectance supervision",
+      "location": "# Assessment, Limitations, bullet 4",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": null,
+      "note": "The paper reports the failure but gives no cause.",
+      "proposedFix": "Remove the causal clause.",
+      "resolution": null
+    },
+    {
+      "id": "c049",
+      "claim": "(DINOv2 ViT backbones) trained on billions of images",
+      "location": "# Assessment, Limitations, bullet 5",
+      "verdict": "not-in-source",
+      "category": "figure",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": null,
+      "note": "No cached source gives a billions figure. Depth Anything states 1.5M labeled plus ~62M unlabeled images; DINOv2's pretraining set size is not given in any listed source.",
+      "proposedFix": "'trained on 1.5 M labeled and ~62 M unlabeled images'.",
+      "resolution": null
+    },
+    {
+      "id": "c052",
+      "claim": "L. Yang, B. Kang, Z. Huang, Z. Zhao, X. Xu, J. Feng, H. Zhao. Depth Anything ... CVPR, 2024.",
+      "location": "# References 2",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "Zilong Huang2             Xiaogang Xu3,4",
+      "sourceLocator": "Depth Anything title block",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true,
+      "note": "Page lists seven authors including 'Z. Zhao'; source lists six: Lihe Yang, Bingyi Kang, Zilong Huang, Xiaogang Xu, Jiashi Feng, Hengshuang Zhao. There is no Z. Zhao. The CVPR venue is not stated in the cache.",
+      "proposedFix": "Remove 'Z. Zhao'.",
+      "resolution": null
+    },
+    {
+      "id": "c054",
+      "claim": "K. Xian, C. Shen, Z. Cao, H. Lu, Y. Xiao, R. Jones, S. Feng. Monocular Relative Depth Perception with Web Stereo Data Supervision. CVPR, 2018.",
+      "location": "# References 4",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "K. Xian, C. Shen, Z. Cao, H. Lu, Y. Xiao, R. Li, and Z. Luo",
+      "sourceLocator": "ref. [32]",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true,
+      "note": "The last two authors are wrong: page has 'R. Jones, S. Feng'; source has 'R. Li, and Z. Luo'.",
+      "proposedFix": "'K. Xian, C. Shen, Z. Cao, H. Lu, Y. Xiao, R. Li, Z. Luo.'",
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "All reported zero-shot numbers (Tables 10-11, the average-rank claim) are measured after aligning each prediction to the ground truth in scale and shift (least squares, inverse-depth space). The page's evaluation-protocol paragraph lists caps and metrics but not this per-image alignment, so a reader may take the AbsRel/δ figures as raw model output.",
+      "location": "# Architecture, Zero-shot evaluation protocol",
+      "sourceQuote": "meters. For all our models and baselines, we align predictions and",
+      "sourceLocator": "§6, Test datasets and metrics",
+      "sourceId": "ranftl2019-midas",
+      "proposedFix": "Add: 'Predictions are aligned to the ground truth in scale and shift (least squares in inverse-depth space) per image before every metric is computed.'",
+      "resolution": null
+    }
+  ],
+  "runNote": "Batch 8 first pass"
+}

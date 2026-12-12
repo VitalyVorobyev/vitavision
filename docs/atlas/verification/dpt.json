@@ -1,0 +1,670 @@
+{
+  "slug": "dpt",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "13942281e639ae52c381569d5618a9952e9af5b17e3d594e8117ddc67d11b10f",
+  "sources": [
+    {
+      "id": "ranftl2021-dpt",
+      "cacheFile": "docs/papers/.cache/ranftl2021-dpt.txt",
+      "cacheHash": "66f85a7535e7dc3c1eb6b20522306d1ff93608a949321e1370f11dad4459cb4f"
+    },
+    {
+      "id": "ranftl2021-dpt",
+      "cacheFile": "docs/papers/.cache/ranftl2021-dpt.html",
+      "cacheHash": "dd01db9bbf68bb018cc98ae476d0bc9a0417e7a03724fc5990df0e1abc3b93b6"
+    },
+    {
+      "id": "ranftl2021-dpt",
+      "cacheFile": "docs/papers/.cache/ranftl2021-dpt.pdf",
+      "cacheHash": "ecd8826047fcd4e5e36ead0e1eb72e884c2e0a01cf62f01d247473d91beeb403"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.txt",
+      "cacheHash": "6f00f0fd90f3f3da2945cdbb0b57968da5c14c5800e36c21bd3f836d96f2b632"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.html",
+      "cacheHash": "38433afece65ee3bcf76712d5d867efe3c6afad0e6a41dc495b38a0e4fbcf150"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.pdf",
+      "cacheHash": "8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6"
+    },
+    {
+      "id": "ranftl2019-midas",
+      "cacheFile": "docs/papers/.cache/ranftl2019-midas.txt",
+      "cacheHash": "87e573c57c74e6d3891a37b8d8a82b6a40d15cc882daeccd87738d2657f3fb17"
+    },
+    {
+      "id": "ranftl2019-midas",
+      "cacheFile": "docs/papers/.cache/ranftl2019-midas.html",
+      "cacheHash": "3e579d14087b9a673b2d99bf7e14caca11b9d5dd2552b201a35d23167c05b1f4"
+    },
+    {
+      "id": "ranftl2019-midas",
+      "cacheFile": "docs/papers/.cache/ranftl2019-midas.pdf",
+      "cacheHash": "91c30c3e45b2bd70f3670090828cc245526ab6b9a09a959100965cad946890eb"
+    },
+    {
+      "id": "lin2025-depth-anything-3",
+      "cacheFile": "docs/papers/.cache/lin2025-depth-anything-3.txt",
+      "cacheHash": "ac6e9fd4c783e24f4563c9e3bef9c3c894ccf94fcb06c9e1c3c309030f4ab9de"
+    },
+    {
+      "id": "lin2025-depth-anything-3",
+      "cacheFile": "docs/papers/.cache/lin2025-depth-anything-3.html",
+      "cacheHash": "2be1e0c4c9f80f2ddcfac4ec33c0ecd4cf224dbf793b693d11ca9843078fc65e"
+    },
+    {
+      "id": "lin2025-depth-anything-3",
+      "cacheFile": "docs/papers/.cache/lin2025-depth-anything-3.pdf",
+      "cacheHash": "afa74735e20b667b91183f604224abbcd61d4f927c23a3c635015d0c9d83d083"
+    },
+    {
+      "id": "yang2024-depth-anything",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything.txt",
+      "cacheHash": "78c3da2362fad99b86c655594dfb43ed3d81360a584fcc8c54f304cb7e01e840"
+    },
+    {
+      "id": "yang2024-depth-anything",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything.html",
+      "cacheHash": "843e57307b55b1e03cea76e4d16e2ea7c24e4ebc705fe24d17718767286fcff2"
+    },
+    {
+      "id": "yang2024-depth-anything",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything.pdf",
+      "cacheHash": "0722925c00359fb560135cb3ed3d3fef53c43c90ccea43526a52ec12338331aa"
+    },
+    {
+      "id": "yang2024-depth-anything-v2",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything-v2.txt",
+      "cacheHash": "05c523848c4a73b8d8814165665f4c44aa2677475b8397f7c424f6c7fa19d978"
+    },
+    {
+      "id": "yang2024-depth-anything-v2",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything-v2.html",
+      "cacheHash": "5288b32d76990a17276f928037290c59b5e9f7b0a5f01c92714149d8c6fad71c"
+    },
+    {
+      "id": "yang2024-depth-anything-v2",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything-v2.pdf",
+      "cacheHash": "b156a023aa9a5e33bda60489962af809a67e748797d4357c790d063739fed2d7"
+    },
+    {
+      "id": "wang2023-dust3r",
+      "cacheFile": "docs/papers/.cache/wang2023-dust3r.txt",
+      "cacheHash": "849b1960b79c497539508011d17de536e30893c2fc66a2e21575bb90900719b4"
+    },
+    {
+      "id": "wang2023-dust3r",
+      "cacheFile": "docs/papers/.cache/wang2023-dust3r.html",
+      "cacheHash": "dbf817ee95a4613d48e502e62a92d23550f2008768022a5a3051e6bfa12cad66"
+    },
+    {
+      "id": "wang2023-dust3r",
+      "cacheFile": "docs/papers/.cache/wang2023-dust3r.pdf",
+      "cacheHash": "400fea3f874aed6a9570a0651a701c2a3c635dcfbc2159348e04e83013a0099a"
+    },
+    {
+      "id": "wang2025-vggt",
+      "cacheFile": "docs/papers/.cache/wang2025-vggt.txt",
+      "cacheHash": "8b61646d300af5d1db498fe47273def2d1841b628cb4b5740d527f4a03f74eb5"
+    },
+    {
+      "id": "wang2025-vggt",
+      "cacheFile": "docs/papers/.cache/wang2025-vggt.html",
+      "cacheHash": "596a0b3cc64ce501c55b6ee7a88c2c7a74187daf2152d5889c3a9767f98f361a"
+    },
+    {
+      "id": "wang2025-vggt",
+      "cacheFile": "docs/papers/.cache/wang2025-vggt.pdf",
+      "cacheHash": "5d7ab44d129172f39ef5918feb0014c4d041fd0e92f995d4dbbd7327a6e91d52"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 48,
+    "derived": 2,
+    "mismatch": 6,
+    "not-in-source": 0,
+    "unverifiable": 2
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "summary: ViT encoder whose tokens from four layers are reassembled into image-like feature maps at multiple resolutions and fused by a convolutional decoder into full-resolution dense predictions",
+      "sourceQuote": "into image-like representations at various resolutions and",
+      "sourceLocator": "Abstract",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "summary: trained for monocular depth with the MiDaS protocol and for semantic segmentation",
+      "sourceQuote": "Experimental protocol. We closely follow the protocol of",
+      "sourceLocator": "§4.1",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "params: 112M (DPT-Base) — 343M (DPT-Large); notes: DPT-Hybrid 123M vs MiDaS 105M (Table 9)",
+      "sourceQuote": "Parameters [million] 105 112 123 343",
+      "sourceLocator": "Table 9",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "notes: MIX 6 training set (~1.4M images, §4.1)",
+      "sourceQuote": "We refer to this meta-dataset as MIX 6. It contains about",
+      "sourceLocator": "§4.1",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Input image H x W divisible by patch size p = 16",
+      "sourceQuote": "patch size p = 16 for all experiments.",
+      "sourceLocator": "§3 Transformer encoder; 'Handling varying image sizes'",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Input divisible by 32 for the fusion decoder's stride",
+      "sourceQuote": "input image is aligned to the stride of the convolutional",
+      "sourceLocator": "§3 Handling varying image sizes",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Output: an affine-invariant inverse-depth (disparity) map for monocular depth, or a per-pixel class-logit map for semantic segmentation",
+      "sourceQuote": "Since the network was trained with an affine-invariant loss,",
+      "sourceLocator": "§4.1 Fine-tuning on small datasets; Suppl. A (segmentation head: per-pixel logits)",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "the transformer backbone holds constant token-sequence resolution and a global receptive field at every stage instead of progressively downsampling",
+      "sourceQuote": "resolution and has a global receptive field at every stage.",
+      "sourceLocator": "Abstract",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Three named variants: DPT-Base (ViT-Base, patch embedding), DPT-Large (ViT-Large, patch embedding), DPT-Hybrid (ResNet50 stem feeding a ViT stage)",
+      "sourceQuote": "ViT-Hybrid, which employs a ResNet50 to compute the im-",
+      "sourceLocator": "§3 Transformer encoder",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Reassemble^{D̂}_s(t) = (Resample_s ∘ Concatenate ∘ Read)(t)",
+      "sourceQuote": "(Resamples ◦ Concatenate ◦ Read)(t)",
+      "sourceLocator": "§3 Convolutional decoder",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Read maps the N_p + 1 tokens (patch tokens plus the readout/CLS token t^0) down to N_p tokens",
+      "sourceQuote": "We first map the Np + 1 tokens to a set of Np tokens",
+      "sourceLocator": "§3 Eq. (1)",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Read_ignore(t) = {t^1, ..., t^{N_p}}",
+      "sourceQuote": "Readignore (t) = {t1 , . . . , tNp }",
+      "sourceLocator": "§3 Eq. (2)",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Read_add(t) = {t^1 + t^0, ..., t^{N_p} + t^0}",
+      "sourceQuote": "Readadd (t) = {t1 + t0 , . . . , tNp + t0 }",
+      "sourceLocator": "§3 Eq. (3)",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Read_proj(t) = {mlp(cat(t^1, t^0)), ..., mlp(cat(t^{N_p}, t^0))}",
+      "sourceQuote": "Readproj (t) = {mlp(cat(t1 , t0 )), . . . ,",
+      "sourceLocator": "§3 Eq. (4)",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "proj (concatenate with t^0, linear layer back to D, GELU) is the default readout handling",
+      "sourceQuote": "ture uses projection as the readout operation and produces",
+      "sourceLocator": "§3",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Concatenate places the N_p tokens by source-patch position into an H/p x W/p x D feature map",
+      "sourceQuote": "token according to the position of the initial patch in the",
+      "sourceLocator": "§3 Eq. (5)",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Resample_s projects to D̂ channels with a 1x1 conv, then resizes to H/s x W/s with a strided 3x3 conv when s >= p or a strided 3x3 transpose conv when s < p",
+      "sourceQuote": "tions to project the input representation to D̂, followed by a",
+      "sourceLocator": "§3 Eq. (6) and following text",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Default decoder feature dimension D̂ = 256",
+      "sourceQuote": "feature maps with D̂ = 256 dimensions.",
+      "sourceLocator": "§3",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Layer taps l = {5, 12, 18, 24} for ViT-Large, {3, 6, 9, 12} for ViT-Base",
+      "sourceQuote": "l = {5, 12, 18, 24}, whereas with ViT-Base we use layers",
+      "sourceLocator": "§3",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "{9, 12} plus the ResNet50 stem's first two stages (R0, R1) for ViT-Hybrid",
+      "sourceQuote": "ter the first (R0) and second stage (R1).",
+      "sourceLocator": "§3; Suppl. A Hybrid encoder",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "deeper layers reassembled at lower resolution, earlier layers at higher resolution",
+      "sourceQuote": "ers of the transformer at lower resolution, whereas fea-",
+      "sourceLocator": "§3",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "RefineNet-style fusion blocks (residual conv units, 2x upsample per stage) progressively combine the four reassembled maps down to half input resolution",
+      "sourceQuote": "consecutive stages using a RefineNet-based feature fusion",
+      "sourceLocator": "§3",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "task-specific head: three conv layers for depth",
+      "sourceQuote": "consists of 3 convolutional layers. The output head progres-",
+      "sourceLocator": "§4.1",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "or a segmentation head trained with an auxiliary loss on the penultimate fusion layer",
+      "sourceQuote": "iliary loss to the output of the penultimate fusion layer. We",
+      "sourceLocator": "§4.2",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Depth: the scale-and-shift-invariant trimmed loss and multi-scale gradient-matching loss from MiDaS, reused unmodified",
+      "sourceQuote": "scale, scale-invariant gradient matching term [11] to the disparity",
+      "sourceLocator": "MiDaS §'Final loss'",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Adam (backbone LR 1e-5, decoder LR 1e-4)",
+      "sourceQuote": "Adam [19] and set a learning rate of 1e−5 for the back-",
+      "sourceLocator": "§4.1",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "60 epochs of 72,000 steps, batch size 16, 384 x 384 crops",
+      "sourceQuote": "epoch consists of 72,000 steps with a batch size of 16. As",
+      "sourceLocator": "§4.1",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "on the MIX 6 meta-dataset (~1.4M images, MiDaS's MIX 5 plus five additional datasets)",
+      "sourceQuote": "it with with five additional datasets ([18, 43, 44, 46, 47]).",
+      "sourceLocator": "§4.1",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Batch normalization is disabled in the depth decoder",
+      "sourceQuote": "normalization in the decoder, as we found it to negatively",
+      "sourceLocator": "§4.1",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Segmentation: cross-entropy plus a 0.2-weighted auxiliary loss",
+      "sourceQuote": "set the weight of the auxiliary loss to 0.2.",
+      "sourceLocator": "§4.2",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "SGD with momentum 0.9, polynomial LR decay (factor 0.9)",
+      "sourceQuote": "nomial learning rate scheduler with decay factor 0.9. We",
+      "sourceLocator": "§4.2",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "batch size 48, 520 px resize with 480 px crops",
+      "sourceQuote": "batch size 48. Images are resized to 520 pixels side length.",
+      "sourceLocator": "§4.2",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "fine-tuned on ADE20K (240 epochs) and Pascal Context (50-epoch fine-tune)",
+      "sourceQuote": "mentation dataset [54] for 240 epochs.",
+      "sourceLocator": "§4.2",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "batch normalization is enabled in the segmentation fusion layers",
+      "sourceQuote": "use batch normalization in the fusion layers and train with",
+      "sourceLocator": "§4.2",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "DPT-Hybrid reaches 49.02% mIoU on ADE20K (Table 4), a new state of the art at publication (also Strengths bullet)",
+      "sourceQuote": "the art on ADE20K with 49.02% mIoU.",
+      "sourceLocator": "Abstract; Table 4",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "DPT-Base 112M, 17 ms; DPT-Hybrid 123M, 38 ms; DPT-Large 343M, 35 ms; MiDaS 105M, 32 ms (Table 9)",
+      "sourceQuote": "Time [ms] 32 17 38 35",
+      "sourceLocator": "Table 9",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "attributed to ViT-Large's wide, shallow structure exposing more parallelism",
+      "sourceQuote": "through its wide and comparatively shallow structure.",
+      "sourceLocator": "§4.3 Inference speed",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Novelty: Replaces the convolutional dense-prediction encoder with a ViT backbone used as a bag-of-tokens feature extractor, in contrast to fully-convolutional encoders that progressively downsample and lose feature resolution",
+      "sourceQuote": "former (ViT) [11] operates on a bag-of-words representa-",
+      "sourceLocator": "§1, §3",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Novelty: Introduces the Reassemble operation (Read / Concatenate / Resample) to recover multi-resolution, image-like feature maps from a token sequence that itself never changes spatial resolution",
+      "sourceQuote": "ple three-stage Reassemble operation to recover image-like",
+      "sourceLocator": "§3",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Limitations: with standard ViT-Base pretraining it roughly ties ResNeXt101-WSL (0.0819 vs. 0.0806 mean ablation error); only DeiT-Base-Dist pretraining (0.0796) pulls it ahead (Table 8)",
+      "sourceQuote": "ViT-Base 0.0797 0.0764 0.0895 0.0819",
+      "sourceLocator": "Table 8",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Limitations: DPT-Large underperforms DPT-Hybrid on ADE20K — 47.63% vs. 49.02% mIoU (Table 4) — despite roughly 3x the parameters, attributed to the dataset being much smaller than the depth-pretraining corpus",
+      "sourceQuote": "DPT-Large ViT-Large 82.70 47.63",
+      "sourceLocator": "Table 4; §4.2 ADE20K",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Limitations: tap choice is a free hyperparameter tuned by ablation since the transformer has no natural downsampling stage boundaries; mixing shallow and deep taps outperforms tapping only late layers (0.0822 vs. 0.0828 mean error, Table 6)",
+      "sourceQuote": "constant feature resolution, it is not clear at which points in",
+      "sourceLocator": "§4.3 Skip connections; Table 6 (Base rows)",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Reference: A. Dosovitskiy et al. An Image is Worth 16x16 Words. ICLR, 2021",
+      "sourceQuote": "Published as a conference paper at ICLR 2021",
+      "sourceLocator": "header",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "relation feeds_into depth-anything (confidence high)",
+      "sourceQuote": "Following MiDaS [5, 46], we use the DPT [47] decoder for",
+      "sourceLocator": "Depth Anything §4.1 Implementation Details",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "relation feeds_into depth-anything-v2 (confidence high)",
+      "sourceQuote": "Follow Depth Anything V1 [89], we use DPT [55] as our depth decoder, built on DINOv2 encoders.",
+      "sourceLocator": "Depth Anything V2 §Implementation details",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "relation feeds_into depth-anything-3 (confidence high)",
+      "sourceQuote": "we propose a novel Dual-DPT head that jointly",
+      "sourceLocator": "DA3 §3 Dual-DPT head; Fig. 3",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "relation feeds_into dust3r (confidence high), caution: DUSt3R reuses DPT-style regression heads to decode pointmaps, not depth",
+      "sourceQuote": "and a DPT head [91].",
+      "sourceLocator": "DUSt3R §3 training/architecture; Table 7 (Prediction Head: DPT[91])",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "relation feeds_into vggt (confidence high), caution: VGGT uses a DPT upsampler for its dense heads; the aggregator backbone is its own",
+      "sourceQuote": "23-rd block into DPT [87] for upsampling.",
+      "sourceLocator": "VGGT implementation details; §3 prediction heads",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c020",
+      "claim": "reassemble() snippet: readout handling (ignore/add/proj), row-major placement on the H/p x W/p grid, 1x1 conv to D_hat, then conv3x3 stride s//p if s >= p else transpose conv3x3 stride p//s",
+      "sourceQuote": "transpose convolution when s < p, to implement spatial",
+      "sourceLocator": "§3 Eqs. (2)-(6)",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true,
+      "note": "Traced: tokens[0] is the readout token; 'add' broadcasts t0 over N_p rows (Eq. 3); 'proj' concatenates t0 to each token then mlp back to D (Eq. 4); reshape to (H/p, W/p, D) then permute to channels-first = Eq. 5; 1x1 conv to D_hat then strided conv. For s in {4, 8, 16, 32} with p = 16: s=16 -> stride 1 conv, s=32 -> stride 2 conv, s=8 -> stride-2 transpose conv, s=4 -> stride-4 transpose conv, giving H/s x W/s each time. Consistent with the page's equations and §3. The 'mlp' is a placeholder for Linear+GELU."
+    },
+    {
+      "id": "c040",
+      "claim": "DPT-Large 35 ms comparable to DPT-Hybrid despite roughly 3x the parameters",
+      "sourceQuote": "Parameters [million] 105 112 123 343",
+      "sourceLocator": "Table 9",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true,
+      "note": "343/123 = 2.79, roughly 3x; 35 vs 38 ms. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c008",
+      "claim": "both [depth and segmentation] predicted at half the input resolution before a final bilinear upsample (also: 'Output: ... both at half input resolution before the final upsample')",
+      "location": "# Motivation; # Architecture (Family & shape)",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "dictions to the input resolution after the first convolutional",
+      "sourceLocator": "§4.1 (output head); Suppl. A / Fig. A1(b)",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true,
+      "note": "True for segmentation ('output head that predicts at half resolution and upsamples the logits to full resolution using bilinear interpolation'). For depth the head upsamples to input resolution after its FIRST conv layer, then two further conv layers (32-ch conv, then 1x1 to a non-negative scalar) run at full resolution (Fig. A1(b)). The depth map is not predicted at half resolution.",
+      "proposedFix": "Say the fusion decoder ends at half resolution; the segmentation head predicts logits there and bilinearly upsamples, while the depth head upsamples after its first conv and produces the inverse-depth map at full resolution.",
+      "resolution": null
+    },
+    {
+      "id": "c031",
+      "claim": "Zero-shot cross-dataset transfer improves over MiDaS on the same MIX 6 protocol by more than 23% (DPT-Hybrid) and 28% (DPT-Large) relative performance (Table 1)",
+      "location": "# Architecture (Training)",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Relative performance is computed with respect to the original MiDaS model [30].",
+      "sourceLocator": "Table 1 caption; §4.1 Zero-shot cross-dataset transfer",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true,
+      "note": "The 23%/28% figures are relative to the ORIGINAL MiDaS trained on MIX 5 ('average relative improvement over the best published architecture, MiDaS, is more than 23% for DPT-Hybrid and 28% for DPT-Large'). Check: DPT-Large's Table 1 relative changes (13.2+31.2+17.5+64.6+12.9+30.3)/6 = 28.3%, all relative to MiDaS [30] MIX 5. The MiDaS network retrained on MIX 6 is a separate row; DPT's improvement over it is smaller (e.g. ETH3D 0.089 vs 0.116, NYU 8.32 vs 8.71). 'on the same MIX 6 protocol' is wrong.",
+      "proposedFix": "'...improves over the original MiDaS (MIX 5) by more than 23% (DPT-Hybrid) and 28% (DPT-Large) average relative performance (Table 1); it also outperforms MiDaS's network retrained on MIX 6.'",
+      "resolution": null
+    },
+    {
+      "id": "c042",
+      "claim": "Official implementation repo https://github.com/isl-org/DPT, commit cd3fe90..., PyTorch, MIT license; 'no weights license has been verified'",
+      "location": "frontmatter implementations[]; # Implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": "Abstract",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": null,
+      "note": "Paper gives 'https://github.com/intel-isl/DPT' (the pre-rename organisation); the isl-org URL, commit SHA, framework and MIT licence are not covered by any cached source.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c045",
+      "claim": "Novelty: Isolates the encoder architecture as the sole variable against a fully-convolutional baseline by reusing MiDaS's scale-and-shift-invariant loss, MIX 5 -> MIX 6 dataset-mixing recipe, and zero-shot cross-dataset evaluation protocol unmodified",
+      "location": "# Assessment Novelty bullet 3",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "convolutional network used by MiDaS on our larger meta-",
+      "sourceLocator": "§4.1 Zero-shot cross-dataset transfer; §4.3 Backbones",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true,
+      "note": "The paper retrains MiDaS's network on MIX 6 only 'To ensure that the observed improvements are not only due to the enlarged training set'; it 'closely follow[s]' the MiDaS protocol. It does not claim the encoder is the sole variable: the MiDaS baseline uses ResNeXt101-WSL with billion-scale weakly-supervised pretraining while DPT encoders are ImageNet-pretrained (§4.3: 'ResNext101-WSL was pretrained on a billion-scale corpus'), and the decoders differ. 'Sole variable' and 'unmodified' overstate the control.",
+      "proposedFix": "'Controls for training data by reusing MiDaS's loss and zero-shot protocol and retraining MiDaS's convolutional network on the same MIX 6 set.'",
+      "resolution": null
+    },
+    {
+      "id": "c046",
+      "claim": "Strengths: Zero-shot depth transfer improves over MiDaS by more than 23% (DPT-Hybrid) and 28% (DPT-Large) relative performance on an identical training protocol (Table 1)",
+      "location": "# Assessment Strengths bullet 1",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "tecture, MiDaS, is more than 23% for DPT-Hybrid and 28%",
+      "sourceLocator": "§4.1; Table 1 caption",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true,
+      "note": "Same issue as c031: the percentages are relative to the original MiDaS [30] trained on MIX 5, not on an identical (MIX 6) training protocol.",
+      "proposedFix": "Replace 'on an identical training protocol' with 'relative to the published MiDaS (MIX 5) model'.",
+      "resolution": null
+    },
+    {
+      "id": "c047",
+      "claim": "Strengths: the Reassemble-and-Fusion decoder was reused unmodified or duplicated as the dense-prediction head in Depth Anything, Depth Anything V2, Depth Anything 3 (a duplicated 'Dual-DPT' head), DUSt3R (per-view DPT-style regression heads), and VGGT (a DPT upsampler fed multi-block tokens)",
+      "location": "# Assessment Strengths bullet 3",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "a shared set of reassembly modules. Subsequently,",
+      "sourceLocator": "DA3 §3 Dual-DPT head, Fig. 3",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true,
+      "note": "DA V1 ('we use the DPT [47] decoder'), DA V2 ('we use DPT [55] as our depth decoder'), DUSt3R ('a DPT head [91]', two regression heads) and VGGT ('feed the tokens from the 4-th, 11-th, 17-th, and 23-rd block into DPT [87] for upsampling') support the reuse. For DA3, the Dual-DPT head is not a duplicated DPT: the two branches share the reassembly modules and differ only in the fusion layers and output layers ('Two branchs share reassembly modules'). 'unmodified' is also not stated by DA V1/V2.",
+      "proposedFix": "'Depth Anything 3 (a \"Dual-DPT\" head: shared reassembly, two fusion branches)'; drop 'unmodified'.",
+      "resolution": null
+    },
+    {
+      "id": "c051",
+      "claim": "adding the ResNet stem's low-level features to ViT-Hybrid's taps improves error from 0.0787 to 0.0733",
+      "location": "# Assessment Limitations bullet 3",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "{R0, R1, 9, 12} 0.0742 0.0751 0.0857 0.0733",
+      "sourceLocator": "Table 6 (Hybrid rows); Table 8",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true,
+      "note": "The page copies the printed mean 0.0733, but the same row's per-dataset values average (0.0742+0.0751+0.0857)/3 = 0.0783, and Table 8's ViT-Hybrid row (the same default R0,R1,9,12 setting) also reports 'ViT-Hybrid 0.0738 0.0746 0.0864 0.0783'. The printed 0.0733 is a typo in the source; the real improvement is 0.0787 -> 0.0783 (about 0.5%), not ~7%. Also the R0/R1 features replace taps 3 and 6 rather than being added.",
+      "proposedFix": "'replacing the two shallow transformer taps with ResNet embedding features (R0, R1) improves mean error slightly, 0.0787 -> 0.0783 (Table 6; printed mean 0.0733 is inconsistent with the row's values)'.",
+      "resolution": null
+    },
+    {
+      "id": "c053",
+      "claim": "Reference: Ranftl et al. Towards Robust Monocular Depth Estimation ... TPAMI, 2022 (arXiv 2019)",
+      "location": "# References 3",
+      "verdict": "unverifiable",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": "header",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": null,
+      "note": "Cache is arXiv v3 (Aug 2020) with header 'IEEE TRANSACTIONS ON PATTERN ANALYSIS AND MACHINE INTELLIGENCE, VOL. XX, NO. XX, 2020'; DPT cites it as TPAMI, 2020. The 2022 publication year needs the final TPAMI version.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Latency figures (17/38/35/32 ms) are given without their measurement conditions; they hold for 384x384 inputs on an Nvidia RTX 2080, averaged over 400 runs.",
+      "location": "# Architecture (Complexity)",
+      "sourceQuote": "with a width of 384 pixels and report the average over 400",
+      "sourceLocator": "§4.3 Inference speed",
+      "sourceId": "ranftl2021-dpt",
+      "proposedFix": "Add '(384x384 input, RTX 2080, Table 9)'.",
+      "resolution": null
+    }
+  ],
+  "runNote": "Batch 8 first pass"
+}

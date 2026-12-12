@@ -1,0 +1,620 @@
+{
+  "slug": "efficientad",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "e137a82e2aa00fe5b5d9b5070207be3301986871605dd379a62891740ea8f05d",
+  "sources": [
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.txt",
+      "cacheHash": "9eb7d9ea7a6d5242131c8660343f407a803951d477ade7f7b742d80eb70ef97d",
+      "reason": "html_cache_damaged: The .html cache is a failed ar5iv conversion ('Conversion to HTML had a Fatal error'); it contains no paper text. All checks used the .txt (arXiv v3)."
+    },
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.html",
+      "cacheHash": "0f9221caa3d6ae69d427c567469ffb0a7a0b61ed90e25e54e5d837e2ab26cf88",
+      "reason": "html_cache_damaged: The .html cache is a failed ar5iv conversion ('Conversion to HTML had a Fatal error'); it contains no paper text. All checks used the .txt (arXiv v3)."
+    },
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.pdf",
+      "cacheHash": "d7658c53a9ccdbcd3a5bc56f1943b42c912f74c4a792c6498985a52b9135b5b6",
+      "reason": "html_cache_damaged: The .html cache is a failed ar5iv conversion ('Conversion to HTML had a Fatal error'); it contains no paper text. All checks used the .txt (arXiv v3)."
+    },
+    {
+      "id": "bergmann2020-uninformed-students",
+      "cacheFile": "docs/papers/.cache/bergmann2020-uninformed-students.txt",
+      "cacheHash": "983dfbaa0492dbe38a60b467de5c3cbf39321eea4c4fec2a4dde445272c31b3a"
+    },
+    {
+      "id": "bergmann2020-uninformed-students",
+      "cacheFile": "docs/papers/.cache/bergmann2020-uninformed-students.html",
+      "cacheHash": "c25c723a931586ee46f42b284d13aea89b12825860b8a68b7a41fb3e11482e8b"
+    },
+    {
+      "id": "bergmann2020-uninformed-students",
+      "cacheFile": "docs/papers/.cache/bergmann2020-uninformed-students.pdf",
+      "cacheHash": "710631a562d345b2eb52fd50e4b09dc063ceab38cba8f5e2b87aeb52c7d477f9"
+    },
+    {
+      "id": "rudolph2023-ast",
+      "cacheFile": "docs/papers/.cache/rudolph2023-ast.txt",
+      "cacheHash": "05e19da7e24b89df9d5c59d130f01eb06b8eda129f1cedf8f50148e8b3a8a73c"
+    },
+    {
+      "id": "rudolph2023-ast",
+      "cacheFile": "docs/papers/.cache/rudolph2023-ast.html",
+      "cacheHash": "e79dda582d1700e92e69c838c67f36fdc5255e337537ffc21305b906e747a480"
+    },
+    {
+      "id": "rudolph2023-ast",
+      "cacheFile": "docs/papers/.cache/rudolph2023-ast.pdf",
+      "cacheHash": "e5b52f52f4b83fc01fa1ee37c20d11f94de957f92ead91ccfa3dab7c8ad00e25"
+    },
+    {
+      "id": "bergmann2022-mvtec-loco",
+      "cacheFile": "docs/papers/.cache/bergmann2022-mvtec-loco.txt",
+      "cacheHash": "dcdfbfc80bfb156878a15d708e9d22733f0129d36d115775cea4c3b12634ff94"
+    },
+    {
+      "id": "bergmann2022-mvtec-loco",
+      "cacheFile": "docs/papers/.cache/bergmann2022-mvtec-loco.pdf",
+      "cacheHash": "3db889a0f0a7db755f2d10d55ed5cfa256e9624b3ed7971e9723fb2f3a4185c6"
+    },
+    {
+      "id": "roth2022-patchcore",
+      "cacheFile": "docs/papers/.cache/roth2022-patchcore.txt",
+      "cacheHash": "59226f5911b58c3877324adcb5ce8d132c35afde1fa6d47bd031a9c605e80d8d"
+    },
+    {
+      "id": "roth2022-patchcore",
+      "cacheFile": "docs/papers/.cache/roth2022-patchcore.html",
+      "cacheHash": "7cb0c1bdab6d24f1f7eea1533146b07a875782a2fea366024a08de714b830586"
+    },
+    {
+      "id": "roth2022-patchcore",
+      "cacheFile": "docs/papers/.cache/roth2022-patchcore.pdf",
+      "cacheHash": "371ef2388859aa2a102442c37f55cc6f4a87350ae83036b3174ea0726c3ccddd"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 40,
+    "derived": 1,
+    "mismatch": 9,
+    "not-in-source": 1,
+    "unverifiable": 3
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "running 2.2 ms (S) / 4.5 ms (M) per image on an RTX A6000",
+      "sourceQuote": "EfficientAD-S 95.4 92.5 2.2 614",
+      "sourceLocator": "Table 1 (RTX A6000, batch size 1 latency)",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "params: 8M (EfficientAD-S) / 21M (EfficientAD-M)",
+      "sourceQuote": "EfficientAD-M 96.0 93.3 4.5 269 21 235 161",
+      "sourceLocator": "Appendix E, Table 16",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "flops: 76 GFLOPs (S) / 235 GFLOPs (M) @ 256x256",
+      "sourceQuote": "EfficientAD-S 95.4 92.5 2.2 614 8 76 100",
+      "sourceLocator": "Appendix E, Table 16; input size 256x256 from Algorithm 2",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Headline accuracy figures are the clean-protocol ones (98.8 % EfficientAD-S / 99.1 % EfficientAD-M on MVTec AD, Table 2)",
+      "sourceQuote": "EfficientAD-S 98.8 90.0 97.5 95.4 85.8 94.1",
+      "sourceLocator": "Table 2 (MAD column)",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "A separately reported early-stopped figure of 99.8 % on MVTec AD uses the same test-time early-stopping protocol the paper disqualifies when scoring its SimpleNet baseline",
+      "sourceQuote": "AU-ROC of 99.8 % on MVTec AD.",
+      "sourceLocator": "§4, paragraph on FastFlow/SimpleNet early stopping",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "The autoencoder branch is NOT a U-Net ... 'a standard convolutional autoencoder comprising strided convolutions in the encoder and bilinear upsampling in the decoder', and its layer table has no skip connections. The U-Net attribution in the paper belongs to the GCAD baseline",
+      "sourceQuote": "dard convolutional autoencoder comprising strided convo",
+      "sourceLocator": "§3.3; Table 8; §3.1 ('lion parameters, an architecture used by the GCAD method')",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Per the paper's own conclusion, EfficientAD-S reduces latency by a factor of 24 and increases throughput by a factor of 15 relative to AST — 'the second-best method'",
+      "sourceQuote": "EfficientAD-S reduces the latency by a factor of 24 and in",
+      "sourceLocator": "§5 Conclusion",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "though AST reports no comparable end-to-end throughput figure of its own to independently verify this against",
+      "sourceQuote": "with a NVIDIA RTX 1080 Ti.",
+      "sourceLocator": "AST Table 6 caption",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Input: an RGB image resized to 256x256. Output: a per-pixel anomaly map M, bilinearly resized to the input's original resolution",
+      "sourceQuote": "256 × 256 and resize the anomaly map M back to the original image size using bilinear interpolation.",
+      "sourceLocator": "Appendix A.1, Comments on Algorithms 1 and 2",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "a single image-level score m_image = max_{i,j} M_{i,j}",
+      "sourceQuote": "Compute the image-level score as mimage = maxi,j Mi,j",
+      "sourceLocator": "Algorithm 2, line 11",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "covering both structural defects (scratches, stains, foreign objects) and logical anomalies (wrong count, wrong position, wrong combination of otherwise-normal parts)",
+      "sourceQuote": "misplaced, or surplus objects",
+      "sourceLocator": "§3.3; §2.1 ('a wrong ordering or a wrong combination of normal objects')",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "A compact CNN with a deliberately small receptive field: 33x33 pixels per output location.",
+      "sourceQuote": "output neuron has a receptive field of 33×33 pixels and thus",
+      "sourceLocator": "§3.1",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "EfficientAD-S uses 4 conv layers plus 2 strided-average-pool layers",
+      "sourceQuote": "strided average-pooling layers after the first and the second",
+      "sourceLocator": "§3.1; Table 6",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "The teacher is frozen and trained once, by distilling features from a pretrained WideResNet-101 classifier — the same feature space PatchCore uses — and outputs 384 channels.",
+      "sourceQuote": "PatchCore [51] from a WideResNet-101. We train the PDN",
+      "sourceLocator": "§3.1; Appendix A.2",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "The student shares the teacher's architecture exactly but outputs 768 channels: 384 for the local student-teacher head, 384 for a second head that predicts the autoencoder's output",
+      "sourceQuote": "but 768 kernels instead of 384 in the Conv-4 layer",
+      "sourceLocator": "Table 6 caption; Algorithm 1 lines 17, 33",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "The asymmetry that keeps the student from reproducing the teacher on anomalous input at test time comes entirely from the training loss, not from any structural difference between the two networks.",
+      "sourceQuote": "propose loss-induced asymmetry in the form of a training",
+      "sourceLocator": "§1",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Hard feature loss ... analogous to Online Hard Example Mining",
+      "sourceQuote": "Similar to Online Hard",
+      "sourceLocator": "§3.2",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "D_{c,w,h} = (T(I)_{c,w,h} - S(I)_{c,w,h})^2, L_hard = mean of D_{c,w,h} >= d_hard, where d_hard is the p_hard-quantile of D",
+      "sourceQuote": "as the mean of all Dc,w,h ≥ dhard",
+      "sourceLocator": "§3.2",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "hard_feature_loss code: d = (teacher_out - student_out)**2; d_hard = torch.quantile(d, p_hard); return d[d >= d_hard].mean()",
+      "sourceQuote": "as the mean of all Dc,w,h ≥ dhard",
+      "sourceLocator": "§3.2; Algorithm 1 lines 18-20",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "A separate pretraining penalty adds a term on a random ImageNet image P at each training step ... L_ST = L_hard + (CWH)^{-1} sum_c ||S(P)_c||_F^2",
+      "sourceQuote": "P from the pretraining dataset, in our case ImageNet, in",
+      "sourceLocator": "§3.2; Algorithm 1 line 22",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "The local anomaly map at inference is the channel-averaged discrepancy, M_{w,h} = C^{-1} sum_c D_{c,w,h}",
+      "sourceQuote": "i.e., by D averaged across chan",
+      "sourceLocator": "§3.2",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "reconstructs not the image but the teacher's 384-channel feature output: L_AE = (CWH)^{-1} sum_c ||T(I)_c - A(I)_c||_F^2",
+      "sourceQuote": "toencoder is trained to predict the output of the teacher.",
+      "sourceLocator": "§3.3",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Because the 64-dimensional bottleneck cannot carry fine texture, the autoencoder's reconstructions are flawed on normal images too — using the raw autoencoder-versus-teacher residual directly would false-positive on ordinary background texture.",
+      "sourceQuote": "on normal images, as autoencoders generally struggle with",
+      "sourceLocator": "§3.3",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "the student's second output head is trained to predict the autoencoder's output (L_STAE). The student learns the autoencoder's systematic reconstruction errors on normal images ... but does not generalize that prediction to images with unseen logical anomalies. The global anomaly map M^AE is the squared difference between the autoencoder's output and this second student head.",
+      "sourceQuote": "The student learns the systematic reconstruction errors",
+      "sourceLocator": "§3.3",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Trained per scenario ... using only normal images for training and (for map normalization only) validation.",
+      "sourceQuote": "images, we use validation images, i.e., unseen images from",
+      "sourceLocator": "§3.4",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Total loss is the unweighted sum L_total = L_AE + L_ST + L_STAE",
+      "sourceQuote": "Compute the total loss Ltotal = LST + LAE + LSTAE",
+      "sourceLocator": "Algorithm 1 line 38",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Adam, learning rate 1e-4, weight decay 1e-5, batch size 1, 70000 iterations, learning rate decayed to 1e-5 after iteration 66500",
+      "sourceQuote": "Initialize Adam [29] with a learning rate of 10−4 and a weight decay of 10−5 for the parameters of S and A",
+      "sourceLocator": "Algorithm 1 lines 11-12, 40-41; 'We use a batch size of one.'",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "the PDN teacher is distilled separately beforehand — 60000 iterations, batch size 16, Adam with the same learning rate and weight decay",
+      "sourceQuote": "We use a batch size of 16 for the distillation training",
+      "sourceLocator": "Appendix A.2; Algorithm 3 lines 13-14",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Brightness/contrast/saturation augmentation (lambda ~ U(0.8, 1.2)) is applied only to the autoencoder branch's input.",
+      "sourceQuote": "Sample an augmentation coefficient λ from the uniform distribution U (0.8, 1.2)",
+      "sourceLocator": "Algorithm 1 lines 23-27; Comments on Algorithm 1",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Each map is linearly rescaled per scenario using two quantiles of its own score distribution on held-out normal validation images (q_a = 0.9 -> 0, q_b = 0.995 -> 0.1)",
+      "sourceQuote": "Compute the 0.9-quantile qaST and the 0.995-quantile qbST of the elements of XST",
+      "sourceLocator": "Algorithm 1 lines 56-57; §3.4; Algorithm 2 lines 8-9",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "M = 0.5 M̂^ST + 0.5 M̂^AE",
+      "sourceQuote": "Compute the combined anomaly map M = 0.5M̂ST + 0.5M̂AE",
+      "sourceLocator": "Algorithm 2 line 10",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "EfficientAD-S: 8M parameters, 76 GFLOPs, 100 MB GPU memory, 2.2 ms latency and 614 img/s throughput (batch 16) on an RTX A6000. EfficientAD-M: 21M parameters, 235 GFLOPs, 161 MB GPU memory, 4.5 ms latency and 269 img/s throughput (batch 16) (Table 1, Table 16).",
+      "sourceQuote": "EfficientAD-M 96.0 93.3 4.5 269 21 235 161",
+      "sourceLocator": "Appendix E, Table 16; §4 (throughput with batch size 16)",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "This directly disagrees with AST (Rudolph et al. 2023), which argues architectural asymmetry — a bijective normalizing-flow teacher paired with a non-bijective CNN student — is required, stating that 'a student with similar architecture tends to undesired generalization, such that it extrapolates similar outputs as the teacher for inputs that are out of the training distribution.'",
+      "sourceQuote": "Our method avoids the undesired generalization from",
+      "sourceLocator": "AST §1",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "extends the plain student-teacher framework of Uninformed Students (Bergmann et al. 2020) with a second, autoencoder-based branch — in the spirit of MVTec LOCO's GCAD baseline",
+      "sourceQuote": "As recommended by the authors of the MVTec LOCO",
+      "sourceLocator": "§3.3; §2.2 (S-T [10])",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Quantile-based anomaly-map normalization outperforms a Gaussian mean/variance baseline by 0.7 AU-ROC points (95.4 -> 94.7 without it) ... (Table 5)",
+      "sourceQuote": "Without map normalization 94.7 - 0.7 2.2",
+      "sourceLocator": "Table 5; §4 ('map normalization, we use a Gaussian-based map normal-')",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Robust to float16 inference precision — detection results are unchanged across all 32 evaluated scenarios (Appendix E); the reported latency figures use float16.",
+      "sourceQuote": "the inference of EfficientAD does not change the anomaly detection results for the 32 anomaly detection scenarios evaluated",
+      "sourceLocator": "Appendix E",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "85.8 / 86.8 AU-ROC on MVTec LOCO's logical-anomaly split (EfficientAD-S/M), against 98.8 / 99.1 on MVTec AD ... (Table 2)",
+      "sourceQuote": "EfficientAD-M 99.1 90.7 98.1 96.0 86.8 94.7",
+      "sourceLocator": "Table 2",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "the paper's own example is 'a screw that is two millimeters too long' ... the paper directs practitioners to metrology methods instead (§5)",
+      "sourceQuote": "have to use traditional metrology methods [62]",
+      "sourceLocator": "§5 Limitations",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Batzner, K., Heckler, L., & König, R. EfficientAD: Accurate Visual Anomaly Detection at Millisecond-Level Latencies. arXiv 2303.14535, 2023.",
+      "sourceQuote": "EfficientAD: Accurate Visual Anomaly Detection at Millisecond-Level Latencies",
+      "sourceLocator": "title page; 'arXiv:2303.14535v3'",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "References 2-4: Bergmann et al. Uninformed Students CVPR 2020; Rudolph et al. AST WACV 2023; Bergmann et al. Beyond Dents and Scratches IJCV 2022",
+      "sourceQuote": "Asymmetric student-teacher networks for industrial anomaly",
+      "sourceLocator": "EfficientAD references [10], [54], [8]",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c028",
+      "claim": "a 6-stage bilinear-upsample-and-conv decoder (dropout 0.2 per stage)",
+      "sourceQuote": "Dropout rate = 0.2",
+      "sourceLocator": "Table 8",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true,
+      "note": "Counted from Table 8: Bilinear-1..6 each followed by DecConv + Dropout(0.2) = 6 stages. Correct, but the decoder then has a 7th bilinear resize (128x128 -> 64x64) and two more 3x3 convs (DecConv-7, DecConv-8 with 384 kernels) that the page omits."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c007",
+      "claim": "AST reports no end-to-end throughput of its own, only student-only inference on a different GPU (rudolph2023-ast note, Table 6)",
+      "location": "sources.notes",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": "with a NVIDIA RTX 1080 Ti.",
+      "sourceLocator": "AST Table 6 caption",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true,
+      "note": "Different GPU (RTX 1080 Ti, MVT3D 3D+RGB) and no throughput figure are confirmed. Whether the Table 6 'inf. time' is student-only is not stated in the caption or text (rows vary n_st blocks; a separate teacher row is given).",
+      "proposedFix": "Say 'AST reports only per-configuration inference times on MVT3D on an RTX 1080 Ti (its Table 6), no throughput' without 'student-only'.",
+      "resolution": null
+    },
+    {
+      "id": "c013",
+      "claim": "Two parallel fully-convolutional branches ... both built from small CNNs rather than one shared backbone ... Both branches emit dense per-pixel output in the same 384-channel feature space, computed in a single forward pass over the whole image with no cropping or striding.",
+      "location": "Architecture, Family & shape",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "Sharing the student’s hidden lay",
+      "sourceLocator": "§3.3 (end); Tables 6-8; Algorithm 1",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true,
+      "note": "Page says no striding and per-pixel output from two non-shared branches. Source: the PDN uses strided average pooling and the autoencoder strided convolutions; outputs are 384x64x64 maps (resized bilinearly afterwards), not per-pixel; and the student's hidden layers are shared between the local and global detection results (the global map is autoencoder vs. the student's second head). 'Single forward pass' itself is supported (§3.1).",
+      "proposedFix": "Replace with: 'Both branches output 384x64x64 feature maps in the teacher's feature space, computed fully convolutionally in one pass (no patch cropping); the student's hidden layers are shared between the local and global maps, which are bilinearly resized to the input size.'",
+      "resolution": null
+    },
+    {
+      "id": "c016",
+      "claim": "EfficientAD-M uses 6 conv layers, 2 strided-average-pool layers, and two extra 1x1 convs.",
+      "location": "Architecture, PDN",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "Furthermore, we insert a 1×1 convolution after the second",
+      "sourceLocator": "§4 (variants); Table 7",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true,
+      "note": "Page implies 6 + 2 = 8 convolutions. Table 7 lists Conv-1..Conv-6 in total, of which Conv-3 and Conv-6 are the two inserted 1x1 convs. M also doubles the kernels of the hidden conv layers (not mentioned).",
+      "proposedFix": "'EfficientAD-M uses 6 conv layers (the S layout with doubled hidden kernels plus two inserted 1x1 convs) and 2 strided average-pool layers.'",
+      "resolution": null
+    },
+    {
+      "id": "c019",
+      "claim": "The receptive field is kept small on purpose: it keeps the branch fast and confines it to local, structural deviations, leaving compositional and long-range structure to the autoencoder branch.",
+      "location": "Architecture, PDN",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": "§3.1",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": null,
+      "note": "The paper's stated reason for the well-defined 33x33 receptive field is localization: 'ensures that an anomaly in one part of the image cannot trigger anomalous feature vectors in other, distant parts'. Speed is attributed to reduced depth and early downsampling, not to the receptive field. Fig. 5 does note the student is not influenced by the extra cable because of the restricted receptive field.",
+      "proposedFix": "State the paper's rationale: the bounded receptive field keeps an anomaly from triggering distant feature vectors (better localization), and makes the student blind to global context, which is what the autoencoder branch exploits (Fig. 5).",
+      "resolution": null
+    },
+    {
+      "id": "c023",
+      "claim": "p_hard = 0.999, corresponding to using, on average, ten percent of the values.",
+      "location": "Definition: Hard feature loss",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "ten percent of the values in each of the three dimensions",
+      "sourceLocator": "§3.2",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true,
+      "note": "p_hard = 0.999 matches. But the page drops 'in each of the three dimensions': 10 % per dimension is 0.1^3 = 0.1 % of all elements, which is what a 0.999 quantile selects. As written the page says 10 % of the values, off by 100x.",
+      "proposedFix": "'p_hard = 0.999, i.e. the top 0.1 % of elements of D (on average ten percent along each of the three dimensions).'",
+      "resolution": null
+    },
+    {
+      "id": "c027",
+      "claim": "A 6-layer strided-conv encoder compresses the image to a 64-dimensional bottleneck",
+      "location": "Architecture, Autoencoder branch",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "EncConv-6 1×1 8×8 64 0 -",
+      "sourceLocator": "Table 8; §3.3 ('tleneck of 64 latent dimensions')",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true,
+      "note": "The 64-dimensional bottleneck matches. The encoder has 6 conv layers but only 5 are strided (stride 2, 4x4); EncConv-6 is an unstrided 8x8 conv that maps 8x8 to 1x1. Minor.",
+      "proposedFix": "'A 6-layer conv encoder (five stride-2 layers, then an 8x8 conv) compresses the image to a 64-dimensional bottleneck.'",
+      "resolution": null
+    },
+    {
+      "id": "c040",
+      "claim": "No official open-source implementation accompanies this paper, unlike its baselines, whose repositories are linked from Appendix B.",
+      "location": "Implementations",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "We implement GCAD as described by Bergmann et al. [8].",
+      "sourceLocator": "Appendix B.4, B.7",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true,
+      "note": "Absence of an official EfficientAD release is not stated by the paper (unverifiable from cached sources). Appendix B links repositories for AST, DSR, FastFlow (anomalib), PatchCore and SimpleNet only; GCAD and S-T were reimplemented by the authors, so not all baselines have linked repositories.",
+      "proposedFix": "'... unlike most of its baselines (AST, DSR, FastFlow, PatchCore, SimpleNet), whose repositories are linked from Appendix B.'",
+      "resolution": null
+    },
+    {
+      "id": "c043",
+      "claim": "restricting the student's loss to the p_hard=0.999-quantile hardest elements moves MVTec AD AU-ROC from 94.9 (no mining) to 96.0 ... (Table 3)",
+      "location": "Assessment, Novelty bullet 3",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Table 3. Mean anomaly detection AU-ROC of EfficientAD-M on",
+      "sourceLocator": "Table 3 and caption",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true,
+      "note": "The 94.9 -> 96.0 numbers are right, but Table 3 reports EfficientAD-M's mean AU-ROC over MVTec AD, VisA and MVTec LOCO ('MVTec AD, VisA, and MVTec LOCO when varying the loca-'), not MVTec AD alone.",
+      "proposedFix": "'moves EfficientAD-M's mean AU-ROC over MVTec AD, VisA and MVTec LOCO from 94.9 (p_hard = 0) to 96.0 (Table 3)'.",
+      "resolution": null
+    },
+    {
+      "id": "c045",
+      "claim": "Leads its own clean-protocol comparison table across MVTec AD, VisA, and MVTec LOCO, ahead of GCAD, SimpleNet, S-T, FastFlow, DSR, PatchCore, and AST under the same evaluation protocol (Table 1, Table 2).",
+      "location": "Assessment, Strengths bullet 2",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "PatchCoreEns 99.3 79.4 97.7 92.1 71.0 87.7",
+      "sourceLocator": "Table 2",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true,
+      "note": "On MVTec AD, PatchCoreEns (99.3) beats both EfficientAD-S (98.8) and EfficientAD-M (99.1), and EfficientAD-S also trails AST (98.9). The page omits PatchCoreEns from the list of beaten methods. EfficientAD does lead on VisA, LOCO and the overall mean.",
+      "proposedFix": "'Leads the overall mean and the VisA and MVTec LOCO columns of its clean-protocol comparison (Tables 1-2); on MVTec AD alone, PatchCoreEns (99.3) is ahead of EfficientAD-M (99.1).'",
+      "resolution": null
+    },
+    {
+      "id": "c046",
+      "claim": "More robust to the choice of distillation backbone than PatchCore is to its own feature extractor, on MVTec LOCO specifically (Table 9): EfficientAD-M varies 88.3–90.7 AU-ROC ... versus PatchCore's 76.5–80.3",
+      "location": "Assessment, Strengths bullet 4",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "robust to the choice of the backbone in comparison to the robustness of PatchCore",
+      "sourceLocator": "Appendix C, Table 9",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true,
+      "note": "Ranges are correct (EfficientAD-M 90.7/89.9/88.3; PatchCore 80.3/78.9/76.5). But the paper concludes EfficientAD is 'similarly robust' to the backbone compared with PatchCore, not more robust; 'more robust on LOCO' is the page's own reading of a 2.4 vs 3.8 point spread.",
+      "proposedFix": "Present as the paper does: 'similarly robust to the distillation backbone as PatchCore (Table 9); on MVTec LOCO its spread is smaller (EfficientAD-M 88.3–90.7 vs PatchCore 76.5–80.3).'",
+      "resolution": null
+    },
+    {
+      "id": "c048",
+      "claim": "Requires training per scenario (about twenty minutes, §5) — in contrast to kNN-based methods, which require no training pass at all.",
+      "location": "Assessment, Limitations bullet 1",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "During training, PatchCore computes the feature vectors of all training images.",
+      "sourceLocator": "§5 Limitations; Appendix E (PatchCore)",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true,
+      "note": "Twenty minutes and the kNN contrast match §5. But 'no training pass at all' overstates it: the same paper describes a PatchCore training phase (feature extraction over all training images plus coreset subsampling). The contrast is that kNN methods need no gradient training.",
+      "proposedFix": "'... in contrast to kNN-based methods such as PatchCore, which need only a feature-extraction and memory-bank pass, no gradient training.'",
+      "resolution": null
+    },
+    {
+      "id": "c053",
+      "claim": "implementations: community nelson1425/EfficientAD @ fcab514, PyTorch, Apache-2.0",
+      "location": "frontmatter implementations[0]",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": null,
+      "note": "No cached source covers this repository, commit or licence.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c054",
+      "claim": "implementations: community open-edge-platform/anomalib @ 091ca6a, PyTorch, Apache-2.0",
+      "location": "frontmatter implementations[1]",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": null,
+      "note": "The paper cites anomalib [1] only as the FastFlow implementation it used; nothing cached covers an EfficientAD implementation in anomalib, the commit or the licence.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "All losses and the inference maps use the teacher output normalised per channel with mean/std computed over the scenario's training images (and the distillation target is likewise channel-normalised). The page's equations and the hard_feature_loss snippet use raw T(I), so an implementer following the page would skip this step.",
+      "location": "Hard feature loss definition / code snippet docstring",
+      "sourceQuote": "Compute the normalized teacher output",
+      "sourceLocator": "Algorithm 1 lines 3-10, 15; Algorithm 2 line 2",
+      "sourceId": "batzner2023-efficientad",
+      "proposedFix": "Add one sentence: teacher outputs are standardised per channel (mean/std over the training images) before computing D, L_AE and the maps; note in the snippet docstring that teacher_out is this normalised output.",
+      "resolution": null
+    }
+  ],
+  "runNote": "Batch 8 first pass"
+}

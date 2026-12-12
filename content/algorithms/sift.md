@@ -119,14 +119,14 @@ $$
 
 # Implementation
 
-The per-keypoint sub-pixel refinement and edge-response rejection in Rust, corresponding line-by-line to the Taylor-expansion localization and Hessian ratio test:
+The per-keypoint sub-pixel refinement and edge-response rejection in Rust, following the Taylor-expansion localization and Hessian ratio test (the caller performs the relocate-and-refit loop):
 
 ```rust
 use nalgebra::{Matrix3, Vector3};
 
 /// Returns the refined offset `x_hat` (in [x, y, sigma] sample units) and
 /// the interpolated DoG value at the refined location, or `None` if the
-/// keypoint fails the contrast or edge-response tests.
+/// offset exceeds 0.5 or the keypoint fails the contrast or edge-response tests.
 fn refine_keypoint(dog: &[[[f32; 3]; 3]; 3]) -> Option<(Vector3<f32>, f32)> {
     let dx = 0.5 * (dog[1][1][2] - dog[1][1][0]);
     let dy = 0.5 * (dog[1][2][1] - dog[1][0][1]);
@@ -143,6 +143,9 @@ fn refine_keypoint(dog: &[[[f32; 3]; 3]; 3]) -> Option<(Vector3<f32>, f32)> {
     let hessian = Matrix3::new(dxx, dxy, dxs, dxy, dyy, dys, dxs, dys, dss);
 
     let x_hat = hessian.try_inverse()? * (-grad);
+    if x_hat.amax() > 0.5 {
+        return None; // caller relocates to the neighbouring sample and refits
+    }
 
     let d_interp = d + 0.5 * grad.dot(&x_hat);
     if d_interp.abs() < 0.03 {
@@ -161,13 +164,13 @@ fn refine_keypoint(dog: &[[[f32; 3]; 3]; 3]) -> Option<(Vector3<f32>, f32)> {
 
 # Remarks
 
-- Gaussian pyramid construction is $O(N)$ per pixel (fixed number of convolutions per octave); descriptor computation is $O(1)$ per keypoint. A 500×500 image typically yields approximately 2000 stable keypoints.
-- $s = 3$ intervals per octave ($k = 2^{1/3} \approx 1.26$) is empirically optimal: fewer intervals miss extrema; more intervals detect increasingly unstable ones without improving correct-match count. Changing $s$ materially affects keypoint count and stability.
+- A 500×500 image typically yields approximately 2000 stable keypoints.
+- $s = 3$ intervals per octave ($k = 2^{1/3} \approx 1.26$) maximises repeatability (Lowe §3.2, Fig. 3) and was chosen with computational cost in mind: more intervals detect more but less stable extrema, and the total number of correct matches still rises with $s$, so $s = 3$ is a repeatability/cost trade-off rather than an optimum for match count. Changing $s$ materially affects keypoint count and stability.
 - The Hessian ratio threshold $r = 10$ (giving the limit 12.1) is a geometric parameter that does not depend on image contrast. It is rarely tuned; values smaller than 10 produce tighter edge rejection and fewer keypoints on elongated structures.
-- Low-texture or uniform regions produce no DoG extrema and thus no keypoints. Repetitive periodic patterns (brickwork, fabric, gratings) produce many ambiguous matches that the ratio test fails to disambiguate. Viewpoint changes beyond approximately 50° tilt for planar surfaces cause matching reliability to fall below 50%.
-- The descriptor encodes gradient magnitude and orientation from a grayscale image only. Color extensions (RootSIFT, ColorSIFT) exist but are not part of this algorithm. For dense per-pixel correspondence, SIFT is not applicable — it is a sparse detector by design.
+- Low-texture or uniform regions produce no DoG extrema and thus no keypoints. Matching accuracy remains above 50% out to a 50° planar viewpoint change (Lowe §6.3, Fig. 9); larger tilts were not tested.
+- The descriptor encodes gradient magnitude and orientation from a grayscale image only. The detector is sparse by design and does not provide dense per-pixel correspondence.
 - The practitioner comparison of SIFT against the Harris corner detector is hosted on the Harris page (Harris 1988 is the older paper). See [When to choose Harris over SIFT](/atlas/harris-corner-detector#when-to-choose-harris-over-sift).
-- ORB (2011) couples FAST-9 with a steered, learned binary descriptor and matches via Hamming distance, eliminating the floating-point gradient histograms that dominate SIFT's per-keypoint cost. The two methods overlap on textured rigid scenes; SIFT's DoG blob detector localises better on graffiti-style monochromatic regions where FAST corners are sparse. See [§When to choose SIFT over ORB](#when-to-choose-sift-over-orb) for the practitioner-choice breakdown.
+- ORB (2011) couples FAST-9 with a steered, learned binary descriptor and matches via Hamming distance, eliminating the floating-point gradient histograms. The two methods overlap on textured rigid scenes; Rublee et al. (§4.4), citing Calonder et al., note that blob-detection keypoints like SIFT's tend to be better on graffiti-type images. See [§When to choose SIFT over ORB](#when-to-choose-sift-over-orb) for the practitioner-choice breakdown.
 
 ## When to choose SIFT over FAST
 
@@ -177,19 +180,21 @@ SIFT (2004) is the older method; this page hosts the comparison.
 
 **Descriptor bundled.** SIFT produces a 128-dimensional descriptor alongside each detected point. FAST is a detector only and must be paired with a separate descriptor (BRIEF, BRISK, ORB) to produce matchable feature vectors. Use SIFT when a self-contained detect-and-describe pipeline is required.
 
-**Computational cost.** FAST is an order of magnitude faster than SIFT on CPU: its ring-pixel brightness comparison requires no convolution and no floating-point gradient computation. FAST was designed for real-time video tracking under bounded scale change. Use FAST for high-frame-rate tracking where scale variation is controlled and descriptor cost matters.
+**Computational cost.** FAST is an order of magnitude faster than SIFT on CPU: its ring-pixel brightness comparison requires no convolution and no floating-point gradient computation. FAST was developed for real-time tracking (Rosten and Drummond). Use FAST for high-frame-rate tracking where scale variation is controlled and descriptor cost matters.
 
-**Wide-baseline accuracy on textured rigid scenes.** When images are taken from significantly different viewpoints (different zoom, different distance) and the scene is textured and approximately rigid, SIFT keypoints repeat more reliably and descriptors disambiguate matches more accurately than FAST + lightweight descriptors. Use SIFT for wide-baseline matching, panorama assembly, and structure-from-motion pipelines.
+**Wide-baseline accuracy on textured rigid scenes.** When images are taken from significantly different viewpoints (different zoom, different distance) and the scene is textured and approximately rigid, SIFT keeps an explicit scale and a distinctive descriptor, which matters under large scale change. However, on Rosten and Drummond's repeatability benchmark of 3D scenes with perspective and scale change (Fig. 6, §4), FAST-9 was more repeatable than DoG (given more than about 200 corners per frame), so keypoint repeatability alone does not favour SIFT; the descriptor comparison against FAST + lightweight descriptors is not tested in the cited sources. Use SIFT for wide-baseline matching, panorama assembly, and structure-from-motion pipelines when scale change and a bundled descriptor are the concern.
+
+**Noise.** In the same study (§4) the DoG detector is remarkably robust to additive noise, since DoG is matched filtering, which is optimal for additive Gaussian noise; FAST is not very robust, because analysing the fewest pixels possible reduces its ability to average out noise.
 
 ## When to choose SIFT over ORB
 
 SIFT (2004) is the older method; this page hosts the comparison.
 
-**Detector regime.** SIFT detects scale-space extrema in a Difference-of-Gaussian pyramid — blob-like structures localised at a continuous scale $\sigma$. ORB detects FAST-9 corners at five discrete pyramid levels and ranks them by Harris cornerness. On graffiti-style monochromatic regions where corner responses are sparse, SIFT's blob detector finds keypoints that ORB does not. Use SIFT when the scene contains few corner-like structures and the image-matching budget allows continuous scale-space construction.
+**Detector regime.** SIFT detects scale-space extrema in a Difference-of-Gaussian pyramid — blob-like structures localised at a continuous scale $\sigma$. ORB detects FAST-9 corners at five discrete pyramid levels and ranks them by Harris cornerness. Rublee et al. (§4.4), citing Calonder et al., note that blob-detection keypoints like SIFT's tend to be better on graffiti-type images; on their own indoor textured set ORB and SIFT performed about the same, and on the outdoor set ORB was better.
 
 **Subpixel scale.** SIFT carries an explicit subpixel scale $\sigma$ per keypoint via 3D quadratic interpolation in $(x, y, \sigma)$. ORB's scale is the discrete pyramid level the keypoint survived at — there is no sub-level interpolation. Use SIFT when downstream geometry (homography, fundamental-matrix estimation under wide-baseline) benefits from precise scale matching.
 
-**Descriptor capacity.** SIFT emits a 128-D float descriptor with gradient-histogram cells; ORB emits a 256-bit binary descriptor with rotated pixel-pair tests. SIFT's higher descriptor capacity disambiguates more aggressively in dense scenes; ORB's Hamming-distance matching is integer-only and an order of magnitude faster but trades absolute discriminability for compute. Use SIFT when descriptor capacity matters more than match cost — bag-of-words retrieval over million-image corpora, re-identification, fine-grained classification.
+**Descriptor capacity.** SIFT emits a 128-D float descriptor with gradient-histogram cells; ORB emits a 256-bit binary descriptor with rotated pixel-pair tests. ORB's Hamming-distance matching is integer-only. Rublee et al. report ORB matching on par with SIFT in most of their tests and better in nearest-neighbour search over large databases using LSH (§5); they also find ORB relatively immune to Gaussian image noise, unlike SIFT, whose inlier rate drops steadily with noise (§4.4, Fig. 8). SIFT's advantages in that study are continuous scale and graffiti-type (blob) content.
 
 **Compute and storage.** ORB is roughly two orders of magnitude faster than SIFT on the same CPU at $640 \times 480$ — its integer-only pipeline (FAST + integral-image box-sums + bitwise tests + popcount) suits real-time tracking, embedded vision, and mobile devices. Storage is 32 bytes per ORB descriptor against 512 bytes per SIFT descriptor (128 floats). Use ORB when frame budget, descriptor storage, or matching throughput dominates the decision.
 

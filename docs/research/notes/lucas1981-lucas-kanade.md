@@ -16,7 +16,7 @@ relevant_atlas_pages: [shi-tomasi-corner-detector, structure-tensor, image-gradi
 
 **Outputs.** A refined estimate of the deformation parameters that minimises the $L_2$ pixel-difference error on $R$. For translation: a single $\mathbf{h} \in \mathbb{R}^2$ (or $\mathbb{R}^n$). For the affine generalisation: a $2\times 2$ matrix $A$ plus a translation. For stereo: a per-feature depth $z$ and/or a 5-parameter camera pose $\mathbf{c}$ (azimuth, elevation, pan, tilt, roll; §5.2).
 
-**Guarantees / preconditions.** The method is a Newton-Raphson iteration on the linearised normal equation. It converges only when the linear approximation $F(\mathbf{x}+\mathbf{h}) \approx F(\mathbf{x}) + \mathbf{h}\cdot F'(\mathbf{x})$ (eq 8, §4.2) is adequate over $R$. The paper proves convergence for the sinusoid $F(x)=\sin x$ when the initial misregistration satisfies $|h_0| < \pi$ (i.e. half a wavelength; §4.3). Larger basins are reached via coarse-fine pyramids (§4.3).
+**Guarantees / preconditions.** The method is a Newton-Raphson iteration on the linearised normal equation. It converges only when the linear approximation $F(\mathbf{x}+\mathbf{h}) \approx F(\mathbf{x}) + \mathbf{h}\cdot F'(\mathbf{x})$ (eq 8, §4.2) is adequate over $R$. The paper states ("It can be shown"; no proof given) convergence for the sinusoid $F(x)=\sin x$ when the initial misregistration satisfies $|h - h_0| < \pi$ (i.e. half a wavelength; §4.3). Larger basins are reached via coarse-fine pyramids (§4.3).
 
 # Core idea
 
@@ -44,7 +44,7 @@ The photometric extension (§4.6) absorbs scalar contrast $\alpha$ and brightnes
 
 # Assumptions
 
-1. (hard) **Local linearity of $F$.** The first-order Taylor expansion (eq 1, eq 8, eq 11) must be accurate over the support $R$. Convergence is bounded by the curvature of $F$; the paper's sin-wave analysis (§4.3) gives the canonical $|h_0| < \pi$ basin for a single Fourier component.
+1. (hard) **Local linearity of $F$.** The first-order Taylor expansion (eq 1, eq 8, eq 11) must be accurate over the support $R$. Convergence is bounded by the curvature of $F$; the paper's sin-wave analysis (§4.3) gives the canonical $|h - h_0| < \pi$ basin for a single Fourier component.
 2. (hard) **Gradient is non-zero somewhere in $R$.** The N-D normal-equation matrix $\sum_x [\partial F/\partial \mathbf{x}]^T[\partial F/\partial \mathbf{x}]$ is rank-deficient when the gradient is everywhere zero, or when it points everywhere in the same direction (1-D aperture problem). The paper's §4.2 remark — division by zero only when $F'(x)=0$ *everywhere*, vs the §4.1 form which divides by zero anywhere — is the early acknowledgement of this conditioning constraint.
 3. (soft) **High spatial frequencies are bounded.** The linearisation captures only the dominant low-frequency component; high frequencies extend convergence proofs only to fractions of a wavelength. Smoothing (lowpass filtering) widens the basin at the cost of accuracy on small detail (§4.3).
 4. (hard) **Brightness consistency** between $F$ and $G$, or an explicit photometric model. Without §4.6's $\alpha,\beta$ correction, exposure/gain changes between cameras or frames cause systematic bias.
@@ -67,7 +67,7 @@ The photometric extension (§4.6) absorbs scalar contrast $\alpha$ and brightnes
 - **Iteration count.** §4.3 reports `O(M^2 log N)` average iterations to converge for translation on an $N\times N$ image with $M\times M$ disparity range. The §5.4 stereo demo reports 7 depth-adjustment iterations at the coarsest band and 5 at one octave finer — within an order of magnitude of the asymptotic estimate.
 - **Smoothing trade-off (§4.3).** Smoothing widens the basin of attraction (linearisation valid over larger $\mathbf{h}$) but suppresses small features (objects smaller than the kernel are erased and unmatchable). The coarse-fine pyramid trades smoothing scale against detail recovery in a principled way.
 - **Floating point.** Not discussed in the paper; in modern implementations the gradient-outer-product sums on 8-bit images need ≥ 32-bit accumulators to avoid overflow on windows of more than ~16² pixels.
-- **Weighting function $w(x) = 1/|F'(x) - G'(x)|$ (eq 5).** Goes to infinity where the two gradients match exactly; goes to zero where they differ. The §4.2 derivation replaces this with $w(x) = F'(x)^2$, which is bounded and easier to compute; this is the form universally used by later KLT implementations.
+- **Weighting function $w(x) = 1/|F'(x) - G'(x)|$ (eq 5).** Goes to infinity where the two gradients match exactly; goes to zero where they differ. The §4.2 least-squares derivation implicitly weights per-pixel estimates by $F'(x)^2$ (already contained in the $F'$ factors of eq 9); the iterative form (10) keeps the eq (5) weight.
 
 # Applicability
 
@@ -110,8 +110,8 @@ Note the $n\times n$ coefficient matrix is the gradient outer-product sum — sa
 
 **Implementation notes.**
 - Gradient kernel: central differences (eq in §4.4) or Sobel; in practice Gaussian-derivative for smoothness ↔ basin trade-off.
-- Coarse-fine pyramid (§4.3): apply LK at the coarsest level, upsample $\mathbf{h}$ to the next level, repeat. Extends usable disparity to ~half the image width.
-- Weighting (eq 5): use $w(x) = F'(x)^2$ (the §4.2 form) — bounded, and natural least-squares weighting.
+- Coarse-fine pyramid (§4.3): apply LK at the coarsest level, upsample $\mathbf{h}$ to the next level, repeat. (Gaussian pyramid and x2 upsampling are an implementation convention, not the paper's.)
+- Weighting (eq 5): $F'(x)^2$ is the weight implicit in eq (9)'s least-squares form (w = 1 in the N-D update); the paper's iterative form (10) uses the eq (5) weight.
 - Affine variant (§4.6): solve a $6\times 6$ system per iteration in 2-D; uses 21 weighted sums vs 5 for the translation case.
 - Photometric correction (§4.6): solve jointly for $\alpha, \beta$ when exposure/gain differs between $F$ and $G$.
 
@@ -120,7 +120,7 @@ Note the $n\times n$ coefficient matrix is the gradient outer-product sum — sa
 - The §4.5 normal-equation matrix is identical to the structure tensor $M$; this is why the Shi-Tomasi (1994) selection criterion $\min(\lambda_1, \lambda_2) > \tau$ is correctly motivated — it asserts the LK linear system is solvable.
 - The §4.6 affine extension is rarely used directly; it is the foundation Shi-Tomasi (1994) §4–5 builds on for long-baseline tracking with monitoring.
 - The §5 stereo application is historically important but not the modern use case — readers will recognise LK from sparse optical-flow trackers in OpenCV (`calcOpticalFlowPyrLK`), not from stereo.
-- Convergence basin proof for $F=\sin x$: $|h_0| < \pi$ (§4.3) — directly motivates pyramidal implementation.
+- Convergence basin for $F=\sin x$ (stated, not proved): $|h - h_0| < \pi$ (§4.3) — directly motivates pyramidal implementation.
 
 **Prerequisites.** `image-gradient`, `structure-tensor`.
 

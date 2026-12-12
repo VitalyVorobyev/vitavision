@@ -178,7 +178,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "horn1981-horn-schunck",
           "lucas1981-lucas-kanade"
         ],
-        "notes": "Robust data + regularization energy (§4, eq. 12–14):\n$E(u,v) = \\sum_s \\rho_D(I_x u_s + I_y v_s + I_t, \\sigma_D)\n        + \\lambda \\sum_{s,n \\in N(s)} \\rho_S(u_s - u_n, \\sigma_S) + \\rho_S(v_s - v_n, \\sigma_S)$.\nLorentzian: $\\rho(x,\\sigma) = \\log(1 + \\tfrac{1}{2}(x/\\sigma)^2)$,\n$\\psi(x,\\sigma) = 2x/(2\\sigma^2 + x^2)$ (Fig. 8).\nGeman-McClure: $\\rho(x,\\sigma) = x^2/(\\sigma + x^2)$,\n$\\psi(x,\\sigma) = 2x\\sigma/(\\sigma+x^2)^2$.\nSOR update (§4.1.1, eq. 15-16): $u_s^{n+1} = u_s^n - (\\omega/T(u_s)) \\partial E/\\partial u_s$\nwith $\\omega \\in (0,2)$; convex initial scale $\\sigma_{\\text{init}} = r_{\\max}/\\sqrt{2}$\nfor Lorentzian. Outlier threshold: $\\tau = \\sqrt{2}\\,\\sigma$ (Lorentzian),\n$\\sigma/\\sqrt{3}$ (Geman-McClure). Coarse-to-fine pyramid with backward-warp\nimage warping (§4.2, Appendix B eq. 29-34) handles displacements > 1 px.\n"
+        "notes": "Robust data + regularization energy (§4, eq. 12–14):\n$E(u,v) = \\sum_s \\rho_D(I_x u_s + I_y v_s + I_t, \\sigma_D)\n        + \\lambda \\sum_{s,n \\in N(s)} \\rho_S(u_s - u_n, \\sigma_S) + \\rho_S(v_s - v_n, \\sigma_S)$.\nLorentzian: $\\rho(x,\\sigma) = \\log(1 + \\tfrac{1}{2}(x/\\sigma)^2)$,\n$\\psi(x,\\sigma) = 2x/(2\\sigma^2 + x^2)$ (Fig. 8).\nGeman-McClure: $\\rho(x,\\sigma) = x^2/(\\sigma + x^2)$,\n$\\psi(x,\\sigma) = 2x\\sigma/(\\sigma+x^2)^2$.\nSOR update (§4.1.1, eq. 15-16): $u_s^{n+1} = u_s^n - (\\omega/T(u_s)) \\partial E/\\partial u_s$\nwith $\\omega \\in (0,2)$; convex initial scale $\\sigma_{\\text{init}} = r_{\\max}/\\sqrt{2}$\nfor Lorentzian. Outlier threshold: $\\tau = \\sqrt{2}\\,\\sigma$ (Lorentzian),\n$\\sigma/\\sqrt{3}$ (Geman-McClure). Coarse-to-fine pyramid with backward-warp\nimage warping (§4.2; §6 eq. 29 for dense flow; Appendix B eqs. 30-34 for affine) handles displacements > 1 px.\n"
       },
       "date": "2026-05-13",
       "year": 1996
@@ -235,7 +235,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "lowe2004-sift",
           "viola2001-detector"
         ],
-        "notes": "Method (§3, Calonder et al. 2010). Pixel-pair test (Eq. 1):\nτ(p; x, y) = 1 if p(x) < p(y) else 0, where p is the Gaussian-smoothed\npatch (σ = 2, 9×9 discrete kernel — §3.1). Descriptor packing (Eq. 2):\nf_{n_d}(p) = Σ_{1≤i≤n_d} 2^{i-1} τ(p; x_i, y_i) with n_d ∈ {128, 256, 512}\nbits → BRIEF-16, BRIEF-32, BRIEF-64 (trailing number is bytes).\nPatch size S = 48 px (paper convention; the txt cache asserts\nS × S without an explicit numerical value, so this is the standard\ninterpretation).\nFive spatial sampling distributions for (x_i, y_i) evaluated in §3.2:\nG I uniform; G II i.i.d. Gaussian(0, S²/25) — best, used in all further\nexperiments; G III two-step Gaussian with σ² = S²/100 on the second\nsample; G IV coarse polar grid; G V x_i = (0,0) with y_i scanning a\npolar grid (consistently worst). Matching: Hamming distance (XOR +\npopcount). Speed (§4 Table, 512 keypoints, 2.66 GHz x86-64): BRIEF-32\ndescription 8.87 ms vs SURF-64 335 ms (35–41×); BRIEF-32 matching 4.35\nms vs 28.3 ms (4–13×). Storage 16/32/64 bytes vs 256 bytes for SURF-64.\nRotation sensitivity (§4 Fig. 9-right): little degradation up to\n10–15°, precipitous drop beyond. Recognition rate matches or exceeds\nSURF/U-SURF on Wall, Fountain, Trees, Jpg, Light; underperforms on\nGraffiti (rotation + monochromatic regions).\n"
+        "notes": "Method (§3, Calonder et al. 2010). Pixel-pair test (Eq. 1):\nτ(p; x, y) = 1 if p(x) < p(y) else 0, where p is the Gaussian-smoothed\npatch (smoothing value 2 — §3.1 text says variance, Fig. 1 legend says σ — 9×9 discrete kernel). Descriptor packing (Eq. 2):\nf_{n_d}(p) = Σ_{1≤i≤n_d} 2^{i-1} τ(p; x_i, y_i) with n_d ∈ {128, 256, 512}\nbits → BRIEF-16, BRIEF-32, BRIEF-64 (trailing number is bytes).\nPatch size S: the paper states S × S without a numerical value.\nFive spatial sampling distributions for (x_i, y_i) evaluated in §3.2:\nG I uniform; G II i.i.d. Gaussian(0, S²/25) — small advantage in most Wall pairs, used in all further\nexperiments; G III two-step Gaussian with σ² = S²/100 on the second\nsample; G IV coarse polar grid; G V x_i = (0,0) with y_i scanning a\npolar grid (worst). Matching: Hamming distance (XOR +\npopcount). Speed (§4 Table, 512 keypoints, 2.66 GHz x86-64): BRIEF-32\ndescription 8.87 ms vs SURF-64 335 ms (~38×; 35–41× across BRIEF-16/32/64); BRIEF-32 matching 4.35\nms vs 28.3 ms (~6.5×; 4–13× across lengths). Storage 16/32/64 bytes vs 256 bytes for SURF-64.\nRotation sensitivity (§4 Fig. 9-right): little degradation up to\n10–15°, precipitous drop beyond. Recognition rate matches or exceeds\nSURF/U-SURF on Wall, Fountain, Trees, Jpg, Light; underperforms on\nGraffiti (rotation + monochromatic regions).\n"
       },
       "date": "2026-05-09",
       "year": 2010
@@ -248,7 +248,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Detect thin step edges in greyscale images by smoothing with a Gaussian, computing gradient magnitude and direction, suppressing non-maxima along the gradient direction, then linking surviving pixels via hysteresis double-thresholding; the filter shape is derived as the variational optimum of three criteria — detection SNR, localisation, and single-response spacing — under an additive-white-Gaussian-noise step-edge model.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 7,
+      "readingTimeMinutes": 8,
       "access": "public",
       "prerequisites": [
         "image-gradient",
@@ -262,7 +262,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "domain": "features",
       "sources": {
         "primary": "canny1986-edge",
-        "notes": "Variational derivation over three criteria: detection SNR Σ (Eq. 3),\nlocalisation Λ (Eq. 9), and single-response spacing x_max = kW (Eq. 13).\nComposite criterion ΣΛ is scale-invariant (Eq. 21), giving a unique\noperator shape up to spatial scaling. The first derivative of a Gaussian\nG'(x) = -(x/σ²) exp(-x²/(2σ²)) (Eq. 42) is ~20% below optimal in ΣΛ and\n~10% below in r, but is preferred in 2D because of Gaussian separability.\nPerformance terms (Eq. 43): ∫f²= 1/(√2 σ), ∫f'²= 1/(4σ³), ∫f''²= 1/(8σ⁵).\nFDoG values: ΣΛ = 0.92/(3σ) (Eq. 44), r ≈ 0.51 (Eq. 45). Optimal\nconstrained filter (filter 6, Fig. 4): r ≈ 0.576. Pipeline: smooth →\ngradient (Eq. 46) → NMS as zero-crossing of directional second derivative\n(Eq. 47) → hysteresis with T_h/T_l ∈ [2, 3] (§VI). Directional operators\nuse 6 orientations with d/σ ≈ 1.4 and 5 samples per mask (§IX).\n"
+        "notes": "Variational derivation over three criteria: detection SNR (Eq. 3; filter-only form Σ, Eq. 19),\nlocalisation (Eq. 9; filter-only form Λ, Eq. 20), and single-response spacing x_max = kW (Eq. 13).\nComposite criterion ΣΛ is scale-invariant (Eq. 21: Σ and Λ change by √w), giving a unique\noperator shape up to spatial scaling. The first derivative of a Gaussian\nG'(x) = -(x/σ²) exp(-x²/(2σ²)) (Eq. 42) is ~20% below optimal in ΣΛ and\n~10% below in r, but is preferred in 2D because of Gaussian separability.\nPerformance terms (Eq. 43): ∫f²= √π/(2σ), ∫f'²= 3√π/(4σ³), ∫f''²= 15√π/(8σ⁵).\nFDoG values: ΣΛ = √(8/(3π)) ≈ 0.92 (Eq. 44), r = √(4/15) ≈ 0.51 (§V, from Eq. 41). Optimal\nconstrained filter (filter 6, Fig. 4): r ≈ 0.576. Pipeline: smooth →\ngradient (Eq. 46) → NMS as zero-crossing of directional second derivative\n(Eq. 47) → hysteresis with T_h/T_l ∈ [2, 3] (§VI). Directional operators\nuse 6 orientations with d/σ ≈ 1.4 and 5 samples per mask (§IX).\n"
       },
       "date": "2026-05-05",
       "year": 1986
@@ -550,7 +550,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       ],
       "sources": {
         "primary": "rosten2006-fast",
-        "notes": "16-pixel Bresenham ring at radius 3. Segment-test parameter N\ntypically 9 or 12. The high-speed early-rejection test on the four\ncardinal points (indices 1, 5, 9, 13) is what makes the detector\nfast in practice; the full segment test runs only on candidates\nthat pass it. The decision-tree variant trained via ID3 on labeled\ncorners is described in §3 of the paper but is out of scope here\n(the page covers the segment test as the primitive).\n"
+        "notes": "16-pixel Bresenham ring at radius 3. Segment-test parameter N\ntypically 9 or 12. The high-speed early-rejection test on the four\ncardinal points (indices 1, 5, 9, 13) is the speed device of the\noriginal hand-written FAST-12; it does not generalise well for\nn < 12 (§2.1), and the paper's learned decision tree replaces it\nand is up to twice as fast (§2.4). The decision-tree variant\ntrained via ID3 on labeled corners is described in §2.2 of the paper but is out of scope here\n(the page covers the segment test as the primitive).\n"
       },
       "date": "2026-04-15",
       "year": 2006
@@ -758,7 +758,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     "slug": "geiger-chessboard-detector",
     "frontmatter": {
       "title": "Geiger Chessboard Corner Detector",
-      "summary": "Detect checkerboard X-corners by computing a four-quadrant corner likelihood at each pixel using axis-aligned and 45°-rotated prototype filters at three fixed scales, verifying candidates by gradient-orientation statistics, and refining to subpixel accuracy via gradient-orthogonality weighted least squares — the libcbdetect detector that anchors many subsequent calibration pipelines.",
+      "summary": "Detect checkerboard X-corners by computing a four-quadrant corner likelihood at each pixel using axis-aligned and 45°-rotated prototype filters at three fixed scales, verifying candidates by gradient-orientation statistics, and refining to subpixel accuracy via gradient-orthogonality weighted least squares — the libcbdetect detector.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 10,
@@ -791,7 +791,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "zhang2000-flexible",
           "hillen2023-enhanced"
         ],
-        "notes": "Single-shot multi-sensor calibration paper (camera + lidar/RGB-D),\nbut the chessboard detector is self-contained and the workhorse of\nthe open-source libcbdetect. Detector pipeline (§III): (a) four-quadrant\ncorner likelihood (Eq. 1) using axis-aligned + 45°-rotated prototypes,\neach composed of {A, B, C, D} quadrant kernels; min-of-bright + min-of-\ndark suppresses non-checkerboard corners. (b) Conservative NMS. (c)\nGradient-orientation verification via 32-bin Sobel histogram + mean\nshift + expected-template product. (d) Three-scale max at 4×4, 8×8,\n12×12 windows. (e) Subpixel refinement (§III-B, Eq. 3): gradient-\northogonality weighted LS over an 11×11 neighbourhood, closed form.\n(f) Structure recovery (§III-C, Eq. 6-7): energy minimisation\nE_corners + E_struct, greedy expansion from seed corners — recovers\nmultiple unknown checkerboards in one pass without prior on (r, c).\nReported F1 = 0.92 in the abeles2021 benchmark (second-best after\npyramidal at 0.97). Mean reprojection error 0.18 px across 10\ncalibration settings (Table I). Open source: libcbdetect (cvlibs.net).\n"
+        "notes": "Single-shot multi-sensor calibration paper (camera + lidar/RGB-D),\nbut the chessboard detector is self-contained and the workhorse of\nthe open-source libcbdetect. Detector pipeline (§III): (a) four-quadrant\ncorner likelihood (Eq. 1) using axis-aligned + 45°-rotated prototypes,\neach composed of {A, B, C, D} quadrant kernels; min-of-bright + min-of-\ndark suppresses non-checkerboard corners. (b) Conservative NMS. (c)\nGradient-orientation verification via 32-bin Sobel histogram + mean\nshift + expected-template product. (d) Three-scale max at 4×4, 8×8,\n12×12 windows. (e) Subpixel refinement (§III-B, Eq. 3): gradient-\northogonality weighted LS over an 11×11 neighbourhood, closed form.\n(f) Structure recovery (§III-C, Eq. 6-7): energy minimisation\nE_corners + E_struct, greedy expansion from seed corners — recovers\nmultiple unknown checkerboards in one pass without prior on (r, c).\nReported F1 = 0.92 in the abeles2021 benchmark (second-best after\npyramidal at 0.97). Mean reprojection error 0.18 px across 10\ncalibration settings (§V-B). Open source: libcbdetect (cvlibs.net).\n"
       },
       "date": "2026-05-02",
       "year": 2012
@@ -824,7 +824,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         "references": [
           "loy2003-frst"
         ],
-        "notes": "Each pixel's FRS vote at radius $n$ is warped from\n$g(p) = \\nabla I(p)$ to\n$\\hat V_{q(\\phi)} = G M G^{-1} M^{-1}\\, g(p)$ (Eq. 9), where\n$G = R D \\in A(2)$ encodes rotation $\\theta$ and anisotropic\nscale $D = \\mathrm{diag}(a, b)$, and\n$M = \\begin{pmatrix}0 & 1\\\\ -1 & 0\\end{pmatrix}$ is the 90°\nrotation between tangent and normal. A discrete grid of $G_i$\nsamples $(\\theta, a, b)$ from the constrained affine group;\neach sample drives a full FRS accumulation; per-pixel max\nover the stack yields the GFRS map. Histopathology nuclei\ndetector grid: $a \\in \\{6, 8, 10, 12, 14, 16\\}$ px,\n$b \\in \\{4, 6, 8\\}$ px, $\\theta = i\\pi/8,\\, i = 0,\\ldots,7$ —\nup to $144$ hypotheses. Smoothing kernel becomes anisotropic\nand matched to the current $G_i$; normalising factor $k_n$ is\nrecomputed per $(a, b)$ pair to compensate for varying ellipse\nperimeter length. Anisotropic scale matrix is denoted $D$ in\nthe body to avoid collision with the FRS response symbol $S$\n(the original paper uses $S$ for both). The build emits the\nreverse edge `extending: [loy-fast-radial-symmetry]` from\nFRST's `extended_by` entry — no manual `relations[]` here.\n"
+        "notes": "Each pixel's FRS vote at radius $n$ is warped from\n$g(p) = \\nabla I(p)$ to\n$\\hat V_{q(\\phi)} = G M G^{-1} M^{-1}\\, g(p)$ (Eq. 9), where\n$G = R D \\in A(2)$ encodes rotation $\\theta$ and anisotropic\nscale $D = \\mathrm{diag}(a, b)$, and\n$M = \\begin{pmatrix}0 & 1\\\\ -1 & 0\\end{pmatrix}$ is the 90°\nrotation between tangent and normal spaces of the unit circle. A discrete grid of $G_i$\nsamples $(\\theta, a, b)$ from the constrained affine group;\neach sample drives a full FRS accumulation; per-pixel max\nover the stack yields the GFRS map. Histopathology nuclei\ndetector grid: $a \\in \\{6, 8, 10, 12, 14, 16\\}$ px,\n$b \\in \\{4, 6, 8\\}$ px, $\\theta = i\\pi/8,\\, i = 0,\\ldots,7$ —\nup to $144$ hypotheses. Smoothing kernel becomes anisotropic\nand matched to the current $G_i$; normalising factor $k_n$ is\nrecomputed per $(a, b)$ pair to compensate for varying ellipse\nperimeter length. Anisotropic scale matrix is denoted $D$ in\nthe body to avoid collision with the FRS response symbol $S$\n(the original paper uses $S$ for both). The build emits the\nreverse edge `extending: [loy-fast-radial-symmetry]` from\nFRST's `extended_by` entry — no manual `relations[]` here.\n"
       },
       "date": "2026-05-03",
       "year": 2012
@@ -1165,7 +1165,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         "references": [
           "lucas1981-lucas-kanade"
         ],
-        "notes": "Brightness-constancy equation (§4): $E_x u + E_y v + E_t = 0$.\nVariational energy (§9): $\\mathcal{E}^2 = \\iint (\\alpha^2 \\mathcal{E}_b^2 + \\mathcal{E}_s^2)\\,dx\\,dy$\nwith $\\mathcal{E}_b = E_x u + E_y v + E_t$ and $\\mathcal{E}_s = \\|\\nabla u\\|^2 + \\|\\nabla v\\|^2$.\nIterative update (§12) substitutes the discrete Laplacian\n$\\nabla^2 u \\approx K(\\bar{u} - u)$ with $K = 3$ for the weighted 3x3 stencil\n(§8). Gradients $E_x, E_y, E_t$ are the average of four first-differences\nover a 2x2x2 spatiotemporal cube (§7). Boundary: zero normal derivative,\nedge pixels copy from interior (§12). Convergence: 32 iterations to ~10%\nerror at 32x32, 1% noise (§17).\n"
+        "notes": "Brightness-constancy equation (§4): $E_x u + E_y v + E_t = 0$.\nVariational energy (§9): $\\mathcal{E}^2 = \\iint (\\alpha^2 \\mathcal{E}_s^2 + \\mathcal{E}_b^2)\\,dx\\,dy$\nwith $\\mathcal{E}_b = E_x u + E_y v + E_t$ and $\\mathcal{E}_s^2 = \\|\\nabla u\\|^2 + \\|\\nabla v\\|^2$.\nIterative update (§12) substitutes the discrete Laplacian\n$\\nabla^2 u \\approx K(\\bar{u} - u)$ with $K = 3$ for the weighted 3x3 stencil\n(§8). Gradients $E_x, E_y, E_t$ are the average of four first-differences\nover a 2x2x2 spatiotemporal cube (§7). Boundary: zero normal derivative,\nstencil points outside the image copy from adjacent points further in (§12). Convergence: 32 iterations to ~10%\nerror at 32x32, 1% noise (§17).\n"
       },
       "date": "2026-05-13",
       "year": 1981
@@ -1316,7 +1316,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "rufli2008-blurred",
           "sinzinger2007-model-based"
         ],
-        "notes": "§3 defines the per-angle line integral R_f^local[x,y,α] = Σ_{k=-m..m}\nf(x+k·cos α, y+k·sin α) and the detector response f_c = (max_α R −\nmin_α R)². §3 restricts α to {0, π/4, π/2, 3π/4}. §3.1 approximates\neach line integral by rotating the image by −α, applying a 1-D box\nblur of half-width m along the x-axis, and rotating back; with the\nfour-angle approximation this reduces to two image rotations\n({0, π/4}) and two blur orientations per rotation (horizontal and\nvertical), yielding four directional integrals. Post-processing:\nbox smoothing of the response, thresholding + NMS, Gaussian peak\nfit for subpixel localisation. §4 uses 1×9 box filter (m=4) and\n2× supersampling before rotation for antialiasing; baseline\ncomparison is Förstner's subpixel operator (Eq. 1) with a 9×9\nwindow and ≥20 iterations. Performance: ≈1/100-pixel accuracy on\ncrisp synthetic corners (§4.1, Fig. 4b); superior to Förstner under\nGaussian image noise (Fig. 5b, 7a).\n"
+        "notes": "§3 defines the per-angle line integral R_f^local[x,y,α] = Σ_{k=-m..m}\nf(x+k·cos α, y+k·sin α) and the detector response f_c = (max_α R −\nmin_α R)². §3 restricts α to {0, π/4, π/2, 3π/4}. §3.1 approximates\neach line integral by rotating the image by −α, applying a 1-D box\nblur of half-width m along the x-axis, and rotating back; with the\nfour-angle approximation this reduces to two image rotations\n({0, π/4}) and two blur orientations per rotation (horizontal and\nvertical), yielding four directional integrals. Post-processing:\nbox smoothing of the response, thresholding + NMS, Gaussian peak\nfit for subpixel localisation. §4 uses 1×9 box filter (m=4); §3.1\nsupersamples the greyscale image 2× for anti-aliasing, while §4.1\ndescribes it as supersampling the response map to decrease rounding\nerrors; baseline\ncomparison is Förstner's subpixel operator (Eq. 1) with a 9×9\nwindow and ≥20 iterations. Performance: ≈1/100-pixel accuracy on\ncrisp synthetic corners (§5: close to the theoretical limit of 1/100 px); superior to Förstner under\nGaussian image noise (Fig. 5b, 7a).\n"
       },
       "date": "2026-04-23",
       "year": 2018
@@ -1451,7 +1451,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Iterative Newton-Raphson method that estimates the parametric warp between two images by linearising the residual and solving the resulting weighted normal equation per iteration.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 7,
+      "readingTimeMinutes": 8,
       "access": "public",
       "prerequisites": [
         "image-gradient",
@@ -1482,7 +1482,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         "references": [
           "shi-tomasi1994-features"
         ],
-        "notes": "The 1D scalar update is eq (9) of the paper: $h \\approx \\sum F'(G-F) / \\sum F'^2$.\nThe N-D update (§4.5) replaces $F'$ with the gradient column and the denominator\nwith the gradient outer-product sum — the same matrix later called the structure\ntensor. Affine extension (§4.6, eq 11) and joint photometric ($\\alpha, \\beta$)\nestimation are sketched in the paper; convergence basin proved for $F=\\sin x$\nis $|h_0| < \\pi$ (§4.3).\n"
+        "notes": "The 1D scalar update is eq (9) of the paper: $h \\approx \\sum F'(G-F) / \\sum F'^2$.\nThe N-D update (§4.5) replaces $F'$ with the gradient column and the denominator\nwith the gradient outer-product sum — the same matrix as Shi-Tomasi's $Z$ (the\nstructure tensor). Affine extension (§4.6, eq 11) and joint photometric ($\\alpha, \\beta$)\nestimation are sketched in the paper; convergence for $F=\\sin x$ is stated (not\nproved in the paper) for initial misregistration $|h - h_0| < \\pi$, i.e. half a wavelength (§4.3).\n"
       },
       "date": "2026-05-13",
       "year": 1981
@@ -1618,7 +1618,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "harris1988-corner",
           "lowe2004-sift"
         ],
-        "notes": "Method (Rublee et al. 2011, ICCV). Two-stage pipeline:\noFAST (detector) + rBRIEF (descriptor).\n\noFAST (§3): FAST-9 candidates at each level of a 5-level\nimage pyramid (scale factor √2, area-based interpolation).\nAdaptive intensity threshold yields ≥ N candidates; Harris\ncornerness response orders them and the top-N per level\nsurvive. Orientation θ = atan2(m_{01}, m_{10}) (Eq. 3) from\nthe first-order moments of a circular patch of radius r equal\nto the patch half-width (Eq. 1: m_{pq} = Σ x^p y^q I(x,y);\nEq. 2: C = (m_{10}/m_{00}, m_{01}/m_{00})).\n\nrBRIEF (§4): binary tests on the smoothed 31×31 patch via an\nintegral image; each test compares the mean intensity of two\n5×5 sub-windows (so the candidate-pair pool size is\nM = (wp − wt)² choose-2 with overlap eliminated → 205,590).\nThe test set S = [(x_i, y_i)] (2×n matrix) is steered to S_θ\n= R_θ S using θ from oFAST, discretised to 2π/30 (12°)\nincrements via a precomputed lookup table — 30 LUT entries.\nGreedy learning (§4.3) selects 256 tests on ~300k PASCAL 2006\nkeypoints by ranking |mean − 0.5| and rejecting any candidate\nwhose absolute pairwise correlation with the running set\nexceeds a threshold (raised if fewer than 256 survive).\nEq. 4–6 define τ, f_n, g_n.\n\nMatching: Hamming distance via XOR + popcount (SSE 4.2 in\nthe paper). Large-scale retrieval: multi-probe LSH with a\nsub-signature-of-bits hash, 16-bit sub-signature, 4–20 hash\ntables.\n\nBenchmarks (§6.1, 640×480, Intel i7 2.8 GHz, single thread):\nPyramid 4.43 ms, oFAST 8.68 ms, rBRIEF 2.12 ms, total ≈\n15.3 ms; SURF 217.3 ms, SIFT 5228.7 ms on the same data.\nCellphone (1 GHz ARM, ~400 points): ORB 66.6 ms, matching\n72.8 ms, H-fit 20.9 ms — ~7 Hz at 640×480 (§6.3).\n\nInlier rates (§4.4): outdoor \"Boat\" — ORB 45.8%, SURF 28.6%,\nSIFT 30.2%; indoor \"Magazines\" — ORB 36.2%, SURF 38.3%, SIFT\n34.0%. Rotation robustness (Fig. 7) > 70% inliers across all\nangles under Gaussian noise σ = 10; BRIEF (without steering)\ndrops sharply beyond ~10°.\n\nScope: ORB targets in-plane rotation and modest scale; per-\nkeypoint scale is a discrete pyramid level, not a continuous\nestimate. BSD-licensed reference implementation in OpenCV\n2.3+.\n"
+        "notes": "Method (Rublee et al. 2011, ICCV). Two-stage pipeline:\noFAST (detector) + rBRIEF (descriptor).\n\noFAST (§3): FAST-9 candidates at each level of a 5-level\nimage pyramid (scale factor √2, area-based interpolation).\nAdaptive intensity threshold yields ≥ N candidates; Harris\ncornerness response orders them and the top-N per level\nsurvive. Orientation θ = atan2(m_{01}, m_{10}) (Eq. 3) from\nthe first-order moments of a circular patch of radius r chosen\nas the patch size, x, y ∈ [−r, r] (Eq. 1: m_{pq} = Σ x^p y^q I(x,y);\nEq. 2: C = (m_{10}/m_{00}, m_{01}/m_{00})).\n\nrBRIEF (§4): binary tests on the smoothed 31×31 patch via an\nintegral image; each test compares the mean intensity of two\n5×5 sub-windows (so the candidate-pair pool size is\nM = (wp − wt)² choose-2 with overlap eliminated → 205,590).\nThe test set S = [(x_i, y_i)] (2×n matrix) is steered to S_θ\n= R_θ S using θ from oFAST, discretised to 2π/30 (12°)\nincrements via a precomputed lookup table — 30 LUT entries.\nGreedy learning (§4.3) selects 256 tests on ~300k PASCAL 2006\nkeypoints by ranking |mean − 0.5| and rejecting any candidate\nwhose absolute pairwise correlation with the running set\nexceeds a threshold (raised if fewer than 256 survive).\nEq. 4–6 define τ, f_n, g_n.\n\nMatching: Hamming distance via XOR + popcount (SSE 4.2 in\nthe paper). Large-scale retrieval: multi-probe LSH with a\nsub-signature-of-bits hash, 16-bit sub-signature, 4–20 hash\ntables.\n\nBenchmarks (§6.1, 640×480, Intel i7 2.8 GHz, single thread):\nPyramid 4.43 ms, oFAST 8.68 ms, rBRIEF 2.12 ms, total ≈\n15.3 ms; SURF 217.3 ms, SIFT 5228.7 ms on the same data.\nCellphone (1 GHz ARM, ~400 points): ORB 66.6 ms, matching\n72.8 ms, H-fit 20.9 ms — ~7 Hz at 640×480 (§6.3).\n\nInlier rates (§4.4): outdoor \"Boat\" — ORB 45.8%, SURF 28.6%,\nSIFT 30.2%; indoor \"Magazines\" — ORB 36.2%, SURF 38.3%, SIFT\n34.0%. Rotation robustness (Fig. 7) > 70% inliers across all\nangles under Gaussian noise σ = 10; BRIEF (without steering)\ndrops sharply beyond ~10°.\n\nScope: ORB targets in-plane rotation and modest scale; per-\nkeypoint scale is a discrete pyramid level, not a continuous\nestimate. BSD-licensed reference implementation in OpenCV\n2.3+.\n"
       },
       "date": "2026-05-09",
       "year": 2011
@@ -1723,7 +1723,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "lucchese2003-saddle",
           "shi-tomasi1994-features"
         ],
-        "notes": "Algorithm 1 (Pyramidal X-Corner) and Algorithm 2 (Chessboard Graph\nFormation) define the two passes. Eq. (1) is the x-corner intensity from\ntwo 4-group templates offset by 45°. Eq. (2) is the per-corner level\nselection ℓ* = argmax_ℓ I(c,ℓ)/(ℓ+1). Eq. (3) is the edge intensity\nscore with level-dependent sample spacing. Cascade filters in §III-A\nend with a Shi-Tomasi eigenvalue test. Subpixel refinement is mean-shift\nin the intensity image; orientation comes from 32 spokes with a 90° pair\ndifference. Grid graph properties from §III-D: every corner has 2, 3,\nor 4 neighbours; two adjacent neighbours share exactly one common corner.\n"
+        "notes": "Algorithm 1 (Pyramidal X-Corner) and Algorithm 2 (Chessboard Graph\nFormation) define the two passes. Eq. (1) is the x-corner intensity from\ntwo 4-group templates offset by 45°. Eq. (2) is the per-corner level\nselection ℓ* = argmax_ℓ I(c,ℓ)/(ℓ+1). Eq. (3) is the edge intensity\nscore with level-dependent sample spacing. Cascade filters in §III-A\nend with a Shi-Tomasi eigenvalue test. Subpixel refinement is mean-shift\nin the intensity image; orientation comes from 32 spokes with a 90° pair\ndifference. Grid graph properties from §III-D: all corners are mutually connected, every corner has 2, 3,\nor 4 neighbours; two adjacent neighbours share exactly one common corner.\n"
       },
       "date": "2026-04-18",
       "year": 2021
@@ -1813,7 +1813,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Scores each pixel by the smaller eigenvalue of the gradient structure tensor M; returns integer pixel locations where that eigenvalue exceeds a threshold, derived from a feature-tracking quality criterion.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 6,
+      "readingTimeMinutes": 7,
       "access": "public",
       "prerequisites": [
         "image-gradient",
@@ -1833,7 +1833,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         "references": [
           "harris1988-corner"
         ],
-        "notes": "Uses the same structure tensor M as Harris, but replaces the Harris\nresponse with R = min(λ₁, λ₂) — the smaller eigenvalue of M. The\nthreshold then encodes a feature-tracking quality criterion derived\nin §3 of the paper.\n"
+        "notes": "Uses the same structure tensor M as Harris, but replaces the Harris\nresponse with R = min(λ₁, λ₂) — the smaller eigenvalue of M. The\nthreshold then encodes a feature-tracking quality criterion whose form is derived\nin §4 of the paper (from system (7) of §3).\n"
       },
       "date": "2026-04-15",
       "year": 1994
@@ -1991,7 +1991,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "harris1988-corner",
           "viola2001-detector"
         ],
-        "notes": "Three pillars (Bay et al. 2006). Pillar 1 — Fast-Hessian detector (§3):\nintegral image $I_\\Sigma(x,y) = \\sum_{i \\le x, j \\le y} I(i, j)$ enables\nconstant-time rectangular sums; box filters $D_{xx}, D_{yy}, D_{xy}$\napproximate Gaussian second derivatives with empirical balancing\n$\\det(\\mathcal{H}_\\text{approx}) = D_{xx} D_{yy} - (0.9\\, D_{xy})^2$\n(Eq. 2). The factor 0.9 ≈ ratio of Frobenius norms of the lobes;\nsquared as 0.81 in the cross-term. Scale-space upscales filters\ninstead of downsampling: octave 1 uses 9×9, 15×15, 21×21, 27×27\n(σ = 1.2 at 9×9, σ = 3.6 at 27×27); octave step doubles per octave\n(6, 12, 24). NMS in 3×3×3 (image+scale); sub-pixel/sub-scale via\nquadratic fit (Brown). Pillar 2 — Orientation (§4.1): Haar-wavelet\nresponses $d_x, d_y$ at sample step $s$ in a $6s$-radius circular\nneighbourhood (wavelet side $4s$), Gaussian-weighted with σ = 2.5s,\nsliding 60° (π/3) angular window picks the longest summed vector.\nU-SURF skips this step (~28% speed gain). Pillar 3 — Descriptor\n(§4.2): aligned 20s × 20s window, 4×4 sub-region grid, 5×5 sample\npoints per sub-region, Haar size 2s, Gaussian σ = 3.3s; per\nsub-region $v = (\\sum d_x, \\sum |d_x|, \\sum d_y, \\sum |d_y|)$ ⇒ 64-D\nvector; L2-normalized to unit length. Laplacian-sign of the keypoint\nindexes matching for early reject. SURF-128 splits sums by sign of\nthe orthogonal axis. Matching: nearest-neighbour-ratio at 0.7.\n"
+        "notes": "Three pillars (Bay et al. 2006). Pillar 1 — Fast-Hessian detector (§3):\nintegral image $I_\\Sigma(x,y) = \\sum_{i \\le x, j \\le y} I(i, j)$ enables\nconstant-time rectangular sums; box filters $D_{xx}, D_{yy}, D_{xy}$\napproximate Gaussian second derivatives with balancing factor 0.9\n$\\det(\\mathcal{H}_\\text{approx}) = D_{xx} D_{yy} - (0.9\\, D_{xy})^2$\n(Eq. 2). The factor 0.9 ≈ $|L_{xy}(1.2)|_F |D_{xx}(9)|_F / (|L_{xx}(1.2)|_F |D_{xy}(9)|_F) = 0.912$,\na ratio of Frobenius norms of the Gaussian and box-filter kernels;\nsquared as 0.81 in the cross-term. Scale-space upscales filters\ninstead of downsampling: octave 1 uses 9×9, 15×15, 21×21, 27×27\n(σ = 1.2 at 9×9, σ = 3.6 at 27×27); octave step doubles per octave\n(6, 12, 24). NMS in 3×3×3 (image+scale); sub-pixel/sub-scale via\nquadratic fit (Brown). Pillar 2 — Orientation (§4.1): Haar-wavelet\nresponses $d_x, d_y$ at sample step $s$ in a $6s$-radius circular\nneighbourhood (wavelet side $4s$), Gaussian-weighted with σ = 2.5s,\nsliding 60° (π/3) angular window picks the longest summed vector.\nU-SURF skips this step (~28% speed gain). Pillar 3 — Descriptor\n(§4.2): aligned 20s × 20s window, 4×4 sub-region grid, 5×5 sample\npoints per sub-region, Haar size 2s, Gaussian σ = 3.3s; per\nsub-region $v = (\\sum d_x, \\sum d_y, \\sum |d_x|, \\sum |d_y|)$ ⇒ 64-D\nvector; L2-normalized to unit length. Laplacian-sign of the keypoint\nindexes matching for early reject. SURF-128 splits sums by sign of\nthe orthogonal axis. Matching: nearest-neighbour-ratio at 0.7.\n"
       },
       "date": "2026-05-09",
       "year": 2006
@@ -2193,7 +2193,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Refine pixel-level chessboard corner positions to sub-pixel accuracy by nonlinear least-squares fitting a seven-parameter ideal blurred-corner model directly to the raw image patch, then reject unreliable corners via a boxplot-based fit-quality self-check before passing to PnP.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 8,
+      "readingTimeMinutes": 9,
       "access": "public",
       "prerequisites": [
         "image-gradient"
@@ -2214,7 +2214,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "type": "compared_with",
           "target": "pyramidal-blur-aware-xcorner",
           "confidence": "medium",
-          "caution": "Pyramidal builds on ROCHADE; yang2018 fits a parametric saddle model — different mechanism"
+          "caution": "Mean-shift refinement (Abeles) vs parametric blurred-corner fit (Yang); no source compares them directly"
         },
         {
           "type": "compared_with",
@@ -2240,7 +2240,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "harris1988-corner",
           "chen2005-xcorner"
         ],
-        "notes": "Seven-parameter ideal continuous chessboard corner model\nC_s(u,v; μ, υ, α, β, λ, κ, σ) = λ·G_σ ⊛ [E(α)·E(β)] + κ\nfit by Gauss–Newton over a (2r+1)² ROI, r ≈ 14–15 px (§3.1–3.2,\nEq. 3–7). Gaussian erf inside the convolution is replaced by\ntanh(ρx) with ρ ≈ 1.1 (§3.2, Fig. 3); residual Δ(u,v) from the\nintegration-by-parts surrogate is compensated explicitly (Eq. 8–9).\nSub-pixel output c_s = c_p − [μ, υ]ᵀ (Eq. 10). Self-check (§3.3,\nEq. 11–12): per-corner RMSE Ẽ_{m,n} compared against the modified\nboxplot interval [2.5Q₁ − 1.5Q₃, 2.5Q₃ − 1.5Q₁]; failing corners\nreceive PnP weight w_{m,n} = 0 (Eq. 15, Rodrigues recommended).\n"
+        "notes": "Seven-parameter ideal continuous chessboard corner model\nC_s(u,v; μ, υ, α, β, λ, κ, σ) = λ·G_σ ⊛ [E(α)·E(β)] + κ\nfit by Gauss–Newton over a (2r+1)² ROI, r ≈ 14–15 px (§3.1–3.2,\nEq. 3–7). Gaussian erf inside the convolution is replaced by\ntanh(ρx), ρ chosen empirically (§3.2, Fig. 3 compares 1.0/1.1/1.2); residual Δ(u,v) from the\nintegration-by-parts surrogate is compensated explicitly (Eq. 8–9).\nSub-pixel output c_s = c_p − [μ, υ]ᵀ (Eq. 10). Self-check (§3.3,\nEq. 11–12): per-corner RMSE Ẽ_{m,n} compared against the modified\nboxplot interval [2.5Q₁ − 1.5Q₃, 2.5Q₃ − 1.5Q₁]; failing corners\nreceive PnP weight w_{m,n} = 0 (Eq. 15, Rodrigues recommended).\n"
       },
       "date": "2026-05-10",
       "year": 2018

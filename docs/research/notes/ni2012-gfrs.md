@@ -27,7 +27,7 @@ FRS votes each pixel $p$ toward two candidate centre pixels
 
 $$p^{+}(p) = p + \operatorname{round}\!\left(\frac{g(p)}{\|g(p)\|} n\right), \quad p^{-}(p) = p - \operatorname{round}\!\left(\frac{g(p)}{\|g(p)\|} n\right) \tag{Eqs 1–2}$$
 
-using the image gradient direction $g(p)$ as a proxy for the inward/outward radial direction; this is only correct for circles. For an ellipse $q(\phi) = G \cdot (p(\phi) - c) + c$ with $G = R \cdot S$ (rotation by $\theta$, anisotropic scale $(a, b)$), the true voting direction toward the ellipse centre is $V_{q(\phi)} = G \cdot N_{p(\phi)}$ (Proposition 2), where $N_{p(\phi)}$ is the normal to the corresponding point on the unit circle. Since the observed tangent at $q(\phi)$ is $\hat{T}_{q(\phi)}$ (estimated from image gradients), and tangent and normal are related by a $90°$ rotation $M = \bigl[\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr]$, the corrected voting direction is
+using the image gradient direction $g(p)$ as a proxy for the inward/outward radial direction; this is only correct for circles. For an ellipse $q(\phi) = G \cdot (p(\phi) - c) + c$ with $G = R \cdot S$ (rotation by $\theta$, anisotropic scale $(a, b)$), the true voting direction toward the ellipse centre is $V_{q(\phi)} = G \cdot N_{p(\phi)}$ (Proposition 2), where $N_{p(\phi)}$ is the normal to the corresponding point on the unit circle. Since the observed tangent at $q(\phi)$ is $\hat{T}_{q(\phi)}$ (estimated from image gradients), and the tangent and normal spaces of the unit circle are related by a $90°$ rotation $M = \bigl[\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr]$, the corrected voting direction is
 
 $$\hat{V}_{q(\phi)} = G \cdot M \cdot G^{-1} \cdot \hat{T}_{q(\phi)} \tag{Eq. 8}$$
 

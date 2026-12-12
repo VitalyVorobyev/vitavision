@@ -27,7 +27,7 @@ relevant_atlas_pages: [sift, scale-space, image-gradient, harris-corner-detector
 
 SIFT is a four-stage cascade filter. Stage 1 detects scale-space extrema using the Difference-of-Gaussian (DoG) function D(x, y, σ) = L(x, y, kσ) − L(x, y, σ), which approximates the scale-normalized Laplacian σ²∇²G shown by Lindeberg (1994) to produce the most stable extrema (§3, Eq. 1). Stage 2 refines each candidate keypoint by fitting a 3D quadratic (Taylor expansion through second order) to the DoG volume and rejecting low-contrast responses (|D(x̂)| < 0.03) and edge-like responses via a 2×2 Hessian principal-curvature ratio test (r = 10; §4, Eq. 2–3, 4). Stage 3 assigns one or more orientations by building a 36-bin gradient-orientation histogram over a region with Gaussian weight σ_w = 1.5 × σ_keypoint, selecting peaks within 80% of the dominant peak — about 15% of keypoints get multiple orientations, which increases matching stability (§5). Stage 4 computes the descriptor by sampling image gradients (rotated to the keypoint frame) in a 16×16 neighborhood, accumulating into a 4×4 array of 8-bin orientation histograms with trilinear interpolation, Gaussian weighting (σ_desc = half descriptor window width), L2 normalization, per-element clamping at 0.2, and renormalization (§6.1).
 
-The key insight is that DoG with s = 3 intervals per octave (k = 2^(1/3)) balances repeatability with computational cost: fewer intervals miss unstable extrema; more intervals detect increasingly unstable ones without improving correct-match count (§3.2, Fig. 3).
+The key insight is that DoG with s = 3 intervals per octave (k = 2^(1/3)) balances repeatability with computational cost: the highest repeatability is obtained at s = 3; more intervals detect more but less stable extrema, and the total number of correct matches still rises with s, so s = 3 is a repeatability/cost trade-off (§3.2, Fig. 3).
 
 # Assumptions
 
@@ -41,8 +41,8 @@ The key insight is that DoG with s = 3 intervals per octave (k = 2^(1/3)) balanc
 # Failure regime
 
 - **Low-texture or uniform regions:** No DoG extrema → zero keypoints. Examples: sky, painted walls, out-of-focus backgrounds.
-- **Repetitive patterns (hard):** Periodic textures (brickwork, fabric, gratings) generate many keypoints that match ambiguously across repetition periods; nearest-neighbor ratio test fails to disambiguate. RANSAC inlier fraction falls well below 50%, violating its assumptions. The paper notes this explicitly as a recognition failure mode (§7.3).
-- **Large affine distortion (>50° viewpoint tilt for planar surfaces):** Matching reliability drops below 50% (§6.3, Fig. 9). The scale-invariant stage handles scale change and rotation; it does not estimate a consistent affine frame.
+- **Repetitive patterns (hard):** Periodic textures (brickwork, fabric, gratings) generate many keypoints that match ambiguously across repetition periods; the ratio test identifies such ambiguity and rejects these matches (§7.1), leaving few correspondences.
+- **Large affine distortion (>50° viewpoint tilt for planar surfaces):** Matching accuracy remains above 50% out to 50° (§6.3, Fig. 9); larger tilts were not tested. The scale-invariant stage handles scale change and rotation; it does not estimate a consistent affine frame.
 - **Severe non-linear illumination (specular, HDR scene):** The 0.2 clamp reduces but does not eliminate descriptor sensitivity to large gradient-magnitude changes caused by saturation or physically different lighting directions on 3D surfaces (§6.1).
 - **Motion blur:** Blurs gradient structure inside the descriptor window; produces wide, flat orientation histograms; degrades peak stability in orientation assignment and descriptor distinctiveness.
 - **Very small images or very fine features:** Pyramid downsampling discards sub-σ structure. The image is upsampled 2× before the first octave to partially recover fine features, but below ~4 px the detector produces no reliable response (§3.3).
@@ -62,7 +62,7 @@ The key insight is that DoG with s = 3 intervals per octave (k = 2^(1/3)) balanc
 
 **Illumination clamp at 0.2 (§6.1):** Determined experimentally on images with controlled illumination change. After clamping, renormalization boosts orientation information at the expense of magnitude accuracy. The 0.2 value is specific to the L2-normalized descriptor; it does not transfer to other normalizations (e.g., L1 or RootSIFT).
 
-**Scales per octave s = 3 (§3.2):** Produces k = 2^(1/3) ≈ 1.26. Requires s+3 = 6 Gaussian-blurred images per octave to ensure extrema detection covers a full octave. Increasing s raises keypoint count but lowers average stability (§3.2, Fig. 3). The paper uses s = 3 throughout.
+**Scales per octave s = 3 (§3.2):** Produces k = 2^(1/3) ≈ 1.26. Requires s+3 = 6 Gaussian-blurred images per octave to ensure extrema detection covers a full octave. Increasing s raises keypoint count and total correct matches but lowers average stability and raises cost (§3.2, Fig. 3). The paper uses s = 3 throughout.
 
 **Orientation histogram bins = 36 (§5):** Covers 360° in 10° increments. Peak interpolated via parabola fit over 3 neighboring bins. Secondary orientations within 80% of the peak height create additional keypoints at that location.
 

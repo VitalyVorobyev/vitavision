@@ -14,7 +14,7 @@ relevant_atlas_pages: [pyramidal-blur-aware-xcorner]
 
 **Inputs.** Grayscale image $I$ (the paper accepts colour and converts internally). Optional pattern shape $(r, c)$. Pyramid depth $n$, intensity threshold $\theta$, KNN count $k$ — the paper does not surface tuning guidance for these and treats them as fixed library parameters.
 
-**Outputs.** One or more chessboard graphs, each an ordered grid of subpixel corner coordinates with **per-corner pyramid level** $\ell^*$. The level metadata is a deliberate output, not a debug field — the paper enumerates downstream uses (§III-B): autofocus diagnostics, per-corner accuracy estimation, blur-induced false-positive rejection.
+**Outputs.** One or more chessboard graphs, each an ordered grid of subpixel corner coordinates with **per-corner pyramid level** $\ell^*$. The level metadata is a deliberate output, not a debug field — the paper's downstream uses (§III-B, via the first observed level) are autofocus, corner-accuracy estimation, and fault detection during calibration.
 
 **Guarantees.** No mathematical guarantee on the corner set. The detector is heuristic at multiple stages (cascade filters, edge validation, voting on graph connections). The paper validates by F1-score on a 24-scenario benchmark of mixed real and synthetic data (§IV). Headline claims: F1 = 0.97 across all scenarios (next best 0.92), 1.9× faster than next fastest library, "the only tested library to produce consistently good results" (§V).
 
@@ -34,13 +34,13 @@ Three coordinated innovations:
 
    where $a, b, c, d, e, f, g, h$ are 8 three-sample group sums on a 16-pixel ring (Figure 1 of the paper) — four cardinal-aligned, four offset by $45°$. Each `xscore(v_1, v_2, v_3, v_4)` subtracts the local mean and multiplies opposite pairs to produce affine lighting invariance. Partial rotation invariance comes from the $\max$ of two $45°$-offset templates; full rotation invariance comes from the later spoke-orientation pass.
 
-3. **Blur-aware edge validation.** Edge sample spacing is set per edge from the pyramid levels of its endpoints (§III-D, eq 3). Constant spacing samples the smeared centre of edges incident to blurred corners, producing a uniformly low score regardless of whether an edge exists. Level-dependent spacing keeps samples in well-resolved regions. Score:
+3. **Blur-aware edge validation.** Edge sample spacing is set per edge from the pyramid levels of its endpoints (§III-D, eq 3). Level-dependent spacing keeps samples in well-resolved regions. Score:
 
    $$L_{ij} = \frac{\sum_k E_k^\perp - E_k^\parallel}{\mathrm{contrast}(c_i) + \mathrm{contrast}(c_j)}.$$
 
    $E_k^\perp$ rewards high cross-edge contrast; $E_k^\parallel$ penalises high along-edge contrast. The worst entries are sorted out before summing — robust to localised lighting outliers (hard shadows, specular highlights).
 
-A symmetric two-template max also produces two adjacent local maxima at an ideal X-junction. A $2 \times 2$ box filter (Figure 2 of the paper) breaks the symmetry into one unique maximum, stabilising non-maximum suppression and seeding mean-shift subpixel refinement at a sensible initial point.
+In the absence of noise and perspective distortion Eq. 1 has no unique local maximum (§III-A). A $2 \times 2$ box filter (Figure 2 of the paper) with a $(0.5, 0.5)$ offset undoing its shift resolves this and in typical situations gives sub-pixel estimation a better initial estimate.
 
 The detector chains: pyramid construction → per-level intensity, NMS, cascade filters, mean-shift refinement, spoke orientation → cross-level corner association → KNN-based graph candidates with edge validation → voting and graph-rule enforcement → counter-clockwise chessboard ordering.
 
@@ -48,7 +48,7 @@ The detector chains: pyramid construction → per-level intensity, NMS, cascade 
 
 1. (hard) The pattern is a planar checkerboard with two-level square fields. Self-identifying patterns (CALTag, ChArUco), deltille (triangular), and circle-grid patterns are out of scope.
 2. (hard) The pattern is detectable at *some* pyramid level. Heavy blur is recovered by climbing the pyramid; heavy down-sampling under high blur loses absolute scale; the detector reports per-corner level so downstream code can interpret a level-3 detection differently than a level-0 one.
-3. (soft) The chessboard graph has standard topology — every corner has 2, 3, or 4 neighbours; two adjacent neighbours share exactly one common corner. The graph-rule enforcement (Algorithm 2 line 19) prunes connections that violate either property.
+3. (soft) The chessboard graph has standard topology — all corners are mutually connected, every corner has 2, 3, or 4 neighbours; two adjacent neighbours share exactly one common corner (§III-D). Connections or corners violating these are pruned.
 4. (soft) Affine lighting variation is accommodated by the mean-subtracted `xscore`. Strong vignetting or polarised lighting that breaks the mean assumption can produce false negatives.
 5. (soft) The `xscore` two-template approach assumes the corner is at most slightly tilted from the ring sampling axes; severely sheared corners (heavy fisheye, oblique pose) rely on the spoke pass to recover the orientation.
 6. (soft) Pyramid depth $n$ is appropriate for the expected blur and pattern scale. Too shallow misses heavily blurred corners; too deep wastes compute and can introduce false positives at very low resolutions where any patch with high local variance fires the intensity function.
@@ -65,13 +65,13 @@ The detector chains: pyramid construction → per-level intensity, NMS, cascade 
 - **Pattern smaller than 4 fields per side.** Below this, the graph rule "every corner has 2, 3, or 4 neighbours" combined with the "exactly one common corner between adjacent neighbours" rule becomes degenerate. The paper does not characterise the lower bound explicitly.
 - **Mean-shift convergence on noisy intensity.** Mean-shift's implicit low-pass filter handles moderate noise well but can converge to a local plateau on very noisy intensity surfaces. The paper claims this is "less sensitive to noise than curve fitting approaches" (§III-A) but does not bound the failure regime.
 - **Pyramid level cap.** Selecting too high a pyramid level for a corner under extreme blur means subpixel coordinates lose absolute pixel resolution by a factor of $2^\ell$. The paper's level-selection rule trades this off implicitly via the $(\ell + 1)$ denominator but does not enforce a maximum useful level.
-- **Misuse of spacing parameter.** Edge sample spacing $s_i$ is determined by the pyramid level of $c_i$. Implementations that hard-code constant spacing produce uniformly low scores on edges incident to blurred corners — the paper explicitly highlights this as the failure mode that motivated the dynamic spacing.
+- **Misuse of spacing parameter.** Edge sample spacing $s_i$ is determined by the pyramid level of $c_i$. Level-dependent spacing is used to avoid sampling poorly defined edges near blurry corners (§III-C).
 
 # Numerical sensitivity
 
 - **Affine lighting invariance via mean subtraction.** `xscore` subtracts the local mean before multiplication. This is a 4-pixel mean — tight enough to track local lighting variation, broad enough to remain stable under noise. The paper does not quantify the lighting-variation bound; presumably it tolerates several stops of exposure variation across the field.
 - **Integer vs floating point.** The paper's pseudocode operates on $I$ scaled to $[0, 1]$ in floating point. The 16 ring reads, 8 three-sample sums, two `xscore` evaluations, and one `max` are all simple float arithmetic. Implementations on integer-only platforms must scale and accept the bit-depth quantisation.
-- **Pyramid construction.** Standard 2× downsampling per level. The paper does not specify the downsampling filter (Gaussian, box, separable); BoofCV's reference uses a Gaussian. The choice affects the noise spectrum at higher levels.
+- **Pyramid construction.** The paper does not state the downsampling factor or filter (Gaussian, box, separable); BoofCV's reference uses a Gaussian. The choice affects the noise spectrum at higher levels.
 - **Spoke integration.** 32 spokes around the corner; the paper specifies "line integral along 32 spokes" (Figure 3). The integration radius is not specified in the text — implementation detail; presumably a few pixels at the corner's pyramid level.
 - **NMS neighbourhood.** $3 \times 3$ NMS on the intensity image after the $2 \times 2$ box filter and $(0.5, 0.5)$ pixel offset. The offset is exact (eliminates the box-filter induced shift); the NMS is integer-pixel.
 - **Cross-level corner association.** Corners detected at multiple levels must be associated to apply the level-selection rule. The paper does not specify the association tolerance; presumably proximity at level 0 within a few pixels.
@@ -81,7 +81,7 @@ The detector chains: pyramid construction → per-level intensity, NMS, cascade 
 # Applicability
 
 - Use when: image resolution ≥10 MP and any of (focus blur, motion blur, harsh lighting, background clutter) is expected. The paper's headline is that this is the regime where competing libraries fail or run erratically.
-- Use when: per-corner pyramid level metadata is useful for downstream consumers — autofocus, blur-uncertainty quantification, anomaly detection during calibration. This is a unique output of the detector.
+- Use when: per-corner pyramid level metadata is useful for downstream consumers — autofocus, corner-accuracy estimation, fault detection during calibration. This is a unique output of the detector.
 - Use when: a single library must work across diverse scenarios. The paper explicitly designs for "consistency" — being a top performer in *every* scenario rather than dominating any single one.
 - Don't use when: real-time constraints on tiny images (≤0.5 MP, no significant blur). The pyramid construction adds overhead that simpler detectors avoid; ChESS or single-scale x-corner detectors are sufficient.
 - Don't use when: the pattern is not a chessboard. Deltille (triangular), CharUco (with markers), or circle-grid targets need different detectors.
@@ -133,7 +133,7 @@ Section: Remarks
 - **Strengthen — mean-shift vs curve fitting.** The page does not currently surface the design choice of mean-shift over curve fitting. Paper §III-A: "Mean-shift implicitly applies a low pass filter, making it less sensitive to noise than curve fitting approaches, which attempt to exactly fit all values." This is a substantive design rationale that deserves one Remarks bullet.
 - **Add bullet — cascade filter ordering principle.** Paper §III-A explicitly orders the four cascade filters by computational cost (cheap to expensive). This generic pattern is worth surfacing because it explains why intensity threshold runs first and Shi-Tomasi runs last; readers can apply the same principle to other detector pipelines.
 - **Strengthen orientation invariance description.** Page mentions "partial rotation invariance" via the two-template `max`. The paper's full design uses spokes (Figure 3) for the second-pass orientation that produces *full* rotation invariance — the revised x-corner intensity uses the orientation's best score and "exhibits better rotational invariance than Eq 1" (§III-A). The page captures this in the Procedure step 2.7 but not in Remarks; a Remarks bullet noting "two-stage rotation invariance: partial via two-template max in eq 1, full via 32-spoke orientation refinement in step 2.7" would surface the design.
-- **Optional bullet — output-metadata uses (already partially captured).** The page already has "Output metadata includes the chosen pyramid level per corner" — good. Could be strengthened by listing the paper's three named uses (autofocus diagnostics, per-corner uncertainty, false-positive rejection) as concrete examples rather than abstract possibilities.
+- **Optional bullet — output-metadata uses (already partially captured).** The page already has "Output metadata includes the chosen pyramid level per corner" — good. Could be strengthened by listing the paper's three named uses (autofocus, corner-accuracy estimation, fault detection during calibration) as concrete examples rather than abstract possibilities.
 
 Section: References
 - The page lists 5 references. Paper §II also cites duda2018-accurate (the spoke pass is "conceptually similar to the approximated Radon transform" in that paper) — currently in `docs/papers/index.yaml` but not in the page's references. Would be appropriate to add when the page is reviewed for completeness, especially if the spoke pass becomes a focus of the description.

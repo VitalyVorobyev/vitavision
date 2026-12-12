@@ -32,7 +32,7 @@ where $E_x, E_y, E_t$ are the partial derivatives of image brightness with respe
 
 Horn and Schunck resolve the aperture problem by adding a global **smoothness prior**: minimize the squared magnitude of the spatial gradient of the flow field, $\|\nabla u\|^2 + \|\nabla v\|^2$ (Section 5). The combined variational energy to minimize over the whole image is (Section 9):
 
-$$\mathcal{E}^2 = \iint \!\left(\alpha^2 \mathcal{E}_b^2 + \mathcal{E}_s^2\right) dx\, dy, \quad \mathcal{E}_b = E_x u + E_y v + E_t, \quad \mathcal{E}_s = \|\nabla u\|^2 + \|\nabla v\|^2$$
+$$\mathcal{E}^2 = \iint \!\left(\alpha^2 \mathcal{E}_s^2 + \mathcal{E}_b^2\right) dx\, dy, \quad \mathcal{E}_b = E_x u + E_y v + E_t, \quad \mathcal{E}_s^2 = \|\nabla u\|^2 + \|\nabla v\|^2$$
 
 Applying the calculus of variations yields a pair of Euler-Lagrange equations; approximating the Laplacian $\nabla^2 u \approx K(\bar{u} - u)$ (where $\bar{u}$ is the weighted local average of $u$, and $K = 3$ for the 4-neighbor + diagonal stencil — Section 8) gives the closed-form iterative update (Section 12):
 
@@ -44,9 +44,9 @@ This is a Gauss-Seidel-style relaxation: new estimates at a point depend only on
 
 # Assumptions
 
-1. **Brightness constancy** (hard): the apparent brightness of a point on the pattern remains constant as it moves — $dE/dt = 0$. Violated by illumination changes, specular reflections, or shading on rotating non-Lambertian objects (Section 2 explicitly notes the shading and specular exceptions). Failure is silent — the equation $E_x u + E_y v + E_t = 0$ simply has incorrect $E_t$.
+1. **Brightness constancy** (hard): the apparent brightness of a point on the pattern remains constant as it moves — $dE/dt = 0$. Violated by illumination changes, specular reflections, or shading on rotating non-Lambertian objects (Section 2 explicitly notes the shading and specular exceptions). The equation $E_x u + E_y v + E_t = 0$ then has incorrect $E_t$.
 
-2. **Small displacements** (soft, Taylor approximation): the first-order Taylor expansion used to derive the brightness-constancy equation (Appendix A) requires $\delta x, \delta y \ll 1$ (in grid units) within one frame interval. Large inter-frame motion breaks the linearization.
+2. **Small displacements** (soft, Taylor approximation): the first-order Taylor expansion used to derive the brightness-constancy equation (Appendix A) assumes small inter-frame motion; the paper's worst errors in the vortex/sink tests occur where velocities are much larger than one picture cell per time step (Section 17).
 
 3. **Spatial smoothness of flow** (soft, breaks at boundaries): the smoothness prior $\|\nabla u\|^2 + \|\nabla v\|^2$ is physically justified for rigid-body motion and deformation, but "an algorithm based on a smoothness constraint is likely to have difficulties with occluding edges" (Section 5, verbatim). Smoothness degrades gracefully in interiors; it fails at motion discontinuities.
 
@@ -58,9 +58,9 @@ This is a Gauss-Seidel-style relaxation: new estimates at a point depend only on
 
 # Failure regime
 
-- **Large displacements:** The Taylor expansion in Appendix A becomes inaccurate when inter-frame displacement exceeds roughly 1 pixel. The method was tested only up to 1.0 picture-cell/frame displacement (Fig. 6 caption). Multi-scale (pyramid) extensions are needed for real-world motions.
+- **Large displacements:** The Taylor expansion in Appendix A is inaccurate for large inter-frame displacement; the worst errors in the vortex/sink tests occur where velocities are much larger than one picture cell per time step (Section 17). The method was tested only up to 1.0 picture-cell/frame displacement (Fig. 6 caption). Multi-scale (pyramid) extensions are needed for real-world motions.
 
-- **Occlusion boundaries:** The global smoothness term over-regularizes flow discontinuities at object boundaries. The experiments on a rotating cylinder and sphere show that "the worst errors occur on the occluding boundary" where "the Laplacian for one of the velocity components becomes infinite on the occluding bound" (Section 17). The error is one-dimensional and shrinks as resolution increases (Section 17), but is never zero.
+- **Occlusion boundaries:** The global smoothness term over-regularizes flow discontinuities at object boundaries. The experiments on a rotating cylinder and sphere show that "the worst errors occur on the occluding boundary" where "the Laplacian for one of the velocity components becomes infinite on the occluding bound" (Section 17). The fraction of badly estimated points decreases with finer resolution because boundaries are one-dimensional (Section 17).
 
 - **Uniform / low-gradient regions:** Where $E_x^2 + E_y^2 \approx 0$, the denominator $\alpha^2 + E_x^2 + E_y^2$ is dominated by $\alpha^2$ and the update is suppressed; velocities are filled in from surrounding regions via Laplace propagation (Section 13). The number of iterations required exceeds the number of picture cells across the largest uniform region (Section 13).
 
@@ -76,13 +76,13 @@ This is a Gauss-Seidel-style relaxation: new estimates at a point depend only on
 
 **Laplacian approximation — proportionality factor $K = 3$ (Section 8):** The local average $\bar{u}_{i,j,k}$ uses a weighted 3×3 stencil (Fig. 3); $\nabla^2 u = K(\bar{u} - u)$ with $K = 3$ when "the unit of length equals the grid spacing interval" (Section 8). Using a different grid spacing would rescale $K$.
 
-**Smoothness weight $\alpha^2$ (Section 9):** "Should be roughly equal to the expected noise in the estimate of $E_x^2 + E_y^2$" (Section 10). Low $\alpha$ → sharp flow but haphazard updates in low-gradient regions; high $\alpha$ → smooth flow but blurred discontinuities. The denominator $\alpha^2 + E_x^2 + E_y^2$ prevents division by zero in uniform regions.
+**Smoothness weight $\alpha^2$ (Section 9):** "Should be roughly equal to the expected noise in the estimate of $E_x^2 + E_y^2$" (Section 10). Low $\alpha$ → sharp flow but haphazard updates in low-gradient regions; high $\alpha$ → smoother flow. The denominator $\alpha^2 + E_x^2 + E_y^2$ prevents division by zero in uniform regions.
 
 **Iteration count:** Convergence to ~10% velocity error after 32 iterations in the single-step (two-frame) experiment; ~7% error after 16 time-steps in the one-iteration-per-frame experiment (Section 17). "Few changes occur after 32 iterations" in the translation experiment. The paper recommends one iteration per time step in practice (Section 15).
 
 **Precision:** float32 is adequate at the reported 32×32 resolution and 256-level brightness quantization. The authors note robustness to "approximately 1% noise" and coarse brightness quantization (Abstract, Section 16).
 
-**Boundary conditions:** Zero normal derivative (natural boundary condition of the variational problem). At image edges, velocities from points outside the image are replaced by copying from adjacent interior points (Section 12).
+**Boundary conditions:** Zero normal derivative (natural boundary condition of the variational problem). When computing the local average at image edges, stencil points outside the image take the velocities of adjacent points further in (Section 12).
 
 # Applicability
 
@@ -107,12 +107,12 @@ Primary source: horn1981-horn-schunck
 
 **Algorithm:**
 - Brightness-constancy equation: $E_x u + E_y v + E_t = 0$ (Section 4).
-- Global variational energy: $\mathcal{E}^2 = \iint (\alpha^2(E_x u + E_y v + E_t)^2 + \|\nabla u\|^2 + \|\nabla v\|^2)\,dx\,dy$ (Section 9).
+- Global variational energy: $\mathcal{E}^2 = \iint (\alpha^2(\|\nabla u\|^2 + \|\nabla v\|^2) + (E_x u + E_y v + E_t)^2)\,dx\,dy$ (Section 9).
 - Derivatives estimated as average of four first-differences over a 2×2×2 spatial–temporal cube (Section 7).
 - Laplacian approximated as $\nabla^2 u \approx K(\bar{u} - u)$, $K = 3$ for the weighted 3×3 neighbor stencil (Section 8).
 - Iterative update per pixel per iteration (Section 12):
   $$u^{n+1} = \bar{u}^n - \frac{E_x(E_x\bar{u}^n + E_y\bar{v}^n + E_t)}{\alpha^2 + E_x^2 + E_y^2}, \quad v^{n+1} = \bar{v}^n - \frac{E_y(E_x\bar{u}^n + E_y\bar{v}^n + E_t)}{\alpha^2 + E_x^2 + E_y^2}$$
-- Boundary condition: zero normal derivative; edge pixels copy from adjacent interior (Section 12).
+- Boundary condition: zero normal derivative; stencil points outside the image copy velocities from adjacent points further in (Section 12).
 - Initialize $(u^0, v^0) = (0, 0)$; warm-start from previous frame in video streams.
 
 **Implementation:**
@@ -146,7 +146,7 @@ Bullets:
 - **Brightness-constancy equation** $E_x u + E_y v + E_t = 0$: Section 4, derived via chain rule; full Taylor derivation in Appendix A.
 - **Aperture problem** (one equation, two unknowns): Section 4 ("a single linear equation in the two unknowns $u$ and $v$") and Section 1 ("flow velocity has two components while the change in image brightness … yields only one constraint").
 - **Smoothness prior** $\|\nabla u\|^2 + \|\nabla v\|^2$: Section 5 ("minimize the square of the magnitude of the gradient of the optical flow velocity").
-- **Variational energy** $\mathcal{E}^2 = \iint (\alpha^2 \mathcal{E}_b^2 + \mathcal{E}_s^2)\,dx\,dy$: Section 9 ("Let the total error to be minimized be …").
+- **Variational energy** $\mathcal{E}^2 = \iint (\alpha^2 \mathcal{E}_s^2 + \mathcal{E}_b^2)\,dx\,dy$: Section 9 ("Let the total error to be minimized be …").
 - **Euler-Lagrange equations** after calculus of variations: Section 9 ("Using the calculus of variation we obtain $E_x^2 u + E_x E_y v = \alpha^2 \nabla^2 u - E_x E_t$, …").
 - **Iterative update equations**: Section 12 (displayed equations for $u^{n+1}$ and $v^{n+1}$).
 - **2×2×2 cube finite-difference scheme for gradients**: Section 7, Fig. 2 ("average of four first differences taken over adjacent measurements in the cube").

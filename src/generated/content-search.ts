@@ -350,7 +350,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/atlas/geiger-chessboard-detector",
     "type": "algorithm",
     "title": "Geiger Chessboard Corner Detector",
-    "summary": "Detect checkerboard X-corners by computing a four-quadrant corner likelihood at each pixel using axis-aligned and 45°-rotated prototype filters at three fixed scales, verifying candidates by gradient-orientation statistics, and refining to subpixel accuracy via gradient-orthogonality weighted least squares — the libcbdetect detector that anchors many subsequent calibration pipelines.",
+    "summary": "Detect checkerboard X-corners by computing a four-quadrant corner likelihood at each pixel using axis-aligned and 45°-rotated prototype filters at three fixed scales, verifying candidates by gradient-orientation statistics, and refining to subpixel accuracy via gradient-orthogonality weighted least squares — the libcbdetect detector.",
     "tags": [
       "chessboard"
     ],

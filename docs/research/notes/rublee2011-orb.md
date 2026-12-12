@@ -68,7 +68,7 @@ Primary source: rublee2011-orb
 - BSD-licensed at release (2011); reference implementation in OpenCV 2.3+.
 
 **Algorithm**
-- oFAST: run FAST-9 at each of 5 pyramid levels (scale factor √2); rank candidates by Harris cornerness; keep top-N per level. Assign orientation θ = atan2(m₀₁, m₁₀) from the intensity centroid of a circular patch of radius r equal to the 31-pixel patch half-width (Eq. 3).
+- oFAST: run FAST-9 at each of 5 pyramid levels (scale factor √2); rank candidates by Harris cornerness; keep top-N per level. Assign orientation θ = atan2(m₀₁, m₁₀) from the intensity centroid of a circular region of radius r, with r chosen as the patch size so x, y ∈ [−r, r] (Eq. 3).
 - rBRIEF: smooth patch via integral image; each binary test compares mean intensity of two 5×5 sub-windows within the 31×31 patch. Steer the test set Sθ = Rθ S using the discretized orientation (lookup table at 2π/30 resolution, 30 bins). Use the learned 256-test table rather than random BRIEF to maximise variance and minimise pairwise correlation.
 - Greedy learning (§4.3): evaluate M = 205,590 candidate test pairs on ~300k keypoints from PASCAL 2006; greedily select 256 tests with mean near 0.5 and absolute pairwise correlation below threshold.
 - Matching: Hamming distance via bitwise XOR + SSE 4.2 popcount; large-scale retrieval via multi-probe LSH (sub-signature-of-bits hash, 16-bit sub-signature, 4–20 hash tables).

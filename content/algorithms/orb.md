@@ -21,8 +21,8 @@ sources:
     Adaptive intensity threshold yields ≥ N candidates; Harris
     cornerness response orders them and the top-N per level
     survive. Orientation θ = atan2(m_{01}, m_{10}) (Eq. 3) from
-    the first-order moments of a circular patch of radius r equal
-    to the patch half-width (Eq. 1: m_{pq} = Σ x^p y^q I(x,y);
+    the first-order moments of a circular patch of radius r chosen
+    as the patch size, x, y ∈ [−r, r] (Eq. 1: m_{pq} = Σ x^p y^q I(x,y);
     Eq. 2: C = (m_{10}/m_{00}, m_{01}/m_{00})).
 
     rBRIEF (§4): binary tests on the smoothed 31×31 patch via an
@@ -63,19 +63,19 @@ sources:
 
 # Goal
 
-Detect oriented keypoints from a greyscale image at multiple scales and compute a 256-bit binary descriptor per keypoint suitable for Hamming-distance matching. Input: a greyscale image $I$. Output: a list of keypoints $(x, y, \theta, \ell)$ — pixel location, orientation angle, and pyramid level — each paired with a 256-bit binary descriptor $\mathbf{d} \in \{0,1\}^{256}$. The defining property is a rotation-invariant binary descriptor pipeline (oFAST + rBRIEF) that operates at video rate on a single CPU core without GPU or SIMD acceleration.
+Detect oriented keypoints from a greyscale image at multiple scales and compute a 256-bit binary descriptor per keypoint suitable for Hamming-distance matching. Input: a greyscale image $I$. Output: a list of keypoints $(x, y, \theta, \ell)$ — pixel location, orientation angle, and pyramid level — each paired with a 256-bit binary descriptor $\mathbf{d} \in \{0,1\}^{256}$. The defining property is a rotation-invariant binary descriptor pipeline (oFAST + rBRIEF) that operates at video rate in a single CPU thread (about 15 ms per 640×480 frame on an i7).
 
 # Algorithm
 
-Let $I: \Omega \to \mathbb{R}$ denote the greyscale input image. Let $I_\ell$ denote the image at pyramid level $\ell$, with $I_0 = I$. Let $s = \sqrt{2}$ denote the scale factor between successive pyramid levels. Let $L = 5$ denote the total number of pyramid levels. Let $N$ denote the target total keypoint count. Let $r = 15$ denote the half-width of the 31-pixel orientation patch (so the patch covers $[-r, r]$ in both dimensions). Let $R_H$ denote the Harris cornerness response used to rank FAST candidates. Let $p$ denote the integral-image-smoothed patch on a $31 \times 31$ window centred at a keypoint. Let $w_p = 31$ denote the patch side length. Let $w_t = 5$ denote the sub-window side length used in each binary test. Let $n = 256$ denote the descriptor bit length. Let $S$ denote the $2 \times n$ matrix of test-pair offsets. Let $R_\theta$ denote the $2 \times 2$ rotation matrix for angle $\theta$. Let $S_\theta = R_\theta S$ denote the steered offset matrix. Let $\tau$ denote a single pixel-pair test. Let $f_n$ denote the packed binary descriptor. Let $g_n$ denote the steered descriptor operator.
+Let $I: \Omega \to \mathbb{R}$ denote the greyscale input image. Let $I_\ell$ denote the image at pyramid level $\ell$, with $I_0 = I$. Let $s = \sqrt{2}$ denote the scale factor between successive pyramid levels. Let $L = 5$ denote the total number of pyramid levels. Let $N$ denote the target keypoint count. Let $r$ denote the radius of the circular orientation region, with $x, y \in [-r, r]$; the paper sets $r$ to the patch size, and $r = 15$, matching the $31 \times 31$ descriptor patch, is the usual choice. Let $R_H$ denote the Harris cornerness response used to rank FAST candidates. Let $p$ denote the integral-image-smoothed patch on a $31 \times 31$ window centred at a keypoint. Let $w_p = 31$ denote the patch side length. Let $w_t = 5$ denote the sub-window side length used in each binary test. Let $n = 256$ denote the descriptor bit length. Let $S$ denote the $2 \times n$ matrix of test-pair offsets. Let $R_\theta$ denote the $2 \times 2$ rotation matrix for angle $\theta$. Let $S_\theta = R_\theta S$ denote the steered offset matrix. Let $\tau$ denote a single pixel-pair test. Let $f_n$ denote the packed binary descriptor. Let $g_n$ denote the steered descriptor operator.
 
 ## oFAST: oriented FAST
 
 :::definition[Intensity moment]
-First- and zeroth-order image moments integrated over the circular patch of radius $r$ centred at the keypoint. Equation 1 of Rublee et al. 2011.
+First- and zeroth-order image moments integrated over the circular region of radius $r$ centred at the keypoint. Equation 1 of Rublee et al. 2011.
 
 $$
-m_{pq} = \sum_{x \in [-r,\, r]}\; \sum_{y \in [-r,\, r]} x^p\, y^q\, I(x, y).
+m_{pq} = \sum_{x^2 + y^2 \le r^2} x^p\, y^q\, I(x, y), \qquad x, y \in [-r,\, r].
 $$
 :::
 
@@ -96,13 +96,13 @@ $$
 :::
 
 :::algorithm[oFAST keypoint detection]
-::input[Greyscale image $I$; pyramid levels $L = 5$; scale factor $s = \sqrt{2}$; target count $N$; FAST-9 threshold $t$; patch radius $r = 15$.]
+::input[Greyscale image $I$; pyramid levels $L = 5$; scale factor $s = \sqrt{2}$; target count $N$; FAST-9 threshold $t$; patch radius $r$ (15 here, matching the $31 \times 31$ patch).]
 ::output[Oriented keypoints $\{(x_k, y_k, \theta_k, \ell_k)\}$.]
 
 1. Build a $5$-level image pyramid $\{I_\ell\}_{\ell=0}^{4}$ by downsampling $I$ at successive scale factor $\sqrt{2}$, using area-based interpolation.
-2. At each level $\ell$, run the FAST-9 segment test with threshold $t$ set adaptively so that at least $N/L$ candidate keypoints are produced.
-3. Compute the Harris cornerness response $R_H$ at each candidate; retain the top $N/L$ candidates per level ranked by $R_H$.
-4. For each surviving keypoint, build the integral image of $I_\ell$ over the $[-r, r]$ window and accumulate $m_{00}$, $m_{10}$, $m_{01}$.
+2. At each level $\ell$, run the FAST-9 segment test with threshold $t$ set low enough to produce more than $N$ candidate keypoints.
+3. Compute the Harris cornerness response $R_H$ at each candidate; retain the top $N$ candidates ranked by $R_H$ (the paper applies the Harris filtering at each pyramid level).
+4. For each surviving keypoint, accumulate $m_{00}$, $m_{10}$, $m_{01}$ by summing over the circular region of radius $r$.
 5. Compute $\theta = \operatorname{atan2}(m_{01}, m_{10})$ and quantise to the nearest bin of the $2\pi/30$ lookup table.
 :::
 
@@ -132,7 +132,7 @@ g_n(p,\, \theta) = f_n(p)\;\big|\;(x_i, y_i) \in S_\theta.
 $$
 :::
 
-The candidate test pool is drawn from the $(w_p - w_t)^2 = 676$ possible non-overlapping $5 \times 5$ sub-window positions inside the $31 \times 31$ patch. Pairing two sub-windows and discarding pairs whose support overlaps yields $M = 205{,}590$ usable test pairs.
+The candidate test pool is drawn from the $(w_p - w_t)^2 = 676$ possible $5 \times 5$ sub-window positions inside the $31 \times 31$ patch. Pairing two sub-windows and discarding pairs whose support overlaps yields $M = 205{,}590$ usable test pairs.
 
 :::algorithm[rBRIEF descriptor extraction]
 ::input[Oriented keypoint $(x_k, y_k, \theta_k)$; integral image of $I_\ell$; precomputed steered table $\mathcal{T}$ indexed by 30 angle bins; $n = 256$.]
@@ -140,7 +140,7 @@ The candidate test pool is drawn from the $(w_p - w_t)^2 = 676$ possible non-ove
 
 1. Quantise $\theta_k$ to the nearest of 30 bins: $b = \lfloor \theta_k / (2\pi/30) \rceil \bmod 30$.
 2. Look up the steered offset pair list $S_{\theta_k} = \mathcal{T}[b]$, a precomputed $2 \times 256$ integer table.
-3. For each test $i \in \{1, \ldots, 256\}$, read two $5 \times 5$ sub-window sums from the integral image at offsets $(x_i, y_i)$ centred on $(x_k, y_k)$; compute $\tau_i$ as a single integer comparison of the sub-window means.
+3. For each test $i \in \{1, \ldots, 256\}$, read two $5 \times 5$ sub-window sums from the integral image at offsets $(x_i, y_i)$ centred on $(x_k, y_k)$; compute $\tau_i$ as a single integer comparison of the sub-window sums (equal areas, so equivalent to comparing means; this implementation convention assumes every steered sub-window lies inside the image, and keypoints that violate this are skipped).
 4. Pack the 256 bits $\tau_i$ into 4 consecutive 64-bit words to obtain $\mathbf{d}_k$.
 :::
 
@@ -176,11 +176,15 @@ struct SteerTable {
     offsets: [[(i32, i32); 2]; N],
 }
 
-fn box_sum(ii: &[u32], stride: usize, h: usize, cx: i32, cy: i32, r: i32) -> u32 {
-    let x0 = (cx - r).max(0) as usize;
-    let y0 = (cy - r).max(0) as usize;
-    let x1 = (cx + r).min(stride as i32 - 1) as usize;
-    let y1 = (cy + r).min(h as i32 - 1) as usize;
+// `ii` is a zero-padded (w+1) x (h+1) integral image, stride = w + 1:
+// ii[y * stride + x] = sum of pixels with row < y and col < x.
+// Sums the (2r+1) x (2r+1) window centred at (cx, cy); the caller guarantees
+// it lies inside the image (keypoints too close to the border are skipped).
+fn box_sum(ii: &[u32], stride: usize, cx: i32, cy: i32, r: i32) -> u32 {
+    let x0 = (cx - r) as usize;
+    let y0 = (cy - r) as usize;
+    let x1 = (cx + r + 1) as usize;
+    let y1 = (cy + r + 1) as usize;
     ii[y1 * stride + x1]
         .wrapping_sub(ii[y0 * stride + x1])
         .wrapping_sub(ii[y1 * stride + x0])
@@ -188,7 +192,7 @@ fn box_sum(ii: &[u32], stride: usize, h: usize, cx: i32, cy: i32, r: i32) -> u32
 }
 
 fn rbrief(
-    ii: &[u32], stride: usize, h: usize,
+    ii: &[u32], stride: usize,
     kx: i32, ky: i32, theta: f32,
     table: &[SteerTable; BINS],
 ) -> Descriptor {
@@ -198,8 +202,8 @@ fn rbrief(
     let half_wt: i32 = 2;
     let mut d: Descriptor = [0u64; WORDS];
     for (i, pair) in st.offsets.iter().enumerate() {
-        let s1 = box_sum(ii, stride, h, kx + pair[0].0, ky + pair[0].1, half_wt);
-        let s2 = box_sum(ii, stride, h, kx + pair[1].0, ky + pair[1].1, half_wt);
+        let s1 = box_sum(ii, stride, kx + pair[0].0, ky + pair[0].1, half_wt);
+        let s2 = box_sum(ii, stride, kx + pair[1].0, ky + pair[1].1, half_wt);
         if s1 < s2 {
             d[i / 64] |= 1u64 << (i % 64);
         }
@@ -215,10 +219,10 @@ fn hamming(a: &Descriptor, b: &Descriptor) -> u32 {
 # Remarks
 
 - Per-keypoint description costs $O(n)$ integer comparisons — one integral-image box-sum pair per test — plus $\lceil n / 64 \rceil$ word-level XOR + popcount for matching. Pyramid construction, FAST, and the Harris ranking dominate frame time over the descriptor packing itself.
-- Scale is handled by a discrete 5-level $\sqrt{2}$ pyramid; a keypoint's scale is the pyramid level at which it survived non-maximum suppression, not a continuous sub-level interpolation. Rotation is handled by the intensity-centroid orientation, which is reliable only when $|C|$ is bounded away from zero.
-- Naively rotating the BRIEF test set collapses descriptor variance: the eigenvalue spectrum after PCA on steered-but-unlearned BRIEF is far sharper than for unsteered BRIEF. The greedy decorrelated selection is what restores the variance — without the learned offset table, steering hurts more than it helps.
-- ORB is in-plane rotation invariant only. The intensity-centroid orientation is a single scalar and cannot encode 3-D tilt independently; out-of-plane rotation degrades matching, and the binary descriptor provides no recovery mechanism.
-- Common extensions include per-keypoint scale interpolation across pyramid levels, GPU and SIMD popcount acceleration, and learned descriptor stacks that replace the entire oFAST + rBRIEF pipeline with a jointly trained network.
+- Scale is handled by a discrete 5-level $\sqrt{2}$ pyramid; a keypoint's scale is the pyramid level at which it was detected (and survived Harris top-$N$ filtering), not a continuous sub-level interpolation. Rotation is handled by the intensity-centroid orientation, which is reliable only when $|C|$ is bounded away from zero.
+- Naively rotating the BRIEF test set collapses descriptor variance: the PCA eigenvalues of steered BRIEF are uniformly lower than BRIEF's (Fig. 4 of the paper), so it is less discriminative. The greedy decorrelated selection is what restores the variance — steering alone costs variance and discriminability, and the learned offset table recovers it.
+- ORB is in-plane rotation invariant only. The intensity-centroid orientation is a single scalar and cannot encode 3-D tilt independently; orientation compensates only in-plane rotation, and viewpoint robustness comes from the descriptor's tolerance, not from explicit modelling.
+- The paper lists as future work per-keypoint scale from depth cues, tuning the number of octaves, and GPU/SSE optimisation (§7).
 
 # References
 

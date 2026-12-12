@@ -94,6 +94,7 @@ For surveys: at least 3 of the surveyed methods' primary papers must have resear
 | `narrative-page` | Author or update a narrative. Enforces node existence/publication, lens/step completeness, and edge-vs-Atlas-relations sanity. | `content/narratives/<slug>.md`, `docs/atlas/roadmap.md`. |
 | `author-identity` | Maintain the authors registry: link a newly ingested paper's OpenAlex author ids, detect and merge split identities (`mergedInto`), fix misattributions. | `docs/papers/authors.yaml`, `authorIds` in `docs/papers/index.yaml`. |
 | `atlas-audit` | Page-quality audit: research-note fidelity, voice, section structure, relations completeness, validator warnings, figure placeholders, dead links. Produces findings only, no page edits. | `docs/atlas/backlog.md` only. |
+| `atlas-verify` | Check a page's equations, constants, attributions and relations against its cached primary sources with an independent verifier; records results in the ledger. Never edits pages. | `docs/atlas/verification/<slug>.json` only. |
 
 These skills cover every authoring path. There is **no separate `atlas-update` skill** — page skills handle both create-from-scratch and apply-update-plan.
 
@@ -251,6 +252,7 @@ Type-specific fields (`domain`/`tasks` enums, `editorAlgorithmId`, model `implem
 
 - Anything under `docs/research/` (committed to GitHub, excluded from `dist/`).
 - Anything under `docs/atlas-vault/` (generated Obsidian projection; see §11).
+- Anything under `docs/atlas/` (roadmap, backlog, and the verification ledger `docs/atlas/verification/`).
 
 - Full quotes from papers (use short quotes inline only when paraphrasing would change technical meaning).
 - Raw LLM extractions of paper content. Always synthesize against your own understanding plus the research note's structured fields.
@@ -276,6 +278,7 @@ The vault is a derived artifact: never edit it by hand, never author from it. It
 - `.claude/skills/concept-page/SKILL.md` — concept page rules.
 - `.claude/skills/narrative-page/SKILL.md` — narrative authoring rules.
 - `.claude/skills/atlas-audit/SKILL.md` — page-quality audit rules.
+- `.claude/skills/atlas-verify/SKILL.md` — source verification and the ledger (`docs/atlas/verification/README.md`).
 - `.claude/CLAUDE.md` — atlas authoring policy (machine-readable for Claude).
 - `AGENTS.md` — concise operating guide for agent sessions.
 - `docs/atlas/roadmap.md` — living state of the narratives/authors initiative.

@@ -4,7 +4,7 @@ This file is consumed by any agent runtime working on vitavision (Claude Code an
 
 ## Skills
 
-Reusable task skills live at `.claude/skills/<name>/SKILL.md`. This is the single canonical location regardless of which agent runtime is reading. Available skills: `algo-page`, `atlas-audit`, `author-identity`, `authorial-technical-editor`, `concept-page`, `deep-model-page`, `impl`, `narrative-page`, `paper-ingest`, `tech-writer`.
+Reusable task skills live at `.claude/skills/<name>/SKILL.md`. This is the single canonical location regardless of which agent runtime is reading. Available skills: `algo-page`, `atlas-audit`, `atlas-verify`, `author-identity`, `authorial-technical-editor`, `concept-page`, `deep-model-page`, `impl`, `narrative-page`, `paper-ingest`, `tech-writer`.
 
 ## Private research workflow
 

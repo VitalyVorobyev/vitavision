@@ -1,0 +1,548 @@
+{
+  "slug": "raguram-usac",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "6e5c97aefca42b7a150fd881aaa96435177d8389f32e4b7c3f959a64adc16839",
+  "sources": [
+    {
+      "id": "raguram2013-usac",
+      "cacheFile": "docs/papers/.cache/raguram2013-usac.txt",
+      "cacheHash": "5cf57a4a447b27b22ac7152ef02b37a79e25f27eba00099e80ec5da314a251b4"
+    },
+    {
+      "id": "raguram2013-usac",
+      "cacheFile": "docs/papers/.cache/raguram2013-usac.pdf",
+      "cacheHash": "230a67050e66554b83eecff71e6d32853db483d93e15995ca48337891e7a6c65"
+    },
+    {
+      "id": "barath2019-magsac",
+      "cacheFile": "docs/papers/.cache/barath2019-magsac.txt",
+      "cacheHash": "a55f472c48d4fa2a56e9e96678299d5616d018a2ecbb33c7d0e0a220c5f3b9a2"
+    },
+    {
+      "id": "barath2019-magsac",
+      "cacheFile": "docs/papers/.cache/barath2019-magsac.pdf",
+      "cacheHash": "fdcd5a3f1d368d2dd74772d622367e710d912de5384f7c616e908e1c901e3ff5"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 23,
+    "derived": 2,
+    "mismatch": 15,
+    "not-in-source": 5,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c002",
+      "claim": "integrates the best-known variant per stage (PROSAC, SPRT, DEGENSAC, LO-RANSAC) into a single reference open-source C++ implementation, USAC-1.0",
+      "sourceQuote": "In our implementation, we choose the PROSAC",
+      "sourceLocator": "§4.1 (also §4.3 SPRT, DEGENSAC; §4.4 Lo-RANSAC; Fig. 2)",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "USAC is a unifying engineering decomposition, not a single new mathematical technique",
+      "sourceQuote": "synthesis of various RANSAC techniques, and provides a unified view",
+      "sourceLocator": "Fig. 1 caption",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "USAC-1.0 makes every module independently switchable, enabling isolated evaluation of SPRT-only, PROSAC-only, or LO-only effects on the same code path",
+      "sourceQuote": "modules of Fig. 2, it becomes possible to independently",
+      "sourceLocator": "§5",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "confidence target η0 (typically 0.95 or 0.99)",
+      "sourceQuote": "is typically set to 0.95 or 0.99",
+      "sourceLocator": "§2.2.3, below Eq. 3",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "SPRT type-I error α and type-II error β are inputs",
+      "sourceQuote": "probabilities for errors of the first type (rejecting a good",
+      "sourceLocator": "§3.4.3",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "δ denotes the probability that a randomly chosen datum is consistent with an incorrect model",
+      "sourceQuote": "point is consistent with an incorrect model",
+      "sourceLocator": "§3.4.1",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Λ_j = ∏_{r=1}^{j} p(x_r|H_b)/p(x_r|H_g) (Eq. 9)",
+      "sourceQuote": "ratio (9) becomes greater than some threshold A, the model",
+      "sourceLocator": "§3.4.3, Eq. 9 (PDF p. 7)",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "When Λ_j > A, the candidate model is rejected without evaluating the remaining points",
+      "sourceQuote": "ratio (9) becomes greater than some threshold A, the model",
+      "sourceLocator": "§3.4.3",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "T_N is the PROSAC sample-count parameter — the number of draws at which the sampler expands to the full set",
+      "sourceQuote": "incorporated, and after TN samples, all original RANSAC",
+      "sourceLocator": "§3.2.2",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Stage 3a — instantiate θ_j, accumulate Λ_j via Eq. 9, reject early when Λ_j > A; accept when all points are evaluated and |I_j| > |I*|",
+      "sourceQuote": "We perform this step using the",
+      "sourceLocator": "§4.3; §3.4.3",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "DEGENSAC: for fundamental-matrix estimation, checks whether ≥ 5 of the 7 minimal-sample correspondences are related by a homography",
+      "sourceQuote": "devised that aimed to identify samples where five or more",
+      "sourceLocator": "§3.4 Stage 3b",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "If degenerate, run a model-completion step to recover off-plane inliers / recovers the correct solution",
+      "sourceQuote": "model completion step where the goal is to find, if possible,",
+      "sourceLocator": "§3.4 Stage 3b",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Stage 4: when |I_j| is the new best and overlap with the previous best inlier set is < 95%, run LO",
+      "sourceQuote": "set overlaps with the best inlier set found so far. If this",
+      "sourceLocator": "§4.4",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "draw 10–20 nonminimal samples from I_j and refit via iteratively reweighted least squares; retain the best refit",
+      "sourceQuote": "(typically 10-20), and the refined model with best support is",
+      "sourceLocator": "§3.5.1; §4.4",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "The LO-RANSAC inner loop reduces the number of required outer iterations by a factor of 2–3, bringing the observed iteration count in line with the theoretical prediction of Eq. (3) (§3.5.1)",
+      "sourceQuote": "RANSAC by a factor of 2-3, bringing it to agreement with",
+      "sourceLocator": "§3.5.1",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "See fischler-bolles-ransac for the founding paradigm USAC unifies",
+      "sourceQuote": "Fischler and Bolles [7] as a general framework for model",
+      "sourceLocator": "§2.2",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "MAGSAC treats the noise scale σ as a random variable on [0, σ_max] and marginalises the quality function over σ (σ-consensus)",
+      "sourceQuote": "distributed, σ ∼ U(0, σmax ). Thus",
+      "sourceLocator": "MAGSAC §3.1, Eq. 2",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "MAGSAC verification cost: full-data σ-loop with d = 10 partitions",
+      "sourceQuote": "range was set to d = 10. Therefore, the processed set of σs",
+      "sourceLocator": "MAGSAC §5",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Choose MAGSAC when the threshold is unknown — σ_max = 10 px is a less sensitive upper bound",
+      "sourceQuote": "was set to 10 pixels for all problems. The partition of σ",
+      "sourceLocator": "MAGSAC §5",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "MAGSAC reuses the SPRT pre-screen from USAC (with τ_ref = 1 px)",
+      "sourceQuote": "Also, as it was proposed for USAC [19], there are several",
+      "sourceLocator": "MAGSAC §4.1",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "USAC's LO-RANSAC inner loop can be replaced with MAGSAC's refit",
+      "sourceQuote": "sible option for polishing the RANSAC output instead of",
+      "sourceLocator": "MAGSAC §4.3",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Reference: Raguram, Chum, Pollefeys, Matas, Frahm. USAC ... IEEE TPAMI 35(8):2022–2038, 2013",
+      "sourceQuote": "VOL. 35, NO. 8, AUGUST 2013",
+      "sourceLocator": "page header, pp. 2022-2038",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "usac_verify: λ starts at 1, multiplies per-point LR, returns None when λ > A, counts inliers r ≤ eps, returns Some(inliers)",
+      "sourceQuote": "ratio (9) becomes greater than some threshold A, the model",
+      "sourceLocator": "§3.4.3, Eq. 9",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c015",
+      "claim": "Termination occurs when Ω < 1 − η0",
+      "sourceQuote": "we must draw at least k samples, where",
+      "sourceLocator": "§2.2.3 Eq. 3; §4.5 Eq. 10",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true,
+      "note": "Eq. 3: k ≥ log(1−η0)/log(1−ε^m) ⇔ (1−ε^m)^k ≤ 1−η0, so stopping when the miss probability falls below 1−η0 is consistent with η0 being a confidence. (§4.5 text literally says 'falls under a predefined threshold η0', an inconsistency in the paper itself.) Correct."
+    },
+    {
+      "id": "c026",
+      "claim": "Tested inlier-ratio range 10–92% across homography, fundamental matrix, and essential matrix benchmarks",
+      "sourceQuote": "ratios in the data range from 22-92 percent, and examples",
+      "sourceLocator": "§5.1-5.3",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true,
+      "note": "Homography 10-46% (§5.1), fundamental 22-92% (§5.2), essential 26-65% (§5.3); union 10-92%. Correct. (The paper's other '10-92 percent' in §3.3 refers to models rejected by the oriented constraint, unrelated.)"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c001",
+      "claim": "USAC decomposes practical RANSAC into four independently pluggable stages — sampling, model verification, degeneracy handling, and local optimisation",
+      "location": "summary; Goal",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "In our implementation, we choose the PROSAC",
+      "sourceLocator": "§3 Fig. 1; §4.1-4.4",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true,
+      "note": "The paper's framework (Fig. 1, §3) has Stage 0 prefiltering, Stage 1 sampling (1a sampling, 1b sample check), Stage 2 model generation (2a generation, 2b model check), Stage 3 'Is the model interesting?' (3a verification, 3b degeneracy), Stage 4 model refinement. Verification and degeneracy are two sub-steps of one stage, not separate stages, and prefiltering/sample check/model check are omitted from the 'four stages' count. The four named algorithm choices (PROSAC, SPRT, DEGENSAC, LO-RANSAC) are the USAC-1.0 module choices (§4).",
+      "proposedFix": "Say USAC-1.0 fills four modules of the framework (sampling, verification, degeneracy, refinement) with PROSAC, SPRT, DEGENSAC and LO-RANSAC; the framework itself has stages 0-4.",
+      "resolution": null
+    },
+    {
+      "id": "c007",
+      "claim": "Let ε denote the inlier-distance threshold ... (then Eq. 13 uses ε^m and 'ε̂ ... updated')",
+      "location": "Algorithm, notation; Eq. 13",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "where \" is the fraction of inlying data points in the dataset,",
+      "sourceLocator": "§2.2.3, Eq. 3",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true,
+      "note": "In the paper ε is the inlier fraction and the threshold is t; m is the minimal sample size. The page defines ε as the distance threshold and s as sample size, but then uses ε^m in Eq. 13 and re-estimates ε̂ there, where ε must be the inlier ratio. The same symbol carries two meanings on the page; the code also names the threshold eps.",
+      "proposedFix": "Use t (or τ) for the threshold and keep ε for the inlier ratio; use m (or s) consistently for the minimal sample size.",
+      "resolution": null
+    },
+    {
+      "id": "c011",
+      "claim": "t = k·(t_M + m_S·t_V) (Eq. 6), where m_S is the mean number of data points evaluated per verification pass and t_V is the per-point verification time",
+      "location": "Definition: Runtime decomposition",
+      "verdict": "mismatch",
+      "category": "equation",
+      "sourceQuote": "models per minimal sample, and tM and tV denote the time",
+      "sourceLocator": "§3.4 Stage 3a, Eq. 6 (PDF p. 6)",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true,
+      "note": "Equation form matches (t = k(t_M + m̄_S t_V)), but the paper defines m̄_S as the number of models per minimal sample and t_V as the time to verify a model (t_V = N for RANSAC in per-point units). The page's definitions of m_S and t_V are wrong. Eq. 6 is also the runtime of RANSAC, not 'a function of the four stages'.",
+      "proposedFix": "m_S = number of models per minimal sample; t_V = time to verify one model (= N point evaluations for plain RANSAC).",
+      "resolution": null
+    },
+    {
+      "id": "c012",
+      "claim": "SPRT reduces m_S; PROSAC reduces k; LO-RANSAC reduces the k required to attain η0 confidence",
+      "location": "Definition: Runtime decomposition",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "discard “bad” models early on in the verification stage.",
+      "sourceLocator": "§3.4 Stage 3a",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true,
+      "note": "SPRT/early-rejection tests reduce t_V (points verified per model), not m_S (models per minimal sample). The PROSAC and LO parts are supported (§3.2.2 'significant computational savings because good hypotheses are generated early'; §3.5.1 LO reduces iterations by 2-3).",
+      "proposedFix": "SPRT reduces t_V.",
+      "resolution": null
+    },
+    {
+      "id": "c013",
+      "claim": "Ω = (1 − (1 − α_i)^{1/ε^m})^k (Eq. 13)",
+      "location": "Definition: SPRT-corrected stopping criterion",
+      "verdict": "mismatch",
+      "category": "equation",
+      "sourceQuote": "the probability that a “good” model is rejected by",
+      "sourceLocator": "§4.5.2, Eq. 13 and Eq. 15 (PDF p. 10)",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true,
+      "note": "PDF shows Eq. 13 as η = (1 − (1 − α)/ε^m)^k with a single α; (1−α) is divided by ε^m (as printed; the paper's Eq. 10 has the same 1/ε^m form), not raised to the power 1/ε^m. The per-test α_i form is Eq. 15: η = ∏_{i=0}^{l} (1 − (1 − A_i^{−h_i})/ε^m)^{k_i}, a product over SPRT tests with their own k_i. The page invents an exponent and folds Eq. 15 into Eq. 13. (Mathematically the intended quantity is (1 − (1−α)ε^m)^k.)",
+      "proposedFix": "η = (1 − (1−α) ε^m)^k (Eq. 13, paper prints /ε^m); with a varying threshold, η = ∏_i (1 − (1 − A_i^{−h_i}) ε^m)^{k_i} (Eq. 15).",
+      "resolution": null
+    },
+    {
+      "id": "c014",
+      "claim": "α_i = A_i^{h_i} is the per-test rejection probability for threshold A_i, recomputed each time ε̂ and δ̂ are updated",
+      "location": "Definition: SPRT-corrected stopping criterion",
+      "verdict": "mismatch",
+      "category": "equation",
+      "sourceQuote": "the probability of rejecting a good",
+      "sourceLocator": "§4.5.2, text before Eq. 14 (PDF p. 10)",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true,
+      "note": "PDF: α_i = A_i^{−h_i}, with h_i from Eq. 14. The page drops the minus sign (A_i > 1, so A_i^{h_i} > 1 is not a probability). The recomputation on update is correct.",
+      "proposedFix": "α_i = A_i^{−h_i}, h_i from Eq. 14.",
+      "resolution": null
+    },
+    {
+      "id": "c017",
+      "claim": "Stage 1 — order data points by quality score, draw from the top-T_N subset, expand to the full set after T_N total draws",
+      "location": "Procedure step 1",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "incorporated, and after TN samples, all original RANSAC",
+      "sourceLocator": "§3.2.2",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true,
+      "note": "T_N is a number of samples, not a subset size: PROSAC starts from the top-ranked points and gradually incorporates lower-quality points until, after T_N samples, it has drawn the RANSAC samples. 'Top-T_N subset' conflates the two.",
+      "proposedFix": "draw from a progressively growing set of top-ranked points; after T_N samples PROSAC has covered the full set.",
+      "resolution": null
+    },
+    {
+      "id": "c018",
+      "claim": "Stage 2 — Sample check. Reject samples that fail problem-specific pre-conditions (e.g., collinearity check for homography)",
+      "location": "Procedure step 2",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "to incorporate chirality constraints to immediately rule out",
+      "sourceLocator": "§3.2 Stage 1b",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true,
+      "note": "Sample check is Stage 1b in the paper (Stage 2 is model generation/model check). The paper's homography example is the chirality/oriented-area sign test, not collinearity. Also §4.1: USAC-1.0 'does not rely on it'.",
+      "proposedFix": "Label as Stage 1b; use the oriented-area (chirality) test as the example, or mark collinearity as an additional example not from the paper.",
+      "resolution": null
+    },
+    {
+      "id": "c024",
+      "claim": "nonrandomness significance γ = 0.05 (Eq. 12), part of the SPRT-corrected stopping criterion",
+      "location": "notes; Procedure step 6; Remarks bullet 5",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "4.5.1 Nonuniform Sampling",
+      "sourceLocator": "§4.5.1, Eq. 12 (PDF p. 10)",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true,
+      "note": "The value 0.05 and Eq. 12 are correct (paper's symbol is ψ, 'set to 0.05 for a 5 percent significance test'), but the nonrandomness test belongs to the non-uniform-sampling (PROSAC) stopping modification in §4.5.1, not to the SPRT correction (§4.5.2, Eq. 13/15). The page attributes it to the SPRT-corrected criterion.",
+      "proposedFix": "Present two stopping modifications: §4.5.1 non-uniform sampling (nonrandomness ψ = 0.05, Eq. 12, plus maximality) and §4.5.2 SPRT correction (Eq. 13/15).",
+      "resolution": null
+    },
+    {
+      "id": "c025",
+      "claim": "Tightening γ to 0.01 increases the required sample count; loosening to 0.10 risks accepting spurious solutions",
+      "location": "Remarks bullet 5",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": null,
+      "note": "The paper gives only ψ = 0.05; no sensitivity to 0.01 or 0.10 is discussed.",
+      "proposedFix": "Remove or mark as editorial reasoning.",
+      "resolution": null
+    },
+    {
+      "id": "c027",
+      "claim": "SPRT verification reduces the mean number of point evaluations per hypothesis by a factor of 2–9× over the standard consensus count on homography and fundamental-matrix benchmarks (§3.4.3)",
+      "location": "Remarks bullet 2; comparison table; When to choose (2)",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "procedure based on the SPRT test results in a factor 2-9",
+      "sourceLocator": "§3.4.3",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true,
+      "note": "The source reports a factor 2-9 runtime improvement over standard RANSAC, from the multiview-geometry experiments of prior work [17],[18], not a reduction in point evaluations per hypothesis measured on USAC's homography/F benchmarks.",
+      "proposedFix": "'SPRT gave a 2-9× runtime improvement over standard RANSAC in multiview-geometry experiments (Chum & Matas 2008; Raguram et al. 2008, cited in §3.4.3).'",
+      "resolution": null
+    },
+    {
+      "id": "c029",
+      "claim": "Degeneracy modules for homography or essential-matrix degeneracies are not bundled in USAC-1.0 and require separate implementation",
+      "location": "Remarks bullet 4",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": null,
+      "note": "The paper says the degeneracy module 'calls a user provided function to check for model degeneracy' (§4.3) and that dominant-plane degeneracy is not an issue for the 5-point E solver (§5.3); it does not state what is or is not bundled for H/E.",
+      "proposedFix": "State that USAC-1.0's degeneracy module calls a user-provided, problem-specific check (DEGENSAC for F).",
+      "resolution": null
+    },
+    {
+      "id": "c032",
+      "claim": "MAGSAC IRLS refit / 'IRLS on per-point marginal-likelihood weights'",
+      "location": "When to choose; table row 'Final fit'; MAGSAC bullet (2); stackable paragraph",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "obtained by weighted least-squares fitting where the weights",
+      "sourceLocator": "MAGSAC abstract; Alg. 1 line 14",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true,
+      "note": "MAGSAC (CVPR 2019) computes the marginalised weights once and applies a single weighted least-squares fit (Alg. 1 line 14, 'Weighted LSQ'); it is not iteratively reweighted. IRLS is the MAGSAC++ formulation, which is not a cited source.",
+      "proposedFix": "'weighted least-squares on marginalised per-point weights'.",
+      "resolution": null
+    },
+    {
+      "id": "c033",
+      "claim": "USAC: fixed scalar ε; final fit least squares on hard inlier set",
+      "location": "comparison table rows 'Inlier threshold', 'Final fit'",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "with an iterative reweighted least squares procedure gives",
+      "sourceLocator": "§4.4",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true,
+      "note": "Fixed threshold is correct, but USAC-1.0's refinement is LO-RANSAC inner-RANSAC plus iteratively reweighted least squares (and the iterative variant shrinks the threshold from Kt to t), not plain least squares on a hard inlier set.",
+      "proposedFix": "Final fit: LO-RANSAC (inner RANSAC + IRLS) on the inlier set.",
+      "resolution": null
+    },
+    {
+      "id": "c035",
+      "claim": "MAGSAC degeneracy: not bundled",
+      "location": "comparison table row 'Degeneracy'",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "degeneracy testing and tests which stop the evaluation of the",
+      "sourceLocator": "MAGSAC §4.3 (Alg. 2 Validate)",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true,
+      "note": "MAGSAC's validation step explicitly 'includes degeneracy testing'.",
+      "proposedFix": "'degeneracy test inside the validation step' (or drop the row).",
+      "resolution": null
+    },
+    {
+      "id": "c036",
+      "claim": "Choose USAC when the threshold is well calibrated; sub-millisecond hypothesis verification matters and SPRT's 2–9× speedup pays for itself; fundamental matrix under planar-degenerate scenes — DEGENSAC built in",
+      "location": "When to choose USAC over MAGSAC",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": null,
+      "note": "Neither source compares USAC with MAGSAC. The planar-degeneracy point is supported by USAC §5.2 (example E), but 'sub-millisecond verification' and the threshold-calibration criterion are editorial; the 2–9× figure is misattributed (see c027).",
+      "proposedFix": "Frame as editorial guidance; keep the DEGENSAC point with a §5.2 citation.",
+      "resolution": null
+    },
+    {
+      "id": "c038",
+      "claim": "MAGSAC's refit produces consistently lower transfer-error on public benchmarks",
+      "location": "When to choose, MAGSAC (2)",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "was the third best for AdelaideRMF dataset by a small mar-",
+      "sourceLocator": "MAGSAC §5.2, Table 1",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true,
+      "note": "Table 1: MAGSAC has the lowest error on 5 of 6 datasets but is third on AdelaideRMF (0.30 vs LO-RSC 0.27). Errors are RMS Sampson distance (F, E) and re-projection error (H), not 'transfer error'. USAC is not among the compared methods, so 'consistently' and the implied USAC-vs-MAGSAC accuracy comparison are not supported.",
+      "proposedFix": "'was the most accurate on 5 of 6 real-world datasets in the MAGSAC paper (vs RANSAC/MSAC/LO variants, not USAC)'.",
+      "resolution": null
+    },
+    {
+      "id": "c040",
+      "claim": "MAGSAC reuses PROSAC ordering for sampling",
+      "location": "stackable paragraph",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": null,
+      "note": "The MAGSAC paper mentions PROSAC only in related work; Alg. 2 uses a generic Sample(P).",
+      "proposedFix": "Remove or cite a source that uses PROSAC with MAGSAC.",
+      "resolution": null
+    },
+    {
+      "id": "c042",
+      "claim": "The MAGSAC++ follow-up (CVPR 2020) integrates both into a single pipeline",
+      "location": "stackable paragraph",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "MAGSAC++ is not a listed source; no cached source states this.",
+      "proposedFix": "Cite the MAGSAC++ paper or remove.",
+      "resolution": null
+    },
+    {
+      "id": "c043",
+      "claim": "relation compared_with barath-magsac (confidence high)",
+      "location": "frontmatter relations[0]",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "Also, as it was proposed for USAC [19], there are several",
+      "sourceLocator": "MAGSAC §4.1",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true,
+      "note": "MAGSAC positions USAC as the source of a reusable component (SPRT early skipping) and the two address different axes (threshold-free quality vs. pipeline engineering); the page itself says 'The two are orthogonal, not competing' and 'stackable'. Neither paper compares the two directly (MAGSAC's baselines are RANSAC/MSAC/LO variants, LO-RANSAAC, AC-RANSAC). A peer practitioner choice at high confidence is not earned by the sources and contradicts the page's own text.",
+      "proposedFix": "Keep compared_with only at confidence medium with a caution ('different axes; stackable — MAGSAC reuses USAC-style SPRT'), or drop the relation and keep the inline section.",
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Non-uniform samplers including PROSAC preferentially pick spatially clustered, degeneracy-prone samples; the paper advises coupling them with degeneracy detection and local optimisation, and reports PROSAC alone giving unstable/degenerate F solutions. The page presents PROSAC as a standalone win.",
+      "location": "Procedure step 1 or Remarks",
+      "sourceQuote": "sampling stage with modules that handle degeneracy",
+      "sourceLocator": "§4.1; §5.1-5.2",
+      "sourceId": "raguram2013-usac",
+      "proposedFix": "Add: PROSAC alone is prone to degenerate/poorly-conditioned samples; USAC relies on DEGENSAC and LO to compensate.",
+      "resolution": null
+    },
+    {
+      "id": "o002",
+      "description": "USAC-1.0's degeneracy module calls a user-provided, problem-specific function; DEGENSAC is the F-matrix instance, not a generic built-in.",
+      "location": "Procedure step 4 / Remarks bullet 4",
+      "sourceQuote": "module that calls a user provided function to check for",
+      "sourceLocator": "§4.3",
+      "sourceId": "raguram2013-usac",
+      "proposedFix": "State that degeneracy checking is a user-supplied hook.",
+      "resolution": null
+    }
+  ],
+  "runNote": "batch 3, first pass"
+}

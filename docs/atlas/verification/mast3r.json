@@ -1,0 +1,670 @@
+{
+  "slug": "mast3r",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "ab6d5636e141f96d080ae26d3b04aedad28299a1f832779f8c4ef0dfead38dde",
+  "sources": [
+    {
+      "id": "leroy2024-mast3r",
+      "cacheFile": "docs/papers/.cache/leroy2024-mast3r.txt",
+      "cacheHash": "4256c55cf9c9baea425d30bb9ed50e76ba237a46dfa2c7eb52c736d6d38cb36f"
+    },
+    {
+      "id": "leroy2024-mast3r",
+      "cacheFile": "docs/papers/.cache/leroy2024-mast3r.html",
+      "cacheHash": "06f0c581da18e76e0551b0e4c3d0584b4ddbf521e13e01116c33aee942952666"
+    },
+    {
+      "id": "leroy2024-mast3r",
+      "cacheFile": "docs/papers/.cache/leroy2024-mast3r.pdf",
+      "cacheHash": "5e205c3d67c6eea4085bed045daa4584709d76e7566c3d1f8ec46551095d7fbb"
+    },
+    {
+      "id": "wang2023-dust3r",
+      "cacheFile": "docs/papers/.cache/wang2023-dust3r.txt",
+      "cacheHash": "849b1960b79c497539508011d17de536e30893c2fc66a2e21575bb90900719b4"
+    },
+    {
+      "id": "wang2023-dust3r",
+      "cacheFile": "docs/papers/.cache/wang2023-dust3r.html",
+      "cacheHash": "dbf817ee95a4613d48e502e62a92d23550f2008768022a5a3051e6bfa12cad66"
+    },
+    {
+      "id": "wang2023-dust3r",
+      "cacheFile": "docs/papers/.cache/wang2023-dust3r.pdf",
+      "cacheHash": "400fea3f874aed6a9570a0651a701c2a3c635dcfbc2159348e04e83013a0099a"
+    },
+    {
+      "id": "lindenberger2023-lightglue",
+      "cacheFile": "docs/papers/.cache/lindenberger2023-lightglue.txt",
+      "cacheHash": "0ddde9eab2c3600675cc2477af343e1e29cab5312d116f2dce1206dd2f8cfc0a"
+    },
+    {
+      "id": "lindenberger2023-lightglue",
+      "cacheFile": "docs/papers/.cache/lindenberger2023-lightglue.html",
+      "cacheHash": "f1d4ac0f3d81c6f0d1bc8a1f5990fb66f867b170287bd8fbf71db1ec52f971e3"
+    },
+    {
+      "id": "lindenberger2023-lightglue",
+      "cacheFile": "docs/papers/.cache/lindenberger2023-lightglue.pdf",
+      "cacheHash": "2d77fcdfdc38cc4704bee343092502f819e9c7119ca4fd907ef10f2efa47891f"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 49,
+    "derived": 1,
+    "mismatch": 7,
+    "not-in-source": 5,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "A 3D-grounded image matcher that adds a dense local-descriptor head and an InfoNCE matching loss on top of DUSt3R's pointmap regression, with a fast reciprocal matching scheme",
+      "sourceQuote": "its robustness. We thus propose to augment the DUSt3R network with a new head that outputs dense",
+      "sourceLocator": "Abstract",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "params: DUSt3R backbone (ViT-L enc + ViT-B dec) + descriptor head",
+      "sourceQuote": "Large encoder and ViT-Base decoder)",
+      "sourceLocator": "Sec. 4.1 Training",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "handling viewpoint differences up to 180°",
+      "sourceQuote": "results for pairs with strong viewpoint change (up to",
+      "sourceLocator": "Sec. 4.2 Qualitative results (fig. 4)",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "largest dimension capped at 512 px internally",
+      "sourceQuote": "of 512 pixels in their largest dimension",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "per-pixel 3D pointmaps X^{v,1} in R^{HxWx3} expressed in camera C^1's frame, per-pixel confidence maps C^v",
+      "sourceQuote": "pointmaps and confidence maps from the concatenated",
+      "sourceLocator": "Sec. 3.1, Eqs. 4-5",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "dense local feature maps D^v in R^{HxWxd}",
+      "sourceQuote": "second head that outputs two dense feature maps",
+      "sourceLocator": "Sec. 3.2, Eqs. 8-9",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "From these outputs, focal length, relative pose, metric depth, and 3D reconstruction are all derivable in a single forward pass.",
+      "sourceQuote": "regions where camera motion significantly degrades the visual similarity. Focal length can be derived from the",
+      "sourceLocator": "Figure 1 caption",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "pixels correspond when they observe the same physical 3D point",
+      "sourceQuote": "a 3D problem: pixels that correspond are pixels that",
+      "sourceLocator": "Sec. 1 Introduction",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "This grounding is what allows MASt3R to succeed where 2D-only methods (SIFT, SuperGlue, LoFTR) break down under large viewpoint changes.",
+      "sourceQuote": "2D-based matching utterly falls short",
+      "sourceLocator": "Sec. 2 Related works",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "a Siamese shared-weight ViT-Large encoder processes each image independently into token sequences H^1, H^2 (Eqs. 1-2)",
+      "sourceQuote": "Both images are first encoded in a Siamese manner",
+      "sourceLocator": "Sec. 3.1, Eqs. 1-2",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "two ViT-Base cross-attention decoders fuse information across the pair into H'^1, H'^2 (Eq. 3)",
+      "sourceQuote": "Then, two intertwined decoders process these repre",
+      "sourceLocator": "Sec. 3.1, Eq. 3",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "A pair of decoders interleave self-attention within each view with cross-attention across views",
+      "sourceQuote": "decoder block thus sequentially performs self-attention (each",
+      "sourceLocator": "DUSt3R Sec. 3.1 Network architecture",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Head3D ... inherited unchanged from DUSt3R",
+      "sourceQuote": "Finally, two prediction heads regress the final",
+      "sourceLocator": "Sec. 3.1 (review of the DUSt3R framework), Eqs. 4-5",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Headdesc ... implemented as a 2-layer MLP with GELU activations (Eqs. 8-9)",
+      "sourceQuote": "We implement the head as a simple 2-layers MLP inter-",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Outputs are L2-normalised to unit norm",
+      "sourceQuote": "Lastly, we normalize each local feature to unit norm.",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "feature dimension d = 24",
+      "sourceQuote": "We set the local feature dimension to",
+      "sourceLocator": "Sec. 4.1 Training; App. D",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "MASt3R is initialised from the public DUSt3R checkpoint",
+      "sourceQuote": "ize the model weights to the publicly available DUSt3R",
+      "sourceLocator": "Sec. 4.1 Training",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "fine-tuned jointly on 14 diverse datasets",
+      "sourceQuote": "14 datasets: Habitat [74], ARKitScenes [20], Blended",
+      "sourceLocator": "Sec. 4.1 Training data",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "sampling 650k image pairs per epoch over 35 epochs",
+      "sourceQuote": "train our network for 35 epoch with a cosine schedule",
+      "sourceLocator": "Sec. 4.1 Training; Table 6",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "AdamW (lr = 1e-4, weight decay 0.05, cosine decay, 7 warmup epochs)",
+      "sourceQuote": "Weight decay 0.05",
+      "sourceLocator": "App. D, Table 6",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "L_total = L_conf + beta L_match, beta = 1 (Eq. 12)",
+      "sourceQuote": "Ltotal = Lconf + 𝛽 Lmatch",
+      "sourceLocator": "Sec. 3.2, Eq. 12; App. D (beta = 1)",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "L_conf is DUSt3R's confidence-weighted pointmap regression loss (Eq. 7), with regularisation weight alpha = 0.2",
+      "sourceQuote": "= 0.2 as in [102], the matching loss weight",
+      "sourceLocator": "App. D; Sec. 3.1 Eq. 7",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "L_match is an InfoNCE contrastive matching loss (Eq. 10) with temperature tau = 0.07",
+      "sourceQuote": "the InfoNCE loss to 𝜏 = 0.07",
+      "sourceLocator": "App. D; Sec. 3.2 Eq. 10",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "ground-truth correspondences are sampled from GT pointmaps (4096 pairs per image pair, padded with random negatives)",
+      "sourceQuote": "randomly subsample 4096 correspondences per image",
+      "sourceLocator": "Sec. 4.1 Correspondence sampling",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "For metric-scale datasets, the scale normalisation factors are set equal (z := z-hat)",
+      "sourceQuote": "the regression loss to ignore normalization for the pre",
+      "sourceLocator": "Sec. 3.1 Metric predictions",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "removing L_conf and training with L_match alone degrades median rotation error from 3.0° to 10.8°, confirming that 3D grounding is essential",
+      "sourceQuote": "dian rotation of 10.8",
+      "sourceLocator": "Sec. 4.2 Ablations; Table 1 (Map-free validation set), rows III vs IV",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Naive dense reciprocal NN matching has complexity O(W^2 H^2)",
+      "sourceQuote": "since every pixel from an image must be",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "FRM starts from k << WH seed pixels sampled on a regular grid in I^1, iteratively alternates NN_2 and NN_1, collecting reciprocal matches and filtering converged seeds after each step (Eq. 15)",
+      "sourceQuote": "typically sampled regularly on a grid in",
+      "sourceLocator": "Sec. 3.3, Eq. 15",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Convergence to true reciprocal matches is guaranteed regardless of starting point (Corollary B.3)",
+      "sourceQuote": "Corollary B.3. Regardless of the starting point in",
+      "sourceLocator": "App. B.1, Corollary B.3",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Complexity O(kWH), which is WH/k >> 1 times faster than the naive approach",
+      "sourceQuote": "faster than the naive approach denoted all",
+      "sourceLocator": "Sec. 3.3 Theoretical guarantees",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "At k = 3000 this yields a 64x speedup over full matching while improving VCRE AUC on the Map-free benchmark (§4.2, Figure 3)",
+      "sourceQuote": "matching by a factor of 64 while significantly improv",
+      "sourceLocator": "Sec. 4.2 Impact of subsampling; Fig. 3 right",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "The ViT backbone's quadratic attention limits direct inference to 512-px inputs",
+      "sourceQuote": "Due to the quadratic complexity of attention w.r.t. the",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "tile each image into 512-px windows with 50% overlap",
+      "sourceQuote": "its largest dimension and contiguous windows overlap",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "greedily select window pairs covering 90% of coarse correspondences; run MASt3R on each tile pair; map back to full-resolution coordinates",
+      "sourceQuote": "greedy fashion until 90% of correspondences are cov-",
+      "sourceLocator": "Sec. 3.4, Eqs. 16-17",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "degrades Aachen Day-Night top-1 localization by up to 15% (Table 5, Appendix C)",
+      "sourceQuote": "when using coarse matching only, by up to 15% in top1",
+      "sourceLocator": "App. C, Table 5 (left)",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Official PyTorch release from NAVER LABS Europe (repo https://github.com/naver/mast3r)",
+      "sourceQuote": "https://github.com/naver/mast3r",
+      "sourceLocator": "Title block",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "State-of-the-art on Map-free relocalization (Table 2): 93.3% VCRE AUC versus 63.4% for LoFTR+KBR - a +30 percentage point absolute improvement",
+      "sourceQuote": "82], that get 63.4% in AUC. Likewise, the median trans-",
+      "sourceLocator": "Sec. 4.2; Table 2 (test set)",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "with a median translation error of 36 cm",
+      "sourceQuote": "lation error is vastly reduced to 36cm, compared to ap-",
+      "sourceLocator": "Sec. 4.2; Table 2",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Multi-view pose estimation (CO3Dv2 mAA(30) = 81.8 vs. DUSt3R pairwise 77.2; RealEstate10K mAA(30) = 76.4 vs. DUSt3R 61.2, a +15.2 point gain)",
+      "sourceQuote": "MASt3R 94.6 91.9 81.8 76.4",
+      "sourceLocator": "Sec. 4.3; Table 3 (left)",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Handles viewpoint differences up to 180° without any scene-specific fine-tuning, a regime where 2D-only matchers lose most matches.",
+      "sourceQuote": "respondences to be nearly impossible to get with 2D",
+      "sourceLocator": "Sec. 4.2 Qualitative results",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "(b) camera intrinsics are unknown and cannot be reliably estimated",
+      "sourceQuote": "with unknown parameters",
+      "sourceLocator": "Sec. 3 Method",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "(c) you need metric depth and correspondences simultaneously from a single pass",
+      "sourceQuote": "observe that, when using metric depth directly output",
+      "sourceLocator": "Sec. 4.2 Ablations",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "(d) the scene is compact and calibration-free relocalization is the goal (Map-free setting)",
+      "sourceQuote": "which a single reference image is provided but no map,",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "the Aachen/InLoc competitive performance (Table 4)",
+      "sourceQuote": "competitive performance on Aachen and significantly",
+      "sourceLocator": "Sec. 4.4; Table 4",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "V. Leroy, Y. Cabon, J. Revaud. Grounding Image Matching in 3D with MASt3R. ECCV, 2024. arXiv 2406.09756",
+      "sourceQuote": "Vincent Leroy Yohann Cabon Jerome Revaud",
+      "sourceLocator": "Title block; arXiv:2406.09756v1",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "S. Wang, V. Leroy, Y. Cabon, B. Chidlovskii, J. Revaud. DUSt3R: Geometric 3D Vision Made Easy. CVPR, 2024. arXiv 2312.14132",
+      "sourceQuote": "Chidlovskii, and Jerome Revaud. Dust3r: Geometric",
+      "sourceLocator": "MASt3R reference [102]; DUSt3R cache header arXiv:2312.14132v3",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "J. Sun, Z. Shen, Y. Wang, H. Bao, X. Zhou. LoFTR: Detector-Free Local Feature Matching with Transformers. CVPR, 2021. arXiv 2104.00680",
+      "sourceQuote": "matching with transformers. CVPR, 2021.",
+      "sourceLocator": "MASt3R reference [82]; LoFTR cache header arXiv:2104.00680v1",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "relation compared_with loftr (confidence medium); caution: MASt3R grounds matching in 3D and wins under extreme viewpoint change; LoFTR is a 2D detector-free matcher.",
+      "sourceQuote": "LoFTR [82] score a relatively disappointing VCRE pre",
+      "sourceLocator": "Sec. 1; Tables 2 and 4",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "relation compared_with lightglue (confidence medium); caution: MASt3R is 3D-grounded and pose-robust; LightGlue is a fast sparse 2D matcher.",
+      "sourceQuote": "LightGlue matches sparse features faster and better",
+      "sourceLocator": "LightGlue Fig. 1 caption; MASt3R Table 4 (SP+LightGlue row)",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c044",
+      "claim": "Zero-shot MVS on DTU: Chamfer distance 0.374 mm versus DUSt3R's 1.741 mm - a 4.7x improvement",
+      "sourceQuote": "we apply our network in a zero-shot setting,",
+      "sourceLocator": "Sec. 4.5; Table 3 (right)",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true,
+      "note": "Table 3 right: DUSt3R overall 1.741, MASt3R 0.374 (mm). 1.741 / 0.374 = 4.66, rounds to 4.7x: correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c017",
+      "claim": "The low dimensionality is efficient for brute-force nearest-neighbour search via FAISS while avoiding K-d tree pathologies in high dimensions.",
+      "location": "Architecture, block 4",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "ality [25]. Therefore, we rely on the optimized FAISS",
+      "sourceLocator": "Sec. 4.1 Fast nearest neighbors",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true,
+      "note": "Page presents d = 24 as low enough to avoid K-d tree pathologies. Source says the opposite: 'For matching local features with d = 24, however, K-d trees become highly inefficient due to the curse of dimensionality. Therefore, we rely on the optimized FAISS library.' K-d trees are used only for 3D points. The paper gives no rationale for choosing d = 24 and does not say 'brute-force'.",
+      "proposedFix": "Replace with: 'At d = 24 K-d trees are already inefficient (curse of dimensionality), so nearest-neighbour search on descriptors uses FAISS; K-d trees are used only when matching 3D points.'",
+      "resolution": null
+    },
+    {
+      "id": "c033",
+      "claim": "The accuracy gain arises from basin-biased sampling: seeds in large convergence basins - positions with clear nearest-neighbour structure - are more likely to survive, producing spatially uniform match distributions that benefit RANSAC pose estimation (Appendix B.2).",
+      "location": "Fast Reciprocal Matching",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "a greater number of initial samples can fall onto them",
+      "sourceLocator": "App. B.2",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true,
+      "note": "Page: seeds in large basins 'are more likely to survive', glossed as 'positions with clear nearest-neighbour structure'. Source: every seed converges to its basin's root cycle (Cor. B.3); the bias is that more seeds land in large basins, so their reciprocal matches are more likely to be found, and 'the size of the basin is inversely proportional to the maximal density of reciprocal matches', giving more homogeneous coverage that helps RANSAC. 'Clear nearest-neighbour structure' and 'survive' are not in the source. The RANSAC/uniform-coverage part matches.",
+      "proposedFix": "Replace the middle clause with: 'more seeds fall into large convergence basins (regions of low reciprocal-match density), so the recovered matches cover the image more uniformly, which helps RANSAC (Appendix B.2).'",
+      "resolution": null
+    },
+    {
+      "id": "c037",
+      "claim": "Disabling this step increases Chamfer distance on DTU by roughly 4.7x",
+      "location": "Coarse-to-fine, last sentence",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "nearly doubling the reconstruction errors",
+      "sourceLocator": "App. C, Table 5 (right)",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true,
+      "note": "Table 5: MASt3R Coarse overall 0.622 mm vs MASt3R (coarse-to-fine) 0.374 mm, i.e. 1.66x. The 4.7x figure is DUSt3R (1.741) vs MASt3R (0.374), a different comparison.",
+      "proposedFix": "Change '4.7x' to 'roughly 1.7x (0.622 vs 0.374 mm; the paper says nearly doubling)'.",
+      "resolution": null
+    },
+    {
+      "id": "c040",
+      "claim": "both code and pretrained weights are released under CC-BY-NC-SA-4.0, which prohibits commercial use (also frontmatter license/weights_license and the licence points under When-to-choose and Limitations)",
+      "location": "Implementations; frontmatter; When to choose; Limitations",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": null,
+      "note": "No repo cache is listed for naver/mast3r; the paper does not state the licence. Needs a repo source (LICENSE at the pinned commit) to verify.",
+      "proposedFix": "Register the repo as a source (repo:https://github.com/naver/mast3r@f5209af) so the licence can be checked, or keep as an implementation fact verified at ingest.",
+      "resolution": null
+    },
+    {
+      "id": "c045",
+      "claim": "from the same ViT backbone by adding pixel-accurate descriptors",
+      "location": "Strengths bullet 3",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "still outperforms the direct regression of DUSt3R",
+      "sourceLocator": "App. C, Table 5 (right)",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true,
+      "note": "Page attributes the whole 4.7x to the descriptor head. Source: the DUSt3R number is direct pointmap regression, while MASt3R triangulates coarse-to-fine matches (with geometric-consistency post-processing); MASt3R coarse-only gets 0.622, so coarse-to-fine alone accounts for ~1.7x of the gain. The paper also notes MASt3R 'is trained longer and with more data'.",
+      "proposedFix": "Replace with: 'by triangulating its coarse-to-fine descriptor matches instead of regressing points directly'.",
+      "resolution": null
+    },
+    {
+      "id": "c047",
+      "claim": "Choose MASt3R when: (a) viewpoint change between images is large (beyond ≈60°)",
+      "location": "When to choose MASt3R over a 2D matcher",
+      "verdict": "not-in-source",
+      "category": "constant",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": null,
+      "note": "No cached source gives a ≈60° threshold.",
+      "proposedFix": "Drop the '(beyond ≈60°)' threshold or cite a source for it.",
+      "resolution": null
+    },
+    {
+      "id": "c051",
+      "claim": "The +30% VCRE AUC advantage over LoFTR+KBR ... confirm[s] its strength in these regimes",
+      "location": "When to choose",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "of the improvement is of course due to MASt3R predict",
+      "sourceLocator": "Sec. 4.2; Table 2",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true,
+      "note": "Page uses the +30-point gap as evidence of matching strength under large viewpoint change. Source: 'A large part of the improvement is of course due to MASt3R predicting metric depth'; with the same kind of external depth (DPT) MASt3R scores 0.726 vs LoFTR+KBR 0.634 (+9.2 points). Also it is 30 percentage points, not 30%.",
+      "proposedFix": "Write '+30-point VCRE AUC (largely from its own metric depth; +9 points with external DPT depth)'.",
+      "resolution": null
+    },
+    {
+      "id": "c053",
+      "claim": "Choose LoFTR or LightGlue instead when latency is a hard constraint (MASt3R's ViT-Large backbone is substantially heavier)",
+      "location": "When to choose",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "No cached source measures MASt3R inference cost against LoFTR or LightGlue. MASt3R says keypoint pipelines enable 'very precise matching in milliseconds'; LightGlue reports its own speed. Plausible but unsourced.",
+      "proposedFix": "Cite a runtime comparison or soften to a qualitative statement attributed to architecture size.",
+      "resolution": null
+    },
+    {
+      "id": "c054",
+      "claim": "or standard indoor/outdoor pose estimation with frontal viewpoints is sufficient (where 2D matchers are faster at comparable accuracy)",
+      "location": "When to choose",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": null,
+      "note": "Speed claim unsourced. Accuracy part is supported by Table 4 (Aachen Day: LoFTR 88.7/95.6/99.0, SP+LightGlue 90.2/96.0/99.4 vs MASt3R top20 83.4/95.3/99.4 - 2D matchers are equal or better).",
+      "proposedFix": "Cite Table 4 for accuracy; drop or source 'faster'.",
+      "resolution": null
+    },
+    {
+      "id": "c055",
+      "claim": "Heavier compute than lightweight 2D matchers: the ViT-Large encoder plus coarse-to-fine tiling makes MASt3R unsuitable for real-time or on-device applications without significant engineering.",
+      "location": "Limitations bullet 1",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "No cached source reports MASt3R network runtime or on-device suitability.",
+      "proposedFix": "Source it or rephrase as an editorial expectation.",
+      "resolution": null
+    },
+    {
+      "id": "c056",
+      "claim": "Performance at scale degrades when only one retrieved database image is available (Table 4, Aachen InLoc top-1 at large scene scale), unlike compact Map-free scenes where top-1 retrieval is sufficient.",
+      "location": "Limitations bullet 3",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "ingly, our approach still performs very well even with a",
+      "sourceLocator": "Sec. 4.4; Table 4",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true,
+      "note": "Source frames top1 as a strength ('still performs very well even with a single retrieved image (top1), showcasing the robustness of 3D grounded matching'). The 'striking impact of the dataset scale' it reports concerns direct regression (MASt3R direct reg. top1: 1.5/4.5/60.7 on Aachen Day), not matching. Table 4 does show a top1-vs-top20 drop (InLoc DUC2 38.9 vs 71.0), but the page's framing and the 'Aachen InLoc' conflation misstate the paper.",
+      "proposedFix": "Rewrite: 'Direct pointmap regression (no matching) collapses on large scenes (Table 4); with matching, top-1 retrieval still works but trails top-20 (e.g. InLoc DUC2 38.9 vs 71.0).'",
+      "resolution": null
+    },
+    {
+      "id": "c057",
+      "claim": "Textureless and low-contrast regions remain a challenge: the InfoNCE loss rewards exact-pixel discrimination but has no signal where the scene is genuinely featureless, so matches may be absent or imprecise in those areas.",
+      "location": "Limitations bullet 4",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "reconstructions are complete even in low-contrast ho-",
+      "sourceLocator": "App. A, MVS on DTU",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true,
+      "note": "Source claims the opposite for DTU: 'complete even in low-contrast homogeneous regions like the surfaces of the vegetables or the sides of the power supply'. No cached source reports low-texture failure for MASt3R.",
+      "proposedFix": "Remove the bullet, or replace with a sourced limitation (e.g. accuracy 'gracefully degrades when the viewpoint baseline increases', App. A).",
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The headline Map-free numbers (93.3% VCRE AUC, 36 cm) use MASt3R's own predicted metric depth, while the baselines use external depth (LoFTR: KBR), and Map-free training data is in MASt3R's 14-dataset training mix. The paper says a large part of the gain comes from metric depth; with DPT depth MASt3R scores 0.726 vs LoFTR+KBR 0.634.",
+      "location": "Strengths bullet 1; When to choose",
+      "sourceQuote": "of the improvement is of course due to MASt3R predict",
+      "sourceLocator": "Sec. 4.2; Table 2; Sec. 4.1 Training data",
+      "sourceId": "leroy2024-mast3r",
+      "proposedFix": "State the depth source per row and that Map-free is in-domain for MASt3R; cite the DPT-depth row (0.726) for the matching-only comparison.",
+      "resolution": null
+    },
+    {
+      "id": "o002",
+      "description": "Gains over DUSt3R are partly due to MASt3R being trained longer and on more data (14 vs 8 datasets), not only to the descriptor head; CO3Dv2 is in both training mixes.",
+      "location": "Strengths bullets 2-3",
+      "sourceQuote": "MASt3R is trained longer and with more data",
+      "sourceLocator": "Sec. 4.2 Ablations",
+      "sourceId": "leroy2024-mast3r",
+      "proposedFix": "Add a clause noting the training-data/length difference when comparing with DUSt3R.",
+      "resolution": null
+    },
+    {
+      "id": "o003",
+      "description": "MASt3R as evaluated is strictly binocular: it does not use DUSt3R's global alignment, and the CO3Dv2/RealEstate10K results are pairwise predictions; the 'Multi-view pose estimation' heading implies a multi-view method.",
+      "location": "Strengths bullet 2",
+      "sourceQuote": "not make use of this step and restrict ourselves to the",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "leroy2024-mast3r",
+      "proposedFix": "Say 'Pairwise relative pose on multi-view benchmarks (CO3Dv2, RealEstate10K)'.",
+      "resolution": null
+    }
+  ],
+  "runNote": "batch 3, first pass"
+}

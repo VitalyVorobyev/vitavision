@@ -1,0 +1,566 @@
+{
+  "slug": "lo-ransac",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "084b3922cf89b5c265bb7b31118c31b15a3e3ad592014c5fb5cb05c7657d01f7",
+  "sources": [
+    {
+      "id": "chum2003-lo-ransac",
+      "cacheFile": "docs/papers/.cache/chum2003-lo-ransac.txt",
+      "cacheHash": "7beae5d8fe2e49b18e8c068c92e70c00df5f11ac7b9d63a225c69b46c36c6809"
+    },
+    {
+      "id": "chum2003-lo-ransac",
+      "cacheFile": "docs/papers/.cache/chum2003-lo-ransac.pdf",
+      "cacheHash": "0a37d34cd1203968e42978296f611139d695abee0c339679b5c9ee396a24fce7"
+    },
+    {
+      "id": "fischler1981-ransac",
+      "cacheFile": "docs/papers/.cache/fischler1981-ransac.txt",
+      "cacheHash": "754d77ad348fe306911ac4d765911f043d4c32fa1db1c47af9ad0bde0eee58c5"
+    },
+    {
+      "id": "fischler1981-ransac",
+      "cacheFile": "docs/papers/.cache/fischler1981-ransac.pdf",
+      "cacheHash": "4e9b54d87b08fe5a998339b543f532b08b60ac1ee91dbc408a9694c384a85969"
+    },
+    {
+      "id": "raguram2013-usac",
+      "cacheFile": "docs/papers/.cache/raguram2013-usac.txt",
+      "cacheHash": "5cf57a4a447b27b22ac7152ef02b37a79e25f27eba00099e80ec5da314a251b4"
+    },
+    {
+      "id": "raguram2013-usac",
+      "cacheFile": "docs/papers/.cache/raguram2013-usac.pdf",
+      "cacheHash": "230a67050e66554b83eecff71e6d32853db483d93e15995ca48337891e7a6c65"
+    },
+    {
+      "id": "barath2019-magsac",
+      "cacheFile": "docs/papers/.cache/barath2019-magsac.txt",
+      "cacheHash": "a55f472c48d4fa2a56e9e96678299d5616d018a2ecbb33c7d0e0a220c5f3b9a2"
+    },
+    {
+      "id": "barath2019-magsac",
+      "cacheFile": "docs/papers/.cache/barath2019-magsac.pdf",
+      "cacheHash": "fdcd5a3f1d368d2dd74772d622367e710d912de5384f7c616e908e1c901e3ff5"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 47,
+    "derived": 3,
+    "mismatch": 5,
+    "not-in-source": 2,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "RANSAC extension that corrects the false assumption that a minimal-sample model is consistent with all inliers",
+      "sourceQuote": "it is assumed that a model with parameters computed from an uncontaminated",
+      "sourceLocator": "§1 Introduction, p.2",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "by running a local optimization step on every new best hypothesis",
+      "sourceQuote": "step is carried out only if a new maximum in the number of inliers from the current",
+      "sourceLocator": "§2, p.3",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "using no additional input information beyond what standard RANSAC requires",
+      "sourceQuote": "The improvement proposed in this paper requires no extra input information or prior",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Reduce the number of samples RANSAC needs ... and improve the quality of the returned model",
+      "sourceQuote": "consequently speeds up the RANSAC procedure by allowing its earlier termination, but",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Let $\\eta$ denote the probability of having missed the full inlier set after $k$ samples.",
+      "sourceQuote": "becomes low, i.e. the probability η of missing a set of inliers of size I within k samples",
+      "sourceLocator": "§2, p.2",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Let $P_I$ denote the probability that an $m$-point minimal sample is entirely outlier-free, and $\\varepsilon = I/N$ the inlier fraction.",
+      "sourceQuote": "Symbol PI stands for the probability, that an uncontaminated sample of size m is",
+      "sourceLocator": "§2, p.3 (and 'where ε is the fraction of inliers ε = I/N')",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "$K$ a threshold multiplier used by the iterative local-optimization variant",
+      "sourceQuote": "Take all data points with error smaller that K · θ and use linear algorithm",
+      "sourceLocator": "§3 method 3, p.4",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Let $I_k$ denote the inlier count of the $k$-th sampled hypothesis.",
+      "sourceQuote": "Calculate the number of inliers Ik , i.e. the data points their error is smaller",
+      "sourceLocator": "Algorithm 1 step 3, §2, p.3",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "$\\eta = (1 - P_I)^k$",
+      "sourceQuote": "η = (1 − PI )k .",
+      "sourceLocator": "Eq. (1), §2, p.2 (confirmed on PDF)",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "$P_I = \\binom{I}{m}\\Big/\\binom{N}{m} \\approx \\varepsilon^m$",
+      "sourceQuote": "≈ εm ,",
+      "sourceLocator": "Eq. (2), §2, p.3 (PDF render shows P_I = C(I,m)/C(N,m) = prod (I-j)/(N-j) ≈ ε^m)",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "This implicitly assumes a model fit from one uncontaminated minimal sample is consistent with all $I$ inliers — an assumption that \"rarely holds in practice,\"",
+      "sourceQuote": "rarely holds in practice",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "since minimal-sample model estimates are themselves noisy",
+      "sourceQuote": "minimal sets, the influence of noise is not negligible, and the set of correspondences the",
+      "sourceLocator": "§2, p.3",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "The per-sample inlier count behaves as a random variable whose $k$-th draw has probability $1/k$ of being a new running maximum",
+      "sourceQuote": "function is the same for all samples, so the probability that k-th sample will be the best",
+      "sourceLocator": "§2, p.3",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "$\\sum_{i=1}^{k} \\frac{1}{i} \\le \\log k + 1$",
+      "sourceQuote": "dx + 1 = log k + 1.",
+      "sourceLocator": "§2, p.3 (confirmed on PDF: sum 1/x ≤ ∫_1^k 1/x dx + 1 = log k + 1)",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "local optimization runs $O(\\log k)$ times over a full run — asymptotically negligible against $k$ total samples",
+      "sourceQuote": "optimization is applied at most log k times, where k is the number of samples drawn. In",
+      "sourceLocator": "§1 contributions, p.2",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Procedure steps 1-2: draw a minimal sample $S_m$ and estimate model parameters; count inliers $I_k$ under threshold $\\theta$",
+      "sourceQuote": "1. Select a random sample of the minimum number of data points Sm .",
+      "sourceLocator": "Algorithm 1, §2, p.3",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "If $I_k$ exceeds every previous $I_j$ ($j < k$), run a local optimization step and retain the result only if it improves on the current best.",
+      "sourceQuote": "tion. Store the best model.",
+      "sourceLocator": "Algorithm 1 step 4, §2, p.3",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Recompute $\\eta$ via the standard termination criterion; repeat from step 1 until $\\eta$ falls below the target.",
+      "sourceQuote": "Repeat until the probability of finding better solution falls under predefined threshold, as in (1):",
+      "sourceLocator": "Algorithm 1 header, §2, p.3",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Five local-optimization variants are compared ... 1. Standard — no local optimization (baseline RANSAC).",
+      "sourceQuote": "1. Standard. The standard implementation of RANSAC without any local optimization.",
+      "sourceLocator": "§3, p.4",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Simple — collect all points with error below $\\theta$ under the minimal-sample model and re-fit by a non-minimal linear algorithm.",
+      "sourceQuote": "2. Simple. Take all data points with error smaller than θ and use a linear algorithm to",
+      "sourceLocator": "§3 method 2, p.4",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Iterative — collect points with error below $K\\theta$ (a looser threshold), re-fit, then shrink the threshold toward $\\theta$ and repeat.",
+      "sourceQuote": "to compute new model parameters. Reduce the threshold and iterate until the threshold",
+      "sourceLocator": "§3 method 3, p.4",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Inner RANSAC — run a fresh, smaller RANSAC restricted to the $I_k$ inlier points of the current best model ... verified against the full data set.",
+      "sourceQuote": "New models are verified against whole set of data points. As the sampling is running on",
+      "sourceLocator": "§3 method 4, p.4",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "non-minimal inner samples of size $\\min(I_k/2, 14)$ for epipolar geometry or $\\min(I_k/2, 12)$ for homography",
+      "sourceQuote": "In our experiments the size of samples are set to min(Ik /2, 14) for epipolar geometry",
+      "sourceLocator": "§3 method 4, p.4",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "repeated 10 times",
+      "sourceQuote": "The number of repetitions is set to ten in the experiments presented.",
+      "sourceLocator": "§3 method 4, p.4",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Inner RANSAC with iteration — method 4, with each inner-RANSAC sample additionally refined by method 3's threshold-shrinking re-fit.",
+      "sourceQuote": "ference being that each sample of the inner RANSAC is processed by method 3.",
+      "sourceLocator": "§3 method 5, p.4",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "lo_ransac_step: counts inliers of the minimal-sample model and returns None when `inliers.len() <= best_inliers`, invoking local optimization only on a new best (Algorithm 1, §2)",
+      "sourceQuote": "If new maximum has occurred (Ik > Ij for all j < k), run local optimiza-",
+      "sourceLocator": "Algorithm 1 step 4, §2, p.3",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Reported speed-up is \"two to three fold\" with 10–20% more inliers than standard RANSAC",
+      "sourceQuote": "the speed-up achieved is two to three fold and the quality of the solution (measured by",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "across five two-view-geometry experiments",
+      "sourceQuote": "Five experiments are presented in this section, all of them on publicly available data,",
+      "sourceLocator": "§4, p.5",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Method 5's efficiency ratio (actual samples over the theoretically expected count) is close to 1.0 — for example 1.01 on one experiment and 1.16 on another",
+      "sourceQuote": "eff 3.35 1.79 1.12 1.02 1.01",
+      "sourceLocator": "Table 2, row A eff (B eff row ends in 1.16), p.7",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Local optimization is invoked at most $O(\\log k)$ times per run; the empirical invocation count stays below the $\\log k$ bound across all tested experiments and methods.",
+      "sourceQuote": "and experimentally verified that the number of local optimization steps is lower than",
+      "sourceLocator": "§5 Conclusions and Table 3, p.7-8",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Non-iterative re-fitting alone (methods 2 and 4) underperforms its iterative counterpart (methods 3 and 5, respectively) with no compensating time saving.",
+      "sourceQuote": "to methods with iteration (3 and 5 respectively) without any time saving advantage.",
+      "sourceLocator": "§4, p.8",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Method 5's inner resampling is a liability when the inlier fraction is high and the total correspondence count is low ... method 3 was faster in that regime in one of the five reported experiments.",
+      "sourceQuote": "total) as could be seen in experiment A (61 % of inliers out of 94 correspondences). In",
+      "sourceLocator": "§4, p.6 ('In this case, method 3 was the fastest.')",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "The modification \"makes no new assumptions about the data\" and is explicitly compatible with (not competing against) other RANSAC extensions such as MLESAC, R-RANSAC, and NAPSAC",
+      "sourceQuote": "knowledge, and it does not interfere with other modifications of the algorithm, the MLE -",
+      "sourceLocator": "§1, p.2 (abstract: 'makes no new assumptions about the data')",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "USAC incorporates LO-RANSAC's local optimization as its pluggable stage-4 module",
+      "sourceQuote": "3.5 Model Refinement (Stage 4)",
+      "sourceLocator": "§3.5 and §4.4 ('For refining the current best model, we use the Lo-RANSAC approach')",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Table 2: experiment B inlier count 23.3→25.7, samples 90,816→39,886, time 3.911s→1.731s (standard→method 5)",
+      "sourceQuote": "B sam 90816 63391 49962 44016 39886",
+      "sourceLocator": "Table 2 row B, p.7",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "experiment C: 6.5 average invocations vs a $\\log(\\text{avg. samples})=9.2$ bound",
+      "sourceQuote": "C 7.7 10.1 6.8 9.7 6.5 9.4 6.7 9.3 6.5 9.2",
+      "sourceLocator": "Table 3, p.8",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "MAGSAC removes the need to tune a fixed inlier threshold θ by marginalising the RANSAC quality function over an unknown noise scale σ ∈ [0, σmax] (table: 'marginalised over σ ∈ [0, σmax], no fixed threshold')",
+      "sourceQuote": "σ ∼ U(0, σmax )",
+      "sourceLocator": "§3.1, Eq. 2, p.3",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "at the cost of $d = 10$ per-hypothesis model re-fits in its σ-consensus loop (table: '$O(d)=O(10)$ model re-fits per sampled hypothesis')",
+      "sourceQuote": "drops to d from K, where d ≪ K. In the experiments, d",
+      "sourceLocator": "§4.1, p.4 ('was set to 10')",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "and reports it is the slowest method of those compared when the noise level is low ($\\sigma < 0.3$ px)",
+      "sourceQuote": "slowest on the easy scenes, i.e. when the noise σ < 0.3",
+      "sourceLocator": "§5.1, Fig. 3(d), p.6",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Best regime — MAGSAC: unknown or scene-varying noise scale; high outlier ratio",
+      "sourceQuote": "RANSAC variants in case of high outlier ratio.",
+      "sourceLocator": "§6 Conclusion, p.8; Fig. 1 caption context ('σ varies scene-by-scene')",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Direct empirical comparison — LO-RANSAC: included as a baseline in MAGSAC's own benchmark table",
+      "sourceQuote": "The compared algorithms are: RANSAC, MSAC, LO-",
+      "sourceLocator": "§5, p.5; Table 1 column LO-RSC",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "MAGSAC: wins average error on most of the compared dataset blocks; third on one block by a 0.03 px margin",
+      "sourceQuote": "was the third best for AdelaideRMF dataset by a small mar-",
+      "sourceLocator": "§5.2 and Table 1, p.7",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Choose MAGSAC ... when geometric accuracy on real data is the primary metric",
+      "sourceQuote": "the-art in terms of geometric accuracy on publicly available",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "or when the outlier ratio is high enough that σ-consensus's iteration-count reduction outweighs its per-hypothesis cost",
+      "sourceQuote": "quiring significantly fewer iterations than the others. Plots",
+      "sourceLocator": "§5.1, p.6; §6 'often faster than other RANSAC variants in case of high outlier ratio'",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "O. Chum, J. Matas, J. Kittler. Locally Optimized RANSAC. DAGM 2003",
+      "sourceQuote": "[3] O. Chum, J. Matas, and J. Kittler. Locally optimized",
+      "sourceLocator": "MAGSAC references [3] ('In Joint Pattern Recognition Symposium. Springer, 2003')",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "relation feeds_into raguram-usac (confidence high)",
+      "sourceQuote": "For refining the current best model, we use the Lo-",
+      "sourceLocator": "USAC §4.4 (and §3.5 'Model Refinement (Stage 4)', §3.5.1 'Local Optimization')",
+      "sourceId": "raguram2013-usac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "relation compared_with barath-magsac (confidence medium)",
+      "sourceQuote": "The compared algorithms are: RANSAC, MSAC, LO-",
+      "sourceLocator": "MAGSAC §5 and Table 1",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c003",
+      "claim": "reaching the same termination guarantee in two to three times fewer samples",
+      "sourceQuote": "A sam 383 205 129 117 115",
+      "sourceLocator": "Table 2, p.7",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true,
+      "note": "Sample ratio standard/method 5 from Table 2: A 383/115=3.33, B 90816/39886=2.28, C 25205/9916=2.54, D 8652/3316=2.61, E 12042/5254=2.29, i.e. 2.3-3.3x fewer samples. Correct. (The abstract's 'two to three fold' refers to speed-up; in experiment A method 5 is not faster in time: 0.018 s vs 0.019 s.)"
+    },
+    {
+      "id": "c034",
+      "claim": "against standard RANSAC's 2.63–3.35 on the same experiments",
+      "sourceQuote": "eff 2.63 1.84 1.45 1.27 1.16",
+      "sourceLocator": "Table 2, eff rows, column 1, p.7",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true,
+      "note": "Column-1 eff values A-E: 3.35, 2.63, 2.85, 3.01, 3.14 → range 2.63-3.35. Correct. (Text rounds it to '2.5 – 3.3 times'.)"
+    },
+    {
+      "id": "c046",
+      "claim": "because σ-consensus runs on every minimal-sample model rather than only the current best",
+      "sourceQuote": "The MAGSAC procedure polishing every estimated",
+      "sourceLocator": "§4.3, Alg. 2, p.5",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true,
+      "note": "The paper does not give this cause for the low-noise slowdown, but it follows from Alg. 2 (σ-consensus on every validated minimal-sample model) and §4.1 ('plain MAGSAC would apply least-squares fitting a number of times'). Reasonable inference; SPRT validation skips some models."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c023",
+      "claim": "Restricting the first re-fit to points already close to a sample-consistent model excludes leverage points that would otherwise corrupt a naive iteratively-reweighted least-squares pass over the whole data set.",
+      "location": "## Procedure, variant 3",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "first estimate model parameters from all data by least squares minimization, then re-",
+      "sourceLocator": "§3 Observation 2, p.5",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true,
+      "note": "Leverage-point rationale matches ('In local optimization method 3 there are no leverage points'), but the page names the naive scheme 'iteratively-reweighted least-squares'. The source describes a pseudo-robust scheme that fits least squares to all data, removes the points with the biggest residual and repeats (iterative trimming), not reweighting.",
+      "proposedFix": "Replace 'a naive iteratively-reweighted least-squares pass over the whole data set' with 'a naive scheme that fits least squares to all the data and iteratively removes the largest-residual points'.",
+      "resolution": null
+    },
+    {
+      "id": "c029",
+      "claim": "`let refined = optimizer.refine(&sample_model, points, &inliers, theta).unwrap_or(sample_model); Some((refined, inliers))`",
+      "location": "# Implementation, lo_ransac_step return",
+      "verdict": "mismatch",
+      "category": "code",
+      "sourceQuote": "consequently speeds up the RANSAC procedure by allowing its earlier termination, but",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true,
+      "note": "The function returns the refined model paired with the inlier set of the UNREFINED minimal-sample model. The caller's best inlier count (the I that drives the termination criterion Eq. 1) therefore never reflects the inliers gained by local optimization, which is the mechanism by which LO-RANSAC terminates earlier. It also never checks that the refined model improves on the sample model, although the page's step 3 says the result is retained 'only if it improves on the current best'.",
+      "proposedFix": "After refine, recompute the inlier set of `refined` under theta, keep `refined` only if its inlier count is >= that of `sample_model`, and return that model's inlier set.",
+      "resolution": null
+    },
+    {
+      "id": "c030",
+      "claim": "LocalOptimizer::refine doc: \"Draw a non-minimal inner sample from `inliers`, refit, and shrink the acceptance threshold toward `theta` across `rounds` passes.\"",
+      "location": "# Implementation, trait LocalOptimizer",
+      "verdict": "mismatch",
+      "category": "code",
+      "sourceQuote": "Take all data points with error smaller that K · θ and use linear algorithm",
+      "sourceLocator": "§3 method 3, p.4",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true,
+      "note": "The doc comment refers to a `rounds` parameter that the signature does not have, and the method-3 shrink needs a starting multiplier K (start at K·θ) that is neither a parameter nor mentioned. The snippet's interface is internally inconsistent with the method 5 it claims to implement (it could only work if K, rounds and the inner-RANSAC repetition count live inside the implementor, which the doc does not say).",
+      "proposedFix": "Remove the reference to `rounds`, or document that K, the number of shrink steps and the inner-RANSAC repetition count (10) are fields of the implementor.",
+      "resolution": null
+    },
+    {
+      "id": "c044",
+      "claim": "MAGSAC's own applicability note names LO-RANSAC directly as the faster alternative \"for tight-threshold well-calibrated setups\"",
+      "location": "## When to choose LO-RANSAC over MAGSAC, para 1",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": null,
+      "note": "The quoted phrase does not occur in the MAGSAC cache (grep for 'well-calibrated'/'tight' finds nothing), and MAGSAC never names LO-RANSAC as a faster alternative for any regime. Its only speed statement is that MAGSAC is slowest on easy scenes (σ < 0.3 px) in the synthetic test, and fastest thereafter.",
+      "proposedFix": "Delete the quoted 'applicability note'; state only that MAGSAC's synthetic timing (Fig. 3d) shows MAGSAC slowest when σ < 0.3 px.",
+      "resolution": null
+    },
+    {
+      "id": "c047",
+      "claim": "Best regime (per MAGSAC's own comparison) — LO-RANSAC: well-calibrated threshold, tight compute budget, easy (low-noise) scenes",
+      "location": "## When to choose LO-RANSAC over MAGSAC, table",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": null,
+      "note": "MAGSAC's comparison supports only that MAGSAC is slowest when σ < 0.3 px (synthetic). It does not identify a 'well-calibrated threshold' or 'tight compute budget' regime where LO-RANSAC is preferable; all methods in Table 1 use the same fixed thresholds from Lebeda et al.",
+      "proposedFix": "Drop 'per MAGSAC's own comparison' or reduce the cell to 'low-noise scenes (MAGSAC slowest at σ < 0.3 px)'.",
+      "resolution": null
+    },
+    {
+      "id": "c049",
+      "claim": "Final refit — LO-RANSAC: least-squares or IRWLS re-fit on a non-minimal sample",
+      "location": "## When to choose LO-RANSAC over MAGSAC, table",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "2. Simple. Take all data points with error smaller than θ and use a linear algorithm to",
+      "sourceLocator": "§3, p.4",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true,
+      "note": "LO-RANSAC's local optimization uses linear least-squares re-fits (with threshold shrinking in method 3) and inner RANSAC on non-minimal samples; it never uses IRWLS. Iteratively reweighted least squares is USAC-1.0's implementation choice ('inner-RANSAC approach, coupled with an iterative reweighted least squares procedure', USAC §4.4).",
+      "proposedFix": "Replace with 'linear least-squares re-fit on inliers / non-minimal inner samples, with iterative threshold shrinking'.",
+      "resolution": null
+    },
+    {
+      "id": "c050",
+      "claim": "Final refit — MAGSAC: weighted least squares (IRLS) on marginal-likelihood weights",
+      "location": "## When to choose LO-RANSAC over MAGSAC, table",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "obtained by weighted least-squares fitting where the weights",
+      "sourceLocator": "Abstract; Alg. 1 line 14, p.5",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true,
+      "note": "MAGSAC (2019) does one weighted least-squares fit with weights from marginalising the inlier likelihood over σ (Alg. 1 line 14). It is not iteratively reweighted, so the '(IRLS)' label is wrong.",
+      "proposedFix": "Drop '(IRLS)': 'single weighted least-squares fit with σ-marginalised inlier-likelihood weights'.",
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "batch 3, first pass"
+}

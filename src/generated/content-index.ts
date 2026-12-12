@@ -384,10 +384,10 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     "slug": "colmap",
     "frontmatter": {
       "title": "COLMAP",
-      "summary": "Incremental structure-from-motion pipeline for unordered, uncalibrated image collections, replacing four stages of the classical incremental pipeline — scene-graph verification, next-best-view selection, multi-view triangulation, and bundle adjustment — with more robust and efficient variants.",
+      "summary": "Incremental structure-from-motion pipeline for unordered, uncalibrated image collections, replacing four stages of the classical incremental pipeline — scene-graph augmentation, next-best-view selection, multi-view triangulation, and bundle adjustment — with more robust and efficient variants.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 5,
+      "readingTimeMinutes": 6,
       "access": "public",
       "prerequisites": [
         "feature-matching",
@@ -413,7 +413,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
             "src/colmap/controllers/incremental_pipeline.cc"
           ]
         },
-        "notes": "§4.1 scene-graph augmentation: homography-inlier ratio $N_H/N_F < H_F$\nflags a general (non-planar, non-panoramic) scene; essential-matrix\ninlier ratio $N_E/N_F > E_F$ flags a calibrated pair, in which case the\nmedian triangulation angle $\\alpha_m$ distinguishes panoramic (pure\nrotation) from planar-scene pairs; watermark/timestamp/frame pairs are\ndropped when $N_S/N_F > S_F \\lor N_S/N_E > S_E$. §4.2 next-best-view\nscore: image discretised into a $K_l \\times K_l$ grid per pyramid level\n$l$, $K_l = 2^l$, each newly-covered cell adds weight $w_l = K_l^2$.\n§4.3 recursive RANSAC triangulation over a feature track with unknown\ninlier ratio $\\varepsilon$: two-view DLT triangulation (Eq. 2),\ntriangulation-angle acceptance $\\cos\\alpha$ (Eq. 3), cheirality test\n(Eq. 4), reprojection-error threshold (Eq. 5); consensus set removed\nand procedure recurses, stopping once the residual track has fewer than\n3 elements. §4.4-4.5 bundle adjustment: reprojection-error objective\nwith Cauchy loss (Eq. 1); local BA after each registration plus\nperiodic global BA; iterative BA/re-triangulation/filtering loop;\nredundant-view mining groups highly overlapping images by\nvisibility-vector Jaccard similarity (Eq. 6) into a single group-local\npose, grouped-BA cost (Eq. 7). Table 1 (17 datasets, 144,953 images):\naverage reprojection error 0.68 px (Alamo) vs 1.47 (Theia), 2.29\n(Bundler), 0.70 (VisualSFM); more than 50x faster than Bundler, slightly\nslower than VisualSFM. Quad ground-truth pose accuracy: 0.85 m (Ours)\nvs 1.16 m (DISCO), 1.01 m (Bundler), 0.89 m (VisualSFM). Redundant-view\nmining trade-off: reprojection error 0.26→0.27→0.28→0.29 px as the\noverlap threshold $V$ drops 1.0→0.6→0.3→0.1, with 5%/14%/32% runtime\nsavings.\n"
+        "notes": "§4.1 scene-graph augmentation: homography-inlier ratio $N_H/N_F < H_F$\nflags a general (non-planar, non-panoramic) scene; essential-matrix\ninlier ratio $N_E/N_F > E_F$ flags a calibrated pair, in which case\n(with $N_H/N_F < H_F$) the median triangulation angle $\\alpha_m$ distinguishes panoramic (pure\nrotation) from planar-scene pairs; watermark/timestamp/frame pairs are\ndropped when $N_S/N_F > S_F \\lor N_S/N_E > S_E$. §4.2 next-best-view\nscore: image discretised into a $K_l \\times K_l$ grid per pyramid level\n$l$, $K_l = 2^l$, each newly-covered cell adds weight $w_l = K_l^2$.\n§4.3 recursive RANSAC triangulation over a feature track with unknown\ninlier ratio $\\varepsilon$: two-view DLT triangulation (Eq. 2),\ntriangulation-angle acceptance $\\cos\\alpha$ (Eq. 3), cheirality test\n(Eq. 4), reprojection-error threshold for consensus-set membership\n(Eq. 5); consensus set removed and procedure recurses, stopping once\nthe latest consensus set has fewer than 3 elements. §4.4-4.5 bundle adjustment: reprojection-error objective\nwith Cauchy loss (Eq. 1); local BA after each registration plus\nperiodic global BA; iterative BA/re-triangulation/filtering loop;\nredundant-view mining groups highly overlapping images by\nvisibility-vector Jaccard similarity (Eq. 6) into a single group-local\npose, grouped-BA cost (Eq. 7). Table 1 (17 datasets, 144,953 images):\naverage reprojection error 0.68 px (Alamo) vs 1.47 (Theia), 2.29\n(Bundler), 0.70 (VisualSFM); more than 50x faster than Bundler, slightly\nslower than VisualSFM. Quad ground-truth pose accuracy: 0.85 m (Ours)\nvs 1.16 m (DISCO), 1.01 m (Bundler), 0.89 m (VisualSFM). Redundant-view\nmining trade-off: reprojection error 0.26→0.27→0.28→0.29 px as the\noverlap threshold $V$ drops 1.0→0.6→0.3→0.1, with 5%/14%/32% runtime\nsavings.\n"
       },
       "date": "2026-09-15",
       "year": 2016
@@ -685,7 +685,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "type": "compared_with",
           "target": "hartley-projective-rectification",
           "confidence": "high",
-          "caution": "Requires known projection matrices; the 1999 uncalibrated methods need only F."
+          "caution": "Requires known projection matrices; the 1999 uncalibrated methods need only F or point correspondences."
         }
       ],
       "tags": [
@@ -859,7 +859,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         "references": [
           "he2016-resnet"
         ],
-        "notes": "Closed-form bird's-eye-view homography H = R_align * T_scene * K*R_tilt*K^-1\n* R_roll (eq. 6), built from two CNN-regressed entities: the vertical\nvanishing point v_z and the horizon line h. K recovered from h = omega*v_z,\nomega = (K K^T)^-1 (eq. 4). Roll theta_z = atan2(-a, b) from horizon\na*x + b*y + c = 0; tilt theta_x = pi/2 - atan(v_z/f). CNN\nregression-by-classification: 4 bounded scalars, b = 500 bins, top c = 11\nweighted average. At-infinity-safe regression target via stereographic-sphere\nprojection onto a disc of radius r. No DLT/SVD/RANSAC homography solve.\n"
+        "notes": "Closed-form bird's-eye-view homography H = R_align * T_scene * K*R_tilt*K^-1\n* R_roll (eq. 6), built from two CNN-regressed entities: the vertical\nvanishing point v_z and the horizon line h. K recovered from h = omega*v_z,\nomega = (K K^T)^-1 (eq. 4). Roll theta_z = atan(-a/b) from horizon\na*x + b*y + c = 0; tilt theta_x = pi/2 - atan(v_z/f). CNN\nregression-by-classification: 4 bounded scalars, b = 500 bins, top c = 11\nweighted average. At-infinity-safe regression target via stereographic-sphere\nprojection onto a disc of radius r. No DLT/SVD/RANSAC homography solve.\n"
       },
       "date": "2026-05-17",
       "year": 2019
@@ -1040,10 +1040,10 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     "slug": "hartley-projective-rectification",
     "frontmatter": {
       "title": "Hartley Projective Rectification",
-      "summary": "Computes a rectifying homography pair from the fundamental matrix alone, sending the epipole to infinity with a quasi-affine perspectivity and fixing the matching transform by least-squares disparity minimisation.",
+      "summary": "Computes a rectifying homography pair from the fundamental matrix and the point correspondences, sending the epipole to infinity with a perspectivity that is locally rigid near a chosen point (and quasi-affine on the view window when the epipole is far enough outside it) and fixing the matching transform by least-squares disparity minimisation.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 8,
+      "readingTimeMinutes": 9,
       "access": "public",
       "prerequisites": [
         "stereo-rectification",
@@ -1369,7 +1369,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     "slug": "longuet-higgins-eight-point",
     "frontmatter": {
       "title": "Longuet-Higgins Linear Eight-Point Algorithm",
-      "summary": "1981 closed-form linear method for relative orientation of two viewpoints from eight calibrated point correspondences, introducing the bilinear epipolar constraint x'^T Q x = 0 and the matrix Q = R·skew(T) later known as the essential matrix. Superseded for practical use by Hartley's 1997 normalised eight-point algorithm.",
+      "summary": "1981 closed-form linear method for relative orientation of two viewpoints from eight calibrated point correspondences, introducing the bilinear epipolar constraint x'^T Q x = 0 and the matrix Q = R·skew(T) later known as the essential matrix. In modern practice the linear solve is preceded by Hartley's 1997 coordinate normalisation.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 4,
@@ -1400,7 +1400,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         "references": [
           "hartley1997-eight-point"
         ],
-        "notes": "Linear 8-point method for the essential matrix Q = R·S, where S is the\nskew-symmetric matrix of the unit-norm translation T. Eq. 12 of the paper\ngives the bilinear constraint x'^T Q x = 0; Eq. 13 supplies one linear\nequation per correspondence; eight correspondences determine the ratios\nof Q's nine entries. Translation magnitude is fixed by tr(Q^T Q) = 2\n(Eq. 16). Rotation is recovered from W_α = Q_α × T via R_α = W_α + W_β × W_γ\n(Eq. 27). Six-step algorithm given at the end of the paper. Inputs are\ncalibrated projective coordinates x = X_1/X_3 (Eq. 1), so the conditioning\nproblem that Hartley 1997 addresses for raw pixel coordinates does not\narise within the original setting.\n"
+        "notes": "Linear 8-point method for the essential matrix Q = R·S, where S is the\nskew-symmetric matrix of the unit-norm translation T. Eq. 12 of the paper\ngives the bilinear constraint x'^T Q x = 0; Eq. 13 supplies one linear\nequation per correspondence; eight correspondences determine the ratios\nof Q's nine entries. Translation is fixed to unit length by convention\n(Eq. 6); the resulting tr(Q^T Q) = 2 (Eq. 16) normalises the scale of Q. Rotation is recovered from W_α = Q_α × T via R_α = W_α + W_β × W_γ\n(Eq. 27). Six-step algorithm given at the end of the paper. Inputs are\ncalibrated projective coordinates x = X_1/X_3 (Eq. 1).\n"
       },
       "date": "2026-05-10",
       "year": 1981
@@ -1413,7 +1413,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Computes a rectifying homography pair from a known fundamental matrix by factoring each homography as shearing × similarity × projective, choosing the projective component to minimize image distortion.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 8,
+      "readingTimeMinutes": 9,
       "access": "public",
       "prerequisites": [
         "stereo-rectification",
@@ -1425,7 +1425,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "type": "compared_with",
           "target": "pollefeys-polar-rectification",
           "confidence": "high",
-          "caution": "The decomposition still sends the epipole to infinity, so an epipole inside the image forces cropping; polar rectification avoids it."
+          "caution": "Homography rectification fails for an epipole inside the image (infinitely large image) and gives very large images when it is near; polar rectification handles both."
         }
       ],
       "tags": [
@@ -1492,7 +1492,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     "slug": "barath-magsac",
     "frontmatter": {
       "title": "MAGSAC: Marginalising Sample Consensus",
-      "summary": "Robust estimator that eliminates the user-tuned inlier threshold by treating the noise scale σ as a random variable on [0, σ_max] and marginalising the RANSAC quality function over σ; the final model is a weighted least-squares fit using marginal-likelihood weights via iteratively reweighted least squares (σ-consensus).",
+      "summary": "Robust estimator that eliminates the user-tuned inlier threshold by treating the noise scale σ as a random variable on [0, σ_max] and marginalising the RANSAC quality function over σ; the final model is a single weighted least-squares fit using σ-marginalised point weights (σ-consensus).",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 6,
@@ -1508,7 +1508,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "domain": "geometry",
       "sources": {
         "primary": "barath2019-magsac",
-        "notes": "σ-consensus replaces the user-tuned inlier threshold ε with a noise-scale\nupper bound σ_max (10 px in all experiments) and a uniform prior on σ.\nMarginalised quality $Q^*(\\theta, P) = (1/\\sigma_\\mathrm{max}) \\int_0^{\\sigma_\\mathrm{max}} Q(\\theta, \\sigma, P)\\,d\\sigma$\n(Eq. 2) is approximated on a grid of $d = 10$ uniform partitions. For\n$\\chi^2(4)$ residuals (2D point correspondences), the per-σ inlier\nthreshold is $\\tau(\\sigma) = 3.64\\,\\sigma$ (0.95 quantile). Final model\nis weighted least-squares via IRLS on the per-point marginal-likelihood\nweights (Alg. 1, line 14). SPRT pre-screen with $\\tau_\\mathrm{ref} = 1$ px\nis reused from USAC for cheap rejection.\n"
+        "notes": "σ-consensus replaces the user-tuned inlier threshold ε with a noise-scale\nupper bound σ_max (10 px in all experiments) and a uniform prior on σ.\nMarginalised quality $Q^*(\\theta, P) = (1/\\sigma_\\mathrm{max}) \\int_0^{\\sigma_\\mathrm{max}} Q(\\theta, \\sigma, P)\\,d\\sigma$\n(Eq. 2) is approximated on a grid of $d = 10$ uniform partitions. For\n$\\chi^2(4)$ residuals (2D point correspondences), the per-σ inlier\nthreshold is $\\tau(\\sigma) = 3.64\\,\\sigma$ (0.99 quantile; the paper allows the 0.95 or 0.99 quantile). Final model\nis a single weighted-least-squares fit on the per-point marginal-likelihood\nweights (Alg. 1, line 14). SPRT pre-screen with $\\tau_\\mathrm{ref} = 1$ px\nis reused from USAC for cheap rejection.\n"
       },
       "date": "2026-05-03",
       "year": 2019
@@ -1544,7 +1544,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         "references": [
           "longuet-higgins1981-eight-point"
         ],
-        "notes": "Two-line fix to the Longuet-Higgins (1981) linear DLT for the\nfundamental matrix: translate each image's points to zero centroid,\nisotropically scale so the average distance to origin is √2, then\nrun the standard DLT, enforce rank 2 by SVD truncation, and\ndenormalise. Without normalisation, the design matrix A^T A has\ncondition number κ ~ 10^11–10^13 on typical 200×200 images;\nnormalisation drops κ to ~10^3–10^5 (Graph 1 of paper). Empirical\nfinding: the normalised linear method is \"almost indistinguishable\"\nfrom the optimal iterative gold-standard estimator at n ≥ 10\ncorrespondences, while running ~20× faster (§7.3, §8). The same\nnormalisation argument applies to the homography DLT.\n"
+        "notes": "Two-line fix to the Longuet-Higgins (1981) linear eight-point\nalgorithm (introduced for the essential matrix, applied unchanged to\nthe fundamental matrix): translate each image's points to zero centroid,\nisotropically scale so the average distance to origin is √2, then\nrun the standard DLT, enforce rank 2 by SVD truncation, and\ndenormalise. Without normalisation, the design matrix A^T A has\ncondition number κ ~ 10^11–10^13 on the paper's 512×512 house images;\nnormalisation drops κ to ~10^3–10^5 (Graph 1). Empirical finding: in\nreconstruction error against noise, the normalised linear method is\n\"almost indistinguishable\" from the optimal iterative algorithm\n(§7.3, Graph 4), while running about 20× faster (§8).\n"
       },
       "date": "2026-05-02",
       "year": 1997
@@ -2133,7 +2133,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     "slug": "raguram-usac",
     "frontmatter": {
       "title": "USAC: Universal RANSAC Framework",
-      "summary": "Engineering decomposition of practical RANSAC into four pluggable stages — sampling (PROSAC), model verification (SPRT), local optimisation (LO-RANSAC), and degeneracy handling (DEGENSAC) — with a single reference C++ implementation (USAC-1.0) and an SPRT-corrected stopping criterion.",
+      "summary": "Unifying framework for practical RANSAC (stages 0–4); USAC-1.0 fills four modules — sampling (PROSAC), model verification (SPRT), degeneracy handling (DEGENSAC), and local optimisation (LO-RANSAC) — in a single reference C++ implementation, with an SPRT-corrected stopping criterion.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 8,
@@ -2155,7 +2155,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "domain": "geometry",
       "sources": {
         "primary": "raguram2013-usac",
-        "notes": "Unifying engineering framework over the RANSAC family. Decomposes\npractical RANSAC into four independently swappable stages:\n(1) sampling (PROSAC quality-ordered draws expanding to full set\nafter $T_N$); (2) verification (SPRT — Sequential Probability\nRatio Test, $\\Lambda_j = \\prod p(x_r|H_b)/p(x_r|H_g)$, Eq. 9 —\nrejects bad models early when $\\Lambda_j > A$); (3) degeneracy\nhandling (DEGENSAC — for fundamental matrix, detects ≥ 5 of 7\nminimal-sample correspondences related by a homography and runs\na model-completion step); (4) local optimisation (LO-RANSAC\ninner-loop with iteratively reweighted least-squares refit).\nSPRT-corrected stopping criterion (Eq. 13) at confidence $\\eta_0$\nand nonrandomness significance $\\gamma = 0.05$ (Eq. 12). Tested\ninlier-ratio range 10–92% across homography, fundamental, and\nessential matrix benchmarks. Reference open-source implementation\nis USAC-1.0.\n"
+        "notes": "Unifying engineering framework over the RANSAC family. The framework\nhas stages 0–4 (Fig. 1); USAC-1.0 fills four modules with\nindependently swappable variants:\n(1) sampling (PROSAC quality-ordered draws over a growing top-ranked\nset, covering the full set after $T_N$ samples); (2) verification (SPRT — Sequential Probability\nRatio Test, $\\Lambda_j = \\prod p(x_r|H_b)/p(x_r|H_g)$, Eq. 9 —\nrejects bad models early when $\\Lambda_j > A$); (3) degeneracy\nhandling (DEGENSAC — for fundamental matrix, detects ≥ 5 of 7\nminimal-sample correspondences related by a homography and runs\na model-completion step); (4) local optimisation (LO-RANSAC\ninner-loop with iteratively reweighted least-squares refit).\nSPRT-corrected stopping criterion (Eqs. 13, 15) at confidence $\\eta_0$;\nthe nonrandomness test (significance $\\psi = 0.05$, Eq. 12) belongs\nto the non-uniform-sampling stopping modification (§4.5.1). Tested\ninlier-ratio range 10–92% across homography, fundamental, and\nessential matrix benchmarks. Reference open-source implementation\nis USAC-1.0.\n"
       },
       "date": "2026-05-03",
       "year": 2013
@@ -3180,10 +3180,10 @@ export const modelPages: ModelIndexEntry[] = [
     "slug": "depth-anything-3",
     "frontmatter": {
       "title": "Depth Anything 3",
-      "summary": "A single plain-transformer model that predicts spatially consistent geometry — depth plus camera rays — from one to many images, with or without known poses, distilled from Depth Anything 2 via a unified depth-ray target.",
+      "summary": "A single plain-transformer model that predicts spatially consistent geometry — depth plus camera rays — from one to many images, with or without known poses, trained with pseudo-depth from a new synthetic-data teacher (DA3-Teacher, built on the Depth Anything 2 framework), via a unified depth-ray target.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 7,
+      "readingTimeMinutes": 8,
       "access": "public",
       "prerequisites": [
         "monocular-depth-estimation",
@@ -3625,7 +3625,7 @@ export const modelPages: ModelIndexEntry[] = [
           "type": "feeds_into",
           "target": "depth-anything-3",
           "confidence": "medium",
-          "caution": "DA3 inherits DUSt3R's pose-free feed-forward pointmap paradigm but is a distinct any-view model."
+          "caution": "DA3 inherits DUSt3R's pose-free feed-forward paradigm but replaces point maps with a depth-ray target."
         }
       ],
       "tags": [
@@ -5917,7 +5917,7 @@ export const modelPages: ModelIndexEntry[] = [
           "type": "generalized_by",
           "target": "depth-anything-3",
           "confidence": "medium",
-          "caution": "DA3 surpasses VGGT on the any-view benchmark (+44% pose, +25% geometry) and adds pose-conditioned input; VGGT remains a strong, widely-used feed-forward baseline."
+          "caution": "DA3 surpasses VGGT on the any-view benchmark (+35.7% pose, +23.6% geometry) and adds pose-conditioned input; VGGT remains a strong, widely-used feed-forward baseline."
         }
       ],
       "tags": [

@@ -1,0 +1,308 @@
+{
+  "slug": "longuet-higgins-eight-point",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "247cd9705515bbe9b87059453d493a82a0d69e608ad5b8cc125075ff6057689f",
+  "sources": [
+    {
+      "id": "longuet-higgins1981-eight-point",
+      "cacheFile": "docs/papers/.cache/longuet-higgins1981-eight-point.txt",
+      "cacheHash": "b5ef782994c6118cc9e8a5f52caa24028f22f6800036d3eed841096a704dc9ea",
+      "reason": "ocr_text_garbled: The .txt is OCR of a scanned Nature page: subscripts, Greek and equations are mangled; equations were confirmed on the PDF pages 1-2. The cache also contains the neighbouring unrelated Nature articles."
+    },
+    {
+      "id": "longuet-higgins1981-eight-point",
+      "cacheFile": "docs/papers/.cache/longuet-higgins1981-eight-point.pdf",
+      "cacheHash": "be313a97e6fc02f73e454c905f20d2acc086a09e840b992c69e94d786c9a5208",
+      "reason": "ocr_text_garbled: The .txt is OCR of a scanned Nature page: subscripts, Greek and equations are mangled; equations were confirmed on the PDF pages 1-2. The cache also contains the neighbouring unrelated Nature articles."
+    },
+    {
+      "id": "hartley1997-eight-point",
+      "cacheFile": "docs/papers/.cache/hartley1997-eight-point.txt",
+      "cacheHash": "aecce1194c3b2f6e868b0618d947b82efb5b2c56fb1230cfcbe61e3c9a36212c",
+      "reason": "source_version_mismatch: Cache is 'In Defence of the 8-point Algorithm' (R. Hartley, GE-Corporate R&D), the ICCV 1995 conference version; the index cites IEEE TPAMI 19(6):580-593, 1997."
+    },
+    {
+      "id": "hartley1997-eight-point",
+      "cacheFile": "docs/papers/.cache/hartley1997-eight-point.pdf",
+      "cacheHash": "2677b8165066f691b542170dd6c0c85e00b1ea735a729749f101b1739dc64a3d",
+      "reason": "source_version_mismatch: Cache is 'In Defence of the 8-point Algorithm' (R. Hartley, GE-Corporate R&D), the ICCV 1995 conference version; the index cites IEEE TPAMI 19(6):580-593, 1997."
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 29,
+    "derived": 0,
+    "mismatch": 1,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "1981 closed-form linear method for relative orientation of two viewpoints from eight calibrated point correspondences",
+      "sourceQuote": "the eight sets of image coordinates by a direct method which",
+      "sourceLocator": "p.133, introduction (Nature 293, 10 September 1981)",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "introducing the bilinear epipolar constraint x'^T Q x = 0",
+      "sourceQuote": "x,Q,.x, =0 (12)",
+      "sourceLocator": "Eq. 12, p.133",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "the matrix Q = R·skew(T) later known as the essential matrix",
+      "sourceQuote": "matrix was introduced by Longuet-Higgins in a now",
+      "sourceLocator": "Hartley, Sec. 1 Introduction",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "In modern practice the linear solve is preceded by Hartley's 1997 coordinate normalisation.",
+      "sourceQuote": "challenges that view, by showing that by preceding the",
+      "sourceLocator": "Hartley, Abstract",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Linear 8-point method for the essential matrix Q = R·S, where S is the skew-symmetric matrix of the unit-norm translation T.",
+      "sourceQuote": "where S is the skew-symmetric matrix",
+      "sourceLocator": "Eqs 6-8, p.133",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Eq. 13 supplies one linear equation per correspondence; eight correspondences determine the ratios of Q's nine entries.",
+      "sourceQuote": "The ratios of the nine unknowns Q,, can therefore be",
+      "sourceLocator": "Eq. 13, p.133",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Translation is fixed to unit length by convention (Eq. 6); the resulting tr(Q^T Q) = 2 (Eq. 16) normalises the scale of Q.",
+      "sourceQuote": "and it is convenient to adopt the length of the vector T as the unit",
+      "sourceLocator": "Eqs 6, 16, p.133-134; step (2)",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Rotation is recovered from W_α = Q_α × T via R_α = W_α + W_β × W_γ (Eq. 27).",
+      "sourceQuote": "R, = W.. + Wz x Wy (27)",
+      "sourceLocator": "Eqs 20, 27, p.134",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Six-step algorithm given at the end of the paper.",
+      "sourceQuote": "(6) Check that the forward coordinates X, and X3 of any",
+      "sourceLocator": "p.134, steps (1)-(6)",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Inputs are calibrated projective coordinates x = X_1/X_3 (Eq. 1)",
+      "sourceQuote": "The image coordinates of P in the two views may then be defined as",
+      "sourceLocator": "Eq. 1, p.133",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Given n ≥ 8 point correspondences ... recover the relative orientation (R, T) between the two viewpoints up to translation scale, and reconstruct the three-dimensional coordinates of every observed scene point.",
+      "sourceQuote": "eight or more visible Points may be obtained by the following",
+      "sourceLocator": "p.134, before the six steps",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "so eight correspondences determine Q by linear least squares",
+      "sourceQuote": "With more than 8 points, a linear least",
+      "sourceLocator": "Hartley, Sec. 1",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "In 1981 the dominant alternative for relative orientation was Thompson's 1959 five-point method, which required iterating the solution of five simultaneous third-order equations.",
+      "sourceQuote": "involves the iterative solution of five simultaneous third-order equations",
+      "sourceLocator": "p.133 introduction, ref. 1 (Thompson 1959)",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "the algebraic identity (X_λ − T_λ) ε_{λμσ} T_σ X_μ = 0, i.e. X_λ' Q_{λμ} X_μ = 0 (Eq. 11), collapses, on dividing by X_3 X_3', to a bilinear constraint x_λ' Q_{λμ} x_μ = 0",
+      "sourceQuote": "but because the quantity «,,,, is antisymmetric in every pair of its",
+      "sourceLocator": "Eqs 10-12, p.133",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "The translation vector is then recovered from the normalised Q^T Q = I − T T^T (using tr(Q^T Q) = 2 to fix scale via |T| = 1): its diagonal gives |T_i| and its off-diagonal entries the relative signs",
+      "sourceQuote": "(3) Obtain the magnitudes and the relative signs of the T,",
+      "sourceLocator": "Eq. 17 and step (3), p.134",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "the rotation matrix is recovered in closed form by treating each row of Q as the vector product Q_α = T × R_α and exploiting the orthogonality of the auxiliary vectors W_α = Q_α × T",
+      "sourceQuote": "W,=Q,xT (a = 1, 2,3) (20)",
+      "sourceLocator": "Eqs 18-27, p.134",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "ending with a cheirality test on the reconstructed forward coordinates that resolves the four-fold sign ambiguity",
+      "sourceQuote": "There are, in fact, four distinct solutions to the problem,",
+      "sourceLocator": "p.134, before step list; step (6)",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "degenerate configurations under which the linear system loses rank — four collinear points, seven coplanar points",
+      "sourceQuote": "as many as four of the points lie in a straight line, or if as many as",
+      "sourceLocator": "p.134, degenerate configurations paragraph",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "six points at the vertices of a regular hexagon, eight points at cube vertices",
+      "sourceQuote": "of a regular hexagon, or consists of eight points at the vertices of",
+      "sourceLocator": "p.134, degenerate configurations paragraph",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Applied directly to raw pixel coordinates of magnitude 100–1000, the same linear DLT has a condition number of 10^11–10^13",
+      "sourceQuote": "of the condition number of the linear equation set in",
+      "sourceLocator": "Hartley, Graph 1 (PDF p.7)",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "The same linear algorithm was already in use for the fundamental matrix (uncalibrated cameras); Hartley's 1997 normalised eight-point algorithm added the now-standard similarity-normalisation pre-conditioning step",
+      "sourceQuote": "and the 8-point algorithm is a frequently cited method",
+      "sourceLocator": "Hartley, Abstract and Sec. 1",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "translate each point set to zero centroid, isotropically scale to mean distance √2, run the same DLT, then denormalise",
+      "sourceQuote": "The points are then scaled isotropically so that",
+      "sourceLocator": "Hartley, Sec. 6.1 and Sec. 3 steps 1-3 (PDF p.5)",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "which drops the condition number by roughly eight orders of magnitude",
+      "sourceQuote": "improvement is approximately 108",
+      "sourceLocator": "Hartley, Graph 1 caption",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "brings the linear method to within experimental indistinguishability of iterative gold-standard estimators",
+      "sourceQuote": "algorithm is almost indistinguishable from the opti-",
+      "sourceLocator": "Hartley, Graph 4 discussion; Sec. 8",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Eq. 12 of this paper is the standard citation for the bilinear constraint x'^T E x = 0 (essential matrix).",
+      "sourceQuote": "matrix was introduced by Longuet-Higgins in a now",
+      "sourceLocator": "Hartley, Sec. 1 and ref. [7]",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "The positive-depth (cheirality) criterion for resolving the sign ambiguity, described in the closing paragraphs.",
+      "sourceQuote": "There are, in fact, four distinct solutions to the problem,",
+      "sourceLocator": "p.134, paragraph before the degenerate configurations; step (6)",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "H. C. Longuet-Higgins. A computer algorithm for reconstructing a scene from two projections. Nature 293(5828):133–135, 10 September 1981.",
+      "sourceQuote": "Nature Vol. 293 10 September 1981",
+      "sourceLocator": "page headers pp.133-135",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "E. H. Thompson. A rational algebraic formulation of the problem of relative orientation. Photogrammetric Record 3(14):152–159, 1959. The iterative five-point predecessor that Longuet-Higgins's linear method displaced for routine use.",
+      "sourceQuote": "1. Thomp E. H. Photog ic Record 3(14), 152-159 (1959).",
+      "sourceLocator": "p.135, ref. 1",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "the paper states it yields the most accurate results when the distance D between the centres of projection is not too small compared with their distances from the scene points (if the image coordinates are accurate to a few seconds of arc, depths are recovered with great accuracy out to about 10D, and up to 100D with adequate depth spread; p.134)",
+      "sourceQuote": "seconds of arc, the forward coordinates of the P; can be esti-",
+      "sourceLocator": "p.134, last paragraph",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [],
+  "findings": [
+    {
+      "id": "c032",
+      "claim": "R. I. Hartley. In Defense of the Eight-Point Algorithm. IEEE Transactions on Pattern Analysis and Machine Intelligence 19(6):580–593, 1997.",
+      "location": "References item 2; Historical context ('Hartley's 1997')",
+      "verdict": "unverifiable",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": null,
+      "note": "The cache is 'In Defence of the 8-point Algorithm' (GE-CRD affiliation, 8 short sections), i.e. the ICCV 1995 conference version, not the TPAMI 1997 journal paper; bibliographic details and any TPAMI-only content cannot be checked. All Hartley claims above were judged against the conference version.",
+      "proposedFix": "Cache the TPAMI 1997 version.",
+      "resolution": null
+    },
+    {
+      "id": "c034",
+      "claim": "relation generalized_by fundamental-matrix-eight-point (confidence high)",
+      "location": "frontmatter relations[0] (with quality: historical)",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "challenges that view, by showing that by preceding the",
+      "sourceLocator": "Hartley, Abstract; Sec. 1",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true,
+      "note": "Target's primary source taken to be hartley1997-eight-point (the resolver listed no separate related source for it). Hartley positions his method as the same 8-point algorithm 'preceded' by a normalisation (translation and scaling): that is an improvement of the same method, i.e. extended_by, not a generalisation. Rule A's strong form requires B to recover everything A recovers: Hartley computes F only and has none of LH's recovery of T and R (Eqs 14-27), structure (Eqs 28-32) or sign/cheirality resolution. The E-to-F step predates Hartley ('it has become customary to refer to the matrix so derived as the fundamental matrix'), so it is not his generalisation. generalized_by with confidence high (and the historical supersession it licenses) is not earned by the cached sources.",
+      "proposedFix": "Use { type: extended_by, target: fundamental-matrix-eight-point, confidence: high } with a caution that normalisation improves the linear solve while LH's decomposition is unaffected; reconsider quality: historical (or at least lower confidence to medium with a caution).",
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "batch 3, after fixes (targeted re-verification)"
+}

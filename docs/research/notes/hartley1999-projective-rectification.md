@@ -52,8 +52,8 @@ notes explicitly that a general projective A would not admit a linear
 solution (lines 401-404). Separately (Section 5), the paper defines a
 transform H as "quasi-affine" with respect to a convex view window W if
 H(W) does not meet the line at infinity, i.e., no point of W is thrown to
-infinity or behind the camera by the resampling; Theorem 5.7 shows that if
-the epipole p' lies outside the view window W' of the second image, then a
+infinity by the resampling; Theorem 5.7 shows that if
+the epipole p' lies outside the view window W' of the second image and H' is quasi-affine on W', then a
 matching H (from the Theorem 4.5 family) is quasi-affine on some convex
 sub-window W+ of the first image's window W.
 
@@ -93,11 +93,11 @@ sub-window W+ of the first image's window W.
   states — as an informal remark, not a proven theorem — "If the epipole
   lies inside the view window of an image, the techniques of this paper
   may still be applied by considering a smaller view window. It is
-  possible that the projectivity H' constructed in Section 3 is not
+  possible that the projectivity H' constructed in Section 6 is not
   quasi-affine, in which case the view window should be shrunk, or some
   other projectivity chosen" (lines 429-432). No guarantee of a valid
-  full-window solution is proved for this regime; the only remedy offered
-  is ad hoc window-shrinking. **Important correction to a common
+  full-window solution is proved for this regime; the only remedies offered
+  are shrinking the window or choosing some other projectivity. **Important correction to a common
   paraphrase**: Theorem 5.7 does *not* prove impossibility when the
   epipole is inside the image — see Provenance for the exact hypothesis.
 - Even in the "good" regime, Theorem 5.7 only guarantees quasi-affinity of
@@ -113,7 +113,7 @@ sub-window W+ of the first image's window W.
 # Numerical sensitivity
 
 - The local-rigidity approximation of G is a series expansion valid for
-  |u/f| < 1 (line 306): "(u, v, 1)(1 + u/f + . . .)". As the epipole
+  |u/f| < 1 (line 306): "(u(1 + u/f + . . .), v(1 + u/f + . . .), 1)". As the epipole
   distance f shrinks relative to the extent of the view window (epipole
   approaching the image), |u/f| approaches or exceeds 1 for points in the
   window, the first-order approximation breaks down, and the true mapping
@@ -233,10 +233,10 @@ Explicitly REJECTED edges (recorded as non-edges, with reasoning; do not add the
 Forward-reference caveat: stereo-rectification, loop-zhang-rectification, and pollefeys-polar-rectification do not exist under content/ yet as of this note's creation (2026-07-19). This Atlas update plan is written in anticipation of those pages; the algo-page skill run for hartley-projective-rectification must re-verify these slugs exist on disk before writing relations/prerequisites into the actual page frontmatter (per CLAUDE.md: "Verify slugs exist on disk before adding them").
 
 Page section bullets:
-- Goal: resample a stereo image pair, given only the fundamental matrix (no calibration), into a matched-epipolar-projection pair where epipolar lines are horizontal (parallel to x-axis) and disparities are purely horizontal — enabling fast dense matching and 3D reconstruction without camera calibration.
-- Algorithm: (1) compute F from point correspondences (Longuet-Higgins eight-point or equivalent, upstream of this page); (2) find the epipole e' in the second image as the left null vector of F; (3) construct H' as a composition of a translation centering the image, a rotation aligning e' with the x-axis, and a projective transform sending e' to the point at infinity (1,0,0)^T, subject to the quasi-affine constraint that no scene point maps behind the camera; (4) derive the corresponding H for the first image via the compatible epipolar-line mapping from F; (5) refine H by least-squares fitting to minimise sum_i (x_i - x'_i)^2 over matched point pairs x_i <-> x'_i, holding the epipolar-line correspondence fixed; (6) resample both images through H and H'.
+- Goal: resample a stereo image pair, given the fundamental matrix and the point correspondences (no calibration), into a matched-epipolar-projection pair where epipolar lines are horizontal (parallel to x-axis) and disparities are purely horizontal — enabling fast dense matching and 3D reconstruction without camera calibration.
+- Algorithm: (1) compute F from point correspondences (Longuet-Higgins eight-point or equivalent, upstream of this page); (2) find the epipole e' in the second image as the left null vector of F; (3) construct H' as a composition of a translation centering the image, a rotation aligning e' with the x-axis, and a projective transform sending e' to the point at infinity (1,0,0)^T, subject to the quasi-affine constraint that H'(W') does not meet the line at infinity; (4) derive the corresponding H for the first image via the compatible epipolar-line mapping from F; (5) refine H by least-squares fitting to minimise sum_i (x_i - x'_i)^2 over matched point pairs x_i <-> x'_i, holding the epipolar-line correspondence fixed; (6) resample both images through H and H'.
 - Implementation: note the least-squares matching-transform step (minimising sum (x_i - x'_i)^2) as the practical core of the method — this is what a from-scratch implementation must get right; the quasi-affine epipole-to-infinity construction is the theoretical justification for why any valid H' exists in the first place.
-- Remarks: the method fails (no valid quasi-affine H') when the epipole lies inside the image bounds — see the theorem number found in the cached text for the exact statement; this is the standard motivation for polar rectification (Pollefeys) as a fallback for forward/near-forward motion.
+- Remarks: with the epipole inside the view window the paper offers only shrinking the window or choosing another projectivity — see the theorem number found in the cached text for the exact statement; this is the standard motivation for polar rectification (Pollefeys) as a fallback for forward/near-forward motion.
 - References: this paper (primary); Longuet-Higgins 1981 (fundamental matrix); Faugeras calibration-free stereo (background).
 
 # Provenance

@@ -1,0 +1,572 @@
+{
+  "slug": "depth-anything-3",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "253943811a5d96ccc6fe99c66d51e1117784f65690bf27a7230c5dde21e31186",
+  "sources": [
+    {
+      "id": "lin2025-depth-anything-3",
+      "cacheFile": "docs/papers/.cache/lin2025-depth-anything-3.txt",
+      "cacheHash": "ac6e9fd4c783e24f4563c9e3bef9c3c894ccf94fcb06c9e1c3c309030f4ab9de"
+    },
+    {
+      "id": "lin2025-depth-anything-3",
+      "cacheFile": "docs/papers/.cache/lin2025-depth-anything-3.html",
+      "cacheHash": "2be1e0c4c9f80f2ddcfac4ec33c0ecd4cf224dbf793b693d11ca9843078fc65e"
+    },
+    {
+      "id": "lin2025-depth-anything-3",
+      "cacheFile": "docs/papers/.cache/lin2025-depth-anything-3.pdf",
+      "cacheHash": "afa74735e20b667b91183f604224abbcd61d4f927c23a3c635015d0c9d83d083"
+    },
+    {
+      "id": "yang2024-depth-anything-v2",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything-v2.txt",
+      "cacheHash": "05c523848c4a73b8d8814165665f4c44aa2677475b8397f7c424f6c7fa19d978"
+    },
+    {
+      "id": "yang2024-depth-anything-v2",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything-v2.html",
+      "cacheHash": "5288b32d76990a17276f928037290c59b5e9f7b0a5f01c92714149d8c6fad71c"
+    },
+    {
+      "id": "yang2024-depth-anything-v2",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything-v2.pdf",
+      "cacheHash": "b156a023aa9a5e33bda60489962af809a67e748797d4357c790d063739fed2d7"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.txt",
+      "cacheHash": "39492f106201fc1faebe7b4253e1cc733824deb04a00bd630ca88079d7d9db0e"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.html",
+      "cacheHash": "7942eafba1efe8c7ba263eb633da731450a38b8f9de77216392d361c66fa8ce6"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.pdf",
+      "cacheHash": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91"
+    },
+    {
+      "id": "wang2025-vggt",
+      "cacheFile": "docs/papers/.cache/wang2025-vggt.txt",
+      "cacheHash": "8b61646d300af5d1db498fe47273def2d1841b628cb4b5740d527f4a03f74eb5"
+    },
+    {
+      "id": "wang2025-vggt",
+      "cacheFile": "docs/papers/.cache/wang2025-vggt.html",
+      "cacheHash": "596a0b3cc64ce501c55b6ee7a88c2c7a74187daf2152d5889c3a9767f98f361a"
+    },
+    {
+      "id": "wang2025-vggt",
+      "cacheFile": "docs/papers/.cache/wang2025-vggt.pdf",
+      "cacheHash": "5d7ab44d129172f39ef5918feb0014c4d041fd0e92f995d4dbbd7327a6e91d52"
+    },
+    {
+      "id": "wang2023-dust3r",
+      "cacheFile": "docs/papers/.cache/wang2023-dust3r.txt",
+      "cacheHash": "849b1960b79c497539508011d17de536e30893c2fc66a2e21575bb90900719b4"
+    },
+    {
+      "id": "wang2023-dust3r",
+      "cacheFile": "docs/papers/.cache/wang2023-dust3r.html",
+      "cacheHash": "dbf817ee95a4613d48e502e62a92d23550f2008768022a5a3051e6bfa12cad66"
+    },
+    {
+      "id": "wang2023-dust3r",
+      "cacheFile": "docs/papers/.cache/wang2023-dust3r.pdf",
+      "cacheHash": "400fea3f874aed6a9570a0651a701c2a3c635dcfbc2159348e04e83013a0099a"
+    },
+    {
+      "id": "ranftl2021-dpt",
+      "cacheFile": "docs/papers/.cache/ranftl2021-dpt.txt",
+      "cacheHash": "66f85a7535e7dc3c1eb6b20522306d1ff93608a949321e1370f11dad4459cb4f"
+    },
+    {
+      "id": "ranftl2021-dpt",
+      "cacheFile": "docs/papers/.cache/ranftl2021-dpt.html",
+      "cacheHash": "dd01db9bbf68bb018cc98ae476d0bc9a0417e7a03724fc5990df0e1abc3b93b6"
+    },
+    {
+      "id": "ranftl2021-dpt",
+      "cacheFile": "docs/papers/.cache/ranftl2021-dpt.pdf",
+      "cacheHash": "ecd8826047fcd4e5e36ead0e1eb72e884c2e0a01cf62f01d247473d91beeb403"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 52,
+    "derived": 3,
+    "mismatch": 0,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "A single plain-transformer model that predicts spatially consistent geometry — depth plus camera rays — from one to many images, with or without known poses",
+      "sourceQuote": "with or without known camera poses",
+      "sourceLocator": "Abstract",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "A single plain-transformer model ... trained with pseudo-depth from a new synthetic-data teacher (DA3-Teacher, built on the Depth Anything 2 framework), via a unified depth-ray target",
+      "sourceQuote": "We term this model Depth-Anything-3-Teacher, trained on",
+      "sourceLocator": "§3.3 Teacher-student learning paradigm; §4.1",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "params: Plain DINO ViT backbone; Giant variant ~1.13B",
+      "sourceQuote": "1.130B 0.050B 0.018B 37.6 FPS",
+      "sourceLocator": "Table 8 (DA3-Giant row)",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Takes N >= 1 RGB images — with camera parameters (K_i, R_i, t_i) optionally supplied per view — and produces per-image depth maps D_i in R^{HxW} and ray maps M_i in R^{HxWx6} in a common world frame",
+      "sourceQuote": "the model is trained to output N corresponding depth maps and ray maps",
+      "sourceLocator": "§1 Introduction; §3.1 Formulation; §3.2 Camera condition injection",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "a lightweight camera head operating on per-view camera tokens predicts a 9-DoF pose c_i = (t_i, q_i, f_i) per view",
+      "sourceQuote": "This transformer operates on camera",
+      "sourceLocator": "§3.1 Minimal prediction targets",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "P(u,v) = t + D(u,v) · d (pixel-level combination of depth and ray maps)",
+      "sourceQuote": "simply P = t + D(u, v) · d",
+      "sourceLocator": "§3.1 Depth-ray representation",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "a single plain DINOv2 ViT encoder — architecturally identical to the standard backbone, unmodified",
+      "sourceQuote": "employs a single transformer (vanilla DINOv2 model)",
+      "sourceLocator": "Figure 2 caption",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "handles any view count from monocular to 4000+ images through an input-adaptive attention rearrangement",
+      "sourceQuote": "DA3-Small 4000-4100",
+      "sourceLocator": "Table 8 (Max # of Images)",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "a single depth-ray prediction target (depth map plus per-pixel ray map) is shown sufficient for structure and camera motion (Table 6), outperforming the point-map-only and redundant pose/point-map/depth target sets of prior unified models",
+      "sourceQuote": "outperforming alternatives like point maps or",
+      "sourceLocator": "§3.1 Minimal prediction targets; §7.2.1 Table 6",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "base resolution 504×504",
+      "sourceQuote": "The base resolution is 504 × 504",
+      "sourceLocator": "§3.4 Training details",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Four model sizes: Giant (1.130 B backbone params), Large (0.300 B), Base (0.086 B), Small (0.022 B). (§3.2, Table 8.)",
+      "sourceQuote": "DA3-Base 2100-2200 0.086B",
+      "sourceLocator": "Table 8 Backbone column",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "the ray r in R^6 is r = (t, d), t in R^3 the camera center (constant across pixels within one view) and d = R K^{-1} p the pixel direction rotated into the world frame; dense ray map M in R^{HxWx6}",
+      "sourceQuote": "the world frame: d = RK−1 p",
+      "sourceLocator": "§3.1 Depth-ray representation",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Camera intrinsics and extrinsics are in principle recoverable from the predicted ray map via averaging ray origins for the centre and DLT + RQ decomposition of H = KR for K and R",
+      "sourceQuote": "using RQ decomposition to obtain K, R",
+      "sourceLocator": "§3.1 Deriving Camera Parameters from the Ray Map (Eq. 2)",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "a lightweight camera head D_C (~0.1 % of total FLOPs)",
+      "sourceQuote": "amounting to approximately 0.1% of the computation cost of the main backbone",
+      "sourceLocator": "§7.2.1",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "in practice a lightweight camera head directly regresses the 9-DoF pose c = (t, q, f) to avoid that computational cost",
+      "sourceQuote": "recovering camera pose from the ray map at inference is computationally",
+      "sourceLocator": "§3.1 Minimal prediction targets",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "The L transformer blocks are partitioned L_s:L_g = 2:1. The first L_s blocks apply standard within-view self-attention. The subsequent L_g blocks alternate between cross-view and within-view attention",
+      "sourceQuote": "In practice, we set Ls : Lg = 2 : 1 with L = Ls + Lg",
+      "sourceLocator": "§3.2 Single transformer backbone",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "by rearranging the token tensor across the view-batch dimension at alternating layers — no new attention kernel is introduced",
+      "sourceQuote": "Cross-view reasoning is enabled without architectural changes via an",
+      "sourceLocator": "§3.2 Single transformer backbone",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "With N = 1 the model collapses to standard monocular ViT inference at no extra cost",
+      "sourceQuote": "monocular depth estimation without extra cost",
+      "sourceLocator": "§3.2",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "A per-view token c_i = E_c(f_i, q_i, t_i) is produced by an MLP when poses are available; when they are not, a single shared learnable token c_l is used instead. The token is prepended to the patch sequence and participates in all attention operations",
+      "sourceQuote": "Otherwise, a shared learnable token cl is used",
+      "sourceLocator": "§3.2 Camera condition injection",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Pose conditioning is applied with probability 0.2 during training",
+      "sourceQuote": "activated during training with probability 0.2",
+      "sourceLocator": "§3.4 Training details",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Dual-DPT head: shared DPT reassembly modules feed into two separate sets of fusion layers, one branch predicting depth and the other predicting ray map",
+      "sourceQuote": "the processed features are fused using two distinct",
+      "sourceLocator": "§3.2 Dual-DPT head; Figure 3",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "DPT reassembly and fusion modules (attribution to DPT via /atlas/dpt link)",
+      "sourceQuote": "We reassemble tokens from different stages into an image-like representation",
+      "sourceLocator": "DPT Figure 1 caption",
+      "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "The teacher is a DA2-architecture monocular depth model trained exclusively on synthetic data",
+      "sourceQuote": "We train the teacher model exclusively on synthetic data to achieve finer geometric detail.",
+      "sourceLocator": "§4.1 Data scaling",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "it predicts exponential scale-shift-invariant depth rather than the disparity used by DA2, improving discrimination at small distances",
+      "sourceQuote": "we predict exponential depth instead of linear",
+      "sourceLocator": "§4.1 Depth representation",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "The student (DA3) is supervised on real-world multi-view data using teacher pseudo-labels RANSAC-aligned to sparse metric measurements via (s,t) = argmin_{s>0,t} sum_p m_p (s D~_p + t - D_p)^2",
+      "sourceQuote": "We estimate scale s and shift t by RANSAC least squares",
+      "sourceLocator": "§4.2 Eq. (8)",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "All ground-truth signals are normalized by the mean l2 norm of valid reprojected point maps before loss computation",
+      "sourceQuote": "This scale is defined as the mean ℓ2 norm of",
+      "sourceLocator": "§3.3 Training objectives",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "L = L_D + L_M + L_P + beta L_C + alpha L_grad, alpha = beta = 1",
+      "sourceQuote": "In practice, we set α = 1 and β = 1.",
+      "sourceLocator": "§3.3 Training objectives",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Supervision transitions from ground-truth labels to teacher pseudo-labels at step 120 k of 200 k total",
+      "sourceQuote": "transitions from ground-truth depth to teacher-model labels at 120k steps",
+      "sourceLocator": "§3.4 Training details",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "128 H100 GPUs, 200 k steps, peak learning rate 2 × 10^-4, 8 k warm-up steps",
+      "sourceQuote": "We train our model on 128 H100 GPUs for 200k steps, using an 8k-step warm-up and",
+      "sourceLocator": "§3.4 Training details",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "view count sampled from [2, 18]",
+      "sourceQuote": "For the 504 × 504 resolution, the number of views is sampled uniformly from [2, 18]",
+      "sourceLocator": "§3.4 Training details",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Giant variant: backbone 1.130 B params, dual-DPT head 0.050 B, camera head 0.018 B; 37.6 FPS at 504×336 on A100",
+      "sourceQuote": "1.130B 0.050B 0.018B 37.6 FPS",
+      "sourceLocator": "Table 8",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Large variant: backbone 0.300 B; 78.4 FPS",
+      "sourceQuote": "0.300B 0.047B 0.008B 78.37 FPS",
+      "sourceLocator": "Table 8",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "relative to VGGT and DUSt3R: VGGT stacks a largely untrained alternating-attention transformer on DINOv2 patch features, and DUSt3R uses a CroCo-pretrained encoder-decoder",
+      "sourceQuote": "training, we initialize our network with the weights of an off-",
+      "sourceLocator": "DUSt3R §3 (training details)",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "DA3 shows that a pretrained DINOv2 ViT with only an input-adaptive token rearrangement surpasses both on the any-view geometry benchmark at comparable or smaller parameter counts",
+      "sourceQuote": "DA3-Giant model attains the best performance on nearly all metrics, with the only exception being Auc30",
+      "sourceLocator": "§7.1 Pose estimation; Tables 2-3",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "DA3's depth-ray target is shown sufficient without a separate pose head for accuracy (Table 6); DA3 keeps a lightweight camera head only for cheap pose read-out",
+      "sourceQuote": "We adopt depth + ray + cam as our final representation",
+      "sourceLocator": "§7.2.1",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "the separate DA3-Monocular student (ViT-L) beats DA2 on all five benchmarks (Table 10); the any-view DA3 model ranks above DA2 on average (2.20 vs 2.60, Table 4)",
+      "sourceQuote": "mono-student 97.1 98.0 82.3 98.8 96.5",
+      "sourceLocator": "Table 10; Table 4; §7.3.2",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "DA3-Giant (1.10 B params) vs VGGT (1.19 B), AUC3 per setting: HiRoom 80.3 vs 49.1, ETH3D 48.4 vs 26.3, DTU 94.1 vs 79.2, 7Scenes 28.5 vs 23.9, ScanNet++ 85.0 vs 62.6 (Table 2)",
+      "sourceQuote": "DA3-Giant 1.10B 80.3 95.9 48.4 91.2 94.1 99.4 28.5 86.8 85.0 98.1",
+      "sourceLocator": "Table 2",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "and by 25.1 % in geometric accuracy (F1 pose-free, Table 3, §7.1)",
+      "sourceQuote": "improvement of 25.1% over VGGT and 21.5% over Pi3",
+      "sourceLocator": "§7.1 Geometry estimation",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Pose-optional operation from a single set of weights: known poses inject a camera token; unknown poses fall back to the shared learnable token c_l, with no architectural change or model swap required",
+      "sourceQuote": "To seamlessly handle both posed and unposed inputs, we prepend each view with",
+      "sourceLocator": "§3.2 Camera condition injection",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "As a 3DGS backbone, DA3 improves VGGT on DL3DV PSNR (21.33 vs 20.96) and LPIPS (0.241 vs 0.253), and on out-of-domain MegaDepth PSNR (17.89 vs 16.45) (Table 5)",
+      "sourceQuote": "DAv3 (Ours) 21.33 0.711 0.241 18.10 0.578 0.311 17.89 0.561 0.351",
+      "sourceLocator": "Table 5",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Training the Giant variant requires 128 H100 GPUs for approximately 10 days",
+      "sourceQuote": "Training our DA3-Giant model requires 128×H100 GPUs for approximately 10 days",
+      "sourceLocator": "§7.2",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "for the metric model, removing teacher pseudo-labels improves NYUv2 δ1 (0.969 vs 0.966) and KITTI δ1 (0.965 vs 0.947)",
+      "sourceQuote": "w/o teacher 0.969 0.066 0.965",
+      "sourceLocator": "Table 11 ablation rows",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "removing teacher pseudo-labels improves NYUv2/KITTI delta1 at the cost of visibly less sharp depth, since teacher supervision improves sharpness (§7.4, Table 11, Fig. 10)",
+      "sourceQuote": "Teacher supervision significantly improves sharpness and fine detail",
+      "sourceLocator": "§7.4; Figure 10",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Dynamic scenes violate the single-world-frame depth-ray consistency assumption; this is acknowledged as future work (§8)",
+      "sourceQuote": "reasoning to dynamic scenes",
+      "sourceLocator": "§8 Conclusion",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "H. Lin et al. Depth Anything 3: Recovering the Visual Space from Any Views. arXiv 2511.10647, 2025",
+      "sourceQuote": "arXiv:2511.10647v1",
+      "sourceLocator": "title page",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "L. Yang et al. Depth Anything V2. NeurIPS, 2024",
+      "sourceQuote": "38th Conference on Neural Information Processing Systems (NeurIPS 2024).",
+      "sourceLocator": "title page footer",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "M. Oquab et al. DINOv2: Learning Robust Visual Features without Supervision. TMLR, 2024",
+      "sourceQuote": "Published in Transactions on Machine Learning Research (01/2024)",
+      "sourceLocator": "page header",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "J. Wang et al. VGGT: Visual Geometry Grounded Transformer. CVPR, 2025",
+      "sourceQuote": "VGGT: Visual Geometry Grounded Transformer",
+      "sourceLocator": "title page",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "S. Wang et al. DUSt3R: Geometric 3D Vision Made Easy. CVPR, 2024",
+      "sourceQuote": "vision made easy. In IEEE Conf. Comput. Vis. Pattern Recog., pages 20697–20709, 2024.",
+      "sourceLocator": "DA3 reference [96]",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "a lightweight camera head is kept only to avoid the cost of recovering pose from rays at inference",
+      "sourceQuote": "recovering camera pose from the ray map at inference is computationally",
+      "sourceLocator": "§3.1 Minimal prediction targets; §7.2.1",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Outputs are scale-normalized (not metric); align to known poses or metric measurements, or use the separate DA3-Metric model, for absolute scale.",
+      "sourceQuote": "all ground-truth signals are normalized by a common scale factor",
+      "sourceLocator": "§3.3 Training objectives; §4.4; §5.2",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Teacher-student distillation reaching DA2-level detail: the teacher-student recipe (a new synthetic-data DA3-Teacher) gives the multi-view student detail on par with DA2",
+      "sourceQuote": "the model achieves a level of detail and generalization on par with Depth Anything 2",
+      "sourceLocator": "Abstract; §4.1",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c010",
+      "claim": "Backbone: vanilla DINOv2 ViT at patch size 14",
+      "sourceQuote": "We train a ViT-g/14 on each dataset for the same number of iterations.",
+      "sourceLocator": "DINOv2 §5 (ViT-g/14, ViT-L/14 models)",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true,
+      "note": "DA3 does not state the patch size explicitly; it uses DINOv2 [61] whose models are /14, and states base resolution 504 is divisible by 14 (504 = 36 x 14). Derivation consistent."
+    },
+    {
+      "id": "c024",
+      "claim": "The shared low-level reassembly is essential: ablation shows removing the dual-DPT head collapses HiRoom AUC3 from 39.2 to 5.59, an 86 % drop in pose accuracy (Table 7, row d, §3.2)",
+      "sourceQuote": "d. w/o Dual DPT 5.59 11.5 13.6 33.4 21.7",
+      "sourceLocator": "Table 7 rows a and d; §7.2.3",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true,
+      "note": "Check: (39.2 - 5.59)/39.2 = 85.7% ≈ 86%, correct. Context: the ablation replaces the dual head by two separate DPT heads, in the ViT-L / max-10-view ablation setting (§7.2), not the released Giant. The drop is largest on HiRoom; elsewhere smaller (ETH3D 21.0->13.6, 7Scenes 26.2->14.2, ScanNet++ 30.3->26.5), and 7Scenes F1 actually rises (47.6->49.4). The source reports 'consistent drops across metrics'. Also the section reference is §7.2.3, not §3.2."
+    },
+    {
+      "id": "c041",
+      "claim": "DA3-Giant surpasses VGGT by an average 44.3 % in camera pose accuracy (AUC3 per setting)",
+      "sourceQuote": "VGGT 1.19B 49.1 88.0 26.3 80.8 79.2 99.8 23.9 85.0 62.6 95.1",
+      "sourceLocator": "Table 2",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true,
+      "note": "Check: relative AUC3 gains 80.3/49.1=+63.5%, 48.4/26.3=+84.0%, 94.1/79.2=+18.8%, 28.5/23.9=+19.2%, 85.0/62.6=+35.8%; mean = 44.3%. Correct for that definition. However the paper's own headline figure is 35.7% ('surpassing prior SOTA VGGT by an average of 35.7% in camera pose accuracy', Abstract); the page's 44.3% is a page-computed AUC3-only figure presented next to the paper's 25.1%."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c035",
+      "claim": "Official PyTorch release from ByteDance Seed under Apache-2.0 code and weights licenses (prose, restored); frontmatter license/weights_license Apache-2.0",
+      "location": "# Implementations; frontmatter implementations",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Restored sentence. No repo cache listed and the paper states no licence; nothing in the caches contradicts it. Still unverified: check the repo LICENSE and per-checkpoint model cards at commit 41736238.",
+      "proposedFix": "Register/cache the repo and confirm per-checkpoint weight licences.",
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "batch 3, after fixes (targeted re-verification)"
+}

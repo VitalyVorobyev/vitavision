@@ -65,7 +65,7 @@ only as repeated "H,H,H," fragments):
    guess obtained by solving the two single-image terms separately in
    closed form (each is a generalized-eigenvector/Rayleigh-quotient
    problem: $A=D^TD$, then the maximizing $y$ is the top eigenvector of
-   $D^{-T}BD^{-1}$; §5.2, p.128).
+   $D^{-T}BD^{-1}$ and the solution is $z=D^{-1}y$; §5.2, p.129).
 2. Second, the **similarity** transform $H_r$ (and $H_r'$) rotates the
    now-infinite epipole image into alignment with $i=[1\,0\,0]^T$ — "define
    a pair of similarity transforms $H_r$ and $H_r'$ that rotate these
@@ -83,11 +83,11 @@ only as repeated "H,H,H," fragments):
    point, therefore it will not [a]ffect the rectification of an image"
    (p.127 §4 — this sentence is the paper's own internal justification for
    why $H_s$ can safely be composed last/outermost). $H_s$ is chosen to
-   preserve perpendicularity and aspect ratio of the quadrilateral formed
-   by the midpoints of the image's four edges (Eqs. 18–19, p.129 §7),
+   preserve perpendicularity and length ratio $w/h$ of the two segments
+   joining opposite edge midpoints (Eqs. 18–19, p.129 §7),
    solved as a pair of simultaneous quadratics in the shear parameters
    "using the method outlined in [2]" (Manocha & Demmel 1994), with a
-   sign ambiguity resolved by preferring the positive root (p.129 §7).
+   sign ambiguity resolved by preferring the positive root (p.130 §7).
 
 The final combined transform is stated explicitly: "The combined transform
 $H_sH_rH_p$, and similarly $H_s'H_r'H_p'$, rectify images $I$ and $I'$ with

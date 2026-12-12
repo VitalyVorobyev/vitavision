@@ -147,7 +147,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/atlas/colmap",
     "type": "algorithm",
     "title": "COLMAP",
-    "summary": "Incremental structure-from-motion pipeline for unordered, uncalibrated image collections, replacing four stages of the classical incremental pipeline — scene-graph verification, next-best-view selection, multi-view triangulation, and bundle adjustment — with more robust and efficient variants.",
+    "summary": "Incremental structure-from-motion pipeline for unordered, uncalibrated image collections, replacing four stages of the classical incremental pipeline — scene-graph augmentation, next-best-view selection, multi-view triangulation, and bundle adjustment — with more robust and efficient variants.",
     "tags": [
       "classical",
       "optimization",
@@ -513,7 +513,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/atlas/hartley-projective-rectification",
     "type": "algorithm",
     "title": "Hartley Projective Rectification",
-    "summary": "Computes a rectifying homography pair from the fundamental matrix alone, sending the epipole to infinity with a quasi-affine perspectivity and fixing the matching transform by least-squares disparity minimisation.",
+    "summary": "Computes a rectifying homography pair from the fundamental matrix and the point correspondences, sending the epipole to infinity with a perspectivity that is locally rigid near a chosen point (and quasi-affine on the view window when the epipole is far enough outside it) and fixing the matching transform by least-squares disparity minimisation.",
     "tags": [
       "stereo",
       "two-view-geometry",
@@ -669,7 +669,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/atlas/longuet-higgins-eight-point",
     "type": "algorithm",
     "title": "Longuet-Higgins Linear Eight-Point Algorithm",
-    "summary": "1981 closed-form linear method for relative orientation of two viewpoints from eight calibrated point correspondences, introducing the bilinear epipolar constraint x'^T Q x = 0 and the matrix Q = R·skew(T) later known as the essential matrix. Superseded for practical use by Hartley's 1997 normalised eight-point algorithm.",
+    "summary": "1981 closed-form linear method for relative orientation of two viewpoints from eight calibrated point correspondences, introducing the bilinear epipolar constraint x'^T Q x = 0 and the matrix Q = R·skew(T) later known as the essential matrix. In modern practice the linear solve is preceded by Hartley's 1997 coordinate normalisation.",
     "tags": [
       "two-view-geometry"
     ],
@@ -726,7 +726,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/atlas/barath-magsac",
     "type": "algorithm",
     "title": "MAGSAC: Marginalising Sample Consensus",
-    "summary": "Robust estimator that eliminates the user-tuned inlier threshold by treating the noise scale σ as a random variable on [0, σ_max] and marginalising the RANSAC quality function over σ; the final model is a weighted least-squares fit using marginal-likelihood weights via iteratively reweighted least squares (σ-consensus).",
+    "summary": "Robust estimator that eliminates the user-tuned inlier threshold by treating the noise scale σ as a random variable on [0, σ_max] and marginalising the RANSAC quality function over σ; the final model is a single weighted least-squares fit using σ-marginalised point weights (σ-consensus).",
     "tags": [
       "robust-estimation",
       "optimization"
@@ -1053,7 +1053,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/atlas/raguram-usac",
     "type": "algorithm",
     "title": "USAC: Universal RANSAC Framework",
-    "summary": "Engineering decomposition of practical RANSAC into four pluggable stages — sampling (PROSAC), model verification (SPRT), local optimisation (LO-RANSAC), and degeneracy handling (DEGENSAC) — with a single reference C++ implementation (USAC-1.0) and an SPRT-corrected stopping criterion.",
+    "summary": "Unifying framework for practical RANSAC (stages 0–4); USAC-1.0 fills four modules — sampling (PROSAC), model verification (SPRT), degeneracy handling (DEGENSAC), and local optimisation (LO-RANSAC) — in a single reference C++ implementation, with an SPRT-corrected stopping criterion.",
     "tags": [
       "robust-estimation"
     ],
@@ -1315,7 +1315,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/atlas/depth-anything-3",
     "type": "model",
     "title": "Depth Anything 3",
-    "summary": "A single plain-transformer model that predicts spatially consistent geometry — depth plus camera rays — from one to many images, with or without known poses, distilled from Depth Anything 2 via a unified depth-ray target.",
+    "summary": "A single plain-transformer model that predicts spatially consistent geometry — depth plus camera rays — from one to many images, with or without known poses, trained with pseudo-depth from a new synthetic-data teacher (DA3-Teacher, built on the Depth Anything 2 framework), via a unified depth-ray target.",
     "tags": [
       "deep-learning",
       "dense-prediction",

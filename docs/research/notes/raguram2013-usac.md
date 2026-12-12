@@ -53,8 +53,8 @@ that wires in the state-of-the-art algorithm for each stage.
 
 USAC replaces the flat hypothesize-and-verify loop of standard RANSAC with a five-stage
 pipeline (Fig. 1 in the paper): **(0) Prefiltering → (1) Sample minimal subset →
-(2) Generate model(s) → (3) Is the model interesting? → (4) Refine model.** Each stage
-is independently swappable; in its most reduced form the implementation reverts to
+(2) Generate model(s) → (3) Is the model interesting? → (4) Refine model.** USAC-1.0 fills
+four modules of it (PROSAC, SPRT, DEGENSAC, LO-RANSAC), each independently swappable; in its most reduced form the implementation reverts to
 Algorithm 1 of the paper (standard RANSAC). The stages interact beneficially: nonuniform
 sampling (PROSAC) produces spatially-clustered samples that are susceptible to degeneracy,
 so the degeneracy module in stage 3 becomes essential; local optimisation in stage 4
@@ -62,8 +62,8 @@ breaks out of those spatially-local fits and recovers all true inliers.
 
 **Stage 1 — Sampling (PROSAC).** Data points are sorted by a quality score (e.g.,
 feature-match similarity). PROSAC draws samples progressively from the top-ranked subset,
-gradually expanding to the full set. After T_N total draws the sample distribution matches
-uniform RANSAC. This achieves the same guarantees as RANSAC while producing good
+gradually expanding to the full set. After T_N samples PROSAC has drawn the samples of
+RANSAC (§3.2.2). This achieves the same guarantees as RANSAC while producing good
 hypotheses far earlier in the sequence.
 
 **Stage 3a — SPRT model verification.** Instead of evaluating all N points against every
@@ -78,7 +78,7 @@ is accumulated, where x_r = 1 if the r-th point is consistent with the model. Un
 decision threshold A, the model is rejected early. A is chosen to balance type-I error
 (α, probability of rejecting a good model) and type-II error (β, accepting a bad model);
 the resulting test minimises the expected number of evaluations. Empirically, SPRT
-achieves 2–9× runtime improvement over standard RANSAC verification (§3.4.3); for low
+achieved a 2–9× runtime improvement over standard RANSAC in earlier multiview-geometry experiments [17],[18] (§3.4.3); for low
 inlier ratios it is ~20% faster than the earlier bail-out test.
 
 **Stage 3b — Degeneracy handling (DEGENSAC).** For fundamental matrix estimation with
@@ -102,10 +102,11 @@ bringing them in line with the theoretical prediction of Eq. (3).
 **Stopping criterion with SPRT.** Because SPRT may erroneously reject good models,
 the stopping criterion (Eq. 3) must be corrected. The adjusted residual probability is
 
-    Ω = (1 − (1 − α_i)^{1/ε^m})^k                                           (Eq. 13)
+    η = (1 − (1 − α)/ε^m)^k                                                 (Eq. 13, as printed). (As printed; with $0<\varepsilon\le 1$ the base is non-positive, so $/\varepsilon^m$ is a typesetting error for $\cdot\,\varepsilon^m$, cf. Eq. 3.)
 
-where α_i = A_i^{h_i} is the per-test rejection probability for SPRT threshold A_i,
-recomputed each time ε̂ and δ̂ are updated (§4.5.2, Eqs. 13–15). This ensures η₀
+and, over the l SPRT tests, η = ∏_{i=0}^{l} (1 − (1 − A_i^{−h_i})/ε^m)^{k_i} (Eq. 15). (As printed; with $0<\varepsilon\le 1$ the base is non-positive, so $/\varepsilon^m$ is a typesetting error for $\cdot\,\varepsilon^m$, cf. Eq. 3.)
+where α_i = A_i^{−h_i} is the per-test rejection probability for SPRT threshold A_i,
+recomputed each time A_i is updated, h_i from Eq. 14 (§4.5.2). This ensures η₀
 confidence is maintained despite the stochastic early-rejection.
 
 # Assumptions
@@ -184,11 +185,9 @@ achievable; however, if δ (the inlier probability under H_b) is over-estimated,
 too low, causing premature rejection of correct hypotheses and degrading the stopping
 bound.
 
-**Nonrandomness significance level γ.** The nonrandomness test (Eq. 12) uses a p-value
-threshold γ = 0.05 (5% significance) to determine the minimum non-random support size
-I_n^{min} for each stopping length n. This is a hard-coded constant in §4.5.1 — tightening
-it to 0.01 would require more samples; loosening it to 0.10 could accept spurious
-solutions early.
+**Nonrandomness significance level ψ (written γ elsewhere in this note).** The nonrandomness test (Eq. 12, non-uniform-sampling stopping, not the SPRT correction) uses a p-value
+threshold ψ = 0.05 (5% significance) to determine the minimum non-random support size
+I_n^{min} for each stopping length n. This is a hard-coded constant in §4.5.1.
 
 **Inner-RANSAC iteration count.** Local optimisation runs for a fixed number of inner
 iterations (typically 10–20, §3.5.1). Too few iterations leave the model under-refined;
@@ -284,7 +283,7 @@ this page automatically — do not add a reverse edge here.
   fundamental matrix, and essential matrix benchmarks.
 
 **Algorithm section bullets:**
-- **Four-module decomposition (Fig. 1):** (1) Sample minimal subset — PROSAC quality-
+- **USAC-1.0 modules within the stage 0–4 framework (Fig. 1):** (1) Sample minimal subset — PROSAC quality-
   ordered sampling; (2) Model generation + model check (chirality, oriented epipolar);
   (3) Model verification — SPRT likelihood-ratio test with online update of ε̂ and δ̂;
   Degeneracy detection — DEGENSAC planar-degeneracy check for fundamental matrix;
@@ -293,7 +292,7 @@ this page automatically — do not add a reverse edge here.
 - **SPRT (Eq. 9):** Λ_j = ∏ p(x_r|H_b) / p(x_r|H_g). Model rejected when Λ_j > A.
   Decision threshold A derived from acceptable type-I error α and type-II error β.
   Parameters ε and δ initialised conservatively, updated online.
-- **Stopping criterion with SPRT correction (Eq. 13):** Ω = (1 − (1 − α_i)^{1/ε^m})^k.
+- **Stopping criterion with SPRT correction (Eqs. 13, 15):** η = (1 − (1 − α)/ε^m)^k (as printed); product form η = ∏ (1 − (1 − A_i^{−h_i})/ε^m)^{k_i}. (As printed; with $0<\varepsilon\le 1$ the base is non-positive, so $/\varepsilon^m$ is a typesetting error for $\cdot\,\varepsilon^m$, cf. Eq. 3.)
   Ensures η₀-confidence despite stochastic model rejection.
 - **Local optimisation (§3.5.1):** 10–20 inner-RANSAC iterations drawing nonminimal
   samples from current inlier set; early-exit if ≥95% overlap with previous best inlier
@@ -450,7 +449,7 @@ pp. 2022–2038). Page references use the journal page numbers in the PDF header
   subject to the nonrandomness constraint.
 
 - **Eq. (13)–(15), §4.5.2 (pp. 2031–2032):** Stopping-criterion adjustment for SPRT:
-  Ω = (1 − (1 − α_i)^{1/ε^m})^k; α_i = A_i^{h_i}; h_i from Eq. (14).
+  η = (1 − (1 − α)/ε^m)^k (Eq. 13); Eq. 15 product with α_i = A_i^{−h_i}; h_i from Eq. (14). (As printed; with $0<\varepsilon\le 1$ the base is non-positive, so $/\varepsilon^m$ is a typesetting error for $\cdot\,\varepsilon^m$, cf. Eq. 3.)
 
 - **§4.4 (p. 2030):** ≥95% inlier-overlap skip heuristic for local optimisation.
 

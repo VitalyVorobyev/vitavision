@@ -1,0 +1,405 @@
+{
+  "slug": "geometric-bev",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "573cfbfdf7dc9edb0e62f3d6a7c8f96fa7123ae8de523242866f6c24d69054ba",
+  "sources": [
+    {
+      "id": "abbas2019-bev",
+      "cacheFile": "docs/papers/.cache/abbas2019-bev.txt",
+      "cacheHash": "40cc7eefa7f4e8ea0ee6d109283dbbffd8484a22ecf9d1281ec21c24aa31d306",
+      "reason": "source_version_mismatch: The .html (ar5iv) abstract carries a code-availability link that the .txt/.pdf abstract lacks, so they are likely different arXiv versions; all equations and constants checked agree between them."
+    },
+    {
+      "id": "abbas2019-bev",
+      "cacheFile": "docs/papers/.cache/abbas2019-bev.html",
+      "cacheHash": "f2ade8dccf8581d307c217606692059561f34e7c1e93d57d8a900924aa5cf5ab",
+      "reason": "source_version_mismatch: The .html (ar5iv) abstract carries a code-availability link that the .txt/.pdf abstract lacks, so they are likely different arXiv versions; all equations and constants checked agree between them."
+    },
+    {
+      "id": "abbas2019-bev",
+      "cacheFile": "docs/papers/.cache/abbas2019-bev.pdf",
+      "cacheHash": "4836fbd7e2ac40a1fa8c7321a8abba1f0b02921eb5a06e30200534a1a6c647d3",
+      "reason": "source_version_mismatch: The .html (ar5iv) abstract carries a code-availability link that the .txt/.pdf abstract lacks, so they are likely different arXiv versions; all equations and constants checked agree between them."
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.txt",
+      "cacheHash": "0f1be1d5737f27511355591fc9e1aca3946715bc647b2e15b12f539d499b0257"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.html",
+      "cacheHash": "f985001547df5c5d0246c0bbf0e6f2a1c1ae9d44acd72fe790a67fb067bef998"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.pdf",
+      "cacheHash": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 36,
+    "derived": 5,
+    "mismatch": 0,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "constructing the rectifying homography in closed form from two CNN-regressed projective entities — the vertical vanishing point and the ground-plane horizon line",
+      "sourceQuote": "This point and line in turn determine the homography",
+      "sourceLocator": "Fig. 1 caption",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "H = R_align * T_scene * K*R_tilt*K^-1 * R_roll (eq. 6)",
+      "sourceQuote": "H = Ralign Tscene KRtilt K−1 Rroll",
+      "sourceLocator": "Sec. 3, eq. (6)",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "K recovered from h = omega*v_z, omega = (K K^T)^-1 (eq. 4)",
+      "sourceQuote": "ω = (KKT )−1",
+      "sourceLocator": "Sec. 3, eq. (4)",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Roll theta_z = atan(-a/b) from horizon a*x + b*y + c = 0",
+      "sourceQuote": "\\theta_{z}=\\tan^{-1}(\\frac{-a}{b})",
+      "sourceLocator": "Sec. 3 Step A (ar5iv alttext)",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "tilt theta_x = pi/2 - atan(v_z/f)",
+      "sourceQuote": "\\theta_{x}=\\frac{\\pi}{2}-\\tan^{-1}(\\frac{\\left\\lVert v_{z}\\right\\rVert}{f})",
+      "sourceLocator": "Sec. 3 Step B (ar5iv alttext)",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "CNN regression-by-classification: 4 bounded scalars, b = 500 bins",
+      "sourceQuote": "is chosen as b = 500 in our experiments",
+      "sourceLocator": "Sec. 6.2",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "top c = 11 weighted average",
+      "sourceQuote": "c = 11 gives the best performance on the validation set",
+      "sourceLocator": "Sec. 6.2",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "At-infinity-safe regression target via stereographic-sphere projection onto a disc of radius r",
+      "sourceQuote": "within a circle of radius r",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "No DLT/SVD/RANSAC homography solve. / No correspondence solve, no DLT, no SVD, and no RANSAC is performed; the entire geometric construction is algebraic once the two entities are known.",
+      "sourceQuote": "a sequence of simple transformations",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Output: a 3x3 homography H that warps the image so that ground-plane geometry is metrically correct up to an overall scale. ... no calibration target and no prior camera calibration",
+      "sourceQuote": "Measurements on the ground plane (up to",
+      "sourceLocator": "Fig. 1 caption",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Under the simplified pinhole model (square pixels, principal point at the image centre), K = [[f,0,w/2],[0,f,h_im/2],[0,0,1]] (eq. 3). Focal length f is the single unknown",
+      "sourceQuote": "that the camera has square pixels (zero skew) and that the",
+      "sourceLocator": "Sec. 3, eq. (3)",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "h = omega v_z (eq. 4). Given v_z and h, this equation determines f in closed form under the calibration model above.",
+      "sourceQuote": "can be obtained directly from the relationship",
+      "sourceLocator": "Sec. 3, eq. (4)",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "H_rot = K R_tilt K^-1 R_roll (eq. 5)",
+      "sourceQuote": "Hrot = KRtilt K−1 Rroll",
+      "sourceLocator": "Sec. 3, eq. (5)",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "T_scene translates the warped image so all corners lie in the positive canvas region / build T_scene to shift all corners into the positive quadrant",
+      "sourceQuote": "matrix which maps the returned corners to the corners of",
+      "sourceLocator": "Sec. 3 Step C",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "R_align denotes the optional rotation aligning the principal horizontal direction to a coordinate axis; R_align is optional",
+      "sourceQuote": "(Optional) Calculate Ralign from the principal hori-",
+      "sourceLocator": "Sec. 3 Step D / summary list",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Regress v_z and h from I using the CNN (four scalars total, decoded from the stereographic-sphere representation)",
+      "sourceQuote": "a total of four scalars which lie in the range [−r, r]",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Compute roll theta_z = arctan(-a/b) from the horizon line ax + by + c = 0; form R_roll",
+      "sourceQuote": "\\theta_{z}=\\tan^{-1}(\\frac{-a}{b})",
+      "sourceLocator": "Sec. 3 Step A (ar5iv alttext)",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Compute tilt theta_x = pi/2 - arctan(v_z / f), where v_z here is the perpendicular distance from the vertical vanishing point to the principal point; form R_tilt",
+      "sourceQuote": "\\theta_{x}=\\frac{\\pi}{2}-\\tan^{-1}(\\frac{\\left\\lVert v_{z}\\right\\rVert}{f})",
+      "sourceLocator": "Sec. 3 Step B (ar5iv alttext)",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Map the four image corners through H_rot to determine the bounding box of the warped canvas",
+      "sourceQuote": "We achieve this by applying Hrot to the four cor-",
+      "sourceLocator": "Sec. 3 Step C",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "v_z and h may lie ... entirely outside the image frame. Representing them as raw pixel coordinates is numerically unsafe when values are large or infinite.",
+      "sourceQuote": "and so a representation is needed",
+      "sourceLocator": "Sec. 4 intro",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "the point is first lifted onto a sphere of radius r centred at (0, 0, r), and then projected orthogonally back to the plane ... bounded regardless of the projective position",
+      "sourceQuote": "at Q using orthogonal projection",
+      "sourceLocator": "Sec. 4.1, Fig. 4",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "A line is encoded via the normal to the plane it defines with the sphere centre.",
+      "sourceQuote": "The normal n to the plane from the sphere centre intersects",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Each of the four scalars is discretised into b = 500 bins spanning the encoded range [-r, r].",
+      "sourceQuote": "b discretization bins. The number of discretization bins",
+      "sourceLocator": "Sec. 6.2",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "The CNN head predicts a softmax distribution over these 500 bins.",
+      "sourceQuote": "a multi-way softmax for each scalar over",
+      "sourceLocator": "Sec. 6.2",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "The value c = 11 was chosen on the validation set (Sec. 6.2).",
+      "sourceQuote": "c = 11 gives the best performance on the validation set",
+      "sourceLocator": "Sec. 6.2",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "If focal length f is known from prior calibration, only the horizon line h (two scalars) is needed; the tilt and roll are then fully determined from h alone.",
+      "sourceQuote": "ing line), or only two if the focal length of the camera is",
+      "sourceLocator": "Sec. 1 contributions",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "let k = Matrix3::new(f, 0, w/2, 0, f, h/2, 0, 0, 1); h_rot = k * r_tilt * k_inv * r_roll; r_align * t_scene * h_rot",
+      "sourceQuote": "H = Ralign Tscene KRtilt K−1 Rroll",
+      "sourceLocator": "Sec. 3, eqs. (3), (5), (6)",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "parameterises the BEV homography with 4 scalars for uncalibrated cameras, or 2 scalars when f is known, versus 8 degrees of freedom for a general homography",
+      "sourceQuote": "mation would be to regress the eight parameters that specify",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "The paper prefers regressing $v_z$ over the field of view mainly because $v_z$ is easier to estimate from the ground-plane geometry, whereas two similar-looking images can have very different fields of view (Sec. 6.3).",
+      "sourceQuote": "different distances to the objects may appear very similar.",
+      "sourceLocator": "Sec. 6.3",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "The stereographic-sphere regression target is not image-observable ... a limitation noted in the paper.",
+      "sourceQuote": "do not correspond directly to observable",
+      "sourceLocator": "Sec. 7",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "The output is metric only up to an overall scale; one known reference distance is required for absolute measurements.",
+      "sourceQuote": "know one reference distance in the image",
+      "sourceLocator": "Sec. 6.4.1",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "K. He, X. Zhang, S. Ren, J. Sun. Deep Residual Learning for Image Recognition. CVPR, 2016.",
+      "sourceQuote": "Deep Residual Learning for Image Recognition",
+      "sourceLocator": "Title",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "R. Hartley, A. Zisserman. Multiple View Geometry in Computer Vision. 2nd ed., Cambridge University Press, 2003.",
+      "sourceQuote": "computer vision. Cambridge university press, 2003.",
+      "sourceLocator": "Ref. [17]",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "repoLinks: https://github.com/SAmmarAbbas/birds-eye-view",
+      "sourceQuote": "https://github.com/SAmmarAbbas/birds-eye-view",
+      "sourceLocator": "Abstract (ar5iv html)",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "The CNN front-end — a standard image-classification trunk followed by the regression-by-classification head",
+      "sourceQuote": "VGG-M [8] with relatively few parameters",
+      "sourceLocator": "Sec. 6.3, Table 3",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Warp I by H to produce the bird's-eye-view image.",
+      "sourceQuote": "calculate the ﬁnal homography matrix which is given",
+      "sourceLocator": "Sec. 3 summary list",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c028",
+      "claim": "let tz = (-a / b).atan(); rz = [[cos tz, sin tz, 0],[-sin tz, cos tz, 0],[0,0,1]] (= Rz(-tz)); r_roll = k * rz * k_inv  // 'Rz(-θ_z) levels the horizon; conjugating by K makes the rotation act about the principal point'; 'sign-stable in (a, b, c)'",
+      "sourceQuote": "rotation about the principal axis to remove any camera roll",
+      "sourceLocator": "Sec. 3 Step A",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true,
+      "note": "Re-simulated the snippet as now on the page (f=800, 1280x720, camera height 5, ground square at Y 10-14, tilt 10/20/35/60 deg x roll 0/+5/-12 deg, all ground points at positive depth, horizon from v_x x v_y with b < 0): the warped square comes out aspect 1.0000, 90.000 deg in all 12 cases. atan(-a/b) is invariant to (a,b,c) -> -(a,b,c). Correct; labelled as an implementation convention."
+    },
+    {
+      "id": "c029",
+      "claim": "let tx = d.atan2(f); r_tilt = Rx(tx) = [[1,0,0],[0,cos,-sin],[0,sin,cos]]  // 'the rotation that looks straight down is π/2 − θ_x = atan(d/f)'",
+      "sourceQuote": "\\theta_{x}=\\frac{\\pi}{2}-\\tan^{-1}(\\frac{\\left\\lVert v_{z}\\right\\rVert}{f})",
+      "sourceLocator": "Sec. 3 Step B (ar5iv alttext)",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true,
+      "note": "pi/2 - theta_x = atan(||v_z||/f) follows from the paper's formula. Sign: +tx is correct for y-down pixels with the camera pitched down (v_z below the principal point): analytically the down ray in camera coords is (0, cos a, sin a) and Rx(pi/2 - a) maps it to (0,0,1); simulated +tx gives aspect 1.0000/90.000 deg, -tx gives 0.018/82 deg (10 deg tilt), 1.001/75.6 deg (20), 2.14/69.4 deg (35). The fixer's '+' is right; my earlier '-1' was an artefact of the old atan2 roll returning -180 deg (b < 0), which flipped the image about the principal point before the tilt."
+    },
+    {
+      "id": "c031",
+      "claim": "The closed-form construction is O(1) per image given the CNN output; the dominant cost is the single CNN forward pass.",
+      "sourceQuote": "Our network predicts the geometry in one forward pass,",
+      "sourceLocator": "Sec. 6.4.2",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true,
+      "note": "Correct: given the 4 scalars, H is a fixed number of 3x3 products; paper reports ~40 ms/image on a GTX 1050 Ti for the whole method."
+    },
+    {
+      "id": "c035",
+      "claim": "A non-planar ground surface breaks the bird's-eye-view assumption; objects above the ground plane (vehicles, people) are not correctly rectified even when the ground plane is correctly handled.",
+      "sourceQuote": "allows the scene geometry on the ground plane to be mea-",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true,
+      "note": "Acceptable as unattributed background: the paper's H rectifies only the ground plane ('Measurements on the ground plane'), and a plane-induced homography cannot rectify off-plane points; the page does not attribute the sentence to the paper."
+    },
+    {
+      "id": "c043",
+      "claim": "(Implementation convention, not the paper's: in the snippet below, R_tilt is the rotation about the camera x-axis by π/2 − θ_x = arctan(‖v_z‖/f) and R_roll is applied about the principal point as K R_z(−θ_z) K^{-1}; the sign assumes y-down pixel coordinates.)",
+      "sourceQuote": "\\theta_{x}=\\frac{\\pi}{2}-\\tan^{-1}(\\frac{\\left\\lVert v_{z}\\right\\rVert}{f})",
+      "sourceLocator": "Sec. 3 Step B (ar5iv alttext)",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true,
+      "note": "Algebra correct (π/2 − (π/2 − atan(‖v_z‖/f)) = atan(‖v_z‖/f)); conventions verified by simulation (see c028/c029). Paper says roll is a 'rotation about the principal axis', so the K-conjugation is consistent with its text."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c038",
+      "claim": "S. A. Abbas, A. Zisserman. A Geometric Approach to Obtain a Bird's Eye View From an Image. ICCV Workshops, 2019. arXiv 1905.02231",
+      "location": "# References 1",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Authors, title and arXiv id 1905.02231 match the cache; the venue 'ICCV Workshops, 2019' is not stated in any cached copy.",
+      "proposedFix": "Confirm the venue against the index entry / published version.",
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "batch 3, after fixes (targeted re-verification)"
+}

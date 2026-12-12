@@ -1,0 +1,392 @@
+{
+  "slug": "fusiello-compact-rectification",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "e12b7fc88617d8509777e3247953a0f3107453e4e77d78a11af8c09bffbd849d",
+  "sources": [
+    {
+      "id": "fusiello2000-compact-rectification",
+      "cacheFile": "docs/papers/.cache/fusiello2000-compact-rectification.txt",
+      "cacheHash": "22490f0853ad528112b86241ab5f6bd53f276450805ca5ba848e77c2f99ae27f",
+      "reason": "author_manuscript: Cache is the 'Machine Vision and Applications manuscript' (author version), not the typeset journal article; volume/issue/pages/DOI cannot be checked against it. Content appears to be the accepted text."
+    },
+    {
+      "id": "fusiello2000-compact-rectification",
+      "cacheFile": "docs/papers/.cache/fusiello2000-compact-rectification.pdf",
+      "cacheHash": "c7338ce3f6c87a5e61362286aa8623fbc5907ef6bdb9685d3f25922722045d1f",
+      "reason": "author_manuscript: Cache is the 'Machine Vision and Applications manuscript' (author version), not the typeset journal article; volume/issue/pages/DOI cannot be checked against it. Content appears to be the accepted text."
+    },
+    {
+      "id": "hartley1999-projective-rectification",
+      "cacheFile": "docs/papers/.cache/hartley1999-projective-rectification.txt",
+      "cacheHash": "facd5e5ff923ed6c3394605009061b758b2e264581e9300d3209493ab03582d1"
+    },
+    {
+      "id": "hartley1999-projective-rectification",
+      "cacheFile": "docs/papers/.cache/hartley1999-projective-rectification.pdf",
+      "cacheHash": "81b9ca09af5bb28edf35e4ecd1ddd469a5cfa689c53474b0fa829fc8d99ee7d4"
+    },
+    {
+      "id": "loop1999-rectifying-homographies",
+      "cacheFile": "docs/papers/.cache/loop1999-rectifying-homographies.txt",
+      "cacheHash": "bad87191ecc839de151391a71a7564c3590d7b62a0a521761cd5785b7ef72b7c"
+    },
+    {
+      "id": "loop1999-rectifying-homographies",
+      "cacheFile": "docs/papers/.cache/loop1999-rectifying-homographies.pdf",
+      "cacheHash": "f6364e481a01781f4168595033612ae6a00aad5fa309970900f5e835bedf0503"
+    },
+    {
+      "id": "pollefeys1999-polar-rectification",
+      "cacheFile": "docs/papers/.cache/pollefeys1999-polar-rectification.txt",
+      "cacheHash": "750d2a2825014aca14b7b00d42960a70018875a2dd8b865f1b1e4be8c4f67b1f"
+    },
+    {
+      "id": "pollefeys1999-polar-rectification",
+      "cacheFile": "docs/papers/.cache/pollefeys1999-polar-rectification.pdf",
+      "cacheHash": "2df6a455a29e4b119574f5bc283bea5dfce39409a04d4ed05340c32bbee6dfb4"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 31,
+    "derived": 7,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Given a calibrated stereo rig — the two known perspective projection matrices (PPMs) of the original cameras, each factorizable as A[R | t]",
+      "sourceQuote": "We assume that the stereo rig is calibrated, i.e., the PPMs",
+      "sourceLocator": "Sec. 3 (and eq. 2, P = A[R | t] via QR factorization)",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "virtual cameras that keep the original optical centres but share a common orientation and common intrinsics",
+      "sourceQuote": "PPMs are the same as the old cameras, whereas the new ori-",
+      "sourceLocator": "Sec. 3, summary paragraph after Fig. 2",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "together with the per-image 3 x 3 homographies that warp the original images into the rectified ones",
+      "sourceQuote": "We will see that the sought transformation is the collinearity",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "the result is a calibrated rectification (the paper's term; \"Euclidean\" is this page's own characterisation)",
+      "sourceQuote": "This paper presents a novel algorithm rectifying a cali-",
+      "sourceLocator": "Sec. 1, right column",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "3-D points can be triangulated from the rectified images with the new PPMs",
+      "sourceQuote": "performed from the rectified images directly, using Pn1,Pn2.",
+      "sourceLocator": "Sec. 4, last paragraph",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "uncalibrated (weakly calibrated) rectification methods, which start from a fundamental matrix or point correspondences alone",
+      "sourceQuote": "calibrated stereo rig, i.e., a rig for which only points corre-",
+      "sourceLocator": "Sec. 1, right column",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "can only produce a projective rectification, undetermined up to the residual freedom left by F",
+      "sourceQuote": "3D projectivity from the resampled images",
+      "sourceLocator": "Hartley 1999, Sec. 1; Theorem 4.5 / Corollary 4.6 (family of matching transformations)",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "k — the old left camera's Z-axis (its viewing direction), used as an arbitrary reference vector",
+      "sourceQuote": "it equal to the Z unit vector of the old left matrix, thereby",
+      "sourceLocator": "Sec. 3, after point 3",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Q_o, Q_n — the leading 3 x 3 block of an old / new PPM; Procedure step 7: T_i = Q_ni Q_oi^-1 from the leading 3 x 3 blocks",
+      "sourceQuote": "T1 = Pn1(1:3,1:3)* inv(Po1(1:3,1:3));",
+      "sourceLocator": "eq. (4) P = [Q|q]; MATLAB rectify listing",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "P_n1 = A[R | -R c_1], P_n2 = A[R | -R c_2] (also Procedure step 6)",
+      "sourceQuote": "Pn1 = A * [R -R*c1 ];",
+      "sourceLocator": "eq. (9); MATLAB rectify listing",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "R = [r1^T r2^T r3^T]^T assembled row-by-row; r1, r2, r3 are the new X, Y, Z axes",
+      "sourceQuote": "that are the X, Y, and Z axes, respectively, of the camera",
+      "sourceLocator": "eq. (10)",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "r1 = (c1 - c2)/||c1 - c2|| (new X-axis along the baseline; Procedure step 2)",
+      "sourceQuote": "The new X axis parallel to the baseline: r1 = (c1 −c2 )/||c1 −",
+      "sourceLocator": "Sec. 3, point 1",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "r2 = (k ∧ r1)/||k ∧ r1|| (Procedure step 3)",
+      "sourceQuote": "v2’/norm(v2)",
+      "sourceLocator": "Sec. 3 point 2 (r2 = k ∧ r1); MATLAB rectify listing",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "r3 = r1 ∧ r2; r3 completes the right-handed frame (Procedure step 4)",
+      "sourceQuote": "The new Z axis orthogonal to XY (mandatory) : r3 =",
+      "sourceLocator": "Sec. 3, point 3",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "r1 is the new X-axis, pointed along the baseline; this drives both epipoles to infinity and makes epipolar lines parallel and horizontal",
+      "sourceQuote": "To have horizontal epipolar lines, the baseline must",
+      "sourceLocator": "Sec. 3, first paragraph",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "r2 is the new Y-axis, orthogonal to the baseline and to k",
+      "sourceQuote": "constraining the new Y axis to be orthogonal to both the",
+      "sourceLocator": "Sec. 3, after point 3",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "The shared intrinsic matrix A can be chosen arbitrarily as long as it is identical for both new PPMs (also Remarks: implementation choice constrained only by being identical; Procedure step 5)",
+      "sourceQuote": "and can be chosen arbitrarily (see MATLAB code). The opti-",
+      "sourceLocator": "Sec. 3, after eq. (9)",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "equal intrinsics for both cameras is what makes conjugate points share the same row",
+      "sourceQuote": "that the new cameras have the same intrinsic parameters.",
+      "sourceLocator": "Sec. 3, first paragraph",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "A common choice is the average of the two old intrinsic matrices with the skew term zeroed",
+      "sourceQuote": "A(1,2)=0; % no skew",
+      "sourceLocator": "MATLAB rectify listing",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "T = Q_n Q_o^-1, derived from the constraint that rectification does not move the optical centre",
+      "sourceQuote": "following (since rectification does not move the optical cen-",
+      "sourceLocator": "Sec. 4, eqs. (11)-(13)",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "rectified integer pixel positions generally map to non-integer positions on the original image plane, gray levels are resampled by bilinear interpolation (also Procedure step 8)",
+      "sourceQuote": "fied image are computed by bilinear interpolation.",
+      "sourceLocator": "Sec. 4, after eq. (13)",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Step 3 degenerates when the optical axis is parallel to the baseline (pure forward motion) (also Remarks bullet 4 'fails outright')",
+      "sourceQuote": "This algorithm fails when the optical axis is parallel to",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "the reference MATLAB code averages the two old intrinsic matrices and zeroes the skew term",
+      "sourceQuote": "A = (A1 + A2)./2;",
+      "sourceLocator": "MATLAB rectify listing",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Rectification here is a re-orientation of the cameras about their fixed optical centres — it never translates them, and the warp is a plain 3 x 3 projective resampling",
+      "sourceQuote": "old ones around their optical centers until focal planes be-",
+      "sourceLocator": "Sec. 3, first paragraph; Sec. 4",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "introduces no appreciable accuracy loss relative to reconstructing from the originals — shown in the paper's plots of average relative 3-D error vs image and calibration noise (Figs. 7-8, 100 trials per point), with no single headline number.",
+      "sourceQuote": "point plotted is an average over 100 independent trials.",
+      "sourceLocator": "Sec. 6 Accuracy, Figs. 7-8; Sec. 7",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "R. I. Hartley. Theory and Practice of Projective Rectification. International Journal of Computer Vision 35(2):1–16, 1999.",
+      "sourceQuote": "national Journal of Computer Vision, 35(2):1–16, 1999.",
+      "sourceLocator": "Fusiello 2000, reference [8]",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "C. Loop, Z. Zhang. Computing Rectifying Homographies for Stereo Vision. CVPR, 1999, pp. I:125–131.",
+      "sourceQuote": "stero vision. In CVPR99, pages I:125–131, 1999.",
+      "sourceLocator": "Fusiello 2000, reference [10]",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "M. Pollefeys, R. Koch, L. Van Gool. A Simple and Efficient Rectification Method for General Motion. ICCV, 1999, pp. 496–501.",
+      "sourceQuote": "rectification method for general motion. In ICCV99, pages 496–",
+      "sourceLocator": "Fusiello 2000, reference [12]",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "relation compared_with hartley-projective-rectification (confidence high); caution: \"Requires known projection matrices; the 1999 uncalibrated methods need only F or point correspondences.\"",
+      "sourceQuote": "ces, but relies on point correspondences alone. An additional feature of the algorithm",
+      "sourceLocator": "Hartley 1999, Sec. 1; eq. (9)",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Calibrated Euclidean rectification that builds a new pair of projection matrices sharing a common orientation from the two known PPMs, yielding a per-image rectifying homography.",
+      "sourceQuote": "computes a pair of rectifying projection matrices.",
+      "sourceLocator": "Abstract",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "The rectified image may fall outside the frame; the paper re-centres it by shifting the principal point (A(1,3)+160 for 'Sport') and crops to the input size.",
+      "sourceQuote": "After adding the statement A(1,3) = A(1,3) + 160",
+      "sourceLocator": "Sec. 6, Correctness ('Sport' pair)",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c005",
+      "claim": "disparity between rectified images inverts metrically as Z = fB/d",
+      "sourceQuote": "as a single camera translated along the X axis of its reference",
+      "sourceLocator": "Sec. 3, summary paragraph",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true,
+      "note": "Not stated in the paper. Check: the new PPMs share A and R and differ only by a translation B=||c1-c2|| along the common X axis; for a point at depth Z along the new Z axis, u1-u2 = alpha_u*B/Z, so Z = f B / d with f the (shared) horizontal focal length in pixels and d the disparity. Correct up to the sign convention (the paper's alpha_u = -f k_u) and with f meaning the new A's alpha_u, not a physical focal length."
+    },
+    {
+      "id": "c009",
+      "claim": "c = -R^T t — the optical centre recovered from an old PPM (also Procedure step 1: c_i = -R_i^T t_i)",
+      "sourceQuote": "c1 = - inv(Po1(:,1:3))*Po1(:,4);",
+      "sourceLocator": "eq. (6) c = -Q^-1 q; MATLAB rectify listing",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true,
+      "note": "Paper gives c = -Q^-1 q (eq. 6). With P = A[R|t], Q = AR and q = At, so c = -R^-1 A^-1 A t = -R^T t. Correct."
+    },
+    {
+      "id": "c019",
+      "claim": "which keeps the rectified cameras looking roughly in the original left-camera viewing direction",
+      "sourceQuote": "In point 2, k is an arbitrary unit vector, that fixes the position",
+      "sourceLocator": "Sec. 3, after point 3",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true,
+      "note": "Not stated in the paper. Check: r3 = r1 x (k x r1) = k (r1·r1) - r1 (r1·k) = k - (r1·k) r1, i.e. the new Z is the component of the old left Z orthogonal to the baseline (normalised) — the closest admissible direction to k. Correct."
+    },
+    {
+      "id": "c026",
+      "claim": "k becomes parallel to r1, the cross product vanishes, and the new Y-axis is undefined",
+      "sourceQuote": "v2 = cross(R1(3,:)’,v1);",
+      "sourceLocator": "MATLAB rectify listing",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true,
+      "note": "k = old left Z (optical axis); if k ∥ (c1-c2) then k x r1 = 0 and its normalisation is undefined. Correct mechanism for the paper's stated failure."
+    },
+    {
+      "id": "c027",
+      "claim": "the same construction is numerically ill-conditioned as the optical axis approaches that alignment",
+      "sourceQuote": "This algorithm fails when the optical axis is parallel to",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true,
+      "note": "Not stated in the paper. Check: ||k x r1|| = sin(theta) -> 0 as the angle theta between k and the baseline -> 0; normalising divides by sin(theta), amplifying perturbations of c1, c2, k by ~1/sin(theta). Correct."
+    },
+    {
+      "id": "c028",
+      "claim": "Rust new_rotation: r1 = normalize(c1 - c2), r2 = normalize(cross(k, r1)), r3 = cross(r1, r2), returned as rows [r1, r2, r3]; cross(a,b) = [a1 b2 - a2 b1, a2 b0 - a0 b2, a0 b1 - a1 b0]",
+      "sourceQuote": "v2 = cross(R1(3,:)’,v1);",
+      "sourceLocator": "MATLAB rectify listing",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true,
+      "note": "Traced: cross() is the standard right-handed cross product; argument order (k, r1) matches cross(R1(3,:)', v1) and (r1, r2) matches cross(v1, v2); rows match R = [v1'/norm; v2'/norm; v3'/norm]. r3 is not re-normalised but r1, r2 are orthonormal so |r3| = 1; equivalent to the MATLAB. Correct."
+    },
+    {
+      "id": "c029",
+      "claim": "Rust rectifying_homography: Q_n = A * R (leading 3x3 block of the new PPM), T = Q_n * Q_o^-1",
+      "sourceQuote": "Pn1 = A * [R -R*c1 ];",
+      "sourceLocator": "MATLAB rectify listing; eq. (9)",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true,
+      "note": "Traced: mat3_mul computes m[i][j] = sum_k a[i][k] b[k][j] (standard product). Leading 3x3 of A[R | -Rc] is A R; T = (A R) Q_o^-1 matches T1 = Pn1(1:3,1:3)*inv(Po1(1:3,1:3)). Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c037",
+      "claim": "A. Fusiello, E. Trucco, A. Verri. A Compact Algorithm for Rectification of Stereo Pairs. Machine Vision and Applications 12(1):16–22, 2000. DOI 10.1007/s001380050120",
+      "location": "References 1",
+      "verdict": "unverifiable",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": "title page",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": null,
+      "note": "Authors and title match the cache, and it is a Machine Vision and Applications manuscript (received 1999, accepted 2 March 2000), but the cache is the author manuscript: volume, issue, pages and DOI are not present. Needs the publisher's version.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "batch 3, after fixes (targeted re-verification)"
+}

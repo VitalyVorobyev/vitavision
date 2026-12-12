@@ -40,23 +40,22 @@ A CNN is trained to regress the four scalars encoding $v_z$ and $h$ using a **re
 # Failure regime
 
 - **Out-of-distribution tilt**: cameras with tilt $> 40°$ or near-horizontal may produce poor vanishing-point estimates because the CARLA-VP training distribution is bounded to $(0°, 40°]$ (§5.1).
-- **Extreme or wide field of view**: focal length estimated from the horizon–vanishing-point relation becomes numerically unstable at large FoV. The tan relation in eq. (1) has a large derivative near $\pi/2$, so a small FoV error causes a disproportionately large focal-length error (§6.3).
-- **No ground plane / non-planar scene**: the BEV assumption itself breaks. Objects above the ground plane (vehicles, people) will be distorted or non-metric even in a correct rectification.
+- **No ground plane / non-planar scene**: the BEV assumption itself breaks. Objects above the ground plane (vehicles, people) will be distorted or non-metric even in a correct rectification (general plane-homography property; not stated in the paper).
 - **Sky-dominated images**: DeepHorizon (Workman et al.) uses sky–ground segmentation cues; the authors' method also relies partly on such cues, though the failure pattern is less severe (§6.4.1).
 - **Horizon line far outside the image**: prior methods [Lezama et al., Workman et al.] fail in this regime because their training data lacks such examples; the paper's synthetic approach handles it better (§1, §6.4.1).
 - **Single-frame focal-length estimate unreliable**: focal-length estimation from a single frame is inherently noisy; averaging over ~400 frames is needed for convergence (Fig. 7 in the paper).
 
 # Numerical sensitivity
 
-- **Focal length via FoV** (eq. 1): $\tan(\gamma/2) = (w/2)/f$. For $\gamma$ near $\pi/2$ (wide-angle), the function $f(\gamma)$ changes rapidly — a 2° error in FoV near 115° produces larger absolute $f$ error than the same 2° error near 45° (§6.3). The authors prefer predicting $v_z$ directly over predicting FoV for this reason.
-- **Focal length via absolute conic** (eq. 4): $h = \omega v_z$, $\omega = (KK^T)^{-1}$. This is a linear constraint in $\omega$ entries; well-conditioned when $v_z$ is distinct from $h$ (standard case), ill-conditioned when $v_z$ approaches the horizon (camera nearly horizontal, tilt $\to 0$).
-- **Regression-by-classification** (§6.2): with $b = 500$ bins per scalar, the discretization granularity is the domain range divided by 500. Weighted averaging over $c = 11$ top bins smooths the output, reducing effective quantization error at the cost of slight systematic bias.
+- **Focal length via FoV** (eq. 1): $\tan(\gamma/2) = (w/2)/f$. The paper claims f is more sensitive at large FoV, but eq. (1) gives the opposite (§6.3). The authors prefer predicting $v_z$ directly over predicting FoV.
+- **Focal length via absolute conic** (eq. 4): $h = \omega v_z$, $\omega = (KK^T)^{-1}$. This is a linear constraint in $\omega$ entries. (Conditioning of eq. 4 is not discussed in the paper; $f$ is undetermined when $v_z$ goes to infinity, tilt $\to 0$, or in a nadir view.)
+- **Regression-by-classification** (§6.2): with $b = 500$ bins per scalar, the discretization granularity is the domain range divided by 500. $c = 11$ gave the best validation performance (§6.2).
 - **Scale of BEV output**: scene geometry is metric only up to an overall scale factor. Absolute distance measurements require one known reference distance.
 
 # Applicability
 
 - **Use when**: monocular overhead-view generation is needed without pre-calibrated cameras; the scene contains a dominant flat ground plane; real-time performance is needed (40 ms/frame on GTX 1050 Ti, ~25 FPS); ground-plane metric measurements are needed up to scale (crowd counting, vehicle tracking pre-processing, surveillance).
-- **Don't use when**: the scene lacks a dominant ground plane; high metric precision in 3D is needed (use full camera calibration + stereo or depth sensors instead); the camera has significant radial distortion (a distortion-correction step should precede this method); the camera looks nearly horizontally at the scene (tilt ≈ 0, which makes the horizon and vertical vanishing point poorly conditioned).
+- **Don't use when**: the scene lacks a dominant ground plane; high metric precision in 3D is needed (use full camera calibration + stereo or depth sensors instead); the camera has significant radial distortion (a distortion-correction step should precede this method); the camera looks nearly horizontally at the scene (tilt ≈ 0; outside the training tilt range, assumption 4).
 - **Compared against**: DeepHorizon [Workman et al. 2016] (CNN horizon line, requires post-processing for best results; fails when horizon is outside image); Lezama et al. 2014 (geometry-based, no training, relies on line detection); Bruls et al. 2018 (GAN-based IPM, requires near-zero pitch/roll); Zhai et al. 2016 (vanishing-point detection with post-processing).
 
 # Connections
@@ -150,4 +149,4 @@ Suggested frontmatter:
 - **Multi-frame averaging**: estimate stabilises around 400 frames → §6.4.1, Figure 7.
 - **HLW AUC results** (74.52% ours, 71.16% Workman with post-processing): Table 4 → §6.4.2.
 - **VIRAT results**: qualitative outperformance of DeepHorizon and Lezama → Figure 6, §6.4.1.
-- **FoV sensitivity at large angles**: $f \propto 1/\tan(\gamma/2)$ becomes steep near $\pi/2$ → §6.3 "Field of view vs vertical vanishing point".
+- **FoV sensitivity at large angles**: $f \propto 1/\tan(\gamma/2)$ becomes steep at small $\gamma$ → §6.3 "Field of view vs vertical vanishing point".

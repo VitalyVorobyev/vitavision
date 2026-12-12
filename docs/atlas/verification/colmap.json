@@ -1,0 +1,407 @@
+{
+  "slug": "colmap",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "f466502e6e2b11d15d1c27e4116e20da1df90b32c1499be408c5d64036e78886",
+  "sources": [
+    {
+      "id": "schonberger2016-colmap",
+      "cacheFile": "docs/papers/.cache/schonberger2016-colmap.txt",
+      "cacheHash": "c85099fb5781d937396524e3587ff3aeb279d6fc311140aee0773de87fe4e25c"
+    },
+    {
+      "id": "schonberger2016-colmap",
+      "cacheFile": "docs/papers/.cache/schonberger2016-colmap.pdf",
+      "cacheHash": "30f2b03e75bb53acbb9e8beb8f08fceda53dffd8715537ee5ac107b825257c66"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 38,
+    "derived": 6,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Recover camera poses $P = \\{P_c \\in SE(3)\\}$ and a sparse 3-D point cloud $X = \\{X_k \\in \\mathbb{R}^3\\}$ from an unordered ... collection of images $I = \\{I_i\\}$",
+      "sourceQuote": "The outputs are pose estimates P = {Pc ∈ SE(3) | c =",
+      "sourceLocator": "§2.2 Incremental Reconstruction",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "with no prior knowledge of scene coverage or camera parameters",
+      "sourceQuote": "Internet photo collections there is usually no a priori infor-",
+      "sourceLocator": "§4.2, para 3",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Let $N_F$, $N_H$, $N_E$, $N_S$ denote the inlier counts of, respectively, a fundamental-matrix, homography, essential-matrix, and similarity-transform fit",
+      "sourceQuote": "with NS inliers at the image borders. Any image pair with",
+      "sourceLocator": "§4.1",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "if $N_H / N_F < H_F$ the scene is treated as general (non-planar) rather than dominated by a single plane (frontmatter: 'flags a general (non-planar, non-panoramic) scene')",
+      "sourceQuote": "in a general scene if NH /NF <",
+      "sourceLocator": "§4.1",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "For pairs with known calibration, an essential matrix is also estimated; if $N_E / N_F > E_F$ the pair is trusted as correctly calibrated",
+      "sourceQuote": "of inliers NE . If NE /NF >",
+      "sourceLocator": "§4.1",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "if $N_E / N_F > E_F$ the pair is trusted as correctly calibrated, in which case, if also $N_H / N_F < H_F$, the essential matrix is decomposed, points triangulated, and $\\alpha_m$ computed to separate panoramic ... from planar-scene pairs (frontmatter notes: 'in which case (with $N_H/N_F < H_F$) the median triangulation angle ...')",
+      "sourceQuote": "bration. In case of correct calibration and NH /NF <",
+      "sourceLocator": "§4.1",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "A pair is discarded as a watermark/timestamp/frame (WTF) artifact if a border-restricted similarity transform explains most of the inliers: $N_S/N_F > S_F \\lor N_S/N_E > S_E$",
+      "sourceQuote": "with NS inliers at the image borders. Any image pair with",
+      "sourceLocator": "§4.1",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "panoramic (pure-rotation) pairs — excluded from triangulation (Remarks: to avoid erroneous triangulation angles from inaccurate pose estimates)",
+      "sourceQuote": "Note, that we do not triangulate from panoramic image pairs",
+      "sourceLocator": "§4.3 (also end of §4.1)",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Each candidate image seeing $N_t > 0$ already-triangulated points is scored",
+      "sourceQuote": "registered images that see at least Nt > 0 triangulated",
+      "sourceLocator": "§4.2",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "discretising the image into a $K_l \\times K_l$ grid at every pyramid level $l = 1, \\dots, L$",
+      "sourceQuote": "cretize the image into a fixed-size grid with Kl bins in both",
+      "sourceLocator": "§4.2",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "$K_l = 2^l$",
+      "sourceQuote": "resolutions Kl = 2l at each successive level. The score",
+      "sourceLocator": "§4.2 (PDF p. 4 confirms superscript: K_l = 2^l)",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "each newly covered cell raises the score by $w_l = K_l^2$, and per-level scores are summed",
+      "sourceQuote": "weight wl = Kl2 . This data structure and its score can be",
+      "sourceLocator": "§4.2 (PDF p. 4 confirms w_l = K_l^2)",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "This rewards both point count and spatial spread while remaining cheap to update incrementally.",
+      "sourceQuote": "efficiently updated online.",
+      "sourceLocator": "§4.2",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Let $T = \\{T_n\\}$ denote a feature track (a chain of correspondences of one 3-D point across views) with unknown inlier ratio $\\varepsilon$",
+      "sourceQuote": "1...NT } as a set of measurements with an a priori un-",
+      "sourceLocator": "§4.3 (PDF p. 5: 'a priori unknown ratio ε of inliers')",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "a candidate two-view triangulation $X_{ab}$ is computed by DLT from a sampled pair (frontmatter: 'two-view DLT triangulation (Eq. 2)')",
+      "sourceQuote": "the DLT method [26]) and Xab is the triangulated point.",
+      "sourceLocator": "§4.3, Eq. 2",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "accepted if its triangulation angle is sufficient and both views pass a cheirality (positive-depth) test; track elements with positive depth and reprojection error below a threshold $t$ form its consensus set (frontmatter: 'reprojection-error threshold for consensus-set membership (Eq. 5)')",
+      "sourceQuote": "model if it has positive depth dn and if its reprojection error",
+      "sourceLocator": "§4.3, Eqs. 3-5",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Once a consensus set is found, its elements are removed from $T$ and the procedure recurses on the remainder, stopping once the latest consensus set has fewer than 3 elements (frontmatter notes likewise)",
+      "sourceQuote": "est consensus set is smaller than three.",
+      "sourceLocator": "§4.3, last paragraph",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "recovering independently correct points that a non-recursive method would merge into a single corrupted track",
+      "sourceQuote": "potentially multiple points of a feature track from a faulty",
+      "sourceLocator": "§4.3",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Standard bundle adjustment minimizes total reprojection error under a Cauchy robust loss (frontmatter: 'reprojection-error objective with Cauchy loss (Eq. 1)')",
+      "sourceQuote": "employ the Cauchy function as the robust loss function ρj",
+      "sourceLocator": "§4.4 Parameterization; Eq. 1 in §2.2",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "using a sparse direct solver for small problems and preconditioned conjugate gradients for large ones",
+      "sourceQuote": "use a sparse direct solver, and for larger problems, we rely",
+      "sourceLocator": "§4.4 Parameterization",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Local BA runs after every registration; global BA runs periodically",
+      "sourceQuote": "only after growing the model by a certain percentage, re-",
+      "sourceLocator": "§4.4",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "a loop of BA, re-triangulation, and outlier filtering repeats until the numbers of filtered observations and newly re-triangulated points become small",
+      "sourceQuote": "the number of filtered observations and post-BA RT points",
+      "sourceLocator": "§4.4 Iterative Refinement",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "highly overlapping 'unaffected' images are clustered into groups ... and reparameterized by one group-local pose composed with each image's fixed relative pose (frontmatter: 'into a single group-local pose, grouped-BA cost (Eq. 7)')",
+      "sourceQuote": "Pcr = Pc Gr . The overall cost",
+      "sourceLocator": "§4.5, Eq. 7",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "To bound the cubic cost of the direct solver on dense photo collections, ... reducing the effective camera count entering the direct solve",
+      "sourceQuote": "as a reduction in the number of cameras affects the cubic",
+      "sourceLocator": "§4.5, last paragraph",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Section mapping §4.1 scene-graph augmentation, §4.2 next-best-view, §4.3 triangulation, §4.4-4.5 bundle adjustment / redundant-view mining",
+      "sourceQuote": "4.5. Redundant View Mining",
+      "sourceLocator": "§4 headings",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Correspondence search is held constant across the paper's experiments (RootSIFT features, vocabulary-tree matching)",
+      "sourceQuote": "RootSIFT features and match each image against its 100",
+      "sourceLocator": "§5 Experiments",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "17-dataset, 144,953-image benchmark",
+      "sourceQuote": "The 17 datasets contain a total of 144,953 unordered",
+      "sourceLocator": "§5; Table 1",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "0.68 px on Alamo versus 1.47 px for Theia, 2.29 px for Bundler, and 0.70 px for VisualSFM",
+      "sourceQuote": "1.47 2.29 0.70 0.68",
+      "sourceLocator": "Table 1, Alamo row, Avg. Reproj. Error columns (Theia, Bundler, VSFM, Ours)",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "the pipeline is more than 50 times faster than Bundler and slightly slower than VisualSFM",
+      "sourceQuote": "achieves slightly worse timings than VisualSFM and is more",
+      "sourceLocator": "§5 System",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "On the Quad dataset with ground-truth camera positions, ... 0.85 m, versus 1.16 m (DISCO), 1.01 m (Bundler), and 0.89 m (VisualSFM)",
+      "sourceQuote": "dataset: DISCO 1.16m, Bundler 1.01m, VisualSFM 0.89m,",
+      "sourceLocator": "§5 System",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "camera-position error is 0.85 m (Quad, ground-truth camera positions)",
+      "sourceQuote": "we achieve the best pose accuracy for the Quad",
+      "sourceLocator": "§5 System",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "906,501 vs 894,294 points; 8.795 vs 9.003 average track length (RANSAC recursive vs exhaustive recursive, Dubrovnik)",
+      "sourceQuote": "RANSAC, η2 906,501 7.98 M 8.795 7.82 M",
+      "sourceLocator": "Table 2, Recursive block",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "quality is comparable for all $V > 0.3$ and degrades increasingly below that",
+      "sourceQuote": "V > 0.3 and increasingly degrades for a smaller V . Using",
+      "sourceLocator": "§5 Redundant View Mining",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "the principal point is fixed at the image center for uncalibrated cameras because its calibration is treated as ill-posed",
+      "sourceQuote": "posed problem [15], we keep it fixed at the image center for",
+      "sourceLocator": "§4.4 Filtering",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Code: candidates are unregistered images that see triangulated points; next image = argmax pyramid_score; pose by PnP + RANSAC; register; triangulate; local BA after each registration",
+      "sourceQuote": "the pose for calibrated cameras is usually estimated using",
+      "sourceLocator": "§2.2 Image Registration; §4.2; §4.4",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Code: `if len(registered) >= last_global_size * (1 + growth_ratio):` triggers global BA and resets `last_global_size`",
+      "sourceQuote": "only after growing the model by a certain percentage, re-",
+      "sourceLocator": "§4.4",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Code: inside the growth trigger, `retriangulate(model)` (pre-BA RT), then `group_redundant_views(model)`, then loop { `global_bundle_adjust`; `n_filtered, n_new = retriangulate_and_filter(model)`; break if `n_filtered + n_new < small_count` }",
+      "sourceQuote": "form BA, RT, and filtering in an iterative optimization until",
+      "sourceLocator": "§4.4 Re-Triangulation and Iterative Refinement; §4.5",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Code: `group_redundant_views(model)` before `global_bundle_adjust(model)` (Sec. 4.5, Eq. 6-7)",
+      "sourceQuote": "Motivated by these observations, we partition the unaffected",
+      "sourceLocator": "§4.5",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c003",
+      "claim": "replaces four of its stages ... (summary: 'replacing four stages of the classical incremental pipeline — scene-graph augmentation, next-best-view selection, multi-view triangulation, and bundle adjustment')",
+      "sourceQuote": "dense photo collections through redundant view mining.",
+      "sourceLocator": "§4 Contributions, intro paragraph",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true,
+      "note": "The paper lists five contributions (scene-graph augmentation, next-best-view selection, robust triangulation, iterative BA/RT/filtering, redundant-view mining); grouping the last two under one BA stage gives four. Correct grouping; summary label now matches §4.1."
+    },
+    {
+      "id": "c004",
+      "claim": "The pipeline runs in five stages: (five numbered items: correspondence search + four modified stages)",
+      "sourceQuote": "dense photo collections through redundant view mining.",
+      "sourceLocator": "§4 Contributions, intro paragraph",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true,
+      "note": "Now consistent: five list items = unmodified correspondence search + the four modified stages (paper's five contributions with iterative BA and redundant-view mining grouped under BA). Fig. 2 / §4 support the grouping."
+    },
+    {
+      "id": "c026",
+      "claim": "by visibility-vector Jaccard similarity $V_{ab}$ (frontmatter: 'visibility-vector Jaccard similarity (Eq. 6)')",
+      "sourceQuote": "Vab = kva ∧ vb k / kva ∨ vb k .",
+      "sourceLocator": "§4.5, Eq. 6",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true,
+      "note": "Source does not use the word Jaccard; Eq. 6 is |v_a AND v_b| / |v_a OR v_b| over binary visibility vectors, which is the Jaccard index. Naming is correct."
+    },
+    {
+      "id": "c032",
+      "claim": "average reprojection error is consistently sub-pixel",
+      "sourceQuote": "2.36 3.22 0.68 0.67",
+      "sourceLocator": "Table 1, 'Ours' Avg. Reproj. Error column",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true,
+      "note": "Checked all 14 datasets with reported error: Ours ranges 0.60-0.81 px, all below 1 px (Rome, Quad, Dubrovnik report no error). Correct."
+    },
+    {
+      "id": "c037",
+      "claim": "Recursive RANSAC triangulation ... nearly matches exhaustive recursive triangulation ... at 10–40x fewer samples",
+      "sourceQuote": "rior tracks but is much faster (10-40x).",
+      "sourceLocator": "§5 Robust and Efficient Triangulation; Table 2",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true,
+      "note": "Source states 10-40x as speed. Sample ratios from Table 2: recursive 145.22/12.69 = 11.4x (η=0.99), 145.22/7.82 = 18.6x (η=0.5); non-recursive 120.44/3.89 = 31x, 120.44/3.03 = 39.7x. The 10-40x range spans both recursive and non-recursive variants; for the recursive comparison actually quoted (906,501 vs 894,294, η=0.5) the factor is ~18.6x. Correct as a range."
+    },
+    {
+      "id": "c038",
+      "claim": "Reducing the redundant-view-mining overlap threshold $V$ from 1.0 to 0.1 trades a small accuracy loss (reprojection error 0.26 → 0.29 px) for runtime savings up to 32% (frontmatter: '0.26→0.27→0.28→0.29 px as V drops 1.0→0.6→0.3→0.1, with 5%/14%/32% runtime savings')",
+      "sourceQuote": "time is 5% (V = 0.6), 14% (V = 0.3) and 32% (V = 0.1),",
+      "sourceLocator": "§5 Redundant View Mining",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true,
+      "note": "Source baseline is '0.26px (standard BA)', not 'V = 1.0'. Since V_ab <= 1 and the grouping condition is V_ab > V, V = 1.0 forms no groups and equals standard BA, so the identification is correct. Values 0.27/0.28/0.29 px and 5/14/32% match."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c045",
+      "claim": "the reference C++ implementation is `src/colmap/controllers/incremental_pipeline.{h,cc}` in the pinned repository (https://github.com/colmap/colmap @ be5e291)",
+      "location": "# Implementation intro; frontmatter sources.impl",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": null,
+      "note": "The paper names the repository (https://github.com/colmap/colmap) but no cached source covers the file paths at the pinned commit; needs a repo cache at be5e29168d4aff238409d60424812df66aac919f.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "batch 3, after fixes (targeted re-verification)"
+}

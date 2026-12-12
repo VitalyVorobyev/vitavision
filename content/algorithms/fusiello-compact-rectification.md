@@ -12,7 +12,7 @@ relations:
   - type: compared_with
     target: hartley-projective-rectification
     confidence: high
-    caution: "Requires known projection matrices; the 1999 uncalibrated methods need only F."
+    caution: "Requires known projection matrices; the 1999 uncalibrated methods need only F or point correspondences."
 sources:
   primary: fusiello2000-compact-rectification
   references:
@@ -23,7 +23,7 @@ sources:
 
 # Goal
 
-Given a calibrated stereo rig — the two known perspective projection matrices (PPMs) $\tilde P_{o1}$, $\tilde P_{o2}$ of the original cameras, each factorizable as $A[R \mid t]$ — compute a pair of rectifying PPMs $\tilde P_{n1}$, $\tilde P_{n2}$ describing virtual cameras that keep the original optical centres but share a common orientation and common intrinsics, together with the per-image $3 \times 3$ homographies that warp the original images into the rectified ones. Because both input PPMs are metric (intrinsics and extrinsics known from prior calibration, not recovered from point correspondences), the result is a **Euclidean** rectification: the shared new orientation is built directly from the baseline and a viewing-direction reference, disparity between rectified images inverts metrically as $Z = fB/d$, and 3-D points can be triangulated from the rectified images with the new PPMs. This differs from uncalibrated (weakly calibrated) rectification methods, which start from a fundamental matrix or point correspondences alone and can only produce a projective rectification, undetermined up to the residual freedom left by $F$.
+Given a calibrated stereo rig — the two known perspective projection matrices (PPMs) $\tilde P_{o1}$, $\tilde P_{o2}$ of the original cameras, each factorizable as $A[R \mid t]$ — compute a pair of rectifying PPMs $\tilde P_{n1}$, $\tilde P_{n2}$ describing virtual cameras that keep the original optical centres but share a common orientation and common intrinsics, together with the per-image $3 \times 3$ homographies that warp the original images into the rectified ones. Because both input PPMs are metric (intrinsics and extrinsics known from prior calibration, not recovered from point correspondences), the result is a calibrated rectification (the paper's term; "Euclidean" is this page's own characterisation): the shared new orientation is built directly from the baseline and a viewing-direction reference, disparity between rectified images inverts metrically as $Z = fB/d$, and 3-D points can be triangulated from the rectified images with the new PPMs. This differs from uncalibrated (weakly calibrated) rectification methods, which start from a fundamental matrix or point correspondences alone and can only produce a projective rectification, undetermined up to the residual freedom left by $F$.
 
 # Algorithm
 
@@ -121,11 +121,11 @@ PPM factorization (step 1), matrix inversion for $Q_o^{-1}$, and the shared-intr
 # Remarks
 
 - The comparison between calibrated and uncalibrated rectification methods, including the full decision table, is hosted on the [stereo rectification survey](/atlas/stereo-rectification#decision-table).
-- A related calibrated variant, used in the widely-adopted Camera Calibration Toolbox / OpenCV rectification routines, splits the rectifying rotation half-and-half between the two cameras instead of anchoring the shared orientation to one camera's axis: each camera rotates by half the angle needed to align the pair, which halves the maximum per-camera reprojection distortion relative to rotating only one camera fully onto the other. That toolbox lineage also exposes a scaling parameter trading off between a cropped rectified field of view (no black borders, some source pixels lost) and the full original field of view (all source pixels kept, black borders introduced) — a valid-ROI concern this construction does not address.
 - The new shared intrinsic matrix $A$ is not derived from the physical cameras; it is an implementation choice constrained only by being identical for both rectified views.
 - The construction fails outright when the optical axis is parallel to the baseline (pure forward motion), since the cross product defining the new $Y$-axis degenerates to zero; the same construction is numerically ill-conditioned as the optical axis approaches that alignment.
 - Rectification here is a re-orientation of the cameras about their fixed optical centres — it never translates them, and the warp from old to rectified image is a plain $3 \times 3$ projective resampling, not a re-triangulation.
-- Reconstructing 3-D points by triangulation directly from the rectified images, using the new PPMs, introduces no appreciable accuracy loss relative to reconstructing from the originals — reported qualitatively in the source paper, without a specific numeric figure.
+- Reconstructing 3-D points by triangulation directly from the rectified images, using the new PPMs, introduces no appreciable accuracy loss relative to reconstructing from the originals — shown in the paper's plots of average relative 3-D error vs image and calibration noise (Figs. 7-8, 100 trials per point), with no single headline number.
+- The rectified image may fall outside the frame; the paper re-centres it by shifting the principal point (A(1,3)+160 for 'Sport') and crops to the input size.
 
 # References
 

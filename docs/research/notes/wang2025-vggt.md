@@ -32,16 +32,16 @@ VGGT is a large Vision Transformer trained to jointly regress all 3D quantities 
 f( (I_i)^N_{i=1} ) = (g_i, D_i, P_i, T_i)^N_{i=1}
 ```
 
-**Alternating-Attention (AA) backbone** (§3.2): 24 transformer blocks, each block containing one frame-wise self-attention layer (attends only within each frame's own tokens) followed by one global self-attention layer (attends across all frames jointly). No cross-attention. This alternation is the sole 3D inductive bias in the architecture — it enforces per-image normalization while allowing inter-frame information fusion, and it scales sub-quadratically with frame count compared to full cross-attention.
+**Alternating-Attention (AA) backbone** (§3.2): 24 transformer blocks, each block containing one frame-wise self-attention layer (attends only within each frame's own tokens) followed by one global self-attention layer (attends across all frames jointly). No cross-attention. This alternation is the sole 3D inductive bias in the architecture — it enforces per-image normalization while allowing inter-frame information fusion; the cross-attention variant increased runtime more as frame count grew (§4.5).
 
-**Token design:** Each image I_i is patchified into K tokens t^I_i ∈ R^{K×C} via a frozen DINOv2 ViT-L encoder (§3.2; Appendix B confirms ViT-L hidden dim 1024, 16 heads, positional embedding added). Per frame, one learnable camera token t^g_i ∈ R^{1×C} and four register tokens t^R_i ∈ R^{4×C} are appended (§3.3; register tokens from [19]). The first frame uses *distinct* learnable tokens (t^{g,1} ≠ t^g, t^{R,1} ≠ t^R) to anchor the world coordinate frame.
+**Token design:** Each image I_i is patchified into K tokens t^I_i ∈ R^{K×C} via DINOv2 (§3.2); Appendix B gives dim 1024, 16 heads for VGGT's attention layers, following DINOv2 ViT-L. Per frame, one learnable camera token t^g_i ∈ R^{1×C} and four register tokens t^R_i ∈ R^{4×C} are appended (§3.3; register tokens from [19]). The first frame uses *distinct* learnable tokens (t^{g,1} ≠ t^g, t^{R,1} ≠ t^R) to anchor the world coordinate frame.
 
 **Prediction heads** (§3.3):
 - *Camera head*: output camera tokens (t̂^g_i)^N_{i=1} pass through 4 additional self-attention layers + linear projection → (g_i, intrinsics, extrinsics). First frame's extrinsics fixed to identity (q_1=[0,0,0,1], t_1=[0,0,0]).
-- *Dense head*: output image tokens t̂^I_i → DPT upsampling [87] (fed tokens from DINOv2 blocks 4, 11, 17, 23) → feature maps F_i ∈ R^{C'×H×W} → 3×3 conv → D_i, P_i, T_i, Σ^D_i, Σ^P_i.
+- *Dense head*: output image tokens t̂^I_i → DPT upsampling [87] (fed tokens from the 4th, 11th, 17th and 23rd blocks) → feature maps F_i ∈ R^{C'×H×W} → 3×3 conv → D_i, P_i, T_i, Σ^D_i, Σ^P_i.
 - *Tracking head*: CoTracker2 architecture [57] takes T_i features; bilinear sampling at query point y_q, correlation maps over all frames, self-attention → 2D tracks and visibility logits.
 
-**Over-complete prediction insight** (§3.1 and §4.3): P_i, D_i, and g_i are mathematically redundant (point maps can be derived from depth + camera via unprojection; cameras recoverable from point maps via PnP). Yet multi-task training with all heads improves each individually. Crucially, *at inference*, constructing point clouds from the depth head + camera head yields lower ETH3D Chamfer error (0.677 Overall) than using the dedicated point map head directly (0.709 Overall) — decomposing into simpler subproblems outperforms the unified head.
+**Over-complete prediction insight** (§3.1 and §4.3): P_i, D_i, and g_i are mathematically redundant (point maps can be derived from depth + camera via unprojection; cameras recoverable from point maps via PnP). Yet multi-task training with all heads improves point-map accuracy (Tab. 6). Crucially, *at inference*, constructing point clouds from the depth head + camera head yields lower ETH3D Chamfer error (0.677 Overall) than using the dedicated point map head directly (0.709 Overall) — decomposing into simpler subproblems outperforms the unified head.
 
 **Scale and compute:** ~1.2B parameters total (§3.4 implementation). Camera head is lightweight (~5% of backbone runtime). DPT head ~0.03s per frame and ~0.2 GB GPU memory per frame.
 
@@ -57,7 +57,7 @@ f( (I_i)^N_{i=1} ) = (g_i, D_i, P_i, T_i)^N_{i=1}
 # Failure regime
 
 - **Fisheye / panoramic images:** Model was trained exclusively on standard perspective images; fisheye distortion violates the pinhole assumption (§5 Limitations).
-- **Extreme rotations:** Reconstruction quality drops sharply under large viewpoint changes. Likely because training distributions have bounded baseline angles.
+- **Extreme rotations:** Performance drops under extreme input rotations (§5).
 - **Large non-rigid deformation:** Model fails for scenes with substantial dynamic content (e.g., people walking, deforming objects). Minor non-rigid motion is tolerated.
 - **Two-view only (as DUSt3R/MASt3R):** VGGT was explicitly designed to process many views simultaneously; forcing it to process pairs provides less context, though it still outperforms DUSt3R/MASt3R pairwise baselines at feed-forward inference.
 - **Memory:** 200-frame batch requires ~40.6 GB GPU memory on H100 (Tab. 9). For memory-constrained deployments, DPT heads can be run frame-by-frame (inter-frame reasoning is all in the backbone).
@@ -95,14 +95,14 @@ f( (I_i)^N_{i=1} ) = (g_i, D_i, P_i, T_i)^N_{i=1}
 | Time (s) | 0.04 | 0.05 | 0.07 | 0.14 | 1.04 | 3.12 | 8.75 |
 | Mem (GB) | 1.88 | 2.07 | 2.45 | 3.63 | 11.41 | 21.15 | 40.63 |
 
-**Post-VGGT note:** Depth Anything 3 (lin2025-depth-anything-3) later surpasses VGGT on the any-view geometry benchmark by approximately 44% pose improvement and 25% geometry improvement. VGGT was the prior SOTA when published.
+**Post-VGGT note:** Depth Anything 3 (lin2025-depth-anything-3) later surpasses VGGT on the any-view geometry benchmark by an average of 35.7% in camera pose accuracy and 23.6% in geometry (DA3 abstract). VGGT was the prior SOTA when published.
 
 # Connections
 
 - **Builds on:**
   - `wang2023-dust3r` — pioneered feed-forward pointmap regression from image pairs; VGGT extends this to N views without pairwise + global alignment, and adds camera/depth/tracking heads.
   - `leroy2024-mast3r` — matcher+reconstructor on DUSt3R; VGGT outperforms its feed-forward output on all benchmarks; MASt3R's architecture influenced the training data recipe.
-  - `oquab2023-dinov2` — DINOv2 ViT-L is the image tokenizer; frozen DINOv2 provides stable, semantically rich patch tokens that outperform raw convolutional patchification in both performance and training stability.
+  - `oquab2023-dinov2` — DINOv2 is the image tokenizer; DINOv2 provides stable, semantically rich patch tokens that outperform raw convolutional patchification in both performance and training stability.
   - CoTracker2 [57] — tracking head architecture directly imported from CoTracker2.
 
 - **Generalized by / surpassed by:**
@@ -124,7 +124,7 @@ Primary source: this paper
 
 **Architecture:**
 - Alternating-Attention (AA) transformer: 24 blocks alternating frame-wise self-attention and global self-attention; ViT-L scale (1024-dim, 16 heads, ~1.2B params total).
-- DINOv2 ViT-L tokenizer; tokens from blocks 4, 11, 17, 23 fed into DPT decoder for dense prediction.
+- DINOv2 tokenizer; tokens from the 4th, 11th, 17th and 23rd blocks fed into DPT decoder for dense prediction.
 - Per-frame camera token (1×C) + 4 register tokens; first frame uses distinct learnable tokens to anchor the world coordinate frame.
 - Camera head: 4 additional self-attention layers + linear → quaternion/translation/FoV per frame.
 - Dense head: DPT → 3×3 conv → depth, point maps, tracking features; plus aleatoric uncertainty maps Σ^D, Σ^P.
@@ -133,8 +133,8 @@ Primary source: this paper
 
 **Training:**
 - Multi-task loss: L = L_camera + L_depth + L_pmap + 0.05 × L_track (Eq. 2).
-- L_camera: Huber loss on camera parameters. L_depth / L_pmap: aleatoric uncertainty-weighted loss with image-gradient term. L_track: L2 on 2D correspondence + BCE visibility.
-- Multi-task learning is essential: removing any one head degrades point-map quality by 0.08–0.12 ETH3D Chamfer (Tab. 6).
+- L_camera: Huber loss on camera parameters. L_depth / L_pmap: aleatoric uncertainty-weighted loss with image-gradient term. L_track: norm of 2D correspondence error + BCE visibility.
+- Multi-task learning is essential: removing the camera, depth or track loss raises ETH3D Overall from 0.709 to 0.834, 0.727, 0.790 (Tab. 6).
 - 160K iters, AdamW, cosine LR peak 0.0002, warmup 8K, 64 A100 GPUs × 9 days, bfloat16, grad clip 1.0.
 - 15+ diverse datasets (Co3Dv2, MegaDepth, ScanNet, DL3DV, Kubric, PointOdyssey, Virtual KITTI, Aria Synthetic Environments, Objaverse-like synthetic, and others).
 
@@ -145,7 +145,7 @@ Primary source: this paper
 **Assessment:**
 - CVPR 2025 Best Paper award.
 - First model to process 1–hundreds of views in a single forward pass without optimization.
-- Feed-forward VGGT at 0.2s beats DUSt3R (~7s) and MASt3R (~9s) on all benchmarks; competitive with VGGSfMv2 (~10s+BA).
+- Feed-forward VGGT at 0.2s beats DUSt3R (~7s) and MASt3R (~9s) on the 10-frame pose benchmark (Tab. 1); competitive with VGGSfMv2 (~10s+BA).
 - VGGT+BA (1.8s) achieves new SOTA on IMC at time of publication (AUC@10° 84.91% vs VGGSfMv2 76.82%).
 - Non-commercial license restricts production deployment.
 - Surpassed on any-view geometry benchmark by Depth Anything 3 (lin2025-depth-anything-3) after publication.
@@ -165,7 +165,7 @@ VGGT (CVPR 2025) achieves AUC@30 of 85.3% (Re10K) / 88.2% (CO3Dv2) in 0.2s feed-
 - §3.2: "we employ L = 24 layers of global and frame-wise attention" — layer count. DINOv2 tokenization: "patchifying images into tokens by DINO" — §3.2 and §5 discussion on stability.
 - §3.3: Camera token + 4 register tokens per frame; first-frame learnable tokens; DPT head; CoTracker2 tracking head; aleatoric uncertainty heads Σ^D_i, Σ^P_i.
 - §3.4, Eq. 2: Multi-task loss L = L_camera + L_depth + L_pmap + λL_track, λ = 0.05.
-- §3.4: Camera Huber loss; depth loss with gradient term and aleatoric weighting; pmap loss analogous; tracking L2 + BCE visibility. Training: AdamW, 160K iter, peak LR 0.0002, warmup 8K, 64 A100 × 9 days, bfloat16, grad clip 1.0.
+- §3.4: Camera Huber loss; depth loss with gradient term and aleatoric weighting; pmap loss analogous; tracking norm of 2D error + BCE visibility. Training: AdamW, 160K iter, peak LR 0.0002, warmup 8K, 64 A100 × 9 days, bfloat16, grad clip 1.0.
 - §3.4 Ground truth normalization: normalize to first-camera frame, scale by mean 3D point distance. Not applied to predictions (different from DUSt3R).
 - §4.1, Tab. 1: Camera pose Re10K / CO3Dv2 AUC@30 numbers (VGGT ff: 85.3/88.2, +BA: 93.5/91.8, MASt3R: 76.4/81.8, DUSt3R: 67.7/76.7, VGGSfMv2: 78.9/83.4; timing on H100).
 - §4.2, Tab. 2: DTU dense MVS — VGGT 0.382 Overall without GT camera vs DUSt3R 1.741.
@@ -175,7 +175,7 @@ VGGT (CVPR 2025) achieves AUC@30 of 85.3% (Re10K) / 88.2% (CO3Dv2) in 0.2s feed-
 - §4.6, Tab. 7: NVS on GSO — VGGT-NVS PSNR 30.41/SSIM 0.949/LPIPS 0.033.
 - §4.6, Tab. 8: Dynamic tracking TAP-Vid — CoTracker+VGGT δ^vis_avg 84.0 vs CoTracker alone 78.9 on RGB-S.
 - Tab. 9: Runtime / memory table (H100, flash attention v3, 336×518).
-- Appendix B: ViT-L architecture (1024-dim, 16 heads), QKNorm, LayerScale init 0.01, DINOv2 blocks {4,11,17,23} fed to DPT, 48 frames per batch, 2–24 frames per scene.
+- Appendix B: ViT-L architecture (1024-dim, 16 heads), QKNorm, LayerScale init 0.01, the 4th, 11th, 17th and 23rd blocks fed to DPT, 48 frames per batch, 2–24 frames per scene.
 - Appendix C, Tab. 10: IMC benchmark — VGGT ff 71.26%, VGGT+BA 84.91% AUC@10°.
 - §5 Limitations: no fisheye, fails under extreme rotations and large non-rigid deformations.
 - Code/license: https://github.com/facebookresearch/vggt (stated in Abstract and §1).

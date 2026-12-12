@@ -1,0 +1,286 @@
+{
+  "slug": "barath-magsac",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "3c41d476bc3260ec6fea2007ec1be92e8cadb29792d628b567214a52d6f05f13",
+  "sources": [
+    {
+      "id": "barath2019-magsac",
+      "cacheFile": "docs/papers/.cache/barath2019-magsac.txt",
+      "cacheHash": "a55f472c48d4fa2a56e9e96678299d5616d018a2ecbb33c7d0e0a220c5f3b9a2"
+    },
+    {
+      "id": "barath2019-magsac",
+      "cacheFile": "docs/papers/.cache/barath2019-magsac.pdf",
+      "cacheHash": "fdcd5a3f1d368d2dd74772d622367e710d912de5384f7c616e908e1c901e3ff5"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 27,
+    "derived": 4,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Robust estimator that eliminates the user-tuned inlier threshold by treating the noise scale σ as a random variable on [0, σ_max] and marginalising the RANSAC quality function over σ",
+      "sourceQuote": "nate the need for a user-defined inlier-outlier threshold in",
+      "sourceLocator": "Abstract",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "the final model is a single weighted least-squares fit using σ-marginalised point weights (σ-consensus); 'Final model is a single weighted-least-squares fit ... (Alg. 1, line 14)'; Procedure step 4 'Fit θ* by a single weighted least-squares fit (Alg. 1, line 14)'; Remarks 'a single weighted-least-squares fit (Alg. 1, line 14)'",
+      "sourceQuote": "to obtain the marginalized model parameters (line 14).",
+      "sourceLocator": "Sec. 4.2, Alg. 1 line 14",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "upper bound σ_max (10 px in all experiments)",
+      "sourceQuote": "was set to 10 pixels for all problems. The partition of σ",
+      "sourceLocator": "Sec. 5 (experimental parameters); Table 1 caption",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Q*(θ, P) = (1/σ_max) ∫_0^{σ_max} Q(θ, σ, P) dσ (Eq. 2)",
+      "sourceQuote": "distributed, σ ∼ U(0, σmax ). Thus",
+      "sourceLocator": "Sec. 3.1, Eq. 2 (confirmed on PDF p. 3)",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "approximated on a grid of d = 10 uniform partitions",
+      "sourceQuote": "range was set to d = 10. Therefore, the processed set of σs",
+      "sourceLocator": "Sec. 5; also Sec. 4.1",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "For χ²(4) residuals (2D point correspondences), the per-σ inlier threshold is τ(σ) = 3.64 σ",
+      "sourceQuote": "In case of χ2 (4) distribution, it is τ (σ) = 3.64σ. Then",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Final model ... on the per-point marginal-likelihood weights; per-point weights L(p|θ) are marginalised inlier likelihoods",
+      "sourceQuote": "are the point probabilities of being inliers.",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "SPRT pre-screen with τ_ref = 1 px is reused from USAC for cheap rejection",
+      "sourceQuote": "For this purpose, we apply SPRT [2] with a τref",
+      "sourceLocator": "Sec. 4.1 ('as it was proposed for USAC [19]' ... 'τref was set to 1 pixel')",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Robustly fit a parametric model (homography, fundamental matrix, or essential matrix)",
+      "sourceQuote": "real-world datasets for epipolar geometry (F and E) and",
+      "sourceLocator": "Abstract; Sec. 5.2",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Outputs: weighted-least-squares model θ* and marginalised quality score Q*(θ*, P)",
+      "sourceQuote": "Output: θ∗ – optimal model; q ∗ – model quality",
+      "sourceLocator": "Alg. 2",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Compute marginalised quality Q*(θ*, P) of the polished model via Eq. 5, evaluated over the sorted residual scales σ_i with D(θ, p_i) = τ(σ_i).",
+      "sourceQuote": "and 0 ≤ D(θ, p1 ) = τ (σ1 ) < D(θ, p2 ) = τ (σ2 ) <",
+      "sourceLocator": "Sec. 3.1, Eq. 5 (confirmed on PDF p. 3)",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Procedure order: 3. SPRT pre-screen (and degeneracy check); 4. polish every surviving model by σ-consensus; 5. compute Q* of the polished model; 6. update best model and k* if Q* exceeds the running maximum",
+      "sourceQuote": "The MAGSAC procedure polishing every estimated",
+      "sourceLocator": "Sec. 4.3, Alg. 2 lines 5-10",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Draw a minimal sample of size s from P.",
+      "sourceQuote": "Output: θ∗ – optimal model; q ∗ – model quality",
+      "sourceLocator": "Alg. 2 (line 3 Sample(P))",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "The termination count k*(P, θ) is also marginalised over σ (Eq. 8) and updated each time a new best model is found.",
+      "sourceQuote": "far-the-best model is found, similarly as in RANSAC.",
+      "sourceLocator": "Sec. 3.3, Eq. 8",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "L(p | θ) = ∫_0^{σ_max} g(D(θ_σ, p) | σ) p(σ) dσ, θ_σ = F(I(θ, σ, P)) refit on the inlier set selected with τ(σ) around θ, refit at each of d partitions",
+      "sourceQuote": "Let θσ = F (I(θ, σ, P)) be the model implied",
+      "sourceLocator": "Sec. 3.2, Eq. 6 (confirmed on PDF p. 3)",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "g(r | σ) denotes the chi-squared inlier-residual density with ρ degrees of freedom",
+      "sourceQuote": "(residuals)2 /σ 2 have chi-squared distribution with ρ de-",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Discretisation grid d = 10 reduces fitting cost from O(K) to O(d) per hypothesis.",
+      "sourceQuote": "drops to d from K, where d ≪ K. In the experiments, d",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "The paper provides no sensitivity sweep beyond the empirical choice [of d = 10].",
+      "sourceQuote": "range was set to d = 10. Therefore, the processed set of σs",
+      "sourceLocator": "Sec. 5",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "σ_max ... need only be a loose upper bound; if the residual density mode lies near σ_max, rerun with a larger σ_max (Sec. 4.1)",
+      "sourceQuote": "the results suggest that σmax is too low, e.g. if the density",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "See raguram-usac for the RANSAC engineering framework whose SPRT-based early model rejection MAGSAC reuses",
+      "sourceQuote": "Also, as it was proposed for USAC [19], there are several",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Compared with LO-RANSAC (comparison hosted on the LO-RANSAC page)",
+      "sourceQuote": "(MSC), LO-RANSAC (LO-RSC), LO-MSAC (LO-MSC)",
+      "sourceLocator": "Sec. 5.1; Table 1",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "with no hard inlier/outlier partition",
+      "sourceQuote": "Due to not having a set of inliers which could be used to",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Lead-in: \"MAGSAC's σ-marginalised quality Q* (Eq. 5) in Rust:\"",
+      "sourceQuote": "its quality function as follows: Q(θ, σ, P) = ln L(θ, P|σ).",
+      "sourceLocator": "Sec. 3.1, Eq. 4-5",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "D. Barath, J. Matas, J. Noskova. MAGSAC: Marginalizing Sample Consensus. CVPR 2019",
+      "sourceQuote": "Barath D, Matas J, Noskova J. MAGSAC: marginalizing sample consensus.",
+      "sourceLocator": "cache header; p. 10197",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Q* assumes outliers uniform on [0, l] (l the image diagonal for images; Sec. 3.1), so l is an additional input to Q*",
+      "sourceQuote": "a uniform one on the interval [0, l]. Note that, for images, l",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "the probabilistic meaning of η holds only for the standard {0,1} cost (Sec. 1, footnote 2), so under the marginalised criterion it is a stopping parameter",
+      "sourceQuote": "the probabilistic interpretation of η holds only for the stan",
+      "sourceLocator": "Sec. 1, footnote 2",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "SPRT pre-screen ... (and degeneracy check)",
+      "sourceQuote": "degeneracy testing and tests which stop the evaluation of the",
+      "sourceLocator": "Sec. 4.3",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c007",
+      "claim": "τ(σ) is the 0.95 or 0.99 quantile of g(r | σ); for χ²(4), τ(σ) = 3.64σ is the 0.99 quantile (the 0.95 quantile would give 3.08σ)",
+      "sourceQuote": "old τ (σ) is set to the 0.95 or 0.99 quantile of the distribu-",
+      "sourceLocator": "Sec. 3.1 (below Eq. 4); Sec. 4.2",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true,
+      "note": "Check: χ²(4) CDF = 1 − e^{−x/2}(1 + x/2); 0.95 quantile x = 9.488 → √x = 3.080; 0.99 quantile x = 13.277 → √x = 3.644. The page's 0.99 / 3.08 statements are correct."
+    },
+    {
+      "id": "c021",
+      "claim": "For higher residual dimensions the constant changes; consult the appropriate χ² quantile table.",
+      "sourceQuote": "old τ (σ) is set to the 0.95 or 0.99 quantile of the distribu-",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true,
+      "note": "Correct: τ(σ) = σ·sqrt(χ²_ρ quantile), so the constant depends on ρ (e.g. ρ=4: 3.08 at 0.95, 3.64 at 0.99)."
+    },
+    {
+      "id": "c026",
+      "claim": "Code: magsac_quality sorts gated residuals (r < 3.64σ_max), sets σ_i = D_i/3.64, accumulates R_i = ½ΣD_j², Lr_i = Σ ln D_j, sums [i(ln 2C(4)l − ρ ln σ_i) − R_i/σ_i² + (ρ−1)Lr_i](σ_i − σ_{i−1}), returns −|P| ln l + sum/σ_max, with 2C(4) = 1/2",
+      "sourceQuote": "and 0 ≤ D(θ, p1 ) = τ (σ1 ) < D(θ, p2 ) = τ (σ2 ) <",
+      "sourceLocator": "Sec. 3.1, Eq. 5 (PDF p. 3); C(ρ) definition",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true,
+      "note": "Hand-traced against Eq. 5 on PDF p. 3: terms, index i = k+1, interval widths with σ_0 = 0, outlier term and 1/σ_max all match; 2C(4) = 2/(2²·Γ(2)) = 1/2 correct. Python simulation on 200 synthetic residuals: −1485.0 vs −1474.8 by direct numerical integration of (1/σ_max)∫ln L dσ (difference = the paper's own discretisation)."
+    },
+    {
+      "id": "c027",
+      "claim": "Code comment: '.map(|r| r.max(1e-12)) // guard, not in the paper: σ_1 = 0 makes ln D undefined'",
+      "sourceQuote": "Note that σ1 = 0 due to having at least",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "barath2019-magsac",
+      "quoteVerified": true,
+      "note": "Correct and explicitly attributed as an implementation guard: the paper's σ_1 = 0 (minimal-sample points at zero residual) makes ln D and R_i/σ_i² undefined in Eq. 5."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "batch 3, after fixes (targeted re-verification)"
+}

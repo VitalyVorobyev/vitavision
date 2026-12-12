@@ -23,11 +23,11 @@ Outputs can be combined to form globally consistent point clouds: P(u,v) = t + D
 
 # Core idea
 
-Two central claims drive the design: (1) a single plain transformer (vanilla DINOv2 encoder, no architectural modifications) suffices as the backbone; (2) a **depth-ray** prediction target — depth map + per-pixel ray map — is a minimal sufficient representation for recovering both scene geometry and camera pose, obviating complex multi-task designs with point maps, explicit pose heads, or separate depth and pose networks.
+Two central claims drive the design: (1) a single plain transformer (vanilla DINOv2 encoder, no architectural modifications) suffices as the backbone; (2) a **depth-ray** prediction target — depth map + per-pixel ray map — is a minimal sufficient representation for recovering both scene geometry and camera pose, obviating complex multi-task designs with point maps or separate depth and pose networks (a lightweight camera head is still kept for inference efficiency).
 
 The depth-ray representation encodes camera pose implicitly. For each pixel p, the ray r ∈ R^6 is defined as r = (t, d), where t ∈ R^3 is the per-pixel ray origin (constant across pixels within one view, equal to the camera center) and d ∈ R^3 is the direction obtained by backprojecting p and rotating to world frame: d = R K^{-1} p. The dense ray map M ∈ R^(H×W×6) stores these parameters for all pixels. A 3D point is then simply recovered as P = t + D(u,v) · d — a pixel-level element-wise operation between the depth and ray maps.
 
-Camera intrinsics and extrinsics are recoverable from the predicted ray map at inference. The camera center t_c is estimated by averaging per-pixel ray origin vectors. Focal length and rotation are recovered by fitting a DLT-based homography between the predicted ray directions M(:,:,3:) and canonical rays from an identity-intrinsics camera K_I = I (where d_I = K_I^{-1} p = p), then QR-decomposing the result to extract K and R (§3.1, derivation in body text). This recovery is computationally nontrivial, motivating the optional lightweight camera head D_C that directly regresses the 9-DoF pose c = (t, q, f).
+Camera intrinsics and extrinsics are recoverable from the predicted ray map at inference. The camera center t_c is estimated by averaging per-pixel ray origin vectors. Focal length and rotation are recovered by fitting a DLT-based homography between the predicted ray directions M(:,:,3:) and canonical rays from an identity-intrinsics camera K_I = I (where d_I = K_I^{-1} p = p), then RQ-decomposing the result to extract K and R (§3.1, derivation in body text). This recovery is computationally nontrivial, motivating the optional lightweight camera head D_C that directly regresses the 9-DoF pose c = (t, q, f).
 
 Cross-view reasoning is achieved without modifying the DINOv2 architecture. The L transformer blocks are partitioned into two groups of sizes L_s and L_g (ratio L_s:L_g = 2:1). The first L_s blocks apply standard within-view self-attention. The subsequent L_g blocks alternate between cross-view and within-view attention by rearranging the token tensor across the view batch dimension at alternating layers — no new attention kernel is introduced. With N=1 the model reduces to monocular depth without extra cost.
 
@@ -43,9 +43,9 @@ Cross-view reasoning is achieved without modifying the DINOv2 architecture. The 
 # Failure regime
 
 - **Computationally costly at very large N on small GPUs.** DA3-Giant handles ~900–1000 images on 80 GB A100; DA3-Small scales to ~4000 images (Table 8). Intermediate tokens can be offloaded to CPU memory for larger scenes.
-- **Recovery of camera from ray map is expensive at inference.** The DLT + QR decomposition step is identified as computationally costly (§3.1, body text). Addressed by the auxiliary camera head D_C which adds ~0.1% FLOPs and is included in the final model.
+- **Recovery of camera from ray map is expensive at inference.** The DLT + RQ decomposition step is identified as computationally costly (§3.1, body text). Addressed by the auxiliary camera head D_C which adds ~0.1% FLOPs and is included in the final model.
 - **Performance degrades on very low-resolution images with severe motion blur.** 7Scenes (low-res, heavy blur) is the weakest dataset for all models including DA3-Giant; AUC3 28.5 vs VGGT 23.9 — the smallest margin (Table 2). Pose conditioning gains are also smaller there (Table 7, items f-g).
-- **Teacher supervision slightly hurts metric accuracy on clean benchmarks (NYU, KITTI).** Removing teacher supervision improves NYUv2 δ1 (0.969 vs 0.966) and KITTI δ1 (0.965 vs 0.947) for the metric model, while improving sharpness visually (§7.4, Table 11, Fig. 10). This reflects a precision/detail tradeoff in pseudo-label quality.
+- **Teacher supervision slightly hurts metric accuracy on clean benchmarks (NYU, KITTI).** Removing teacher supervision improves NYUv2 δ1 (0.969 vs 0.966) and KITTI δ1 (0.965 vs 0.947) for the metric model, while teacher supervision improves sharpness (§7.4, Table 11, Fig. 10). This reflects a precision/detail tradeoff in pseudo-label quality.
 - **No stated failure mode for textureless or reflective surfaces** — these are a known adversary for depth estimation but are not ablated in the paper. ?
 - **Dynamic scenes not supported.** Acknowledged as future work (§8).
 
@@ -69,7 +69,7 @@ Cross-view reasoning is achieved without modifying the DINOv2 architecture. The 
 
 - **Builds on:** `yang2024-depth-anything-v2` (teacher model architecture, pseudo-label training paradigm, monocular student recipe); `oquab2023-dinov2` (backbone, no modification); `wang2024-dust3r` (founded the feed-forward pose+depth paradigm, point-map regression predecessor); `leroy2024-mast3r` (same direction, matching-enhanced); `wang2025-vggt` (direct SOTA baseline — DA3 surpasses it at smaller scale); `ranftl2020-midas` (generalist monocular depth lineage).
 - **Enables:** feed-forward 3DGS / novel view synthesis (demonstrated as §5 application); future dynamic scene geometry models (§8).
-- **Refutes / supersedes:** VGGT as SOTA on the proposed visual geometry benchmark (pose + geometry + rendering); DA2 as SOTA on standard monocular depth benchmarks (DA3-monocular student surpasses DA2 student, Table 10).
+- **Refutes / supersedes:** VGGT as SOTA on the proposed visual geometry benchmark (pose + geometry + rendering); DA2 as SOTA on standard monocular depth benchmarks (separate DA3-monocular student surpasses DA2 student, Table 10).
 
 # Atlas update plan
 
@@ -83,8 +83,8 @@ Cross-view reasoning is achieved without modifying the DINOv2 architecture. The 
 
 **Motivation:**
 - Specialized 3D vision models (SfM, MVS, monocular depth, SLAM) share conceptual overlap but were built separately. DA3 asks: can one plain transformer cover all cases?
-- Prior unified models (DUSt3R, VGGT) use bespoke multi-transformer stacks trained from scratch, foregoing pretrained ViT features. DA3 shows pretrained DINOv2 + minimal cross-view adaptation beats task-specific architectures at smaller parameter count.
-- Key design choice: depth-ray as a minimal sufficient prediction target eliminates multi-task loss engineering over point maps, pose heads, and depth heads simultaneously.
+- Prior unified models (DUSt3R, VGGT) use bespoke multi-transformer stacks (VGGT: largely untrained blocks on DINOv2 patch features; DUSt3R: CroCo-pretrained encoder-decoder). DA3 shows pretrained DINOv2 + minimal cross-view adaptation beats task-specific architectures at smaller parameter count.
+- Key design choice: depth-ray as a minimal sufficient prediction target reduces multi-task loss engineering over point maps and depth heads (a camera head is still retained, §7.2.1).
 
 **Architecture:**
 - **Backbone:** Vanilla DINOv2 ViT, no architectural modifications. Four model sizes: Giant (1.130B params), Large (0.300B), Base (0.086B), Small (0.022B). All run at base resolution 504×504 with patch size 14 (DINOv2-standard). Input supports multiple aspect ratios via random sampling at training time.
@@ -128,9 +128,9 @@ Existing on-disk pages relate only as prerequisites/background: `vit` (plain-ViT
 
 # Provenance
 
-- **Abstract:** §Abstract (HTML lines 94–97, TXT lines 17–27): defines the core claims; the "35.7% in camera pose accuracy and 23.6% in geometric accuracy" average figures appear in the abstract of the TXT cache (lines 25–26). Note: task description cites "44.3% (camera pose)" — this matches the per-setting AUC3 average computed from Table 2 numbers (HiRoom/ETH3D/DTU/7Scenes/ScanNet++ each relative gain vs VGGT, arithmetic mean ≈ 44.3%); the abstract's 35.7% is likely an average over both AUC3 and AUC30 thresholds. Both figures are correct under different averaging conventions.
+- **Abstract:** §Abstract (HTML lines 94–97, TXT lines 17–27): defines the core claims; the "35.7% in camera pose accuracy and 23.6% in geometric accuracy" average figures appear in the abstract of the TXT cache (lines 25–26). Note: task description cites "44.3% (camera pose)" — this matches the per-setting AUC3 average computed from Table 2 numbers (HiRoom/ETH3D/DTU/7Scenes/ScanNet++ each relative gain vs VGGT, arithmetic mean ≈ 44.3%); the abstract's 35.7% is not a plain mean over AUC3 and AUC30 (≈24.8%); its convention is unstated.
 - **Depth-ray formulation:** §3.1, TXT lines 289–336. Ray definition r = (t,d), d = RK^{-1}p, point P = t + D(u,v)·d.
-- **Camera recovery from ray map:** §3.1, TXT lines 298–328. Camera center by averaging origins; K,R by DLT + QR decomposition.
+- **Camera recovery from ray map:** §3.1, TXT lines 298–328. Camera center by averaging origins; K,R by DLT + RQ decomposition.
 - **Backbone partitioning L_s:L_g = 2:1:** §3.2, TXT lines 345–353. "In practice, we set Ls : Lg = 2:1 with L = Ls + Lg."
 - **Camera conditioning (MLP and learnable token):** §3.2, TXT lines 354–358. c_i = Ec(f_i, q_i, t_i), or shared learnable token c_l.
 - **Dual-DPT head description:** §3.2, TXT lines 359–379 (Fig. 3 caption).

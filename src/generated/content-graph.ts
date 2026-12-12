@@ -76,7 +76,7 @@ export const contentGraph: ContentGraph = {
       "slug": "colmap",
       "type": "algorithm",
       "title": "COLMAP",
-      "summary": "Incremental structure-from-motion pipeline for unordered, uncalibrated image collections, replacing four stages of the classical incremental pipeline — scene-graph verification, next-best-view selection, multi-view triangulation, and bundle adjustment — with more robust and efficient variants.",
+      "summary": "Incremental structure-from-motion pipeline for unordered, uncalibrated image collections, replacing four stages of the classical incremental pipeline — scene-graph augmentation, next-best-view selection, multi-view triangulation, and bundle adjustment — with more robust and efficient variants.",
       "path": "/atlas/colmap",
       "draft": false
     },
@@ -212,7 +212,7 @@ export const contentGraph: ContentGraph = {
       "slug": "hartley-projective-rectification",
       "type": "algorithm",
       "title": "Hartley Projective Rectification",
-      "summary": "Computes a rectifying homography pair from the fundamental matrix alone, sending the epipole to infinity with a quasi-affine perspectivity and fixing the matching transform by least-squares disparity minimisation.",
+      "summary": "Computes a rectifying homography pair from the fundamental matrix and the point correspondences, sending the epipole to infinity with a perspectivity that is locally rigid near a chosen point (and quasi-affine on the view window when the epipole is far enough outside it) and fixing the matching transform by least-squares disparity minimisation.",
       "path": "/atlas/hartley-projective-rectification",
       "draft": false
     },
@@ -276,7 +276,7 @@ export const contentGraph: ContentGraph = {
       "slug": "longuet-higgins-eight-point",
       "type": "algorithm",
       "title": "Longuet-Higgins Linear Eight-Point Algorithm",
-      "summary": "1981 closed-form linear method for relative orientation of two viewpoints from eight calibrated point correspondences, introducing the bilinear epipolar constraint x'^T Q x = 0 and the matrix Q = R·skew(T) later known as the essential matrix. Superseded for practical use by Hartley's 1997 normalised eight-point algorithm.",
+      "summary": "1981 closed-form linear method for relative orientation of two viewpoints from eight calibrated point correspondences, introducing the bilinear epipolar constraint x'^T Q x = 0 and the matrix Q = R·skew(T) later known as the essential matrix. In modern practice the linear solve is preceded by Hartley's 1997 coordinate normalisation.",
       "path": "/atlas/longuet-higgins-eight-point",
       "draft": false
     },
@@ -300,7 +300,7 @@ export const contentGraph: ContentGraph = {
       "slug": "barath-magsac",
       "type": "algorithm",
       "title": "MAGSAC: Marginalising Sample Consensus",
-      "summary": "Robust estimator that eliminates the user-tuned inlier threshold by treating the noise scale σ as a random variable on [0, σ_max] and marginalising the RANSAC quality function over σ; the final model is a weighted least-squares fit using marginal-likelihood weights via iteratively reweighted least squares (σ-consensus).",
+      "summary": "Robust estimator that eliminates the user-tuned inlier threshold by treating the noise scale σ as a random variable on [0, σ_max] and marginalising the RANSAC quality function over σ; the final model is a single weighted least-squares fit using σ-marginalised point weights (σ-consensus).",
       "path": "/atlas/barath-magsac",
       "draft": false
     },
@@ -428,7 +428,7 @@ export const contentGraph: ContentGraph = {
       "slug": "raguram-usac",
       "type": "algorithm",
       "title": "USAC: Universal RANSAC Framework",
-      "summary": "Engineering decomposition of practical RANSAC into four pluggable stages — sampling (PROSAC), model verification (SPRT), local optimisation (LO-RANSAC), and degeneracy handling (DEGENSAC) — with a single reference C++ implementation (USAC-1.0) and an SPRT-corrected stopping criterion.",
+      "summary": "Unifying framework for practical RANSAC (stages 0–4); USAC-1.0 fills four modules — sampling (PROSAC), model verification (SPRT), degeneracy handling (DEGENSAC), and local optimisation (LO-RANSAC) — in a single reference C++ implementation, with an SPRT-corrected stopping criterion.",
       "path": "/atlas/raguram-usac",
       "draft": false
     },
@@ -524,7 +524,7 @@ export const contentGraph: ContentGraph = {
       "slug": "depth-anything-3",
       "type": "model",
       "title": "Depth Anything 3",
-      "summary": "A single plain-transformer model that predicts spatially consistent geometry — depth plus camera rays — from one to many images, with or without known poses, distilled from Depth Anything 2 via a unified depth-ray target.",
+      "summary": "A single plain-transformer model that predicts spatially consistent geometry — depth plus camera rays — from one to many images, with or without known poses, trained with pseudo-depth from a new synthetic-data teacher (DA3-Teacher, built on the Depth Anything 2 framework), via a unified depth-ray target.",
       "path": "/atlas/depth-anything-3",
       "draft": false
     },
@@ -1421,7 +1421,7 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "hartley-projective-rectification",
           "confidence": "high",
-          "caution": "Requires known projection matrices; the 1999 uncalibrated methods need only F."
+          "caution": "Requires known projection matrices; the 1999 uncalibrated methods need only F or point correspondences."
         }
       ]
     },
@@ -1591,7 +1591,7 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "fusiello-compact-rectification",
           "confidence": "high",
-          "caution": "Requires known projection matrices; the 1999 uncalibrated methods need only F.",
+          "caution": "Requires known projection matrices; the 1999 uncalibrated methods need only F or point correspondences.",
           "mirrored": true
         }
       ]
@@ -1743,7 +1743,7 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "pollefeys-polar-rectification",
           "confidence": "high",
-          "caution": "The decomposition still sends the epipole to infinity, so an epipole inside the image forces cropping; polar rectification avoids it."
+          "caution": "Homography rectification fails for an epipole inside the image (infinitely large image) and gives very large images when it is near; polar rectification handles both."
         },
         {
           "type": "parallel_foundation_with",
@@ -1871,7 +1871,7 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "loop-zhang-rectification",
           "confidence": "high",
-          "caution": "The decomposition still sends the epipole to infinity, so an epipole inside the image forces cropping; polar rectification avoids it.",
+          "caution": "Homography rectification fails for an epipole inside the image (infinitely large image) and gives very large images when it is near; polar rectification handles both.",
           "mirrored": true
         }
       ]
@@ -2642,7 +2642,7 @@ export const contentGraph: ContentGraph = {
           "type": "feeds_into",
           "target": "depth-anything-3",
           "confidence": "medium",
-          "caution": "DA3 inherits DUSt3R's pose-free feed-forward pointmap paradigm but is a distinct any-view model."
+          "caution": "DA3 inherits DUSt3R's pose-free feed-forward paradigm but replaces point maps with a depth-ray target."
         }
       ]
     },
@@ -3636,7 +3636,7 @@ export const contentGraph: ContentGraph = {
           "type": "generalized_by",
           "target": "depth-anything-3",
           "confidence": "medium",
-          "caution": "DA3 surpasses VGGT on the any-view benchmark (+44% pose, +25% geometry) and adds pose-conditioned input; VGGT remains a strong, widely-used feed-forward baseline."
+          "caution": "DA3 surpasses VGGT on the any-view benchmark (+35.7% pose, +23.6% geometry) and adds pose-conditioned input; VGGT remains a strong, widely-used feed-forward baseline."
         }
       ]
     },
@@ -4778,7 +4778,7 @@ export const contentGraph: ContentGraph = {
         {
           "slug": "vggt",
           "confidence": "medium",
-          "caution": "DA3 surpasses VGGT on the any-view benchmark (+44% pose, +25% geometry) and adds pose-conditioned input; VGGT remains a strong, widely-used feed-forward baseline."
+          "caution": "DA3 surpasses VGGT on the any-view benchmark (+35.7% pose, +23.6% geometry) and adds pose-conditioned input; VGGT remains a strong, widely-used feed-forward baseline."
         }
       ],
       "extending": [],
@@ -4794,7 +4794,7 @@ export const contentGraph: ContentGraph = {
         {
           "slug": "dust3r",
           "confidence": "medium",
-          "caution": "DA3 inherits DUSt3R's pose-free feed-forward pointmap paradigm but is a distinct any-view model."
+          "caution": "DA3 inherits DUSt3R's pose-free feed-forward paradigm but replaces point maps with a depth-ray target."
         }
       ],
       "hasLearnedAlternative": []

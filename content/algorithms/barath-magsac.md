@@ -1,7 +1,7 @@
 ---
 title: "MAGSAC: Marginalising Sample Consensus"
 date: 2026-05-03
-summary: "Robust estimator that eliminates the user-tuned inlier threshold by treating the noise scale σ as a random variable on [0, σ_max] and marginalising the RANSAC quality function over σ; the final model is a weighted least-squares fit using marginal-likelihood weights via iteratively reweighted least squares (σ-consensus)."
+summary: "Robust estimator that eliminates the user-tuned inlier threshold by treating the noise scale σ as a random variable on [0, σ_max] and marginalising the RANSAC quality function over σ; the final model is a single weighted least-squares fit using σ-marginalised point weights (σ-consensus)."
 tags: ["robust-estimation", "optimization"]
 domain: geometry
 author: "Vitaly Vorobyev"
@@ -16,15 +16,15 @@ sources:
     Marginalised quality $Q^*(\theta, P) = (1/\sigma_\mathrm{max}) \int_0^{\sigma_\mathrm{max}} Q(\theta, \sigma, P)\,d\sigma$
     (Eq. 2) is approximated on a grid of $d = 10$ uniform partitions. For
     $\chi^2(4)$ residuals (2D point correspondences), the per-σ inlier
-    threshold is $\tau(\sigma) = 3.64\,\sigma$ (0.95 quantile). Final model
-    is weighted least-squares via IRLS on the per-point marginal-likelihood
+    threshold is $\tau(\sigma) = 3.64\,\sigma$ (0.99 quantile; the paper allows the 0.95 or 0.99 quantile). Final model
+    is a single weighted-least-squares fit on the per-point marginal-likelihood
     weights (Alg. 1, line 14). SPRT pre-screen with $\tau_\mathrm{ref} = 1$ px
     is reused from USAC for cheap rejection.
 ---
 
 # Goal
 
-Robustly fit a parametric model (homography, fundamental matrix, or essential matrix) to a set $P$ of data points contaminated by outliers, without a user-tuned inlier threshold $\varepsilon$. Inputs: data set $P$; minimal sample size $s$; residual function $D(\theta, p)$; upper noise-scale bound $\sigma_\mathrm{max}$ (replaces the hard threshold $\varepsilon$); confidence target $\eta$. Outputs: weighted-least-squares model $\theta^*$ and marginalised quality score $Q^*(\theta^*, P)$. The defining property is $\sigma$-consensus: the noise scale $\sigma$ is treated as a random variable uniformly distributed on $[0, \sigma_\mathrm{max}]$, and the RANSAC quality function $Q(\theta, \sigma, P)$ is marginalised over $\sigma$ (Eq. 2); the final model is a weighted least-squares fit using the marginalised inlier likelihoods as IRLS weights (Alg. 1), with no hard inlier/outlier partition.
+Robustly fit a parametric model (homography, fundamental matrix, or essential matrix) to a set $P$ of data points contaminated by outliers, without a user-tuned inlier threshold $\varepsilon$. Inputs: data set $P$; minimal sample size $s$; residual function $D(\theta, p)$; upper noise-scale bound $\sigma_\mathrm{max}$ (replaces the hard threshold $\varepsilon$); confidence target $\eta$. Outputs: weighted-least-squares model $\theta^*$ and marginalised quality score $Q^*(\theta^*, P)$. The defining property is $\sigma$-consensus: the noise scale $\sigma$ is treated as a random variable uniformly distributed on $[0, \sigma_\mathrm{max}]$, and the RANSAC quality function $Q(\theta, \sigma, P)$ is marginalised over $\sigma$ (Eq. 2); the final model is a weighted least-squares fit using the marginalised inlier likelihoods as weights (Alg. 1, line 14), with no hard inlier/outlier partition.
 
 # Algorithm
 
@@ -34,8 +34,8 @@ Let $\sigma$ denote the noise scale and $\sigma_\mathrm{max}$ its upper bound.
 Let $D(\theta, p)$ denote the residual of point $p$ under model $\theta$.
 Let $g(r \mid \sigma)$ denote the chi-squared inlier-residual density with $\rho$ degrees of freedom — a function of radius $r$ and scale $\sigma$.
 Let $\tau(\sigma)$ denote the effective inlier threshold at noise scale $\sigma$.
-Let $L(p \mid \theta)$ denote the marginalised inlier likelihood of point $p$ under model $\theta$, used as the IRLS weight.
-Let $Q^*(\theta, P)$ denote the marginalised quality score.
+Let $L(p \mid \theta)$ denote the marginalised inlier likelihood of point $p$ under model $\theta$, used as the weight in the final weighted least-squares fit.
+Let $Q^*(\theta, P)$ denote the marginalised quality score; it assumes outliers uniform on $[0, l]$ ($l$ the image diagonal for images; Sec. 3.1), so $l$ is an additional input to $Q^*$.
 Let $d$ denote the number of uniform partitions of $[0, \sigma_\mathrm{max}]$ used for discretisation (default $d = 10$).
 Let $\eta$ denote the confidence target for the stopping criterion.
 Let $\tau_\mathrm{ref}$ denote the SPRT pre-screen reference threshold (set to 1 pixel).
@@ -49,21 +49,23 @@ $$
 :::
 
 :::definition[Inlier threshold $\tau(\sigma)$]
-The 0.95 quantile of $g(r \mid \sigma)$. For $\chi^2(4)$ inlier residuals (2D point correspondences):
+The 0.95 or 0.99 quantile of $g(r \mid \sigma)$ (Sec. 3.1). For $\chi^2(4)$ inlier residuals (2D point correspondences):
 
 $$
-\tau(\sigma) = 3.64\,\sigma.
+\tau(\sigma) = 3.64\,\sigma,
 $$
+
+which is the 0.99 quantile (the 0.95 quantile would give $3.08\,\sigma$).
 :::
 
 :::definition[Per-point weight $L(p \mid \theta)$]
-The marginalised inlier likelihood — used as the IRLS weight in the final weighted least-squares refit:
+The marginalised inlier likelihood — used as the weight in the final weighted least-squares fit:
 
 $$
-L(p \mid \theta) = \int_0^{\sigma_\mathrm{max}} g(D(\theta, p) \mid \sigma)\,p(\sigma)\, d\sigma.
+L(p \mid \theta) = \int_0^{\sigma_\mathrm{max}} g(D(\theta_\sigma, p) \mid \sigma)\,p(\sigma)\, d\sigma,
 $$
 
-Computed on a grid of $d = 10$ uniform partitions of $[0, \sigma_\mathrm{max}]$.
+where $\theta_\sigma = F(I(\theta, \sigma, P))$ is the model refit on the inlier set selected with $\tau(\sigma)$ around $\theta$ (Eq. 6). Computed on a grid of $d = 10$ uniform partitions of $[0, \sigma_\mathrm{max}]$, refitting $\theta_\sigma$ at each partition.
 :::
 
 ## Procedure
@@ -72,57 +74,49 @@ Computed on a grid of $d = 10$ uniform partitions of $[0, \sigma_\mathrm{max}]$.
 ::input[Data set $P$; minimal sample size $s$; residual function $D(\theta, p)$; upper noise bound $\sigma_\mathrm{max}$; confidence target $\eta$; SPRT reference threshold $\tau_\mathrm{ref} = 1$ pixel; partition count $d = 10$.]
 ::output[Weighted-least-squares model $\theta^*$ and marginalised quality score $Q^*(\theta^*, P)$.]
 
-1. **Sample.** Draw a minimal sample of size $s$ from $P$ (uniform or PROSAC-ordered).
+1. **Sample.** Draw a minimal sample of size $s$ from $P$.
 2. **Fit minimal model.** Instantiate $\theta_j$ from the sample.
-3. **Compute marginalised quality.** Discretise $\sigma$ over $d$ uniform partitions of $[0, \sigma_\mathrm{max}]$ and approximate $Q^*(\theta_j, P)$ via the discretised form (Eq. 5).
-4. **SPRT pre-screen** with reference threshold $\tau_\mathrm{ref} = 1$ pixel — cheap rejection of obviously bad models, reused from USAC.
-5. **If $Q^*$ exceeds the running maximum, refine via IRLS.** Compute weights $L(p \mid \theta_j)$ for every point. Refit $\theta^*$ by weighted least squares. Iterate until convergence.
-6. **Update best model and termination criterion.** The termination count $k^*(P, \theta)$ is also marginalised over $\sigma$ (Eq. 8) and updated each time a new best model is found. Repeat from step 1 until $\eta$ confidence is reached.
+3. **SPRT pre-screen** with reference threshold $\tau_\mathrm{ref} = 1$ pixel (and degeneracy check) — cheap rejection of obviously bad models, reused from USAC.
+4. **Polish by $\sigma$-consensus** (Alg. 1) every model that survives. Compute weights $L(p \mid \theta_j)$ for every point, refitting $\theta_\sigma$ at each of the $d$ partitions. Fit $\theta^*$ by a single weighted least-squares fit (Alg. 1, line 14).
+5. **Compute marginalised quality** $Q^*(\theta^*, P)$ of the polished model via Eq. 5, evaluated over the sorted residual scales $\sigma_i$ with $D(\theta, p_i) = \tau(\sigma_i)$.
+6. **Update best model and termination criterion** if $Q^*$ exceeds the running maximum. The termination count $k^*(P, \theta)$ is also marginalised over $\sigma$ (Eq. 8) and updated each time a new best model is found. Repeat from step 1 until $\eta$ confidence is reached; the probabilistic meaning of $\eta$ holds only for the standard $\{0,1\}$ cost (Sec. 1, footnote 2), so under the marginalised criterion it is a stopping parameter.
 :::
 
 # Implementation
 
-MAGSAC $\sigma$-consensus quality computation in Rust:
+MAGSAC's $\sigma$-marginalised quality $Q^*$ (Eq. 5) in Rust:
 
 ```rust
-/// Discretised σ-consensus quality (MAGSAC).
-/// Returns (Q*, per-point weights) for use in IRLS refit.
-pub fn magsac_quality<F>(
-    residuals: &[f64],
-    sigma_max: f64,
-    d: usize,
-    g: F,           // chi-squared density g(r | σ)
-) -> (f64, Vec<f64>)
-where F: Fn(f64, f64) -> f64
-{
-    let dsigma = sigma_max / d as f64;
-    let mut weights = vec![0.0_f64; residuals.len()];
-    let mut q_star = 0.0;
-
-    for i in 1..=d {
-        let sigma = i as f64 * dsigma;
-        let tau = 3.64 * sigma; // χ²(4), 0.95 quantile
-        for (j, &r) in residuals.iter().enumerate() {
-            let w = if r <= tau { g(r, sigma) } else { 0.0 };
-            weights[j] += w * dsigma;
-            q_star += w * dsigma;
-        }
+/// σ-marginalised MAGSAC quality Q*(θ, P), Eq. 5, for χ²(4) residuals (τ(σ) = 3.64σ).
+/// `residuals`: D(θ, p) of the polished model; `l`: outlier range (image diagonal).
+pub fn magsac_quality(residuals: &[f64], sigma_max: f64, l: f64) -> f64 {
+    const RHO: f64 = 4.0;
+    let ln_2c_l = (0.5 * l).ln(); // ln(2C(4)·l), 2C(4) = 1/2
+    let mut d: Vec<f64> = residuals.iter().copied()
+        .filter(|&r| r < 3.64 * sigma_max)
+        .map(|r| r.max(1e-12)) // guard, not in the paper: σ_1 = 0 makes ln D undefined
+        .collect();
+    d.sort_by(f64::total_cmp);
+    let (mut r_i, mut lr_i, mut s_prev, mut sum) = (0.0, 0.0, 0.0, 0.0);
+    for (k, &dk) in d.iter().enumerate() {
+        let s_i = dk / 3.64;  // D(θ, p_i) = τ(σ_i)
+        r_i += 0.5 * dk * dk; // R_i
+        lr_i += dk.ln();      // Lr_i
+        sum += ((k + 1) as f64 * (ln_2c_l - RHO * s_i.ln())
+            - r_i / (s_i * s_i) + (RHO - 1.0) * lr_i) * (s_i - s_prev);
+        s_prev = s_i;
     }
-    // Normalise by σ_max (uniform prior on σ).
-    let inv = 1.0 / sigma_max;
-    for w in weights.iter_mut() { *w *= inv; }
-    (q_star * inv, weights)
+    -(residuals.len() as f64) * l.ln() + sum / sigma_max
 }
 ```
 
 # Remarks
 
-- $\sigma$-consensus eliminates the user-tuned inlier threshold $\varepsilon$ — replacing it with the upper bound $\sigma_\mathrm{max}$ (10 pixels across all experiments), which is much less sensitive to precise tuning than a hard threshold.
-- Discretisation grid $d = 10$ reduces fitting cost from $O(K)$ to $O(d)$ per hypothesis. Values below $d = 5$ risk underweighting high-$\sigma$ components; the paper provides no sensitivity sweep beyond the empirical choice.
-- Per-point weights $L(p \mid \theta)$ are marginalised inlier likelihoods. The final model is a weighted-least-squares fit via IRLS, not a hard inlier-set refit.
-- For $\chi^2(4)$ residuals (2D point correspondences), the effective inlier threshold at each $\sigma_i$ is $\tau(\sigma_i) = 3.64\,\sigma_i$. For higher residual dimensions the constant changes; consult the appropriate $\chi^2$ quantile table.
-- Float32 underflow safety: $\exp(-D^2 / 2\sigma_i^2)$ underflows in float32 when $D > {\sim}13$ px for $\sigma_i = 1$ px — safely beyond the $\tau(\sigma_\mathrm{max})$ gate, so float32 arithmetic is workable throughout the $\sigma$ loop.
-- See [`raguram-usac`](/atlas/raguram-usac) for the unifying RANSAC engineering framework MAGSAC plugs into, including the *When to choose USAC over MAGSAC* discussion (hosted there per the older + broader-scope tiebreaker). See [`ransac`](/atlas/ransac) for the four design axes that organise the modern RANSAC family.
+- $\sigma$-consensus eliminates the user-tuned inlier threshold $\varepsilon$ — replacing it with the upper bound $\sigma_\mathrm{max}$ (10 pixels across all experiments), which need only be a loose upper bound; if the residual density mode lies near $\sigma_\mathrm{max}$, rerun with a larger $\sigma_\mathrm{max}$ (Sec. 4.1).
+- Discretisation grid $d = 10$ reduces fitting cost from $O(K)$ to $O(d)$ per hypothesis. The paper provides no sensitivity sweep beyond the empirical choice.
+- Per-point weights $L(p \mid \theta)$ are marginalised inlier likelihoods. The final model is a single weighted-least-squares fit (Alg. 1, line 14), not a hard inlier-set refit.
+- For $\chi^2(4)$ residuals (2D point correspondences), the effective inlier threshold at each $\sigma_i$ is $\tau(\sigma_i) = 3.64\,\sigma_i$ (0.99 quantile). For higher residual dimensions the constant changes; consult the appropriate $\chi^2$ quantile table.
+- See [`raguram-usac`](/atlas/raguram-usac) for the RANSAC engineering framework whose SPRT-based early model rejection MAGSAC reuses, including the *When to choose USAC over MAGSAC* discussion (hosted there per the older + broader-scope tiebreaker). See [`ransac`](/atlas/ransac) for the four design axes that organise the modern RANSAC family.
 - Compared with LO-RANSAC: see [When to choose LO-RANSAC over MAGSAC](/atlas/lo-ransac#when-to-choose-lo-ransac-over-magsac) on the LO-RANSAC page, which hosts the comparison.
 
 # References

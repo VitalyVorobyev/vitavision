@@ -58,15 +58,15 @@ At inference, dense correspondences are extracted via **fast reciprocal nearest-
 
 # Failure regime
 
-- **Textureless or low-contrast regions**: The descriptor head is trained with a classification-style InfoNCE loss that rewards getting the *exact* pixel right; purely textureless regions have no discriminative signal and may yield incorrect or absent matches. (§3.2 notes the regression head is "inherently affected by noise" in these regions, motivating the descriptor head, but the descriptor head is also limited by texture.)
-- **Single retrieved image at scene scale**: Table 4 (Aachen InLoc top1) shows performance degrades when only one database image is available at large scene scale; this contrasts with the Map-free setting (compact scenes) where top1 is sufficient.
-- **Extreme scale difference without coarse-to-fine**: The coarse-to-fine scheme is essential for high-res inputs; disabling it roughly doubles reconstruction errors on DTU (Table 5) and degrades night-time localization by up to 15% (Table 5).
+- **Textureless or low-contrast regions**: no source reports a failure here; App. A (DTU) says reconstructions are complete even in low-contrast homogeneous regions.
+- **Single retrieved image**: Sec. 4.4 says MASt3R with matching still performs very well with top1; Table 4 shows top1 trails top20 (InLoc DUC2 38.9 vs. 71.0). Direct regression collapses on large scenes.
+- **Extreme scale difference without coarse-to-fine**: The coarse-to-fine scheme is essential for high-res inputs; disabling it nearly doubles reconstruction errors on DTU (0.622 vs. 0.374 mm, Table 5) and degrades night-time localization by up to 15% (Table 5).
 - **Dense direct regression for localization**: Using predicted pointmaps directly (without feature matching + PnP) produces poor absolute pose at large scenes — Table 4 shows near-chance performance for direct regression on Aachen/InLoc, confirming that feature matching is critical for scale-aware localization.
 - **Illustrated failure case**: Figure 4 (right, row 1) shows a failure on an extreme viewpoint pair where correspondences are coarsely estimated, though approximate poses are still recoverable.
 
 # Numerical sensitivity
 
-**Descriptor dimension `d = 24`**: Low-dimensional features are efficient for brute-force similarity but make K-d trees highly inefficient (curse of dimensionality [25]). The paper uses FAISS [24, 45] for NN search in descriptor space and K-d trees only for 3D point matching (3D points in R^3 are low-dimensional).
+**Descriptor dimension `d = 24`**: At d = 24 K-d trees are highly inefficient (curse of dimensionality [25]). The paper uses FAISS [24, 45] for NN search in descriptor space and K-d trees only for 3D point matching (3D points in R^3 are low-dimensional).
 
 **Temperature `τ = 0.07`**: InfoNCE similarity score `s_τ(i,j) = exp(-τ * D^1_i^⊤ D^2_j)`. The temperature sharpens the softmax distribution; at `τ = 0.07` (standard in contrastive learning) the loss strongly penalises near-miss pixel errors.
 
@@ -74,7 +74,7 @@ At inference, dense correspondences are extracted via **fast reciprocal nearest-
 
 **Metric scale handling**: When GT pointmaps are metric, normalisation factors `z, ẑ` are set equal (`z := ẑ`), so `ℓ_regr(v,i) = ||X^{v,1}_i - X̂^{v,1}_i|| / ẑ`. This preserves metric information at the cost of increased regression difficulty for scenes with very different absolute scales.
 
-**Fast NN subsampling**: Setting `k = 3000` achieves 64× speedup over naive dense matching while *improving* accuracy on Map-free (Figure 3 right). This counter-intuitive gain arises from the basin-biased sampling property of the FRM algorithm (§B.2): seeds in large convergence basins (areas with clear nearest-neighbour structure) are more likely to be selected, producing spatially uniform match distributions that benefit RANSAC pose estimation.
+**Fast NN subsampling**: Setting `k = 3000` achieves 64× speedup over naive dense matching while *improving* accuracy on Map-free (Figure 3 right). This counter-intuitive gain arises from the basin-biased sampling property of the FRM algorithm (§B.2): more seeds fall into large convergence basins (regions of low reciprocal-match density), producing more uniform match coverage that benefits RANSAC pose estimation.
 
 # Applicability
 
@@ -102,9 +102,9 @@ Primary source: this paper (leroy2024-mast3r)
 
 **Training**: Joint pointmap regression (`L_conf`, DUSt3R's confidence-weighted loss, Eq. 7, α=0.2) + InfoNCE matching loss (`L_match`, Eq. 10, τ=0.07, β=1); total `L_total = L_conf + β L_match` (Eq. 12). GT correspondences sampled from GT pointmaps (4096 pairs/image pair, padded with random negatives). Initialised from public DUSt3R checkpoint. 14 diverse training datasets, 650k pairs/epoch, 35 epochs, AdamW lr=1e-4, cosine decay. Metric-scale datasets: z:=ẑ (no scale normalisation). Ablation (Table 1): removing L_conf and training only with L_match degrades rotation accuracy from 3.0° to 10.8° median, confirming 3D grounding is essential.
 
-**Fast Reciprocal Matching**: Naive dense reciprocal matching is O(W²H²) — prohibitive at runtime. MASt3R introduces the Fast Reciprocal Matching (FRM) algorithm (§3.3): starting from k ≪ WH seed pixels U^0 (sampled on a grid in I^1), iteratively apply NN2 then NN1 alternately (Eq. 15), collecting cycles (reciprocal matches) and filtering converged points after each step. Complexity O(kWH), proven to converge to reciprocal matches regardless of starting point (Corollary B.3). k=3000 achieves 64× speedup over full matching while *improving* VCRE AUC on Map-free (Figure 3), because FRM implicitly performs basin-biased sampling producing more uniform spatial coverage of matches — benefiting RANSAC.
+**Fast Reciprocal Matching**: Naive dense reciprocal matching is O(W²H²) — prohibitive at runtime. MASt3R introduces the Fast Reciprocal Matching (FRM) algorithm (§3.3): starting from k ≪ WH seed pixels U^0 (sampled on a grid in I^1), iteratively apply NN2 then NN1 alternately (Eq. 15), collecting cycles (reciprocal matches) and filtering converged points after each step. Complexity O(kWH), proven to converge to reciprocal matches regardless of starting point (Corollary B.3). k=3000 achieves 64× speedup over full matching while *improving* VCRE AUC on Map-free (Figure 3), because more seeds land in large basins, producing more uniform spatial coverage of matches — benefiting RANSAC.
 
-**Coarse-to-fine for high resolution** (§3.4): ViT attention is quadratic in image area, so MASt3R is limited to 512-px inputs. For higher resolutions: (1) run coarse matching on downscaled images to get M^{k0}; (2) tile each image into 512-px overlapping windows (50% overlap); (3) greedily select window pairs covering 90% of coarse correspondences; (4) run MASt3R on each tile pair independently; (5) map back to full-resolution coordinates and concatenate. Disabling this step degrades Aachen night localization by up to 15% and doubles DTU Chamfer errors (Table 5).
+**Coarse-to-fine for high resolution** (§3.4): ViT attention is quadratic in image area, so MASt3R is limited to 512-px inputs. For higher resolutions: (1) run coarse matching on downscaled images to get M^{k0}; (2) tile each image into 512-px overlapping windows (50% overlap); (3) greedily select window pairs covering 90% of coarse correspondences; (4) run MASt3R on each tile pair independently; (5) map back to full-resolution coordinates and concatenate. Disabling this step degrades Aachen night localization by up to 15% and nearly doubles DTU Chamfer errors (0.622 vs. 0.374 mm, Table 5).
 
 **Implementations**: https://github.com/naver/mast3r — CC-BY-NC-SA-4.0, NON-COMMERCIAL only.
 

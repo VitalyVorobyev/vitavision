@@ -19,8 +19,29 @@ import { parseSourceRef } from "./source-ref.ts";
 
 // ── Schemas ──────────────────────────────────────────────────────────────────
 
-export const verdictSchema = z.enum(["match", "mismatch", "not-in-source", "unverifiable"]);
+/**
+ * `match` and `derived` are verified entries (no finding). `derived` is a
+ * statement the page computes or deduces itself from quantities that are in a
+ * source; the verifier checks the derivation and quotes the source inputs.
+ * An incorrect derivation is a `mismatch`.
+ */
+export const verdictSchema = z.enum(["match", "derived", "mismatch", "not-in-source", "unverifiable"]);
 export type Verdict = z.infer<typeof verdictSchema>;
+
+export const itemCategorySchema = z.enum([
+    "equation",
+    "constant",
+    "figure",
+    "attribution",
+    "definition",
+    "relation",
+    "code",
+    "derivation",
+    /** An implementation choice (offset table, border margin, ...) presented as the paper's. */
+    "implementation-detail",
+    "other",
+]);
+export type ItemCategory = z.infer<typeof itemCategorySchema>;
 
 export const resolutionSchema = z.object({
     status: z.enum(["fixed", "accepted", "wontfix"]),
@@ -37,7 +58,9 @@ export const findingSchema = z.object({
     claim: z.string().min(1),
     /** Heading and/or line the claim sits under. */
     location: z.string().min(1),
-    verdict: verdictSchema.exclude(["match"]),
+    verdict: verdictSchema.exclude(["match", "derived"]),
+    /** Claim category; optional so ledgers written before it existed stay valid. */
+    category: itemCategorySchema.optional(),
     /** Verbatim source text; null when the source has nothing relevant. */
     sourceQuote: z.string().nullable(),
     sourceLocator: z.string().nullable(),
@@ -61,6 +84,13 @@ export const matchSchema = z.object({
     quoteVerified: z.boolean().default(true),
 });
 export type Match = z.infer<typeof matchSchema>;
+
+/** A `derived` verdict: the page's own computation from quoted source inputs. */
+export const derivedSchema = matchSchema.extend({
+    /** The verifier's check of the derivation (inputs, arithmetic, conclusion). */
+    note: z.string().default(""),
+});
+export type Derived = z.infer<typeof derivedSchema>;
 
 /** A stated assumption/failure condition the source insists on and the page omits. */
 export const omissionSchema = z.object({
@@ -89,6 +119,8 @@ export type LedgerSource = z.infer<typeof ledgerSourceSchema>;
 
 export const countsSchema = z.object({
     match: z.number().int().nonnegative(),
+    /** Defaults to 0 so ledgers written before `derived` existed stay valid. */
+    derived: z.number().int().nonnegative().default(0),
     mismatch: z.number().int().nonnegative(),
     "not-in-source": z.number().int().nonnegative(),
     unverifiable: z.number().int().nonnegative(),
@@ -113,15 +145,16 @@ export const ledgerSchema = z
         blockedReason: z.string().optional(),
         counts: countsSchema,
         matches: z.array(matchSchema),
+        derived: z.array(derivedSchema).default([]),
         findings: z.array(findingSchema),
         omissions: z.array(omissionSchema),
         /** Slugs whose sources were borrowed (source-less concept pages). */
         sourcesDerivedFrom: z.array(z.string()).optional(),
-        /** Free text, e.g. "escalated from claude-sonnet-5-5 after 1 mismatch". */
+        /** Free text, e.g. "re-verified after fixes". */
         runNote: z.string().optional(),
     })
     .superRefine((l, ctx) => {
-        const expected = countVerdicts(l.matches, l.findings);
+        const expected = countVerdicts(l.matches, l.findings, l.derived);
         for (const k of Object.keys(expected) as (keyof Counts)[]) {
             if (l.counts[k] !== expected[k]) {
                 ctx.addIssue({
@@ -148,7 +181,7 @@ export const ledgerSchema = z
                 path: ["status"],
             });
         }
-        const ids = [...l.matches, ...l.findings, ...l.omissions].map((e) => e.id);
+        const ids = [...l.matches, ...l.derived, ...l.findings, ...l.omissions].map((e) => e.id);
         if (new Set(ids).size !== ids.length) {
             ctx.addIssue({
                 code: "custom",
@@ -159,8 +192,14 @@ export const ledgerSchema = z
     });
 export type Ledger = z.infer<typeof ledgerSchema>;
 
-export function countVerdicts(matches: Match[], findings: Finding[]): Counts {
-    const c: Counts = { match: matches.length, mismatch: 0, "not-in-source": 0, unverifiable: 0 };
+export function countVerdicts(matches: Match[], findings: Finding[], derived: Derived[] = []): Counts {
+    const c: Counts = {
+        match: matches.length,
+        derived: derived.length,
+        mismatch: 0,
+        "not-in-source": 0,
+        unverifiable: 0,
+    };
     for (const f of findings) c[f.verdict]++;
     return c;
 }
@@ -170,9 +209,7 @@ export const verifierItemSchema = z.object({
     id: z.string().min(1),
     claim: z.string().min(1),
     location: z.string().min(1),
-    category: z
-        .enum(["equation", "constant", "figure", "attribution", "definition", "relation", "code", "other"])
-        .default("other"),
+    category: itemCategorySchema.default("other"),
     verdict: verdictSchema,
     source_id: z.string().nullable().default(null),
     source_quote: z.string().nullable().default(null),
@@ -207,10 +244,26 @@ export const verifierOmissionsSchema = z
         ),
     );
 
+/** A problem with a source itself (e.g. `source_version_mismatch`, `text-empty`); stored in the source row's `reason`. */
+export const verifierSourceIssueSchema = z.object({
+    source_id: z.string().min(1),
+    issue: z.string().min(1),
+    reason: z
+        .string()
+        .nullish()
+        .transform((v) => v ?? ""),
+});
+export type VerifierSourceIssue = z.infer<typeof verifierSourceIssueSchema>;
+
+/**
+ * Tolerant input, strict output: unknown keys are dropped (verifiers also send
+ * `counts`/`status`, which are ignored; the helper always recomputes both).
+ */
 export const verifierOutputSchema = z.object({
     slug: z.string().min(1),
     items: z.array(verifierItemSchema),
     omissions: verifierOmissionsSchema.default([]),
+    source_issues: z.array(verifierSourceIssueSchema).default([]),
     /** Reason string when the subagent could read no source at all. */
     blocked: z.string().nullable().default(null),
 });
@@ -249,6 +302,8 @@ export interface ResolvedSource {
     fetchCommand: string | null;
     /** Set when the ref cannot be resolved at all. */
     problem?: string;
+    /** Index title (papers), used for the cache/index version hint. */
+    title?: string;
 }
 
 export function repoCacheDir(entry: RawIndexEntry): string | null {
@@ -305,7 +360,41 @@ export function resolveSourceRef(
         files,
         readable: files.some((f) => f.exists),
         fetchCommand,
+        ...(entry.title ? { title: entry.title } : {}),
     };
+}
+
+// ── Cache quality gate ───────────────────────────────────────────────────────
+
+/** Fewer non-whitespace characters than this means the text layer is effectively empty (scanned PDF). */
+export const TEXT_EMPTY_THRESHOLD = 200;
+
+const alnum = (s: string): string =>
+    s
+        .normalize("NFKC")
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}]/gu, "");
+
+/**
+ * Diagnostics for one searchable cache file's text. `text-empty` means the
+ * verifier must read the PDF pages. `title-not-found` is a hint only: the
+ * index title does not appear in the first part of the text, so the cache may
+ * be a different version (preprint vs journal) than the index cites; the
+ * verifier reports `source_version_mismatch` when the content differs.
+ */
+export function cacheDiagnostics(text: string, filePath: string, title?: string): string[] {
+    const out: string[] = [];
+    const chars = text.replace(/\s+/g, "").length;
+    if (chars < TEXT_EMPTY_THRESHOLD) {
+        out.push(`text-empty (${chars} non-space chars): scanned PDF? read the PDF pages with the Read tool`);
+        return out;
+    }
+    if (title && filePath.endsWith(".txt") && !alnum(text.slice(0, 6000)).includes(alnum(title))) {
+        out.push(
+            `index title not found in the first 6000 chars: cache may be a different version than the index cites (report source_version_mismatch if the content differs)`,
+        );
+    }
+    return out;
 }
 
 export function buildSourceIndex(entries: RawIndexEntry[]): Map<string, RawIndexEntry> {
@@ -403,6 +492,7 @@ export function buildLedger(input: BuildLedgerInput): BuildLedgerResult {
     const downgraded: string[] = [];
     const unconfirmedQuotes: string[] = [];
     const matches: Match[] = [];
+    const derived: Derived[] = [];
     const findings: Finding[] = [];
 
     const textsFor = (sourceId: string | null): string[] => {
@@ -419,25 +509,29 @@ export function buildLedger(input: BuildLedgerInput): BuildLedgerResult {
             sourceId: it.source_id,
             quoteVerified: found,
         };
-        if (it.verdict === "match") {
+        if (it.verdict === "match" || it.verdict === "derived") {
             if (quote && it.source_locator && found) {
-                matches.push({ ...common, sourceQuote: quote, sourceLocator: it.source_locator, quoteVerified: true });
+                const entry = { ...common, sourceQuote: quote, sourceLocator: it.source_locator, quoteVerified: true };
+                if (it.verdict === "match") matches.push(entry);
+                else derived.push({ ...entry, note: it.note });
                 continue;
             }
-            // A match without a (locatable, found) quote is invalid: downgrade.
+            // A match/derived without a (locatable, found) quote is invalid: downgrade.
+            const what = it.verdict;
             const why = !quote
-                ? "match verdict carried no quote"
+                ? `${what} verdict carried no quote`
                 : !it.source_locator
-                  ? "match verdict carried no locator"
-                  : "match quote not found in the cached source text";
+                  ? `${what} verdict carried no locator`
+                  : `${what} quote not found in the cached source text`;
             downgraded.push(`${it.id}: ${why}`);
             findings.push({
                 ...common,
                 location: it.location,
                 verdict: "unverifiable",
+                category: it.category,
                 sourceQuote: quote,
                 sourceLocator: it.source_locator,
-                note: `Downgraded from match by the orchestrator check (${why}). ${it.note}`.trim(),
+                note: `Downgraded from ${what} by the orchestrator check (${why}). ${it.note}`.trim(),
                 proposedFix: it.proposed_fix,
                 resolution: null,
             });
@@ -448,6 +542,7 @@ export function buildLedger(input: BuildLedgerInput): BuildLedgerResult {
             ...common,
             location: it.location,
             verdict: it.verdict,
+            category: it.category,
             sourceQuote: quote,
             sourceLocator: it.source_locator,
             note:
@@ -483,11 +578,12 @@ export function buildLedger(input: BuildLedgerInput): BuildLedgerResult {
         verifiedAt: input.verifiedAt,
         verifier: input.verifier,
         pageHash: input.pageHash,
-        sources: input.sources,
+        sources: applySourceIssues(input.sources, output.source_issues),
         status,
         ...(blockedReason ? { blockedReason } : {}),
-        counts: countVerdicts(matches, findings),
+        counts: countVerdicts(matches, findings, derived),
         matches,
+        derived,
         findings,
         omissions,
         ...(input.sourcesDerivedFrom ? { sourcesDerivedFrom: input.sourcesDerivedFrom } : {}),
@@ -496,10 +592,24 @@ export function buildLedger(input: BuildLedgerInput): BuildLedgerResult {
     return { ledger: ledgerSchema.parse(ledger), downgraded, unconfirmedQuotes };
 }
 
-/** True when the default-model rule demands an Opus re-run. */
-export function needsEscalation(ledger: Ledger): boolean {
-    if (/opus/i.test(ledger.verifier) || ledger.status === "blocked") return false;
-    return ledger.counts.mismatch > 0 || ledger.counts.unverifiable > 2;
+/** Appends each reported source issue to the `reason` of that source's rows. */
+export function applySourceIssues(sources: LedgerSource[], issues: VerifierSourceIssue[]): LedgerSource[] {
+    if (issues.length === 0) return sources;
+    return sources.map((row) => {
+        const mine = issues.filter((i) => i.source_id === row.id);
+        if (mine.length === 0) return row;
+        const text = mine.map((i) => (i.reason ? `${i.issue}: ${i.reason}` : i.issue)).join("; ");
+        return { ...row, reason: row.reason ? `${row.reason}; ${text}` : text };
+    });
+}
+
+/**
+ * Owner decision: Opus verifies every page. A ledger written by any other
+ * model is allowed (a plain warning, never a failure) but should be re-run.
+ */
+export function nonOpusWarning(ledger: Ledger): string | null {
+    if (/opus/i.test(ledger.verifier)) return null;
+    return `verifier ${ledger.verifier} is not an Opus model; Opus verifies every page, so re-run this page with Opus.`;
 }
 
 // ── Status classification ────────────────────────────────────────────────────

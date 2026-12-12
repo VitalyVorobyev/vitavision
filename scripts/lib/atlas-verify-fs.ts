@@ -24,6 +24,52 @@ export interface AtlasPage {
     sourceRefs: string[];
     primary: string | null;
     pageHash: string;
+    /** Slugs this page points to, with how: `relation`, `prerequisite`, `link`. Forward edges only. */
+    pointsTo: { slug: string; via: ("relation" | "prerequisite" | "link")[] }[];
+}
+
+/** `/atlas/<slug>` links in a page body (narrative routes excluded). */
+export function inlineAtlasLinks(body: string): string[] {
+    const out = new Set<string>();
+    for (const m of body.matchAll(/\/atlas\/([a-z0-9][a-z0-9-]*)/g)) {
+        const slug = m[1];
+        if (slug && slug !== "narratives") out.add(slug);
+    }
+    return [...out];
+}
+
+/** Merges the three pointer kinds into one ordered, deduplicated list (self excluded). */
+export function collectPointers(
+    self: string,
+    data: { relations?: unknown; prerequisites?: unknown },
+    body: string,
+): AtlasPage["pointsTo"] {
+    const via = new Map<string, Set<"relation" | "prerequisite" | "link">>();
+    const add = (slug: unknown, how: "relation" | "prerequisite" | "link"): void => {
+        if (typeof slug !== "string" || slug === self) return;
+        (via.get(slug) ?? via.set(slug, new Set()).get(slug))?.add(how);
+    };
+    if (Array.isArray(data.relations)) {
+        for (const r of data.relations) add((r as { target?: unknown } | null)?.target, "relation");
+    }
+    if (Array.isArray(data.prerequisites)) for (const p of data.prerequisites) add(p, "prerequisite");
+    for (const l of inlineAtlasLinks(body)) add(l, "link");
+    return [...via].map(([slug, v]) => ({ slug, via: [...v] }));
+}
+
+export interface RelatedSource {
+    slug: string;
+    via: string[];
+    /** The target page's `sources.primary`; null when it has none or the page is unknown. */
+    primary: string | null;
+}
+
+/** Primary sources of the pages `page` points to, excluding refs the page already lists. */
+export function relatedSources(page: AtlasPage, bySlug: Map<string, AtlasPage>): RelatedSource[] {
+    const own = new Set(page.sourceRefs);
+    return page.pointsTo
+        .map((p) => ({ slug: p.slug, via: p.via, primary: bySlug.get(p.slug)?.primary ?? null }))
+        .filter((r) => r.primary === null || !own.has(r.primary));
 }
 
 const KIND_DIRS: { kind: PageKind; dir: string; slugFn: (f: string) => string }[] = [
@@ -53,6 +99,7 @@ export function loadPublishedPages(repoRoot: string = REPO_ROOT, includeDrafts =
                 sourceRefs: [...(primary ? [primary] : []), ...refs],
                 primary,
                 pageHash: sha256(readFileSync(join(repoRoot, path))),
+                pointsTo: collectPointers(e.slug, e.data, e.content),
             });
         }
     }

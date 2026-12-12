@@ -11,6 +11,7 @@
  *                                               record a resolution on one finding/omission
  *   check                                       schema-validate every ledger file
  *
+ * Source ids cited by items are added to the ledger's sources automatically.
  * Hashes are always computed here, never typed by hand. Run via
  * `bun run atlas:verify <command>`.
  */
@@ -22,13 +23,22 @@ import {
     buildSourceIndex,
     ledgerSourcesFor,
     loadSearchableTexts,
-    needsEscalation,
+    cacheDiagnostics,
+    htmlToText,
+    nonOpusWarning,
     resolveSourceRef,
     sha256,
     verifierOutputSchema,
 } from "./lib/atlas-verify.ts";
 import type { ResolvedSource } from "./lib/atlas-verify.ts";
-import { ledgerDir, ledgerPath, loadPublishedPages, readLedger, writeLedger } from "./lib/atlas-verify-fs.ts";
+import {
+    ledgerDir,
+    ledgerPath,
+    loadPublishedPages,
+    readLedger,
+    relatedSources,
+    writeLedger,
+} from "./lib/atlas-verify-fs.ts";
 import { loadIndexEntries } from "./lib/papers-index.ts";
 import { PAPERS_INDEX_PATH, REPO_ROOT, RESEARCH_NOTES_DIR } from "./lib/paths.ts";
 
@@ -55,34 +65,55 @@ function resolveAll(refs: string[]): ResolvedSource[] {
     return refs.map((r) => resolveSourceRef(r, index, fileExists));
 }
 
+function printResolved(refs: string[], markPrimary: boolean, indent: string): void {
+    for (const r of resolveAll(refs)) {
+        console.log(`${indent}${r.ref}${markPrimary && r.ref === refs[0] ? "  [primary]" : ""}`);
+        if (r.problem) console.log(`${indent}  PROBLEM: ${r.problem}`);
+        for (const f of r.files) {
+            console.log(
+                `${indent}  ${f.exists ? "present" : "MISSING"} ${f.path}${f.searchable ? "" : "  (pdf: Read tool only)"}`,
+            );
+            if (!f.exists || !f.searchable) continue;
+            const raw = readFileSync(join(REPO_ROOT, f.path), "utf-8");
+            const text = f.path.endsWith(".html") ? htmlToText(raw) : raw;
+            for (const d of cacheDiagnostics(text, f.path, r.title)) console.log(`${indent}    FLAG ${d}`);
+        }
+        if (!r.readable && r.fetchCommand) console.log(`${indent}  fetch: ${r.fetchCommand}`);
+        else if (!r.readable) console.log(`${indent}  no fetch command applies`);
+    }
+}
+
 function cmdResolve(args: string[]): void {
     const isNote = args.includes("--note");
     const names = args.filter((a) => !a.startsWith("--"));
     if (names.length === 0) fail("usage: resolve <slug>... | resolve --note <source-id>...");
-    const pages = new Map(loadPublishedPages(REPO_ROOT, true).map((p) => [p.slug, p]));
+    const allPages = loadPublishedPages(REPO_ROOT, true);
+    const pages = new Map(allPages.map((p) => [p.slug, p]));
     for (const name of names) {
-        let refs: string[];
-        if (isNote) refs = [name];
-        else {
-            const page = pages.get(name);
-            if (!page) {
-                console.log(`${name}: no such page`);
+        if (isNote) {
+            printResolved([name], false, "  ");
+            continue;
+        }
+        const page = pages.get(name);
+        if (!page) {
+            console.log(`${name}: no such page`);
+            continue;
+        }
+        const refs = page.sourceRefs;
+        console.log(
+            `${name} (${page.kind}, ${page.path})${refs.length === 0 ? "  NO sources: block or derive from cited pages" : ""}`,
+        );
+        printResolved(refs, true, "  ");
+        const related = relatedSources(page, pages);
+        console.log(`  related sources (pages this page points to; check a claim about method X against X's source):`);
+        if (related.length === 0) console.log("    (none)");
+        for (const rel of related) {
+            if (!rel.primary) {
+                console.log(`    ${rel.slug} [${rel.via.join(", ")}]  no primary source`);
                 continue;
             }
-            refs = page.sourceRefs;
-            console.log(
-                `${name} (${page.kind}, ${page.path})${refs.length === 0 ? "  NO sources: block or derive from cited pages" : ""}`,
-            );
-        }
-        for (const r of resolveAll(refs)) {
-            console.log(`  ${r.ref}${r.ref === refs[0] && !isNote ? "  [primary]" : ""}`);
-            if (r.problem) console.log(`    PROBLEM: ${r.problem}`);
-            for (const f of r.files)
-                console.log(
-                    `    ${f.exists ? "present" : "MISSING"} ${f.path}${f.searchable ? "" : "  (pdf: Read tool only)"}`,
-                );
-            if (!r.readable && r.fetchCommand) console.log(`    fetch: ${r.fetchCommand}`);
-            else if (!r.readable) console.log("    no fetch command applies");
+            console.log(`    ${rel.slug} [${rel.via.join(", ")}]`);
+            printResolved([rel.primary], false, "      ");
         }
     }
 }
@@ -117,7 +148,20 @@ function cmdWrite(args: string[]): void {
         subjectPath = join(REPO_ROOT, page.path);
     }
     const extra = (flag(args, "--extra-sources") ?? "").split(",").filter(Boolean);
-    refs = [...new Set([...refs, ...extra])];
+    // Related sources the verifier actually cited (items/omissions `source_id`) are
+    // recorded automatically, so the ledger hashes exactly the sources it used.
+    const index = buildSourceIndex(loadIndexEntries(PAPERS_INDEX_PATH));
+    const listed = new Set(resolveAll(refs).flatMap((r) => [r.ref, r.id]));
+    const used = [...output.items, ...output.omissions].map((i) => i.source_id).filter((x): x is string => !!x);
+    const auto: string[] = [];
+    for (const id of new Set(used)) {
+        if (listed.has(id) || extra.includes(id)) continue;
+        if (resolveSourceRef(id, index, fileExists).problem) {
+            console.log(`  WARNING: source_id ${id} is not registered; its quotes are checked against all sources`);
+        } else auto.push(id);
+    }
+    if (auto.length > 0) console.log(`  related sources recorded from item source_ids: ${auto.join(", ")}`);
+    refs = [...new Set([...refs, ...extra, ...auto])];
     if (!existsSync(subjectPath)) fail(`subject file missing: ${subjectPath}`);
 
     const resolved = resolveAll(refs);
@@ -164,11 +208,8 @@ function cmdWrite(args: string[]): void {
     );
     for (const d of downgraded) console.log(`  DOWNGRADED match -> unverifiable: ${d}`);
     for (const u of unconfirmedQuotes) console.log(`  quote not found in cache (verdict kept, read the source): ${u}`);
-    if (needsEscalation(ledger)) {
-        console.log(
-            `  ESCALATE: ${ledger.counts.mismatch} mismatch / ${ledger.counts.unverifiable} unverifiable under ${ledger.verifier}; re-run with an Opus verifier.`,
-        );
-    }
+    const warn = nonOpusWarning(ledger);
+    if (warn) console.log(`  WARNING: ${warn}`);
 }
 
 function cmdResolveFinding(args: string[]): void {

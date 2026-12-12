@@ -13,16 +13,26 @@ field and no reader-visible badge.
 
 - `status`: `verified` (no findings), `verified-with-findings`, or `blocked`
   (`blockedReason`: unreadable primary source, or no source at all).
-- `verifier`, `verifiedAt`: the model that ran and when. A Sonnet entry with any
-  `mismatch` should have been re-run with Opus (`runNote` says so).
-- `counts`: totals per verdict (`match`, `mismatch`, `not-in-source`, `unverifiable`).
+- `verifier`, `verifiedAt`: the model that ran and when. Opus verifies every page; an
+  entry by another model should be re-run with Opus.
+- `counts`: totals per verdict (`match`, `derived`, `mismatch`, `not-in-source`,
+  `unverifiable`), always recomputed by the helper. `match` and `derived` are verified
+  entries; the other three are findings. Ledgers written before `derived` existed lack the
+  field; it defaults to 0.
 - `matches[]`: compact `claim` + verbatim `sourceQuote` + `sourceLocator`.
+- `derived[]`: statements the page computes itself from quoted source inputs; `note` holds the
+  verifier's check of the derivation (an incorrect derivation is a `mismatch` finding).
 - `findings[]`: every non-match claim in full, with the page's quoted `claim`,
   `location`, the source's quote and locator, `note`, `proposedFix`, and `resolution`
   (`null` = open, else `fixed | accepted | wontfix` + `ref` + `date`).
-  `quoteVerified: false` means the quote was not found in the cache: read the source.
+  Optional `category` (e.g. `implementation-detail`: a choice presented as the paper's, not in
+  any source) and `sourceId` (the source that was consulted). `quoteVerified: false` means the quote was not found in the cache: read the source.
 - `omissions[]`: assumptions or failure conditions the source insists on and the page
   leaves out. Open until resolved, like findings.
+`sources[]` lists the page's own sources plus any related source (the primary source of a page
+this page points to) that an item cited, each with its cache hash; a source row's `reason`
+carries a reported `source_version_mismatch` or `text-empty`.
+
 ## Staleness
 
 `pageHash` is the sha256 of the page file; each `sources[]` row records a cache file

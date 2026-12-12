@@ -46,12 +46,14 @@ Resolve the canonical `source-id` from the input (same logic as Step 1 — for a
 
 Rationale: notes are hand-curated reasoning substrate. Auto-overwriting destroys human edits.
 
+**One exception: ledger-originated correction.** When an `atlas-verify` finding shows a note states something its source does not, the fixer may edit that one wrong statement in place: minimal, no rewrite, no reflow, nothing beyond the finding. The corrected note is then re-verified (Step 7) and `docs/atlas/verification/notes/<source-id>.json` records it; git history preserves the old text.
+
 ### Refresh mode (v1 → v2)
 
 Step 0 blocks re-ingestion, not migration. When the user or an approved plan asks to bring an
 existing pre-pivot note up to v2 (WS-H; `bun run notes:status` lists v1 notes by page degree),
 skip Steps 1–5 and run the **Refresh contract** in `.claude/skills/_shared/subagent-prompts.md`
-instead of Extract. The refresh is insert-only:
+instead of Extract. The refresh is insert-only (a ledger-originated correction, Step 0, is a separate path and is never part of a refresh):
 
 - `# Claimed contributions` goes directly after `# Core idea`; `# Stated relations` goes directly
   after `# Applicability` — both in the template's format.
@@ -175,7 +177,7 @@ relevant_atlas_pages: [<slugs from Step 4>]
 
 1. Confirm the cache is readable: `bun run atlas:verify resolve --note <source-id>`. A missing cache is fetched with the command it prints (`bun papers:fetch <id>` for papers; repo and doc sources per the Source kinds table).
 2. Spawn a fresh verifier subagent per the **Verify contract** in `.claude/skills/_shared/subagent-prompts.md` with `kind: note`, `subject_path` the note, and the cache files as `sources`. It must be a different subagent from the Extract run and must not be shown the Extract reply. It checks every equation, constant and claim in the note (including `# Claimed contributions` and `# Stated relations` quotes) against the cached source. The orchestrator still does not read the cache itself; only the verifier does.
-3. Write the result: save the verifier's JSON reply to a scratch file and run `bun run atlas:verify write <file> --verifier <model-id> --note`. That command greps every `match` quote in the cache (downgrading unfound ones to `unverifiable`), computes the hashes, and writes `docs/atlas/verification/notes/<source-id>.json`. Follow any `ESCALATE` line it prints (re-run with an Opus verifier).
+3. Write the result: save the verifier's JSON reply to a scratch file and run `bun run atlas:verify write <file> --verifier <model-id> --note`. That command greps every `match` quote in the cache (downgrading unfound ones to `unverifiable`), computes the hashes, and writes `docs/atlas/verification/notes/<source-id>.json`. Use an Opus verifier; a non-Opus `--verifier` prints a warning and the note should be re-verified with Opus.
 4. For every `mismatch` / `not-in-source` / `unverifiable` item and every omission: correct the note in place (it was created in this run, so editing it is not the overwrite Step 0 forbids). When a fix changes an explanation rather than a token, have a second verifier subagent examine the cited passage and confirm before editing; the orchestrator itself still does not read the cache. Re-run steps 2-3 on the corrected note. Record each fix with `bun run atlas:verify resolve-finding <source-id> <id> --status fixed --ref <note path or commit> --note`. A finding left open must be explicitly `accepted`/`wontfix` and be reported in Step 8.
 5. Proceed to Step 8 only when the note's ledger has no unresolved item. A source whose cache cannot be read yields a `blocked` ledger entry: report it and do not hand the note to page skills as verified.
 
@@ -210,7 +212,7 @@ The distinction matters because primary-update notes are applied to a single pag
 - **Never invent paper IDs not in `docs/papers/index.yaml`.** If the ID is unknown, run `bun papers:fetch-meta` first.
 - **Never reference unresolved Atlas slugs in the update plan.** Verify a slug exists in `content/algorithms/`, `content/models/`, or `content/concepts/` before writing it under `## NEW:` or `## UPDATE:`.
 - **Never write `usedBy:` (or any reverse edge) anywhere.** Reverse edges are computed by the build and emitted to `src/generated/content-graph.ts`.
-- **Never overwrite an existing research note.** Step 0 enforces this. To re-author, delete the note first. The v1 → v2 Refresh mode is the one exception, and it only inserts.
+- **Never overwrite an existing research note.** Step 0 enforces this. To re-author, delete the note first. Exceptions: the v1 → v2 Refresh mode (only inserts) and a ledger-originated correction (Step 0: minimal in-place edit of the wrong statement, then re-verify).
 - **Never read the cache `.txt` / `.html` directly in the orchestrator.** Cache reads happen inside the delegated Extract and Verify contracts; the orchestrator only sees the subagents' replies.
 - **Never accept a note without the Step 7 verification.** An unverified note is not a trust boundary; the page skills draft from notes, so an uncorrected extraction error is published.
 - **Never auto-commit typed relations or historical status.** The Extract subagent may *propose* relations in the note's `# Stated relations` table — but only from the paper's own positioning statements, each anchored to a quote + location, never from title heuristics or year delta. Committing any relation (recording a `Relations:` line, marking a page historical) always requires the user's or the approved plan's explicit confirmation (Step 4b). Even when the answer seems obvious, the orchestrator surfaces the proposal and records the confirmed answer, including confidence and any caution. The cost of one short question is far smaller than the cost of silently mislabelling a relation type or marking a page historical.

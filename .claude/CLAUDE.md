@@ -130,7 +130,7 @@ Frontmatter `sources.primary` and `sources.references[]` accept three source kin
 
 Bare IDs are treated as `paper:<id>` for backward compatibility. New paper IDs must not start with `repo:` or `doc:`.
 
-Each registered source has a corresponding research note at `docs/research/notes/<source-id>.md` — papers via `paper-ingest`, repos via `bun sources:fetch-repo` then stub-fill via `paper-ingest`, docs via `bun sources:fetch-doc` then stub-fill via `paper-ingest`. Notes are the canonical input the page-authoring skills consume; cache files (`docs/papers/.cache/`, `docs/sources/.cache/`) are read only by the Sonnet Extract and Verify subagents (ingestion, `atlas-verify`), never by the orchestrator.
+Each registered source has a corresponding research note at `docs/research/notes/<source-id>.md` — papers via `paper-ingest`, repos via `bun sources:fetch-repo` then stub-fill via `paper-ingest`, docs via `bun sources:fetch-doc` then stub-fill via `paper-ingest`. Notes are the canonical input the page-authoring skills consume; cache files (`docs/papers/.cache/`, `docs/sources/.cache/`) are read only by the Extract subagent (Sonnet) and the Opus Verify subagents (ingestion, `atlas-verify`; Opus verifies every page), never by the orchestrator.
 
 Concept pages may omit `sources:` if no canonical source exists.
 
@@ -204,6 +204,8 @@ Discovery: any public page's frontmatter `sources.primary` and
 written) is at the matching path. When reasoning about an algorithm, model,
 or concept, read both the public page and any research notes for its cited
 papers.
+
+A note is never overwritten, with one exception: a correction that originates from an `atlas-verify` ledger finding may minimally edit the wrong statement in place (nothing beyond the finding), after which the note is re-verified; git history keeps the old text.
 
 Use `paper-ingest` to create a research note from a paper. Use `algo-page`,
 `deep-model-page`, or `concept-page` to apply a note's "Atlas update plan"

@@ -362,7 +362,10 @@ ledger (`docs/atlas/verification/`), never in page frontmatter.
   and the body.
 - `sources` - the output of `bun run atlas:verify resolve <slug>`: for each source
   its id and the cache files that exist (`.txt` pdftotext, `.html` ar5iv, `.pdf`,
-  repo README, doc path). Primary source first.
+  repo README, doc path). Primary source first. Followed by the **related sources**
+  group: the primary source (and cache files) of every page the subject points to via
+  `relations[].target`, `prerequisites` and inline `/atlas/<slug>` links. `FLAG` lines
+  report cache problems (see Source quality).
 - `kind` - `algorithm` | `model` | `concept` | `note`.
 
 **Claims to extract (every one, not a sample):** each display and inline equation;
@@ -373,16 +376,42 @@ relationship, direction and type supported by the sources?); each code snippet's
 consistency with the algorithm the page states (constants, indices, signs, order of
 steps). Do not review style, voice or structure.
 
+**Routing claims to sources.** Check a claim about method X against X's source from the
+related-sources group, not only the page's own. A `relations[]` entry is checked against
+the *target's* source as well as this page's (does either source support the stated
+relationship, direction and type?). The verdict is `not-in-source` only when no listed
+source and no related source supports the claim. Set `source_id` on every item to the
+source whose quote you used (own or related); related sources used are recorded in the ledger.
+
 **Verdicts (one per claim):**
 - `match` - the source states the same thing. REQUIRES `source_quote` (short,
   verbatim, contiguous, copied exactly from a cache file) and `source_locator`
   (section / equation number / page). A `match` without a quote is invalid.
+- `derived` - a statement the page computes or deduces itself from quantities that are
+  in a source (e.g. "k = 72 for p = 0.99, w = 0.5, s = 4"). Check the derivation yourself;
+  `note` says whether it is correct and shows the check. REQUIRES `source_quote` /
+  `source_locator` quoting the source *inputs* (same quote rules as `match`). An incorrect
+  derivation is a `mismatch`, not `derived`. Do not use `derived` for a figure the source
+  states directly (that is `match`) or for an unchecked assertion (`not-in-source`).
 - `mismatch` - the source says something different. Quote the source in
   `source_quote`; state in `note` what the page says vs what the source says.
 - `not-in-source` - no listed source supports the claim. It may still be true:
-  flag for a citation or removal. `source_quote` null.
+  flag for a citation or removal. `source_quote` null. Set `category` to
+  `implementation-detail` when the statement describes an implementation choice (sample
+  offset table, border margin, pyramid extension, kernel size) that no source states but
+  that the page presents as the paper's; the `proposed_fix` is then to attribute it
+  explicitly as an implementation convention or to remove it (register pages are about
+  the algorithm, not a particular implementation).
 - `unverifiable` - the source text is garbled or ambiguous (say what is needed:
   the PDF page, the ar5iv equation, a different edition).
+
+**Source quality.** A `FLAG text-empty` source has no usable text layer (scanned PDF):
+read its PDF pages with the Read tool (`pages: "N"`). Its quotes cannot be grepped in a
+cache text, so a `match` against it is downgraded to `unverifiable` by the quote check;
+that is the correct outcome for an unsearchable source. If the cached text is a different
+version of the work than the index entry cites (e.g. conference vs journal), report it in
+`source_issues` with `issue: "source_version_mismatch"` and say in the item `note` that
+the claim was judged against what the cache actually contains.
 
 **Source-reading hazards (mandatory):**
 - pdftotext drops superscripts and subscripts and mangles fractions, radicals and
@@ -392,7 +421,7 @@ steps). Do not review style, voice or structure.
   `mismatch`. Two-column `-layout` text interleaves columns: quote from a single
   line segment, not across a column break.
 - Quote only text that is really in a cache file. The orchestrator re-checks every
-  quote with `grep -F` after whitespace normalisation and downgrades `match` items
+  quote with `grep -F` after whitespace normalisation and downgrades `match` and `derived` items
   whose quote is not found.
 - A claim true in the paper but absent from the page's *listed* sources is
   `not-in-source`, not `match`: never use memory of the paper.
@@ -412,12 +441,12 @@ only for a planar scene", "requires known principal point"). Not style, not
       "id": "c001",
       "claim": "<the claim, quoted from the subject>",
       "location": "<heading and/or line>",
-      "category": "equation | constant | figure | attribution | definition | relation | code | other",
-      "verdict": "match | mismatch | not-in-source | unverifiable",
+      "category": "equation | constant | figure | attribution | definition | relation | code | derivation | implementation-detail | other",
+      "verdict": "match | derived | mismatch | not-in-source | unverifiable",
       "source_id": "harris1988-corner",
       "source_quote": "<verbatim, or null>",
       "source_locator": "<section / eq / page, or null>",
-      "note": "<mismatch: page says X, source says Y; unverifiable: what is needed>",
+      "note": "<mismatch: page says X, source says Y; derived: the check and result; unverifiable: what is needed>",
       "proposed_fix": "<minimal correction, or null for match>"
     }
   ],
@@ -432,17 +461,24 @@ only for a planar scene", "requires known principal point"). Not style, not
       "proposed_fix": "<...>"
     }
   ],
+  "source_issues": [
+    { "source_id": "loy2003-frst", "issue": "source_version_mismatch", "reason": "cache is the ECCV 2002 version; index cites TPAMI 2003" }
+  ],
   "blocked": null
 }
 ```
 
-`blocked` is a reason string only when no listed source could be read at all (then
+Tolerant input, strict output: a `null` `note` is read as empty, an omission may be a bare
+sentence, and `source_issues` may be `[]` or absent. Send no `counts` or `status`: the helper
+recomputes both from the items and ignores any you send.
+
+`source_issues` may be empty. `blocked` is a reason string only when no listed source could be read at all (then
 `items` is `[]`). Item ids are unique within the reply (`c001`..., `o001`...).
 
 **Hard rules:**
 - Read only: the subject, the cache files named in `sources`, the PDF pages of those
   sources (Read tool). Never the research note of a page's sources, never another
-  page, never git history, never the web.
+  page (the related sources' cache files, given in `sources`, are the exception), never git history, never the web.
 - Never run git; never write or delete any file; never edit the subject.
 - Do not soften a `mismatch` because the page's version "is more common". The
   verdict compares page against the listed sources only.

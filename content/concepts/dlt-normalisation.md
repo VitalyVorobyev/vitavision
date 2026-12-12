@@ -15,7 +15,7 @@ sources:
 
 # Definition
 
-DLT normalisation is a similarity preconditioning of point sets before solving any Direct Linear Transform (DLT) problem — fundamental matrix, homography, projective camera, Moving-DLT cell. The recipe (Hartley 1997) is two lines:
+DLT normalisation is a similarity preconditioning of point sets before solving any Direct Linear Transform (DLT) problem — fundamental matrix, homography, Moving-DLT cell. The recipe (Hartley 1997) is two lines:
 
 1. **Translate** so the centroid of the points is at the origin.
 2. **Isotropically scale** so the average distance from the origin is $\sqrt{2}$.
@@ -50,11 +50,11 @@ Hartley's §5 insight: the entries of $F$ multiplied by the **largest** point co
 
 ## Isotropic vs anisotropic normalisation
 
-Hartley's §6.2 tested an alternative non-isotropic normalisation — translate to origin, scale to unit principal moments via an affine transformation — and reported the results "were little different from those obtained using the isotropic scaling method." The isotropic version is one parameter ($s$) instead of three (an affine matrix), simpler to implement, and gives equivalently good conditioning. Use isotropic.
+Hartley's §6.2 tested an alternative non-isotropic normalisation — translate to origin, scale to unit principal moments via an affine transformation — and reported the results "were little different from those obtained using the isotropic scaling method." The isotropic version is one parameter ($s$) instead of three (an affine matrix), simpler to implement, and gives equivalently good results. Use isotropic.
 
 ## Reuse in Moving-DLT (APAP)
 
-[APAP](/atlas/apap-image-stitching) (Zaragoza 2013) normalises the data before the DLT (APAP §2.1). Since each Moving-DLT cell reweights the same $A$, the normalisation carries over to the per-cell weighted SVDs (an inference; APAP states it only for the global DLT). Without it, each per-cell SVD would face the same ill-conditioning. With normalisation, each per-cell SVD operates on a numerically well-scaled $A$ and the only remaining numerical concern is the floor $\gamma$ on the Gaussian weights (which prevents data-poor cells from going singular).
+[APAP](/atlas/apap-image-stitching) (Zaragoza 2013) normalises the data before the DLT (APAP §2.1). Since each Moving-DLT cell reweights the same $A$, the normalisation carries over to the per-cell weighted SVDs (an inference; APAP states it only for the global DLT). Without it, each per-cell SVD would face the same ill-conditioning. With normalisation, each per-cell SVD operates on a numerically well-scaled $A$ and a remaining numerical concern is the floor $\gamma$ on the Gaussian weights (which prevents data-poor cells from going singular).
 
 ## What normalisation is *not*
 
@@ -86,5 +86,4 @@ Hartley's §6.2 tested an alternative non-isotropic normalisation — translate 
 # References
 
 1. R. Hartley. *In Defense of the Eight-Point Algorithm.* IEEE TPAMI 19(6):580–593, 1997. [pdf](https://users.cecs.anu.edu.au/~hartley/Papers/fundamental/ICCV-final/fundamental.pdf) (The original normalisation argument; §5 specifically on why F-matrix entries are differentially perturbed.)
-2. J. Zaragoza, T.-J. Chin, M. S. Brown, D. Suter. *As-Projective-As-Possible Image Stitching with Moving DLT.* IEEE CVPR 2013. (Hartley pre-conditioning reused before per-cell SVD.)
-3. R. Hartley, A. Zisserman. *Multiple View Geometry in Computer Vision*, 2nd ed. Cambridge University Press, 2004. Chapters 4 and 11. (Standard reference.)
+2. J. Zaragoza, T.-J. Chin, M. S. Brown, D. Suter. *As-Projective-As-Possible Image Stitching with Moving DLT.* IEEE CVPR 2013. (Hartley normalisation before the DLT, §2.1; per-cell carry-over is an inference.)

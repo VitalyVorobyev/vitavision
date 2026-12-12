@@ -59,7 +59,7 @@ The null-space step produces an unconstrained solution. Many geometric entities 
 
 **The singular-value gap as a degeneracy indicator.** A ratio $\sigma_{n-1}/\sigma_n$ near 1 means two or more directions of $V$ compete for the null space — the solution is numerically unreliable and geometrically degenerate. For the eight-point algorithm this corresponds to degenerate correspondence configurations such as collinear or coplanar points; for Zhang's $Vb = 0$ system, parallel-plane views contribute linearly dependent rows.
 
-**Exact vs overdetermined systems.** With exactly $n - 1$ consistent constraints, $\sigma_n = 0$ and $v_n$ is the unique null vector. With $m > n - 1$ constraints the system is overdetermined, $\sigma_n > 0$, and $v_n$ is the least-squares null vector. The eight-point algorithm is most stable from roughly ten correspondences onward.
+**Exact vs overdetermined systems.** With exactly $n - 1$ consistent constraints, $\sigma_n = 0$ and $v_n$ is the unique null vector. With $m > n - 1$ constraints the system is overdetermined, $\sigma_n > 0$, and $v_n$ is the least-squares null vector. In Hartley's experiments the normalised algorithm is unreliable at 8 points and settles from roughly 10–15 correspondences.
 
 **Sensitivity to outliers.** The null-space step minimises a global least-squares objective over all rows of $A$; a single grossly mismatched correspondence corrupts the entire fit by inflating the residual in a direction unrelated to the true null vector. The method has no intrinsic outlier rejection — in practice RANSAC wraps it: sample a minimal subset, compute $v_n$, count inliers, repeat, then re-estimate from the inlier set.
 
@@ -69,7 +69,7 @@ The null-space step produces an unconstrained solution. Many geometric entities 
 
 The SVD null-space step is the shared computational core of every homogeneous linear estimator in the atlas; [dlt-normalisation](/atlas/dlt-normalisation) describes the preconditioning that must precede it.
 
-- [longuet-higgins-eight-point](/atlas/longuet-higgins-eight-point) — the 1981 origin: eight correspondences determine the nine entries of the essential matrix up to scale by solving eight simultaneous linear equations (the $8 \times 9$ system's one-dimensional null space); the SVD formulation came later (Hartley).
+- [longuet-higgins-eight-point](/atlas/longuet-higgins-eight-point) — the 1981 origin: eight correspondences determine the nine entries of the essential matrix up to scale by solving eight simultaneous linear equations (the $8 \times 9$ system's one-dimensional null space); the SVD/least-eigenvector formulation came later (used by Hartley, who calls it well known).
 - [fundamental-matrix-eight-point](/atlas/fundamental-matrix-eight-point) — Hartley's normalised extension; SVD of the $m \times 9$ matrix yields $\hat{\mathbf{f}} = v_9$, followed by a second SVD enforcing rank 2.
 - [gao-dual-homography-stitching](/atlas/gao-dual-homography-stitching) — fits one homography per correspondence cluster (two clusters, each estimated with RANSAC).
 - [homography](/atlas/homography) — the projective planar mapping; the $2m \times 9$ DLT matrix assembles two rows per correspondence and the nine-vector $h = v_9$ reshapes to the $3 \times 3$ homography.

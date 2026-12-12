@@ -45,7 +45,7 @@ $K$ has five degrees of freedom in general, four when zero skew is enforced.
 
 ## Extrinsic transform
 
-The extrinsic matrix $[R \mid t]$ concatenates a rotation $R \in SO(3)$ and translation $t \in \mathbb{R}^3$, mapping a world point $M$ to camera coordinates $M_c = RM + t$. Tsai parameterises the rotation by yaw, pitch, and roll; Zhang uses the Rodrigues 3-vector, a minimal, unconstrained parameterisation of the rotation. The extrinsic parameters are per-view: each image of a calibration target yields its own $(R_i, t_i)$.
+The extrinsic matrix $[R \mid t]$ concatenates a rotation $R \in SO(3)$ and translation $t \in \mathbb{R}^3$, mapping a world point $M$ to camera coordinates $M_c = RM + t$. Tsai describes the rotation as yaw, pitch and roll but solves for the entries of $R$ directly; Zhang uses the Rodrigues 3-vector, a minimal, unconstrained parameterisation of the rotation. The extrinsic parameters are per-view: each image of a calibration target yields its own $(R_i, t_i)$.
 
 ## Projection matrix and normalised coordinates
 
@@ -73,9 +73,9 @@ Real lenses displace the normalised coordinates $(x_n, y_n)$ from their ideal po
 
 # Numerical Concerns
 
-**Homogeneous-coordinate scale ambiguity.** The third component of $P\tilde{M}$ is the scene depth $Z_c$, the divisor that recovers pixel coordinates. A near-zero $Z_c$ — a point at or behind the camera — makes the projection ill-defined and must be guarded in any implementation.
+**Homogeneous-coordinate scale ambiguity.** The third component of $P\tilde{M}$ is the scene depth $Z_c$, the divisor that recovers pixel coordinates. $Z_c \to 0$ makes the projection undefined; $Z_c < 0$ (behind the camera) yields a non-physical image point. This must be guarded in any implementation.
 
-**Principal-point and focal-length correlation.** The distortion parameters can couple with the intrinsic and extrinsic parameters and give false minima (Weng et al., Sec. III-A). Calibration sets with narrow angular diversity — all views near fronto-parallel — yield a poorly conditioned constraint system; in Zhang's simulation, tilting the target about $45°$ to the image plane gave the best accuracy (the simulation ignores the effect of foreshortening on corner detection).
+**Distortion coupling and view diversity.** The distortion parameters can couple with the intrinsic and extrinsic parameters and give false minima (Weng et al., Sec. III-A). Calibration sets with narrow angular diversity — all views near fronto-parallel — yield a poorly conditioned constraint system; in Zhang's simulation, tilting the target about $45°$ to the image plane gave the best accuracy (the simulation ignores the effect of foreshortening on corner detection).
 
 **Pixel vs metric units.** Focal lengths are expressed in pixels, whereas the physical focal length and pixel pitches carry metric units.
 
@@ -87,11 +87,11 @@ Real lenses displace the normalised coordinates $(x_n, y_n)$ from their ideal po
 
 # Where it appears
 
-The pinhole camera model is the shared projection foundation of most calibration and pose-estimation algorithm in the atlas.
+The pinhole camera model is the shared projection foundation of most calibration and pose-estimation algorithms in the atlas.
 
 - [zhang-planar-calibration](/atlas/zhang-planar-calibration) — recovers $K$ and per-view $(R_i, t_i)$ from multiple planar views via the IAC linear system derived from the $H = K[r_1\;r_2\;t]$ factorisation.
 - [tsai-versatile-calibration](/atlas/tsai-versatile-calibration) — recovers $K$ and $(R, t)$ from a coplanar or (when $s_x$ is unknown) non-coplanar set of known 3-D points via the radial alignment constraint, parameterising $K$ by effective focal length and scale factor $s_x$.
-- [sturm-plane-based-calibration](/atlas/sturm-plane-based-calibration) — derives the same two IAC constraints per homography independently, with an exhaustive singularity catalogue for degenerate plane configurations.
+- [sturm-plane-based-calibration](/atlas/sturm-plane-based-calibration) — derives the same two IAC constraints per homography independently, with an exhaustive singularity catalogue for one- and two-plane configurations.
 - [scaramuzza-omni-calibration](/atlas/scaramuzza-omni-calibration) — replaces the perspective projection with a polynomial omnidirectional model.
 - [epnp](/atlas/epnp) — solves for the extrinsic pose $[R \mid t]$ given a calibrated camera and $n$ 2D-3D correspondences, assuming the pinhole projection.
 - [camera-distortion-models](/atlas/camera-distortion-models) — the additive correction to the normalised image coordinates that accounts for real-lens departure from the ideal map.

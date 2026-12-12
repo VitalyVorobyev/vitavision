@@ -44,7 +44,7 @@ Two-view image stitching estimates a warp $W: I \to I'$ that maps every pixel of
 
 ## Gao DHW — discrete two-plane decomposition
 
-Gao 2011 makes a **scene-structural** assumption: outdoor panoramas typically contain a *distant background plane* (sky, horizon, far buildings) and a *ground plane* (asphalt, lawn) sweeping out from the camera. K-means clusters SIFT correspondences by image position alone — seeds at the top and bottom of the image — and fits one homography per cluster via RANSAC at 95 % consensus. The composite warp at pixel $(i, j)$ is the linear interpolation $H_{ij} = \omega_{ij} H_g + (1 - \omega_{ij}) H_d$, with $\omega_{ij} = d_g / (d_g + d_d)$ a reciprocal-distance weight. Each blended $H_{ij}$ is a valid $3 \times 3$ matrix, but because it varies with position the overall mapping is not a homography (Gao: the images warp "in a quadratic fashion"); the paper accepts this as a relaxation of the imaging model and adds a content-aware straightening step (§4.2) plus MRF seam cutting to counter the curved effect.
+Gao 2011 makes a **scene-structural** assumption: outdoor panoramas typically contain a *distant background plane* (sky, horizon, far buildings) and a *ground plane* (asphalt, lawn) sweeping out from the camera. K-means clusters SIFT correspondences by image position alone — seeds at the top and bottom of the image — and fits one homography per cluster via RANSAC at 95 % consensus. The composite warp at pixel $(i, j)$ is the linear interpolation $H_{ij} = \omega_{ij} H_g + (1 - \omega_{ij}) H_d$, with $\omega_{ij} = d_g / (d_g + d_d)$ a reciprocal-distance weight. Each blended $H_{ij}$ is a valid $3 \times 3$ matrix, but because it varies with position the overall mapping is not a homography (Gao: the images warp "in a quadratic fashion"); the paper accepts this as a relaxation of the imaging model and adds a content-aware straightening step (§4.2) to counter the curved effect, alongside MRF seam cutting and seam blending (§4.1) to hide seams.
 
 The structural risk: a third dominant plane in the scene — a tree at medium distance, a vehicle, a person — belongs to neither cluster, and no $H_g$ / $H_d$ blend can absorb it. Section 5 of Gao 2011 illustrates this failure on the paper's own test data.
 
@@ -58,7 +58,7 @@ The structural risk: affine maps preserve collinearity and distance ratios but c
 
 Zaragoza 2013 makes the **most general** assumption: the warp should remain projective everywhere but is allowed to deviate smoothly per cell. For each cell of a $C_1 \times C_2$ grid over the source image (defaults: 50–100 cells per axis), solve a weighted DLT homography $h_* = \arg\min_{\|h\|=1} \|W_* A h\|$ where the diagonal weights $w_*^i = \max(\exp(-\|x_* - x_i\|^2/\sigma^2), \gamma)$ down-weight correspondences far from the cell centre. The $\gamma$-floor (typical values $0.0025$ to $0.025$) prevents degeneracy in data-sparse cells and forces the warp to revert smoothly to the global DLT solution as the cell moves into extrapolation territory.
 
-A rank-one update scheme amortises the per-cell SVD cost across the grid — paper reports $> 40 \%$ of cells need fewer than 20 weight updates from the base $W = \gamma I$ solution. APAP normalises the data as in Hartley (APAP ref. [7]) before DLT (§2.1); unnormalised linear systems are badly conditioned (Hartley reports a $\sim 10^8$ improvement for the 8-point equations). APAP first removes mismatches with a global-homography RANSAC, which relies on outlier errors being orders of magnitude larger than inlier deviations from the projective model (§3). APAP's aim is not stitching under arbitrary camera motion but tweaking the projective model to fit the data; its error, like that of every compared method, grows with inter-camera translation (§4.2, Fig. 6).
+A rank-one update scheme amortises the per-cell SVD cost across the grid — paper reports $> 40 \%$ of cells need fewer than 20 weight updates from the base $W = \gamma I$ solution. APAP notes that the data can be normalised as in Hartley (APAP ref. [7]) before DLT (§2.1); unnormalised linear systems are badly conditioned (Hartley reports a $\sim 10^8$ improvement for the 8-point equations). APAP first removes mismatches with a global-homography RANSAC, which relies on outlier errors being orders of magnitude larger than inlier deviations from the projective model (§3). APAP's aim is not stitching under arbitrary camera motion but tweaking the projective model to fit the data; its error, like that of every compared method, grows with inter-camera translation (§4.2, Fig. 6).
 
 # When to choose what
 
@@ -68,7 +68,7 @@ A rank-one update scheme amortises the per-cell SVD cost across the grid — pap
 
 # Numerical concerns shared across the family
 
-- **DLT normalisation is recommended for any DLT solve (Hartley).** APAP §2.1 normalises before DLT; Gao does not discuss it. SVA solves an affine system that does not use Hartley conditioning but normalises coordinates to zero mean and unit variance so that parameter settings are invariant to image size (Lin §3).
+- **DLT normalisation is recommended (Hartley shows it for the 8-point algorithm).** APAP §2.1 notes the data can be normalised before DLT; Gao does not discuss it. SVA solves an affine system that does not use Hartley conditioning but normalises coordinates to zero mean and unit variance so that parameter settings are invariant to image size (Lin §3).
 - **A position-dependent blend of homographies is not a single homography.** Gao's warp is quadratic and needs a straightening post-process; APAP instead solves one projective DLT per cell.
 - **Extrapolation requires a regulariser.** APAP uses the $\gamma$-floor; SVA uses the smoothness penalty; Gao's $\omega$ has no tunable strength (Eq. 3) and tends to 0.5 only far from both inlier sets. For APAP and SVA the regulariser has tunable strength; over-regularising flattens the field toward the global warp, under-regularising lets noise dominate.
 - **Hand-held panoramas do not satisfy the rotational-camera assumption.** All three methods are motivated by this fact. The fix is the spatially varying warp; the cost is more parameters and longer runtime than a single global $H$.
@@ -78,7 +78,7 @@ A rank-one update scheme amortises the per-cell SVD cost across the grid — pap
 - [APAP](/atlas/apap-image-stitching) — the modern default. Its per-cell projective field subsumes Gao's piece-wise projective DHW and replaces SVA's affine regularisation with projective regularisation.
 - [Gao DHW](/atlas/gao-dual-homography-stitching) — the discrete two-plane predecessor.
 - [Lin SVA](/atlas/lin-sva-stitching) — the continuous-affine sibling that establishes the joint correspondence-and-warp EM framework.
-- [DLT normalisation](/atlas/dlt-normalisation) — recommended pre-conditioning for DLT solves; APAP §2.1 applies it.
+- [DLT normalisation](/atlas/dlt-normalisation) — recommended pre-conditioning for DLT solves; APAP §2.1 mentions it as an option.
 
 # References
 

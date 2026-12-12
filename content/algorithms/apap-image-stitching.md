@@ -151,7 +151,7 @@ Each branch of the function corresponds to one equation: the weight loop is Eq. 
 - The estimator is local in the source image only. Two correspondences with similar $x_i$ but very different $x'_i$ — moving objects, occluding edges — receive equal weights and pull the local homography toward an average, producing visible misalignment. The paper removes gross mismatches with RANSAC (§3) and leaves moving objects and serious misalignments to deghosting (seam cutting, blending) (§1).
 - Cell partitioning is a computational shortcut, not a regularisation. Within a cell every pixel uses the same $H_*$; the field is piecewise-constant in $H$ but still continuous in the warped pixel position to within cell-boundary precision, since neighbouring cells solve nearly identical weighted SVDs.
 - Supersedes the two-plane dual-homography warp (Gao et al., historical): APAP's continuous grid of per-cell homographies subsumes the two-plane parametrisation as a special case.
-- Generalises the smoothly varying affine warp (Lin SVA): APAP's projective per-cell grid is strictly more general.
+- Compared with the smoothly varying affine warp ([Lin SVA](/atlas/lin-sva-stitching)): SVA regularises toward a global affinity, which lacks the degrees of freedom of a perspective warp and distorts extrapolation regions; APAP regularises toward a global homography (§1.1, Fig. 1b).
 
 # References
 

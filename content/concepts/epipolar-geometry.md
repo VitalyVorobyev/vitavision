@@ -10,6 +10,7 @@ prerequisites: [pinhole-camera-model, homography, svd-null-space, ransac]
 sources:
   references:
     - hartley1997-eight-point
+    - longuet-higgins1981-eight-point
 ---
 
 # Definition
@@ -79,7 +80,7 @@ $$
 (R, t) \in \{(UWV^T,\, u_3),\,(UWV^T,\,-u_3),\,(UW^TV^T,\,u_3),\,(UW^TV^T,\,-u_3)\},
 $$
 
-where $W = \begin{bmatrix}0&-1&0\\1&0&0\\0&0&1\end{bmatrix}$ and $u_3$ is the third column of $U$. A single triangulated 3-D point with positive depth in both cameras disambiguates the four solutions.
+where $W = \begin{bmatrix}0&-1&0\\1&0&0\\0&0&1\end{bmatrix}$ and $u_3$ is the third column of $U$, with $U$, $V$ sign-adjusted so that $\det U = \det V = +1$. A single triangulated 3-D point with positive depth in both cameras disambiguates the four solutions.
 
 ## Estimation
 
@@ -87,11 +88,11 @@ where $W = \begin{bmatrix}0&-1&0\\1&0&0\\0&0&1\end{bmatrix}$ and $u_3$ is the th
 
 **Normalized 8-point algorithm.** Hartley normalization (translate to zero mean, scale isotropically so the average distance from the origin is $\sqrt{2}$) is applied to both point sets before forming $A$, and the rank-2 projection is done on the normalized estimate $\hat F$, which is then denormalized as $F = T'^T \hat F\, T$. This conditions the design matrix and produces numerically accurate results.
 
-**5-point algorithm.** For the essential matrix specifically, 5 correspondences suffice (since $E$ has 5 degrees of freedom). The 5-point solver of Nistér (2004) finds the $E$ consistent with 5 correspondences by solving a polynomial system (up to 10 solutions), disambiguated by cheirality and inlier scoring. It is a minimal solver for use inside RANSAC.
+**5-point algorithm.** For the essential matrix specifically, 5 correspondences suffice (since $E$ has 5 degrees of freedom); photogrammetric relative orientation from five points requires solving a non-linear polynomial system rather than a linear one (Longuet-Higgins 1981).
 
 # Numerical Concerns
 
-**Rank-2 enforcement.** DLT minimizes an algebraic error and does not constrain $F$ to rank 2. The rank-2 projection is applied after DLT by setting the smallest singular value of the $3\times 3$ DLT solution to zero. This projection is optimal in the Frobenius norm but not in the geometric (reprojection) error, or its first-order Sampson approximation; iterative refinement of the rank-constrained $F$ using the geometric error is preferred for accuracy.
+**Rank-2 enforcement.** DLT minimizes an algebraic error and does not constrain $F$ to rank 2. The rank-2 projection is applied after DLT by setting the smallest singular value of the $3\times 3$ DLT solution to zero. This projection is optimal in the Frobenius norm but not in the geometric (reprojection) error; iterative refinement of the rank-constrained $F$ using the geometric error is preferred for accuracy.
 
 **Hartley normalization.** Without normalization the design matrix $A$ for the 8-point algorithm has a large condition number (that of $A^TA$ is at least of order the squared coordinate magnitude and in practice far larger; Hartley reports an improvement of about $10^8$ from normalization), producing solutions that are sensitive to noise. Normalization is not optional for the fundamental matrix; it is required for the algorithm to work reliably.
 
@@ -101,7 +102,7 @@ where $W = \begin{bmatrix}0&-1&0\\1&0&0\\0&0&1\end{bmatrix}$ and $u_3$ is the th
 
 **Degenerate configurations.** $F$ cannot be estimated from the correspondences when the scene points are coplanar (the linear system admits a family of solutions). This case shows up as a rank-deficient design matrix $A$. Longuet-Higgins already notes degeneracy when as many as seven of the eight points are coplanar or four are collinear, and for hexagon and cube configurations; Hartley refers to such cases as exceptional configurations.
 
-**Epipole near or in the image.** When the second camera is looking at the first camera (forward motion), $\mathbf{e}'$ lies inside or near the image. Parametrizations of $F$ via the epipole can become poorly conditioned. [Pollefeys polar rectification](/atlas/pollefeys-polar-rectification) is the rectification method built for exactly this regime, remaining bounded when a planar rectifying homography would not.
+**Epipole near or in the image.** When the motion has a large component along the optical axis (forward motion), $\mathbf{e}'$ lies inside or near the image. [Pollefeys polar rectification](/atlas/pollefeys-polar-rectification) is the rectification method built for exactly this regime, remaining bounded when a planar rectifying homography would not.
 
 **Translation-only case.** Pure translation with no rotation gives $E = [t]_\times$, which is skew-symmetric and has right null vector $t$.
 
@@ -116,5 +117,4 @@ Four algorithm pages now build directly on this constraint via [stereo rectifica
 1. R. Hartley, A. Zisserman. *Multiple View Geometry in Computer Vision.* 2nd ed. Cambridge University Press, 2004. Chapters 9–11 give the definitive treatment of the fundamental matrix, essential matrix, and estimation algorithms.
 2. H. C. Longuet-Higgins. "A Computer Algorithm for Reconstructing a Scene from Two Projections." *Nature* 293, 1981. Introduces the essential matrix and the 8-point algorithm for calibrated cameras.
 3. R. Hartley. "In Defense of the Eight-Point Algorithm." *IEEE TPAMI* 19(6), 1997. Establishes data normalization as the key fix that makes the 8-point algorithm reliable.
-4. D. Nistér. "An Efficient Solution to the Five-Point Relative Pose Problem." *IEEE TPAMI* 26(6), 2004. The 5-point minimal solver; standard in RANSAC-based pose estimation.
-5. R. Szeliski. *Computer Vision: Algorithms and Applications.* 2nd ed. Springer, 2022. §11.1–11.3 cover stereo and two-view geometry with implementation notes.
+4. R. Szeliski. *Computer Vision: Algorithms and Applications.* 2nd ed. Springer, 2022. §11.1–11.3 cover stereo and two-view geometry with implementation notes.

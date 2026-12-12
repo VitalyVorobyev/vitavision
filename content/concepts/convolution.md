@@ -72,7 +72,7 @@ In a convolutional neural network the kernel is not fixed analytically but learn
 
 **Separable-pass intermediate precision.** When a separable convolution is split into a horizontal then a vertical pass, the intermediate result must be stored in sufficient precision — rounding the intermediate to a narrow integer type introduces quantisation error that the second pass inherits.
 
-**Cross-correlation convention.** Cross-correlation is convolution with the flipped kernel; it equals convolution with the flipped kernel. For symmetric kernels the distinction is immaterial, but applying cross-correlation where convolution is intended flips the sign of an antisymmetric kernel such as a derivative-of-Gaussian — a silent directional error.
+**Cross-correlation convention.** Cross-correlation equals convolution with the flipped kernel $h(-u,-v)$. For symmetric kernels the distinction is immaterial, but applying cross-correlation where convolution is intended flips the sign of an antisymmetric kernel such as a derivative-of-Gaussian — a silent directional error.
 
 # Where it appears
 

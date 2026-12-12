@@ -31,7 +31,7 @@ Scale space is not an algorithm; it is a representation. Algorithms that detect 
 
 ## Axiomatic characterization
 
-Lindeberg (1994) showed that under four modest axioms — **linearity** (superposition holds), **spatial shift invariance** (no preferred position), **isotropic scale invariance** (no preferred orientation), and **causality** (structure is not enhanced as $\sigma$ increases) — the Gaussian family is the unique one-parameter group of smoothing operators that can generate a scale space.
+Koenderink (1984) and Lindeberg (1994) showed that, under a small set of axioms (linearity, shift invariance, the semigroup property, scale invariance, rotational symmetry and non-enhancement of local extrema), the Gaussian is the only possible scale-space kernel.
 
 ## Heat equation connection
 
@@ -45,7 +45,7 @@ This identifies scale-space generation with isotropic heat diffusion, and makes 
 
 ## Scale-normalized derivatives
 
-Comparing derivative magnitudes across scales requires normalization to compensate for the factor by which Gaussian smoothing reduces derivative amplitudes. The $\gamma$-normalized $n$-th order derivative is (Lowe uses only the $n = 2$, $\gamma = 1$ case, $\sigma^2 \nabla^2 G$):
+Comparing derivative magnitudes across scales requires normalization to compensate for the factor by which Gaussian smoothing reduces derivative amplitudes. The $\gamma$-normalized $n$-th order derivative is (general form after Lindeberg; Lowe 2004 uses only the $n = 2$, $\gamma = 1$ case, $\sigma^2 \nabla^2 G$):
 
 $$
 L_{\sigma\text{-norm}} = \sigma^{n\gamma}\, \partial^n L / \partial x^n.
@@ -100,12 +100,13 @@ The characteristic scale of a feature is the scale $\hat{\sigma}$ at which the s
 Scale space underlies every algorithm that must detect or describe features consistently across image resolutions or under scale change. Calibration-target corner detectors, in particular, use scale space to handle targets that appear at varying distances from the camera.
 
 - **chess-corners** — ChESS as published (Bennett and Lasenby) is a single-scale detector with a fixed ring of radius 5 px sized to the image blur; multi-scale application over a pyramid is an implementation extension, and because corner responses are roughly constant across scale, the level is chosen by other criteria than a response peak.
-- **pyramidal-blur-aware-xcorner** — explicitly constructs a Gaussian image pyramid and runs its X-corner detector at each pyramid level; the "pyramidal" in the name refers to this multi-scale search; it selects, per corner, the level maximising intensity/(level+1), i.e. the finest level with a strong response; blur awareness enters through level-dependent edge validation.
+- **pyramidal-blur-aware-xcorner** — explicitly constructs an image pyramid and runs its X-corner detector at each pyramid level; the "pyramidal" in the name refers to this multi-scale search; it selects, per corner, the level maximising intensity/(level+1), i.e. the finest level with a strong response; blur awareness enters through level-dependent edge validation.
 - **sift** — the canonical worked example of DoG scale-space extrema detection. SIFT uses $s = 3$ intervals per octave ($k = 2^{1/3}$), $\sigma_0 = 1.6$ initial blur, and constructs a complete Gaussian pyramid before differencing adjacent levels — a direct practical instantiation of Lindeberg's scale-normalized Laplacian theory.
 
 # References
 
-1. T. Lindeberg. *Scale-Space Theory in Computer Vision.* Kluwer Academic Publishers, 1994. The axiomatic foundation of scale space.
+1. T. Lindeberg. "Scale-space theory: A basic tool for analysing structures at different scales." *Journal of Applied Statistics* 21(2):224–270, 1994.
 2. D. G. Lowe. "Distinctive Image Features from Scale-Invariant Keypoints." *International Journal of Computer Vision* 60(2), 2004. Uses the DoG pyramid for keypoint detection with automatic scale selection; SIFT descriptors computed at the characteristic scale.
 3. R. Szeliski. *Computer Vision: Algorithms and Applications.* 2nd ed. Springer, 2022. Covers Gaussian pyramids, scale space and SIFT.
 4. J. Koenderink. "The Structure of Images." *Biological Cybernetics* 50(5), 1984. Early scale-space paper showing that the Gaussian is the only kernel consistent with local image measurements.
+5. P. Abeles. "Pyramidal Blur Aware X-Corner Chessboard Detector." arXiv (Cornell University), 2021.

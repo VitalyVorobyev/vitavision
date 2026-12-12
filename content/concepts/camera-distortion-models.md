@@ -40,7 +40,7 @@ with $r^2 = x^2 + y^2$. The radial polynomial has coefficients $(k_1, k_2, k_3, 
 
 ## The Brown polynomial (1966)
 
-D. C. Brown's photogrammetric distortion model (1966, 1971) is the source of the decentering expressions (Weng, eq. 9, cites Brown) and of the radial form Zhang cites (Brown 1971). Brown's decentering profile is itself a series in $\rho$, of which the $(p_1, p_2)$ terms are the leading (third-order) truncation used by Weng. Library conventions (OpenCV, Bouguet, Kalibr) are not described by the cited sources; the $(k_1, k_2, p_1, p_2, k_3)$ form is commonly called "Brown-Conrady" in that practice.
+D. C. Brown's photogrammetric distortion model (1966, 1971) is the source of the decentering expressions (Weng, eq. 9, cites Brown) and of the radial form Zhang cites (Brown 1971). Brown's decentering profile is itself a series in $\rho$, of which the $(p_1, p_2)$ terms are the leading (quadratic, $j_1\rho^2$) truncation used by Weng. Library conventions (OpenCV, Bouguet, Kalibr) are not described by the cited sources; the $(k_1, k_2, p_1, p_2, k_3)$ form is commonly called "Brown-Conrady" in that practice.
 
 ## Tsai 1987 — one term, radial only
 
@@ -61,7 +61,7 @@ $$
 \end{aligned}
 $$
 
-where $(u, v)$ are normalised image coordinates. In the fitted model (eq. 19–20) the distortion is evaluated at the observed coordinates $(\hat u, \hat v)$ and maps them to the undistorted ones. With $g_1 = s_1 + p_1$, $g_2 = s_2 + p_2$, $g_3 = 2p_1$, $g_4 = 2p_2$ there are five distortion parameters $d = (k_1, g_1, g_2, g_3, g_4)$: one radial term plus combined decentering and thin-prism coefficients, estimated alongside the image-centre offset among the other camera parameters. Weng's experiments compare distortion-free, radial-only ($k_1$) and complete (radial + decentering + thin prism) models on real data (Tables IV–V).
+where $(u, v)$ are image-plane coordinates ($u = f x_c/z_c$); the fitted model (eq. 20) redefines $k_1, g_1..g_4$ on normalised coordinates $(\hat u, \hat v)$. In the fitted model (eq. 19–20) the distortion is evaluated at the observed coordinates $(\hat u, \hat v)$ and maps them to the undistorted ones. With $g_1 = s_1 + p_1$, $g_2 = s_2 + p_2$, $g_3 = 2p_1$, $g_4 = 2p_2$ there are five distortion parameters $d = (k_1, g_1, g_2, g_3, g_4)$: one radial term plus combined decentering and thin-prism coefficients, estimated alongside the image-centre offset among the other camera parameters. Weng's experiments compare distortion-free, radial-only ($k_1$) and complete (radial + decentering + thin prism) models on real data (Tables IV–V).
 
 The OpenCV-style form given in the Definition differs from Weng's (one radial term, thin prism included, swapped $p$ convention); the library conventions are not described by the cited sources.
 
@@ -123,7 +123,7 @@ The estimation scheme differs by method: Zhang jointly refines by Levenberg-Marq
 
 **Inverse-distortion convergence.** As a rule of thumb (implementation convention, not from the cited sources), the iterative Newton inverse converges fast on small distortion magnitudes ($|k_1| < 0.5$, normalised radius $< 1$) but can diverge near the corners of fisheye images where the forward map is no longer one-to-one in the corners. Production rectification code clamps the inverse iteration count (typically 5–10) and falls back to the forward warp at extreme radii.
 
-**Rectification grid sampling.** When undistorting an entire image, the standard recipe is: for each output pixel $(x, y)$, compute $(x_d, y_d) = f(x, y)$, sample the input image at $(x_d, y_d)$. This avoids the inverse-distortion problem entirely (the forward map is closed-form) but costs one bilinear sample per output pixel. The lookup-table optimisation precomputes the $(x_d, y_d)$ map and reuses it across frames.
+**Rectification grid sampling.** As implementation practice, when undistorting an entire image, the standard recipe is: for each output pixel $(x, y)$, compute $(x_d, y_d) = f(x, y)$, sample the input image at $(x_d, y_d)$. This avoids the inverse-distortion problem entirely (the forward map is closed-form) but costs one bilinear sample per output pixel. The lookup-table optimisation precomputes the $(x_d, y_d)$ map and reuses it across frames.
 
 **Coordinate system conventions.** In Zhang and Weng, distortion coefficients act on **normalised image coordinates** (after dividing by focal length, before adding principal point); Tsai's $\kappa_1$ acts on metric image-plane coordinates, so its value depends on sensor units. Implementations that mix pixel-coordinate distortion with normalised-coordinate intrinsics are a perennial source of bugs. Always check whether $(x, y)$ in your distortion equations are pixels or normalised before using a published coefficient.
 
@@ -142,6 +142,6 @@ The estimation scheme differs by method: Zhang jointly refines by Levenberg-Marq
 2. J. Weng, P. Cohen, M. Herniou. *Camera calibration with distortion models and accuracy evaluation.* IEEE TPAMI 14(10):965–980, 1992. [pdf](https://www.cs.auckland.ac.nz/courses/compsci773s1c/lectures/camera%20distortion.pdf)
 3. Z. Zhang. *A Flexible New Technique for Camera Calibration.* IEEE TPAMI 22(11):1330–1334, 2000.
 4. A. Kumar, N. Ahuja. *Generalized Radial Alignment Constraint for Camera Calibration.* IEEE ICPR, 2014.
-5. D. C. Brown. *Decentering distortion of lenses.* Photogrammetric Engineering 32(3):444–462, 1966. (Foundational; introduces both radial and decentering polynomial.)
+5. D. C. Brown. *Decentering distortion of lenses.* Photogrammetric Engineering 32(3):444–462, 1966. (Foundational for decentering distortion; the radial form is cited to Brown 1971.)
 6. J. Kannala, S. Brandt. *A Generic Camera Model and Calibration Method for Conventional, Wide-Angle, and Fish-Eye Lenses.* IEEE TPAMI 28(8):1335–1340, 2006. (Fisheye-appropriate alternative.)
 7. Y. Zhang, X. Zhao, D. Qian. *Learning-Based Distortion Correction and Feature Detection for High Precision and Robust Camera Calibration.* IEEE Robotics and Automation Letters 7(4):10470–10477, 2022. [arXiv](https://arxiv.org/pdf/2202.00158)

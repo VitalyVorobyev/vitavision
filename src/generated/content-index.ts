@@ -120,7 +120,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Replace a global homography with a spatially varying field of homographies, each fit by a per-cell weighted DLT (Moving DLT) on the same point correspondences, so the warp stays globally projective but adapts locally where the projective model is inadequate.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 7,
+      "readingTimeMinutes": 8,
       "access": "public",
       "prerequisites": [
         "homography",
@@ -6356,7 +6356,8 @@ export const conceptPages: ConceptIndexEntry[] = [
       "domain": "geometry",
       "sources": {
         "references": [
-          "hartley1997-eight-point"
+          "hartley1997-eight-point",
+          "longuet-higgins1981-eight-point"
         ]
       },
       "date": "2026-04-30"
@@ -6726,7 +6727,7 @@ export const conceptPages: ConceptIndexEntry[] = [
       "summary": "The projective map from 3-D scene points to 2-D image pixels through a single centre of projection, parameterised by an intrinsic matrix and an extrinsic pose.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 8,
+      "readingTimeMinutes": 9,
       "access": "public",
       "prerequisites": [],
       "tags": [

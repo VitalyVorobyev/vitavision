@@ -47,7 +47,7 @@ For two calibrated views with normalised coordinates, the essential matrix $E$ e
 
 $$E = R\,S, \qquad S = -[\mathbf{T}]_\times,$$
 
-the skew-symmetric matrix of the unit translation $\mathbf{T}$ (Longuet-Higgins's sign convention). Each correspondence supplies one linear constraint on the nine entries of $E$; eight correspondences determine their ratios by solving eight simultaneous linear equations (least squares when more are available), and the scale is fixed by $\mathrm{tr}(E^\top E) = 2$. The translation components follow from $E^\top E$, whose diagonal entries are $1 - T_\lambda^2$ and off-diagonal entries $-T_\lambda T_\mu$; the rotation follows in closed form. The recovered pose carries a four-fold sign ambiguity, resolved by cheirality — all reconstructed points must lie in front of both cameras. A metric relative pose $(R, \mathbf{t})$, together with the intrinsics, determines the two projection matrices that calibrated [stereo rectification](/atlas/stereo-rectification) (e.g. [Fusiello compact rectification](/atlas/fusiello-compact-rectification)) takes as input.
+the skew-symmetric matrix of the unit translation $\mathbf{T}$ (Longuet-Higgins's sign convention). Each correspondence supplies one linear constraint on the nine entries of $E$; eight correspondences determine their ratios by solving eight simultaneous linear equations, and the scale is fixed by $\mathrm{tr}(E^\top E) = 2$. The translation components follow from $E^\top E$, whose diagonal entries are $1 - T_\lambda^2$ and off-diagonal entries $-T_\lambda T_\mu$; the rotation follows in closed form. The recovered pose carries a four-fold sign ambiguity, resolved by cheirality — all reconstructed points must lie in front of both cameras. A metric relative pose $(R, \mathbf{t})$, together with the intrinsics, determines the two projection matrices that calibrated [stereo rectification](/atlas/stereo-rectification) (e.g. [Fusiello compact rectification](/atlas/fusiello-compact-rectification)) takes as input.
 
 ## Pose from a calibration target
 
@@ -67,7 +67,7 @@ Closed-form solutions seed a nonlinear refinement that minimises the total repro
 
 **Translation scale ambiguity.** Relative pose recovers $\mathbf{T}$ only as a direction; absolute scale is unobservable from image data alone and requires a metric anchor — a known distance, a stereo baseline, or an IMU.
 
-**Planar and collinear degeneracy.** A tilted planar target suffers from a pose ambiguity (Schweighofer and Pinz 2006). For the eight-point algorithm, coplanar or collinear configurations similarly cause rank loss.
+**Planar and collinear degeneracy.** A planar target inclined to the image plane suffers from a pose ambiguity that does not arise for a fronto-parallel plane (proved by Schweighofer and Pinz, as reported in EPnP, Sec. 5.1.2). For the eight-point algorithm, coplanar or collinear configurations similarly cause rank loss.
 
 **Sensitivity to correspondence noise.** PnP solvers and the eight-point algorithm are sensitive to mismatched correspondences. EPnP's authors run RANSAC over 7-correspondence subsets with EPnP as the hypothesis solver (Sec. 5.2). Relative-pose accuracy also degrades when the baseline is small compared with the scene depth (Longuet-Higgins, p. 134).
 
@@ -91,5 +91,3 @@ Pose is defined within the [pinhole-camera-model](/atlas/pinhole-camera-model): 
 1. V. Lepetit, F. Moreno-Noguer, P. Fua. *EPnP: An Accurate O(n) Solution to the PnP Problem.* International Journal of Computer Vision, 81(2):155–166, 2009.
 2. H. C. Longuet-Higgins. *A computer algorithm for reconstructing a scene from two projections.* Nature, 293:133–135, 1981.
 3. Z. Zhang. *A Flexible New Technique for Camera Calibration.* IEEE Transactions on Pattern Analysis and Machine Intelligence, 22(11):1330–1334, 2000.
-4. G. Schweighofer, A. Pinz. *Robust Pose Estimation from a Planar Target.* IEEE TPAMI, 28(12):2024–2030, 2006.
-5. D. Nistér. *An Efficient Solution to the Five-Point Relative Pose Problem.* IEEE TPAMI, 26(6):756–777, 2004.

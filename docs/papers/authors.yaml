@@ -13,6 +13,10 @@
   name: "Agostino Martinelli"
   orcid: "0000-0001-8474-9884"
 
+- id: A5074268098
+  name: "Ahmed Abdulkadir"
+  orcid: "0000-0003-4679-8081"
+
 - id: A5079288315
   name: "Aidan N. Gomez"
   orcid: "0000-0001-5601-5437"
@@ -166,6 +170,10 @@
 
 - id: A5010126054
   name: "Avinash Ravichandran"
+
+- id: A5034013413
+  name: "Axel J. Pinz"
+  orcid: "0000-0001-7914-619X"
 
 - id: A5101666011
   name: "Baining Guo"
@@ -391,6 +399,9 @@
   name: "Corentin Tallec"
   orcid: "0000-0003-3649-720X"
 
+- id: A5022721299
+  name: "D. Nistér"
+
 - id: A5081179416
   name: "Dahong Qian"
   orcid: "0000-0001-9715-6674"
@@ -501,6 +512,9 @@
   name: "Edgar Cardenas De La Hoz"
   orcid: "0000-0002-5098-3207"
 
+- id: A5021989698
+  name: "Edward H. Adelson"
+
 - id: A5076168268
   name: "Edward Rosten"
   orcid: "0000-0001-8675-4230"
@@ -551,6 +565,10 @@
 - id: A5008927786
   name: "Florent Altché"
   orcid: "0000-0001-6708-7903"
+
+- id: A5048629871
+  name: "Florian Schroff"
+  orcid: "0000-0003-0570-8967"
 
 - id: A5024394972
   name: "Florian Strub"
@@ -606,6 +624,9 @@
 
 - id: A5014407395
   name: "Georgia Gkioxari"
+
+- id: A5048011872
+  name: "Gerald Schweighofer"
 
 - id: A5059260582
   name: "Girish Sastry"
@@ -1241,6 +1262,9 @@
   name: "Oriol Vinyals"
   orcid: "0000-0001-7848-7283"
 
+- id: A5083821728
+  name: "Özgün Çiçek"
+
 - id: A5103029420
   name: "P. Anandan"
 
@@ -1302,6 +1326,9 @@
 - id: A5055614518
   name: "Peter Gehler"
   orcid: "0000-0002-5812-4052"
+
+- id: A5103477370
+  name: "Peter J. Burt"
 
 - id: A5041583196
   name: "Philipp Fischer"
@@ -1559,6 +1586,10 @@
   name: "Siyuan Li"
   orcid: "0000-0003-2792-1136"
 
+- id: A5041575226
+  name: "Soeren S. Lienkamp"
+  orcid: "0000-0003-2963-6865"
+
 - id: A5076767045
   name: "Spencer Whitehead"
 
@@ -1682,6 +1713,10 @@
 
 - id: A5090522908
   name: "Tomer Moscovich"
+
+- id: A5054396186
+  name: "Tony Lindeberg"
+  orcid: "0000-0002-9081-2170"
 
 - id: A5065389320
   name: "Travis McPhail"
@@ -1827,6 +1862,10 @@
   name: "Xinlei Chen"
   orcid: "0000-0001-5233-8335"
 
+- id: A5085431435
+  name: "Xiuzhuang Zhou"
+  orcid: "0000-0003-1458-4118"
+
 - id: A5100440525
   name: "Xu Zhao"
   orcid: "0000-0002-8176-623X"
@@ -1880,10 +1919,6 @@
 - id: A5100711802
   name: "Yiming Zhou"
   orcid: "0000-0001-6111-3904"
-
-- id: A5085431435
-  name: "Xiuzhuang Zhou"
-  orcid: "0000-0003-1458-4118"
 
 - id: A5111513090
   name: "Yingna Wu"

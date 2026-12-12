@@ -20,7 +20,7 @@ relevant_atlas_pages: [epipolar-geometry, homography, apap-image-stitching]
 
 # Core idea
 
-The 8-point algorithm assembles a design matrix $A$ whose rows encode the bilinear constraint $\mathbf{u}'^T F \mathbf{u} = 0$: each correspondence contributes the row $(u u', u v', u, v u', v v', v, u', v', 1)$. For a 200×200 image (typical point $(100,100,1)$) the entries of $A^T A$ span $1$ to $10^8$ (§4); the measured $\kappa(A^T A)$ on the 512×512 house images is $\sim 10^{11}$–$10^{13}$ (Graph 1), so meaning a unit perturbation in the data can move the solution by $10^8$ units — the method is effectively unusable.
+The 8-point algorithm assembles a design matrix $A$ whose rows encode the bilinear constraint $\mathbf{u}'^T F \mathbf{u} = 0$: each correspondence contributes the row $(u u', u v', u, v u', v v', v, u', v', 1)$. For a 200×200 image (typical point $(100,100,1)$) the entries of $A^T A$ span $1$ to $10^8$ (§4); the measured $\kappa(A^T A)$ on the 512×512 house images is $\sim 10^{11}$–$10^{13}$ (Graph 1), so very small changes to the data can cause large changes to the solution (§4) — the method is effectively unusable.
 
 Hartley's fix is a similarity normalisation applied to each image independently before constructing $A$:
 
@@ -62,7 +62,7 @@ The secondary insight (§5) is that without normalisation, the entries of $F$ mu
 
 - Use when: a closed-form (non-iterative), numerically stable estimate of the fundamental matrix is needed from $n \geq 8$ (unreliable at exactly 8) pre-verified (outlier-free or low-outlier) correspondences. The normalised 8-point is the standard linear initialisation before geometric refinement.
 - Use when: a fast initialisation for iterative refinement is needed — the normalised 8-point runs ~20× faster than an optimal iterative solver (§8) and provides a good starting point for Levenberg-Marquardt or bundle adjustment.
-- Use when: implementing the homography DLT (the paper's conditioning argument is identical; Hartley's `notes` field in `docs/papers/index.yaml` explicitly records this application — "the resulting similarities T, T' condition the design matrix A to a moderate condition number; the recovered homography is then de-normalised as $H = T'^{-1} \hat{H} T$").
+- Use when: implementing the homography DLT (the conditioning argument carries over to the homography DLT; not covered by the cached paper).
 - Don't use when: robustness to outliers is required without pre-filtering. Use RANSAC with a 7-point minimal solver first; the normalised 8-point can serve as the non-minimal refinement step on the inlier set.
 - Don't use when: exactly 8 correspondences are available and accuracy is critical. The 7-point solver with polynomial root-finding or the 5-point solver (for calibrated cameras, Nistér 2004) is more reliable at the minimum.
 - Don't use when: all scene points are coplanar — use a homography instead.
@@ -162,7 +162,7 @@ Section: Numerical Concerns (or Algorithm / Implementation)
 
 ## UPDATE: apap-image-stitching
 
-The `apap-image-stitching` page lists `hartley1997-eight-point` in `sources.references`. The `docs/papers/index.yaml` `notes` field explicitly records the role: "the resulting similarities T, T' condition the design matrix A to a moderate condition number; the recovered homography is then de-normalised as $H = T'^{-1} \hat{H} T$. APAP (§4.3) reuses this pre-conditioning before the Moving-DLT weights are applied so every per-cell SVD operates on a numerically well-scaled A." No content gap; this note confirms the reference is correctly attributed.
+The `apap-image-stitching` page lists `hartley1997-eight-point` in `sources.references`. No content gap; this note confirms the reference is correctly attributed.
 
 # Provenance
 

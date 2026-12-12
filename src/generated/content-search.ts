@@ -147,7 +147,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/atlas/colmap",
     "type": "algorithm",
     "title": "COLMAP",
-    "summary": "Incremental structure-from-motion pipeline for unordered, uncalibrated image collections, replacing four stages of the classical incremental pipeline — scene-graph verification, next-best-view selection, multi-view triangulation, and bundle adjustment — with more robust and efficient variants.",
+    "summary": "Incremental structure-from-motion pipeline for unordered, uncalibrated image collections, replacing four stages of the classical incremental pipeline — scene-graph augmentation, next-best-view selection, multi-view triangulation, and bundle adjustment — with more robust and efficient variants.",
     "tags": [
       "classical",
       "optimization",

@@ -25,7 +25,7 @@ The paper keeps the standard incremental-SfM pipeline structure —
 correspondence search (feature extraction, matching, geometric verification)
 → incremental reconstruction (initialization, image registration,
 triangulation, bundle adjustment) (Fig. 2, §2) — but replaces four pipeline
-stages with more robust/efficient variants, contributed as four numbered
+stages with more robust/efficient variants, contributed as five numbered
 improvements (§4, "Contributions" paragraph):
 
 1. **Scene-graph augmentation** (§4.1): after estimating a fundamental matrix
@@ -56,14 +56,14 @@ improvements (§4, "Contributions" paragraph):
    \frac{t_b-X_{ab}}{\lVert t_b-X_{ab}\rVert_2}$ (Eq. 3) is sufficient and both
    views pass the cheirality (positive-depth) constraint using
    $d = \begin{bmatrix}p_{31}&p_{32}&p_{33}&p_{34}\end{bmatrix}
-   \begin{bmatrix}X_{ab}^T & 1\end{bmatrix}^T$ (Eq. 4) and a reprojection-error
+   \begin{bmatrix}X_{ab}^T & 1\end{bmatrix}^T$ (Eq. 4); track elements whose reprojection error is below a
    threshold $t$ on $e_n = \bar x_n -
    \begin{bmatrix}x'/z'\\y'/z'\end{bmatrix}$, $\begin{bmatrix}x'\\y'\\z'\end{bmatrix}
    = P_n\begin{bmatrix}X_{ab}\\1\end{bmatrix}$ (Eq. 5). RANSAC uses a
    unique-sample random sampler and an adaptive stopping criterion (initial
    inlier-ratio guess $\varepsilon_0$, confidence $\eta$); after finding a
    consensus set, the procedure recurses on the remaining track elements
-   (stopping once the residual consensus set is smaller than 3), recovering
+   (stopping once the latest consensus set is smaller than 3), recovering
    multiple independent points merged into a single mismatched track (§4.3).
 4. **Bundle adjustment with iterative refinement and redundant-view mining**
    (§4.4-§4.5): standard BA minimizes reprojection error
@@ -315,7 +315,7 @@ Bullets to add:
   definitions, $O(N_I^2 N_{F_i}^2)$ naive matching complexity.
 - §2.2 (Incremental Reconstruction): pose/point set definitions; Eq. 1 (BA
   cost); direct-solver $O(N_P^2)/O(N_P^3)$ vs. PCG $O(N_P)$ complexity.
-- §4 (Contributions): headline four-contribution list (C2-C6); "we contrast
+- §4 (Contributions): headline five-contribution list (C2-C6); "we contrast
   our contributions to... Bundler... and VisualSFM" comparison framing.
 - §4.1 (Scene Graph Augmentation): $N_F, N_H, H_F, N_E, E_F, \alpha_m, N_S,
   S_F, S_E$ thresholds and WTF detection rule.

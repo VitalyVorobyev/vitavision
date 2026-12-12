@@ -76,7 +76,7 @@ export const contentGraph: ContentGraph = {
       "slug": "colmap",
       "type": "algorithm",
       "title": "COLMAP",
-      "summary": "Incremental structure-from-motion pipeline for unordered, uncalibrated image collections, replacing four stages of the classical incremental pipeline — scene-graph verification, next-best-view selection, multi-view triangulation, and bundle adjustment — with more robust and efficient variants.",
+      "summary": "Incremental structure-from-motion pipeline for unordered, uncalibrated image collections, replacing four stages of the classical incremental pipeline — scene-graph augmentation, next-best-view selection, multi-view triangulation, and bundle adjustment — with more robust and efficient variants.",
       "path": "/atlas/colmap",
       "draft": false
     },
@@ -1743,7 +1743,7 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "pollefeys-polar-rectification",
           "confidence": "high",
-          "caution": "The decomposition still sends the epipole to infinity, so an epipole inside the image forces cropping; polar rectification avoids it."
+          "caution": "Homography rectification fails for an epipole inside the image (infinitely large image) and gives very large images when it is near; polar rectification handles both."
         },
         {
           "type": "parallel_foundation_with",
@@ -1871,7 +1871,7 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "loop-zhang-rectification",
           "confidence": "high",
-          "caution": "The decomposition still sends the epipole to infinity, so an epipole inside the image forces cropping; polar rectification avoids it.",
+          "caution": "Homography rectification fails for an epipole inside the image (infinitely large image) and gives very large images when it is near; polar rectification handles both.",
           "mirrored": true
         }
       ]

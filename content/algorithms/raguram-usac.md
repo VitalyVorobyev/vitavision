@@ -83,7 +83,7 @@ $$
 \eta = \prod_{i=0}^{l} \left(1 - (1 - A_i^{-h_i})/\varepsilon^m\right)^{k_i} \quad \text{(Eq. 15)},
 $$
 
-where $\alpha_i = A_i^{-h_i}$ is the rejection probability for threshold $A_i$ and $h_i$ solves Eq. 14; $\alpha_i$ is recomputed each time $A_i$ is updated. (Eq. 10 in the paper has the same $1/\varepsilon^m$ form.)
+where $\alpha_i = A_i^{-h_i}$ is the rejection probability for threshold $A_i$ and $h_i$ solves Eq. 14; $\alpha_i$ is recomputed each time $A_i$ is updated. The paper prints $/\varepsilon^m$ here and in Eq. 10 ($\eta_R=(1-1/\varepsilon^m)^k$); since $0<\varepsilon\le 1$ the base is non-positive, so this is a typesetting error — consistent with Eq. 3, the intended forms are $\eta=(1-(1-\alpha)\varepsilon^m)^k$ and $\eta=\prod_{i=0}^{l}(1-(1-A_i^{-h_i})\varepsilon^m)^{k_i}$.
 :::
 
 ## Procedure

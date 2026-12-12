@@ -28,7 +28,7 @@ implementations:
 
 # Motivation
 
-Takes $N \geq 1$ RGB images — with camera parameters $(K_i, R_i, t_i)$ optionally supplied per view — and produces per-image depth maps $D_i \in \mathbb{R}^{H \times W}$ and ray maps $M_i \in \mathbb{R}^{H \times W \times 6}$ in a common world frame; a lightweight camera head operating on per-view camera tokens predicts a 9-DoF pose $\hat{c}_i = (t_i, q_i, f_i)$ per view, and globally consistent point clouds follow from the pixel-level combination $P(u,v) = t + D(u,v) \cdot d$. The defining property is minimal modeling: a single **plain DINOv2 ViT encoder** — architecturally identical to the standard backbone, unmodified — handles any view count from monocular to 4000+ images through an input-adaptive attention rearrangement; and a single **depth-ray prediction target** (depth map plus per-pixel ray map) is shown sufficient for structure and camera motion (Table 6), in place of the separate point-map and depth-head designs of prior unified models; a lightweight camera head is kept only to avoid the cost of recovering pose from rays at inference. Outputs are scale-normalized (not metric); align to known poses or metric measurements, or use the separate DA3-Metric model, for absolute scale.
+Takes $N \geq 1$ RGB images — with camera parameters $(K_i, R_i, t_i)$ optionally supplied per view — and produces per-image depth maps $D_i \in \mathbb{R}^{H \times W}$ and ray maps $M_i \in \mathbb{R}^{H \times W \times 6}$ in a common world frame; a lightweight camera head operating on per-view camera tokens predicts a 9-DoF pose $\hat{c}_i = (t_i, q_i, f_i)$ per view, and globally consistent point clouds follow from the pixel-level combination $P(u,v) = t + D(u,v) \cdot d$. The defining property is minimal modeling: a single **plain DINOv2 ViT encoder** — architecturally identical to the standard backbone, unmodified — handles any view count from monocular to 4000+ images through an input-adaptive attention rearrangement; and a single **depth-ray prediction target** (depth map plus per-pixel ray map) is shown sufficient for structure and camera motion (Table 6), outperforming the point-map-only and redundant pose/point-map/depth target sets of prior unified models; a lightweight camera head is kept only to avoid the cost of recovering pose from rays at inference. Outputs are scale-normalized (not metric); align to known poses or metric measurements, or use the separate DA3-Metric model, for absolute scale.
 
 # Architecture
 
@@ -68,7 +68,7 @@ Supervision transitions from ground-truth labels to teacher pseudo-labels at ste
 
 # Implementations
 
-Official PyTorch release from ByteDance Seed.
+Official PyTorch release from ByteDance Seed under Apache-2.0 code and weights licenses.
 
 # Assessment
 
@@ -76,7 +76,7 @@ Official PyTorch release from ByteDance Seed.
 
 - **Vanilla-backbone sufficiency** relative to VGGT and DUSt3R: VGGT stacks a largely untrained alternating-attention transformer on DINOv2 patch features, and DUSt3R uses a CroCo-pretrained encoder-decoder; DA3 shows that a pretrained DINOv2 ViT with only an input-adaptive token rearrangement surpasses both on the any-view geometry benchmark at comparable or smaller parameter counts.
 - **Singular depth-ray target** replacing multi-task heads: prior feed-forward geometry models (DUSt3R, VGGT) regress explicit point maps or maintain separate depth and pose outputs; DA3's depth-ray target is shown sufficient without a separate pose head for accuracy (Table 6); DA3 keeps a lightweight camera head only for cheap pose read-out.
-- **Distillation transferring and improving DA2 detail**: the teacher-student recipe carries DA2's monocular quality into the multi-view student; the separate DA3-Monocular student (ViT-L) beats DA2 on all five benchmarks (Table 10); the any-view DA3 model ranks above DA2 on average (2.20 vs 2.60, Table 4).
+- **Teacher-student distillation reaching DA2-level detail**: the teacher-student recipe (a new synthetic-data DA3-Teacher) gives the multi-view student detail on par with DA2; the separate DA3-Monocular student (ViT-L) beats DA2 on all five benchmarks (Table 10); the any-view DA3 model ranks above DA2 on average (2.20 vs 2.60, Table 4).
 
 **Strengths.**
 

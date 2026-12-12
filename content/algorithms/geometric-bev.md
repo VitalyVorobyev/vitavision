@@ -172,7 +172,7 @@ The CNN front-end — a standard image-classification trunk followed by the regr
 
 - The closed-form construction is $O(1)$ per image given the CNN output; the dominant cost is the single CNN forward pass.
 - The method parameterises the BEV homography with 4 scalars for uncalibrated cameras, or 2 scalars when $f$ is known, versus 8 degrees of freedom for a general homography.
-- The paper regresses $v_z$ rather than the field of view because, with $f \propto 1/\tan(\gamma/2)$, a small field-of-view error produces a larger focal-length error at large fields of view (Sec. 6.3).
+- The paper prefers regressing $v_z$ over the field of view mainly because $v_z$ is easier to estimate from the ground-plane geometry, whereas two similar-looking images can have very different fields of view (Sec. 6.3).
 - A non-planar ground surface breaks the bird's-eye-view assumption; objects above the ground plane (vehicles, people) are not correctly rectified even when the ground plane is correctly handled.
 - The stereographic-sphere regression target is not image-observable: the encoded scalars do not correspond to any directly detectable feature in the image, a limitation noted in the paper.
 - The output is metric only up to an overall scale; one known reference distance is required for absolute measurements.

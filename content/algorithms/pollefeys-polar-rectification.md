@@ -118,7 +118,7 @@ fn output_size_bound(w: f64, h: f64) -> (f64, f64) {
 
 - The output-size bound is combinatorial, not data-dependent: $2(w+h)$ and $\sqrt{w^2+h^2}$ depend only on the source dimensions, unlike planar rectification's output size, which grows without bound as the epipole approaches the image.
 - The row-by-row polar construction is a nonlinear warp: the rectified images occupy a non-rectangular region in $(r,\theta)$ space (Fig. 6).
-- Orientation is a discrete sign choice fixed from one point correspondence, which may be any of the $\geq 7$ used for $F$; a wrong match would presumably give the wrong sign of $H$ (an inference, not discussed in the paper).
+- Orientation is a discrete sign choice fixed from one point correspondence, which may be any of the $\geq 7$ used for $F$; a wrong match can invert the sign of $H$, since that single pair sets it; the paper does not discuss this.
 - All operations are carried out directly in the two 2-D image planes; no 3-D reconstruction step is involved, in contrast to cylindrical-rectification schemes that operate in 3-D and size the output from a single worst-case cylinder diameter.
 - Rectification bounds the output size but does not remove the epipole as a singularity for downstream depth estimation when the epipole lies inside the image.
 - The comparison against planar rectification methods is hosted on the survey concept page: see [Stereo rectification — decision table](/atlas/stereo-rectification#decision-table).

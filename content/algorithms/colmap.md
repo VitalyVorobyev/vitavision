@@ -1,7 +1,7 @@
 ---
 title: "COLMAP"
 date: 2026-09-15
-summary: "Incremental structure-from-motion pipeline for unordered, uncalibrated image collections, replacing four stages of the classical incremental pipeline — scene-graph verification, next-best-view selection, multi-view triangulation, and bundle adjustment — with more robust and efficient variants."
+summary: "Incremental structure-from-motion pipeline for unordered, uncalibrated image collections, replacing four stages of the classical incremental pipeline — scene-graph augmentation, next-best-view selection, multi-view triangulation, and bundle adjustment — with more robust and efficient variants."
 tags: ["classical", "optimization", "pose-estimation"]
 domain: geometry
 author: "Vitaly Vorobyev"

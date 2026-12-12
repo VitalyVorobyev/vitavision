@@ -82,7 +82,7 @@ For monocular depth the same image is fed twice: F(I, I), yielding X^{1,1} whose
 # Connections
 
 - **Builds on**: CroCo (croco-v2 pretraining — shared ViT encoder + cross-attention decoder; cross-view completion pretext task); ViT (Dosovitskiy et al. 2021, ref [27]); DPT (regression head architecture, ref [91]).
-- **Enables / extended by**: MASt3R (`leroy2024-mast3r` — adds matching head + local features on top of DUSt3R); VGGT (`wang2025-vggt` — generalises to one, a few or hundreds of views, jointly predicting cameras, depth maps, point maps and point tracks); Depth-Anything-3 (`lin2025-depth-anything-3` — metric depth using DUSt3R point cloud supervision (DA3 itself rejects point-map targets in favour of a depth-ray target)).
+- **Enables / extended by**: MASt3R (`leroy2024-mast3r` — adds matching head + local features on top of DUSt3R); VGGT (`wang2025-vggt` — generalises to one, a few or hundreds of views, jointly predicting cameras, depth maps, point maps and point tracks); Depth-Anything-3 (`lin2025-depth-anything-3` — credits DUSt3R with founding the feed-forward multi-view paradigm; DA3 itself rejects point-map targets in favour of a depth-ray target).
 - **Contrasts with**: classical SfM (`bundle-adjustment` — iterative, reprojection-error minimisation, requires known intrinsics); COLMAP (incremental SfM pipeline); standard MVS (requires poses as input).
 
 # Atlas update plan

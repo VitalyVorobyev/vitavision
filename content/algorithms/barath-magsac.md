@@ -84,38 +84,29 @@ where $\theta_\sigma = F(I(\theta, \sigma, P))$ is the model refit on the inlier
 
 # Implementation
 
-MAGSAC $\sigma$-consensus quality computation in Rust:
+MAGSAC's $\sigma$-marginalised quality $Q^*$ (Eq. 5) in Rust:
 
 ```rust
-/// Fixed-model approximation of the σ-marginalised weights (Eq. 6): residuals
-/// are those of one fixed θ, i.e. the per-σ refit θ_σ of Alg. 1 is omitted.
-/// Returns (sum of marginal inlier likelihoods, per-point weights); the sum is
-/// not the log-likelihood Q* of Eq. 5.
-pub fn magsac_quality<F>(
-    residuals: &[f64],
-    sigma_max: f64,
-    d: usize,
-    g: F,           // chi-squared density g(r | σ)
-) -> (f64, Vec<f64>)
-where F: Fn(f64, f64) -> f64
-{
-    let dsigma = sigma_max / d as f64;
-    let tau_max = 3.64 * sigma_max; // χ²(4), 0.99 quantile; only gate (Alg. 1 line 1)
-    let mut weights = vec![0.0_f64; residuals.len()];
-    let mut q_sum = 0.0;
-
-    for i in 1..=d {
-        let sigma = i as f64 * dsigma;
-        for (j, &r) in residuals.iter().enumerate() {
-            let w = if r <= tau_max { g(r, sigma) } else { 0.0 };
-            weights[j] += w * dsigma;
-            q_sum += w * dsigma;
-        }
+/// σ-marginalised MAGSAC quality Q*(θ, P), Eq. 5, for χ²(4) residuals (τ(σ) = 3.64σ).
+/// `residuals`: D(θ, p) of the polished model; `l`: outlier range (image diagonal).
+pub fn magsac_quality(residuals: &[f64], sigma_max: f64, l: f64) -> f64 {
+    const RHO: f64 = 4.0;
+    let ln_2c_l = (0.5 * l).ln(); // ln(2C(4)·l), 2C(4) = 1/2
+    let mut d: Vec<f64> = residuals.iter().copied()
+        .filter(|&r| r < 3.64 * sigma_max)
+        .map(|r| r.max(1e-12)) // guard, not in the paper: σ_1 = 0 makes ln D undefined
+        .collect();
+    d.sort_by(f64::total_cmp);
+    let (mut r_i, mut lr_i, mut s_prev, mut sum) = (0.0, 0.0, 0.0, 0.0);
+    for (k, &dk) in d.iter().enumerate() {
+        let s_i = dk / 3.64;  // D(θ, p_i) = τ(σ_i)
+        r_i += 0.5 * dk * dk; // R_i
+        lr_i += dk.ln();      // Lr_i
+        sum += ((k + 1) as f64 * (ln_2c_l - RHO * s_i.ln())
+            - r_i / (s_i * s_i) + (RHO - 1.0) * lr_i) * (s_i - s_prev);
+        s_prev = s_i;
     }
-    // Normalise by σ_max (uniform prior on σ).
-    let inv = 1.0 / sigma_max;
-    for w in weights.iter_mut() { *w *= inv; }
-    (q_sum * inv, weights)
+    -(residuals.len() as f64) * l.ln() + sum / sigma_max
 }
 ```
 

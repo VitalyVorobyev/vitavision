@@ -93,7 +93,7 @@ Official PyTorch release from NAVER LABS Europe; code and pretrained weights are
 
 Choose MASt3R when: (a) viewpoint change between images is large, (b) camera intrinsics are unknown and cannot be reliably estimated, (c) you need metric depth and correspondences simultaneously from a single pass, or (d) the scene is compact and calibration-free relocalization is the goal (Map-free setting). The +30-point VCRE AUC advantage over LoFTR+KBR (largely from its own metric depth; +9 points with external DPT depth) and the Aachen/InLoc competitive performance (Table 4) confirm its strength in these regimes.
 
-Choose LoFTR or LightGlue instead when: latency is a hard constraint (MASt3R uses a ViT-Large encoder and ViT-Base decoder; the paper reports no runtime comparison), the application is commercial (CC-BY-NC-SA-4.0 prohibits it), or standard indoor/outdoor pose estimation with frontal viewpoints is sufficient (Table 4, Aachen Day: SP+LightGlue 90.2/96.0/99.4 and LoFTR 88.7/95.6/99.0 vs. MASt3R top-20 83.4/95.3/99.4).
+Choose LightGlue instead when latency is a hard constraint (it targets latency-sensitive use; MASt3R uses a ViT-Large encoder and ViT-Base decoder and the paper reports no network runtime), the application is commercial (CC-BY-NC-SA-4.0 prohibits it), or standard outdoor pose estimation with frontal viewpoints is sufficient (Table 4, Aachen Day: SP+LightGlue 90.2/96.0/99.4 and LoFTR 88.7/95.6/99.0 vs. MASt3R top-20 83.4/95.3/99.4).
 
 **Limitations.**
 

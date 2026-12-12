@@ -38,7 +38,7 @@ f( (I_i)^N_{i=1} ) = (g_i, D_i, P_i, T_i)^N_{i=1}
 
 **Prediction heads** (§3.3):
 - *Camera head*: output camera tokens (t̂^g_i)^N_{i=1} pass through 4 additional self-attention layers + linear projection → (g_i, intrinsics, extrinsics). First frame's extrinsics fixed to identity (q_1=[0,0,0,1], t_1=[0,0,0]).
-- *Dense head*: output image tokens t̂^I_i → DPT upsampling [87] (fed tokens from DINOv2 blocks 4, 11, 17, 23) → feature maps F_i ∈ R^{C'×H×W} → 3×3 conv → D_i, P_i, T_i, Σ^D_i, Σ^P_i.
+- *Dense head*: output image tokens t̂^I_i → DPT upsampling [87] (fed tokens from the 4th, 11th, 17th and 23rd blocks) → feature maps F_i ∈ R^{C'×H×W} → 3×3 conv → D_i, P_i, T_i, Σ^D_i, Σ^P_i.
 - *Tracking head*: CoTracker2 architecture [57] takes T_i features; bilinear sampling at query point y_q, correlation maps over all frames, self-attention → 2D tracks and visibility logits.
 
 **Over-complete prediction insight** (§3.1 and §4.3): P_i, D_i, and g_i are mathematically redundant (point maps can be derived from depth + camera via unprojection; cameras recoverable from point maps via PnP). Yet multi-task training with all heads improves each individually. Crucially, *at inference*, constructing point clouds from the depth head + camera head yields lower ETH3D Chamfer error (0.677 Overall) than using the dedicated point map head directly (0.709 Overall) — decomposing into simpler subproblems outperforms the unified head.
@@ -102,7 +102,7 @@ f( (I_i)^N_{i=1} ) = (g_i, D_i, P_i, T_i)^N_{i=1}
 - **Builds on:**
   - `wang2023-dust3r` — pioneered feed-forward pointmap regression from image pairs; VGGT extends this to N views without pairwise + global alignment, and adds camera/depth/tracking heads.
   - `leroy2024-mast3r` — matcher+reconstructor on DUSt3R; VGGT outperforms its feed-forward output on all benchmarks; MASt3R's architecture influenced the training data recipe.
-  - `oquab2023-dinov2` — DINOv2 ViT-L is the image tokenizer; DINOv2 provides stable, semantically rich patch tokens that outperform raw convolutional patchification in both performance and training stability.
+  - `oquab2023-dinov2` — DINOv2 is the image tokenizer; DINOv2 provides stable, semantically rich patch tokens that outperform raw convolutional patchification in both performance and training stability.
   - CoTracker2 [57] — tracking head architecture directly imported from CoTracker2.
 
 - **Generalized by / surpassed by:**
@@ -124,7 +124,7 @@ Primary source: this paper
 
 **Architecture:**
 - Alternating-Attention (AA) transformer: 24 blocks alternating frame-wise self-attention and global self-attention; ViT-L scale (1024-dim, 16 heads, ~1.2B params total).
-- DINOv2 ViT-L tokenizer; tokens from blocks 4, 11, 17, 23 fed into DPT decoder for dense prediction.
+- DINOv2 tokenizer; tokens from the 4th, 11th, 17th and 23rd blocks fed into DPT decoder for dense prediction.
 - Per-frame camera token (1×C) + 4 register tokens; first frame uses distinct learnable tokens to anchor the world coordinate frame.
 - Camera head: 4 additional self-attention layers + linear → quaternion/translation/FoV per frame.
 - Dense head: DPT → 3×3 conv → depth, point maps, tracking features; plus aleatoric uncertainty maps Σ^D, Σ^P.
@@ -175,7 +175,7 @@ VGGT (CVPR 2025) achieves AUC@30 of 85.3% (Re10K) / 88.2% (CO3Dv2) in 0.2s feed-
 - §4.6, Tab. 7: NVS on GSO — VGGT-NVS PSNR 30.41/SSIM 0.949/LPIPS 0.033.
 - §4.6, Tab. 8: Dynamic tracking TAP-Vid — CoTracker+VGGT δ^vis_avg 84.0 vs CoTracker alone 78.9 on RGB-S.
 - Tab. 9: Runtime / memory table (H100, flash attention v3, 336×518).
-- Appendix B: ViT-L architecture (1024-dim, 16 heads), QKNorm, LayerScale init 0.01, DINOv2 blocks {4,11,17,23} fed to DPT, 48 frames per batch, 2–24 frames per scene.
+- Appendix B: ViT-L architecture (1024-dim, 16 heads), QKNorm, LayerScale init 0.01, the 4th, 11th, 17th and 23rd blocks fed to DPT, 48 frames per batch, 2–24 frames per scene.
 - Appendix C, Tab. 10: IMC benchmark — VGGT ff 71.26%, VGGT+BA 84.91% AUC@10°.
 - §5 Limitations: no fisheye, fails under extreme rotations and large non-rigid deformations.
 - Code/license: https://github.com/facebookresearch/vggt (stated in Abstract and §1).

@@ -12,7 +12,7 @@ relations:
   - type: compared_with
     target: pollefeys-polar-rectification
     confidence: high
-    caution: "The decomposition still sends the epipole to infinity, so an epipole inside the image forces cropping; polar rectification avoids it."
+    caution: "Homography rectification fails for an epipole inside the image (infinitely large image) and gives very large images when it is near; polar rectification handles both."
 sources:
   primary: loop1999-rectifying-homographies
 ---
@@ -66,7 +66,7 @@ $H_s$ (and $H_s'$) is a shearing transform, affecting only the $u$-coordinate of
 ## Procedure
 
 :::algorithm[Loop-Zhang rectification]
-::input[Images $I$, $I'$ of a static scene; fundamental matrix $F$ (or essential matrix $E$) relating them, assumed known in advance; image coordinates should have their origin near the image, so that $w_c$, $w_c'$ are nonzero and $w$, $w'$ stay away from the images (Sec. 4, p.127).]
+::input[Images $I$, $I'$ of a static scene; fundamental matrix $F$ (or essential matrix $E$) relating them, assumed known in advance; image coordinates should have their origin near the image: since the minimization keeps $w$, $w'$ away from the images, the entries $w_c$, $w_c'$ of $H$, $H'$ are then nonzero (Sec. 4, p.127).]
 ::output[Rectifying homography pair $H$, $H'$ satisfying $H\mathbf e = H'\mathbf e' = \mathbf i$ and $F = H'^T[\mathbf i]_\times H$.]
 
 1. Compute the epipoles $\mathbf e$, $\mathbf e'$ from $F\mathbf e = \mathbf 0$ and $F^T\mathbf e' = \mathbf 0$.
@@ -134,7 +134,7 @@ The projective-distortion criterion (Eq. 11) and its degree-7 stationary-point s
 - Works identically for calibrated pairs (fundamental matrix specializes to the essential matrix) and uncalibrated pairs; the method assumes $F$ is already known and does not estimate it.
 - Zero projective distortion is unattainable in general except when the epipole starts at infinity, and the shear stage cannot fully undo the projective component's distortion — it satisfies only the perpendicularity and aspect-ratio constraints, not a general minimum.
 - The joint two-image projective-distortion criterion has no closed form: it requires an iterative degree-7 polynomial root-find, with no proven bound on distance from the optimum.
-- Because the projective component is constructed to send the epipole to a point at infinity, an epipole located inside the image frame drives part of the rectified image toward infinity, forcing cropping in practice; an epipole outside but near the image still produces very large, strongly distorted rectified images (Pollefeys et al. 1999, Sec. 1).
+- Because the projective component is constructed to send the epipole to a point at infinity, an epipole located inside the image frame would require an infinitely large rectified image, so planar homography rectification fails (Pollefeys et al. 1999, Sec. 1); an epipole outside but near the image still produces very large rectified images (Pollefeys et al. 1999, Sec. 1).
 - Comparison with other rectification approaches is on the [stereo rectification decision table](/atlas/stereo-rectification#decision-table).
 
 # References

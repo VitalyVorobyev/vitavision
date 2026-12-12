@@ -125,6 +125,7 @@ PPM factorization (step 1), matrix inversion for $Q_o^{-1}$, and the shared-intr
 - The construction fails outright when the optical axis is parallel to the baseline (pure forward motion), since the cross product defining the new $Y$-axis degenerates to zero; the same construction is numerically ill-conditioned as the optical axis approaches that alignment.
 - Rectification here is a re-orientation of the cameras about their fixed optical centres — it never translates them, and the warp from old to rectified image is a plain $3 \times 3$ projective resampling, not a re-triangulation.
 - Reconstructing 3-D points by triangulation directly from the rectified images, using the new PPMs, introduces no appreciable accuracy loss relative to reconstructing from the originals — shown in the paper's plots of average relative 3-D error vs image and calibration noise (Figs. 7-8, 100 trials per point), with no single headline number.
+- The rectified image may fall outside the frame; the paper re-centres it by shifting the principal point (A(1,3)+160 for 'Sport') and crops to the input size.
 
 # References
 

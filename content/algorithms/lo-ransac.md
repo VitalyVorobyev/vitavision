@@ -155,7 +155,7 @@ pub fn lo_ransac_step<M, P, L: LocalOptimizer<M, P>>(
 
 ## When to choose LO-RANSAC over MAGSAC
 
-[MAGSAC](/atlas/barath-magsac) removes the need to tune a fixed inlier threshold $\theta$ by marginalising the RANSAC quality function over an unknown noise scale $\sigma \in [0, \sigma_\mathrm{max}]$, at the cost of $d = 10$ per-hypothesis model re-fits in its $\sigma$-consensus loop. LO-RANSAC keeps a fixed, user-supplied threshold $\theta$ and instead spends its extra cost on at most $O(\log k)$ local-optimization refits per run. MAGSAC's synthetic timing (Fig. 3d) reports it as the slowest method of those compared when the noise level is low ($\sigma < 0.3$ px); a plausible cause is that $\sigma$-consensus runs on every minimal-sample model rather than only the current best (an inference from MAGSAC's Alg. 2, not stated by the paper).
+[MAGSAC](/atlas/barath-magsac) removes the need to tune a fixed inlier threshold $\theta$ by marginalising the RANSAC quality function over an unknown noise scale $\sigma \in [0, \sigma_\mathrm{max}]$, at the cost of $d = 10$ per-hypothesis model re-fits in its $\sigma$-consensus loop. LO-RANSAC keeps a fixed, user-supplied threshold $\theta$ and instead spends its extra cost on at most $O(\log k)$ local-optimization refits per run. MAGSAC's synthetic timing (Fig. 3d) reports it as the slowest method of those compared when the noise level is low ($\sigma < 0.3$ px); a plausible cause is that $\sigma$-consensus runs on every minimal-sample model that passes its validation (SPRT) test (an inference from MAGSAC's Alg. 2, not stated by the paper).
 
 | | LO-RANSAC | MAGSAC |
 |---|---|---|

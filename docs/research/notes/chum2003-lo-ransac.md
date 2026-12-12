@@ -14,8 +14,7 @@ Robust model estimation from data contaminated by outliers, in the standard
 RANSAC setting: a two-view geometry (epipolar geometry or homography)
 estimated from a set of tentative point correspondences with unknown inlier
 fraction $\varepsilon = I/N$ (§1-§2). Input: $N$ correspondences, a minimal
-sample size $m$ (7 for epipolar geometry via the 7-point algorithm, or 4 for
-homography in the paper's experiments — §4, "linear algorithm"), and an
+sample size $m$ (the paper does not state its minimal solvers), and an
 inlier threshold $\theta$. Output: model parameters (fundamental matrix or
 homography) plus the achieved inlier count/set, with the same termination
 guarantee as standard RANSAC but reached with fewer samples in practice.
@@ -80,7 +79,7 @@ algorithm) shows monotonically decreasing average error with sample size,
 "singularity enforcement in the eight point algorithm" — i.e., minimal-sample
 models are measurably less accurate than models fit from more points, which
 motivates re-fitting on a larger inlier-consistent set once one is found.
-**Observation 2 (iterative re-weighting is dangerous with leverage points)**
+**Observation 2 (iterative least-squares trimming is dangerous with leverage points)**
 — naively iterating "fit by least squares → drop worst residual → repeat"
 over the *whole* dataset is known to fail catastrophically in the presence
 of a single far-outlying (leverage) point, since least squares is not robust
@@ -252,8 +251,7 @@ Bullets to add:
 ## UPDATE: raguram-usac
 Section: Relations / Where it appears
 Bullets to add:
-- No direct paper-stated relation (LO-RANSAC 2003 predates USAC and neither
-  paper names the other). USAC's published framework explicitly incorporates
+- No direct paper-stated relation (LO-RANSAC 2003 predates USAC and USAC §3.5.1/§4.4 names Lo-RANSAC and adopts it for Stage 4). USAC's published framework explicitly incorporates
   local optimization as one of its pluggable stages, drawing on this paper's
   method — candidate `feeds_into` edge (LO-RANSAC → USAC) to confirm against
   USAC's own note/positioning at page-authoring time; not confirmed here

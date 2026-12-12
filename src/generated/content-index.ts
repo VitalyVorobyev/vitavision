@@ -384,7 +384,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     "slug": "colmap",
     "frontmatter": {
       "title": "COLMAP",
-      "summary": "Incremental structure-from-motion pipeline for unordered, uncalibrated image collections, replacing four stages of the classical incremental pipeline — scene-graph verification, next-best-view selection, multi-view triangulation, and bundle adjustment — with more robust and efficient variants.",
+      "summary": "Incremental structure-from-motion pipeline for unordered, uncalibrated image collections, replacing four stages of the classical incremental pipeline — scene-graph augmentation, next-best-view selection, multi-view triangulation, and bundle adjustment — with more robust and efficient variants.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 6,
@@ -1425,7 +1425,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "type": "compared_with",
           "target": "pollefeys-polar-rectification",
           "confidence": "high",
-          "caution": "The decomposition still sends the epipole to infinity, so an epipole inside the image forces cropping; polar rectification avoids it."
+          "caution": "Homography rectification fails for an epipole inside the image (infinitely large image) and gives very large images when it is near; polar rectification handles both."
         }
       ],
       "tags": [

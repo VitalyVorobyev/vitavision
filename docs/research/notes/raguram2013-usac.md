@@ -102,9 +102,9 @@ bringing them in line with the theoretical prediction of Eq. (3).
 **Stopping criterion with SPRT.** Because SPRT may erroneously reject good models,
 the stopping criterion (Eq. 3) must be corrected. The adjusted residual probability is
 
-    η = (1 − (1 − α)/ε^m)^k                                                 (Eq. 13, as printed)
+    η = (1 − (1 − α)/ε^m)^k                                                 (Eq. 13, as printed). (As printed; with $0<\varepsilon\le 1$ the base is non-positive, so $/\varepsilon^m$ is a typesetting error for $\cdot\,\varepsilon^m$, cf. Eq. 3.)
 
-and, over the l SPRT tests, η = ∏_{i=0}^{l} (1 − (1 − A_i^{−h_i})/ε^m)^{k_i} (Eq. 15),
+and, over the l SPRT tests, η = ∏_{i=0}^{l} (1 − (1 − A_i^{−h_i})/ε^m)^{k_i} (Eq. 15). (As printed; with $0<\varepsilon\le 1$ the base is non-positive, so $/\varepsilon^m$ is a typesetting error for $\cdot\,\varepsilon^m$, cf. Eq. 3.)
 where α_i = A_i^{−h_i} is the per-test rejection probability for SPRT threshold A_i,
 recomputed each time A_i is updated, h_i from Eq. 14 (§4.5.2). This ensures η₀
 confidence is maintained despite the stochastic early-rejection.
@@ -292,7 +292,7 @@ this page automatically — do not add a reverse edge here.
 - **SPRT (Eq. 9):** Λ_j = ∏ p(x_r|H_b) / p(x_r|H_g). Model rejected when Λ_j > A.
   Decision threshold A derived from acceptable type-I error α and type-II error β.
   Parameters ε and δ initialised conservatively, updated online.
-- **Stopping criterion with SPRT correction (Eqs. 13, 15):** η = (1 − (1 − α)/ε^m)^k (as printed); product form η = ∏ (1 − (1 − A_i^{−h_i})/ε^m)^{k_i}.
+- **Stopping criterion with SPRT correction (Eqs. 13, 15):** η = (1 − (1 − α)/ε^m)^k (as printed); product form η = ∏ (1 − (1 − A_i^{−h_i})/ε^m)^{k_i}. (As printed; with $0<\varepsilon\le 1$ the base is non-positive, so $/\varepsilon^m$ is a typesetting error for $\cdot\,\varepsilon^m$, cf. Eq. 3.)
   Ensures η₀-confidence despite stochastic model rejection.
 - **Local optimisation (§3.5.1):** 10–20 inner-RANSAC iterations drawing nonminimal
   samples from current inlier set; early-exit if ≥95% overlap with previous best inlier
@@ -449,7 +449,7 @@ pp. 2022–2038). Page references use the journal page numbers in the PDF header
   subject to the nonrandomness constraint.
 
 - **Eq. (13)–(15), §4.5.2 (pp. 2031–2032):** Stopping-criterion adjustment for SPRT:
-  η = (1 − (1 − α)/ε^m)^k (Eq. 13); Eq. 15 product with α_i = A_i^{−h_i}; h_i from Eq. (14).
+  η = (1 − (1 − α)/ε^m)^k (Eq. 13); Eq. 15 product with α_i = A_i^{−h_i}; h_i from Eq. (14). (As printed; with $0<\varepsilon\le 1$ the base is non-positive, so $/\varepsilon^m$ is a typesetting error for $\cdot\,\varepsilon^m$, cf. Eq. 3.)
 
 - **§4.4 (p. 2030):** ≥95% inlier-overlap skip heuristic for local optimisation.
 

@@ -40,7 +40,6 @@ A CNN is trained to regress the four scalars encoding $v_z$ and $h$ using a **re
 # Failure regime
 
 - **Out-of-distribution tilt**: cameras with tilt $> 40°$ or near-horizontal may produce poor vanishing-point estimates because the CARLA-VP training distribution is bounded to $(0°, 40°]$ (§5.1).
-- **Extreme or wide field of view**: focal length derived from a predicted field of view is more sensitive to FoV error at large FoV: the tan relation in eq. (1) has a large derivative as $\gamma/2 \to \pi/2$, so a small FoV error causes a disproportionately large focal-length error (§6.3).
 - **No ground plane / non-planar scene**: the BEV assumption itself breaks. Objects above the ground plane (vehicles, people) will be distorted or non-metric even in a correct rectification (general plane-homography property; not stated in the paper).
 - **Sky-dominated images**: DeepHorizon (Workman et al.) uses sky–ground segmentation cues; the authors' method also relies partly on such cues, though the failure pattern is less severe (§6.4.1).
 - **Horizon line far outside the image**: prior methods [Lezama et al., Workman et al.] fail in this regime because their training data lacks such examples; the paper's synthetic approach handles it better (§1, §6.4.1).
@@ -48,7 +47,7 @@ A CNN is trained to regress the four scalars encoding $v_z$ and $h$ using a **re
 
 # Numerical sensitivity
 
-- **Focal length via FoV** (eq. 1): $\tan(\gamma/2) = (w/2)/f$. For $\gamma/2$ approaching $\pi/2$ (wide-angle), the function $f(\gamma)$ changes rapidly — a 2° error in FoV near 115° produces larger absolute $f$ error than the same 2° error near 45° (§6.3). The authors prefer predicting $v_z$ directly over predicting FoV for this reason.
+- **Focal length via FoV** (eq. 1): $\tan(\gamma/2) = (w/2)/f$. For $\gamma/2$ approaching $\pi/2$ (wide-angle), the function $f(\gamma)$ changes rapidly — the paper claims f is more sensitive at large FoV, but eq. (1) gives the opposite (§6.3). The authors prefer predicting $v_z$ directly over predicting FoV.
 - **Focal length via absolute conic** (eq. 4): $h = \omega v_z$, $\omega = (KK^T)^{-1}$. This is a linear constraint in $\omega$ entries. (Conditioning of eq. 4 is not discussed in the paper; $f$ is undetermined when $v_z$ goes to infinity, tilt $\to 0$, or in a nadir view.)
 - **Regression-by-classification** (§6.2): with $b = 500$ bins per scalar, the discretization granularity is the domain range divided by 500. $c = 11$ gave the best validation performance (§6.2).
 - **Scale of BEV output**: scene geometry is metric only up to an overall scale factor. Absolute distance measurements require one known reference distance.
@@ -150,4 +149,4 @@ Suggested frontmatter:
 - **Multi-frame averaging**: estimate stabilises around 400 frames → §6.4.1, Figure 7.
 - **HLW AUC results** (74.52% ours, 71.16% Workman with post-processing): Table 4 → §6.4.2.
 - **VIRAT results**: qualitative outperformance of DeepHorizon and Lezama → Figure 6, §6.4.1.
-- **FoV sensitivity at large angles**: $f \propto 1/\tan(\gamma/2)$ becomes steep near $\pi/2$ → §6.3 "Field of view vs vertical vanishing point".
+- **FoV sensitivity at large angles**: $f \propto 1/\tan(\gamma/2)$ becomes steep at small $\gamma$ → §6.3 "Field of view vs vertical vanishing point".

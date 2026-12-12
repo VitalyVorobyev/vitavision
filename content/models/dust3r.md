@@ -104,7 +104,7 @@ Official PyTorch release from NAVER Labs Europe; both code and pretrained weight
 
 **Novelty.**
 
-- Introduces *pointmap regression* as a unified output representation encoding correspondence, relative depth, relative pose, and camera intrinsics in a single dense prediction, replacing the classical SfM/MVS pipeline — keypoint detection, matching, essential-matrix estimation, triangulation, bundle adjustment — with one feed-forward inference pass.
+- Introduces *pointmap regression* as a unified output representation encoding correspondence, relative depth, relative pose, and camera intrinsics in a single dense prediction, replacing the classical SfM/MVS pipeline — keypoint detection, matching, essential-matrix estimation, triangulation, bundle adjustment — with a feed-forward pass per image pair plus a lightweight 3D global alignment.
 - Operates on fully uncalibrated, unposed images: focal length, principal point, and extrinsic poses are not inputs (focal length is recovered assuming a centred principal point and square pixels, §3.3), eliminating the prerequisite-calibration dependency that defines classical SfM.
 - The global alignment post-step (Eq. 5, §3.4) minimises 3D projection errors rather than 2D reprojection errors, while maintaining pose consistency across $N > 2$ views.
 

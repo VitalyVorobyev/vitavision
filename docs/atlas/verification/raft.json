@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "24d168f36664eebdad47702a53ff3d8e15a5d114b3f5121a6b0bfd8163c78f4e",
+  "pageHash": "35d0fd2ebbf98e276c3e967b72ff93913b36a770b8b5ab818b376de90619b9bb",
   "sources": [
     {
       "id": "teed2020-raft",
@@ -33,10 +33,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 32,
+    "match": 37,
     "derived": 1,
-    "mismatch": 4,
-    "not-in-source": 1,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 2
   },
   "matches": [
@@ -45,6 +45,22 @@
       "claim": "Recurrent all-pairs field transform for dense two-frame optical flow: an all-pairs 4D correlation volume queried by a weight-tied convolutional-GRU update operator, refining a single fixed-resolution flow field instead of a coarse-to-fine cascade.",
       "sourceQuote": "First, RAFT maintains and updates a single fixed flow field at high resolution. This is different from the prevailing coarse-to-fine design in prior",
       "sourceLocator": "§1 Introduction, p. 3",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "params: \"5.3M total (4.8M without the convex-upsampling module; Table 2, Table 4)\"",
+      "sourceQuote": "Network architecture details for the full 4.8M parameter model (5.3M with upsampling module)",
+      "sourceLocator": "Appendix A, Fig. 7 caption; Table 2 'Convex' row 5.3M; Table 4 'Ours 5.3M'",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "params: \"2.7M in the tied update operator (§1)\"",
+      "sourceQuote": "our update operator has only 2.7M parameters and can be applied 100+ times",
+      "sourceLocator": "§1 Introduction, p. 3 (also §2 'Iterative Refinement')",
       "sourceId": "teed2020-raft",
       "quoteVerified": true
     },
@@ -170,7 +186,7 @@
     },
     {
       "id": "c019",
-      "claim": "On Sintel (final pass), RAFT reaches an end-point error of 2.855 px, a 30% reduction from the best published result of 4.098 px (Abstract)",
+      "claim": "On Sintel (final pass), RAFT reaches an end-point error of 2.855 px, a 30% reduction from the best published result of 4.098 px (the warm-start variant, which initialises from the previous frame pair's flow; the two-frame result is 3.18 px, Table 1)",
       "sourceQuote": "On Sintel (final pass), RAFT obtains an end-point-error of 2.855 pixels, a 30% error reduction from the best published result (4.098 pixels).",
       "sourceLocator": "Abstract",
       "sourceId": "teed2020-raft",
@@ -273,6 +289,30 @@
       "quoteVerified": true
     },
     {
+      "id": "c033",
+      "claim": "Correlation lookup, not warping, carries the KITTI accuracy: replacing the correlation volume with a warping layer stays \"still competitive\" on Sintel (2.27 vs 1.63 EPE) but degrades KITTI F1-all to 32.1 vs 19.8 (Table 2, \"Features for Refinement\").",
+      "sourceQuote": "While warping is still competitive with prior work on Sintel, correlation performs significantly better, especially on KITTI.",
+      "sourceLocator": "§4.3 'Features for Refinement' and 'Correlation Range'; Table 2",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "200k pretraining iterations (FlyingChairs + FlyingThings) on two 2080Ti GPUs, plus 100k Sintel and 50k KITTI finetuning",
+      "sourceQuote": "We train RAFT using two 2080Ti GPUs. We pretrain on FlyingThings for 100k iterations with a batch size of 12, then train for 100k itera- tions on FlyingThings3D with a batch size of 6.",
+      "sourceLocator": "§4 'Training Schedule'; Table 4 ('Ours ... 200k(2)')",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "No formal proof of fixed-point convergence for the recurrent update operator; the 1-to-200-iteration stability (Table 2) is empirical evidence toward the fixed-point design goal stated in §3.3, not a guarantee (reviewer assessment).",
+      "sourceQuote": "The update operator is trained to perform updates such that the sequence converges to a fixed point",
+      "sourceLocator": "§3.3 Iterative Updates; Table 2 'Inference Updates'; Fig. 10",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
       "id": "c036",
       "claim": "relation learned_alternative_of horn-schunck (confidence medium); caution: \"Keeps the single-field iterative-refinement structure of variational flow; data term and update operator are learned.\"",
       "sourceQuote": "Like continuous methods, we maintain a single estimate of optical flow which is refined with each iteration.",
@@ -300,7 +340,7 @@
   "derived": [
     {
       "id": "c022",
-      "claim": "removing weight tying across iterations raises the total parameter count 7x, from 4.8M to 32.5M",
+      "claim": "removing weight tying across iterations raises the total parameter count 7x, from 4.8M to 32.5M (Table 2 \"Tying\")",
       "sourceQuote": "Untied Weights 1.96 3.20 7.64 24.1 32.5M",
       "sourceLocator": "Table 2, 'Tying'",
       "sourceId": "teed2020-raft",
@@ -309,76 +349,6 @@
     }
   ],
   "findings": [
-    {
-      "id": "c002",
-      "claim": "params: \"4.8M total\"",
-      "location": "frontmatter params",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "Network architecture details for the full 4.8M parameter model (5.3M with upsampling module)",
-      "sourceLocator": "Appendix A, Fig. 7 caption; Table 2 'Convex' row 5.3M; Table 4 'Ours 5.3M'",
-      "sourceId": "teed2020-raft",
-      "quoteVerified": true,
-      "note": "4.8M is the bilinear-upsampling reference model used in the upper half of Table 2. The model the page describes (with learned convex upsampling) and the one behind the headline results has 5.3M parameters (Fig. 7, Table 2 'Convex', Table 4).",
-      "proposedFix": "params: \"5.3M total (4.8M without the convex-upsampling module); 2.7M in the tied update operator (§1)\"",
-      "resolution": null
-    },
-    {
-      "id": "c003",
-      "claim": "params: \"2.7M in the tied update operator (Table 2, 'Tying' ablation)\"",
-      "location": "frontmatter params",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "our update operator has only 2.7M parameters and can be applied 100+ times",
-      "sourceLocator": "§1 Introduction, p. 3 (also §2 'Iterative Refinement')",
-      "sourceId": "teed2020-raft",
-      "quoteVerified": true,
-      "note": "The 2.7M figure is correct but it is stated in §1/§2, not in Table 2; Table 2 'Tying' gives only total counts (4.8M tied vs 32.5M untied).",
-      "proposedFix": "Cite §1 for 2.7M; keep Table 2 'Tying' only for the 4.8M/32.5M totals.",
-      "resolution": null
-    },
-    {
-      "id": "c033",
-      "claim": "The all-pairs correlation formulation specifically matters on KITTI's larger, discontinuous motion: replacing it with a warping-layer alternative is \"still competitive\" on Sintel (2.27 vs 1.63 EPE) but degrades sharply on KITTI (32.1 vs 19.8 F1-all, Table 2 \"Features for Refinement\")",
-      "location": "Assessment, Limitations bullet 2",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "While warping is still competitive with prior work on Sintel, correlation performs significantly better, especially on KITTI.",
-      "sourceLocator": "§4.3 'Features for Refinement' and 'Correlation Range'; Table 2",
-      "sourceId": "teed2020-raft",
-      "quoteVerified": true,
-      "note": "Numbers are correct, but the 'Features for Refinement' ablation compares the correlation lookup against a warping layer, not all-pairs against something else. The all-pairs-vs-local ablation ('Correlation Range') shows all-pairs barely matters versus a 128px range (Sintel clean 1.63 vs 1.64, KITTI F1-all 19.8 vs 19.9), so 'the all-pairs formulation specifically matters on KITTI' is not supported. 'Larger, discontinuous motion' as the reason is not stated in the source. The bullet is also a strength of RAFT's design rather than a limitation.",
-      "proposedFix": "Rewrite as: 'Correlation lookup, not warping, carries the KITTI accuracy: replacing the correlation volume with a warping layer stays competitive on Sintel (2.27 vs 1.63 EPE) but degrades KITTI F1-all to 32.1 vs 19.8 (Table 2, Features for Refinement).' Drop the all-pairs and motion-type attribution, or move the bullet to Strengths/ablation notes.",
-      "resolution": null
-    },
-    {
-      "id": "c034",
-      "claim": "roughly 250k total training iterations across two GPUs",
-      "location": "Assessment, Limitations bullet 3",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "We train RAFT using two 2080Ti GPUs. We pretrain on FlyingThings for 100k iterations with a batch size of 12, then train for 100k itera- tions on FlyingThings3D with a batch size of 6.",
-      "sourceLocator": "§4 'Training Schedule'; Table 4 ('Ours ... 200k(2)')",
-      "sourceId": "teed2020-raft",
-      "quoteVerified": true,
-      "note": "No schedule in the paper sums to ~250k. C+T pretraining is 100k + 100k = 200k on two GPUs (Table 4: 200k(2)); adding Sintel (100k) and KITTI (50k) finetuning gives 350k. The single-GPU mixed-precision run is 240k(1).",
-      "proposedFix": "'200k pretraining iterations (FlyingChairs + FlyingThings) on two 2080Ti GPUs, plus 100k Sintel and 50k KITTI finetuning'.",
-      "resolution": null
-    },
-    {
-      "id": "c035",
-      "claim": "No formal proof of fixed-point convergence for the recurrent update operator; the 1-to-200-iteration stability (Table 2) is empirical evidence toward that design goal, not a guarantee.",
-      "location": "Assessment, Limitations bullet 4",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "teed2020-raft",
-      "quoteVerified": null,
-      "note": "Editorial assessment. The paper states the design goal ('The update operator is trained to perform updates such that the sequence converges to a fixed point fk → f ∗', §3.3) and gives only empirical evidence (Table 2, Fig. 10); it neither claims nor disclaims a proof. The assessment is consistent with the source but not stated in it.",
-      "proposedFix": "Keep as an explicit reviewer assessment and cite §3.3 + Fig. 10 as the only evidence offered.",
-      "resolution": null
-    },
     {
       "id": "c038",
       "claim": "Z. Teed, J. Deng. RAFT: Recurrent All-Pairs Field Transforms for Optical Flow. ECCV 2020.",
@@ -403,22 +373,11 @@
       "sourceLocator": null,
       "sourceId": "teed2020-raft",
       "quoteVerified": null,
-      "note": "Licence and commit are repo facts that no cached source covers. Also, the Implementations prose says 'pinned at the commit verified below' but nothing follows below it.",
-      "proposedFix": "Change 'verified below' to refer to the frontmatter commit, or drop the phrase.",
+      "note": "Licence and commit are repo facts that no cached source covers. The prose now points to the frontmatter commit (fixed the dangling 'verified below').",
+      "proposedFix": null,
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The headline Sintel-final EPE of 2.855 px (Table 1: 2.86) is the 'warm-start' variant, which initialises the flow from the previous frame pair's forward-projected flow, so it is not a pure two-frame result. The two-frame RAFT scores 3.18 on Sintel-final test (Table 1). The page calls RAFT 'dense two-frame optical flow' and quotes 2.855 without this qualifier.",
-      "location": "Architecture 'Training' paragraph; Strengths bullet 1; frontmatter notes",
-      "sourceQuote": "Ours (warp-start) initializes flow by forward projecting the flow estimate from the previous frame.",
-      "sourceLocator": "§4.1 Sintel; Table 1 (C+T+S+K+H: Ours (2-view) 3.18, Ours (warm-start) 2.86)",
-      "sourceId": "teed2020-raft",
-      "proposedFix": "Add '(warm-start, using the previous frame's flow; 3.18 px two-frame)' after the 2.855 px figure.",
-      "resolution": null
-    }
-  ],
-  "runNote": "Batch 10: first pass"
+  "omissions": [],
+  "runNote": "Batch 10: first pass, two fix rounds, final check"
 }

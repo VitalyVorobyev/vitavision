@@ -3,7 +3,7 @@
   "kind": "concept",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "8320ce7311a4562c179e894e64a719107e5b88a2438348e4aaed513e2e46eabe",
+  "pageHash": "4191d09a46ca0a0cea700c0d8789faab1418110050b1bf7805abbbf1ce567408",
   "sources": [
     {
       "id": "lowe2004-sift",
@@ -93,10 +93,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 37,
-    "derived": 1,
-    "mismatch": 4,
-    "not-in-source": 6,
+    "match": 43,
+    "derived": 4,
+    "mismatch": 0,
+    "not-in-source": 1,
     "unverifiable": 0
   },
   "matches": [
@@ -134,8 +134,8 @@
     },
     {
       "id": "c006",
-      "claim": "At this threshold roughly 90% of false matches are eliminated with less than 5% loss of correct matches.",
-      "sourceQuote": "distance ratio is greater than 0.8, which eliminates 90% of the false matches while discarding",
+      "claim": "At this threshold, in Lowe's object-recognition experiment (40,000-keypoint database), roughly 90% of false matches are eliminated with less than 5% loss of correct matches.",
+      "sourceQuote": "image noise, against a database of 40,000 keypoints.",
       "sourceLocator": "Sec. 7.1, p. 20",
       "sourceId": "lowe2004-sift",
       "quoteVerified": true
@@ -253,6 +253,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c021",
+      "claim": "On MegaDepth the average stopping layer is 5.7 of 9; together with pruning of confidently unmatchable points, adaptive depth and width cut run time by about a third.",
+      "sourceQuote": "Overall, adaptive depth- and width- pruning reduces the run time",
+      "sourceLocator": "Table 5 caption, p. 7; Sec. 3.4 Point pruning",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
       "id": "c022",
       "claim": "LoFTR: a shared CNN backbone extracts coarse feature maps at 1/8 resolution and fine maps at 1/2 resolution",
       "sourceQuote": "the fine-level features at 1/2",
@@ -301,6 +309,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c029",
+      "claim": "Lowe matches SIFT descriptors by Euclidean distance; the distance metric must be appropriate to the descriptor type.",
+      "sourceQuote": "with minimum Euclidean distance for the invariant descriptor vector as was described in",
+      "sourceLocator": "Sec. 7.1, p. 19",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
       "id": "c031",
       "claim": "Attention-based matchers partially mitigate this by propagating global scene context, but precision still degrades under severe repetition.",
       "sourceQuote": "successfully coping with repeated texture, large viewpoint, and illumination changes.",
@@ -318,7 +334,7 @@
     },
     {
       "id": "c034",
-      "claim": "SuperGlue's matching descriptors are deliberately not L2-normalised — their magnitude encodes confidence — so scores are unbounded",
+      "claim": "SuperGlue's matching descriptors are deliberately not L2-normalised — their magnitude encodes confidence — so scores are unbounded.",
       "sourceQuote": "visual descriptors, the matching descriptors are not normal-",
       "sourceLocator": "Sec. 3.2 Score Prediction, p. 4",
       "sourceId": "sarlin2020-superglue",
@@ -333,11 +349,35 @@
       "quoteVerified": true
     },
     {
+      "id": "c036",
+      "claim": "LightGlue notes that the dustbin entangles the similarity scores of all points and yields suboptimal training dynamics.",
+      "sourceQuote": "dustbin entangles the similarity score of all points and thus",
+      "sourceLocator": "Sec. 3.5 Comparison with SuperGlue, p. 5",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
       "id": "c037",
       "claim": "LightGlue's explicit matchability score decouples unmatchability from similarity",
       "sourceQuote": "dustbin entangles the similarity score of all points and thus",
       "sourceLocator": "Sec. 3.5 Comparison with SuperGlue, p. 5",
       "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "[decoupling] which is easier to predict and gives cleaner gradients",
+      "sourceQuote": "to predict. This also yields cleaner gradients.",
+      "sourceLocator": "Sec. 3.5, p. 5",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "In classical pipelines, correspondence accuracy is the detector's keypoint accuracy; SIFT, for example, interpolates each keypoint's location and scale to sub-sample accuracy by fitting a 3D quadratic to the difference-of-Gaussian function.",
+      "sourceQuote": "of its sample point to get the interpolated estimate for the location of the extremum.",
+      "sourceLocator": "Sec. 4 Accurate keypoint localization, p. 10-11, Eqs. 2-3",
+      "sourceId": "lowe2004-sift",
       "quoteVerified": true
     },
     {
@@ -389,6 +429,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c047",
+      "claim": "xfeat pairs standard mutual-nearest-neighbour search with its own lightweight match-refinement module",
+      "sourceQuote": "and matched with Mutual Nearest Neighbor (MNN) search.",
+      "sourceLocator": "Sec. 4 setup, p. 6; Sec. 3 match refinement module",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
       "id": "c048",
       "claim": "References: author lists and titles of Lowe 2004, Sarlin 2020, Lindenberger 2023, Sun 2021, DeTone 2018",
       "sourceQuote": "LoFTR: Detector-Free Local Feature Matching with Transformers",
@@ -398,6 +446,33 @@
     }
   ],
   "derived": [
+    {
+      "id": "c002",
+      "claim": "Output: a partial map M ⊆ A × B; it is injective (and |M| ≤ min(M, N)) only when the filter enforces one-to-one matching, e.g. the mutual check or an assignment-based matcher.",
+      "sourceQuote": "The best candidate match for each keypoint is found by identifying its nearest neighbor in the",
+      "sourceLocator": "Sec. 7.1 Keypoint matching, p. 19",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "Correct after the fix. Per-keypoint NN (Lowe) can map two keypoints of A to the same j, so the result is a partial map, not injective in general. Under a mutual check, if i1 and i2 both kept j then NN(j) would equal both, a contradiction, so the map is injective. An assignment (SuperGlue constraint i) is injective by construction. Injective implies |M| ≤ min(M,N)."
+    },
+    {
+      "id": "c028",
+      "claim": "The value ρ = 0.8 was measured for SIFT descriptors and should be re-tuned for other descriptors. Tightening ρ raises precision at the cost of recall; it must be re-swept when the descriptor changes.",
+      "sourceQuote": "Figure 11 shows the value of this measure for real image data. The probability density",
+      "sourceLocator": "Sec. 7.1 and Fig. 11, p. 20",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "Lowe chose 0.8 from the empirical PDFs of the ratio for correct and incorrect SIFT matches (Fig. 11), so the value is empirical and descriptor-specific. Re-tuning for another descriptor follows. The precision/recall trade-off also follows: the threshold rejects 90% of false matches while discarding under 5% of correct ones, so lowering it rejects more of both. The 'should be re-tuned' and 'must be re-swept' clauses say the same thing twice (style only)."
+    },
+    {
+      "id": "c030",
+      "claim": "Periodic textures generate descriptors that are mutually similar across repetition periods; when several competitors are equidistant the ratio approaches 1 and the ratio test rejects most candidates, so few matches survive.",
+      "sourceQuote": "in which many neighbors are at very similar distances.",
+      "sourceLocator": "Sec. 7.2, p. 21 (with the reject rule ratio > 0.8, Sec. 7.1)",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "Correct: Lowe rejects ratio > 0.8, so near-equidistant neighbours (ratio near 1) are discarded. In Sec. 7.2 he says those cases need not be solved because they are rejected. No listed source discusses periodic texture specifically; the consequence follows from the rule. The unsourced RANSAC inlier-fraction claim was removed."
+    },
     {
       "id": "c039",
       "claim": "A detector-free matcher cannot recover a coarse match whose predicted position error exceeds the fine refinement window; errors in the coarse stage are fatal.",
@@ -410,78 +485,8 @@
   ],
   "findings": [
     {
-      "id": "c002",
-      "claim": "Output: a partial injective map M ⊆ A × B with |M| ≤ min(M, N)",
-      "location": "Definition (definition block)",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "The best candidate match for each keypoint is found by identifying its nearest neighbor in the",
-      "sourceLocator": "Sec. 7.1 Keypoint matching, p. 19",
-      "sourceId": "lowe2004-sift",
-      "quoteVerified": true,
-      "note": "The block defines the matcher as per-keypoint nearest neighbour plus 'an additional filtering criterion'. Lowe's procedure matches each keypoint independently, so two keypoints in A can share the same nearest neighbour in B; the ratio test does not prevent this. The result is therefore not injective in general, and |M| ≤ min(M,N) does not follow. Injectivity holds only with a mutual check, or as the explicit constraint in SuperGlue ('a keypoint can have at most a single correspondence in the other image'). The derivation as stated is incorrect.",
-      "proposedFix": "Say the output is a partial map from A to B; it is injective (and |M| ≤ min(M,N)) only when the filter enforces one-to-one matching, e.g. the mutual check or an assignment-based matcher.",
-      "resolution": null
-    },
-    {
-      "id": "c021",
-      "claim": "[average stopping layer 5.7 of 9], giving roughly a third less run time",
-      "location": "LightGlue paragraph",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "Overall, adaptive depth- and width- pruning reduces the run time",
-      "sourceLocator": "Table 5 caption, p. 7",
-      "sourceId": "lindenberger2023-lightglue",
-      "quoteVerified": true,
-      "note": "The page credits the one-third run-time cut to early exit (depth) alone. The source credits the 33% reduction to depth and width pruning (point pruning) together; the average speedup over non-adaptive is 1.45x (1 - 1/1.45 ≈ 31%).",
-      "proposedFix": "'...the average stopping layer is 5.7 of 9; together with pruning of confidently unmatchable points, adaptive depth and width cut run time by about a third.'",
-      "resolution": null
-    },
-    {
-      "id": "c028",
-      "claim": "ρ = 0.8 ... does not transfer without recalibration to binary descriptors (which require Hamming distance), to higher-dimensional descriptors, or to unnormalised embeddings; ... it must be re-swept when the descriptor changes.",
-      "location": "Numerical Concerns > Ratio-threshold selection",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No listed source discusses transferring the ratio threshold to other descriptor types. Lowe gives 0.8 only for his own descriptor and experiment.",
-      "proposedFix": "Cite a source that evaluates the ratio threshold across descriptors, or soften to 'the 0.8 value was measured for SIFT and should be re-tuned for other descriptors'.",
-      "resolution": null
-    },
-    {
-      "id": "c029",
-      "claim": "Euclidean distance suits real-valued normalised descriptors; binary descriptors require Hamming distance. Mixing metric and descriptor type silently produces meaningless distances and catastrophic matching failure.",
-      "location": "Numerical Concerns > Distance metric choice",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No listed source covers binary descriptors or Hamming distance. The statement is standard practice but unsourced.",
-      "proposedFix": "Add a source covering binary descriptors (e.g. the ORB/BRIEF paper), or cite it via the feature-descriptors prerequisite page.",
-      "resolution": null
-    },
-    {
-      "id": "c030",
-      "claim": "the ratio test fails when several competitors are equidistant and the ratio approaches 1. The downstream inlier fraction falls well below the level RANSAC needs for reliable convergence.",
-      "location": "Numerical Concerns > Descriptor ambiguity in repetitive texture",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Lowe frames the second neighbour as 'identifying specific instances of feature ambiguity'. In his framing such matches are rejected, which costs recall but does not add false matches. No listed source quantifies the RANSAC inlier fraction under repetition.",
-      "proposedFix": "Rephrase: under repetition the ratio test rejects most candidates (ratio near 1), so few matches survive. Drop or cite the RANSAC inlier-fraction claim.",
-      "resolution": null
-    },
-    {
       "id": "c033",
-      "claim": "a numerically stable log-domain implementation is required ... low-precision inference can accumulate error in the log-sum-exp",
+      "claim": "a log-domain implementation is the usual implementation convention for numerical stability (not stated by SuperGlue)",
       "location": "Numerical Concerns > Cost-matrix conditioning",
       "verdict": "not-in-source",
       "category": "implementation-detail",
@@ -489,78 +494,11 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "SuperGlue describes Sinkhorn only as alternating row/column normalisation of exp(S̄). Log-domain stabilisation and low-precision error are implementation concerns that no listed source states.",
-      "proposedFix": "Present it as an implementation convention (log-domain Sinkhorn is standard practice) or cite a source; do not imply SuperGlue states it.",
-      "resolution": null
-    },
-    {
-      "id": "c036",
-      "claim": "its magnitude relative to the matching scores controls how aggressively unmatched points are absorbed, and a poor initialisation either suppresses all matches or ignores outlier rejection",
-      "location": "Numerical Concerns > Unmatched handling",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No listed source discusses dustbin initialisation or its failure modes. LightGlue says only that the dustbin 'entangles the similarity score of all points and thus yields suboptimal training dynamics'.",
-      "proposedFix": "Replace with LightGlue's stated criticism: the dustbin entangles the similarity scores and gives suboptimal training dynamics.",
-      "resolution": null
-    },
-    {
-      "id": "c038",
-      "claim": "[decoupling] making the behaviour more interpretable",
-      "location": "Numerical Concerns > Unmatched handling",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "LightGlue gives different benefits for disentangling: more efficient to predict, and cleaner gradients ('This also yields cleaner gradients'). It does not claim interpretability.",
-      "proposedFix": "Replace 'more interpretable' with 'easier to predict and with cleaner gradients during training'.",
-      "resolution": null
-    },
-    {
-      "id": "c040",
-      "claim": "Classical pipelines that stop at the nearest-neighbour step are limited to integer keypoint accuracy unless a separate sub-pixel peak-fitting stage is added.",
-      "location": "Numerical Concerns > Coarse-to-fine alignment",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "a method (Brown and Lowe, 2002) for fitting a 3D quadratic function to the local sample",
-      "sourceLocator": "Sec. 4 Accurate keypoint localization, p. 10, Eqs. 2-3",
-      "sourceId": "lowe2004-sift",
-      "quoteVerified": true,
-      "note": "In a classical pipeline, match positions come from the detector, not the matcher. The page's reference classical method (SIFT) already includes sub-pixel quadratic localisation of keypoints, so its NN-matched correspondences are not integer-limited.",
-      "proposedFix": "'In classical pipelines, correspondence accuracy is the detector's keypoint accuracy; SIFT, for example, refines keypoints to sub-pixel precision by a quadratic fit.'",
-      "resolution": null
-    },
-    {
-      "id": "c047",
-      "claim": "xfeat ships its own lightweight mutual-nearest-neighbour matcher",
-      "location": "Where it appears, closing paragraph",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "and matched with Mutual Nearest Neighbor (MNN) search.",
-      "sourceLocator": "Sec. 4 experimental setup, p. 6; Sec. 3.3 match refinement module",
-      "sourceId": "potje2024-xfeat",
-      "quoteVerified": true,
-      "note": "XFeat uses standard MNN search, which is not its own matcher. What XFeat contributes is 'a novel match refinement module' that predicts pixel-level offsets for MNN matches of 1/8-resolution features (the semi-dense XFeat* mode). The page credits XFeat with a bespoke MNN matcher.",
-      "proposedFix": "'...and xfeat pairs standard mutual-nearest-neighbour search with its own lightweight match-refinement module.'",
+      "note": "No listed source states log-domain Sinkhorn. The page now labels it explicitly as an implementation convention not stated by SuperGlue, which is the remedy the contract prescribes for implementation-detail items. The unsourced low-precision log-sum-exp claim was removed.",
+      "proposedFix": null,
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The 90% / <5% ratio-test figures come from one experiment: object recognition against a 40,000-keypoint database with synthetic scale/orientation change, 30° depth rotation and 2% noise. The page presents them as a general property of ρ = 0.8.",
-      "location": "Mathematical Description > ratio test; Where it appears > sift",
-      "sourceQuote": "This figure was generated by matching images following",
-      "sourceLocator": "Sec. 7.1, p. 20",
-      "sourceId": "lowe2004-sift",
-      "proposedFix": "Add 'in Lowe's object-recognition experiment (40,000-keypoint database)'.",
-      "resolution": null
-    }
-  ],
-  "runNote": "Batch 10: first pass"
+  "omissions": [],
+  "runNote": "Batch 10: first pass, two fix rounds, final check"
 }

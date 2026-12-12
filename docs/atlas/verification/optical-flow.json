@@ -3,7 +3,7 @@
   "kind": "concept",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "a85b0ed6b2d53b0be64d9a045f5e29f917ded35fe664b8581eb98ac94480cba2",
+  "pageHash": "1f93b5e79f9a8e6e0687190766860b2a7c1c410f7d72efb1660b3aae0bf3cc2d",
   "sources": [
     {
       "id": "horn1981-horn-schunck",
@@ -61,12 +61,12 @@
       "cacheHash": "32526df4111c7521f1b523964594c65e0ccb6885bcb3f5680fb43fe197c4edeb"
     }
   ],
-  "status": "verified-with-findings",
+  "status": "verified",
   "counts": {
-    "match": 35,
+    "match": 39,
     "derived": 3,
-    "mismatch": 3,
-    "not-in-source": 1,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 0
   },
   "matches": [
@@ -135,6 +135,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c009",
+      "claim": "Variational energy E^2 = iint [(I_x u + I_y v + I_t)^2 + alpha^2 (||grad u||^2 + ||grad v||^2)] dx dy, 'where alpha^2 weights the smoothness penalty against data fidelity'.",
+      "sourceQuote": "E:u + EXEyv= a2V2u- ExEl,",
+      "sourceLocator": "Sec. 9 Minimization, p.191 (PDF: E^2 = iint (alpha^2 E_c^2 + E_b^2) dx dy, E_c^2 = (u_x)^2 + (u_y)^2 + (v_x)^2 + (v_y)^2, E_b the brightness error)",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
       "id": "c010",
       "claim": "The Laplacian is approximated as lap u ~ K (u_bar - u) with proportionality factor K = 3 for the weighted 3x3 stencil.",
       "sourceQuote": "The proportionality factor K equals 3 if the average is computed as shown and",
@@ -144,7 +152,7 @@
     },
     {
       "id": "c011",
-      "claim": "Applying the Euler-Lagrange equations with this Laplacian approximation yields u^{n+1} = u_bar^n - I_x[I_x u_bar^n + I_y v_bar^n + I_t]/(alpha^2 + I_x^2 + I_y^2), and the same for v with I_y.",
+      "claim": "Applying the Euler-Lagrange equations with lap u ~ K(u_bar - u), K = 3, and absorbing K into alpha^2 as Horn and Schunck do, yields u^{n+1} = u_bar^n - I_x[I_x u_bar^n + I_y v_bar^n + I_t]/(alpha^2 + I_x^2 + I_y^2), and the same for v with I_y.",
       "sourceQuote": "previous velocity estimates (un,v n )by",
       "sourceLocator": "Sec. 12 Iterative Solution, p.193 (PDF equations match the page)",
       "sourceId": "horn1981-horn-schunck",
@@ -295,6 +303,30 @@
       "quoteVerified": true
     },
     {
+      "id": "c033",
+      "claim": "An initialisation that is too small loses the convex starting point, and even from a convex start GNC is not guaranteed to converge to the global minimum, because the initial convex solution may be arbitrarily bad.",
+      "sourceQuote": "it is not guaranteed to converge to the global minimum since, as with least squares, the solution to the initial convex approximation may be arbitrarily bad",
+      "sourceLocator": "Sec. 4.1.1, p.87",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Black and Anandan use a geometric schedule sigma_{i+1} = 0.95 sigma_i for parametric regression, where a rapid continuation suffices; for regularised dense flow they lower the scale parameters linearly, which is more gradual.",
+      "sourceQuote": "The experiments use a linear continuation schedule which lowers the control parame-",
+      "sourceLocator": "Sec. 5, p.88 (sigma_{i+1} = 0.95 sigma_i, affine regression); Sec. 6, p.94 (linear schedule; 'a rapid continuation method can be used' for parametric models)",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Tomasi and Kanade resample the images by bilinear interpolation at each iteration to achieve sub-pixel accuracy, and note that the linearisation errs at high-curvature points of the intensity function.",
+      "sourceQuote": "images are resampled by bilinear interpolation to achieve subpixel ac-",
+      "sourceLocator": "Ch. 3, p.11 (also 'd especially at high-curvature points in the image intensity function.')",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
       "id": "c036",
       "claim": "horn-schunck: the Gauss-Seidel update propagates information from textured to untextured regions, producing a dense flow field; the quadratic smoothness prior regularises the underdetermined system.",
       "sourceQuote": "of picture cells in the image. Iterative methods, such as the Gauss-Seidel",
@@ -380,64 +412,7 @@
       "note": "Correct: alpha^2 is added to E_x^2 + E_y^2, so it has units of squared brightness gradient and scales with contrast and with the grid unit."
     }
   ],
-  "findings": [
-    {
-      "id": "c009",
-      "claim": "Variational energy E^2 = iint [alpha^2 (I_x u + I_y v + I_t)^2 + ||grad u||^2 + ||grad v||^2] dx dy, 'where alpha^2 weights data fidelity against the smoothness penalty'.",
-      "location": "## Global / variational approach, display equation and following sentence",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "E:u + EXEyv= a2V2u- ExEl,",
-      "sourceLocator": "Sec. 9 Minimization, p.191 (PDF: E^2 = iint (alpha^2 E_c^2 + E_b^2) dx dy, E_c^2 the smoothness measure, E_b the brightness error)",
-      "sourceId": "horn1981-horn-schunck",
-      "quoteVerified": true,
-      "note": "Page puts alpha^2 on the data term. H-S put alpha^2 on the smoothness term: total error = iint(alpha^2 E_c^2 + E_b^2), and the Euler-Lagrange equations carry alpha^2 on the Laplacian (E_x^2 u + E_x E_y v = alpha^2 lap u - E_x E_t). With the page's energy the Euler-Lagrange equations give a denominator of order K/alpha^2 + I_x^2 + I_y^2, not alpha^2 + I_x^2 + I_y^2, so the page's energy is inconsistent with its own update equation and with its Numerical Concerns paragraph (large alpha^2 blurs discontinuities).",
-      "proposedFix": "E^2 = iint [(I_x u + I_y v + I_t)^2 + alpha^2 (||grad u||^2 + ||grad v||^2)] dx dy, 'where alpha^2 weights the smoothness penalty against data fidelity'.",
-      "resolution": null
-    },
-    {
-      "id": "c033",
-      "claim": "An incorrect initialisation leaves the objective non-convex from the start with no global-minimum guarantee.",
-      "location": "# Numerical Concerns, GNC scale schedule",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "it is not guaranteed to converge to the global minimum",
-      "sourceLocator": "Sec. 4.1.1, p.87",
-      "sourceId": "black1996-robust",
-      "quoteVerified": true,
-      "note": "The page implies that a correct (convex) initialisation gives a global-minimum guarantee. B&A say GNC from the convex approximation is not guaranteed to reach the global minimum, because the initial convex solution 'may be arbitrarily bad'.",
-      "proposedFix": "Say that an initialisation that is too small loses the convex starting point, and that even from a convex start GNC is a heuristic with no global-minimum guarantee.",
-      "resolution": null
-    },
-    {
-      "id": "c034",
-      "claim": "A slow geometric schedule (for example sigma_{i+1} = 0.95 sigma_i) trades iteration count for the reliability of the outlier identification.",
-      "location": "# Numerical Concerns, GNC scale schedule",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "a rapid continuation method can be used",
-      "sourceLocator": "Sec. 5 p.88 (sigma_{i+1} = 0.95 sigma_i, parametric regression); Sec. 6 p.94 (linear schedule for regularisation)",
-      "sourceId": "black1996-robust",
-      "quoteVerified": true,
-      "note": "B&A use the 0.95 geometric schedule only for the parametric (affine) regression experiments. For dense regularised flow, the case this page covers, they use a linear schedule that 'lowers the control parameters more gradually than the geometric schedule', and they describe the parametric case as the one where a rapid continuation can be used. So the page calls the faster schedule 'slow' and attaches it to the wrong formulation. No source states the iteration-count versus reliability trade-off.",
-      "proposedFix": "Attribute the 0.95 geometric schedule to parametric regression, and note that for dense regularised flow B&A lower sigma_D and sigma_S linearly over six stages (18/sqrt2 -> 5/sqrt2, 3/sqrt2 -> 0.03/sqrt2), which is more gradual.",
-      "resolution": null
-    },
-    {
-      "id": "c035",
-      "claim": "Bilinear interpolation introduces a smoothing bias proportional to the local intensity Hessian; sub-pixel accuracy demands accurate gradient estimation at each warp step.",
-      "location": "# Numerical Concerns, Warping and interpolation bias",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No cited source states a Hessian-proportional bilinear bias. Tomasi-Kanade (Ch. 3, p.11) only says images are resampled by bilinear interpolation for sub-pixel accuracy, and that the linearisation errs at high-curvature points.",
-      "proposedFix": "Cite a source for the interpolation-bias claim, or reduce it to the Tomasi-Kanade statement (iterative re-registration with bilinear resampling; linearisation error at high-curvature points).",
-      "resolution": null
-    }
-  ],
+  "findings": [],
   "omissions": [],
-  "runNote": "Batch 10: first pass"
+  "runNote": "Batch 10: first pass, two fix rounds, final check"
 }

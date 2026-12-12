@@ -3,7 +3,7 @@
   "kind": "concept",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "d8e8301a222b28e4839346e2bdbf0785b4ec1eefe11f7a6dded8e879e86a9467",
+  "pageHash": "c4e637e3604f2db3030747f45e9111eed5aa92824560b67c320c3916ce8713b9",
   "sources": [
     {
       "id": "canny1986-edge",
@@ -16,6 +16,16 @@
       "cacheHash": "2464c59390109588c4e505d66be833395290254d6e922e7a926912c88cb21c90"
     },
     {
+      "id": "harris1988-corner",
+      "cacheFile": "docs/papers/.cache/harris1988-corner.txt",
+      "cacheHash": "ef1cdbe8a7203e5ddf0e76c9ef41a632b302b6ca63ef5c0b8ec2fa8baa72b599"
+    },
+    {
+      "id": "harris1988-corner",
+      "cacheFile": "docs/papers/.cache/harris1988-corner.pdf",
+      "cacheHash": "bcb99d041482940429b81fe7fa832670dc94099fb4eb8f9dad481b9b62842b0b"
+    },
+    {
       "id": "lowe2004-sift",
       "cacheFile": "docs/papers/.cache/lowe2004-sift.txt",
       "cacheHash": "3deffd466c5bb52ce8544fc405c1533b95e3a0dcca4f7d7b8a43dc3ff79f64ad"
@@ -26,14 +36,14 @@
       "cacheHash": "1353e3b23429c20b5245094f3d2132dc48a867c0c90263e12b2aabcf316b5184"
     },
     {
-      "id": "harris1988-corner",
-      "cacheFile": "docs/papers/.cache/harris1988-corner.txt",
-      "cacheHash": "ef1cdbe8a7203e5ddf0e76c9ef41a632b302b6ca63ef5c0b8ec2fa8baa72b599"
+      "id": "rosten2006-fast",
+      "cacheFile": "docs/papers/.cache/rosten2006-fast.txt",
+      "cacheHash": "1ea1d4ea513eb986208db2131d120287595e6ab3d78b95b5780278381ee801dc"
     },
     {
-      "id": "harris1988-corner",
-      "cacheFile": "docs/papers/.cache/harris1988-corner.pdf",
-      "cacheHash": "bcb99d041482940429b81fe7fa832670dc94099fb4eb8f9dad481b9b62842b0b"
+      "id": "rosten2006-fast",
+      "cacheFile": "docs/papers/.cache/rosten2006-fast.pdf",
+      "cacheHash": "40886d4bd0993a48d46ee2e72312b9b79e8e1507ba6120cbe7fcb8d6d00a871c"
     },
     {
       "id": "shi-tomasi1994-features",
@@ -59,16 +69,6 @@
       "id": "bennett2013-chess",
       "cacheFile": "docs/papers/.cache/bennett2013-chess.pdf",
       "cacheHash": "5232a8c6d0923cb73a46b5d297307679832cc9a0b8abeffd99da65b0acf9f482"
-    },
-    {
-      "id": "rosten2006-fast",
-      "cacheFile": "docs/papers/.cache/rosten2006-fast.txt",
-      "cacheHash": "1ea1d4ea513eb986208db2131d120287595e6ab3d78b95b5780278381ee801dc"
-    },
-    {
-      "id": "rosten2006-fast",
-      "cacheFile": "docs/papers/.cache/rosten2006-fast.pdf",
-      "cacheHash": "40886d4bd0993a48d46ee2e72312b9b79e8e1507ba6120cbe7fcb8d6d00a871c"
     },
     {
       "id": "abeles2021-pyramidal",
@@ -120,18 +120,34 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 14,
-    "derived": 11,
-    "mismatch": 8,
-    "not-in-source": 9,
+    "match": 22,
+    "derived": 16,
+    "mismatch": 0,
+    "not-in-source": 5,
     "unverifiable": 3
   },
   "matches": [
+    {
+      "id": "c003",
+      "claim": "many edge, corner, descriptor, and optical-flow methods are built on I_x and I_y",
+      "sourceQuote": "implementation in which edges are marked at maxima in gradient mag-",
+      "sourceLocator": "Canny 1986 abstract",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
     {
       "id": "c011",
       "claim": "Smoothing before differentiation is the standard practice for noisy images.",
       "sourceQuote": "and the Gaussian smoothing keeps it relatively insensitive",
       "sourceLocator": "Sec. VII, p. 691",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "'By the associativity of convolution (Canny 1986, §VII)': I_x^(σ) = I * ∂_x G_σ = ∂_x(G_σ * I) ≈ (I * G_σ) ⋆ d_x",
+      "sourceQuote": "Because of the associativity of convolution, we can first",
+      "sourceLocator": "Canny 1986 §VII 'Two or more dimensions', after Eq. (48)",
       "sourceId": "canny1986-edge",
       "quoteVerified": true
     },
@@ -152,6 +168,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c016",
+      "claim": "'some methods (e.g. HOG) take the direction modulo π ...; others keep the signed direction, e.g. SIFT uses an orientation histogram covering the full 360° (Lowe 2004, §5)'",
+      "sourceQuote": "The orientation histogram has 36 bins covering the 360 degree",
+      "sourceLocator": "Lowe 2004 §5 Orientation assignment",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
       "id": "c017",
       "claim": "an edge gradient points perpendicular to the edge",
       "sourceQuote": "a smoothed step has strong gradient normal to the edge.",
@@ -168,16 +192,40 @@
       "quoteVerified": true
     },
     {
+      "id": "c024",
+      "claim": "Pre-smoothing is recommended before differentiation ... For noisy images, computing ∇(G_σ * I) is the usual preprocessing.",
+      "sourceQuote": "and the Gaussian smoothing keeps it relatively insensitive",
+      "sourceLocator": "Canny 1986 §VII",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Multi-scale detectors compute ∇I at several values of σ and combine or select among the responses; the strategies differ between methods.",
+      "sourceQuote": "Instead we use a \"feature synthesis\" approach.",
+      "sourceLocator": "Canny 1986 §VIII",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
       "id": "c031",
-      "claim": "Nearly every algorithm on this site that operates on raw pixel data computes ∇I as its first step.",
-      "sourceQuote": "R = Det - k Tr 2",
-      "sourceLocator": "Harris & Stephens 1988, corner response formula",
-      "sourceId": "harris1988-corner",
+      "claim": "Many algorithms on this site compute ∇I as their first step; some corner detectors deliberately avoid it.",
+      "sourceQuote": "The segment test criterion operates by considering a circle of sixteen pixels",
+      "sourceLocator": "Rosten & Drummond 2006 §2.1",
+      "sourceId": "rosten2006-fast",
       "quoteVerified": true
     },
     {
       "id": "c032",
-      "claim": "harris-corner-detector — Harris response R = det(M) − k tr(M)² built from I_x², I_x I_y, I_y²",
+      "claim": "harris-corner-detector — structure tensor from I_x², I_xI_y, I_y²; R = det(M) − k tr(M)²",
+      "sourceQuote": "R = Det - k Tr 2",
+      "sourceLocator": "Harris & Stephens 1988, corner response",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "shi-tomasi-corner-detector — identical gradient-based structure tensor; response min(λ1, λ2)",
       "sourceQuote": "Two large eigenvalues can represent corners, salt-and-",
       "sourceLocator": "Shi & Tomasi 1994 §4, Eq. (8)",
       "sourceId": "shi-tomasi1994-features",
@@ -185,7 +233,15 @@
     },
     {
       "id": "c034",
-      "claim": "chess-corners — 'samples gradient-derived intensity contrasts on a ring pattern; gradient orientation is used to compute the dominant direction'",
+      "claim": "chess-corners — does not use gradients: the ChESS response combines raw intensities sampled on a 16-point ring (sum, difference and mean responses), and orientation is the ring rotation maximising the sum response (Bennett and Lasenby 2013, §6)",
+      "sourceQuote": "R = sum response − diff response − 16 × mean response.",
+      "sourceLocator": "Bennett & Lasenby 2013 Eq. (4); §6 Orientation labelling",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "fast-corner-detector — no gradients; intensity comparisons on a circle; one reason FAST is faster than Harris",
       "sourceQuote": "The segment test criterion operates by considering a circle of sixteen pixels",
       "sourceLocator": "Rosten & Drummond 2006 §2.1; Table 1",
       "sourceId": "rosten2006-fast",
@@ -193,41 +249,49 @@
     },
     {
       "id": "c036",
-      "claim": "pyramidal-blur-aware-xcorner — computes gradients at each pyramid level; scale selection driven by gradient-based saddle-point measures",
-      "sourceQuote": "The positively-affected pixel is defined as the pixel that the gradient vector",
-      "sourceLocator": "Loy & Zelinsky (ECCV 2002 cache) §2, Fig. 1, orientation/magnitude projection updates",
-      "sourceId": "loy2003-frst",
+      "claim": "pyramidal-blur-aware-xcorner — not gradient-based: x-corner score on blurred intensity samples on a ring at each pyramid level, level chosen by maximising intensity(c, level)/(level+1) (Abeles 2021, Eq. 2)",
+      "sourceQuote": "max     intensity(c, level)/(level + 1)",
+      "sourceLocator": "Abeles 2021 §III-A Eq. (1), §III-B Eq. (2)",
+      "sourceId": "abeles2021-pyramidal",
       "quoteVerified": true
     },
     {
       "id": "c037",
-      "claim": "loy-fast-radial-symmetry — votes along ĝ(p) = g(p)/||g(p)||; positively/negatively affected pixels at distance n accumulate magnitude and orientation contributions per radius",
-      "sourceQuote": "The orientation histogram has 36 bins covering the 360 degree",
-      "sourceLocator": "Lowe 2004 §5 (m, θ equations; 36 bins; σ = 1.5×scale) and §6.1-6.2 (4x4x8 = 128)",
-      "sourceId": "lowe2004-sift",
+      "claim": "loy-fast-radial-symmetry — votes along ĝ(p) = g(p)/‖g(p)‖; positively/negatively affected pixels at distance n accumulate magnitude and orientation contributions per radius",
+      "sourceQuote": "The positively-affected pixel is defined as the pixel that the gradient vector",
+      "sourceLocator": "Loy & Zelinsky (ECCV 2002 cache) §2, Fig. 1",
+      "sourceId": "loy2003-frst",
       "quoteVerified": true
     },
     {
       "id": "c038",
-      "claim": "sift — m(x,y) = sqrt((L_{x+1}−L_{x−1})² + (L_{y+1}−L_{y−1})²), θ = arctan((L_{y+1}−L_{y−1})/(L_{x+1}−L_{x−1})); 36-bin histogram, σ_w = 1.5×σ_keypoint; 4×4 array of 8-bin histograms, 128-D",
-      "sourceQuote": "where x and h are n-dimensional row vectors. We make a linear",
-      "sourceLocator": "Lucas & Kanade 1981 §'Generalization to multiple dimensions'",
-      "sourceId": "lucas1981-lucas-kanade",
+      "claim": "sift — m(x,y), θ(x,y) central-difference formulas; 36-bin histogram, σ_w = 1.5×σ_keypoint; 4×4 array of 8-bin histograms, 128-D",
+      "sourceQuote": "Therefore, the experiments in this paper use a 4x4x8 = 128 element feature vector for each",
+      "sourceLocator": "Lowe 2004 §5 and §6",
+      "sourceId": "lowe2004-sift",
       "quoteVerified": true
     },
     {
       "id": "c039",
-      "claim": "lucas-kanade — gradient enters as per-pixel rate of intensity change w.r.t. displacement and as the outer-product sum forming the n×n coefficient matrix",
-      "sourceQuote": "Each of the estimates is the average of four first differences taken over",
-      "sourceLocator": "Horn & Schunck 1981 §'Estimating the partial derivatives', Fig. 2; Eq. (constraint)",
-      "sourceId": "horn1981-horn-schunck",
+      "claim": "lucas-kanade — gradient as per-pixel rate of intensity change w.r.t. displacement and as outer-product sum forming the n×n coefficient matrix",
+      "sourceQuote": "where x and h are n-dimensional row vectors. We make a linear",
+      "sourceLocator": "Lucas & Kanade 1981, n-dimensional generalisation",
+      "sourceId": "lucas1981-lucas-kanade",
       "quoteVerified": true
     },
     {
       "id": "c040",
-      "claim": "horn-schunck — (E_x, E_y, E_t) estimated as the average of four first differences along parallel edges of a 2×2×2 cube; E_x u + E_y v + E_t = 0",
+      "claim": "horn-schunck — (E_x, E_y, E_t) as the average of four first differences along parallel edges of a 2×2×2 cube; E_x u + E_y v + E_t = 0",
+      "sourceQuote": "Each of the estimates is the average of four first differences taken over",
+      "sourceLocator": "Horn & Schunck 1981, derivative estimation, Fig. 2",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "C. Harris, M. Stephens. A Combined Corner and Edge Detector. Alvey Vision Conference, 1988. Defines the structure tensor directly from image partial derivatives.",
       "sourceQuote": "where the first gradients are approximated by",
-      "sourceLocator": "Harris & Stephens 1988, auto-correlation derivation",
+      "sourceLocator": "Harris & Stephens 1988",
       "sourceId": "harris1988-corner",
       "quoteVerified": true
     },
@@ -260,6 +324,15 @@
       "note": "Follows from D_u I = ∇I·u, maximised at u = ∇I/|∇I| with value |∇I|. Correct; Canny uses the (smoothed) gradient direction as the edge normal estimate."
     },
     {
+      "id": "c004",
+      "claim": "Kernels 'written for application by correlation, (I ⋆ d)(x) = Σ_k d(k) I(x+k), with y pointing down the image; true convolution flips the kernel, which for the antisymmetric central-difference and Sobel kernels negates the result.' Forward difference: 'two-tap stencil with one-pixel spacing, giving I(x+1) − I(x)'; Definition: '∇I is computed by applying a discrete derivative kernel to I'",
+      "sourceQuote": "X = I®(-1,0,1)",
+      "sourceLocator": "Harris & Stephens 1988, first-gradient approximation",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "Checked: under correlation the forward difference gives I(x+1) − I(x), and the central difference, k_x and k_y (y down) have the correct sign. Flipping an antisymmetric kernel equals negating it, so the convolution statement is now exact. The Definition wording is neutral. Correct."
+    },
+    {
       "id": "c005",
       "claim": "Central difference d_x = [−1/2 0 1/2]; 'Symmetric; better approximation of the derivative at the sample point.'",
       "sourceQuote": "additive white Gaussian noise.",
@@ -269,6 +342,15 @@
       "note": "Taylor check: (I(x+1)−I(x−1))/2 = I'(x) + O(h²) vs the forward difference I'(x) + O(h); the value and the 'better approximation at the sample point' claim are correct (sign under the correlation convention, see c004). No source states the kernel; the quote is only Canny's noise model, which is the input relevant to the smoothing trade-off."
     },
     {
+      "id": "c006",
+      "claim": "[Central difference] 'A 1-D kernel, applied along rows for I_x and along columns for I_y.'",
+      "sourceQuote": "X = I®(-1,0,1)",
+      "sourceLocator": "Harris & Stephens 1988, first-gradient approximation",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "Correct now. Harris applies the same 1-D stencil (−1,0,1) along x, and its transpose along y."
+    },
+    {
       "id": "c007",
       "claim": "Sobel k_x = [[−1,0,1],[−2,0,2],[−1,0,1]], k_y = [[−1,−2,−1],[0,0,0],[1,2,1]]",
       "sourceQuote": "Gaussian is separable into n one-dimensional filters.",
@@ -276,6 +358,15 @@
       "sourceId": "canny1986-edge",
       "quoteVerified": true,
       "note": "The standard Sobel coefficients (correlation convention, y down). No listed source states them (Sobel is not cited at all)."
+    },
+    {
+      "id": "c008",
+      "claim": "Separable: k_x = [1,2,1]^T ⊗ [−1,0,1], [−1,0,1] is twice the central difference; likewise k_y = [−1,0,1]^T ⊗ [1,2,1]",
+      "sourceQuote": "X = I®(-1,0,1)",
+      "sourceLocator": "Harris & Stephens 1988, first-gradient approximation",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "Multiplied out: [1,2,1]^T ⊗ [−1,0,1] has rows [−1,0,1], [−2,0,2], [−1,0,1], which is the page's k_x. [−1,0,1]^T ⊗ [1,2,1] has rows [−1,−2,−1], [0,0,0], [1,2,1], which is the page's k_y. [−1,0,1] = 2·[−½,0,½]. All correct."
     },
     {
       "id": "c015",
@@ -294,6 +385,24 @@
       "sourceId": "canny1986-edge",
       "quoteVerified": true,
       "note": "Check: gg^T has rank 1 when g ≠ 0 and rank 0 when g = 0; the entries are correct. Minor: 'rank ≤ 1' is the exact statement. The heading's 'Separability' is not discussed in the section."
+    },
+    {
+      "id": "c020",
+      "claim": "Sobel's [1,2,1] smoothing factor is flat at low frequency and rolls off at high frequency; its derivative factor approximates iω only at low frequency.",
+      "sourceQuote": "X = I®(-1,0,1)",
+      "sourceLocator": "Harris & Stephens 1988",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "Check: [1,2,1]/4 has response (1 + cos ω)/2, which is 1 with zero slope at ω = 0 and 0 at π. [−1,0,1]/2 has response i·sin ω ≈ iω for small ω. Correct."
+    },
+    {
+      "id": "c022",
+      "claim": "The central difference is more accurate than the forward difference (O(h²) versus O(h)); it is the same derivative stencil as Sobel's but without the perpendicular smoothing.",
+      "sourceQuote": "X = I®(-1,0,1)",
+      "sourceLocator": "Harris & Stephens 1988",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "Taylor: (f(x+h) − f(x−h))/2h = f' + O(h²) and (f(x+h) − f(x))/h = f' + O(h). Sobel's derivative factor is [−1,0,1] = 2× the central difference. Correct."
     },
     {
       "id": "c023",
@@ -315,12 +424,12 @@
     },
     {
       "id": "c028",
-      "claim": "The Sobel kernel output for an 8-bit image spans roughly [−4×255, +4×255]",
+      "claim": "The Sobel kernel output for an 8-bit image spans [−4×255, +4×255]",
       "sourceQuote": "Gaussian is separable into n one-dimensional filters.",
       "sourceLocator": "Sec. VII, p. 691",
       "sourceId": "canny1986-edge",
       "quoteVerified": true,
-      "note": "Check: the positive weights of k_x sum to 1+2+1 = 4, so the extremes are ±4·255 = ±1020. Correct (the word 'roughly' can go: these bounds are exact). The quote is only context; no source gives the bound."
+      "note": "Check: the positive weights sum to 4, so the range is exactly ±1020. Correct."
     },
     {
       "id": "c029",
@@ -333,71 +442,15 @@
     },
     {
       "id": "c030",
-      "claim": "atan2(Iy, Ix) is well-defined except at (0,0), where the gradient [direction] is undefined; SIFT orientation binning must guard against zero magnitude.",
+      "claim": "atan2 is well-defined except at (0,0), where the gradient direction is undefined (the gradient is the zero vector); SIFT binning must guard zero magnitude.",
       "sourceQuote": "the smoothed gradient direction",
       "sourceLocator": "Sec. VII, Eq. (46), p. 691",
       "sourceId": "canny1986-edge",
       "quoteVerified": true,
-      "note": "Mathematically correct: the direction is undefined at zero magnitude, as is Canny's n = ∇(G*I)/|∇(G*I)|. Wording: the gradient itself is defined (it is the zero vector); only its direction is undefined. Library atan2(0,0) returns 0 rather than failing. The SIFT part has no SIFT source listed."
+      "note": "Correct now."
     }
   ],
   "findings": [
-    {
-      "id": "c003",
-      "claim": "edges, corners, texture descriptors, optical flow, and calibration target detectors are all built on I_x and I_y",
-      "location": "Definition, para 2",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No listed source makes this sweeping claim; the page itself contradicts it (FAST bullet: 'does not use gradients directly').",
-      "proposedFix": "Soften to 'many edge, corner, descriptor and flow methods' or cite a survey source.",
-      "resolution": null
-    },
-    {
-      "id": "c004",
-      "claim": "Forward difference ... one-pixel support. d_x = [0 -1 1], d_y = [0; -1; 1], 'convolved row-wise'",
-      "location": "Discrete derivative kernels: Forward difference",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Check: the page says the kernel is convolved. True convolution flips the kernel: (I*d)(x) = Σ_k d(k) I(x−k) = −I(x) + I(x−1), i.e. the negated backward difference. The kernel gives the forward difference I(x+1)−I(x) only under correlation. The same convention applies to the central-difference, Sobel and k_y kernels below, which have the correlation sign (and k_y assumes y points down). 'One-pixel support' is also inaccurate: it is a two-tap stencil with one-pixel spacing. No source covers the kernels.",
-      "proposedFix": "State that the kernels are applied by correlation (or flip them for convolution), state the y-down convention, and say 'two-tap, one-pixel spacing'.",
-      "resolution": null
-    },
-    {
-      "id": "c006",
-      "claim": "[Central difference] 'Not separable as a 2-D kernel but used column- or row-wise.'",
-      "location": "Discrete derivative kernels: Central difference",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "A 1×3 (or 3×1) kernel is a rank-1 outer product and is trivially separable. The 2-D extension used in practice, e.g. [1,2,1]^T ⊗ [−1,0,1] (Sobel), is separable too. The statement is wrong or meaningless. No source.",
-      "proposedFix": "Delete the sentence, or say: '1-D kernel; applied along rows for I_x and along columns for I_y.'",
-      "resolution": null
-    },
-    {
-      "id": "c008",
-      "claim": "Sobel 'Separable: k_x = k_s ⊗ d_x where k_s = [1, 2, 1]^T is a binomial smoother.'",
-      "location": "Discrete derivative kernels: Sobel",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Check: with d_x = the central difference defined just above ([−1/2,0,1/2]), [1,2,1]^T ⊗ d_x = [[−0.5,0,0.5],[−1,0,1],[−0.5,0,0.5]] = k_x/2. With the forward difference [0,−1,1] it gives [[0,−1,1],[0,−2,2],[0,−1,1]], which is not Sobel. The factorisation as written holds only for d_x = [−1,0,1], which the page never defines.",
-      "proposedFix": "Write k_x = [1,2,1]^T ⊗ [−1,0,1] (= 2·[1,2,1]^T ⊗ the central difference).",
-      "resolution": null
-    },
     {
       "id": "c009",
       "claim": "The Scharr kernel is a 3×3 optimised variant of Sobel with improved rotational isotropy.",
@@ -427,48 +480,6 @@
       "resolution": null
     },
     {
-      "id": "c012",
-      "claim": "I_x^(σ) = I * ∂_x G_σ = I * G_σ * d_x, 'By the commutativity of convolution and differentiation'",
-      "location": "Gradient of a Gaussian",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "Because of the associativity of convolution, we can first",
-      "sourceLocator": "Sec. VII, after Eq. (48), p. 691",
-      "sourceId": "canny1986-edge",
-      "quoteVerified": true,
-      "note": "The first equality (I * ∂_xG = ∂_x(G*I)) is right. Canny attributes it to the associativity of convolution (differentiation as convolution with a derivative operator), not to 'commutativity of convolution and differentiation'. The second equality is exact only when d_x is the continuous derivative operator. With d_x the discrete kernel defined above, G_σ * d_x only approximates ∂_xG_σ.",
-      "proposedFix": "Write I * ∂_xG_σ = ∂_x(G_σ * I) ≈ (I * G_σ) * d_x, and cite associativity of convolution (Canny 1986 §VII).",
-      "resolution": null
-    },
-    {
-      "id": "c016",
-      "claim": "For edge detection and oriented descriptor computation the gradient direction is taken modulo π (unsigned orientation) ... For optical flow and other vector-field applications the full 2π range is retained.",
-      "location": "Gradient direction",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "The orientation histogram has 36 bins covering the 360 degree",
-      "sourceLocator": "Lowe 2004 §5 (orientation assignment)",
-      "sourceId": "lowe2004-sift",
-      "quoteVerified": true,
-      "note": "The page says oriented descriptor computation takes the direction modulo π (unsigned). SIFT, which the page itself cites below, uses signed orientation over the full 360°. Canny's edge normal n = ∇(G*I)/|∇(G*I)| is also signed. The 'optical flow keeps 2π' part has no source; flow methods use I_x, I_y, not the angle.",
-      "proposedFix": "Say that unsigned (mod π) orientation is a per-method choice (e.g. HOG) and that SIFT uses the signed 360° direction; drop the optical-flow clause.",
-      "resolution": null
-    },
-    {
-      "id": "c020",
-      "claim": "The Sobel kernel has a flat frequency response over low frequencies but rolls off at high frequencies.",
-      "location": "Numerical Concerns: Discretization error",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No source. A derivative filter cannot have a flat response. Derivation: Sobel_x frequency response ∝ i·sin(ω_x)·(1+cos ω_y). The derivative factor ≈ iω_x only at low frequency (it peaks at π/2 and falls to 0 at Nyquist). The perpendicular smoothing factor is flat near 0 and rolls off to 0 at π. The sentence is right only about the smoothing factor.",
-      "proposedFix": "Rewrite: 'Sobel's [1,2,1] smoothing factor is flat at low frequency and rolls off at high frequency; its derivative factor approximates iω only at low frequency.' Or cite a source.",
-      "resolution": null
-    },
-    {
       "id": "c021",
       "claim": "The Scharr kernel minimises the angular error in the frequency domain.",
       "location": "Numerical Concerns: Discretization error",
@@ -483,48 +494,6 @@
       "resolution": null
     },
     {
-      "id": "c022",
-      "claim": "The central-difference kernel has better theoretical accuracy but no built-in smoothing.",
-      "location": "Numerical Concerns: Discretization error",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Read in context as a comparison with Sobel/Scharr: Sobel's derivative axis is exactly the (doubled) central difference [−1,0,1], so its derivative accuracy along the axis is identical. Central difference is O(h²) more accurate only than the forward difference. No source.",
-      "proposedFix": "Say 'more accurate than the forward difference (O(h²) vs O(h)); same derivative stencil as Sobel but without the perpendicular smoothing'.",
-      "resolution": null
-    },
-    {
-      "id": "c024",
-      "claim": "Pre-smoothing is mandatory before differentiation ... computing ∇(G_σ * I) with σ ≥ 0.5 pixels is the minimum viable preprocessing.",
-      "location": "Numerical Concerns: Pre-smoothing",
-      "verdict": "not-in-source",
-      "category": "constant",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The σ ≥ 0.5 px threshold appears in no listed source. 'Mandatory' also conflicts with the page's own Sobel/Scharr kernels (built-in perpendicular smoothing) and with SIFT using raw central differences on L (already a Gaussian-blurred level). Canny argues for Gaussian smoothing but gives no minimum σ.",
-      "proposedFix": "Drop the threshold or cite it; soften 'mandatory' to 'recommended for noisy images'.",
-      "resolution": null
-    },
-    {
-      "id": "c025",
-      "claim": "Multi-scale detectors (scale-space methods) compute ∇I at several values of σ and select the response scale that maximizes a scale-normalized measure.",
-      "location": "Numerical Concerns: Scale selection",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "canny1986-edge",
-      "quoteVerified": null,
-      "note": "No listed source supports scale-normalized maxima (Lindeberg-style selection is not cited). Canny's multi-width scheme is a different mechanism: it chooses between operator widths using local noise estimates and 'feature synthesis' ('Instead we use a \"feature synthesis\" approach.', Sec. VIII).",
-      "proposedFix": "Cite a scale-space source (e.g. Lindeberg), or describe it as one of several multi-scale strategies.",
-      "resolution": null
-    },
-    {
       "id": "c027",
       "claim": "Even though I_x and I_y are computed at integer pixel positions, they are used downstream (Lucas-Kanade, subpixel corner refinement) as if derivatives of a continuous interpolated function; the interpolation model is implicit and depends on the kernel.",
       "location": "Numerical Concerns: Sub-pixel interpretation",
@@ -536,48 +505,6 @@
       "quoteVerified": null,
       "note": "No listed source.",
       "proposedFix": "Cite a source or keep as an editorial remark.",
-      "resolution": null
-    },
-    {
-      "id": "c033",
-      "claim": "shi-tomasi-corner-detector — identical structure tensor; response min(λ1, λ2)",
-      "location": "Where it appears",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "of (In + In+8 ) − (In+4 + In+12 ) should be very large when sam-",
-      "sourceLocator": "Bennett & Lasenby 2013 §3, Eq. (1); §6 Orientation labelling",
-      "sourceId": "bennett2013-chess",
-      "quoteVerified": true,
-      "note": "The page says ChESS samples 'gradient-derived intensity contrasts' and uses 'gradient orientation' for the dominant direction. In fact ChESS computes no gradient. The sum, diff and mean responses (Eqs. 1-4, R = SR − DR − 16·MR) combine raw intensities I_n sampled on a 16-point radius-5 ring. Orientation comes from 'the sampling ring at which the sum response is maximal, each' feature (§6), giving one of eight orientation labels, not from the gradient angle.",
-      "proposedFix": "Rewrite: 'chess-corners — does not use gradients: the ChESS response combines raw intensities sampled on a 16-point ring (sum/diff/mean responses), and orientation is the ring rotation maximising the sum response.' Or move it next to the FAST bullet as a non-gradient contrast.",
-      "resolution": null
-    },
-    {
-      "id": "c035",
-      "claim": "fast-corner-detector — does not use gradients directly; pixel-intensity comparisons on a circle ... one reason FAST is faster than Harris",
-      "location": "Where it appears",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "return (v1 -µ)*(v3 -µ) + (v2 -µ)*(v4 -µ)",
-      "sourceLocator": "Abeles 2021 §III-A Eq. (1); §III-B Eq. (2)",
-      "sourceId": "abeles2021-pyramidal",
-      "quoteVerified": true,
-      "note": "The page says the detector computes gradients at each pyramid level and that scale selection is driven by 'gradient-based saddle-point measures'. In fact the x-corner intensity is the xscore of Gaussian-blurred intensity samples on a circle (Eq. 1), with no gradient. The level is selected by maximising intensity(c, level)/(level + 1) (Eq. 2, 'localization maximizes resolution and intensity:'). Orientation comes from spoke line integrals. Gradients appear only in prior work the paper surveys.",
-      "proposedFix": "Rewrite: 'pyramidal-blur-aware-xcorner — not gradient-based: an x-corner score on ring samples at each pyramid level, with the level chosen by max intensity/(level+1).' Or drop it from this list.",
-      "resolution": null
-    },
-    {
-      "id": "c041",
-      "claim": "C. Harris, M. Stephens. A Combined Corner and Edge Detector. Alvey Vision Conference, 1988. Defines the structure tensor directly from image partial derivatives.",
-      "location": "References",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Not a registered or cached source of this page.",
-      "proposedFix": "Add to sources.references if registered.",
       "resolution": null
     },
     {
@@ -621,8 +548,22 @@
       "note": "Not cached; no listed source cites it.",
       "proposedFix": "Register and cache the dissertation, or cite a secondary source.",
       "resolution": null
+    },
+    {
+      "id": "c046",
+      "claim": "HOG takes the gradient direction modulo π (unsigned orientation)",
+      "location": "Gradient direction",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "No HOG source is cached or linked.",
+      "proposedFix": "Cite the HOG paper or drop the example.",
+      "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "Batch 10: first pass"
+  "runNote": "Batch 10: first pass, two fix rounds, final check"
 }

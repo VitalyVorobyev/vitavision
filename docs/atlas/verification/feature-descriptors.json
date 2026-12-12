@@ -3,7 +3,7 @@
   "kind": "concept",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "3ddfb84e3b9a7291b0f45343c8965c47a679768cd715fff7c509ae539aa4815f",
+  "pageHash": "c41a79da0710a306829518fff4327c15d90e9a1dbb1897360f19a00ad1a13882",
   "sources": [
     {
       "id": "lowe2004-sift",
@@ -46,12 +46,12 @@
       "cacheHash": "1b2018118468edf9f29fea42ad1cf9579ff3cd63a7c4e836bfc18d16cacd95b7"
     }
   ],
-  "status": "verified-with-findings",
+  "status": "verified",
   "counts": {
-    "match": 45,
-    "derived": 2,
-    "mismatch": 6,
-    "not-in-source": 4,
+    "match": 51,
+    "derived": 5,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 0
   },
   "matches": [
@@ -68,6 +68,14 @@
       "claim": "the invariance goal is that ||phi(I1) - phi(I2)|| is small when I1 and I2 depict the same physical point under viewpoint change, illumination change, or noise",
       "sourceQuote": "to compute a descriptor for the local image region that is highly distinctive yet is as invariant",
       "sourceLocator": "Lowe 2004, §6 opening paragraph",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Gradient-orientation-histogram descriptors (SIFT, HOG) accumulate image gradient directions into spatial bins and normalize the histogram vector (SIFT: the whole descriptor; HOG: each overlapping block) to remove contrast variation.",
+      "sourceQuote": "the vector is normalized to unit length",
+      "sourceLocator": "Lowe 2004, §6.1",
       "sourceId": "lowe2004-sift",
       "quoteVerified": true
     },
@@ -124,6 +132,14 @@
       "claim": "each element clamped to 0.2 to suppress nonlinear illumination effects",
       "sourceQuote": "However, non-linear illumination changes can also occur due to camera saturation or due to",
       "sourceLocator": "Lowe 2004, §6.1",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "The 4x4x8 configuration was determined by an experimental sweep over descriptor widths and orientation counts; on hard viewpoint changes, more orientations or a larger grid can hurt matching by making the descriptor more sensitive to distortion (in some simpler cases 5x5 and larger arrays still improved slightly).",
+      "sourceQuote": "(from already high levels) with 5x5 and higher descriptor sizes.",
+      "sourceLocator": "Lowe 2004, §6.2 Descriptor testing, Figure 8",
       "sourceId": "lowe2004-sift",
       "quoteVerified": true
     },
@@ -192,9 +208,25 @@
       "quoteVerified": true
     },
     {
+      "id": "c021",
+      "claim": "HOG's constraint is inverted — any significant Gaussian smoothing before gradient computation damages performance.",
+      "sourceQuote": "any significant degree of smoothing before calculating gra-",
+      "sourceLocator": "Dalal & Triggs 2005, §6.7 Discussion",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
       "id": "c022",
       "claim": "Both SIFT and HOG L2-normalize, clip each element at 0.2, then renormalize. The clip threshold was determined experimentally for L2-normalized float descriptors",
       "sourceQuote": "The value of 0.2 was determined experimentally using images containing differing",
+      "sourceLocator": "Lowe 2004, §6.1",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "it suppresses large gradient magnitudes caused by camera saturation or by illumination that affects differently oriented 3D surfaces unequally, without discarding orientation information",
+      "sourceQuote": "However, non-linear illumination changes can also occur due to camera saturation or due to",
       "sourceLocator": "Lowe 2004, §6.1",
       "sourceId": "lowe2004-sift",
       "quoteVerified": true
@@ -264,6 +296,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c035",
+      "claim": "Use the descriptor's native metric.",
+      "sourceQuote": "BRIEF for description and the Hamming distance as the metric for matching.",
+      "sourceLocator": "Calonder 2010, §3",
+      "sourceId": "calonder2010-brief",
+      "quoteVerified": true
+    },
+    {
       "id": "c037",
       "claim": "BRIEF encodes a Gaussian-smoothed patch of size S x S ... tau(p; x, y) := 1 if p(x) < p(y), 0 otherwise, where p(x) is the smoothed intensity at location x",
       "sourceQuote": "where p(x) is the pixel intensity in a smoothed version of p",
@@ -300,6 +340,14 @@
       "claim": "The pixel-pair offset table is drawn once from a zero-mean isotropic Gaussian with variance sigma^2 = S^2/25",
       "sourceQuote": "The tests are sampled from an isotropic",
       "sourceLocator": "Calonder 2010, §3.2 G II (PDF p.5: Gaussian(0, S²/25), σ² = S²/25)",
+      "sourceId": "calonder2010-brief",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "which holds a small advantage over the other random sampling geometries in most cases and clearly beats a regular polar layout",
+      "sourceQuote": "with G II enjoying a small advantage",
+      "sourceLocator": "Calonder 2010, §3.2, Fig. 3",
       "sourceId": "calonder2010-brief",
       "quoteVerified": true
     },
@@ -434,150 +482,36 @@
       "sourceId": "calonder2010-brief",
       "quoteVerified": true,
       "note": "128 elements (Lowe §6.1) x 4 bytes/float (the storage convention Calonder uses) = 512 bytes. Correct under that assumption; Lowe states no storage size."
-    }
-  ],
-  "findings": [
-    {
-      "id": "c003",
-      "claim": "Gradient-orientation-histogram descriptors (SIFT, HOG) accumulate image gradient directions into spatial bins and normalize each bin block to remove contrast variation.",
-      "location": "Definition, paragraph after the definition block",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "the vector is normalized to unit length",
-      "sourceLocator": "Lowe 2004, §6.1",
-      "sourceId": "lowe2004-sift",
-      "quoteVerified": true,
-      "note": "Page says each bin block is normalized for both SIFT and HOG. Per-block normalization is HOG's scheme (Dalal & Triggs §6.4); SIFT normalizes the whole 128-element vector once (then clips at 0.2 and renormalizes), not per block.",
-      "proposedFix": "\"... and normalize the histogram vector (SIFT: the whole descriptor; HOG: each overlapping block) to remove contrast variation.\"",
-      "resolution": null
-    },
-    {
-      "id": "c011",
-      "claim": "The 4 x 4 x 8 configuration was determined by an experimental sweep over descriptor widths and orientation counts; configurations beyond it degrade performance due to increased sensitivity to geometric distortion.",
-      "location": "Mathematical Description > SIFT descriptor",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "(from already high levels) with 5x5 and higher descriptor sizes.",
-      "sourceLocator": "Lowe 2004, §6.2 Descriptor testing, Figure 8",
-      "sourceId": "lowe2004-sift",
-      "quoteVerified": true,
-      "note": "The sweep is correct (Figure 8, varying r and n). But the page states categorically that configurations beyond 4x4x8 degrade performance; the source says larger descriptors 'can actually hurt matching' in the hard 50-degree-tilt + 4% noise case, while 'in some simpler cases discrimination continued to improve ... with 5x5 and higher descriptor sizes'.",
-      "proposedFix": "\"... on hard viewpoint changes, more orientations or a larger grid can hurt matching by increasing sensitivity to distortion (in easier cases 5x5 and larger still improved slightly).\"",
-      "resolution": null
-    },
-    {
-      "id": "c021",
-      "claim": "HOG's constraint is inverted — any Gaussian smoothing before gradient computation damages performance.",
-      "location": "Numerical Concerns > Patch-smoothing consistency",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "any significant degree of smoothing before calculating gra-",
-      "sourceLocator": "Dalal & Triggs 2005, §6.7 Discussion",
-      "sourceId": "dalal2005-hog",
-      "quoteVerified": true,
-      "note": "Page says 'any' smoothing damages performance; source says 'any significant degree of smoothing' (and §6.2 'smoothing damages it significantly', with σ=0.5 among the tested scales). Overstated.",
-      "proposedFix": "\"... any significant Gaussian smoothing before gradient computation damages performance.\"",
-      "resolution": null
-    },
-    {
-      "id": "c023",
-      "claim": "it suppresses large gradient magnitudes from specular reflections or shadow boundaries without discarding orientation information",
-      "location": "Numerical Concerns > Histogram normalization and clamping",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "lowe2004-sift",
-      "quoteVerified": null,
-      "note": "The 'without discarding orientation information' part matches Lowe §6.1 ('less likely to affect the gradient orientations'), but the causes named by Lowe are camera saturation and illumination changes affecting 3D surfaces of differing orientation; 'specular reflections or shadow boundaries' appear in no listed source.",
-      "proposedFix": "Replace the causes with Lowe's: \"... large gradient magnitudes caused by camera saturation or by illumination that affects differently oriented 3D surfaces unequally ...\"",
-      "resolution": null
-    },
-    {
-      "id": "c024",
-      "claim": "It does not transfer to L1 or RootSIFT normalizations.",
-      "location": "Numerical Concerns > Histogram normalization and clamping",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No listed source discusses RootSIFT or the transferability of the 0.2 threshold to L1 normalization. (Dalal & Triggs only report that L1-sqrt performs as well as L2-Hys and L1-norm 5% worse.)",
-      "proposedFix": "Remove, or cite a source that makes the claim.",
-      "resolution": null
     },
     {
       "id": "c033",
-      "claim": "BRIEF-32 is 32 bytes — a 4–16x storage reduction.",
-      "location": "Numerical Concerns > Dimensionality and distance metric",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "storage and are therefore at least four times bigger.",
-      "sourceLocator": "Calonder 2010, §4 Recognition Rate as a Function of Descriptor Size",
+      "claim": "BRIEF-32 is 32 bytes — a 16x storage reduction relative to 4-byte-float SIFT.",
+      "sourceQuote": "(assuming 4 bytes/float)",
+      "sourceLocator": "Calonder 2010, Fig. 8 caption; BRIEF-k = k bytes (§3)",
       "sourceId": "calonder2010-brief",
       "quoteVerified": true,
-      "note": "From the page's own figures, 512 bytes / 32 bytes = 16x, not a 4–16x range. The 4x lower bound has no basis in the sources: the only 'four times' in Calonder compares 256-byte SURF with 64-byte BRIEF-64. A 4x figure would need SIFT stored as 1 byte/element (128 bytes), which no listed source states.",
-      "proposedFix": "\"BRIEF-32 is 32 bytes — a 16x storage reduction relative to 4-byte-float SIFT.\"",
-      "resolution": null
-    },
-    {
-      "id": "c035",
-      "claim": "Mixing metric and descriptor type produces meaningless distances and catastrophic matching failure.",
-      "location": "Numerical Concerns > Dimensionality and distance metric",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Plausible engineering remark, but no listed source states it.",
-      "proposedFix": "Soften to a plain statement (\"use the descriptor's native metric\") or remove 'catastrophic'.",
-      "resolution": null
+      "note": "Fixed. Check: 128 x 4 bytes = 512; 512 / 32 = 16. Correct."
     },
     {
       "id": "c036",
-      "claim": "BRIEF's smoothing kernel and pixel-pair offset table must be identical at test-pattern generation and at descriptor computation; a mismatch silently degrades all matches.",
-      "location": "Numerical Concerns > Patch-smoothing consistency",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No listed source states this. It is also conceptually muddled: BRIEF's test pattern is drawn at random (§3.2), independent of any smoothing kernel, so there is no smoothing step 'at test-pattern generation'. The real requirement is that descriptors being compared were computed with the same test pattern and smoothing.",
-      "proposedFix": "\"Descriptors are comparable only if computed with the same test pattern and the same smoothing kernel.\" Attribute as an implementation convention, or remove.",
-      "resolution": null
-    },
-    {
-      "id": "c042",
-      "claim": "which outperforms four alternative sampling geometries empirically",
-      "location": "Mathematical Description > BRIEF",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "with G II enjoying a small advantage",
-      "sourceLocator": "Calonder 2010, §3.2, Fig. 3",
+      "claim": "Descriptors are comparable only if computed with the same test pattern and the same smoothing kernel (an implementation convention).",
+      "sourceQuote": "Choosing a set of nd (x, y)-location pairs uniquely defines a set of binary tests.",
+      "sourceLocator": "Calonder 2010, §3, Eqs. (1)-(2)",
       "sourceId": "calonder2010-brief",
       "quoteVerified": true,
-      "note": "Page says G II outperforms the four alternatives. Source: the regular G V 'loses out' clearly, but G II has only 'a small advantage over the other three in most cases' (G I, G III, G IV). Overstated.",
-      "proposedFix": "\"... which holds a small advantage over the other random sampling geometries in most cases and clearly beats a regular polar layout.\"",
-      "resolution": null
+      "note": "Fixed. It follows from Eqs. (1)-(2): each bit depends on the chosen (x_i, y_i) pair and on the smoothed patch p, so changing the pattern or the kernel changes what each bit means. Correct; the 'implementation convention' label is accurate (no source states it explicitly)."
     },
     {
       "id": "c046",
-      "claim": "executable as a single hardware POPCNT instruction",
-      "location": "Mathematical Description > BRIEF",
-      "verdict": "mismatch",
-      "category": "other",
+      "claim": "computable with XOR and hardware POPCNT instructions (four 64-bit words for BRIEF-32)",
       "sourceQuote": "driven almost to zero using the POPCNT instruction from SSE4.2 [10]. Because",
       "sourceLocator": "Calonder 2010, §4 Estimating Speed",
       "sourceId": "calonder2010-brief",
       "quoteVerified": true,
-      "note": "Source says matching times could 'in theory at least' be driven near zero with POPCNT, and that the authors did not use it (SSE2/SSE4.1 instead). POPCNT operates on at most 64 bits, so a 256-bit BRIEF-32 distance needs four POPCNTs plus XORs/adds, not a single instruction.",
-      "proposedFix": "\"... computable with a few XOR and hardware POPCNT instructions (four 64-bit words for BRIEF-32).\"",
-      "resolution": null
+      "note": "Fixed. 256 bits / 64-bit POPCNT width = 4 words; correct. The source names POPCNT (SSE4.2) as able to drive matching time 'almost to zero' in theory; the 64-bit width is not stated in the source but is the instruction's operand size."
     }
   ],
+  "findings": [],
   "omissions": [],
-  "runNote": "Batch 10: first pass"
+  "runNote": "Batch 10: first pass, two fix rounds, final check"
 }

@@ -3,7 +3,7 @@
   "kind": "concept",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "2ed775806ea04b0dffaa9562c11b80517def6d24dc4606c0fb948248a49499dd",
+  "pageHash": "e05de880a7c481f2c126956b91d0017638685c7d1afaea6542a4c674ae908e15",
   "sources": [
     {
       "id": "crow1984-summed-area",
@@ -58,10 +58,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 24,
-    "derived": 3,
-    "mismatch": 7,
-    "not-in-source": 7,
+    "match": 29,
+    "derived": 4,
+    "mismatch": 0,
+    "not-in-source": 3,
     "unverifiable": 0
   },
   "matches": [
@@ -138,6 +138,22 @@
       "quoteVerified": true
     },
     {
+      "id": "c010",
+      "claim": "using it to evaluate Haar-like features for face detection at every scale and position in constant time: four reads per rectangle sum, six to nine per feature",
+      "sourceQuote": "be computed in six array references, eight in the case of",
+      "sourceLocator": "Sec. 2.1, p.3",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Later uses such as SURF's box filters and ORB's patch smoothing (proposed in BRIEF) build on that 2001 reintroduction",
+      "sourceQuote": "cept of integral images, as deﬁned by [23].",
+      "sourceLocator": "Sec. 2, p.4 ([23] = Viola-Jones)",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
       "id": "c012",
       "claim": "the table itself, and the four-corner sum, are Crow's",
       "sourceQuote": "sufficient to take a sum and two differences of values from",
@@ -178,6 +194,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c017",
+      "claim": "In row-major order the accumulators s(., y) form one row-length buffer; Crow's scanline variant instead keeps only a running row sum and adds it to the entry below.",
+      "sourceQuote": "pixel intensity to the sum for the scanline then adding that to",
+      "sourceLocator": "Sec. 3.0, p.210",
+      "sourceId": "crow1984-summed-area",
+      "quoteVerified": true
+    },
+    {
       "id": "c019",
       "claim": "The cost is independent of (x2 - x1) and (y2 - y1), which is what makes box-filter convolutions at multiple scales practical on a CPU.",
       "sourceQuote": "but instead can apply such ﬁlters of any size at exactly",
@@ -194,10 +218,26 @@
       "quoteVerified": true
     },
     {
+      "id": "c025",
+      "claim": "which Viola and Jones use to variance-normalise each sub-window; during scanning the normalisation is applied by rescaling the feature values rather than the pixels.",
+      "sourceQuote": "achieved by post-multiplying the feature values rather than",
+      "sourceLocator": "Sec. 5, Image Processing, p.6",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true
+    },
+    {
       "id": "c030",
       "claim": "The recurrence requires the sentinels II(-1, y) = 0 and s(x, -1) = 0.",
       "sourceQuote": "the integral image can be computed in",
       "sourceLocator": "Sec. 2.1, p.3 ('(where s(x,y) is the cumulative row sum, s(x,-1) = 0, and ii(-1,y) = 0)'; symbols read from PDF page 3)",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "viola-jones-detector: each two-, three-, or four-rectangle Haar feature over a 24 x 24 sub-window is retrieved in six, eight or nine reads (four per rectangle sum) regardless of rectangle size",
+      "sourceQuote": "be computed in six array references, eight in the case of",
+      "sourceLocator": "Sec. 2.1, p.3",
       "sourceId": "viola2001-detector",
       "quoteVerified": true
     },
@@ -243,7 +283,7 @@
     },
     {
       "id": "c039",
-      "claim": "brief: integral-image box filtering is a fast approximation to the Gaussian patch smoothing that precedes the binary tests, the step that dominates BRIEF's descriptor-computation time",
+      "claim": "brief: BRIEF suggests integral-image box filtering as a fast approximation to the Gaussian patch smoothing that precedes the binary tests, the step that dominates BRIEF's descriptor-computation time.",
       "sourceQuote": "the most CPU time with smoothing, approximate smoothing techniques based on",
       "sourceLocator": "Sec. 5 (timings), p.13",
       "sourceId": "calonder2010-brief",
@@ -251,7 +291,7 @@
     },
     {
       "id": "c040",
-      "claim": "orb: reads 5 x 5 sub-window mean intensities from an integral image for its steered binary tests",
+      "claim": "orb: reads 5 x 5 sub-window mean intensities from an integral image for its steered binary tests.",
       "sourceQuote": "where each test point is a 5 × 5 sub-",
       "sourceLocator": "Sec. 4, p.3 ('smoothing is achieved using an integral image, where each test point is a 5 x 5 sub-window of a 31 x 31 pixel patch')",
       "sourceId": "rublee2011-orb",
@@ -285,124 +325,21 @@
       "sourceId": "crow1984-summed-area",
       "quoteVerified": true,
       "note": "Check: (2^32 - 1)/255 = 16,843,009 pixels; sqrt = 4104. Correct. Consistent with Crow's 8 + 20 = 28 bits for 1024 x 1024."
-    }
-  ],
-  "findings": [
-    {
-      "id": "c010",
-      "claim": "using it to evaluate Haar-like features for face detection at every scale and position in four reads",
-      "location": "## Origin and naming",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "be computed in six array references, eight in the case of",
-      "sourceLocator": "Sec. 2.1, p.3",
-      "sourceId": "viola2001-detector",
-      "quoteVerified": true,
-      "note": "Page: a Haar-like feature is evaluated in four reads. Source: one rectangle sum takes four references; two-, three- and four-rectangle features take six, eight and nine references respectively.",
-      "proposedFix": "'...using it to evaluate Haar-like features at every scale and position in constant time: four reads per rectangle sum, six to nine per feature.'",
-      "resolution": null
-    },
-    {
-      "id": "c011",
-      "claim": "Every later computer-vision use - SURF's box filters, BRIEF's patch smoothing, sliding-window detectors - descends from that 2001 reintroduction",
-      "location": "## Origin and naming",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "the most CPU time with smoothing, approximate smoothing techniques based on",
-      "sourceLocator": "Sec. 5 (timings), p.13",
-      "sourceId": "calonder2010-brief",
-      "quoteVerified": true,
-      "note": "SURF part is supported (SURF: 'the concept of integral images, as defined by [23]', [23] = Viola-Jones). BRIEF part is not: BRIEF smooths with Gaussian kernels and only suggests integral-image smoothing as a possible future speed-up; it is ORB that adopts integral-image smoothing for BRIEF-style tests. The universal 'every later use' is not checkable against the sources.",
-      "proposedFix": "Replace 'BRIEF's patch smoothing' with 'ORB's patch smoothing (proposed in BRIEF)' and soften 'Every later use' to 'Later uses such as ...'.",
-      "resolution": null
-    },
-    {
-      "id": "c017",
-      "claim": "These two recurrences traverse the image once in row-major order ... No temporary buffer larger than one column is required.",
-      "location": "## Construction by two-pass recurrence",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "entry by maintaining a sum of intensities along a scanline.",
-      "sourceLocator": "Sec. 3.0, p.210",
-      "sourceId": "crow1984-summed-area",
-      "quoteVerified": true,
-      "note": "Check: with VJ's recurrences s(x,y) = s(x,y-1) + I(x,y) traversed row-major (y outer, x inner), s(x,y-1) must be kept for every x of the previous row, i.e. a buffer of W entries (one row), not one column. Only column-major traversal makes s a scalar. Crow's scanline variant (running row sum added to the entry below) needs just a scalar in row-major order.",
-      "proposedFix": "'In row-major order the accumulators s(., y) form one row-length buffer (or none, using Crow's variant II(x,y) = II(x,y-1) + running row sum).'",
-      "resolution": null
-    },
-    {
-      "id": "c020",
-      "claim": "Sums over 45-degree-tilted rectangles - required by SURF and the rotated-rectangle Haar features - use a rotated integral image II_R",
-      "location": "## Rotated integral images",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "over any upright, rectangular area, independent of its size.",
-      "sourceLocator": "Sec. 2, p.4",
-      "sourceId": "bay2006-surf",
-      "quoteVerified": true,
-      "note": "Page: SURF requires 45-degree rotated integral images. Source: SURF uses the ordinary integral image for upright rectangles only; its box filters and its x/y Haar wavelets (Sec. 4.1, 'Only six operations are needed to compute the response in x or y direction') are axis-aligned. Viola-Jones features are only 'vertical, horizontal, and diagonal' (the diagonal being the axis-aligned four-rectangle checker), so the rotated-rectangle Haar features come from a work not cited on this page.",
-      "proposedFix": "Drop 'SURF'; attribute rotated-rectangle Haar features and the rotated table to their originating paper (register it as a source) or mark the subsection as an extension not covered by the cited sources.",
-      "resolution": null
-    },
-    {
-      "id": "c021",
-      "claim": "II_R(x, y) = sum_{|x' - x| <= y - y', y' <= y} I(x', y')",
-      "location": "## Rotated integral images, display equation",
-      "verdict": "not-in-source",
-      "category": "equation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No listed source defines a rotated integral image. The formula is self-consistent (sums the upward-opening 45-degree triangle with apex at (x,y)), but needs its originating citation.",
-      "proposedFix": "Cite the originating paper for the rotated summed-area table or remove the subsection.",
-      "resolution": null
-    },
-    {
-      "id": "c022",
-      "claim": "A sum over a 45-degree-rotated rectangle then reduces to a small fixed number of reads of II_R, keeping tilted features as cheap as axis-aligned ones.",
-      "location": "## Rotated integral images",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Not stated in any cited source.",
-      "proposedFix": "Cite with c021 or remove.",
-      "resolution": null
-    },
-    {
-      "id": "c025",
-      "claim": "which Viola and Jones use to variance-normalise each detection sub-window before feature evaluation",
-      "location": "## Higher-order tables",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "achieved by post-multiplying the feature values rather than",
-      "sourceLocator": "Sec. 5, Image Processing, p.6",
-      "sourceId": "viola2001-detector",
-      "quoteVerified": true,
-      "note": "Page: normalisation precedes feature evaluation. Source: training sub-windows are variance-normalised, but during scanning the normalisation is applied after feature evaluation by scaling the feature values, not the pixels.",
-      "proposedFix": "'...to variance-normalise each sub-window; during scanning the normalisation is applied by rescaling the feature values rather than the pixels.'",
-      "resolution": null
     },
     {
       "id": "c027",
-      "claim": "The squared integral image reaches 255^2 WH and overflows a 32-bit accumulator at roughly 660 x 660 pixels",
-      "location": "# Numerical Concerns, Accumulator magnitude",
-      "verdict": "mismatch",
-      "category": "derivation",
+      "claim": "The squared integral image reaches 255^2 WH and overflows a 32-bit accumulator at roughly 257 x 257 pixels (about 66 000 pixels)",
       "sourceQuote": "then a 1024 by 1024 entry table could require entries as long",
       "sourceLocator": "Sec. 3.0, p.210",
       "sourceId": "crow1984-summed-area",
       "quoteVerified": true,
-      "note": "Arithmetic error. (2^32 - 1)/255^2 = 4,294,967,295/65,025 = 66,051 pixels; sqrt = 257. So a 32-bit unsigned squared table can overflow at roughly 257 x 257 pixels, not 660 x 660 (660^2 x 65,025 = 2.8e10 >> 4.3e9). The conclusion (64-bit needed at any practical resolution) still holds.",
-      "proposedFix": "Replace 'roughly 660 x 660 pixels' with 'roughly 257 x 257 pixels (about 66 000 pixels)'.",
-      "resolution": null
-    },
+      "note": "Fixed. Check: (2^32 - 1)/255^2 = 4,294,967,295/65,025 = 66,051 pixels; sqrt = 257.0. Correct."
+    }
+  ],
+  "findings": [
     {
       "id": "c028",
-      "claim": "The four-tap formula subtracts two large, nearly equal quantities when the rectangle sits near the bottom-right corner ... catastrophic cancellation when D ~ B + C; integer implementations are exact provided the accumulator is wide enough. Floating-point integral images should use 64-bit doubles when sub-pixel precision is required.",
+      "claim": "(Editorial numerics note, not from the cited sources.) The four-tap formula subtracts two large, nearly equal quantities ... catastrophic cancellation when D ~ B + C; integer implementations are exact provided the accumulator is wide enough. Floating-point integral images should use 64-bit doubles when sub-pixel precision is required.",
       "location": "# Numerical Concerns, Loss of significance",
       "verdict": "not-in-source",
       "category": "other",
@@ -410,13 +347,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "General floating-point numerics, not in any cited source. Qualitatively correct (in float32 the table stops being integer-exact once sums exceed 2^24).",
-      "proposedFix": "Keep as editorial numerics or cite a numerical source.",
+      "note": "Now explicitly labelled as editorial, not from the sources. Qualitatively correct general numerics; no source covers it.",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c029",
-      "claim": "Computing sigma = sqrt(mu2 - mu^2) ... rounding can drive the argument slightly negative, producing a NaN. Implementations should clamp the argument to zero before the square root.",
+      "claim": "(Implementation note, not from the cited sources.) Computing sigma = sqrt(mu2 - mu^2) ... rounding can drive the argument slightly negative, producing a NaN. Implementations should clamp the argument to zero before the square root.",
       "location": "# Numerical Concerns, Variance-normalisation instability",
       "verdict": "not-in-source",
       "category": "implementation-detail",
@@ -424,13 +361,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Correct general numerics (exact arithmetic gives mu2 - mu^2 >= 0; float rounding can violate it), but no cited source states it.",
-      "proposedFix": "Keep as an explicit implementation note or remove.",
+      "note": "Now explicitly labelled as an implementation note. Correct general numerics; no source covers it.",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c031",
-      "claim": "Implementations typically pad the array with one zero row and column and offset all lookups by one; a missing border silently corrupts every rectangle sum that touches the image edge.",
+      "claim": "As an implementation convention (not the papers'), implementations typically pad the array with one zero row and column and offset all lookups by one; a missing border silently corrupts every rectangle sum that touches the top or left image edge.",
       "location": "# Numerical Concerns, Border initialisation",
       "verdict": "not-in-source",
       "category": "implementation-detail",
@@ -438,53 +375,11 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Implementation convention, not in any source. Also imprecise: only rectangles touching the top or left edge (x1 = 0 or y1 = 0) read the sentinel row/column; rectangles touching the bottom/right edges are unaffected.",
-      "proposedFix": "'...corrupts every rectangle sum that touches the top or left image edge.'",
-      "resolution": null
-    },
-    {
-      "id": "c032",
-      "claim": "The four corner reads A, B, C, D span two distinct cache lines for all but single-row rectangles. For feature detection with many small rectangles the access pattern is irregular enough to produce frequent cache misses; tiling construction and evaluation improves throughput.",
-      "location": "# Numerical Concerns, Cache behaviour",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No source discusses cache behaviour. The first sentence is also internally wrong: A, B lie in row y1-1 and C, D in row y2, which are different rows even for a single-row rectangle (y1 = y2); and a wide rectangle can put A and B (and C and D) in different lines, so up to four lines are touched.",
-      "proposedFix": "Remove the paragraph, or restate: 'The four reads touch two rows (rows y1-1 and y2), hence at least two cache lines; ...' and mark tiling as an implementation note.",
-      "resolution": null
-    },
-    {
-      "id": "c033",
-      "claim": "viola-jones-detector: each two-, three-, or four-rectangle Haar feature over a 24 x 24 sub-window is retrieved in four reads regardless of rectangle size",
-      "location": "# Where it appears, viola-jones-detector bullet",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "be computed in six array references, eight in the case of",
-      "sourceLocator": "Sec. 2.1, p.3",
-      "sourceId": "viola2001-detector",
-      "quoteVerified": true,
-      "note": "Page: each feature in four reads. Source: each rectangle sum in four references; two-, three- and four-rectangle features in six, eight and nine references.",
-      "proposedFix": "'...is retrieved in six, eight or nine reads (four per rectangle sum) regardless of rectangle size'.",
-      "resolution": null
-    },
-    {
-      "id": "c041",
-      "claim": "orb: computes the patch moments behind its intensity-centroid orientation as integral-image sub-window sums",
-      "location": "# Where it appears, orb bullet",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "ORB defines m_pq = sum x^p y^q I(x,y) over a circular region of radius r (Sec. 3.2) and nowhere says the moments are computed from integral-image sums; position-weighted moments over a disc are not plain rectangle sums.",
-      "proposedFix": "Remove the moments clause.",
+      "note": "Fixed: now attributed as an implementation convention and restricted to top/left edges (only x1 = 0 or y1 = 0 reads the sentinels), which is correct. No source states it.",
+      "proposedFix": null,
       "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "batch 5, first pass"
+  "runNote": "batch 5, after two fix rounds"
 }

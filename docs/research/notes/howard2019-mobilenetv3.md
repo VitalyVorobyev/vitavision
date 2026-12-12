@@ -80,7 +80,7 @@ Prerequisites: convolutional-neural-network, convolution, attention-mechanism
 
 Relations (author on the NEW page):
 - { type: compared_with, target: fast-scnn, confidence: medium, caution: "Peer comparison is specific to the real-time Cityscapes segmentation regime." }
-- { type: compared_with, target: bisenet, confidence: medium, caution: "Peer comparison in the real-time mobile segmentation regime." }
+- { type: compared_with, target: bisenet, confidence: medium, caution: "No head-to-head; BiSeNet targets desktop-GPU real time, MobileNetV3 LR-ASPP mobile CPU." }
 
 ### Motivation
 - Mobile on-device CV requires accuracy without cloud round-trips; MobileNetV3 targets latency on a single large Pixel-phone CPU core (Large seed MnasNet-A1 searched for ~80 ms; Small runs at 15.8 ms on Pixel 1).

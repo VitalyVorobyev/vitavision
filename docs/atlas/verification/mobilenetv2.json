@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "907d81d24afe94fd1a06bb5f4f32a33b8993caafb32ddcb3b3f99be74f49345d",
+  "pageHash": "e231c04620f099f9ded1e452fd9c030106aabdc5ce07365b715fe0f1ea202556",
   "sources": [
     {
       "id": "sandler2018-mobilenetv2",
@@ -83,10 +83,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 32,
+    "match": 40,
     "derived": 0,
-    "mismatch": 5,
-    "not-in-source": 4,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 1
   },
   "matches": [
@@ -107,6 +107,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c003",
+      "claim": "Inverted residual + linear bottleneck (Sec 3.2–3.3, Table 1)",
+      "sourceQuote": "3.3. Inverted residuals",
+      "sourceLocator": "Sec 3.2 Linear Bottlenecks; Sec 3.3 Inverted residuals; Table 1",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
       "id": "c004",
       "claim": "The inverted-residual block expands a k-channel bottleneck to t·k channels via a 1×1 conv with ReLU6, applies a 3×3 depthwise conv with ReLU6, then projects back to k' bottleneck channels via a 1×1 conv with no nonlinearity (Table 1).",
       "sourceQuote": "1x1 conv2d , ReLU6",
@@ -119,6 +127,14 @@
       "claim": "The residual skip connects the narrow bottleneck tensors — the inverse of a classic residual, which connects wide layers.",
       "sourceQuote": "we use shortcuts directly between the bottlenecks.",
       "sourceLocator": "Sec 3.3; Figure 3 caption",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "The projection is linear because activations of each layer lie on a manifold of interest embeddable in a low-dimensional subspace; ReLU applied in a narrow (low-dimensional) layer collapses parts of the manifold and destroys information; it preserves the information only when the manifold occupies a low-dimensional subspace of a much wider space, so the non-linearities sit in the expanded layer and the narrow projection is linear (Section 3.2). [notes: 'ReLU in a narrow (low-dim) layer destroys information']",
+      "sourceQuote": "ReLU is capable of preserving complete",
+      "sourceLocator": "Sec 3.2 insight 2; Sec 6.4 ('non-linearity destroys information in low-dimensional space')",
       "sourceId": "sandler2018-mobilenetv2",
       "quoteVerified": true
     },
@@ -155,11 +171,27 @@
       "quoteVerified": true
     },
     {
+      "id": "c011",
+      "claim": "if expand_ratio != 1: # 1×1 pointwise expand (skipped when t=1: torchvision convention, not in the paper)",
+      "sourceQuote": "1x1 conv2d , ReLU6",
+      "sourceLocator": "Table 1 (the expansion conv is always listed); Table 2 first bottleneck t=1",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
       "id": "c012",
       "claim": "This block differs from the MobileNetV3 block: there is no squeeze-and-excitation attention and no h-swish activation here.",
       "sourceQuote": "MobileNetV2 + Squeeze-and-Excite [20]",
       "sourceLocator": "MobileNetV3 Figure 4 caption; Sec 2 ('Layers are also upgraded with modified swish nonlinearities'); Sec 5.2 h-swish",
       "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Width multiplier (0.35–1.4) and input resolution (96–224) are the trade-off knobs; for multipliers below 1 the width multiplier is applied to all layers except the last convolutional layer (Section 4).",
+      "sourceQuote": "plier to all layers except the very last convolutional layer.",
+      "sourceLocator": "Sec 4 Trade-off hyper parameters ('for input resolutions from 96 to 224, and width multipliers of 0.35 to 1.4')",
+      "sourceId": "sandler2018-mobilenetv2",
       "quoteVerified": true
     },
     {
@@ -175,6 +207,14 @@
       "claim": "SSDLite and Mobile DeepLabv3 heads attach to intermediate feature maps for detection (COCO, 320×320) and segmentation (PASCAL VOC 2012).",
       "sourceQuote": "input resolution of both models is 320",
       "sourceLocator": "Sec 6.2; Sec 6.3 ('on the PASCAL VOC 2012 dataset')",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "ImageNet-1k, ReLU6 throughout, with dropout and batch normalization during training (Section 4).",
+      "sourceQuote": "utilize dropout and batch nor",
+      "sourceLocator": "Sec 4 ('...utilize dropout and batch normalization during training')",
       "sourceId": "sandler2018-mobilenetv2",
       "quoteVerified": true
     },
@@ -268,9 +308,17 @@
     },
     {
       "id": "c028",
-      "claim": "Mobile DeepLabv3 on PASCAL VOC 2012 with output stride 16 and ASPP reaches 75.70% mIOU at 4.52M parameters and 5.8B MAdds (Table 7).",
+      "claim": "Mobile DeepLabv3 on PASCAL VOC 2012 with output stride 16 and ASPP reaches 75.70% mIOU at 4.52M parameters and 5.8B MAdds (Table 7; VOC 2012 validation set, COCO-pretrained).",
       "sourceQuote": "MNet V2*    16     X           75.70   4.52M     5.8B",
-      "sourceLocator": "Table 7 (PASCAL VOC 2012 validation set; all models pretrained on COCO)",
+      "sourceLocator": "Table 7 caption ('on the PASCAL VOC 2012 validation set'; 'All of the models have been pretrained on COCO')",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "The paper's on-device candidate drops ASPP: 75.32% mIOU at 2.11M parameters and 2.75B MAdds (Table 7).",
+      "sourceQuote": "MNet V2*    16                 75.32   2.11M      2.75B",
+      "sourceLocator": "Table 7; Sec 6.3 ('which attains 75.32% mIOU and only requires 2.75B MAdds')",
       "sourceId": "sandler2018-mobilenetv2",
       "quoteVerified": true
     },
@@ -323,6 +371,22 @@
       "quoteVerified": true
     },
     {
+      "id": "c036",
+      "claim": "Memory-efficient inference: because the inner ReLU6 → depthwise → ReLU6 transform between the expansion and the projection is per-channel, the expanded tensor can be computed in slices and never fully materialized, so peak memory is set by the bottleneck tensors (Section 5.1, Table 3).",
+      "sourceQuote": "For our networks N = ReLU6",
+      "sourceLocator": "Sec 5.1 ('N = ReLU6 ◦ dwise ◦ ReLU6'; 'the inner transformation (which includes non-linearity and depthwise) is per-channel'; 'only require one intermediate block of size n/t')",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "The manifold-of-interest argument for the linear bottleneck is informal (the paper calls it an \"empirical hint\"); a partial formal analysis of ReLU invertibility is in Appendix A, and the linear bottleneck's benefit is shown experimentally (Figure 6a).",
+      "sourceQuote": "These two insights provide us with an empirical hint",
+      "sourceLocator": "Sec 3.2; Appendix A (Lemma 2 (Invertibility of ReLU), Theorem 1); Figure 6a",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
       "id": "c040",
       "claim": "relation feeds_into mobilenetv3 (confidence high); caution: \"MobileNetV3 inherits the inverted-residual + linear-bottleneck block as its core building primitive.\"",
       "sourceQuote": "MobileNetV2 [39] introduced the linear bottleneck and",
@@ -350,76 +414,6 @@
   "derived": [],
   "findings": [
     {
-      "id": "c003",
-      "claim": "Inverted residual + linear bottleneck (Sec 3.2, Table 1)",
-      "location": "frontmatter sources.notes, first line",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "3.3. Inverted residuals",
-      "sourceLocator": "Sec 3.2 Linear Bottlenecks / Sec 3.3 Inverted residuals",
-      "sourceId": "sandler2018-mobilenetv2",
-      "quoteVerified": true,
-      "note": "Locator only: the linear bottleneck is Sec 3.2, the inverted residual is Sec 3.3.",
-      "proposedFix": "Cite 'Sec 3.2-3.3, Table 1'.",
-      "resolution": null
-    },
-    {
-      "id": "c006",
-      "claim": "The projection is linear because activations of each layer lie on a manifold of interest embeddable in a low-dimensional subspace; ReLU applied to such a subspace collapses it to a ray or zero, losing information that cannot be recovered (Section 3.2).",
-      "location": "# Architecture > Blocks (same idea in frontmatter notes: 'ReLU on a low-dim subspace collapses it')",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "ReLU is capable of preserving complete",
-      "sourceLocator": "Sec 3.2, insight 2 ('...but only if the input manifold lies in a low-dimensional subspace of the input space'); Sec 6.4 'non-linearity destroys information in low-dimensional space'",
-      "sourceId": "sandler2018-mobilenetv2",
-      "quoteVerified": true,
-      "note": "Page says ReLU applied to a manifold that lies in a low-dimensional subspace collapses it. The paper says the opposite for that case: ReLU preserves the information when the manifold occupies a low-dimensional subspace of a wider activation space; information is lost when the non-linearity is applied in the low-dimensional (narrow) layer itself. The 'ray' is the paper's 1D-line example, not a general outcome.",
-      "proposedFix": "ReLU applied in a narrow (low-dimensional) layer collapses parts of the manifold of interest and destroys information; it preserves the information only when the manifold occupies a low-dimensional subspace of a much wider space. Hence the non-linearities sit in the expanded layer and the narrow projection is linear.",
-      "resolution": null
-    },
-    {
-      "id": "c011",
-      "claim": "if expand_ratio != 1: # 1×1 pointwise expand (expansion conv omitted when t = 1)",
-      "location": "# Architecture > Blocks, code block",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "sandler2018-mobilenetv2",
-      "quoteVerified": null,
-      "note": "Table 1 always lists the 1x1 expansion conv; the paper never says to drop it when t=1 (Table 2's first bottleneck has t=1). Omitting it is a torchvision/TF-Slim implementation convention.",
-      "proposedFix": "Add a code comment that skipping the expansion when t=1 is an implementation convention (torchvision), or always apply the 1×1 expansion.",
-      "resolution": null
-    },
-    {
-      "id": "c013",
-      "claim": "Width multiplier α and input-resolution multiplier ρ scale channels and spatial dimensions uniformly for smaller or faster variants.",
-      "location": "# Architecture > Family & shape",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "plier to all layers except the very last convolutional layer.",
-      "sourceLocator": "Sec 4 Trade-off hyper parameters",
-      "sourceId": "sandler2018-mobilenetv2",
-      "quoteVerified": true,
-      "note": "Page says channels are scaled uniformly; the paper applies the width multiplier to every layer except the last conv layer when the multiplier is below 1. The symbols α and ρ are MobileNetV1 notation, not used in this paper; V2 tunes input resolution (96-224) and width multiplier (0.35-1.4) directly.",
-      "proposedFix": "Width multiplier (0.35–1.4) and input resolution (96–224) are the trade-off knobs; for multipliers < 1 the width multiplier is applied to all layers except the last convolutional layer.",
-      "resolution": null
-    },
-    {
-      "id": "c016",
-      "claim": "Training: ImageNet-1k, supervised cross-entropy",
-      "location": "# Architecture > Training",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "sandler2018-mobilenetv2",
-      "quoteVerified": null,
-      "note": "The paper names ImageNet classification but never states the loss. It does state dropout during training, which the page omits.",
-      "proposedFix": "Drop 'cross-entropy' or mark it as the standard default; optionally add 'dropout and batch normalization during training' (Sec 4).",
-      "resolution": null
-    },
-    {
       "id": "c031",
       "claim": "implementations: tensorflow/models commit 451906e, license Apache-2.0; pytorch/vision commit 78839c2, license BSD-3-Clause, role community ('de-facto PyTorch reference')",
       "location": "frontmatter implementations; # Implementations",
@@ -432,75 +426,8 @@
       "note": "No cached source covers the commit SHAs, licences or torchvision. They need the repos themselves.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c036",
-      "claim": "Memory-efficient inference: intermediate expanded tensors need not be fully materialized because the skip path operates on small bottleneck tensors (Section 5.1).",
-      "location": "# Assessment > Strengths",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "(a) the fact that the inner transformation (which includes",
-      "sourceLocator": "Sec 5.1 Bottleneck Residual Block ('...non-linearity and depthwise) is per-channel, and (b) the consecutive non-per-channel operators have significant ratio of the input size to the output')",
-      "sourceId": "sandler2018-mobilenetv2",
-      "quoteVerified": true,
-      "note": "Section 5.1 explains it differently. The expanded tensor need not be materialized because the inner transform (ReLU6, depthwise, ReLU6) is per-channel, so F(x) can be computed as a sum over t channel slices of the expanded tensor; memory is then dominated by the input and output bottleneck tensors. Placing the shortcuts on the bottlenecks is needed (Table 3: ShuffleNet must materialize tensors because of its non-bottleneck shortcuts) but is not the reason Section 5.1 gives.",
-      "proposedFix": "Memory-efficient inference: because the inner expansion→depthwise→ReLU6 transform is per-channel, the expanded tensor can be computed in slices and never fully materialized, so peak memory is set by the bottleneck tensors (Section 5.1, Table 3).",
-      "resolution": null
-    },
-    {
-      "id": "c037",
-      "claim": "The manifold-of-interest argument for the linear bottleneck is heuristic; the linear projection is justified empirically (Figure 6) rather than theoretically.",
-      "location": "# Assessment > Limitations",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "Lemma 2 (Invertibility of ReLU)",
-      "sourceLocator": "Appendix A Bottleneck transformation (Lemma 1, Lemma 2, Theorem 1); Sec 3.2 'We refer to supplemental material for a more formal statement'",
-      "sourceId": "sandler2018-mobilenetv2",
-      "quoteVerified": true,
-      "note": "Page says there is no theoretical justification. The paper gives one in Appendix A: operators A·ReLU(Bx) with m ≤ n can only use the non-linearity by losing information, while wide expansions are invertible with high probability. Section 3.2 calls the main-text intuition an 'empirical hint' and Figure 6a is the experimental support, so the page's 'heuristic' is half right; 'rather than theoretically' is wrong.",
-      "proposedFix": "The main-text manifold argument is informal ('an empirical hint'); a partial formal analysis of ReLU invertibility is in Appendix A, and the linear bottleneck's benefit is shown experimentally (Figure 6a).",
-      "resolution": null
-    },
-    {
-      "id": "c038",
-      "claim": "Depthwise convolutions are not efficiently supported on all hardware targets; some FPGA and custom ASIC backends prefer standard convolutions.",
-      "location": "# Assessment > Limitations",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No listed source discusses hardware support for depthwise convolutions. The MobileNetV2 paper claims the opposite for frameworks ('can be efficiently implemented using standard operations in any modern framework').",
-      "proposedFix": "Cite a source or remove.",
-      "resolution": null
-    },
-    {
-      "id": "c039",
-      "claim": "At very small width multipliers, accuracy degrades steeply relative to MAdds savings, without a quantified lower bound in the paper.",
-      "location": "# Assessment > Limitations",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Figure 5 plots accuracy vs MAdds for multipliers 0.35-1.4, but the paper does not describe the degradation as steep. The claim is the page's reading of a plot.",
-      "proposedFix": "Remove, or replace with a cited figure (e.g. MnasNet Table 4 lists MobileNetV2 0.35x at 60.3% / 59M).",
-      "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The page presents the 75.70% / 4.52M / 5.8B row (OS 16 + ASPP) as 'Mobile DeepLabv3' without saying that Table 7 is on the VOC 2012 validation set with COCO pretraining, or that the paper picks a different on-device configuration: no ASPP, 75.32% mIOU at 2.11M params / 2.75B MAdds. The paper finds the ASPP heads computationally expensive.",
-      "location": "# Architecture > Training (segmentation sentence); frontmatter notes",
-      "sourceQuote": "face), which attains 75.32% mIOU and only requires",
-      "sourceLocator": "Sec 6.3; Table 7 caption ('All of the models have been pretrained on COCO')",
-      "sourceId": "sandler2018-mobilenetv2",
-      "proposedFix": "Add: 'the paper's on-device candidate drops ASPP: 75.32% mIOU at 2.11M params / 2.75B MAdds (VOC 2012 val, COCO-pretrained; Table 7).'",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 5, first pass"
+  "omissions": [],
+  "runNote": "batch 5, after two fix rounds"
 }

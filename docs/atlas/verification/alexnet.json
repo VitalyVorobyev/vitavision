@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "c795f470e15fa3ed5737495eb79b429a8980040af027b78a6642cff0b5a5d198",
+  "pageHash": "13157dd06893304fb3d881cc5a66063700fba425287863c930bd31ecab8e1f4b",
   "sources": [
     {
       "id": "krizhevsky2012-alexnet",
@@ -48,11 +48,11 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 35,
-    "derived": 4,
-    "mismatch": 7,
-    "not-in-source": 3,
-    "unverifiable": 6
+    "match": 44,
+    "derived": 6,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 3
   },
   "matches": [
     {
@@ -76,6 +76,14 @@
       "claim": "60 million parameters, 650,000 neurons",
       "sourceQuote": "neural network, which has 60 million parameters and 650,000 neurons, consists",
       "sourceLocator": "Abstract",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "60M (paper Abstract and §4)",
+      "sourceQuote": "Our neural network architecture has 60 million parameters.",
+      "sourceLocator": "§4 (and Abstract)",
       "sourceId": "krizhevsky2012-alexnet",
       "quoteVerified": true
     },
@@ -272,10 +280,26 @@
       "quoteVerified": true
     },
     {
+      "id": "c030",
+      "claim": "top-5 15.3% (7-CNN ensemble, two of which were pre-trained on ImageNet Fall 2011)",
+      "sourceQuote": "16.6%. Averaging the predictions of two CNNs that were pre-trained on the entire Fall 2011 re-",
+      "sourceLocator": "§6, Table 2",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
       "id": "c031",
       "claim": "Input: (3, 224, 224) RGB image",
       "sourceQuote": "The first convolutional layer filters the 224 × 224 × 3 input image with 96 kernels of size 11 × 11 × 3",
       "sourceLocator": "§3.5",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "can outperform all hand-engineered feature pipelines (SIFT + Fisher Vectors, sparse coding)",
+      "sourceQuote": "lished results are 45.7% and 25.7% with an approach that averages the predictions of two classi-",
+      "sourceLocator": "§6, Table 1",
       "sourceId": "krizhevsky2012-alexnet",
       "quoteVerified": true
     },
@@ -288,16 +312,8 @@
       "quoteVerified": true
     },
     {
-      "id": "c040",
-      "claim": "Architecture straightforwardly serves as a transfer-learning backbone for ... R-CNN detection",
-      "sourceQuote": "work architecture as [9] has also been successfully em-",
-      "sourceLocator": "Inception §2 Related Work",
-      "sourceId": "szegedy2015-inception",
-      "quoteVerified": true
-    },
-    {
       "id": "c042",
-      "claim": "removing any middle convolutional layer costs approximately 2% top-1 accuracy (Section 7)",
+      "claim": "Depth matters: removing any middle convolutional layer costs approximately 2% top-1 accuracy (Section 7).",
       "sourceQuote": "removing any of the middle layers results in a loss of about 2% for the top-1 performance of the",
       "sourceLocator": "§7",
       "sourceId": "krizhevsky2012-alexnet",
@@ -312,11 +328,35 @@
       "quoteVerified": true
     },
     {
+      "id": "c045",
+      "claim": "a 56.5% relative reduction from AlexNet's 15.3% (external-data ensemble) on ILSVRC-2012",
+      "sourceQuote": "the first among other participants. This is a 56.5% relative",
+      "sourceLocator": "Inception §7",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "with approximately 12× fewer parameters",
+      "sourceQuote": "times fewer parameters than the winning architecture of",
+      "sourceLocator": "Inception §1",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true
+    },
+    {
       "id": "c047",
       "claim": "demonstrating that architectural efficiency rather than raw parameter count drives ImageNet classification accuracy",
       "sourceQuote": "algorithms and improved network architectures. No new",
       "sourceLocator": "Inception §1",
       "sourceId": "szegedy2015-inception",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Superseded for practical classification by VGG and GoogLeNet, which outperform AlexNet on ImageNet classification (VGG part)",
+      "sourceQuote": "Krizhevsky et al. (Krizhevsky et al., 2012) (5 nets)        38.1                 16.4                  16.4",
+      "sourceLocator": "VGG Table 7",
+      "sourceId": "simonyan2014-vgg",
       "quoteVerified": true
     },
     {
@@ -334,6 +374,38 @@
       "sourceLocator": "VGG §1; §3.1; §5",
       "sourceId": "simonyan2014-vgg",
       "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "the single CNN reaches 18.2% top-5 on validation, Table 2 (Motivation parenthetical: the 15.3% is a 7-CNN ensemble, two of whose members were pre-trained on ImageNet Fall 2011)",
+      "sourceQuote": "a top-5 error rate of 18.2%. Averaging the predictions",
+      "sourceLocator": "§6, Table 2 (1 CNN, Top-5 val)",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "60 million parameters, 650,000 neurons (paper Abstract; parameters also in Section 4)",
+      "sourceQuote": "neural network, which has 60 million parameters and 650,000 neurons, consists",
+      "sourceLocator": "Abstract",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "The authors' original code is the cuda-convnet release cited in the paper (footnote 1).",
+      "sourceQuote": "training convolutional neural networks, which we make available publicly1 .",
+      "sourceLocator": "§1, footnote 1 (http://code.google.com/p/cuda-convnet/)",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Superseded for practical classification by ... GoogLeNet, which outperform[s] AlexNet on ImageNet classification",
+      "sourceQuote": "ror of 6.67% on both the validation and testing data, ranking",
+      "sourceLocator": "Inception §7, Table 2",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -347,13 +419,31 @@
       "note": "Correct: kernel depths 5×5×48 (conv1 per GPU = 48), 3×3×192 for conv4/conv5 (conv3, conv4 per GPU = 192), conv2 256/2 = 128, conv5 256/2 = 128. Halving is supported by §3.2 'puts half of the kernels (or neurons) on each GPU'."
     },
     {
+      "id": "c032",
+      "claim": "the paper does not state conv1 padding; with no padding, a 224 × 224 input and Fig. 2's 55 × 55 map are inconsistent. Caffe uses a 227 × 227 input and torchvision uses padding 2 to reach 55 × 55 (same text in sources.notes)",
+      "sourceQuote": "The first convolutional layer filters the 224 × 224 × 3 input image with 96 kernels of size 11 × 11 × 3",
+      "sourceLocator": "§3.5; Fig. 2 (PDF p.5 shows 55)",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true,
+      "note": "Correct: §3.5 gives no padding; (224−11)/4+1 = 54.25 is non-integer while Fig. 2 shows 55. Torchvision padding 2 checks against the page's snippet: floor((224+4−11)/4)+1 = 55. Caffe's 227 input is an implementation fact that no cached source covers."
+    },
+    {
       "id": "c033",
-      "claim": "The torchvision single-GPU port merges the per-GPU channels to 64–192–384–256–256, which differs from the paper's split; ... producing a topology that diverges from the paper's Section 3.5 figures",
+      "claim": "The torchvision single-GPU port uses different channel widths, 64–192–384–256–256, which differs from the paper's split; ... producing a topology that diverges from the paper's Section 3.5 figures",
       "sourceQuote": "convolutional layer has 384 kernels of size 3 × 3 × 192 , and the fifth convolutional layer has 256",
       "sourceLocator": "§3.5",
       "sourceId": "krizhevsky2012-alexnet",
       "quoteVerified": true,
-      "note": "Correct by comparing the page's snippet (64, 192, 384, 256, 256) with the paper's totals (96, 256, 384, 384, 256). 'Merges the per-GPU channels' is loose: the widths are not a merge of 48–128–192–192–128 (e.g. 2·48 = 96 ≠ 64); the torchvision source itself is not cached."
+      "note": "Correct: the page's snippet uses 64, 192, 384, 256, 256 and the paper's totals are 96, 256, 384, 384, 256. The misleading 'merges' wording is gone."
+    },
+    {
+      "id": "c034",
+      "claim": "torchvision AlexNet snippet plus: \"Unlike the paper, this port has no LRN, applies dropout to the inputs of FC6/FC7 instead of their outputs, and adds an adaptive 6 × 6 average pool.\"",
+      "sourceQuote": "We use dropout in the first two fully-connected layers of Figure 2.",
+      "sourceLocator": "§3.5, §4.2",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true,
+      "note": "Re-traced from scratch. Kernels 11/5/3/3/3 with stride 4, and 3/2 pooling after conv1, conv2, conv5, match §3.4/§3.5. No LRN module, though the paper puts LRN after conv1 and conv2. Dropout comes before Linear(9216→4096) and before Linear(4096→4096), i.e. on the pool5 output and the FC6 output; the paper drops FC6 and FC7 outputs (§4.2). AdaptiveAvgPool2d((6,6)) is not in the paper. The new disclosure sentence is accurate."
     },
     {
       "id": "c036",
@@ -376,190 +466,8 @@
   ],
   "findings": [
     {
-      "id": "c004",
-      "claim": "60M (paper §3.5) / (paper Abstract and Section 3.5)",
-      "location": "frontmatter params; Complexity",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "Our neural network architecture has 60 million parameters.",
-      "sourceLocator": "§4 (and Abstract)",
-      "sourceId": "krizhevsky2012-alexnet",
-      "quoteVerified": true,
-      "note": "Page attributes the 60M figure to §3.5; §3.5 gives no parameter count. It is stated in the Abstract and §4.",
-      "proposedFix": "Change the locator to 'paper Abstract and §4'.",
-      "resolution": null
-    },
-    {
-      "id": "c030",
-      "claim": "top-5 15.3% (7-CNN pre-trained ensemble)",
-      "location": "Architecture / Training",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "16.6%. Averaging the predictions of two CNNs that were pre-trained on the entire Fall 2011 re-",
-      "sourceLocator": "§6, Table 2",
-      "sourceId": "krizhevsky2012-alexnet",
-      "quoteVerified": true,
-      "note": "Page implies all 7 CNNs were pre-trained; the source says the 15.3% ensemble is two CNNs pre-trained on ImageNet Fall 2011 (15M images, 22K classes) plus the five non-pre-trained CNNs.",
-      "proposedFix": "'7-CNN ensemble, two of which were pre-trained on ImageNet Fall 2011'.",
-      "resolution": null
-    },
-    {
-      "id": "c032",
-      "claim": "practical implementations use 227 × 227; the paper's stated 224 × 224 is a typographical inconsistency with the stride-4 first convolution (notes: '...to make the §3.5 stride-4 11×11 first conv produce a 55×55 feature map')",
-      "location": "Architecture / Family & shape; sources.notes",
-      "verdict": "not-in-source",
-      "category": "derivation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "krizhevsky2012-alexnet",
-      "quoteVerified": null,
-      "note": "The paper uses 224 consistently (§3.5 text, Fig. 2, footnote 4, '150,528-dimensional' input = 224·224·3) and never states conv1 padding. The arithmetic (224−11)/4+1 = 54.25 vs Fig. 2's 55 only conflicts under zero padding, so 'typographical' is speculation. 'Practical implementations use 227' is also contradicted by the page's own torchvision snippet: 224 input with padding=2 gives floor((224+4−11)/4)+1 = 55.",
-      "proposedFix": "Say: 'The paper does not state conv1 padding; with no padding, 224 input and Fig. 2's 55×55 map are inconsistent. Caffe uses a 227 input and torchvision uses padding 2 to reach 55×55.'",
-      "resolution": null
-    },
-    {
-      "id": "c034",
-      "claim": "torchvision AlexNet code snippet presented as the implementation of the paper's network",
-      "location": "Architecture / code block",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "We use dropout in the first two fully-connected layers of Figure 2.",
-      "sourceLocator": "§3.5, §4.2",
-      "sourceId": "krizhevsky2012-alexnet",
-      "quoteVerified": true,
-      "note": "Traced by hand: kernel sizes 11/5/3/3/3, stride 4, and 3/2 pooling after conv1, conv2, conv5 match. Three differences from the paper are not stated: (1) the snippet has no LRN, but the paper applies it after conv1 and conv2 ('Response-normalization layers follow the first and second convolutional layers'); (2) the Dropout modules sit before Linear(9216→4096) and Linear(4096→4096), so the snippet drops pool5 features and FC6 outputs, not the FC6 and FC7 hidden outputs as in §4.2; (3) AdaptiveAvgPool2d((6,6)) is not in the paper. The page states only the channel-width difference.",
-      "proposedFix": "After the snippet, add: 'Unlike the paper, this port has no LRN, applies dropout to the inputs of FC6/FC7 instead of their outputs, and adds an adaptive 6×6 average pool.'",
-      "resolution": null
-    },
-    {
-      "id": "c035",
-      "claim": "Note: this is the \"One Weird Trick 2014\" single-GPU variant.",
-      "location": "Architecture, note after code block",
-      "verdict": "unverifiable",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "simonyan2014-vgg",
-      "quoteVerified": null,
-      "note": "Krizhevsky 2014 'One weird trick' appears only as a VGG reference entry; that paper and the torchvision source are not cached, so the link between the snippet and that paper can't be checked.",
-      "proposedFix": "Cite the source (torchvision docstring or arXiv:1404.5997) or drop the note.",
-      "resolution": null
-    },
-    {
-      "id": "c038",
-      "claim": "can outperform all hand-engineered feature pipelines (BoW + SIFT, sparse coding)",
-      "location": "Assessment / Novelty",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "lished results are 45.7% and 25.7% with an approach that averages the predictions of two classi-",
-      "sourceLocator": "§6, Table 1",
-      "sourceId": "krizhevsky2012-alexnet",
-      "quoteVerified": true,
-      "note": "The baselines the paper compares against are sparse coding and SIFT + Fisher Vectors ('classifiers trained on Fisher Vectors (FVs)'), not BoW. 'All' pipelines goes beyond what the paper tested.",
-      "proposedFix": "'(SIFT + Fisher Vectors, sparse coding)'.",
-      "resolution": null
-    },
-    {
-      "id": "c041",
-      "claim": "transfer-learning backbone for downstream dense-prediction tasks (FCN-style segmentation ...)",
-      "location": "Assessment / Strengths",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "None of the cached sources uses AlexNet as a segmentation/FCN backbone. Detection is not dense prediction.",
-      "proposedFix": "Drop 'dense-prediction / FCN-style segmentation' or cite the FCN paper.",
-      "resolution": null
-    },
-    {
-      "id": "c043",
-      "claim": "Brittle to depth reduction ... indicating each layer is load-bearing with no redundancy",
-      "location": "Assessment / Limitations",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "krizhevsky2012-alexnet",
-      "quoteVerified": null,
-      "note": "The paper uses the same result as evidence that depth matters ('So the depth really is important for achieving our results'), not as a brittleness limitation. 'No redundancy' is the page's own reading.",
-      "proposedFix": "Move the ~2% result to Strengths or Novelty as 'depth matters'; drop the 'brittle / no redundancy' framing.",
-      "resolution": null
-    },
-    {
-      "id": "c045",
-      "claim": "a 56.5% relative reduction from AlexNet's 16.4% on ILSVRC-2012",
-      "location": "Assessment / Limitations",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "the first among other participants. This is a 56.5% relative",
-      "sourceLocator": "Inception §7",
-      "sourceId": "szegedy2015-inception",
-      "quoteVerified": true,
-      "note": "Inception's 56.5% is relative to the SuperVision entry that 'used external data' (15.3%, Table 2 row 'Imagenet 22k'): (15.3−6.67)/15.3 = 56.4%. Relative to 16.4% it would be (16.4−6.67)/16.4 = 59.3%.",
-      "proposedFix": "'a 56.5% relative reduction from AlexNet's 15.3% (external-data ensemble) on ILSVRC-2012'.",
-      "resolution": null
-    },
-    {
-      "id": "c046",
-      "claim": "with approximately 12× fewer parameters (7M vs ~60M)",
-      "location": "Assessment / Limitations",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "times fewer parameters than the winning architecture of",
-      "sourceLocator": "Inception §1",
-      "sourceId": "szegedy2015-inception",
-      "quoteVerified": true,
-      "note": "The source supports '12 times fewer parameters', but no cached source gives 7M, and 60M/7M = 8.6×, not 12×. The page's numbers contradict its own ratio (12× fewer than 60M is about 5M).",
-      "proposedFix": "Drop '(7M vs ~60M)' and keep '12× fewer parameters (Szegedy et al.)'.",
-      "resolution": null
-    },
-    {
-      "id": "c048",
-      "claim": "Superseded for practical classification by VGG, ResNet, and EfficientNet, which consistently outperform AlexNet at lower or comparable parameter counts.",
-      "location": "Assessment / Limitations",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "Number of parameters       133       133    134    138    144",
-      "sourceLocator": "VGG Table 2 (millions)",
-      "sourceId": "simonyan2014-vgg",
-      "quoteVerified": true,
-      "note": "VGG nets have 133–144M parameters, about 2.2–2.4× AlexNet's 60M, so 'lower or comparable parameter counts' is false for VGG. ResNet and EfficientNet have no cached source.",
-      "proposedFix": "Drop 'at lower or comparable parameter counts', or limit it to GoogLeNet (12× fewer, per Szegedy et al.).",
-      "resolution": null
-    },
-    {
-      "id": "c050",
-      "claim": "Both listed implementations carry BSD-licensed weights (torchvision: BSD-3-Clause; Caffe Model Zoo: unrestricted), which permits commercial use",
-      "location": "Assessment / Limitations",
-      "verdict": "unverifiable",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No cached source covers licences. The sentence also contradicts itself: 'unrestricted' is not a BSD licence. The frontmatter gives weights_license 'unrestricted' for Caffe.",
-      "proposedFix": "Check the repos' licence files; remove the commercial-use claim unless a source supports it.",
-      "resolution": null
-    },
-    {
-      "id": "c051",
-      "claim": "neither ships the authors' original CUDA training code from code.google.com/p/cuda-convnet",
-      "location": "Assessment / Limitations",
-      "verdict": "unverifiable",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "krizhevsky2012-alexnet",
-      "quoteVerified": null,
-      "note": "The cuda-convnet URL is in the paper (footnote 1). Whether either repo ships that code is not in any cached source.",
-      "proposedFix": null,
-      "resolution": null
-    },
-    {
       "id": "c052",
-      "claim": "Official Caffe Model Zoo release and widely-used PyTorch torchvision port; both are community redistributions, as no single authoritative authors' repository has been maintained.",
+      "claim": "Caffe Model Zoo release and widely-used PyTorch torchvision port; both are community redistributions.",
       "location": "Implementations",
       "verdict": "unverifiable",
       "category": "other",
@@ -567,8 +475,8 @@
       "sourceLocator": null,
       "sourceId": "krizhevsky2012-alexnet",
       "quoteVerified": null,
-      "note": "Repo facts are not in any cached source. The sentence contradicts itself ('Official' vs 'community redistributions'). The paper says the authors released their code publicly ('which we make available publicly', footnote 1: cuda-convnet), so an authors' release existed even if it is not maintained.",
-      "proposedFix": "Drop 'Official'. Mention the authors' cuda-convnet release (paper footnote 1) as the original code.",
+      "note": "Repo facts: no cached source. The 'Official' contradiction is gone.",
+      "proposedFix": null,
       "resolution": null
     },
     {
@@ -600,17 +508,6 @@
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The headline ILSVRC-2012 15.3% top-5 (Motivation: 'The model achieved top-5 error of 15.3%') is a 7-CNN ensemble, two of whose members were pre-trained on the 15M-image ImageNet Fall 2011 release (external data). The single CNN described in the paper gets 18.2% top-5 (val). The page presents 15.3% as the model's result.",
-      "location": "Motivation (and Strengths)",
-      "sourceQuote": "a top-5 error rate of 18.2%. Averaging the predictions",
-      "sourceLocator": "§6, Table 2",
-      "sourceId": "krizhevsky2012-alexnet",
-      "proposedFix": "In Motivation, say '15.3% with a 7-CNN ensemble partly pre-trained on ImageNet Fall 2011 (single CNN: 18.2% top-5 on val)'.",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 5, first pass"
+  "omissions": [],
+  "runNote": "batch 5, after two fix rounds"
 }

@@ -44,7 +44,7 @@ The constants $\alpha = \beta = -0.07$ are chosen so that doubling latency trade
 
 # Failure regime
 
-- **Wrong hardware target**: an architecture tuned for Pixel 1 may not be Pareto-optimal on GPU or DSP backends; the paper measures latency only on Pixel 1 and tests no other hardware (GPU, DSP), so optimality elsewhere is not established.
+- **Wrong hardware target**: an architecture tuned for Pixel 1 may not be Pareto-optimal on GPU or DSP backends; the paper measures latency only on Pixel 1, so optimality elsewhere is not established.
 - **Proxy-task mismatch at scale**: for COCO detection the authors search on ImageNet then transfer (only 1 model transferred, Sec. 5); a mismatch in feature distribution could degrade detection performance even when classification accuracy is high.
 - **Fixed block skeleton**: the 7-block partition with fixed stride positions is a hard prior. If the optimal architecture for a new domain requires a different macro-skeleton, the search cannot find it.
 - **SE availability assumption**: Table 2 shows that searching without SE in the space yields MnasNet-B1 (74.5% at 77 ms) versus MnasNet-A1 (75.2%).

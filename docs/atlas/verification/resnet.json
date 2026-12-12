@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "168d0952a65df40e3b3af26e27979d85b070a9c86eb435a1e2e83c537ad7827f",
+  "pageHash": "59eb1a75feeb158ae339dfef05bb507d643e913c0824807b21677d3938e41339",
   "sources": [
     {
       "id": "he2016-resnet",
@@ -198,10 +198,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 44,
-    "derived": 1,
-    "mismatch": 7,
-    "not-in-source": 8,
+    "match": 52,
+    "derived": 2,
+    "mismatch": 1,
+    "not-in-source": 0,
     "unverifiable": 4
   },
   "matches": [
@@ -238,6 +238,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c005",
+      "claim": "a widely used backbone for downstream detection and segmentation (e.g. Faster R-CNN, FPN, Mask R-CNN, DeepLab)",
+      "sourceQuote": "We adopt Faster R-CNN [32] as the de-",
+      "sourceLocator": "§4.3",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
       "id": "c007",
       "claim": "flops: 1.8 GMAC (18), 3.8 GMAC (50), 7.6 GMAC (101), 11.3 GMAC (152) @ 224x224 (Table 1); table row FLOPs 1.8B / 3.6B / 3.8B / 7.6B / 11.3B",
       "sourceQuote": "FLOPs 1.8×109 3.6×109 3.8×109 7.6×109 11.3×109",
@@ -266,6 +274,14 @@
       "claim": "This reformulation resolves the degradation problem ... a problem distinct from vanishing gradients, as plain nets trained with BatchNorm exhibit healthy gradient norms yet still reach worse optima",
       "sourceQuote": "backward propagated gradients exhibit healthy norms with",
       "sourceLocator": "§4.1 Plain Networks",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "worse optima as depth increases (e.g. a 34-layer plain net has higher training error than an 18-layer one, Fig. 4, Table 2)",
+      "sourceQuote": "34-layer plain net has higher training error throughout the",
+      "sourceLocator": "§4.1 Plain Networks; Fig. 4; Table 2",
       "sourceId": "he2016-resnet",
       "quoteVerified": true
     },
@@ -310,6 +326,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c017",
+      "claim": "Section locators: Option B / Table 3 '(§4.1, Table 3)', bottleneck '(§4.1, Fig. 5)', dataset sizes '(§4.1)', warm-up '(§4.2, fn. 5)'",
+      "sourceQuote": "Deeper Bottleneck Architectures. Next we describe our",
+      "sourceLocator": "§4.1",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
       "id": "c018",
       "claim": "bottleneck: a 1x1 convolution reducing channels, then a 3x3 convolution, then a 1x1 convolution restoring channels (Fig. 5); 4x channel expansion",
       "sourceQuote": "are responsible for reducing and then increasing (restoring)",
@@ -330,6 +354,14 @@
       "claim": "Table rows: conv1 112x112 7x7/2, 64; conv2_x 56x56 ... ×2/×3/×3/×3/×3; conv3_x 28x28 ×2/×4/×4/×4/×8; conv4_x 14x14 ×2/×6/×6/×23/×36; conv5_x 7x7 ×2/×3/×3/×3/×3; avg pool, FC-1000",
       "sourceQuote": "3×3, 256 ×23",
       "sourceLocator": "Table 1",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Table conv2_x row: '3×3 max pool, 2; [...]×n' for all five variants",
+      "sourceQuote": "3×3 max pool, stride 2",
+      "sourceLocator": "Table 1, conv2_x row",
       "sourceId": "he2016-resnet",
       "quoteVerified": true
     },
@@ -362,6 +394,14 @@
       "claim": "Augmentation: 224x224 random crops from images rescaled with shorter side in [256, 480], per-pixel mean subtraction, standard colour augmentation",
       "sourceQuote": "domly sampled in [256, 480] for scale augmentation [40].",
       "sourceLocator": "§3.4",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Weights initialised as in He et al. 2015 (the paper's ref. [12])",
+      "sourceQuote": "We initialize the weights",
+      "sourceLocator": "§3.4; ref. [12] 'Delving deep into rectifiers ... ICCV, 2015'",
       "sourceId": "he2016-resnet",
       "quoteVerified": true
     },
@@ -410,6 +450,14 @@
       "claim": "CIFAR-10: ResNet-110 6.43% test error (1.7M params); ResNet-1202 7.93% (19.4M params)",
       "sourceQuote": "ResNet 1202 19.4M 7.93",
       "sourceLocator": "Table 6",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "The 110-layer CIFAR-10 net uses a warm-up at LR 0.01 until training error is below 80% (~400 iterations), then 0.1; without it training starts converging only after several epochs but reaches similar accuracy (§4.2, fn. 5); notes: '110-layer warm-up ... (a convenience: LR 0.1 still reaches similar accuracy)'",
+      "sourceQuote": "after several epochs, but still reaches similar accuracy.",
+      "sourceLocator": "§4.2, footnote 5",
       "sourceId": "he2016-resnet",
       "quoteVerified": true
     },
@@ -463,7 +511,7 @@
     },
     {
       "id": "c045",
-      "claim": "the residual reformulation generalises: yields improvements from CIFAR-10 through ImageNet detection and segmentation benchmarks",
+      "claim": "the residual formulation yields improvements from CIFAR-10 through ImageNet detection and segmentation benchmarks",
       "sourceQuote": "the residual learning principle is generic, and we expect that",
       "sourceLocator": "§1",
       "sourceId": "he2016-resnet",
@@ -507,6 +555,14 @@
       "sourceQuote": "coder. For the first, we use ResNet-50 (He et al., 2016a)",
       "sourceLocator": "CLIP §2.4 Choosing and Scaling a Model",
       "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "relation compared_with googlenet (confidence high); caution: 'GoogLeNet 22 layers via Inception modules, ResNet up to 152 via residual blocks; single-model top-5 val 4.49% vs 7.89% (Tab. 4), ensemble test 3.57% vs 6.66% (Tab. 5).'",
+      "sourceQuote": "GoogLeNet [43] (ILSVRC’14) 6.66",
+      "sourceLocator": "Tables 4, 5; Inception paper ('GoogLeNet, a 22 layers deep network')",
+      "sourceId": "he2016-resnet",
       "quoteVerified": true
     },
     {
@@ -556,6 +612,14 @@
       "sourceLocator": "DETR §4 Technical details; §3.2 Backbone",
       "sourceId": "carion2020-detr",
       "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "CIFAR-10 models use a separate 6n+2-layer design with 16/32/64 filters and option-A shortcuts (§4.2), not the ImageNet family tabulated above",
+      "sourceQuote": "There are totally 6n+2 stacked weighted",
+      "sourceLocator": "§4.2",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -567,23 +631,18 @@
       "sourceId": "he2016-resnet",
       "quoteVerified": true,
       "note": "Check: (6.66 − 3.57)/6.66 = 0.464 → 46%. Correct."
+    },
+    {
+      "id": "c053",
+      "claim": "ResNet-152 carries 60.2M parameters, about 2.4× fewer than VGG-19 (144M); at float32 the weights alone take ~240 MB (230 MiB)",
+      "sourceQuote": "Number of parameters 133 133 134 138 144",
+      "sourceLocator": "VGG Table 2 (config E = 144M)",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true,
+      "note": "Check: 144/60.2 = 2.39 → 2.4×; 60.2e6 × 4 B = 240.8 MB = 229.6 MiB. Correct. Input 60.2M is torchvision-sourced (unverifiable, c006); 144M from VGG Table 2."
     }
   ],
   "findings": [
-    {
-      "id": "c005",
-      "claim": "the default backbone for downstream detection and segmentation",
-      "location": "frontmatter summary",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "he2016-resnet",
-      "quoteVerified": null,
-      "note": "The primary shows detection transfer (Tables 7-8) and the related sources (Mask R-CNN, FPN, DETR, DeepLab) use ResNet backbones, but no listed source calls ResNet 'the default' backbone.",
-      "proposedFix": "Soften to 'a widely used backbone for downstream detection and segmentation (e.g. Faster R-CNN, FPN, Mask R-CNN, DeepLab)'.",
-      "resolution": null
-    },
     {
       "id": "c006",
       "claim": "params: 11.7M (ResNet-18), 25.6M (ResNet-50), 44.5M (ResNet-101), 60.2M (ResNet-152) — torchvision",
@@ -599,64 +658,8 @@
       "resolution": null
     },
     {
-      "id": "c011",
-      "claim": "as depth increases beyond approximately 20 layers",
-      "location": "Motivation",
-      "verdict": "not-in-source",
-      "category": "constant",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "he2016-resnet",
-      "quoteVerified": null,
-      "note": "The paper shows 34-layer worse than 18-layer (ImageNet) and 56 worse than 20 (CIFAR) and calls 18 layers 'not overly deep', but states no ~20-layer threshold.",
-      "proposedFix": "Replace with 'e.g. a 34-layer plain net has higher training error than an 18-layer one (Fig. 4, Table 2)'.",
-      "resolution": null
-    },
-    {
-      "id": "c017",
-      "claim": "Section locators: 'Option B ... (§3.3, Table 3)', 'bottleneck design ... (§3.3, Fig. 5)', training-set sizes '(§3.4)', warm-up '(§4.2, footnote 5)'",
-      "location": "Architecture > Blocks; Training; Limitations; notes",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "Deeper Bottleneck Architectures. Next we describe our",
-      "sourceLocator": "§4.1",
-      "sourceId": "he2016-resnet",
-      "quoteVerified": true,
-      "note": "The Table 3 A/B/C comparison and the bottleneck design are in §4.1 (Identity vs. Projection Shortcuts; Deeper Bottleneck Architectures); dataset sizes (1.28M/50k/100k) are in §4.1, not §3.4; the warm-up is in the §4.2 main text, and footnote 5 says the opposite of a requirement (see c036).",
-      "proposedFix": "Cite §4.1 for Table 3, the bottleneck and the dataset sizes; cite §4.2 main text for the warm-up.",
-      "resolution": null
-    },
-    {
-      "id": "c021",
-      "claim": "The five-stage layer structure, following Table 1 of the paper (table has no max-pool entry; conv1 at 112x112 followed directly by conv2_x at 56x56)",
-      "location": "Architecture table",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "3×3 max pool, stride 2",
-      "sourceLocator": "Table 1, conv2_x row",
-      "sourceId": "he2016-resnet",
-      "quoteVerified": true,
-      "note": "Table 1 places a 3×3 max pool with stride 2 at the start of conv2_x for all depths; the page's reproduction drops it, leaving the 112→56 downsampling unexplained.",
-      "proposedFix": "Add '3×3 max pool, stride 2' to the conv2_x row (or as its own row) for all five variants.",
-      "resolution": null
-    },
-    {
       "id": "c022",
-      "claim": "torchvision places the stride at conv2 (3x3), not conv1 (1x1) as in the paper",
-      "location": "Architecture code comment",
-      "verdict": "not-in-source",
-      "category": "code",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "he2016-resnet",
-      "quoteVerified": null,
-      "note": "The paper only says 'Downsampling is performed by conv3_1, conv4_1, and conv5_1 with a stride of 2' (Table 1 caption); it does not say which convolution inside the bottleneck carries the stride. The 1×1-stride placement is a property of the released Caffe models, which are not cached.",
-      "proposedFix": "Attribute to the original Caffe release rather than 'the paper', or drop the comparison.",
-      "resolution": null
-    },
-    {
-      "id": "c023",
-      "claim": "This variant is known as ResNet V1.5 and improves accuracy slightly.",
+      "claim": "# torchvision places the stride at conv2 (3×3).",
       "location": "Architecture code comment",
       "verdict": "unverifiable",
       "category": "implementation-detail",
@@ -664,106 +667,8 @@
       "sourceLocator": null,
       "sourceId": "he2016-resnet",
       "quoteVerified": null,
-      "note": "Repo/benchmark fact about torchvision; no cached source covers it.",
+      "note": "The 'not as in the paper' comparison was removed. The remaining statement is a torchvision fact (repo not cached); it is self-consistent with the snippet, where stride is passed only to conv3x3 (conv2).",
       "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c026",
-      "claim": "Objective: standard softmax cross-entropy.",
-      "location": "Training",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "he2016-resnet",
-      "quoteVerified": null,
-      "note": "The paper states the softmax output layer but never names the loss.",
-      "proposedFix": "Drop or mark as the standard implied loss rather than a paper statement.",
-      "resolution": null
-    },
-    {
-      "id": "c029",
-      "claim": "Weights initialised from N(0, sigma^2) with sigma^2 = 2/n (He 2015 initialisation)",
-      "location": "Training",
-      "verdict": "not-in-source",
-      "category": "equation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "he2016-resnet",
-      "quoteVerified": null,
-      "note": "The paper says only 'We initialize the weights as in [12]'; the N(0, 2/n) formula is from He et al. 2015 (PReLU paper), which is not a listed/cached source.",
-      "proposedFix": "State 'initialised as in He et al. 2015 [12]' or add that paper as a source for the formula.",
-      "resolution": null
-    },
-    {
-      "id": "c036",
-      "claim": "The deepest CIFAR-10 variant (110 layers) requires a learning-rate warm-up: initial LR 0.1 is too large, necessitating a warm-up to LR 0.01 until training error drops below 80% (~400 iterations) before reverting to 0.1 (§4.2, footnote 5); notes: '110-layer needs warm-up'",
-      "location": "Limitations bullet 4; notes",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "after several epochs, but still reaches similar accuracy.",
-      "sourceLocator": "§4.2, footnote 5",
-      "sourceId": "he2016-resnet",
-      "quoteVerified": true,
-      "note": "(1) The deepest CIFAR-10 variant is the 1202-layer net, not 110. (2) The paper calls LR 0.1 'slightly too large to start converging' and footnote 5 says that with 0.1 it 'starts converging (<90% error) after several epochs, but still reaches similar accuracy' — so the warm-up is a convenience, not a requirement. The 0.01 / <80% / ~400 iterations values are correct (§4.2 main text).",
-      "proposedFix": "'The 110-layer CIFAR-10 net uses a warm-up at LR 0.01 until training error is below 80% (~400 iterations), then 0.1; without it training starts converging only after several epochs but reaches similar accuracy (§4.2, fn. 5).' Drop it from Limitations or reword as a minor training note.",
-      "resolution": null
-    },
-    {
-      "id": "c040",
-      "claim": "AlexNet and VGG share the same class of depth-scaling failure.",
-      "location": "Assessment > Novelty bullet 1",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "simonyan2014-vgg",
-      "quoteVerified": null,
-      "note": "Neither the ResNet paper nor the AlexNet/VGG caches report degradation for AlexNet or VGG. VGG reports only that its 'error rate ... saturates when the depth reaches 19 layers' (saturation, not degradation).",
-      "proposedFix": "Remove the sentence, or say 'VGG reports error saturating at 19 layers (Simonyan & Zisserman §4.1)'.",
-      "resolution": null
-    },
-    {
-      "id": "c044",
-      "claim": "a strictly more efficient path than GoogLeNet's Inception module for equal-depth networks",
-      "location": "Assessment > Novelty bullet 3",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "he2016-resnet",
-      "quoteVerified": null,
-      "note": "No listed source compares bottleneck vs Inception efficiency at equal depth; the ResNet paper reports no GoogLeNet FLOPs and runs no such comparison.",
-      "proposedFix": "Remove the clause.",
-      "resolution": null
-    },
-    {
-      "id": "c046",
-      "claim": "the same shortcut mechanism, without architecture-specific tuning",
-      "location": "Assessment > Novelty bullet 4",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "dataset we use identity shortcuts in all cases (i.e., option A),",
-      "sourceLocator": "§4.2",
-      "sourceId": "he2016-resnet",
-      "quoteVerified": true,
-      "note": "CIFAR-10 uses a separate thin 6n+2 architecture with 16/32/64 filters and option-A shortcuts ('so we intentionally use simple architectures'), and the 110-layer net uses a warm-up; ImageNet uses option B and bottlenecks. The architectures are tuned per dataset.",
-      "proposedFix": "Drop 'without architecture-specific tuning'.",
-      "resolution": null
-    },
-    {
-      "id": "c048",
-      "claim": "with a single architectural change (residual shortcuts)",
-      "location": "Assessment > Strengths bullet 1",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "he2016-resnet",
-      "quoteVerified": null,
-      "note": "The two ensembles differ in far more than shortcuts (BN, depth up to 152, bottlenecks, training recipe, multi-scale testing, six-model ensemble). The paper isolates the shortcut effect only in plain-vs-residual comparisons (Table 2), not against GoogLeNet.",
-      "proposedFix": "Remove 'with a single architectural change (residual shortcuts)'.",
       "resolution": null
     },
     {
@@ -781,20 +686,6 @@
       "resolution": null
     },
     {
-      "id": "c053",
-      "claim": "ResNet-152 carries 60.2M parameters, comparable in memory footprint to VGG-19 (144M weights but dominated by FC layers); at float32 the backbone alone requires ~230 MB",
-      "location": "Assessment > Limitations bullet 3",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "Number of parameters 133 133 134 138 144",
-      "sourceLocator": "VGG Table 2 (config E = 144M)",
-      "sourceId": "simonyan2014-vgg",
-      "quoteVerified": true,
-      "note": "VGG-19 = 144M is correct. 60.2M × 4 B = 240.8 MB (229.6 MiB), so '~230 MB' holds only in MiB. But 60.2M vs 144M is a 2.4× difference, not 'comparable'; the bullet's framing as a limitation relative to VGG is not supported by its own numbers. 60.2M itself is torchvision-sourced (unverifiable, c006).",
-      "proposedFix": "Either drop the VGG comparison or say 'about 2.4× fewer parameters than VGG-19 (144M); ~240 MB (230 MiB) at float32'.",
-      "resolution": null
-    },
-    {
       "id": "c055",
       "claim": "implementations[1]: pytorch/vision @ afc54f7, BSD-3-Clause, weights_url resnet50-0676ba61.pth, weights_license BSD-3-Clause; 'de-facto practical reference'",
       "location": "frontmatter implementations[1]; Implementations",
@@ -806,20 +697,6 @@
       "quoteVerified": null,
       "note": "Repo, commit, weights and licence facts; not cached.",
       "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c057",
-      "claim": "relation compared_with googlenet (confidence high); caution: 'Both push depth beyond VGG: GoogLeNet 22 layers via Inception modules, ResNet up to 152 via residual blocks. ResNet-152 single model 4.49% top-5 val vs GoogLeNet ensemble 6.66% top-5 test (Tab. 4/5).'",
-      "location": "frontmatter relations[1]",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "GoogLeNet [43] (ILSVRC’14) 6.66",
-      "sourceLocator": "Tables 4, 5; Inception paper ('GoogLeNet, a 22 layers deep network')",
-      "sourceId": "he2016-resnet",
-      "quoteVerified": true,
-      "note": "Type compared_with is defensible (ResNet benchmarks directly against GoogLeNet in Tables 3-5; neither generalises the other). The numbers are correct individually, but the caution sets a single-model validation figure against an ensemble test figure — an apples-to-oranges comparison. Like-for-like from the same tables: single model 4.49 vs 7.89 (Table 4, val), ensemble 3.57 vs 6.66 (Table 5, test). 'Both push depth beyond VGG' is loose: GoogLeNet and VGG were concurrent ILSVRC-2014 entries.",
-      "proposedFix": "Keep type compared_with/high; rewrite caution with like-for-like numbers, e.g. 'GoogLeNet 22 layers via Inception modules, ResNet up to 152 via residual blocks; single-model top-5 val 4.49% vs 7.89% (Tab. 4), ensemble test 3.57% vs 6.66% (Tab. 5).'",
       "resolution": null
     },
     {
@@ -837,17 +714,6 @@
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The CIFAR-10 results (ResNet-110 6.43%, ResNet-1202 7.93%, 19.4M params) come from a separate thin 6n+2 architecture (16/32/64 filters, 3x3 basic blocks, option-A identity shortcuts), not from the ImageNet ResNet family the page tabulates; listed alongside ImageNet results, a reader will assume the same architecture.",
-      "location": "Training headline results (CIFAR bullet); Limitations bullet 1",
-      "sourceQuote": "pushing the state-of-the-art results, so we intentionally use",
-      "sourceLocator": "§4.2",
-      "sourceId": "he2016-resnet",
-      "proposedFix": "Add: 'CIFAR-10 models use a separate 6n+2-layer design with 16/32/64 filters and option-A shortcuts (§4.2).'",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 5, first pass"
+  "omissions": [],
+  "runNote": "batch 5, after two fix rounds"
 }

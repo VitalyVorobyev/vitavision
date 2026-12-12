@@ -72,7 +72,7 @@ Cross-attention uses bidirectional attention (Eq. 5): a_{ij}^{IS} = k_i^I · (k_
 
 - **Use when:** sparse feature matching is needed and latency or throughput is a concern; image pairs vary in difficulty (video frames vs. wide-baseline pairs) and adaptive compute is valuable; a drop-in replacement for SuperGlue with better speed/accuracy is needed; front-end is SuperPoint, DISK, SIFT, or ALIKED.
 - **Don't use when:** a binary descriptor front-end (ORB, BRIEF) is required; GPU is unavailable (the model is not designed for CPU inference, though community ports exist); matching descriptors from a front-end with no trained LightGlue weights and retraining is not an option; memory is severely constrained (very high keypoint counts with limited GPU VRAM).
-- **Compared against:** SuperGlue (direct predecessor, same family — slower, Sinkhorn head), LoFTR (detector-free dense matcher — more robust in textureless regions; ~8× slower for the optimized model in Fig. 1, ~4× at Table 2 default timings), SGMNet (reduced attention by restricting attention to seed matches — faster only at >4k keypoints but less accurate than LightGlue at standard sizes), XFeat+MNN (fast front-end with its own matcher — faster but lower accuracy ceiling).
+- **Compared against:** SuperGlue (direct predecessor, same family — slower, Sinkhorn head), LoFTR (detector-free dense matcher — more robust in textureless regions; ~8× slower for the optimized model in Fig. 1, ~4× at Table 2 default timings), SGMNet (restricts attention to seed matches — faster only at >4k keypoints but less accurate than LightGlue at standard sizes), XFeat+MNN (fast front-end with its own matcher — faster but lower accuracy ceiling).
 
 # Connections
 

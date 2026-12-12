@@ -31,7 +31,7 @@ Depth is increased systematically across six configurations (A, A-LRN, B, C, D, 
 
 - **Memory at inference**: the 138M float32 weights alone occupy about 0.55 GB; the paper gives no inference-memory figure.
 - **No residual connections**: gradient vanishes through 16–19 layers without skip connections; training relies on careful weight initialisation from the shallower config A. Post-publication authors note that Glorot/Xavier initialisation would have eliminated this dependency, but it was not used.
-- **Config E (VGG-19) is roughly on par with D (VGG-16)**: depth ablation (Table 3) shows error saturates at 19 layers for ImageNet-1000. Deeper VGG variants give no further gain on this dataset, suggesting the architecture hits its capacity ceiling for the task, not a principled stopping criterion.
+- **Config E (VGG-19) is roughly on par with D (VGG-16)**: depth ablation (Table 3) shows error saturates at 19 layers for ImageNet-1000. The paper notes even deeper models might help on larger datasets.
 - **Large FC layers**: About 124M parameters reside in the three FC layers. These are the primary source of overfitting risk and inference cost. Dropout (ratio $0.5$) in the first two FC layers is the sole regulariser targeting them.
 - **Scale mismatch at test time**: a large discrepancy between training scale $S$ and test scale $Q$ drops performance (Section 4.2). Fixed-$S$ models evaluated at $Q \ne S$ degrade; multi-scale training $S \in [256, 512]$ mitigates this.
 
@@ -57,7 +57,7 @@ Depth is increased systematically across six configurations (A, A-LRN, B, C, D, 
 # Connections
 
 - Builds on: AlexNet (Krizhevsky et al., 2012) — same overall ConvNet structure, first large-scale CNN to win ILSVRC.
-- Enables: FCN-VGG16 (Long et al., 2015) — VGG-16 is the canonical FCN backbone (FCN Table 1: FCN-VGG16 mean IU 56.0 vs FCN-AlexNet 39.8); DeepLab v1 — VGG-16 backbone for atrous convolution segmentation; transfer-learning era (2014–2019): VGG features used as off-the-shelf feature extractors across object detection, face recognition.
+- Enables: FCN-VGG16 (Long et al., 2015) — VGG-16 is the canonical FCN backbone (FCN Table 1: FCN-VGG16 mean IU 56.0 vs FCN-AlexNet 39.8); DeepLab v1 — VGG-16 backbone for atrous convolution segmentation; transfer-learning era (2014–2019): VGG features used as off-the-shelf feature extractors across object detection, semantic segmentation, image captioning and texture recognition (Appendix B).
 - Refutes / supersedes: large-kernel-first-layer designs (AlexNet $11 \times 11$ stride-4 first conv, ZFNet $7 \times 7$ stride-2 first conv) — Section 2.3 shows the same receptive field can be achieved more efficiently and with more non-linearity via stacked $3 \times 3$ conv.
 
 # Atlas update plan
@@ -93,7 +93,7 @@ Primary source: this paper
 **Assessment**:
 - Foundational: established stacked $3 \times 3$ conv as the default conv-block primitive, and ResNet's plain baselines are "mainly inspired by the philosophy of VGG nets".
 - Superseded for production use by ResNet (lower FLOPs: ResNet-152 11.3 vs VGG-16 15.3 billion, ResNet §4.1). Retained for citation lineage and as a baseline.
-- Transfer learning value remains: VGG-16 Conv4/5 features are among the most-studied image representations in the literature.
+- Transfer learning value remains: VGG features generalise to VOC, Caltech and action classification (Appendix B).
 
 Relations:
 - { type: feeds_into, target: fcn-semantic-segmentation, confidence: high, caution: "VGG-16 is FCN's canonical backbone per FCN Table 1; FCN-VGG16 mean IU 56.0 vs FCN-AlexNet 39.8." }

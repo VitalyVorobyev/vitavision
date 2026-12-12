@@ -76,13 +76,13 @@ An HRNet-W18 variant is referenced in later work but the primary paper reports W
 
 3. **(Soft) Position-sensitive task.** The architecture is designed for tasks where spatial precision matters. For image-level classification tasks, the parallel high-resolution streams give no clear accuracy gain — the paper's own ImageNet classification experiment shows only comparable performance to ResNet (§Appendix, "Results on the ImageNet Validation Set"), with HRNet-W32 achieving 22.7% top-1 error vs. ResNet's roughly comparable number.
 
-4. **(Soft) Input resolution ≥ 128×96 for meaningful use of all four streams.** At the paper's smallest input size tested (128×96), AP is ~62% (Figure 6); the lowest-resolution parallel stream (1/32 of input) carries very limited spatial information. The paper's "below 10 points" remark concerns the lowest-resolution branch's heatmap quality at 256×192, not small inputs (§4.4, "Representation resolution").
+4. **(Soft) Input resolution ≥ 128×96 for meaningful use of all four streams.** At the paper's smallest input size tested (128×96), AP is ~65.5 (Figure 6); the lowest-resolution parallel stream (1/32 of input) carries very limited spatial information. The paper's "below 10 points" remark concerns the lowest-resolution branch's heatmap quality at 256×192, not small inputs (§4.4, "Representation resolution").
 
 5. **(Soft) ImageNet pretraining helps but is not required.** HRNet-W32 trained from scratch achieves 73.4 AP vs. 74.4 AP with ImageNet pretraining (Table 1), a +1.0 point gain — pretraining is beneficial but the architecture is not dependent on it.
 
 # Failure regime
 
-**Very small inputs.** At 128×96, AP drops to ~62% and HRNet-W32 still outperforms SimpleBaseline-ResNet50 at the same size, but the absolute accuracy is low (Figure 6).
+**Very small inputs.** At 128×96, AP drops to ~65.5 and HRNet-W32 still outperforms SimpleBaseline-ResNet50 at the same size, but the absolute accuracy is low (Figure 6).
 
 **Global-context tasks.** Image classification accuracy is only comparable to ResNet, not better (Appendix, ImageNet results). HRNet's design specifically targets *position-sensitive* dense prediction; for tasks that require only global reasoning (scene classification, image-level labels), maintaining four resolutions provides no clear benefit.
 

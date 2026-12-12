@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "be38a3fc76d07d8f2978f3aeca32e26e87613bd1cce54a4d4c5c39e2fb6db906",
+  "pageHash": "27155ea84f36d005c51d53049bcd67eb2bff5c33fa63d93e2b2a314a2a9ce256",
   "sources": [
     {
       "id": "detone2018-superpoint",
@@ -118,10 +118,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 52,
-    "derived": 7,
-    "mismatch": 10,
-    "not-in-source": 10,
+    "match": 65,
+    "derived": 9,
+    "mismatch": 2,
+    "not-in-source": 2,
     "unverifiable": 3
   },
   "matches": [
@@ -206,6 +206,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c012",
+      "claim": "Input: grayscale image I ∈ R^{H×W} ... In Eq. 1 below, X ∈ R^{H/8×W/8×65} denotes the detector-head output (§3.2).",
+      "sourceQuote": "coder maps the input image I ∈ RH×W to an intermediate",
+      "sourceLocator": "§3.1, §3.2",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
       "id": "c014",
       "claim": "F̂(I; f_θ) = (1/N_h) Σ_{i=1}^{N_h} H_i^{-1} f_θ(H_i(I)) (Eq. 10)",
       "sourceQuote": "tation is to perform an empirical sum over a sufficiently",
@@ -258,6 +266,14 @@
       "claim": "MS-COCO 2014 (80k grayscale images at 240 × 320) under Homographic Adaptation with N_h = 100",
       "sourceQuote": "COCO 2014 [13] training dataset split which has 80,000",
       "sourceLocator": "§6",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "(2) SuperPoint — ... Homographic Adaptation with N_h = 100 to generate pseudo-labels, then jointly train ... The labelling is repeated a second time using the model trained on the first-round labels (§5.3, §6).",
+      "sourceQuote": "from Section 5.2. We repeat the Homographic Adaptation a",
+      "sourceLocator": "§6, §5.3",
       "sourceId": "detone2018-superpoint",
       "quoteVerified": true
     },
@@ -326,10 +342,26 @@
       "quoteVerified": true
     },
     {
+      "id": "c031",
+      "claim": "Inference: forward pass ~11 ms per image on Titan X GPU at 480 × 640; with descriptor sampling at N = 1000 detected points (~1.5 ms on CPU) the paper estimates ~13 ms in total → 70 FPS (§7.1).",
+      "sourceQuote": "to be about 13 ms or 70 FPS.",
+      "sourceLocator": "§7.1",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
       "id": "c032",
-      "claim": "Descriptor sampling at N = 1000 detected points: ~1.5 ms on CPU.",
+      "claim": "descriptor sampling at N = 1000 detected points (~1.5 ms on CPU)",
       "sourceQuote": "locations, which takes about 1.5 ms on a CPU implementa-",
       "sourceLocator": "§7.1",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Among the methods it compares against (Table 1), the only one to jointly detect keypoints and compute descriptors in a single fully-convolutional forward pass over full images (not patches), with no human keypoint annotations and no SfM supervision",
+      "sourceQuote": "perPoint method is the only one to compute both interest points",
+      "sourceLocator": "Table 1 caption",
       "sourceId": "detone2018-superpoint",
       "quoteVerified": true
     },
@@ -350,10 +382,34 @@
       "quoteVerified": true
     },
     {
+      "id": "c039",
+      "claim": "ORB uses oFAST + rBRIEF",
+      "sourceQuote": "tests leading to the better descriptor rBRIEF, for which we",
+      "sourceLocator": "ORB §4",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
       "id": "c041",
       "claim": "65-class cell softmax with dustbin as a parameter-free upsampling scheme that avoids the checkerboard artefacts of learned deconvolution (§3.2).",
       "sourceQuote": "can introduce unwanted checkerboard artifacts [18], thus",
       "sourceLocator": "§3.2",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Descriptor discriminability: NN mAP 0.821 on HPatches (all sequences, ε = 3 px, ≤ 1000 points) vs SIFT 0.694, LIFT 0.664, ORB 0.735 (Table 4).",
+      "sourceQuote": "SuperPoint .310 .684 .829 .581 1.158 .821 .470",
+      "sourceLocator": "Table 4",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Homography accuracy is comparable to SIFT rather than uniformly better: at the strictest threshold ε = 1 SIFT is better (.424 vs .310) likely because it localises at sub-pixel precision, while SuperPoint leads at ε = 3 and 5 (.684 vs .676, .829 vs .759; Table 4, §7.3).",
+      "sourceQuote": "SIFT .424 .676 .759 .495 0.833 .694 .313",
+      "sourceLocator": "Table 4; §7.3",
       "sourceId": "detone2018-superpoint",
       "quoteVerified": true
     },
@@ -374,10 +430,26 @@
       "quoteVerified": true
     },
     {
+      "id": "c046",
+      "claim": "Foundational influence: the two-head (shared encoder + 65-class detector + descriptor) design is the starting point for XFeat, which reuses SuperPoint's 65-class cell-softmax-with-dustbin keypoint parameterisation but on a separate keypoint branch rather than the shared encoder.",
+      "sourceQuote": "with a major difference. We introduce a novel approach",
+      "sourceLocator": "XFeat §3.2 Keypoint head",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
       "id": "c048",
       "claim": "MLE 1.158 px on HPatches vs SIFT 0.833 px (Table 4).",
       "sourceQuote": "SIFT .424 .676 .759 .495 0.833 .694 .313",
       "sourceLocator": "Table 4",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "The integer-pixel softmax output has no subpixel correction (notes: \"SuperPoint outputs integer-pixel positions, no subpixel refinement\")",
+      "sourceQuote": "tra sub-pixel localization, while other methods do not per-",
+      "sourceLocator": "§7.3",
       "sourceId": "detone2018-superpoint",
       "quoteVerified": true
     },
@@ -391,18 +463,34 @@
     },
     {
       "id": "c052",
-      "claim": "ORB's steered BRIEF handles this regime better.",
+      "claim": "ORB's oFAST + rBRIEF handles this regime better.",
       "sourceQuote": "rotation invariant and resistant to noise",
       "sourceLocator": "ORB abstract",
       "sourceId": "rublee2011-orb",
       "quoteVerified": true
     },
     {
+      "id": "c055",
+      "claim": "Training-label density. Training labels keep at most one ground-truth point per 8 × 8 cell (footnote 2); the paper evaluates at N = 1000 points.",
+      "sourceQuote": "domly select one ground truth corner location.",
+      "sourceLocator": "§3.4 footnote 2",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
       "id": "c056",
-      "claim": "(paper evaluates at N = 1000)",
+      "claim": "the paper evaluates at N = 1000 points",
       "sourceQuote": "compute a maximum of 1000 points for all systems at",
       "sourceLocator": "§7.3",
       "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "XFeat (Potje 2024) is the direct architectural successor to SuperPoint, inheriting the 65-class cell-softmax-with-dustbin keypoint parameterisation; unlike SuperPoint, its keypoint head is a separate branch rather than a head on the shared encoder.",
+      "sourceQuote": "it separates keypoint detection into a distinct branch",
+      "sourceLocator": "XFeat Fig. 3 caption",
+      "sourceId": "potje2024-xfeat",
       "quoteVerified": true
     },
     {
@@ -446,6 +534,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c063",
+      "claim": "HPatches MLE (XFeat): \"not reported (XFeat reports HPatches MHA, not MLE)\"",
+      "sourceQuote": "Mean Homography Accuracy (MHA)",
+      "sourceLocator": "XFeat §4.2",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
       "id": "c064",
       "claim": "Match refinement: MLP head on coarse-NN descriptor pair (§3.2)",
       "sourceQuote": "(MLP) to perform coarse-to-fine matching without high-",
@@ -458,6 +554,14 @@
       "claim": "XFeat uses MegaDepth supervision and does not provide a self-supervised retrain recipe",
       "sourceQuote": "We train XFeat in a supervised manner with pixel-level",
       "sourceLocator": "XFeat §3.3",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "On MegaDepth-1500 relative pose, XFeat's own benchmark reports sparse XFeat ahead of SuperPoint (AUC@5 42.6 vs 37.3) at about 9× the speed, SuperPoint running at 3.0 FPS on the same CPU (XFeat Table 1).",
+      "sourceQuote": "SuperPoint [7] 37.3 50.1 61.5 67.4 0.35 495 256-f 3.0 ± 0.07",
+      "sourceLocator": "XFeat Table 1",
       "sourceId": "potje2024-xfeat",
       "quoteVerified": true
     },
@@ -589,6 +693,15 @@
       "note": "Eq. 10 is stated for an arbitrary detector f_θ; correct reading."
     },
     {
+      "id": "c050",
+      "claim": "downstream tasks requiring sub-pixel accuracy must add a refinement step at the detected positions.",
+      "sourceQuote": "tra sub-pixel localization, while other methods do not per-",
+      "sourceLocator": "§7.3",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true,
+      "note": "Follows from the paper: SuperPoint has no sub-pixel step, and SIFT's sub-pixel step is the paper's explanation for SIFT's lower MLE. Correct."
+    },
+    {
       "id": "c053",
       "claim": "Not scale-invariant by construction. No scale-space, no orientation normalisation. Scale coverage is empirical, limited to the training homography range.",
       "sourceQuote": "for translation, scale, in-plane rotation, and symmetric per-",
@@ -605,51 +718,18 @@
       "sourceId": "detone2018-superpoint",
       "quoteVerified": true,
       "note": "The paper says homographies are exact only for rotation-only motion, distant scenes or planar scenes, and evaluates only on HPatches (§7.2-7.3). Correct."
+    },
+    {
+      "id": "c065",
+      "claim": "Choose SuperPoint when (1) you have GPU inference and want maximum descriptor capacity",
+      "sourceQuote": "XFeat extracts a keypoint heatmap K, a compact 64-D dense descriptor",
+      "sourceLocator": "XFeat Fig. 3 caption",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true,
+      "note": "'Capacity' = descriptor dimension, 256 (SuperPoint §6) vs 64. The page makes no accuracy claim. Correct."
     }
   ],
   "findings": [
-    {
-      "id": "c012",
-      "claim": "Input: grayscale image X ∈ R^{H×W} ... L_p(X, Y)",
-      "location": "Architecture > Family & shape vs Training Eq. 1",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "coder maps the input image I ∈ RH×W to an intermediate",
-      "sourceLocator": "§3.1, §3.2",
-      "sourceId": "detone2018-superpoint",
-      "quoteVerified": true,
-      "note": "Page names the input image X, then uses X in Eq. 1 as the argument of L_p. In the paper the input is I and X ∈ R^{Hc×Wc×65} is the detector-head output (logits); Eq. 1 is over X, not the image.",
-      "proposedFix": "Name the input I and state that X ∈ R^{H/8×W/8×65} is the detector-head output used in Eq. 1.",
-      "resolution": null
-    },
-    {
-      "id": "c022",
-      "claim": "Two stages. (1) MagicPoint ... (2) SuperPoint — apply MagicPoint to MS-COCO 2014 ... under Homographic Adaptation ... to generate pseudo-labels, then jointly train both heads",
-      "location": "Training",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "from Section 5.2. We repeat the Homographic Adaptation a",
-      "sourceLocator": "§6, §5.3",
-      "sourceId": "detone2018-superpoint",
-      "quoteVerified": true,
-      "note": "Page describes one labelling round. The paper repeats Homographic Adaptation a second time with the model trained after the first round (Iterative Homographic Adaptation, §5.3).",
-      "proposedFix": "Add: the labelling is repeated a second time using the model trained on the first-round labels (§5.3, §6).",
-      "resolution": null
-    },
-    {
-      "id": "c031",
-      "claim": "Inference: ~11 ms per image on Titan X GPU at 480 × 640 → 70 FPS (§7.1).",
-      "location": "Architecture > Complexity",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "to be about 13 ms or 70 FPS.",
-      "sourceLocator": "§7.1",
-      "sourceId": "detone2018-superpoint",
-      "quoteVerified": true,
-      "note": "11.15 ms is the forward pass alone (~90 FPS). The paper's 70 FPS is its estimate for the whole system, ~13 ms = forward pass + ~1.5 ms CPU descriptor sampling.",
-      "proposedFix": "Forward pass ~11 ms; estimated total with descriptor sampling ~13 ms → ~70 FPS (§7.1).",
-      "resolution": null
-    },
     {
       "id": "c034",
       "claim": "implementations[]: official magicleap/SuperPointPretrainedNetwork @1fda796, pytorch, license noncommercial-research-only, weights superpoint_v1.pth noncommercial-research-only",
@@ -679,188 +759,6 @@
       "resolution": null
     },
     {
-      "id": "c036",
-      "claim": "First system to jointly detect keypoints and compute descriptors in a single fully-convolutional forward pass over full images (not patches), with no human keypoint annotations and no SfM supervision",
-      "location": "Assessment > Novelty",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "detone2018-superpoint",
-      "quoteVerified": null,
-      "note": "The paper does not claim priority ('first'). Table 1 caption only says it is the only one among the compared methods to compute both interest points and descriptors in a single network in real time.",
-      "proposedFix": "Replace 'First system' with 'Among the methods it compares against (Table 1), the only one to ...'.",
-      "resolution": null
-    },
-    {
-      "id": "c039",
-      "claim": "ORB uses FAST + steered BRIEF",
-      "location": "Assessment > Novelty (also Limitations: \"ORB's steered BRIEF\")",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "tests leading to the better descriptor rBRIEF, for which we",
-      "sourceLocator": "ORB §4",
-      "sourceId": "rublee2011-orb",
-      "quoteVerified": true,
-      "note": "ORB's descriptor is rBRIEF (learned, decorrelated tests); steered BRIEF is the intermediate variant ORB improves on. Detector is oFAST (FAST + intensity-centroid orientation). The page's own ORB relation caution says 'oFAST + rBRIEF'.",
-      "proposedFix": "ORB uses oFAST + rBRIEF (both places).",
-      "resolution": null
-    },
-    {
-      "id": "c042",
-      "claim": "Descriptor discriminability under illumination change: NN mAP 0.821 on HPatches vs SIFT 0.694, LIFT 0.664, ORB 0.735 (Table 4).",
-      "location": "Assessment > Strengths; notes",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "SuperPoint .310 .684 .829 .581 1.158 .821 .470",
-      "sourceLocator": "Table 4",
-      "sourceId": "detone2018-superpoint",
-      "quoteVerified": true,
-      "note": "The numbers are right, but Table 4 is over the whole HPatches set (illumination + viewpoint), not an illumination-only split. The illumination-specific result in the paper is detector repeatability (Table 3) and qualitative match density.",
-      "proposedFix": "Descriptor discriminability: NN mAP 0.821 on HPatches (all sequences, ε = 3 px, ≤1000 points) vs ... (Table 4).",
-      "resolution": null
-    },
-    {
-      "id": "c044",
-      "claim": "— well below SIFT's CPU runtime.",
-      "location": "Assessment > Strengths",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "detone2018-superpoint",
-      "quoteVerified": null,
-      "note": "The paper reports no SIFT runtime; the comparison mixes GPU and CPU timings.",
-      "proposedFix": "Remove the SIFT runtime comparison.",
-      "resolution": null
-    },
-    {
-      "id": "c046",
-      "claim": "the two-head (shared encoder + 65-class detector + descriptor) design is directly reused by XFeat",
-      "location": "Assessment > Strengths",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "with a major difference. We introduce a novel approach",
-      "sourceLocator": "XFeat §3.2 Keypoint head",
-      "sourceId": "potje2024-xfeat",
-      "quoteVerified": true,
-      "note": "XFeat reuses the 65-class cell classification with dustbin, but deliberately drops the shared-encoder keypoint head: its keypoint head is a separate parallel branch on 8×8 raw-pixel blocks (and it adds a reliability head). Its ablation (Table 5 iii) shows the SuperPoint-style head on the descriptor embeddings performs worse for XFeat*.",
-      "proposedFix": "XFeat reuses SuperPoint's 65-class cell-softmax-with-dustbin keypoint parameterisation, but on a separate keypoint branch rather than the shared encoder.",
-      "resolution": null
-    },
-    {
-      "id": "c047",
-      "claim": "and inspired R2D2, DISK, and ALIKE",
-      "location": "Assessment > Strengths",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "detone2018-superpoint",
-      "quoteVerified": null,
-      "note": "No cached source states this lineage (XFeat only lists them as related/baselines).",
-      "proposedFix": "Cite a source or remove.",
-      "resolution": null
-    },
-    {
-      "id": "c049",
-      "claim": "The cell-aligned softmax output has no subpixel correction (notes: \"SuperPoint outputs cell-aligned integer positions, no subpixel refinement\")",
-      "location": "Assessment > Limitations; notes",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "tra sub-pixel localization, while other methods do not per-",
-      "sourceLocator": "§7.3",
-      "sourceId": "detone2018-superpoint",
-      "quoteVerified": true,
-      "note": "No sub-pixel step: correct. 'Cell-aligned' is wrong: the 64-way softmax + depth-to-space gives pixel-level positions within each 8×8 cell (the abstract says 'pixel-level interest point locations'), not positions snapped to the cell grid.",
-      "proposedFix": "Replace 'cell-aligned' with 'integer-pixel'.",
-      "resolution": null
-    },
-    {
-      "id": "c050",
-      "claim": "downstream tasks requiring sub-pixel accuracy must add a refinement step (Hessian saddle, mean-shift) at the detected positions.",
-      "location": "Assessment > Limitations",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "detone2018-superpoint",
-      "quoteVerified": null,
-      "note": "The named refinement methods are not in any cached source.",
-      "proposedFix": "Drop the named methods or cite them.",
-      "resolution": null
-    },
-    {
-      "id": "c055",
-      "claim": "Keypoint density ceiling. The 8 × 8 cell design caps effective keypoint density to one point per 64 pixels; at 480 × 640 the theoretical maximum is 4800 points",
-      "location": "Assessment > Limitations",
-      "verdict": "not-in-source",
-      "category": "derivation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "detone2018-superpoint",
-      "quoteVerified": null,
-      "note": "480·640/64 = 4800 is correct arithmetic, but no source states a one-per-cell cap. The decoder outputs a full H×W heatmap (§3.2) that is thresholded/NMS'd, so several points per cell are possible. Only the training labels keep one ground-truth point per cell (footnote 2).",
-      "proposedFix": "Remove, or restate as: training labels keep at most one ground-truth point per 8×8 cell (footnote 2).",
-      "resolution": null
-    },
-    {
-      "id": "c057",
-      "claim": "XFeat (Potje 2024) is the direct architectural successor to SuperPoint, inheriting the two-head (detector + descriptor) shared-encoder design and the 65-class cell-softmax-with-dustbin output convention.",
-      "location": "When to choose SuperPoint over XFeat",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "it separates keypoint detection into a distinct branch",
-      "sourceLocator": "XFeat Fig. 3 caption",
-      "sourceId": "potje2024-xfeat",
-      "quoteVerified": true,
-      "note": "The 65-class + dustbin convention is inherited ('dustbin to consider the case where no keypoint is found [7]'). The shared-encoder two-head design is not: XFeat separates keypoint detection from the encoder and adds a reliability head. This contradicts the paragraph's next sentence.",
-      "proposedFix": "Inherits the 65-class cell-softmax-with-dustbin keypoint parameterisation; unlike SuperPoint, its keypoint head is a separate branch rather than a head on the shared encoder.",
-      "resolution": null
-    },
-    {
-      "id": "c063",
-      "claim": "HPatches MLE: XFeat \"similar regime — both lack subpixel refinement\"",
-      "location": "comparison table",
-      "verdict": "not-in-source",
-      "category": "figure",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "potje2024-xfeat",
-      "quoteVerified": null,
-      "note": "XFeat reports HPatches MHA, not MLE, and XFeat* includes an offset-refinement module (the table's own next row). No source puts XFeat's localisation error in SuperPoint's regime.",
-      "proposedFix": "Replace with XFeat's reported HPatches MHA (Table 3) or mark 'not reported'.",
-      "resolution": null
-    },
-    {
-      "id": "c065",
-      "claim": "256-D vs 64-D matters for very large keypoint corpora and for re-ID-style retrieval",
-      "location": "When to choose",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "potje2024-xfeat",
-      "quoteVerified": null,
-      "note": "Neither paper tests descriptor dimensionality on large corpora or retrieval.",
-      "proposedFix": "Remove or cite.",
-      "resolution": null
-    },
-    {
-      "id": "c067",
-      "claim": "R2D2, DISK, ALIKE all benchmark against SuperPoint, not XFeat",
-      "location": "When to choose",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "potje2024-xfeat",
-      "quoteVerified": null,
-      "note": "Not in any cached source (true trivially by chronology, but uncited).",
-      "proposedFix": "Remove or cite.",
-      "resolution": null
-    },
-    {
       "id": "c069",
       "claim": "D. DeTone, T. Malisiewicz, A. Rabinovich. SuperPoint ... CVPR Workshops, 2018.",
       "location": "References 1",
@@ -876,7 +774,7 @@
     },
     {
       "id": "c075",
-      "claim": "relation feeds_into superglue (confidence high); caution: \"SuperGlue is the canonical learned matcher paired with SuperPoint; SuperPoint keypoints + descriptors are SuperGlue's typical front-end.\"",
+      "claim": "relation feeds_into superglue (confidence high); caution: \"SuperGlue borrows the dustbin idea and reports flagship results with SuperPoint, but it is detector-agnostic and is also run with SIFT features.\"",
       "location": "frontmatter relations[1]",
       "verdict": "mismatch",
       "category": "relation",
@@ -884,13 +782,13 @@
       "sourceLocator": "SuperGlue Fig. 5 caption",
       "sourceId": "sarlin2020-superglue",
       "quoteVerified": true,
-      "note": "SuperGlue is a detector-agnostic middle-end ('descriptors ... can be those extracted by a CNN like SuperPoint'), evaluated with both SIFT and SuperPoint. Its link to SuperPoint is borrowing the dustbin idea and the SuperPoint pairing. The caution describes a runtime front-end pairing, which Rule C says is not feeds_into on its own. high confidence is not earned.",
-      "proposedFix": "Lower to confidence: medium and rewrite the caution as lineage (borrows SuperPoint's dustbin; flagship results with SuperPoint, but detector-agnostic and also run with SIFT). Or drop the edge per Rule C.",
+      "note": "The caution is now accurate (dustbin borrowing; SuperGlue is run with SIFT and SuperPoint). But by its own caution the link is lineage through one borrowed idea plus a detector-agnostic pairing, so confidence: high is not earned (Rule C).",
+      "proposedFix": "Set confidence: medium (caution as is).",
       "resolution": null
     },
     {
       "id": "c076",
-      "claim": "relation feeds_into lightglue (confidence high); caution: \"LightGlue ships SuperPoint-paired pretrained weights as the default configuration; recommended over SuperGlue for new pipelines (faster, Apache-2.0).\"",
+      "claim": "relation feeds_into lightglue (confidence high); caution: \"LightGlue is trained and evaluated with SuperPoint (and SIFT) features; it is compatible with any local features.\"",
       "location": "frontmatter relations[2]",
       "verdict": "mismatch",
       "category": "relation",
@@ -898,8 +796,8 @@
       "sourceLocator": "LightGlue §3 / training",
       "sourceId": "lindenberger2023-lightglue",
       "quoteVerified": true,
-      "note": "LightGlue builds on SuperGlue, not SuperPoint. It is trained with SuperPoint and SIFT and is compatible with any features, so SuperPoint is an input, not a component (Rule C data-flow). In the caution: 'Apache-2.0' is not in the source (it says only 'released publicly with a permissive license'), 'default configuration' is not in the source, and 'recommended over SuperGlue' is editorial.",
-      "proposedFix": "Remove the edge (data-flow only), or set confidence: low with a caution limited to 'trained and evaluated with SuperPoint (and SIFT) features'; drop Apache-2.0/default claims.",
+      "note": "The caution is now accurate, but it describes exactly the Rule C data-flow case: LightGlue builds on SuperGlue, not SuperPoint, and takes any features. SuperPoint is an input, not a component, so feeds_into/high is not supported.",
+      "proposedFix": "Remove the edge (or set confidence: low).",
       "resolution": null
     },
     {
@@ -931,27 +829,6 @@
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The SuperPoint-vs-XFeat section presents the choice as speed vs descriptor capacity, and leaves out that XFeat's own benchmark has sparse XFeat beating SuperPoint on MegaDepth-1500 pose (AUC@5 42.6 vs 37.3) while being ~9× faster (SuperPoint 3.0 FPS on the same CPU).",
-      "location": "When to choose SuperPoint over XFeat",
-      "sourceQuote": "outperforming SuperPoint at 9× speedup",
-      "sourceLocator": "XFeat Table 1",
-      "sourceId": "potje2024-xfeat",
-      "proposedFix": "Add the MegaDepth-1500 result and SuperPoint's CPU FPS to the comparison table.",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "Strengths list only SuperPoint's descriptor wins. The paper's headline homography result is 'comparable to SIFT', and SIFT is clearly better at the strictest threshold ε=1 (.424 vs .310) because SIFT does sub-pixel localisation.",
-      "location": "Assessment > Strengths",
-      "sourceQuote": "SIFT performs well for sub-pixel precision homogra-",
-      "sourceLocator": "§7.3 Table 4",
-      "sourceId": "detone2018-superpoint",
-      "proposedFix": "Add Table 4 homography accuracy (ε=1/3/5: .310/.684/.829 vs SIFT .424/.676/.759).",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 5, first pass"
+  "omissions": [],
+  "runNote": "batch 5, after two fix rounds"
 }

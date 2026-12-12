@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "4eaab5cb4beb0989e0b9d19f2f96bc9e70de237ca4227fddbd68887cec4ddcaa",
+  "pageHash": "5dfb8cf3ad5dcdf094b9a04799deb374f67d745554fafaeaf3edc7a6e990546a",
   "sources": [
     {
       "id": "howard2019-mobilenetv3",
@@ -113,10 +113,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 37,
-    "derived": 0,
-    "mismatch": 8,
-    "not-in-source": 9,
+    "match": 49,
+    "derived": 1,
+    "mismatch": 0,
+    "not-in-source": 3,
     "unverifiable": 3
   },
   "matches": [
@@ -133,6 +133,22 @@
       "claim": "trained on ImageNet-1k and adapted to detection and segmentation",
       "sourceQuote": "models are then adapted and applied to the tasks of ob",
       "sourceLocator": "Abstract; §6.1 (ImageNet for classification)",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "the Large variant starts from MnasNet-A1, searched for a target latency around 80 ms (Section 4.1)",
+      "sourceQuote": "for Large mobile models with target latency around",
+      "sourceLocator": "§4.1",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "MobileNetV3-Small 1.0 runs at 15.8 ms on Pixel 1 (Table 3)",
+      "sourceQuote": "V3-Small 1.0       67.4     56       2.5M     15.8   19.4   14.4",
+      "sourceLocator": "Table 3 (P-1 column)",
       "sourceId": "howard2019-mobilenetv3",
       "quoteVerified": true
     },
@@ -201,6 +217,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c013",
+      "claim": "global-average-pool collapses the expanded channels to a vector, a fully connected reduction to 1/4 of the expansion-layer channels with ReLU, then a second fully connected layer back to the expansion width followed by a hard-sigmoid, produces a per-channel weight",
+      "sourceQuote": "Relu hard-σ",
+      "sourceLocator": "Figure 4 (Pool -> FC, Relu -> FC, hard-sigma); §5.3",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
       "id": "c014",
       "claim": "reduction to 1/4 of the expansion-layer channels (Section 5.3); SE bottleneck = 1/4 of expansion-layer channels (§5.3)",
       "sourceQuote": "fixed to be 1/4 of the number",
@@ -233,10 +257,26 @@
       "quoteVerified": true
     },
     {
+      "id": "c019",
+      "claim": "the constants were chosen for simplicity and closeness to the smooth sigmoid, and building on ReLU6 makes the function cheap on virtually all software and hardware frameworks (Section 5.2)",
+      "sourceQuote": "choice of constants was motivated by simplicity and be",
+      "sourceLocator": "§5.2",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
       "id": "c020",
       "claim": "Code: InvertedResidualSE - 1x1 expand + BN + act, depthwise + BN + act, SE (mean -> 1x1 reduce to exp_ch//4 -> ReLU -> 1x1 expand -> relu6(x+3)/6 -> multiply), linear 1x1 project + BN, h-swish lambda x*relu6(x+3)/6",
       "sourceQuote": "Relu hard-σ",
       "sourceLocator": "Figure 4; §5.2; §5.3",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Code: __init__(..., kernel_size, stride, use_hs, use_se); use_residual = stride == 1 and in_ch == out_ch; depthwise Conv2d(exp_ch, exp_ch, kernel_size, stride=stride, padding=kernel_size // 2, groups=exp_ch)",
+      "sourceQuote": "bneck, 3x3      16        16    X    RE   2",
+      "sourceLocator": "Tables 1-2 (column s); MobileNetV2 Fig. 4 (shortcut only in the stride-1 block)",
       "sourceId": "howard2019-mobilenetv3",
       "quoteVerified": true
     },
@@ -273,6 +313,22 @@
       "quoteVerified": true
     },
     {
+      "id": "c026",
+      "claim": "LR-ASPP segmentation decoder, which improves on MobileNetV2's R-ASPP / LR-ASPP improves on R-ASPP (MobileNetV2's reduced ASPP, which has a 1x1 convolution branch and global pooling but no multi-rate branches): the pooling branch becomes an SE-style gate (large-kernel, large-stride average pool, one 1x1 convolution, sigmoid) on the 1x1 branch",
+      "sourceQuote": "which adopts only two branches consisting of a 1 × 1 con",
+      "sourceLocator": "§6.4, Figure 10",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "LR-ASPP keeps R-ASPP's 1x1 branch and turns its pooling branch into an SE-style sigmoid gate (large-kernel, large-stride pooling and one 1x1 convolution), plus a low-level skip (Section 6.4, Figure 10).",
+      "sourceQuote": "computation) and only one 1 × 1 convolution in the module.",
+      "sourceLocator": "§6.4, Figure 10",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
       "id": "c028",
       "claim": "global-average-pool context branch with large-kernel large-stride pooling",
       "sourceQuote": "ploy a large pooling kernel with a large stride (to save some",
@@ -297,9 +353,33 @@
       "quoteVerified": true
     },
     {
+      "id": "c031",
+      "claim": "ImageNet-1k classification, using RMSProp with momentum 0.9, initial learning rate 0.1, batch size 4096, learning-rate decay 0.01 every 3 epochs, dropout 0.8, l2 weight decay 1e-5 and an exponential moving average with decay 0.9999 (Section 6.1.1)",
+      "sourceQuote": "of 0.1, with batch size 4096 (128 images per chip), and",
+      "sourceLocator": "§6.1.1",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
       "id": "c032",
       "claim": "a platform-aware NAS controller (MnasNet-style RL with a factorized hierarchical search space) finds the coarse block structure",
       "sourceQuote": "Since we use the same RNN-based controller and the same",
+      "sourceLocator": "§4.1",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "NetAdapt iteratively trims per-layer filter counts, each proposal cutting latency by at least delta = 0.01|L| and fine-tuned for T = 10000 steps, choosing the proposal that maximizes dAcc/|dlatency| (MobileNetV3's change to NetAdapt's original accuracy-only criterion; Section 4.2)",
+      "sourceQuote": "We modify this algorithm and minimize the ratio between",
+      "sourceLocator": "§4.2",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "V3-Large reuses MnasNet-A1 (searched with w = -0.07) as its seed; only V3-Small was searched from scratch, with w = -0.15, after which both went through NetAdapt (Section 4.1).",
+      "sourceQuote": "Therefore, we simply reuse the same MnasNet-A1",
       "sourceLocator": "§4.1",
       "sourceId": "howard2019-mobilenetv3",
       "quoteVerified": true
@@ -385,6 +465,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c059",
+      "claim": "These Table 7 models were trained from scratch (no ImageNet pretraining), with the backbone's last-block filters halved (RF2; Section 6.4).",
+      "sourceQuote": "All our models are trained from scratch without pretraining",
+      "sourceLocator": "§6.4; Table 7 (RF2 column)",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
       "id": "c047",
       "claim": "on Pixel 3 CPU at half-resolution",
       "sourceQuote": "measured w.r.t. a half-resolution input (i.e., 512 × 1024)",
@@ -415,52 +503,28 @@
       "sourceLocator": "MnasNet §5 (search setup)",
       "sourceId": "tan2019-mnasnet",
       "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "The NAS latency reward is measured on Pixel-family CPUs via TFLite; Pareto-optimality on GPU or NPU targets is not tested (editorial caveat).",
+      "sourceQuote": "We use single-threaded large core in all our",
+      "sourceLocator": "§6.1.2",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
     }
   ],
-  "derived": [],
+  "derived": [
+    {
+      "id": "c049",
+      "claim": "rows 2 vs 8 give about 17% lower half-resolution CPU time, and the paper does not say which configuration its 34% compares",
+      "sourceQuote": "2     V2         X       ×    256     72.56      1.15M   13.68B      3.03s      793ms",
+      "sourceLocator": "Table 7, CPU (h) column; Abstract",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true,
+      "note": "Correct: (793-657)/793 = 17.2%. No passage in the cache ties the abstract's 34% to particular rows."
+    }
+  ],
   "findings": [
-    {
-      "id": "c003",
-      "claim": "MobileNetV3 targets sub-80 ms ... latency on a single Pixel-phone CPU core for the Large ... variant",
-      "location": "Motivation, para 1",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "for Large mobile models with target latency around",
-      "sourceLocator": "§4.1",
-      "sourceId": "howard2019-mobilenetv3",
-      "quoteVerified": true,
-      "note": "Page: target 'sub-80 ms'. Source: target latency 'around 80ms', and that target belongs to the MnasNet-A1 search that V3-Large reuses as its seed (no new Large search).",
-      "proposedFix": "Say the Large seed (MnasNet-A1) was searched for a target latency around 80 ms on a Pixel single large core.",
-      "resolution": null
-    },
-    {
-      "id": "c004",
-      "claim": "MobileNetV3 targets ... sub-16 ms latency ... for the ... Small variant",
-      "location": "Motivation, para 1",
-      "verdict": "not-in-source",
-      "category": "constant",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "howard2019-mobilenetv3",
-      "quoteVerified": null,
-      "note": "The paper states no Small target latency; 15.8 ms is the achieved Pixel-1 float latency (Table 3), not a search target. Fig. 1 labels the small-model regime '20-40ms CPU latency'.",
-      "proposedFix": "Drop the Small target, or say V3-Small 1.0 runs at 15.8 ms on Pixel 1 (Table 3).",
-      "resolution": null
-    },
-    {
-      "id": "c013",
-      "claim": "global-average-pool collapses the expanded channels to a vector, a linear reduction to 1/4 of the expansion-layer channels followed by a hard-sigmoid produces a per-channel weight",
-      "location": "Architecture, Blocks",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "Relu hard-σ",
-      "sourceLocator": "Figure 4 (Pool -> FC, Relu -> FC, hard-sigma)",
-      "sourceId": "howard2019-mobilenetv3",
-      "quoteVerified": true,
-      "note": "Page prose: reduction to exp/4 followed directly by hard-sigmoid (which would yield exp/4 weights, not per-channel). Figure 4: Pool -> FC + ReLU -> FC + hard-sigmoid, i.e. a ReLU and a second FC back to exp channels. The page's own code does this correctly; the prose does not.",
-      "proposedFix": "...a 1x1/FC reduction to 1/4 of the expansion channels with ReLU, a second FC back to the expansion width, then a hard-sigmoid produces a per-channel weight...",
-      "resolution": null
-    },
     {
       "id": "c017",
       "claim": "ReLU6(x) = min(max(x, 0), 6)",
@@ -473,90 +537,6 @@
       "quoteVerified": null,
       "note": "Neither the MobileNetV3 nor the MobileNetV2 cache defines ReLU6 explicitly. The definition is the standard one and is correct.",
       "proposedFix": "Keep as a standard definition (no citation needed) or drop it from the cited notes.",
-      "resolution": null
-    },
-    {
-      "id": "c019",
-      "claim": "the shift by 3 and division by 6 make the approximation numerically compatible with optimized hardware kernels (Section 5.2)",
-      "location": "Architecture, Blocks",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "choice of constants was motivated by simplicity and be",
-      "sourceLocator": "§5.2",
-      "sourceId": "howard2019-mobilenetv3",
-      "quoteVerified": true,
-      "note": "Page attributes hardware compatibility to the constants 3 and 6. Source: the constants were chosen for simplicity and a good match to the smooth version; the deployment advantage comes from using ReLU6, which has optimized implementations on virtually all frameworks.",
-      "proposedFix": "The constants were chosen for simplicity and closeness to the smooth sigmoid; building on ReLU6 makes the function cheap on virtually all software and hardware frameworks (Section 5.2).",
-      "resolution": null
-    },
-    {
-      "id": "c021",
-      "claim": "Code: self.use_residual = in_ch == out_ch; depthwise conv has no stride argument",
-      "location": "Architecture, code snippet",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "bneck, 3x3      16        16    X    RE   2",
-      "sourceLocator": "Table 2 (first bneck of V3-Small); Tables 1-2 column s",
-      "sourceId": "howard2019-mobilenetv3",
-      "quoteVerified": true,
-      "note": "The snippet has no stride parameter, so it cannot build the s=2 bneck rows of Tables 1-2. Adding a stride with the current residual test fails on V3-Small's first block (16->16, s=2), where channels match but spatial size halves, so the residual add would be shape-invalid. MobileNetV2 (Fig. 4) has the shortcut only in the stride-1 block.",
-      "proposedFix": "Add a stride argument to the depthwise conv and set use_residual = (stride == 1 and in_ch == out_ch).",
-      "resolution": null
-    },
-    {
-      "id": "c026",
-      "claim": "Lite Reduced ASPP (LR-ASPP) segmentation decoder that strips DeepLab's parallel multi-rate ASPP branches / The LR-ASPP decoder strips DeepLab ASPP's parallel multi-rate convolution branches, keeping only a global-average-pool context branch ... and a single 1x1 convolution",
-      "location": "Motivation; Architecture LR-ASPP para; frontmatter notes",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "which adopts only two branches consisting of a 1 × 1 con",
-      "sourceLocator": "§6.4",
-      "sourceId": "howard2019-mobilenetv3",
-      "quoteVerified": true,
-      "note": "Dropping ASPP's multi-rate atrous branches was done by R-ASPP (proposed in MobileNetV2 [39]), which keeps only a 1x1 conv branch and global-average pooling. LR-ASPP 'improves over R-ASPP': the pooling is used SE-style (large kernel, large stride, one 1x1 conv, sigmoid gating of the 1x1 branch), plus a low-level skip. The page credits LR-ASPP with the branch removal.",
-      "proposedFix": "LR-ASPP improves on R-ASPP (MobileNetV2's reduced ASPP: a 1x1 conv branch plus global pooling, without multi-rate branches). It turns the pooling branch into an SE-style gate (large-kernel, large-stride average pool -> 1x1 conv -> sigmoid) on the 1x1 branch and adds a low-level skip.",
-      "resolution": null
-    },
-    {
-      "id": "c027",
-      "claim": "LR-ASPP removes the parallel multi-rate branches from DeepLab's ASPP, retaining only the global-average-pool context path.",
-      "location": "Assessment, Novelty bullet 3",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "computation) and only one 1 × 1 convolution in the module.",
-      "sourceLocator": "§6.4, Figure 10",
-      "sourceId": "howard2019-mobilenetv3",
-      "quoteVerified": true,
-      "note": "Fig. 10 shows LR-ASPP keeps two branches: a 1x1 Conv/BN/ReLU branch (128 ch) and a 49x49 avg-pool -> 1x1 conv -> sigmoid branch that multiplies it, plus the low-level skip. It does not retain 'only' the pooling path, and the multi-rate removal was R-ASPP's (see c026).",
-      "proposedFix": "LR-ASPP keeps R-ASPP's 1x1 branch and turns its pooling branch into an SE-style sigmoid gate (large-kernel, large-stride pooling and one 1x1 conv), plus a low-level skip.",
-      "resolution": null
-    },
-    {
-      "id": "c031",
-      "claim": "ImageNet-1k classification with standard supervised cross-entropy.",
-      "location": "Architecture, Training",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "howard2019-mobilenetv3",
-      "quoteVerified": null,
-      "note": "ImageNet is stated (§6.1), but the cache never names the loss. The recipe it does give (§6.1.1: RMSProp momentum 0.9, lr 0.1, batch 4096, lr decay 0.01 every 3 epochs, dropout 0.8, l2 1e-5, EMA 0.9999, BN decay 0.99) is not on the page.",
-      "proposedFix": "Replace 'cross-entropy' with the §6.1.1 recipe, or drop the loss claim.",
-      "resolution": null
-    },
-    {
-      "id": "c033",
-      "claim": "NetAdapt iteratively trims per-layer filter counts subject to a fixed latency reduction per step, short-training each candidate and selecting on accuracy",
-      "location": "Architecture, Training",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "We modify this algorithm and minimize the ratio between",
-      "sourceLocator": "§4.2",
-      "sourceId": "howard2019-mobilenetv3",
-      "quoteVerified": true,
-      "note": "Page: selection on accuracy. Source: MobileNetV3 changes NetAdapt's metric from minimum accuracy change to the proposal that maximizes dAcc/|dlatency|. Each proposal must cut latency by at least delta = 0.01|L| (not a fixed amount) and is fine-tuned for T = 10000 steps. Proposals shrink expansion layers or shared bottlenecks.",
-      "proposedFix": "...each proposal cutting latency by at least delta = 0.01|L|, fine-tuned for T = 10000 steps, choosing the proposal that maximizes dAcc/|dlatency| (V3's change to NetAdapt's original accuracy-only criterion).",
       "resolution": null
     },
     {
@@ -602,76 +582,6 @@
       "resolution": null
     },
     {
-      "id": "c049",
-      "claim": "comparing Table 7 rows directly for matched filter counts gives roughly 16%",
-      "location": "Assessment, Strengths bullet 3; frontmatter notes ('matched-row comparison gives ~16%')",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "2     V2         X       ×    256     72.56      1.15M   13.68B      3.03s      793ms",
-      "sourceLocator": "Table 7, CPU (h) column",
-      "sourceId": "howard2019-mobilenetv3",
-      "quoteVerified": true,
-      "note": "The rows the page quotes (2 vs 8) have different filter counts (F=256 vs 128). They give (793-657)/793 = 17.2% lower latency (20.7% faster). Rows with matched F: 3 vs 7 (F=256, both LR-ASPP) give (786-659)/786 = 16.2%; 4 vs 8 (F=128) give 14.2%. Neither of these is V2 R-ASPP vs V3 LR-ASPP. No row pair reproduces 34% exactly: row 1 (V2, no RF2, R-ASPP, 1.02s) vs row 8 gives 35.6%.",
-      "proposedFix": "Row 2 vs row 8 gives about 17% lower half-res CPU time. The paper does not say which configuration its 34% compares; row 1 (V2 R-ASPP without RF2) vs row 8 gives about 36%.",
-      "resolution": null
-    },
-    {
-      "id": "c050",
-      "claim": "with the 34% figure referring to a specific matched-setting comparison",
-      "location": "Assessment, Strengths bullet 3",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "howard2019-mobilenetv3",
-      "quoteVerified": null,
-      "note": "The paper never states which comparison produces 34%.",
-      "proposedFix": "Remove, or replace with the explicit row computation (see c049).",
-      "resolution": null
-    },
-    {
-      "id": "c053",
-      "claim": "the discovered architecture is not guaranteed Pareto-optimal on GPU or NPU targets",
-      "location": "Assessment, Limitations bullet 1",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "howard2019-mobilenetv3",
-      "quoteVerified": null,
-      "note": "A plausible editorial inference; no cached source tests GPU or NPU targets.",
-      "proposedFix": "Label it as an editorial caveat, or drop it.",
-      "resolution": null
-    },
-    {
-      "id": "c054",
-      "claim": "h-swish requires ReLU6 support in the inference runtime; hardware lacking this primitive falls back to custom clipping or full sigmoid, losing the quantization advantage (Section 5.2).",
-      "location": "Assessment, Limitations bullet 2",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "howard2019-mobilenetv3",
-      "quoteVerified": null,
-      "note": "§5.2 does not describe any fallback. It says optimized ReLU6 is available on virtually all software and hardware frameworks, which is the opposite emphasis, so the citation is misattributed.",
-      "proposedFix": "Remove the bullet, or drop the Section 5.2 citation and present it as an editorial caveat.",
-      "resolution": null
-    },
-    {
-      "id": "c055",
-      "claim": "Latency-accuracy gains from SE and h-swish diminish at very small width multipliers (<=0.35), where bottleneck overhead remains fixed but fewer channels reduce the relative benefit.",
-      "location": "Assessment, Limitations bullet 3",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "howard2019-mobilenetv3",
-      "quoteVerified": null,
-      "note": "No ablation of SE or h-swish against width multiplier is in the cache. Table 9 gives V3 numbers at 0.35 with no SE/h-swish ablation.",
-      "proposedFix": "Remove the bullet.",
-      "resolution": null
-    },
-    {
       "id": "c056",
       "claim": "relation compared_with fast-scnn (confidence medium); caution: Peer comparison is specific to the real-time Cityscapes segmentation regime.",
       "location": "frontmatter relations[0]",
@@ -687,7 +597,7 @@
     },
     {
       "id": "c057",
-      "claim": "relation compared_with bisenet (confidence medium); caution: Peer comparison in the real-time mobile segmentation regime.",
+      "claim": "relation compared_with bisenet (confidence medium); caution: No head-to-head; BiSeNet targets desktop-GPU real time, MobileNetV3 LR-ASPP mobile CPU.",
       "location": "frontmatter relations[1]",
       "verdict": "not-in-source",
       "category": "relation",
@@ -695,32 +605,11 @@
       "sourceLocator": null,
       "sourceId": "yu2018-bisenet",
       "quoteVerified": null,
-      "note": "Neither paper positions the other; BiSeNet (2018) predates MobileNetV3. The caution is also inaccurate: BiSeNet is a GPU real-time method ('105 FPS on one NVIDIA Titan XP card'), not a mobile one. MobileNetV3's segmentation comparison is on a Pixel-3 CPU against ESPNet/CCC2.",
-      "proposedFix": "Remove, or downgrade to confidence low with the caution 'No head-to-head; BiSeNet targets desktop-GPU real time, MobileNetV3 LR-ASPP mobile CPU'.",
+      "note": "Neither paper positions the other, and BiSeNet (2018) predates MobileNetV3. The corrected caution is accurate: BiSeNet reports '105 FPS on one NVIDIA Titan XP card' and MobileNetV3 times Pixel-3 CPU. Still no source-backed peer comparison, so medium confidence is unearned.",
+      "proposedFix": "Set confidence: low, or remove the relation.",
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The Cityscapes results (Table 7 rows 2 and 8, quoted in Strengths) come from backbones trained from scratch without ImageNet pretraining, with the last backbone block's filters halved (RF2). Read alongside the summary's 'trained on ImageNet-1k and adapted', the reader will assume an ImageNet-pretrained full-width backbone.",
-      "location": "Assessment, Strengths bullet 3",
-      "sourceQuote": "All our models are trained from scratch without pretraining",
-      "sourceLocator": "§6.4; Table 7 (RF2 column)",
-      "sourceId": "howard2019-mobilenetv3",
-      "proposedFix": "Add: 'trained from scratch (no ImageNet pretraining), with the backbone's last-block filters halved (RF2)'.",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "No new platform-aware NAS was run for V3-Large: MnasNet-A1 was reused as the seed, and only V3-Small was searched from scratch with w = -0.15. The page describes the two-stage search as producing both models.",
-      "location": "Architecture, Training",
-      "sourceQuote": "Therefore, we simply reuse the same MnasNet-A1",
-      "sourceLocator": "§4.1",
-      "sourceId": "howard2019-mobilenetv3",
-      "proposedFix": "State that V3-Large starts from MnasNet-A1 (searched with w = -0.07 in MnasNet) and only V3-Small was re-searched with w = -0.15, after which both went through NetAdapt.",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 5, first pass"
+  "omissions": [],
+  "runNote": "batch 5, after two fix rounds"
 }

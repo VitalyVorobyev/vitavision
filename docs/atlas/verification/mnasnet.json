@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "821dc91ed7409d3f632c068df201c838ffa49b6c21901359bb4ea87c1f05ddea",
+  "pageHash": "27d4fc164b59ea397e80d7ed4f4e57f41acfe4f2f103bba0d62ed33c0bb2b24d",
   "sources": [
     {
       "id": "tan2019-mnasnet",
@@ -53,10 +53,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 28,
+    "match": 34,
     "derived": 2,
-    "mismatch": 5,
-    "not-in-source": 1,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 2
   },
   "matches": [
@@ -73,6 +73,14 @@
       "claim": "params: \"3.9M (MnasNet-A1)\"; flops: \"312M MAdds (MnasNet-A1)\"",
       "sourceQuote": "MnasNet-A1 auto 3.9M 312M 75.2 92.5 78ms",
       "sourceLocator": "Table 1",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "the network is partitioned into predefined blocks (Figure 4 draws 7) ... For the paper's illustrative case (S = 432, B = 5 blocks, N = 3 layers per block), S^B ≈ 10^13 versus S^{B·N} ≈ 10^39 for a flat per-layer space (Sec. 4.1) (also notes: 'illustrative S=432, B=5, N=3: S^B ≈ 1e13 vs S^(B·N) ≈ 1e39')",
+      "sourceQuote": "A typical case is S = 432, B = 5, N = 3,",
+      "sourceLocator": "Sec. 4.1 (last paragraph)",
       "sourceId": "tan2019-mnasnet",
       "quoteVerified": true
     },
@@ -173,6 +181,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c017",
+      "claim": "Trade accuracy against on-device latency via a weighted product that approximates Pareto-optimal solutions in a single search.",
+      "sourceQuote": "use a customized weighted product method1 to approximate",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
       "id": "c018",
       "claim": "with α = β = −0.07, calibrated so that doubling latency trades for approximately 5% relative accuracy gain (Sec. 3, Eq. 2–3)",
       "sourceQuote": "the latency usually brings about 5% relative accuracy gain.",
@@ -198,7 +214,7 @@
     },
     {
       "id": "c021",
-      "claim": "~1.8× faster than MobileNetV2 at 0.5% higher accuracy (Table 1, Sec. 1)",
+      "claim": "~1.8× faster than MobileNetV2 (1.4×) at 0.5% higher accuracy (Table 1, Sec. 1)",
       "sourceQuote": "bileNetV2 (1.4) [29] on the same Pixel phone with 0.5%",
       "sourceLocator": "Sec. 6.1; Abstract; Table 1",
       "sourceId": "tan2019-mnasnet",
@@ -209,6 +225,14 @@
       "claim": "~2.3× faster than NASNet-A at 1.2% higher accuracy (Table 1, Sec. 1)",
       "sourceQuote": "mobile-size NASNet-A [36] with 1.2% higher top-1 ac-",
       "sourceLocator": "Sec. 6.1; Table 1",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "The headline model is MnasNet-A1 (the paper's baseline; A2 and A3 are other models from the same search). MnasNet-B1 is an ablation searched without SE in the search space (Table 2).",
+      "sourceQuote": "MnasNet-A1 is our baseline model",
+      "sourceLocator": "Table 1 caption; Table 2 caption",
       "sourceId": "tan2019-mnasnet",
       "quoteVerified": true
     },
@@ -253,10 +277,34 @@
       "quoteVerified": true
     },
     {
+      "id": "c029",
+      "claim": "SE ablation (Table 2): searching without SE in the space yields MnasNet-B1 (74.5% at 77ms) vs MnasNet-A1 (75.2% at 78ms); even without SE the searched model beats MobileNetV2 and NASNet. (notes: 'search without SE gives B1 74.5%/77ms vs A1 75.2%')",
+      "sourceQuote": "search space in Table 2; our automated approach still",
+      "sourceLocator": "Table 2 caption; Sec. 6.1",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Latency is measured on one device (Pixel 1 big core); the paper reports no transfer to other hardware, so optimality elsewhere is not established.",
+      "sourceQuote": "big CPU core of Pixel 1 phones.",
+      "sourceLocator": "Sec. 5; Table 1 and Table 3 captions",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
       "id": "c031",
       "claim": "Search cost is high: ~8K model evaluations over 4.5 days on 64 TPUv2 devices; not reproducible without substantial TPU and device infrastructure.",
       "sourceQuote": "each architecture search takes 4.5 days on 64 TPUv2 de-",
       "sourceLocator": "Sec. 5",
+      "sourceId": "tan2019-mnasnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "The reward exponent α = β = −0.07 encodes a fixed accuracy-latency preference; different application requirements require recalibration, and the two regimes produce qualitatively different Pareto curves (Figure 6, Sec. 7.1).",
+      "sourceQuote": "tency is T =75ms. Top figure shows the Pareto curve (blue",
+      "sourceLocator": "Figure 6 caption; Sec. 3; Sec. 7.1",
       "sourceId": "tan2019-mnasnet",
       "quoteVerified": true
     },
@@ -307,90 +355,6 @@
   ],
   "findings": [
     {
-      "id": "c003",
-      "claim": "the network is partitioned into B = 7 predefined blocks ... The total search space is approximately S^B = 432^5 ≈ 10^13, compared with ≈ 10^39 for a flat per-layer approach (also notes: \"B=7 predefined blocks ... ~432^5 ≈ 1e13 vs ~1e39 flat per-layer\")",
-      "location": "Architecture > Blocks; frontmatter sources.notes",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "A typical case is S = 432, B = 5, N = 3,",
-      "sourceLocator": "Sec. 4.1 (last paragraph)",
-      "sourceId": "tan2019-mnasnet",
-      "quoteVerified": true,
-      "note": "Page sets B = 7 (the number of blocks drawn in Figure 4) and then writes S^B = 432^5, which is internally inconsistent (432^7 ≈ 2.8e18). The paper's 10^13 vs 10^39 figure is an illustrative case with S = 432, B = 5, N = 3 (S^B vs S^(B*N); ar5iv: S^{B}, S^{B*N}, 10^{13}, 10^{39}). Arithmetic: 5·log10(432) = 13.2, 15·log10(432) = 39.5 — the paper's numbers hold for B = 5, not 7.",
-      "proposedFix": "Keep 'predefined blocks (Figure 4 draws 7)' but state the size as the paper's illustrative case: 'with S = 432, B = 5 blocks and N = 3 layers per block, S^B ≈ 10^13 versus S^{B·N} ≈ 10^39 for a flat per-layer space'. Same fix in sources.notes.",
-      "resolution": null
-    },
-    {
-      "id": "c017",
-      "claim": "Maximize accuracy and on-device latency jointly via a weighted product that approximates the Pareto frontier in a single search.",
-      "location": "Architecture > Training, definition block lead sentence",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "use a customized weighted product method1 to approximate",
-      "sourceLocator": "Sec. 3",
-      "sourceId": "tan2019-mnasnet",
-      "quoteVerified": true,
-      "note": "Weighted product approximating Pareto-optimal solutions in a single search matches. But the page says the reward maximizes latency; the paper's objective rewards accuracy and penalizes latency (w < 0) — it finds models 'with both high-accuracy and low inference latency'.",
-      "proposedFix": "'Trade accuracy against on-device latency via a weighted product that approximates Pareto-optimal solutions in a single search.'",
-      "resolution": null
-    },
-    {
-      "id": "c023",
-      "claim": "The two primary released models are MnasNet-A1 (search space includes squeeze-and-excitation) and MnasNet-B1 (baseline without SE).",
-      "location": "Architecture > Family & shape",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "MnasNet-A1 is our baseline model",
-      "sourceLocator": "Table 1 caption; Table 2 caption",
-      "sourceId": "tan2019-mnasnet",
-      "quoteVerified": true,
-      "note": "The paper calls MnasNet-A1 the baseline model; A2 and A3 are the other Table 1 models from the same search. MnasNet-B1 appears only in the Table 2 ablation ('MnasNet-B denote MnasNet with no SE in search space'). Calling B1 the 'baseline' and A1/B1 'the two primary released models' contradicts the paper; release status is not in any source.",
-      "proposedFix": "'The headline model is MnasNet-A1 (the paper's baseline; A2 and A3 are larger picks from the same search). MnasNet-B1 is an ablation searched without SE in the search space (Table 2).'",
-      "resolution": null
-    },
-    {
-      "id": "c029",
-      "claim": "SE ablation (Table 2): removing SE moves MnasNet-A1 (75.2%) to MnasNet-B1 (74.5% at 77ms), confirming the search-space contribution.",
-      "location": "Assessment > Strengths bullet 4; frontmatter notes",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "in search space; MnasNet-B denote MnasNet with no SE in",
-      "sourceLocator": "Table 2 caption; Sec. 6.1",
-      "sourceId": "tan2019-mnasnet",
-      "quoteVerified": true,
-      "note": "Numbers match (A1 75.2%/78ms; B1 74.5%/77ms). But B1 is not A1 with SE removed: it is the result of a separate search with SE excluded from the search space. The paper draws the conclusion that the search still 'significantly outperforms both MobileNetV2 and NASNet' without SE, not a quantified 'search-space contribution'.",
-      "proposedFix": "'SE ablation (Table 2): searching without SE in the space yields MnasNet-B1 (74.5% at 77ms) vs MnasNet-A1 (75.2% at 78ms); even without SE the searched model beats MobileNetV2 and NASNet.'",
-      "resolution": null
-    },
-    {
-      "id": "c030",
-      "claim": "The latency reward is device-specific: an architecture optimized for the Pixel 1 ARM big core may not be Pareto-optimal on GPU, DSP, or newer ARM targets; the search must be re-run per hardware class.",
-      "location": "Assessment > Limitations bullet 1",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "tan2019-mnasnet",
-      "quoteVerified": null,
-      "note": "The paper measures latency only on Pixel 1 and notes 'mobile hardware/software idiosyncrasies' make latency hard to approximate, but never evaluates other hardware or states that the architecture is non-optimal elsewhere or that the search must be re-run. Plausible editorial inference, unsupported by the listed sources.",
-      "proposedFix": "Soften to an explicit inference: 'Latency is measured on one device (Pixel 1 big core); the paper reports no transfer to other hardware, so optimality elsewhere is not established.'",
-      "resolution": null
-    },
-    {
-      "id": "c033",
-      "claim": "The reward exponent α = β = −0.07 encodes a fixed accuracy-latency preference; different application requirements require recalibration, and the two regimes produce qualitatively different Pareto curves (Figure 3).",
-      "location": "Assessment > Limitations bullet 4",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "tency is T =75ms. Top figure shows the Pareto curve (blue",
-      "sourceLocator": "Figure 6 caption; Sec. 3; Sec. 7.1",
-      "sourceId": "tan2019-mnasnet",
-      "quoteVerified": true,
-      "note": "'α and β are application-specific constants' (Sec. 3) supports the recalibration point. But Figure 3 plots the objective function shape for the two (α, β) settings; the Pareto curves and sampled-latency histograms for the hard vs soft regimes are Figure 6 (Sec. 7.1).",
-      "proposedFix": "Cite Figure 6 (Sec. 7.1) for the Pareto curves, or say 'qualitatively different objective shapes (Figure 3)'.",
-      "resolution": null
-    },
-    {
       "id": "c035",
       "claim": "implementations[0] commit 6da032f02921a26284d7d95a4f122d41ab927c21, license Apache-2.0",
       "location": "frontmatter implementations[0]",
@@ -419,17 +383,6 @@
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The '1.8× faster than MobileNetV2 at 0.5% higher accuracy' headline is against MobileNetV2 (1.4×) (143ms, 74.7%). Against the standard MobileNetV2 1.0 (75ms, 72.0%) MnasNet-A1 is about as fast (78ms) and 3.2% more accurate. Without the width multiplier, the page suggests MnasNet-A1 is 1.8× faster than the standard MobileNetV2.",
-      "location": "Architecture > Complexity; Assessment > Strengths bullet 2; frontmatter notes",
-      "sourceQuote": "bileNetV2 (1.4) [29] on the same Pixel phone with 0.5%",
-      "sourceLocator": "Sec. 6.1; Table 1",
-      "sourceId": "tan2019-mnasnet",
-      "proposedFix": "Write 'MobileNetV2 (1.4×)' in all three places, optionally adding '+3.0% top-1 over MobileNetV2 1.0 at similar latency' (Sec. 1).",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 5, first pass"
+  "omissions": [],
+  "runNote": "batch 5, after two fix rounds"
 }

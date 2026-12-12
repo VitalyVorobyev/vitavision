@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "f4b1ab4d42742b931f6ae7aa54aa8845bb5714aa7cf4446b3404534b31e11fdf",
+  "pageHash": "973f1128b4bcd8d61be48403dd08b01c3ca6d2c4d056d3bd909e2ae8bfbcd5a1",
   "sources": [
     {
       "id": "szegedy2015-inception",
@@ -66,10 +66,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 35,
-    "derived": 1,
-    "mismatch": 13,
-    "not-in-source": 2,
+    "match": 50,
+    "derived": 3,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 3
   },
   "matches": [
@@ -130,6 +130,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c010",
+      "claim": "Stem: 7×7/2 conv → 3×3/2 max-pool → 1×1/64 reduction → 3×3/1 conv (192 filters) → 3×3/2 max-pool (Table 1, Figure 3)",
+      "sourceQuote": "convolution 3×3/1 56×56×192 2 64 192 112K 360M",
+      "sourceLocator": "Table 1; Figure 3",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true
+    },
+    {
       "id": "c011",
       "claim": "The stem is a traditional (non-Inception) stack used for memory efficiency",
       "sourceQuote": "For technical reasons (memory",
@@ -150,6 +158,14 @@
       "claim": "Global average pooling precedes the single linear + softmax head",
       "sourceQuote": "avg pool 7×7/1 1×1×1024 0",
       "sourceLocator": "Table 1",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "The 1×1 convolution comes from Lin et al. Network-in-Network (2013); GoogLeNet uses it mainly as a dimension-reduction bottleneck, which also adds a ReLU non-linearity (§2, §4)",
+      "sourceQuote": "in our setting, 1 × 1 convolutions have dual purpose: most",
+      "sourceLocator": "§2",
       "sourceId": "szegedy2015-inception",
       "quoteVerified": true
     },
@@ -194,6 +210,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c020",
+      "claim": "notes: GAP \"improves top-1 by ~0.6% over FC layers, although dropout (40%, Table 1) remained essential even after removing the FC layers\"",
+      "sourceQuote": "about 0.6%, however the use of dropout remained essential",
+      "sourceLocator": "§5",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true
+    },
+    {
       "id": "c021",
       "claim": "Trained on ILSVRC (approximately 1.2 million images, 1000 classes)",
       "sourceQuote": "There are about 1.2 mil-",
@@ -205,6 +229,14 @@
       "id": "c022",
       "claim": "DistBelief distributed CPU training with asynchronous SGD, momentum 0.9",
       "sourceQuote": "asynchronous stochastic gradient descent with 0.9 momen-",
+      "sourceLocator": "§6",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "a fixed learning-rate schedule decreasing by 4% every 8 epochs (page); notes \"fixed schedule decreasing LR by 4% every 8 epochs\"",
+      "sourceQuote": "ing rate by 4% every 8 epochs). Polyak averaging [13] was",
       "sourceLocator": "§6",
       "sourceId": "szegedy2015-inception",
       "quoteVerified": true
@@ -258,6 +290,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c030",
+      "claim": "Single model top-5 7.9% versus single VGG-19 (configuration E) at 7.0% (VGG paper Table 7); Limitations: \"Single-model classification accuracy trails VGG-19 (configuration E): 7.9% ... versus 7.0% (single VGG-19) on ILSVRC 2014 test (VGG Table 7)\"",
+      "sourceQuote": "result (7.0% test error), outperforming a single GoogLeNet by 0.9%.",
+      "sourceLocator": "VGG §4.5, Table 7; Table 5 (E multi-crop & dense 7.1% val)",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
       "id": "c032",
       "claim": "ILSVRC 2014 detection: ensemble mAP 43.9% (Table 4, first place)",
       "sourceQuote": "GoogLeNet 2014 1st 43.9% ImageNet 1k 6 CNN",
@@ -270,6 +310,14 @@
       "claim": "single model mAP 38.02% (Table 5); Strengths: 'ILSVRC 2014 detection winner at 43.9% mAP ensemble / 38.02% mAP single model'",
       "sourceQuote": "GoogLeNet 38.02% no no",
       "sourceLocator": "§8, Table 5",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "notes: \"uses Selective Search proposals combined with multibox proposals\"",
+      "sourceQuote": "combining the selective search [20] approach with multi-",
+      "sourceLocator": "§8",
       "sourceId": "szegedy2015-inception",
       "quoteVerified": true
     },
@@ -306,6 +354,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c040",
+      "claim": "Limitations: \"Poor backbone for dense pixel-level prediction: FCN-GoogLeNet achieves mean IU 42.5 ... versus FCN-VGG16 at 56.0 (FCN Table 1); FCN used its own, less-augmented GoogLeNet reimplementation and states it \\\"did not match the VGG16 segmentation result\\\" (FCN §4.1, footnote 4)\"",
+      "sourceQuote": "accuracy, our implementation of GoogLeNet did not match",
+      "sourceLocator": "FCN §4.1, footnote 4",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
       "id": "c041",
       "claim": "Introduced the Inception module",
       "sourceQuote": "we introduce a new level of organization",
@@ -330,9 +386,25 @@
       "quoteVerified": true
     },
     {
+      "id": "c044",
+      "claim": "Novelty: \"Adopted NiN-style global average pooling (plus one linear layer) in place of fully-connected layers, improving top-1 by approximately 0.6% (§5)\"",
+      "sourceQuote": "the classifier is based on [12], although our implementation",
+      "sourceLocator": "§5",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true
+    },
+    {
       "id": "c045",
-      "claim": "auxiliary classifiers at intermediate Inception layers (4a, 4d) injecting gradient and regularising training of 22-layer networks before batch normalisation existed (§5)",
+      "claim": "Novelty: auxiliary classifiers at (4a, 4d) injecting gradient and regularising training of 22-layer networks before batch normalisation existed (§5); the paper's later control experiments found their effect minor (around 0.5%) and one of them sufficient (§5)",
       "sourceQuote": "thought to combat the vanishing gradient problem while",
+      "sourceLocator": "§5",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Limitations: \"Gradient-flow concern: the auxiliary classifiers were added because gradient propagation through 22 layers was a concern, but the paper's later control experiments found their effect relatively minor (around 0.5%) and that only one was needed (§5)\"",
+      "sourceQuote": "minor (around 0.5%) and that it required only one of them",
       "sourceLocator": "§5",
       "sourceId": "szegedy2015-inception",
       "quoteVerified": true
@@ -346,208 +418,92 @@
       "quoteVerified": true
     },
     {
+      "id": "c048",
+      "claim": "Code snippet, introduced as \"torchvision port at commit 336d36e; its branch3 uses a 3×3 kernel where the paper specifies 5×5\": branch1 1×1; branch2 1×1→3×3 pad 1; branch3 1×1→3×3 pad 1; branch4 3×3/1 max-pool→1×1; torch.cat on dim 1",
+      "sourceQuote": "1x1+1(S) 3x3+1(S) 5x5+1(S) 1x1+1(S)",
+      "sourceLocator": "Figure 3; Figure 2(b)",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true
+    },
+    {
       "id": "c052",
       "claim": "relation parallel_foundation_with vgg (confidence high); caution: both ILSVRC-2014 entries — GoogLeNet won classification (6.67% top-5), VGG won localisation; Inception modules vs homogeneous 3×3 depth scaling",
       "sourceQuote": "was developed independently of our work, but is similar in that it is based on very deep ConvNets",
       "sourceLocator": "VGG §2.3; Appendix A ('the localisation task of the challenge, which we have won in 2014 with 25.3% error')",
       "sourceId": "simonyan2014-vgg",
       "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "relation compared_with alexnet (confidence high); caution: \"22 vs 8 weight layers; paper reports 12× fewer parameters; 6.67% vs SuperVision 2012 (15.3%, external data) = 56.5% relative top-5 reduction.\"",
+      "sourceQuote": "SuperVision 2012 1st 15.3% Imagenet 22k",
+      "sourceLocator": "§1; §7 Table 2; AlexNet §3 (\"contains eight layers with weights\")",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "relation feeds_into fcn-semantic-segmentation (confidence medium); caution: \"One of three backbones explored in FCN; FCN-GoogLeNet (FCN's own reimplementation) 42.5 mean IU vs FCN-VGG16 56.0 (FCN Table 1).\"",
+      "sourceQuote": "accuracy, our implementation of GoogLeNet did not match",
+      "sourceLocator": "FCN §4.1, Table 1, footnote 4",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Sampling varied across the ensemble models; the paper gives the area/aspect recipe as a post-competition prescription, not the submitted models' exact recipe (§6)",
+      "sourceQuote": "tion that was verified to work very well after the competi-",
+      "sourceLocator": "§6; §7 item 1 (\"They differed only in sampling\")",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "7 models, 144 crops, one of the 7 a wider Inception variant while the Table 1 network was used for 6 (§5, §7)",
+      "sourceQuote": "was used for 6 out of the 7 models",
+      "sourceLocator": "§5; §7 item 1 (\"including one wider version\")",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Strengths: \"with the paper reporting 12× fewer parameters than the AlexNet-based winner (§1, §7, Table 2/3)\"",
+      "sourceQuote": "times fewer parameters than the winning architecture of",
+      "sourceLocator": "§1",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true
     }
   ],
   "derived": [
     {
       "id": "c004",
-      "claim": "params: \"7M (paper §1; 12× fewer than AlexNet)\"; \"approximately 7M parameters\"",
+      "claim": "params: \"7M (paper §1 states 12× fewer than AlexNet; 7M vs 60M is ≈9×)\"; \"approximately 7M parameters\"",
       "sourceQuote": "linear 1×1×1000 1 1000K 1M",
       "sourceLocator": "Table 1 params column",
       "sourceId": "szegedy2015-inception",
       "quoteVerified": true,
-      "note": "The paper never states 7M; §1 states only the 12× ratio. Summing Table 1's params column: 2.7K+112K+159K+380K+364K+437K+463K+580K+840K+1072K+1388K+1000K = 6797.7K ≈ 6.8M (main network, auxiliary classifiers excluded). So ~7M is a correct derivation from Table 1, but the '(paper §1)' locator is wrong."
-    }
-  ],
-  "findings": [
+      "note": "The paper never states 7M; summing Table 1 params column gives 6797.7K ≈ 6.8M (main network). §1 is now attached only to the 12× ratio, so ~7M is a correct, unattributed derivation from Table 1."
+    },
     {
       "id": "c005",
-      "claim": "\"12× fewer than AlexNet\" juxtaposed with \"7M versus ~60M for AlexNet\" (also in notes: \"12× fewer parameters than AlexNet (7M vs ~60M)\")",
-      "location": "frontmatter params, notes; Motivation; Strengths bullet 1; relation caution to alexnet",
-      "verdict": "mismatch",
-      "category": "derivation",
+      "claim": "\"7M vs 60M is ≈9×\" alongside \"paper §1 states 12× fewer than AlexNet\" (params, notes); summary/Motivation \"the paper reports 12× fewer than AlexNet\"",
       "sourceQuote": "Our neural network architecture has 60 million parameters.",
       "sourceLocator": "AlexNet §3 / §4 opening; GoogLeNet §1 ('times fewer parameters than the winning architecture of')",
       "sourceId": "krizhevsky2012-alexnet",
       "quoteVerified": true,
-      "note": "The page presents 7M vs ~60M as '12× fewer', but 60/7 ≈ 8.6× (60/6.8 ≈ 8.8×). The 12× is the GoogLeNet paper's own §1 statement ('actually uses 12 times fewer parameters than the winning architecture of Krizhevsky et al'); it does not reconcile with Table 1's ≈6.8M against AlexNet's 60M. The page states both as if consistent.",
-      "proposedFix": "Say 'the paper reports 12× fewer parameters than AlexNet (§1); Table 1 sums to ≈6.8M vs AlexNet's 60M (≈9×)', or drop one of the two figures.",
-      "resolution": null
-    },
-    {
-      "id": "c010",
-      "claim": "Stem: 7×7/2 conv → 3×3/2 max-pool → 3×3/1 conv → 3×3/2 max-pool before Inception modules",
-      "location": "frontmatter notes; Architecture > Family & shape",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "convolution 3×3/1 56×56×192 2 64 192 112K 360M",
-      "sourceLocator": "Table 1; Figure 3",
-      "sourceId": "szegedy2015-inception",
-      "quoteVerified": true,
-      "note": "The '3×3/1 conv' row has depth 2: a 1×1 reduction with 64 filters (#3×3 reduce = 64) followed by the 3×3 conv with 192 filters (Figure 3: Conv 1x1+1(V) then Conv 3x3+1(S)); Figure 3 also has LocalRespNorm after the first max-pool and after the 3×3 conv. The page's four-layer stem omits the 1×1 reduction, which is one of the 22 counted weight layers.",
-      "proposedFix": "7×7/2 conv → 3×3/2 max-pool (→ LRN) → 1×1/64 conv → 3×3/1 conv (192) (→ LRN) → 3×3/2 max-pool.",
-      "resolution": null
-    },
-    {
-      "id": "c014",
-      "claim": "The 1×1 bottleneck idea originates from Lin et al. Network-in-Network (2013)",
-      "location": "Architecture > Blocks",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "in our setting, 1 × 1 convolutions have dual purpose: most",
-      "sourceLocator": "§2",
-      "sourceId": "szegedy2015-inception",
-      "quoteVerified": true,
-      "note": "The paper credits NiN with adding 1×1 convolutional layers 'increasing its depth'; using 1×1 convs as dimension-reduction bottlenecks before the 3×3/5×5 convs is presented as this paper's own use ('However, in our setting ... they are used mainly as dimension reduction modules'). The 1×1 conv comes from NiN; the bottleneck role does not.",
-      "proposedFix": "'1×1 convolutions come from Lin et al. Network-in-Network (2013); GoogLeNet uses them mainly as dimension-reduction bottlenecks, which also add a ReLU non-linearity.'",
-      "resolution": null
-    },
-    {
-      "id": "c020",
-      "claim": "notes: GAP \"improves top-1 by ~0.6% over FC layers, requires dropout in auxiliary classifier still\"",
-      "location": "frontmatter sources.notes",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "about 0.6%, however the use of dropout remained essential",
-      "sourceLocator": "§5",
-      "sourceId": "szegedy2015-inception",
-      "quoteVerified": true,
-      "note": "The paper says dropout remained essential in the main network even after removing the fully connected layers (Table 1: 'dropout (40%)' before the linear layer); it says nothing about this requiring dropout in the auxiliary classifier.",
-      "proposedFix": "'... although dropout (40%, Table 1) remained essential even after removing the fully connected layers'.",
-      "resolution": null
-    },
-    {
-      "id": "c023",
-      "claim": "a polynomial learning-rate schedule decreasing by 4% every 8 epochs",
-      "location": "frontmatter notes ('LR polynomial decrease'); Training",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "ing rate by 4% every 8 epochs). Polyak averaging [13] was",
-      "sourceLocator": "§6",
-      "sourceId": "szegedy2015-inception",
-      "quoteVerified": true,
-      "note": "The paper calls it a 'fixed learning rate schedule (decreasing the learning rate by 4% every 8 epochs)' — a step-wise exponential decay (lr × 0.96 every 8 epochs), not a polynomial schedule. The 4%/8-epoch numbers are right; 'polynomial' is wrong.",
-      "proposedFix": "'a fixed step schedule decreasing the learning rate by 4% every 8 epochs'.",
-      "resolution": null
-    },
-    {
-      "id": "c030",
-      "claim": "Single model top-5 7.9% versus single VGG-16 at 7.0% (VGG paper Table 7); 'Single-model classification accuracy trails VGG-16: 7.9% ... versus 7.0% (single VGG-16) on ILSVRC 2014 test (VGG Table 7)'",
-      "location": "frontmatter notes; Training results; Limitations bullet 3",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "achieves 7.1% error (model E, Table 5).",
-      "sourceLocator": "VGG §4.4–4.5, Table 5, Table 7",
-      "sourceId": "simonyan2014-vgg",
-      "quoteVerified": true,
-      "note": "The 7.9% vs 7.0% figures match VGG Table 7 ('outperforming a single GoogLeNet by 0.9%'), but VGG's single-net 7.0% test entry is its best single model, configuration E (19 layers): Table 5 gives E multi-crop & dense 7.1% top-5 val (matching Table 7's '24.4 7.1 7.0' row) while D (VGG-16) is 7.2%. So it is single VGG-19, not VGG-16. Also, GoogLeNet's own Table 3 reports its 1-model/144-crop 7.89% on validation data.",
-      "proposedFix": "Replace 'VGG-16' with 'VGG-19 (configuration E)' in both places.",
-      "resolution": null
+      "note": "60/7 = 8.6 ≈ 9× (60/6.8 = 8.8×): correct. The 12× is now attributed to the paper §1 (\"actually uses 12 times fewer parameters than the winning architecture of Krizhevsky et al\"), and the page/notes say the two do not reconcile."
     },
     {
       "id": "c031",
-      "claim": "Relative reduction versus ILSVRC 2012 SuperVision (AlexNet 16.4%): 56.5% (§7); '56.5% relative reduction over the 2012 SuperVision baseline (16.4%)'",
-      "location": "frontmatter notes; Training results; Strengths bullet 1; relation caution to alexnet",
-      "verdict": "mismatch",
-      "category": "derivation",
+      "claim": "Relative reduction of 56.5% versus SuperVision 2012 with ImageNet-22k external data (15.3%); about 59% versus its no-external-data 16.4% entry (§7, Table 2); Strengths: \"a 56.5% relative reduction versus SuperVision 2012 with external data (15.3%)\"",
       "sourceQuote": "SuperVision 2012 1st 15.3% Imagenet 22k",
       "sourceLocator": "§7, Table 2",
       "sourceId": "szegedy2015-inception",
       "quoteVerified": true,
-      "note": "(16.4 − 6.67)/16.4 = 59.3%, not 56.5%. The paper's 56.5% is against SuperVision's external-data entry: (15.3 − 6.67)/15.3 = 56.4% — the paper says the reduction is relative to approaches 'both of which used external data for training' (Clarifai 11.2% likewise gives ≈40%). The page pairs the 56.5% with the wrong baseline.",
-      "proposedFix": "'56.5% relative reduction vs SuperVision 2012 with ImageNet-22k external data (15.3%); ≈59% vs its no-external-data 16.4% entry'.",
-      "resolution": null
-    },
-    {
-      "id": "c034",
-      "claim": "notes: detection 'uses Selective Search proposals'",
-      "location": "frontmatter sources.notes",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "combining the selective search [20] approach with multi-",
-      "sourceLocator": "§8",
-      "sourceId": "szegedy2015-inception",
-      "quoteVerified": true,
-      "note": "The paper combines Selective Search (with the superpixel size doubled, halving its proposals) with 200 multibox proposals; Selective Search alone is not the proposal source.",
-      "proposedFix": "'uses Selective Search proposals combined with multibox proposals'.",
-      "resolution": null
-    },
-    {
-      "id": "c036",
-      "claim": "R-CNN with regression produces better localisation",
-      "location": "Limitations bullet 1",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The paper only notes that R-CNN uses bounding-box regression and GoogLeNet did not; it does not compare localisation quality. R-CNN is not a listed source.",
-      "proposedFix": "Drop the clause or cite R-CNN.",
-      "resolution": null
-    },
-    {
-      "id": "c040",
-      "claim": "aggressive early downsampling (two stride-2 stem operations before the Inception modules) and heterogeneous branch widths make the topology hard to repurpose for FCN-style upsampling; caution: 'aggressive early downsampling hurts dense prediction'",
-      "location": "Limitations bullet 2; relation caution to fcn-semantic-segmentation",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "max stride 32 32 32",
-      "sourceLocator": "FCN Table 1; GoogLeNet Table 1",
-      "sourceId": "long2015-fcn",
-      "quoteVerified": true,
-      "note": "(a) GoogLeNet Table 1 has three stride-2 operations before the Inception modules (7×7/2 conv, 3×3/2 max-pool, 3×3/2 max-pool; 224 → 28), not two. (b) FCN gives no causal explanation: its Table 1 lists the same max stride 32 for AlexNet, VGG16 and GoogLeNet, and it says only 'our implementation of GoogLeNet did not match the VGG16 segmentation result'. The downsampling/branch-width explanation is not supported by either source.",
-      "proposedFix": "Remove the causal explanation; state only that FCN's reimplemented GoogLeNet scored 42.5 vs 56.0 mean IU and 'did not match the VGG16 segmentation result'.",
-      "resolution": null
-    },
-    {
-      "id": "c044",
-      "claim": "Novelty: Replaced AlexNet's and VGG's fully-connected classification head with global average pooling, reducing parameter count and improving top-1 by approximately 0.6% (§5)",
-      "location": "Novelty bullet 3",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "the classifier is based on [12], although our implementation",
-      "sourceLocator": "§5",
-      "sourceId": "szegedy2015-inception",
-      "quoteVerified": true,
-      "note": "The paper attributes average pooling before the classifier to Network-in-Network [12] and keeps an additional linear layer; it is not GoogLeNet's novelty. 'reducing parameter count' is not stated (though Table 1's 1000K linear layer is small). The 0.6% figure is correct.",
-      "proposedFix": "Move out of Novelty or reword: 'Adopted NiN-style global average pooling (plus one linear layer) in place of FC layers, +~0.6% top-1 (§5)'.",
-      "resolution": null
-    },
-    {
-      "id": "c046",
-      "claim": "Training instability before batch normalisation: the auxiliary classifiers exist explicitly to mitigate gradient flow concerns through 22 layers (§5); BN-Inception (2015) and ResNet (2015) superseded this workaround within months.",
-      "location": "Limitations bullet 4",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The paper says gradient propagation 'was a concern' and that later control experiments found the auxiliary networks' effect 'relatively minor (around 0.5%)'; it reports no training instability. BN-Inception and ResNet are not listed sources.",
-      "proposedFix": "Drop the BN-Inception/ResNet supersession claim or cite those papers; replace 'training instability' with the paper's own finding that the auxiliary classifiers gave only ~0.5%.",
-      "resolution": null
-    },
-    {
-      "id": "c048",
-      "claim": "Inception module code snippet (torchvision port): branch1 1×1; branch2 1×1→3×3 pad 1; branch3 1×1→3×3 pad 1 (commented as a known bug, paper specifies 5×5); branch4 3×3/1 max-pool→1×1; concatenated on dim 1",
-      "location": "Architecture > Blocks (code)",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "1x1+1(S) 3x3+1(S) 5x5+1(S) 1x1+1(S)",
-      "sourceLocator": "Figure 3; Figure 2(b)",
-      "sourceId": "szegedy2015-inception",
-      "quoteVerified": true,
-      "note": "Traced by hand: branch1/branch2/branch4 and the channel-axis concat (dim 1 of NCHW) match Figure 2(b)/Figure 3 (MaxPool 3x3+1(S) followed by Conv 1x1+1(S)). branch3 uses kernel_size=3 where the paper's module uses a 5×5 conv, so the snippet does not implement the module the page describes; the divergence is disclosed in a code comment and in Limitations.",
-      "proposedFix": "Use kernel_size=5, padding=2 in branch3 so the snippet shows the paper's module (keep the torchvision caveat in Limitations), or label the snippet as torchvision's variant rather than 'the dimension-reduction variant'.",
-      "resolution": null
-    },
+      "note": "The 56.5% is stated in §7 (\"both of which used external data\"); check (15.3−6.67)/15.3 = 56.4% ✓. The derived \"about 59%\": (16.4−6.67)/16.4 = 59.3% ✓."
+    }
+  ],
+  "findings": [
     {
       "id": "c049",
       "claim": "implementations: torchvision @336d36e, BSD-3-Clause, weights googlenet-1378be20.pth (BSD-3-Clause); torchvision Inception uses kernel_size=3 (pytorch/vision#906); torchvision weights trained by maintainers, not BVLC",
@@ -589,77 +545,8 @@
       "note": "FCN footnote 4 says 'there is no publicly available version of GoogLeNet' (as of FCN), which is consistent but does not settle the current state.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c053",
-      "claim": "relation compared_with alexnet (confidence high); caution: '22 layers vs AlexNet's 8; 7M vs 60M parameters; 56.5% relative reduction in top-5 error vs AlexNet (16.4% → 6.67%) over two ILSVRC years'",
-      "location": "frontmatter relations[1]",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "times fewer parameters than the winning architecture of",
-      "sourceLocator": "§1; §7 Table 2",
-      "sourceId": "szegedy2015-inception",
-      "quoteVerified": true,
-      "note": "The paper positions AlexNet as the baseline from two years earlier that GoogLeNet beats with fewer parameters, so a comparison edge is supported and compared_with is acceptable. The caution is wrong: 16.4% → 6.67% is a 59.3% relative reduction; the paper's 56.5% is against SuperVision's 15.3% external-data entry (c031). '7M vs 60M' is also an ≈8.6× ratio, not the paper's 12× (c005).",
-      "proposedFix": "Keep type/confidence; caution: '22 vs 8 weight layers; paper reports 12× fewer parameters; 6.67% vs SuperVision's 15.3% (external data) = 56.5% relative top-5 reduction.'",
-      "resolution": null
-    },
-    {
-      "id": "c054",
-      "claim": "relation feeds_into fcn-semantic-segmentation (confidence medium); caution: 'One of three backbones explored in FCN; FCN-GoogLeNet 42.5 mean IU vs FCN-VGG16 56.0 (FCN Table 1) — aggressive early downsampling hurts dense prediction.'",
-      "location": "frontmatter relations[2]",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "accuracy, our implementation of GoogLeNet did not match",
-      "sourceLocator": "FCN §4.1, Table 1, footnote 4",
-      "sourceId": "long2015-fcn",
-      "quoteVerified": true,
-      "note": "FCN does convolutionalise a GoogLeNet ('We adapt and extend three classification convnets'), so a feeds_into edge with medium confidence is defensible, but FCN picks VGG16 for its final nets and its GoogLeNet is its own reimplementation; GoogLeNet is a tried-and-dropped component, not one FCN builds on. The caution's causal claim ('aggressive early downsampling hurts dense prediction') is unsupported: FCN Table 1 lists max stride 32 for all three nets and gives no explanation (c040).",
-      "proposedFix": "Keep feeds_into but lower to confidence low; caution: 'FCN tried its own GoogLeNet reimplementation as one of three backbones (42.5 vs 56.0 mean IU for VGG16, FCN Table 1); FCN's final nets build on VGG16.'",
-      "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The page presents the 8%–100% area / [3/4, 4/3] aspect-ratio sampling, photometric distortions and random interpolation as GoogLeNet's training recipe. The paper says the image-sampling methods changed substantially over the months before the competition, that ensemble members used different sampling, that no definitive guidance can be given, and that the area/aspect recipe is a prescription 'verified to work very well after the competition'.",
-      "location": "Architecture > Training",
-      "sourceQuote": "tion that was verified to work very well after the competi-",
-      "sourceLocator": "§6",
-      "sourceId": "szegedy2015-inception",
-      "proposedFix": "Add: 'Sampling varied across the ensemble models; the paper gives this as a post-competition prescription, not the submitted models' exact recipe.'",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "The paper's own control experiments found the auxiliary classifiers' effect to be relatively minor (~0.5%), with only one needed for that effect. The page lists auxiliary classifiers as a novelty and a mitigation of training instability without this result.",
-      "location": "Assessment > Novelty bullet 4; Limitations bullet 4",
-      "sourceQuote": "minor (around 0.5%) and that it required only one of them",
-      "sourceLocator": "§5",
-      "sourceId": "szegedy2015-inception",
-      "proposedFix": "Add: 'later control experiments showed their effect is minor (~0.5%) and one suffices (§5).'",
-      "resolution": null
-    },
-    {
-      "id": "o003",
-      "description": "The FCN-GoogLeNet result (42.5 mean IU) used FCN's own GoogLeNet reimplementation, trained with less extensive augmentation (68.5% top-1 / 88.4% top-5), because no public GoogLeNet existed. The page uses this number as evidence that GoogLeNet is a poor backbone for dense prediction.",
-      "location": "Limitations bullet 2; relation caution to fcn-semantic-segmentation",
-      "sourceQuote": "our own reimplementation. Our version is trained with less extensive data",
-      "sourceLocator": "FCN §4.1 footnote 4",
-      "sourceId": "long2015-fcn",
-      "proposedFix": "Add: 'FCN used its own, less-augmented GoogLeNet reimplementation.'",
-      "resolution": null
-    },
-    {
-      "id": "o004",
-      "description": "The 6.67% headline comes from an ensemble that includes one wider, undescribed Inception network. The Table 1 GoogLeNet was used for 6 of the 7 models, and the paper omits the wider network's details.",
-      "location": "Motivation; Training results",
-      "sourceQuote": "was used for 6 out of the 7 models",
-      "sourceLocator": "§5; §7 item 1 ('including one wider version')",
-      "sourceId": "szegedy2015-inception",
-      "proposedFix": "Add to the 6.67% result: '(7 models, one of them a wider Inception variant; Table 1 network used for 6)'.",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 5, first pass"
+  "omissions": [],
+  "runNote": "batch 5, after two fix rounds"
 }

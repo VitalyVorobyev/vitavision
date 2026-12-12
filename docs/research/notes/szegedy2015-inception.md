@@ -63,7 +63,7 @@ Two **auxiliary classifiers** are branched off intermediate Inception layers (4a
 # Applicability
 
 - **Use when:** compute budget is constrained at inference (mobile, embedded); classification or detection on ImageNet-scale data; multi-scale feature aggregation is desired without explicit feature pyramid structure; parameter count must be kept low (7M vs 60M AlexNet, 138M VGG-16).
-- **Don't use when:** pixel-level dense prediction is the primary task — FCN's own GoogLeNet reimplementation scored 42.5 vs 56.0 mean IU (FCN Table 1); FCN gives no cause; when batch normalisation and residual connections are available (use BN-Inception / Inception v3 / ResNet instead).
+- **Don't use when:** pixel-level dense prediction is the primary task — FCN's own GoogLeNet reimplementation scored 42.5 vs 56.0 mean IU (FCN Table 1; FCN gives no cause); when batch normalisation and residual connections are available (use BN-Inception / Inception v3 / ResNet instead).
 - **Compared against:** AlexNet (8 layers, 60M params, 16.4% top-5 ILSVRC 2012); VGG (best single model, config E / VGG-19, 7.0% top-5 ILSVRC 2014 — beats GoogLeNet single model at 7.9%); R-CNN (detection baseline from Girshick et al. 2014).
 
 # Connections
@@ -121,7 +121,7 @@ Primary source: szegedy2015-inception
 
 Section: `# Assessment` → **Limitations** (or add a **Successors / lineage** bullet).
 
-Bullet to add: GoogLeNet (Szegedy et al. 2015) raised ILSVRC top-5 to 6.67% (from AlexNet's 16.4% in 2012; 56.5% relative to SuperVision's 15.3% external-data entry) with 12× fewer parameters (§1); Table 1 ≈6.8M vs 60M ≈9×, demonstrating that architectural efficiency rather than raw parameter count drives accuracy. [szegedy2015-inception §1, §7]
+Bullet to add: GoogLeNet (Szegedy et al. 2015) raised ILSVRC top-5 to 6.67% (from AlexNet's 16.4% in 2012; 56.5% relative to SuperVision's 15.3% external-data entry) with 12× fewer parameters as stated in §1 (Table 1 sums to ≈6.8M vs AlexNet's 60M, ≈9×), demonstrating that architectural efficiency rather than raw parameter count drives accuracy. [szegedy2015-inception §1, §7]
 
 ## UPDATE: vgg
 
@@ -129,7 +129,7 @@ Section: `# Assessment` → **Strengths** or **Limitations** — wherever ILSVRC
 
 The existing `sources.notes` already contains the relevant numbers from Table 7. The public `# Assessment` section should add a bullet in the context of ILSVRC 2014 results:
 
-Bullet to add under **Strengths**: At ILSVRC 2014 GoogLeNet won the classification track (6.67% top-5, 7-model ensemble) ahead of VGG (7.3% top-5, 7-model ensemble); VGG won localisation. Single-model comparison favours VGG-19 (7.0%) over GoogLeNet (7.9%), illustrating a trade-off: GoogLeNet achieves lower parameter count (7M vs 138M VGG-16) at the cost of single-model classification accuracy; FCN's GoogLeNet reimplementation did not match FCN-VGG16 (42.5 vs 56.0). [szegedy2015-inception §1; VGG paper Table 7]
+Bullet to add under **Strengths**: At ILSVRC 2014 GoogLeNet won the classification track (6.67% top-5, 7-model ensemble) ahead of VGG (7.3% top-5, 7-model ensemble); VGG won localisation. Single-model comparison favours VGG-19 (7.0%) over GoogLeNet (7.9%), illustrating a trade-off: GoogLeNet achieves lower parameter count (7M vs 138M VGG-16) at the cost of single-model classification accuracy; FCN's GoogLeNet reimplementation did not match FCN-VGG16 (42.5 vs 56.0). [szegedy2015-inception §1; VGG paper Table 7; FCN Table 1]
 
 ## UPDATE: fcn-semantic-segmentation
 

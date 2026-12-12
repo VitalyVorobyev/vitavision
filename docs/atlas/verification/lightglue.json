@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "c629255c9b1c78fc4db22e2549a305c6a9946dc18cc8915ff3790dcf320bb22b",
+  "pageHash": "d86f188a81d4c8e3f06527bf52131c35b753a29a52fd60c4e2351821f154ab0a",
   "sources": [
     {
       "id": "lindenberger2023-lightglue",
@@ -78,10 +78,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 36,
-    "derived": 2,
-    "mismatch": 10,
-    "not-in-source": 3,
+    "match": 48,
+    "derived": 3,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 2
   },
   "matches": [
@@ -146,6 +146,14 @@
       "claim": "Tokens that are both confident and classified as unmatchable are pruned before the next layer, reducing the quadratic attention cost at each step",
       "sourceQuote": "When the exit criterion is not met, points that are predicted as both confident and unmatchable are unlikely to aid the matching of other points in subsequent layers.",
       "sourceLocator": "Sec. 3.3 Point pruning",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Easy pairs stop on average at layer 4.7 and hard pairs at layer 6.9 of 9 (Table 5); in the worst case the confidence head adds about 2% inference time (Sec. 3.3).",
+      "sourceQuote": "The compact MLP adds only 2% of inference time in the worst case but most often saves much more.",
+      "sourceLocator": "Sec. 3.3 Confidence classifier; Table 5",
       "sourceId": "lindenberger2023-lightglue",
       "quoteVerified": true
     },
@@ -270,6 +278,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c027",
+      "claim": "Pre-training uses synthetic homographies of 170k images from the Oxford-Paris 1M-distractors dataset (Sec. 4, App. C.3)",
+      "sourceQuote": "We use 170k images from the Oxford-Paris 1M distractors dataset",
+      "sourceLocator": "App. C.3 Dataset",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
       "id": "c028",
       "claim": "fine-tuning uses MegaDepth (196 landmarks, 1M images) with ground-truth correspondences from camera poses and depth",
       "sourceQuote": "which includes 1M crowd-sourced images depicting 196 tourism landmarks",
@@ -294,6 +310,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c031",
+      "claim": "Two training stages: first the network (transformer layers and assignment/matchability head) is trained with the per-layer loss of Eq. 11; then the confidence classifier is trained with binary cross-entropy at layers 1..L-1, with gradients not propagated into the states (Sec. 3.4, App. C.1).",
+      "sourceQuote": "Each prediction is supervised with a binary cross-entropy loss and its gradients are not propagated into the states to avoid impacting the matching accuracy.",
+      "sourceLocator": "Sec. 3.4 Supervision; App. C.1 Confidence classifier",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
       "id": "c032",
       "claim": "On MegaDepth-1500 (Table 2), LightGlue+SuperPoint achieves LO-RANSAC AUC of 66.7 / 79.3 / 87.9 at 5/10/20 deg, at a mean matching time of 44.2 ms",
       "sourceQuote": "66.7 / 79.3 / 87.9",
@@ -311,9 +335,25 @@
     },
     {
       "id": "c034",
-      "claim": "Ablation results (Table 4) show LightGlue at precision 86.8, recall 96.3, time 19.4 ms versus SuperGlue at 74.6 / 90.5 / 29.1 ms",
+      "claim": "Ablation results (Table 4, synthetic homographies, equal 5M-sample training budget) show LightGlue at precision 86.8, recall 96.3, time 19.4 ms versus SuperGlue at 74.6 / 90.5 / 29.1 ms",
       "sourceQuote": "Table 4: Ablation study on synthetic homographies.",
       "sourceLocator": "Table 4",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Ablation (Table 4, synthetic homographies, equal 5M-sample training budget) shows higher precision (86.8 vs 74.6) and recall (96.3 vs 90.5) than SuperGlue; the authors attribute this to faster convergence and note SuperGlue reaches similar accuracy with long-enough training (Sec. 5.4).",
+      "sourceQuote": "We train different variants with SuperPoint features and 5M samples, all within 4 GPU-days.",
+      "sourceLocator": "Sec. 5.4 Ablation study",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Adaptive depth and width (early exit plus point pruning) together reduce mean run time by 33% across a MegaDepth test set (Table 5)",
+      "sourceQuote": "Overall, adaptive depth- and width- pruning reduces the run time by 33% and is particularly effective on easy pairs.",
+      "sourceLocator": "Table 5 caption",
       "sourceId": "lindenberger2023-lightglue",
       "quoteVerified": true
     },
@@ -334,6 +374,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c040",
+      "claim": "Cross-attention costs O(NMd) compute (Sec. 3.1); its similarity matrix needs O(hNM) memory.",
+      "sourceQuote": "Since this step is expensive, with a complexity of O",
+      "sourceLocator": "Sec. 3.1 Cross-attention",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
       "id": "c042",
       "claim": "implementations[0]: official repo https://github.com/cvg/LightGlue, PyTorch",
       "sourceQuote": "publicly available at github.com/cvg/LightGlue",
@@ -342,10 +390,58 @@
       "quoteVerified": true
     },
     {
+      "id": "c044",
+      "claim": "enabling per-layer supervision via the lightweight head (Eq. 11) - which the cost of SuperGlue's Sinkhorn iterations forecloses (Sec. 3.5)",
+      "sourceQuote": "Because of how expensive Sinkhorn is, SuperGlue cannot make predictions after each layer and is supervised only at the last one.",
+      "sourceLocator": "Sec. 3.5 Deep supervision",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "prior efficient matchers restricted attention to seed matches (SGMNet) or keypoint clusters (ClusterGNN), with no per-layer depth control (Sec. 2)",
+      "sourceQuote": "They restrict it to a small set of seed matches",
+      "sourceLocator": "Sec. 2 Related work",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
       "id": "c046",
       "claim": "Introduces adaptive depth (Eq. 10 exit criterion) and per-layer token pruning as first-class mechanisms in a learned sparse matcher",
       "sourceQuote": "Unlike previous approaches, LightGlue is adaptive to the difficulty of each image pair",
       "sourceLocator": "Sec. 1 Introduction",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Figure 1 reports accuracy 'closer to the dense matcher LoFTR at an 8x higher speed' for the optimized model (efficient self-attention); Table 2's default timings give 181 ms vs 44.2 ms (about 4x) / When to choose: 'about 8x for the optimized model in Figure 1; about 4x at Table 2's default timings, matcher-only (LightGlue time excludes SuperPoint extraction)'",
+      "sourceQuote": "Our final, optimized model",
+      "sourceLocator": "Figure 1 caption; Table 2 (LoFTR row 181 ms; LightGlue row 44.2 ms)",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "One model is trained per feature type (App. C.2).",
+      "sourceQuote": "We train LightGlue with three popular local feature detectors and descriptors",
+      "sourceLocator": "App. C.2 Local features",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Efficient self-attention (FlashAttention) is used only in the paper's \"optimized\" configuration (App. C.1)",
+      "sourceQuote": "Throughout the paper, run-time numbers labeled as optimized use an efficient implementation of self-attention",
+      "sourceLocator": "Sec. 4 Implementation details (also App. D)",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "On InLoc, LightGlue sometimes matches repeated, strongly textured objects instead of the scene geometry (Fig. 10).",
+      "sourceQuote": "LightGlue sometimes matches repeated objects in the scene with strong texture, instead of the geometric structure.",
+      "sourceLocator": "Figure 10 caption (App. B, InLoc)",
       "sourceId": "lindenberger2023-lightglue",
       "quoteVerified": true
     },
@@ -392,23 +488,18 @@
       "sourceId": "lindenberger2023-lightglue",
       "quoteVerified": true,
       "note": "Checked by searching the full cached text (txt and html): no parameter count for LightGlue appears; only L, heads and d are given. (SuperGlue's own paper states 12M parameters.)"
+    },
+    {
+      "id": "c041",
+      "claim": "At N=M=4096 one float32 N x M score matrix is about 67 MB, about 268 MB across the 4 heads (Complexity; Limitations bullet 2)",
+      "sourceQuote": "Each attention unit has 4 heads.",
+      "sourceLocator": "Sec. 4 Implementation details",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true,
+      "note": "Fixed. Check: 4096*4096*4 B = 67,108,864 B = 67.1 MB; x4 heads = 268.4 MB. Correct."
     }
   ],
   "findings": [
-    {
-      "id": "c009",
-      "claim": "Easy image pairs exit after roughly 4-5 layers; hard pairs run all 9, matching SuperGlue's depth at no extra cost.",
-      "location": "Motivation",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "Early stopping helps most on smaller scenes, where the network stops after just half the layers. On harder scenes, the network requires more layers to converge",
-      "sourceLocator": "Table 5 caption; Sec. 3.3 Confidence classifier",
-      "sourceId": "lindenberger2023-lightglue",
-      "quoteVerified": true,
-      "note": "Table 5 average stopping layer: easy 4.7, medium 5.5, hard 6.9 (not 9); Fig. 2 shows a difficult pair stopping after 8 layers. 'At no extra cost' is also not what the paper says: 'The compact MLP adds only 2% of inference time in the worst case'.",
-      "proposedFix": "Hard pairs stop on average at layer 6.9 of 9 (Table 5); in the worst case the confidence head adds about 2% inference time (Sec. 3.3).",
-      "resolution": null
-    },
     {
       "id": "c012",
       "claim": "separate weights are trained for each front-end (SuperPoint, DISK, SIFT, ALIKED, DoGHardNet)",
@@ -424,90 +515,6 @@
       "resolution": null
     },
     {
-      "id": "c027",
-      "claim": "Pre-training uses synthetic homographies applied to 1M images",
-      "location": "Architecture, Training; frontmatter notes",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "We use 170k images from the Oxford-Paris 1M distractors dataset",
-      "sourceLocator": "App. C.3 Dataset (cf. Sec. 4 Recipe)",
-      "sourceId": "lindenberger2023-lightglue",
-      "quoteVerified": true,
-      "note": "Sec. 4 says 'sampled from 1M images [50]', but App. C.3 states the actual set: 170k images of the Oxford-Paris 1M distractors dataset, split 150k/10k/10k. '1M' is the dataset's name, not the number of images used.",
-      "proposedFix": "Pre-training uses synthetic homographies of 170k images from the Oxford-Paris 1M-distractors dataset (Sec. 4, App. C.3).",
-      "resolution": null
-    },
-    {
-      "id": "c031",
-      "claim": "Two training phases: first the transformer layers are trained with supervision at the final layer only; then the matchability and confidence classifiers are trained with per-layer supervision while the transformer layers are frozen.",
-      "location": "Architecture, Training",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "We train LightGlue in two stages: we first train it to predict correspondences and only after train the confidence classifier.",
-      "sourceLocator": "Sec. 3.4 Supervision; App. C.1 Confidence classifier",
-      "sourceId": "lindenberger2023-lightglue",
-      "quoteVerified": true,
-      "note": "Stage 1 already uses per-layer (deep) supervision of the assignment, including the matchability term of Eq. 11 ('minimize the log-likelihood of the assignment predicted at each layer'); stage 2 trains only the confidence classifier, whose gradients 'are not propagated into the states'. The page puts matchability in stage 2 and says stage 1 is final-layer-only, contradicting its own deep-supervision sentence.",
-      "proposedFix": "Two stages: first the network (transformer + assignment/matchability head) is trained with the per-layer loss of Eq. 11; then the confidence classifier is trained with binary cross-entropy at layers 1..L-1, with gradients stopped from the states.",
-      "resolution": null
-    },
-    {
-      "id": "c035",
-      "claim": "Ablation (Table 4) shows a substantial quality improvement over SuperGlue on precision (86.8 vs 74.6) and recall (96.3 vs 90.5), confirming that the architectural changes improve accuracy and not only speed.",
-      "location": "Assessment, Strengths bullet 2",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "Note that SuperGlue can achieve similar accuracies as LightGlue with a long-enough training, but the improved convergence makes it much more practical to train on new data.",
-      "sourceLocator": "Sec. 5.4 Ablation study",
-      "sourceId": "lindenberger2023-lightglue",
-      "quoteVerified": true,
-      "note": "Table 4 compares the two models at an equal, short training budget (5M samples, synthetic homographies); the authors state SuperGlue reaches similar accuracy with longer training, so the gap evidences faster convergence, not a final-accuracy advantage of the architecture.",
-      "proposedFix": "Ablation (Table 4, synthetic homographies, equal 5M-sample training budget) shows higher precision/recall than SuperGlue; the authors attribute this to faster convergence and note SuperGlue reaches similar accuracy with long-enough training.",
-      "resolution": null
-    },
-    {
-      "id": "c037",
-      "claim": "Adaptive depth reduces mean run time by 33% across a MegaDepth test set (Table 5)",
-      "location": "Architecture, Complexity; frontmatter notes",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "Overall, adaptive depth- and width- pruning reduces the run time by 33% and is particularly effective on easy pairs.",
-      "sourceLocator": "Table 5 caption",
-      "sourceId": "lindenberger2023-lightglue",
-      "quoteVerified": true,
-      "note": "The 33% is the combined effect of adaptive depth AND width (point pruning), not adaptive depth alone. (Table 5 average speedup 1.45x; App. C.1 reports 25% average reduction for the alpha=95% setting.)",
-      "proposedFix": "Adaptive depth and width (early exit + point pruning) together reduce mean run time by 33% (Table 5).",
-      "resolution": null
-    },
-    {
-      "id": "c040",
-      "claim": "Cross-attention memory scales as O(NMd)",
-      "location": "Architecture, Complexity",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "Since this step is expensive, with a complexity of O",
-      "sourceLocator": "Sec. 3.1 Cross-attention",
-      "sourceId": "lindenberger2023-lightglue",
-      "quoteVerified": true,
-      "note": "The paper's O(NMd) is the compute complexity of the cross-attention similarity step, not its memory. The stored similarity matrix is h x N x M (per head), independent of d.",
-      "proposedFix": "Cross-attention costs O(NMd) compute (Sec. 3.1); its similarity matrix needs O(hNM) memory.",
-      "resolution": null
-    },
-    {
-      "id": "c041",
-      "claim": "at N=M=4096 and d=256, the similarity matrix alone requires approximately 272 MB in float32",
-      "location": "Architecture, Complexity; Limitations bullet 2",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "Each attention unit has 4 heads.",
-      "sourceLocator": "Sec. 4 Implementation details",
-      "sourceId": "lindenberger2023-lightglue",
-      "quoteVerified": true,
-      "note": "Check: 4096 x 4096 x 4 B = 67.1 MB per head; x 4 heads = 268.4 MB (256 MiB). 272 MB does not follow from any combination of the stated quantities, and d does not enter the matrix size. The paper gives no memory figure.",
-      "proposedFix": "At N=M=4096 one float32 N x M score matrix is ~67 MB, ~268 MB (256 MiB) across the 4 heads; drop d from the calculation.",
-      "resolution": null
-    },
-    {
       "id": "c043",
       "claim": "matcher code and *_lightglue.pth checkpoints are Apache-2.0; the bundled SuperPoint inference file and Magic Leap weights are noncommercial-research-only; DISK Apache-2.0, ALIKED BSD-3-Clause (README License section)",
       "location": "Implementations; Strengths bullet 4; Limitations bullet 4; When to choose para 1",
@@ -520,113 +527,8 @@
       "note": "The paper only says the model 'will be released publicly with a permissive license' and that it uses 'the official, open-sourced version of SuperPoint from MagicLeap' (App. C.2). Licence terms of the repo, the SuperPoint weights, DISK, ALIKED and the SuperGlue release need the cvg/LightGlue README / LICENSE at the pinned commit.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c044",
-      "claim": "per-layer supervision via the lightweight head (Eq. 11) - a capability the Sinkhorn dustbin forecloses",
-      "location": "Assessment, Novelty bullet 1",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "Because of how expensive Sinkhorn is, SuperGlue cannot make predictions after each layer and is supervised only at the last one.",
-      "sourceLocator": "Sec. 3.5 Deep supervision",
-      "sourceId": "lindenberger2023-lightglue",
-      "quoteVerified": true,
-      "note": "The paper attributes the impossibility of per-layer supervision to the cost of the Sinkhorn iterations, not to the dustbin; the dustbin is blamed for entangling similarity scores (suboptimal training dynamics).",
-      "proposedFix": "... - which the cost of SuperGlue's Sinkhorn iterations forecloses.",
-      "resolution": null
-    },
-    {
-      "id": "c045",
-      "claim": "prior work (including SGMNet) applied clustering-based pruning without per-layer depth control",
-      "location": "Assessment, Novelty bullet 2",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "They restrict it to a small set of seed matches",
-      "sourceLocator": "Sec. 2 Related work",
-      "sourceId": "lindenberger2023-lightglue",
-      "quoteVerified": true,
-      "note": "Sentence continues '[8] or within clusters of similar keypoints [65]': [8] is SGMNet (seeded graph matching), [65] is ClusterGNN. SGMNet restricts attention to seed matches; clustering is ClusterGNN's approach.",
-      "proposedFix": "prior efficient matchers restricted attention to seed matches (SGMNet) or keypoint clusters (ClusterGNN), with no per-layer depth control.",
-      "resolution": null
-    },
-    {
-      "id": "c047",
-      "claim": "Figure 1 reports accuracy 'closer to the dense matcher LoFTR at an 8x higher speed.' / LightGlue's 8x speed advantage over LoFTR (Figure 1)",
-      "location": "Strengths bullet 3; When to choose para 2; frontmatter notes",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "Our final, optimized model",
-      "sourceLocator": "Figure 1 caption",
-      "sourceId": "lindenberger2023-lightglue",
-      "quoteVerified": true,
-      "note": "The 8x figure is for the 'final, optimized model' (efficient self-attention [14], i.e. FlashAttention) 'in typical outdoor conditions'. In the paper's default unoptimised timings (Table 2) LoFTR takes 181 ms vs 44.2 ms (4.1x) / 31.4 ms adaptive (5.8x); the text says dense matchers are 'between 5 and 11 times slower'. The quote itself is accurate; presenting 8x as a general LightGlue advantage is not.",
-      "proposedFix": "'... the optimized LightGlue (efficient self-attention) runs about 8x faster than LoFTR in Fig. 1; Table 2's default timings give 4-6x.'",
-      "resolution": null
-    },
-    {
-      "id": "c048",
-      "claim": "Trained per front-end: a model trained on SuperPoint descriptors cannot be applied to SIFT descriptors without retraining; zero-shot transfer across front-end types is not supported (Sec. 4 and Assumption 4 in the note).",
-      "location": "Assessment, Limitations bullet 1",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The paper trains one model per feature type and projects SIFT/DISK descriptors to d=256 with a linear layer (App. C.2), but never states or tests that cross-front-end transfer fails; the only transfer statement is within SIFT implementations ('SIFT features from OpenCV can be used without retraining'). 'Assumption 4 in the note' points at an unpublished research note and leaks internal scaffolding onto the public page.",
-      "proposedFix": "Rephrase as 'one model is trained per feature type (App. C.2)'; drop 'Assumption 4 in the note'.",
-      "resolution": null
-    },
-    {
-      "id": "c049",
-      "claim": "FlashAttention is used for self-attention but cross-attention memory remains a constraint (Sec. Numerical sensitivity)",
-      "location": "Assessment, Limitations bullet 2",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The paper uses efficient self-attention [14] only for run-times labelled 'optimized' and notes it 'could also be extended for bidirectional cross attention' (App. C.1); it never calls cross-attention memory a constraint (it reports matching up to 4096 keypoints in real time, Sec. 5.3). 'Sec. Numerical sensitivity' is not a section of the paper.",
-      "proposedFix": "State that FlashAttention is used only in the 'optimized' configuration and drop the unsourced constraint claim and the bogus section reference.",
-      "resolution": null
-    },
-    {
-      "id": "c050",
-      "claim": "Inherits the failure mode of all sparse matchers: repeated or periodic textures cause precision to collapse because attention cannot disambiguate mutually similar token sets; the matchability head mitigates but does not eliminate this.",
-      "location": "Assessment, Limitations bullet 3",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Closest source support: Fig. 10 (InLoc) 'LightGlue sometimes matches repeated objects in the scene with strong texture, instead of the geometric structure' and Fig. 6 'The matchability helps filter out outliers (red) that are visually similar'. Neither supports 'precision collapse', 'all sparse matchers', or the attention-based mechanism.",
-      "proposedFix": "Cite Fig. 10: LightGlue sometimes matches repeated, strongly textured objects instead of the scene geometry (InLoc).",
-      "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "LightGlue run-times exclude feature extraction and are measured on an RTX 3080; the page compares them with dense-matcher end-to-end times (LoFTR 116 ms on RTX 2080Ti, '8x') without saying so, overstating the latency gap for a full pipeline.",
-      "location": "Architecture, Training (Table 2 times); When to choose, para 2",
-      "sourceQuote": "We report the timings of the matching process only, excluding sparse feature extraction",
-      "sourceLocator": "App. D Timings",
-      "sourceId": "lindenberger2023-lightglue",
-      "proposedFix": "State once that LightGlue times are matcher-only (RTX 3080, unoptimised unless marked) and exclude SuperPoint/DISK extraction.",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "Table 2 AUCs are obtained with the RANSAC/LO-RANSAC inlier threshold tuned per method on the test data; the page presents them as plain benchmark numbers.",
-      "location": "Architecture, Training; Strengths bullet 1",
-      "sourceQuote": "The inlier threshold is tuned for each approach on the test data",
-      "sourceLocator": "Sec. 5.2 Setup",
-      "sourceId": "lindenberger2023-lightglue",
-      "proposedFix": "Add 'with the inlier threshold tuned per method (Sec. 5.2)' to the Table 2 sentence.",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 5, first pass"
+  "omissions": [],
+  "runNote": "batch 5, after two fix rounds"
 }

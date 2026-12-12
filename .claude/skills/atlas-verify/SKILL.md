@@ -107,8 +107,14 @@ minimal edits, each traceable to a finding id and its `sourceQuote`:
 The fixer touches nothing else (no rewording for style, no reflow, no other pages), runs no git, and
 returns, per finding id, `fixed` / `left-open` with the reason.
 
-(c) **Re-verify.** The page hash changed, so an Opus verifier re-runs the full contract (Steps
-2-3) and the new ledger replaces the old one. For each finding the fixer resolved that is no longer
+(c) **Re-verify, targeted.** The page hash changed. An Opus verifier checks every hunk of the
+fix diff (page and note) against the sources under the contract, and edits the previous verifier
+JSON into one that describes the page as it now is: changed claims get new text and verdict,
+removed claims are dropped, statements the fixer introduced get new items, untouched items are
+carried over. `atlas:verify write` re-greps every quote, and the new ledger replaces the old one.
+Fixers do introduce new errors (batch 1: 3 of 8 pages), so this pass is not optional; if it finds
+anything, run a second short fix round from its explicit list and resume the same verifier
+(SendMessage) to check that diff. For each finding the fixer resolved that is no longer
 reported, record it: `bun run atlas:verify resolve-finding <slug> <id> --status fixed --ref <PR or commit>`
 on the *new* ledger where the id still exists; otherwise note the old finding in `--run-note`. Use
 `accepted` (claim is correct; page keeps it, with a note) or `wontfix` only with a stated reason in the ref.

@@ -16,7 +16,7 @@ relations:
   - type: extended_by
     target: barath-magsac
     confidence: high
-    caution: "MAGSAC marginalises the inlier threshold rather than fixing it — orthogonal axis to USAC's framework refactor"
+    caution: "MAGSAC marginalises the inlier threshold rather than fixing it"
   - type: extended_by
     target: lo-ransac
     confidence: high
@@ -28,8 +28,8 @@ sources:
     residuals iteratively (smoothing), draw a minimal sample $s$ at random,
     instantiate a candidate model, count globally consistent inliers within
     threshold $\varepsilon$, and retain the best (consensus). Iteration count
-    $k = \log(1 - p) / \log(1 - w^s)$ derived from the geometric-series
-    identity ($\S$II.B). Founding application: the Location Determination
+    $k = \log(1 - p) / \log(1 - w^s)$ derived from $(1 - w^s)^k = 1 - p$
+    ($\S$II.B). Founding application: the Location Determination
     Problem — recovering camera pose from aerial-image landmark
     correspondences ($\S$IV).
 ---
@@ -56,7 +56,7 @@ $$
 k = \frac{\log(1 - p)}{\log(1 - w^s)}.
 $$
 
-Derived in §II.B from the geometric-series identity. Expected value and standard deviation of the trial count are
+Derived in §II.B from $(1 - w^s)^k = 1 - p$, the probability that all $k$ samples are contaminated. The geometric-series identity gives the expected value and standard deviation of the trial count:
 
 $$
 E[k] = w^{-s}, \qquad \mathrm{SD}(k) = \frac{\sqrt{1 - w^s}}{w^s}.
@@ -79,7 +79,7 @@ For $p = 0.99$, $w = 0.5$, $s = 4$: $k \approx 72$ and $E[k] = 16$.
    3. Form the consensus set $I_j = \{\, \mathbf{x} \in P \mid \mathrm{dist}(\mathbf{x}, \theta_j) \leq \varepsilon \,\}$.
    4. If $|I_j| > |I^*|$ set $I^* \leftarrow I_j$ and $\theta^* \leftarrow \theta_j$; if $|I^*| \geq t$ terminate early.
 4. Re-fit $\theta^*$ on $I^*$ by least squares (optional; improves accuracy when $|I^*| > s$).
-5. Return $\theta^*$ and $I^*$.
+5. If $|I^*| \geq t$, return $\theta^*$ and $I^*$; otherwise return the largest set found or report failure.
 :::
 
 # Implementation
@@ -132,10 +132,10 @@ pub fn ransac<M: RansacModel>(
 
 # Remarks
 
-- Complexity: $O(k \cdot N \cdot c_{\mathrm{model}})$, where $k$ is the iteration count, $N$ is the number of data points, and $c_{\mathrm{model}}$ is the cost of one model instantiation plus $N$ residual evaluations.
-- Iteration count is exponentially sensitive to $w$: $E[k] = w^{-s}$, so halving $w$ with $s = 4$ raises $E[k]$ from 16 to 256 (§II.B). For $w = 0.2$ and $s = 4$, $E[k] = 625$ — impractical without guided sampling.
-- Fat-tailed convergence: $\mathrm{SD}(k) \approx E[k]$ for small $w^s$ (§II.B), so $k = E[k]$ yields only ~63% success probability. Production budgets $3$–$5\times E[k]$ trials.
-- Founding application — the Location Determination Problem (§IV.B–E): camera pose from aerial-image landmark correspondences, $w \in \{0.8, 0.6\}$, achieved accuracy X: 0.1 ft, Y: 6.4 ft, Z: 2.1 ft, Heading: 0.01°, Pitch: 0.10°, Roll: 0.12° on a 4000 ft real-image benchmark.
+- Complexity: $O(k \cdot (c_{\mathrm{fit}} + N \cdot c_{\mathrm{res}}))$ (derived here, not stated in the paper), where $k$ is the iteration count, $N$ is the number of data points, $c_{\mathrm{fit}}$ is the cost of one model instantiation, and $c_{\mathrm{res}}$ is the cost of one residual evaluation.
+- Iteration count is exponentially sensitive to $w$: $E[k] = w^{-s}$, so halving $w$ with $s = 4$ raises $E[k]$ from 16 to 256 (§II.B). For $w = 0.2$ and $s = 4$, $E[k] = 625$.
+- High variance of the trial count: $\mathrm{SD}(k) \approx E[k]$ for small $w^s$ (§II.B), so $k = E[k]$ yields only ~63% success probability. Fischler and Bolles suggest $2$–$3\times E[k]$ trials ($2.3\times$ for $p = 0.90$, $3.0\times$ for $p = 0.95$); higher $p$ needs more, $k \approx \ln(1/(1-p))\,E[k]$.
+- Founding application — the Location Determination Problem (§IV.B–E): camera pose from aerial-image landmark correspondences, $w \in \{0.8, 0.6\}$, final standard deviations of the camera parameters X: 0.1 ft, Y: 6.4 ft, Z: 2.1 ft, Heading: 0.01°, Pitch: 0.10°, Roll: 0.12° on a 4000 ft real-image benchmark.
 - See [`ransac`](/atlas/ransac) for the four design axes — sampling, verification, local optimisation, threshold treatment — that organise the modern RANSAC family.
 - [LO-RANSAC](/atlas/lo-ransac) adds a local-optimization step whenever a new best hypothesis is found, correcting the implicit assumption that a minimal-sample model already matches all inliers; it makes no new assumptions about the data and reaches the same termination guarantee in roughly two to three times fewer samples.
 

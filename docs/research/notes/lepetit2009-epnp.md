@@ -43,7 +43,7 @@ where **M** is $2n \times 12$. The solution lies in the null space of **M**, exp
 
 $$\mathbf{x} = \sum_{i=1}^{N} \beta_i \mathbf{v}_i. \tag{8}$$
 
-$\mathbf{M}^\top\mathbf{M}$ is always $12 \times 12$ and computed in O(n) time — this is the dominant cost for sufficiently large n (about n = 15 in the paper's implementation). The $\beta_i$ coefficients are recovered by requiring that inter-control-point distances computed from $\mathbf{x}$ equal those measured in the world frame — a small system of quadratic constraints, solved in closed form or via linearisation. Finally, $[\mathbf{R} | \mathbf{t}]$ is extracted from the recovered $\mathbf{c}_j^c$ by absolute orientation.
+$\mathbf{M}^\top\mathbf{M}$ is $12 \times 12$ ($9 \times 9$ in the planar case) and computed in O(n) time — this is the dominant cost for sufficiently large n (about n = 15 in the paper's implementation). The $\beta_i$ coefficients are recovered by requiring that inter-control-point distances computed from $\mathbf{x}$ equal those measured in the world frame — a small system of quadratic constraints, solved in closed form or via linearisation. Finally, $[\mathbf{R} | \mathbf{t}]$ is extracted from the recovered reference points' camera coordinates $\mathbf{p}_i^c$ by absolute orientation.
 
 # Assumptions
 
@@ -56,7 +56,7 @@ $\mathbf{M}^\top\mathbf{M}$ is always $12 \times 12$ and computed in O(n) time �
 
 # Failure regime
 
-**Planar reference points at non-zero tilt (critical).** When reference points lie on a tilted plane, the camera pose suffers from an inherent ambiguity (proven by Schweighofer & Pinz 2006). EPnP's closed-form solution for the planar case (§3.4, three control points, rank-9 system) resolves the frontoparallel sub-case (Tilt = 0°) cleanly — no outliers in Fig. 7 — but produces a significant outlier fraction at Tilt = 30° (roughly 20–25% outliers as read from Fig. 7, right panel). The paper acknowledges this and recommends the SP + LHM combination (Schweighofer-Pinz + Lu et al.) for tilted planar targets, noting that EPnP + Gauss-Newton cannot resolve the ambiguity for the non-frontoparallel cases because the closed-form solution was already accurate and the GN step cannot arbitrate between the two valid poses (§5.1.2).
+**Planar reference points at non-zero tilt (critical).** When reference points lie on a tilted plane, the camera pose suffers from an inherent ambiguity (proven by Schweighofer & Pinz 2006). EPnP's closed-form solution for the planar case (§3.4, three control points, $2n \times 9$ system) resolves the frontoparallel sub-case (Tilt = 0°) cleanly — no outliers in Fig. 7 — but produces a significant outlier fraction at Tilt = 30° (roughly 20–25% outliers as read from Fig. 7, right panel). The paper acknowledges this and recommends the SP + LHM combination (Schweighofer-Pinz + Lu et al.) for tilted planar targets, noting that EPnP + Gauss-Newton cannot resolve the ambiguity for the non-frontoparallel cases because the closed-form solution was already accurate and the GN step cannot arbitrate between the two valid poses (§5.1.2).
 
 **Large noise inflates effective null-space dimension N.** At σ = 10 pixels with n = 6 points, the distribution of N shifts substantially toward N = 3 and N = 4 (Fig. 4, right panel). When N is overestimated — or the wrong null-eigenvector combination is selected — errors spike. The paper mitigates this by computing solutions for all four N values and keeping the one with smallest reprojection error (Eq. 9), rather than committing to a single N a priori.
 
@@ -74,13 +74,13 @@ and picks the best candidate. When two N values produce similar reprojection err
 
 **$\mathbf{M}^\top\mathbf{M}$ is $12 \times 12$ and stable.** The SVD of the small constant-size $\mathbf{M}^\top\mathbf{M}$ matrix is robust and its cost is independent of n (§3.2). Computing the product itself is O(n) and dominates for n ≳ 15.
 
-**Sign of $\beta$ — positive-z fix.** After solving for $\beta$ (all N cases), all camera-frame control points $\mathbf{c}_j^c$ must have positive z-coordinates (they lie in front of the camera). The paper uses this sign constraint when solving the pseudoinverse system for N = 2 (§3.3, Case N = 2): "choose the signs for the $\beta_a$ so that all the $\mathbf{p}_i^c$ have positive z coordinates."
+**Sign of $\beta$ — positive-z fix.** After solving for $\beta$ (all N cases), all camera-frame reference points $\mathbf{p}_i^c$ must have positive z-coordinates (they lie in front of the camera). The paper uses this sign constraint when solving the pseudoinverse system for N = 2 (§3.3, Case N = 2): "choose the signs for the $\beta_a$ so that all the $\mathbf{p}_i^c$ have positive z coordinates."
 
-**Relinearisation for N = 4 (10 unknowns, 6 + 4 equations).** For N = 4 the six distance constraints alone are insufficient (six equations, ten $\beta_{ab} = \beta_a \beta_b$ products). The relinearisation technique (Kipnis & Shamir 1999) adds commutativity equations:
+**Relinearisation for N = 4 (10 unknowns, only 6 distance constraints).** For N = 4 the six distance constraints alone are insufficient (six equations, ten $\beta_{ab} = \beta_a \beta_b$ products). The relinearisation technique (Kipnis & Shamir 1999) adds commutativity equations:
 
 $$\beta_{ab}\beta_{cd} = \beta_a\beta_b\beta_c\beta_d = \beta_{a'b'}\beta_{c'd'}, \tag{14}$$
 
-where $\{a', b', c', d'\}$ is any permutation of $\{a, b, c, d\}$. These four additional scalar equations close the $10 \times 10$ linear system. The same relinearisation is needed in the planar case for N ≥ 3 (§3.4).
+where $\{a', b', c', d'\}$ is any permutation of $\{a, b, c, d\}$. The $\beta_{ab}$ lie in the null space of the linearised distance system; these commutativity equations, linearised again, fix the null-space coefficients. The same relinearisation is needed in the planar case for N ≥ 3 (§3.4).
 
 **N = 2 and N = 3 via $L\boldsymbol{\beta} = \boldsymbol{\rho}$.** For these cases the linearisation introduces $\beta_{ab}$ products as new unknowns. The resulting system is
 
@@ -119,7 +119,7 @@ optimising over only four $\beta_i$ scalars regardless of n. In practice fewer t
   - Ansar & Daniilidis (2003) — the linearisation trick for quadratic constraints, which EPnP refines and extends to the relinearisation case (§3.3).
   - Kipnis & Shamir (1999) — the relinearisation technique applied for N = 4 and planar N ≥ 3 (§3.3, §3.4).
   - Moreno-Noguer et al. (ICCV 2007) — the conference precursor; this journal version adds the Gauss-Newton refinement (§1 Introduction, §4).
-  - Horn et al. (1988), Arun et al. (1987), Umeyama (1991) — absolute orientation used to recover $[\mathbf{R} | \mathbf{t}]$ from recovered control-point camera coordinates (§3 preamble).
+  - Horn et al. (1988), Arun et al. (1987), Umeyama (1991) — absolute orientation used to recover $[\mathbf{R} | \mathbf{t}]$ from the reference points' camera coordinates (§3 preamble).
   - Schweighofer & Pinz (2006) — the planar pose ambiguity result that EPnP acknowledges and defers to SP + LHM for tilted planar cases (§5.1.2).
 
 - **Enables:**
@@ -145,7 +145,7 @@ Relations:
 **Goal section bullets:**
 - Computes camera pose $[\mathbf{R} | \mathbf{t}]$ from n ≥ 4 known 3D-to-2D point correspondences and a calibrated intrinsic matrix **A**.
 - Non-iterative and O(n): the dominant cost scales linearly with n (the $\mathbf{M}^\top\mathbf{M}$ matrix product, O(n), dominates for n ≳ 15).
-- Handles both general (non-planar) and planar reference-point configurations; the planar variant uses three control points and a rank-9 system.
+- Handles both general (non-planar) and planar reference-point configurations; the planar variant uses three control points and a $2n \times 9$ system.
 - Optional Gauss-Newton refinement, performed in constant time over four scalar parameters, brings accuracy to match the best iterative solver (LHM) while remaining approximately 10–20× faster at n = 6.
 
 **Algorithm section bullets:**
@@ -156,10 +156,10 @@ Relations:
 5. **Choose N and solve quadratic constraints:** Compute solutions for all four N values:
    - N = 1: closed-form $\beta$ via averaged distance ratios (Eq. 11).
    - N = 2 and N = 3: linearise $\beta_{ab} = \beta_a\beta_b$ products; solve $L\boldsymbol{\beta} = \boldsymbol{\rho}$ (Eq. 13) by pseudo-inverse or direct inverse.
-   - N = 4: relinearisation (Eq. 14) to close the $10 \times 10$ system.
+   - N = 4: relinearisation (Eq. 14): the $\beta_{ab}$ lie in the null space of a first homogeneous linear system; the commutativity equations, linearised again, fix its coefficients.
    Keep the N that minimises reprojection error (Eq. 9).
-6. **Recover camera-frame control points:** $\mathbf{c}_j^c$ is the sub-vector of $\mathbf{x} = \sum_i \beta_i \mathbf{v}_i$ corresponding to control point j. Fix signs so all $z_j^c > 0$.
-7. **Recover $[\mathbf{R} | \mathbf{t}]$:** Apply absolute orientation (Horn/Arun) aligning $\{\mathbf{c}_j^c\}$ onto $\{\mathbf{c}_j^w\}$.
+6. **Recover camera-frame control points:** $\mathbf{c}_j^c$ is the sub-vector of $\mathbf{x} = \sum_i \beta_i \mathbf{v}_i$ corresponding to control point j. Fix signs so all reference points $\mathbf{p}_i^c$ have $z > 0$.
+7. **Recover $[\mathbf{R} | \mathbf{t}]$:** Apply absolute orientation (Horn/Arun) aligning $\{\mathbf{p}_i^c\}$ onto $\{\mathbf{p}_i^w\}$, with $\mathbf{p}_i^c = \sum_j \alpha_{ij}\mathbf{c}_j^c$.
 8. **Optional Gauss-Newton:** Minimise Eq. (15) over $\boldsymbol{\beta} = [\beta_1, \beta_2, \beta_3, \beta_4]^\top$ with $\mathbf{c}_i^c$ parameterised by Eq. (16); fewer than 10 iterations in practice.
 
 **Implementation section bullets:**
@@ -170,7 +170,7 @@ Relations:
 - **Planar tilted targets:** Do not use EPnP + GN for tilted planar point sets — the GN step cannot disambiguate the two valid poses. Use SP + LHM instead (§5.1.2).
 - **n ≈ 15 crossover:** Below this point the $\mathbf{M}^\top\mathbf{M}$ product is not the bottleneck; EPnP remains faster than competitors but the O(n) scaling argument applies most cleanly for larger n (§3.2).
 - **RANSAC wrapping:** Sample size 7 correspondences is effective in the keypoint-tracking real-image experiment; once inliers are found, all inliers are used together for final pose refinement (§5.2). The RANSAC iteration count is set externally — EPnP itself is outlier-agnostic.
-- **Absolute orientation back-end:** Any standard algorithm (Horn et al. 1988; Arun et al. 1987; Umeyama 1991) may be used; the choice does not affect the O(n) claim because it operates on only 4 point pairs.
+- **Absolute orientation back-end:** Any standard algorithm (Horn et al. 1988; Arun et al. 1987; Umeyama 1991) may be used; the alignment is over the $n$ reference points $p_i^c \leftrightarrow p_i^w$, not the 4 control points.
 
 **Remarks section bullets:**
 - The "control-point as basis" idea is explicitly generalised in §6 (Conclusion) beyond PnP: the authors identify essential matrix estimation from large n (Stewènius et al. 2006) and deformable-surface shape recovery (Sederberg & Parry 1986; Chang & Rockwood 1994) as natural extensions of the same framework.
@@ -183,7 +183,7 @@ Relations:
 - **§1 (Abstract and Introduction):** O(n) complexity claim; comparison complexity classes: O(n²) (Fiore 2001), O(n⁵) (Quan & Lan 1999), O(n⁸) (Ansar & Daniilidis 2003). Applicability stated as all n ≥ 4. Conference precursor: Moreno-Noguer et al. (2007). Gauss-Newton addition is the journal-version contribution. Real-time motivation: Skrypnyk & Lowe (2004), Lepetit & Fua (2006).
 - **§3.1 (Parameterisation in the General Case):** Eq. (1) barycentric decomposition with $\sum_j \alpha_{ij} = 1$. Eq. (2) same relation in camera frame. Control-point choice: centroid + principal directions; DLT conditioning analogy citing Hartley & Zisserman (2000).
 - **§3.2 (Solution as Weighted Sum of Eigenvectors):** Eq. (3) projection equation. Eq. (4) expanded with intrinsic parameters $f_u$, $f_v$, $u_c$, $v_c$. Eqs. (5)–(6) two linear equations per reference point after eliminating $w_i$. Eq. (7) $M\mathbf{x} = \mathbf{0}$, M is $2n \times 12$. Eq. (8) null-space expansion $\mathbf{x} = \sum_i \beta_i \mathbf{v}_i$. $\mathbf{M}^\top\mathbf{M}$ is $12 \times 12$, O(n) product. n ≈ 15 crossover explicitly stated: "about 15 in our implementation." Figure 3: singular values of $\mathbf{M}^\top\mathbf{M}$ for focal lengths $f \in \{100, 1000, 3000, 5000, 10000\}$, each curve averaging 100 synthetic trials. Figure 4: distribution of effective N over 300 experiments.
-- **§3.3 (Choosing the Right Linear Combination):** Eq. (9) reprojection residual used to select best N. Case N = 1: Eq. (10) inter-control-point distance constraint; Eq. (11) closed-form $\beta$ as ratio of dot products over squared norms. Case N = 2: Eq. (12) expanded distance constraint; linearisation via $\beta_{11} = \beta_1^2$, $\beta_{12} = \beta_1\beta_2$, $\beta_{22} = \beta_2^2$; Eq. (13) system $L\boldsymbol{\beta} = \boldsymbol{\rho}$ (L is $6 \times 3$, $\boldsymbol{\rho}$ is 6-vector of squared world distances, solved by pseudoinverse). Sign selection to ensure positive $z$ coordinates. Case N = 3: same $L\boldsymbol{\beta} = \boldsymbol{\rho}$ with L as $6 \times 6$ (solved by direct inverse), $\boldsymbol{\beta} = [\beta_{11}, \beta_{12}, \beta_{13}, \beta_{22}, \beta_{23}, \beta_{33}]^\top$. Case N = 4: ten $\beta_{ab}$ products, six distance constraints insufficient; relinearisation technique (Kipnis & Shamir 1999) via Eq. (14) commutativity identity; null-space of first homogeneous linear system, then second-pass linearisation.
+- **§3.3 (Choosing the Right Linear Combination):** Eq. (9) reprojection residual used to select best N. Case N = 1: Eq. (10) inter-control-point distance constraint; Eq. (11) closed-form $\beta$ as a least-squares ratio of products of norms over squared norms, summed over all control-point pairs. Case N = 2: Eq. (12) expanded distance constraint; linearisation via $\beta_{11} = \beta_1^2$, $\beta_{12} = \beta_1\beta_2$, $\beta_{22} = \beta_2^2$; Eq. (13) system $L\boldsymbol{\beta} = \boldsymbol{\rho}$ (L is $6 \times 3$, $\boldsymbol{\rho}$ is 6-vector of squared world distances, solved by pseudoinverse). Sign selection to ensure positive $z$ coordinates. Case N = 3: same $L\boldsymbol{\beta} = \boldsymbol{\rho}$ with L as $6 \times 6$ (solved by direct inverse), $\boldsymbol{\beta} = [\beta_{11}, \beta_{12}, \beta_{13}, \beta_{22}, \beta_{23}, \beta_{33}]^\top$. Case N = 4: ten $\beta_{ab}$ products, six distance constraints insufficient; relinearisation technique (Kipnis & Shamir 1999) via Eq. (14) commutativity identity; null-space of first homogeneous linear system, then second-pass linearisation.
 - **§3.4 (The Planar Case):** M becomes $2n \times 9$; 9D eigenvectors $\mathbf{v}_i$; three quadratic constraints (six drops to three); relinearisation required for N ≥ 3 (same technique as N = 4 general case).
 - **§4 (Efficient Gauss-Newton Optimization):** Eq. (15) Gauss-Newton objective over pairwise camera-frame distance residuals. Eq. (16) parameterisation $\mathbf{c}_i^c = \sum_{j=1}^4 \beta_j \mathbf{v}_j^{[i]}$. Fewer than 10 iterations. Constant-time complexity; overall solution remains O(n).
 - **§5.1.1 (The Non-Planar Case):** Synthetic setup: $640 \times 480$ image, $f_u = f_v = 800$, $(u_c, v_c) = (320, 240)$. Centered data: 3D points uniform in $[-2,2] \times [-2,2] \times [4,8]$. Uncentered data: $[1,2] \times [1,2] \times [4,8]$. Gaussian noise added to 2D projections, $\sigma \in [0, 15]$ pixels. Outlier fraction up to 25% (Fig. 5e). 300 independent MATLAB simulations per configuration; timing estimated by running code 100 times per example. Error metrics: $E_\mathrm{rot}(\%) = \|\mathbf{q}_\mathrm{true} - \mathbf{q}\| / \|\mathbf{q}\|$ (quaternion), $E_\mathrm{trans}(\%) = \|\mathbf{t}_\mathrm{true} - \mathbf{t}\| / \|\mathbf{t}\|$. Figure 1: boxplot of rotation errors vs. noise, n = 6. Figure 2: computation time vs. number of correspondences. Figure 5a–e: mean and median rotation and translation errors for five experimental configurations. Speedup at n = 6: approximately 10× faster than LHM, approximately 200× faster than AD. Figure 6: EPnP + GN requires approximately a twentieth (1/20) of LHM time for similar accuracy.

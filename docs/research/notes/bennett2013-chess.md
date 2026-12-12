@@ -20,7 +20,7 @@ relevant_atlas_pages: [chess-corners, pyramidal-blur-aware-xcorner, ccdn-checker
 
 # Core idea
 
-A chessboard X-junction has the property that two pairs of points sampled on a small ring around the centre, taken 90° apart, will straddle opposite "colours" of the pattern: one pair samples two black squares, the other samples two white squares. Sampling 16 points on a radius-5 ring (the FAST-16 sampling pattern scaled to $r = 5$, with angular spacing alternating $21.8°/23.2°$ — close to the ideal $22.5°$) gives enough resolution to detect this property at any rotation while remaining cheap. Three carefully designed responses combine to reject the dominant false-positive classes:
+A chessboard X-junction has the property that two pairs of points sampled on a small ring around the centre, taken 90° apart, will straddle opposite "colours" of the pattern: one pair samples two black squares, the other samples two white squares. Sampling 16 points on a radius-5 ring (a 16-point ring resembling the FAST/PTAM ring per Bennett §3, with angular spacing alternating $21.8°/23.2°$ — close to the ideal $22.5°$) gives enough resolution to detect this property at any rotation while remaining cheap. Three carefully designed responses combine to reject the dominant false-positive classes:
 
 1. **Sum response (SR, eq 1)** — large at vertices.
    $$\mathrm{SR} = \sum_{n=0}^{3} \bigl|(I_n + I_{n+8}) - (I_{n+4} + I_{n+12})\bigr|.$$
@@ -89,7 +89,7 @@ A second contribution (§4.1) interprets SR and DR via the 1-D DFT of the linear
 
 # Connections
 
-- Builds on: **rosten2006-fast** (provides the 16-pixel Bresenham ring sample geometry; ChESS reuses the FAST-16 pattern scaled to radius 5, "RING5"). The paper explicitly cites Rosten-Drummond 2005/2006 in §3 when justifying the ring approach. The angular spacing argument and the 16-sample lower bound are inherited.
+- Builds on: **rosten2006-fast** (provides the 16-pixel Bresenham ring sample geometry; the ChESS ring "RING5" is described by Bennett §3 as quite similar to the PTAM/FAST ring, not as a scaled FAST-16 pattern). The paper cites Rosten-Drummond in its §1 discussion of PTAM. The angular-spacing argument and the eight-sample lower bound are Bennett's own (§3, Figure 2c).
 - Builds on: **harris1988-corner** (referenced as the comparison baseline; the strength-measure output is deliberately Harris-like, "in the same problem-space", §1).
 - Builds on: PTAM (Klein-Murray 2007, not in `docs/papers/index.yaml`; it is the unpublished closest predecessor — uses FAST-16 with a thresholded-transition-count test on the ring, no continuous response).
 - Builds on: Sun et al. 2008 (multi-layer ring scheme; not in the index — the paper explicitly departs from this approach).

@@ -331,7 +331,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
             "crates/chess-corners-core/src/response.rs"
           ]
         },
-        "notes": "RING5 = FAST-16 sampling pattern scaled to r=5 (integer offsets only).\nLocal mean = 5-pixel cross at the candidate. Neighbour mean = 16 ring samples.\nEquations (1)–(4) of Bennett & Lasenby 2013 define SR, DR, MR, R.\n"
+        "notes": "RING5 = 16-point integer-offset ring at r≈5, resembling the FAST/PTAM ring (Bennett §3).\nLocal mean = 5 central pixels; the cross shape is an implementation convention. Neighbour mean = 16 ring samples.\nEquations (1)–(4) of Bennett & Lasenby 2013 define SR, DR, MR, R.\n"
       },
       "date": "2026-04-15",
       "year": 2013
@@ -496,7 +496,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Non-iterative O(n) solver for the calibrated Perspective-n-Point problem: express the n reference points as weighted sums of four virtual control points, recover their camera-frame coordinates from the null space of a 12×12 matrix, and extract pose by absolute orientation.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 10,
+      "readingTimeMinutes": 11,
       "access": "public",
       "prerequisites": [
         "pinhole-camera-model",
@@ -560,10 +560,10 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     "slug": "loy-fast-radial-symmetry",
     "frontmatter": {
       "title": "Fast Radial Symmetry Transform",
-      "summary": "Gradient-vote operator that highlights pixels of high local radial symmetry — bright/dark blobs and approximately circular features. Each pixel votes along its gradient direction at one or more radii into orientation and magnitude projection maps; the per-radius contribution is the magnitude projection weighted by a power of the orientation count and Gaussian-smoothed; the cumulative response across radii localises feature centres at $O(K \\cdot |N|)$ cost.",
+      "summary": "Gradient-vote operator that highlights pixels of high local radial symmetry — bright/dark blobs and approximately circular features. Each pixel votes along its gradient direction at one or more radii into orientation and magnitude projection maps; the per-radius contribution is the magnitude projection weighted by a power of the orientation count and Gaussian-smoothed; the cumulative response across radii localises feature centres at $O(K \\cdot |N|)$ cost for bounded radii.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 7,
+      "readingTimeMinutes": 8,
       "access": "public",
       "prerequisites": [
         "image-gradient"
@@ -587,7 +587,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "editorAlgorithmId": "radsym",
       "sources": {
         "primary": "loy2003-frst",
-        "notes": "Multi-radius gradient-vote operator. At each radius $n$, the\norientation projection $O_n$ (signed unit votes) and magnitude\nprojection $M_n$ (signed gradient-magnitude votes) are\naccumulated at the positively- and negatively-affected pixels\n$p^{\\pm} = p \\pm \\mathrm{round}(\\hat{\\mathbf{g}}(p)\\cdot n)$.\nThe per-radius contribution is $S_n = F_n \\ast A_n$ with\n$F_n = |\\tilde O_n|^{\\alpha}\\, \\tilde M_n$, $\\tilde O_n$ and\n$\\tilde M_n$ being max-normalised projections, and $A_n$ a\n2-D Gaussian of size $n \\times n$ and $\\sigma = 0.5n$\n(operative value from Table 1 of the conference version;\nFigure 3 caption gives 0.25n — discrepancy noted in the\nresearch note). Cumulative $S = \\sum_n S_n$; positive\nmaxima localise bright radially-symmetric features, negative\nminima localise dark ones. Recommended parameters from the\npaper: $\\alpha = 2$ (eliminates line responses), $\\beta\n\\approx 20\\%$ of $\\max\\|\\mathbf{g}\\|$. Sparse-radius\napproximation $\\{1,3,5\\}$ replaces the full $\\{1,\\ldots,5\\}$\nset with negligible loss.\n"
+        "notes": "Multi-radius gradient-vote operator. At each radius $n$, the\norientation projection $O_n$ (signed unit votes) and magnitude\nprojection $M_n$ (signed gradient-magnitude votes) are\naccumulated at the positively- and negatively-affected pixels\n$p^{\\pm} = p \\pm \\mathrm{round}(\\hat{\\mathbf{g}}(p)\\cdot n)$.\nThe per-radius contribution is $S_n = F_n \\ast A_n$ with\n$F_n = |\\tilde O_n|^{\\alpha}\\, \\tilde M_n$, $\\tilde O_n$ and\n$\\tilde M_n$ being max-normalised projections, and $A_n$ a\n2-D Gaussian of size $n \\times n$ and $\\sigma = 0.5n$\n(operative value from Table 1 of the conference version;\nFigure 3 caption gives 0.25n — discrepancy noted in the\nresearch note). Cumulative $S = \\sum_n S_n$; positive\nmaxima localise bright radially-symmetric features, negative\nminima localise dark ones. Recommended parameters from the\npaper: $\\alpha = 2$ (suitable for most applications), $\\beta\n\\approx 20\\%$ of $\\max\\|\\mathbf{g}\\|$. Sparse-radius\napproximation $\\{1,3,5\\}$ replaces the full $\\{1,\\ldots,5\\}$\nset with negligible loss.\n"
       },
       "date": "2026-05-03",
       "year": 2003
@@ -628,7 +628,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Founding random-sample-consensus paradigm: fit a parametric model to data containing an unknown fraction of gross outliers by drawing minimal random subsets, instantiating candidate models, counting consensus inliers, and retaining the largest consensus set.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 5,
+      "readingTimeMinutes": 6,
       "access": "public",
       "prerequisites": [
         "ransac"
@@ -645,7 +645,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "type": "extended_by",
           "target": "barath-magsac",
           "confidence": "high",
-          "caution": "MAGSAC marginalises the inlier threshold rather than fixing it — orthogonal axis to USAC's framework refactor"
+          "caution": "MAGSAC marginalises the inlier threshold rather than fixing it"
         },
         {
           "type": "extended_by",
@@ -659,7 +659,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "domain": "geometry",
       "sources": {
         "primary": "fischler1981-ransac",
-        "notes": "Founding RANSAC paper (Communications of the ACM, June 1981). Inverts the\nclassical regression paradigm: instead of fitting all data and pruning\nresiduals iteratively (smoothing), draw a minimal sample $s$ at random,\ninstantiate a candidate model, count globally consistent inliers within\nthreshold $\\varepsilon$, and retain the best (consensus). Iteration count\n$k = \\log(1 - p) / \\log(1 - w^s)$ derived from the geometric-series\nidentity ($\\S$II.B). Founding application: the Location Determination\nProblem — recovering camera pose from aerial-image landmark\ncorrespondences ($\\S$IV).\n"
+        "notes": "Founding RANSAC paper (Communications of the ACM, June 1981). Inverts the\nclassical regression paradigm: instead of fitting all data and pruning\nresiduals iteratively (smoothing), draw a minimal sample $s$ at random,\ninstantiate a candidate model, count globally consistent inliers within\nthreshold $\\varepsilon$, and retain the best (consensus). Iteration count\n$k = \\log(1 - p) / \\log(1 - w^s)$ derived from $(1 - w^s)^k = 1 - p$\n($\\S$II.B). Founding application: the Location Determination\nProblem — recovering camera pose from aerial-image landmark\ncorrespondences ($\\S$IV).\n"
       },
       "date": "2026-05-03",
       "year": 1981
@@ -984,7 +984,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     "slug": "harris-corner-detector",
     "frontmatter": {
       "title": "Harris Corner Detector",
-      "summary": "Scores each pixel by the Harris response R = det(M) − k·tr(M)², where M is the gradient covariance matrix summed over a Gaussian window; returns integer pixel locations where R exceeds a threshold and is a local maximum.",
+      "summary": "Scores each pixel by the Harris response R = det(M) − k·tr(M)², where M is the gradient covariance matrix summed over a Gaussian window; returns integer pixel locations where R is positive (in practice above a threshold) and an 8-way local maximum.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 11,
@@ -1030,7 +1030,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         "references": [
           "shi-tomasi1994-features"
         ],
-        "notes": "Structure tensor M = sum_w [Ix^2, IxIy; IxIy, Iy^2] over a Gaussian-weighted\nwindow w. Response R = det(M) - k * tr(M)^2 with empirical k ~ 0.04-0.06.\n"
+        "notes": "Structure tensor M = sum_w [Ix^2, IxIy; IxIy, Iy^2] over a Gaussian-weighted\nwindow w. Response R = det(M) - k * tr(M)^2 with empirical constant k (no value given in the paper).\n"
       },
       "date": "2026-04-15",
       "year": 1988
@@ -2046,7 +2046,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     "slug": "tsai-lenz-handeye",
     "frontmatter": {
       "title": "Tsai-Lenz Hand-Eye Calibration",
-      "summary": "Recover the constant rigid transform from a robot gripper to a rigidly mounted camera by solving the AX=XB equation in two stages — modified Rodrigues rotation, then translation.",
+      "summary": "Recover the constant rigid transform from a rigidly mounted camera to the robot gripper (camera-to-gripper) by solving the AX=XB equation in two stages — modified Rodrigues rotation, then translation.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 9,
@@ -2074,7 +2074,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "shiu1989-calibration",
           "tsai1987-versatile"
         ],
-        "notes": "Page tracks Tsai & Lenz 1989 §II.B–II.C. Rotation parametrised by the\nmodified Rodrigues vector P_r = 2 sin(θ/2) n (Eq. 9), with recovery\nR = (1 - |P_r|²/2) I + ½(P_r P_r^T + α [P_r]_×), α = √(4 - |P_r|²)\n(Eq. 10). Two-stage solver: (a) rotation — Lemma VI gives\n[P_g_ij + P_c_ij]_× P_cg' = P_c_ij - P_g_ij (Eq. 12); recover\nP_cg = 2 P_cg' / √(1 + |P_cg'|²) (Eq. 14). (b) translation —\nLemma VIII gives (R_g_ij - I) T_cg = R_cg T_c_ij - T_g_ij (Eq. 15).\nUniqueness: rotation axes of station pairs must be non-collinear\n(Lemmas X, XI). Special case: when P_g_ij + P_c_ij is collinear\nacross pairs, θ_Rcg = π and the axis is taken as P_g_ij + P_c_ij.\n"
+        "notes": "Page tracks Tsai & Lenz 1989 §II.B and §II.D (lemmas). Rotation parametrised by the\nmodified Rodrigues vector P_r = 2 sin(θ/2) n (Eq. 9), with recovery\nR = (1 - |P_r|²/2) I + ½(P_r P_r^T + α [P_r]_×), α = √(4 - |P_r|²)\n(Eq. 10). Two-stage solver: (a) rotation — Lemma VI gives\n[P_g_ij + P_c_ij]_× P_cg' = P_c_ij - P_g_ij (Eq. 12); recover\nP_cg = 2 P_cg' / √(1 + |P_cg'|²) (Eq. 14). (b) translation —\nLemma VIII gives (R_g_ij - I) T_cg = R_cg T_c_ij - T_g_ij (Eq. 15).\nUniqueness: rotation axes of station pairs must be non-collinear\n(Lemmas X, XI). Special case: when P_g_ij + P_c_ij is collinear\nacross pairs, θ_Rcg = π and the axis is taken as P_g_ij + P_c_ij.\n"
       },
       "date": "2026-04-20",
       "year": 1989
@@ -2268,7 +2268,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "type": "parallel_foundation_with",
           "target": "sturm-plane-based-calibration",
           "confidence": "high",
-          "caution": "Zhang became the practical industry standard; Sturm-Maybank remains theoretically broader on singularity analysis."
+          "caution": "Sturm-Maybank remains theoretically broader on singularity analysis."
         },
         {
           "type": "feeds_into",
@@ -5994,7 +5994,7 @@ export const modelPages: ModelIndexEntry[] = [
           "type": "compared_with",
           "target": "resnet",
           "confidence": "high",
-          "caution": "ViT vs ResNet (BiT) is the headline classification comparison in the paper. Both coexist as production backbones — ResNet's conv inductive bias dominates in small-data regimes; ViT scales better with large pretraining (JFT-300M)."
+          "caution": "ViT vs ResNet (BiT: GroupNorm and weight-standardised convolutions, not vanilla He et al.) is the headline classification comparison in the paper. Both coexist as production backbones — ResNet's conv inductive bias dominates in small-data regimes; ViT scales better with large pretraining (JFT-300M)."
         },
         {
           "type": "feeds_into",
@@ -6016,13 +6016,12 @@ export const modelPages: ModelIndexEntry[] = [
       ],
       "arch_family": "vit",
       "params": "86M (ViT-B/16), 307M (ViT-L/16), 632M (ViT-H/14)",
-      "flops": "17.6 GMAC (B/16), 61.6 GMAC (L/16), 167.4 GMAC (H/14) @ 224×224 (Table 6)",
       "sources": {
         "primary": "dosovitskiy2020-vit",
         "references": [
           "he2016-resnet"
         ],
-        "notes": "Patch embedding (Eq. 1, §3.1): split $\\mathbf{x} \\in \\mathbb{R}^{H \\times W \\times C}$\ninto $N = HW/P^2$ patches of size $P \\times P$ pixels, flatten each\nto $P^2 \\cdot C$ dims, linearly project to $D$ dims with learned\nmatrix $\\mathbf{E} \\in \\mathbb{R}^{(P^2 \\cdot C) \\times D}$. Prepend\nlearnable $\\mathbf{x}_\\text{class}$ token; add learned 1D positional\nembedding $\\mathbf{E}_\\text{pos} \\in \\mathbb{R}^{(N+1) \\times D}$.\nForward pass (Eqs. 2-3): standard transformer encoder of $L$ blocks\nwith multi-head self-attention + MLP + pre-LayerNorm + residual.\nClassification head reads $\\mathbf{z}_L^0$ (final [CLS]) via single\nlinear layer (pretraining) or MLP-with-one-hidden-layer (fine-tune).\nSelf-attention (Eqs. 5-7): $\\mathbf{A} = \\mathrm{softmax}(\\mathbf{q}\\mathbf{k}^\\top / \\sqrt{D_h})$\non per-head queries/keys/values of dim $D_h = D/H$. MSA (Eq. 8):\nconcatenate $H$ heads → linear projection.\n\nCanonical variants (Table 1, §3.1):\n- ViT-Base (B): L=12, D=768, MLP=3072, H=12. ViT-B/16: 86M params.\n- ViT-Large (L): L=24, D=1024, MLP=4096, H=16. ViT-L/16: 307M params.\n- ViT-Huge (H): L=32, D=1280, MLP=5120, H=16. ViT-H/14: 632M params.\nNaming: ViT-B/16 = base with 16-px patches.\n\nHeadline benchmarks (Table 2, §4.2): JFT-300M-pretrained ViT-H/14\nreaches ImageNet top-1 88.55% (vs BiT-L 87.54%); ViT-L/16 (JFT)\n87.76%. Pretraining compute (TPUv3-core-days): ViT-H/14 2.5k vs\nBiT-L 9.9k — 4× cheaper at higher accuracy. ViT-L/16 self-supervised\n(Masked Patch Prediction) ImageNet top-1: 79.9%, +2% over scratch\nbut -4% under JFT-supervised pretraining (Appendix D, §4).\n\nPretraining-scale crossover (Fig. 3, §4.3): on ImageNet alone ViT\nunderperforms ResNet/BiT; on ImageNet-21k they break even; on\nJFT-300M ViT decisively wins. The crossover is around 100M images.\n\nPositional embedding ablation (Table 7, §4.5 / Appendix D.4): 1D\nlearned vs none = 0.642 vs 0.614 IN-Real linear-eval; 2D learned\nmatches 1D. The paper uses 1D learned for simplicity.\n\nHybrid (ResNet stem + ViT body): improves small/medium models on\nsmall-data regimes but ViT-L/H pure transformer wins at large\npretraining (Fig. 5, §4.4 — hybrid catches ViT at small budget,\nViT pulls ahead at larger budget).\n"
+        "notes": "Patch embedding (Eq. 1, §3.1): split $\\mathbf{x} \\in \\mathbb{R}^{H \\times W \\times C}$\ninto $N = HW/P^2$ patches of size $P \\times P$ pixels, flatten each\nto $P^2 \\cdot C$ dims, linearly project to $D$ dims with learned\nmatrix $\\mathbf{E} \\in \\mathbb{R}^{(P^2 \\cdot C) \\times D}$. Prepend\nlearnable $\\mathbf{x}_\\text{class}$ token; add learned 1D positional\nembedding $\\mathbf{E}_\\text{pos} \\in \\mathbb{R}^{(N+1) \\times D}$.\nForward pass (Eqs. 2-3): standard transformer encoder of $L$ blocks\nwith multi-head self-attention + MLP + pre-LayerNorm + residual.\nClassification head reads $\\mathbf{z}_L^0$ (final [CLS]) via\nMLP-with-one-hidden-layer (pretraining) or single linear layer (fine-tune).\nSelf-attention (Eqs. 5-7): $\\mathbf{A} = \\mathrm{softmax}(\\mathbf{q}\\mathbf{k}^\\top / \\sqrt{D_h})$\non per-head queries/keys/values of dim $D_h = D/H$. MSA (Eq. 8):\nconcatenate $H$ heads → linear projection.\n\nCanonical variants (Table 1, §4.1):\n- ViT-Base (B): L=12, D=768, MLP=3072, H=12. ViT-B/16: 86M params.\n- ViT-Large (L): L=24, D=1024, MLP=4096, H=16. ViT-L/16: 307M params.\n- ViT-Huge (H): L=32, D=1280, MLP=5120, H=16. ViT-H/14: 632M params.\nNaming: ViT-B/16 = base with 16-px patches.\n\nHeadline benchmarks (Table 2, §4.2): JFT-300M-pretrained ViT-H/14\nreaches ImageNet top-1 88.55% (vs BiT-L 87.54%); ViT-L/16 (JFT)\n87.76%. Pretraining compute (TPUv3-core-days): ViT-H/14 2.5k vs\nBiT-L 9.9k — 4× cheaper at higher accuracy. ViT-B/16 self-supervised\n(Masked Patch Prediction) ImageNet top-1: 79.9%, +2% over scratch\nbut -4% under JFT-supervised pretraining (§4.6, Appendix B.1.2).\n\nPretraining-scale crossover (Fig. 3 and Fig. 4, §4.3): on ImageNet alone ViT\nunderperforms ResNet/BiT; on ImageNet-21k the large ViTs reach the top of\nthe BiT range (Fig. 3); on JFT-300M ViT decisively wins. The JFT-subset\ncrossover (Fig. 4) is by about 90M images (ViT-L/16 vs ResNet152x2; earlier for smaller models).\n\nPositional embedding ablation (Table 8, Appendix D.4): 1D\nlearned vs none = 0.642 vs 0.614 ImageNet 5-shot linear (ViT-B/16); 2D learned\nmatches 1D. The paper uses 1D learned for simplicity.\n\nHybrid (ResNet stem + ViT body): hybrids slightly outperform ViT at\nsmall compute budgets on JFT-300M; the difference vanishes for larger\nmodels (Fig. 5, §4.4).\n"
       },
       "implementations": [
         {

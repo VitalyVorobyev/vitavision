@@ -38,7 +38,7 @@ $$
 R = \det(M) - k\,\operatorname{tr}(M)^2 = \alpha\beta - k(\alpha + \beta)^2.
 $$
 
-$R > 0$ in corner regions (both eigenvalues large relative to $k$ correction), $R < 0$ on edges (one eigenvalue dominates), and $|R|$ small in flat regions. The parameter $k$ is empirically set to 0.04–0.06. Using $\det$ and $\mathrm{tr}$ rather than explicit eigenvalues saves computation and is numerically equivalent for the classification task.
+$R > 0$ in corner regions (both eigenvalues large relative to $k$ correction), $R < 0$ on edges (one eigenvalue dominates), and $|R|$ small in flat regions. The paper gives no value for $k$; later implementations pick one. Using $\det$ and $\mathrm{tr}$ rather than explicit eigenvalues saves computation and is numerically equivalent for the classification task.
 
 Edge pixels are detected where $R < 0$ and is a local minimum in the dominant-gradient direction; hysteresis thresholding then produces connected thin edges. Corner pixels are detected where $R > 0$ and is an 8-connected local maximum. The two classes together produce a connected edge-vertex graph (Figure 7 of the paper).
 
@@ -48,7 +48,7 @@ Edge pixels are detected where $R < 0$ and is a local minimum in the dominant-gr
 2. (hard) Gradients are approximated adequately by $(-1, 0, 1)$ finite differences. No explicit pre-smoothing is described for the gradient step itself; in noisy images this under-smoothing degrades $M$.
 3. (soft) The Taylor expansion of $E$ is valid for "small shifts." The quadratic approximation breaks down at large shifts (curved edges, non-planar structure in the window). The detector still fires but the eigenvalue interpretation is approximate.
 4. (soft) The Gaussian window is isotropic. The response is rotation-invariant under this assumption. Non-isotropic windows would require directional normalization.
-5. (hard) $k$ is treated as a fixed scalar in the range 0.04–0.06. The classification of a pixel as corner vs edge changes with $k$; no principled rule is given for choosing $k$ beyond empirical range. High $k$ suppresses edge responses more aggressively but misses weak corners.
+5. (hard) $k$ is treated as a fixed scalar with no value given in the paper. The classification of a pixel as corner vs edge changes with $k$; no principled rule is given for choosing $k$. High $k$ suppresses edge responses more aggressively but misses weak corners.
 6. (soft) The scene is observed with sufficient contrast that gradient values are well above quantization noise. For 8-bit images, very low-contrast structure yields $I_x, I_y \approx 0$ and $M \approx 0$; the detector produces no response rather than a false positive.
 
 # Failure regime
@@ -61,7 +61,7 @@ Edge pixels are detected where $R < 0$ and is a local minimum in the dominant-gr
 
 **Near-parallel edges in the window.** An image patch containing two near-parallel edges (a thin stripe) with their spacing comparable to $\sigma$ yields $A \gg 0$, $B \approx 0$, $C \approx 0$: $M$ is rank-1 and $R < 0$. The interior of the stripe is detected as edge, not corner, even if the stripe endpoints are geometrically a corner. This is the fundamental aperture-problem limitation: $M$ at a single point cannot disambiguate two nearby parallel edges from a single edge.
 
-**k choice sensitivity.** At $k = 0.04$, weak edges ($\beta$ slightly above zero) are suppressed by the $k \cdot \operatorname{tr}^2$ term. At $k = 0.06$, stronger edge responses are also suppressed. There is no principled way to choose $k$ for a given image; values outside 0.04–0.06 are not characterized in the paper. Downstream algorithms that use Harris as a front-end (e.g., RANSAC-based homography) are vulnerable to this ambiguity when the scene contains predominantly edge-like structure.
+**k choice sensitivity.** At $k = 0.04$, weak edges ($\beta$ slightly above zero) are suppressed by the $k \cdot \operatorname{tr}^2$ term. At $k = 0.06$, stronger edge responses are also suppressed. There is no principled way to choose $k$ for a given image; no value or range for $k$ is characterized in the paper. Downstream algorithms that use Harris as a front-end (e.g., RANSAC-based homography) are vulnerable to this ambiguity when the scene contains predominantly edge-like structure.
 
 **No subpixel precision.** The paper reports integer-pixel corners. Calibration pipelines that require $< 0.1$ pixel accuracy must add a separate subpixel refinement step (e.g., iterative centroid, polynomial saddle fit).
 

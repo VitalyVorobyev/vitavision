@@ -3,27 +3,31 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "1d2698e9f05a12f3b34a89c614b53afd9d5576c18882db2400fc47b7d81199db",
+  "pageHash": "c1ac9864033b962ba08150ee208b1318ec8794ba5e871ee5265a910b4f6a12f6",
   "sources": [
     {
       "id": "zhang2000-flexible",
       "cacheFile": "docs/papers/.cache/zhang2000-flexible.txt",
-      "cacheHash": "35ee089e8ae8ddf1c1fbec3a8a68d1984e58c4ec7e7e683c65b24567a6fc5b2d"
+      "cacheHash": "35ee089e8ae8ddf1c1fbec3a8a68d1984e58c4ec7e7e683c65b24567a6fc5b2d",
+      "reason": "source_version_mismatch: Cache is MSR-TR-98-71 (last updated 2008); index cites IEEE TPAMI 2000. The page explicitly follows the TR, so claims were judged against the TR."
     },
     {
       "id": "zhang2000-flexible",
       "cacheFile": "docs/papers/.cache/zhang2000-flexible.pdf",
-      "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba"
+      "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba",
+      "reason": "source_version_mismatch: Cache is MSR-TR-98-71 (last updated 2008); index cites IEEE TPAMI 2000. The page explicitly follows the TR, so claims were judged against the TR."
     },
     {
       "id": "tsai1987-versatile",
       "cacheFile": "docs/papers/.cache/tsai1987-versatile.txt",
-      "cacheHash": "ddaf6072011c8b22992fd52acc953b742c630bbc4af67f17b989640a3684a515"
+      "cacheHash": "ddaf6072011c8b22992fd52acc953b742c630bbc4af67f17b989640a3684a515",
+      "reason": "text_empty: Scanned PDF with no text layer. Only PDF p.1 was read, for the Tsai-generalisation remark and the bibliographic check."
     },
     {
       "id": "tsai1987-versatile",
       "cacheFile": "docs/papers/.cache/tsai1987-versatile.pdf",
-      "cacheHash": "78b0fe6c59cab752dd77b5e61a4d8a57e144243c8fc4b61e1894174deedc55bf"
+      "cacheHash": "78b0fe6c59cab752dd77b5e61a4d8a57e144243c8fc4b61e1894174deedc55bf",
+      "reason": "text_empty: Scanned PDF with no text layer. Only PDF p.1 was read, for the Tsai-generalisation remark and the bibliographic check."
     },
     {
       "id": "weng1992-camera",
@@ -48,649 +52,567 @@
     {
       "id": "zhang2022-learning-based",
       "cacheFile": "docs/papers/.cache/zhang2022-learning-based.txt",
-      "cacheHash": "f4fe39841ebd4d4441629c4f011be8e6b032a821c98995d062668825e1263d04"
+      "cacheHash": "f4fe39841ebd4d4441629c4f011be8e6b032a821c98995d062668825e1263d04",
+      "reason": "source_version_mismatch: Cache is arXiv:2202.00158v3 (29 Apr 2023), titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'. Index cites the RA-L 2022 title. Claims were judged against the arXiv v3 content."
     },
     {
       "id": "zhang2022-learning-based",
       "cacheFile": "docs/papers/.cache/zhang2022-learning-based.html",
-      "cacheHash": "02ade306cb75cb3cbe9268e448fccacedbaa147a45089affc0edf38c313588db"
+      "cacheHash": "02ade306cb75cb3cbe9268e448fccacedbaa147a45089affc0edf38c313588db",
+      "reason": "source_version_mismatch: Cache is arXiv:2202.00158v3 (29 Apr 2023), titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'. Index cites the RA-L 2022 title. Claims were judged against the arXiv v3 content."
     },
     {
       "id": "zhang2022-learning-based",
       "cacheFile": "docs/papers/.cache/zhang2022-learning-based.pdf",
-      "cacheHash": "8c65cd0aae1005e34500d0bfaa8ebf0031214357ccac6f6c959217bcf44ef0a5"
+      "cacheHash": "8c65cd0aae1005e34500d0bfaa8ebf0031214357ccac6f6c959217bcf44ef0a5",
+      "reason": "source_version_mismatch: Cache is arXiv:2202.00158v3 (29 Apr 2023), titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'. Index cites the RA-L 2022 title. Claims were judged against the arXiv v3 content."
+    },
+    {
+      "id": "kannala2006-generic",
+      "cacheFile": "docs/papers/.cache/kannala2006-generic.txt",
+      "cacheHash": "3b34ad7516477e0d6405fb9718c8e507871ab81d773ee51f7cd2a1ac00c7e7f8"
+    },
+    {
+      "id": "kannala2006-generic",
+      "cacheFile": "docs/papers/.cache/kannala2006-generic.pdf",
+      "cacheHash": "d864ba8ac007577ddf0ddb504ba0de52dc64e83e3ec9243f2066fc5620695f4d"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 52,
-    "mismatch": 5,
-    "not-in-source": 9,
-    "unverifiable": 0
+    "match": 56,
+    "derived": 5,
+    "mismatch": 0,
+    "not-in-source": 1,
+    "unverifiable": 1
   },
   "matches": [
     {
       "id": "c001",
-      "claim": "Given $n \\geq 3$ images of a planar target with known metric coordinates, compute the camera intrinsic matrix $A$",
-      "sourceQuote": "If n ≥ 3, we will have in general a unique solution b defined up to a scale",
-      "sourceLocator": "§3.1, after Eq. (9)",
+      "claim": "Given n >= 3 images of a planar target ... compute the camera intrinsic matrix A",
+      "sourceQuote": "where V is a 2n × 6 matrix. If n ≥ 3, we will have in general a unique solution b defined up to a scale",
+      "sourceLocator": "§3.1, after Eq. 9",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
       "id": "c002",
-      "claim": "two radial distortion coefficients $(k_1, k_2)$",
-      "sourceQuote": "In this section, we only consider the",
-      "sourceLocator": "§3.3, first paragraph ('...the first two terms of radial distortion')",
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": true
-    },
-    {
-      "id": "c003",
-      "claim": "No 3D calibration object is required and the motion between views need not be known; the pattern and the camera may move freely relative to each other.",
+      "claim": "No 3D calibration object is required and the motion between views need not be known; the pattern and the camera may move freely",
       "sourceQuote": "the camera or the planar pattern can be freely moved. The motion need not be known.",
       "sourceLocator": "Abstract",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
+      "id": "c003",
+      "claim": "two radial distortion coefficients (k_1, k_2)",
+      "sourceQuote": "first two terms of radial distortion. The reader is referred to [20, 2, 4, 26] for more elaborated models.",
+      "sourceLocator": "§3.3",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
       "id": "c004",
-      "claim": "a closed-form linear initialization that turns each view's plane-to-image homography into two linear constraints on the image of the absolute conic",
-      "sourceQuote": "we can only obtain 2 constraints on the intrinsic parameters",
-      "sourceLocator": "§2.3 (followed by 'Note that A−T A−1 actually describes the image of the absolute conic')",
+      "claim": "closed-form linear initialization that turns each view's plane-to-image homography into two linear constraints on the image of the absolute conic",
+      "sourceQuote": "These are the two basic constraints on the intrinsic parameters, given one homography. Because a",
+      "sourceLocator": "§2.3, after Eq. 4",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
       "id": "c005",
-      "claim": "$s\\,\\tilde m = A [r_1\\ r_2\\ r_3\\ t] \\tilde M$ with $A = [[\\alpha,\\gamma,u_0],[0,\\beta,v_0],[0,0,1]]$",
-      "sourceQuote": "where s is an arbitrary scale factor, (R, t), called the extrinsic parameters, is the rotation and trans-",
-      "sourceLocator": "§2.1, Eq. (1) and the matrix A below it",
+      "claim": "s m~ = A [r1 r2 r3 t] M~, A = [[alpha, gamma, u0],[0, beta, v0],[0,0,1]]; (u0,v0) principal point, (alpha,beta) axis scale factors, gamma skew",
+      "sourceQuote": "with (u0 , v0 ) the coordinates of the principal point, α and β the scale factors in image u and v axes,",
+      "sourceLocator": "§2.1, Eq. 1",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
       "id": "c006",
-      "claim": "$(u_0, v_0)$ is the principal point, $(\\alpha, \\beta)$ are axis scale factors, and $\\gamma$ is the skew",
-      "sourceQuote": "with (u0 , v0 ) the coordinates of the principal point, α and β the scale factors in image u and v axes,",
-      "sourceLocator": "§2.1",
+      "claim": "Since Z = 0 ... H = [h1 h2 h3] = lambda A [r1 r2 t], lambda an unknown non-zero scalar",
+      "sourceQuote": "h1 h2 h3 = λA r1 r2 t ,",
+      "sourceLocator": "§2.3 (from Eq. 2)",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
       "id": "c007",
-      "claim": "Since $Z = 0$, the third column of $R$ drops out ... $s\\tilde m = H\\tilde M$, $H = [h_1\\ h_2\\ h_3] = \\lambda A [r_1\\ r_2\\ t]$, with $\\lambda$ an unknown non-zero scalar",
-      "sourceQuote": "where λ is an arbitrary scalar. Using the knowledge that r1 and r2 are orthonormal, we have",
-      "sourceLocator": "§2.2 Eq. (2) and §2.3",
+      "claim": "B = A^{-T} A^{-1}, b = [B11, B12, B22, B13, B23, B33]^T",
+      "sourceQuote": "b = [B11 , B12 , B22 , B13 , B23 , B33 ]T .",
+      "sourceLocator": "§3.1, Eqs. 5-6",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
       "id": "c008",
-      "claim": "$B = A^{-T} A^{-1}$, $b = [B_{11}, B_{12}, B_{22}, B_{13}, B_{23}, B_{33}]^T$",
-      "sourceQuote": "b = [B11 , B12 , B22 , B13 , B23 , B33 ]T .",
-      "sourceLocator": "§3.1, Eqs. (5)-(6)",
+      "claim": "v_ij = [h_i1 h_j1, h_i1 h_j2 + h_i2 h_j1, h_i2 h_j2, h_i3 h_j1 + h_i1 h_j3, h_i3 h_j2 + h_i2 h_j3, h_i3 h_j3]^T with h_i^T B h_j = v_ij^T b",
+      "sourceQuote": "vij = [hi1 hj1 , hi1 hj2 + hi2 hj1 , hi2 hj2 ,",
+      "sourceLocator": "§3.1, Eq. 7",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
       "id": "c009",
-      "claim": "$h_i^T B h_j = v_{ij}^T b$, $v_{ij} = [h_{i1}h_{j1}, h_{i1}h_{j2} + h_{i2}h_{j1}, h_{i2}h_{j2}, h_{i3}h_{j1} + h_{i1}h_{j3}, h_{i3}h_{j2} + h_{i2}h_{j3}, h_{i3}h_{j3}]^T$",
-      "sourceQuote": "vij = [hi1 hj1 , hi1 hj2 + hi2 hj1 , hi2 hj2 ,",
-      "sourceLocator": "§3.1, Eq. (7) and the definition of v_ij",
+      "claim": "v_12^T b = 0, (v_11 - v_22)^T b = 0",
+      "sourceQuote": "(v11 − v22 )T",
+      "sourceLocator": "§3.1, Eq. 8",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
       "id": "c010",
-      "claim": "Orthonormality of $r_1$ and $r_2$ yields $v_{12}^T b = 0$, $(v_{11} - v_{22})^T b = 0$",
-      "sourceQuote": "the two fundamental constraints (3) and (4), from a given homography, can be rewritten as",
-      "sourceLocator": "§3.1, Eq. (8)",
+      "claim": "Stacking the rows from n views produces a 2n x 6 matrix V and the homogeneous system V b = 0",
+      "sourceQuote": "where V is a 2n × 6 matrix.",
+      "sourceLocator": "§3.1, Eq. 9",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
       "id": "c011",
-      "claim": "Stacking the rows from $n$ views produces a $2n \\times 6$ matrix $V$ and the homogeneous system $V b = 0$.",
-      "sourceQuote": "where V is a 2n × 6 matrix.",
-      "sourceLocator": "§3.1, Eq. (9)",
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": true
-    },
-    {
-      "id": "c012",
-      "claim": "estimate the homography $H_i$ by DLT on normalized point coordinates followed by Levenberg-Marquardt refinement of the geometric reprojection error",
+      "claim": "Estimate H_i by DLT on normalized point coordinates followed by Levenberg-Marquardt refinement of the geometric reprojection error",
       "sourceQuote": "obtained by performing a simple data normalization, such as the one proposed in [12], prior to running",
       "sourceLocator": "Appendix A",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
-      "id": "c013",
-      "claim": "If $n = 2$, append the zero-skew row $[0, 1, 0, 0, 0, 0]$.",
+      "id": "c012",
+      "claim": "If n = 2, append the zero-skew row [0, 1, 0, 0, 0, 0]",
       "sourceQuote": "If n = 2, we can impose the skewless constraint γ = 0, i.e., [0, 1, 0, 0, 0, 0]b = 0, which is",
-      "sourceLocator": "§3.1, after Eq. (9)",
+      "sourceLocator": "§3.1",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
-      "id": "c014",
-      "claim": "Solve $V b = 0$ by SVD of $V$; take $b$ as the right singular vector associated with the smallest singular value.",
+      "id": "c013",
+      "claim": "Solve V b = 0 by SVD; b is the right singular vector associated with the smallest singular value",
       "sourceQuote": "eigenvalue (equivalently, the right singular vector of V associated with the smallest singular value).",
       "sourceLocator": "§3.1",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
-      "id": "c015",
-      "claim": "$v_0 = (B_{12} B_{13} - B_{11} B_{23}) / (B_{11} B_{22} - B_{12}^2)$",
-      "sourceQuote": "v0 = (B12 B13 − B11 B23 )/(B11 B22 − B12 )",
-      "sourceLocator": "Appendix B (PDF p.18/19; superscript 2 on B12 confirmed on rendered PDF page)",
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": true
-    },
-    {
-      "id": "c016",
-      "claim": "$\\eta = B_{33} - (B_{13}^2 + v_0 (B_{12} B_{13} - B_{11} B_{23})) / B_{11}$",
-      "sourceQuote": "λ = B33 − [B13 + v0 (B12 B13 − B11 B23 )]/B11",
-      "sourceLocator": "Appendix B (B13^2 confirmed on rendered PDF page)",
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": true
-    },
-    {
-      "id": "c017",
-      "claim": "$\\alpha = \\sqrt{\\eta / B_{11}}$",
-      "sourceQuote": "α = λ/B11",
-      "sourceLocator": "Appendix B (square root confirmed on rendered PDF page)",
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": true
-    },
-    {
-      "id": "c018",
-      "claim": "$\\beta = \\sqrt{\\eta B_{11} / (B_{11} B_{22} - B_{12}^2)}$",
-      "sourceQuote": "β = λB11 /(B11 B22 − B12",
-      "sourceLocator": "Appendix B (square root and B12^2 confirmed on rendered PDF page)",
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": true
-    },
-    {
-      "id": "c019",
-      "claim": "$\\gamma = -B_{12} \\alpha^2 \\beta / \\eta$",
+      "id": "c014",
+      "claim": "Closed-form v0, eta, alpha, beta, gamma, u0 from b (eta = B33 - (B13^2 + v0(B12B13 - B11B23))/B11, alpha = sqrt(eta/B11), beta = sqrt(eta B11/(B11B22 - B12^2)), gamma = -B12 alpha^2 beta/eta, u0 = gamma v0/beta - B13 alpha^2/eta)",
       "sourceQuote": "γ = −B12 α2 β/λ",
       "sourceLocator": "Appendix B",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
+      "id": "c015",
+      "claim": "lambda_i = 1/||A^{-1} h_1||; r1 = lambda A^{-1} h1, r2 = lambda A^{-1} h2, r3 = r1 x r2, t = lambda A^{-1} h3",
+      "sourceQuote": "with λ = 1/kA−1 h1 k = 1/kA−1 h2 k.",
+      "sourceLocator": "§3.1",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Project [r1 r2 r3] to SO(3) by SVD (R = U V^T)",
+      "sourceQuote": "It is clear that the maximum is achieved by setting R = UVT because then Z = I.",
+      "sourceLocator": "Appendix C, Eq. 15",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Initialise k1 = k2 = 0 (or by linear least squares on the residuals of the distortion-free model)",
+      "sourceQuote": "be obtained with the technique described in the last paragraph, or simply by setting them to 0.",
+      "sourceLocator": "§3.3, Complete MLE",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Refine (A, k1, k2, {R_i, t_i}) by LM minimisation of sum_i sum_j ||m_ij - m(A,k1,k2,R_i,t_i,M_j)||^2, m = pinhole projection followed by radial distortion",
+      "sourceQuote": "where m̆(A, k1, k2, Ri , ti , Mj ) is the projection of point Mj in image i according to equation (2),",
+      "sourceLocator": "§3.3, Eq. 14",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "u_breve = u + (u - u0)[k1 r^2 + k2 r^4], r^2 = x^2 + y^2, (x,y) normalised image coordinates; analogous for v_breve",
+      "sourceQuote": "= u + (u − u0 )[k1 (x2 + y 2 ) + k2 (x2 + y 2 )2 ]",
+      "sourceLocator": "§3.3, Eq. 11 (PDF p.7)",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
       "id": "c020",
-      "claim": "$u_0 = \\gamma v_0 / \\beta - B_{13} \\alpha^2 / \\eta$",
-      "sourceQuote": "u0 = γv0 /β − B13 α2 /λ .",
-      "sourceLocator": "Appendix B (post-2002 typo-corrected version)",
+      "claim": "Rust v_row(h,i,j) builds [hi0 hj0, hi0 hj1 + hi1 hj0, hi1 hj1, hi2 hj0 + hi0 hj2, hi2 hj1 + hi1 hj2, hi2 hj2] from columns i,j",
+      "sourceQuote": "vij = [hi1 hj1 , hi1 hj2 + hi2 hj1 , hi2 hj2 ,",
+      "sourceLocator": "§3.1, Eq. 7",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
       "id": "c021",
-      "claim": "$\\lambda_i = 1 / \\lVert A^{-1} h_1^{(i)} \\rVert$; $r_1 = \\lambda A^{-1} h_1$, $r_2 = \\lambda A^{-1} h_2$, $r_3 = r_1 \\times r_2$, $t = \\lambda A^{-1} h_3$",
-      "sourceQuote": "with λ = 1/kA−1 h1 k = 1/kA−1 h2 k",
-      "sourceLocator": "§3.1, last paragraph",
+      "claim": "intrinsics_from_homographies: stacks v12 and v11-v22 rows, takes last row of V^T, applies Appendix B formulas",
+      "sourceQuote": "u0 = γv0 /β − B13 α2 /λ .",
+      "sourceLocator": "Appendix B; §3.1 Eqs. 8-9",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
       "id": "c022",
-      "claim": "Project $[r_1\\;r_2\\;r_3]$ to $SO(3)$ by SVD ($R = UV^T$).",
-      "sourceQuote": "It is clear that the maximum is achieved by setting R = UVT because then Z = I.",
-      "sourceLocator": "Appendix C, Eq. (15)",
+      "claim": "pose_from_homography: lambda = 1/||A^{-1} h1||, r1, r2, r3 = r1 x r2, t, then R = U V^T",
+      "sourceQuote": "t = λA−1 h3",
+      "sourceLocator": "§3.1; Appendix C",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
       "id": "c023",
-      "claim": "Initialise $k_1 = k_2 = 0$ (or by linear least squares on the residuals of the distortion-free model).",
-      "sourceQuote": "be obtained with the technique described in the last paragraph, or simply by setting them to 0.",
-      "sourceLocator": "§3.3, Complete Maximum Likelihood Estimation; Eq. (13)",
+      "claim": "rotations are parameterised by the Rodrigues 3-vector to keep the Jacobian unconstrained",
+      "sourceQuote": "R is parameterized by a vector of 3 parameters, denoted by r, which is parallel to the rotation axis",
+      "sourceLocator": "§3.2",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
       "id": "c024",
-      "claim": "Refine $(A, k_1, k_2, \\{R_i, t_i\\})$ by Levenberg-Marquardt minimisation of $\\sum_i \\sum_j \\lVert m_{ij} - \\breve m(A, k_1, k_2, R_i, t_i, M_j) \\rVert^2$, where $\\breve m$ is the pinhole projection of $M_j$ followed by radial distortion",
-      "sourceQuote": "followed by distortion according to (11) and (12). This is a nonlinear minimization problem, which",
-      "sourceLocator": "§3.3, Eq. (14)",
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": true
-    },
-    {
-      "id": "c025",
-      "claim": "$\\breve u = u + (u - u_0)[k_1 r^2 + k_2 r^4]$, $r^2 = x^2 + y^2$, with $(x, y)$ the normalised image coordinates and the analogous expression for $\\breve v$",
-      "sourceQuote": "u + (u − u0 )[k1 (x2 + y 2 ) + k2 (x2 + y 2 )2 ]",
-      "sourceLocator": "§3.3, Eq. (11)-(12)",
+      "claim": "closed-form 2n x 6 SVD of V",
+      "sourceQuote": "form solution involves finding a singular value decomposition of a small 2n × 6 matrix, where n is",
+      "sourceLocator": "§5",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
       "id": "c026",
-      "claim": "the rotations are parameterised by the Rodrigues 3-vector to keep the Jacobian unconstrained",
-      "sourceQuote": "R and r are related by the Rodrigues formula [5].",
-      "sourceLocator": "§3.2 (and §3.3 'A rotation is again parameterized by a 3-vector r')",
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": true
-    },
-    {
-      "id": "c027",
-      "claim": "fn v_row(h, i, j) -> Vector6(hi[0]*hj[0], hi[0]*hj[1] + hi[1]*hj[0], hi[1]*hj[1], hi[2]*hj[0] + hi[0]*hj[2], hi[2]*hj[1] + hi[1]*hj[2], hi[2]*hj[2]) with hi = h.column(i)",
-      "sourceQuote": "vij = [hi1 hj1 , hi1 hj2 + hi2 hj1 , hi2 hj2 ,",
-      "sourceLocator": "§3.1, definition of v_ij; h_i is the i-th column of H",
+      "claim": "The linear step minimises an algebraic distance on b",
+      "sourceQuote": "The above solution is obtained through minimizing an algebraic distance which is not physically",
+      "sourceLocator": "§3.2",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
       "id": "c028",
-      "claim": "intrinsics_from_homographies: rows v12 and v11 - v22, SVD, b = last row of V^T, then v0, eta, alpha, beta, gamma, u0 as in step 4",
-      "sourceQuote": "u0 = γv0 /β − B13 α2 /λ .",
-      "sourceLocator": "§3.1 Eq. (8)-(9); Appendix B",
+      "claim": "The LM stage on the geometric reprojection error is what delivers calibration-grade accuracy — the closed form supplies the initial guess only",
+      "sourceQuote": "ones. The MLE improves considerably this measure.",
+      "sourceLocator": "§5.2, Table 1 discussion",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
       "id": "c029",
-      "claim": "pose_from_homography: lambda = 1/||A^-1 h1||, r1, r2, r3 = r1 x r2, t, then R = U V^T from SVD of [r1 r2 r3]",
-      "sourceQuote": "r3 = r1 × r2",
-      "sourceLocator": "§3.1 last paragraph; Appendix C",
+      "claim": "Parallel orientations are degenerate: a second view obtained from the first by a rotation about the plane normal (and any translation) contributes constraints linearly dependent on those of the first view",
+      "sourceQuote": "Proposition 1. If the model plane at the second position is parallel to its first position, then the second",
+      "sourceLocator": "§4, Proposition 1",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
       "id": "c030",
-      "claim": "the closed-form $2n \\times 6$ SVD of $V$",
-      "sourceQuote": "form solution involves finding a singular value decomposition of a small 2n × 6 matrix, where n is",
-      "sourceLocator": "§5, first paragraph",
+      "claim": "n >= 3 for full five-parameter A, n >= 2 with gamma = 0, n = 1 can only solve two parameters (typical choice (alpha, beta) with principal point at the image centre)",
+      "sourceQuote": "e.g., α and β, assuming u0 and v0 are known (e.g., at the image center) and γ = 0, and that is indeed",
+      "sourceLocator": "§3.1",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Distortion scope is two-term radial only",
+      "sourceQuote": "exhibits significant lens distortion, especially radial distortion. In this section, we only consider the",
+      "sourceLocator": "§3.3",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
       "id": "c032",
-      "claim": "The linear step minimises an algebraic distance on $b$",
-      "sourceQuote": "The above solution is obtained through minimizing an algebraic distance which is not physically",
-      "sourceLocator": "§3.2, first sentence",
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": true
-    },
-    {
-      "id": "c034",
-      "claim": "The LM stage on the geometric reprojection error is what delivers calibration-grade accuracy — the closed form supplies the initial guess only.",
-      "sourceQuote": "The MLE improves considerably this measure.",
-      "sourceLocator": "§5.2, Table 1 discussion; §3.2 'It requires an initial guess of A'",
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": true
-    },
-    {
-      "id": "c035",
-      "claim": "Parallel orientations of the planar target are degenerate: a second view obtained from the first by a rotation about the plane normal (and any translation) contributes constraints linearly dependent on those of the first view.",
-      "sourceQuote": "Proposition 1. If the model plane at the second position is parallel to its first position, then the second",
-      "sourceLocator": "§4, Proposition 1 and proof",
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": true
-    },
-    {
-      "id": "c036",
-      "claim": "$n \\geq 3$ for the full five-parameter $A$, $n \\geq 2$ with skew fixed to $\\gamma = 0$, and $n = 1$ can only solve two parameters (typical choice: $(\\alpha, \\beta)$ with principal point at the image centre)",
-      "sourceQuote": "e.g., α and β, assuming u0 and v0 are known (e.g., at the image center) and γ = 0, and that is indeed",
-      "sourceLocator": "§3.1, after Eq. (9)",
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": true
-    },
-    {
-      "id": "c037",
-      "claim": "tangential (decentering) and thin-prism terms belong to the Brown-Conrady / Weng model",
+      "claim": "tangential (decentering) and thin-prism terms belong to the Brown-Conrady / Weng model and are a drop-in extension of the projection function and its Jacobian in the LM step",
       "sourceQuote": "camera distortion, namely, radial, decentering, and thin prism",
-      "sourceLocator": "Weng 1992, Abstract",
+      "sourceLocator": "Weng 1992 Abstract",
       "sourceId": "weng1992-camera",
       "quoteVerified": true
     },
     {
-      "id": "c040",
-      "claim": "CCS ... view-selection RANSAC — randomly sample a subset of views, estimate intrinsics via the linear + LM steps above, score by reprojection error on all views, retain views below an inlier threshold, repeat until inlier count is sufficient (§III-C)",
-      "sourceQuote": "Calculate the reprojection error of all images",
+      "id": "c034",
+      "claim": "CCS (Zhang et al., RA-L 2022)",
+      "sourceQuote": "Yesheng Zhang1,3 , Xu Zhao1,2 and Dahong Qian1,3",
+      "sourceLocator": "arXiv:2202.00158v3 title block",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "view-selection RANSAC — randomly sample a subset of views, estimate intrinsics via the linear + LM steps, score by reprojection error on all views, retain views below an inlier threshold, repeat until inlier count is sufficient (§III-C)",
+      "sourceQuote": "Choose some of the images randomly to esti-",
       "sourceLocator": "§III-C Parameter Estimation, steps 1-3",
       "sourceId": "zhang2022-learning-based",
       "quoteVerified": true
     },
     {
-      "id": "c041",
-      "claim": "View-level (rather than corner-level) RANSAC suffices because the upstream UNet detector already rejects per-corner outliers via the heatmap variance $\\sigma$.",
+      "id": "c036",
+      "claim": "View-level RANSAC suffices because the upstream UNet detector already rejects per-corner outliers via the heatmap variance sigma",
       "sourceQuote": "because our detection part already eliminates outlier",
-      "sourceLocator": "§III-C; §III-B 'eliminate wrong detection according to σ'; UNet in §III-B",
+      "sourceLocator": "§III-C; §III-B",
       "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "0.45 px (STD 0.10) for Matlab vs 0.37 px (STD 0.02) on a HIKROBOT 1440x1080 sensor (Table II)",
+      "sourceQuote": "STD       0.02        0.10         0.24",
+      "sourceLocator": "Table II; §IV-B",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "The full CCS framework reduces real-data reprojection error from 0.45 px (STD 0.10) for a Matlab Zhang implementation to 0.37 px (STD 0.02) on a HIKROBOT 1440×1080 sensor (Table II)",
+      "sourceQuote": "RPE       0.37        0.45         0.47",
+      "sourceLocator": "Table II; §IV-B",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Kannala–Brandt reuses this page's homography-based initialise-then-refine structure — linear homography estimation, SVD-orthogonalised extrinsics, nonlinear refinement — adapted to a spherical back-projection and polynomial radial model",
+      "sourceQuote": "orthogonal matrices in the sense of Frobenius norm [4] and use them as initial guess for each",
+      "sourceLocator": "Kannala-Brandt §IV-A, Steps 2-4; ref [4] = Zhang TPAMI 22(11)",
+      "sourceId": "kannala2006-generic",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "relations: feeds_into kannala-brandt-model (high); caution 'Kannala–Brandt reuses Zhang's homography-initialise-then-refine calibration structure with a spherical back-projection.'",
+      "sourceQuote": "orthogonal matrices in the sense of Frobenius norm [4] and use them as initial guess for each",
+      "sourceLocator": "Kannala-Brandt §IV-A Step 3; ref [4]",
+      "sourceId": "kannala2006-generic",
       "quoteVerified": true
     },
     {
       "id": "c042",
-      "claim": "real-data reprojection error 0.45 px (STD 0.10) for a Matlab Zhang implementation vs 0.37 px (STD 0.02) on a HIKROBOT 1440×1080 sensor (Table II)",
-      "sourceQuote": "perform calibration on a HIKROBOT MV-CA016-",
-      "sourceLocator": "§IV-B 'Calibration on real data', Table II (RPE 0.37 / 0.45, STD 0.02 / 0.10)",
-      "sourceId": "zhang2022-learning-based",
+      "claim": "relations: parallel_foundation_with sturm-plane-based-calibration (high)",
+      "sourceQuote": "where hi is the ith column of H. These are our basic calibration equations.",
+      "sourceLocator": "Sturm-Maybank §3, Eq. 4",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "caution: 'Sturm-Maybank remains theoretically broader on singularity analysis.'",
+      "sourceQuote": "and it is easy to incorporate known values of intrinsic parameters. For some minimal cases, we describe all singularities,",
+      "sourceLocator": "Sturm-Maybank Abstract",
+      "sourceId": "sturm2003-plane-based",
       "quoteVerified": true
     },
     {
       "id": "c045",
-      "claim": "relations: parallel_foundation_with sturm-plane-based-calibration (confidence high)",
-      "sourceQuote": "We present a general algorithm for plane-based calibration that can deal with arbitrary numbers of views and calibra-",
-      "sourceLocator": "Sturm & Maybank, Abstract; Eq. (4)",
+      "claim": "Sturm-Maybank (CVPR 1999)",
+      "sourceQuote": "IEEE Conference on Computer Vision and Pattern Recognition (CVPR ’99), Jun 1999",
+      "sourceLocator": "HAL cover page",
       "sourceId": "sturm2003-plane-based",
       "quoteVerified": true
     },
     {
       "id": "c046",
-      "claim": "caution: \"Zhang became the practical industry standard\"",
-      "sourceQuote": "boxes [5], [6] are built based on Zhang",
-      "sourceLocator": "§I Introduction ('The most widely-used camera calibration toolboxes [5], [6] are built based on Zhang's technique [7]')",
-      "sourceId": "zhang2022-learning-based",
+      "claim": "Zhang (technical report December 1998; TPAMI 2000)",
+      "sourceQuote": "December 2, 1998",
+      "sourceLocator": "MSR-TR-98-71 title page",
+      "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
-      "id": "c047",
-      "claim": "caution: \"Sturm-Maybank remains theoretically broader on singularity analysis\"",
-      "sourceQuote": "For the basic cases of one or two planes, we gave an exhaustive list of singularities.",
-      "sourceLocator": "§8 Conclusion; Tables 1-2",
+      "id": "c048",
+      "claim": "Sturm-Maybank focuses on the linear IAC step plus singularity analysis and the variable-intrinsics generalisation",
+      "sourceQuote": "tion planes. The algorithm can simultaneously calibrate different views from a camera with variable intrinsic parameters",
+      "sourceLocator": "Sturm-Maybank Abstract",
       "sourceId": "sturm2003-plane-based",
       "quoteVerified": true
     },
     {
       "id": "c049",
-      "claim": "Sturm-Maybank (CVPR 1999)",
-      "sourceQuote": "IEEE Conference on Computer Vision and Pattern Recognition (CVPR",
-      "sourceLocator": "HAL cover page ('CVPR ’99), Jun 1999, Fort Collins')",
+      "claim": "Table: core constraint Zhang Eq. 3-4 (rotation column orthonormality) vs Sturm-Maybank Eq. 4 (identical content)",
+      "sourceQuote": "hT1 A−T A−1 h2 = 0",
+      "sourceLocator": "Zhang Eq. 3; Sturm Eq. 4",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Table: Sturm-Maybank distortion model none (pinhole-only; future work in §4.3)",
+      "sourceQuote": "For higher accuracy, estimation of optical distortion parameters should be in-",
+      "sourceLocator": "Sturm-Maybank §4.3 'Comments'",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Table: Sturm-Maybank per-view f (or f, u0, v0) accommodated as new design-matrix columns (§4.2); Zhang constant across views",
+      "sourceQuote": "focal length. Hence, we consider two modes of variation: only f varies or f; u0 and v0 vary together.",
+      "sourceLocator": "Sturm-Maybank §4.2",
       "sourceId": "sturm2003-plane-based",
       "quoteVerified": true
     },
     {
       "id": "c052",
-      "claim": "Sturm-Maybank focuses on the linear IAC step plus singularity analysis and the variable-intrinsics generalisation",
-      "sourceQuote": "The algorithm can simultaneously calibrate different views from a camera with variable intrinsic parameters",
-      "sourceLocator": "Abstract",
-      "sourceId": "sturm2003-plane-based",
+      "claim": "Table: Zhang singularity catalogue 'explicit but limited (§4: pure translation; Proposition 1, parallel planes)'",
+      "sourceQuote": "particular, if a plane undergoes a pure translation, then R2 = R1 and image 2 is not helpful for",
+      "sourceLocator": "Zhang §4; Proposition 1",
+      "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
       "id": "c053",
-      "claim": "Core constraint | Eq. 3-4 (rotation column orthonormality) | Eq. 4 (identical content)",
-      "sourceQuote": "where hi is the ith column of H. These are our basic calibration equations.",
-      "sourceLocator": "Sturm & Maybank §3, Eq. (4); Zhang §2.3 Eqs. (3)-(4)",
-      "sourceId": "sturm2003-plane-based",
-      "quoteVerified": true
-    },
-    {
-      "id": "c054",
-      "claim": "Distortion model | two-term radial + LM refinement | none (pinhole-only; future work in §4.3)",
-      "sourceQuote": "For higher accuracy, estimation of optical distortion parameters should be in",
-      "sourceLocator": "§4.3 Comments",
+      "claim": "Table: Sturm-Maybank singularity catalogue 'exhaustive for one- and two-plane cases (Tables 1-2)'",
+      "sourceQuote": "All singularities for one- and two-plane calibration and for different levels of prior knowledge are described in tables",
+      "sourceLocator": "Sturm-Maybank §5; Tables 1-2",
       "sourceId": "sturm2003-plane-based",
       "quoteVerified": true
     },
     {
       "id": "c055",
-      "claim": "Variable intrinsics | constant across views | per-view $f$ (or $f, u_0, v_0$) accommodated as new design-matrix columns (§4.2)",
-      "sourceQuote": "we consider two modes of variation: only f varies or f; u0 and v0 vary together",
-      "sourceLocator": "§4.2",
+      "claim": "Table: Sturm-Maybank end-to-end pipeline no (linear IAC step only; downstream refinement deferred)",
+      "sourceQuote": "Naturally, the solution may be optimized subsequently using non linear least squares techniques.",
+      "sourceLocator": "Sturm-Maybank §4.3 'Comments'",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Choose Sturm-Maybank when the camera intrinsics vary per view (zooming or focusing camera)",
+      "sourceQuote": "rameters have changed with respect to the preceding view (e.g. due to zooming), we just have to introduce additional",
+      "sourceLocator": "Sturm-Maybank §4.2",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Choose Sturm-Maybank when you want the systematic singularity tables, which build on the same circular-point framing that Zhang §2.4 uses to explain the parallel-plane degeneracy",
+      "sourceQuote": "conic that satisfies the calibration equations (4), contains the projections of the circular points of the calibration planes.",
+      "sourceLocator": "Sturm-Maybank §5; Zhang §2.4 and §4",
       "sourceId": "sturm2003-plane-based",
       "quoteVerified": true
     },
     {
       "id": "c059",
-      "claim": "End-to-end pipeline | ... | no (linear IAC step only; downstream refinement deferred)",
-      "sourceQuote": "Naturally, the solution may be optimized subsequently using non linear least squares techniques.",
-      "sourceLocator": "§4.3 Comments",
+      "claim": "sources.notes: page follows MSR-TR-98-71 (updated 2008): §2, §3.1, Appendix B, §3.2 (Eq. 10), §3.3 (Eq. 11-12, 14), §4",
+      "sourceQuote": "(last updated on Aug. 13, 2008; a typo in Section 3.3)",
+      "sourceLocator": "TR title page",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Ref 2: Tsai, IEEE Journal on Robotics and Automation 3(4):323–344, 1987",
+      "sourceQuote": "IEEE Journal of Robotics and Automation, 3 (4), pp. 323-344, 1987.",
+      "sourceLocator": "Sturm-Maybank reference list",
       "sourceId": "sturm2003-plane-based",
       "quoteVerified": true
     },
     {
       "id": "c061",
-      "claim": "Choose Sturm-Maybank when the camera intrinsics vary per view (zooming or focusing camera)",
-      "sourceQuote": "(e.g. due to zooming)",
-      "sourceLocator": "§4.2",
-      "sourceId": "sturm2003-plane-based",
-      "quoteVerified": true
-    },
-    {
-      "id": "c062",
-      "claim": "the cleaner geometric framing via circular-point projections to the IAC, which makes the singularity arguments transparent",
-      "sourceQuote": "contains the projections of the circular points of the calibration planes",
-      "sourceLocator": "§5 Singularities",
-      "sourceId": "sturm2003-plane-based",
+      "claim": "Ref 4: Weng, Cohen, Herniou, IEEE TPAMI 14(10):965–980, 1992",
+      "sourceQuote": "VOL. 14, NO. 10, OCTOBER 1992",
+      "sourceLocator": "Weng p.965 header",
+      "sourceId": "weng1992-camera",
       "quoteVerified": true
     },
     {
       "id": "c063",
-      "claim": "Z. Zhang. A Flexible New Technique for Camera Calibration. MSR-TR-98-71 (also IEEE TPAMI 22(11), 2000).",
-      "sourceQuote": "MSR-TR-98-71",
-      "sourceLocator": "Title page",
-      "sourceId": "zhang2000-flexible",
+      "claim": "The figures are for the full CCS framework (learned distortion correction, UNet corner detection, view-level RANSAC); no ablation isolates the RANSAC step.",
+      "sourceQuote": "correction part are evaluated respectively where",
+      "sourceLocator": "§V Conclusions; §IV-C/D, Tables III-IV",
+      "sourceId": "zhang2022-learning-based",
       "quoteVerified": true
     },
     {
       "id": "c064",
-      "claim": "R. Y. Tsai ... IEEE Journal on Robotics and Automation 3(4):323–344, 1987.",
-      "sourceQuote": "tion, 3(4):323–344, Aug. 1987.",
-      "sourceLocator": "Zhang reference [23] (the Tsai cache .txt is empty; the PDF p.1 header reads 'VOL. RA-3, NO. 4, AUGUST 1987 323')",
-      "sourceId": "zhang2000-flexible",
+      "claim": "Table row 'Skew': Zhang estimates gamma; Sturm-Maybank fixed to zero (rectangular pixels)",
+      "sourceQuote": "homographies. As mentioned previously, we consider pixels to be rectangular, and thus the IAC has the following form",
+      "sourceLocator": "Sturm-Maybank §3; Zhang Appendix B",
+      "sourceId": "sturm2003-plane-based",
       "quoteVerified": true
     },
     {
       "id": "c065",
-      "claim": "J. Weng, P. Cohen, and M. Herniou ... IEEE TPAMI 14(10):965–980, 1992.",
-      "sourceQuote": "evaluation. IEEE Transactions on Pattern Analysis and Machine Intelligence, 14(10):965–980,",
-      "sourceLocator": "Zhang reference [26]; Weng page headers VOL. 14, NO. 10, pp. 965-980",
+      "claim": "the pixel-domain form below is derived assuming gamma = 0; in general, apply distortion in normalised coordinates, then map through A",
+      "sourceQuote": "same as the principal point. From∗ ŭ = u0 + αx̆ + γ y̆ and v̆ = v0 + β y̆ and assuming γ = 0, we have",
+      "sourceLocator": "§3.3, before Eq. 11",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     }
   ],
-  "findings": [
+  "derived": [
     {
-      "id": "c031",
-      "claim": "Complexity per calibration is dominated by the per-view homography fit ($O(N)$ in the number of correspondences) ... the LM refinement is $O(n \\cdot m)$ per iteration",
-      "location": "# Remarks, bullet 1",
-      "verdict": "not-in-source",
-      "sourceQuote": null,
-      "sourceLocator": null,
+      "id": "c025",
+      "claim": "homography fit O(N) in the number of correspondences; the residual and Jacobian evaluation in each LM iteration is O(n·m) in the image count n and target-point count m",
+      "sourceQuote": "where m̆(A, k1, k2, Ri , ti , Mj ) is the projection of point Mj in image i according to equation (2),",
+      "sourceLocator": "§3.3, Eq. 14",
       "sourceId": "zhang2000-flexible",
-      "quoteVerified": null,
-      "note": "No asymptotic complexity is stated in any listed source. The only cost figure in Zhang is that LM 'takes 3 to 5 iterations to converge' (§5). The 'dominated by the homography fit' ranking is also unsupported.",
-      "proposedFix": "Drop the O() claims or replace with the source's statement: closed form = SVD of a small 2n×6 matrix; LM converges in 3–5 iterations (§5).",
-      "resolution": null
+      "quoteVerified": true,
+      "note": "No source states a complexity; the page deduces it from the objective. Check: Eq. 14 has 2nm residuals, and each depends only on the 7 shared parameters plus its own view's 6. Counting Jacobian non-zeros, evaluation is O(nm). The homography DLT (Appendix A, 2N×9 system) is O(N) for a fixed width. Both are correct. The fix scoped the bound to residual and Jacobian evaluation, so it no longer claims the full dense LM step."
     },
     {
-      "id": "c033",
-      "claim": "and does not enforce positive definiteness of $B$; the recovered $\\alpha, \\beta$ can turn imaginary under heavy noise",
-      "location": "# Remarks, bullet 2",
-      "verdict": "not-in-source",
-      "sourceQuote": null,
-      "sourceLocator": null,
+      "id": "c027",
+      "claim": "does not enforce positive definiteness of B; the recovered alpha, beta can turn imaginary under heavy noise",
+      "sourceQuote": "α = λ/B11",
+      "sourceLocator": "Appendix B (radical visible on PDF p.18)",
       "sourceId": "zhang2000-flexible",
-      "quoteVerified": null,
-      "note": "Plausible (follows from the square roots in Appendix B) but no listed source states it.",
-      "proposedFix": "Cite a source that discusses the positive-definiteness failure, or mark it as a consequence of the Appendix B square roots.",
-      "resolution": null
+      "quoteVerified": true,
+      "note": "Correct: alpha = sqrt(lambda/B11) and beta = sqrt(lambda B11/(B11B22 - B12^2)), and nothing in the linear solve of Vb=0 constrains the sign of the arguments. The source itself does not discuss it."
     },
     {
       "id": "c038",
-      "claim": "[tangential and thin-prism terms] are a drop-in extension of the projection function $\\breve m$ and its Jacobian in the LM step",
-      "location": "# Remarks, bullet 5",
-      "verdict": "not-in-source",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": null,
-      "note": "No listed source states this. Zhang §3.3 instead warns that more elaborate distortion models may not help and can cause numerical instability (see o002).",
-      "proposedFix": "Qualify: possible extension, but Zhang reports more elaborate models gave negligible gains and numerical instability in his setting.",
-      "resolution": null
-    },
-    {
-      "id": "c039",
-      "claim": "Generalises Tsai 1987: the planar method recovers everything Tsai recovers from a 3D fixture",
-      "location": "# Remarks, bullet 6",
-      "verdict": "not-in-source",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": null,
-      "note": "Zhang never compares parameter coverage with Tsai; it cites Tsai [23] only for 'a plane undergoing a precisely known translation' (§1) and the known-translation setup (Appendix D). The Tsai cache .txt is empty (scanned PDF), so Tsai's own text could not be grep-checked.",
-      "proposedFix": "Cite a source for the generalisation claim, or soften to what Zhang states about Tsai's setup.",
-      "resolution": null
-    },
-    {
-      "id": "c043",
-      "claim": "The CCS RANSAC extension reduces real-data reprojection error ... a five-fold reduction in run-to-run standard deviation attributed to the view-selection step.",
-      "location": "# Remarks, bullet 8",
-      "verdict": "mismatch",
-      "sourceQuote": "systems produce similar results and ours gets the",
-      "sourceLocator": "§IV-B 'Calibration on real data', Table II",
+      "claim": "a five-fold reduction in run-to-run standard deviation",
+      "sourceQuote": "STD       0.02        0.10         0.24",
+      "sourceLocator": "Table II",
       "sourceId": "zhang2022-learning-based",
       "quoteVerified": true,
-      "note": "Table II compares the whole CCS framework (learned distortion correction + heatmap corner detection + image-level RANSAC) against the MATLAB toolbox; it is not an ablation of the RANSAC step. The source does not attribute the real-data RPE/STD gain to view selection alone.",
-      "proposedFix": "Say 'The full CCS framework (distortion correction, learned corners, view-level RANSAC) reduces ...' and drop 'attributed to the view-selection step'.",
-      "resolution": null
+      "note": "Correct: 0.10/0.02 = 5. The STD is that of RPE over 20 repeated calibrations."
     },
     {
-      "id": "c044",
-      "claim": "Kannala–Brandt reuses this page's homography-based initialise-then-refine calibration structure — linear homography estimation, SVD-orthogonalised extrinsics, nonlinear refinement — adapted to a spherical back-projection and a polynomial radial model",
-      "location": "# Remarks, bullet 9",
-      "verdict": "not-in-source",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": null,
-      "note": "The Kannala–Brandt paper is not among this page's listed sources; nothing in the cached sources mentions it.",
-      "proposedFix": "Add the Kannala–Brandt paper to sources.references (or rely on the target page's own verification) before asserting the lineage here.",
-      "resolution": null
-    },
-    {
-      "id": "c048",
-      "claim": "relations: feeds_into kannala-brandt-model (confidence high), caution \"Kannala–Brandt reuses Zhang's homography-initialise-then-refine calibration structure with a spherical back-projection.\"",
-      "location": "frontmatter relations[1]",
-      "verdict": "not-in-source",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": null,
-      "note": "No listed source mentions Kannala–Brandt; the build-on relation and its caution cannot be checked against this page's sources.",
-      "proposedFix": "Verify against the Kannala–Brandt paper (it should be listed in this page's references or verified on the target page).",
-      "resolution": null
-    },
-    {
-      "id": "c050",
-      "claim": "Zhang (ICCV 1999 / TPAMI 2000)",
-      "location": "## When to choose Zhang over Sturm-Maybank, first paragraph",
-      "verdict": "not-in-source",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": null,
-      "note": "The cached primary is the MSR-TR-98-71 technical report (dated December 2, 1998). The ICCV 1999 version appears in no listed source; zhang2022 ref [7] supports TPAMI vol. 22, 2000.",
-      "proposedFix": "Cite the TR date (Dec 1998) and TPAMI 2000; drop ICCV 1999 or register that paper.",
-      "resolution": null
-    },
-    {
-      "id": "c051",
-      "claim": "[Sturm-Maybank and Zhang] are concurrent derivations of the same two linear IAC constraints per planar homography. Neither paper predates the other",
-      "location": "## When to choose Zhang over Sturm-Maybank, first paragraph",
-      "verdict": "mismatch",
+      "id": "c047",
+      "claim": "contemporaneous derivations ... Zhang's report predates Sturm-Maybank's CVPR paper (June 1999), so Zhang hosts this comparison under the 'older paper hosts' tiebreaker, and Zhang's page is also the more general in scope",
       "sourceQuote": "December 2, 1998",
-      "sourceLocator": "Title page of MSR-TR-98-71 (the page's own primary source); Sturm cover page: CVPR, Jun 1999",
+      "sourceLocator": "MSR-TR-98-71 title page; Sturm-Maybank HAL cover ('Jun 1999')",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true,
-      "note": "The listed primary is dated December 1998, before Sturm-Maybank's June 1999 CVPR. Zhang's acknowledgement also credits Liebowitz & Zisserman CVPR98 with 'the same constraint but in different form'. Independent derivation is supported; 'neither predates the other' is not.",
-      "proposedFix": "Say 'independent, near-contemporaneous derivations (Zhang TR Dec 1998 / TPAMI 2000; Sturm-Maybank CVPR June 1999)'; optionally note the Liebowitz-Zisserman 1998 precursor.",
-      "resolution": null
+      "note": "The dates check: the TR (2 Dec 1998) predates CVPR (June 1999), and 'contemporaneous' is accurate. Caution on the hosting basis: the tiebreaker is applied on the TR date, but the registered primary source zhang2000-flexible has index year 2000 against 1999 for sturm2003-plane-based. By registered years Sturm-Maybank is older and would host. This is a policy call for the owner (the fixer's log flags it too), not a source error."
     },
     {
-      "id": "c056",
-      "claim": "Singularity catalogue | implicit (\"parallel orientations are degenerate\") [Zhang]",
-      "location": "comparison table, row 4, Zhang column",
-      "verdict": "mismatch",
-      "sourceQuote": "Proposition 1. If the model plane at the second position is parallel to its first position, then the second",
-      "sourceLocator": "§4 Degenerate Configurations",
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": true,
-      "note": "Zhang has an explicit section on degenerate configurations, with a stated and proved proposition plus the pure-translation case. It is less extensive than Sturm's, but it is not implicit. The quoted phrase is not verbatim in the source.",
-      "proposedFix": "'limited (§4: pure translation and parallel planes, Proposition 1)'.",
-      "resolution": null
-    },
-    {
-      "id": "c057",
-      "claim": "Singularity catalogue | exhaustive (Tables 1 and 2 enumerate every singular plane configuration) [Sturm-Maybank]",
-      "location": "comparison table, row 4, Sturm-Maybank column",
-      "verdict": "mismatch",
-      "sourceQuote": "For the basic cases of one or two planes, we gave an exhaustive list of singularities.",
-      "sourceLocator": "§5 and §8; Tables 1-2",
+      "id": "c054",
+      "claim": "Table: closed-form K extraction Zhang Appendix B vs Sturm-Maybank Eq. 5 (equivalent under zero skew)",
+      "sourceQuote": "homographies. As mentioned previously, we consider pixels to be rectangular, and thus the IAC has the following form",
+      "sourceLocator": "Sturm-Maybank §3, Eqs. 3 and 5; Zhang Appendix B",
       "sourceId": "sturm2003-plane-based",
       "quoteVerified": true,
-      "note": "The catalogue is exhaustive only for one- and two-plane calibration, under the zero-skew model; it does not cover every configuration.",
-      "proposedFix": "'exhaustive for one- and two-plane cases (Tables 1 and 2)'.",
+      "note": "Check: with B12 = 0, Zhang's Appendix B gives gamma = 0 and leaves alpha, beta, u0, v0 as functions of the remaining IAC entries. That is the same parameter set Sturm-Maybank Eq. 5 extracts from a zero-skew omega. Equivalence under zero skew is correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c033",
+      "claim": "Generalises Tsai 1987: the planar method recovers everything Tsai recovers from a 3D fixture",
+      "location": "# Remarks",
+      "verdict": "unverifiable",
+      "category": "relation",
+      "sourceQuote": null,
+      "sourceLocator": "Tsai 1987 PDF p.1 (abstract)",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": null,
+      "note": "Tsai's cache is text-empty, so it cannot be grepped. PDF p.1 lists what Tsai computes: external position and orientation, effective focal length, radial lens distortion and image scanning parameters. Whether each of these is covered by Zhang's parameters is an inference. Zhang's TR cites Tsai only for the precisely-known-translation setup and never claims to generalise it. Confirming this needs Tsai's full method section (image centre and the coplanar variant).",
+      "proposedFix": null,
       "resolution": null
     },
     {
-      "id": "c058",
-      "claim": "Closed-form $K$ extraction | Appendix B formulas | Eq. 5 (algebraically equivalent)",
-      "location": "comparison table, row 5",
-      "verdict": "mismatch",
-      "sourceQuote": "we consider pixels to be rectangular, and thus the IAC has the following form",
-      "sourceLocator": "§3, Eqs. (3) and (5); §2 ('The skew factor is usually ... we ignore it')",
-      "sourceId": "sturm2003-plane-based",
-      "quoteVerified": true,
-      "note": "Sturm's Eq. (5) extracts (τ, u0, v0, f) from a 5-unknown ω with ω12 = 0 (zero skew). Zhang's Appendix B recovers five parameters including γ. They are equivalent only in the γ = 0 special case.",
-      "proposedFix": "'Eq. 5 (zero-skew special case of Appendix B)'.",
-      "resolution": null
-    },
-    {
-      "id": "c060",
-      "claim": "Zhang's page is the practical end-to-end recipe used by OpenCV, MATLAB, and Kalibr",
-      "location": "## When to choose Zhang over Sturm-Maybank, last paragraph",
+      "id": "c062",
+      "claim": "Ref 5: Y. Zhang, X. Zhao, D. Qian. Learning-Based Distortion Correction and Feature Detection for High Precision and Robust Camera Calibration. RA-L 7(4):10470–10477, 2022",
+      "location": "# References",
       "verdict": "not-in-source",
+      "category": "attribution",
       "sourceQuote": null,
       "sourceLocator": null,
-      "sourceId": "zhang2022-learning-based",
+      "sourceId": null,
       "quoteVerified": null,
-      "note": "OpenCV and MATLAB are supported by zhang2022 §I ('toolboxes [5], [6] are built based on Zhang's technique', [5] OpenCV, [6] MATLAB). Kalibr is in no listed source.",
-      "proposedFix": "Drop Kalibr or cite a source for it.",
-      "resolution": null
-    },
-    {
-      "id": "c066",
-      "claim": "Y. Zhang, X. Zhao, D. Qian. Learning-Based Distortion Correction and Feature Detection for High Precision and Robust Camera Calibration. IEEE Robotics and Automation Letters 7(4):10470–10477, 2022. (also 'CCS (Zhang et al., RA-L 2022)' in Remarks)",
-      "location": "# References, item 5; # Remarks bullet 7",
-      "verdict": "not-in-source",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "zhang2022-learning-based",
-      "quoteVerified": null,
-      "note": "The authors match ('Yesheng Zhang, Xu Zhao and Dahong Qian'). The cached arXiv v3 is titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection', and the RA-L venue, volume and pages are not in the cache. 'CCS' matches the repo name github.com/Easonyesheng/CCS.",
-      "proposedFix": "Confirm the RA-L title, volume and pages from the published version (DOI 10.1109/lra.2022.3192610).",
+      "note": "The cache is arXiv:2202.00158v3, titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'. The RA-L title, volume and pages are not in any cache.",
+      "proposedFix": "Cache the RA-L version, or verify the bibliographic data against DOI 10.1109/lra.2022.3192610.",
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The radial-distortion pixel equations (ŭ = u + (u − u0)[k1 r² + k2 r⁴], and the same for v̆) are derived in the source under the assumption γ = 0. The page applies them with a general skewed A and does not say so.",
-      "location": "Algorithm box, step 7 (distortion equation)",
-      "sourceQuote": "and assuming γ = 0, we have",
-      "sourceLocator": "§3.3, before Eq. (11)",
-      "sourceId": "zhang2000-flexible",
-      "proposedFix": "Add 'assuming γ = 0 (Zhang §3.3); in general apply distortion to the normalised (x, y) and then map through A'.",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "Zhang reports that distortion models richer than two radial terms gave negligible benefit and caused numerical instability. The page presents tangential and thin-prism terms as a 'drop-in extension' without this caveat.",
-      "location": "# Remarks, bullet 5",
-      "sourceQuote": "found that any more elaborated modeling not only would not help (negligible when compared with",
-      "sourceLocator": "§3.3, first paragraph",
-      "sourceId": "zhang2000-flexible",
-      "proposedFix": "Add the source's caveat that richer models may not help and can destabilise the estimate.",
-      "resolution": null
-    }
-  ],
-  "runNote": "pilot 2026-12-12"
+  "omissions": [],
+  "runNote": "batch 1, after fixes (targeted re-verification)"
 }

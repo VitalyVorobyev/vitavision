@@ -1,7 +1,7 @@
 ---
 title: "Harris Corner Detector"
 date: 2026-04-15
-summary: "Scores each pixel by the Harris response R = det(M) − k·tr(M)², where M is the gradient covariance matrix summed over a Gaussian window; returns integer pixel locations where R exceeds a threshold and is a local maximum."
+summary: "Scores each pixel by the Harris response R = det(M) − k·tr(M)², where M is the gradient covariance matrix summed over a Gaussian window; returns integer pixel locations where R is positive (in practice above a threshold) and an 8-way local maximum."
 tags: ["keypoint-detection"]
 domain: features
 tasks: [corner-detection]
@@ -28,7 +28,7 @@ sources:
   references: [shi-tomasi1994-features]
   notes: |
     Structure tensor M = sum_w [Ix^2, IxIy; IxIy, Iy^2] over a Gaussian-weighted
-    window w. Response R = det(M) - k * tr(M)^2 with empirical k ~ 0.04-0.06.
+    window w. Response R = det(M) - k * tr(M)^2 with empirical constant k (no value given in the paper).
 ---
 
 # Goal
@@ -37,7 +37,7 @@ Detect corners in a grayscale image $I: \Omega \to \mathbb{R}$ on pixel domain $
 
 # Algorithm
 
-Let $I_x, I_y: \Omega \to \mathbb{R}$ denote the image derivatives in the horizontal and vertical directions. The original kernel is the central difference $I_x = I \otimes (-1, 0, 1)$ and $I_y = I \otimes (-1, 0, 1)^\top$; Sobel or Scharr kernels are common alternatives with improved high-frequency response. Let $w(u, v)$ denote a Gaussian window with standard deviation $\sigma$:
+Let $I_x, I_y: \Omega \to \mathbb{R}$ denote the image derivatives in the horizontal and vertical directions. The original kernel is the central difference $I_x = I \otimes (-1, 0, 1)$ and $I_y = I \otimes (-1, 0, 1)^\top$; Sobel kernels are a common alternative. Let $w(u, v)$ denote a Gaussian window with standard deviation $\sigma$:
 
 $$
 w(u, v) = \exp\!\left(-\frac{u^2 + v^2}{2\sigma^2}\right).
@@ -66,7 +66,7 @@ $$
 R = \det(M) - k \cdot \operatorname{tr}(M)^2,
 $$
 
-where $k$ is an empirical sensitivity constant, typically in the range $0.04$–$0.06$. $R > 0$ in corner regions, $R < 0$ on edges, and $|R|$ small in flat regions.
+where $k$ is an empirical sensitivity constant; the paper specifies no value ($k = 0.04$ is used for the Harris baseline in Bennett & Lasenby, 2013). $R > 0$ in corner regions, $R < 0$ on edges, and $|R|$ small in flat regions.
 :::
 
 ![Harris response regions in the (λ₁, λ₂) plane: flat near the origin, edge along each axis (R < 0), corner along the diagonal (R > 0).](./images/harris-corner-detector/eigenvalue-classification.svg)
@@ -81,7 +81,7 @@ where $k$ is an empirical sensitivity constant, typically in the range $0.04$–
 2. Form the per-pixel products $I_x^2$, $I_y^2$, and $I_x I_y$.
 3. Convolve each product with the Gaussian window $w$ to obtain the entries $A$, $B$, $C$ of $M$ at every pixel.
 4. Compute $R(x, y) = (A \cdot B - C^2) - k \cdot (A + B)^2$ at every pixel.
-5. Discard pixels with $R(x, y) \leq \tau$.
+5. Keep only corner-region pixels ($R > 0$); the paper removes flat regions by a threshold on $\operatorname{tr}(M)$. A threshold $\tau$ on $R$ (discard $R \leq \tau$) is a common implementation convention, not the paper's rule.
 6. Apply non-maximum suppression: retain only pixels whose $R$ value is an 8-way local maximum.
 :::
 
@@ -113,13 +113,13 @@ fn harris_response(img: &[f32], w: usize, h: usize, sigma: f32, k: f32) -> Vec<f
 # Remarks
 
 - Complexity: $O(|\Omega|)$ per scale — gradient computation, three convolutions (one per product $I_x^2$, $I_y^2$, $I_x I_y$), and a fixed scalar arithmetic pass per pixel. Separable Gaussian convolutions vectorize over rows.
-- The sensitivity constant $k$ is typically in 0.04–0.06. The response is a continuous function of $k$; smaller values suppress edge responses less aggressively.
+- The paper specifies no value for the sensitivity constant $k$; Bennett & Lasenby (2013) use $k = 0.04$ for their Harris baseline. The response is a continuous function of $k$; smaller values suppress edge responses less aggressively.
 - The response is rotation-invariant by construction: $\operatorname{tr}(M)$ and $\det(M)$ are both rotation-invariant quantities.
 - Contrast scaling: under intensity scaling $I \to \rho I$, the eigenvalues $\alpha, \beta$ scale as $\rho^2$ and $R$ scales as $\rho^4$. The threshold $\tau$ must be adapted per-image; a fixed $\tau$ across exposures yields inconsistent detection rates.
-- The detector is not scale-invariant. Response peaks at the scale of the integration window $\sigma$. Multi-scale detection requires running the detector on a Gaussian image pyramid.
+- The detector is not scale-invariant. Multi-scale detection requires running the detector on a Gaussian image pyramid.
 - The detector responds to general 2D intensity variation; it does not encode X-junction geometry. For chessboard calibration targets, a domain-specific detector yields higher selectivity.
 - Scope: this page covers the corner-detection path only. The original paper additionally defines edge pixels as $R < 0$ local minima in the dominant gradient direction, producing a combined edge-vertex map; that path is omitted here.
-- ORB uses the Harris response to rank FAST keypoints rather than as a stand-alone detector: at each pyramid level, FAST-9 generates candidates, then $R$ orders them and the top-$N$ per level survive. The two-stage arrangement avoids the per-pixel cost of a full Harris pass while keeping the edge-rejection property — Harris's $\det(M)$ term penalises the edge-aligned eigenvalue ratio that FAST is known to produce on linear features.
+- ORB uses the Harris response to rank FAST keypoints rather than as a stand-alone detector: at each pyramid level, FAST-9 generates candidates, then $R$ orders them and the top-$N$ survive. Harris is used for ordering because FAST has large responses along edges.
 
 ## When to choose Harris over Shi-Tomasi
 
@@ -129,12 +129,12 @@ fn harris_response(img: &[f32], w: usize, h: usize, sigma: f32, k: f32) -> Vec<f
 |---|---|---|
 | Response form | $\lambda_1\lambda_2 - k(\lambda_1+\lambda_2)^2$ | $\min(\lambda_1, \lambda_2)$ |
 | Eigendecomposition | not required (uses $\det$ and $\mathrm{tr}$) | required at every pixel |
-| Hyperparameter | sensitivity constant $k \in [0.04, 0.06]$ | none beyond the threshold |
-| Threshold meaning | algebraic units of gradient-squared-squared | directly the smaller principal curvature |
+| Hyperparameter | empirical sensitivity constant $k$ | none beyond the threshold |
+| Threshold meaning | algebraic units of gradient-squared-squared | proportional to the smaller principal curvature |
 
 Choose Harris when (1) you want to skip the per-pixel $\sqrt{\,}$ for eigenvalue extraction — this matters in tight per-pixel budgets, e.g. embedded vision; (2) you are happy tuning $k$ once for your imagery and want a smooth response surface (Shi-Tomasi's $\min$ has a non-differentiable ridge at $\lambda_1 = \lambda_2$); (3) you need exactly the operator from the literature, since most reference implementations and many follow-on detectors (FAST, ChESS) use Harris as a comparison baseline.
 
-Choose Shi-Tomasi when the threshold's meaning matters — Shi-Tomasi's $\min$-eigenvalue threshold transfers more cleanly across exposures and image sizes since it is the smaller principal curvature in physical units, whereas Harris's $R$ scales as $\rho^4$ under intensity scaling $I \to \rho I$ and requires per-image rescaling.
+Choose Shi-Tomasi when the threshold's meaning matters — the $\min$-eigenvalue scales as $\rho^2$ under intensity scaling $I \to \rho I$, whereas Harris's $R$ scales as $\rho^4$, so the Shi-Tomasi threshold is less contrast-sensitive but still needs adaptation across exposures.
 
 ## When to choose Harris over FAST
 
@@ -142,29 +142,27 @@ Choose Shi-Tomasi when the threshold's meaning matters — Shi-Tomasi's $\min$-e
 
 | | Harris | FAST |
 |---|---|---|
-| Per-pixel cost | 3 convolutions + arithmetic | 4–9 integer comparisons (cardinal-test early reject) |
-| Output | continuous response, ranks corners | binary classification, no ranking |
+| Per-pixel cost | 3 convolutions + arithmetic | about 2.3 pixel tests per pixel on average (learned decision tree) |
+| Output | continuous response, ranks corners | binary segment test; adds a score $V$ for NMS, but a weak cornerness measure (ORB re-ranks with Harris) |
 | Noise robustness | strong (gradient averaging integrates noise) | weak (point intensity comparisons amplify noise) |
-| Rotation invariance | yes by construction | yes, but the segment-test threshold $t$ shifts the operating point |
-| Repeatability under blur | high | degrades faster than Harris |
+| Rotation invariance | yes by construction | not claimed; depends on threshold $t$ and can respond to 1-pixel-wide lines at certain angles |
 
-Choose Harris when (1) you need a continuous ranking — Shi-Tomasi-style NMS works on Harris responses, while FAST returns a binary mask that downstream code typically re-ranks with Harris anyway; (2) you have a noise budget — Rosten 2006 reports FAST's repeatability collapses faster than Harris under additive noise (Figure 6D); (3) the speed gap doesn't pay for itself in your pipeline, since pairing FAST with Harris for ranking eliminates FAST's main advantage.
+Choose Harris when (1) you need a continuous ranking — NMS works on Harris responses, while FAST returns a binary mask that downstream code typically re-ranks with Harris anyway; (2) you have a noise budget — Rosten 2006 reports FAST's repeatability collapses faster than Harris under additive noise (Figure 6D); (3) the speed gap doesn't pay for itself in your pipeline.
 
-Choose FAST when sub-millisecond per-pixel detection is the bottleneck and downstream stages tolerate the binary output — typical in real-time visual SLAM front-ends where the detector's recall, not its rank quality, is what matters.
+Choose FAST when detection time is the bottleneck (Rosten reports about 1.33 ms vs 24.0 ms per 768×288 field for FAST-9 vs Harris) and downstream stages tolerate the binary output — typical in real-time visual SLAM front-ends where the detector's recall, not its rank quality, is what matters.
 
 ## When to choose Harris over ChESS
 
-[ChESS](/atlas/chess-corners) is X-junction-specific by construction: it computes a sign-alternation count on a 16-pixel ring tuned to detect 4-quadrant alternating intensity patterns. Harris responds to any 2D intensity variation — corners, blobs, T-junctions, generic interest points — without target-specific tuning.
+[ChESS](/atlas/chess-corners) is X-junction-specific by construction: it computes a continuous response $R = \text{sum response} - \text{diff response} - 16 \times \text{mean response}$ on a 16-sample ring tuned to detect 4-quadrant alternating intensity patterns. Harris responds to any 2D intensity variation — corners, blobs, T-junctions, generic interest points — without target-specific tuning.
 
 | | Harris | ChESS |
 |---|---|---|
 | Detects | general 2D corners | X-junctions only |
 | On a chessboard | fires at X-corners, edge intersections, and texture | fires only at X-corners (rejects edges and blobs) |
-| Per-pixel cost | comparable | comparable (16 ring samples + small arithmetic) |
-| Sub-pixel refinement | not built in | not built in (commonly paired with Hessian saddle) |
-| Contrast sensitivity | $R$ scales as $\rho^4$ | adaptive threshold via mean-of-ring (more contrast-portable) |
+| Sub-pixel refinement | not built in | not built in (the authors suggest centre-of-mass refinement) |
+| Contrast sensitivity | $R$ scales as $\rho^4$ | $R$ scales linearly with contrast; fixed positive-response threshold plus relative-to-strongest filtering |
 
-Choose Harris when the input is not a chessboard — Harris is the right tool for SfM front-ends, image matching, and tracking where any salient interest point is useful. Choose ChESS when the input is a chessboard calibration target and you need to suppress every false candidate (edge crossings, board borders, background texture) — Harris on a chessboard typically requires a downstream topology filter (Shu, Laureano) to remove the non-X-corner candidates that ChESS rejects at source.
+Choose Harris when the input is not a chessboard — Harris is the right tool for SfM front-ends, image matching, and tracking where any salient interest point is useful. Choose ChESS when the input is a chessboard calibration target and you need to suppress every false candidate (edge crossings, board borders, background texture) — Harris on a chessboard needs a downstream filter (one scheme: Hough-based line constraints, as in de la Escalera, cited by Bennett & Lasenby) to remove the non-X-corner candidates that ChESS rejects at source.
 
 ## When to choose Harris over SIFT
 
@@ -174,11 +172,11 @@ Choose Harris when the input is not a chessboard — Harris is the right tool fo
 |---|---|---|
 | Scale handling | single scale of integration window $\sigma$; multi-scale by external pyramid | scale-invariant by construction (DoG pyramid, automatic scale selection) |
 | Output | corner-response score per pixel | keypoint $(x, y, \sigma, \theta)$ + 128-D descriptor |
-| Per-detection cost | gradient + 3 convolutions + arithmetic | full pyramid, refinement, orientation histogram, descriptor — orders of magnitude more |
+| Per-detection cost | gradient + 3 convolutions + arithmetic | full pyramid, refinement, orientation histogram, descriptor — substantially more |
 | Descriptor | none — pair with external descriptor | bundled 128-D L2-normalised vector |
 | Repeatability under viewpoint change | falls off with any zoom or scale change | tolerates wide-baseline scale and rotation |
 
-Choose Harris when (1) input scale is controlled — calibration-target detection, real-time tracking with bounded zoom, video stabilisation; (2) you need a per-pixel response surface for downstream filtering or saddle refinement, not a sparse keypoint set; (3) per-frame compute budget is sub-millisecond and the downstream stage does not need a descriptor.
+Choose Harris when (1) input scale is controlled — calibration-target detection, real-time tracking with bounded zoom, video stabilisation; (2) you need a per-pixel response surface for downstream filtering or saddle refinement, not a sparse keypoint set; (3) the downstream stage does not need a descriptor.
 
 Choose SIFT when (1) the matching task spans different image resolutions, distances, or focal lengths and the detector must repeat across scale; (2) a self-contained detect-and-describe pipeline is required (matching, recognition, panorama assembly, structure-from-motion); (3) wide-baseline accuracy on textured rigid scenes is the success criterion and Harris+ad-hoc descriptor pairings have proven inadequate.
 

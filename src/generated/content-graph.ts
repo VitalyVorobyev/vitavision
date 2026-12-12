@@ -116,7 +116,7 @@ export const contentGraph: ContentGraph = {
       "slug": "loy-fast-radial-symmetry",
       "type": "algorithm",
       "title": "Fast Radial Symmetry Transform",
-      "summary": "Gradient-vote operator that highlights pixels of high local radial symmetry — bright/dark blobs and approximately circular features. Each pixel votes along its gradient direction at one or more radii into orientation and magnitude projection maps; the per-radius contribution is the magnitude projection weighted by a power of the orientation count and Gaussian-smoothed; the cumulative response across radii localises feature centres at $O(K \\cdot |N|)$ cost.",
+      "summary": "Gradient-vote operator that highlights pixels of high local radial symmetry — bright/dark blobs and approximately circular features. Each pixel votes along its gradient direction at one or more radii into orientation and magnitude projection maps; the per-radius contribution is the magnitude projection weighted by a power of the orientation count and Gaussian-smoothed; the cumulative response across radii localises feature centres at $O(K \\cdot |N|)$ cost for bounded radii.",
       "path": "/atlas/loy-fast-radial-symmetry",
       "draft": false
     },
@@ -204,7 +204,7 @@ export const contentGraph: ContentGraph = {
       "slug": "harris-corner-detector",
       "type": "algorithm",
       "title": "Harris Corner Detector",
-      "summary": "Scores each pixel by the Harris response R = det(M) − k·tr(M)², where M is the gradient covariance matrix summed over a Gaussian window; returns integer pixel locations where R exceeds a threshold and is a local maximum.",
+      "summary": "Scores each pixel by the Harris response R = det(M) − k·tr(M)², where M is the gradient covariance matrix summed over a Gaussian window; returns integer pixel locations where R is positive (in practice above a threshold) and an 8-way local maximum.",
       "path": "/atlas/harris-corner-detector",
       "draft": false
     },
@@ -412,7 +412,7 @@ export const contentGraph: ContentGraph = {
       "slug": "tsai-lenz-handeye",
       "type": "algorithm",
       "title": "Tsai-Lenz Hand-Eye Calibration",
-      "summary": "Recover the constant rigid transform from a robot gripper to a rigidly mounted camera by solving the AX=XB equation in two stages — modified Rodrigues rotation, then translation.",
+      "summary": "Recover the constant rigid transform from a rigidly mounted camera to the robot gripper (camera-to-gripper) by solving the AX=XB equation in two stages — modified Rodrigues rotation, then translation.",
       "path": "/atlas/tsai-lenz-handeye",
       "draft": false
     },
@@ -1399,7 +1399,7 @@ export const contentGraph: ContentGraph = {
           "type": "extended_by",
           "target": "barath-magsac",
           "confidence": "high",
-          "caution": "MAGSAC marginalises the inlier threshold rather than fixing it — orthogonal axis to USAC's framework refactor"
+          "caution": "MAGSAC marginalises the inlier threshold rather than fixing it"
         },
         {
           "type": "extended_by",
@@ -2054,7 +2054,7 @@ export const contentGraph: ContentGraph = {
           "type": "parallel_foundation_with",
           "target": "zhang-planar-calibration",
           "confidence": "high",
-          "caution": "Zhang became the practical industry standard; Sturm-Maybank remains theoretically broader on singularity analysis.",
+          "caution": "Sturm-Maybank remains theoretically broader on singularity analysis.",
           "mirrored": true
         }
       ]
@@ -2234,7 +2234,7 @@ export const contentGraph: ContentGraph = {
           "type": "parallel_foundation_with",
           "target": "sturm-plane-based-calibration",
           "confidence": "high",
-          "caution": "Zhang became the practical industry standard; Sturm-Maybank remains theoretically broader on singularity analysis."
+          "caution": "Sturm-Maybank remains theoretically broader on singularity analysis."
         },
         {
           "type": "feeds_into",
@@ -3296,7 +3296,7 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "vit",
           "confidence": "high",
-          "caution": "ViT vs ResNet (BiT) is the headline classification comparison in the paper. Both coexist as production backbones — ResNet's conv inductive bias dominates in small-data regimes; ViT scales better with large pretraining (JFT-300M).",
+          "caution": "ViT vs ResNet (BiT: GroupNorm and weight-standardised convolutions, not vanilla He et al.) is the headline classification comparison in the paper. Both coexist as production backbones — ResNet's conv inductive bias dominates in small-data regimes; ViT scales better with large pretraining (JFT-300M).",
           "mirrored": true
         }
       ]
@@ -3672,7 +3672,7 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "resnet",
           "confidence": "high",
-          "caution": "ViT vs ResNet (BiT) is the headline classification comparison in the paper. Both coexist as production backbones — ResNet's conv inductive bias dominates in small-data regimes; ViT scales better with large pretraining (JFT-300M)."
+          "caution": "ViT vs ResNet (BiT: GroupNorm and weight-standardised convolutions, not vanilla He et al.) is the headline classification comparison in the paper. Both coexist as production backbones — ResNet's conv inductive bias dominates in small-data regimes; ViT scales better with large pretraining (JFT-300M)."
         },
         {
           "type": "feeds_into",
@@ -4399,7 +4399,7 @@ export const contentGraph: ContentGraph = {
         {
           "slug": "fischler-bolles-ransac",
           "confidence": "high",
-          "caution": "MAGSAC marginalises the inlier threshold rather than fixing it — orthogonal axis to USAC's framework refactor"
+          "caution": "MAGSAC marginalises the inlier threshold rather than fixing it"
         }
       ],
       "fedBy": [],

@@ -1,0 +1,676 @@
+{
+  "slug": "xfeat",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "dcf64e235ceb7c7e3ca936d91b0f7db8ba3f5d8f141dcd24206b54be39fedeb6",
+  "sources": [
+    {
+      "id": "potje2024-xfeat",
+      "cacheFile": "docs/papers/.cache/potje2024-xfeat.txt",
+      "cacheHash": "bde7ee8550a16d9d97cc1f54d46090f71339a8a7005a656327369223657bf533"
+    },
+    {
+      "id": "potje2024-xfeat",
+      "cacheFile": "docs/papers/.cache/potje2024-xfeat.html",
+      "cacheHash": "181091c44886cf5ab18c5b0f9a0a11e48377f053199924fa97f8cf5167997bef"
+    },
+    {
+      "id": "potje2024-xfeat",
+      "cacheFile": "docs/papers/.cache/potje2024-xfeat.pdf",
+      "cacheHash": "cbd26c13d29aafdcfc473f6eeba870ccc90325b264e5b974acff7fbc3a56ef43"
+    },
+    {
+      "id": "detone2018-superpoint",
+      "cacheFile": "docs/papers/.cache/detone2018-superpoint.txt",
+      "cacheHash": "0733e653f8b37ca11c0a74ae7f0074a38dc3ce88d7498d866250b9fe3668b882"
+    },
+    {
+      "id": "detone2018-superpoint",
+      "cacheFile": "docs/papers/.cache/detone2018-superpoint.html",
+      "cacheHash": "50dbd58d022cbd7f27c8f0fc32f51d84967023bcff22aab045c043dcc52c44b2"
+    },
+    {
+      "id": "detone2018-superpoint",
+      "cacheFile": "docs/papers/.cache/detone2018-superpoint.pdf",
+      "cacheHash": "69ec3dfaab5d6b6a4f6b21379c47d657b8889150811637684a39a487c813be62"
+    },
+    {
+      "id": "bay2006-surf",
+      "cacheFile": "docs/papers/.cache/bay2006-surf.txt",
+      "cacheHash": "dc38da6eb79bd0d467817fc38eb4959ef68c6df6f0a6d942bc233d5e19f6c7ff"
+    },
+    {
+      "id": "bay2006-surf",
+      "cacheFile": "docs/papers/.cache/bay2006-surf.pdf",
+      "cacheHash": "d30b7b02071b1ec0f1854189e087b073619b8de22504ac8c6a6431d9f1d4368f"
+    },
+    {
+      "id": "calonder2010-brief",
+      "cacheFile": "docs/papers/.cache/calonder2010-brief.txt",
+      "cacheHash": "ba11a027bb8616954b7fe366081d99735fbe9154c655826b57d0fd65527a615c"
+    },
+    {
+      "id": "calonder2010-brief",
+      "cacheFile": "docs/papers/.cache/calonder2010-brief.pdf",
+      "cacheHash": "f177ff997117d98439f5f65cd3a6606b4068e011696c7eb9b28baa52c937321b"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 37,
+    "derived": 2,
+    "mismatch": 13,
+    "not-in-source": 3,
+    "unverifiable": 3
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Lightweight CNN that jointly detects keypoints, extracts 64-D dense descriptors, and refines semi-dense matches from coarse descriptor pairs, targeting CPU-grade inference on hardware-constrained devices.",
+      "sourceQuote": "XFeat extracts a keypoint heatmap K, a compact 64-D dense descriptor",
+      "sourceLocator": "Fig. 3 caption, p. 4",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "flops: \"64-D descriptors at H/8 × W/8 resolution\"",
+      "sourceQuote": "feature map F ∈ RH/8×W/8×64 , obtained by merging multi-",
+      "sourceLocator": "§3.2 Descriptor head, p. 3",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "six basic blocks with channel progression {4, 8, 24, 64, 64, 128}",
+      "sourceQuote": "quence: {4, 8, 24, 64, 64, 128}, plus a fusion block for",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "A basic layer is a 2-D convolution with kernel k ∈ {1, 3}, ReLU, and BatchNorm",
+      "sourceQuote": "basic layers, a 2D convolution with kernel sizes from 1",
+      "sourceLocator": "§3.1, p. 3; Supp. §A",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "the first basic layer of each block uses stride 2 for spatial halving",
+      "sourceQuote": "The first basic layer on each block performs the",
+      "sourceLocator": "Supp. §A, p. 11",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "each spatial halving multiplies the channel count by roughly 3× instead of VGG's 2× (§3.1)",
+      "sourceQuote": "approach [39] of doubling channels, we propose tripling the",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "starves the first two blocks of capacity where resolution is highest, and concentrates depth where the feature maps are small",
+      "sourceQuote": "It ensures minimal depth in early layers while",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Keypoint branch operates on a direct unfold of the 8×8 image grid into a 64-channel tensor, then four 1×1 convolutions; K ∈ R^(H/8×W/8×65) (64 intra-cell positions + dustbin)",
+      "sourceQuote": "ter four convolutional layers, we obtain a keypoint embed-",
+      "sourceLocator": "§3.2 Keypoint head, p. 4; Fig. 3",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "The three output heads share the encoder only for the descriptor and reliability branches; the keypoint branch is parallel",
+      "sourceQuote": "that employs a dedicated parallel branch for keypoint de-",
+      "sourceLocator": "§3.2 Keypoint head, p. 4",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "descriptor head F via multi-scale fusion at {1/8, 1/16, 1/32} with bilinear upsample + element-wise sum",
+      "sourceQuote": "three different scale levels:{1/8, 1/16, 1/32} by bilinearly up-",
+      "sourceLocator": "§3.2 Descriptor head, p. 4",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "L_ds = -Σ_i log(softmax_r(S)_ii) - Σ_i log(softmax_r(S^T)_ii)",
+      "sourceQuote": "\\log (\\text {softmax}_r(\\mathbf {S}^{\\mathsf {T}})_{ii})",
+      "sourceLocator": "Eq. (3), p. 5",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Symmetric NLL of the diagonal of the descriptor similarity matrix S = F1 F2^T under row-wise softmax in both directions",
+      "sourceQuote": "diagonal Sii of S and softmaxr is performed row-wise:",
+      "sourceLocator": "§3.3 Learning local descriptors, p. 5",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "(x, y) = argmax_{i,j ∈ {1..8}} o(i, j), o = reshape_8×8(MLP(concat(f_a, f_b))); MLP produces 64 logits reshaped to an 8×8 offset grid",
+      "sourceQuote": "We predict offsets o = MLP(concat(fa , fb )), clas-",
+      "sourceLocator": "Eq. (2), §3.2, p. 4; Fig. 4",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "The MLP takes the two 64-D coarse descriptors, never high-resolution features",
+      "sourceQuote": "tion features besides the local descriptors themselves as",
+      "sourceLocator": "§1 contributions, p. 2",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Data: MegaDepth + synthetically warped MS-COCO pairs in a 6:4 ratio, resized to 800 × 600 (§B)",
+      "sourceQuote": "image pairs were resized to (W = 800, H = 600),",
+      "sourceLocator": "Supp. §B, p. 11",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Loss is a weighted sum (Eq. 7) of L_ds, L_rel, L_fine, L_kp",
+      "sourceQuote": "\\mathcal {L} = \\alpha \\mathcal {L}_{ds} + \\beta \\mathcal {L}_{rel} + \\gamma \\mathcal {L}_{fine} + \\delta \\mathcal {L}_{kp},",
+      "sourceLocator": "Eq. (7), p. 5",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "an L1 reliability loss L_rel supervised by the per-row maxima of the dual-softmax probabilities (Eq. 4)",
+      "sourceQuote": "dual-softmax strategy: R̄1 = maxr (softmaxr (S)), and",
+      "sourceLocator": "§3.3 Learning reliability, Eq. (4), p. 5",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "an NLL fine-offset loss L_fine on the 8 × 8 offset logits (Eq. 5)",
+      "sourceQuote": "\\mathcal {L}_{fine} = - \\sum _{i} \\log (\\text {softmax}\\left (\\mathbf {o}_i\\right ))_{\\bar {y}_i, \\bar {x}_i}.",
+      "sourceLocator": "Eq. (5), p. 5",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "an NLL keypoint loss L_kp supervised by knowledge distillation from ALIKE-tiny's keypoint positions (Eq. 6)",
+      "sourceQuote": "ALIKE [46] keypoints obtained from its tiny backbone to",
+      "sourceLocator": "§3.3 Learning keypoints, Eq. (6), p. 5",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Adam, learning rate 3 × 10^-4 with exponential decay factor 0.5 per 30,000 gradient updates",
+      "sourceQuote": "decay of 0.5 at every 30,000 gradient updates. Conver-",
+      "sourceLocator": "Supp. §B, p. 11",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "batch size 10 image pairs",
+      "sourceQuote": "of 10 image pairs using the Adam optimizer [15] with an",
+      "sourceLocator": "Supp. §B, p. 11",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "160,000 iterations to convergence (§B)",
+      "sourceQuote": "gence is attained after 160,000 iterations, within 36 hours",
+      "sourceLocator": "Supp. §B, p. 11",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "36 h on RTX 4090, 6.5 GB VRAM; 'Training peaked at 6.5 GB VRAM on a single NVIDIA RTX 4090 (§B)'",
+      "sourceQuote": "on a single NVIDIA RTX 4090 GPU, consuming 6.5 GB",
+      "sourceLocator": "Supp. §B, p. 11",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Megadepth-1500 AUC@5°/10°/20° = 42.6 / 56.4 / 67.7 for XFeat sparse (4,096 keypoints) at 27.1 FPS",
+      "sourceQuote": "XFeat                  42.6           56.4             67.7        74.9           0.55      892      64-f   27.1 ± 0.33",
+      "sourceLocator": "Table 1, p. 7",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "50.2 / 65.4 / 77.1 for XFeat* semi-dense (10,000 keypoints) at 19.2 FPS",
+      "sourceQuote": "XFeat∗                 50.2           65.4             77.1        85.1           0.74     1885      64-f   19.2 ± 1.12",
+      "sourceLocator": "Table 1, p. 7",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "vs SuperPoint 37.3/50.1/61.5 @ 3.0 FPS",
+      "sourceQuote": "SuperPoint [7]         37.3           50.1             61.5        67.4           0.35      495     256-f     3.0 ± 0.07",
+      "sourceLocator": "Table 1, p. 7",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "on an Intel i5-1135G7 CPU at VGA resolution (Table 1)",
+      "sourceQuote": "keypoints. FPS is the average of 30 frames ± standard deviation computed in VGA resolution.",
+      "sourceLocator": "Table 1 caption, p. 7; §4.1 Metrics",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "HPatches homography MHA on the viewpoint split at {3, 5, 7}-pixel thresholds: 68.6 / 81.1 / 86.1 (Table 3)",
+      "sourceQuote": "XFeat           95.0    98.1     98.8    68.6    81.1     86.1",
+      "sourceLocator": "Table 3, p. 8",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Table 4 Aachen day-night visual localisation",
+      "sourceQuote": "Table 4. Visual localization on Aachen day-night.",
+      "sourceLocator": "Table 4, p. 8",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "23 convolutional layers in the backbone (§B)",
+      "sourceQuote": "prised of 23 convolutional layers, following the downsampling",
+      "sourceLocator": "Supp. Fig. 6 caption (§A), p. 11",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "ScanNet-1500, XFeat*'s AUC@5°/@10°/@20° 18.4 / 34.7 / 50.3 outperforms SuperPoint's 12.5 / 24.4 / 36.7 and DISK-10k's 11.3 / 22.3 / 33.9 without retraining (Table 2)",
+      "sourceQuote": "@5◦               12.5     9.6 / 11.3     9.0     8.0      16.7 / 18.4",
+      "sourceLocator": "Table 2, p. 7; §4.1 Results",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "framework: pytorch",
+      "sourceQuote": "XFeat was implemented on PyTorch [28] and",
+      "sourceLocator": "§4 Training, p. 6",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Compact 64-D descriptors reach AUC@5° 42.6 against DISK's 53.8 on Megadepth-1500 (sparse setting, Table 1)",
+      "sourceQuote": "DISK [42]              53.8           65.9             75.0        81.3           0.72     1231     128-f     1.2 ± 0.01",
+      "sourceLocator": "Table 1, p. 7",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Trains the keypoint head by distillation from ALIKE-tiny ..., reusing the teacher's bias toward low-level corner/blob/line structures to match the receptive field of the small detector (Eq. 6)",
+      "sourceQuote": "tures like corners, lines, and blobs, aligning well with our",
+      "sourceLocator": "§3.3 Learning keypoints, p. 5",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "G. Potje, F. Cadar, A. Araujo, R. Martins, E. R. Nascimento. XFeat: Accelerated Features for Lightweight Image Matching. CVPR 2024.",
+      "sourceQuote": "XFeat: Accelerated Features for Lightweight Image Matching",
+      "sourceLocator": "title page",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "D. DeTone, T. Malisiewicz, A. Rabinovich. SuperPoint: Self-Supervised Interest Point Detection and Description. CVPR Workshops 2018.",
+      "sourceQuote": "and description. In CVPRW, pages 224–236, 2018. 2, 3, 4,",
+      "sourceLocator": "reference [7]",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "relation learned_alternative_of orb (confidence high); caution: XFeat targets ORB-class deployment budgets (mobile, real-time, low-power CPU) and replaces ORB's hand-crafted oFAST + rBRIEF binary pipeline with a learned 64-D float descriptor.",
+      "sourceQuote": "can readily replace existing lightweight handcrafted solu-",
+      "sourceLocator": "§1 contributions, p. 2 (continues 'tions [34]'; [34] = ORB)",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c036",
+      "claim": "The paper does not report a parameter count or FLOPs figure",
+      "sourceQuote": "prised of 23 convolutional layers, following the downsampling",
+      "sourceLocator": "full text incl. supplementary",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true,
+      "note": "Checked the full cached text: only a per-layer FLOPs formula (Eq. 1) and the 23-layer count; no total parameter count or FLOPs is reported. Correct."
+    },
+    {
+      "id": "c045",
+      "claim": "no inference-memory budget beyond the 6.5 GB training footprint",
+      "sourceQuote": "on a single NVIDIA RTX 4090 GPU, consuming 6.5 GB",
+      "sourceLocator": "Supp. §B, p. 11",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true,
+      "note": "Full-text check: the only memory figure is the 6.5 GB training figure; no inference memory reported. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c004",
+      "claim": "Backbone is six basic blocks with channel progression {4, 8, 24, 64, 64, 128} and output resolutions H/2, H/4, H/8, H/16, H/32 respectively (§3.1, §B); notes: 'stride-2 first basic layer per block halves spatial resolution (H → H/32)'",
+      "location": "Architecture > Blocks; frontmatter notes",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "(H, W, 1)           (H, W, 4)     (H/2, W/2, 8)    (H/4, W/4, 24)   (H/8, W/8, 64)      (H/16, W/16, 64)",
+      "sourceLocator": "Supp. Fig. 6 (block input shapes), p. 11",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true,
+      "note": "Page lists five resolutions for six blocks, starting at H/2. Fig. 6 shows block 1 outputs (H, W, 4) at full resolution and blocks 2-6 output H/2 (8), H/4 (24), H/8 (64), H/16 (64), H/32 (128): five halvings, not six. Six stride-2 blocks would end at H/64, not H/32. Also the details are in Supp. §A / Fig. 6, not §B.",
+      "proposedFix": "Output resolutions H, H/2, H/4, H/8, H/16, H/32 (block 1 keeps full resolution at 4 channels; Supp. §A, Fig. 6).",
+      "resolution": null
+    },
+    {
+      "id": "c005",
+      "claim": "Mermaid: block1 'H/2×W/2, 4→8' → block2 'H/4×W/4, 24' → block3 H/8 64 → block4 H/16 64 → block5 H/32 128",
+      "location": "Architecture mermaid diagram",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "(H, W, 1)           (H, W, 4)     (H/2, W/2, 8)    (H/4, W/4, 24)   (H/8, W/8, 64)      (H/16, W/16, 64)",
+      "sourceLocator": "Supp. Fig. 6, p. 11",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true,
+      "note": "Diagram draws five blocks and merges the paper's block 1 (H×W, 4 ch) and block 2 (H/2, 8 ch) into one 'H/2, 4→8' node; the paper has six blocks. Blocks 3-6 shapes match.",
+      "proposedFix": "Draw six blocks: H×W 4 → H/2 8 → H/4 24 → H/8 64 → H/16 64 → H/32 128.",
+      "resolution": null
+    },
+    {
+      "id": "c012",
+      "claim": "This avoids the receptive-field conflict that a shared detector-descriptor encoder imposes on compact backbones, ablated in Table 5 row (iii).",
+      "location": "Architecture, paragraph after mermaid",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "the capacity of intermediate embeddings, rendering them",
+      "sourceLocator": "§4.4, p. 8; Table 5 (iii)",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true,
+      "note": "The paper's stated reason is limited embedding capacity ('the limited network size constrains the capacity of intermediate embeddings'), not a receptive-field conflict. Table 5 (iii) shows the degradation only for semi-dense XFeat* (50.2 → 39.7); sparse XFeat slightly improves (42.6 → 42.9).",
+      "proposedFix": "Say it avoids the capacity loss a shared encoder causes in a compact backbone, which hurts semi-dense matching (Table 5 (iii): XFeat* 50.2 → 39.7; sparse unchanged).",
+      "resolution": null
+    },
+    {
+      "id": "c014",
+      "claim": "remove the resolution / depth trade-off that forces prior detectors either to share a heavy encoder (SuperPoint) or to evaluate high-resolution feature maps at match time (DISK, LoFTR)",
+      "location": "Motivation",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "opposed to existing techniques [5, 40], greatly reducing",
+      "sourceLocator": "§1 contributions, p. 2; §3.2 Dense matching",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true,
+      "note": "The paper contrasts its refinement with ASpanFormer [5] and LoFTR [40] (and in §3.2 with SiLK [9] and LoFTR [40]: 'without high-resolution feature maps [9, 40]'). DISK [42] is a sparse detector-descriptor with no match-time refinement; the paper never says DISK evaluates high-resolution feature maps at match time.",
+      "proposedFix": "Replace 'DISK, LoFTR' with 'LoFTR, ASpanFormer' (or 'SiLK, LoFTR').",
+      "resolution": null
+    },
+    {
+      "id": "c019",
+      "claim": "the whole refinement stage costs a single linear chain per matched pair (§3.2, Fig. 4)",
+      "location": "Architecture, after refinement equation",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": null,
+      "note": "The paper gives no MLP layer structure. Its cost statement is 'this module incurs only an additional 11% inference cost compared to MNN matching for an average of 10,000 descriptors' (§4.4).",
+      "proposedFix": "Replace with the paper's figure: refinement adds about 11% over MNN matching for ~10k descriptors (§4.4).",
+      "resolution": null
+    },
+    {
+      "id": "c037",
+      "claim": "the released PyTorch checkpoint at the pinned commit is 6.0 MB on disk",
+      "location": "Architecture > Complexity; Limitations bullet 2",
+      "verdict": "unverifiable",
+      "category": "figure",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": null,
+      "note": "Repo not cached; needs the repo tree at the pinned commit.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c038",
+      "claim": "XFeat (sparse) AUC@5° 42.6 vs SuperPoint's 37.3 at 27.1 FPS vs 3.0 FPS on the same i5-1135G7 CPU — ~9× throughput at matched descriptor dimensionality (Table 1)",
+      "location": "Assessment > Strengths bullet 1",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "SuperPoint [7]         37.3           50.1             61.5        67.4           0.35      495     256-f     3.0 ± 0.07",
+      "sourceLocator": "Table 1, p. 7",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true,
+      "note": "Numbers match and 27.1/3.0 = 9.0× is correct (caption: '9× speedup'). But the descriptors are not matched in dimensionality: SuperPoint is 256-f, XFeat 64-f.",
+      "proposedFix": "Drop 'at matched descriptor dimensionality' or say 'with a 4× smaller descriptor (64-f vs 256-f)'.",
+      "resolution": null
+    },
+    {
+      "id": "c039",
+      "claim": "XFeat* (semi-dense) AUC@5° 50.2 vs DISK's 53.8 at 19.2 FPS vs 1.2 FPS — ~16× throughput with 1.3 AUC-point gap (Table 1)",
+      "location": "Assessment > Strengths bullet 2",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "DISK [42]              53.8           65.9             75.0        81.3           0.72     1231     128-f     1.2 ± 0.01",
+      "sourceLocator": "Table 1, p. 7",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true,
+      "note": "19.2/1.2 = 16× is correct. The gap is 53.8 − 50.2 = 3.6 AUC points, not 1.3. Against the keypoint-matched DISK* (10k, 55.2) the gap is 5.0.",
+      "proposedFix": "'with a 3.6 AUC-point gap' (or compare to DISK* 55.2: 5.0-point gap).",
+      "resolution": null
+    },
+    {
+      "id": "c041",
+      "claim": "Official code and weights ship under Apache-2.0 (license / weights_license Apache-2.0; 'Apache-2.0 code and Apache-2.0 weights shipped in-tree'), covering commercial and redistribution use",
+      "location": "frontmatter implementations; Implementations; Strengths bullet 4",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": null,
+      "note": "The paper states only that code and weights are available; licence needs the repo LICENSE at the pinned commit.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c042",
+      "claim": "implementations: official repo https://github.com/verlab/accelerated_features at commit 65ae30b…, weights_url in-tree",
+      "location": "frontmatter implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": "and weights are available at www.verlab.dcc.ufmg.",
+      "sourceLocator": "Abstract, p. 1",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true,
+      "note": "The paper points to verlab.dcc.ufmg.br/descriptors/xfeat_cvpr24, not the GitHub URL; repo/commit not cached.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c044",
+      "claim": "its recall ceiling is bounded by the teacher's bias toward low-level corner/blob structures — repetitive scenes without such structures are ablation-identified as a weak regime (Sec. 4.4)",
+      "location": "Assessment > Limitations bullet 1",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "tures like corners, lines, and blobs, aligning well with our",
+      "sourceLocator": "§3.3 Learning keypoints, p. 5; §4.4",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true,
+      "note": "The paper presents the ALIKE-tiny bias as a deliberate strength ('This choice is strategic'). §4.4 identifies no repetitive-scene weak regime; its only related phrase is that the joint-keypoint variant (iii) degrades semi-dense matching 'in non-repeatable regions'. No recall ceiling is measured.",
+      "proposedFix": "Remove the bullet, or reword as an untested hypothesis without the Sec. 4.4 attribution.",
+      "resolution": null
+    },
+    {
+      "id": "c047",
+      "claim": "the capacity reduction costs absolute pose accuracy on wide-baseline pairs",
+      "location": "Assessment > Limitations bullet 3",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": null,
+      "note": "The paper attributes its weaker strict-threshold results to 'interpolating the descriptors and predicting offsets at coarser resolution' (§4.1), not to descriptor dimensionality; ALIKE with 64-f reaches 49.4. The paper also claims XFeat is more robust on wide-baseline pairs (Fig. 8 caption).",
+      "proposedFix": "Attribute the strict-threshold gap to coarse (1/8) interpolation and offset prediction, per §4.1.",
+      "resolution": null
+    },
+    {
+      "id": "c048",
+      "claim": "reproducing on consumer GPUs with less VRAM requires either gradient accumulation or a smaller batch, neither of which is evaluated in the paper",
+      "location": "Assessment > Limitations bullet 4",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "its turn, can be trained on a single 8 GB GPU. Further-",
+      "sourceLocator": "Supp. §F, p. 13; Supp. §B",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true,
+      "note": "The paper presents the 6.5 GB footprint as enabling consumer training: 'The low memory usage of our method enables training on entry-level hardware' and XFeat* 'can be trained on a single 8 GB GPU'. Presenting it as a limitation contradicts the source.",
+      "proposedFix": "Remove the bullet, or state that training fits in 6.5 GB and the paper says an 8 GB GPU suffices.",
+      "resolution": null
+    },
+    {
+      "id": "c049",
+      "claim": "Replaces VGG's 2× channel-doubling with a 3×-per-halving schedule {4, 8, 24, 64, 64, 128} ... (§3.1, ablation Table 5 row ii)",
+      "location": "Assessment > Novelty bullet 1",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "the channels of the last three convolutional blocks to 32 in-",
+      "sourceLocator": "§4.4, Table 5 (ii), p. 8",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true,
+      "note": "The schedule matches §3.1, but Table 5 (ii) ablates a smaller model (last three blocks halved to 32 channels), not the tripling schedule against VGG-style doubling. It does not support the schedule choice itself.",
+      "proposedFix": "Cite Table 5 (ii) as evidence that further channel reduction hurts (42.6→37.4, 50.2→40.7), not as an ablation of the 3× schedule.",
+      "resolution": null
+    },
+    {
+      "id": "c050",
+      "claim": "contrasting SuperPoint's shared encoder and its ablation-confirmed degradation under a compact backbone (Table 5 row iii)",
+      "location": "Assessment > Novelty bullet 2",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "(iii) Joint keypoint extraction     42.9       39.7",
+      "sourceLocator": "Table 5, p. 8",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true,
+      "note": "The degradation is semi-dense only (XFeat* 50.2 → 39.7); sparse XFeat improves slightly (42.6 → 42.9). The page states an unqualified degradation.",
+      "proposedFix": "'degradation of semi-dense matching (XFeat* AUC@5° 50.2 → 39.7; sparse unaffected, Table 5 (iii))'.",
+      "resolution": null
+    },
+    {
+      "id": "c051",
+      "claim": "contrast DISK's and LoFTR's refinement, which re-evaluate dense features at full resolution (§3.2, Fig. 4)",
+      "location": "Assessment > Novelty bullet 3",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "resolution feature maps [9, 40], enabling us to perform",
+      "sourceLocator": "§3.2 Dense matching, p. 4",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true,
+      "note": "The paper contrasts with SiLK [9] and LoFTR [40] here (ASpanFormer [5] and LoFTR [40] in §1). DISK has no match refinement stage in the paper's account. Also LoFTR refines on high-resolution feature maps, not 'full resolution'.",
+      "proposedFix": "Replace 'DISK's and LoFTR's' with 'LoFTR's and ASpanFormer's (or SiLK's)'; 'high-resolution feature maps' instead of 'full resolution'.",
+      "resolution": null
+    },
+    {
+      "id": "c055",
+      "claim": "relation learned_alternative_of sift (confidence high); caution: XFeat targets CPU-grade compute and replaces SIFT's classical hand-crafted pipeline with a featherweight learned model.",
+      "location": "frontmatter relations[0]",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "range from employing classic keypoint detection [10, 21]",
+      "sourceLocator": "§2 Related Work, p. 2",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true,
+      "note": "XFeat cites SIFT [21] only as one of the classic keypoint detectors in the related-work survey; it never evaluates against SIFT or claims to replace it. Its replacement claim names only 'lightweight handcrafted solutions [34]' = ORB. The type is formally allowed (model→classical algorithm), but confidence high is not earned by any cached source.",
+      "proposedFix": "Lower to confidence low, or remove (the ORB edge carries the supported learned-alternative claim).",
+      "resolution": null
+    },
+    {
+      "id": "c056",
+      "claim": "relation learned_alternative_of surf (confidence high); caution: XFeat replaces SURF's integral-image Hessian detector + Haar-wavelet descriptor with a featherweight learned model targeting CPU inference.",
+      "location": "frontmatter relations[1]",
+      "verdict": "not-in-source",
+      "category": "relation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "bay2006-surf",
+      "quoteVerified": null,
+      "note": "XFeat never cites SURF; the SURF paper predates it. The caution's description of SURF (Hessian detector, integral images, Haar-wavelet descriptor) is accurate per bay2006-surf, but no cached source positions XFeat against SURF.",
+      "proposedFix": "Remove the relation (or confidence low).",
+      "resolution": null
+    },
+    {
+      "id": "c057",
+      "claim": "relation learned_alternative_of brief (confidence high); caution: XFeat replaces the FAST+BRIEF binary-descriptor pipeline with a featherweight learned model targeting CPU inference.",
+      "location": "frontmatter relations[2]",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "However, in practice, using the SURF detector in conjunction with BRIEF",
+      "sourceLocator": "BRIEF §5, p. ~10",
+      "sourceId": "calonder2010-brief",
+      "quoteVerified": true,
+      "note": "XFeat never cites BRIEF, so no source positions the two. The caution's 'FAST+BRIEF pipeline' is ORB's composition; the BRIEF paper pairs BRIEF with SURF and CenSurE keypoints, not FAST.",
+      "proposedFix": "Remove the relation (ORB already covers the binary-descriptor pipeline), or confidence low with the caution corrected.",
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The paper states its own main limitation: as a local descriptor, XFeat has limited robustness to aggressive viewpoint changes and highly ambiguous pairs compared with transformer-based matchers (LoFTR, LightGlue; Table 6). The Limitations section omits this while listing an unsupported repetitive-scene weakness.",
+      "location": "Assessment > Limitations",
+      "sourceQuote": "descriptor, offers limited robustness to aggressive viewpoint",
+      "sourceLocator": "Supp. §F, p. 13",
+      "sourceId": "potje2024-xfeat",
+      "proposedFix": "Add a Limitations bullet: less robust than learned matchers under aggressive viewpoint change / ambiguity (Supp. §F, Table 6: LoFTR 68.3 vs XFeat* 50.2 AUC@5°).",
+      "resolution": null
+    },
+    {
+      "id": "o002",
+      "description": "Table 1 accuracy is measured on images resized to a maximum dimension of 1,200 px, while FPS is measured at VGA. The page pairs the AUC numbers with the FPS as if they came from the same setting.",
+      "location": "Architecture > Training; Assessment > Strengths",
+      "sourceQuote": "imum dimension becomes 1,200 pixels for Megadepth and",
+      "sourceLocator": "§4.1 Setup, p. 6",
+      "sourceId": "potje2024-xfeat",
+      "proposedFix": "Note that AUC is at 1,200 px max dimension and FPS at VGA (Table 1).",
+      "resolution": null
+    }
+  ],
+  "runNote": "batch 5, first pass"
+}

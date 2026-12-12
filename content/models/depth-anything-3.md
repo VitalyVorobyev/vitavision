@@ -80,7 +80,7 @@ Official PyTorch release from ByteDance Seed under Apache-2.0 code and weights l
 
 **Strengths.**
 
-- On the visual geometry benchmark, DA3-Giant (1.10 B params) surpasses VGGT (1.19 B) by an average 44.3 % in camera pose accuracy (AUC3 per setting, Table 2: HiRoom 80.3 vs 49.1, ETH3D 48.4 vs 26.3, DTU 94.1 vs 79.2, 7Scenes 28.5 vs 23.9, ScanNet++ 85.0 vs 62.6) and by 25.1 % in geometric accuracy (F1 pose-free, Table 3, §7.1). (Provenance: Table 2–3.)
+- On the visual geometry benchmark, DA3-Giant (1.10 B params) surpasses VGGT (1.19 B) by an average of 35.7 % in camera pose accuracy and 23.6 % in geometric accuracy (abstract); §7.1 states a 25.1 % average geometry gain (Table 3, F1, Chamfer distance on DTU). Per-setting pose AUC3 (Table 2): HiRoom 80.3 vs 49.1, ETH3D 48.4 vs 26.3, DTU 94.1 vs 79.2, 7Scenes 28.5 vs 23.9, ScanNet++ 85.0 vs 62.6.
 - Pose-optional operation from a single set of weights: known poses inject a camera token; unknown poses fall back to the shared learnable token $c_l$, with no architectural change or model swap required.
 - As a 3DGS backbone for feed-forward novel view synthesis, DA3 improves VGGT on DL3DV PSNR (21.33 vs 20.96) and LPIPS (0.241 vs 0.253), and on out-of-domain MegaDepth PSNR (17.89 vs 16.45) (Table 5).
 

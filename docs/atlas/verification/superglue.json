@@ -1,0 +1,556 @@
+{
+  "slug": "superglue",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "f1a211f97c7eb6fb959091438d42d644e236c417d6ddb6b4ec65800dc05f34cf",
+  "sources": [
+    {
+      "id": "sarlin2020-superglue",
+      "cacheFile": "docs/papers/.cache/sarlin2020-superglue.txt",
+      "cacheHash": "0efdf9b766727361715c7bc58b73b91915f27ff57d316fd4cfd8e08c467004d5"
+    },
+    {
+      "id": "sarlin2020-superglue",
+      "cacheFile": "docs/papers/.cache/sarlin2020-superglue.html",
+      "cacheHash": "731308d88b71a824ed99e06ea69e9024bd8be29844f3ad2937b75fe4dc93091b"
+    },
+    {
+      "id": "sarlin2020-superglue",
+      "cacheFile": "docs/papers/.cache/sarlin2020-superglue.pdf",
+      "cacheHash": "ecda479b69be527724305cd748869f450fc635b9718d198e4e8c59a5ba8c5543"
+    },
+    {
+      "id": "detone2018-superpoint",
+      "cacheFile": "docs/papers/.cache/detone2018-superpoint.txt",
+      "cacheHash": "0733e653f8b37ca11c0a74ae7f0074a38dc3ce88d7498d866250b9fe3668b882"
+    },
+    {
+      "id": "detone2018-superpoint",
+      "cacheFile": "docs/papers/.cache/detone2018-superpoint.html",
+      "cacheHash": "50dbd58d022cbd7f27c8f0fc32f51d84967023bcff22aab045c043dcc52c44b2"
+    },
+    {
+      "id": "detone2018-superpoint",
+      "cacheFile": "docs/papers/.cache/detone2018-superpoint.pdf",
+      "cacheHash": "69ec3dfaab5d6b6a4f6b21379c47d657b8889150811637684a39a487c813be62"
+    },
+    {
+      "id": "sun2021-loftr",
+      "cacheFile": "docs/papers/.cache/sun2021-loftr.txt",
+      "cacheHash": "250e0f09e87c58dbe3b92493d3b0bdf2bee050c63278fe88314a81b308f3449e"
+    },
+    {
+      "id": "sun2021-loftr",
+      "cacheFile": "docs/papers/.cache/sun2021-loftr.html",
+      "cacheHash": "fc3f952255db8584f379f8dc7bb3d703a231c09d870a85db82382e4212d3452d"
+    },
+    {
+      "id": "sun2021-loftr",
+      "cacheFile": "docs/papers/.cache/sun2021-loftr.pdf",
+      "cacheHash": "d2f18e76fd92f234362f72d01ecf99d37d144f488360aca809bdeefed7fd2cef"
+    },
+    {
+      "id": "lindenberger2023-lightglue",
+      "cacheFile": "docs/papers/.cache/lindenberger2023-lightglue.txt",
+      "cacheHash": "0ddde9eab2c3600675cc2477af343e1e29cab5312d116f2dce1206dd2f8cfc0a"
+    },
+    {
+      "id": "lindenberger2023-lightglue",
+      "cacheFile": "docs/papers/.cache/lindenberger2023-lightglue.html",
+      "cacheHash": "f1d4ac0f3d81c6f0d1bc8a1f5990fb66f867b170287bd8fbf71db1ec52f971e3"
+    },
+    {
+      "id": "lindenberger2023-lightglue",
+      "cacheFile": "docs/papers/.cache/lindenberger2023-lightglue.pdf",
+      "cacheHash": "2d77fcdfdc38cc4704bee343092502f819e9c7119ca4fd907ef10f2efa47891f"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 40,
+    "derived": 2,
+    "mismatch": 3,
+    "not-in-source": 2,
+    "unverifiable": 3
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Graph neural network that matches two sets of sparse local features by jointly finding correspondences and rejecting unmatched keypoints in one differentiable forward pass, trained end-to-end with a Sinkhorn optimal-transport assignment over augmented dustbin scores.",
+      "sourceQuote": "matches two sets of local features by jointly finding corre-",
+      "sourceLocator": "Abstract",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "p_i = (x, y, c) encodes image coordinates and detection confidence",
+      "sourceQuote": "detection confidence c, pi := (x, y, c)i",
+      "sourceLocator": "§3 Formulation",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "d_i ∈ R^D is a visual descriptor (SuperPoint 256-D or root-SIFT 128-D)",
+      "sourceQuote": "D = 256 as the SuperPoint descriptors. We use L = 9 lay-",
+      "sourceLocator": "§4 Architecture details",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Output: a partial soft assignment matrix P ∈ [0,1]^{M×N} with row sums ≤ 1 and column sums ≤ 1 (P1_N ≤ 1_M and P^T 1_M ≤ 1_N, Eq. 1)",
+      "sourceQuote": "P1N ≤ 1M and P> 1M ≤ 1N . (1)",
+      "sourceLocator": "§3 Partial Assignment, Eq. 1",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "entries above confidence threshold τ = 0.2 yield discrete correspondences",
+      "sourceQuote": "threshold (we choose 0.2) to retain some matches from the",
+      "sourceLocator": "§4 Implementation details",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "SuperGlue replaces hand-crafted nearest-neighbour search, ratio test, and mutual-check heuristics with a Graph Neural Network trained end-to-end",
+      "sourceQuote": "neously performs context aggregation, matching, and filter-",
+      "sourceLocator": "§2 Related work (last paragraph); also §6 'our learnable middle-end replaces hand-crafted heuristics'",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "The architecture consists of two sequential blocks: an Attentional Graph Neural Network followed by an Optimal Matching Layer.",
+      "sourceQuote": "SuperGlue is made up of two major components: the attentional graph neural",
+      "sourceLocator": "Figure 3 caption",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Keypoint Encoder maps p_i through a 5-layer MLP with channel widths (32, 64, 128, 256, D); ~100k parameters (§4)",
+      "sourceQuote": "(32, 64, 128, 256, D), yielding 100k parameters",
+      "sourceLocator": "Appendix C, Model Parameters",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "x_i^(0) = d_i + MLP_enc(p_i) (Eq. 2)",
+      "sourceQuote": "xi = di + MLPenc (pi ) . (2)",
+      "sourceLocator": "§3.1 Keypoint Encoder, Eq. 2",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "The Multiplex GNN runs L = 9 alternating attention layers — odd layers aggregate self-edges (intra-image), even layers aggregate cross-edges (inter-image) (§4)",
+      "sourceQuote": "E = Eself if ` is odd",
+      "sourceLocator": "§3.1 Multiplex GNN; §4 'We use L = 9 layers of alternating multi-head self- and cross-attention'",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "multi-head attention (4 heads, D = 256)",
+      "sourceQuote": "4 heads each, and perform T = 100 Sinkhorn iterations",
+      "sourceLocator": "§4 Architecture details",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "(q_i, k_j, v_j) are query/key/value linear projections with independent parameters per layer and per attention type (Eq. 5)",
+      "sourceQuote": "Each layer ` has its own projection parameters, learned and",
+      "sourceLocator": "§3.1 Attentional Aggregation, Eq. 5",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "f_i^A = W · x_i^(L) + b (Eq. 6)",
+      "sourceQuote": "fiA = W · (L) xA",
+      "sourceLocator": "§3.1, Eq. 6",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "S_{i,j} = <f_i^A, f_j^B> (Eq. 7)",
+      "sourceQuote": "Si,j =< fiA , fjB >, ∀(i, j) ∈ A × B,",
+      "sourceLocator": "§3.2 Score Prediction, Eq. 7",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "S̄_{i,N+1} = S̄_{M+1,j} = S̄_{M+1,N+1} = z ∈ R, a single learned scalar (Eq. 8)",
+      "sourceQuote": "S̄i,N +1 = S̄M +1,j = S̄M +1,N +1 = z ∈ R.",
+      "sourceLocator": "§3.2 Occlusion and Visibility, Eq. 8",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Code snippet attention_update: q from x_self, k/v from x_other, softmax over keys of q·k, weighted sum of v, residual x_self + mlp(cat[x_self, msg])",
+      "sourceQuote": "query similarities: αij = Softmaxj q> i kj",
+      "sourceLocator": "§3.1, Eqs. 3–5",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "The Sinkhorn algorithm runs T = 100 iterations of alternating row and column log-sum-exp normalisation on the augmented score matrix S̄ ∈ R^{(M+1)×(N+1)}, solving the entropy-regularised optimal transport problem",
+      "sourceQuote": "izing exp(S̄) along rows and columns, similar to row and",
+      "sourceLocator": "§3.2 Sinkhorn Algorithm; T = 100 in §4",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Unmatched keypoints are absorbed by the dustbin rows/columns (Eq. 9); the final partial assignment is P = P̄_{1:M,1:N}",
+      "sourceQuote": "and recover P = P̄1:M,1:N",
+      "sourceLocator": "§3.2, after Eq. 9",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Three data sources: synthetic homographies applied to Oxford and Paris distractor images (1M images), ScanNet poses + depth maps for indoor matching, and MegaDepth MVS depth for outdoor matching (§4, Appendix E)",
+      "sourceQuote": "tor images in the Oxford and Paris dataset [42], split into",
+      "sourceLocator": "§5.1 Dataset; §5.2 Dataset; §5.3 Dataset",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Loss = −Σ_{(i,j)∈M} log P̄_{i,j} − Σ_{i∈I} log P̄_{i,N+1} − Σ_{j∈J} log P̄_{M+1,j} (Eq. 10)",
+      "sourceQuote": "the negative log-likelihood of the assignment P̄:",
+      "sourceLocator": "§3.3 Loss, Eq. 10",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Optimiser: Adam, learning rate 10^-4, decayed exponentially after 200k/100k/50k iterations depending on dataset (Appendix E)",
+      "sourceQuote": "200k/100k/50k iterations, followed by an exponential de-",
+      "sourceLocator": "Appendix E, Training of SuperGlue",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "SuperPoint descriptor weights are frozen during training by default",
+      "sourceQuote": "tioned, we do not train the visual descriptor network when",
+      "sourceLocator": "§4 Implementation details",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "end-to-end back-propagation through SuperPoint improves indoor AUC@20° from 51.84% to 53.38% on ScanNet (§5.4)",
+      "sourceQuote": "serve an improvement in AUC@20◦ from 51.84 to 53.38.",
+      "sourceLocator": "§5.4 Ablation study",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "indoor pose AUC@20° 51.84% on ScanNet (Table 2); SuperPoint+OANet 43.85%",
+      "sourceQuote": "SuperGlue 16.16 33.81 51.84 84.4 31.5",
+      "sourceLocator": "Table 2",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "outdoor pose AUC@20° 64.16% with precision 84.9% on PhotoTourism, compared to SuperPoint+OANet 46.88% (Table 3)",
+      "sourceQuote": "SuperGlue 34.18 50.32 64.16 84.9 11.1",
+      "sourceLocator": "Table 3",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Approximately 12M parameters total (§4); params: \"~12M\"",
+      "sourceQuote": "The model is implemented in PyTorch [38], contains 12M",
+      "sourceLocator": "§4 Architecture details",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "At ~512 keypoints per image: 69 ms / ~15 FPS on NVIDIA GTX 1080 (§4, Appendix C)",
+      "sourceQuote": "GPU: a forward pass takes on average 69 ms (15 FPS) for",
+      "sourceLocator": "§4; Figure 11 (69 ms at 512 keypoints, 14.5 FPS)",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "At 2048 keypoints per image: 270 ms on the same GPU (Appendix C, Fig. 11)",
+      "sourceQuote": "270 ms",
+      "sourceLocator": "Figure 11",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "The GNN and Sinkhorn layers carry roughly equal computational cost (Fig. 11)",
+      "sourceQuote": "Optimal Matching Layer, have similar computational costs.",
+      "sourceLocator": "Figure 11 caption",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "The official Magic Leap PyTorch release ships pretrained indoor and outdoor model weights",
+      "sourceQuote": "The code and trained weights are publicly available at",
+      "sourceLocator": "Abstract (github.com/magicleap/SuperGluePretrainedNetwork)",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Joint use of self-attention (intra-image geometric context) and cross-attention (inter-image appearance context) in an alternating multiplex GNN",
+      "sourceQuote": "and cross- (inter-image) attention to leverage both spatial",
+      "sourceLocator": "§1 Introduction",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Differentiable Sinkhorn optimal transport with a dustbin for unmatched keypoints — partial assignment trained end-to-end without a separate outlier-rejection stage (Eqs. 8–9)",
+      "sourceQuote": "ments are estimated by solving a differentiable optimal",
+      "sourceLocator": "Abstract; §3.2",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Architecture-agnostic on the descriptor side: demonstrated with both SuperPoint 256-D and root-SIFT 128-D front-ends (§4)",
+      "sourceQuote": "matchers using both root-normalized SIFT [31, 2] and Su-",
+      "sourceLocator": "§5.2 Baselines (Tables 2–3)",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Quadratic memory in keypoint count: cross-attention computes over the full M × N product, and the Sinkhorn layer operates on an (M+1) × (N+1) matrix — at 2048 keypoints this reaches 270 ms on GTX 1080 (Fig. 11)",
+      "sourceQuote": "formers, SuperGlue is hard to train and its complexity grows",
+      "sourceLocator": "LightGlue §2 Related work",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Inference is bound to one image pair per forward pass: multi-image consistency (loop closure, bundle adjustment) is not enforced by the architecture and must be handled by a separate back-end.",
+      "sourceQuote": "estimation back-end, our network lies directly in the middle",
+      "sourceLocator": "§1 Introduction",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "LightGlue (Lindenberger et al., 2023) extends this matcher with adaptive depth, token pruning, and a dual-softmax assignment head, achieving over 2× faster matching at equivalent or better pose-estimation accuracy.",
+      "sourceQuote": "the adaptive variant is over 2× faster than SuperGlue and",
+      "sourceLocator": "LightGlue §5.2 Results (Table 2)",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "SuperGlue is a detector-dependent matcher ... LoFTR is detector-free and operates directly on dense feature maps, with a coarse-to-fine transformer that establishes correspondences in low-texture regions where detectors fail.",
+      "sourceQuote": "low-texture areas, where feature detectors usually strug-",
+      "sourceLocator": "LoFTR Abstract; §1 ('being a detector-dependent method')",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "at ~512 keypoints, SuperGlue runs at 69 ms on GTX 1080 (§4), faster than LoFTR-DS at 116 ms per 640×480 pair on RTX 2080Ti",
+      "sourceQuote": "SuperGlue 49.7 / 67.1 / 80.6 65.8 / 78.7 / 87.5 70.0",
+      "sourceLocator": "LightGlue Table 2 (LoFTR row: 181 ms)",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "relation compared_with loftr (confidence high)",
+      "sourceQuote": "LoFTR and the detector-based method SuperGlue [37].",
+      "sourceLocator": "LoFTR Figure 1 caption; Tables 2–3",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "relation extended_by lightglue (confidence high), caution: \"LightGlue keeps SuperGlue's graph-attention matcher, adding adaptive depth, token pruning and a dual-softmax head for >2× speedup at comparable or better accuracy. SuperGlue is the reference baseline.\"",
+      "sourceQuote": "multiple design decisions of SuperGlue, the state of the art",
+      "sourceLocator": "LightGlue Abstract; §3.5 Comparison with SuperGlue",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c027",
+      "claim": "a 7.99 percentage-point improvement over the next-best learned matcher (Table 2)",
+      "sourceQuote": "NN + OANet 11.76 26.90 43.85 74.0 25.7",
+      "sourceLocator": "Table 2",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true,
+      "note": "51.84 − 43.85 = 7.99. OANet is the best non-SuperGlue learned matcher on SuperPoint features in Table 2. Correct."
+    },
+    {
+      "id": "c048",
+      "claim": "or when a 100+ ms per-pair GPU budget is acceptable",
+      "sourceQuote": "softmax matching runs at 116 ms for a 640×480 image pair",
+      "sourceLocator": "LoFTR §3.5 Implementation details",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true,
+      "note": "116 ms (RTX 2080Ti) ≥ 100 ms; consistent. LightGlue Table 2 measures LoFTR at 181 ms on MegaDepth1500."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c012",
+      "claim": "m_{E→i} = Σ α_ij v_j, α_ij = Softmax_j(q_i^T k_j) labelled '(Eqs. 3–4)'; x_i^(ℓ+1) = x_i^(ℓ) + MLP(x_i^(ℓ) || m_{E→i}) labelled '(Eq. 4)'; code comment '# Eq. 4 residual update'",
+      "location": "# Architecture, Blocks display equation; code snippet comment",
+      "verdict": "mismatch",
+      "category": "equation",
+      "sourceQuote": "xi || mE→i , (3)",
+      "sourceLocator": "§3.1, Eqs. 3 and 4",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true,
+      "note": "Formulas are correct, but the numbering is swapped: in the paper the residual update is Eq. 3 and the message aggregation is Eq. 4 ('mE→i = αij vj , (4)'); the softmax weight is inline text after Eq. 4. The page labels the residual update 'Eq. 4' (display and code comment).",
+      "proposedFix": "Label the message/softmax line '(Eq. 4)' and the residual update '(Eq. 3)'; change the code comment to '# Eq. 3 residual update' and '# Eq. 4' for the attention.",
+      "resolution": null
+    },
+    {
+      "id": "c013",
+      "claim": "Each layer contributes approximately 0.66M parameters; total GNN parameters are approximately 12M (§4)",
+      "location": "# Architecture, Blocks; frontmatter notes '~0.66M params per layer, ~12M total'",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "SuperGlue has 18 layers, with a total of 12M parameters.",
+      "sourceLocator": "Appendix C, Model Parameters",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true,
+      "note": "With the page's L = 9 layers × 0.66M = 5.9M, not 12M. The paper's 12M is the whole model with 18 attention layers (18 × 0.66M ≈ 11.9M plus the ~0.1M encoder), and the figures are in Appendix C, not §4. The page also calls 12M the 'GNN' total rather than the model total.",
+      "proposedFix": "'Each of the 18 attention layers (9 self + 9 cross) has ~0.66M parameters; the full model has ~12M parameters (Appendix C).'",
+      "resolution": null
+    },
+    {
+      "id": "c034",
+      "claim": "the LICENSE at the pinned commit restricts all use to noncommercial-research-only; license/weights_license: noncommercial-research-only",
+      "location": "# Implementations; # Assessment Limitations bullet 2; frontmatter implementations[]",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": null,
+      "note": "No cached source covers the repository LICENSE; needs the repo LICENSE file at commit ddcf11f.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c041",
+      "claim": "The LightGlue matcher half is Apache-2.0",
+      "location": "# Assessment Limitations bullet 4",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": null,
+      "note": "LightGlue paper only says the model 'will be released publicly with a permissive license'; the specific Apache-2.0 licence needs the repo LICENSE.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c042",
+      "claim": "SuperGlue is retained as the historical reference and for teams already integrated with the Magic Leap release.",
+      "location": "# Assessment Limitations bullet 4",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": null,
+      "note": "Editorial positioning that no source states. LightGlue's own results keep SuperGlue practically relevant (Table 3: 'LightGlue performs on par with SuperGlue' on Aachen; §5.4: SuperGlue 'can achieve similar accuracies as LightGlue with a long-enough training'). 'Historical' also collides with the Atlas `quality: historical` meaning while the page is not historical.",
+      "proposedFix": "Replace 'historical reference' with 'the reference baseline'.",
+      "resolution": null
+    },
+    {
+      "id": "c045",
+      "claim": "SuperGlue's quadratic memory in keypoint count caps practical use around 2048 keypoints per image",
+      "location": "## When to choose SuperGlue over LoFTR, para 2",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "No source states a practical cap. LightGlue's localisation baseline runs SuperGlue on 'up to 4096 features' (LightGlue §5.3), which argues against a 2048 cap.",
+      "proposedFix": "Drop the cap, or say run-time grows to 270 ms at 2048 keypoints per image (Fig. 11).",
+      "resolution": null
+    },
+    {
+      "id": "c046",
+      "claim": "for that regime it remains the strongest learned matcher for sparse-descriptor pipelines on indoor/outdoor pose estimation (Table 2, Table 3)",
+      "location": "## When to choose SuperGlue over LoFTR, para 2",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "Results: Table 2 shows that LightGlue largely outperforms",
+      "sourceLocator": "LightGlue §5.2 Results",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true,
+      "note": "Page says SuperGlue remains the strongest sparse learned matcher; the page's own reference LightGlue reports that LightGlue outperforms SuperGlue on SuperPoint features (sentence continues 'the existing approaches SuperGlue and SGMNet on Super-'). Tables 2–3 of SuperGlue only establish superiority over 2020 baselines.",
+      "proposedFix": "'...it was the strongest sparse learned matcher at publication (Tables 2–3); LightGlue now outperforms it on the same features.'",
+      "resolution": null
+    },
+    {
+      "id": "c047",
+      "claim": "Choose LoFTR ... when commercial deployment requires a permissive license (LoFTR is Apache-2.0; SuperGlue is noncommercial-research-only)",
+      "location": "## When to choose SuperGlue over LoFTR, para 3",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": null,
+      "note": "No cached source states either repository licence; needs the LoFTR and SuperGlue repo LICENSE files.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The Sinkhorn definition says 'alternating row and column normalisation' but never gives the target marginals: the dustbin row/column must sum to N and M respectively (a = [1_M^T N]^T, b = [1_N^T M]^T, Eq. 9), not to 1. If an implementer normalises every row and column to 1, the dustbins cannot absorb unmatched points.",
+      "location": ":::definition Optimal-transport assignment",
+      "sourceQuote": "each dustbin has as many matches as",
+      "sourceLocator": "§3.2 Occlusion and Visibility, Eq. 9",
+      "sourceId": "sarlin2020-superglue",
+      "proposedFix": "Add: 'rows normalised to marginals a = (1,…,1,N), columns to b = (1,…,1,M) (Eq. 9).'",
+      "resolution": null
+    },
+    {
+      "id": "o002",
+      "description": "The 'When to choose' section frames SuperGlue as the speed choice and LoFTR as the textureless/licence choice, but never says that LoFTR is more accurate than SuperPoint+SuperGlue on the same pose benchmarks (ScanNet AUC@20° 57.62 vs 51.84; MegaDepth 81.18 vs 75.96).",
+      "location": "## When to choose SuperGlue over LoFTR",
+      "sourceQuote": "LoFTR-DS 22.06 40.8 57.62",
+      "sourceLocator": "LoFTR Table 2 (ScanNet), Table 3 (MegaDepth)",
+      "sourceId": "sun2021-loftr",
+      "proposedFix": "Add one sentence: LoFTR reports higher pose AUC than SP+SuperGlue on ScanNet and MegaDepth (LoFTR Tables 2–3), at higher run-time.",
+      "resolution": null
+    }
+  ],
+  "runNote": "batch 5, first pass"
+}

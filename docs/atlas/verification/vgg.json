@@ -1,0 +1,776 @@
+{
+  "slug": "vgg",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "0b92b0233917803083e9497faae94eb35b4581ea01bae65205033d3afdfbd362",
+  "sources": [
+    {
+      "id": "simonyan2014-vgg",
+      "cacheFile": "docs/papers/.cache/simonyan2014-vgg.txt",
+      "cacheHash": "95308db2a3c2bd52d132f36d5c213c1519555a4f7f8709ee82004e602ddef132"
+    },
+    {
+      "id": "simonyan2014-vgg",
+      "cacheFile": "docs/papers/.cache/simonyan2014-vgg.html",
+      "cacheHash": "07218bf9de78cd51bd9410dcd7de4e4f72a5ed7e0836172e0ac735df81005df1"
+    },
+    {
+      "id": "simonyan2014-vgg",
+      "cacheFile": "docs/papers/.cache/simonyan2014-vgg.pdf",
+      "cacheHash": "83728f9efc21081792902b4c17a4657022d1e4a92ec81655c2427f4ef0755e50"
+    },
+    {
+      "id": "krizhevsky2012-alexnet",
+      "cacheFile": "docs/papers/.cache/krizhevsky2012-alexnet.txt",
+      "cacheHash": "2613bf983213acde6724396d8df9fd60bedbfd8064e2d8a1b54a1f0341ae8bf0"
+    },
+    {
+      "id": "krizhevsky2012-alexnet",
+      "cacheFile": "docs/papers/.cache/krizhevsky2012-alexnet.pdf",
+      "cacheHash": "90137160c57217953d5f61857e64ca58e85f06e1b13b4f475c918b1b582b9771"
+    },
+    {
+      "id": "szegedy2015-inception",
+      "cacheFile": "docs/papers/.cache/szegedy2015-inception.txt",
+      "cacheHash": "9573377424b3f0119bb20c297c24cfbb820241df3710a65a27ca43902cf41534"
+    },
+    {
+      "id": "szegedy2015-inception",
+      "cacheFile": "docs/papers/.cache/szegedy2015-inception.html",
+      "cacheHash": "e78b8f8396ff2bea37384c5f83ff035b763e903a67610284bef00c4813ed96a9"
+    },
+    {
+      "id": "szegedy2015-inception",
+      "cacheFile": "docs/papers/.cache/szegedy2015-inception.pdf",
+      "cacheHash": "66a9f13f2635290ca3900a87a6548badbe8fba154a0478555a16e15a8c907c96"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.txt",
+      "cacheHash": "7652680b25a564c02929e53e135f221048e13a2f2a19d147863b62ac1d44f739"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.html",
+      "cacheHash": "52366eaf4615ec1ab098106cc1b37ee82b53d3120ea765752323b00c88d44589"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.pdf",
+      "cacheHash": "c6396bd8405157633a81da8d38bfd15fe8cf804d03fa37d7f0a022451149c372"
+    },
+    {
+      "id": "chen2018-deeplab",
+      "cacheFile": "docs/papers/.cache/chen2018-deeplab.txt",
+      "cacheHash": "f31bfe51d366222da6fed672464bc6c0b074a8e9c181cfcba5bfc053ce03fd80"
+    },
+    {
+      "id": "chen2018-deeplab",
+      "cacheFile": "docs/papers/.cache/chen2018-deeplab.html",
+      "cacheHash": "94a3c24c5efe5f193ab77b68365eb436ca662d4b2e66f8f475ef7c3a6f74d339"
+    },
+    {
+      "id": "chen2018-deeplab",
+      "cacheFile": "docs/papers/.cache/chen2018-deeplab.pdf",
+      "cacheHash": "b80b304869e8dbd0ce9505b4f874ca4b18dca354967348cd104aff62a6dcd25d"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.txt",
+      "cacheHash": "0f1be1d5737f27511355591fc9e1aca3946715bc647b2e15b12f539d499b0257"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.html",
+      "cacheHash": "f985001547df5c5d0246c0bbf0e6f2a1c1ae9d44acd72fe790a67fb067bef998"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.pdf",
+      "cacheHash": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 40,
+    "derived": 3,
+    "mismatch": 12,
+    "not-in-source": 7,
+    "unverifiable": 3
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Family of very deep CNN image classifiers (11 to 19 weight layers)",
+      "sourceQuote": "differ only in the depth: from 11 weight layers in the network A",
+      "sourceLocator": "Sect. 2.2",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "built from stacked 3×3 convolutions with stride 1 and 2×2 max-pool stride 2",
+      "sourceQuote": "Max-pooling is performed over a 2 × 2 pixel window, with stride 2.",
+      "sourceLocator": "Sect. 2.1",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "trained on ImageNet with SGD + dropout",
+      "sourceQuote": "5 · 10−4) and dropout regularisation for the first two fully-connected layers (dropout ratio set to 0.5).",
+      "sourceLocator": "Sect. 3.1",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "ILSVRC-2014 localisation winner and classification runner-up",
+      "sourceQuote": "our team secured the first and the second places in the localisa-",
+      "sourceLocator": "Abstract",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "params: 138M (VGG-16); 144M (VGG-19) (Table 2)",
+      "sourceQuote": "Number of parameters 133 133 134 138 144",
+      "sourceLocator": "Table 2",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "VGG takes a fixed-size 224 × 224 RGB image (mean-subtracted per pixel)",
+      "sourceQuote": "subtracting the mean RGB value, computed on the training set, from each pixel",
+      "sourceLocator": "Sect. 2.1",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "produces a 1000-dimensional probability vector via a softmax output layer",
+      "sourceQuote": "the first two have 4096 channels each, the third performs 1000-",
+      "sourceLocator": "Sect. 2.1",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "The family spans six configurations (A through E) with 11 to 19 weight layers",
+      "sourceQuote": "11 weight 11 weight 13 weight 16 weight 16 weight 19 weight",
+      "sourceLocator": "Table 1 header (A, A-LRN, B, C, D, E)",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "replacing the large-kernel first layers of AlexNet",
+      "sourceQuote": "11 × 11 with stride 4 in (Krizhevsky et al., 2012), or 7 × 7 with stride 2 in (Zeiler & Fergus,",
+      "sourceLocator": "Sect. 2.3",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Stacking three such layers achieves a 7 × 7 effective receptive field at a parameter cost of 27C^2 versus 49C^2 for a single 7 × 7 convolution",
+      "sourceQuote": "a single 7 × 7 conv. layer would require 72 C 2 = 49C 2 parameters, i.e.",
+      "sourceLocator": "Sect. 2.3",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "two stacked 3 × 3 layers span a 5 × 5 effective receptive field",
+      "sourceQuote": "3 × 3 conv. layers (without spatial pooling in between) has an effective receptive field of 5 × 5; three",
+      "sourceLocator": "Sect. 2.3",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Each conv block contains one to four 3 × 3 convolutions (stride 1, padding 1), each followed by ReLU",
+      "sourceQuote": "All hidden layers are equipped with the rectification (ReLU (Krizhevsky et al., 2012)) non-linearity.",
+      "sourceLocator": "Sect. 2.1; Table 1",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Five pool stages halve the spatial dimensions while doubling the channel count on the doubling schedule 64 → 128 → 256 → 512 → 512",
+      "sourceQuote": "increasing by a factor of 2 after each max-pooling layer, until it reaches 512.",
+      "sourceLocator": "Sect. 2.2",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Three fully-connected layers cap the stack: FC-4096, FC-4096, FC-1000-softmax",
+      "sourceQuote": "the first two have 4096 channels each, the third performs 1000-",
+      "sourceLocator": "Sect. 2.1",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Dropout (ratio 0.5) is applied in the first two FC layers only",
+      "sourceQuote": "5 · 10−4) and dropout regularisation for the first two fully-connected layers (dropout ratio set to 0.5).",
+      "sourceLocator": "Sect. 3.1",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "LRN is present only in the A-LRN variant and confirmed to give no accuracy benefit (Section 4.1)",
+      "sourceQuote": "using local response normalisation (A-LRN network) does not improve on the",
+      "sourceLocator": "Sect. 4.1",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Config table: A 11 (1,1,2,2,2); A-LRN 11 (1+LRN,1,2,2,2); B 13 (2,2,2,2,2); C 16 (2,2,3,3,3); D 16 (2,2,3,3,3); E 19 (2,2,4,4,4)",
+      "sourceQuote": "11 weight 11 weight 13 weight 16 weight 16 weight 19 weight",
+      "sourceLocator": "Table 1",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Parameters column: 133M, 133M, 133M, 134M, 138M, 144M",
+      "sourceQuote": "Number of parameters 133 133 134 138 144",
+      "sourceLocator": "Table 2",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Config C uses 1 × 1 convolutions in place of 3 × 3 at three positions; config D replaces these with 3 × 3 and achieves lower error, confirming that spatial context matters beyond additional non-linearity (Section 4.1)",
+      "sourceQuote": "contains three 1 × 1 conv. layers), performs worse than the configuration D, which uses 3 × 3 conv.",
+      "sourceLocator": "Sect. 4.1",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "torchvision cfgs A/B/D/E and make_layers (3×3 conv padding 1 + ReLU, 'M' = MaxPool2d(2,2)); classifier 512·7·7→4096→4096→num_classes with ReLU and Dropout",
+      "sourceQuote": "the padding is 1 pixel for 3 × 3 conv. layers",
+      "sourceLocator": "Sect. 2.1; Table 1",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "SGD with batch size 256, momentum 0.9, weight decay 5·10^-4",
+      "sourceQuote": "momentum to 0.9. The training was regularised by weight decay (the L2 penalty multiplier set to",
+      "sourceLocator": "Sect. 3.1",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Initial learning rate 10^-2, divided by 10 three times on validation plateau; total 370K iterations / 74 epochs",
+      "sourceQuote": "was stopped after 370K iterations (74 epochs).",
+      "sourceLocator": "Sect. 3.1",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "config A weights sampled from N(0, 10^-2) with biases zero; deeper configs seed their first 4 conv and last 3 FC layers from trained config A and initialise remaining layers from the same Gaussian",
+      "sourceQuote": "with the zero mean and 10−2 variance. The biases were initialised with zero.",
+      "sourceLocator": "Sect. 3.1",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Training-scale variants: fixed S ∈ {256, 384} and multi-scale S ∈ [256, 512]",
+      "sourceQuote": "rescaled by randomly sampling S from a certain range [Smin , Smax ] (we used Smin = 256 and",
+      "sourceLocator": "Sect. 3.1 (Training image size)",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "isotropic rescale to shorter side S then random 224×224 crops + flips + RGB jitter",
+      "sourceQuote": "crops underwent random horizontal flipping and random RGB colour shift",
+      "sourceLocator": "Sect. 3.1",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "test-time dense evaluation reinterprets the FC layers as 7 × 7 and 1 × 1 convolutions, optionally combined with multi-crop fusion",
+      "sourceQuote": "the fully-connected layers are first converted to convolutional layers (the first FC layer to a 7 × 7",
+      "sourceLocator": "Sect. 3.2; Sect. 4.3",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "optionally averaged over multi-scale {S−32, S, S+32}",
+      "sourceQuote": "{S − 32, S, S + 32}",
+      "sourceLocator": "Sect. 4.2",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Error decreases monotonically A → B → C → D and saturates at E (Section 4.1, Table 3)",
+      "sourceQuote": "reaches 19 layers, but even deeper models might be beneficial for larger datasets.",
+      "sourceLocator": "Sect. 4.1; Table 3",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "best single-network val 24.8% top-1 / 7.5% top-5 (D or E, multi-scale, Table 4)",
+      "sourceQuote": "Our best single-network performance on the validation set is 24.8%/7.5%",
+      "sourceLocator": "Sect. 4.2; Table 4",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "a post-submission 2-net VGG ensemble reaches 6.8% versus GoogLeNet's 7-net ensemble at 6.7% (Table 7)",
+      "sourceQuote": "6.8% using an ensemble of 2 models.",
+      "sourceLocator": "Sect. 4.5; Table 7",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Training time: 2–3 weeks per net on 4 NVIDIA Titan Black GPUs",
+      "sourceQuote": "four NVIDIA Titan Black GPUs, training a single net took 2–3 weeks depending on the architecture.",
+      "sourceLocator": "Sect. 3.3",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Original Caffe model files were released by the authors at the Oxford VGG group page",
+      "sourceQuote": "Our implementation is derived from the publicly available C++ Caffe toolbox (Jia, 2013)",
+      "sourceLocator": "Sect. 1 (footnote 1); Sect. 3.3",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Demonstrated that depth alone — holding kernel size, pooling, and FC structure constant — improves ImageNet top-5 error systematically from 11 to 16 layers (Section 4.1, Table 3)",
+      "sourceQuote": "design – its depth. To this end, we fix other parameters of the architecture, and steadily increase the",
+      "sourceLocator": "Sect. 1; Sect. 4.1",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "GoogLeNet won the classification track at 6.67% top-5 (7-model × 144-crop ensemble)",
+      "sourceQuote": "7 144 1008 6.67% -3.45%",
+      "sourceLocator": "szegedy2015 Sect. 7, Table 3",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "FCN-VGG16 achieves 56.0 mean IU vs FCN-AlexNet at 39.8 (FCN Table 1)",
+      "sourceQuote": "mean IU 39.8 56.0 42.5",
+      "sourceLocator": "long2015 Table 1 (PASCAL VOC 2011 val)",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "making VGG-16 the canonical FCN and DeepLab v1 backbone",
+      "sourceQuote": "tion performance compared to our original model based",
+      "sourceLocator": "chen2018 Sect. 1",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Simonyan, Zisserman. Very Deep Convolutional Networks for Large-Scale Image Recognition. ICLR 2015 (arXiv 2014). arXiv 1409.1556",
+      "sourceQuote": "arXiv:1409.1556v6 [cs.CV] 10 Apr 2015",
+      "sourceLocator": "title page",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Krizhevsky, Sutskever, Hinton. ImageNet Classification with Deep Convolutional Neural Networks. NeurIPS 2012",
+      "sourceQuote": "ImageNet Classification with Deep Convolutional",
+      "sourceLocator": "title",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "relation feeds_into fcn-semantic-segmentation (confidence high); caution: VGG-16 is FCN's canonical backbone per FCN Table 1; FCN-VGG16 mean IU 56.0 vs FCN-AlexNet 39.8.",
+      "sourceQuote": "We pick the VGG 16-layer net",
+      "sourceLocator": "long2015 Sect. 4.1; Table 1",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "relation feeds_into deeplab-semantic-segmentation (confidence high); caution: DeepLab v1 uses VGG-16 backbone; later versions switched to ResNet/Xception.",
+      "sourceQuote": "We employ the VGG-16 network pre-trained on Imagenet,",
+      "sourceLocator": "chen2018 Sect. 4.1.1",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c006",
+      "claim": "flops: ~15.5 GMAC @ 224×224 (VGG-16, torchvision)",
+      "sourceQuote": "the padding is 1 pixel for 3 × 3 conv. layers",
+      "sourceLocator": "Sect. 2.1 + Table 1 (config D)",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true,
+      "note": "Computed from Table 1 config D at 224×224 with stride 1, pad 1, 2×2/2 pools: conv 15.347 GMAC + FC 0.124 GMAC = 15.47 GMAC, so ~15.5 is correct. The ResNet paper (related source) quotes 15.3 billion FLOPs (multiply-adds) for VGG-16 ('has lower complexity than VGG-16/19 nets (15.3/19.6 bil-'), i.e. roughly the conv-only count. The '(torchvision)' attribution itself is not checkable from any cached source."
+    },
+    {
+      "id": "c012",
+      "claim": "45% fewer parameters for the same receptive field",
+      "sourceQuote": "81% more. This can be seen as imposing a regularisation",
+      "sourceLocator": "Sect. 2.3",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true,
+      "note": "Paper states the inverse ratio (49/27 = 1.81, '81% more'). 1 - 27/49 = 0.449, so '45% fewer' is arithmetically correct."
+    },
+    {
+      "id": "c014",
+      "claim": "with two additional non-linearities per stack",
+      "sourceQuote": "First, we incorporate three non-linear",
+      "sourceLocator": "Sect. 2.3",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true,
+      "note": "Three rectifications instead of a single one = two additional. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c015",
+      "claim": "the modern notion of a \"backbone\" did not yet exist when this paper was written (Section 2.1)",
+      "location": "Architecture > Family & shape",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": null,
+      "note": "Sect. 2.1 says nothing about backbones; the historical claim is attributed to a section that does not contain it. Appendix B in fact uses the nets as pre-trained feature extractors for other tasks.",
+      "proposedFix": "Drop the sentence or remove the '(Section 2.1)' attribution.",
+      "resolution": null
+    },
+    {
+      "id": "c025",
+      "claim": "Trained on ILSVRC (approximately 1.2 million images, 1000 classes)",
+      "location": "Architecture > Training",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "is split into three sets: training (1.3M",
+      "sourceLocator": "Sect. 4 (Dataset)",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true,
+      "note": "Page says ~1.2M training images; VGG uses ILSVRC-2012 with 1.3M training images. The 1.2M figure is AlexNet's ('roughly 1.2 million training images', krizhevsky2012-alexnet Sect. 2), a different description of ILSVRC.",
+      "proposedFix": "Change to 'approximately 1.3 million training images, 1000 classes (ILSVRC-2012)'.",
+      "resolution": null
+    },
+    {
+      "id": "c032",
+      "claim": "Test: dense evaluation (FC → 1×1 conv) at scale Q",
+      "location": "sources.notes",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "the fully-connected layers are first converted to convolutional layers (the first FC layer to a 7 × 7",
+      "sourceLocator": "Sect. 3.2",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true,
+      "note": "Notes say FC → 1×1 conv; the paper converts the first FC to a 7×7 conv and only the last two to 1×1 (the body states this correctly).",
+      "proposedFix": "Write 'FC → 7×7 then 1×1 conv'.",
+      "resolution": null
+    },
+    {
+      "id": "c035",
+      "claim": "D top-5 8.1% at fixed S=[256;512] Q=384",
+      "location": "sources.notes",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "[256;512] 384 25.6 8.1",
+      "sourceLocator": "Table 3 (row D)",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true,
+      "note": "The 8.1% value is right, but S ∈ [256;512] is the scale-jittered (multi-scale) training regime, not a fixed S.",
+      "proposedFix": "Write 'at jittered S ∈ [256;512], Q=384'.",
+      "resolution": null
+    },
+    {
+      "id": "c037",
+      "claim": "On the ILSVRC-2014 test set: single VGG-16 post-submission 7.0% top-5 beats single GoogLeNet at 7.9%",
+      "location": "Architecture > Training; sources.notes ('§4.5 / Table 7: single VGG-16 7.0%')",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "achieves 7.1% error (model E, Table 5).",
+      "sourceLocator": "Sect. 4.4; Table 5; Table 7",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true,
+      "note": "The best single net (Table 7 '1 net, multi-crop & dense eval.' 24.4 / 7.1 / 7.0) is model E (VGG-19), matching Table 5's E multi-crop & dense row (24.4 / 7.1); D's best is 7.2 val. The 7.0% test number is therefore VGG-19's, not VGG-16's. The 7.9% GoogLeNet single-net comparison itself matches ('outperforming a single GoogLeNet by 0.9%').",
+      "proposedFix": "Replace 'single VGG-16' with 'single VGG-19 (config E)' or 'single VGG net'.",
+      "resolution": null
+    },
+    {
+      "id": "c038",
+      "claim": "the 7-net VGG ensemble achieves 7.3% top-5 (classification runner-up, localisation winner)",
+      "location": "Architecture > Training",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "box prediction layer, we use the ConvNet architecture D (Table 1), which contains 16 weight layers",
+      "sourceLocator": "Appendix A.1; Table 9; Table 10",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true,
+      "note": "7.3% with 7 nets is the classification submission (2nd place) — match. The localisation win (25.3% test) came from separate D-based localisation ConvNets with per-class bbox regression, fusion '256/256 and 384/352,384' (Table 9), not from the 7-net classification ensemble.",
+      "proposedFix": "Write '7.3% top-5 (classification runner-up); a separate D-based localisation net won the localisation track at 25.3% (Appendix A, Table 10)'.",
+      "resolution": null
+    },
+    {
+      "id": "c041",
+      "claim": "The three FC layers alone carry 122M of the 138M VGG-16 parameters",
+      "location": "Architecture > Complexity; Assessment > Limitations (first bullet)",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "the first two have 4096 channels each, the third performs 1000-",
+      "sourceLocator": "Sect. 2.1; Table 1; Table 2",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true,
+      "note": "FC weights+biases: 25088·4096+4096 = 102.76M, 4096·4096+4096 = 16.78M, 4096·1000+1000 = 4.10M; total 123.6M (conv layers 14.7M; sum 138.36M, consistent with Table 2's 138M). Page's 122M is off by ~1.6M.",
+      "proposedFix": "Change '122M' to '~124M' in both places.",
+      "resolution": null
+    },
+    {
+      "id": "c042",
+      "claim": "making inference memory-intensive (~4 GB GPU at float32 in dense-evaluation mode)",
+      "location": "Architecture > Complexity; Assessment > Limitations (first bullet)",
+      "verdict": "not-in-source",
+      "category": "figure",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": null,
+      "note": "No cached source gives a memory footprint; 138M float32 weights are ~0.55 GB, so 4 GB would depend on input size/batch, unspecified.",
+      "proposedFix": "Remove the ~4 GB figure or cite a source with the measurement conditions.",
+      "resolution": null
+    },
+    {
+      "id": "c044",
+      "claim": "PyTorch torchvision and Keras Applications are the widely used modern reimplementations",
+      "location": "Implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": null,
+      "note": "No cached source covers these repositories; needs the repos themselves.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c045",
+      "claim": "implementations[0]: pytorch/vision @ 336d36e, BSD-3-Clause, weights vgg16-397923af.pth BSD-3-Clause",
+      "location": "frontmatter implementations[]",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": null,
+      "note": "Repo/commit/licence/weights facts are not covered by any cached source.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c046",
+      "claim": "implementations[1]: keras-team/keras @ b7f0905, Apache-2.0, vgg16 weights Apache-2.0",
+      "location": "frontmatter implementations[]",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": null,
+      "note": "Repo/commit/licence/weights facts are not covered by any cached source.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c047",
+      "claim": "Established stacked 3 × 3 convolutions as the universal block primitive for deep CNN classifiers",
+      "location": "Assessment > Novelty (first bullet)",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": null,
+      "note": "Historical-impact claim; no cached source states it. The ResNet paper only says its plain baselines are 'mainly inspired by the philosophy of VGG nets'.",
+      "proposedFix": "Soften to 'popularised' and cite ResNet's design-rule statement, or remove.",
+      "resolution": null
+    },
+    {
+      "id": "c049",
+      "claim": "the first controlled depth ablation in the CNN literature",
+      "location": "Assessment > Novelty (second bullet)",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": null,
+      "note": "The paper makes no priority claim and itself cites earlier depth evidence: 'street number recognition, and showed that the increased depth led to better performance.' (Goodfellow et al. 2014, Sect. 2.3).",
+      "proposedFix": "Remove 'the first controlled depth ablation in the CNN literature'.",
+      "resolution": null
+    },
+    {
+      "id": "c050",
+      "claim": "Single VGG-16 achieves 7.0% top-5 test, surpassing single GoogLeNet at 7.9% — a direct model-count-controlled comparison at ILSVRC-2014 (Table 7)",
+      "location": "Assessment > Strengths (first bullet)",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "achieves 7.1% error (model E, Table 5).",
+      "sourceLocator": "Sect. 4.4; Table 7",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true,
+      "note": "Same as c037: the single net with 7.0% test is config E (VGG-19). Also both single-net numbers use heavy multi-crop evaluation (VGG 150 crops + dense, GoogLeNet 144 crops; szegedy2015 Table 3 reports 7.89% on validation), so 'model-count-controlled' is the only control.",
+      "proposedFix": "Replace 'Single VGG-16' with 'Single VGG-19 (config E)'.",
+      "resolution": null
+    },
+    {
+      "id": "c052",
+      "claim": "the 7-net VGG ensemble won the localisation challenge — evidence that the homogeneous 3 × 3 depth-scaling design generalises across recognition sub-tasks (Section 4.5, Table 7)",
+      "location": "Assessment > Strengths (second bullet)",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "we turn to the localisation task of the challenge, which we have won in 2014 with 25.3% error.",
+      "sourceLocator": "Appendix A; Tables 9–10",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true,
+      "note": "The localisation win used dedicated D-based localisation ConvNets (bbox regression, two-model fusion), described in Appendix A / Table 10, not the 7-net classification ensemble and not Sect. 4.5 / Table 7 (classification only).",
+      "proposedFix": "Write 'a D-based localisation ConvNet won the ILSVRC-2014 localisation challenge at 25.3% top-5 (Appendix A, Table 10)'.",
+      "resolution": null
+    },
+    {
+      "id": "c055",
+      "claim": "Architectural simplicity ... makes VGG the most-cited backbone in style-transfer, texture-synthesis, and perceptual-loss literature",
+      "location": "Assessment > Strengths (fourth bullet)",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": null,
+      "note": "No cached source discusses style transfer, texture synthesis or perceptual loss, nor citation counts. Appendix B mentions texture and material recognition only.",
+      "proposedFix": "Remove or cite a source; 'most-cited' needs evidence.",
+      "resolution": null
+    },
+    {
+      "id": "c056",
+      "claim": "Depth saturation at 16 layers: VGG-19 gives no improvement over VGG-16 (Table 3); the architecture cannot scale further without residual connections",
+      "location": "Assessment > Limitations (second bullet)",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "reaches 19 layers, but even deeper models might be beneficial for larger datasets.",
+      "sourceLocator": "Sect. 4.1; Table 3",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true,
+      "note": "The paper says error saturates when depth reaches 19 layers (not 16), and Table 3 shows E slightly better than D at jittered S ([256;512] 25.5/8.0 vs 25.6/8.1), worse at S=256 (9.0 vs 8.8). The ResNet paper supports plain-net degradation with depth (34-layer plain worse than 18-layer plain), but not a hard 16/19-layer ceiling.",
+      "proposedFix": "Write 'Depth saturates at 19 layers: VGG-19 is roughly on par with VGG-16 (Table 3); plain nets degrade at greater depth (ResNet §4.1)'.",
+      "resolution": null
+    },
+    {
+      "id": "c057",
+      "claim": "Superseded for practical classification by ResNet-50/101 and EfficientNet variants, which achieve lower error with 40–60% fewer parameters and faster inference",
+      "location": "Assessment > Limitations (third bullet)",
+      "verdict": "not-in-source",
+      "category": "figure",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "he2016-resnet",
+      "quoteVerified": null,
+      "note": "EfficientNet is not a cached source. ResNet reports FLOPs (ResNet-50 3.8, ResNet-101 7.6 billion vs VGG-16 15.3 billion), which supports lower complexity, but gives no parameter counts; the 40–60% figure is unsupported (commonly cited ResNet-50 parameter count would be ~80% fewer).",
+      "proposedFix": "Replace with the ResNet FLOPs comparison ('ResNet-152 at 11.3 vs VGG-16 at 15.3 billion FLOPs') or remove the percentage.",
+      "resolution": null
+    },
+    {
+      "id": "c058",
+      "claim": "The Gaussian-from-A initialisation scheme is fragile — it requires a pre-trained config A as a stepping stone; torchvision diverges, using Kaiming initialisation instead",
+      "location": "Assessment > Limitations (fourth bullet)",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "after the paper submission we found that it is possible to initialise the weights without pre-training",
+      "sourceLocator": "Sect. 3.1",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true,
+      "note": "The paper says pre-training from A is not required: 'by using the random initialisation procedure of Glorot & Bengio (2010)'. The torchvision Kaiming-init claim is not in any cached source.",
+      "proposedFix": "Write 'The original recipe seeded deeper nets from a trained config A; the authors later found Glorot initialisation removes the need for this (Section 3.1)'; drop the torchvision remark or cite the repo.",
+      "resolution": null
+    },
+    {
+      "id": "c061",
+      "claim": "§5 generalisation: VGG features transfer strongly to PASCAL VOC and other recognition tasks",
+      "location": "sources.notes",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "B G ENERALISATION OF V ERY D EEP F EATURES",
+      "sourceLocator": "Appendix B; Table 11",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true,
+      "note": "Content matches (Table 11: VOC-2007 89.3 mAP etc.), but it is Appendix B, not §5 (§5 is the Conclusion).",
+      "proposedFix": "Change '§5 generalisation' to 'App. B generalisation'.",
+      "resolution": null
+    },
+    {
+      "id": "c064",
+      "claim": "(DeepLab caution) later versions switched to ResNet/Xception",
+      "location": "frontmatter relations[1].caution",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": null,
+      "note": "The cached DeepLab paper (v2) adds ResNet-101 but keeps VGG-16 results; Xception (DeepLab v3+) is not in any cached source.",
+      "proposedFix": "Drop 'Xception' and 'switched'; see c063.",
+      "resolution": null
+    },
+    {
+      "id": "c065",
+      "claim": "relation extended_by resnet (confidence high); caution: ResNet reformulates VGG-style plain depth scaling: identity shortcuts let 152-layer nets train where 19-layer plain nets already plateau (ResNet §1, Fig. 1).",
+      "location": "frontmatter relations[2]",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "with 20-layer and 56-layer “plain” networks. The deeper network",
+      "sourceLocator": "he2016 Fig. 1 caption; Sect. 3.3",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true,
+      "note": "Type: ResNet positions VGG as the design inspiration of its plain baselines ('mainly inspired by the philosophy of VGG nets [40]'), adding shortcuts to a VGG-style plain net — extended_by is defensible, but ResNet is a different architecture that largely replaces VGG rather than 'the same method improved', so high confidence is not earned. Caution is wrong: ResNet Fig. 1 shows 20- vs 56-layer plain nets on CIFAR-10, and the ImageNet degradation is 34- vs 18-layer plain (Sect. 4.1); '19-layer plain nets already plateau' is VGG's own saturation remark, not ResNet §1/Fig. 1.",
+      "proposedFix": "Keep extended_by with confidence medium; caution: 'ResNet's plain baselines follow VGG design rules; identity shortcuts remove the degradation seen in deeper plain nets (ResNet Fig. 1, §4.1).'",
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The headline single-net (7.0%) and ensemble (6.8%, 7.3%) test errors depend on scale-jittered training plus multi-scale test evaluation with multi-crop and dense fusion (150 crops over 3 scales); single-scale errors are markedly higher (best D single-scale 8.1% top-5 val). The page presents the GoogLeNet comparison as a clean model-count-controlled result without this evaluation-protocol caveat.",
+      "location": "Architecture > Training; Assessment > Strengths (first bullet)",
+      "sourceQuote": "for a total of 150 crops over 3 scales",
+      "sourceLocator": "Sect. 3.2; Tables 5 and 7",
+      "sourceId": "simonyan2014-vgg",
+      "proposedFix": "Add '(multi-scale, multi-crop & dense evaluation)' to the 7.0% / 6.8% figures.",
+      "resolution": null
+    }
+  ],
+  "runNote": "batch 5, first pass"
+}

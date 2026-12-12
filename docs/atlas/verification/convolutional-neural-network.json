@@ -1,0 +1,752 @@
+{
+  "slug": "convolutional-neural-network",
+  "kind": "concept",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "77fb0a5e4d31285a39d82bb5fecf785ce5e0816978cd29d93387906034723502",
+  "sources": [
+    {
+      "id": "krizhevsky2012-alexnet",
+      "cacheFile": "docs/papers/.cache/krizhevsky2012-alexnet.txt",
+      "cacheHash": "2613bf983213acde6724396d8df9fd60bedbfd8064e2d8a1b54a1f0341ae8bf0"
+    },
+    {
+      "id": "krizhevsky2012-alexnet",
+      "cacheFile": "docs/papers/.cache/krizhevsky2012-alexnet.pdf",
+      "cacheHash": "90137160c57217953d5f61857e64ca58e85f06e1b13b4f475c918b1b582b9771"
+    },
+    {
+      "id": "simonyan2014-vgg",
+      "cacheFile": "docs/papers/.cache/simonyan2014-vgg.txt",
+      "cacheHash": "95308db2a3c2bd52d132f36d5c213c1519555a4f7f8709ee82004e602ddef132"
+    },
+    {
+      "id": "simonyan2014-vgg",
+      "cacheFile": "docs/papers/.cache/simonyan2014-vgg.html",
+      "cacheHash": "07218bf9de78cd51bd9410dcd7de4e4f72a5ed7e0836172e0ac735df81005df1"
+    },
+    {
+      "id": "simonyan2014-vgg",
+      "cacheFile": "docs/papers/.cache/simonyan2014-vgg.pdf",
+      "cacheHash": "83728f9efc21081792902b4c17a4657022d1e4a92ec81655c2427f4ef0755e50"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.txt",
+      "cacheHash": "0f1be1d5737f27511355591fc9e1aca3946715bc647b2e15b12f539d499b0257"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.html",
+      "cacheHash": "f985001547df5c5d0246c0bbf0e6f2a1c1ae9d44acd72fe790a67fb067bef998"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.pdf",
+      "cacheHash": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+    },
+    {
+      "id": "szegedy2015-inception",
+      "cacheFile": "docs/papers/.cache/szegedy2015-inception.txt",
+      "cacheHash": "9573377424b3f0119bb20c297c24cfbb820241df3710a65a27ca43902cf41534"
+    },
+    {
+      "id": "szegedy2015-inception",
+      "cacheFile": "docs/papers/.cache/szegedy2015-inception.html",
+      "cacheHash": "e78b8f8396ff2bea37384c5f83ff035b763e903a67610284bef00c4813ed96a9"
+    },
+    {
+      "id": "szegedy2015-inception",
+      "cacheFile": "docs/papers/.cache/szegedy2015-inception.pdf",
+      "cacheHash": "66a9f13f2635290ca3900a87a6548badbe8fba154a0478555a16e15a8c907c96"
+    },
+    {
+      "id": "ren2015-faster",
+      "cacheFile": "docs/papers/.cache/ren2015-faster.txt",
+      "cacheHash": "848e1f42b51a0e983dcd3f67ff6835f7f914bae0f1412af20a69e5495de34e97"
+    },
+    {
+      "id": "ren2015-faster",
+      "cacheFile": "docs/papers/.cache/ren2015-faster.html",
+      "cacheHash": "04e222eba934273d838cb506d3de27aa3a8a9660dcb86fcaa6f086835ccc5aa2"
+    },
+    {
+      "id": "ren2015-faster",
+      "cacheFile": "docs/papers/.cache/ren2015-faster.pdf",
+      "cacheHash": "f2630182ccfabd6fc89ac20270b4daf15a0ca849298a7db1e5d124ca443051f1"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.txt",
+      "cacheHash": "7652680b25a564c02929e53e135f221048e13a2f2a19d147863b62ac1d44f739"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.html",
+      "cacheHash": "52366eaf4615ec1ab098106cc1b37ee82b53d3120ea765752323b00c88d44589"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.pdf",
+      "cacheHash": "c6396bd8405157633a81da8d38bfd15fe8cf804d03fa37d7f0a022451149c372"
+    },
+    {
+      "id": "chen2018-deeplab",
+      "cacheFile": "docs/papers/.cache/chen2018-deeplab.txt",
+      "cacheHash": "f31bfe51d366222da6fed672464bc6c0b074a8e9c181cfcba5bfc053ce03fd80"
+    },
+    {
+      "id": "chen2018-deeplab",
+      "cacheFile": "docs/papers/.cache/chen2018-deeplab.html",
+      "cacheHash": "94a3c24c5efe5f193ab77b68365eb436ca662d4b2e66f8f475ef7c3a6f74d339"
+    },
+    {
+      "id": "chen2018-deeplab",
+      "cacheFile": "docs/papers/.cache/chen2018-deeplab.pdf",
+      "cacheHash": "b80b304869e8dbd0ce9505b4f874ca4b18dca354967348cd104aff62a6dcd25d"
+    },
+    {
+      "id": "ronneberger2015-unet",
+      "cacheFile": "docs/papers/.cache/ronneberger2015-unet.txt",
+      "cacheHash": "f0d38fda682da51d162fe8f591503674c28a7462de4d5979f0624575ad9d5290"
+    },
+    {
+      "id": "ronneberger2015-unet",
+      "cacheFile": "docs/papers/.cache/ronneberger2015-unet.pdf",
+      "cacheHash": "a3172b2124f38e260dc2c7ed968d87c31bc94dbc19a42a7ab3dcbd7534319c44"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 39,
+    "derived": 9,
+    "mismatch": 7,
+    "not-in-source": 9,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "A feed-forward network that builds a spatial hierarchy of learned features by alternating weight-shared convolution layers, pointwise nonlinearities, and spatial downsampling, trained end-to-end by backpropagation.",
+      "sourceQuote": "end-to-end by SGD with backpropagation",
+      "sourceLocator": "Sec. 1 Introduction",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "The distinguishing structural priors are weight sharing ... and local connectivity ... Together these priors cut free parameters ... relative to fully connected networks",
+      "sourceQuote": "much fewer connections and parameters and so they are easier to train",
+      "sourceLocator": "Sec. 1 Introduction",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "and encode the translation symmetry of natural images",
+      "sourceQuote": "about the nature of images (namely, stationarity of statistics and locality of pixel dependencies)",
+      "sourceLocator": "Sec. 1 Introduction",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "terminates with a global aggregation stage - global average pooling or fully connected layers",
+      "sourceQuote": "ends with a global average pooling layer and a 1000-way",
+      "sourceLocator": "Sec. 3.3 Network Architectures",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "The Rectified Linear Unit sigma(z) = max(0, z) is applied element-wise.",
+      "sourceQuote": "f (x) = max(0, x)",
+      "sourceLocator": "Sec. 3.1 ReLU Nonlinearity",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "AlexNet reports that, on CIFAR-10, ReLU networks reach 25% training error roughly six times faster than equivalent tanh networks.",
+      "sourceQuote": "training error rate on CIFAR-10 six times faster",
+      "sourceLocator": "Sec. 3.1, Figure 1 caption",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Max pooling selects the maximum activation in a z x z window slid with stride s; overlapping pooling (z=3, s=2) improves AlexNet's top-5 error by 0.3 points over non-overlapping pooling.",
+      "sourceQuote": "0.3%, respectively, as compared with the non-overlapping scheme s = 2, z = 2",
+      "sourceLocator": "Sec. 3.4 Overlapping Pooling",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Strided convolution is the alternative: a stride s > 1 downsamples and learns the aggregation in one step.",
+      "sourceQuote": "convolutional layers that have a stride of 2",
+      "sourceLocator": "Sec. 3.3 Plain Network",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "two stacked 3x3 convolutions cover a 5x5 field, three cover 7x7",
+      "sourceQuote": "3 × 3 conv. layers (without spatial pooling in between) has an effective receptive field of 5 × 5; three",
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "at parameter cost 27C^2 versus 49C^2 for one 7x7 layer",
+      "sourceQuote": "weights; at the same time, a single 7 × 7 conv. layer would require 72 C 2 = 49C 2 parameters, i.e.",
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "VGG uses exclusively 3x3 convolutions through 13-16 convolutional layers",
+      "sourceQuote": "(8 conv. and 3 FC layers) to 19 weight layers in the network E (16 conv. and 3 FC layers). The width",
+      "sourceLocator": "Sec. 2.2, Table 1",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "VGG-16: 138M parameters; VGG-19: 144M",
+      "sourceQuote": "Number of parameters       133       133    134    138    144",
+      "sourceLocator": "Table 2 (D = 138, E = 144)",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "showing that depth with small kernels beats shallower networks with larger kernels",
+      "sourceQuote": "a deep net with small filters outperforms a shallow net",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "A plain CNN suffers a degradation problem: adding layers beyond a critical depth raises training error even without overfitting.",
+      "sourceQuote": "such degradation is not caused by overﬁtting, and adding",
+      "sourceLocator": "Sec. 1 Introduction",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "On ImageNet a 34-layer plain network reaches 28.54% top-1 validation error against 27.94% for an 18-layer plain network.",
+      "sourceQuote": "Table 2. Top-1 error (%, 10-crop testing) on ImageNet validation.",
+      "sourceLocator": "Table 2",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "The cause is an optimisation barrier, not vanishing gradients - batch-normalised plain networks show healthy gradient norms yet still degrade.",
+      "sourceQuote": "backward propagated gradients exhibit healthy norms with",
+      "sourceLocator": "Sec. 4.1 Plain Networks",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "the block fits the residual F(x) = H(x) - x ... With matching dimensions, y = F(x, {W_i}) + x",
+      "sourceQuote": "y = F(x, {Wi }) + x.",
+      "sourceLocator": "Sec. 3.2, Eq. (1)",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "when resolution or channel count changes, a linear projection W_s is applied to the shortcut, y = F(x, {W_i}) + W_s x",
+      "sourceQuote": "y = F(x, {Wi }) + Ws x.",
+      "sourceLocator": "Sec. 3.2, Eq. (2)",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "If the identity is near-optimal, driving F toward zero is easier than fitting the identity through nonlinear layers.",
+      "sourceQuote": "the residual to zero than to ﬁt an identity mapping by a stack",
+      "sourceLocator": "Sec. 1 Introduction",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "ResNet-152 reaches 4.49% top-5 validation error as a single model",
+      "sourceQuote": "top-5 validation error of 4.49%",
+      "sourceLocator": "Sec. 4.1, Table 4",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "The Inception module runs four parallel branches on the same input - 1x1, 3x3, 5x5 convolutions and 3x3 max-pooling - and concatenates their outputs along the channel axis.",
+      "sourceQuote": "banks concatenated into a single output vector forming the",
+      "sourceLocator": "Sec. 4, Figure 2",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "1x1 convolutions are inserted as bottlenecks before the 3x3 and 5x5 branches",
+      "sourceQuote": "1×1 convolutions are used to compute reductions before",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "to 22 weight layers",
+      "sourceQuote": "The network is 22 layers deep when counting only layers",
+      "sourceLocator": "Sec. 5",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "roughly 12x fewer than AlexNet's 60M",
+      "sourceQuote": "times fewer parameters than the winning architecture of",
+      "sourceLocator": "Sec. 1 Introduction",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "In very deep plain networks even ReLU and batch normalisation leave an optimisation barrier - the degradation problem.",
+      "sourceQuote": "BN. So neither forward nor backward signals vanish. In",
+      "sourceLocator": "Sec. 4.1 Plain Networks",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Deep bottleneck ResNets depend on batch normalisation after each convolution and before activation",
+      "sourceQuote": "normalization (BN) [16] right after each convolution and",
+      "sourceLocator": "Sec. 3.4 Implementation",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "ResNet's 1x1-bottleneck design keeps ResNet-50 at 3.8B FLOPs and ResNet-152 at 11.3B, both below VGG-19's 19.6B.",
+      "sourceQuote": "has lower complexity than VGG-16/19 nets (15.3/19.6 bil-",
+      "sourceLocator": "Sec. 4.1; Table 1 FLOPs row",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "A 1x1 convolution reduces or expands the channel dimension ... forming the reduce/restore pair in the ResNet bottleneck.",
+      "sourceQuote": "are responsible for reducing and then increasing (restoring)",
+      "sourceLocator": "Sec. 4.1 Deeper Bottleneck Architectures",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "AlexNet's 60M parameters over ~1.2M images require heavy regularisation",
+      "sourceQuote": "Our neural network architecture has 60 million parameters.",
+      "sourceLocator": "Sec. 4 Reducing Overfitting",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "dropout at p = 0.5 in the first two fully connected layers",
+      "sourceQuote": "We use dropout in the first two fully-connected layers of Figure 2.",
+      "sourceLocator": "Sec. 4.2 Dropout",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "data augmentation (random crops, flips, PCA colour jitter) expanding the effective training set by a large factor",
+      "sourceQuote": "training set by a factor of 2048, though the resulting training examples are, of course, highly inter-",
+      "sourceLocator": "Sec. 4.1 Data Augmentation",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "AlexNet draws from N(0, 0.01^2)",
+      "sourceQuote": "We initialized the weights in each layer from a zero-mean Gaussian distribution with standard de-",
+      "sourceLocator": "Sec. 5 Details of learning",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "alexnet - 5 convolutional + 3 fully connected layers (60M parameters)",
+      "sourceQuote": "contains eight layers with weights; the first five are convolutional and the remaining three are fully-",
+      "sourceLocator": "Sec. 3.5",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "[googlenet] introduced the multi-branch block with 1x1 bottlenecks",
+      "sourceQuote": "critically, they are used mainly as dimension reduction mod-",
+      "sourceLocator": "Sec. 2 Related Work",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "[resnet] 18-152 layers with identity shortcuts; resolved the degradation problem and made very deep networks practical",
+      "sourceQuote": "is well addressed in this setting and we manage to obtain",
+      "sourceLocator": "Sec. 4.1 Residual Networks",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "faster-rcnn and mask-rcnn attach proposal and ROI heads to a CNN backbone",
+      "sourceQuote": "share convolutional layers with state-of-the-art object",
+      "sourceLocator": "Abstract",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "fcn-semantic-segmentation reinterprets VGG-16's fully connected layers as convolutions for dense prediction",
+      "sourceQuote": "We pick the VGG 16-layer net",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "deeplab-semantic-segmentation inserts atrous convolutions into the backbone",
+      "sourceQuote": "using atrous convolution to reduce the degree of signal downsampling",
+      "sourceLocator": "Fig. 1 caption",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "unet-segmentation pairs a contracting CNN encoder with a symmetric expanding decoder",
+      "sourceQuote": "context and a symmetric expanding path",
+      "sourceLocator": "Abstract",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c005",
+      "claim": "y_k = sigma( sum_{c=1}^{C} W_{k,c} * x_c + b_k ), where * denotes discrete 2-D cross-correlation, b_k is a learned scalar bias",
+      "sourceQuote": "which are convolved with the input at every pixel (with stride 1)",
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true,
+      "note": "No cited source writes the layer equation; it is standard textbook form. Checked: consistent with the explicit sum z_k(i,j) given later (no kernel flip, so cross-correlation is the right name). Correct."
+    },
+    {
+      "id": "c006",
+      "claim": "z_k(i,j) = sum_c sum_{p=0}^{h-1} sum_{q=0}^{w-1} W_{k,c}(p,q) x_c(i+p, j+q) + b_k",
+      "sourceQuote": "which are convolved with the input at every pixel (with stride 1)",
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true,
+      "note": "Textbook stride-1, unpadded cross-correlation; indices and sum ranges are consistent with an h x w kernel anchored at (i,j). Correct."
+    },
+    {
+      "id": "c007",
+      "claim": "one layer has K x C x h x w + K parameters - independent of the spatial size of the input",
+      "sourceQuote": "weights; at the same time, a single 7 × 7 conv. layer would require 72 C 2 = 49C 2 parameters, i.e.",
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true,
+      "note": "K filters, each C*h*w weights plus one bias: K*C*h*w + K. VGG uses the same count without biases (7^2 C^2 for K = C). Correct."
+    },
+    {
+      "id": "c011",
+      "claim": "Saturating units compress large activations and slow gradient flow; ReLU preserves gradient magnitude for positive pre-activations.",
+      "sourceQuote": "with gradient descent, these saturating nonlinearities",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true,
+      "note": "AlexNet states saturating units train much slower but gives no gradient explanation. The explanation is textbook calculus: tanh'(x) = 1 - tanh^2(x) -> 0 for large |x|; d/dz max(0,z) = 1 for z > 0. Correct."
+    },
+    {
+      "id": "c018",
+      "claim": "a 44% saving",
+      "sourceQuote": "81% more. This can be seen as imposing a regularisation on the 7 × 7 conv. filters, forcing them to",
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true,
+      "note": "1 - 27/49 = 22/49 = 44.9% (VGG states the converse, 49/27 = 1.81, '81% more'). 44% is a truncation; 45% is the rounded value. Essentially correct."
+    },
+    {
+      "id": "c033",
+      "claim": "a 1x1 convolution mixes C input channels into C' output channels per spatial position, a cheap dimension-reduction step",
+      "sourceQuote": "1×1 convolutions are used to compute reductions before",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true,
+      "note": "With h = w = 1 the layer equation reduces to a per-pixel linear map C -> C' (C*C' weights). Correct."
+    },
+    {
+      "id": "c034",
+      "claim": "GoogLeNet stacks 9 Inception modules",
+      "sourceQuote": "Table 1: GoogLeNet incarnation of the Inception architecture.",
+      "sourceLocator": "Table 1",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true,
+      "note": "Table 1 rows 3a, 3b, 4a-4e, 5a, 5b = 9 modules. Correct."
+    },
+    {
+      "id": "c036",
+      "claim": "with about 7M parameters",
+      "sourceQuote": "Table 1: GoogLeNet incarnation of the Inception architecture.",
+      "sourceLocator": "Table 1, params column",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true,
+      "note": "Paper does not state a total. Sum of Table 1 params column: 2.7K+112K+159K+380K+364K+437K+463K+580K+840K+1072K+1388K+1000K = 6.80M. 'About 7M' is correct."
+    },
+    {
+      "id": "c047",
+      "claim": "Stacking n layers of kernel size h at stride 1 yields an effective receptive field of side n(h-1)+1",
+      "sourceQuote": "3 × 3 conv. layers (without spatial pooling in between) has an effective receptive field of 5 × 5; three",
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true,
+      "note": "Each stride-1 layer adds h-1: n=2,h=3 -> 5; n=3 -> 7, matching VGG. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c003",
+      "claim": "cut free parameters by orders of magnitude relative to fully connected networks",
+      "location": "# Definition, para 1",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": null,
+      "note": "AlexNet says only 'much fewer connections and parameters'; no source quantifies the reduction as orders of magnitude.",
+      "proposedFix": "Say 'cut free parameters substantially' (AlexNet: 'much fewer connections and parameters'), or cite a source for the quantifier.",
+      "resolution": null
+    },
+    {
+      "id": "c012",
+      "claim": "Spatial downsampling reduces feature-map resolution, enlarges the effective receptive field of subsequent layers, and grants local translation invariance.",
+      "location": "# Mathematical Description / Spatial reduction",
+      "verdict": "not-in-source",
+      "category": "definition",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": null,
+      "note": "AlexNet describes pooling only as summarising 'the outputs of neighboring groups of neurons in the same kernel map'; no cited source states the local-translation-invariance or receptive-field-enlargement role. Textbook-true.",
+      "proposedFix": "Cite a source for the invariance claim or soften to the AlexNet description.",
+      "resolution": null
+    },
+    {
+      "id": "c015",
+      "claim": "A single h x h convolution covers a receptive field of area h^2; stacking layers multiplies it geometrically",
+      "location": "# Mathematical Description / Depth and the receptive field",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "3 × 3 conv. layers (without spatial pooling in between) has an effective receptive field of 5 × 5; three",
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true,
+      "note": "Page says stacking multiplies the field geometrically; at stride 1 the side grows linearly (3 -> 5 -> 7, +h-1 per layer), as VGG's own example and the page's later formula n(h-1)+1 show. Internal contradiction.",
+      "proposedFix": "'stacking stride-1 layers grows it linearly - two stacked 3x3 convolutions cover 5x5, three cover 7x7'.",
+      "resolution": null
+    },
+    {
+      "id": "c029",
+      "claim": "below VGG-19's 9.33%",
+      "location": "# The degradation problem and residual connections",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "VGG-16 [40]         28.07             9.33",
+      "sourceLocator": "Table 3",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true,
+      "note": "9.33% top-5 is VGG-16 (not VGG-19), measured by the ResNet authors with 10-crop testing in Table 3. The 4.49% ResNet-152 figure comes from Table 4, a different protocol; Table 4's single-model VGG entries are 8.43% (ILSVRC'14, test) and 7.1% (v5). The cross-table comparison is not like-for-like.",
+      "proposedFix": "'ResNet-152 reaches 5.71% top-5 (10-crop, Table 3) against VGG-16's 9.33%; its best single-model result is 4.49% (Table 4)'.",
+      "resolution": null
+    },
+    {
+      "id": "c030",
+      "claim": "and 3.57% as a six-model ensemble",
+      "location": "# The degradation problem and residual connections",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "combine six models of different depth to form an ensemble",
+      "sourceLocator": "Sec. 4.1, Table 5",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true,
+      "note": "The number 3.57% is right, but the sentence reads as a ResNet-152 validation figure. The source's ensemble has six models of different depth (only two of them 152-layer), and 3.57% is top-5 on the ImageNet test set.",
+      "proposedFix": "'...and a six-model ensemble of ResNets of different depths reaches 3.57% top-5 on the test set'.",
+      "resolution": null
+    },
+    {
+      "id": "c039",
+      "claim": "The residual shortcut y = F(x) + x propagates error to the input directly, bypassing suppression inside the block.",
+      "location": "# Numerical Concerns / Vanishing and exploding gradients",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "he2016-resnet",
+      "quoteVerified": null,
+      "note": "The cited ResNet paper argues the opposite emphasis (degradation is not a vanishing-gradient problem) and gives no gradient-propagation analysis of the shortcut; that argument is from He et al.'s later 'Identity Mappings in Deep Residual Networks', which is not cited.",
+      "proposedFix": "Cite the identity-mappings paper or drop the gradient-propagation sentence.",
+      "resolution": null
+    },
+    {
+      "id": "c041",
+      "claim": "without it they do not converge stably",
+      "location": "# Numerical Concerns / Batch normalisation",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "he2016-resnet",
+      "quoteVerified": null,
+      "note": "No ResNet experiment without BN on ImageNet; the paper only adopts BN.",
+      "proposedFix": "Remove, or cite a source that runs the ablation.",
+      "resolution": null
+    },
+    {
+      "id": "c042",
+      "claim": "Batch normalisation estimates per-channel statistics over mini-batches and is sensitive to batch size - small batches produce noisy statistics.",
+      "location": "# Numerical Concerns / Batch normalisation",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "he2016-resnet",
+      "quoteVerified": null,
+      "note": "None of the four cited sources describes BN's mechanics or batch-size sensitivity (the BN paper is not cited).",
+      "proposedFix": "Cite a BN / group-norm source or drop the sentence.",
+      "resolution": null
+    },
+    {
+      "id": "c043",
+      "claim": "VGG-16's 138M parameters include 122M in its three fully connected layers",
+      "location": "# Numerical Concerns / Parameter count versus depth",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "three Fully-Connected (FC) layers: the first two have 4096 channels each, the third performs 1000-",
+      "sourceLocator": "Sec. 2.1, Table 1",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true,
+      "note": "The paper gives no per-layer count. From its architecture (7x7x512 input to FC-4096, FC-4096, FC-1000): 25088*4096 + 4096*4096 + 4096*1000 = 102.76M + 16.78M + 4.10M = 123.6M weights (+9.2K biases), about 124M, not 122M.",
+      "proposedFix": "'include about 124M in its three fully connected layers'.",
+      "resolution": null
+    },
+    {
+      "id": "c044",
+      "claim": "[the FC layers are] the dominant source of overfitting risk and inference cost",
+      "location": "# Numerical Concerns / Parameter count versus depth",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "has lower complexity than VGG-16/19 nets (15.3/19.6 bil-",
+      "sourceLocator": "Sec. 4.1, 101/152-layer ResNets",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true,
+      "note": "The FC layers dominate parameters, not compute: they cost about 0.124B multiply-adds per image (one per weight) against VGG-16's 15.3B FLOPs, under 1%. The convolutional layers dominate inference cost. 'Overfitting risk' is not stated in any cited source.",
+      "proposedFix": "'...the dominant share of the parameter count (and of the memory footprint); compute is dominated by the convolutional layers'.",
+      "resolution": null
+    },
+    {
+      "id": "c048",
+      "claim": "each stride-2 pooling or convolution doubles the field of all subsequent layers",
+      "location": "# Numerical Concerns / Receptive-field growth",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "3 × 3 conv. layers (without spatial pooling in between) has an effective receptive field of 5 × 5; three",
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true,
+      "note": "A stride-2 layer doubles the receptive-field increment (the input-pixel spacing, or jump) that each later layer adds; it does not double the field. Example: 3x3 conv (RF 3), then 2x2/2 pool (RF 4), then 3x3 conv (RF 4 + 2*2 = 8). A second 3x3 conv without the pool would give 5.",
+      "proposedFix": "'each stride-2 pooling or convolution doubles the receptive-field growth per layer for all subsequent layers'.",
+      "resolution": null
+    },
+    {
+      "id": "c053",
+      "claim": "ResNet adopts He initialisation sigma^2 = 2/n derived for ReLU",
+      "location": "# Numerical Concerns / Overfitting",
+      "verdict": "not-in-source",
+      "category": "equation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "he2016-resnet",
+      "quoteVerified": null,
+      "note": "ResNet only says 'We initialize the weights as in [12]'. The formula 2/n and its ReLU derivation are in He et al. 2015 (PReLU), which is not a listed source.",
+      "proposedFix": "Keep 'ResNet initialises as in He et al. 2015' and cite that paper for 2/n, or drop the formula.",
+      "resolution": null
+    },
+    {
+      "id": "c054",
+      "claim": "[He initialisation is] critical for stable convergence of 50- to 152-layer networks",
+      "location": "# Numerical Concerns / Overfitting",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "he2016-resnet",
+      "quoteVerified": null,
+      "note": "No ablation of initialisation in the ResNet paper.",
+      "proposedFix": "Remove the 'critical for' clause.",
+      "resolution": null
+    },
+    {
+      "id": "c056",
+      "claim": "[AlexNet] introduced ReLU activations, overlapping max-pooling, and dropout",
+      "location": "# Where it appears, alexnet bullet",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "Following Nair and Hinton [20],",
+      "sourceLocator": "Sec. 3.1; Sec. 4.2",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true,
+      "note": "AlexNet credits ReLUs to Nair and Hinton [20] and calls dropout 'The recently-introduced technique, called \"dropout\" [10]'. Only overlapping pooling is presented as AlexNet's own departure from tradition. AlexNet popularised/adopted ReLU and dropout at scale; it did not introduce them.",
+      "proposedFix": "'adopted ReLU activations and dropout at ImageNet scale and introduced overlapping max-pooling'.",
+      "resolution": null
+    },
+    {
+      "id": "c057",
+      "claim": "and established GPU-trained deep CNNs as the dominant recognition paradigm",
+      "location": "# Where it appears, alexnet bullet",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": null,
+      "note": "A historical-impact claim; AlexNet itself reports GPU training and ILSVRC results but cannot state its own later dominance. Later sources (VGG, ResNet) cite it as the 2012 winner, not as establishing a paradigm.",
+      "proposedFix": "Soften to 'won ILSVRC-2012 with a GPU-trained deep CNN', or cite a source.",
+      "resolution": null
+    },
+    {
+      "id": "c058",
+      "claim": "[vgg] established the stacked 3x3 block as the canonical convolutional primitive",
+      "location": "# Where it appears, vgg bullet",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": null,
+      "note": "Impact claim not stated in any listed source (VGG argues for 3x3 stacks; ResNet adopts 3x3 'mostly' following VGG but does not call it canonical).",
+      "proposedFix": "Soften to 'argued for stacks of 3x3 kernels in place of larger kernels'.",
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "batch 5, first pass"
+}

@@ -1,0 +1,441 @@
+{
+  "slug": "non-maximum-suppression",
+  "kind": "concept",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "25e07c7d837ffd845ac7c2b318a79e2706df6c47f857aacbd690880a62952bad",
+  "sources": [
+    {
+      "id": "canny1986-edge",
+      "cacheFile": "docs/papers/.cache/canny1986-edge.txt",
+      "cacheHash": "265b7075e92a59967705a22f6b1009ac2939f1b036149bdb124c0e989ffad900"
+    },
+    {
+      "id": "canny1986-edge",
+      "cacheFile": "docs/papers/.cache/canny1986-edge.pdf",
+      "cacheHash": "2464c59390109588c4e505d66be833395290254d6e922e7a926912c88cb21c90"
+    },
+    {
+      "id": "harris1988-corner",
+      "cacheFile": "docs/papers/.cache/harris1988-corner.txt",
+      "cacheHash": "ef1cdbe8a7203e5ddf0e76c9ef41a632b302b6ca63ef5c0b8ec2fa8baa72b599"
+    },
+    {
+      "id": "harris1988-corner",
+      "cacheFile": "docs/papers/.cache/harris1988-corner.pdf",
+      "cacheHash": "bcb99d041482940429b81fe7fa832670dc94099fb4eb8f9dad481b9b62842b0b"
+    },
+    {
+      "id": "rosten2006-fast",
+      "cacheFile": "docs/papers/.cache/rosten2006-fast.txt",
+      "cacheHash": "1ea1d4ea513eb986208db2131d120287595e6ab3d78b95b5780278381ee801dc"
+    },
+    {
+      "id": "rosten2006-fast",
+      "cacheFile": "docs/papers/.cache/rosten2006-fast.pdf",
+      "cacheHash": "40886d4bd0993a48d46ee2e72312b9b79e8e1507ba6120cbe7fcb8d6d00a871c"
+    },
+    {
+      "id": "redmon2016-yolo",
+      "cacheFile": "docs/papers/.cache/redmon2016-yolo.txt",
+      "cacheHash": "ac268d16afecea9fc296bf64207e133f17f8dc51e63ed8c0bc544ccef2f8eb92"
+    },
+    {
+      "id": "redmon2016-yolo",
+      "cacheFile": "docs/papers/.cache/redmon2016-yolo.html",
+      "cacheHash": "5d5f328cabf5fe1b74ff645a5744f8608572e4c19c9e0b9f0a8153996927abf5"
+    },
+    {
+      "id": "redmon2016-yolo",
+      "cacheFile": "docs/papers/.cache/redmon2016-yolo.pdf",
+      "cacheHash": "956d7ab934fac9fcf157a4bddd32b42303ca1087993c005534cd4a1e93e8c940"
+    },
+    {
+      "id": "shi-tomasi1994-features",
+      "cacheFile": "docs/papers/.cache/shi-tomasi1994-features.txt",
+      "cacheHash": "e8bc40e60ed5fe899ee30ac13e981c81ee28fe0a9a3cba8dee5534769d45562f"
+    },
+    {
+      "id": "shi-tomasi1994-features",
+      "cacheFile": "docs/papers/.cache/shi-tomasi1994-features.pdf",
+      "cacheHash": "644976855e1176f73d0b96a6684e80d8260b80cb8119b841b474a8057e368e6b"
+    },
+    {
+      "id": "loy2003-frst",
+      "cacheFile": "docs/papers/.cache/loy2003-frst.txt",
+      "cacheHash": "321f1dfae84a38e5d818c45d66a2b7a3da949112bb194fd1647d0837ab1a1010",
+      "reason": "source_version_mismatch: cache is the ECCV 2002 conference paper 'A Fast Radial Symmetry Transform for Detecting Points of Interest'; index cites the TPAMI 2003 journal paper 'Fast radial symmetry for detecting points of interest'"
+    },
+    {
+      "id": "loy2003-frst",
+      "cacheFile": "docs/papers/.cache/loy2003-frst.pdf",
+      "cacheHash": "cff858802fb3d2f52e5a798b2c86eaacaf6db8c68c8fb669e7f5647136860b28",
+      "reason": "source_version_mismatch: cache is the ECCV 2002 conference paper 'A Fast Radial Symmetry Transform for Detecting Points of Interest'; index cites the TPAMI 2003 journal paper 'Fast radial symmetry for detecting points of interest'"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 11,
+    "derived": 1,
+    "mismatch": 6,
+    "not-in-source": 11,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Harris corner detection applies this over an 8-connected neighbourhood (n = 3) ... only pixels with R > 0 that are local maxima are kept as corners.",
+      "sourceQuote": "selected as a nominated corner pixel if its response is an 8-",
+      "sourceLocator": "Corner/Edge Response Function, p.150",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "R = det(M) - k tr(M)^2 (signed Harris response)",
+      "sourceQuote": "R = Det - k Tr 2",
+      "sourceLocator": "Corner/Edge Response Function, p.149",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "FAST corner detection applies the same 3x3 rule to its corner score V ... to resolve the adjacent-corner clustering the segment test alone cannot suppress",
+      "sourceQuote": "non-maximal suppression applied to this to remove corners which have an adja-",
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "without it, multiple pixels around one geometric corner all pass the criterion",
+      "sourceQuote": "4. Multiple features are detected adjacent to one another.",
+      "sourceLocator": "Sec. 2.1, weakness 4",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Canny's edge detector suppresses along the gradient direction ... the unit gradient direction n = grad(G*I)/|grad(G*I)|",
+      "sourceQuote": "known a priori, we can form a good estimate of it from",
+      "sourceLocator": "Sec. VII, Eq. (46)",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "p is retained iff |grad(G*I)(p)| >= |grad(G*I)(p ± n)| (local maximum of gradient magnitude along n)",
+      "sourceQuote": "An edge point is defined to be a local maximum (in the",
+      "sourceLocator": "Sec. VII, Eqs. (47)-(48)",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "IoU(b*, b_j) = |b* ∩ b_j| / |b* ∪ b_j|",
+      "sourceQuote": "intersection over union (IOU) between the predicted box",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "YOLO reports a 2–3% mAP gain from this step",
+      "sourceQuote": "non-maximal suppression adds 2-",
+      "sourceLocator": "Sec. 2.3 Inference",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Non-maximum suppression is a post-processing step shared across gradient-based, intensity-comparison, and learned detectors",
+      "sourceQuote": "value (and are locally maximal) are then retained.",
+      "sourceLocator": "Sec. 1.1",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Canny named the step nonmaximum suppression; edge strength = |grad(G*I)|",
+      "sourceQuote": "When nonmaximum suppression is applied to this rough",
+      "sourceLocator": "Sec. VII",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Ref 1: J. Canny, IEEE TPAMI 8(6):679–698, 1986",
+      "sourceQuote": "VOL. PAMI-8, NO. 6, NOVEMBER 1986",
+      "sourceLocator": "p.679 header",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c026",
+      "claim": "because that response [min(lambda1, lambda2)] is non-negative everywhere, no sign gating is needed",
+      "sourceQuote": "we accept a window if",
+      "sourceLocator": "Sec. 4, Eq. (8)",
+      "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": true,
+      "note": "Z is a sum of gradient outer products, so it is positive semidefinite and min eigenvalue >= 0: correct. The paper nonetheless gates by a threshold lambda."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c004",
+      "claim": "corner score V — the largest threshold for which the pixel still passes the segment test",
+      "location": "Mathematical Description / Grid suppression",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "Definitions 1 and 2 are very highly quantised measures, and many pixels share",
+      "sourceLocator": "Sec. 2.3, Eq. (8)",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true,
+      "note": "Page defines V as the maximum t for which p is still a corner (the paper's definition 2). The paper rejects definitions 1 and 2 as too quantised and uses a modified version of definition 3: V = max(sum_{bright}|I_{p->x} - I_p| - t, sum_{dark}|I_p - I_{p->x}| - t) (Eq. 8), a sum of absolute differences over the arc pixels minus t.",
+      "proposedFix": "Replace with: 'its corner score V — the larger of the summed absolute intensity differences (minus t) between the centre and the bright or dark arc pixels (Rosten & Drummond 2006, Eq. 8)'.",
+      "resolution": null
+    },
+    {
+      "id": "c008",
+      "claim": "This is equivalent to locating zero-crossings of the directional second derivative of the smoothed image along n.",
+      "location": "Mathematical Description / Gradient-direction suppression",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "The operator (47) actually locates either maxima or",
+      "sourceLocator": "Sec. VII, after Eq. (47)",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true,
+      "note": "Canny states the zero-crossing operator (47) locates either maxima OR minima of the directional derivative; the zero-crossings are equivalent to the local-maximum test only when restricted to maxima (and above an edge-strength threshold). 'Equivalent' overstates it.",
+      "proposedFix": "'This corresponds to the zero-crossings of the directional second derivative along n at which the gradient magnitude is maximal (zero-crossings alone also mark minima; Canny 1986, Sec. VII).'",
+      "resolution": null
+    },
+    {
+      "id": "c009",
+      "claim": "Canny NMS thins the gradient ridge to a one-pixel-wide edge map",
+      "location": "Mathematical Description / Gradient-direction suppression; Where it appears (canny-edge-detector)",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Canny names 'nonmaximum suppression' but the cached text never states that it yields one-pixel-wide edges (no 'thin' in Canny). Common textbook description, unsourced here.",
+      "proposedFix": "Cite a source or soften to 'thinning the gradient ridge'.",
+      "resolution": null
+    },
+    {
+      "id": "c010",
+      "claim": "n is typically quantised to one of four or eight cardinal directions and the two neighbours compared directly; sub-pixel implementations bilinearly interpolate the gradient-magnitude map along n",
+      "location": "Mathematical Description / Gradient-direction suppression",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Canny 1986 contains no direction quantisation or interpolation scheme (no 'quantiz'/'interpol' in the cache). Implementation convention.",
+      "proposedFix": "Attribute explicitly as an implementation convention.",
+      "resolution": null
+    },
+    {
+      "id": "c011",
+      "claim": "Greedy suppression: sort by score descending; keep highest b*, discard every box with IoU(b*, b_j) > theta_NMS; repeat",
+      "location": "Mathematical Description / Greedy overlap-based suppression",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "YOLO (the only object-detection source) says NMS fixes multiple detections but never specifies the greedy procedure or an IoU threshold.",
+      "proposedFix": "Cite a source that defines greedy IoU NMS, or present it as the standard implementation convention.",
+      "resolution": null
+    },
+    {
+      "id": "c013",
+      "claim": "The procedure is a heuristic — not a globally optimal non-overlapping subset — and runs in O(N^2) in the number of candidates.",
+      "location": "Mathematical Description / Greedy overlap-based suppression",
+      "verdict": "not-in-source",
+      "category": "derivation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Correct as textbook reasoning (each kept box compared to all remaining: worst case N(N-1)/2 IoU evaluations), but no listed source states it.",
+      "proposedFix": "Keep as derived reasoning or cite.",
+      "resolution": null
+    },
+    {
+      "id": "c014",
+      "claim": "YOLO applies it per class at inference time",
+      "location": "Mathematical Description / Greedy; Where it appears (yolo-v1)",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": null,
+      "note": "YOLO Sec. 2.3 says only 'Non-maximal suppression can be used to fix these multiple detections'; no per-class statement.",
+      "proposedFix": "Drop 'per class'.",
+      "resolution": null
+    },
+    {
+      "id": "c016",
+      "claim": "on PASCAL VOC 2007",
+      "location": "Mathematical Description / Greedy overlap-based suppression",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": null,
+      "note": "Sec. 2.3 mentions PASCAL VOC (98 boxes per image) but gives the 2-3% figure with no dataset/year; 'VOC 2007' is not stated.",
+      "proposedFix": "Write 'reports that NMS adds 2-3% mAP' without the dataset year.",
+      "resolution": null
+    },
+    {
+      "id": "c017",
+      "claim": "All three [instantiations] satisfy the single suppression rule above (retain p iff R(p) >= R(q) for all q in N(p)); summary: 'discarding every element that is not strongest in its neighbourhood'",
+      "location": "Definition, para after definition box; frontmatter summary",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "Non-maximal suppression can be used to fix these",
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true,
+      "note": "Not true for the greedy overlap procedure the page itself describes: with scores A>B>C, IoU(A,B) and IoU(B,C) above threshold but IoU(A,C) below, greedy keeps A and C, yet C is not >= its overlapping neighbour B. Greedy NMS is sequential, not the pointwise rule. No source states the unification.",
+      "proposedFix": "Say the grid and directional forms satisfy the rule exactly; greedy overlap suppression is a sequential approximation of it.",
+      "resolution": null
+    },
+    {
+      "id": "c018",
+      "claim": "Ties: implementations break ties ... by using strict inequality, which keeps only the first pixel of a tied set",
+      "location": "Numerical Concerns / Tie-breaking",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Arithmetic check: under strict inequality R(p) > R(q) for all neighbours, neither pixel of a tied pair survives (the page's own Plateau paragraph says '>' retains none). Keeping only the first pixel needs an asymmetric rule (e.g. > against earlier neighbours, >= against later ones). No source covers tie-breaking.",
+      "proposedFix": "'... or by an asymmetric comparison (strict against earlier neighbours in scan order) that keeps only the first pixel; plain strict inequality keeps none.'",
+      "resolution": null
+    },
+    {
+      "id": "c019",
+      "claim": "The 3x3 neighbourhood used by corner detectors is aggressive but still admits multiple corners from a single junction when the response map has a broad plateau",
+      "location": "Numerical Concerns / Window size",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "No source discusses this; also 3x3 is the smallest (least aggressive) suppression window.",
+      "proposedFix": "Remove 'aggressive' or cite.",
+      "resolution": null
+    },
+    {
+      "id": "c020",
+      "claim": "quantising n introduces a localisation bias of up to 22.5° (8-direction quantisation) proportional to edge curvature; bilinear interpolation reduces the bias to sub-pixel levels",
+      "location": "Numerical Concerns / Interpolation",
+      "verdict": "not-in-source",
+      "category": "derivation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "22.5° is the correct maximum ANGULAR error of 45°-spaced direction bins (half of 45°), but it is a direction error, not a localisation bias; 'proportional to edge curvature' and the interpolation claim are unsourced (Canny has no quantisation).",
+      "proposedFix": "'Quantising n to 45° bins introduces an angular error of up to 22.5°' and drop the curvature claim, or cite.",
+      "resolution": null
+    },
+    {
+      "id": "c021",
+      "claim": "A lower theta_NMS suppresses more boxes — higher precision, lower recall in crowded scenes; PASCAL VOC practice uses theta_NMS ≈ 0.5; soft-suppression variants",
+      "location": "Numerical Concerns / IoU threshold",
+      "verdict": "not-in-source",
+      "category": "constant",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": null,
+      "note": "YOLO gives no NMS threshold. Its IoU > .5 is the evaluation criterion for a correct detection (Sec. 4.2 error analysis), not an NMS threshold. Soft-NMS is not in any listed source.",
+      "proposedFix": "Drop the 0.5 'PASCAL VOC practice' figure or cite a source that uses it as an NMS threshold.",
+      "resolution": null
+    },
+    {
+      "id": "c022",
+      "claim": "Grid suppression with >= retains all plateau pixels; with > it retains none",
+      "location": "Numerical Concerns / Plateau handling",
+      "verdict": "unverifiable",
+      "category": "derivation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Downgraded from derived by the orchestrator check (derived verdict carried no quote). Correct by definition: on a plateau every pixel equals its plateau neighbours, so >= holds for all and > fails for all (interior). No source input; textbook.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c023",
+      "claim": "morphological thinning after suppression, or a strict criterion with a small additive margin, is the usual mitigation",
+      "location": "Numerical Concerns / Plateau handling",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Unsourced.",
+      "proposedFix": "Cite or attribute as implementation practice.",
+      "resolution": null
+    },
+    {
+      "id": "c024",
+      "claim": "Zero-padding the response map suppresses responses within floor(n/2) pixels of the border; mirror- or replicate-padding avoids this",
+      "location": "Numerical Concerns / Border effects",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Arithmetic check: for a positive response (Harris R > 0, FAST V, min eigenvalue) the padded zeros are below R(p), so zero-padding does NOT suppress border responses; it lets them win against the padding. Border suppression comes from skipping the border band, not from zero-padding. Unsourced in any case.",
+      "proposedFix": "'Skipping the border band discards responses within floor(n/2) pixels of the edge; zero-padding instead compares border pixels against zeros, which positive responses always beat.'",
+      "resolution": null
+    },
+    {
+      "id": "c025",
+      "claim": "shi-tomasi-corner-detector — identical 3x3 grid suppression on min(lambda1, lambda2)",
+      "location": "Where it appears",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "no two feature windows can overlap in the",
+      "sourceLocator": "Sec. 4 (Eq. 8) and Sec. 7 (Figure 11)",
+      "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": true,
+      "note": "Shi & Tomasi accept a window if min(lambda1, lambda2) > lambda (a threshold, Eq. 8) and, in the experiments, impose that no two feature windows overlap. The paper describes no 3x3 local-maximum suppression.",
+      "proposedFix": "'... thresholding min(lambda1, lambda2) > lambda with a non-overlapping-window constraint (Shi & Tomasi 1994); 3x3 suppression is a common implementation addition.'",
+      "resolution": null
+    },
+    {
+      "id": "c027",
+      "claim": "loy-fast-radial-symmetry — grid suppression on the radial-symmetry accumulator, retaining local maxima at the expected radius of the symmetric structure",
+      "location": "Where it appears",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "loy2003-frst",
+      "quoteVerified": null,
+      "note": "The cached FRST paper never describes local-maximum suppression of its own output; the only local-maximum mention is the Sela & Levine comparison step ('the final step, which involved identifying local maximums in the output as points of interest, has been omitted'). Judged against the cached ECCV 2002 version (see source_issues).",
+      "proposedFix": "Remove the bullet or cite a source that applies NMS to the FRST output.",
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "Batch 10: first pass"
+}

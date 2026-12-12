@@ -1,0 +1,1130 @@
+{
+  "slug": "chessboard-x-corner-detection",
+  "kind": "concept",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "1d13b794db4587316168c886583091ce02dd8d288df0d981215c4115b1190442",
+  "sources": [
+    {
+      "id": "bennett2013-chess",
+      "cacheFile": "docs/papers/.cache/bennett2013-chess.txt",
+      "cacheHash": "60cd7f8fee2ef2c139cf857d4062bad209bcf3f43f65cef5700c4606421fe544"
+    },
+    {
+      "id": "bennett2013-chess",
+      "cacheFile": "docs/papers/.cache/bennett2013-chess.html",
+      "cacheHash": "a6c236a751150554c4a97dd2aa4049c6553c98859c990c32a5f405c266b8ad77"
+    },
+    {
+      "id": "bennett2013-chess",
+      "cacheFile": "docs/papers/.cache/bennett2013-chess.pdf",
+      "cacheHash": "5232a8c6d0923cb73a46b5d297307679832cc9a0b8abeffd99da65b0acf9f482"
+    },
+    {
+      "id": "placht2014-rochade",
+      "cacheFile": "docs/papers/.cache/placht2014-rochade.txt",
+      "cacheHash": "a1bf62904951c87cafa8ea60716e1c087ef6c444ab24783f0e966027f83535ae"
+    },
+    {
+      "id": "placht2014-rochade",
+      "cacheFile": "docs/papers/.cache/placht2014-rochade.pdf",
+      "cacheHash": "e728d43008d9cd5b07e0e0e51c623aee72e20151c7a0d4d5d630de981a5c8b56"
+    },
+    {
+      "id": "fuersattel2016-ocpad",
+      "cacheFile": "docs/papers/.cache/fuersattel2016-ocpad.txt",
+      "cacheHash": "d2973fa12831e572be8fbdc3f77dba744cae5940f57196a64c339b7bf9764659"
+    },
+    {
+      "id": "fuersattel2016-ocpad",
+      "cacheFile": "docs/papers/.cache/fuersattel2016-ocpad.pdf",
+      "cacheHash": "e4f2bed7baf4c468ce4a9ab26d3c0b36c95bc0051be22269e068e3a52588fd07"
+    },
+    {
+      "id": "donne2016-mate",
+      "cacheFile": null,
+      "cacheHash": null,
+      "reason": "no cache file present (expected docs/papers/.cache/donne2016-mate.txt, docs/papers/.cache/donne2016-mate.pdf); missing_cache: No .txt/.pdf cached. MATE-specific claims (subsampled output, 'first learned detector') are unverifiable. The 3-conv layers, parameter count and bibliographic details were checked against the CCDN and Abeles caches."
+    },
+    {
+      "id": "abeles2021-pyramidal",
+      "cacheFile": "docs/papers/.cache/abeles2021-pyramidal.txt",
+      "cacheHash": "391e084826cfb212a2c8daebf890138d043597f7fc144404d6ddfac49648813e",
+      "reason": "source_version_mismatch: Cache is arXiv 2110.13793v1, so the page's 'IEEE ICCAR' venue cannot be confirmed from it. The content is the same work."
+    },
+    {
+      "id": "abeles2021-pyramidal",
+      "cacheFile": "docs/papers/.cache/abeles2021-pyramidal.html",
+      "cacheHash": "504a447ab88e2e8ef4ce2d0d9f9f53be2cf7ebffebe796ab4e422bf025464e57",
+      "reason": "source_version_mismatch: Cache is arXiv 2110.13793v1, so the page's 'IEEE ICCAR' venue cannot be confirmed from it. The content is the same work."
+    },
+    {
+      "id": "abeles2021-pyramidal",
+      "cacheFile": "docs/papers/.cache/abeles2021-pyramidal.pdf",
+      "cacheHash": "828b2333421935e6a65f1396207c13c401a8c38b1ea1c6d5cbc5faf8a05e1b13",
+      "reason": "source_version_mismatch: Cache is arXiv 2110.13793v1, so the page's 'IEEE ICCAR' venue cannot be confirmed from it. The content is the same work."
+    },
+    {
+      "id": "geiger2012-automatic",
+      "cacheFile": "docs/papers/.cache/geiger2012-automatic.txt",
+      "cacheHash": "f8fea160596dcabf8346265d26257be935c4934c7dd4d8711583e06ef4c101e2"
+    },
+    {
+      "id": "geiger2012-automatic",
+      "cacheFile": "docs/papers/.cache/geiger2012-automatic.pdf",
+      "cacheHash": "f7a360e85217c16a9cd2def85298ee61515f87768d47dda590180c7f6212ea0e"
+    },
+    {
+      "id": "laureano2013-topological",
+      "cacheFile": "docs/papers/.cache/laureano2013-topological.txt",
+      "cacheHash": "5279f414878d5434acfc23128f02acde7d2b62ab16259b5856e38170fdf5dfa4"
+    },
+    {
+      "id": "laureano2013-topological",
+      "cacheFile": "docs/papers/.cache/laureano2013-topological.pdf",
+      "cacheHash": "1dbbcef4dad9b24eea8828a0ce35eb3924c5acf92d8a52c1b3843ff132961067"
+    },
+    {
+      "id": "shu2009-topological",
+      "cacheFile": "docs/papers/.cache/shu2009-topological.txt",
+      "cacheHash": "c24e05ed714bd767db3dc679205de59921521476289e6dec32554acf15077c0a"
+    },
+    {
+      "id": "shu2009-topological",
+      "cacheFile": "docs/papers/.cache/shu2009-topological.pdf",
+      "cacheHash": "16dc4628f3ca5d1d6360353332e1def0b5816d25b3538b9b1a876f2bd16426b2"
+    },
+    {
+      "id": "duda2018-accurate",
+      "cacheFile": "docs/papers/.cache/duda2018-accurate.txt",
+      "cacheHash": "1940da37e8c90fae58bf891e24afc33852d1918429dbb446a86a1a08b2962546"
+    },
+    {
+      "id": "duda2018-accurate",
+      "cacheFile": "docs/papers/.cache/duda2018-accurate.pdf",
+      "cacheHash": "5fcb0624f67d4ed802433541c006180f81401524e2ee56861de3708ab2d407b7"
+    },
+    {
+      "id": "chen2023-ccdn",
+      "cacheFile": "docs/papers/.cache/chen2023-ccdn.txt",
+      "cacheHash": "be67ad776053ec1d9d24eb1a9c3f65491cd028f1cfffc281973970e4f4d5c0bb"
+    },
+    {
+      "id": "chen2023-ccdn",
+      "cacheFile": "docs/papers/.cache/chen2023-ccdn.html",
+      "cacheHash": "840eec2e06a29fe827f9d161da6d986805185942e18bd92d99d6b4948e21126c"
+    },
+    {
+      "id": "chen2023-ccdn",
+      "cacheFile": "docs/papers/.cache/chen2023-ccdn.pdf",
+      "cacheHash": "c8e6ec92afc229cac2f925b2e0b3695f255c92700980964d8eab13a4db20363f"
+    },
+    {
+      "id": "zhang2022-learning-based",
+      "cacheFile": "docs/papers/.cache/zhang2022-learning-based.txt",
+      "cacheHash": "f4fe39841ebd4d4441629c4f011be8e6b032a821c98995d062668825e1263d04",
+      "reason": "source_version_mismatch: Cache is arXiv 2202.00158v3 (29 Apr 2023), titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'. The index and page cite the RA-L 2022 title 'Learning-Based Distortion Correction and Feature Detection for High Precision and Robust Camera Calibration'."
+    },
+    {
+      "id": "zhang2022-learning-based",
+      "cacheFile": "docs/papers/.cache/zhang2022-learning-based.html",
+      "cacheHash": "02ade306cb75cb3cbe9268e448fccacedbaa147a45089affc0edf38c313588db",
+      "reason": "source_version_mismatch: Cache is arXiv 2202.00158v3 (29 Apr 2023), titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'. The index and page cite the RA-L 2022 title 'Learning-Based Distortion Correction and Feature Detection for High Precision and Robust Camera Calibration'."
+    },
+    {
+      "id": "zhang2022-learning-based",
+      "cacheFile": "docs/papers/.cache/zhang2022-learning-based.pdf",
+      "cacheHash": "8c65cd0aae1005e34500d0bfaa8ebf0031214357ccac6f6c959217bcf44ef0a5",
+      "reason": "source_version_mismatch: Cache is arXiv 2202.00158v3 (29 Apr 2023), titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'. The index and page cite the RA-L 2022 title 'Learning-Based Distortion Correction and Feature Detection for High Precision and Robust Camera Calibration'."
+    },
+    {
+      "id": "stelldinger2024-puzzleboard",
+      "cacheFile": "docs/papers/.cache/stelldinger2024-puzzleboard.txt",
+      "cacheHash": "6ebf221e7a00d83841e9f3b8d4a6e7c6c762e75bd7ffc51bee4ba642b3ce7c25"
+    },
+    {
+      "id": "stelldinger2024-puzzleboard",
+      "cacheFile": "docs/papers/.cache/stelldinger2024-puzzleboard.html",
+      "cacheHash": "ba8245334044872671d9672237109f6ffd53419c7cb8ed41ff3c5f31546d55f2"
+    },
+    {
+      "id": "stelldinger2024-puzzleboard",
+      "cacheFile": "docs/papers/.cache/stelldinger2024-puzzleboard.pdf",
+      "cacheHash": "25082af1e67201bdcf77921093681460fe333dcfcd3ffea660941bc1325a93a9"
+    },
+    {
+      "id": "hillen2023-enhanced",
+      "cacheFile": "docs/papers/.cache/hillen2023-enhanced.txt",
+      "cacheHash": "4fb013c5fdb17739e5bfdeb91e5fa8456c8eb84ac7380efda13d7ba1ab6d153c"
+    },
+    {
+      "id": "hillen2023-enhanced",
+      "cacheFile": "docs/papers/.cache/hillen2023-enhanced.pdf",
+      "cacheHash": "e8ed6850497a7654e81ca43904838786c8346f362718a481f19e1678569bd9e7"
+    },
+    {
+      "id": "yang2018-sub-pixel",
+      "cacheFile": "docs/papers/.cache/yang2018-sub-pixel.txt",
+      "cacheHash": "1840c810b58f64df2b91a4cde9291ab7677f4fe059723e93a0ab5ccc0dcba21f"
+    },
+    {
+      "id": "yang2018-sub-pixel",
+      "cacheFile": "docs/papers/.cache/yang2018-sub-pixel.pdf",
+      "cacheHash": "9563ec620af99f4d2ece692ba4f53eb44ef434b03b574c64c04dc097be079c49"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 50,
+    "derived": 0,
+    "mismatch": 16,
+    "not-in-source": 19,
+    "unverifiable": 2
+  },
+  "matches": [
+    {
+      "id": "c002",
+      "claim": "A chessboard X-corner is the saddle point at the meeting of four square cells ... two bright quadrants opposite two dark quadrants.",
+      "sourceQuote": "a saddle point in the image [6]. However, as such a detector gives many false",
+      "sourceLocator": "PuzzleBoard §4.1",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "practical images suffer from defocus and motion blur, severe perspective and lens distortion, partial occlusion, glare, low contrast in multispectral or thermal-IR captures, and background clutter",
+      "sourceQuote": "resolution images, focus/motion blur, harsh lighting conditions,",
+      "sourceLocator": "Abeles abstract",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Hessian saddle response ($S = I_{xy}^2 - I_{xx}I_{yy}$)",
+      "sourceQuote": "\\displaystyle f_{xy}^{2}-f_{xx}f_{yy}-k(f_{xx}+f_{yy})^{2}\\mathrm{.}",
+      "sourceLocator": "PuzzleBoard §4.1 (html alttext)",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "the four-quadrant convolution likelihood (Geiger)",
+      "sourceQuote": "four filter kernels {A, B, C, D}, which are convolved with",
+      "sourceLocator": "Geiger §III-A, Eq. 1",
+      "sourceId": "geiger2012-automatic",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Bresenham-ring sign-alternation counting (Laureano)",
+      "sourceQuote": "The pixel pc is classified as a x-corner if Nalt = 4 and",
+      "sourceLocator": "Laureano §2, Eq. 1",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "gradient-magnitude centreline graph (ROCHADE)",
+      "sourceQuote": "magnitude of the horizontal and vertical gradient.",
+      "sourceLocator": "ROCHADE §2.1 steps 1-5",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "a learned feature map — plain CNN (MATE, CCDN) or UNet 2D-Gaussian heatmap (CCS)",
+      "sourceQuote": "these heatmaps to train the classical UNet [30] with",
+      "sourceLocator": "Zhang 2022 §III-B",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Multi-scale strategy: None (single scale; ChESS, MATE)",
+      "sourceQuote": "With this observation our design departs significantly from Sun",
+      "sourceLocator": "ChESS §3",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "full image pyramid with per-corner level selection (Pyramidal blur-aware)",
+      "sourceQuote": "where intensity(c, level) is a corner’s intensity at level.",
+      "sourceLocator": "Abeles §III-B, Eq. 2",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "greedy energy-minimisation expansion from seed corners (Geiger)",
+      "sourceQuote": "Given a seed corner, we search for its closest neighbors",
+      "sourceLocator": "Geiger §III-C",
+      "sourceId": "geiger2012-automatic",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "exact subgraph isomorphism against a model graph (OCPAD); table: 'VF2 subgraph isomorphism'",
+      "sourceQuote": "algorithm is limited to finding exact matches of a subgraph,",
+      "sourceLocator": "OCPAD §4.1",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "topological grid recovery by quad/triangle filters and consistency rules (Shu, Laureano); table: Shu 'quad-cycle graph filter', Laureano 'Delaunay + triangle filter'",
+      "sourceQuote": "of neighboring triangles are combined into quadrilaterals,",
+      "sourceLocator": "Shu abstract, §3-4",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "de-Bruijn-coded position decoding (PuzzleBoard); table: 'Hessian-eigenvector + MSF + de-Bruijn decode'",
+      "sourceQuote": "corner orientation given by the direction of the Hessian Eigenvectors, the direct",
+      "sourceLocator": "PuzzleBoard §4.2-4.3",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "learned regression / classification post-processing (CCDN's NMS + k-means++); table: 'adaptive threshold + NMS + k-means++'",
+      "sourceQuote": "means++ method is a widely used clustering technique that classes all points into cer-",
+      "sourceLocator": "CCDN §2.3",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Hessian-Taylor solve (Chen 2005)",
+      "sourceQuote": "Chen et al. [4] propose a new detector specially de-",
+      "sourceLocator": "Laureano §4, Eqs. 3-5; ref [4] Chen & Zhang, WSCG 2005",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "gradient-orthogonality weighted least squares (Geiger)",
+      "sourceQuote": "ically weighted by the gradient magnitude. This problem is",
+      "sourceLocator": "Geiger §III-B, Eqs. 2-3",
+      "sourceId": "geiger2012-automatic",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "grayscale centroid (PuzzleBoard); table: 'grayscale centroid 3×3'",
+      "sourceQuote": "ment by computing the grayscale centroid [44] of non-negative values in the 3×3",
+      "sourceLocator": "PuzzleBoard §4.1",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "nonlinear least-squares fit of an explicit blurred-corner model with seven parameters (μ, υ, α, β, λ, κ, σ) to the raw image patch and a built-in boxplot fit-quality self-check (Yang 2018)",
+      "sourceQuote": "µ,υ,α,β,λ,κ,σ",
+      "sourceLocator": "Yang §3.2 Eq. 7; §3.3 Eq. 12",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "SVD-based Gaussian surface fit on the predicted heatmap, recovering both the sub-pixel mean μ and a confidence variance σ (CCS)",
+      "sourceQuote": "tains µ and σ by the SVD decomposition. The",
+      "sourceLocator": "Zhang 2022 §III-B Eqs. 3-6",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "MATE and CCDN leave subpixel as a downstream concern.",
+      "sourceQuote": "be better by using sub-pixel precision approaches [13, 25]. By adopting threshold re-",
+      "sourceLocator": "CCDN §4",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "ChESS (2013): structure recovery 'none (downstream)'; 'Single-pass per-pixel ring score, no graph stage'",
+      "sourceQuote": "As noted in the introduction to this paper, deciding which re-",
+      "sourceLocator": "ChESS §5",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Geiger: Pattern dim required 'no (multi-board OK)'; 'handles unknown numbers of boards in one pass'",
+      "sourceQuote": "target, our approach finds multiple unknown checkerboard",
+      "sourceLocator": "Geiger §II and §III-C",
+      "sourceId": "geiger2012-automatic",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "ROCHADE: Pattern dim required 'yes (uses r × c)'",
+      "sourceQuote": "where the number of saddle points matches the number of inner corners of the",
+      "sourceLocator": "ROCHADE §2.1",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Pyramidal: structure recovery 'pyramid-aware grid'; subpixel 'per-level'; Pattern dim 'no'",
+      "sourceQuote": "3) Scale Compatibility: Only connect a corner to others",
+      "sourceLocator": "Abeles §III, Algorithms 1-2",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Laureano: subpixel 'Hessian saddle'",
+      "sourceQuote": "by identifying the largest negative value of S and the",
+      "sourceLocator": "Laureano §4, Eqs. 4-5",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "OCPAD: Pattern dim required 'yes'; 'best partial-pattern recovery'",
+      "sourceQuote": "forms the best compared partial checkerboard detector by",
+      "sourceLocator": "OCPAD §1",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Duda Radon corners: response 'Radon-projection ridge'",
+      "sourceQuote": "to the Radon transform R f [r, α] [8] localized to each image point f [x, y] while setting r",
+      "sourceLocator": "Duda §3",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "MATE (2016): '3-conv CNN'",
+      "sourceQuote": "[16], which consists of three convolutional layers to extract the intrinsic feature effec-",
+      "sourceLocator": "CCDN §1",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "CCDN (2023): '6-conv CNN', multi-scale 'none (full-res output)'",
+      "sourceQuote": "six convolutional layers, of which the first and the fourth are followed by max-pooling",
+      "sourceLocator": "CCDN §2.1, Fig. 1",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "CCDN 'supersedes MATE on every reported metric'",
+      "sourceQuote": "result than MATE, as well as ChESS and ROCHADE. In particular, the accuracy can",
+      "sourceLocator": "CCDN Tables 1-2",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "MATE ... (2,939 vs 16,301 weights)",
+      "sourceQuote": "our net has 16301 parameters to train, which are a little more than MATE (only 2939",
+      "sourceLocator": "CCDN §2.1",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "CCS (2022): structure recovery 'collineation line-fit + intersect'",
+      "sourceQuote": "the final coordinates by intersecting these lines.",
+      "sourceLocator": "Zhang 2022 §III-B",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "CCS: upstream CNN corrects radial distortion before detection, downstream image-level RANSAC stabilises Zhang-style intrinsic estimation",
+      "sourceQuote": "mation method which improves Zhang’s technique",
+      "sourceLocator": "Zhang 2022 §III-A, §III-C, Fig. 1",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "real-data RPE 0.37 px / STD 0.02 versus a Matlab Zhang baseline at 0.45 px / STD 0.10",
+      "sourceQuote": "RPE       0.37        0.45         0.47",
+      "sourceLocator": "Zhang 2022 Table II",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "PuzzleBoard 501 × 501 de-Bruijn-coded pattern lets the detector decode each corner's absolute grid index from a 3 × 3 neighbourhood of binary codes",
+      "sourceQuote": "local neighborhood of just 3×3 puzzle pieces. As the necessary neighborhood",
+      "sourceLocator": "PuzzleBoard §3, §6",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "GP enhancement (2023): structure recovery 'GP regression on (boardXY → boardUV)'; subpixel 'GP posterior mean'",
+      "sourceQuote": "In this research, we are working with the mean of the posterior distribution of the Gaussian processes",
+      "sourceLocator": "Hillen §3, §5",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "GP enhancement 'wraps any detector; fills occluded corners'; 'works on any upstream detector's partial output'; GP fills in occluded or out-of-frame corners",
+      "sourceQuote": "We show that our method can improve the performance of other publicly available state-of-the-art checkerboard detectors",
+      "sourceLocator": "Hillen abstract",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Yang: '(2r+1)^2 ROI without preprocessing; the per-corner RMSE drives a boxplot fit-quality self-check that down-weights unreliable corners before pose estimation'; table: 'built-in PnP outlier weight'",
+      "sourceQuote": "for perspective-n-point, boxplot analysis is more appropriate than conventional means, e.g.,",
+      "sourceLocator": "Yang §3.3, Eqs. 11-12",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Pyramidal: per-corner pyramid-level metadata is useful for autofocus and per-corner uncertainty, and it tops the F1 leaderboard on the abeles 2021 benchmark",
+      "sourceQuote": "autofocus a camera on chessboard patterns, estimate corner",
+      "sourceLocator": "Abeles §III-B; §IV Fig. 8",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Topological grid recovery. Shu, Laureano, OCPAD, and PuzzleBoard all promote candidate corners to a grid by graph-topological constraints.",
+      "sourceQuote": "algorithm is limited to finding exact matches of a subgraph,",
+      "sourceLocator": "OCPAD §4.1; Shu §4-5; Laureano §3; PuzzleBoard §4.2",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "OCPAD requires a strong upstream graph; GP enhancement requires a partial board fragment.",
+      "sourceQuote": "Our algorithm takes as input a partially detected checkerboard",
+      "sourceLocator": "Hillen §3; OCPAD §4 step 1 (graph must hold at least 50% of model nodes)",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Ref 1: S. Bennett, J. Lasenby. ChESS — Quick and Robust Detection of Chess-board Features. arXiv 1301.5491, 2013.",
+      "sourceQuote": "arXiv:1301.5491v1 [cs.CV] 23 Jan 2013",
+      "sourceLocator": "title page",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Ref 2: A. Geiger, F. Moosmann, O. Car, B. Schuster. Automatic Camera and Range Sensor Calibration Using a Single Shot. IEEE ICRA, 2012.",
+      "sourceQuote": "In Proceedings of the 2012 IEEE International Conference on Robotics and Automation",
+      "sourceLocator": "Hillen reference list",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Ref 3: S. Placht et al. ROCHADE: Robust Checkerboard Advanced Detection for Camera Calibration. ECCV, 2014.",
+      "sourceQuote": "In Proceedings of the Computer Vision—ECCV 2014",
+      "sourceLocator": "Hillen reference list",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Ref 7: P. Fürsattel et al. OCPAD — Occluded Checkerboard Pattern Detector. WACV, 2016.",
+      "sourceQuote": "In Proceedings of the 2016 IEEE Winter Conference on Applications of Computer Vision (WACV)",
+      "sourceLocator": "Hillen reference list",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Ref 9: S. Donné et al. MATE: Machine Learning for Adaptive Calibration Template Detection. MDPI Sensors, 2016.",
+      "sourceQuote": "learning for adaptive calibration template detection,” Sensors, vol. 16,",
+      "sourceLocator": "Abeles reference [13]",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Ref 10: B. Chen, C. Xiong, Q. Zhang. CCDN: Checkerboard Corner Detection Network for Robust Camera Calibration. arXiv 2302.05097, 2023.",
+      "sourceQuote": "Ben Chen, Caihua Xiong*, Qi Zhang",
+      "sourceLocator": "title page",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "Ref 12: P. Stelldinger, N. Schönherr, J. Biermann. PuzzleBoard.",
+      "sourceQuote": "Peer Stelldinger, Nils Schönherr, and Justus Biermann",
+      "sourceLocator": "title page",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Ref 13: M. Hillen et al. Enhanced Checkerboard Detection Using Gaussian Processes. MDPI Mathematics 11(22):4568, 2023.",
+      "sourceQuote": "https://doi.org/10.3390/math11224568",
+      "sourceLocator": "article header",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Ref 14: T. Yang, Q. Zhao, X. Wang, Q. Zhou. Sub-Pixel Chessboard Corner Localization for Camera Calibration and Pose Estimation. MDPI Applied Sciences 8(11):2118, 2018.",
+      "sourceQuote": "Appl. Sci. 2018, 8, 2118; doi:10.3390/app8112118",
+      "sourceLocator": "page 1 footer",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [],
+  "findings": [
+    {
+      "id": "c001",
+      "claim": "Twenty-five years of methods for finding the inner corners of a planar checkerboard calibration target",
+      "location": "frontmatter summary; Definition para 2 ('Twenty-five years of method development')",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "shu2009-topological",
+      "quoteVerified": null,
+      "note": "The cited sources span 2009 (Shu, MVA online 2009) to 2024 (PuzzleBoard): about 15 years. No source dates the X-corner literature to ~25 years; the 'Harris-on-thresholded-images' starting point is not one of the listed sources.",
+      "proposedFix": "Drop the year count or say 'Fifteen-plus years of methods (2009-2024 in this survey)'.",
+      "resolution": null
+    },
+    {
+      "id": "c003",
+      "claim": "foundational input to every classical camera-calibration pipeline (Zhang's planar method, Geiger's single-shot calibration, ROS / Kalibr / OpenCV camera calibrators)",
+      "location": "Definition para 1",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "geiger2012-automatic",
+      "quoteVerified": null,
+      "note": "Geiger's single-shot toolbox and OpenCV are described in the sources, but no source mentions ROS or Kalibr, and 'every classical pipeline' is not stated.",
+      "proposedFix": "Remove ROS / Kalibr, or cite a source for them; soften 'every'.",
+      "resolution": null
+    },
+    {
+      "id": "c007",
+      "claim": "16-pixel ring sampling (ChESS, Bennett 2013; FAST-derived)",
+      "location": "The four design axes, item 1",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": null,
+      "note": "The 16-sample ring of radius 5 px matches ChESS §3 ('els (px) with sixteen samples gives a good response without con-'). 'FAST-derived' does not: ChESS says its ring resembles the one in Sun et al. and PTAM, explicitly assumes 'no FAST-like per-pixel sampling decisions', and says its output is 'more similar to ... Harris and Stephens ... than that of FAST'.",
+      "proposedFix": "Drop 'FAST-derived' for ChESS, or say 'a FAST-like 16-sample ring (radius 5 px)'.",
+      "resolution": null
+    },
+    {
+      "id": "c009",
+      "claim": "Hessian-saddle + structure-tensor (Shu, PuzzleBoard)",
+      "location": "The four design axes, item 1; Decision table Shu row 'Hessian saddle + structure tensor'",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "Harris’ corner detector [10], which is based on thresholding",
+      "sourceLocator": "Shu §2",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true,
+      "note": "Shu uses the Harris detector (a structure-tensor response), not a Hessian saddle. PuzzleBoard uses a Hessian response with a Laplacian penalty and explicitly rejects the structure tensor: '[19], which uses the structure tensor M instead of the Hessian H and is un-' (PuzzleBoard §4.1).",
+      "proposedFix": "Shu: 'Harris corner detector (structure tensor)'; PuzzleBoard: 'Hessian saddle with Laplacian penalty, -det(H) - k trace(H)^2'.",
+      "resolution": null
+    },
+    {
+      "id": "c013",
+      "claim": "three fixed window sizes (Geiger); decision table: '4-quadrant convolutions × 3 scales', '3 fixed scales (4/8/12 px)'",
+      "location": "The four design axes, item 2; Decision table Geiger row",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "geiger2012-automatic",
+      "quoteVerified": null,
+      "note": "Geiger 2012 describes 'two different n x n corner prototypes' with no scales and no 4/8/12 px radii. These values come from the libcbdetect implementation, not from the paper.",
+      "proposedFix": "Attribute the 3 scales (4/8/12 px) to the libcbdetect implementation, or describe the paper as using n x n prototypes.",
+      "resolution": null
+    },
+    {
+      "id": "c015",
+      "claim": "scale-space pyramid for blur invariance (Hillen GP enhancement on top of Geiger)",
+      "location": "The four design axes, item 2",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": null,
+      "note": "Hillen describes no pyramid or scale-space. The GP is a regression from board xy to image uv applied after detection; 'scale' appears only as a GP length-scale hyperparameter.",
+      "proposedFix": "Remove Hillen from the multi-scale axis (it inherits whatever the upstream detector does, as the table already says: 'upstream').",
+      "resolution": null
+    },
+    {
+      "id": "c022",
+      "claim": "cone-quadratic fit on the gradient-magnitude centreline (ROCHADE); table: 'cone-quadratic on centreline'; overlap: 'cone-quadratic on a centreline graph'",
+      "location": "The four design axes, item 4; Decision table ROCHADE row; Where the methods overlap",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "the original input image. Since a cone is sectionally linear, the convolution with",
+      "sourceLocator": "ROCHADE §2.2, Eqs. 5-6",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true,
+      "note": "ROCHADE refines on the cone-filtered INPUT INTENSITY image: it fits a bivariate quadratic in a (2κ+1)^2 window and takes its saddle point. The centreline graph is used only for initial detection, not for subpixel fitting.",
+      "proposedFix": "'cone-filtered intensity + bivariate-quadratic saddle fit (ROCHADE)' everywhere it appears.",
+      "resolution": null
+    },
+    {
+      "id": "c024",
+      "claim": "orientation-weighted DFT response (ChESS); table subpixel 'DFT 2nd-harmonic angle' and trade-off 'no built-in subpixel'",
+      "location": "The four design axes, item 4; Decision table ChESS row; Where the methods overlap",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "a specific example being a 5 × 5 patch centred on the maximal",
+      "sourceLocator": "ChESS §5 (sub-pixel), §4.1 and §6 (DFT / orientation)",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true,
+      "note": "In ChESS the DFT second coefficient explains the response and gives an 8-bin orientation label (§6). It is not a subpixel method. ChESS recommends centre of mass over a 5x5 patch of the response for subpixel localisation. The table also contradicts itself: it gives a subpixel method and then says 'no built-in subpixel'.",
+      "proposedFix": "ChESS subpixel: 'centre of mass of the response (5x5 patch)'; orientation from the DFT 2nd harmonic is an 8-bin label.",
+      "resolution": null
+    },
+    {
+      "id": "c025",
+      "claim": "Radon centroid (Duda); table: Duda subpixel 'Radon centroid'",
+      "location": "The four design axes, item 4; Decision table Duda row; Where the methods overlap",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "algorithms is given in [5] and [11] , here Gaussian peak fit is used.",
+      "sourceLocator": "Duda §3",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true,
+      "note": "Duda localises the subpixel corner with a Gaussian peak fit on the Radon response map, not with a centroid.",
+      "proposedFix": "'Gaussian peak fit on the Radon response map (Duda)'.",
+      "resolution": null
+    },
+    {
+      "id": "c031",
+      "claim": "ChESS: 'fastest hand-crafted score'; 'Is fast hand-crafted scoring the priority ... Use ChESS'",
+      "location": "Decision table ChESS row; Picking one",
+      "verdict": "not-in-source",
+      "category": "figure",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": null,
+      "note": "ChESS reports over 700 VGA fps but never benchmarks against the other X-corner detectors on this page. Abeles 2021 reports its own detector as '1.9x faster than next fastest'.",
+      "proposedFix": "Replace 'fastest' with 'very fast (>700 VGA fps reported)'.",
+      "resolution": null
+    },
+    {
+      "id": "c033",
+      "claim": "Geiger 'de-facto industry baseline'; 'downstream tools (Kalibr, ROS) consume its output natively'",
+      "location": "Decision table Geiger row; Picking one",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "geiger2012-automatic",
+      "quoteVerified": null,
+      "note": "No source mentions Kalibr or ROS consuming libcbdetect output. Hillen calls OpenCV, not Geiger, 'the industry standards'.",
+      "proposedFix": "Remove the Kalibr/ROS claim and the 'industry baseline' label, or cite a source.",
+      "resolution": null
+    },
+    {
+      "id": "c035",
+      "claim": "ROCHADE 'best hand-crafted subpixel'",
+      "location": "Decision table ROCHADE row",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": null,
+      "note": "ROCHADE compares only against OpenCV, and with the IDS camera the two are almost identical. CCDN Table 1/2 reports ROCHADE's accuracy (1.510/1.807 px) as worse than ChESS and OCamCalib. No source supports the superlative.",
+      "proposedFix": "Replace with 'surface-fit subpixel; beats OpenCV on low-res/distorted images'.",
+      "resolution": null
+    },
+    {
+      "id": "c036",
+      "claim": "Pyramidal blur-aware: response 'xscore (FAST-derived) per level'",
+      "location": "Decision table Pyramidal row",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": null,
+      "note": "The xscore function, (v1-µ)(v3-µ)+(v2-µ)(v4-µ) over circle samples, is in Abeles §III-A. Abeles never relates it to FAST; it names Geiger's likelihood [18] as the inspiration.",
+      "proposedFix": "Drop 'FAST-derived'; say 'xscore on circle samples (Geiger-likelihood inspired)'.",
+      "resolution": null
+    },
+    {
+      "id": "c037",
+      "claim": "Pyramidal: 'best F1 on blur (0.97 vs Geiger 0.92)'",
+      "location": "Decision table Pyramidal row",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "an F1-score of 0.97 using a 5 pixel threshold. The next best",
+      "sourceLocator": "Abeles §IV, Fig. 8",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true,
+      "note": "0.97 vs Geiger 0.92 is the F1 'across all scenarios combined' at a 5 px threshold, not an F1 on blurred images.",
+      "proposedFix": "'best overall F1 (0.97 vs Geiger 0.92, all scenarios, 5 px threshold)'.",
+      "resolution": null
+    },
+    {
+      "id": "c039",
+      "claim": "Shu topological grid (2009): subpixel 'Hessian-Taylor'",
+      "location": "Decision table Shu row",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "shu2009-topological",
+      "quoteVerified": null,
+      "note": "Shu only says Harris corner positions 'can be found with subpixel accuracy' and names no Hessian-Taylor method.",
+      "proposedFix": "Set the Shu subpixel cell to 'unspecified (Harris + generic subpixel)'.",
+      "resolution": null
+    },
+    {
+      "id": "c040",
+      "claim": "Shu: Pattern dim required 'yes'; 'first topological recovery'",
+      "location": "Decision table Shu row",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "shu2009-topological",
+      "quoteVerified": null,
+      "note": "Shu orders quads by flood-fill from an arbitrary quad and fixes the origin with reference circles. It handles partial occlusion and never states that board dimensions are required. No source calls it the first topological method.",
+      "proposedFix": "Pattern dim: 'no (reference marks fix origin)'; drop 'first'.",
+      "resolution": null
+    },
+    {
+      "id": "c041",
+      "claim": "Laureano: response 'Bresenham 16-px sign count'; Pattern dim 'yes'",
+      "location": "Decision table Laureano row",
+      "verdict": "not-in-source",
+      "category": "constant",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": null,
+      "note": "Laureano gives no ring size (no '16'); its detector counts threshold alternations around a Bresenham circle. Laureano also says 'The calibration process does not depend on full detec-tion' and fixes the origin from triangles T1/T2, so a known pattern dimension is not stated as required.",
+      "proposedFix": "'Bresenham-circle alternation count (Nalt = 4)'; Pattern dim 'no'.",
+      "resolution": null
+    },
+    {
+      "id": "c043",
+      "claim": "OCPAD: response 'upstream (any)', multi-scale 'upstream', subpixel 'upstream'; 'combinatorial subgraph isomorphism — works without training'",
+      "location": "Decision table OCPAD row; Picking one",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "PAD plugs behind the graph construction of ROCHADE,",
+      "sourceLocator": "OCPAD §4",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true,
+      "note": "OCPAD needs a graph representation of the board, which it takes from ROCHADE's centreline/saddle graph, and it uses ROCHADE's polynomial subpixel refinement. It is not a matcher that accepts the output of 'any' corner detector. 'Upstream' is fine; '(any)' overstates.",
+      "proposedFix": "'upstream edge graph (ROCHADE in the paper)'.",
+      "resolution": null
+    },
+    {
+      "id": "c046",
+      "claim": "Duda: structure recovery 'none (downstream)'",
+      "location": "Decision table Duda row",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "Based on this, a checkerboard detector is implemented which uses cross ratios to grow an",
+      "sourceLocator": "Duda §4.2",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true,
+      "note": "Duda implements board recovery by growing an initial 3x3 board with cross ratios over a k-d tree of maxima.",
+      "proposedFix": "'cross-ratio growth from a 3x3 seed'.",
+      "resolution": null
+    },
+    {
+      "id": "c047",
+      "claim": "Duda: 'best subpixel under heavy blur'; picking: 'Duda Radon corners under heavy blur where the centreline graph degrades'",
+      "location": "Decision table Duda row; Picking one",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "Here, the baseline algorithm performs better for blurred images while the proposed method",
+      "sourceLocator": "Duda §4.1, Fig. 5(a)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true,
+      "note": "Under Gaussian blur, Duda's own synthetic test has the baseline (Förstner) beating the proposed method; Duda's advantage is robustness to noise and low contrast. No source compares Duda with ROCHADE under blur.",
+      "proposedFix": "'best subpixel under heavy noise / low contrast'.",
+      "resolution": null
+    },
+    {
+      "id": "c048",
+      "claim": "Use ROCHADE ... (0.0332 px reported)",
+      "location": "Picking one, sub-pixel question",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Table 1: Camera Parameters - Indoors",
+      "sourceLocator": "Duda Table 1 (Mean Residual in pixel 0.0332 for the proposed method)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true,
+      "note": "0.0332 px is Duda's indoor mean reprojection residual (OpenCV 0.0391). ROCHADE reports no px figure, only mm length errors (e.g. ~0.21 mm on Ensenso).",
+      "proposedFix": "Move 0.0332 px to the Duda clause (indoor mean residual), or drop it from ROCHADE.",
+      "resolution": null
+    },
+    {
+      "id": "c050",
+      "claim": "MATE: multi-scale 'none (subsampled output)'; 'first learned X-corner detector'",
+      "location": "Decision table MATE row",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "donne2016-mate",
+      "quoteVerified": null,
+      "note": "The donne2016-mate cache is missing. CCDN calls MATE only 'A foray into neural networks'. Needs the MATE paper.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c053",
+      "claim": "CCDN 'best learned baseline'",
+      "location": "Decision table CCDN row",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": null,
+      "note": "CCDN is compared only with MATE among learned methods. CCS (Zhang 2022) and Abeles are never compared with CCDN, and OCamCalib beats CCDN on accuracy in both tables.",
+      "proposedFix": "'outperforms MATE'.",
+      "resolution": null
+    },
+    {
+      "id": "c058",
+      "claim": "the need to match the target camera's distortion to the CCS training distribution",
+      "location": "Picking one, CCS",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": null,
+      "note": "CCS trains on synthetically sampled distortion parameters, and its σ-based outlier rejection compares against the training variance. A stated requirement to match target-camera distortion to the training distribution is not in the cached text.",
+      "proposedFix": "Remove, or phrase it as an editorial inference.",
+      "resolution": null
+    },
+    {
+      "id": "c059",
+      "claim": "PuzzleBoard (2024): response 'Hessian saddle (Eq. 4.1)'",
+      "location": "Decision table PuzzleBoard row",
+      "verdict": "mismatch",
+      "category": "equation",
+      "sourceQuote": "\\displaystyle-\\det(H)-k\\cdot\\mathrm{trace}(H)^{2}",
+      "sourceLocator": "PuzzleBoard §4.1 (unnumbered equation)",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true,
+      "note": "'4.1' is a section number, not an equation number. The response is not a pure Hessian saddle: it subtracts k·trace(H)^2 with k = 1 by default.",
+      "proposedFix": "'Hessian saddle minus Laplacian penalty, s = -det(H) - k·trace(H)^2 (§4.1)'.",
+      "resolution": null
+    },
+    {
+      "id": "c063",
+      "claim": "the GP wrapper consistently improves Geiger's detection counts and corner accuracy on this class of imagery (Hillen 2023 §4)",
+      "location": "Picking one, multispectral/IR",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "However, the Geiger method with the proposed Gaussian process enhancement consistently demonstrates the best overall performance.",
+      "sourceLocator": "Hillen §4.2, Table 3",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true,
+      "note": "On the IR/MSI data, Table 3 reports only detected checkers (%), e.g. Geiger 67.25 -> 95.77 on IR. Corner accuracy is reported only on simulated data (§4.1), where the GP reduces error under blur and noise. The endoscopy case (§4.3) is qualitative. The 'corner accuracy on this class of imagery' part is unsupported.",
+      "proposedFix": "'improves Geiger's detection rate on IR/MSI imagery (Hillen §4.2) and reduces corner error on simulated blur/noise (§4.1)'.",
+      "resolution": null
+    },
+    {
+      "id": "c066",
+      "claim": "Do you have multi-frame or video calibration with the camera held steady? Use Pyramidal blur-aware",
+      "location": "Picking one",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": null,
+      "note": "Abeles motivates the detector by high resolution, focus/motion blur, harsh lighting and clutter, not by multi-frame or steady-camera capture.",
+      "proposedFix": "Ask instead 'high-resolution or blurred captures?'",
+      "resolution": null
+    },
+    {
+      "id": "c067",
+      "claim": "Hessian saddle response. ChESS variants, ROCHADE, Shu, Laureano, PuzzleBoard ... all build on S = I_xy^2 - I_xx I_yy",
+      "location": "Where the methods overlap, bullet 1",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "The same measure (M) as used in the detector’s sum response",
+      "sourceLocator": "ChESS §4 Eqs. 1-4; Shu §2; ROCHADE §2.2",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true,
+      "note": "ChESS uses ring sum/diff/mean responses and no Hessian. Shu uses Harris. ROCHADE fits a bivariate quadratic to cone-filtered intensity and does not compute S. Only Laureano (refinement) and PuzzleBoard (response) use the Hessian determinant.",
+      "proposedFix": "List only Laureano and PuzzleBoard (and Chen 2005) as Hessian-saddle users.",
+      "resolution": null
+    },
+    {
+      "id": "c069",
+      "claim": "No current method handles fisheye-grade lens distortion combined with extreme tilt without an explicit pre-rectification step. PuzzleBoard's de-Bruijn decoding tolerates more distortion than grid-topology methods",
+      "location": "Open problems, bullet 1",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": null,
+      "note": "No source makes this comparison. Geiger claims to 'allow for strongly distorted patterns as imaged by fisheye lenses', and Abeles evaluates a 185-degree fisheye. PuzzleBoard's neighbour step assumes a projection angle of at most 71.955 degrees, and its distortion claim concerns reading the code circles, not decoding versus grid-topology methods.",
+      "proposedFix": "Soften to an editorial open question and note the Geiger/Abeles fisheye results.",
+      "resolution": null
+    },
+    {
+      "id": "c070",
+      "claim": "Hillen 2023 GP enhancement is the only published method evaluated explicitly on these modalities",
+      "location": "Open problems, bullet 2",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": null,
+      "note": "Hillen chose MSI/IR cameras 'because they pose a challenge to current checkerboard detection' but makes no 'only published method' claim.",
+      "proposedFix": "'the only method in this survey evaluated on ...'.",
+      "resolution": null
+    },
+    {
+      "id": "c072",
+      "claim": "Modern transformer architectures and self-supervised pretraining (SuperPoint-style Homographic Adaptation) have not been widely applied to the chessboard X-corner problem.",
+      "location": "Open problems, bullet 4",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": null,
+      "note": "No listed source surveys transformer or self-supervised X-corner detectors. This is an editorial assertion.",
+      "proposedFix": "Mark it as an editorial open question.",
+      "resolution": null
+    },
+    {
+      "id": "c073",
+      "claim": "Every chessboard X-corner detector page in the atlas lists this concept in `related`.",
+      "location": "Where this concept appears",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "This is a site-structure claim, not a source claim. The `related` field was removed from algorithm/model/concept frontmatter in the relations[] migration, so the sentence names a field that no longer exists.",
+      "proposedFix": "'lists this concept in `prerequisites`' (verify), or drop the sentence.",
+      "resolution": null
+    },
+    {
+      "id": "c077",
+      "claim": "Ref 4: F. Abeles. A Pyramidal Blur-Aware X-Corner Detector. IEEE ICCAR, 2021.",
+      "location": "References 4",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "Pyramidal Blur Aware X-Corner Chessboard Detector",
+      "sourceLocator": "title page (arXiv:2110.13793)",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true,
+      "note": "The author is Peter Abeles, not 'F. Abeles'. The title is 'Pyramidal Blur Aware X-Corner Chessboard Detector'. The cache is the arXiv preprint, so the ICCAR venue cannot be confirmed from it.",
+      "proposedFix": "P. Abeles. Pyramidal Blur Aware X-Corner Chessboard Detector. 2021.",
+      "resolution": null
+    },
+    {
+      "id": "c078",
+      "claim": "Ref 5: C. Shu, A. Brunton, M. A. Fiala. Topological Grid Recovery.",
+      "location": "References 5; decision table year '2009'",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "A topological approach to finding grids in calibration patterns",
+      "sourceLocator": "title page; Machine Vision and Applications (2010) 21:949–957",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true,
+      "note": "The title is 'A topological approach to finding grids in calibration patterns' and the third author is Mark Fiala. The venue is Machine Vision and Applications 21 (2010), published online 2009.",
+      "proposedFix": "C. Shu, A. Brunton, M. Fiala. A topological approach to finding grids in calibration patterns. Machine Vision and Applications 21:949–957, 2010.",
+      "resolution": null
+    },
+    {
+      "id": "c079",
+      "claim": "Ref 6: G. T. Laureano, M. S. V. de Paiva, A. S. da Silva. A Topological-Approach for Detecting Chessboard Patterns.",
+      "location": "References 6",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "Topological Detection of Chessboard Pattern for Camera",
+      "sourceLocator": "title page",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true,
+      "note": "The title is 'Topological Detection of Chessboard Pattern for Camera Calibration'. The authors match.",
+      "proposedFix": "Use the actual title.",
+      "resolution": null
+    },
+    {
+      "id": "c081",
+      "claim": "Ref 8: J. M. Duda, K. Frese. Accurate Detection and Localisation of Checkerboard Corners for Calibration. BMVC, 2018.",
+      "location": "References 8",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "[19] A. Duda and U. Frese, “Accurate detection and localization of checker-",
+      "sourceLocator": "Abeles reference [19]; duda2018-accurate title page",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true,
+      "note": "The authors are Alexander Duda and Udo Frese, not 'J. M. Duda, K. Frese'. The title has 'Localization', not 'Localisation'. BMVC 2018 is confirmed by the Abeles reference.",
+      "proposedFix": "A. Duda, U. Frese. Accurate Detection and Localization of Checkerboard Corners for Calibration. BMVC, 2018.",
+      "resolution": null
+    },
+    {
+      "id": "c084",
+      "claim": "Ref 11: Y. Zhang, X. Zhao, D. Qian. Learning-Based Distortion Correction and Feature Detection for High Precision and Robust Camera Calibration. IEEE RA-L 7(4):10470–10477, 2022.",
+      "location": "References 11",
+      "verdict": "unverifiable",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": null,
+      "note": "The cache is arXiv 2202.00158v3 (Apr 2023), titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'. The RA-L title, volume and pages cannot be confirmed from it. The authors match. Page content was judged against the arXiv v3 text.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "ROCHADE detects only fully visible boards: it searches for a connected component whose saddle count equals the known corner count. Picking one recommends it for maximum subpixel accuracy without stating that any occlusion or out-of-frame corner makes detection fail.",
+      "location": "Picking one, ROCHADE question; Decision table ROCHADE row",
+      "sourceQuote": "ROCHADE can only detect fully visible checkerboards.",
+      "sourceLocator": "OCPAD §3.1",
+      "sourceId": "fuersattel2016-ocpad",
+      "proposedFix": "Add 'requires the full board visible' to the ROCHADE row and recommendation.",
+      "resolution": null
+    },
+    {
+      "id": "o002",
+      "description": "Hillen reports that Geiger, and therefore Geiger + GP, stops detecting boards at lower blur and shot-noise levels than OpenCV on simulated data. The page recommends Geiger + GP for blurred or low-contrast IR/MSI imagery without this caveat.",
+      "location": "Picking one, multispectral question",
+      "sourceQuote": "The Geiger detector, and by extension the proposed Geiger + GP method, fails to detect corners under a lower degree of blurring and shot noise compared to the OpenCV detectors",
+      "sourceLocator": "Hillen §4.1",
+      "sourceId": "hillen2023-enhanced",
+      "proposedFix": "Add one clause noting the simulated blur/noise weakness of the Geiger front end.",
+      "resolution": null
+    }
+  ],
+  "runNote": "Batch 10: first pass"
+}

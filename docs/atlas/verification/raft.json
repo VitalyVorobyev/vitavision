@@ -1,0 +1,424 @@
+{
+  "slug": "raft",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "24d168f36664eebdad47702a53ff3d8e15a5d114b3f5121a6b0bfd8163c78f4e",
+  "sources": [
+    {
+      "id": "teed2020-raft",
+      "cacheFile": "docs/papers/.cache/teed2020-raft.txt",
+      "cacheHash": "ed6f0f2a658a8745f3409f6a8f3267e841a83e5fb8095f7200163f22840427ae"
+    },
+    {
+      "id": "teed2020-raft",
+      "cacheFile": "docs/papers/.cache/teed2020-raft.html",
+      "cacheHash": "e73a5945f553e9147ce592bba5346a546f3775026fd425170cf9dca6bcdc050e"
+    },
+    {
+      "id": "teed2020-raft",
+      "cacheFile": "docs/papers/.cache/teed2020-raft.pdf",
+      "cacheHash": "32526df4111c7521f1b523964594c65e0ccb6885bcb3f5680fb43fe197c4edeb"
+    },
+    {
+      "id": "horn1981-horn-schunck",
+      "cacheFile": "docs/papers/.cache/horn1981-horn-schunck.txt",
+      "cacheHash": "38509a9d6a3bda1dab3ec8774294c85341c1395f378ed0f9b21b2958ac79a705"
+    },
+    {
+      "id": "horn1981-horn-schunck",
+      "cacheFile": "docs/papers/.cache/horn1981-horn-schunck.pdf",
+      "cacheHash": "57247c3fc5d7c2c64910edda7f3e43be86d9ff4d147a43c1b205e77299024cd5"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 32,
+    "derived": 1,
+    "mismatch": 4,
+    "not-in-source": 1,
+    "unverifiable": 2
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Recurrent all-pairs field transform for dense two-frame optical flow: an all-pairs 4D correlation volume queried by a weight-tied convolutional-GRU update operator, refining a single fixed-resolution flow field instead of a coarse-to-fine cascade.",
+      "sourceQuote": "First, RAFT maintains and updates a single fixed flow field at high resolution. This is different from the prevailing coarse-to-fine design in prior",
+      "sourceLocator": "§1 Introduction, p. 3",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "feature encoder g_θ: R^{H×W×3} → R^{H/8×W/8×D}, D = 256, applied to both frames",
+      "sourceQuote": "The feature encoder network is applied to both I1 and I2 and maps the input images to dense feature maps at a lower resolution.",
+      "sourceLocator": "§3.1 Feature Extraction",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Two CNN encoders of identical architecture — a feature encoder g_θ applied to both frames and a context encoder h_θ applied only to I_1",
+      "sourceQuote": "The context network extracts features only from the first input image I1 . The architecture of the context network, hθ is identical to the feature extraction network.",
+      "sourceLocator": "§3.1 Feature Extraction",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "C(g_θ(I_1), g_θ(I_2)) ∈ R^{H×W×H×W}, C_ijkl = Σ_h g_θ(I_1)_ijh · g_θ(I_2)_klh; computed once per image pair as a single matrix multiplication",
+      "sourceQuote": "The correlation volume, C, can be efficiently computed as a single matrix multiplication.",
+      "sourceLocator": "§3.2, Eq. (1)",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "a 4-level pyramid {C_1, C_2, C_3, C_4} is built by average-pooling the last two dimensions with kernel sizes 1, 2, 4, 8",
+      "sourceQuote": "The volume is pooled using average pooling with kernel sizes {1, 2, 4, 8}.",
+      "sourceLocator": "Fig. 2 caption; §3.2 'Correlation Pyramid'",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "pixel x = (u, v) maps to x' = (u + f^1(u), v + f^2(v)); N(x')_r = { x' + dx | dx ∈ Z^2, ||dx||_1 ≤ r }",
+      "sourceQuote": "as the set of integer offsets which are within a radius of r units of x0 using the L1 distance.",
+      "sourceLocator": "§3.2 'Correlation Lookup', Eq. (2)",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Level k is indexed via N(x'/2^k)_r with bilinear sampling; retrieved values across all levels are concatenated into one feature map.",
+      "sourceQuote": "The values from each level are then concatenated into a single feature map.",
+      "sourceLocator": "§3.2 'Correlation Lookup'",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "ConvGRU update step: z = σ(conv([h,x],Wz)), r = σ(conv([h,x],Wr)), h~ = tanh(conv([r⊙h, x],Wh)), h' = (1−z)h + z h~ (Eqs. 3-6); conv = 3x3 convolutions",
+      "sourceQuote": "A core component of the update operator is a gated activation unit based on the GRU cell, with fully connected layers replaced with convolutions:",
+      "sourceLocator": "§3.3 'Update', Eqs. (3)-(6)",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "The recurrent update operator is a convolutional GRU with weights tied across all iterations",
+      "sourceQuote": "As such, we used tied weights across depth and use bounded activations to encourage convergence to a fixed point.",
+      "sourceLocator": "§3.3 Iterative Updates",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "The updated hidden state is passed through two convolutional layers to predict an increment Δf at 1/8 resolution",
+      "sourceQuote": "The hidden state outputted by the GRU is passed through two convolutional layers to predict the flow update",
+      "sourceLocator": "§3.3 'Flow Prediction'",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "f_{k+1} = Δf + f_k, with gradients stopped through the f_k branch during training",
+      "sourceQuote": "we only backpropgate the gradient through the ∆f branch, and zero the gradient through the fk branch as suggested by [20].",
+      "sourceLocator": "§4 'Implementation Details'",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "The full-resolution field is recovered by a learned convex combination over a 3×3 neighbourhood (softmax-normalized weights), implementable via an unfold operation.",
+      "sourceQuote": "We use two convolutional layers to predict a H/8×W/8×(8×8×9) mask and perform softmax over the weights of the 9 neighbors.",
+      "sourceLocator": "§3.3 'Upsampling'",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "L = Σ_{i=1}^{N} γ^{N−i} ||f_gt − f_i||_1, γ = 0.8; L1 loss over the full unrolled sequence with exponentially increasing weights",
+      "sourceQuote": "where we set γ = 0.8 in our experiments.",
+      "sourceLocator": "§3.4 Supervision, Eq. (7)",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Training proceeds on FlyingChairs then FlyingThings3D, with optional finetuning on Sintel, KITTI-2015, and HD1K",
+      "sourceQuote": "We finetune on Sintel for another 100k by combining data from Sintel[11], KITTI-2015 [34], and HD1K[27]",
+      "sourceLocator": "§4 'Training Schedule'; Appendix C Table 3",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "the optimizer is AdamW with gradients clipped to [-1, 1]",
+      "sourceQuote": "AdamW[30] optimizer and clip gradients to the range [−1, 1]",
+      "sourceLocator": "§4 'Implementation Details'",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "unrolling 12 updates during training",
+      "sourceQuote": "Although we unroll 12 updates during training, we can apply an arbitrary number of updates during inference.",
+      "sourceLocator": "§4.3 'Inference Updates'",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "On Sintel (final pass), RAFT reaches an end-point error of 2.855 px, a 30% reduction from the best published result of 4.098 px (Abstract)",
+      "sourceQuote": "On Sintel (final pass), RAFT obtains an end-point-error of 2.855 pixels, a 30% error reduction from the best published result (4.098 pixels).",
+      "sourceLocator": "Abstract",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "on KITTI it reaches an F1-all error of 5.10%, a 16% reduction from 6.10% (Abstract)",
+      "sourceQuote": "On KITTI, RAFT achieves an F1-all error of 5.10%, a 16% error reduction from the best published result (6.10%).",
+      "sourceLocator": "Abstract; Table 1 (C+T+S+K+H, KITTI-15 test)",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Trained only on synthetic data (FlyingChairs + FlyingThings3D), it reaches KITTI F1-epe 5.04, a 40% reduction from the best prior network trained on the same data (8.36, Table 1, C+T row); VCN's 8.36",
+      "sourceQuote": "When trained only on synthetic data, RAFT achieves an end-point-error of 5.04 pixels on KITTI [18], a 40% error reduction from the best prior deep network trained on the same data (8.36 pixels).",
+      "sourceLocator": "§1 Introduction; Table 1 (C+T, KITTI-15 train F1-epe: VCN 8.36, Ours 5.04)",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "and *decreases* Sintel-clean accuracy (1.96 vs 1.63 EPE, Table 2 \"Tying\")",
+      "sourceQuote": "Tied Weights 1.63 2.83 5.54 19.8 4.8M",
+      "sourceLocator": "Table 2, 'Tying'",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "The update operator has 2.7M parameters",
+      "sourceQuote": "In contrast, we use a much simpler refinement module (2.7M parameters) which can be applied for 100+ it-",
+      "sourceLocator": "§2 'Iterative Refinement for Optical Flow'",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "A reduced variant with roughly 1M parameters (\"Ours-S\") runs at 20 fps on Sintel-scale imagery while still outperforming prior methods there.",
+      "sourceQuote": "A smaller version of RAFT with 1/5 of the parameters runs at 20 frames per second while still outperforming all prior methods on Sintel.",
+      "sourceLocator": "§1 Introduction; §4.4 ('Ours-S uses only 1M parameters'); Table 4 (Ours small 1.0M, 0.05s)",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "The full model processes 1088×436 video at 10 frames per second on a 1080Ti GPU.",
+      "sourceQuote": "RAFT processes 1088×436 videos at 10 frames per second on a 1080Ti GPU.",
+      "sourceLocator": "§1 Introduction; Table 4 (0.10s after 10 updates)",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Computes an all-pairs 4D correlation volume once as a matrix multiplication (Eq. 1) and indexes it via bilinear lookup at every iteration (Eq. 2), instead of re-evaluating correlation or warping at each pyramid level.",
+      "sourceQuote": "but only needs to be computed once and is constant in the number of iterations M",
+      "sourceLocator": "§3.2 'Efficient Computation for High Resolution Images'",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "contrasted with IRR's FlowNetS-based recurrence (38M parameters, capped at 5 iterations) or PWC-Net-based recurrence capped by the number of pyramid levels; stable for 100+ inference iterations",
+      "sourceQuote": "When using FlowNetS, it is limited by the size of the network (38M parameters) and is only applied up to 5 iterations. When using PWC-Net, iterations are limited by the number of pyramid levels.",
+      "sourceLocator": "§1 Introduction, p. 3",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Replaces the hand-derived Taylor-approximation data term and analytic gradient-descent step of variational optical flow with a learned update operator that \"learns to propose the descent direction\"",
+      "sourceQuote": "instead of using a subpixel Taylor approximation of the data term, our update operator learns to propose the descent direction.",
+      "sourceLocator": "§2 'Optical Flow as Energy Minimization'",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "a weight-tied recurrent update operator that plays the role of an optimization step at every iteration",
+      "sourceQuote": "The update operator mimics the steps of an iterative optimization algorithm.",
+      "sourceLocator": "§1 Introduction",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "iterations from 1 to 200 improve Sintel-clean EPE monotonically (4.04 → 1.40) without divergence (Table 2, \"Inference Updates\")",
+      "sourceQuote": "test an extreme case of 200 to show that our method doesn",
+      "sourceLocator": "§4.3 'Inference Updates'; Table 2 (clean: 4.04, 2.14, 1.61, 1.43, 1.41, 1.40)",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "restricting the local lookup to a single point (r=0) degrades Sintel-clean EPE from 1.63 to 3.41 and KITTI F1-all from 19.8 to 44.8 (Table 2, \"Lookup Radius\")",
+      "sourceQuote": "0 3.41 4.53 23.6 44.8 4.7M",
+      "sourceLocator": "Table 2, 'Lookup Radius' (r=4 row: 1.63 ... 19.8)",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "relation learned_alternative_of horn-schunck (confidence medium); caution: \"Keeps the single-field iterative-refinement structure of variational flow; data term and update operator are learned.\"",
+      "sourceQuote": "Like continuous methods, we maintain a single estimate of optical flow which is refined with each iteration.",
+      "sourceLocator": "§2 'Optical Flow as Energy Minimization' (follows 'Horn and Schnuck [21] formulated optical flow as a continuous optimization problem using a variational framework')",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "B. K. P. Horn, B. G. Schunck. Determining Optical Flow. Artificial Intelligence 17(1–3), 1981.",
+      "sourceQuote": "Artificial Intelligence 17 (198 I ) 18.5-203",
+      "sourceLocator": "first page footer (OCR)",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "implementations: official PyTorch release at https://github.com/princeton-vl/RAFT",
+      "sourceQuote": "Code is available at https://github.com/princeton-vl/RAFT.",
+      "sourceLocator": "Abstract; §4 'RAFT is implemented in PyTorch[36]'",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c022",
+      "claim": "removing weight tying across iterations raises the total parameter count 7x, from 4.8M to 32.5M",
+      "sourceQuote": "Untied Weights 1.96 3.20 7.64 24.1 32.5M",
+      "sourceLocator": "Table 2, 'Tying'",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true,
+      "note": "32.5 / 4.8 = 6.77, rounds to ~7x; correct as an approximation (the paper itself gives no ratio)."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c002",
+      "claim": "params: \"4.8M total\"",
+      "location": "frontmatter params",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Network architecture details for the full 4.8M parameter model (5.3M with upsampling module)",
+      "sourceLocator": "Appendix A, Fig. 7 caption; Table 2 'Convex' row 5.3M; Table 4 'Ours 5.3M'",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true,
+      "note": "4.8M is the bilinear-upsampling reference model used in the upper half of Table 2. The model the page describes (with learned convex upsampling) and the one behind the headline results has 5.3M parameters (Fig. 7, Table 2 'Convex', Table 4).",
+      "proposedFix": "params: \"5.3M total (4.8M without the convex-upsampling module); 2.7M in the tied update operator (§1)\"",
+      "resolution": null
+    },
+    {
+      "id": "c003",
+      "claim": "params: \"2.7M in the tied update operator (Table 2, 'Tying' ablation)\"",
+      "location": "frontmatter params",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "our update operator has only 2.7M parameters and can be applied 100+ times",
+      "sourceLocator": "§1 Introduction, p. 3 (also §2 'Iterative Refinement')",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true,
+      "note": "The 2.7M figure is correct but it is stated in §1/§2, not in Table 2; Table 2 'Tying' gives only total counts (4.8M tied vs 32.5M untied).",
+      "proposedFix": "Cite §1 for 2.7M; keep Table 2 'Tying' only for the 4.8M/32.5M totals.",
+      "resolution": null
+    },
+    {
+      "id": "c033",
+      "claim": "The all-pairs correlation formulation specifically matters on KITTI's larger, discontinuous motion: replacing it with a warping-layer alternative is \"still competitive\" on Sintel (2.27 vs 1.63 EPE) but degrades sharply on KITTI (32.1 vs 19.8 F1-all, Table 2 \"Features for Refinement\")",
+      "location": "Assessment, Limitations bullet 2",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "While warping is still competitive with prior work on Sintel, correlation performs significantly better, especially on KITTI.",
+      "sourceLocator": "§4.3 'Features for Refinement' and 'Correlation Range'; Table 2",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true,
+      "note": "Numbers are correct, but the 'Features for Refinement' ablation compares the correlation lookup against a warping layer, not all-pairs against something else. The all-pairs-vs-local ablation ('Correlation Range') shows all-pairs barely matters versus a 128px range (Sintel clean 1.63 vs 1.64, KITTI F1-all 19.8 vs 19.9), so 'the all-pairs formulation specifically matters on KITTI' is not supported. 'Larger, discontinuous motion' as the reason is not stated in the source. The bullet is also a strength of RAFT's design rather than a limitation.",
+      "proposedFix": "Rewrite as: 'Correlation lookup, not warping, carries the KITTI accuracy: replacing the correlation volume with a warping layer stays competitive on Sintel (2.27 vs 1.63 EPE) but degrades KITTI F1-all to 32.1 vs 19.8 (Table 2, Features for Refinement).' Drop the all-pairs and motion-type attribution, or move the bullet to Strengths/ablation notes.",
+      "resolution": null
+    },
+    {
+      "id": "c034",
+      "claim": "roughly 250k total training iterations across two GPUs",
+      "location": "Assessment, Limitations bullet 3",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "We train RAFT using two 2080Ti GPUs. We pretrain on FlyingThings for 100k iterations with a batch size of 12, then train for 100k itera- tions on FlyingThings3D with a batch size of 6.",
+      "sourceLocator": "§4 'Training Schedule'; Table 4 ('Ours ... 200k(2)')",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true,
+      "note": "No schedule in the paper sums to ~250k. C+T pretraining is 100k + 100k = 200k on two GPUs (Table 4: 200k(2)); adding Sintel (100k) and KITTI (50k) finetuning gives 350k. The single-GPU mixed-precision run is 240k(1).",
+      "proposedFix": "'200k pretraining iterations (FlyingChairs + FlyingThings) on two 2080Ti GPUs, plus 100k Sintel and 50k KITTI finetuning'.",
+      "resolution": null
+    },
+    {
+      "id": "c035",
+      "claim": "No formal proof of fixed-point convergence for the recurrent update operator; the 1-to-200-iteration stability (Table 2) is empirical evidence toward that design goal, not a guarantee.",
+      "location": "Assessment, Limitations bullet 4",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "teed2020-raft",
+      "quoteVerified": null,
+      "note": "Editorial assessment. The paper states the design goal ('The update operator is trained to perform updates such that the sequence converges to a fixed point fk → f ∗', §3.3) and gives only empirical evidence (Table 2, Fig. 10); it neither claims nor disclaims a proof. The assessment is consistent with the source but not stated in it.",
+      "proposedFix": "Keep as an explicit reviewer assessment and cite §3.3 + Fig. 10 as the only evidence offered.",
+      "resolution": null
+    },
+    {
+      "id": "c038",
+      "claim": "Z. Teed, J. Deng. RAFT: Recurrent All-Pairs Field Transforms for Optical Flow. ECCV 2020.",
+      "location": "References 1",
+      "verdict": "unverifiable",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": "title page",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": null,
+      "note": "Title and authors match the cache (arXiv:2003.12039v3, 25 Aug 2020, the camera-ready version with appendices); the cache does not state the ECCV venue. This is the cited paper, not a version mismatch.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c040",
+      "claim": "license: BSD-3-Clause; commit 2888e15a51fa41140771d3f498ed8023cff098d1",
+      "location": "frontmatter implementations[0]; Implementations section",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "teed2020-raft",
+      "quoteVerified": null,
+      "note": "Licence and commit are repo facts that no cached source covers. Also, the Implementations prose says 'pinned at the commit verified below' but nothing follows below it.",
+      "proposedFix": "Change 'verified below' to refer to the frontmatter commit, or drop the phrase.",
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The headline Sintel-final EPE of 2.855 px (Table 1: 2.86) is the 'warm-start' variant, which initialises the flow from the previous frame pair's forward-projected flow, so it is not a pure two-frame result. The two-frame RAFT scores 3.18 on Sintel-final test (Table 1). The page calls RAFT 'dense two-frame optical flow' and quotes 2.855 without this qualifier.",
+      "location": "Architecture 'Training' paragraph; Strengths bullet 1; frontmatter notes",
+      "sourceQuote": "Ours (warp-start) initializes flow by forward projecting the flow estimate from the previous frame.",
+      "sourceLocator": "§4.1 Sintel; Table 1 (C+T+S+K+H: Ours (2-view) 3.18, Ours (warm-start) 2.86)",
+      "sourceId": "teed2020-raft",
+      "proposedFix": "Add '(warm-start, using the previous frame's flow; 3.18 px two-frame)' after the 2.855 px figure.",
+      "resolution": null
+    }
+  ],
+  "runNote": "Batch 10: first pass"
+}

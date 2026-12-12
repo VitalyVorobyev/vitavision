@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "8b8bc65b5ab54c1783f39689edc0d50d57dd8890a7567db736f32c7d339ae77b",
+  "pageHash": "35680967cc1988ff0b4a25cd22afb802d862f5ffd47e707a575c6cecf1dcb194",
   "sources": [
     {
       "id": "potje2024-xfeat",
@@ -34,34 +34,14 @@
       "id": "detone2018-superpoint",
       "cacheFile": "docs/papers/.cache/detone2018-superpoint.pdf",
       "cacheHash": "69ec3dfaab5d6b6a4f6b21379c47d657b8889150811637684a39a487c813be62"
-    },
-    {
-      "id": "bay2006-surf",
-      "cacheFile": "docs/papers/.cache/bay2006-surf.txt",
-      "cacheHash": "dc38da6eb79bd0d467817fc38eb4959ef68c6df6f0a6d942bc233d5e19f6c7ff"
-    },
-    {
-      "id": "bay2006-surf",
-      "cacheFile": "docs/papers/.cache/bay2006-surf.pdf",
-      "cacheHash": "d30b7b02071b1ec0f1854189e087b073619b8de22504ac8c6a6431d9f1d4368f"
-    },
-    {
-      "id": "calonder2010-brief",
-      "cacheFile": "docs/papers/.cache/calonder2010-brief.txt",
-      "cacheHash": "ba11a027bb8616954b7fe366081d99735fbe9154c655826b57d0fd65527a615c"
-    },
-    {
-      "id": "calonder2010-brief",
-      "cacheFile": "docs/papers/.cache/calonder2010-brief.pdf",
-      "cacheHash": "f177ff997117d98439f5f65cd3a6606b4068e011696c7eb9b28baa52c937321b"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 51,
+    "match": 52,
     "derived": 3,
-    "mismatch": 2,
-    "not-in-source": 1,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 3
   },
   "matches": [
@@ -450,6 +430,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c055",
+      "claim": "relation learned_alternative_of sift (confidence low); caution: XFeat cites SIFT only as a classic detector and does not evaluate against it; its replacement claim targets lightweight handcrafted features (ORB).",
+      "sourceQuote": "range from employing classic keypoint detection [10, 21]",
+      "sourceLocator": "§2 Related Work, p. 2",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
       "id": "c058",
       "claim": "relation learned_alternative_of orb (confidence high); caution: XFeat targets ORB-class deployment budgets (mobile, real-time, low-power CPU) and replaces ORB's hand-crafted oFAST + rBRIEF binary pipeline with a learned 64-D float descriptor.",
       "sourceQuote": "can readily replace existing lightweight handcrafted solu-",
@@ -545,50 +533,8 @@
       "note": "The paper points to verlab.dcc.ufmg.br/descriptors/xfeat_cvpr24, not the GitHub URL; repo/commit not cached.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c055",
-      "claim": "relation learned_alternative_of sift (confidence high); caution: XFeat targets CPU-grade compute and replaces SIFT's classical hand-crafted pipeline with a featherweight learned model.",
-      "location": "frontmatter relations[0]",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "range from employing classic keypoint detection [10, 21]",
-      "sourceLocator": "§2 Related Work, p. 2",
-      "sourceId": "potje2024-xfeat",
-      "quoteVerified": true,
-      "note": "XFeat cites SIFT [21] only as one of the classic keypoint detectors in the related-work survey; it never evaluates against SIFT or claims to replace it. Its replacement claim names only 'lightweight handcrafted solutions [34]' = ORB. The type is formally allowed (model→classical algorithm), but confidence high is not earned by any cached source.",
-      "proposedFix": "Lower to confidence low, or remove (the ORB edge carries the supported learned-alternative claim).",
-      "resolution": null
-    },
-    {
-      "id": "c056",
-      "claim": "relation learned_alternative_of surf (confidence high); caution: XFeat replaces SURF's integral-image Hessian detector + Haar-wavelet descriptor with a featherweight learned model targeting CPU inference.",
-      "location": "frontmatter relations[1]",
-      "verdict": "not-in-source",
-      "category": "relation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "bay2006-surf",
-      "quoteVerified": null,
-      "note": "XFeat never cites SURF; the SURF paper predates it. The caution's description of SURF (Hessian detector, integral images, Haar-wavelet descriptor) is accurate per bay2006-surf, but no cached source positions XFeat against SURF.",
-      "proposedFix": "Remove the relation (or confidence low).",
-      "resolution": null
-    },
-    {
-      "id": "c057",
-      "claim": "relation learned_alternative_of brief (confidence high); caution: XFeat replaces the FAST+BRIEF binary-descriptor pipeline with a featherweight learned model targeting CPU inference.",
-      "location": "frontmatter relations[2]",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "However, in practice, using the SURF detector in conjunction with BRIEF",
-      "sourceLocator": "BRIEF §5, p. ~10",
-      "sourceId": "calonder2010-brief",
-      "quoteVerified": true,
-      "note": "XFeat never cites BRIEF, so no source positions the two. The caution's 'FAST+BRIEF pipeline' is ORB's composition; the BRIEF paper pairs BRIEF with SURF and CenSurE keypoints, not FAST.",
-      "proposedFix": "Remove the relation (ORB already covers the binary-descriptor pipeline), or confidence low with the caution corrected.",
-      "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "batch 5, after two fix rounds"
+  "runNote": "batch 5, after the relations decisions"
 }

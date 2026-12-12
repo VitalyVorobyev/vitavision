@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "5dfb8cf3ad5dcdf094b9a04799deb374f67d745554fafaeaf3edc7a6e990546a",
+  "pageHash": "e52d9c8353e23440eb8303bad8c1676da04c9de8e1b572b2bbb4c77d50042a64",
   "sources": [
     {
       "id": "howard2019-mobilenetv3",
@@ -583,7 +583,7 @@
     },
     {
       "id": "c056",
-      "claim": "relation compared_with fast-scnn (confidence medium); caution: Peer comparison is specific to the real-time Cityscapes segmentation regime.",
+      "claim": "relation compared_with fast-scnn (confidence low); caution: No head-to-head; MobileNetV3 times are Pixel-3 CPU, Fast-SCNN GPU.",
       "location": "frontmatter relations[0]",
       "verdict": "not-in-source",
       "category": "relation",
@@ -591,13 +591,13 @@
       "sourceLocator": null,
       "sourceId": "poudel2019-fast-scnn",
       "quoteVerified": null,
-      "note": "Neither paper cites or benchmarks the other. Fast-SCNN (Feb 2019) predates MobileNetV3 and compares against BiSeNet, ICNet and ContextNet on a Titan X/Xp GPU. MobileNetV3 compares LR-ASPP against R-ASPP, ESPNet/ESPNetv2 and CCC2 on a Pixel-3 CPU. Both report Cityscapes, but on different hardware and with different roles: MobileNetV3 is a classification backbone with a segmentation head. A peer comparison is editorial only.",
-      "proposedFix": "Downgrade to confidence low with a caution like 'No head-to-head; MobileNetV3 times are Pixel-3 CPU, Fast-SCNN GPU', or remove the relation and let a real-time-segmentation concept page carry the link.",
+      "note": "Neither paper cites or benchmarks the other, so no source positions them. The caution is accurate: Fast-SCNN reports fps 'on a modern GPU (Nvidia Titan Xp (Pascal))', and MobileNetV3's Table 7 times are Pixel 3 CPU. Low confidence with this caution is an honest editorial link.",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c057",
-      "claim": "relation compared_with bisenet (confidence medium); caution: No head-to-head; BiSeNet targets desktop-GPU real time, MobileNetV3 LR-ASPP mobile CPU.",
+      "claim": "relation compared_with bisenet (confidence low); caution: No head-to-head; BiSeNet targets desktop-GPU real time, MobileNetV3 LR-ASPP mobile CPU.",
       "location": "frontmatter relations[1]",
       "verdict": "not-in-source",
       "category": "relation",
@@ -605,11 +605,11 @@
       "sourceLocator": null,
       "sourceId": "yu2018-bisenet",
       "quoteVerified": null,
-      "note": "Neither paper positions the other, and BiSeNet (2018) predates MobileNetV3. The corrected caution is accurate: BiSeNet reports '105 FPS on one NVIDIA Titan XP card' and MobileNetV3 times Pixel-3 CPU. Still no source-backed peer comparison, so medium confidence is unearned.",
-      "proposedFix": "Set confidence: low, or remove the relation.",
+      "note": "Neither paper positions the other. The caution is accurate: BiSeNet reports '105 FPS on one NVIDIA Titan XP card', and MobileNetV3 times Pixel-3 CPU. Low confidence with this caution is an honest editorial link.",
+      "proposedFix": null,
       "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "batch 5, after two fix rounds"
+  "runNote": "batch 5, after the relations decisions"
 }

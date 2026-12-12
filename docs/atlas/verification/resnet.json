@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "59eb1a75feeb158ae339dfef05bb507d643e913c0824807b21677d3938e41339",
+  "pageHash": "b9bac31d438df5bd28f0f9d70882508033dce78a22b3e02690358dc4bd29d49a",
   "sources": [
     {
       "id": "he2016-resnet",
@@ -151,21 +151,6 @@
       "cacheHash": "d2f18e76fd92f234362f72d01ecf99d37d144f488360aca809bdeefed7fd2cef"
     },
     {
-      "id": "batzner2023-efficientad",
-      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.txt",
-      "cacheHash": "9eb7d9ea7a6d5242131c8660343f407a803951d477ade7f7b742d80eb70ef97d"
-    },
-    {
-      "id": "batzner2023-efficientad",
-      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.html",
-      "cacheHash": "0f9221caa3d6ae69d427c567469ffb0a7a0b61ed90e25e54e5d837e2ab26cf88"
-    },
-    {
-      "id": "batzner2023-efficientad",
-      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.pdf",
-      "cacheHash": "d7658c53a9ccdbcd3a5bc56f1943b42c912f74c4a792c6498985a52b9135b5b6"
-    },
-    {
       "id": "sun2019-hrnet",
       "cacheFile": "docs/papers/.cache/sun2019-hrnet.txt",
       "cacheHash": "56efcbb0dfdf381244b0d63c3a1e304e99a8d2441c166633e3207e1ee038d6f5"
@@ -200,7 +185,7 @@
   "counts": {
     "match": 52,
     "derived": 2,
-    "mismatch": 1,
+    "mismatch": 0,
     "not-in-source": 0,
     "unverifiable": 4
   },
@@ -698,22 +683,8 @@
       "note": "Repo, commit, weights and licence facts; not cached.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c061",
-      "claim": "relation feeds_into efficientad (confidence medium); caution: 'EfficientAD distils its patch description network from a WideResNet-101 teacher; the wide variant is not this page's subject, hence medium confidence.'",
-      "location": "frontmatter relations[5]",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "a deep pretrained classification network into it. For a con-",
-      "sourceLocator": "EfficientAD §3.1 Efficient Patch Descriptors; App. A",
-      "sourceId": "batzner2023-efficientad",
-      "quoteVerified": true,
-      "note": "EfficientAD's architecture is a 4-layer PDN ('It consists of only four convolutional layers'); WideResNet-101 (Zagoruyko & Komodakis, a separate work) is only a training-time feature source distilled into the PDN teacher ('distill the WideResNet-101 [70] features used by PatchCore [51] into the teacher'). ResNet is not a named internal component of EfficientAD, so feeds_into (intellectual build-on with A as a component) is not supported; the caution also mislabels WRN-101 as 'the teacher' (the PDN is the teacher).",
-      "proposedFix": "Remove the edge (or at most low confidence); if kept, caution: 'EfficientAD's PDN teacher is distilled from WideResNet-101 features (a ResNet variant) at training time; ResNet is not part of the deployed network.'",
-      "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "batch 5, after two fix rounds"
+  "runNote": "batch 5, after the relations decisions"
 }

@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "e231c04620f099f9ded1e452fd9c030106aabdc5ce07365b715fe0f1ea202556",
+  "pageHash": "e366766ff32dc38720646d1610ebc763f7c431499016d1b3776fa4290e168ab4",
   "sources": [
     {
       "id": "sandler2018-mobilenetv2",
@@ -404,7 +404,7 @@
     },
     {
       "id": "c042",
-      "claim": "relation feeds_into mnasnet (confidence medium); caution: \"MnasNet's MBConv search space is built on MobileNetV2's inverted-residual block.\"",
+      "claim": "relation feeds_into mnasnet (confidence high); caution: \"MnasNet's MBConv search space is built on MobileNetV2's inverted-residual block.\"",
       "sourceQuote": "search options using MobileNetV2 as a reference",
       "sourceLocator": "MnasNet Sec 4.1 ('mobile inverted bottleneck conv [29]' as a ConvOp; layer counts and filter sizes discretized relative to MobileNetV2)",
       "sourceId": "tan2019-mnasnet",
@@ -429,5 +429,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "batch 5, after two fix rounds"
+  "runNote": "batch 5, after the relations decisions"
 }

@@ -2393,7 +2393,7 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "swin",
           "confidence": "high",
-          "caution": "Direct head-to-head backbone comparison at matched complexity; Swin reuses DeiT's training recipe but is a different, hierarchical architecture."
+          "caution": "Direct head-to-head backbone comparison at matched complexity; Swin follows most of DeiT's training recipe (without repeated augmentation or EMA) but is a different, hierarchical architecture."
         }
       ]
     },
@@ -2488,9 +2488,10 @@ export const contentGraph: ContentGraph = {
       "failureModes": [],
       "relations": [
         {
-          "type": "extended_by",
+          "type": "feeds_into",
           "target": "dinov2",
-          "confidence": "high"
+          "confidence": "high",
+          "caution": "DINOv2 describes its objective as a combination of the DINO and iBOT losses; DINO is one named component, not the whole method."
         }
       ]
     },
@@ -3473,7 +3474,7 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "deit",
           "confidence": "high",
-          "caution": "Direct head-to-head backbone comparison at matched complexity; Swin reuses DeiT's training recipe but is a different, hierarchical architecture.",
+          "caution": "Direct head-to-head backbone comparison at matched complexity; Swin follows most of DeiT's training recipe (without repeated augmentation or EMA) but is a different, hierarchical architecture.",
           "mirrored": true
         }
       ]
@@ -4715,13 +4716,14 @@ export const contentGraph: ContentGraph = {
       ],
       "affects": [],
       "generalises": [],
-      "extending": [
+      "extending": [],
+      "fedBy": [
         {
           "slug": "dino",
-          "confidence": "high"
+          "confidence": "high",
+          "caution": "DINOv2 describes its objective as a combination of the DINO and iBOT losses; DINO is one named component, not the whole method."
         }
       ],
-      "fedBy": [],
       "hasLearnedAlternative": []
     },
     "dinov3": {

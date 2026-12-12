@@ -122,8 +122,7 @@ our approach", p.7).
 - Training collapses (near-chance accuracy, 3.4–4.3% pre-training top-1,
   0.1% after fine-tuning) when either random erasing (4.3%) or stochastic depth (3.4%)
   is disabled while everything else in the default recipe is
-  kept (Table 8, §6, p.15, rows marked with `*`; disabling repeated augmentation instead gives 76.5% / 77.4%: "the model did not train
-  well, possibly because hyper-parameters are not adapted").
+  kept (Table 8, §6, p.15, rows marked with `*`: "the model did not train well, possibly because hyper-parameters are not adapted"); disabling repeated augmentation instead gives 76.5% / 77.4%.
 - Replacing AdamW pre-training with SGD pre-training degrades accuracy sharply
   (74.5% vs 81.8% top-1 at 224px; 77.3% vs 83.1% at 384px after fine-tuning) —
   Table 8, §6, p.15, "optimizer" ablation row.

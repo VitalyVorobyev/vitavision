@@ -57,15 +57,15 @@ Smaller models (ViT-S, ViT-B, ViT-L distilled) are trained by distillation from 
 # Failure regime
 
 - **Domain bias**: The model remains biased toward Western countries (§8.1). Fairness evaluation shows a 15.7-point gap between Africa (74.0%) and Europe (89.7%) on Dollar Street (Table 12; the paper's prose says 25.7%); performance on low-income households is ~23% lower than high-income (Table 12). Features are biased toward well-represented visual domains.
-- **Temporal / motion reasoning**: Video evaluation on Something-Something v2 (which requires temporal reasoning) shows 38.3% accuracy with frozen features for ViT-g, compared to 91.2% on UCF-101 and 78.4% on K400 (Table 7), best among compared models but low in absolute terms.
+- **Temporal / motion reasoning**: Video evaluation on Something-Something v2 (which requires temporal reasoning) shows 38.3% accuracy with frozen features for ViT-g, compared to 91.2% on UCF-101 and 78.4% on K400 (Table 7), above OpenCLIP-G (35.8), below iBOT (38.7), but low in absolute terms.
 - **Very high-resolution dense tasks**: Segmentation with a simple linear head is limited by the native patch-level resolution. The +ms eval (res 640, 4-layer concatenation) recovers much of the gap but still falls short of SOTA pipelines with full finetuning.
 - **MAE features after finetuning are competitive**: MAE frozen features are poor (kNN 49.4%), but after supervised finetuning MAE closes the gap substantially. DINOv2's advantage is specifically about frozen, general-purpose features.
 
 # Numerical sensitivity
 
-- **Resolution adaptation matters for dense tasks**: Training at 518×518 for 10k extra iterations (starting from 224-trained weights) yields performance nearly identical to training at high resolution from scratch (Fig. 6), at ~1/3 the compute cost. Skipping this step degrades segmentation and depth mIoU noticeably.
+- **Resolution adaptation matters for dense tasks**: Training at 518×518 for 10k extra iterations (starting from 224-trained weights) yields performance almost as good as full high-resolution training on ImageNet-1k/ADE-20k at a fraction of the compute (full 416 training ≈3× the cost of 224; §6.6, Fig. 6).
 - **KoLeo weight = 0.1**: Applied only to CLS tokens from the first global crop, computed per-GPU without cross-GPU communication. Primarily improves retrieval tasks (>8% mAP on Oxford-M, Table 3a).
-- **Sinkhorn-Knopp 3 iterations**: More iterations did not show improvement; ablation runs with moving-average centering (original DINO) gave same kNN/linear numbers at the ablation scale (Table 1), (the paper cites Ruan et al.'s recommendation for SK).
+- **Sinkhorn-Knopp 3 iterations**: ablation runs with moving-average centering (original DINO) gave same kNN/linear numbers at the ablation scale (Table 1), (the paper cites Ruan et al.'s recommendation for SK).
 - **Stochastic depth rate = 0.4** for ViT-L and ViT-g from-scratch training. This is high (standard ViT-L uses 0.1-0.2); combined with LayerScale (initial value 1e-5) it prevents NaN losses at scale, at the cost of ~1% linear probe degradation versus no stochastic depth (Table 1).
 - **Teacher momentum schedule** from 0.994 → 1.0 cosine over 625k iterations. Low initial momentum (0.994) allows rapid teacher adaptation early in training; raising toward 1.0 stabilizes later.
 - **Batch size 3072** for from-scratch training on 128k-prototype heads (DINO + iBOT). Distilled models use batch size 2048.
@@ -104,13 +104,13 @@ Two separate MLP projection heads: one for DINO (image-level) and one for iBOT (
 **Key results (frozen backbone)**:
 - ImageNet-1k linear: ViT-g/14 86.5%; kNN 83.5% (+4.2% over prior SSL SOTA, on par with EVA-CLIP and above OpenCLIP-G)
 - ADE-20k segmentation (linear): ViT-g/14 49.0 mIoU; (+ms) 53.0 mIoU ≈ finetuned MAE with Upernet (53.6)
-- NYUd depth RMSE (DPT decoder, frozen): ViT-g/14 0.279 (matches BinsFormer SOTA of 0.330 at the time)
+- NYUd depth RMSE (DPT decoder, frozen): ViT-g/14 0.279 (below (better than) the BinsFormer SOTA of 0.330 at the time)
 - Oxford-Hard retrieval: ViT-g/14 52.3 mAP (ViT-L 54.0; +34 mAP points over OpenCLIP-G's 19.7)
 - iNaturalist 2021 classification: ViT-g/14 85.7% (+9.7% vs OpenCLIP-G)
 
 **Implementations**: Official repo `facebookresearch/dinov2` (Apache-2.0 license — confirmed in §5 of paper); PyTorch 2.0; models and training code publicly released.
 
-**Assessment**: DINOv2 is the frozen backbone that is used as the pretrained initialisation for Depth Anything (yang2024-depth-anything), Depth Anything V2, and VGGT. Its discriminative SSL with curated large-scale data closes the gap with text-supervised models on dense tasks while requiring no labels. Key limitations: Western-dominant training data bias (15.7-point Africa vs Europe gap on Dollar Street, Table 12), no temporal reasoning in frozen form, no built-in text-image alignment.
+**Assessment**: DINOv2 is used as the pretrained initialisation for Depth Anything (yang2024-depth-anything), Depth Anything V2, and VGGT. Its discriminative SSL with curated large-scale data closes the gap with text-supervised models on dense tasks while requiring no labels. Key limitations: model bias toward Western countries (15.7-point Africa vs Europe gap on Dollar Street, Table 12), no temporal reasoning in frozen form, no built-in text-image alignment.
 
 **References**: arXiv 2304.07193; published TMLR January 2024; OpenReview https://openreview.net/forum?id=a68SUt6zFt.
 

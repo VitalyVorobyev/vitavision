@@ -77,7 +77,7 @@ $$
 \mathcal{L}_\text{global}^\text{hardDistill} = \tfrac{1}{2}\mathcal{L}_\text{CE}(\psi(Z_s), y) + \tfrac{1}{2}\mathcal{L}_\text{CE}(\psi(Z_s), y_t)
 $$
 
-This variant is parameter-free by comparison with the soft objective. Hard labels can additionally be label-smoothed, with $\varepsilon = 0.1$ in the reference recipe. In [deit](/atlas/deit) the target is not consumed by a loss term alone: a distillation token is appended to the input sequence alongside the patch tokens and class token, interacts with them through self-attention across all layers, and is read at the output by a separate linear head. The two heads are fused at inference by late-fusion of their softmax outputs. Hard distillation outperforms soft distillation for this student, 83.0% versus 81.8% top-1 at DeiT-B/224.
+This variant is parameter-free by comparison with the soft objective. Hard labels can additionally be label-smoothed, with $\varepsilon = 0.1$ in the reference recipe. In [deit](/atlas/deit) the target is not consumed by a loss term alone: a distillation token is appended to the input sequence alongside the patch tokens and class token, interacts with them through self-attention across all layers, and is read at the output by a separate linear head. The two heads are fused at inference by late-fusion of their softmax outputs. Hard distillation outperforms soft distillation for this student, 83.0% (class token only) versus 81.8% top-1 at DeiT-B/224.
 
 ## Self-distillation with a momentum teacher
 

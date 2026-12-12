@@ -77,7 +77,7 @@ with $H$ the number of hidden units in layer $l$ and $a_i^l$ the summed input to
 
 Because $\mu^l$ and $\sigma^l$ depend only on the current training case, the statistics are independent of batch size and identical at training and test time. The method works unchanged at batch size 1 and imposes no constraint on how many sequences are processed together — the property that makes it applicable to variable-length token sequences, where batch-axis statistics would have to be maintained per position.
 
-The Vision Transformer places normalisation before each sublayer instead: $\mathbf{z}'_\ell = \mathrm{MSA}(\mathrm{LN}(\mathbf{z}_{\ell-1})) + \mathbf{z}_{\ell-1}$ and $\mathbf{z}_\ell = \mathrm{MLP}(\mathrm{LN}(\mathbf{z}'_\ell)) + \mathbf{z}'_\ell$, with a final $y = \mathrm{LN}(\mathbf{z}_0^L)$ on the classification token.
+The Vision Transformer places normalisation before each sublayer instead: $\mathbf{z}'_\ell = \mathrm{MSA}(\mathrm{LN}(\mathbf{z}_{\ell-1})) + \mathbf{z}_{\ell-1}$ and $\mathbf{z}_\ell = \mathrm{MLP}(\mathrm{LN}(\mathbf{z}'_\ell)) + \mathbf{z}'_\ell$, with a final $y = \mathrm{LN}(\mathbf{z}_L^0)$ on the classification token.
 
 ## Positional information
 
@@ -114,7 +114,7 @@ The Vision Transformer feeds the encoder stack a sequence of image patch tokens.
 
 **LayerNorm has no stated $\epsilon$.** The source's own operator is $\mathrm{LN}(z;\alpha,\beta) = \frac{z-\mu}{\sigma}\odot\alpha+\beta$, with no explicit stabilising term in the denominator; behaviour as $\sigma \to 0$ is not addressed there. A related effect is documented: under layer normalisation, growing the weight-vector norm implicitly shrinks the effective learning rate along that direction, an implicit early stopping that stabilises learning.
 
-**Embedding scale must match the encoding scale.** Embedding-layer weights are multiplied by $\sqrt{d_{model}}$ before the positional encoding is added.
+**Embedding scaling.** Embedding-layer weights are multiplied by $\sqrt{d_{model}}$ before the positional encoding is added.
 
 **The encoding spectrum is tied to $d_{model}$.** Wavelengths span a geometric progression from $2\pi$ to $10000 \cdot 2\pi$ across the dimensions. Changing $d_{model}$ changes the spectrum, and the hoped-for extrapolation to longer sequences is argued only for the closed-form sinusoid; a learned table has no entries beyond the training length.
 

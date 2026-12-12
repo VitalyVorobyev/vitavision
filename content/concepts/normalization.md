@@ -130,7 +130,6 @@ Convolutional backbones in the register use batch normalization as a structural 
 - [convolutional-neural-network](/atlas/convolutional-neural-network) — records that its per-channel batch statistics are sensitive to batch size.
 - [googlenet](/atlas/googlenet) — predates batch normalisation; its auxiliary classifiers exist as a gradient-flow workaround.
 - [mobilenetv2](/atlas/mobilenetv2) — batch normalization after every layer in the inverted-residual block.
-- [hrnet](/atlas/hrnet) — high-resolution parallel-branch backbone; see its page for the normalization layers.
 - [fast-scnn](/atlas/fast-scnn) — batch normalization and ReLU on all three stride-2 learning-to-downsample layers.
 - [superpoint](/atlas/superpoint) — ReLU followed by BatchNorm after every convolution of the shared VGG-style encoder.
 - [xfeat](/atlas/xfeat) — the basic layer is convolution, ReLU, BatchNorm.
@@ -142,7 +141,6 @@ Transformer-family pages use layer normalization:
 - [transformer](/atlas/transformer) — the encoder and decoder stacks apply $\mathrm{LayerNorm}(x + \mathrm{Sublayer}(x))$, the post-LN convention.
 - [vit](/atlas/vit) — pre-LayerNorm blocks, with normalization before the multi-head self-attention and before the MLP rather than after the residual add.
 - [detr](/atlas/detr) — LayerNorm on each of the three residual paths of the decoder layer.
-- [sam](/atlas/sam) — transformer-based promptable segmentation model; see its page for the normalization layers.
 - [rf-detr](/atlas/rf-detr) — a layer-norm projector rather than batch norm, chosen for consumer-GPU training.
 
 # References

@@ -21,7 +21,7 @@ relevant_atlas_pages:
 
 # Setting
 
-Self-supervised pretraining of Vision Transformers (ViT) on unlabeled RGB images. Pretraining input: a 224×224 RGB image tiled into non-overlapping 16×16 patches (196 patches for ViT-B/L, 256 patches for ViT-H/14 at 224; 448-resolution fine-tuning is evaluated separately). Pretraining output: reconstructed pixel values for masked patches. There is no label, no contrastive pair, and no discrete tokenizer. Downstream use: the pretrained encoder is discarded of its decoder, then fine-tuned end-to-end with a task head on labeled data (ImageNet-1K classification, COCO Mask R-CNN detection/segmentation, ADE20K UperNet segmentation).
+Self-supervised pretraining of Vision Transformers (ViT) on unlabeled RGB images. Pretraining input: a 224×224 RGB image tiled into non-overlapping patches (16×16 for ViT-B/L → 196; 14×14 for ViT-H/14 → 256 at 224; 448-resolution fine-tuning is evaluated separately). Pretraining output: reconstructed pixel values for masked patches. There is no label, no contrastive pair, and no discrete tokenizer. Downstream use: the pretrained encoder is discarded of its decoder, then fine-tuned end-to-end with a task head on labeled data (ImageNet-1K classification, COCO Mask R-CNN detection/segmentation, ADE20K UperNet segmentation).
 
 The key constraint: the encoder operates on a sparse, variable-length sequence of visible patch tokens. This is natural for ViT (which treats images as sequences) and unnatural for convolutional backbones (which require fixed spatial grids).
 
@@ -79,7 +79,7 @@ where $\mathcal{M}$ is the set of masked patch indices, $x_i$ is the raw pixel v
 
 ViT-H/14 at 448 with MAE pretraining sets a new SOTA among ImageNet-1K-only methods (previous best 87.1% from advanced networks using 512-size input) (§4.2).
 
-**Linear probing accuracy (ViT-L):** 73.5% in the 800-epoch ablation default (Table 1); 75.8% at 1600 epochs (Table 12). For comparison, MoCo v3 achieves higher linear-probe accuracy on ViT-L (84.1% fine-tune vs. MAE's 85.9%, but linear-probe is not reported comparably; partial fine-tuning in Fig. 9 shows MAE beats MoCo v3 for ≥1 tuned block).
+**Linear probing accuracy (ViT-L):** 73.5% in the 800-epoch ablation default (Table 1); 75.8% at 1600 epochs (Table 12). For comparison, MoCo v3 has higher ViT-L linear-probe accuracy (77.6% vs 75.8%, Appendix B) but lower fine-tuning (84.1% vs 85.9%, Table 3); with partial fine-tuning (Fig. 9) MAE beats MoCo v3 whenever ≥1 block is tuned.
 
 **Masking ratio ablation (Fig. 5, ViT-L, 800 epochs):**
 - 75% is good for both; linear probing peaks at 75% (73.5), fine-tuning peaks at 60% (85.0 vs 84.9 at 75%)

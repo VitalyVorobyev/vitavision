@@ -3078,7 +3078,7 @@ export const modelPages: ModelIndexEntry[] = [
           "type": "compared_with",
           "target": "swin",
           "confidence": "high",
-          "caution": "Direct head-to-head backbone comparison at matched complexity; Swin reuses DeiT's training recipe but is a different, hierarchical architecture."
+          "caution": "Direct head-to-head backbone comparison at matched complexity; Swin follows most of DeiT's training recipe (without repeated augmentation or EMA) but is a different, hierarchical architecture."
         }
       ],
       "tags": [
@@ -3345,9 +3345,10 @@ export const modelPages: ModelIndexEntry[] = [
       "failureModes": [],
       "relations": [
         {
-          "type": "extended_by",
+          "type": "feeds_into",
           "target": "dinov2",
-          "confidence": "high"
+          "confidence": "high",
+          "caution": "DINOv2 describes its objective as a combination of the DINO and iBOT losses; DINO is one named component, not the whole method."
         }
       ],
       "tags": [
@@ -3386,7 +3387,7 @@ export const modelPages: ModelIndexEntry[] = [
       "summary": "A self-supervised ViT trained on a curated 142M-image dataset that yields general-purpose visual features usable frozen — via kNN or linear probes — for classification, dense depth and segmentation without finetuning.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 9,
+      "readingTimeMinutes": 10,
       "access": "public",
       "prerequisites": [
         "vit",
@@ -4328,7 +4329,7 @@ export const modelPages: ModelIndexEntry[] = [
           "dosovitskiy2020-vit",
           "he2016-resnet"
         ],
-        "notes": "Asymmetric masked autoencoder for ViT (§3, Fig. 1).\nStep 1: split image into ViT patches (224×224 → 14×14=196 patches at\nP=16). Step 2: **uniformly sample 75% of patches to mask** (Sec. 3\n\"Masking\" — high masking ratio is critical for visual SSL because\nimage patches are highly redundant; NLP's 15% would give a too-easy\ntask). Step 3: **encoder operates only on visible 25%** — the full\nViT encoder runs on the unmasked 25% of patches (49 tokens at base\nconfig), saving 3-4× encoder compute vs full-sequence approaches.\nStep 4: **decoder operates on all positions** — encoded visible\ntokens are concatenated with a single shared learnable mask token\n(each with its positional encoding) and fed to a lightweight ViT\ndecoder. Step 5: **reconstruction loss** — per-patch MSE on\nmasked patches only (visible patches contribute no loss). Pixel\ntargets are normalised per-patch (subtract mean, divide by std)\nbefore MSE (Sec. 3 \"Reconstruction target\"); without per-patch\nnormalisation, ImageNet-1K fine-tuning top-1 is 0.5 lower (Table 1d,\nViT-L, 800 epochs).\n\nLoss: $\\mathcal{L} = \\frac{1}{|\\mathcal{M}|}\\sum_{i \\in \\mathcal{M}} \\|\\hat{x}_i - x_i^\\text{norm}\\|_2^2$\nwhere $\\mathcal{M}$ is the masked-patch index set and $x_i^\\text{norm}$\nis the per-patch-normalised target.\n\nArchitecture details (Sec. 3; decoder ablations in Table 1a/1b):\n- Encoder: standard ViT-B / ViT-L / ViT-H (12 / 24 / 32 layers).\n- Decoder: 8 layers, width 512 (much smaller than encoder, <10%\n  per-token FLOPs of the encoder).\n- Mask token: a single learnable [MASK] embedding shared across\n  all masked positions, with position embedding added.\n\nTraining (Sec. 4): ImageNet-1k unlabeled (no extra data), 1600\nepochs the long pretraining schedule (Sec. 4 \"Pretraining\"); AdamW,\nbatch 4096, base LR 1.5e-4 (linearly scaled with batch size, cosine\ndecay, 40-epoch warmup); weight decay 0.05; random-resized-crop +\nhorizontal flip augmentation. **2.8-4.1× wall-clock speedup vs the\nnaive full-sequence ViT-BERT baseline** (Sec. 4.1 \"Mask token\"; Table 2).\n\nHeadline benchmarks:\n- **ImageNet-1k top-1 (fine-tune)**: ViT-B 83.6%, ViT-L 85.9%,\n  ViT-H 86.9%, ViT-H/14 87.8% (Sec. 4.2, Table 3 / Fig. 5).\n- **ViT-H/14 87.8%** is the headline — obtained with ImageNet-1K\n  only; the paper says its scaling follows a trend similar to\n  JFT-300M supervised pre-training (Fig. 8).\n- Linear probing (no fine-tune): ViT-L 75.8%, ViT-H 76.6% (Sec.\n  4.2, Fig. 5).\n- Masking-ratio sweep (Fig. 5): 75% is good for both; linear\n  probing peaks at 75% and drops below 50%, fine-tuning is flat\n  over 40-80% (peak 85.0 at 60%).\n- Transfer to COCO detection (ViT-L Mask R-CNN backbone): box AP\n  53.3, mask AP 47.2 (Table 4).\n- Transfer to ADE20K semantic segmentation (ViT-L UperNet\n  backbone): mIoU 53.6 (Table 5).\n"
+        "notes": "Asymmetric masked autoencoder for ViT (§3, Fig. 1).\nStep 1: split image into ViT patches (224×224 → 14×14=196 patches at\nP=16). Step 2: **uniformly sample 75% of patches to mask** (Sec. 3\n\"Masking\" — high masking ratio is critical for visual SSL because\nimage patches are highly redundant; NLP's 15% would give a too-easy\ntask). Step 3: **encoder operates only on visible 25%** — the full\nViT encoder runs on the unmasked 25% of patches (49 tokens at base\nconfig), saving 3-4× encoder compute vs full-sequence approaches.\nStep 4: **decoder operates on all positions** — encoded visible\ntokens are concatenated with a single shared learnable mask token\n(each with its positional encoding) and fed to a lightweight ViT\ndecoder. Step 5: **reconstruction loss** — per-patch MSE on\nmasked patches only (visible patches contribute no loss). Pixel\ntargets are normalised per-patch (subtract mean, divide by std)\nbefore MSE (Sec. 3 \"Reconstruction target\"); without per-patch\nnormalisation, ImageNet-1K fine-tuning top-1 is 0.5 lower (Table 1d,\nViT-L, 800 epochs).\n\nLoss: $\\mathcal{L} = \\frac{1}{|\\mathcal{M}|}\\sum_{i \\in \\mathcal{M}} \\|\\hat{x}_i - x_i^\\text{norm}\\|_2^2$\nwhere $\\mathcal{M}$ is the masked-patch index set and $x_i^\\text{norm}$\nis the per-patch-normalised target.\n\nArchitecture details (Sec. 3; decoder ablations in Table 1a/1b):\n- Encoder: standard ViT-B / ViT-L / ViT-H (12 / 24 / 32 layers).\n- Decoder: 8 layers, width 512 (much smaller than encoder, <10%\n  per-token FLOPs of the encoder).\n- Mask token: a single learnable [MASK] embedding shared across\n  all masked positions, with position embedding added.\n\nTraining (Sec. 4): ImageNet-1k unlabeled (no extra data), 1600\nepochs the long pretraining schedule (Sec. 4 \"Pretraining\"); AdamW,\nbatch 4096, base LR 1.5e-4 (linearly scaled with batch size, cosine\ndecay, 40-epoch warmup); weight decay 0.05; random-resized-crop +\nhorizontal flip augmentation. **2.8-4.1× wall-clock speedup vs the\nnaive full-sequence ViT-BERT baseline** (Sec. 4.1 \"Mask token\"; Table 2).\n\nHeadline benchmarks:\n- **ImageNet-1k top-1 (fine-tune)**: ViT-B 83.6%, ViT-L 85.9%,\n  ViT-H 86.9%, ViT-H/14 87.8% (Sec. 4.2, Table 3 / Fig. 5).\n- **ViT-H/14 87.8%** is the headline — obtained with ImageNet-1K\n  only; the paper says its scaling follows a trend similar to\n  JFT-300M supervised pre-training (Fig. 8).\n- Linear probing (no fine-tune): ViT-L 75.8%, ViT-H 76.6% (Appendix B, Table 12).\n- Masking-ratio sweep (Fig. 5): 75% is good for both; linear\n  probing peaks at 75% and drops below 50%, fine-tuning is flat\n  over 40-80% (peak 85.0 at 60%).\n- Transfer to COCO detection (ViT-L Mask R-CNN backbone): box AP\n  53.3, mask AP 47.2 (Table 4).\n- Transfer to ADE20K semantic segmentation (ViT-L UperNet\n  backbone): mIoU 53.6 (Table 5).\n"
       },
       "implementations": [
         {

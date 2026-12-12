@@ -63,8 +63,7 @@ sources:
     - **ViT-H/14 87.8%** is the headline — obtained with ImageNet-1K
       only; the paper says its scaling follows a trend similar to
       JFT-300M supervised pre-training (Fig. 8).
-    - Linear probing (no fine-tune): ViT-L 75.8%, ViT-H 76.6% (Sec.
-      4.2, Fig. 5).
+    - Linear probing (no fine-tune): ViT-L 75.8%, ViT-H 76.6% (Appendix B, Table 12).
     - Masking-ratio sweep (Fig. 5): 75% is good for both; linear
       probing peaks at 75% and drops below 50%, fine-tuning is flat
       over 40-80% (peak 85.0 at 60%).
@@ -96,7 +95,7 @@ Self-supervised pretraining of Vision Transformers on unlabeled RGB images via m
 - **Lightweight decoder.** 8 Transformer blocks, embedding dimension 512 — less than 10 % of the per-token FLOPs of the ViT-L encoder. Inputs are the encoded visible tokens plus a single shared learnable mask token placed at every masked position, each summed with its positional embedding. A final linear projection maps each decoder output token to $P^2 \cdot 3$ reconstructed pixel values.
 
 :::definition[MAE pixel-reconstruction loss]
-For each masked patch index $i \in \mathcal{M}$, the decoder predicts $\hat{x}_i \in \mathbb{R}^{P^2 \cdot 3}$. The ground-truth target is the patch's flattened pixel vector normalised per-patch (subtract the patch mean, divide by the patch standard deviation). Loss is computed only on masked positions. The ablations in this section (Table 1, Figs. 5 and 7) use 800-epoch pretraining with unnormalised pixel targets; the headline results (Tables 3 to 5) use 1600 epochs with normalised pixels.
+For each masked patch index $i \in \mathcal{M}$, the decoder predicts $\hat{x}_i \in \mathbb{R}^{P^2 \cdot 3}$. The ground-truth target is the patch's flattened pixel vector normalised per-patch (subtract the patch mean, divide by the patch standard deviation). Loss is computed only on masked positions. The paper's ablations (Table 1, Fig. 5) use 800-epoch pretraining with unnormalised pixel targets (Fig. 7 varies the schedule from 100 to 1600 epochs under the same defaults); the headline results (Tables 3 to 5) use 1600 epochs with normalised pixels.
 
 $$
 \mathcal{L}_{\text{MAE}} = \frac{1}{|\mathcal{M}|} \sum_{i \in \mathcal{M}} \big\| \hat{x}_i - x_i^{\text{norm}} \big\|_2^2
@@ -180,7 +179,7 @@ Official PyTorch release from Facebook AI Research; ships pretrained encoder che
 - **CC-BY-NC-4.0 license** (Attribution-NonCommercial 4.0 International): the official code and pretrained weights are restricted to research and non-commercial use. SAM states it is released under a permissive open license (Apache 2.0), so SAM weights do not carry this constraint. Commercial deployments must either retrain MAE pretraining from scratch under an alternate licence or use separately licensed checkpoints.
 - **Sparse-token encoder requirement**: the pretraining efficiency depends entirely on the encoder accepting a variable-length sparse token sequence, which is natural for ViT but does not apply to convolutional encoders. MAE pretraining is not directly transferable to ResNet or other CNN backbones.
 - **1600-epoch pretraining schedule**: despite the per-epoch speedup, the full 1600-epoch schedule on ImageNet-1k requires substantial GPU/TPU time. Fig. 7 shows accuracy improves monotonically through 1600 epochs with no saturation observed for linear probing, so shorter schedules measurably underperform.
-- **Linear-probe accuracy lags fine-tuning by a large margin**: ViT-L linear probe 73.5 % versus fine-tune 84.9 % in the 800-epoch ablation default (Table 1); at 1600 epochs with normalised pixels the corresponding numbers are 75.8 % (Table 12) and 85.9 % (Table 3). MAE features are not linearly separable at the level of contrastive-SSL methods (MoCo v3, DINO); downstream tasks that cannot fine-tune the full encoder may prefer those alternatives.
+- **Linear-probe accuracy lags fine-tuning by a large margin**: ViT-L linear probe 73.5 % versus fine-tune 84.9 % in the 800-epoch ablation default (Table 1); at 1600 epochs with normalised pixels the corresponding numbers are 75.8 % (Table 12) and 85.9 % (Table 3). MAE features are not linearly separable at the level of contrastive-SSL methods (e.g. MoCo v3); downstream tasks that cannot fine-tune the full encoder may prefer those alternatives.
 
 # References
 

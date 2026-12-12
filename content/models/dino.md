@@ -18,9 +18,10 @@ sources:
     - chen2020-simclr
     - touvron2020-deit
 relations:
-  - type: extended_by
+  - type: feeds_into
     target: dinov2
     confidence: high
+    caution: "DINOv2 describes its objective as a combination of the DINO and iBOT losses; DINO is one named component, not the whole method."
 implementations:
   - role: official
     repo: https://github.com/facebookresearch/dino
@@ -86,7 +87,7 @@ A KL of zero signals collapse. Without centering the entropy $h(P_t)$ converges 
 
 **Training.** $\tau_s = 0.1$ fixed; $\tau_t$ linearly warmed up from 0.04 to 0.07 during the first 30 epochs, then held. AdamW, batch size 1024 (16 GPUs for ViT-S/16), $\text{lr} = 0.0005 \times \text{batchsize}/256$ warmed up linearly over 10 epochs then cosine-decayed, weight decay on a cosine schedule 0.04 → 0.4. Augmentations follow BYOL — color jittering, Gaussian blur, solarization — plus multi-crop. Evaluation uses a linear probe or a weighted k-NN vote with $k=20$.
 
-**Variants.** Backbone configurations and ImageNet top-1 under both frozen protocols (the table's DINO numbers come from 800-epoch training, while the ablation numbers quoted elsewhere on this page are 300-epoch ViT-S/16 runs); throughput measured on V100 at batch size 128, backbone only.
+**Variants.** Backbone configurations and ImageNet top-1 under both frozen protocols (the table's DINO numbers come from 800-epoch training; the ablation numbers quoted elsewhere on this page are ViT-S/16 runs of 300 epochs, or 100 epochs where stated, e.g. the BN, projection-head and batch-size ablations); throughput measured on V100 at batch size 128, backbone only.
 
 | Backbone | Blocks | Dim | Heads | Params | im/s | Linear | k-NN |
 |---|---|---|---|---|---|---|---|

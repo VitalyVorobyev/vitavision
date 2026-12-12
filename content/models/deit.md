@@ -20,7 +20,7 @@ relations:
   - type: compared_with
     target: swin
     confidence: high
-    caution: "Direct head-to-head backbone comparison at matched complexity; Swin reuses DeiT's training recipe but is a different, hierarchical architecture."
+    caution: "Direct head-to-head backbone comparison at matched complexity; Swin follows most of DeiT's training recipe (without repeated augmentation or EMA) but is a different, hierarchical architecture."
 implementations:
   - role: official
     repo: https://github.com/facebookresearch/deit
@@ -90,7 +90,7 @@ Hard-label distillation outperforms soft distillation: 83.0% versus 81.8% top-1 
 
 **Teacher choice.** The default teacher is a convnet, RegNetY-16GF (84M parameters, 82.9% top-1), trained with the same data and the same data augmentation as DeiT. A convnet teacher outperforms a transformer teacher of comparable accuracy.
 
-**Complexity.** DeiT-B has 86M parameters at 292 im/s; DeiT-Ti has 5M at 2536 im/s. A full run is 53 hours of pre-training plus optionally 20 hours of fine-tuning.
+**Complexity.** DeiT-B has 86M parameters at 292 im/s; DeiT-Ti has 5M at 2536 im/s. For DeiT-B, a full run is 53 hours of pre-training on a single 8-GPU node plus optionally 20 hours of fine-tuning.
 
 # Implementations
 

@@ -320,7 +320,7 @@ Primary source: this paper (`bergmann2020-uninformed-students`)
 **Relations** (planned, to add to the page's frontmatter when drafted):
 ```
 Relations:
-  { type: extended_by, target: efficientad, confidence: high, caution: "EfficientAD keeps the student-teacher principle but uses a single lightweight patch description network pair, not an ensemble, with loss-induced asymmetry." }
+  { type: feeds_into, target: efficientad, confidence: high, caution: "EfficientAD keeps the student-teacher principle but uses a single lightweight patch description network pair, not an ensemble, with loss-induced asymmetry." }
 ```
 Note: `efficientad` is a planned page in this same authoring batch and does
 NOT exist on disk yet — this relation cannot be validated against an

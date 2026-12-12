@@ -15,10 +15,6 @@ relations:
     target: felzenszwalb-deformable-parts
     confidence: medium
     caution: "Paradigm-level replacement; the paper contrasts DPM only qualitatively (pyramid of filters vs pyramid of anchors, §3.1.1), with no DPM benchmark."
-  - type: learned_alternative_of
-    target: viola-jones-detector
-    confidence: low
-    caution: "Viola-Jones targets real-time face detection on CPUs; Faster R-CNN is general multi-class detection on GPUs — replacement is paradigm-level, not drop-in."
   - type: extended_by
     target: mask-rcnn
     confidence: high
@@ -136,7 +132,7 @@ Original MATLAB + Caffe release by the paper authors; the Python + Caffe port by
 - Total stride on the last shared conv layer is 16 px for ZF/VGG-16; the paper notes accuracy may improve with a smaller stride (§3.3). The COCO experiments add a $64^2$ anchor scale (§4.2).
 - Anchor templates are fixed at design time — using a single anchor per position (1 scale, 1 ratio) costs 3–4% mAP (Table VIII); a single ratio with 3 scales costs ~0.1%.
 - Real-time figures (5–17 fps) are measured on a K40 GPU (Table V).
-- Each of the four alternating training steps uses 60k + 20k mini-batches on PASCAL VOC (§3.1.3); approximate joint training reduces wall-clock by 25–50% but ignores gradients w.r.t. proposal box coordinates, yet produces close results (§3.2).
+- RPN training uses 60k + 20k mini-batches on PASCAL VOC (§3.1.3); approximate joint training reduces wall-clock by 25–50% but ignores gradients w.r.t. proposal box coordinates, yet produces close results (§3.2).
 
 # References
 

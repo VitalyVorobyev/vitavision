@@ -1,7 +1,7 @@
 ---
 title: "HOG: Histograms of Oriented Gradients"
 date: 2026-05-12
-summary: "Compute a fixed-length descriptor for an image window by binning pixel gradients into 8×8 cells of 9 unsigned-orientation histograms, normalising overlapping 2×2-cell blocks with L2-Hys, and concatenating the 3780 block values into a single vector fed to a linear SVM — the canonical pre-CNN pedestrian detector."
+summary: "Compute a fixed-length descriptor for an image window by binning pixel gradients into 8×8 cells of 9 unsigned-orientation histograms, normalising overlapping 2×2-cell blocks with L2-Hys, and concatenating the 3780 block values into a single vector fed to a linear SVM — the Dalal–Triggs pedestrian detector, which won the 2006 PASCAL object detection challenge."
 tags: ["local-descriptors", "classical"]
 domain: detection
 author: "Vitaly Vorobyev"
@@ -132,7 +132,7 @@ fn l2_hys(v: &mut [f32; BLOCK_DIM]) {
 # Remarks
 
 - Descriptor extraction is $O(W \cdot H)$ per window in image area; a full sliding-window scale pyramid adds a factor of $O(N_{\text{pyr}})$ pyramid levels.
-- Prior Gaussian smoothing before gradient computation damages performance: moving from $\sigma = 0$ to $\sigma = 2$ reduces recall from 89% to 80% at $10^{-4}$ FPPW. Smoothing is among the most damaging choices; only omitting block normalisation (−27%) or orientation information (−33%) costs more (§6.4, §5).
+- Prior Gaussian smoothing before gradient computation damages performance: moving from $\sigma = 0$ to $\sigma = 2$ reduces recall from 89% to 80% at $10^{-4}$ FPPW. Smoothing is costly but not the costliest choice: omitting block normalisation (−27%, §6.4) or orientation information (−33%, §5) costs more, as does coarse orientation binning (Fig. 4(b)).
 - HOG is not rotation-invariant; orientation is computed in image coordinates, so the descriptor encodes absolute image-plane direction rather than object-relative direction.
 - Hard-example mining — retraining the linear SVM on its own false positives from the negative set — adds approximately 5% detection rate at $10^{-4}$ FPPW.
 - Unsigned orientation ($[0, \pi)$, 9 bins) suits pedestrian detection because clothing contrast polarity is variable; signed orientation ($[0, 2\pi)$) is preferable for object classes with consistent contrast polarity.

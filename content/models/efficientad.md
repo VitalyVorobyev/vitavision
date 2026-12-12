@@ -60,7 +60,7 @@ Detect and localize anomalies in industrial images from normal-only training dat
 
 # Architecture
 
-**Family & shape.** Two parallel fully-convolutional branches over the same $256\times256$ input, both built from small CNNs rather than one shared backbone. The local branch is a patch description network (PDN) pair — a frozen teacher and a trainable student sharing one architecture. The global branch is a convolutional autoencoder. Both branches output 384×64×64 feature maps in the teacher's feature space, computed fully convolutionally in one pass (no patch cropping); the student's hidden layers are shared between the local and global maps, which are bilinearly resized to the input size.
+**Family & shape.** Two parallel fully-convolutional branches over the same $256\times256$ input, both built from small CNNs rather than a deep pretrained backbone. The local branch is a patch description network (PDN) pair — a frozen teacher and a trainable student sharing one architecture. The global branch is a convolutional autoencoder. Both branches output 384×64×64 feature maps in the teacher's feature space, computed fully convolutionally in one pass (no patch cropping); the student's hidden layers are shared between the local and global maps, which are bilinearly resized to the input size.
 
 **Blocks.**
 
@@ -100,7 +100,7 @@ def hard_feature_loss(teacher_out: torch.Tensor,
 
 A separate pretraining penalty adds a term on a random ImageNet image $P$ at each training step, penalizing the norm of the student's output on that out-of-distribution input: $L_{ST} = L_{hard} + (CWH)^{-1}\sum_c \|S(P)_c\|_F^2$. The local anomaly map at inference is the channel-averaged discrepancy, $M_{w,h} = C^{-1}\sum_c D_{c,w,h}$.
 
-- **Autoencoder branch.** A standard convolutional autoencoder — strided convolutions in the encoder, bilinear upsampling in the decoder — not a U-Net; its layer table has no skip connections. A 6-layer conv encoder (five stride-2 layers, then an 8×8 conv) compresses the image to a 64-dimensional bottleneck; a 6-stage bilinear-upsample-and-conv decoder (dropout 0.2 per stage) reconstructs not the image but the teacher's 384-channel feature output: $L_{AE} = (CWH)^{-1}\sum_c \|T(I)_c - A(I)_c\|_F^2$. Because the 64-dimensional bottleneck cannot carry fine texture, the autoencoder's reconstructions are flawed on normal images too — using the raw autoencoder-versus-teacher residual directly would false-positive on ordinary background texture.
+- **Autoencoder branch.** A standard convolutional autoencoder — strided convolutions in the encoder, bilinear upsampling in the decoder — not a U-Net; its layer table has no skip connections. A 6-layer conv encoder (five stride-2 layers, then an 8×8 conv) compresses the image to a 64-dimensional bottleneck; a decoder of six bilinear-upsample-and-conv stages (dropout 0.2 per stage), then a bilinear resize to 64×64 and two 3×3 convs (the last with 384 kernels), reconstructs not the image but the teacher's 384-channel feature output: $L_{AE} = (CWH)^{-1}\sum_c \|T(I)_c - A(I)_c\|_F^2$. Because the 64-dimensional bottleneck cannot carry fine texture, the autoencoder's reconstructions are flawed on normal images too — using the raw autoencoder-versus-teacher residual directly would false-positive on ordinary background texture.
 
 - **Second student head.** Instead of scoring the raw autoencoder residual, the student's second output head is trained to predict the autoencoder's output ($L_{STAE}$). The student learns the autoencoder's systematic reconstruction errors on normal images, which cancel out at inference, but does not generalize that prediction to images with unseen logical anomalies. The global anomaly map $M^{AE}$ is the squared difference between the autoencoder's output and this second student head.
 
@@ -134,7 +134,7 @@ No official open-source implementation accompanies this paper, unlike most of it
 **Strengths.**
 
 - Millisecond latency: 2.2 ms (EfficientAD-S) and 4.5 ms (EfficientAD-M) per image on an RTX A6000; 614 and 269 img/s throughput at batch 16 (Table 1).
-- Leads the overall mean and the VisA and MVTec LOCO columns of its clean-protocol comparison (Tables 1–2); on MVTec AD alone, PatchCoreEns (99.3) is ahead of EfficientAD-M (99.1).
+- EfficientAD-M leads the overall mean and the VisA and MVTec LOCO columns (Tables 1–2); EfficientAD-S leads overall and LOCO but trails PatchCoreEns on VisA (97.5 vs 97.7). On MVTec AD, PatchCoreEns (99.3) is ahead of EfficientAD-M (99.1).
 - Per the paper's own conclusion, EfficientAD-S reduces latency by a factor of 24 and increases throughput by a factor of 15 relative to AST — "the second-best method" — though AST reports no comparable end-to-end throughput figure of its own to independently verify this against.
 - Similarly robust to the distillation backbone as PatchCore is to its own feature extractor (Table 9); on MVTec LOCO its spread is smaller: EfficientAD-M varies 88.3–90.7 AU-ROC across WideResNet-101/ResNeXt-101/DenseNet-201, versus PatchCore's 76.5–80.3 over the same three backbones.
 - Robust to float16 inference precision — detection results are unchanged across all 32 evaluated scenarios (Appendix E); the reported latency figures use float16.

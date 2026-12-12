@@ -35,7 +35,7 @@ DETR reframes detection as **set prediction via bipartite matching** and introdu
 
 **Step 2 — Transformer encoder.** $z_0$ is spatially flattened to a sequence of $HW$ tokens, each of dimension $d$. Fixed 2D sinusoidal positional encodings are added before every self-attention layer. 6 standard transformer encoder layers (multi-head self-attention + FFN) produce contextualised memory tokens of shape $(d, HW)$. (§3.2.2)
 
-**Step 3 — Transformer decoder.** $N = 100$ learned positional embeddings (called **object queries**) are added to the queries and keys at every decoder attention layer; the decoder input itself is initialised to zero (App. A.3). The decoder runs 6 layers of multi-head self-attention (between queries) and cross-attention (queries attending to encoder memory). Because decoding is non-autoregressive, all $N$ queries are transformed in parallel, each attending to the full encoder context. (§3.2.3)
+**Step 3 — Transformer decoder.** $N = 100$ learned positional embeddings (called **object queries**) are added to the attention queries at every decoder layer (and to the keys in self-attention; cross-attention keys carry the spatial encodings); the decoder input itself is initialised to zero (App. A.3). The decoder runs 6 layers of multi-head self-attention (between queries) and cross-attention (queries attending to encoder memory). Because decoding is non-autoregressive, all $N$ queries are transformed in parallel, each attending to the full encoder context. (§3.2.3)
 
 **Step 4 — Prediction heads (FFN).** Each decoder output embedding is independently passed to a shared 3-layer MLP (hidden dim $d$, ReLU) that predicts a box $(c_x, c_y, w, h)$ and to a linear layer with softmax predicting a class label. (§3.2.4)
 
@@ -194,7 +194,7 @@ Bullets per public-page section:
 
 **Relations:**
 - `{ type: compared_with, target: faster-rcnn, confidence: high, caution: "DETR vs Faster R-CNN is the headline comparison; DETR removes RPN+anchors+NMS via bipartite matching + transformer, achieving comparable COCO AP with lower AP_S and higher AP_L." }`
-- `{ type: feeds_into, target: sam, confidence: high, caution: "SAM's mask decoder two-way cross-attention is inspired by DETR and MaskFormer." }`
+- `{ type: feeds_into, target: sam, confidence: medium, caution: "SAM's mask decoder two-way cross-attention is inspired by DETR and MaskFormer." }`
 
 **References:** carion2020-detr (primary).
 

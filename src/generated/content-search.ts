@@ -533,7 +533,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/atlas/hog-descriptor",
     "type": "algorithm",
     "title": "HOG: Histograms of Oriented Gradients",
-    "summary": "Compute a fixed-length descriptor for an image window by binning pixel gradients into 8×8 cells of 9 unsigned-orientation histograms, normalising overlapping 2×2-cell blocks with L2-Hys, and concatenating the 3780 block values into a single vector fed to a linear SVM — the canonical pre-CNN pedestrian detector.",
+    "summary": "Compute a fixed-length descriptor for an image window by binning pixel gradients into 8×8 cells of 9 unsigned-orientation histograms, normalising overlapping 2×2-cell blocks with L2-Hys, and concatenating the 3780 block values into a single vector fed to a linear SVM — the Dalal–Triggs pedestrian detector, which won the 2006 PASCAL object detection challenge.",
     "tags": [
       "local-descriptors",
       "classical"

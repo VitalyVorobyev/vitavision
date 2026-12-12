@@ -36,7 +36,7 @@ Two loss terms are used for optimization on labeled (synthetic) images: scale-an
 
 # Assumptions
 
-1. **Synthetic scene diversity is sufficient for a powerful teacher**: the teacher is trained purely on 595K synthetic images across five datasets. The five datasets cover indoor and outdoor scenes but miss domains like "crowded people" or diverse weather. This assumption is soft — the domain gap is precisely what the pseudo-labeling step mitigates, but failure cases remain for scene types absent from both synthetic data and the 62M real pseudo-labeled pool (§D: limitations).
+1. **Synthetic scene diversity is sufficient for a powerful teacher**: the teacher is trained purely on 595K synthetic images across five datasets. The five datasets cover indoor and outdoor scenes but miss domains like "crowded people" or diverse weather. This assumption is soft — the domain gap is precisely what the pseudo-labeling step mitigates, and Figure 6/§4 show pseudo-labeled real images fixing the synthetic-only teacher's failures; §D names the synthetic sets' limited diversity.
 
 2. **DINOv2-G bridges synthetic-to-real transfer**: empirically, only DINOv2-G (not BEiT-L, SAM-L, SynCLR-L, DINOv2-S/B/L) achieves satisfying synthetic-to-real transfer when trained purely on synthetic images (Figure 5, §3). This qualitative verdict comes from Figure 5 (§3); Table 13 shows DINOv2-L/G clearly ahead of BEiT-L, SAM-L and SynCLR-L.
 
@@ -141,7 +141,7 @@ All facts trace to the cached plain-text copy of arXiv 2406.09414v2 (20 Oct 2024
 - **§B.7 / Figure 10**: Gradient matching loss L_gm ablation on synthetic data. Weight 0.5 → 4.0 monotonically improves sharpness; 2.0 selected as the trade-off point.
 - **§B.8 / Figure 11**: Test-time resolution 2× and 4× further improves sharpness without retraining.
 - **§B.9 / Figure 12**: Adding 5% HRWSI real labeled images to synthetic training visually degrades output sharpness — confirms real labeled data is harmful to fine-grained predictions.
-- **Table 13**: Encoder comparison on purely synthetic-trained models — DINOv2-G [50] achieves best results (AbsRel 0.075 KITTI, 0.044 NYU, 0.530 Sintel). DINOv2-G Reg [16] substantially worse than non-register DINOv2-G on Sintel (0.753 vs 0.530).
+- **Table 13**: Encoder comparison on purely synthetic-trained models — DINOv2-G [50] best on KITTI 0.075 and NYU 0.044. DINOv2-G Reg [16] substantially worse than non-register DINOv2-G on Sintel (0.753 vs 0.530).
 - **§6 / Table 3 / Table 14**: DA-2K benchmark — 1K images, 2K pixel pairs, 8 scenarios; annotation pipeline uses SAM masks + four expert model votes + human triple-check for disagreements; high-resolution (~1500×2000).
 - **Project page URL**: https://depth-anything-v2.github.io (line 15 of cache file).
 - **License**: Paper text does not state license for model weights. Apache-2.0 for code and ViT-S/B/L/G split (ViT-S Apache-2.0, others CC-BY-NC-4.0) is stated in the GitHub repo README only — not in the paper — marked `?`. Verify from `DepthAnything/Depth-Anything-V2` README before using ViT-B/L/G weights commercially.

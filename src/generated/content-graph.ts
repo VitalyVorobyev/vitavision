@@ -220,7 +220,7 @@ export const contentGraph: ContentGraph = {
       "slug": "hog-descriptor",
       "type": "algorithm",
       "title": "HOG: Histograms of Oriented Gradients",
-      "summary": "Compute a fixed-length descriptor for an image window by binning pixel gradients into 8×8 cells of 9 unsigned-orientation histograms, normalising overlapping 2×2-cell blocks with L2-Hys, and concatenating the 3780 block values into a single vector fed to a linear SVM — the canonical pre-CNN pedestrian detector.",
+      "summary": "Compute a fixed-length descriptor for an image window by binning pixel gradients into 8×8 cells of 9 unsigned-orientation histograms, normalising overlapping 2×2-cell blocks with L2-Hys, and concatenating the 3780 block values into a single vector fed to a linear SVM — the Dalal–Triggs pedestrian detector, which won the 2006 PASCAL object detection challenge.",
       "path": "/atlas/hog-descriptor",
       "draft": false
     },
@@ -2680,12 +2680,6 @@ export const contentGraph: ContentGraph = {
           "caution": "Paradigm-level replacement; the paper contrasts DPM only qualitatively (pyramid of filters vs pyramid of anchors, §3.1.1), with no DPM benchmark."
         },
         {
-          "type": "learned_alternative_of",
-          "target": "viola-jones-detector",
-          "confidence": "low",
-          "caution": "Viola-Jones targets real-time face detection on CPUs; Faster R-CNN is general multi-class detection on GPUs — replacement is paradigm-level, not drop-in."
-        },
-        {
           "type": "extended_by",
           "target": "mask-rcnn",
           "confidence": "high"
@@ -3648,7 +3642,7 @@ export const contentGraph: ContentGraph = {
           "type": "learned_alternative_of",
           "target": "felzenszwalb-deformable-parts",
           "confidence": "high",
-          "caution": "Replaces sliding-window deformable templates with single-pass CNN regression; reframes detection as regression rather than classification of proposals."
+          "caution": "Replaces sliding-window deformable templates with single-pass CNN regression; reframes detection as regression rather than classification of sliding windows."
         }
       ]
     },
@@ -4007,7 +4001,7 @@ export const contentGraph: ContentGraph = {
         {
           "slug": "yolo-v1",
           "confidence": "high",
-          "caution": "Replaces sliding-window deformable templates with single-pass CNN regression; reframes detection as regression rather than classification of proposals."
+          "caution": "Replaces sliding-window deformable templates with single-pass CNN regression; reframes detection as regression rather than classification of sliding windows."
         }
       ]
     },
@@ -4494,13 +4488,7 @@ export const contentGraph: ContentGraph = {
       "generalises": [],
       "extending": [],
       "fedBy": [],
-      "hasLearnedAlternative": [
-        {
-          "slug": "faster-rcnn",
-          "confidence": "low",
-          "caution": "Viola-Jones targets real-time face detection on CPUs; Faster R-CNN is general multi-class detection on GPUs — replacement is paradigm-level, not drop-in."
-        }
-      ]
+      "hasLearnedAlternative": []
     },
     "yang-sub-pixel-corner-fit": {
       "usedBy": [],

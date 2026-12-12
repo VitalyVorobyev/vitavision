@@ -103,7 +103,7 @@ Official PyTorch release under Apache-2.0 code and Apache-2.0 model weights.
 **Novelty.**
 
 - Demonstrates that data breadth — 62M unlabeled images pseudo-labeled by a teacher — underpins zero-shot MDE generalisation; the paper argues MiDaS is limited by its data coverage.
-- Introduces a CutMix strong-perturbation challenge for unlabeled data that prevents the self-training student from collapsing to trivial teacher imitation, resolving the naïve self-training failure mode where mean AbsRel does not improve over the labeled-only baseline.
+- Introduces a strong-perturbation challenge (colour distortion + CutMix) for unlabeled data that prevents the self-training student from collapsing to trivial teacher imitation, resolving the naïve self-training failure mode where mean AbsRel does not improve over the labeled-only baseline.
 - Adds a tolerance-margined DINOv2 feature-alignment loss ($\alpha = 0.85$) that transfers DINOv2's semantic priors into the depth encoder without over-constraining depth-varying regions within a single object.
 
 **Strengths.**
@@ -116,7 +116,7 @@ Official PyTorch release under Apache-2.0 code and Apache-2.0 model weights.
 **Limitations.**
 
 - The base model produces relative depth only — no absolute scale without metric fine-tuning; zero-shot metric errors on SUN RGB-D (AbsRel 0.500) and DIODE Outdoor (AbsRel 0.794) are large (Table 5).
-- Superseded for practical relative-depth use by Depth Anything V2, which trains a larger teacher on synthetic labels and distils it to students through pseudo-labeled real images.
+- Extended by [Depth Anything V2](/atlas/depth-anything-v2) (same authors), which keeps the teacher-to-student pseudo-labeling engine but trains a larger DINOv2-G teacher on synthetic labels only and trains the students solely on pseudo-labeled real images; V2 reports finer and more robust predictions than V1.
 - ViT-S at 24.8M parameters is the smallest model (Table 2 caption).
 
 # References

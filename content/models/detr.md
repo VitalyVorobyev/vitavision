@@ -61,7 +61,7 @@ sources:
     schedule) or 400 (500 schedule). Augmentation: random scale, random crop (shortest side 480-800, longest
     1333). Dropout 0.1 in transformer.
 
-    Headline benchmarks (Table 1, §4.2):
+    Headline benchmarks (Table 1, §4.1):
     - DETR (R50): 42.0 AP, 20.5 AP_S, 45.8 AP_M, 61.1 AP_L; 41M params,
       86 GFLOPs, 28 FPS.
     - DETR-DC5 (R50, dilated C5 stride-1): 43.3 AP, 22.5 AP_S; 41M
@@ -150,7 +150,7 @@ $$
 $$
 :::
 
-Optimiser: AdamW with transformer LR $10^{-4}$, backbone LR $10^{-5}$, weight decay $10^{-4}$. Batch size 64 across 16 V100 GPUs. The default schedule trains for 300 epochs with a ×0.1 LR drop at epoch 200 (~3 days on 16 V100s); an extended 500-epoch schedule drops at epoch 400 and adds ~1.5 AP. Augmentation: random scale (shortest side 480–800 px, longest $\leq$ 1333 px), random crop (+1 AP). Dropout 0.1 in all transformer components (§4.0.2). Headline metric on COCO val: DETR-R50 reaches **42.0 AP** at 500 epochs, matching Faster R-CNN-R50-FPN+ at 42.0 AP (Table 1, §4.2). AP is computed with an inference trick: slots predicting "no object" are overridden with their second-highest scoring class, which improves AP by 2 points over filtering empty slots (§4).
+Optimiser: AdamW with transformer LR $10^{-4}$, backbone LR $10^{-5}$, weight decay $10^{-4}$. Batch size 64 across 16 V100 GPUs. The default schedule trains for 300 epochs with a ×0.1 LR drop at epoch 200 (~3 days on 16 V100s); an extended 500-epoch schedule drops at epoch 400 and adds ~1.5 AP. Augmentation: random scale (shortest side 480–800 px, longest $\leq$ 1333 px), random crop (+1 AP). Dropout 0.1 in all transformer components (§4.0.2). Headline metric on COCO val: DETR-R50 reaches **42.0 AP** at 500 epochs, matching Faster R-CNN-R50-FPN+ at 42.0 AP (Table 1, §4.1). AP is computed with an inference trick: slots predicting "no object" are overridden with their second-highest scoring class, which improves AP by 2 points over filtering empty slots (§4).
 
 **Complexity.** DETR-R50: 41 M params, 86 GFLOPs, 28 FPS. DETR-R101: 60 M params, 152 GFLOPs, 20 FPS. DETR-DC5 (dilated C5, stride 16 instead of 32): 41 M params, 187 GFLOPs, 12 FPS — quadruples the spatial token count (2× per side), incurs ~16× encoder self-attention cost and ~2× total FLOPs, raises small-object AP by ~2 points (Table 1, §4.0.2).
 
@@ -164,13 +164,13 @@ Official PyTorch release from Facebook AI; the reference repository ships pretra
 
 - **Bipartite-matching set-prediction loss** eliminates NMS at inference: each prediction is supervised only by its uniquely assigned ground-truth instance via the Hungarian algorithm, so the model learns to produce diverse, non-duplicate predictions without any post-processing. This replaces the non-unique assignment + NMS pipeline of Faster R-CNN and one-stage detectors such as RetinaNet (§2.3).
 - **Transformer encoder-decoder applied to detection as a complete end-to-end pipeline** — not merely as an attention module bolted onto CNN features. The decoder uses $N = 100$ learnable object queries decoded non-autoregressively (all queries in parallel), a structural departure from autoregressive transformers used in language modelling.
-- **Zero spatial hyperparameters**: no anchors, no region proposals, no IoU thresholds, no scale or aspect-ratio priors — the object queries learn implicit spatial distributions from data (§3.1).
+- **Zero spatial hyperparameters**: no anchors, no region proposals, no IoU thresholds, no scale or aspect-ratio priors — the object queries learn implicit spatial distributions from data (§4.3, Fig. 7).
 - **Natural extension to panoptic segmentation** via a small segmentation head trained on top of frozen DETR (§4.4) — the same set-prediction interface accommodates instance + stuff segmentation without architectural redesign.
 
 **Strengths.**
 
 - COCO val AP: DETR-R50 42.0 (500 ep, 86 GFLOPs) vs Faster R-CNN-R50-FPN+ 42.0 (180 GFLOPs) — comparable accuracy at 2.1× fewer FLOPs (Table 1).
-- Large-object AP: DETR-R50 AP$_{\rm L}$ 61.1 vs Faster R-CNN-R50-FPN+ 53.4 — a 7.7-point absolute lead, attributed to global encoder self-attention where every spatial token attends to every other (§4.1).
+- Large-object AP: DETR-R50 AP$_{\rm L}$ 61.1 vs Faster R-CNN-R50-FPN+ 53.4 — a 7.7-point absolute lead, attributed to global encoder self-attention where every spatial token attends to every other (§1, §5).
 - Conceptual simplicity: the detector is fully end-to-end differentiable from image pixels to (class, box) set, with no anchor boxes, no NMS, no RPN, and no IoU-threshold hyperparameters.
 - Extends to panoptic segmentation by adding a mask head on top of a frozen DETR (§4.4).
 

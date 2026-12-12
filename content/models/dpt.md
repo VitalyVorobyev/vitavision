@@ -112,7 +112,7 @@ Official PyTorch release under the MIT license; no weights license has been veri
 
 **Strengths.**
 
-- Zero-shot depth transfer improves over MiDaS by more than 23% (DPT-Hybrid) and 28% (DPT-Large) relative performance relative to the published MiDaS (MIX 5) model (Table 1).
+- Zero-shot depth transfer improves over the published MiDaS (MIX 5) model by more than 23% (DPT-Hybrid) and 28% (DPT-Large) average relative performance (Table 1).
 - Sets a new state of the art on ADE20K semantic segmentation at 49.02% mIoU (DPT-Hybrid, Table 4, 2021).
 - The Reassemble-and-Fusion decoder was reused as the dense-prediction head in [Depth Anything](/atlas/depth-anything), [Depth Anything V2](/atlas/depth-anything-v2), [Depth Anything 3](/atlas/depth-anything-3) (a "Dual-DPT" head: shared reassembly, two fusion branches), [DUSt3R](/atlas/dust3r) (per-view DPT-style regression heads), and [VGGT](/atlas/vggt) (a DPT upsampler fed multi-block tokens).
 

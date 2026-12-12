@@ -66,7 +66,7 @@ class FPNMerge(nn.Module):
         self.lateral = nn.Conv2d(lateral_channels, out_channels, kernel_size=1)
         self.smooth = nn.Conv2d(out_channels, out_channels, kernel_size=3, padding=1)
 
-    def forward(self, top_down: torch.Tensor, bottom_up: torch.Tensor) -> torch.Tensor:
+    def forward(self, top_down: torch.Tensor, bottom_up: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
         # top_down: coarser merged top-down map (before 3×3 smoothing), at out_channels
         # bottom_up: matching backbone stage output C_k, at lateral_channels
         upsampled = F.interpolate(top_down, size=bottom_up.shape[-2:], mode="nearest")
@@ -106,7 +106,7 @@ Official Caffe2 release inside Facebook AI Research's Detectron; the PyTorch imp
 - Region-proposal average recall AR$^{1k}$ +8.0 points over a strong single-scale $C_4$ baseline (Table 1, 48.3→56.3), with small-object AR$^{1k}_s$ +12.9.
 - Faster R-CNN AP +2.3 and AP@0.5 +3.8 over a strong single-scale ResNet baseline (Table 3: AP 31.6→33.9, AP@0.5 53.1→56.9).
 - COCO test-dev single-model AP 36.2 versus the best prior results, AP 35.7 (AttractioNet) and AP@0.5 55.7 (Faster R-CNN +++), with AP@0.5 59.1 (Table 4), inside an otherwise basic Faster R-CNN system.
-- Mask-proposal average recall 48.1 versus SharpMask 39.8 and DeepMask 37.1 (Table 6), at several times the inference speed since no image pyramid is needed.
+- Mask-proposal average recall 48.1 versus SharpMask 39.8 and DeepMask 37.1 (Table 6), at 2–3× the inference speed of DeepMask/SharpMask (Table 6) since no image pyramid is needed.
 
 **Limitations.**
 

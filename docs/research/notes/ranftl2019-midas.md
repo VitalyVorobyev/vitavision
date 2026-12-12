@@ -206,7 +206,7 @@ held-out datasets without fine-tuning?
 
 **Architecture**: Multi-scale encoder-decoder from Xian et al. [32]. The encoder is a
 ResNeXt-101 [61] pretrained first on a massive weakly-supervised corpus (WSL, [63])
-then on ImageNet — providing a 15% relative improvement over a ResNet-50-ImageNet baseline
+then on ImageNet — providing up to 15% relative improvement over a ResNet-50-ImageNet baseline
 (Fig. 4). The decoder produces a dense disparity map. Input images are resized so the
 larger axis = 384 px, shorter axis = multiple of 32. The paper finds that ImageNet
 classification accuracy of an encoder strongly predicts monocular depth accuracy (Fig. 4).

@@ -75,7 +75,7 @@ $$
 
 where superscript $k$ indexes the halved-resolution pyramid. The per-dataset training loss combines both terms with weight $\alpha = 0.5$ (MiDaS Eq. 12). Multiple datasets with incompatible ground-truth formats are mixed via a Pareto-optimal multi-objective criterion over per-dataset losses (MiDaS Eq. 13), which consistently outperforms naïve equal-parts mixing in cross-dataset evaluation.
 
-Depth Anything inherits this affine-invariant formulation unchanged, normalising predictions by the same median shift $t(d) = \operatorname{median}(d)$ and MAD-like scale $s(d) = (1/HW)\sum_i|d_i - t(d)|$ (DA Eq. 3). Depth Anything V2 retains both losses with a modified weight ratio: $\mathcal{L}_\text{ssi} : \mathcal{L}_\text{gm} = 1:2$, because the gradient-matching term is found to be critical for edge sharpness specifically when training on synthetic data — a property not observed with noisy real-image labels (yang2024-depth-anything-v2, §B.7).
+Depth Anything inherits the median/MAD alignment with a plain (untrimmed) affine-invariant MAE, normalising predictions by the same median shift $t(d) = \operatorname{median}(d)$ and MAD-like scale $s(d) = (1/HW)\sum_i|d_i - t(d)|$ (DA Eq. 3). Depth Anything V2 retains both losses with a modified weight ratio: $\mathcal{L}_\text{ssi} : \mathcal{L}_\text{gm} = 1:2$, because the gradient-matching term is found to be critical for edge sharpness specifically when training on synthetic data — a property not observed with noisy real-image labels (yang2024-depth-anything-v2, §B.7).
 
 ## Relative vs metric depth
 

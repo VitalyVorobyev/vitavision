@@ -157,7 +157,7 @@ No implementation is cited: MVTec released no official code, the most-used third
 
 - A single receptive-field scale under- or over-segments anomalies whose size differs from $p$; per-category sensitivity to $p$ is inconsistent in direction — Wood's score drops from 0.943 ($p=17$) to 0.725 ($p=65$), while Cable's rises from 0.671 to 0.865 over the same range (Table 3).
 - The PRO-based metric is capped at 30% average per-pixel false-positive rate, since beyond that point even a perfect score becomes uninformative — the reported numbers do not characterize behavior in the high-false-positive regime.
-- On MNIST/CIFAR-10, a 1-NN baseline that stores every training vector comes close (CIFAR-10 mean 0.8189 vs 0.8196) and wins on some individual classes; the ensemble's margin over nearest-neighbour lookup is small on these small datasets (Table 2).
+- On MNIST/CIFAR-10, a 1-NN baseline that stores every training vector comes close (CIFAR-10 mean 0.8189 vs 0.8196) and wins on some individual classes; the ensemble's margin over nearest-neighbour lookup is small on these small datasets (Tables 2, 7).
 - Training cost scales with ensemble size and scale count: a full CNN ensemble is trained separately at each receptive-field scale.
 - EfficientAD builds on this student-teacher framework with a single lightweight student-teacher pair (distilled patch description network teacher, no ensemble) and loss-induced asymmetry, plus an autoencoder for logical anomalies.
 

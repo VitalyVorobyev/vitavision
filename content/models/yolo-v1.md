@@ -17,7 +17,7 @@ relations:
   - type: learned_alternative_of
     target: felzenszwalb-deformable-parts
     confidence: high
-    caution: "Replaces sliding-window deformable templates with single-pass CNN regression; reframes detection as regression rather than classification of proposals."
+    caution: "Replaces sliding-window deformable templates with single-pass CNN regression; reframes detection as regression rather than classification of sliding windows."
 sources:
   primary: redmon2016-yolo
   references:
@@ -146,7 +146,7 @@ Official Darknet (C/CUDA) release by the paper authors; a widely-used PyTorch co
 
 **Novelty.**
 
-- Replaces the DPM sliding-window pipeline — learned deformable templates over hand-crafted HOG features, scored independently at each location — with a single CNN regression over the full image, eliminating the multi-step proposal-and-classify structure (§3).
+- Replaces the DPM sliding-window pipeline — learned deformable templates over hand-crafted HOG features, scored independently at each location — with a single CNN regression over the full image, eliminating its disjoint feature-extraction, region-classification and box-prediction stages (§3).
 - Replaces the R-CNN multi-stage pipeline — external proposal generator, per-region feature extraction, SVM classifier — and Fast R-CNN's dependence on an external proposal stage (Selective Search) with one forward pass that shares features across all boxes and all classes simultaneously (§3).
 - Global image reasoning: each grid cell sees context from the full receptive field rather than a cropped proposal window, reducing background false positives relative to Fast R-CNN (§4.2).
 

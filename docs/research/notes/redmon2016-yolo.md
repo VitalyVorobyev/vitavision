@@ -113,11 +113,7 @@ tv/monitor) are 8–10% below R-CNN or Feature Edit (paper §4.4).
   terms (paper §2.2).
 - **λ_noobj = 0.5**: downweights empty-cell confidence loss to stabilize
   training (paper §2.2).
-- **sqrt(w), sqrt(h) parametrization**: partials of √w with respect to w
-  diverge as w→0, which can cause gradient spikes for very small ground-truth
-  boxes. The motivation is to reduce the absolute gradient disparity between
-  large and small boxes, but it also introduces a numerical instability regime
-  at very small box sizes (paper §2.2).
+- **sqrt(w), sqrt(h) parametrization**: partially addresses the equal weighting of small-box and large-box errors (paper §2.2).
 - **Learning rate schedule** (paper §2.2, training paragraph): warmup from
   10⁻³ → 10⁻² over first epochs, then 10⁻² for 75 epochs, 10⁻³ for 30
   epochs, 10⁻⁴ for 30 epochs. Starting at 10⁻² directly causes gradient
@@ -181,7 +177,7 @@ Primary source: this paper
 - Confidence score: Pr(Object) × IOU_pred^truth; class-specific score at test
   time: Pr(Class_i) × IOU_pred^truth.
 - Multi-part SSE loss with λ_coord=5, λ_noobj=0.5; box size parametrized as
-  (√w, √h) for scale-balanced gradients.
+  (√w, √h) to partially address equal weighting of small- and large-box errors.
 - Leaky ReLU (slope 0.1 for x≤0) on all layers except final linear layer.
 - Pretraining at 224×224 (ImageNet, 20 conv layers + avg pool + FC, top-5
   88%), fine-tuning at 448×448 with full detection head.

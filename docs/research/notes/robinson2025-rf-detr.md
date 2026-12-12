@@ -26,8 +26,8 @@ RF-DETR modernises LW-DETR (Chen et al., 2024a) by replacing its CAEv2 ViT backb
 
 1. **Pre-trained ViT backbone available.** RF-DETR uses a DINOv2 ViT checkpoint (ViT-S or ViT-B) as initialisation; the paper reports it beats CAEv2 by ~2 AP and helps on small datasets, but no from-scratch run is reported.
 2. **Target dataset is labeled (closed-vocabulary).** The NAS search is supervised by standard detection loss on the target validation set; open-vocabulary generalization is not the goal.
-3. **GPU with TensorRT support at inference.** Latency figures and Pareto curves are measured on NVIDIA T4 with TensorRT; CPU or mobile latency is not characterised.
-4. **CUDA graphs applicable.** RF-DETR's latency advantage relies on TensorRT CUDA-graph pre-queuing of kernels, which benefits transformer-style models (RT-DETR, LW-DETR, RF-DETR) but not all architectures.
+3. **GPU with TensorRT support at inference.** Latency figures and Pareto curves are measured on NVIDIA T4 with TensorRT 10.4 (200 ms buffering); the paper reports no CPU or mobile latency, and the Pareto search must be re-run on other hardware.
+4. **CUDA graphs applicable.** RF-DETR, like RT-DETR and LW-DETR, benefits from TensorRT CUDA-graph pre-queuing of kernels, which benefits transformer-style models (RT-DETR, LW-DETR, RF-DETR) while D-FINE does not.
 5. **Soft:** Dataset characteristics loosely correlate with optimal tunable knobs (e.g. objects-per-image with query count) but the relationship is noisy; NAS grid search finds the optimal configuration without requiring strong priors.
 6. **Hard:** Positional embeddings are pre-allocated for the largest resolution divided by the smallest patch size; extremely large resolutions or extremely small patch sizes outside the training range may produce degraded positional encoding interpolation.
 
@@ -35,7 +35,7 @@ RF-DETR modernises LW-DETR (Chen et al., 2024a) by replacing its CAEv2 ViT backb
 
 - **COCO overfitting of baseline architectures.** Prior specialist detectors (YOLOv8, D-FINE) tune learning-rate schedulers, augmentation schedules, and architecture choices to maximise COCO val performance; on RF100-VL, D-FINE underperforms RT-DETR (on which it is built), suggesting hyperparameter overfitting. RF-DETR mitigates this via scheduler-free training (cosine schedule dropped) and minimal augmentation.
 - **Power throttling in latency measurement.** GPU overheating causes latency variance and makes published numbers from different papers non-comparable. A 200 ms buffer between forward passes is required for reproducible measurements; without it, YOLOv8 (M) latency drops from 14.8 ms (buffered FP-32) to 5.86 ms (unbuffered, as originally reported).
-- **Naive FP-16 quantisation.** D-FINE drops from 55.1 AP to 0.5 AP under naive FP-16 quantisation; fixed by exporting with ONNX opset 17. YOLOv8 and YOLOv11 show 2–3 AP drops under FP-16. RF-DETR (M) loses 0.1 AP from FP-32 to FP-16 (Table 1); the D-FINE collapse is attributed by the paper to its export code.
+- **Naive FP-16 quantisation.** D-FINE drops from 55.1 AP to 0.5 AP under naive FP-16 quantisation; fixed by exporting with ONNX opset 17. YOLOv8 (M) and YOLOv11 (M) drop 2.0 and 1.4 AP from FP-32 to FP-16 (Table 1). RF-DETR (M) loses 0.1 AP from FP-32 to FP-16 (Table 1); the D-FINE collapse is attributed by the paper to its export code.
 - **NAS fine-tuning on COCO provides negligible benefit.** Post-NAS fine-tuning without architecture augmentation leads to mild overfitting on COCO (gains < 0.4 AP for N/S/M sizes). On RF100-VL small datasets ($< 100$ epochs to convergence), fine-tuning after NAS provides 0.4–0.8 AP gains.
 - **Class-token duplication for windowed attention.** DINOv2's class token must be duplicated for each window; scaling to 4 windows reduces runtime efficiency, so RF-DETR (N/S/M) uses 2 windows — unlike LW-DETR which benefits from 4 windows with its class-token-free CAEv2 backbone.
 - **DINOv2-S backbone scaling ceiling.** DINOv2-S RF-DETR surpasses D-FINE at small sizes (+2.3 AP for S) but falls behind at L and XL ($-0.4$, $-1.1$ AP gap). DINOv2-B scales better and RF-DETR (2XL, DINOv2-B) exceeds D-FINE by 0.8 AP on COCO at 60.1 AP.
@@ -55,7 +55,7 @@ RF-DETR modernises LW-DETR (Chen et al., 2024a) by replacing its CAEv2 ViT backb
 - **Use when:** domain is out-of-distribution relative to COCO (e.g. aerial, medical, industrial), where COCO-tuned architectures like YOLOv8 or D-FINE degrade noticeably.
 - **Use when:** an instance segmentation variant is needed at similar latency — RF-DETR-Seg (N) at 3.4 ms outperforms YOLOv11 (M-Seg) at 6.9 ms.
 - **Don't use when:** a full open-vocabulary or zero-shot detector is required (use GroundingDINO or YOLO-World at the cost of ~20x higher latency).
-- **Don't use when:** inference hardware lacks TensorRT (published latency numbers are not transferable to CPU or mobile).
+- **Caveat:** published latencies are T4 / TensorRT 10.4 measurements; for other hardware the Pareto search must be re-run (no CPU or mobile results reported).
 - **Compared against:** D-FINE (nano) — RF-DETR (N) wins by 5.3 AP on COCO at comparable latency (2.3 ms vs 2.1 ms); LW-DETR (T) — RF-DETR (N) wins by >5 AP; GroundingDINO (T) — RF-DETR (2XL) wins by 1.2 AP on RF100-VL while running ~20x faster (15.6 ms vs 309.9 ms PyTorch); YOLOv8/YOLOv11 (M) — RF-DETR (N) matches their mAP at half the latency.
 
 # Connections
@@ -94,7 +94,7 @@ Explicitly NOT linked (record as rationale, do NOT create edges): mnasnet (RF-DE
 **Assessment.**
 - Novelty: first end-to-end weight-sharing NAS for object detection and segmentation; first real-time detector to exceed 60 AP on COCO (RF-DETR (2XL): 60.1 AP, 17.2 ms); architecture augmentation as regularizer is an emergent benefit of the NAS training procedure.
 - Strengths: single training run yields continuous Pareto curve covering N/S/M/L/XL/2XL/Max sizes; strong OOD generalization (63.5 AP on RF100-VL vs 62.3 for GroundingDINO at ~20x lower latency); scheduler-free training (no cosine warmup, no COCO-tuned augmentation schedules); interpolates gracefully to unseen patch sizes and resolutions.
-- Limitations: larger backbone sizes (DINOv2-B) needed for COCO XL/2XL parity; DINOv2-S backbone does not scale as well as D-FINE's hand-designed backbone at large sizes; ~2-4x training cost vs. non-NAS baseline (estimated 10,000 GPU-hours on T4 for NAS search); latency measurements tied to TensorRT and GPU hardware — not transferable to CPU/mobile.
+- Limitations: larger backbone sizes (DINOv2-B) needed for COCO XL/2XL parity; DINOv2-S backbone does not scale as well as D-FINE's hand-designed backbone at large sizes; ~2-4x training cost vs. non-NAS baseline (estimated 10,000 GPU-hours on T4 for NAS search); latency measured on T4 / TensorRT 10.4 only; Pareto search must be re-run for other hardware (no CPU/mobile results).
 
 **References.** Robinson et al. (2025), arXiv 2511.09554 (ICLR 2026). LW-DETR (Chen et al., 2024a). DINOv2 (Oquab et al., 2023). OFA (Cai et al., 2019). DETR (Carion et al., 2020). FlexiVIT (Beyer et al., 2023). RT-DETR (Zhao et al., 2024). RF100-VL (Robicheaux et al., 2025). D-FINE (Peng et al., 2024).
 

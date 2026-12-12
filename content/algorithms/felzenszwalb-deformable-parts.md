@@ -115,7 +115,7 @@ Hard-negative mining iteratively removes easy negatives ($y_i f_\beta(x_i) > 1$)
 
 # Implementation
 
-The per-root-position score in Rust — combining root filter response with pre-computed part distance-transform values (Eq. 2 + Eq. 8):
+The per-root-position score in Rust — combining root filter response with pre-computed part distance-transform values (Eq. 8 + Eq. 9):
 
 ```rust
 /// Quadratic deformation cost: d · φ_d(dx, dy).
@@ -127,7 +127,7 @@ fn deformation_cost(d_coeffs: [f32; 4], dx: i32, dy: i32) -> f32 {
         + d_coeffs[2] * fx * fx + d_coeffs[3] * fy * fy
 }
 
-/// Eq. 2: aggregate root response with part distance-transform values at the
+/// Eq. 9: aggregate root response with part distance-transform values at the
 /// anchors. Deformation costs are already folded into `dt_values` by Eq. 8.
 #[inline]
 fn root_score(root_resp: f32, dt_values: &[f32], bias: f32) -> f32 {
@@ -135,16 +135,17 @@ fn root_score(root_resp: f32, dt_values: &[f32], bias: f32) -> f32 {
 }
 
 /// One-axis quadratic distance transform (brute force, O(n · n)).
-/// Fills out[x] = max_dx [ resp[x + dx] − (c · dx + e · dx²) ] for each x,
+/// Fills out[x] = max_dx [ resp[x + dx] − (lin · dx + quad · dx²) ] for each x,
 /// over all dx with x + dx inside the array.
 /// Apply twice (x then y) to realise the full 2-D maximisation in Eq. 8.
-fn dt_1d(resp: &[f32], c: f32, e: f32, out: &mut [f32]) {
+/// Clarity only: the paper uses the linear-time generalised distance transform of Felzenszwalb–Huttenlocher [14], which gives the O(|R_{i,l}|) and O(nk) bounds above.
+fn dt_1d(resp: &[f32], lin: f32, quad: f32, out: &mut [f32]) {
     let n = resp.len() as i32;
     for x in 0..n {
         let mut best = f32::NEG_INFINITY;
         for dx in -x..(n - x) {
             let fd = dx as f32;
-            let cand = resp[(x + dx) as usize] - (c * fd + e * fd * fd);
+            let cand = resp[(x + dx) as usize] - (lin * fd + quad * fd * fd);
             if cand > best { best = cand; }
         }
         out[x as usize] = best;
@@ -159,7 +160,7 @@ fn dt_1d(resp: &[f32], c: f32, e: f32, out: &mut [f32]) {
 - A mixture of $m = 2$ components handles aspect-ratio and viewpoint variation; bird AP is 0.006 in PASCAL VOC 2007 Table 2.
 - The deformable assumption is a star topology: each part connects only to the root, not to other parts. The paper notes that large shape and appearance changes, such as those caused by extreme viewpoint changes, are not well captured by a 2D deformable model (Sec. 2), which motivates the mixture.
 - Hard-negative mining requires multiple passes over the training set; convergence to $\beta^*(D)$ is guaranteed only when the cache contains all hard examples, but in practice data-mining runs a fixed number of iterations rather than to convergence (Sec. 5.1), and the negative cache is capped by a memory limit.
-- Dominant on PASCAL VOC 2007/2008 — first or second place in 17 of 20 categories (Table 3) — until CNN-based detectors. The end-to-end learned replacement in general object detection is [Faster R-CNN](/atlas/faster-rcnn), which folds proposal generation into a shared-conv RPN head and supersedes the sliding-window + deformable-template pipeline on PASCAL VOC 2007 (DPM ≈29% mAP with bounding-box prediction and context rescoring, Table 2, vs Faster R-CNN VGG-16 73.2%).
+- On PASCAL VOC 2008 it ranked first in 9 and second in 8 of the 20 categories against the 2008 challenge entries (Table 3); it remained a reference detector until CNN-based detectors. The end-to-end learned replacement in general object detection is [Faster R-CNN](/atlas/faster-rcnn), which folds proposal generation into a shared-conv RPN head and supersedes the sliding-window + deformable-template pipeline on PASCAL VOC 2007 (DPM ≈29% mAP with bounding-box prediction and context rescoring, Table 2, vs Faster R-CNN VGG-16 73.2%).
 
 # References
 

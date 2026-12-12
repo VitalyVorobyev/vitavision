@@ -161,9 +161,7 @@ realigned to their spatial position and upsampled, give the segmentation map.
 - Don't use when: the inspected domain is far enough from natural-image
   statistics that frozen ImageNet features carry little useful signal and
   no adaptation stage is acceptable (the paper's own stated limitation); or
-  when hard real-time latency well below the ~0.17–0.6 s/image range
-  reported (Table 5) is required at large memory-bank scale without adding
-  approximate nearest-neighbour search.
+  when per-image latency well below the 0.17–0.6 s/image of Table 5 is required: coreset subsampling is the paper's main latency lever (0.17 s at 1%), and approximate nearest-neighbour search (IVFPQ on PatchCore-100%) reaches only 0.2 s (Table 5, §4.3).
 - Compared against (within this paper): SPADE, PaDiM (incl. the
   problem-specific-backbone `PaDiM*` variant), PatchSVDD, DifferNet,
   Mahalanobis-AD — none of these currently have Atlas source entries in

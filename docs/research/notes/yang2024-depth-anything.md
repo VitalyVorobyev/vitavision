@@ -28,7 +28,7 @@ The result is a relative-depth foundation model that transfers zero-shot to unse
 
 1. **Disparity linearises depth**: depths are converted to disparity d=1/t before loss computation, which assumes a perspective camera model (hard; fails for orthographic or unusual optics).
 2. **Affine ambiguity is acceptable**: the base model produces relative depth up to per-image scale and shift; downstream applications that require absolute scale must fine-tune with metric data (soft for relative use-cases; hard for robotics/AR without fine-tuning).
-3. **Teacher quality sufficient for pseudo-labels**: the initial MiDaS-style teacher (ViT-L, trained on 1.5M labeled images) produces dense depth maps reliable enough for the student to improve from — this holds empirically but collapses in domains completely absent from the labeled set (hard failure mode).
+3. **Teacher quality sufficient for pseudo-labels**: the initial MiDaS-style teacher (ViT-L, trained on 1.5M labeled images) produces dense depth maps reliable enough for the student to improve from — this holds empirically.
 4. **DINOv2 features are semantically rich**: the feature alignment loss assumes DINOv2's frozen features encode scene semantics better than discrete segmentation masks; violated if DINOv2 fails on a domain (e.g. heavily synthetic or medical imagery).
 5. **Patch size 14**: training crops must be multiples of 14 to match DINOv2's ViT patch size; inference images are made multiples of 14 accordingly (hard; other patch sizes require a different backbone).
 6. **Sky has maximum depth**: a pre-trained semantic segmentation model (SegFormer [70]) detects sky and forces its disparity to 0 (farthest) — assumes sky is always the farthest object (soft; fails for aerial imagery looking down).
@@ -43,7 +43,7 @@ The result is a relative-depth foundation model that transfers zero-shot to unse
 
 # Numerical sensitivity
 
-- **Normalization**: t(d) = median(d), s(d) = (1/HW) Σ|dᵢ − t(d)| (Eq. 3). This is a median-based scale–shift normalisation. The MAD-like scale is sensitive to outliers in sparse ground truth; maps with large textureless background (e.g. sky in MegaDepth) are explicitly handled by zeroing sky disparity before loss.
+- **Normalization**: t(d) = median(d), s(d) = (1/HW) Σ|dᵢ − t(d)| (Eq. 3). This is a median-based scale–shift normalisation. The MAD-like scale is sensitive to outliers in sparse ground truth; sky regions are detected with a pre-trained segmentation model and set to disparity 0 (Sec. 3.1).
 - **Tolerance margin α**: ablated in Table 12. α=0.85 is optimal; α=1.00 (no margin) raises mean AbsRel by 0.013; α=0.70 is slightly worse than 0.85. This hyperparameter is not robust to large distribution shift — should be re-tuned if adapting to a new domain.
 - **Learning rate asymmetry**: encoder LR = 5e-6, decoder LR = 5e-5 (10× larger). When fine-tuning to metric depth (ZoeDepth codebase), the ratio increases to 1:50 (encoder 1/50 of decoder) because the Depth Anything encoder is a much stronger initialisation than the MiDaS encoder.
 - **Patch constraint at inference**: both image dimensions must be multiples of 14; the paper only states both sides are multiples of 14 (method not specified) and evaluates at original resolution by interpolating predictions. Failure to do so causes misaligned feature grids.

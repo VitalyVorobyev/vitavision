@@ -2,8 +2,8 @@ import type { TargetConfig, PageConfig } from "../types";
 import { resolvePageDimensions } from "./paperConstants";
 import { renderScaleLine } from "./scaleLine";
 import { renderTargetViaWasm } from "../renderViaWasm";
-import { toRinggridTarget, toRinggridRenderOptions } from "../ringgridTarget";
-import { renderRinggridBundleWasm } from "../../../lib/wasm/wasmWorkerProxy";
+import { toRinggridRenderOptions } from "../ringgridTarget";
+import { renderRinggridBundleWasm, ringgridTargetJsonWasm } from "../../../lib/wasm/wasmWorkerProxy";
 
 export async function generatePreviewSvg(target: TargetConfig, page: PageConfig): Promise<string> {
     const dims = resolvePageDimensions(page);
@@ -13,7 +13,7 @@ export async function generatePreviewSvg(target: TargetConfig, page: PageConfig)
     // @vitavision/calib-targets via renderViaWasm.ts.
     let svg: string;
     if (target.targetType === "ringgrid") {
-        const targetJson = JSON.stringify(toRinggridTarget(target.config));
+        const targetJson = await ringgridTargetJsonWasm(target.config);
         const optionsJson = JSON.stringify(toRinggridRenderOptions(page));
         const bundle = await renderRinggridBundleWasm(targetJson, optionsJson);
         svg = bundle.svg;

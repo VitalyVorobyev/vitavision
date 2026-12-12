@@ -1,9 +1,11 @@
-import { useState } from "react";
-import { Download, Archive } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Download, Archive, Maximize } from "lucide-react";
 import JSZip from "jszip";
-import { Button } from "@vitavision/ui";
+import { Button, Callout } from "@vitavision/ui";
 import { rasterizeSvgToPng } from "../pngRasterizer";
 import { screenDownloadBase } from "../screenTarget";
+import FullscreenTarget from "./FullscreenTarget";
+import { useFullscreenWarnings } from "./useFullscreenWarnings";
 import type { TargetConfig, PageConfig, TargetGeneratorState } from "../types";
 
 function downloadBlob(blob: Blob, filename: string) {
@@ -49,8 +51,20 @@ function buildFilename(state: TargetGeneratorState, ext: string): string {
  */
 function ScreenDownloads({ state }: { state: TargetGeneratorState }) {
     const result = state.screenResult;
+    const [shownUrl, setShownUrl] = useState<string>();
+    const warnings = useFullscreenWarnings(result?.widthPx ?? 0, result?.heightPx ?? 0);
     const disabled = state.validation.errors.length > 0 || !result;
     const base = screenDownloadBase(state.target, state.screen);
+
+    // The object URL lives exactly as long as the fullscreen view.
+    useEffect(() => {
+        if (!shownUrl) return;
+        return () => URL.revokeObjectURL(shownUrl);
+    }, [shownUrl]);
+    const showFullscreen = () => {
+        if (!result) return;
+        setShownUrl(URL.createObjectURL(new Blob([new Uint8Array(result.png)], { type: "image/png" })));
+    };
 
     const savePng = () => {
         if (!result) return;
@@ -89,6 +103,36 @@ function ScreenDownloads({ state }: { state: TargetGeneratorState }) {
             <p className="text-[11px] leading-5 text-fg-muted">
                 Keep the JSON next to the PNG: it records the realised geometry to calibrate with.
             </p>
+            <Button
+                className="w-full"
+                onClick={showFullscreen}
+                disabled={disabled || !document.fullscreenEnabled}
+                title={
+                    document.fullscreenEnabled
+                        ? "Show the target full screen at one image pixel per screen pixel"
+                        : "Fullscreen is not available in this browser"
+                }
+                icon={<Maximize />}
+            >
+                Show fullscreen
+            </Button>
+            {result && warnings.length > 0 && (
+                <Callout tone="warning" title="Not a 1:1 match for this display" className="text-xs">
+                    <ul className="flex flex-col gap-1">
+                        {warnings.map((w) => (
+                            <li key={w}>{w}</li>
+                        ))}
+                    </ul>
+                </Callout>
+            )}
+            {shownUrl && result && (
+                <FullscreenTarget
+                    src={shownUrl}
+                    widthPx={result.widthPx}
+                    heightPx={result.heightPx}
+                    onExit={() => setShownUrl(undefined)}
+                />
+            )}
         </div>
     );
 }

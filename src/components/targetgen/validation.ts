@@ -9,9 +9,13 @@ import type {
 } from "./types";
 import { isScreenSupported, screenUnsupportedMessage } from "./screenTarget";
 import { resolvePageDimensions } from "./svg/paperConstants";
-import { PUZZLEBOARD_QUIET_ZONE_MM } from "./puzzleboard/constants";
-import { toRinggridTarget, toRinggridBoardSizeOptions } from "./ringgridTarget";
-import { ringgridBoardSizeMmWasm } from "../../lib/wasm/wasmWorkerProxy";
+import {
+    PUZZLEBOARD_QUIET_ZONE_MM,
+    puzzleboardConfigErrors,
+    puzzlepoleOptionalFieldErrors,
+} from "./puzzleboard/constants";
+import { toRinggridBoardSizeOptions, toRinggridRenderOptions } from "./ringgridTarget";
+import { ringgridBoardSizeMmWasm, ringgridTargetJsonWasm } from "../../lib/wasm/wasmWorkerProxy";
 import { puzzlepoleBoardSizeMm, puzzlepoleConfigErrors } from "./puzzlepole/geometry";
 import { loadPuzzlepolePeriods } from "./puzzlepole/periods";
 
@@ -81,6 +85,9 @@ export function validateScreenConfig(target: TargetConfig, screen: ScreenSetting
     if (target.targetType === "charuco") {
         errors.push(...charucoConfigErrors(target.config));
     }
+    if (target.targetType === "puzzleboard") {
+        errors.push(...puzzleboardConfigErrors(target.config));
+    }
     return { errors, warnings };
 }
 
@@ -118,6 +125,9 @@ export async function validateConfig(target: TargetConfig, page: PageConfig): Pr
     let boardW: number;
     let boardH: number;
     let smallFeatureWarning = false;
+    // A ring grid's fit is judged by the library against the real page (see `validateRingGrid`),
+    // not by the square footprint it reports for the board.
+    let libraryChecksFit = false;
 
     switch (target.targetType) {
         case "chessboard": {
@@ -170,7 +180,8 @@ export async function validateConfig(target: TargetConfig, page: PageConfig): Pr
         case "ringgrid": {
             const c = target.config;
             if (c.pitchMm < 4) smallFeatureWarning = true;
-            [boardW, boardH] = await validateRingGrid(c, errors);
+            [boardW, boardH] = await validateRingGrid(c, page, errors);
+            libraryChecksFit = true;
             break;
         }
         case "puzzleboard": {
@@ -178,6 +189,7 @@ export async function validateConfig(target: TargetConfig, page: PageConfig): Pr
             boardW = c.cols * c.cellSizeMm + 2 * PUZZLEBOARD_QUIET_ZONE_MM;
             boardH = c.rows * c.cellSizeMm + 2 * PUZZLEBOARD_QUIET_ZONE_MM;
             if (c.cellSizeMm < 5) smallFeatureWarning = true;
+            errors.push(...puzzleboardConfigErrors(c));
             break;
         }
         case "puzzlepole": {
@@ -191,22 +203,25 @@ export async function validateConfig(target: TargetConfig, page: PageConfig): Pr
                     `Could not read the supported PuzzlePole periods: ${e instanceof Error ? e.message : String(e)}`,
                 );
             }
+            errors.push(...puzzlepoleOptionalFieldErrors(c));
             ({ widthMm: boardW, heightMm: boardH } = puzzlepoleBoardSizeMm(c));
             if (c.squareSizeMm < 5) smallFeatureWarning = true;
             break;
         }
     }
 
-    if (boardW > drawW || boardH > drawH) {
-        errors.push(
-            `Board (${boardW.toFixed(1)} x ${boardH.toFixed(1)} mm) does not fit ` +
-                `the printable area (${drawW.toFixed(1)} x ${drawH.toFixed(1)} mm).`,
-        );
-    } else {
-        const remainW = drawW - boardW;
-        const remainH = drawH - boardH;
-        if (remainW < 5 || remainH < 5) {
-            warnings.push("Board nearly fills the page — less than 5 mm clearance.");
+    if (!libraryChecksFit) {
+        if (boardW > drawW || boardH > drawH) {
+            errors.push(
+                `Board (${boardW.toFixed(1)} x ${boardH.toFixed(1)} mm) does not fit ` +
+                    `the printable area (${drawW.toFixed(1)} x ${drawH.toFixed(1)} mm).`,
+            );
+        } else {
+            const remainW = drawW - boardW;
+            const remainH = drawH - boardH;
+            if (remainW < 5 || remainH < 5) {
+                warnings.push("Board nearly fills the page — less than 5 mm clearance.");
+            }
         }
     }
 
@@ -218,55 +233,30 @@ export async function validateConfig(target: TargetConfig, page: PageConfig): Pr
 }
 
 /**
- * Pure numeric checks (no lattice generation, no codebook) plus the board's
- * true printed footprint, fetched from the library itself.
+ * Asks the library to build the target, report its footprint and say whether it fits the page.
  *
- * `@vitavision/ringgrid` is authoritative on marker-count-vs-codebook
- * capacity: building/sizing a target whose coded-cell count exceeds the
- * embedded codebook throws `"coded target has N cells but the embedded
- * codebook holds only M codewords"`. That throw is caught here and surfaced
- * as a validation ERROR (with the library's own message) rather than this
- * file re-deriving marker counts and hard-coded pool sizes in TypeScript.
+ * `@vitavision/ringgrid` is authoritative on whether a ring grid exists: its constructors
+ * reject overlapping markers, a code band that does not fit between the rings, too few cells
+ * for the origin dots, and more coded cells than the codebook holds ("coded target has N
+ * cells but the embedded codebook holds only M codewords"). Its page-size query rejects a
+ * target that does not fit the page ("target needs W x H mm but the printable area is only
+ * ..."). The footprint it reports for the bare board is a square of the longer side, so the
+ * fit is asked of the real page rather than derived from that square, which would refuse
+ * boards that print fine on a landscape sheet. Each rejection is surfaced as a validation
+ * ERROR with the library's own message rather than re-deriving those rules in TypeScript.
  */
-async function validateRingGrid(c: RingGridConfig, errors: string[]): Promise<[number, number]> {
-    if (c.rows < 1) errors.push("Rows must be at least 1.");
-    if (c.longRowCols < 1) errors.push("Long row columns must be at least 1.");
-    if (c.rows > 1 && c.longRowCols < 2) {
-        errors.push("Long row columns must be at least 2 when rows > 1.");
-    }
-
-    if (c.markerInnerRadiusMm >= c.markerOuterRadiusMm) {
-        errors.push("Inner radius must be smaller than outer radius.");
-    }
-
-    const half = c.markerRingWidthMm * 0.5;
-    const innerOuter = c.markerInnerRadiusMm + half;
-    const outerInner = c.markerOuterRadiusMm - half;
-    if (innerOuter >= outerInner) {
-        errors.push("Ring width is too large — no space for the code band between rings.");
-    }
-
-    // Adjacent-marker overlap: the drawn marker diameter (outer radius +
-    // half the ring stroke width, doubled) must stay under the hex-lattice
-    // row spacing (`pitchMm * sqrt(3)`). Both are closed-form and need no
-    // lattice generation.
-    const minSpacing = c.pitchMm * Math.sqrt(3);
-    const drawDiam = 2 * (c.markerOuterRadiusMm + half);
-    if (drawDiam >= minSpacing) {
-        errors.push(
-            `Marker draw diameter (${drawDiam.toFixed(1)} mm) exceeds minimum spacing (${minSpacing.toFixed(1)} mm).`,
-        );
-    }
-
+async function validateRingGrid(c: RingGridConfig, page: PageConfig, errors: string[]): Promise<[number, number]> {
     try {
-        const targetJson = JSON.stringify(toRinggridTarget(c));
-        const optionsJson = JSON.stringify(toRinggridBoardSizeOptions());
-        const [boardW, boardH] = await ringgridBoardSizeMmWasm(targetJson, optionsJson);
-        return [boardW, boardH];
+        const targetJson = await ringgridTargetJsonWasm(c);
+        const board = await ringgridBoardSizeMmWasm(targetJson, JSON.stringify(toRinggridBoardSizeOptions()));
+        try {
+            await ringgridBoardSizeMmWasm(targetJson, JSON.stringify(toRinggridRenderOptions(page)));
+        } catch (e) {
+            errors.push(e instanceof Error ? e.message : String(e));
+        }
+        return board;
     } catch (e) {
         errors.push(`Ring grid target is invalid: ${e instanceof Error ? e.message : String(e)}`);
-        // No footprint to report — 0x0 keeps the "does it fit the page"
-        // check below from also firing a redundant/misleading error.
         return [0, 0];
     }
 }

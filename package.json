@@ -30,6 +30,7 @@
     "postbuild": "bun run scripts/postbuild.ts",
     "test": "vitest run",
     "test:watch": "vitest",
+    "targets:test": "bun run scripts/test-target-generators.ts",
     "test:screens": "playwright test --project=screens",
     "test:e2e": "playwright test --project=e2e --project=e2e-touch"
   },

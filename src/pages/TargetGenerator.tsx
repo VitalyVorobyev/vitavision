@@ -11,7 +11,7 @@ import { DensityProvider } from "@vitavision/ui";
 import useViewportMode from "../hooks/useViewportMode";
 
 export default function TargetGenerator() {
-    const { state, dispatch, puzzlepolePeriods } = useTargetGenerator();
+    const { state, dispatch, puzzlepolePeriods, arucoDictionaries } = useTargetGenerator();
     const { isTouchPrimary, isPhone } = useViewportMode();
 
     return (
@@ -28,6 +28,7 @@ export default function TargetGenerator() {
                     dispatch={dispatch}
                     isPhone={isPhone}
                     puzzlepolePeriods={puzzlepolePeriods}
+                    arucoDictionaries={arucoDictionaries}
                 />
             ) : (
                 <div className="flex h-[calc(100vh-64px)] overflow-hidden animate-in fade-in">
@@ -48,6 +49,7 @@ export default function TargetGenerator() {
                                 dispatch={dispatch}
                                 generateDxf={generateDxf}
                                 puzzlepolePeriods={puzzlepolePeriods}
+                                arucoDictionaries={arucoDictionaries}
                             />
                         </DensityProvider>
                     </div>

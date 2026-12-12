@@ -110,12 +110,14 @@ export default function TargetGeneratorWizard({
     dispatch,
     isPhone,
     puzzlepolePeriods,
+    arucoDictionaries,
 }: {
     state: TargetGeneratorState;
     dispatch: React.Dispatch<TargetGeneratorAction>;
     isPhone: boolean;
     /** From `useTargetGenerator`; handed to the synced config panel as a prop. */
     puzzlepolePeriods?: readonly PuzzlepolePeriod[] | undefined;
+    arucoDictionaries?: readonly string[] | undefined;
 }) {
     const [activeStep, setActiveStep] = useState<TargetGeneratorStep>("target");
     const [previewOpen, setPreviewOpen] = useState(!isPhone);
@@ -232,6 +234,7 @@ export default function TargetGeneratorWizard({
                                     dispatch={dispatch}
                                     sections={["pattern"]}
                                     puzzlepolePeriods={puzzlepolePeriods}
+                                    arucoDictionaries={arucoDictionaries}
                                 />
                             </div>
                         </WizardStepCard>

@@ -59,6 +59,7 @@ import type {
     MarkerBoardConfig,
     PuzzleboardConfig,
     PuzzlepoleConfig,
+    RingGridConfig,
 } from "../src/components/targetgen/types";
 import { toPrintableDocument } from "../src/components/targetgen/printableDocument";
 import {
@@ -66,23 +67,28 @@ import {
     puzzlepoleConfigErrors,
     type PuzzlepolePeriod,
 } from "../src/components/targetgen/puzzlepole/geometry";
-import { DEFAULT_PUZZLEPOLE } from "../src/components/targetgen/reducer";
-import { PUZZLEPOLE_PRESETS } from "../src/components/targetgen/presets";
+import {
+    DEFAULT_PUZZLEBOARD,
+    DEFAULT_PUZZLEPOLE,
+    DEFAULT_RINGGRID,
+    RINGGRID_LATTICE_DEFAULTS,
+} from "../src/components/targetgen/reducer";
+import { PUZZLEPOLE_PRESETS, RINGGRID_PRESETS } from "../src/components/targetgen/presets";
+import { arucoDictionaryLabel, sortArucoDictionaries } from "../src/components/targetgen/arucoDictionaries";
 import { resolvePageDimensions } from "../src/components/targetgen/svg/paperConstants";
-import { toRinggridTarget } from "../src/components/targetgen/ringgridTarget";
 import { deepMerge, unwrapMaps } from "../src/lib/wasm/worker/util";
 import {
     adaptMarkerBoardDiagnosis,
     renderScreenTargetWith,
     type MarkerBoardDiagnosis,
 } from "../src/lib/wasm/worker/calibTargets";
-import { renderRinggridScreenWith } from "../src/lib/wasm/worker/ringgrid";
+import { buildRinggridTarget, renderRinggridScreenWith } from "../src/lib/wasm/worker/ringgrid";
 import {
     buildRinggridSidecar,
     geometryFromCalibSidecar,
     geometryFromRinggridMetadata,
+    ringgridDrawnMarkerDiameterMm,
     toRinggridScreenOptions,
-    toRinggridScreenTargetJson,
     toScreenOptions,
     toScreenTargetSpec,
     type RinggridScreenMetadata,
@@ -443,18 +449,42 @@ function buildCases(defaultCircles: DefaultCirclesFn): Case[] {
         // ── puzzleboard ─────────────────────────────────────────────────────
         {
             name: "puzzleboard/basic-a4",
-            target: { targetType: "puzzleboard", config: { rows: 8, cols: 8, cellSizeMm: 15 } },
+            target: { targetType: "puzzleboard", config: { ...DEFAULT_PUZZLEBOARD, rows: 8, cols: 8, cellSizeMm: 15 } },
             page: page(),
         },
         {
             name: "puzzleboard/custom-page",
-            target: { targetType: "puzzleboard", config: { rows: 10, cols: 10, cellSizeMm: 12 } },
+            target: {
+                targetType: "puzzleboard",
+                config: { ...DEFAULT_PUZZLEBOARD, rows: 10, cols: 10, cellSizeMm: 12 },
+            },
             page: page({ sizeKind: "custom", customWidthMm: 180, customHeightMm: 180 }),
         },
         {
             name: "puzzleboard/landscape-margin",
-            target: { targetType: "puzzleboard", config: { rows: 9, cols: 12, cellSizeMm: 14 } },
+            target: {
+                targetType: "puzzleboard",
+                config: { ...DEFAULT_PUZZLEBOARD, rows: 9, cols: 12, cellSizeMm: 14 },
+            },
             page: page({ orientation: "landscape", marginMm: 14 }),
+        },
+        {
+            // The optional spec fields: a board cut from deep inside the master pattern, with
+            // larger edge dots. The detector reports where in the master it found the board.
+            name: "puzzleboard/origin-and-dot-diameter",
+            target: {
+                targetType: "puzzleboard",
+                config: {
+                    ...DEFAULT_PUZZLEBOARD,
+                    rows: 9,
+                    cols: 12,
+                    cellSizeMm: 15,
+                    originRow: 40,
+                    originCol: 25,
+                    dotDiameterRel: 0.5,
+                },
+            },
+            page: page({ orientation: "landscape" }),
         },
 
         // ── puzzlepole ──────────────────────────────────────────────────────
@@ -471,7 +501,13 @@ function buildCases(defaultCircles: DefaultCirclesFn): Case[] {
             name: "puzzlepole/24x8-a4-portrait",
             target: {
                 targetType: "puzzlepole",
-                config: { circumferenceSquares: 24, startRow: 242, axialSquares: 8, squareSizeMm: 10 },
+                config: {
+                    ...DEFAULT_PUZZLEPOLE,
+                    circumferenceSquares: 24,
+                    startRow: 242,
+                    axialSquares: 8,
+                    squareSizeMm: 10,
+                },
             },
             page: page(),
         },
@@ -479,9 +515,23 @@ function buildCases(defaultCircles: DefaultCirclesFn): Case[] {
             name: "puzzlepole/36x20-custom-page-margin",
             target: {
                 targetType: "puzzlepole",
-                config: { circumferenceSquares: 36, startRow: 327, axialSquares: 20, squareSizeMm: 5 },
+                config: {
+                    ...DEFAULT_PUZZLEPOLE,
+                    circumferenceSquares: 36,
+                    startRow: 327,
+                    axialSquares: 20,
+                    squareSizeMm: 5,
+                },
             },
             page: page({ sizeKind: "custom", customWidthMm: 160, customHeightMm: 230, marginMm: 12 }),
+        },
+        {
+            name: "puzzlepole/start-col-and-dot-diameter",
+            target: {
+                targetType: "puzzlepole",
+                config: { ...DEFAULT_PUZZLEPOLE, axialStartCol: 30, dotDiameterRel: 0.5 },
+            },
+            page: page({ orientation: "landscape" }),
         },
         ...PUZZLEPOLE_PRESETS.map((preset) => ({
             name: `puzzlepole/preset-${preset.id}`,
@@ -530,8 +580,8 @@ function checkPuzzlepoleBundle(cfg: PuzzlepoleConfig, bundle: GeneratedBundle): 
         problems.push(`a square is not ${cfg.squareSizeMm}mm`);
     }
     if (dots.length === 0) problems.push("no edge dots drawn");
-    // Edge dots are 1/3 of the square side across (library default).
-    const dotR = cfg.squareSizeMm / 6;
+    // Edge dots are `dotDiameterRel` of the square side across.
+    const dotR = (cfg.dotDiameterRel * cfg.squareSizeMm) / 2;
     if (dots.some((d) => Math.abs(d.r - dotR) > tol)) problems.push(`a dot radius != ${dotR}mm`);
 
     if (!bundle.dxf_text.startsWith("  0\nSECTION\n  2\nHEADER\n")) problems.push("DXF header missing");
@@ -541,12 +591,20 @@ function checkPuzzlepoleBundle(cfg: PuzzlepoleConfig, bundle: GeneratedBundle): 
         problems.push("PNG magic missing");
     try {
         const json = JSON.parse(bundle.json_text) as {
-            target?: { kind?: string; start_row?: number; circumference_squares?: number };
+            target?: {
+                kind?: string;
+                start_row?: number;
+                circumference_squares?: number;
+                axial_start_col?: number;
+                dot_diameter_rel?: number;
+            };
         };
         if (
             json.target?.kind !== "puzzlepole" ||
             json.target.start_row !== cfg.startRow ||
-            json.target.circumference_squares !== cfg.circumferenceSquares
+            json.target.circumference_squares !== cfg.circumferenceSquares ||
+            json.target.axial_start_col !== cfg.axialStartCol ||
+            json.target.dot_diameter_rel !== cfg.dotDiameterRel
         ) {
             problems.push(`json_text target does not echo the config: ${JSON.stringify(json.target)}`);
         }
@@ -554,6 +612,280 @@ function checkPuzzlepoleBundle(cfg: PuzzlepoleConfig, bundle: GeneratedBundle): 
         problems.push(`json_text is not JSON: ${String(e)}`);
     }
     return problems;
+}
+
+/**
+ * Checks that a rendered PuzzleBoard echoes its spec (origin, dot diameter) and draws its
+ * edge dots at `dotDiameterRel` of the square side. Returns the problems (empty when fine).
+ */
+function checkPuzzleboardBundle(cfg: PuzzleboardConfig, bundle: GeneratedBundle): string[] {
+    const problems: string[] = [];
+    const dots = parsePrimitives(bundle.svg_text).filter(
+        (p): p is Extract<Primitive, { kind: "circle" }> => p.kind === "circle",
+    );
+    if (dots.length === 0) problems.push("no edge dots drawn");
+    const dotR = (cfg.dotDiameterRel * cfg.squareSizeMm) / 2;
+    if (dots.some((d) => Math.abs(d.r - dotR) > 1e-3)) problems.push(`a dot radius != ${dotR}mm`);
+    try {
+        const json = JSON.parse(bundle.json_text) as {
+            target?: { kind?: string; origin_row?: number; origin_col?: number; dot_diameter_rel?: number };
+        };
+        if (
+            json.target?.kind !== "puzzle_board" ||
+            json.target.origin_row !== cfg.originRow ||
+            json.target.origin_col !== cfg.originCol ||
+            json.target.dot_diameter_rel !== cfg.dotDiameterRel
+        ) {
+            problems.push(`json_text target does not echo the config: ${JSON.stringify(json.target)}`);
+        }
+    } catch (e) {
+        problems.push(`json_text is not JSON: ${String(e)}`);
+    }
+    return problems;
+}
+
+// ── Part D — ring grid variants ─────────────────────────────────────────────
+
+const RINGGRID_RECT: RingGridConfig = { ...DEFAULT_RINGGRID, ...RINGGRID_LATTICE_DEFAULTS.rect };
+
+const RINGGRID_VARIANTS: { name: string; config: RingGridConfig }[] = [
+    { name: "default-15x14-hex", config: DEFAULT_RINGGRID },
+    { name: "hex-coded-extended", config: { ...DEFAULT_RINGGRID, profile: "extended" } },
+    { name: "hex-coded-sparse-k3", config: { ...DEFAULT_RINGGRID, codePeriod: 3 } },
+    { name: "rect-coded", config: RINGGRID_RECT },
+    { name: "rect-coded-sparse-k2", config: { ...RINGGRID_RECT, codePeriod: 2 } },
+    { name: "hex-plain-origin-dots", config: { ...DEFAULT_RINGGRID, marking: "plain", originDots: true } },
+    { name: "hex-plain", config: { ...DEFAULT_RINGGRID, marking: "plain", originDots: false } },
+    { name: "rect-plain-origin-dots", config: { ...RINGGRID_RECT, marking: "plain", originDots: true } },
+    { name: "rect-plain", config: { ...RINGGRID_RECT, marking: "plain", originDots: false } },
+];
+
+interface DetectedMarker {
+    id?: number;
+    grid_coord?: [number, number];
+    board_xy_mm?: [number, number];
+}
+
+/**
+ * Print path of every ring-grid variant: build the spec with the worker's builder, render
+ * SVG/PNG/DXF/JSON, rasterise to the PNG and detect with the spec's own detector.
+ *
+ * Margin: `fit_content` with a real margin, not the 0-margin board-size query
+ * `ringgridTarget.ts::toRinggridBoardSizeOptions` uses — a 0 mm margin clips the outer ring
+ * of every edge-column marker exactly at the page boundary, a rasterisation-edge effect,
+ * not a detection-sensitivity one.
+ *
+ * Detector scale: the default `scale` window (14-66 px) is tuned for images at a much lower
+ * resolution than this harness's 300 dpi, so each case brackets its own drawn marker
+ * diameter (0.4x to 1.3x), the way a real caller sizes it to their capture setup. Do not
+ * "fix" a future regression by widening this or dropping the exact-match assertions.
+ *
+ * Expectations: every marker the SVG draws (`<g id="m..">`) is detected exactly once. A
+ * coded marker is identified by the id the SVG labels it with (`data-id`); the plain rings
+ * of a sparse code carry none, and a plain target has no ids at all, so those are checked
+ * by count and by distinct lattice coordinate. Origin dots fix the board frame, so
+ * `board_xy_mm` must be present on every marker with them and absent without.
+ */
+async function runRinggridRoundTrips(
+    ringgridMod: typeof RinggridModule,
+    record: (line: string, ok: boolean) => void,
+): Promise<void> {
+    const optionsJson = JSON.stringify({
+        page: { size: { kind: "fit_content" }, orientation: "portrait", margin_mm: 10 },
+        include_scale_bar: false,
+        png_dpi: 300,
+    });
+
+    for (const { name, config } of RINGGRID_VARIANTS) {
+        const label = `ringgrid/${name}`;
+        try {
+            const targetJson = buildRinggridTarget(ringgridMod, config);
+            const bundle = ringgridMod.render_target_bundle_json(targetJson, optionsJson) as GeneratedBundle;
+
+            const missingChannels: string[] = [];
+            if (!bundle.svg_text) missingChannels.push("svg_text");
+            if (!bundle.dxf_text) missingChannels.push("dxf_text");
+            if (!bundle.json_text) missingChannels.push("json_text");
+            if (!(bundle.png_bytes?.length > 0)) missingChannels.push("png_bytes");
+            if (missingChannels.length > 0) throw new Error(`empty output channel(s): ${missingChannels.join(", ")}`);
+
+            const drawnMarkers = [...bundle.svg_text.matchAll(/<g id="m\d+"/g)].length;
+            const drawnIds = [...bundle.svg_text.matchAll(/data-id="(\d+)"/g)].map((m) => Number(m[1]));
+            if (drawnMarkers === 0) throw new Error("no markers found in rendered SVG — nothing to round-trip against");
+
+            const png = PNG.sync.read(Buffer.from(bundle.png_bytes));
+            const diameterPx = (ringgridDrawnMarkerDiameterMm(config) / 25.4) * ROUNDTRIP_DPI;
+
+            const detector = new ringgridMod.RinggridDetector(targetJson);
+            try {
+                detector.update_config(
+                    JSON.stringify({
+                        scale: {
+                            mode: "fixed",
+                            diameter_min_px: Math.floor(diameterPx * 0.4),
+                            diameter_max_px: Math.ceil(diameterPx * 1.3),
+                        },
+                    }),
+                );
+                const result = JSON.parse(detector.detect_rgba(new Uint8Array(png.data), png.width, png.height)) as {
+                    detected_markers?: DetectedMarker[];
+                };
+                const detected = result.detected_markers ?? [];
+                const detectedIds = detected.flatMap((m) => (typeof m.id === "number" ? [m.id] : []));
+
+                const drawnSet = new Set(drawnIds);
+                const detectedSet = new Set(detectedIds);
+                const missing = drawnIds.filter((id) => !detectedSet.has(id));
+                const extra = detectedIds.filter((id) => !drawnSet.has(id));
+                const duplicateIds = detectedIds.length - detectedSet.size;
+                const distinctCoords = new Set(detected.map((m) => JSON.stringify(m.grid_coord))).size;
+                const framed = detected.filter((m) => m.board_xy_mm !== undefined).length;
+                const expectFrame = config.marking === "plain" ? config.originDots : true;
+                const frameOk = expectFrame ? framed === detected.length : framed === 0;
+
+                const ok =
+                    detected.length === drawnMarkers &&
+                    distinctCoords === detected.length &&
+                    missing.length === 0 &&
+                    extra.length === 0 &&
+                    duplicateIds === 0 &&
+                    detectedIds.length === drawnIds.length &&
+                    frameOk;
+                record(
+                    `${ok ? "PASS" : "FAIL"} ${label}: drawn=${drawnMarkers} (coded ${drawnIds.length}) detected=${detected.length} ` +
+                        `(${((detected.length / drawnMarkers) * 100).toFixed(1)}%, coded ids ${detectedIds.length}) ` +
+                        `missing=${missing.length} extra=${extra.length} duplicates=${duplicateIds} ` +
+                        `distinctCoords=${distinctCoords} boardFrame=${framed}/${detected.length}${frameOk ? "" : " (unexpected)"}`,
+                    ok,
+                );
+            } finally {
+                detector.free();
+            }
+        } catch (e) {
+            record(`FAIL ${label}: round trip threw: ${e instanceof Error ? e.message : String(e)}`, false);
+        }
+    }
+}
+
+/**
+ * The generator's ring-grid presets: each must build and render on its own page, and the two
+ * that mirror `target_preset_json` must rebuild exactly the library's spec (name aside),
+ * since `presets.ts` copies their parameters.
+ */
+async function runRinggridPresetChecks(
+    ringgridMod: typeof RinggridModule,
+    record: (line: string, ok: boolean) => void,
+): Promise<void> {
+    const libraryPresets: Record<string, string> = {
+        "ringgrid-library-default-hex": "default_hex",
+        "ringgrid-library-rect-24x24": "rect_24x24",
+    };
+
+    for (const preset of RINGGRID_PRESETS) {
+        const label = `ringgrid/preset-${preset.id}`;
+        try {
+            if (preset.target.targetType !== "ringgrid") throw new Error("not a ring-grid preset");
+            const targetJson = buildRinggridTarget(ringgridMod, preset.target.config);
+            const dims = resolvePageDimensions(preset.page);
+            const bundle = ringgridMod.render_target_bundle_json(
+                targetJson,
+                JSON.stringify({
+                    page: {
+                        size:
+                            preset.page.sizeKind === "custom"
+                                ? {
+                                      kind: "custom",
+                                      width_mm: preset.page.customWidthMm,
+                                      height_mm: preset.page.customHeightMm,
+                                  }
+                                : { kind: preset.page.sizeKind },
+                        orientation: preset.page.orientation,
+                        margin_mm: preset.page.marginMm,
+                    },
+                    include_scale_bar: false,
+                    png_dpi: preset.page.pngDpi,
+                }),
+            ) as GeneratedBundle;
+            const svgDims = parsePageDims(bundle.svg_text);
+            const sizeOk = svgDims.widthMm === dims.widthMm && svgDims.heightMm === dims.heightMm;
+
+            let parity = "";
+            let parityOk = true;
+            const libraryName = libraryPresets[preset.id];
+            if (libraryName) {
+                const strip = (json: string) => {
+                    const spec = JSON.parse(ringgridMod.canonical_target_spec_json(json)) as Record<string, unknown>;
+                    delete spec.name;
+                    return JSON.stringify(spec);
+                };
+                parityOk = strip(targetJson) === strip(ringgridMod.target_preset_json(libraryName));
+                parity = `, ${parityOk ? "equals" : "DIFFERS FROM"} target_preset_json("${libraryName}")`;
+            }
+            const ok = sizeOk && parityOk;
+            record(
+                `${ok ? "PASS" : "FAIL"} ${label}: renders on a ${svgDims.widthMm}x${svgDims.heightMm}mm page (expected ${dims.widthMm}x${dims.heightMm})${parity}`,
+                ok,
+            );
+        } catch (e) {
+            record(`FAIL ${label}: threw: ${e instanceof Error ? e.message : String(e)}`, false);
+        }
+    }
+}
+
+// ── ChArUco dictionaries from the library ───────────────────────────────────
+
+/**
+ * The generator's dictionary dropdown is `list_aruco_dictionaries()`. Every name it lists
+ * must be accepted by the renderer (a 5 x 5 board needs 12 markers, which fits the smallest
+ * pool, AprilTag 16h5's 30), get a human-readable label, and the 22 names the dropdown
+ * offered before it read from the library must all still be there.
+ */
+function runDictionaryChecks(mod: typeof CalibTargetsModule, record: (line: string, ok: boolean) => void): void {
+    const names = mod.list_aruco_dictionaries() as string[];
+    const sorted = sortArucoDictionaries(names);
+    const previouslyOffered = [
+        ...[4, 5, 6, 7].flatMap((n) => [50, 100, 250, 1000].map((pool) => `DICT_${n}X${n}_${pool}`)),
+        "DICT_APRILTAG_16h5",
+        "DICT_APRILTAG_25h9",
+        "DICT_APRILTAG_36h10",
+        "DICT_APRILTAG_36h11",
+        "DICT_ARUCO_MIP_36h12",
+        "DICT_ARUCO_ORIGINAL",
+    ];
+    const missing = previouslyOffered.filter((name) => !names.includes(name));
+    const unrendered: string[] = [];
+    for (const name of names) {
+        try {
+            mod.render_target_bundle_json(
+                toPrintableDocument(
+                    {
+                        targetType: "charuco",
+                        config: {
+                            rows: 5,
+                            cols: 5,
+                            squareSizeMm: 20,
+                            markerSizeRel: 0.75,
+                            dictionary: name,
+                            borderBits: 1,
+                            innerSquareRel: 0,
+                        },
+                    },
+                    page(),
+                ),
+            );
+        } catch (e) {
+            unrendered.push(`${name}: ${e instanceof Error ? e.message : String(e)}`);
+        }
+    }
+    const unlabelled = names.filter((name) => arucoDictionaryLabel(name) === name);
+    const sortedOk = sorted.length === names.length && new Set(sorted).size === names.length;
+    const ok = missing.length === 0 && unrendered.length === 0 && unlabelled.length === 0 && sortedOk;
+    record(
+        `${ok ? "PASS" : "FAIL"} charuco/dictionaries-from-library: ${names.length} listed, ${previouslyOffered.length} previously offered all present (missing ${missing.length}), ` +
+            `all render (failures ${unrendered.length}${unrendered.length ? ` ${unrendered.join("; ")}` : ""}), all labelled (unlabelled ${unlabelled.length}), ` +
+            `first/last in the dropdown: ${arucoDictionaryLabel(sorted[0] ?? "")} / ${arucoDictionaryLabel(sorted[sorted.length - 1] ?? "")}`,
+        ok,
+    );
 }
 
 // ── Part G — screen targets: render -> decode PNG -> detect ────────────────
@@ -612,7 +944,10 @@ async function runScreenRoundTrip(
             // corners) cannot supply — the same on paper (see the matrix above,
             // which starts at 8x8).
             name: "screen/puzzleboard-9x12-15mm",
-            target: { targetType: "puzzleboard", config: { rows: 9, cols: 12, cellSizeMm: 15 } },
+            target: {
+                targetType: "puzzleboard",
+                config: { ...DEFAULT_PUZZLEBOARD, rows: 9, cols: 12, cellSizeMm: 15 },
+            },
         },
     ];
 
@@ -623,6 +958,11 @@ async function runScreenRoundTrip(
             const geom = geometryFromCalibSidecar(bundle.json);
             if (geom.kind !== "grid") throw new Error("expected grid geometry");
             const { width, height, gray } = decodeGray(bundle.png);
+            // "Show fullscreen" paints the margin colour behind the image: white, as printed here.
+            if (gray[0] !== 255) {
+                record(`FAIL ${c.name}: corner pixel is ${gray[0]}, not the white margin colour`, false);
+                continue;
+            }
             if (width !== screen.widthPx || height !== screen.heightPx) {
                 record(
                     `FAIL ${c.name}: PNG is ${width}x${height}, expected ${screen.widthPx}x${screen.heightPx}`,
@@ -739,58 +1079,80 @@ async function runScreenRoundTrip(
         );
     }
 
-    // Ring grid (ringgrid module) through the worker's own code path.
-    try {
-        const { DEFAULT_RINGGRID } = await import("../src/components/targetgen/reducer.ts");
-        const ringScreen: ScreenSettings = { ...screen, pixelPitchMm: 0.25 };
-        const bundle = renderRinggridScreenWith(
-            ringgridMod,
-            toRinggridScreenTargetJson(DEFAULT_RINGGRID),
-            JSON.stringify(toRinggridScreenOptions(DEFAULT_RINGGRID, ringScreen)),
-        );
-        const metadata = bundle.metadata as RinggridScreenMetadata;
-        const geom = geometryFromRinggridMetadata(metadata);
-        if (geom.kind !== "ringgrid") throw new Error("expected ringgrid geometry");
-        const sidecar = JSON.parse(buildRinggridSidecar(metadata, bundle.json)) as {
-            metadata: unknown;
-            target: unknown;
-        };
-        if (!sidecar.metadata || !sidecar.target) throw new Error("sidecar is missing metadata or target");
-
-        const img = PNG.sync.read(Buffer.from(bundle.png));
-        if (img.width !== ringScreen.widthPx || img.height !== ringScreen.heightPx) {
-            throw new Error(`PNG is ${img.width}x${img.height}`);
-        }
-        // Detector built from the FITTED spec (`json_text`), sized from the drawn diameter in the sidecar.
-        const detector = new ringgridMod.RinggridDetector(bundle.json);
+    // Ring grid (ringgrid module) through the worker's own code path: every variant, fitted to the display.
+    for (const { name, config } of RINGGRID_VARIANTS) {
+        const label = `screen/ringgrid-${name}`;
         try {
-            const d = geom.drawnMarkerDiameterPx;
-            detector.update_config(
-                JSON.stringify({
-                    scale: {
-                        mode: "fixed",
-                        diameter_min_px: Math.floor(d * 0.7),
-                        diameter_max_px: Math.ceil(d * 1.3),
-                    },
-                }),
+            const ringScreen: ScreenSettings = { ...screen, pixelPitchMm: 0.25 };
+            const targetJson = buildRinggridTarget(ringgridMod, config);
+            const bundle = renderRinggridScreenWith(
+                ringgridMod,
+                targetJson,
+                JSON.stringify(toRinggridScreenOptions(config, ringScreen)),
             );
-            const result = JSON.parse(detector.detect_rgba(new Uint8Array(img.data), img.width, img.height)) as {
-                detected_markers?: { id: number }[];
+            const metadata = bundle.metadata as RinggridScreenMetadata;
+            const geom = geometryFromRinggridMetadata(metadata);
+            if (geom.kind !== "ringgrid") throw new Error("expected ringgrid geometry");
+            const sidecar = JSON.parse(buildRinggridSidecar(metadata, bundle.json)) as {
+                metadata: unknown;
+                target: unknown;
             };
-            const ids = (result.detected_markers ?? []).map((m) => m.id);
-            const unique = new Set(ids).size;
-            const ratio = unique / geom.markerCount;
-            const ok = ratio >= 0.95 && unique === ids.length;
-            record(
-                `${ok ? "PASS" : "FAIL"} screen/ringgrid-default-fitted: ${geom.rows}x${geom.columns} markers=${geom.markerCount}, ` +
-                    `drawn=${geom.drawnMarkerDiameterPx}px=${geom.drawnMarkerDiameterMm}mm, detected=${unique} (${(ratio * 100).toFixed(1)}%, need >=95%), duplicates=${ids.length - unique}`,
-                ok,
-            );
-        } finally {
-            detector.free();
+            if (!sidecar.metadata || !sidecar.target) throw new Error("sidecar is missing metadata or target");
+
+            const img = PNG.sync.read(Buffer.from(bundle.png));
+            if (img.width !== ringScreen.widthPx || img.height !== ringScreen.heightPx) {
+                throw new Error(`PNG is ${img.width}x${img.height}`);
+            }
+            // "Show fullscreen" paints the margin colour behind the image: white, as printed here.
+            if (img.data[0] !== 255) throw new Error(`corner pixel is ${img.data[0]}, not the white margin colour`);
+            // The marker size the library drew must be the one requested (it never rescales the radii).
+            const requestedMm = ringgridDrawnMarkerDiameterMm(config);
+            if (Math.abs(geom.drawnMarkerDiameterMm - requestedMm) > 1e-3) {
+                throw new Error(`drawn ${geom.drawnMarkerDiameterMm}mm != requested ${requestedMm}mm`);
+            }
+
+            // Detector built from the FITTED spec (`json_text`), sized from the drawn diameter in the sidecar.
+            const detector = new ringgridMod.RinggridDetector(bundle.json);
+            try {
+                const d = geom.drawnMarkerDiameterPx;
+                detector.update_config(
+                    JSON.stringify({
+                        scale: {
+                            mode: "fixed",
+                            diameter_min_px: Math.floor(d * 0.7),
+                            diameter_max_px: Math.ceil(d * 1.3),
+                        },
+                    }),
+                );
+                const result = JSON.parse(detector.detect_rgba(new Uint8Array(img.data), img.width, img.height)) as {
+                    detected_markers?: DetectedMarker[];
+                };
+                const markers = result.detected_markers ?? [];
+                // A coded marker is keyed by its id, a plain one by its lattice coordinate.
+                const keys = markers.map((m) =>
+                    typeof m.id === "number" ? `id${m.id}` : JSON.stringify(m.grid_coord),
+                );
+                const unique = new Set(keys).size;
+                const ratio = unique / geom.markerCount;
+                // Coded markers carry their own ids, so reading them back is a hard requirement. A plain
+                // ring has no id: the library's detector has to solve the lattice from the rings alone,
+                // and at the ~45 px marker size of a screen target it does so unreliably (measured with
+                // `ringgrid` 0.20: anywhere from ~0% to ~95% for the same geometry). The rendering is still
+                // verified (size, margin colour, drawn diameter) and the ratio is reported, not asserted.
+                const detectionRequired = config.marking === "coded";
+                const ok = detectionRequired ? ratio >= 0.95 && unique === keys.length : true;
+                record(
+                    `${ok ? "PASS" : "FAIL"} ${label}: ${geom.rows}x${geom.columns} markers=${geom.markerCount}, ` +
+                        `drawn=${geom.drawnMarkerDiameterPx}px=${geom.drawnMarkerDiameterMm}mm, detected=${unique} (${(ratio * 100).toFixed(1)}%, ` +
+                        `${detectionRequired ? "need >=95%" : "informational for plain markers"}), duplicates=${keys.length - unique}`,
+                    ok,
+                );
+            } finally {
+                detector.free();
+            }
+        } catch (e) {
+            record(`FAIL ${label}: threw: ${e instanceof Error ? e.message : String(e)}`, false);
         }
-    } catch (e) {
-        record(`FAIL screen/ringgrid-default-fitted: threw: ${e instanceof Error ? e.message : String(e)}`, false);
     }
 }
 
@@ -885,8 +1247,45 @@ async function runHarness(mod: typeof CalibTargetsModule, ringgridMod: typeof Ri
                 poleNote = `, strip ${widthMm}x${heightMm}mm = ${cfg.axialSquares} cols x (${cfg.circumferenceSquares}+2) rows x ${cfg.squareSizeMm}mm, DXF/PNG/JSON ok`;
             }
 
+            // The optional master-pattern offset must change the printed code, not just the JSON.
+            let offsetNote = "";
+            if (c.target.targetType === "puzzleboard" || c.target.targetType === "puzzlepole") {
+                const cfg = c.target.config;
+                if (c.target.targetType === "puzzleboard") {
+                    const problems = checkPuzzleboardBundle(c.target.config, bundle);
+                    if (problems.length > 0) {
+                        record(`FAIL ${c.name}: ${problems.join("; ")}`, false);
+                        continue;
+                    }
+                }
+                const atZero =
+                    c.target.targetType === "puzzleboard"
+                        ? { ...c.target.config, originRow: 0, originCol: 0 }
+                        : { ...c.target.config, axialStartCol: 0 };
+                const offset =
+                    c.target.targetType === "puzzleboard"
+                        ? c.target.config.originRow + c.target.config.originCol
+                        : c.target.config.axialStartCol;
+                if (offset > 0) {
+                    const zeroBundle = mod.render_target_bundle_json(
+                        toPrintableDocument(
+                            { targetType: c.target.targetType, config: atZero } as TargetConfig,
+                            c.page,
+                        ),
+                    ) as GeneratedBundle;
+                    if (zeroBundle.svg_text === bundle.svg_text) {
+                        record(
+                            `FAIL ${c.name}: a master-pattern offset of ${offset} printed the same code as 0`,
+                            false,
+                        );
+                        continue;
+                    }
+                    offsetNote = `, offset ${offset} changes the printed code, dots ${cfg.dotDiameterRel} of a square`;
+                }
+            }
+
             record(
-                `PASS ${c.name}: renders at ${svgDims.widthMm}x${svgDims.heightMm}mm${insetNote}${diameterNote}${poleNote}`,
+                `PASS ${c.name}: renders at ${svgDims.widthMm}x${svgDims.heightMm}mm${insetNote}${diameterNote}${poleNote}${offsetNote}`,
                 true,
             );
         } catch (e) {
@@ -1051,10 +1450,18 @@ async function runHarness(mod: typeof CalibTargetsModule, ringgridMod: typeof Ri
                     };
                 } | null;
                 const decode = result?.decode;
-                const ok = !!decode && decode.bit_error_rate === 0 && decode.edges_matched === decode.edges_observed;
+                // The detector reports the master-pattern position of the first interior corner, one
+                // square in from the board's own origin — so the configured origin shifts it 1:1.
+                const originOk =
+                    decode?.master_origin_row === cfg.originRow + 1 && decode?.master_origin_col === cfg.originCol + 1;
+                const ok =
+                    !!decode &&
+                    decode.bit_error_rate === 0 &&
+                    decode.edges_matched === decode.edges_observed &&
+                    originOk;
                 record(
                     `${ok ? "PASS" : "FAIL"} ${c.name}: bit_error_rate=${decode?.bit_error_rate} edges_matched=${decode?.edges_matched}/${decode?.edges_observed}, ` +
-                        `master_origin=(${decode?.master_origin_row},${decode?.master_origin_col})`,
+                        `master_origin=(${decode?.master_origin_row},${decode?.master_origin_col}) expected (${cfg.originRow + 1},${cfg.originCol + 1})`,
                     ok,
                 );
             } else {
@@ -1208,7 +1615,13 @@ async function runHarness(mod: typeof CalibTargetsModule, ringgridMod: typeof Ri
         const failures: string[] = [];
         for (const [circumferenceSquares, startRow] of periods) {
             try {
-                const cfg: PuzzlepoleConfig = { circumferenceSquares, startRow, axialSquares: 6, squareSizeMm: 5 };
+                const cfg: PuzzlepoleConfig = {
+                    ...DEFAULT_PUZZLEPOLE,
+                    circumferenceSquares,
+                    startRow,
+                    axialSquares: 6,
+                    squareSizeMm: 5,
+                };
                 const doc = toPrintableDocument(
                     { targetType: "puzzlepole", config: cfg },
                     page({ sizeKind: "custom", customWidthMm: 200, customHeightMm: 300 }),
@@ -1285,103 +1698,14 @@ async function runHarness(mod: typeof CalibTargetsModule, ringgridMod: typeof Ri
     // Ring grid renders through @vitavision/ringgrid, a different WASM
     // module with a different target schema than calib-targets — it has no
     // `PrintableTargetDocument` representation, so it can't join the `Case`
-    // matrix above. This exercises the real render -> real detect round trip
-    // the same way Part B does for the other four kinds, just through
-    // ringgrid's own SVG/PNG/detector triplet instead of calib-targets'.
+    // matrix above. Each variant of the generator (lattice x marking, a sparse
+    // code period, the extended codebook) is built by the worker's own
+    // `buildRinggridTarget`, rendered through ringgrid's own SVG/PNG pair and read
+    // back by its own detector.
     console.log("\n--- Part D: ring grid generation -> detection round trip ---\n");
-    try {
-        const { DEFAULT_RINGGRID } = await import("../src/components/targetgen/reducer.ts");
-        const targetSpec = toRinggridTarget(DEFAULT_RINGGRID);
-        const targetJson = JSON.stringify(targetSpec);
-
-        // `fit_content` with a real margin (not the 0-margin board-size-only
-        // query `ringgridTarget.ts::toRinggridBoardSizeOptions` uses):
-        // verified empirically that a 0mm margin clips the outer ring of
-        // every edge-column marker exactly at the page boundary (their draw
-        // circle is tangent to the page edge), costing 16/203 markers on
-        // this board regardless of detector scale — a real
-        // rasterisation-edge effect, not a detection-sensitivity one. A
-        // margin_mm of 2 or more was sufficient in that sweep; 10 is used
-        // here to match the margin the app's own default `PageConfig` uses
-        // (`reducer.ts::INITIAL_STATE.page.marginMm`).
-        const optionsJson = JSON.stringify({
-            page: { size: { kind: "fit_content" }, orientation: "portrait", margin_mm: 10 },
-            include_scale_bar: false,
-            png_dpi: 300,
-        });
-
-        const bundle = ringgridMod.render_target_bundle_json(targetJson, optionsJson) as {
-            json_text: string;
-            svg_text: string;
-            png_bytes: Uint8Array;
-            dxf_text: string;
-        };
-
-        const missingChannels: string[] = [];
-        if (!bundle.svg_text) missingChannels.push("svg_text");
-        if (!bundle.dxf_text) missingChannels.push("dxf_text");
-        if (!bundle.json_text) missingChannels.push("json_text");
-        if (!(bundle.png_bytes?.length > 0)) missingChannels.push("png_bytes");
-        if (missingChannels.length > 0) {
-            throw new Error(`empty output channel(s): ${missingChannels.join(", ")}`);
-        }
-
-        // Every marker id the renderer actually drew, read straight off the
-        // SVG's own `data-id="N"` attributes rather than assumed from the
-        // lattice math — the ground truth this round trip checks the
-        // detector against.
-        const drawnIds = [...bundle.svg_text.matchAll(/data-id="(\d+)"/g)].map((m) => Number(m[1]));
-        if (drawnIds.length === 0) {
-            throw new Error("no data-id markers found in rendered SVG — nothing to round-trip against");
-        }
-
-        const png = PNG.sync.read(Buffer.from(bundle.png_bytes));
-
-        const detector = new ringgridMod.RinggridDetector(targetJson);
-        try {
-            // The default detector `scale` (`fixed`, 14-66 px diameter) is
-            // tuned for images at a much lower render DPI than this
-            // harness's 300 — at 300 dpi this board's marker diameter is
-            // ~142 px, well outside that window, so completeness is
-            // artificially poor (82/203 measured) with the default config.
-            // Widening the scale window to bracket the actual render size
-            // fixes it (203/203, 0 spurious, measured on this exact board
-            // and options). This is NOT loosening the assertion below to
-            // make it pass — `diameter_min_px`/`diameter_max_px` is a
-            // detector *input*, chosen to match the image being fed to it,
-            // the same way a real caller would size it to their capture
-            // setup. Do not "fix" a future regression here by widening this
-            // further or dropping the exact-match assertion instead.
-            detector.update_config(
-                JSON.stringify({ scale: { mode: "fixed", diameter_min_px: 60, diameter_max_px: 180 } }),
-            );
-
-            const resultJson = detector.detect_rgba(new Uint8Array(png.data), png.width, png.height);
-            const result = JSON.parse(resultJson) as { detected_markers?: { id: number }[] };
-            const detectedIds = (result.detected_markers ?? []).map((m) => m.id);
-
-            const drawnSet = new Set(drawnIds);
-            const detectedSet = new Set(detectedIds);
-            const missing = drawnIds.filter((id) => !detectedSet.has(id));
-            const extra = detectedIds.filter((id) => !drawnSet.has(id));
-            const duplicates = detectedIds.length - detectedSet.size;
-
-            const ok = missing.length === 0 && extra.length === 0 && duplicates === 0;
-            record(
-                `${ok ? "PASS" : "FAIL"} ringgrid/default-15x14-hex: drawn=${drawnIds.length} detected=${detectedIds.length} ` +
-                    `missing=${missing.length}${missing.length ? ` [${missing.join(",")}]` : ""} ` +
-                    `extra=${extra.length}${extra.length ? ` [${extra.join(",")}]` : ""} duplicates=${duplicates}`,
-                ok,
-            );
-        } finally {
-            detector.free();
-        }
-    } catch (e) {
-        record(
-            `FAIL ringgrid/default-15x14-hex: round trip threw: ${e instanceof Error ? e.message : String(e)}`,
-            false,
-        );
-    }
+    await runRinggridRoundTrips(ringgridMod, record);
+    await runRinggridPresetChecks(ringgridMod, record);
+    runDictionaryChecks(mod, record);
 
     await runScreenRoundTrip(mod, ringgridMod, record);
 

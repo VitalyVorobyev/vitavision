@@ -1,5 +1,3 @@
-import type { DictionaryName } from "../../lib/types";
-
 // ── Target type discriminator ────────────────────────────────────────────────
 
 export type TargetType = "chessboard" | "charuco" | "markerboard" | "ringgrid" | "puzzleboard" | "puzzlepole";
@@ -18,7 +16,8 @@ export interface CharucoConfig {
     cols: number;
     squareSizeMm: number;
     markerSizeRel: number;
-    dictionary: DictionaryName;
+    /** A name from the library's own `list_aruco_dictionaries()`. */
+    dictionary: string;
     borderBits: number;
     innerSquareRel: number;
 }
@@ -40,11 +39,19 @@ export interface MarkerBoardConfig {
 }
 
 export type RingGridProfile = "baseline" | "extended";
+export type RingGridLattice = "hex" | "rect";
+export type RingGridMarking = "coded" | "plain";
 
 export interface PuzzleboardConfig {
     rows: number;
     cols: number;
     cellSizeMm: number;
+    /** Row offset into the 501 x 501 master pattern the board is cut from. */
+    originRow: number;
+    /** Column offset into the master pattern. */
+    originCol: number;
+    /** Edge-dot diameter as a fraction of the square side. */
+    dotDiameterRel: number;
 }
 
 /**
@@ -59,16 +66,33 @@ export interface PuzzlepoleConfig {
     startRow: number;
     axialSquares: number;
     squareSizeMm: number;
+    /** Master-pattern column the strip is cut from. */
+    axialStartCol: number;
+    /** Edge-dot diameter as a fraction of the piece side. */
+    dotDiameterRel: number;
 }
 
+/**
+ * A ring grid, mapped to the library's own constructors (`ringgridTarget.ts`). Which
+ * fields apply depends on the variant: `longRowCols` is the hex lattice's column count and
+ * `cols` the rect lattice's; `markerRingWidthMm`, `profile` and `codePeriod` belong to coded
+ * markers; `originDots` to plain ones.
+ */
 export interface RingGridConfig {
+    lattice: RingGridLattice;
+    marking: RingGridMarking;
     rows: number;
     longRowCols: number;
+    cols: number;
     pitchMm: number;
     markerOuterRadiusMm: number;
     markerInnerRadiusMm: number;
     markerRingWidthMm: number;
     profile: RingGridProfile;
+    /** Code every k-th cell along both lattice axes; 1 codes them all, the rest are plain rings. */
+    codePeriod: number;
+    /** Plain markers only: print the origin dot triad that fixes the board frame. */
+    originDots: boolean;
 }
 
 export type TargetConfig =

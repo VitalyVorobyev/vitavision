@@ -16,6 +16,7 @@ import {
     handleCalibTarget,
     handleRenderTargetBundle,
     handlePuzzlepolePeriods,
+    handleArucoDictionaries,
     handleRenderScreenTarget,
 } from "./worker/calibTargets";
 import { handlePuzzleboard, handlePuzzleboardGenPng } from "./worker/puzzleboard";
@@ -23,9 +24,11 @@ import {
     handleRinggrid,
     handleRenderRinggridBundle,
     handleRinggridPageSize,
+    handleRinggridTarget,
     handleRenderRinggridScreenTarget,
 } from "./worker/ringgrid";
 import { handleRadsym, handleRadsymHeatmap } from "./worker/radsym";
+import type { RingGridConfig } from "../../components/targetgen/types";
 
 export type { AlgorithmType, WorkerCommand, WorkerRequest, WorkerResponse } from "./worker/protocol";
 
@@ -69,6 +72,8 @@ const commandTable: Record<WorkerCommand, (req: CommandRequest) => Promise<Dispa
         return { result: bundleResult, transfer: [bundleResult.png.buffer] };
     },
     "puzzlepole-periods": async () => ({ result: await handlePuzzlepolePeriods() }),
+    "aruco-dictionaries": async () => ({ result: await handleArucoDictionaries() }),
+    "ringgrid-target": async (req) => ({ result: await handleRinggridTarget(req.config as RingGridConfig) }),
     "render-ringgrid-bundle": async (req) => {
         const { targetJson, optionsJson } = req.config as { targetJson: string; optionsJson: string };
         const bundleResult = await handleRenderRinggridBundle(targetJson, optionsJson);

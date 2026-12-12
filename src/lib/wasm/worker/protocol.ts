@@ -24,6 +24,8 @@ export type WorkerCommand =
     | "puzzleboard-gen-png"
     | "render-target-bundle"
     | "puzzlepole-periods"
+    | "aruco-dictionaries"
+    | "ringgrid-target"
     | "render-ringgrid-bundle"
     | "ringgrid-page-size"
     | "render-screen-target"

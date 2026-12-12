@@ -27,6 +27,11 @@ interface Props {
      * come from the WASM worker, which this synced component must not import.
      */
     puzzlepolePeriods?: readonly PuzzlepolePeriod[] | undefined;
+    /**
+     * The library's ArUco / AprilTag dictionary names, forwarded to CharucoGenConfig.
+     * Injected for the same reason as `puzzlepolePeriods`.
+     */
+    arucoDictionaries?: readonly string[] | undefined;
 }
 
 const ALL_SECTIONS: TargetConfigSection[] = ["pattern", "page", "validation", "downloads"];
@@ -37,6 +42,7 @@ export default function TargetConfigPanel({
     sections = ALL_SECTIONS,
     generateDxf,
     puzzlepolePeriods,
+    arucoDictionaries,
 }: Props) {
     const { target, validation } = state;
     const visibleSections = new Set(sections);
@@ -48,17 +54,17 @@ export default function TargetConfigPanel({
                 <ChessboardGenConfig config={target.config} dispatch={dispatch} />
             )}
             {visibleSections.has("pattern") && target.targetType === "charuco" && (
-                <CharucoGenConfig config={target.config} dispatch={dispatch} />
+                <CharucoGenConfig config={target.config} dispatch={dispatch} dictionaries={arucoDictionaries} />
             )}
             {visibleSections.has("pattern") && target.targetType === "markerboard" && (
                 <MarkerBoardGenConfig config={target.config} dispatch={dispatch} />
             )}
             {visibleSections.has("pattern") && target.targetType === "ringgrid" && state.medium === "screen" && (
                 <Callout tone="info" title="Fitted to the display" className="text-xs">
-                    In Screen mode the library fits the number of rows and columns to fill the display, so those two
-                    fields only seed the template and do not determine the output. The pitch and marker proportions
-                    still apply; the marker size comes from the radii and ring width. The realised grid is reported on
-                    the Export step.
+                    In Screen mode the library fits the number of rows and columns to fill the display, so those fields
+                    only seed the template and do not determine the output. The pitch and marker proportions still
+                    apply; the marker size comes from the radii and ring width. The realised grid is reported on the
+                    Export step.
                 </Callout>
             )}
             {visibleSections.has("pattern") && target.targetType === "ringgrid" && (

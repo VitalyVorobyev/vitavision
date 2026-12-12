@@ -1,27 +1,29 @@
 /**
- * Maps the app's `RingGridConfig` / `PageConfig` (see `./types`) onto the
- * `ringgrid.target.v6` target spec and `TargetRenderOptions` schemas consumed
- * by `@vitavision/ringgrid`'s `render_target_bundle_json(target_json,
- * options_json)` and `target_page_size_mm(target_json, options_json)`.
+ * The app's `RingGridConfig` / `PageConfig` (see `./types`) as the inputs of
+ * `@vitavision/ringgrid`: the render options (`TargetRenderOptions`) consumed by
+ * `render_target_bundle_json(target_json, options_json)` and
+ * `target_page_size_mm(target_json, options_json)`, and the whole-number checks that
+ * guard the target constructors.
  *
- * This module is pure and dependency-free — it does not import the WASM
- * package, so it can be unit-tested and used from the differential harness
- * (`scripts/test-target-generators.ts`) without paying WASM init cost.
+ * The TARGET SPEC itself is not built here. The library owns it: the worker calls
+ * `coded_hex_target_json` / `coded_rect_target_json` / `plain_hex_target_json` /
+ * `plain_rect_target_json` (see `buildRinggridTarget` in
+ * `src/lib/wasm/worker/ringgrid.ts`), which validate the geometry and derive what the
+ * app must not guess, such as the origin-dot radius. Nothing in the app draws or measures a
+ * ring grid.
  *
- * The shapes below were verified against the real 0.13.0 module by calling
- * `default_board_json()`, `target_page_size_mm()` and
- * `render_target_bundle_json()` directly and reading the results — not
- * inferred from field names or the `.d.ts`'s prose. In particular:
+ * This module is pure and dependency-free — it does not import the WASM package, so it can
+ * be unit-tested and used from the harness (`scripts/test-target-generators.ts`) without
+ * paying WASM init cost.
+ *
+ * The shapes below were verified against the real module by calling it and reading the
+ * results, not inferred from field names or the `.d.ts`'s prose. In particular:
  *
  *   - `render_target_bundle_json` and `target_page_size_mm` both take TWO
  *     JSON STRING arguments (`target_json`, `options_json`) — unlike
  *     `@vitavision/calib-targets`'s single-object `render_target_bundle_json`.
  *     They use a different WASM module entirely (`getRinggridModule()`, not
  *     `getCalibModule()`), so the two families are not interchangeable.
- *   - `coding.codebook_profile` accepts only `"base"` or `"extended"` — the
- *     app's `RingGridProfile` is `"baseline" | "extended"`, so `"baseline"`
- *     maps to `"base"` (matching the existing mapping in the ringgrid
- *     detector adapter, `src/components/editor/algorithms/ringgrid/adapter.ts`).
  *   - The render-options schema is strict (`serde(deny_unknown_fields)`):
  *     passing an unrecognised top-level key throws `unknown field ...`. Only
  *     `page`, `include_scale_bar`, `png_dpi` are accepted.
@@ -31,40 +33,31 @@
  *   - `page.size.kind: "fit_content"` returns a SQUARE page sized
  *     `max(boardW, boardH) + 2 * margin_mm` on both axes — verified on wide,
  *     tall and square boards. That square is the library's real printed
- *     footprint for a ring grid and replaces the deleted TS-fork
- *     bounding-box math.
+ *     footprint for a ring grid.
+ *   - The constructors take counts as unsigned integers: a fractional `rows` is truncated
+ *     silently and a negative one traps the WASM module ("unreachable"), so counts are
+ *     checked before the call (`ringgridCountErrors`). Everything else — marker overlap,
+ *     a code band that does not fit, too few cells for the origin dots, more coded cells
+ *     than the codebook holds — is rejected by the library with a readable message.
  */
 
 import type { RingGridConfig, PageConfig } from "./types";
 
-// ── Target schema (`ringgrid.target.v6`) ────────────────────────────────────
-
-export type RinggridCodebookProfile = "base" | "extended";
-
-export interface RinggridLatticeSpec {
-    kind: "hex";
-    rows: number;
-    long_row_cols: number;
-    pitch_mm: number;
-}
-
-export interface RinggridMarkerSpec {
-    outer_radius_mm: number;
-    inner_radius_mm: number;
-}
-
-export interface RinggridCodingSpec {
-    kind: "coded16";
-    ring_width_mm: number;
-    codebook_profile: RinggridCodebookProfile;
-}
-
-export interface RinggridTargetSpec {
-    schema: "ringgrid.target.v6";
-    name: string;
-    lattice: RinggridLatticeSpec;
-    marker: RinggridMarkerSpec;
-    coding: RinggridCodingSpec;
+/**
+ * Counts the constructors take as unsigned integers, checked before the call because the
+ * library would truncate or trap on them rather than report. Empty when fine.
+ */
+export function ringgridCountErrors(c: RingGridConfig): string[] {
+    const errors: string[] = [];
+    const counts: [string, number][] = [
+        ["Rows", c.rows],
+        [c.lattice === "hex" ? "Long row cols" : "Cols", c.lattice === "hex" ? c.longRowCols : c.cols],
+    ];
+    if (c.marking === "coded") counts.push(["Code period", c.codePeriod]);
+    for (const [label, n] of counts) {
+        if (!Number.isInteger(n) || n < 1) errors.push(`${label} must be a whole number, 1 or more.`);
+    }
+    return errors;
 }
 
 // ── Render-options schema ────────────────────────────────────────────────────
@@ -90,32 +83,6 @@ export interface RinggridRenderOptions {
 }
 
 // ── mapping ──────────────────────────────────────────────────────────────────
-
-function toCodebookProfile(profile: RingGridConfig["profile"]): RinggridCodebookProfile {
-    return profile === "extended" ? "extended" : "base";
-}
-
-export function toRinggridTarget(config: RingGridConfig): RinggridTargetSpec {
-    return {
-        schema: "ringgrid.target.v6",
-        name: "vitavision-ringgrid-target",
-        lattice: {
-            kind: "hex",
-            rows: config.rows,
-            long_row_cols: config.longRowCols,
-            pitch_mm: config.pitchMm,
-        },
-        marker: {
-            outer_radius_mm: config.markerOuterRadiusMm,
-            inner_radius_mm: config.markerInnerRadiusMm,
-        },
-        coding: {
-            kind: "coded16",
-            ring_width_mm: config.markerRingWidthMm,
-            codebook_profile: toCodebookProfile(config.profile),
-        },
-    };
-}
 
 export function toRinggridRenderOptions(page: PageConfig): RinggridRenderOptions {
     let size: RinggridPageSize;

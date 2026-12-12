@@ -89,7 +89,7 @@ A second contribution (§4.1) interprets SR and DR via the 1-D DFT of the linear
 
 # Connections
 
-- Builds on: **rosten2006-fast** (provides the 16-pixel Bresenham ring sample geometry; the ChESS ring "RING5" is described by Bennett §3 as quite similar to the PTAM/FAST ring, not as a scaled FAST-16 pattern). The paper explicitly cites Rosten-Drummond 2005/2006 in §3 when justifying the ring approach. The angular spacing argument is inherited; Bennett derives the eight-sample lower bound himself (§3, Figure 2c).
+- Builds on: **rosten2006-fast** (provides the 16-pixel Bresenham ring sample geometry; the ChESS ring "RING5" is described by Bennett §3 as quite similar to the PTAM/FAST ring, not as a scaled FAST-16 pattern). The paper cites Rosten-Drummond in its §1 discussion of PTAM. The angular-spacing argument and the eight-sample lower bound are Bennett's own (§3, Figure 2c).
 - Builds on: **harris1988-corner** (referenced as the comparison baseline; the strength-measure output is deliberately Harris-like, "in the same problem-space", §1).
 - Builds on: PTAM (Klein-Murray 2007, not in `docs/papers/index.yaml`; it is the unpublished closest predecessor — uses FAST-16 with a thresholded-transition-count test on the ring, no continuous response).
 - Builds on: Sun et al. 2008 (multi-layer ring scheme; not in the index — the paper explicitly departs from this approach).

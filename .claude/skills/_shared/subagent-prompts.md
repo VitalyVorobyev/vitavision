@@ -1,8 +1,8 @@
 # Shared subagent contracts for Atlas authoring skills
 
 This document defines the reusable subagent contracts used by `paper-ingest`,
-`algo-page`, `deep-model-page`, `concept-page`, `narrative-page`, and
-`atlas-audit`. Each Atlas skill cites this document instead of duplicating
+`algo-page`, `deep-model-page`, `concept-page`, `narrative-page`,
+`atlas-audit`, and `atlas-verify`. Each Atlas skill cites this document instead of duplicating
 prompt text.
 
 The architect+reviewer pattern from `.claude/skills/impl/SKILL.md` applies: the
@@ -14,7 +14,10 @@ source. They carry the narrative (Setting, Core idea, Assumptions, Failure
 regime, Numerical sensitivity, Connections, Atlas update plan, Provenance), all
 equations as inline LaTeX, all numerical constants, and citation pointers back
 to the source. Downstream page-authoring skills draft from notes — never from
-raw cache files.
+raw cache files. **The one check that goes back to the source is the Verify
+contract** (below): it is the only contract that compares a
+*finished* page or note against the cache, and it runs over every new note at ingestion
+(`paper-ingest` Step 7) and over published pages via `atlas-verify`.
 
 ## Cross-link scan contract
 
@@ -338,6 +341,112 @@ a proposal — the audit never marks a relation confirmed.
 - Do not propose a relation that already exists in either direction — check
   `forward[slug].relations` and `reverse[slug]` first.
 
+## Verify contract
+
+Used by `atlas-verify` (published pages) and by `paper-ingest` Step 7 (a freshly
+written research note). A fresh, independent subagent checks every checkable claim
+of ONE page or note against the cached source text. Results are recorded in the
+ledger (`docs/atlas/verification/`), never in page frontmatter.
+
+**Independence rules (the point of this contract):**
+- The verifier must not be the session that drafted or extracted the subject, and
+  must not be shown the subject's research note (page verification) or any earlier
+  verifier's output. For a note, it must not be shown the page(s) built from it.
+- It extracts the claims itself from the subject text. The orchestrator never
+  hands it a claim list: a list of claims chosen by the drafter is exactly the
+  coverage gap this contract closes.
+
+**Inputs (provided by orchestrator):**
+- `subject_path` - the page (`content/{algorithms,models,concepts}/<slug>.md`) or
+  note (`docs/research/notes/<source-id>.md`). Read the frontmatter `relations[]`
+  and the body.
+- `sources` - the output of `bun run atlas:verify resolve <slug>`: for each source
+  its id and the cache files that exist (`.txt` pdftotext, `.html` ar5iv, `.pdf`,
+  repo README, doc path). Primary source first.
+- `kind` - `algorithm` | `model` | `concept` | `note`.
+
+**Claims to extract (every one, not a sample):** each display and inline equation;
+each numeric constant, threshold, default, range; each complexity, accuracy or
+timing figure; each attribution (who introduced what, in which year/paper); each
+definitional statement; each `relations[]` entry and its `caution` (is the stated
+relationship, direction and type supported by the sources?); each code snippet's
+consistency with the algorithm the page states (constants, indices, signs, order of
+steps). Do not review style, voice or structure.
+
+**Verdicts (one per claim):**
+- `match` - the source states the same thing. REQUIRES `source_quote` (short,
+  verbatim, contiguous, copied exactly from a cache file) and `source_locator`
+  (section / equation number / page). A `match` without a quote is invalid.
+- `mismatch` - the source says something different. Quote the source in
+  `source_quote`; state in `note` what the page says vs what the source says.
+- `not-in-source` - no listed source supports the claim. It may still be true:
+  flag for a citation or removal. `source_quote` null.
+- `unverifiable` - the source text is garbled or ambiguous (say what is needed:
+  the PDF page, the ar5iv equation, a different edition).
+
+**Source-reading hazards (mandatory):**
+- pdftotext drops superscripts and subscripts and mangles fractions, radicals and
+  Greek. When the `.txt` is ambiguous on a symbol, exponent, index or sign, consult
+  the `.html` (ar5iv keeps LaTeX in `<annotation encoding="application/x-tex">`) or
+  render the PDF page with the Read tool (`pages: "N"`) BEFORE concluding
+  `mismatch`. Two-column `-layout` text interleaves columns: quote from a single
+  line segment, not across a column break.
+- Quote only text that is really in a cache file. The orchestrator re-checks every
+  quote with `grep -F` after whitespace normalisation and downgrades `match` items
+  whose quote is not found.
+- A claim true in the paper but absent from the page's *listed* sources is
+  `not-in-source`, not `match`: never use memory of the paper.
+
+**Omissions:** list, separately, any assumption, precondition or failure condition
+that a source insists on and whose absence makes the page misleading (e.g. "valid
+only for a planar scene", "requires known principal point"). Not style, not
+"could mention more".
+
+**Output (reply):** one JSON object, no prose around it. No file writes.
+
+```json
+{
+  "slug": "harris-corner-detector",
+  "items": [
+    {
+      "id": "c001",
+      "claim": "<the claim, quoted from the subject>",
+      "location": "<heading and/or line>",
+      "category": "equation | constant | figure | attribution | definition | relation | code | other",
+      "verdict": "match | mismatch | not-in-source | unverifiable",
+      "source_id": "harris1988-corner",
+      "source_quote": "<verbatim, or null>",
+      "source_locator": "<section / eq / page, or null>",
+      "note": "<mismatch: page says X, source says Y; unverifiable: what is needed>",
+      "proposed_fix": "<minimal correction, or null for match>"
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "<the assumption the page leaves out>",
+      "location": "<where the page should say it, or null>",
+      "source_id": "...",
+      "source_quote": "<verbatim, or null>",
+      "source_locator": "...",
+      "proposed_fix": "<...>"
+    }
+  ],
+  "blocked": null
+}
+```
+
+`blocked` is a reason string only when no listed source could be read at all (then
+`items` is `[]`). Item ids are unique within the reply (`c001`..., `o001`...).
+
+**Hard rules:**
+- Read only: the subject, the cache files named in `sources`, the PDF pages of those
+  sources (Read tool). Never the research note of a page's sources, never another
+  page, never git history, never the web.
+- Never run git; never write or delete any file; never edit the subject.
+- Do not soften a `mismatch` because the page's version "is more common". The
+  verdict compares page against the listed sources only.
+
 ## Verification recipe (run by Opus after Draft contract returns)
 
 For each entry in the AUDIT JSON, verify the value appears verbatim in the
@@ -366,6 +475,9 @@ Any MISS line is a hallucination flag. Opus has two responses:
 2. **Sonnet invented.** The constant/equation isn't in any cited paper. Reject
    the draft; re-delegate with a stricter "use only what's in the notes" clause.
 
-The verification only catches mismatches between page and note. To catch
-mismatches between note and source paper, review the note when it is first
-created (Step 7 of `paper-ingest`). Notes are the trust boundary.
+The verification only catches mismatches between page and note. Note-versus-source
+fidelity is checked by the Verify contract above: `paper-ingest` Step 7 runs it
+over every new note before the note is accepted (ledger at
+`docs/atlas/verification/notes/<source-id>.json`), and `atlas-verify` runs it over
+published pages. A note that predates this step has no ledger entry: treat it as
+unverified, not as a trust boundary.

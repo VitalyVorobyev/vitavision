@@ -130,7 +130,7 @@ Frontmatter `sources.primary` and `sources.references[]` accept three source kin
 
 Bare IDs are treated as `paper:<id>` for backward compatibility. New paper IDs must not start with `repo:` or `doc:`.
 
-Each registered source has a corresponding research note at `docs/research/notes/<source-id>.md` — papers via `paper-ingest`, repos via `bun sources:fetch-repo` then stub-fill via `paper-ingest`, docs via `bun sources:fetch-doc` then stub-fill via `paper-ingest`. Notes are the canonical input the page-authoring skills consume; cache files (`docs/papers/.cache/`, `docs/sources/.cache/`) are read only by the Sonnet Extract subagent during ingestion, never by the orchestrator.
+Each registered source has a corresponding research note at `docs/research/notes/<source-id>.md` — papers via `paper-ingest`, repos via `bun sources:fetch-repo` then stub-fill via `paper-ingest`, docs via `bun sources:fetch-doc` then stub-fill via `paper-ingest`. Notes are the canonical input the page-authoring skills consume; cache files (`docs/papers/.cache/`, `docs/sources/.cache/`) are read only by the Sonnet Extract and Verify subagents (ingestion, `atlas-verify`), never by the orchestrator.
 
 Concept pages may omit `sources:` if no canonical source exists.
 
@@ -183,6 +183,10 @@ validates against the include-drafts set.
 
 CI's `validate-content` job runs `bun run content:validate` on published pages only
 (no `INCLUDE_DRAFTS`) — the one case `bun run build` doesn't cover.
+
+### Verification ledger
+
+`docs/atlas/verification/<slug>.json` records which pages were checked against their cited sources (every equation, constant, attribution, relation), by which model, with findings and their resolutions; `notes/<source-id>.json` does the same for research notes at ingestion (`paper-ingest` Step 7). `bun run atlas:verify-status` reports `unverified | stale | blocked | open-findings | unknown-source | verified` per page (a report, exit 0); `bun run atlas:verify` (`resolve | write | resolve-finding | check`) is the helper. Run it through the `atlas-verify` skill; fixes go through the page skills, note first. The ledger is committed, never deployed or imported from `src/**`: **no frontmatter field, no reader-visible badge.**
 
 ### Research notes (unpublished reasoning substrate)
 

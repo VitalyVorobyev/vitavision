@@ -59,7 +59,7 @@ instead of Extract. The refresh is insert-only:
 - Every other line stays byte-identical, including the update plan and any recorded `Relations:`
   lines. Corrections the subagent notices in existing prose go into its reply, not the file.
 
-The orchestrator checks `git diff` for insertions only, then runs Step 4b over the new
+The orchestrator checks `git diff` for insertions only, then runs the Step 7 note verification over the refreshed note and Step 4b over the new
 Stated-relations table against the page's current `relations[]`: each existing edge is
 *supported*, *unsupported* (keep with lower confidence + caution, or drop), and each unstated
 row is a *new proposal* or *no edge* (Rule B / data-flow). The user confirms every change; only
@@ -155,7 +155,7 @@ Hard rule: every numerical constant / equation / symbol that appears in the note
 
 The orchestrator does NOT read the cache `.txt` / `.html` directly in this step; only the Sonnet subagent does.
 
-### Step 7 — Confirm note is on disk
+### Step 7 — Confirm note is on disk, then verify it against the source
 
 The Sonnet Extract subagent wrote the note during Step 6. The orchestrator confirms `docs/research/notes/<source-id>.md` exists, and that its frontmatter parses (lightweight sanity check). The expected frontmatter shape is:
 
@@ -171,7 +171,15 @@ relevant_atlas_pages: [<slugs from Step 4>]
 ---
 ```
 
-Never modify any file under `content/**`. The note is the only output of this skill.
+**Verify the note (mandatory; the note is not accepted until this passes).** The Extract subagent is the same kind of reader that produced the note, so its output is checked by a different one:
+
+1. Confirm the cache is readable: `bun run atlas:verify resolve --note <source-id>`. A missing cache is fetched with the command it prints (`bun papers:fetch <id>` for papers; repo and doc sources per the Source kinds table).
+2. Spawn a fresh verifier subagent per the **Verify contract** in `.claude/skills/_shared/subagent-prompts.md` with `kind: note`, `subject_path` the note, and the cache files as `sources`. It must be a different subagent from the Extract run and must not be shown the Extract reply. It checks every equation, constant and claim in the note (including `# Claimed contributions` and `# Stated relations` quotes) against the cached source. The orchestrator still does not read the cache itself; only the verifier does.
+3. Write the result: save the verifier's JSON reply to a scratch file and run `bun run atlas:verify write <file> --verifier <model-id> --note`. That command greps every `match` quote in the cache (downgrading unfound ones to `unverifiable`), computes the hashes, and writes `docs/atlas/verification/notes/<source-id>.json`. Follow any `ESCALATE` line it prints (re-run with an Opus verifier).
+4. For every `mismatch` / `not-in-source` / `unverifiable` item and every omission: correct the note in place (it was created in this run, so editing it is not the overwrite Step 0 forbids). When a fix changes an explanation rather than a token, have a second verifier subagent examine the cited passage and confirm before editing; the orchestrator itself still does not read the cache. Re-run steps 2-3 on the corrected note. Record each fix with `bun run atlas:verify resolve-finding <source-id> <id> --status fixed --ref <note path or commit> --note`. A finding left open must be explicitly `accepted`/`wontfix` and be reported in Step 8.
+5. Proceed to Step 8 only when the note's ledger has no unresolved item. A source whose cache cannot be read yields a `blocked` ledger entry: report it and do not hand the note to page skills as verified.
+
+Never modify any file under `content/**`. The note and its ledger entry are the only outputs of this skill.
 
 ### Step 8 — Report
 
@@ -179,7 +187,7 @@ Report to the user:
 
 1. `paper-id` chosen.
 2. Files touched: the note path + `docs/papers/index.yaml` if modified.
-3. Equations / constants extracted (counts) — sanity check that the note is non-trivial.
+3. Equations / constants extracted (counts) — sanity check that the note is non-trivial. Plus the Step 7 verification result: ledger status, counts per verdict, any accepted findings.
 4. Atlas role: primary update / supplementary update / new page candidate / unanchored.
 5. Affected page slugs (if any).
 6. Suggested next step — typically: `Use algo-page on <slug>. Apply the bullets from docs/research/notes/<paper-id>.md.`
@@ -203,7 +211,8 @@ The distinction matters because primary-update notes are applied to a single pag
 - **Never reference unresolved Atlas slugs in the update plan.** Verify a slug exists in `content/algorithms/`, `content/models/`, or `content/concepts/` before writing it under `## NEW:` or `## UPDATE:`.
 - **Never write `usedBy:` (or any reverse edge) anywhere.** Reverse edges are computed by the build and emitted to `src/generated/content-graph.ts`.
 - **Never overwrite an existing research note.** Step 0 enforces this. To re-author, delete the note first. The v1 → v2 Refresh mode is the one exception, and it only inserts.
-- **Never read the cache `.txt` / `.html` directly in the orchestrator.** Cache reads happen inside the delegated Extract contract; the orchestrator only sees Sonnet's reply.
+- **Never read the cache `.txt` / `.html` directly in the orchestrator.** Cache reads happen inside the delegated Extract and Verify contracts; the orchestrator only sees the subagents' replies.
+- **Never accept a note without the Step 7 verification.** An unverified note is not a trust boundary; the page skills draft from notes, so an uncorrected extraction error is published.
 - **Never auto-commit typed relations or historical status.** The Extract subagent may *propose* relations in the note's `# Stated relations` table — but only from the paper's own positioning statements, each anchored to a quote + location, never from title heuristics or year delta. Committing any relation (recording a `Relations:` line, marking a page historical) always requires the user's or the approved plan's explicit confirmation (Step 4b). Even when the answer seems obvious, the orchestrator surfaces the proposal and records the confirmed answer, including confidence and any caution. The cost of one short question is far smaller than the cost of silently mislabelling a relation type or marking a page historical.
 
 ## References
@@ -215,4 +224,5 @@ The distinction matters because primary-update notes are applied to a single pag
 - `.claude/skills/algo-page/SKILL.md` — the skill invoked to apply `## UPDATE:` or `## NEW:` bullets to algorithm pages.
 - `.claude/skills/deep-model-page/SKILL.md` — same for model pages.
 - `.claude/skills/concept-page/SKILL.md` — same for concept pages.
-- `.claude/skills/_shared/subagent-prompts.md` — Extract contract template (delegation pattern, hard rules).
+- `.claude/skills/_shared/subagent-prompts.md` — Extract and Verify contract templates (delegation pattern, hard rules).
+- `docs/atlas/verification/README.md` — the ledger; `bun run atlas:verify` helper commands.

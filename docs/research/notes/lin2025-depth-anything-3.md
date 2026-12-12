@@ -128,7 +128,7 @@ Existing on-disk pages relate only as prerequisites/background: `vit` (plain-ViT
 
 # Provenance
 
-- **Abstract:** §Abstract (HTML lines 94–97, TXT lines 17–27): defines the core claims; the "35.7% in camera pose accuracy and 23.6% in geometric accuracy" average figures appear in the abstract of the TXT cache (lines 25–26). Note: task description cites "44.3% (camera pose)" — this matches the per-setting AUC3 average computed from Table 2 numbers (HiRoom/ETH3D/DTU/7Scenes/ScanNet++ each relative gain vs VGGT, arithmetic mean ≈ 44.3%); the abstract's 35.7% is not a plain mean over AUC3 and AUC30 (≈24.8%); its convention is unstated. Both figures are correct under different averaging conventions.
+- **Abstract:** §Abstract (HTML lines 94–97, TXT lines 17–27): defines the core claims; the "35.7% in camera pose accuracy and 23.6% in geometric accuracy" average figures appear in the abstract of the TXT cache (lines 25–26). Note: task description cites "44.3% (camera pose)" — this matches the per-setting AUC3 average computed from Table 2 numbers (HiRoom/ETH3D/DTU/7Scenes/ScanNet++ each relative gain vs VGGT, arithmetic mean ≈ 44.3%); the abstract's 35.7% is not a plain mean over AUC3 and AUC30 (≈24.8%); its convention is unstated.
 - **Depth-ray formulation:** §3.1, TXT lines 289–336. Ray definition r = (t,d), d = RK^{-1}p, point P = t + D(u,v)·d.
 - **Camera recovery from ray map:** §3.1, TXT lines 298–328. Camera center by averaging origins; K,R by DLT + RQ decomposition.
 - **Backbone partitioning L_s:L_g = 2:1:** §3.2, TXT lines 345–353. "In practice, we set Ls : Lg = 2:1 with L = Ls + Lg."

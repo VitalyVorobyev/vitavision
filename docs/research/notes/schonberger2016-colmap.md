@@ -59,7 +59,7 @@ improvements (§4, "Contributions" paragraph):
    \begin{bmatrix}X_{ab}^T & 1\end{bmatrix}^T$ (Eq. 4); track elements whose reprojection error is below a
    threshold $t$ on $e_n = \bar x_n -
    \begin{bmatrix}x'/z'\\y'/z'\end{bmatrix}$, $\begin{bmatrix}x'\\y'\\z'\end{bmatrix}
-   = P_n\begin{bmatrix}X_{ab}\\1\end{bmatrix}$ (Eq. 5). RANSAC uses a
+   = P_n\begin{bmatrix}X_{ab}\\1\end{bmatrix}$ (Eq. 5) form its consensus set. RANSAC uses a
    unique-sample random sampler and an adaptive stopping criterion (initial
    inlier-ratio guess $\varepsilon_0$, confidence $\eta$); after finding a
    consensus set, the procedure recurses on the remaining track elements

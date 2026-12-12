@@ -41,7 +41,7 @@ f( (I_i)^N_{i=1} ) = (g_i, D_i, P_i, T_i)^N_{i=1}
 - *Dense head*: output image tokens t̂^I_i → DPT upsampling [87] (fed tokens from the 4th, 11th, 17th and 23rd blocks) → feature maps F_i ∈ R^{C'×H×W} → 3×3 conv → D_i, P_i, T_i, Σ^D_i, Σ^P_i.
 - *Tracking head*: CoTracker2 architecture [57] takes T_i features; bilinear sampling at query point y_q, correlation maps over all frames, self-attention → 2D tracks and visibility logits.
 
-**Over-complete prediction insight** (§3.1 and §4.3): P_i, D_i, and g_i are mathematically redundant (point maps can be derived from depth + camera via unprojection; cameras recoverable from point maps via PnP). Yet multi-task training with all heads improves each individually. Crucially, *at inference*, constructing point clouds from the depth head + camera head yields lower ETH3D Chamfer error (0.677 Overall) than using the dedicated point map head directly (0.709 Overall) — decomposing into simpler subproblems outperforms the unified head.
+**Over-complete prediction insight** (§3.1 and §4.3): P_i, D_i, and g_i are mathematically redundant (point maps can be derived from depth + camera via unprojection; cameras recoverable from point maps via PnP). Yet multi-task training with all heads improves point-map accuracy (Tab. 6). Crucially, *at inference*, constructing point clouds from the depth head + camera head yields lower ETH3D Chamfer error (0.677 Overall) than using the dedicated point map head directly (0.709 Overall) — decomposing into simpler subproblems outperforms the unified head.
 
 **Scale and compute:** ~1.2B parameters total (§3.4 implementation). Camera head is lightweight (~5% of backbone runtime). DPT head ~0.03s per frame and ~0.2 GB GPU memory per frame.
 

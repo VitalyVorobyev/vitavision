@@ -47,7 +47,7 @@ A CNN is trained to regress the four scalars encoding $v_z$ and $h$ using a **re
 
 # Numerical sensitivity
 
-- **Focal length via FoV** (eq. 1): $\tan(\gamma/2) = (w/2)/f$. For $\gamma/2$ approaching $\pi/2$ (wide-angle), the function $f(\gamma)$ changes rapidly — the paper claims f is more sensitive at large FoV, but eq. (1) gives the opposite (§6.3). The authors prefer predicting $v_z$ directly over predicting FoV.
+- **Focal length via FoV** (eq. 1): $\tan(\gamma/2) = (w/2)/f$. The paper claims f is more sensitive at large FoV, but eq. (1) gives the opposite (§6.3). The authors prefer predicting $v_z$ directly over predicting FoV.
 - **Focal length via absolute conic** (eq. 4): $h = \omega v_z$, $\omega = (KK^T)^{-1}$. This is a linear constraint in $\omega$ entries. (Conditioning of eq. 4 is not discussed in the paper; $f$ is undetermined when $v_z$ goes to infinity, tilt $\to 0$, or in a nadir view.)
 - **Regression-by-classification** (§6.2): with $b = 500$ bins per scalar, the discretization granularity is the domain range divided by 500. $c = 11$ gave the best validation performance (§6.2).
 - **Scale of BEV output**: scene geometry is metric only up to an overall scale factor. Absolute distance measurements require one known reference distance.

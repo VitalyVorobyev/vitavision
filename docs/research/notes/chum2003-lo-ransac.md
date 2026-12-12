@@ -251,7 +251,7 @@ Bullets to add:
 ## UPDATE: raguram-usac
 Section: Relations / Where it appears
 Bullets to add:
-- No direct paper-stated relation (LO-RANSAC 2003 predates USAC and USAC §3.5.1/§4.4 names Lo-RANSAC and adopts it for Stage 4). USAC's published framework explicitly incorporates
+- Paper-stated on USAC's side (LO-RANSAC 2003 predates USAC; USAC §3.5.1/§4.4 names Lo-RANSAC and adopts it for Stage 4). USAC's published framework explicitly incorporates
   local optimization as one of its pluggable stages, drawing on this paper's
   method — candidate `feeds_into` edge (LO-RANSAC → USAC) to confirm against
   USAC's own note/positioning at page-authoring time; not confirmed here

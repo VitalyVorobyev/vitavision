@@ -18,9 +18,11 @@
    Its stylesheet holds only an `@source "./"`, and that one is not followed here (none of the
    package's class names were generated), so the package's sources are named from this file too. */
 @import "@vitavision/workbench/styles.css";
-@source "../node_modules/@vitavision/workbench/src";
-/* What ui has no name for: the article reading colours and the editorial category palettes. */
+/* What ui has no name for: the article reading colours and the editorial category palettes.
+   Every `@import` stays above the `@source` below: Vite drops an `@import` that follows another rule,
+   and with it every token this file defines (`--article-*`, `--ink-*`, `--graph-*`, …). */
 @import "./styles/editorial-tokens.css";
+@source "../node_modules/@vitavision/workbench/src";
 @plugin "@tailwindcss/typography";
 
 @theme {

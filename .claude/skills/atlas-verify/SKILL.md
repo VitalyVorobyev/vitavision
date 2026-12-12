@@ -1,6 +1,6 @@
 ---
 name: atlas-verify
-description: Verify published Atlas pages (algorithm/model/concept) against their cited primary sources - every equation, constant, attribution, definition, relation and code snippet - using an independent verifier subagent, and record the result in the committed ledger docs/atlas/verification/<slug>.json. Never fixes a page itself; corrections go through algo-page, deep-model-page, or concept-page, note first, then page. Sonnet verifies by default and Opus re-verifies pages with findings; the orchestrator sanity-checks quotes and writes the ledger.
+description: Verify published Atlas pages (algorithm/model/concept) against their cited primary sources - every equation, constant, attribution, definition, relation and code snippet - using an independent verifier subagent, and record the result in the committed ledger docs/atlas/verification/<slug>.json. Opus verifies every page; a per-page Sonnet fixer applies only the ledger's findings (note first, then page) and Opus re-verifies the changed page, one PR per batch of ~15 pages. The orchestrator sanity-checks quotes and writes the ledger.
 ---
 
 # Vitavision Atlas Source Verification
@@ -9,8 +9,8 @@ description: Verify published Atlas pages (algorithm/model/concept) against thei
 goes back to the source text: `atlas-audit` checks a page against the research note,
 and the note was never checked against the paper. Results live in a ledger
 (`docs/atlas/verification/`), not in frontmatter and not in the UI: **no frontmatter
-field, no reader-visible badge.** The skill never edits `content/**` or
-`docs/research/notes/**`.
+field, no reader-visible badge.** The verifier never edits anything; fixes are made only by the
+per-page fixer subagents of Step 4.
 
 ## Inputs
 
@@ -19,14 +19,17 @@ One of:
 - `--domain <d>`: every published page with that `domain`.
 - `--stale`: every page `bun run atlas:verify-status` reports as `stale` or `unverified` with a readable primary cache, highest graph degree first (`bun run notes:status` shows how to rank by degree).
 
-Cap one run at ~15 pages so Step 6 triage stays reviewable. Split larger requests.
-State the verifier model for the run up front; it is recorded in every ledger entry.
+Cap one run (one batch, one PR) at ~15 pages so triage stays reviewable. Batches go by domain in
+this order: calibration, targets, geometry, features, then the rest; the 8 pilot pages are the
+first batch. Historical pages (`quality: "historical"`) and `blocked` pages are handled as
+this skill already says (historical: trimmed body, verify what is there; blocked: report, never
+verified around). The verifier model is recorded in every ledger entry.
 
 ## Tools
 
 - `bun run atlas:verify-status` - the state of every published page (`unverified`, `stale`, `blocked`, `open-findings`, `unknown-source`, `verified`); `--json`, `--state <s>`.
-- `bun run atlas:verify resolve <slug>...` - prints a page's sources, the real cache files, which exist, and the fetch command for a missing one.
-- `bun run atlas:verify write <verifier.json> --verifier <model-id> [--note] [--extra-sources a,b] [--derived-from s1,s2] [--run-note "..."]` - sanity-checks the verifier's quotes against the cache, computes every hash, validates and writes the ledger. Hashes are never typed by hand.
+- `bun run atlas:verify resolve <slug>...` - prints a page's sources, the real cache files, which exist, and the fetch command for a missing one; then a **related sources** group (the primary source of every page this page points to via `relations[].target`, `prerequisites`, and inline `/atlas/<slug>` links); and `FLAG` lines from the cache quality gate (`text-empty`: the `.txt` is effectively empty, read the PDF pages; an index-title hint when the cached text does not start with the indexed title, i.e. a possible version mismatch).
+- `bun run atlas:verify write <verifier.json> --verifier <model-id> [--note] [--extra-sources a,b] [--derived-from s1,s2] [--run-note "..."]` - sanity-checks the verifier's quotes against the cache, computes every hash, validates and writes the ledger. Hashes and counts are never typed by hand (counts the verifier sends are ignored). Source ids cited by items or omissions that are not among the page's own sources (related sources) are added to the ledger's `sources[]` automatically, with hashes; `--extra-sources` remains for sources no item cites. A non-Opus `--verifier` prints a warning.
 - `bun run atlas:verify resolve-finding <slug> <finding-id> --status fixed|accepted|wontfix --ref <commit|PR> [--note]`
 - `bun run atlas:verify check` - schema-validate every ledger file.
 
@@ -48,6 +51,8 @@ Rules:
 - Repo sources can only support README-level claims; a claim about code behaviour against a repo source is `unverifiable` ("needs the code at <sha>").
 - A ref missing from `docs/papers/index.yaml` is a validator error; report it, do not verify around it.
 - **Concept pages without `sources`:** gather the `sources.primary` of the pages the concept cites (its `prerequisites` and the `/atlas/<slug>` links in its body that carry the concept's claims), pass them with `--extra-sources` and `--derived-from <those slugs>` to the write step, and have the verifier check claim by claim against them. If no cited page has a readable source, record `blocked: no source`.
+- **Related sources.** `resolve` also lists the primary source of every page this page points to. Pass the whole `resolve` output to the verifier; related sources are read-only support for claims about *other* methods (see the contract). They are never the page's own provenance, so they never make a blocked page unblocked.
+- **Cache quality gate.** A `FLAG text-empty` source cannot be read as text: the verifier reads its PDF pages (Read tool, `pages:`), or the page is `blocked` if even that is unreadable. An index-title FLAG is a hint only; if the verifier confirms the cached paper is a different version than the index cites (e.g. conference vs journal), it reports `source_version_mismatch` in `source_issues`, which `write` stores in that source's ledger `reason`.
 - `sources.impl` (algorithm repos) is an implementation pointer, not a verification source; code snippets are checked against the *stated algorithm*, not the repo.
 
 ## Step 2 - Independent verifier subagent (one per page)
@@ -59,8 +64,11 @@ Hard requirements:
 - It returns the contract's JSON object and nothing else. It must resolve pdftotext ambiguity (dropped super/subscripts, mangled fractions) via the `.html` or the PDF page before concluding `mismatch`.
 - Pages are independent: run up to ~4 verifiers in parallel; each owns only its reply (no file writes).
 
-**Model (parameter, recorded in the ledger).** Default: Sonnet for the first pass;
-**mandatory escalation to Opus** for any page whose result has any `mismatch` or more than 2 `unverifiable` items (`write` prints an `ESCALATE` line when this applies). The Opus run replaces the Sonnet ledger (`--run-note "escalated from <model>"`). This default is **provisional pending a pilot comparison** of Sonnet and Opus on the same pages (recall of seeded errors, false-mismatch rate); revisit it after the pilot, and record the model chosen for a run regardless.
+**Model: Opus verifies every page** (owner decision; recorded in the ledger). There is no
+Sonnet first pass and no escalation step. `write` prints a plain `WARNING` if a ledger is
+written by a non-Opus verifier; re-run that page with Opus. Reason, from the pilot: on
+chess-corners Sonnet reported 0 mismatches and Opus 3, and on zhang-planar-calibration 3 vs 5.
+The quote check downgraded 10 Sonnet "match" quotes and 0 Opus ones.
 
 ## Step 3 - Orchestrator sanity check and ledger write
 
@@ -68,22 +76,47 @@ Save each reply to a scratch file (not under the repo) and run
 `bun run atlas:verify write <file> --verifier <model-id> [flags]`. It:
 1. Validates the JSON against the contract schema.
 2. Greps every `source_quote` in the cached text (`grep -F` semantics after whitespace/ligature/quote normalisation; `.html` is tag-stripped first).
-3. **Downgrades any `match` whose quote is not found, or that has no quote or locator, to `unverifiable`** and prints it. A `mismatch`/`not-in-source` quote that is not found keeps its verdict but is flagged `quoteVerified: false`: read that passage before acting on it.
-4. Computes `pageHash` and each `cacheHash`, derives `counts` and `status` (`verified` = no findings and no omissions; `verified-with-findings`; `blocked`), validates against `scripts/lib/atlas-verify.ts`, and writes `docs/atlas/verification/<slug>.json`.
+3. **Downgrades any `match` or `derived` whose quote is not found, or that has no quote or locator, to `unverifiable`** and prints it. A `mismatch`/`not-in-source` quote that is not found keeps its verdict but is flagged `quoteVerified: false`: read that passage before acting on it.
+4. Computes `pageHash` and each `cacheHash`, adds cited related sources to `sources[]`, derives `counts` and `status` (`match` and `derived` are verified entries; `mismatch`, `not-in-source`, `unverifiable` and omissions are findings; `verified` = no findings and no omissions; `verified-with-findings`; `blocked`), validates against `scripts/lib/atlas-verify.ts`, and writes `docs/atlas/verification/<slug>.json`.
 
-Report downgrades in the batch report: a verifier that fabricates quotes is a finding about the verifier, and a reason to escalate the whole batch.
+Report downgrades in the batch report: a verifier that fabricates quotes is a finding about the verifier, and a reason to re-run the batch.
 
-## Step 4 - Propose corrections (this skill stops here)
+## Step 4 - Fix and re-verify, per batch
 
-For every `mismatch`, `not-in-source`, `unverifiable` and omission, the ledger already holds the verifier's `proposedFix`. The orchestrator reviews them and groups per page into a fix batch. **Fixes are not made by this skill.** Route them through the existing page skills in a separate pass, **note first, then page**:
+Each batch (~15 pages) is verified and fixed before the next starts. One PR per batch.
 
-1. If the research note carries the same error, correct the note first, then draft the page change from the corrected note with `algo-page` / `deep-model-page` / `concept-page`. Note: `paper-ingest` currently has no sanctioned path for correcting an existing note (Step 0 forbids overwriting; Refresh mode is insert-only), so a note correction is a deliberate, minimal in-place edit of the one erroneous line, made only with the owner's go-ahead, followed by `bun run atlas:verify write <file> --note` (Step 7 of `paper-ingest`) so the note's ledger reflects the corrected text.
-2. Low-risk one-token fixes (a wrong exponent, a wrong year, a wrong constant that the source states plainly) may be batched in one pass per skill invocation.
-3. Anything that changes an *explanation* (a derivation, a described mechanism, an assumption, a relation type) needs the orchestrator to see the source passage itself via the finding's `sourceQuote`/`sourceLocator`, confirmed by a second verifier subagent if `quoteVerified` is false, before the page skill is invoked. Never accept a verifier's proposed rewording as a fact.
-4. `not-in-source`: decide per item - add the missing source (register it, ingest it), cite it, or remove the claim. A claim that is true but unsourced is not left unflagged.
-5. After the fix lands, record it: `bun run atlas:verify resolve-finding <slug> <id> --status fixed --ref <commit-or-PR>`; use `accepted` (claim is correct; page keeps it, with a note) or `wontfix` only with a stated reason in the ref. The fix edits the page, so the page now reports `stale`: **re-verify the page** (Steps 2-3) and the new ledger replaces the old one.
+(a) **Verify.** An Opus verifier per page (Steps 2-3) writes the ledgers.
 
-Do not open fix PRs from this skill.
+(b) **Fix.** One fixer subagent (Sonnet, `general-purpose`) per page, given the page path, its
+ledger, and the cache paths. It applies *only* the ledger's open findings and omissions, as
+minimal edits, each traceable to a finding id and its `sourceQuote`:
+- **Note first.** If the page's research note (`docs/research/notes/<primary>.md`) carries the
+  same wrong statement, correct the note first (minimal in-place edit of that statement, nothing
+  else: see `paper-ingest` Step 0), then the page. A corrected note is re-verified and recorded
+  with `bun run atlas:verify write <file> --verifier <opus> --note`; git history keeps the old text.
+- **No new claims.** An edit may only introduce a statement quoted from a source. Never invent
+  or paraphrase a citation.
+- `mismatch`: change the page to what `sourceQuote` says. An edit that changes an *explanation*
+  (derivation, mechanism, assumption, relation type) needs `quoteVerified: true`; otherwise leave it open.
+- `not-in-source`: (i) add support from a source the verifier identified (`sourceId`, a related
+  source), (ii) reword to what the source supports, or (iii) remove the claim. For an
+  `implementation-detail`: attribute it explicitly as an implementation convention or remove it;
+  register pages stay about the algorithm, not a personal implementation.
+- `unverifiable`: resolve only if the source passage can be read; else leave open.
+- Anything it cannot resolve safely stays open, with a reason in its reply.
+The fixer touches nothing else (no rewording for style, no reflow, no other pages), runs no git, and
+returns, per finding id, `fixed` / `left-open` with the reason.
+
+(c) **Re-verify.** The page hash changed, so an Opus verifier re-runs the full contract (Steps
+2-3) and the new ledger replaces the old one. For each finding the fixer resolved that is no longer
+reported, record it: `bun run atlas:verify resolve-finding <slug> <id> --status fixed --ref <PR or commit>`
+on the *new* ledger where the id still exists; otherwise note the old finding in `--run-note`. Use
+`accepted` (claim is correct; page keeps it, with a note) or `wontfix` only with a stated reason in the ref.
+
+(d) **Validate.** `bun run build` and `bun run content:validate`.
+
+(e) **PR.** One PR per batch. Its description lists per-page finding counts before / after
+(non-match entries and omissions) and the 2-3 pages for owner sampling (Step 5).
 
 ## Step 5 - Human sampling
 
@@ -91,11 +124,12 @@ After each batch, give the owner 2-3 pages to spot-check: the pages with the mos
 
 ## Step 6 - Report
 
-Report: pages run, verifier model(s), per-page status and counts, downgrades, escalations, `blocked` pages with reasons, the proposed fix batches (slug + finding ids + which page skill), the spot-check list, and the new `bun run atlas:verify-status` summary.
+Report: pages run, verifier model, per-page counts before and after the fixes, downgrades, `blocked` pages with reasons, findings left open and why, the spot-check list, and the new `bun run atlas:verify-status` summary.
 
 ## Don'ts
 
-- Never edit `content/**` or `docs/research/notes/**` from this skill.
+- Never let the verifier edit anything; only the Step 4 fixer edits `content/**` and, for a ledger-originated correction, the one wrong statement in a note.
+- Never let a fixer add a claim, number or citation that is not quoted from a source.
 - Never record `verified` for a page whose primary source could not be read; that is `blocked`.
 - Never let the verifier see the research note, a previous verification, or the drafting session's context.
 - Never accept a `match` without a quote that the check found in the cache.

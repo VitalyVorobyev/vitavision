@@ -52,7 +52,7 @@ sources:
     normal). Headline (Table 7): BiSeNetV2 72.6% / 156 FPS, BiSeNetV2-L
     (α=2.0, d=3.0) 75.3% / 47.3 FPS on Cityscapes test (GTX 1080 Ti). Val
     ablation (Table 2): +BGA 69.67%, +Booster 73.19%; BGA +1.07 mIoU over
-    summation, +0.74 over concatenation (Table 2). Complexity 21.15 GFLOPs at λ=1/4 (Table 3a).
+    summation, +0.74 over concatenation (Table 2). Complexity 21.15 GFLOPs at λ=1/4 for a 2048×1024 input (Table 3a).
 implementations:
   - role: official
     repo: https://github.com/yu-changqian/TorchSeg
@@ -141,7 +141,7 @@ V1 optimizer: SGD, batch 16, momentum 0.9, weight decay $10^{-4}$, poly LR sched
 
 V2 trains entirely from scratch (kaiming-normal initialisation, no ImageNet pretraining). Booster auxiliary heads add training-only supervision at intermediate Semantic Branch stages. Optimizer: SGD, batch 16, momentum 0.9, weight decay $5 \times 10^{-4}$, poly LR schedule with initial LR $5 \times 10^{-2}$ and power 0.9, 150K iterations on Cityscapes. V2 headline metrics (Cityscapes test, GTX 1080 Ti; 2048×1024 input resized to 1024×512 inside the model, §5 Inference and Table 7 caption; V1's 105.8 FPS is at 1536×768 on a Titan XP, so the FPS figures are not like-for-like): BiSeNetV2 achieves 72.6% mIoU at 156 FPS (Table 7); BiSeNetV2-L ($\alpha=2.0$, $d=3.0$) achieves 75.3% mIoU at 47.3 FPS (Table 7). Cityscapes val ablation (Table 2): Detail + Semantic + BGA = 69.67% mIoU; adding Booster raises this to 73.19% mIoU.
 
-**Complexity.** V1: BiSeNet-Xception39 = 5.8M parameters / 2.9 GFLOPs; BiSeNet-Res18 = 49.0M parameters / 10.8 GFLOPs (both at 640×360 input, Table 4). V2: 21.15 GFLOPs at $\lambda = 1/4$ (Table 3a).
+**Complexity.** V1: BiSeNet-Xception39 = 5.8M parameters / 2.9 GFLOPs; BiSeNet-Res18 = 49.0M parameters / 10.8 GFLOPs (both at 640×360 input, Table 4). V2: 21.15 GFLOPs at $\lambda = 1/4$ for a 2048×1024 input (Table 3a).
 
 # Implementations
 

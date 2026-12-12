@@ -127,7 +127,7 @@ v2 trains a YOLOv8-style detector with joint bounding-box and mask supervision o
 | Encoder latency (single GPU) | ~452 ms | ~8 ms |
 | Decoder latency | ~4 ms | ~4 ms |
 
-For v2 Segment-Everything end-to-end pipeline (Table 2, §5.1 of v2, mask-decoder stage only):
+For the v2 Segment-Everything prompt-encoding + mask-decoding stage (Table 2, §5.1 of v2; image encoder excluded):
 
 | Configuration | Prompt encoding | Mask decoding | Total |
 |---|---|---|---|
@@ -153,8 +153,8 @@ Official PyTorch repository from MobileSAM's first author Chaoning Zhang covers 
 **Strengths.**
 
 - v1 encoder latency: ~8 ms versus SAM ViT-H's ~452 ms on a single GPU — approximately 56× faster encoder forward pass; total model: 9.66 M parameters versus SAM's ~636 M (Table 3 and Table 6, §4.1 and §4.3 of v1).
-- v1 mask quality: 0.71–0.74 relative mIoU against SAM ViT-H against SAM ViT-H masks with a two-point (foreground+background) prompt — substantially higher than FastSAM's 0.27–0.41 despite FastSAM being ~7× larger (68M vs 9.66M) (Tables 6 and 7, §4.3 of v1).
-- v2 Segment-Everything mask-decoder-stage time: 97 ms versus 1616 ms for the SAM 32×32 grid (≥16×, image encoder excluded) at AR@1000 59.3% vs 59.2% with the ViT-H encoder (average AR@K 42.5% vs 38.9%; 100 randomly sampled LVIS images) (Tables 2–4, §5.1 of v2). Swapping in EfficientViT-L2 (~20 ms) costs ~3 AR points (56.3).
+- v1 mask quality: 0.71–0.74 relative mIoU against SAM ViT-H masks with a two-point (foreground+background) prompt — substantially higher than FastSAM's 0.27–0.41 despite FastSAM being ~7× larger (68M vs 9.66M) (Tables 6 and 7, §4.3 of v1).
+- v2 Segment-Everything mask-decoder-stage time: 97 ms versus 1616 ms for the SAM 32×32 grid (≥16×, image encoder excluded) with AR@1000 59.3% vs 57.2% (32×32) and 59.2% (64×64, 6464 ms) using the ViT-H encoder (average AR@K 42.5% vs 38.9%; 100 randomly sampled LVIS images) (Tables 2–4, §5.1 of v2). Swapping in EfficientViT-L2 (~20 ms) costs ~3 AR points (56.3).
 - Training cost: v1 converges in less than one GPU-day on 1% of SA-1B (~110K images), reproducible without large-scale compute infrastructure.
 - Decoupled distillation outperforms the coupled baseline (0.75 vs 0.72 mIoU) while using a fraction of the coupled regime's training images and compute, both with a ViT-B image encoder (2 GPUs, 55K iterations, 11K images vs 128 GPUs, 180K iterations, 11M images) (Table 2, §3.2 of v1).
 

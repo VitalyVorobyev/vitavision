@@ -77,7 +77,7 @@ draft: false
 
 # Motivation
 
-Assign a semantic class label to every pixel of an arbitrary-resolution RGB image in a single forward pass, without region proposals, superpixels, or post-processing. Input: $H \times W \times 3$ RGB image. Output: per-pixel probability distribution over $K$ semantic classes at the full input resolution (K = 21 for PASCAL VOC, 40 for NYUDv2, 33+3 for SIFT Flow). The defining contribution is the fully-convolutional reinterpretation of pretrained ImageNet classifiers — replacing all fully-connected layers with equivalent 1×1 convolutions — combined with a skip-fusion deconvolution architecture (FCN-8s) that recovers spatial detail lost by pooling. This supersedes patchwise-trained convnet segmenters (Farabet et al. 2013; Pinheiro & Collobert 2014) and superpixel-plus-classifier pipelines, replacing them with a single end-to-end trained network that operates on whole images.
+Assign a semantic class label to every pixel of an arbitrary-resolution RGB image in a single forward pass, without region proposals, superpixels, or post-processing. Input: $H \times W \times 3$ RGB image. Output: per-pixel probability distribution over $K$ semantic classes at the full input resolution (K = 21 for PASCAL VOC, 40 for NYUDv2, 33+3 for SIFT Flow). The defining contribution is the fully-convolutional reinterpretation of pretrained ImageNet classifiers — replacing the fully-connected layers with equivalent convolutions whose kernels cover their entire input regions (fc6 → 7×7, fc7 → 1×1) — combined with a skip-fusion deconvolution architecture (FCN-8s) that recovers spatial detail lost by pooling. This supersedes patchwise-trained convnet segmenters (Farabet et al. 2013; Pinheiro & Collobert 2014) and superpixel-plus-classifier pipelines, replacing them with a single end-to-end trained network that operates on whole images.
 
 # Architecture
 
@@ -156,7 +156,7 @@ Official Caffe release (no `LICENSE` file at pinned commit; BSD-2-Clause declare
 
 **Novelty.**
 
-- Fully-convolutional reinterpretation of fc layers as 1×1 convolutions, enabling transfer of any pretrained ImageNet classifier (AlexNet, VGG-16, GoogLeNet) to dense prediction without architectural retraining (contrast: Pinheiro & Collobert 2014 and Farabet et al. 2013 use patchwise training of small nets without supervised pre-training).
+- Fully-convolutional reinterpretation of fc layers as convolutions covering their entire input regions (fc6 → 7×7, fc7 → 1×1), enabling transfer of any pretrained ImageNet classifier (AlexNet, VGG-16, GoogLeNet) to dense prediction without architectural retraining (contrast: Pinheiro & Collobert 2014 and Farabet et al. 2013 use patchwise training of small nets without supervised pre-training).
 - Skip architecture (FCN-8s) that fuses deep coarse-semantic features (conv7, stride 32) with shallow fine-spatial features (pool3, stride 8) via element-wise sum on per-class score maps — framed as a "deep jet" by analogy to Koenderink–van Doorn's feature jet (Section 4.2).
 - End-to-end per-pixel training on whole images, shown equivalent in expectation to patchwise training but faster in wall clock (Section 3.4, Figure 5).
 - In-network deconvolution upsampling: intermediate 2× layers bilinear-initialised and learned, final layer fixed to bilinear (Sections 3.3, 4.3).
@@ -164,7 +164,7 @@ Official Caffe release (no `LICENSE` file at pinned commit; BSD-2-Clause declare
 **Strengths.**
 
 - 20% relative improvement over the prior SOTA on PASCAL VOC 2011 test (FCN-8s 62.7 vs SDS 52.6, Table 3).
-- ~286× faster than SDS overall at inference (Table 3 footnote / Section 5); ~114× faster on the convnet-only component.
+- ~286× faster than SDS overall at inference (Section 5); ~114× faster on the convnet-only component.
 - Single forward pass — no region proposals, no superpixels, no post-processing CRF.
 - General recipe: benchmarked on AlexNet (mean IU 39.8 on VOC 2011 val, Table 1), VGG-16 (59.4 with extra data on the 736-image val subset, Section 4.1, footnote 7), and GoogLeNet (mean IU 42.5 on VOC 2011 val, Table 1); foundational for U-Net, DeepLab, SegNet, and the dense-prediction literature broadly.
 
@@ -172,7 +172,7 @@ Official Caffe release (no `LICENSE` file at pinned commit; BSD-2-Clause declare
 
 - Coarse boundary resolution: even FCN-8s upsamples from 1/8-resolution score maps; fine object boundaries are blurred. DeepLab (Chen et al. 2015, dilated convolutions + dense CRF) and U-Net (Ronneberger et al. 2015, symmetric encoder-decoder) were required to recover this detail.
 - Failure case in Figure 6: the net labels lifejackets in a boat as people (object-part/context confusion).
-- Backbone-sensitivity: FCN-AlexNet achieves only 39.8 mean IU on VOC 2011 val vs FCN-VGG16's 56.0 (Table 1); headline numbers are not portable across backbones (Table 1 numbers are at a fixed learning rate, not tuned per backbone; GoogLeNet is the authors' reimplementation). The torchvision community port swaps VGG-16 for ResNet-50/101, making published accuracy figures from the paper non-reproducible from that codebase.
+- Backbone-sensitivity: FCN-AlexNet achieves only 39.8 mean IU on VOC 2011 val vs FCN-VGG16's 56.0 (Table 1); headline numbers are not portable across backbones (Table 1 numbers are the best obtained at a fixed learning rate, not the best possible; GoogLeNet is the authors' reimplementation). The torchvision community port swaps VGG-16 for ResNet-50/101, making published accuracy figures from the paper non-reproducible from that codebase.
 - Reference implementation carries no `LICENSE` file at the pinned commit (`shelhamer/fcn.berkeleyvision.org` at `1305c73`); BSD-2-Clause is declared in the README only, inherited from Caffe. Practitioners should retrieve the README at the pinned SHA before deploying.
 
 # References

@@ -82,7 +82,7 @@ SAM decomposes into three components with deliberately asymmetric compute budget
 
 # Failure regime
 
-- **Fine structures**: thin/wiry objects (cables, hair, plant tendrils) are under-resolved at the ViT-H patch size of 16 px. SAM explicitly acknowledges it misses fine structures and produces less crisp boundaries than "zoom-in" methods such as FocalClick [17].
+- **Fine structures**: SAM explicitly acknowledges it misses fine structures and produces less crisp boundaries than "zoom-in" methods such as FocalClick [17].
 - **Hallucinated disconnected components**: small spurious blobs appear at times, particularly for complex-shaped objects.
 - **Semantic / panoptic segmentation**: the paper notes it is "unclear how to design simple prompts that implement semantic and panoptic segmentation" — these tasks require category labels that SAM cannot produce alone.
 - **Domain-specific tools**: biomedical image analysis (e.g., ilastik [7]) and other specialist domains are expected to outperform SAM without fine-tuning.
@@ -139,7 +139,7 @@ Primary source: this paper
 - **Architecture**: three-component pipeline — (i) heavy MAE-pretrained ViT-H image encoder (run once per image, 1024 px longest-side input, 16 px patches, 64×64 token grid); (ii) lightweight prompt encoder (positional encodings for points/boxes, convolutional embedding for mask prompts, CLIP text encoder for text); (iii) fast two-way cross-attention mask decoder producing 3 candidate masks + IoU scores; ~50 ms decoder latency in-browser on CPU with precomputed image embedding.
 - **Training**: focal + dice loss on minimum-loss mask of 3 predictions; IoU head trained with MSE; 11 rounds of random prompt simulation per mask; SA-1B (1.1B masks, 11M images) as training data, collected via a three-stage human-in-the-loop data engine.
 - **Implementation**: MAE ViT-H [He et al. CVPR 2022] backbone; two-way transformer decoder blocks inspired by DETR [Carion et al. ECCV 2020]; Apache 2.0 license; released at segment-anything.com.
-- **Remarks**: zero-shot performance competitive with or exceeding fully supervised models on 16/23 diverse segmentation benchmarks; does not output category labels; text prompting is exploratory and weaker than geometric prompts; fine-structure boundaries are a known limitation.
+- **Remarks**: zero-shot performance competitive with or exceeding fully supervised models on 16/23 diverse segmentation benchmarks; does not output category labels; text prompting is exploratory and not entirely robust; fine-structure boundaries are a known limitation.
 
 Relations:
 - { type: learned_alternative_of, target: grabcut-iterative-segmentation, confidence: high }

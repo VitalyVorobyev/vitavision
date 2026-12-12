@@ -71,7 +71,7 @@ Three additional optimisation improvements (§3.2.3): (a) swap order of self-att
 # Failure regime
 
 - **Crowded small instances** (§4.6): Mask2Former struggles with small objects and does not fully exploit multi-scale features; APS lags other state-of-the-art models (§4.3).
-- **DETR-class slow convergence** (§3.2.1, Appendix C): Mask2Former converges in 25 epochs (standard augmentation) or 50 epochs (large-scale jitter) — faster than MaskFormer (300 epochs) and DETR (500 epochs), and fewer than the LSJ Mask R-CNN baselines (400 epochs, Table 2).
+- **Convergence** (§3.2.1, Appendix C): Mask2Former converges in 25 epochs (standard augmentation) or 50 epochs (large-scale jitter) — faster than MaskFormer (300 epochs) and DETR (500 epochs), and fewer than the LSJ Mask R-CNN baselines (400 epochs, Table 2).
 - **Out-of-domain instance sizes**: heavily biased training (e.g., COCO has many medium-large objects) may under-segment very small instances at test time.
 - **Specialised single-task SOTA at time of writing**: at CVPR 2022, Mask2Former held SOTA on all three tasks simultaneously, but single-task specialists have since exceeded it on individual benchmarks (not established by the cached sources).
 
@@ -123,8 +123,8 @@ Sections to extend on the family page:
 - **Architecture.Blocks — masked attention**: cross-attention restricted to predicted foreground per query (Eq. 2 and 3 of the paper). Additive mask of 0 / $-\infty$ modulates the attention logits. Mask is the binarised (threshold 0.5) prediction from the previous layer, resized to the current feature scale.
 - **Architecture.Blocks — multi-scale rotation**: 1/32 → 1/16 → 1/8 feature maps fed to consecutive decoder layers in round-robin; the 3-layer group is repeated $L$ times for $3L$ total layers. Sinusoidal position + learnable level embedding added at each scale.
 - **Architecture.Training**: point-sampled mask loss ($K=12544$ points, importance sampling for final loss, uniform sampling for matching); AdamW, lr $10^{-4}$, weight decay $0.05$; 50 epochs on COCO, 160k iters on ADE20K; LSJ augmentation.
-- **Assessment.Strengths**: COCO panoptic val PQ 57.8 (Swin-L, Table 1 of the paper); COCO panoptic PQ^Th 64.2 / PQ^St 48.6 / mIoU 67.4 (Table 1); COCO instance val AP 50.1 (Swin-L, Table 2); ADE20K semantic val mIoU 57.7 m.s. (Swin-L + FaPN, Table 3); Cityscapes panoptic val PQ 66.6 single-scale (Table 6, Swin-L). All Swin-L models: 216M parameters. Outperforms MaskFormer by >5 PQ on COCO panoptic across all backbones, converging 6× faster (50 vs 300 epochs).
-- **Assessment.Limitations**: still inherits DETR-class slow convergence relative to Mask R-CNN-family models (25–50 epochs; fewer than LSJ Mask R-CNN baselines at 400 epochs, Table 2); specialised single-task SOTA has since exceeded it on individual benchmarks; struggles with small objects and does not fully exploit multi-scale features (§4.6).
+- **Assessment.Strengths**: COCO panoptic val PQ 57.8 (Swin-L, Table 1 of the paper); COCO panoptic PQ^Th 64.2 / PQ^St 48.1 / mIoU 67.4 (Table 1); COCO instance val AP 50.1 (Swin-L, Table 2); ADE20K semantic val mIoU 57.7 m.s. (Swin-L + FaPN, Table 3); Cityscapes panoptic val PQ 66.6 single-scale (Table 6, Swin-L). All Swin-L models: 216M parameters. Outperforms MaskFormer by >5 PQ on COCO panoptic across all backbones, converging 6× faster (50 vs 300 epochs).
+- **Assessment.Limitations**: converges in 25–50 epochs, fewer than LSJ Mask R-CNN (400) though more than its 36-epoch schedule (Table 2); specialised single-task SOTA has since exceeded it on individual benchmarks; struggles with small objects and does not fully exploit multi-scale features (§4.6).
 - **References**: primary source cheng2022-mask2former; foundation cheng2021-maskformer; DETR carion2020-detr; PointRend (importance sampling) [kirillov2020-pointrend].
 
 Relations (WS-H audit 2026-09-24, user-confirmed against # Stated relations):
@@ -153,7 +153,7 @@ Original note: no new typed relations beyond what the family-page's foundation n
 - §3.3 (S3.SS3.p1): point sampling, $K=12544 = 112 \times 112$; memory reduction from 18 GB to 6 GB per image ($3\times$).
 - §4.2 (S4.SS2.p1.4): AdamW, lr $10^{-4}$, weight decay $0.05$, backbone multiplier $0.1$, 50 epochs, batch 16, LSJ augmentation, $1024 \times 1024$ crop.
 - §4.3 (S4.SS3.p1.1): "Mask2Former consistently outperforms MaskFormer by more than 5 PQ across different backbones while converging $6\times$ faster."
-- Table 1 (COCO panoptic, Swin-L row): PQ 57.8, PQ^Th 64.2, PQ^St 48.6, mIoU_pan 67.4, 216M params.
+- Table 1 (COCO panoptic, Swin-L row): PQ 57.8, PQ^Th 64.2, PQ^St 48.1, mIoU_pan 67.4, 216M params.
 - Table 2 (COCO instance, Swin-L row): AP 50.1, 216M params.
 - Table 3 caption / §4.3 (S4.SS3.p5.1): ADE20K semantic Swin-L + FaPN mIoU 57.7 (m.s.).
 - Table 6 / §4.5 (S4.SS5.p1.1): Cityscapes panoptic PQ 66.6 (single-scale, Swin-L).

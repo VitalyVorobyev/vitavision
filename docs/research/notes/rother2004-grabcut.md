@@ -40,7 +40,7 @@ directions:
 
 1. **GMM colour model instead of grey histograms.** Each side (foreground /
    background) is modelled as a full-covariance $K$-component Gaussian Mixture
-   Model (GMM) in RGB. The paper fixes $K = 5$ (Fig. 4 caption).
+   Model (GMM) in RGB. The paper typically uses $K = 5$ (§3.1; Fig. 4 caption).
 
 2. **Iterative rather than one-shot minimisation.** A coordinate-descent loop
    alternates: (a) assign each pixel in $T_U$ to its nearest GMM component

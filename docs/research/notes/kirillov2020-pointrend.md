@@ -13,7 +13,7 @@ relevant_atlas_pages: [pointrend, mask-rcnn, deeplab-semantic-segmentation, fcn-
 Refinement of coarse pixel-grid segmentation to a high-resolution label map, for both
 instance and semantic segmentation, built into a base network and trained jointly with it (§4 "Training": all losses summed). Input:
 (1) one or more CNN feature maps $f(x_i,y_i)$ defined over a regular grid, "typically 4×
-to 16× coarser than the image grid" (§3, opening paragraph after Fig. 3), and (2) an
+to 16× coarser than the image grid" (§3, opening paragraph after Fig. 3), and (2) a
 coarse prediction from the base network — e.g. a 7×7 mask from a new lightweight coarse
 head that replaces Mask R-CNN's 4×conv mask head (§4) for instance segmentation, or a stride-16 feature map's prediction for
 semantic segmentation (§3.2, "Coarse prediction features"; §5, "Implementation
@@ -185,7 +185,7 @@ Not committed: pointrend↔fcn-semantic-segmentation — FCN is named only as a 
 
 # Connections
 
-- Builds on: [he2017-maskrcnn (instance-segmentation base architecture and RoIAlign/box-head feature source, §4), chen2018-deeplab (DeepLabV3, one of two semantic-segmentation base architectures, §5), long2015-fcn (the other named semantic-segmentation base architecture and the historical "FCN as foundation" framing, §1, §2), lin2017-fpn (FPN P2 level supplies fine-grained features for the Mask R-CNN and SemanticFPN instantiations, §4, §5)]
+- Builds on: [he2017-maskrcnn (instance-segmentation base architecture and RoIAlign/box-head feature source, §4), DeepLabV3 (Chen et al. 2017, arXiv 1706.05587; not chen2018-deeplab, which is DeepLab v2) (one of two semantic-segmentation base architectures, §5), long2015-fcn (the other named semantic-segmentation base architecture and the historical "FCN as foundation" framing, §1, §2), lin2017-fpn (FPN P2 level supplies fine-grained features for the Mask R-CNN and SemanticFPN instantiations, §4, §5)]
 - Enables: [cheng2022-mask2former (point-sampled/importance-sampled mask loss — per cheng2022-mask2former.md's own note, §3.3; not stated in this paper since Mask2Former postdates it)]
 - Refutes / supersedes: none claimed — PointRend augments the mask/prediction heads of Mask R-CNN, DeepLabV3, and SemanticFPN rather than replacing their backbones or overall architectures (§4, §5).
 

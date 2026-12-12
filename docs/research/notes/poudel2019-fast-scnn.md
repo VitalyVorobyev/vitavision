@@ -52,7 +52,7 @@ The **Classifier** applies two DSConvs (128 ch) followed by a pointwise Conv2d p
 
 - **Batch normalization**: All activations pass through BN before the nonlinearity (§ 4.1). Depthwise layers skip ℓ₂ regularization (following MobileNetV2); other layers use ℓ₂ = 0.00004 (§ 4.1). Omitting BN or wrong decay on non-depthwise layers will measurably degrade accuracy.
 - **Learning rate schedule**: poly schedule, base lr = 0.045, power = 0.9 (§ 4.1). The exponent is sensitive; the paper found this schedule with SGD momentum = 0.9 and batch size = 12. Deviating significantly (e.g., Adam without schedule tuning) may require re-tuning.
-- **Training length**: without pre-training, the model needs ~1,000 epochs on Cityscapes to converge to its full accuracy; the pre-trained version performs better for early epochs, up to ~400 epochs (Figure 4, § 4.3). Training fewer epochs from scratch leaves 1–2 pp on the table.
+- **Training length**: without pre-training, the model needs ~1,000 epochs on Cityscapes to converge to its full accuracy; the pre-trained version performs better for early epochs, up to ~400 epochs (Figure 4, § 4.3).
 - **Auxiliary losses**: auxiliary cross-entropy heads at the end of LtD and GFE with weight 0.4 are beneficial (§ 4.1). Removing them will degrade training-time gradient signal to the early modules.
 - **ReLU vs ReLU6**: the paper finds ReLU trains slightly faster and yields marginally better accuracy than ReLU6 for this architecture, contrary to MobileNet experience (§ 4.1).
 - **Dropout**: applied only on the final layer before softmax; broader dropout would hurt the already-low-capacity model.
@@ -97,7 +97,7 @@ Primary source: this paper (poudel2019-fast-scnn)
   - *Classifier*: 2× DSConv (128 ch) + Conv2d 1×1 (19 ch) + upsample ×8 to full resolution. Softmax (training) or argmax (inference cls mode).
   - Total: 1.11 M parameters.
 - **Implementations**: original TensorFlow implementation by authors (Toshiba Research Europe); PyTorch re-implementations available in community segmentation toolboxes (e.g., pytorch-fast-scnn on GitHub, license varies by fork — verify before use).
-- **Assessment**: 68.0% mIoU at 123.5 fps on Cityscapes test at 1024×2048 on Nvidia Titan Xp (Pascal) (Table 5, §4.2). Roughly 2× faster than BiSeNet with ~3.4 pp lower mIoU. 1.11 M parameters vs BiSeNet's 5.8 M (5× smaller). ImageNet pre-training not necessary (+0.53 pp only, Table 6 §4.3). Degrades to 62.8% mIoU at 285.8 fps (512×1024) and 51.9% at 485.4 fps (256×512) without network modification (Table 7, §4.4). Strongest weakness: small objects and fine boundaries depend critically on the single skip connection.
+- **Assessment**: 68.0% mIoU at 123.5 fps on Cityscapes test at 1024×2048 on Nvidia Titan Xp (Pascal) (Table 5, §4.2). Roughly 2× faster than BiSeNet with ~3.4 pp lower mIoU as quoted by Fast-SCNN; BiSeNet's own 2048×1024 real-time result is 68.4% at 105.8 FPS. 1.11 M parameters vs BiSeNet's 5.8 M (5× smaller). ImageNet pre-training not necessary (+0.53 pp only, Table 6 §4.3). Degrades to 62.8% mIoU at 285.8 fps (512×1024) and 51.9% at 485.4 fps (256×512) without network modification (Table 7, §4.4). Strongest weakness: small objects and fine boundaries depend critically on the single skip connection.
 
 Relations:
 - { type: compared_with, target: bisenet, confidence: high }

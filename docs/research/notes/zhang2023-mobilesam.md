@@ -86,7 +86,7 @@ MobileSAM achieves mIoU ≈ 0.71–0.74 against SAM ViT-H masks with a foregroun
 | Method | mIoU | GPUs | Iterations | Training data |
 |---|---|---|---|---|
 | Coupled (SAM ViT-B) | 0.72 | 128 | 180k | 11M |
-| Decoupled (MobileSAM) | 0.75 | 2 | 55k | 11K |
+| Decoupled (ViT-B student) | 0.75 | 2 | 55k | 11K |
 
 Decoupled distillation uses <1% of compute and achieves higher mIoU vs coupled distillation against a ViT-B baseline.
 
@@ -163,6 +163,6 @@ Relations:
 - §4.1, Table 3: encoder parameters — SAM 632M vs MobileSAM 5.78M; encoder speed — SAM 452ms vs MobileSAM 8ms (single GPU).
 - §4.2, Table 4: ablation — mIoU improves from 0.7057 (batch 4, 2 epochs, 50k iter) to 0.7447 (batch 8, 8 epochs, 100k iter).
 - §4.3, Table 6: FastSAM size 68M vs MobileSAM 9.66M; speed 64ms vs 12ms.
-- §4.3, Table 7: mIoU vs original SAM — MobileSAM 0.71–0.74, FastSAM 0.27–0.41 (across 100–500 sample sizes).
+- §4.3, Table 7: mIoU vs original SAM — MobileSAM 0.71–0.74, FastSAM 0.27–0.41 (at two-point distances 100–500).
 - §4.2: "We do not report the results with text prompt because the official GitHub project of SAM does not provide pretrained models for text-guided mask decoder."
 - §5 (Conclusion): "plug-and-play for the existing SAM-based projects ... with almost zero effort."

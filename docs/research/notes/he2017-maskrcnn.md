@@ -48,10 +48,10 @@ The framework also extends naturally to **person keypoint detection**: model eac
 
 # Failure regime
 
-- **Small and thin instances**: the mask branch predicts at fixed $28 \times 28$ per RoI (FPN head; $14 \times 14$ for C4), then upsamples to the box size. PointRend §1 states the fixed grid is sufficient for small objects but over-smooths ("blobby") boundaries of large objects; the paper itself states no small/thin-object limitation.
+- **Large-object boundary detail**: the mask branch predicts at fixed $28 \times 28$ per RoI (FPN head; $14 \times 14$ for C4), then upsamples to the box size. PointRend §1 states the fixed grid is sufficient for small objects but over-smooths ("blobby") boundaries of large objects; the paper itself states no small/thin-object limitation.
 - **Crowded, densely packed scenes**: per-RoI mask computation at FPN feature levels is fixed-scale; instances assigned to higher pyramid levels may be under-resolved. FCIS+++ exhibited systematic boundary artefacts on overlapping instances (Figure 6); Mask R-CNN avoids this but still struggles at high density.
 - **Open-vocabulary / zero-shot classes**: the mask branch has $K$ output channels for the $K$ training classes. It cannot produce masks for unseen classes without retraining or adaptation.
-- **Real-time or resource-constrained inference**: the model runs at approximately 5 fps on a Tesla M40 GPU (Abstract, Figure 5 caption); the paper calls the system fast but notes its design is not optimized for speed (§4.4); no mobile or real-time claim is made.
+- **Real-time or resource-constrained inference**: the model runs at approximately 5 fps on a Tesla M40 GPU (Abstract, Figure 5 caption; M40 per §4.4); the paper calls the system fast but notes its design is not optimized for speed (§4.4); no mobile or real-time claim is made.
 
 # Numerical sensitivity
 

@@ -160,7 +160,7 @@ fn grabcut_iterate(
 - Each min-cut step runs on a $\Theta(N)$-node graph with $\Theta(N)$ edges for an 8-connected pixel lattice; per-iteration cost is dominated by one max-flow computation.
 - $\gamma = 50$ was calibrated on 15 training images; changing it shifts the balance between the colour-model unary and the boundary smoothness term and can cause over-smooth or fragmented results.
 - $K = 5$ GMM components per side is the paper's typical setting.
-- Three failure modes: (i) low-contrast boundaries where the exponential smoothness term cannot localise the edge; (ii) foreground–background camouflage where the GMM unary term provides no gradient; (iii) background material inside the rectangle that is absent from the rectangle exterior, biasing the background GMM at initialisation.
+- Three failure modes: (i) low-contrast boundaries where the exponential smoothness term cannot localise the edge; (ii) foreground–background camouflage where foreground and background colour distributions partially overlap, so the unary term discriminates weakly; (iii) background material inside the rectangle that is absent from the rectangle exterior, biasing the background GMM at initialisation.
 - Border matting covers only the $\pm w = 6$ pixel boundary ribbon; full-image soft transparency (hair, smoke) is out of scope. A lasso input instead of a rectangle provides tighter background coverage and partially mitigates failure mode (iii).
 
 # References

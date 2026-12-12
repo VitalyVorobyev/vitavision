@@ -60,7 +60,7 @@ Felzenszwalb-Huttenlocher segmentation operates on a pixel-neighbourhood graph l
 
 $$D(C_1, C_2) = \bigl[\mathrm{Dif}(C_1, C_2) > \mathrm{MInt}(C_1, C_2)\bigr], \quad \mathrm{MInt}(C_1, C_2) = \min\bigl(\mathrm{Int}(C_1) + \tfrac{k}{|C_1|},\; \mathrm{Int}(C_2) + \tfrac{k}{|C_2|}\bigr),$$
 
-where $\mathrm{Int}(C)$ is the largest edge in a component's minimum spanning tree and $\mathrm{Dif}$ the minimum edge crossing two components. Edges are visited in non-decreasing weight order and two components merge only when no boundary evidence separates them. The output satisfies formal "neither too fine nor too coarse" properties with greedy merge decisions that provably satisfy these global properties.
+where $\mathrm{Int}(C)$ is the largest edge in a component's minimum spanning tree and $\mathrm{Dif}$ the minimum edge crossing two components. Edges are visited in non-decreasing weight order and two components merge only when no boundary evidence separates them. The output provably satisfies formal 'neither too fine nor too coarse' properties despite the greedy merge decisions.
 
 # Numerical Concerns
 
@@ -70,7 +70,7 @@ where $\mathrm{Int}(C)$ is the largest edge in a component's minimum spanning tr
 
 **The seed constant and edge precision.** The constant $K$ must strictly exceed the largest pixel n-link sum. As an implementation caveat (not part of the source method), if floating-point edge weights are rounded to integers for a faster integer max-flow solver, compute $K$ after rounding so that it still exceeds the largest n-link sum.
 
-**The smoothness weight and its units.** In the Boykov-Jolly energy, $\lambda$ trades log-likelihoods (units of nats) against geometric boundary penalties; the ratio has no natural scale. GrabCut normalises the contrast term by an image-adaptive $\beta$; its smoothness weight $\gamma = 50$ was tuned on a 15-image training set and reported to work across a wide variety of images.
+**The smoothness weight and its units.** In the Boykov-Jolly energy, $\lambda$ trades log-likelihoods (nats) against contrast-based boundary penalties that the source defines only up to proportionality, so $\lambda$ has no natural scale. GrabCut normalises the contrast term by an image-adaptive $\beta$; its smoothness weight $\gamma = 50$ was tuned on a 15-image training set and reported to work across a wide variety of images.
 
 **Sensitivity of the data term.** GrabCut reports failure cases: background inside the rectangle not adequately represented in the background region, and camouflage — partially overlapping foreground/background colour distributions — which needs significant extra user interaction.
 

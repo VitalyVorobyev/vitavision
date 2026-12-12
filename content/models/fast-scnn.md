@@ -107,7 +107,7 @@ class FeatureFusionModule(nn.Module):
         return self.relu(low + high)         # element-wise add + final ReLU
 ```
 
-*Classifier.* Two DSConvs (128 channels each) followed by a 1×1 Conv2d projecting to 19 classes, then upsample ×8 back to full input resolution (Table 1). Softmax is used at training time; argmax may be substituted at inference (Fast-SCNN cls mode) without accuracy penalty.
+*Classifier.* Two DSConvs (128 channels each) followed by a 1×1 Conv2d projecting to 19 classes, then upsample ×8 back to full input resolution (Figure 1). Softmax is used at training time; argmax may be substituted at inference (Fast-SCNN cls mode) without accuracy penalty.
 
 **Training.** Cityscapes. Loss: softmax cross-entropy on the Classifier output, plus auxiliary softmax cross-entropy heads at the outputs of LtD and GFE, each weighted 0.4 (§4.1). Optimizer: SGD with momentum 0.9, batch size 12, polynomial LR schedule (base lr = 0.045, power = 0.9), ℓ₂ weight decay = 0.00004 applied only to non-depthwise layers. Approximately 1000 epochs from scratch on Cityscapes fine annotations. Augmentation: random resize (factor 0.5–2), random crop, random horizontal flip, colour/brightness jitter (§4.1). Headline: 68.0% mIoU at 123.5 FPS (argmax output; 106.2 FPS with softmax, Table 5) on Cityscapes test at 1024×2048 on a single Nvidia Titan Xp (Table 5; mIoU from Table 4). Adding ImageNet pre-training raises val mIoU from 68.62% to only 69.15% (+0.53 pp, Table 6) — Fast-SCNN trains competitively from scratch, provided training runs long (≈1000 epochs); pre-trained models lead for the first ~400 epochs (§4.3, Figure 4).
 

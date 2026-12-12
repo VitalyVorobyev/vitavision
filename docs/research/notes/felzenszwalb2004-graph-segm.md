@@ -199,7 +199,7 @@ uses floating-point intermediate values.
   regions (e.g., repeated objects of the same colour) must be co-segmented.
 - **Don't use when:** precise boundary localisation is required (the min-edge Dif can
   cause chaining); when the region count must be fixed; when robustness to a single
-  outlier edge is critical (quantile Dif is NP-hard to optimise); when $k$ cannot be tuned to
+  outlier edge is critical (quantile Dif makes finding a not-too-coarse, not-too-fine segmentation NP-hard); when $k$ cannot be tuned to
   image resolution.
 - **Compared against:** Zahn 1971 MST-break [19] (no adaptive threshold — fails on
   high-variability regions); Urquhart 1982 [15] (normalises by smallest incident edge
@@ -242,7 +242,7 @@ Primary source: this paper (`felzenszwalb2004-graph-segm`)
 
 ### Goal
 - Partition an image into perceptually coherent regions in $O(n \log n)$ time, without fixing the region count, by greedily merging components when the inter-component dissimilarity is small relative to each component's internal variability.
-- Inputs: image (grayscale or RGB); a graph $G=(V,E)$ over pixels with non-negative dissimilarity weights; parameters $\sigma$ (Gaussian smoothing), $k$ (scale-of-observation prior), $m_\text{min}$ (optional post-filter min component size).
+- Inputs: image (grayscale or RGB); a graph $G=(V,E)$ over pixels with non-negative dissimilarity weights; parameters $\sigma$ (Gaussian smoothing), $k$ (scale-of-observation prior), $m_\text{min}$ (optional post-filter min component size; implementation convention, not in the paper).
 - Outputs: a segmentation $S$ — a partition of $V$ into connected components — that satisfies the formal "neither too fine nor too coarse" properties (Theorems 1–2 of the paper).
 
 ### Algorithm

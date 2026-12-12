@@ -628,7 +628,7 @@ export const contentGraph: ContentGraph = {
       "slug": "focalclick",
       "type": "model",
       "title": "FocalClick",
-      "summary": "Practical click-based interactive segmentation that runs each click as a small local-crop forward pass (Segmentor on a Target Crop, Refiner on a Focus Crop) and composits results back via Progressive Merge — sub-300 ms per click on CPU with first-class support for refining preexisting masks.",
+      "summary": "Practical click-based interactive segmentation that runs each click as a small local-crop forward pass (Segmentor on a Target Crop, Refiner on a Focus Crop) and composits results back via Progressive Merge — sub-300 ms per click on CPU (hrnet18s-S2) with first-class support for refining preexisting masks.",
       "path": "/atlas/focalclick",
       "draft": false
     },

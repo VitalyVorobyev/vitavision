@@ -65,7 +65,7 @@ Training is end-to-end by per-pixel multinomial logistic (softmax cross-entropy)
 
 # Numerical sensitivity
 
-- **Deconvolution initialisation.** Final deconvolution filters are fixed to bilinear interpolation; intermediate skip-stream deconvolutions are initialised to bilinear and learned (Section 4.3, "Dense Prediction" paragraph). Random initialisation of the final deconvolution layer does not yield better performance or faster convergence (Section 4.3, "Optimization" paragraph — same note applies to the class scoring layer: zero-initialised, not random).
+- **Deconvolution initialisation.** Final deconvolution filters are fixed to bilinear interpolation; intermediate skip-stream deconvolutions are initialised to bilinear and learned (Section 4.3, "Dense Prediction" paragraph). The class scoring layer is zero-initialised; random initialisation yielded neither better performance nor faster convergence (Section 4.3, "Optimization" paragraph — same note applies to the class scoring layer: zero-initialised, not random).
 - **Skip-stream pool4 1×1 conv: zero-initialised.** This is critical — it ensures the network begins from the already-converged FCN-32s solution and refines incrementally (Section 4.2, end of FCN-16s paragraph). The learning rate for the skip-stream upgrade is decreased by a factor of 100 relative to the main branch.
 - **Learning rates:** SGD with momentum 0.9.
   - FCN-AlexNet: lr = 10^-3
@@ -112,7 +112,7 @@ Training is end-to-end by per-pixel multinomial logistic (softmax cross-entropy)
   - Redmon et al. (2016) — YOLO (dense prediction with single FCN pass)
 
 - Refutes / supersedes:
-  - Patchwise-trained CNN segmenters (Ning et al. 2005; Farabet et al. 2013; Pinheiro & Collobert 2014) — shown slower and equal or worse in accuracy (Section 3.4, Figure 5)
+  - Patchwise-trained CNN segmenters (Ning et al. 2005; Farabet et al. 2013; Pinheiro & Collobert 2014) — outperformed on SIFT Flow (Table 5)
   - Post-processing pipelines with superpixel projection, CRF, or region proposals for basic segmentation (FCN achieves better mean IU without these steps)
 
 # Atlas update plan
@@ -132,7 +132,7 @@ Primary source: long2015-fcn
 - Input: arbitrary H×W RGB image. Output: per-pixel softmax over 21 classes (PASCAL VOC) at input resolution.
 - Total stride: 32 (5 max-pooling stages with stride 2, conv layers with stride 1) — Table 1.
 - Final classification conv: 1×1, 21 output channels, zero-initialised (Section 4.3).
-- Upsampling: learnable bilinear deconvolution. FCN-32s: single 32× deconvolution. FCN-16s: 2× deconvolution of conv7 + pool4 1×1 sum → 16× deconvolution. FCN-8s: further fuses pool3 via 1×1 conv + 2× upsampling → 8× deconvolution to full resolution (Figure 3, Section 4.2).
+- Upsampling: bilinear deconvolution (intermediate layers learned, final fixed). FCN-32s: single 32× deconvolution. FCN-16s: 2× deconvolution of conv7 + pool4 1×1 sum → 16× deconvolution. FCN-8s: further fuses pool3 via 1×1 conv + 2× upsampling → 8× deconvolution to full resolution (Figure 3, Section 4.2).
 - Skip connections: element-wise sum of score maps; max fusion was tried and made learning difficult due to gradient switching (footnote 6).
 - Receptive field of output units: 404 pixels for FCN-VGG16 (Table 1).
 - Forward pass time: ~210 ms for a 500×500 input on Tesla K40c for VGG-16 variant (Table 1).

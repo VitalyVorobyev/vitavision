@@ -20,7 +20,6 @@ sources:
   primary: kirillov2020-pointrend
   references:
     - he2017-maskrcnn
-    - chen2018-deeplab
     - lin2017-fpn
   notes: |
     Paper-grounded facts: adaptive subdivision inference
@@ -132,5 +131,5 @@ Official PyTorch implementation lives in `projects/PointRend` inside `facebookre
 
 1. A. Kirillov, Y. Wu, K. He, R. Girshick. *PointRend: Image Segmentation As Rendering.* CVPR, 2020. [arXiv 1912.08193](https://arxiv.org/abs/1912.08193)
 2. K. He, G. Gkioxari, P. Dollár, R. Girshick. *Mask R-CNN.* ICCV, 2017. [arXiv 1703.06870](https://arxiv.org/abs/1703.06870)
-3. L. Chen, G. Papandreou, I. Kokkinos, K. Murphy, A. Yuille. *DeepLab: Semantic Image Segmentation with Deep Convolutional Nets, Atrous Convolution, and Fully Connected CRFs.* IEEE TPAMI, 2018. [arXiv 1606.00915](https://arxiv.org/abs/1606.00915)
+3. Chen, Papandreou, Schroff, Adam. *Rethinking Atrous Convolution for Semantic Image Segmentation.* arXiv 1706.05587, 2017
 4. T. Lin, P. Dollár, R. Girshick, K. He, B. Hariharan, S. Belongie. *Feature Pyramid Networks for Object Detection.* CVPR, 2017. [arXiv 1612.03144](https://arxiv.org/abs/1612.03144)

@@ -142,7 +142,7 @@ Primary source: boykov2001-graph-cut-segmentation
 
 **Remarks:**
 - The method provides a global optimum — imperfections in the result are directly traceable to the cost function, not to the minimiser. This is a key advantage over local methods (snakes, region growing).
-- The shrinking bias of pairwise boundary terms means λ balances region against boundary: too small → over-smooth, small objects; too large → fragmented because the regional term dominates the boundary term (§4.1, Fig. 2).
+- The shrinking bias of pairwise boundary terms means λ balances region against boundary: too small (λ = 0) → the object shrinks; too large → fragmented because the regional term dominates the boundary term (§4.1, Fig. 2).
 - Fully unsupervised graph segmentation (Felzenszwalb 2004) solves a different problem: no seeds, no MRF energy, produces multi-region over-segmentation. The two methods are complementary.
 - GrabCut (2004) is the natural next step: replaces fixed histograms with iterative Gaussian mixture models, removing the need for careful seed placement.
 

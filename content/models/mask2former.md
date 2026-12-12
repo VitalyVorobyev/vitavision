@@ -61,7 +61,7 @@ sources:
     supervised query features, no dropout; Table 4b). (iv) **Point-sampled mask
     loss**: compute mask loss on $K=12544$ importance-sampled points
     instead of all $H \times W$ pixels, reducing per-image memory ~3×
-    (18 GB → 6 GB) and enabling larger batch.
+    (18 GB → 6 GB) making training accessible with limited GPU memory.
     Training: AdamW, LR $10^{-4}$, weight decay 0.05, backbone LR×0.1;
     50 epochs COCO, 160k iters ADE20K, 90k iters Cityscapes.
     Headline (Swin-L): COCO panoptic val PQ 57.8 (+5.1 over
@@ -187,21 +187,21 @@ Two official PyTorch repositories from Facebook AI Research; Mask2Former (v2) sh
 **Novelty.**
 
 - **Mask classification replaces per-pixel classification** for semantic segmentation: the model predicts $N$ binary masks plus per-mask class labels supervised by bipartite matching, instead of a $K$-way classifier at every pixel as in FCN or DeepLab. The same architecture trains on semantic, instance, or panoptic supervision without structural modification (MaskFormer v1, §3.2 and §6).
-- **Masked attention** (Mask2Former v2, §3.2.1): each transformer decoder query's cross-attention is restricted to the foreground of its previously-predicted mask via an additive $\{0, -\infty\}$ logit bias. Replaces DETR-style global cross-attention; speeds convergence (Fig. II, Table 4a) with quality improvements across all three tasks; the full Mask2Former recipe trains in 50 epochs vs MaskFormer's 300 on COCO.
+- **Masked attention** (Mask2Former v2, §3.2.1): each transformer decoder query's cross-attention is restricted to the foreground of its previously-predicted mask via an additive $\{0, -\infty\}$ logit bias. Replaces DETR-style global cross-attention; speeds convergence (§1, §3.2.1; Appendix C.1 credits the new decoder as a whole) and improves quality on all three tasks (Table 4a); the full Mask2Former recipe trains in 50 epochs vs MaskFormer's 300 on COCO.
 - **Point-sampled mask loss** (Mask2Former v2, §3.3): mask supervision computed on $K = 12544$ importance-sampled points per query per image instead of all $H \times W$ pixels — approximately 3× memory reduction (18 GB → 6 GB per image), making training accessible on GPUs with less memory (§3.3).
-- **Multi-scale round-robin decoder features** (Mask2Former v2, §3.2.2): the 9 transformer decoder layers iterate over 1/32, 1/16, and 1/8 backbone feature scales in rotation, providing each query with information at all three resolutions. Replaces MaskFormer v1's single-scale (1/32) cross-attention; improves small-object performance (Table 4a/4d), though APS still lags specialised models (§4.3, §4.6).
+- **Multi-scale round-robin decoder features** (Mask2Former v2, §3.2.2): the 9 transformer decoder layers iterate over 1/32, 1/16, and 1/8 backbone feature scales in rotation, providing each query with information at all three resolutions. Replaces MaskFormer v1's single-scale (1/32) cross-attention; improves overall accuracy (Table 4a/4d) and is aimed at small objects (§3.2.2), though APS still lags specialised models (§4.3, §4.6).
 
 **Strengths.**
 
 - **Single architecture surpasses specialised SOTA on all three segmentation tasks** with Swin-L backbone (Mask2Former Tables 1–3): COCO panoptic PQ 57.8, COCO instance mask AP 50.1, ADE20K semantic mIoU 57.7 — first demonstrated instance of a universal-segmentation model achieving this simultaneously.
-- Mask2Former outperforms MaskFormer v1 by more than 5 PQ on COCO panoptic across all tested backbones while converging 6× faster (50 vs 300 epochs, Mask2Former §4.3, Table 1): better accuracy at fewer training epochs and lower training memory; at the same backbone, inference costs more FLOPs and runs ~2× slower (Table 1).
+- Mask2Former outperforms MaskFormer v1 by more than 5 PQ on COCO panoptic across all tested backbones while converging 6× faster (50 vs 300 epochs, Mask2Former §4.3, Table 1): better accuracy at fewer training epochs and lower training memory; at the same backbone, inference costs more FLOPs and runs 1.3–2× slower (Table 1).
 - Cityscapes panoptic val PQ 66.6 single-scale with Swin-L (Mask2Former Table 6 / §4.5) — competitive with specialised Cityscapes models without per-dataset architectural changes.
 - MaskFormer v1 achieves ADE20K semantic mIoU 55.6 (Swin-L†, multi-scale, Table 1), with 10% fewer parameters and 40% fewer FLOPs than the prior Swin-UperNet SOTA at comparable quality (MaskFormer v1 §1).
 
 **Limitations.**
 
 - **MaskFormer v1 ships under CC-BY-NC-4.0** (Attribution-NonCommercial 4.0 International): code and pretrained weights are research-only and cannot be used in commercial pipelines. Production deployments must use Mask2Former v2 (MIT-licensed) or reimplement the v1 ideas from scratch under a compatible license.
-- **Training cost**: Mask2Former trains in 50 epochs (converges in ~25 with standard augmentation, Appendix C.1), fewer than the LSJ Mask R-CNN baselines (400 epochs, Table 2), but each epoch is costlier than for per-pixel models.
+- **Training cost**: Mask2Former trains in 50 epochs (converges in ~25 with standard augmentation, Appendix C.1), fewer than the LSJ Mask R-CNN baselines (400 epochs, Table 2); per-image FLOPs exceed Mask R-CNN's at R50 (226G vs 201G, Table 2).
 - **Per-task training**: one architecture, but trained separately per task and dataset; panoptic-trained models trail task-specific training (§4.6, Table 7).
 - **Small objects**: Mask2Former struggles with small objects and does not fully exploit multi-scale features; APS lags other state-of-the-art models (Mask2Former §4.3, §4.6).
 - **Specialised single-task SOTA may exceed Mask2Former on individual benchmarks**: the headline claim is universality across three tasks under one architecture. Task-specialised models may exceed it on individual benchmarks.

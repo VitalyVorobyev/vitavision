@@ -86,7 +86,7 @@ Fixed defaults: $w_2 = 3$, $\sigma_\gamma = 3$. Cross-validated search ranges: $
 
 **Training (VGG-16 / DeepLab v1 baseline)**: mini-batch of 20, initial LR 0.001 (0.01 for final classifier layer), LR multiplied by 0.1 every 2000 iterations, momentum 0.9, weight decay 0.0005.
 
-**Training (v2 improvements)**: "poly" learning rate policy — LR × $(1 - \text{iter}/\text{max\_iter})^{0.9}$ — outperforms step decay. Best configuration: batch size 10, 20K iterations. Using batch size 10 with 10K iterations yields 64.71% val mIoU; 20K iterations improves to 64.90%.
+**Training (v2 improvements)**: "poly" learning rate policy — LR × $(1 - \text{iter}/\text{max\_iter})^{0.9}$ — outperforms step decay. Best configuration: batch size 10, 20K iterations. Results: batch 10/10K → 64.71%; batch 10/20K → 65.88% (batch 30/10K: 64.90%).
 
 **Multi-scale input fusion** (separate from the random 0.5-1.5 rescaling augmentation): score maps from three scales $\{0.5, 0.75, 1\}$ are bilinearly interpolated to original resolution and fused by taking the maximum response per position.
 
@@ -187,7 +187,7 @@ Section: Relations (frontmatter)
 - **PASCAL VOC 2012 test 79.7% mIoU** — Abstract line 91; also Section 4.1.2 ("test set performance of 79.7%") line 1182; Table V line 1284.
 - **PASCAL VOC 2012 val 77.69%** — Section 4.1.2 ("Post-processing our best model by dense CRF yields performance of 77.69%.") line 1171; also Table IV line 1139.
 - **PASCAL-Context 45.7%** — Table VI column header line 1485; Section 4.2 text line 1607.
-- **PASCAL-Person-Part 64.94%** — Table VII line 1674; Section 4.3 line 1783.
-- **Cityscapes test 70.4%** — Table VIII line 1841; Section 4.4 line 2002.
+- **PASCAL-Person-Part 64.94%** — Table VII line 1694; Section 4.3 line 1787.
+- **Cityscapes test 70.4%** — Table VIII line 1888; Section 4.4 line 2026.
 - **Inference speed 8 FPS / 0.5 s CRF** — Section 1, line 219–220 of HTML.
 - **Trainaug split 10,582 images** — Section 4.1, line 767 of HTML.

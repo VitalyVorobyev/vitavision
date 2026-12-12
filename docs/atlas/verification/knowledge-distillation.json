@@ -1,0 +1,782 @@
+{
+  "slug": "knowledge-distillation",
+  "kind": "concept",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "636e3c634d85bc65e0f9b29f2db91e1a184e960f55692ce440a847be3833eb0c",
+  "sources": [
+    {
+      "id": "hinton2015-distillation",
+      "cacheFile": "docs/papers/.cache/hinton2015-distillation.txt",
+      "cacheHash": "4982e15a4951b958e4347a328dc98c646e603ed1ed9fdc68fb0e708d44734d9f"
+    },
+    {
+      "id": "hinton2015-distillation",
+      "cacheFile": "docs/papers/.cache/hinton2015-distillation.html",
+      "cacheHash": "7c7492c3b56b04457e27db583801e892b4ba5e0856277028c6117d8ab2e97c79"
+    },
+    {
+      "id": "hinton2015-distillation",
+      "cacheFile": "docs/papers/.cache/hinton2015-distillation.pdf",
+      "cacheHash": "74e6689115c539db499f9d6153edecb364059926fd45402454f8210442444c5a"
+    },
+    {
+      "id": "touvron2020-deit",
+      "cacheFile": "docs/papers/.cache/touvron2020-deit.txt",
+      "cacheHash": "78318eddef8a5422d87cf3709b958673bc7158c8fb4b39a26b78a53be9d87ba0"
+    },
+    {
+      "id": "touvron2020-deit",
+      "cacheFile": "docs/papers/.cache/touvron2020-deit.html",
+      "cacheHash": "f5a851836da4992309fb2da5d55b67e37c7e37cfd8a2fbbb3ea76880735849ad"
+    },
+    {
+      "id": "touvron2020-deit",
+      "cacheFile": "docs/papers/.cache/touvron2020-deit.pdf",
+      "cacheHash": "a0fbdd27c115594326fd75b3a0f569fb94cbf0b5c34c84fdc204d993064188bb"
+    },
+    {
+      "id": "caron2021-dino",
+      "cacheFile": "docs/papers/.cache/caron2021-dino.txt",
+      "cacheHash": "6484904357fe6c331c7af722e0dae0865d03fbd11c2c04a04f0f3ed69736ff82"
+    },
+    {
+      "id": "caron2021-dino",
+      "cacheFile": "docs/papers/.cache/caron2021-dino.html",
+      "cacheHash": "43668ac4ea0b51e103a0cc1c5ef3e86e0169e4898185f6034a0ec0dcda1d0f7d"
+    },
+    {
+      "id": "caron2021-dino",
+      "cacheFile": "docs/papers/.cache/caron2021-dino.pdf",
+      "cacheHash": "aa464cfd59a428890190bea1065823a491a853478b4fb2a25f5eb44d442ce296"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.txt",
+      "cacheHash": "39492f106201fc1faebe7b4253e1cc733824deb04a00bd630ca88079d7d9db0e"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.html",
+      "cacheHash": "7942eafba1efe8c7ba263eb633da731450a38b8f9de77216392d361c66fa8ce6"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.pdf",
+      "cacheHash": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91"
+    },
+    {
+      "id": "simeoni2025-dinov3",
+      "cacheFile": "docs/papers/.cache/simeoni2025-dinov3.txt",
+      "cacheHash": "aba4b208349d2519505b48200d73ae8c51e240592401931298374b3a714d9e78"
+    },
+    {
+      "id": "simeoni2025-dinov3",
+      "cacheFile": "docs/papers/.cache/simeoni2025-dinov3.html",
+      "cacheHash": "97b9818e0052e8a5d4eecacd429701b3e9dcf29437a99c2ad70cf10b45b7c126"
+    },
+    {
+      "id": "simeoni2025-dinov3",
+      "cacheFile": "docs/papers/.cache/simeoni2025-dinov3.pdf",
+      "cacheHash": "c68dc50b1f73e1641a592f777984fc360759e84b7fe65ac4f6e1377927f20b2e"
+    },
+    {
+      "id": "bergmann2020-uninformed-students",
+      "cacheFile": "docs/papers/.cache/bergmann2020-uninformed-students.txt",
+      "cacheHash": "983dfbaa0492dbe38a60b467de5c3cbf39321eea4c4fec2a4dde445272c31b3a"
+    },
+    {
+      "id": "bergmann2020-uninformed-students",
+      "cacheFile": "docs/papers/.cache/bergmann2020-uninformed-students.html",
+      "cacheHash": "c25c723a931586ee46f42b284d13aea89b12825860b8a68b7a41fb3e11482e8b"
+    },
+    {
+      "id": "bergmann2020-uninformed-students",
+      "cacheFile": "docs/papers/.cache/bergmann2020-uninformed-students.pdf",
+      "cacheHash": "710631a562d345b2eb52fd50e4b09dc063ceab38cba8f5e2b87aeb52c7d477f9"
+    },
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.txt",
+      "cacheHash": "9eb7d9ea7a6d5242131c8660343f407a803951d477ade7f7b742d80eb70ef97d"
+    },
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.html",
+      "cacheHash": "0f9221caa3d6ae69d427c567469ffb0a7a0b61ed90e25e54e5d837e2ab26cf88"
+    },
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.pdf",
+      "cacheHash": "d7658c53a9ccdbcd3a5bc56f1943b42c912f74c4a792c6498985a52b9135b5b6"
+    },
+    {
+      "id": "zhang2023-mobilesam",
+      "cacheFile": "docs/papers/.cache/zhang2023-mobilesam.txt",
+      "cacheHash": "c21168679f46399705f5153f0e1a9c096caa51ef3462cf2ec840cfd811b572b6"
+    },
+    {
+      "id": "zhang2023-mobilesam",
+      "cacheFile": "docs/papers/.cache/zhang2023-mobilesam.html",
+      "cacheHash": "6d2715c86913453927f1b628b94e27e7d45cebff4b31de2b44bcc13c65d796e3"
+    },
+    {
+      "id": "zhang2023-mobilesam",
+      "cacheFile": "docs/papers/.cache/zhang2023-mobilesam.pdf",
+      "cacheHash": "499874fda6321c8e9171e9bceadc5b26bb0d5584396b56d6376173033e2e2f6d"
+    },
+    {
+      "id": "yang2024-depth-anything",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything.txt",
+      "cacheHash": "78c3da2362fad99b86c655594dfb43ed3d81360a584fcc8c54f304cb7e01e840"
+    },
+    {
+      "id": "yang2024-depth-anything",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything.html",
+      "cacheHash": "843e57307b55b1e03cea76e4d16e2ea7c24e4ebc705fe24d17718767286fcff2"
+    },
+    {
+      "id": "yang2024-depth-anything",
+      "cacheFile": "docs/papers/.cache/yang2024-depth-anything.pdf",
+      "cacheHash": "0722925c00359fb560135cb3ed3d3fef53c43c90ccea43526a52ec12338331aa"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 59,
+    "derived": 3,
+    "mismatch": 5,
+    "not-in-source": 3,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "The large model is the teacher, called the \"cumbersome\" model in the original formulation — a single strongly-regularized net or an ensemble of nets.",
+      "sourceQuote": "model could be an ensemble of separately trained models or a single very large model trained with",
+      "sourceLocator": "§1 Introduction, p.1",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Training runs over a transfer set: the original training set, a subset of it, or unlabeled data",
+      "sourceQuote": "The transfer set that is used to train the small model could consist entirely of unlabeled data [1]",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "q_i = exp(z_i/T) / sum_j exp(z_j/T)",
+      "sourceQuote": "q_{i}=\\frac{exp(z_{i}/T)}{\\sum_{j}exp(z_{j}/T)}",
+      "sourceLocator": "Eq. (1), §2 (html)",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "T is normally 1; raising T produces a softer distribution over classes.",
+      "sourceQuote": "where T is a temperature that is normally set to 1. Using a higher value for T produces a softer",
+      "sourceLocator": "§2, p.3",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "A well-trained teacher assigns non-trivial relative probability to wrong classes. Those relative magnitudes describe how the model generalizes",
+      "sourceQuote": "The relative probabilities of incorrect answers tell us a lot about",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "In the self-distillation regime the teacher has the same architecture as the student and is built dynamically from it during the same training run, which removes the need for both an external model and labels.",
+      "sourceQuote": "from past iterations of the student network",
+      "sourceLocator": "§3.1 Teacher network, p.3",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "In the compression regime the teacher is a separate, fully trained, fixed model, and distillation is a two-stage pipeline.",
+      "sourceQuote": "Once the cumbersome model has been trained, we",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "The same raised T is used in the student's softmax during transfer training; at deployment the student reverts to T=1.",
+      "sourceQuote": "used when training the distilled model, but after it has been trained it uses a temperature of 1.",
+      "sourceLocator": "§2, p.3",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "weighted average of two cross-entropy objectives computed from the same student logits: one against the soft targets at the same high T ..., one against the hard labels at T=1, with a considerably lower weight on the hard-label term",
+      "sourceQuote": "that the best results were generally obtained by using a condiderably lower weight on the second",
+      "sourceLocator": "§2, p.3",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "This was found better than modifying the soft targets with the hard labels.",
+      "sourceQuote": "to use the correct labels to modify the soft targets, but we found that a better way is to simply use",
+      "sourceLocator": "§2, p.3",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "The gradient magnitude produced by the soft-target term scales as 1/T^2. The soft-target loss must therefore be multiplied by T^2 ... Without that factor the relative contribution of the two terms shifts whenever T is changed",
+      "sourceQuote": "relative contributions of the hard and soft targets remain roughly unchanged if the temperature used",
+      "sourceLocator": "§2, p.3",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "L_global = (1-lambda) L_CE(psi(Z_s), y) + lambda tau^2 KL(psi(Z_s/tau), psi(Z_t/tau))",
+      "sourceQuote": "Lglobal = (1 − λ)LCE (ψ(Zs ), y) + λτ 2 KL(ψ(Zs /τ ), ψ(Zt /τ )).",
+      "sourceLocator": "§4, Eq. (2)",
+      "sourceId": "touvron2020-deit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "teacher logits Z_t, student logits Z_s, temperature tau, ground-truth label y, softmax psi, and balancing coefficient lambda",
+      "sourceQuote": "We denote by τ the temperature for the distillation, λ the coefficient balanc-",
+      "sourceLocator": "§4, p.6",
+      "sourceId": "touvron2020-deit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "dC/dz_i = (1/T)(q_i - p_i) = (1/T)(e^{z_i/T}/sum_j e^{z_j/T} - e^{v_i/T}/sum_j e^{v_j/T})",
+      "sourceQuote": "\\frac{\\partial C}{\\partial z_{i}}=\\frac{1}{T}\\left(q_{i}-p_{i}\\right)",
+      "sourceLocator": "§2.1, Eq. (2) (html)",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "When T is high relative to the logit magnitudes, e^{x/T} ≈ 1 + x/T, giving dC/dz_i ≈ (1/T)((1+z_i/T)/(N+sum_j z_j/T) - (1+v_i/T)/(N+sum_j v_j/T))",
+      "sourceQuote": "\\frac{\\partial C}{\\partial z_{i}}\\approx\\frac{1}{T}\\left(\\frac{1+z_{i}/T}{N+\\sum_{j}z_{j}/T}",
+      "sourceLocator": "§2.1, Eq. (3) (html)",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "If logits are additionally zero-meaned per transfer case, sum_j z_j = sum_j v_j = 0, this collapses to dC/dz_i ≈ (1/(N T^2))(z_i - v_i)",
+      "sourceQuote": "\\frac{\\partial C}{\\partial z_{i}}\\approx\\frac{1}{NT^{2}}\\left(z_{i}-v_{i}\\right)",
+      "sourceLocator": "§2.1, Eq. (4) (html)",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "In the high-temperature limit distillation is therefore equivalent to minimizing ½(z_i-v_i)^2 — direct regression of the student's logits onto the teacher's logits.",
+      "sourceQuote": "So in the high temperature limit, distillation is equivalent to minimizing 1/2(zi − vi )2 , provided the",
+      "sourceLocator": "§2.1, p.3",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Distillation at finite T generalizes that special case.",
+      "sourceQuote": "We show later that matching the logits of the cumbersome model is actually a special",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "At lower T the loss pays much less attention to logits that are very negative relative to the average.",
+      "sourceQuote": "At lower temperatures, distillation pays",
+      "sourceLocator": "§2.1, p.3",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "The teacher's argmax decision y_t = argmax_c Z_t(c) can serve as a second ground-truth target ... L_global^hardDistill = ½ L_CE(psi(Z_s), y) + ½ L_CE(psi(Z_s), y_t)",
+      "sourceQuote": "the hard decision of the teacher as a true label. Let yt = argmaxc Zt (c) be the",
+      "sourceLocator": "§4, Eq. (3)",
+      "sourceId": "touvron2020-deit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "with equal weight and no temperature to tune ... This variant is parameter-free by comparison with the soft objective.",
+      "sourceQuote": "better than the traditional one, while being parameter-free and conceptually",
+      "sourceLocator": "§4, p.6",
+      "sourceId": "touvron2020-deit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Hard labels can additionally be label-smoothed, with epsilon = 0.1 in the reference recipe.",
+      "sourceQuote": "parameter to ε = 0.1 in our all experiments that use true labels.",
+      "sourceLocator": "§4, p.6",
+      "sourceId": "touvron2020-deit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "a distillation token is appended to the input sequence alongside the patch tokens and class token, interacts with them through self-attention across all layers, and is read at the output by a separate linear head",
+      "sourceQuote": "token: it interacts with other embeddings through self-attention, and is output",
+      "sourceLocator": "§4 Distillation token, p.7",
+      "sourceId": "touvron2020-deit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "The two heads are fused at inference by late-fusion of their softmax outputs.",
+      "sourceQuote": "method is the late fusion of these two separate heads, for which we add the",
+      "sourceLocator": "§4 Classification with our approach, p.8",
+      "sourceId": "touvron2020-deit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Hard distillation outperforms soft distillation for this student, 83.0% versus 81.8% top-1 at DeiT-B/224.",
+      "sourceQuote": "tillation reaches 83.0% at resolution 224×224, compared to the soft distillation",
+      "sourceLocator": "§5.2, Table 3",
+      "sourceId": "touvron2020-deit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Student g_theta_s and teacher g_theta_t share the same architecture and differ only in parameters. Both emit a K-dimensional feature normalized by a temperature softmax: P_s(x)^(i) = exp(g_theta_s(x)^(i)/tau_s) / sum_{k=1}^K exp(g_theta_s(x)^(k)/tau_s), with an analogous P_t at tau_t",
+      "sourceQuote": "P_{s}(x)^{(i)}=\\frac{\\exp(g_{\\theta_{s}}(x)^{(i)}/\\tau_{s})}{\\sum_{k=1}^{K}\\exp(g_{\\theta_{s}}(x)^{(k)}/\\tau_{s})},",
+      "sourceLocator": "§3.1, Eq. (1) (html)",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Given a fixed teacher, the student minimizes min_theta_s H(P_t(x), P_s(x)), H(a,b) = -a log b",
+      "sourceQuote": "H(a,b)=-a\\log b",
+      "sourceLocator": "§3.1, Eq. (2) (html)",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "extended over multi-crop views, where all crops pass through the student and only the two global crops pass through the teacher: min sum_{x in {x1g,x2g}} sum_{x' in V, x' != x} H(P_t(x), P_s(x'))",
+      "sourceQuote": "All crops are passed through the student while",
+      "sourceLocator": "§3.1, Eq. (3)",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "theta_t <- lambda theta_t + (1-lambda) theta_s with lambda following a cosine schedule from 0.996 to 1.",
+      "sourceQuote": "θt ← λθt + (1 − λ)θs , with λ following a cosine schedule",
+      "sourceLocator": "§3.1 Teacher network",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "A stop-gradient operator is applied on the teacher branch, so gradients flow only through the student.",
+      "sourceQuote": "stop-gradient (sg) operator on the teacher to propagate gradients",
+      "sourceLocator": "Fig. 2 caption",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Collapse is avoided by two operations on the teacher output — centering ... and sharpening",
+      "sourceQuote": "it can also work with only a centering and sharpening of",
+      "sourceLocator": "§3.1 Avoiding collapse",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "centering, an additive bias c updated by an EMA over the batch mean, c <- m c + (1-m)(1/B) sum_i g_theta_t(x_i)",
+      "sourceQuote": "c\\leftarrow mc+(1-m)\\frac{1}{B}\\sum_{i=1}^{B}g_{\\theta_{t}}(x_{i}),",
+      "sourceLocator": "§3.1, Eq. (4) (html)",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "sharpening, obtained by using a low tau_t",
+      "sourceQuote": "Output sharpening is obtained by using a low value for the",
+      "sourceLocator": "§3.1 Avoiding collapse",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "H(P_t, P_s) = h(P_t) + D_KL(P_t || P_s)",
+      "sourceQuote": "H(P_{t},P_{s})=h(P_{t})+D_{KL}(P_{t}|P_{s}).",
+      "sourceLocator": "§5.3, Eq. (5) (html)",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "A KL of zero indicates collapse.",
+      "sourceQuote": "A KL equal to zero indicates a constant output, and hence",
+      "sourceLocator": "§5.3",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "The entropy h converges to 0 with no centering and to -log(1/K) with no sharpening — two distinct collapse signatures.",
+      "sourceQuote": "values: 0 with no centering and − log(1/K) with no sharp-",
+      "sourceLocator": "§5.3, Fig. 7",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "With 30 hidden units per layer, only a narrow T in [2.5, 4] range worked well on MNIST, and both lower and higher T degraded results.",
+      "sourceQuote": "in the range 2.5 to 4 worked significantly better than higher or lower temperatures.",
+      "sourceLocator": "§3, p.4",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "With at least 300 units per layer, all temperatures above 8 gave fairly similar results.",
+      "sourceQuote": "When the distilled net had 300 or more units in each of its two hidden layers, all temperatures above",
+      "sourceLocator": "§3, p.4",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "T=20 for the MNIST regularization-only result",
+      "sourceQuote": "targets produced by the large net at a temperature of 20, it achieved 74 test errors.",
+      "sourceLocator": "§3, p.4",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "T in {1, 2, 5, 10} swept for the speech experiment",
+      "sourceQuote": "tried temperatures of [1, 2, 5, 10] and used a relative weight of 0.5 on the cross-entropy for the hard",
+      "sourceLocator": "§4.1, p.5",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "tau = 3.0 with lambda = 0.1 for DeiT's soft objective",
+      "sourceQuote": "take the typical values τ = 3.0 and λ = 0.1 for the usual (soft) distillation.",
+      "sourceLocator": "§6 Training details",
+      "sourceId": "touvron2020-deit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "The T^2 factor is not optional. Omitting it silently changes the effective weighting between the soft and hard terms whenever T is retuned",
+      "sourceQuote": "relative contributions of the hard and soft targets remain roughly unchanged if the temperature used",
+      "sourceLocator": "§2, p.3",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Intermediate temperatures are reported to work best when the student is too small to capture all of the teacher's knowledge, which suggests that ignoring the large negative logits can be helpful.",
+      "sourceQuote": "model is much too small to capture all of the knowledege in the cumbersome model, intermedi-",
+      "sourceLocator": "§2.1, p.3",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "A relative weight of 0.5 on the hard-target cross-entropy is used in the speech experiment",
+      "sourceQuote": "tried temperatures of [1, 2, 5, 10] and used a relative weight of 0.5 on the cross-entropy for the hard",
+      "sourceLocator": "§4.1, p.5",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Centering rate m in {0, 0.9, 0.99, 0.999} gives k-NN top-1 of 69.1 / 69.7 / 69.4 / 0.1, collapsing when the update is too slow.",
+      "sourceQuote": "k-NN top-1 69.1 69.7 69.4 0.1",
+      "sourceLocator": "Appendix D, Online centering table",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Fixed sharpening temperature tau_t in {0, 0.02, 0.04, 0.06, 0.08} gives 43.9 / 66.7 / 69.6 / 68.7 / collapse",
+      "sourceQuote": "k-NN top-1 43.9 66.7 69.6 68.7 0.1 69.7",
+      "sourceLocator": "Appendix D, Sharpening table",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "the linear warm-up of tau_t from 0.04 to 0.07 over the first 30 epochs is what makes the higher final value trainable",
+      "sourceQuote": "does not collapse if we start the training from a smaller value",
+      "sourceLocator": "Appendix D, Sharpening",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Without a momentum teacher the framework collapses completely to 0.1 k-NN.",
+      "sourceQuote": "of momentum, our framework does not work (row 2) and",
+      "sourceLocator": "§5.1, Table 7 row 2",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Copying the student weights fails, using the previous-iteration student does not converge",
+      "sourceQuote": "teacher based on a recent version of the student does not",
+      "sourceLocator": "§5.2, Fig. 6 right",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "a previous-epoch teacher works but reaches only 66.6 k-NN against the momentum teacher's 72.8",
+      "sourceQuote": "Previous epoch 66.6",
+      "sourceLocator": "§5.2, Fig. 6 right",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "On MNIST with digit 3 omitted, the raw distilled model made 206 test errors; increasing the learned bias for class 3 by +3.5 left 109 total errors and only 14 on 3s.",
+      "sourceQuote": "by 3.5 (which optimizes overall performance on the test set), the distilled model makes 109 errors",
+      "sourceLocator": "§3, p.4",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "dinov2 — keeps the student/teacher cross-entropy loss and additionally trains ViT-S/B/L by distillation from a frozen ViT-g/14 teacher rather than from scratch.",
+      "sourceQuote": "of large models over large quantities of data. For smaller models, we distill them from our largest model,",
+      "sourceLocator": "§5 Model distillation",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "dinov3 — continues the same lineage as a further extension of DINOv2.",
+      "sourceQuote": "2024), we use an image-level objective (Caron et al., 2021) LDINO , and balance it with a patch-level latent",
+      "sourceLocator": "§3 Learning Objective",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "deit ... with a convnet teacher (RegNetY-16GF, 84M params, 82.9% top-1)",
+      "sourceQuote": "teacher reaches 82.9% top-1 accuracy on ImageNet.",
+      "sourceLocator": "§5.1",
+      "sourceId": "touvron2020-deit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "uninformed-students — students regress a frozen teacher's dense per-pixel descriptors, and the regression error plus ensemble variance becomes the anomaly score.",
+      "sourceQuote": "An ensemble of M student networks is trained to regress the output of the teacher on anomaly-free data.",
+      "sourceLocator": "Fig. 2 caption",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "efficientad — same student–teacher discrepancy principle with a single distilled patch description network and loss-induced asymmetry.",
+      "sourceQuote": "propose loss-induced asymmetry in the form of a training",
+      "sourceLocator": "§1",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "mobilesam — distils SAM's heavy ViT-H image encoder into a lightweight TinyViT student under an MSE loss on image embeddings.",
+      "sourceQuote": "MSE loss instead of using a combination of focal loss Lin et al. [2017] and dice loss Milletari et al. [2016] for making",
+      "sourceLocator": "§3 decoupled distillation",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "G. E. Hinton, O. Vinyals, J. Dean. Distilling the Knowledge in a Neural Network. NeurIPS 2014 Deep Learning Workshop (arXiv 2015).",
+      "sourceQuote": "Deep Learning Workshop, 2014.",
+      "sourceLocator": "DINOv2 references",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "M. Caron et al. Emerging Properties in Self-Supervised Vision Transformers. ICCV, 2021.",
+      "sourceQuote": "Joulin. Emerging properties in self-supervised vision transformers. In ICCV, 2021.",
+      "sourceLocator": "DINOv2 references",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c040",
+      "claim": "Distillation is not temperature-invariant once the student is capacity-constrained.",
+      "sourceQuote": "in the range 2.5 to 4 worked significantly better than higher or lower temperatures.",
+      "sourceLocator": "§3, p.4",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true,
+      "note": "Reasonable reading of the 30-unit vs 300-unit contrast; correct."
+    },
+    {
+      "id": "c045",
+      "claim": "Without sum_j z_j = sum_j v_j = 0 per transfer case, the reduction to (1/(N T^2))(z_i - v_i) does not hold and only the exact and high-T gradient forms apply.",
+      "sourceQuote": "So in the high temperature limit, distillation is equivalent to minimizing 1/2(zi − vi )2 , provided the",
+      "sourceLocator": "§2.1, Eqs. (3)-(4)",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true,
+      "note": "Correct: with nonzero sums the denominators N+sum z/T and N+sum v/T differ and Eq. (3) does not reduce to Eq. (4)."
+    },
+    {
+      "id": "c049",
+      "claim": "Hard-label distillation sidesteps the choice with a fixed ½ / ½ split.",
+      "sourceQuote": "= LCE (ψ(Zs ), y) + LCE (ψ(Zs ), yt ).",
+      "sourceLocator": "§4, Eq. (3)",
+      "sourceId": "touvron2020-deit",
+      "quoteVerified": true,
+      "note": "Correct: Eq. (3) fixes both weights at 1/2 with no tunable coefficient."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c003",
+      "claim": "on which the teacher is run in inference mode to produce targets",
+      "location": "Definition, para 1",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": null,
+      "note": "Hinton says the soft targets are produced 'using the cumbersome model with a high temperature in its softmax'; 'inference mode' is not stated. Minor.",
+      "proposedFix": "Say 'on which the teacher, run with a raised softmax temperature, produces the targets'.",
+      "resolution": null
+    },
+    {
+      "id": "c048",
+      "claim": "[0.5 is used] against the general guidance of a considerably lower weight on the hard-label term.",
+      "location": "Numerical Concerns, para 4",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": null,
+      "note": "The paper does not present 0.5 as departing from its §2 guidance; a relative weight of 0.5 on the hard term (against the T^2-scaled soft term) can itself be the 'lower weight'. The contradiction is the page's interpretation.",
+      "proposedFix": "Drop 'against the general guidance ...'; state only that the speech experiment used a relative weight of 0.5 on the hard-target term.",
+      "resolution": null
+    },
+    {
+      "id": "c051",
+      "claim": "EMA-teacher schedules have narrow collapse boundaries.",
+      "location": "Numerical Concerns, para 5 (headline)",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "to a wide range of smoothing, and the model only collapses",
+      "sourceLocator": "Appendix D, Online centering",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true,
+      "note": "Page calls the boundaries narrow; for the centering rate the source says the opposite: 'The convergence is robust to a wide range of smoothing, and the model only collapses when the update is too slow, i.e., m = 0.999'. The tau_t result does show a sharp boundary (collapse above 0.06 without warm-up).",
+      "proposedFix": "Recast: 'Centering is robust across m in [0, 0.99] and collapses only at m = 0.999; the teacher temperature has a sharp boundary (collapse above 0.06 without warm-up).'",
+      "resolution": null
+    },
+    {
+      "id": "c058",
+      "claim": "Missing transfer-set classes shift biases, not shapes. When a class is absent from the transfer set the failure is a miscalibrated class bias, correctable post hoc.",
+      "location": "Numerical Concerns, para 7",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "the distilled model only makes 206 test errors of which 133 are on the 1010 threes in the test set. Most of the errors",
+      "sourceLocator": "§3, p.4",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true,
+      "note": "Source: 'Most of the errors are caused by the fact that the learned bias for the 3 class is much too low', and the offsets were chosen because they optimize test-set performance. Page overgeneralises to 'the failure is a miscalibrated class bias' and 'shift biases, not shapes', and calls it 'correctable post hoc' without saying the correction was tuned on labeled test data. In the 7/8 case 13.2% error remains after correction.",
+      "proposedFix": "'Most of the resulting errors come from a miscalibrated class bias; a bias offset tuned on the test set recovers most of them.' Drop 'not shapes'.",
+      "resolution": null
+    },
+    {
+      "id": "c059",
+      "claim": "With only 7s and 8s in the transfer set, the error rate fell from 47.3% to 13.2% after reducing the 7/8 biases by -7.6.",
+      "location": "Numerical Concerns, para 7",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "training set, the distilled model makes 47.3% test errors, but when the biases for 7 and 8 are reduced",
+      "sourceLocator": "§3, p.4",
+      "sourceId": "hinton2015-distillation",
+      "quoteVerified": true,
+      "note": "Numbers match (next line: 'by 7.6 to optimize test performance, this falls to 13.2% test errors'). But 'reducing ... by -7.6' is a double negative that literally means increasing; the source reduces by 7.6.",
+      "proposedFix": "'after reducing the 7/8 biases by 7.6'.",
+      "resolution": null
+    },
+    {
+      "id": "c062",
+      "claim": "Self-distillation lineage, where the teacher is an EMA copy of the student rather than an external model: ... deit — hard-label distillation through a dedicated distillation token, with a convnet teacher",
+      "location": "Where it appears, first group",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "tion experiments the default teacher is a RegNetY-16GF [40] (84M parameters)",
+      "sourceLocator": "§5.1 Convnets teachers",
+      "sourceId": "touvron2020-deit",
+      "quoteVerified": true,
+      "note": "DeiT uses an external, separately trained convnet teacher, not an EMA copy of the student. Listing it under the heading 'teacher is an EMA copy of the student rather than an external model' contradicts the source and the bullet itself.",
+      "proposedFix": "Move the deit bullet to its own group (e.g. 'External-teacher distillation into a transformer student').",
+      "resolution": null
+    },
+    {
+      "id": "c067",
+      "claim": "Distillation for deployment-size compression of a foundation model: depth-anything — uses a teacher-labeled large unlabeled corpus to train smaller student depth models.",
+      "location": "Where it appears, last group",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "same pre-training and architecture, they tend to make similar",
+      "sourceLocator": "§3.2",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true,
+      "note": "Depth Anything is pseudo-label self-training to scale data, not compression. The unlabeled images are 'annotated by a best-performed teacher model with a ViT-L encoder', and the headline student is also ViT-L; the source discusses teacher and student sharing 'the same pre-training and architecture'. ViT-S/B students exist, but 'smaller students' and the compression grouping misdescribe the method.",
+      "proposedFix": "Move to a 'pseudo-label self-training' group: 'a ViT-L teacher pseudo-labels ~62M unlabeled images to train student models (ViT-S/B/L) on labeled plus pseudo-labeled data'.",
+      "resolution": null
+    },
+    {
+      "id": "c069",
+      "claim": "H. Touvron et al. Training data-efficient image transformers & distillation through attention. ICML, 2021.",
+      "location": "References 2",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "touvron2020-deit",
+      "quoteVerified": null,
+      "note": "No cached source gives the ICML venue; citing caches list it as arXiv:2012.12877, 2020. Low importance.",
+      "proposedFix": "Confirm the venue against the index entry.",
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The bias corrections for missing transfer-set classes (+3.5 for digit 3; 7.6 for 7/8) were chosen to optimize performance on the labeled test set. They are oracle corrections that need labeled data from the missing class, not a free post-hoc fix.",
+      "location": "Numerical Concerns, 'Missing transfer-set classes' paragraph",
+      "sourceQuote": "by 3.5 (which optimizes overall performance on the test set), the distilled model makes 109 errors",
+      "sourceLocator": "§3, p.4",
+      "sourceId": "hinton2015-distillation",
+      "proposedFix": "Add 'with the offset tuned on the test set' after each correction.",
+      "resolution": null
+    }
+  ],
+  "runNote": "Batch 7 first pass"
+}

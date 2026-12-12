@@ -1,0 +1,1059 @@
+{
+  "slug": "attention-mechanism",
+  "kind": "concept",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "995b673206417523818b421c3a9a2d2e7e6c38546ed7ad001a2fc4b860c3da81",
+  "sources": [
+    {
+      "id": "vaswani2017-attention",
+      "cacheFile": "docs/papers/.cache/vaswani2017-attention.txt",
+      "cacheHash": "ccc9fd3451dc99e8822b747f53c1351dce55c04fc649fced4052070951a758e7"
+    },
+    {
+      "id": "vaswani2017-attention",
+      "cacheFile": "docs/papers/.cache/vaswani2017-attention.html",
+      "cacheHash": "0c54ea2f265d4f7a24111c8703d51acdcfc0ae8b0c559e36a98e21cf62ce4e19"
+    },
+    {
+      "id": "vaswani2017-attention",
+      "cacheFile": "docs/papers/.cache/vaswani2017-attention.pdf",
+      "cacheHash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+    },
+    {
+      "id": "bahdanau2014-align",
+      "cacheFile": "docs/papers/.cache/bahdanau2014-align.txt",
+      "cacheHash": "db9e2c5b87d07e755e3ce72ff44cfeb37a1e70ee63afb5910f7a6a1e87640f73"
+    },
+    {
+      "id": "bahdanau2014-align",
+      "cacheFile": "docs/papers/.cache/bahdanau2014-align.html",
+      "cacheHash": "1d91fd6c40daf71555ff7ffe2789e2ac1eed1180b695ed6e644acf67f4a07a65"
+    },
+    {
+      "id": "bahdanau2014-align",
+      "cacheFile": "docs/papers/.cache/bahdanau2014-align.pdf",
+      "cacheHash": "84801c8410da51b449d379d2fa4939a416123f2c93991077a680f863026022a7"
+    },
+    {
+      "id": "katharopoulos2020-linear-attention",
+      "cacheFile": "docs/papers/.cache/katharopoulos2020-linear-attention.txt",
+      "cacheHash": "75798aec2b542e20eeac8bf3c1f6a40d962adbeab16c07a0023a860235e41fa5"
+    },
+    {
+      "id": "katharopoulos2020-linear-attention",
+      "cacheFile": "docs/papers/.cache/katharopoulos2020-linear-attention.html",
+      "cacheHash": "256190b1c53e337ec5454c9d6acdc87ac0f9b863fedb9a2b11a163c95d9895c8"
+    },
+    {
+      "id": "katharopoulos2020-linear-attention",
+      "cacheFile": "docs/papers/.cache/katharopoulos2020-linear-attention.pdf",
+      "cacheHash": "2e655ef4a8d85428b576c8e0827d68f1c97950318ba03c9887c5b019a9a332fd"
+    },
+    {
+      "id": "darcet2023-registers",
+      "cacheFile": "docs/papers/.cache/darcet2023-registers.txt",
+      "cacheHash": "2f32041ec693bcfc207a3f7293875f5cfa7069bb87755ee76c68bb1459703e5f"
+    },
+    {
+      "id": "darcet2023-registers",
+      "cacheFile": "docs/papers/.cache/darcet2023-registers.html",
+      "cacheHash": "5fd89c0c4b8298985e98cb4c5af88a6c5c113778addea9de99b1b0c12b502348"
+    },
+    {
+      "id": "darcet2023-registers",
+      "cacheFile": "docs/papers/.cache/darcet2023-registers.pdf",
+      "cacheHash": "e7b94bffc68d851322d799a8be387fc8b36d53f9e6cc757bac511305acd60776"
+    },
+    {
+      "id": "su2021-roformer",
+      "cacheFile": "docs/papers/.cache/su2021-roformer.txt",
+      "cacheHash": "12e648a3cbbbb7f38fe66f7d4c68fbf15ae61b895402fd239dcc8c7ad731aac3"
+    },
+    {
+      "id": "su2021-roformer",
+      "cacheFile": "docs/papers/.cache/su2021-roformer.html",
+      "cacheHash": "0ca8e7113a625f2d66f7eb239c9223fbd75e639f5a4718eaee97b7ef0d0ded95"
+    },
+    {
+      "id": "su2021-roformer",
+      "cacheFile": "docs/papers/.cache/su2021-roformer.pdf",
+      "cacheHash": "e9a481fbe1c8a20b7b1fa566b13102a1896c7829fa9a8b4c80528452a5ddaf79"
+    },
+    {
+      "id": "dao2022-flashattention",
+      "cacheFile": "docs/papers/.cache/dao2022-flashattention.txt",
+      "cacheHash": "f432273fc07d40084165f145ce3f3980f1c48f41cf32fb25e7ecea5bfc48b5e6"
+    },
+    {
+      "id": "dao2022-flashattention",
+      "cacheFile": "docs/papers/.cache/dao2022-flashattention.html",
+      "cacheHash": "8aa3fd77ce56efc8619bcd613a0001bf80cf852d69a12d8a562139294665e835"
+    },
+    {
+      "id": "dao2022-flashattention",
+      "cacheFile": "docs/papers/.cache/dao2022-flashattention.pdf",
+      "cacheHash": "ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4"
+    },
+    {
+      "id": "ainslie2023-gqa",
+      "cacheFile": "docs/papers/.cache/ainslie2023-gqa.txt",
+      "cacheHash": "9da281cf2f86676ede0a75034509c9efdc95a20352de22767b61392ae048f6ee"
+    },
+    {
+      "id": "ainslie2023-gqa",
+      "cacheFile": "docs/papers/.cache/ainslie2023-gqa.html",
+      "cacheHash": "b6318cbe822333385950bc49faa94bd332daafef5890fffc97fb1a202c7faf42"
+    },
+    {
+      "id": "ainslie2023-gqa",
+      "cacheFile": "docs/papers/.cache/ainslie2023-gqa.pdf",
+      "cacheHash": "ba9094fe73db9bf515d47ae8b2d502fee9d8a6c7b1327e197ddb160f4c63b94a"
+    },
+    {
+      "id": "sarlin2020-superglue",
+      "cacheFile": "docs/papers/.cache/sarlin2020-superglue.txt",
+      "cacheHash": "0efdf9b766727361715c7bc58b73b91915f27ff57d316fd4cfd8e08c467004d5"
+    },
+    {
+      "id": "sarlin2020-superglue",
+      "cacheFile": "docs/papers/.cache/sarlin2020-superglue.html",
+      "cacheHash": "731308d88b71a824ed99e06ea69e9024bd8be29844f3ad2937b75fe4dc93091b"
+    },
+    {
+      "id": "sarlin2020-superglue",
+      "cacheFile": "docs/papers/.cache/sarlin2020-superglue.pdf",
+      "cacheHash": "ecda479b69be527724305cd748869f450fc635b9718d198e4e8c59a5ba8c5543"
+    },
+    {
+      "id": "sun2021-loftr",
+      "cacheFile": "docs/papers/.cache/sun2021-loftr.txt",
+      "cacheHash": "250e0f09e87c58dbe3b92493d3b0bdf2bee050c63278fe88314a81b308f3449e"
+    },
+    {
+      "id": "sun2021-loftr",
+      "cacheFile": "docs/papers/.cache/sun2021-loftr.html",
+      "cacheHash": "fc3f952255db8584f379f8dc7bb3d703a231c09d870a85db82382e4212d3452d"
+    },
+    {
+      "id": "sun2021-loftr",
+      "cacheFile": "docs/papers/.cache/sun2021-loftr.pdf",
+      "cacheHash": "d2f18e76fd92f234362f72d01ecf99d37d144f488360aca809bdeefed7fd2cef"
+    },
+    {
+      "id": "lindenberger2023-lightglue",
+      "cacheFile": "docs/papers/.cache/lindenberger2023-lightglue.txt",
+      "cacheHash": "0ddde9eab2c3600675cc2477af343e1e29cab5312d116f2dce1206dd2f8cfc0a"
+    },
+    {
+      "id": "lindenberger2023-lightglue",
+      "cacheFile": "docs/papers/.cache/lindenberger2023-lightglue.html",
+      "cacheHash": "f1d4ac0f3d81c6f0d1bc8a1f5990fb66f867b170287bd8fbf71db1ec52f971e3"
+    },
+    {
+      "id": "lindenberger2023-lightglue",
+      "cacheFile": "docs/papers/.cache/lindenberger2023-lightglue.pdf",
+      "cacheHash": "2d77fcdfdc38cc4704bee343092502f819e9c7119ca4fd907ef10f2efa47891f"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.txt",
+      "cacheHash": "6f00f0fd90f3f3da2945cdbb0b57968da5c14c5800e36c21bd3f836d96f2b632"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.html",
+      "cacheHash": "38433afece65ee3bcf76712d5d867efe3c6afad0e6a41dc495b38a0e4fbcf150"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.pdf",
+      "cacheHash": "8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6"
+    },
+    {
+      "id": "he2021-mae",
+      "cacheFile": "docs/papers/.cache/he2021-mae.txt",
+      "cacheHash": "61f46bc42fb6eb5a2a4def3f5057c532d188f6f39a3fb1f854cd0ed6bd313b13"
+    },
+    {
+      "id": "he2021-mae",
+      "cacheFile": "docs/papers/.cache/he2021-mae.html",
+      "cacheHash": "daa48d33997e375c43a192ee229612af1d8653f2c85926b16b0ffb70642a160e"
+    },
+    {
+      "id": "he2021-mae",
+      "cacheFile": "docs/papers/.cache/he2021-mae.pdf",
+      "cacheHash": "1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.txt",
+      "cacheHash": "419157a1a3add8a8250698c7e9bdb24d99664b8eadcdf085021eca29622d0d67"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.html",
+      "cacheHash": "e52115fc50525e7271b509028806dac66155a5dd593b7a2990bf7c0bef4db4ca"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.pdf",
+      "cacheHash": "d4b846bd44896e1d21527f48eddc422c263c9a4f8a3fa4be249750956882698d"
+    },
+    {
+      "id": "robinson2025-rf-detr",
+      "cacheFile": "docs/papers/.cache/robinson2025-rf-detr.txt",
+      "cacheHash": "7003fbe3febd981654ed7a4c7917a9993e1da431b85a29d21d6c9a62aaf4e798"
+    },
+    {
+      "id": "robinson2025-rf-detr",
+      "cacheFile": "docs/papers/.cache/robinson2025-rf-detr.html",
+      "cacheHash": "7b6630dea46b8bf6025045e0c7cabbefecbfd518ce720029881a3cf84cf672a7"
+    },
+    {
+      "id": "robinson2025-rf-detr",
+      "cacheFile": "docs/papers/.cache/robinson2025-rf-detr.pdf",
+      "cacheHash": "803f2189de2f705a5a7906537cb9ca93448a5352979e505cbd00e86ea5c9505f"
+    },
+    {
+      "id": "cheng2022-mask2former",
+      "cacheFile": "docs/papers/.cache/cheng2022-mask2former.txt",
+      "cacheHash": "35e1849e2b9d6045eb2c2b304abd688d6ec99938639a76f43df0dbb704316abf"
+    },
+    {
+      "id": "cheng2022-mask2former",
+      "cacheFile": "docs/papers/.cache/cheng2022-mask2former.html",
+      "cacheHash": "2b422e5d97dfde027602917cebff29ca635193c8b6775bc8563f0e237d4e509a"
+    },
+    {
+      "id": "cheng2022-mask2former",
+      "cacheFile": "docs/papers/.cache/cheng2022-mask2former.pdf",
+      "cacheHash": "a360185a7682efb920247c916c448555a5262e3c52e0710192626592ea267d6f"
+    },
+    {
+      "id": "xie2021-segformer",
+      "cacheFile": "docs/papers/.cache/xie2021-segformer.txt",
+      "cacheHash": "d4ebec9070fe63ab7a53db956ed9c543672fa6e1c38699a51000949ceca42911"
+    },
+    {
+      "id": "xie2021-segformer",
+      "cacheFile": "docs/papers/.cache/xie2021-segformer.html",
+      "cacheHash": "332ba4199f92a76a9a0cd9c8f9134ca5c80a8135b879724a707556919dc84c8d"
+    },
+    {
+      "id": "xie2021-segformer",
+      "cacheFile": "docs/papers/.cache/xie2021-segformer.pdf",
+      "cacheHash": "6f8867c9600277fe39e046ad1ef9050f0c7087a24736284b85710265821c1027"
+    },
+    {
+      "id": "kirillov2023-sam",
+      "cacheFile": "docs/papers/.cache/kirillov2023-sam.txt",
+      "cacheHash": "9b25206de5d1dda71e5243324d31705830e2128aed188f0f73235df76a732d58"
+    },
+    {
+      "id": "kirillov2023-sam",
+      "cacheFile": "docs/papers/.cache/kirillov2023-sam.pdf",
+      "cacheHash": "77992e7a518edcaf5200a750299b98f99de051066f7c1dac357e6baf8ce068bb"
+    },
+    {
+      "id": "zhang2023-mobilesam",
+      "cacheFile": "docs/papers/.cache/zhang2023-mobilesam.txt",
+      "cacheHash": "c21168679f46399705f5153f0e1a9c096caa51ef3462cf2ec840cfd811b572b6"
+    },
+    {
+      "id": "zhang2023-mobilesam",
+      "cacheFile": "docs/papers/.cache/zhang2023-mobilesam.html",
+      "cacheHash": "6d2715c86913453927f1b628b94e27e7d45cebff4b31de2b44bcc13c65d796e3"
+    },
+    {
+      "id": "zhang2023-mobilesam",
+      "cacheFile": "docs/papers/.cache/zhang2023-mobilesam.pdf",
+      "cacheHash": "499874fda6321c8e9171e9bceadc5b26bb0d5584396b56d6376173033e2e2f6d"
+    },
+    {
+      "id": "yu2018-bisenet",
+      "cacheFile": "docs/papers/.cache/yu2018-bisenet.txt",
+      "cacheHash": "f7abb6ea580f3209b9e261f534dffdc8abb94545eb9672b372a387e537b1d677"
+    },
+    {
+      "id": "yu2018-bisenet",
+      "cacheFile": "docs/papers/.cache/yu2018-bisenet.html",
+      "cacheHash": "663cd378f0ed8bc91128c991f24d8aa39783eb22ee6ff0fb9789e1b032e81e06"
+    },
+    {
+      "id": "yu2018-bisenet",
+      "cacheFile": "docs/papers/.cache/yu2018-bisenet.pdf",
+      "cacheHash": "fd90c8558fecf108be8159aa7eae1234a097153d36973f142d98bf318b4d4cb4"
+    },
+    {
+      "id": "howard2019-mobilenetv3",
+      "cacheFile": "docs/papers/.cache/howard2019-mobilenetv3.txt",
+      "cacheHash": "c2ea55cda1749eec214e8d283b8243b45cea759549de24ca9f58faa87e888655"
+    },
+    {
+      "id": "howard2019-mobilenetv3",
+      "cacheFile": "docs/papers/.cache/howard2019-mobilenetv3.html",
+      "cacheHash": "45d7663455519bd5509bb945b7b91ba150a16f193d37470ca7e69d564e63392f"
+    },
+    {
+      "id": "howard2019-mobilenetv3",
+      "cacheFile": "docs/papers/.cache/howard2019-mobilenetv3.pdf",
+      "cacheHash": "12bd89cf0d8309bf130b77bda626c495e4bceea0acfcc4f571d0828e6f62c78f"
+    },
+    {
+      "id": "wang2025-vggt",
+      "cacheFile": "docs/papers/.cache/wang2025-vggt.txt",
+      "cacheHash": "8b61646d300af5d1db498fe47273def2d1841b628cb4b5740d527f4a03f74eb5"
+    },
+    {
+      "id": "wang2025-vggt",
+      "cacheFile": "docs/papers/.cache/wang2025-vggt.html",
+      "cacheHash": "596a0b3cc64ce501c55b6ee7a88c2c7a74187daf2152d5889c3a9767f98f361a"
+    },
+    {
+      "id": "wang2025-vggt",
+      "cacheFile": "docs/papers/.cache/wang2025-vggt.pdf",
+      "cacheHash": "5d7ab44d129172f39ef5918feb0014c4d041fd0e92f995d4dbbd7327a6e91d52"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 66,
+    "derived": 5,
+    "mismatch": 6,
+    "not-in-source": 4,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Attention maps a query and a set of key–value pairs to an output.",
+      "sourceQuote": "An attention function can be described as mapping a query and a set of key-value pairs to an output,",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "The output is a weighted average of the value vectors, and the weight on each value is produced by a compatibility function between the query and that value's key.",
+      "sourceQuote": "of the values, where the weight assigned to each value is computed by a compatibility function of the",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Attention(Q,K,V) = softmax(QK^T/sqrt(d_k))V; compatibility is the dot product divided by sqrt of key dimension, normalised by softmax over keys",
+      "sourceQuote": "query with all keys, divide each by dk , and apply a softmax function to obtain the weights on the",
+      "sourceLocator": "Sec. 3.2.1, Eq. (1)",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Queries and keys have dimension d_k; values have dimension d_v.",
+      "sourceQuote": "queries and keys of dimension dk , and",
+      "sourceLocator": "Sec. 3.2.1",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "For query and key components modelled as independent, zero-mean, unit-variance random variables, q·k has variance d_k.",
+      "sourceQuote": "variables with mean 0 and variance 1. Then their dot product,",
+      "sourceLocator": "Sec. 3.2.1, footnote 4",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "The operation imposes no locality or ordering constraint. Every query attends to every key in a single step, at any distance.",
+      "sourceQuote": "As noted in Table 1, a self-attention layer connects all positions with a constant number of sequentially",
+      "sourceLocator": "Sec. 4; Sec. 3.5 (order must be injected via positional encodings)",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "The baseline requires the network \"to be able to compress all the necessary information of a source sentence into a fixed-length vector\"",
+      "sourceQuote": "compress all the necessary information of a source sentence into a fixed-length vector. This may",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "bahdanau2014-align",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "its performance \"deteriorates rapidly as the length of an input sentence increases\"",
+      "sourceQuote": "a basic encoder–decoder deteriorates rapidly as the length of an input sentence increases.",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "bahdanau2014-align",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "The fix replaces the single terminal state with a distinct context vector per output step.",
+      "sourceQuote": "proach (see Eq. (2)), here the probability is conditioned on a distinct",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "bahdanau2014-align",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "The mechanism was introduced to remove a bottleneck in recurrent encoder–decoder translation.",
+      "sourceQuote": "length vector. With this new approach the information can be spread throughout the sequence of",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "bahdanau2014-align",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "A bidirectional encoder produces annotations h_j = [forward h_j^T; backward h_j^T]^T, one per source position.",
+      "sourceQuote": "We obtain an annotation for each word xj by concatenating the forward hidden state",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "bahdanau2014-align",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "e_ij = a(s_{i-1}, h_j) = v_a^T tanh(W_a s_{i-1} + U_a h_j)",
+      "sourceQuote": "layer multilayer perceptron such that",
+      "sourceLocator": "App. A.1.2",
+      "sourceId": "bahdanau2014-align",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "W_a ∈ R^{n×n}, U_a ∈ R^{n×2n}, v_a ∈ R^n",
+      "sourceQuote": "where Wa ∈ Rn×n , Ua ∈ Rn×2n and va ∈ Rn are the weight matrices.",
+      "sourceLocator": "App. A.1.2",
+      "sourceId": "bahdanau2014-align",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "alpha_ij = exp(e_ij)/sum_k exp(e_ik), c_i = sum_j alpha_ij h_j",
+      "sourceQuote": "The context vector ci is, then, computed as a weighted sum of these",
+      "sourceLocator": "Sec. 3.1, Eqs. (5)-(6)",
+      "sourceId": "bahdanau2014-align",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "The context vector is an expected annotation, where the expectation is over possible alignments.",
+      "sourceQuote": "expected annotation, where the expectation is over possible alignments.",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "bahdanau2014-align",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "but requires the 1/sqrt(d_k) scaling to match additive attention's behaviour at large d_k",
+      "sourceQuote": "dot product attention without scaling for larger values of dk [3]. We suspect that for large values of",
+      "sourceLocator": "Sec. 3.2.1",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Applying one attention function over the full representation averages together information from different representation subspaces. Multi-head attention runs h independently projected copies in parallel and concatenates them.",
+      "sourceQuote": "Multi-head attention allows the model to jointly attend to information from different representation",
+      "sourceLocator": "Sec. 3.2.2",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "MultiHead(Q,K,V) = Concat(head_1,...,head_h)W^O, head_i = Attention(QW_i^Q, KW_i^K, VW_i^V)",
+      "sourceQuote": "MultiHead(Q, K, V ) = Concat(head1 , ..., headh )W O",
+      "sourceLocator": "Sec. 3.2.2",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "W_i^Q, W_i^K ∈ R^{d_model×d_k}, W_i^V ∈ R^{d_model×d_v}, W^O ∈ R^{h d_v × d_model}",
+      "sourceQuote": "Where the projections are parameter matrices WiQ ∈ Rdmodel ×dk , WiK ∈ Rdmodel ×dk , WiV ∈ Rdmodel ×dv",
+      "sourceLocator": "Sec. 3.2.2",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Per-head dimensions are set to d_k = d_v = d_model/h, keeping total cost comparable to single-head attention at full dimensionality.",
+      "sourceQuote": "dk = dv = dmodel /h = 64. Due to the reduced dimension of each head, the total computational cost",
+      "sourceLocator": "Sec. 3.2.2",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "see vit, where the scale is 1/sqrt(D_h) with D_h = D/H",
+      "sourceQuote": "parameters constant when changing k, Dh (Eq. 5) is typically set to D/k.",
+      "sourceLocator": "ViT App. A, Eqs. (5)-(8)",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Three usage patterns: encoder-decoder attention, encoder self-attention, masked decoder self-attention.",
+      "sourceQuote": "The Transformer uses multi-head attention in three different ways:",
+      "sourceLocator": "Sec. 3.2.3",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Self-attention draws all three from one set. Cross-attention draws queries from one set and keys and values from another.",
+      "sourceQuote": "The encoder contains self-attention layers. In a self-attention layer all of the keys, values",
+      "sourceLocator": "Sec. 3.2.3",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Causal decoding is enforced by masking out (setting to -inf) all values in the input of the softmax that correspond to illegal connections",
+      "sourceQuote": "inside of scaled dot-product attention by masking out (setting to −∞) all values in the input",
+      "sourceLocator": "Sec. 3.2.3",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "The argument for replacing recurrence is per-layer cost, parallelism, and the path length signals must travel between distant positions.",
+      "sourceQuote": "One is the total computational complexity per layer. Another is the amount of computation that can",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Table: Self-attention O(n^2·d)/O(1)/O(1); Recurrent O(n·d^2)/O(n)/O(n); Convolutional O(k·n·d^2)/O(1)/O(log_k n); Restricted O(r·n·d)/O(1)/O(n/r)",
+      "sourceQuote": "Self-Attention (restricted) O(r · n · d) O(1) O(n/r)",
+      "sourceLocator": "Table 1",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "n is sequence length, d representation dimension, k convolution kernel size, r the restricted-attention neighbourhood size",
+      "sourceQuote": "for different layer types. n is the sequence length, d is the representation dimension, k is the kernel",
+      "sourceLocator": "Table 1 caption",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Self-attention is cheaper per layer than recurrence only when n < d. Beyond that point the O(n^2·d) term dominates.",
+      "sourceQuote": "length n is smaller than the representation dimensionality d, which is most often the case with",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Generalised attention V'_i = sum_j sim(Q_i,K_j)V_j / sum_j sim(Q_i,K_j)",
+      "sourceQuote": "as a vector, we can write a generalized attention equation",
+      "sourceLocator": "Sec. 3.1, Eq. (3)",
+      "sourceId": "katharopoulos2020-linear-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "standard attention recovered by sim(q,k) = exp(q^T k / sqrt(D))",
+      "sourceQuote": "Equation 3 is equivalent to equation 2 if",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "katharopoulos2020-linear-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "sim(q,k) = phi(q)^T phi(k) allows re-association: V'_i = phi(Q_i)^T(sum_j phi(K_j)V_j^T) / phi(Q_i)^T(sum_j phi(K_j)); vectorised as phi(Q)(phi(K)^T V)",
+      "sourceQuote": "and then further simplify it by making use of the associative",
+      "sourceLocator": "Sec. 3.2, Eqs. (4)-(6)",
+      "sourceId": "katharopoulos2020-linear-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "The inner sums do not depend on the query index, so they are computed once and reused, taking attention from O(N^2) time and memory to O(N).",
+      "sourceQuote": "once and reuse them for every query.",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "katharopoulos2020-linear-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "The feature map used is phi(x) = elu(x) + 1, chosen over relu to avoid zero gradients for negative inputs.",
+      "sourceQuote": "to avoid setting the gradients to 0 when x is negative.",
+      "sourceLocator": "Sec. 3.2.1, Eq. (7)",
+      "sourceId": "katharopoulos2020-linear-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "the exponential kernel's feature map is infinite-dimensional, which makes the linearisation of exact softmax attention infeasible",
+      "sourceQuote": "dimensional, which makes the linearization of exact soft-",
+      "sourceLocator": "Sec. 3.2.1",
+      "sourceId": "katharopoulos2020-linear-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Under causal masking the shared sums become cumulative states S_i = sum_{j<=i} phi(K_j)V_j^T and Z_i = sum_{j<=i} phi(K_j), updated in constant time per step.",
+      "sourceQuote": "in constant time hence making the computational complex-",
+      "sourceLocator": "Sec. 3.3, Eqs. (10)-(12)",
+      "sourceId": "katharopoulos2020-linear-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "On WSJ speech recognition, softmax attention reaches PER 5.12 at 2711 s/epoch against linear attention's PER 8.08 at 824 s/epoch",
+      "sourceQuote": "Linear (ours) 8.08 824",
+      "sourceLocator": "Table 3",
+      "sourceId": "katharopoulos2020-linear-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "The source paper credits its own kernel as an engineering choice, not a faithful softmax approximation.",
+      "sourceQuote": "For our experiments, that deal with smaller sequences, we",
+      "sourceLocator": "Sec. 3.2.1",
+      "sourceId": "katharopoulos2020-linear-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "This formulation is due to Katharopoulos et al. [3]; loftr adopts the same phi(x) = elu(x) + 1 map in its coarse-level transformer.",
+      "sourceQuote": "φ(Q) · φ(K)T , where φ(·) = elu(·) + 1. This operation is",
+      "sourceLocator": "LoFTR Sec. 3.2 (Linear Transformer), cites [17] Katharopoulos",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "FlashAttention reorders the computation to be IO-aware, producing exact attention while avoiding materialisation of the full score matrix in high-bandwidth memory [6].",
+      "sourceQuote": "an IO-aware exact attention algorithm that uses tiling to reduce the number of memory reads/writes",
+      "sourceLocator": "Abstract; Sec. 3 ('Our main goal is to avoid reading and writing the attention matrix to and from HBM.')",
+      "sourceId": "dao2022-flashattention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Grouped-query attention shares key and value heads across groups of query heads, shrinking the key–value state read at inference [7].",
+      "sourceQuote": "Grouped-query attention divides query heads into",
+      "sourceLocator": "Sec. 2.2",
+      "sourceId": "ainslie2023-gqa",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Rotary position embeddings rotate queries and keys so that each score depends on the relative offset between positions rather than on additive absolute encodings",
+      "sourceQuote": "In contrast to the additive nature of position embedding method adopted in the previous works, i.e., Equations (3)",
+      "sourceLocator": "RoFormer Sec. 3.2-3.3, Eq. (11)",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "The Vision Transformer applies this architecture's encoder to image patches, with each patch a token and every layer a global self-attention over the patch set",
+      "sourceQuote": "We find that some heads attend to most of the image already in the lowest layers, showing that",
+      "sourceLocator": "ViT Sec. 4.5",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "roughly 2% of patch tokens acquire an approximately 10x higher norm at output",
+      "sourceQuote": "We observe that they are tokens with roughly 10x higher norm at the output and correspond",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "sitting on low-information background patches",
+      "sourceQuote": "observations (see Fig. 2) that they often appear in uniform, background areas.",
+      "sourceLocator": "Sec. 2.1",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Linear probes show these tokens have discarded local (position and pixel) information in favour of aggregated global information",
+      "sourceQuote": "servation suggests that the model discards the local information contained in these patches during",
+      "sourceLocator": "Sec. 2.1, Fig. 5b (position prediction, pixel reconstruction); Tab. 1 (global info)",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "which corrupts dense-prediction and attention-map readout",
+      "sourceQuote": "information (Tab. 5b), possibly incurring decreased performance on dense prediction tasks.",
+      "sourceLocator": "Sec. 2.2",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "A small number of extra learnable register tokens are appended to the sequence after patch embedding, treated like [CLS] inside the transformer but discarded at output",
+      "sourceQuote": "the model can learn to use as registers. We add these tokens after the patch embedding layer, with a",
+      "sourceLocator": "Sec. 2.2",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "N = 4 registers is the setting used in every non-ablation experiment of the source paper",
+      "sourceQuote": "improves when using more registers. In all our experiments, we kept 4 register tokens.",
+      "sourceLocator": "Sec. 3.3 (Number of register tokens)",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Registers do not create the behaviour, they isolate it away from patch tokens.",
+      "sourceQuote": "not to create but to isolate this existing behavior, and thus avoid collateral side-effects.",
+      "sourceLocator": "Sec. 5 (Related work)",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "In large, sufficiently trained ViTs",
+      "sourceQuote": "Having made these observations, we make the following hypothesis: large, sufficiently trained mod-",
+      "sourceLocator": "Sec. 2.2",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "SuperGlue alternates layers of self-attention (intra-image) and cross-attention (inter-image) over keypoint tokens",
+      "sourceQuote": "keypoint positions p and their visual descriptors d into a single vector, and then uses alternating self- and cross-attention",
+      "sourceLocator": "Fig. 3 caption",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "LoFTR runs interleaved self-attention and cross-attention layers with the linear transformer approximation over dense coarse feature maps",
+      "sourceQuote": "By interleaving the self and cross",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "LightGlue keeps the same alternation and injects rotary relative-position encoding at every self-attention layer",
+      "sourceQuote": "across images and is added in each self-attention unit.",
+      "sourceLocator": "Sec. 3.1-3.2",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "in the studied backbone, an average of 2.37% of tokens have norm > 150, read off a clearly bimodal histogram",
+      "sourceQuote": "have a very high norm. We measure the proportion of tokens with norm larger than 150 at 2.37%.",
+      "sourceLocator": "Fig. 3 caption (DINOv2 ViT-g/14); Sec. 2.1 ('clearly bimodal')",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "The cutoff is model-specific and can vary across models",
+      "sourceQuote": "properties relative to regular tokens. This hand-picked cutoff value can vary across models. In the",
+      "sourceLocator": "Sec. 2.1",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "mae — asymmetric transformer autoencoder; the encoder's self-attention runs only over the visible patch subset, and the decoder attends over visible plus mask tokens.",
+      "sourceQuote": "decoder design. Our encoder operates only on the visible",
+      "sourceLocator": "MAE Sec. 1",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "dinov2 — ... the flagship exhibitor of the high-norm artifact tokens registers address.",
+      "sourceQuote": "this work notably exposes the presence of artefacts in the feature maps of DINOv2 that were not",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "detr — encoder self-attention over all spatial tokens plus a decoder where learnable object queries cross-attend to encoder tokens and self-attend to each other.",
+      "sourceQuote": "predictions. Using self- and encoder-decoder attention over these embeddings,",
+      "sourceLocator": "DETR Sec. 3.2",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "mask2former — masked attention, restricting each query's cross-attention to its previously predicted mask foreground.",
+      "sourceQuote": "attention to within the foreground region of the predicted",
+      "sourceLocator": "Mask2Former Sec. 3.2.1",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "segformer — efficient self-attention that reduces the key sequence per stage before scoring.",
+      "sourceQuote": "resolutions. Instead, we use the sequence reduction process introduced in [8]. This process uses a",
+      "sourceLocator": "SegFormer Sec. 3.1 (Efficient Self-Attention)",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "sam — two-way cross-attention mask decoder",
+      "sourceQuote": "block uses prompt self-attention and cross-attention in two",
+      "sourceLocator": "SAM Sec. 3 (Mask decoder)",
+      "sourceId": "kirillov2023-sam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "mobilesam — distils SAM's ViT-H attention encoder into a TinyViT encoder while keeping the attention-based mask decoder frozen.",
+      "sourceQuote": "first distill the knowledge from the default image encoder ViT-H to a tiny ViT. After that, we can finetune the mask",
+      "sourceLocator": "MobileSAM Sec. 1",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "bisenet — SE-style channel attention in the Attention Refinement and Feature Fusion modules, gating channels rather than positions.",
+      "sourceQuote": "feature to a feature vector and compute a weight vector, like SENet [13]. This",
+      "sourceLocator": "BiSeNet Sec. 3.3 (FFM); ARM 'computes an attention vector'",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "mobilenetv3 — Squeeze-and-Excitation channel gating inside the inverted-residual block",
+      "sourceQuote": "with [20] we apply the squeeze and excite in the residual layer.",
+      "sourceLocator": "MobileNetV3 Fig. 4 caption",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "lightglue — ... plus per-layer pruning that shrinks the score matrix.",
+      "sourceQuote": "Point pruning: When the exit criterion is not met, points",
+      "sourceLocator": "LightGlue Sec. 3.3",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "vggt — alternating frame-wise and global self-attention, with camera and register tokens appended per frame.",
+      "sourceQuote": "It then alternates between frame-wise and global self attention layers.",
+      "sourceLocator": "VGGT Fig. 2 caption; Sec. 3.2 ('four register tokens')",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c017",
+      "claim": "In current terminology the query is the decoder hidden state s_{i-1}; the keys and values are both the encoder annotations h_j. This formulation uses one representation for both roles.",
+      "sourceQuote": "The weight αij of each annotation hj is computed by",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "bahdanau2014-align",
+      "quoteVerified": true,
+      "note": "Correct: h_j enters both the score e_ij = a(s_{i-1}, h_j) and the average c_i = sum alpha_ij h_j, and s_{i-1} plays the query role."
+    },
+    {
+      "id": "c024",
+      "claim": "In the base configuration d_model=512, h=8, d_k=d_v=64, so the denominator is 8.",
+      "sourceQuote": "In this work we employ h = 8 parallel attention layers, or heads. For each of these we use",
+      "sourceLocator": "Sec. 3.2.2; Sec. 3.1 ('dmodel = 512'); Table 3 base row",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true,
+      "note": "512/8 = 64, sqrt(64) = 8. Correct."
+    },
+    {
+      "id": "c029",
+      "claim": "the mask is additive and applied before the softmax, not by zeroing weights after it; zeroing after the softmax leaves the normaliser contaminated by illegal positions (also Numerical Concerns: Masking order)",
+      "sourceQuote": "of the softmax which correspond to illegal connections. See Figure 2.",
+      "sourceLocator": "Sec. 3.2.3",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true,
+      "note": "Correct: -inf in the softmax input gives exp = 0 so illegal keys drop from both numerator and denominator; zeroing post-softmax weights without renormalising leaves the denominator including illegal terms."
+    },
+    {
+      "id": "c063",
+      "claim": "Direct exponentiation of the score row overflows in single precision once scores are large. The stable evaluation subtracts the per-row maximum before exponentiating, which leaves the normalised weights unchanged.",
+      "sourceQuote": "For numerical stability, the softmax of vector",
+      "sourceLocator": "FlashAttention Sec. 3.1 (Tiling)",
+      "sourceId": "dao2022-flashattention",
+      "quoteVerified": true,
+      "note": "Source computes f(x) = exp(x − m(x)), m(x) = max_i x_i. Invariance: exp(x_i − m)/sum exp(x_j − m) = exp(x_i)/sum exp(x_j). fp32 exp overflows above ~88.7. Correct."
+    },
+    {
+      "id": "c066",
+      "claim": "The feature map guarantees phi(x) > 0 for all real x, since elu(x) ∈ (-1, inf) and therefore elu(x)+1 ∈ (0, inf). This keeps the denominator strictly positive and avoids sign cancellation.",
+      "sourceQuote": "to sim (·), in order for equation 3 to define an attention",
+      "sourceLocator": "Sec. 3.2 ('the only constraint ... is to be non-negative'), Eq. (7)",
+      "sourceId": "katharopoulos2020-linear-attention",
+      "quoteVerified": true,
+      "note": "elu(x) = e^x − 1 > −1 for x < 0 and = x ≥ 0 otherwise, so elu(x)+1 > 0. Strictly positive phi gives a positive denominator. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c006",
+      "claim": "Unscaled dot products therefore grow in magnitude with d_k and push softmax into small-gradient regions. The factor 1/sqrt(d_k) counteracts that growth.",
+      "location": "Definition box",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "We suspect that for large values of",
+      "sourceLocator": "Sec. 3.2.1",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true,
+      "note": "Minor. The variance fact is stated; the softmax-saturation mechanism is offered by the source as a hypothesis ('We suspect that for large values of dk, the dot products grow large in magnitude, pushing the softmax function into regions where it has extremely small gradients'), whereas the page presents it as a consequence ('therefore'). Same hardening recurs in Numerical Concerns ('Scaling is variance control').",
+      "proposedFix": "Attribute the gradient argument as the source's stated motivation, e.g. 'Vaswani et al. attribute the degradation of unscaled dot-product attention at large d_k to softmax saturation...'.",
+      "resolution": null
+    },
+    {
+      "id": "c018",
+      "claim": "Replacing the single-hidden-layer network with a dot product is \"faster and more space-efficient in practice due to optimized matrix multiplication\"",
+      "location": "Origins: additive attention, last para",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "much faster and more space-efficient in practice, since it can be implemented using highly optimized",
+      "sourceLocator": "Sec. 3.2.1",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true,
+      "note": "Substance matches, but the page puts a paraphrase in quotation marks. Source text: 'much faster and more space-efficient in practice, since it can be implemented using highly optimized matrix multiplication code.' Also, the 'single hidden layer' description of additive attention is Vaswani's ('feed-forward network with a single hidden layer'), correct.",
+      "proposedFix": "Quote verbatim ('much faster and more space-efficient in practice, since it can be implemented using highly optimized matrix multiplication code') or drop the quotation marks.",
+      "resolution": null
+    },
+    {
+      "id": "c042",
+      "claim": "faster, but worse at equal epochs",
+      "location": "Complexity, para 'The substitution is not free'",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "In the speech recognition experiments all methods are trained",
+      "sourceLocator": "App. (Fig. 5 caption); supplementary training-evolution text",
+      "sourceId": "katharopoulos2020-linear-attention",
+      "quoteVerified": true,
+      "note": "Source: 'all methods are trained to convergence', and 'linear is 3x faster per epoch which means it has completed approximately 4 times more epochs in comparison to softmax'. The PER gap is at convergence (with linear running ~4x more epochs), not at equal epochs.",
+      "proposedFix": "Replace 'faster, but worse at equal epochs' with 'about 3x faster per epoch, but worse at convergence'.",
+      "resolution": null
+    },
+    {
+      "id": "c047",
+      "claim": "Three later lines of work change the cost of attention without changing what it computes, or change only how position enters the score. [FlashAttention ... Grouped-query attention ... Rotary]",
+      "location": "Complexity, last para",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "We show that uptrained GQA achieves quality",
+      "sourceLocator": "Abstract",
+      "sourceId": "ainslie2023-gqa",
+      "quoteVerified": true,
+      "note": "True for FlashAttention (exact) and RoPE (position only), but not GQA: GQA changes the model (fewer K/V heads, mean-pooled projections, requires uptraining) and the source reports quality 'close to multi-head attention', while MQA 'can lead to quality degradation'. GQA changes what is computed.",
+      "proposedFix": "Say GQA changes the attention parameterisation (shared K/V heads, uptrained from an MHA checkpoint) with quality close to, not identical to, multi-head attention.",
+      "resolution": null
+    },
+    {
+      "id": "c049",
+      "claim": "this is the dominant positional treatment in current transformer implementations [5]",
+      "location": "Complexity, last para",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "su2021-roformer",
+      "quoteVerified": null,
+      "note": "The RoFormer paper cannot attest its own later dominance; no listed source states it. LightGlue uses rotary encoding but makes no prevalence claim.",
+      "proposedFix": "Drop the citation from the prevalence claim or soften to 'widely adopted (e.g. LightGlue)', citing [5] only for the mechanism.",
+      "resolution": null
+    },
+    {
+      "id": "c051",
+      "claim": "Softmax normalisation forces each query's weights to sum to 1 across the sequence, so a query with no genuinely relevant key must still place mass somewhere. In large, sufficiently trained ViTs this surfaces as artifact tokens",
+      "location": "Attention in vision, para 2",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": null,
+      "note": "Darcet et al. give a different explanation: 'large, sufficiently trained models learn to recognize redundant tokens, and to use them as places to store, process and retrieve global information' (Sec. 2.2). No cited source links the artifacts to the softmax sum-to-one constraint; the page presents an uncited causal mechanism as the reason for the paper's finding.",
+      "proposedFix": "Replace the softmax causal framing with Darcet's own hypothesis (redundant tokens repurposed to store and process global information), or drop it.",
+      "resolution": null
+    },
+    {
+      "id": "c064",
+      "claim": "Omitting it, or dividing by sqrt(d_model) instead of the per-head sqrt(d_k), reintroduces the vanishing-softmax-gradient failure directly.",
+      "location": "Numerical Concerns: Scaling is variance control",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "extremely small gradients 4 . To counteract this effect, we scale the dot products by √1d .",
+      "sourceLocator": "Sec. 3.2.1",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true,
+      "note": "Wrong for the sqrt(d_model) case. The saturation argument concerns scores that are too large. Dividing by sqrt(d_model) > sqrt(d_k) shrinks the logits further (variance d_k/d_model = 1/h, e.g. 1/8): softmax becomes flatter, not saturated. This is a different miscalibration (an over-smoothed softmax), not the vanishing-gradient failure. Only omitting the factor reintroduces the failure.",
+      "proposedFix": "Keep 'omitting it reintroduces the large-logit saturation'; say dividing by sqrt(d_model) over-shrinks the logits (variance 1/h) and flattens the attention distribution.",
+      "resolution": null
+    },
+    {
+      "id": "c065",
+      "claim": "The product QK^T is accumulated over d_k terms before the scale factor is applied, so a reduced-precision accumulator sees the unscaled magnitude... Accumulate the dot product in higher precision and apply the scale before the softmax.",
+      "location": "Numerical Concerns: Reduced-precision accumulation",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": null,
+      "note": "No listed source discusses accumulator precision. The premise that scaling happens after accumulation is an implementation choice: the scale can be folded into Q before the matmul.",
+      "proposedFix": "Present as an implementation convention (or note that pre-scaling Q also avoids it), or remove.",
+      "resolution": null
+    },
+    {
+      "id": "c072",
+      "claim": "rf-detr — searches the number of windowed attention blocks per encoder layer as an architecture knob over a DINOv2 backbone.",
+      "location": "Where it appears",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "Number of Windows per Windowed Attention Block. Window attention restricts self-",
+      "sourceLocator": "RF-DETR Sec. 3 (tunable knobs), Fig. 3(e)",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true,
+      "note": "The searched knob is the number of windows per windowed attention block ('We can add or remove windows per block'), not the number of windowed attention blocks per encoder layer. DINOv2 backbone matches.",
+      "proposedFix": "'searches the number of windows per windowed-attention block as an architecture knob over a DINOv2 backbone'.",
+      "resolution": null
+    },
+    {
+      "id": "c076",
+      "claim": "SAM 2 adds a memory attention stack that self-attends on the current frame then cross-attends to past-frame memories.",
+      "location": "Where it appears (sam)",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "kirillov2023-sam",
+      "quoteVerified": null,
+      "note": "The cached source is SAM (2023); SAM 2 is not among the listed or related sources.",
+      "proposedFix": "Cite the SAM 2 paper (register it) or move the SAM 2 detail to the sam page where it is sourced.",
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "GQA is presented as a general attention-efficiency line in a vision-oriented page, but the source scopes it to autoregressive decoder inference and explicitly does not apply it to encoder self-attention, which is the dominant attention form in the vision models listed.",
+      "location": "Complexity and the efficiency lineage, last para",
+      "sourceQuote": "We note that GQA is not applied to the encoder",
+      "sourceLocator": "Sec. 2.2",
+      "sourceId": "ainslie2023-gqa",
+      "proposedFix": "Add that GQA targets the memory-bandwidth bottleneck of decoder inference and is not applied to encoder self-attention.",
+      "resolution": null
+    }
+  ],
+  "runNote": "Batch 7 first pass"
+}

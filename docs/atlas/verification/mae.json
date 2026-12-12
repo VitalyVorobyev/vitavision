@@ -1,0 +1,788 @@
+{
+  "slug": "mae",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "33a1adb8cdb00baaa8701eb08003c8aedf44c6b4ba45a75456ea71db08b37af6",
+  "sources": [
+    {
+      "id": "he2021-mae",
+      "cacheFile": "docs/papers/.cache/he2021-mae.txt",
+      "cacheHash": "61f46bc42fb6eb5a2a4def3f5057c532d188f6f39a3fb1f854cd0ed6bd313b13"
+    },
+    {
+      "id": "he2021-mae",
+      "cacheFile": "docs/papers/.cache/he2021-mae.html",
+      "cacheHash": "daa48d33997e375c43a192ee229612af1d8653f2c85926b16b0ffb70642a160e"
+    },
+    {
+      "id": "he2021-mae",
+      "cacheFile": "docs/papers/.cache/he2021-mae.pdf",
+      "cacheHash": "1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.txt",
+      "cacheHash": "6f00f0fd90f3f3da2945cdbb0b57968da5c14c5800e36c21bd3f836d96f2b632"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.html",
+      "cacheHash": "38433afece65ee3bcf76712d5d867efe3c6afad0e6a41dc495b38a0e4fbcf150"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.pdf",
+      "cacheHash": "8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.txt",
+      "cacheHash": "0f1be1d5737f27511355591fc9e1aca3946715bc647b2e15b12f539d499b0257"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.html",
+      "cacheHash": "f985001547df5c5d0246c0bbf0e6f2a1c1ae9d44acd72fe790a67fb067bef998"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.pdf",
+      "cacheHash": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+    },
+    {
+      "id": "kirillov2023-sam",
+      "cacheFile": "docs/papers/.cache/kirillov2023-sam.txt",
+      "cacheHash": "9b25206de5d1dda71e5243324d31705830e2128aed188f0f73235df76a732d58"
+    },
+    {
+      "id": "kirillov2023-sam",
+      "cacheFile": "docs/papers/.cache/kirillov2023-sam.pdf",
+      "cacheHash": "77992e7a518edcaf5200a750299b98f99de051066f7c1dac357e6baf8ce068bb"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 40,
+    "derived": 5,
+    "mismatch": 19,
+    "not-in-source": 2,
+    "unverifiable": 2
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "relation feeds_into sam (confidence high)",
+      "sourceQuote": "uses an MAE [46] pre-trained ViT-H [32] image encoder",
+      "sourceLocator": "SAM §5 Implementation / §3 Image encoder",
+      "sourceId": "kirillov2023-sam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "randomly mask 75 % of input patches, feed the visible 25 % through a ViT encoder",
+      "sourceQuote": "only operates on a small subset (e.g., 25%) of the full set.",
+      "sourceLocator": "§3 MAE encoder",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "lightweight ViT decoder over the full sequence (visible + shared learnable mask tokens)",
+      "sourceQuote": "shared, learned vector that indicates the presence of a miss-",
+      "sourceLocator": "§3 MAE decoder",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "reconstruct the masked patches' raw pixel values under MSE ... loss only on masked patches",
+      "sourceQuote": "the loss only on masked patches, similar to BERT [14].",
+      "sourceLocator": "§3 Reconstruction target",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "decoder is much smaller and discarded after pretraining",
+      "sourceQuote": "the decoder is discarded and the encoder is applied to uncorrupted",
+      "sourceLocator": "Fig. 1 caption",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "2.8–4.1× pretraining speedup vs full-sequence masked-ViT baselines",
+      "sourceQuote": "ViT-H 1 85.9 29.3 4.1×",
+      "sourceLocator": "Table 2",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "87.8 % ImageNet-1k top-1 with ViT-H fine-tuning",
+      "sourceQuote": "MAE IN1K 83.6 85.9 86.9 87.8",
+      "sourceLocator": "Table 3",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "high masking ratio is critical because image patches are highly redundant; NLP's 15 % would give a too-easy task",
+      "sourceQuote": "largely reduces redundancy and creates a challenging self-",
+      "sourceLocator": "§1 Introduction",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "encoder ... saving 3-4× encoder compute vs full-sequence approaches",
+      "sourceQuote": "fectively: we accelerate training (by 3× or more) and im-",
+      "sourceLocator": "Abstract",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Encoder: standard ViT-B / ViT-L / ViT-H (12 / 24 / 32 layers)",
+      "sourceQuote": "ViT-Huge 32 1280 5120 16 632M",
+      "sourceLocator": "ViT Table 1",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Decoder: 8 layers, width 512 (<10 % per-token FLOPs of the encoder)",
+      "sourceQuote": "has 9% FLOPs per token vs. ViT-L (24 blocks, 1024-d).",
+      "sourceLocator": "§4.1 Decoder design",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Training: AdamW, batch 4096, base LR 1.5e-4 (linearly scaled with batch size, cosine decay, 40-epoch warmup); weight decay 0.05; random-resized-crop + horizontal flip",
+      "sourceQuote": "rule [20]: lr = base lr×batchsize / 256.",
+      "sourceLocator": "Appendix A.1, Table 8",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "ImageNet-1k top-1 (fine-tune): ViT-B 83.6%, ViT-L 85.9%, ViT-H 86.9%, ViT-H/14 87.8% (Sec. 4.2, Table 3 / Fig. 5)",
+      "sourceQuote": "MAE IN1K 83.6 85.9 86.9 87.8",
+      "sourceLocator": "Table 3",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Linear probing (no fine-tune): ViT-L 75.8%, ViT-H 76.6% (Sec. 4.2, Fig. 5)",
+      "sourceQuote": "MAE ViT-H 632 M 76.6",
+      "sourceLocator": "Appendix B, Table 12",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Transfer to COCO detection (ViT-L Mask R-CNN backbone): box AP 53.3, mask AP 47.2 (Table 4)",
+      "sourceQuote": "MAE IN1K 50.3 53.3 44.9 47.2",
+      "sourceLocator": "Table 4",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "encoder transfers as a drop-in ViT backbone for fine-tuning on ImageNet-1k classification, COCO Mask R-CNN detection, and ADE20K UperNet segmentation",
+      "sourceQuote": "R-CNN [24] end-to-end on COCO [37]. The ViT backbone",
+      "sourceLocator": "§5 Object detection and segmentation",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "The 75 % masking ratio — far above BERT's 15 % for language",
+      "sourceQuote": "masking ratio is 15%. Our masking ratios are also much",
+      "sourceLocator": "§4.1 Masking ratio",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "encoder is a standard ViT-B (86 M params), ViT-L (307 M), or ViT-H (632 M) backbone",
+      "sourceQuote": "ViT-Large 24 1024 4096 16 307M",
+      "sourceLocator": "ViT Table 1",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Random masking: 75 % of patches selected by uniform sampling without replacement; implementation uses an index shuffle, not sparse operations",
+      "sourceQuote": "sitional embedding). Next we randomly shuffle the list of",
+      "sourceLocator": "§3 Simple implementation",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Asymmetric encoder ... no mask-token placeholders in the encoder input ... 4× shorter sequence ... no change to its block design",
+      "sourceQuote": "Masked patches are removed; no mask tokens are used.",
+      "sourceLocator": "§3 MAE encoder",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Lightweight decoder: 8 blocks, 512 — less than 10 % of the per-token FLOPs of the ViT-L encoder",
+      "sourceQuote": "has 9% FLOPs per token vs. ViT-L (24 blocks, 1024-d).",
+      "sourceLocator": "§4.1 Decoder design",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "inputs are encoded visible tokens plus a single shared learnable mask token at every masked position, each summed with its positional embedding",
+      "sourceQuote": "all tokens in this full set; without this, mask tokens would",
+      "sourceLocator": "§3 MAE decoder",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "A final linear projection maps each decoder output token to P²·3 reconstructed pixel values",
+      "sourceQuote": "ear projection whose number of output channels equals the",
+      "sourceLocator": "§3 Reconstruction target",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "target is the patch's flattened pixel vector normalised per-patch (subtract the patch mean, divide by the patch standard deviation)",
+      "sourceQuote": "ically, we compute the mean and standard deviation of all",
+      "sourceLocator": "§3 Reconstruction target",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Dataset: ImageNet-1k unlabeled (1.28 M images)",
+      "sourceQuote": "are trained on the 1.28 million training images, and evalu-",
+      "sourceLocator": "ResNet §4.1",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Schedule: 1600 epochs — accuracy improves monotonically through 1600 epochs with no saturation observed for linear probing (Fig. 7)",
+      "sourceQuote": "uration of linear probing accuracy even at 1600 epochs.",
+      "sourceLocator": "§4.1 Training schedule, Fig. 7",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Augmentation: random crop and random horizontal flip only — no colour jitter, and the method works even without augmentation",
+      "sourceQuote": "horizontal flipping). Adding color jittering degrades the re-",
+      "sourceLocator": "§4.1 Data augmentation",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Table: ViT-B/16 224 83.6; ViT-L/16 224 85.9; ViT-H/14 224 86.9; ViT-H/14 448 87.8 (Table 3, 1600-epoch pretraining)",
+      "sourceQuote": "MAE IN1K 83.6 85.9 86.9 87.8",
+      "sourceLocator": "Table 3",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "new state of the art among ImageNet-1k-only methods — prior best 87.1 % (advanced networks at 512-size input)",
+      "sourceQuote": "data, is 87.1% (512 size) [67], based on advanced networks.",
+      "sourceLocator": "§4.2",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "ViT-L without mask tokens in the encoder takes 15.4 h versus 42.4 h with mask tokens (2.8×)",
+      "sourceQuote": "ViT-L 8 84.9 15.4 2.8×",
+      "sourceLocator": "Table 2",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "measured on 128 TPU-v3 cores over 800 epochs",
+      "sourceQuote": "benchmarked in 128 TPU-v3 cores with TensorFlow. The speedup",
+      "sourceLocator": "Table 2 caption",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "ViT-L at 1600 epochs takes 31 h, compared to 36 h for MoCo v3 at only 300 epochs",
+      "sourceQuote": "is 36 hours for 300 epochs [9].",
+      "sourceLocator": "§4.2",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "75 % ... above the 20–50 % range explored in prior vision SSL",
+      "sourceQuote": "vision (20% to 50%).",
+      "sourceLocator": "§4.1 Masking ratio",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Asymmetric encoder-decoder ... Yields a 3–4× pretraining speedup vs full-sequence masked-ViT baselines that put mask tokens in the encoder (Table 2)",
+      "sourceQuote": "fectively: we accelerate training (by 3× or more) and im-",
+      "sourceLocator": "Abstract; Table 2",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "reconstructs raw pixel values directly rather than discrete tokens (BEiT's dVAE tokenization) or augmented views (DINO / SimCLR contrastive pairs)",
+      "sourceQuote": "[2] proposes to predict discrete tokens [44, 50].",
+      "sourceLocator": "§2 Related Work",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "No extra training data: ImageNet-1k unlabeled is sufficient — no JFT-300M or other large labelled corpus needed",
+      "sourceQuote": "methods that use only ImageNet-1K data. Transfer per-",
+      "sourceLocator": "Abstract",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "MAE scales more efficiently at long schedules (31 h for 1600 epochs vs 36 h for MoCo v3 at 300)",
+      "sourceQuote": "pre-training time is less than the other methods when trained",
+      "sourceLocator": "§4.2",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Sparse-token encoder requirement: natural for ViT but does not apply to convolutional encoders; MAE pretraining is not directly transferable to ResNet or other CNN backbones",
+      "sourceQuote": "decade [33]. Convolutions typically operate on regular grids",
+      "sourceLocator": "§1 Introduction (i)",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "1600-epoch schedule ... shorter schedules measurably underperform",
+      "sourceQuote": "with longer training. Indeed, we have not observed sat-",
+      "sourceLocator": "§4.1 Training schedule, Fig. 7",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "MAE features are not linearly separable at the level of contrastive-SSL methods (MoCo v3, DINO)",
+      "sourceQuote": "77.6% linear probing accuracy for the ViT-L (Figure 9).",
+      "sourceLocator": "Appendix B",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c009",
+      "claim": "224×224 → 14×14=196 patches at P=16; 49 visible tokens at 75 % masking",
+      "sourceQuote": "fine-tuning. The ViT models are B/16, L/16, H/14 [16]. The best",
+      "sourceLocator": "Table 3 caption",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true,
+      "note": "224/16 = 14, 14² = 196; 196 × 0.25 = 49; 196 − 49 = 147 mask tokens. Correct. (MAE also appends an auxiliary dummy class token to the encoder input, App. A.1, so the encoder sequence is 50.)"
+    },
+    {
+      "id": "c025",
+      "claim": "patches 16×16 px for ViT-B/L, 14×14 px for ViT-H; 196 or 256 patches total",
+      "sourceQuote": "fine-tuning. The ViT models are B/16, L/16, H/14 [16]. The best",
+      "sourceLocator": "Table 3 caption",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true,
+      "note": "224/16=14 → 196 patches; 224/14=16 → 256 patches. Correct."
+    },
+    {
+      "id": "c026",
+      "claim": "the encoder operates only on the visible 25 % of patch tokens — a 3–4× shorter sequence",
+      "sourceQuote": "only operates on a small subset (e.g., 25%) of the full set.",
+      "sourceLocator": "§3 MAE encoder",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true,
+      "note": "25 % kept means exactly 4× shorter (49 vs 196; 50 vs 197 with the dummy class token, ≈3.9×). '3–4×' is loose but not wrong; '4×' is the exact figure."
+    },
+    {
+      "id": "c036",
+      "claim": "L_MAE = 1/|M| Σ_{i∈M} ||x̂_i − x_i^norm||²₂",
+      "sourceQuote": "computes the mean squared error (MSE) between the recon-",
+      "sourceLocator": "§3 Reconstruction target",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true,
+      "note": "The paper gives no equation, only 'MSE ... computed only on masked patches'. The page's formula averages the summed squared error over masked patches; the per-element MSE is this divided by 3P². Same minimiser, so the formalisation is acceptable, but it is a per-patch sum, not literally the mean squared error."
+    },
+    {
+      "id": "c059",
+      "claim": "ADE20K UperNet mIoU 53.6 (ViT-L, Table 5) — 3.7 mIoU above supervised ImageNet-1k pretraining of the same backbone and 0.3 mIoU above BEiT",
+      "sourceQuote": "training, e.g., by 3.7 points for ViT-L. Our pixel-based MAE",
+      "sourceLocator": "§5 Semantic segmentation; Table 5",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true,
+      "note": "Table 5 ViT-L: MAE 53.6, supervised 49.9, BEiT 53.3 → +3.7 and +0.3. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c002",
+      "claim": "caution: \"SAM 2's Hiera (hierarchical ViT) is also MAE-pretrained. MAE is the SSL recipe that makes the SAM-family foundation segmenters' large encoders feasible.\"",
+      "location": "frontmatter relations[0].caution",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "supervised technique (MAE [46]), the vast majority of its",
+      "sourceLocator": "SAM §8 Discussion (Foundation models)",
+      "sourceId": "kirillov2023-sam",
+      "quoteVerified": true,
+      "note": "SAM 2/Hiera is not covered by any listed source (not-in-source). The SAM source says SAM is only initialised with MAE and that 'the vast majority of its capabilities come from large-scale supervised training', which contradicts 'MAE is the SSL recipe that makes ... large encoders feasible'.",
+      "proposedFix": "Caution: \"SAM's ViT-H image encoder is initialised from MAE pretraining; SAM's capabilities come mainly from supervised training on SA-1B.\" Drop the SAM 2 sentence unless a SAM 2 source is cited.",
+      "resolution": null
+    },
+    {
+      "id": "c012",
+      "claim": "without per-patch normalisation, transfer accuracy drops 0.5 top-1",
+      "location": "sources.notes Step 5",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "pixel (w/ norm) 85.4 73.9",
+      "sourceLocator": "Table 1d",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true,
+      "note": "The 0.5 is the ImageNet-1K fine-tuning gain of Table 1d (84.9 → 85.4, ViT-L, 800 ep), not a transfer result. Transfer differences (Table 7) are 0.5 AP box COCO ViT-L and 1.8 mIoU ADE20K ViT-L.",
+      "proposedFix": "\"without per-patch normalisation, ImageNet-1K fine-tuning accuracy drops 0.5 (Table 1d)\"",
+      "resolution": null
+    },
+    {
+      "id": "c013",
+      "claim": "Architecture details (Sec. 3 + Table 8 ablations)",
+      "location": "sources.notes Architecture details",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "Table 8. Pre-training setting.",
+      "sourceLocator": "Appendix A.1, Table 8",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true,
+      "note": "Table 8 is the pre-training hyper-parameter table; the decoder ablations are Table 1a/1b.",
+      "proposedFix": "\"(Sec. 3 + Table 1 ablations)\"",
+      "resolution": null
+    },
+    {
+      "id": "c017",
+      "claim": "2.8-4.1× wall-clock speedup vs the naive full-sequence ViT-BERT baseline (Sec. 4 \"Speedup\"; Table 6)",
+      "location": "sources.notes Training",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "Table 2. Wall-clock time of our MAE training (800 epochs),",
+      "sourceLocator": "§4.1, Table 2",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true,
+      "note": "Numbers correct but the table is Table 2 (Table 6 is iNat/Places transfer) and there is no 'Speedup' subsection; the paragraph is §4.1 'Mask token'.",
+      "proposedFix": "\"(§4.1 'Mask token'; Table 2)\"",
+      "resolution": null
+    },
+    {
+      "id": "c019",
+      "claim": "ViT-H/14 87.8% ... beats supervised JFT-300M pretraining of the same architecture without using external labelled data",
+      "location": "sources.notes Headline benchmarks",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "reaches the accuracy of 88.55% on ImageNet, 90.72% on ImageNet-ReaL, 94.55% on CIFAR-100,",
+      "sourceLocator": "ViT Abstract / Table 2 (ViT-H/14, JFT)",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true,
+      "note": "ViT-H/14 pretrained on JFT-300M reaches 88.55 % on ImageNet, above MAE's 87.8 %. MAE only says its scaling 'follows a trend similar to the JFT-300M supervised pre-training' (Fig. 8); it does not claim to beat it.",
+      "proposedFix": "\"87.8 % is the best result among methods using only ImageNet-1K data; scaling follows a trend similar to supervised JFT-300M pretraining (Fig. 8)\"",
+      "resolution": null
+    },
+    {
+      "id": "c021",
+      "claim": "Masking-ratio sweep (Fig. 5): 75% is optimal; quality drops sharply below 50%.",
+      "location": "sources.notes Headline benchmarks",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "tio of 75% is good for both linear probing and fine-tuning.",
+      "sourceLocator": "§4.1, Fig. 5",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true,
+      "note": "Fig. 5 (PDF p.4): fine-tuning peaks at 60 % (85.0) with 75 % at 84.9, and the paper says 'a wide range of masking ratios (40–80%) work well' for fine-tuning. 75 % is the linear-probing peak (73.5). The paper calls 75 % 'good', not optimal for both; the sharp drop below 50 % is a linear-probing trend only.",
+      "proposedFix": "\"75 % is best for linear probing and near-best for fine-tuning (40–80 % all work well); linear-probing accuracy falls steadily at lower ratios\"",
+      "resolution": null
+    },
+    {
+      "id": "c023",
+      "claim": "Transfer to ADE20K semantic segmentation (ViT-L UperNet backbone): mIoU 53.6 (Table 6)",
+      "location": "sources.notes Headline benchmarks",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "Table 5. ADE20K semantic segmentation (mIoU) using Uper-",
+      "sourceLocator": "Table 5",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true,
+      "note": "53.6 is correct but in Table 5 (the body correctly says Table 5); Table 6 is iNat/Places classification transfer.",
+      "proposedFix": "\"(Table 5)\"",
+      "resolution": null
+    },
+    {
+      "id": "c024",
+      "claim": "implementations[0]: official repo facebookresearch/mae @ efb2a80, pytorch, license CC-BY-NC-4.0; ships pretrained ViT-B/L/H checkpoints",
+      "location": "frontmatter implementations; # Implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "No cached source covers the repo, commit, framework or licence. The paper only says 'We will release code along with the specific configurations' (A.3) and its timings were run in TensorFlow on TPU.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c029",
+      "claim": "Decoder output: reconstructed pixel values for masked patches only.",
+      "location": "# Architecture, Family & shape",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "As no loss is computed on visible patches, the model output on visible patches is qualitatively worse.",
+      "sourceLocator": "Fig. 2 footnote",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true,
+      "note": "The decoder outputs a pixel vector for every token (its output 'is reshaped to form a reconstructed image'); only the loss is restricted to masked patches. The page's own code returns [B, N, P*P*3] for all positions.",
+      "proposedFix": "\"Decoder output: reconstructed pixels at all positions; the loss uses only the masked ones.\"",
+      "resolution": null
+    },
+    {
+      "id": "c038",
+      "claim": "Per-patch normalisation is essential: omitting it reduces transfer accuracy by approximately 0.5 % top-1.",
+      "location": "definition block",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "ing normalized pixels as the reconstruction target improves",
+      "sourceLocator": "§3 Reconstruction target; Table 1d",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true,
+      "note": "The paper calls normalised pixels a 'variant' that 'improves representation quality'; all Table 1 ablations use unnormalised pixels as the default and still reach 84.9. The 0.5 is ImageNet-1K fine-tuning (Table 1d 84.9 → 85.4), not transfer.",
+      "proposedFix": "\"Per-patch normalisation improves accuracy: unnormalised targets give 0.5 lower ImageNet-1K fine-tuning accuracy (Table 1d).\"",
+      "resolution": null
+    },
+    {
+      "id": "c039",
+      "claim": "mae_forward code: mask tokens + pos_embed, then scatter of encoded visible tokens; same D for encoder output, mask_token and decoder input",
+      "location": "# Architecture code block",
+      "verdict": "mismatch",
+      "category": "code",
+      "sourceQuote": "ferent width, we adopt a linear projection layer after the",
+      "sourceLocator": "Appendix A.1 ViT architecture",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true,
+      "note": "Traced by hand: (1) `full = mask_token + pos_embed` then `full.scatter(..., encoded)` overwrites the visible positions, so the encoded visible tokens enter the decoder without the decoder positional embedding; the paper adds positional embeddings to all tokens of the full set ('The decoder is applied to this full list (with positional embeddings added)'), as does the page's own prose. (2) The code feeds encoder width D straight into the decoder and uses one `pos_embed` [1,N,D] for both; the paper uses a linear projection after the encoder because the encoder (e.g. 1024-d) and decoder (512-d) widths differ. Masking (argsort of uniform noise, n_keep=49) and the output shape are correct.",
+      "proposedFix": "Project `encoded` to decoder width with a Linear layer, scatter it into `mask_token.expand(B, N, D_dec)`, then add a decoder `pos_embed_dec` to the whole sequence.",
+      "resolution": null
+    },
+    {
+      "id": "c045",
+      "claim": "decoder ... approximately 25 M params",
+      "location": "# Complexity",
+      "verdict": "not-in-source",
+      "category": "constant",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "No listed source states the decoder parameter count. 8 blocks × 12·512² ≈ 25.2 M assumes an MLP ratio of 4, which the paper does not state.",
+      "proposedFix": "Remove, or mark it as an estimate assuming standard ViT blocks with MLP ratio 4.",
+      "resolution": null
+    },
+    {
+      "id": "c046",
+      "claim": "Pretraining wall-clock is 2.8–4.1× faster than naive full-sequence masked-ViT baselines at equivalent quality (Table 2)",
+      "location": "# Complexity; Strengths ('at equal quality')",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "ViT-L, w/ [M] 8 84.2 42.4 -",
+      "sourceLocator": "Table 2",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true,
+      "note": "The baseline with mask tokens in the encoder is not of equivalent quality: it is less accurate (84.2 vs 84.9 ft, 59.6 vs 73.5 lin in Table 1c), and the ViT-H baseline has no accuracy (estimated from 10 epochs). The speedup is at better quality, not equal.",
+      "proposedFix": "Drop 'at equivalent/equal quality', or say 'while also being more accurate (Table 1c)'.",
+      "resolution": null
+    },
+    {
+      "id": "c048",
+      "claim": "ViT-H at 29.3 h versus an estimated 119.6 h (4.1×)",
+      "location": "# Complexity",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "ViT-H 1 85.9 29.3 4.1×",
+      "sourceLocator": "Table 2",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true,
+      "note": "29.3 h / 4.1× is ViT-H with a 1-block decoder; with the default 8-block decoder (which the preceding sentence calls the single fixed configuration) ViT-H takes 34.5 h, 3.5×.",
+      "proposedFix": "\"ViT-H 34.5 h (3.5×) with the 8-block decoder, or 29.3 h (4.1×) with a 1-block decoder, versus an estimated 119.6 h\"",
+      "resolution": null
+    },
+    {
+      "id": "c052",
+      "claim": "masking-ratio sweep (Fig. 5, ViT-L, 800 epochs) shows 75 % is optimal for both fine-tuning and linear probing",
+      "location": "# Assessment Novelty",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "tio of 75% is good for both linear probing and fine-tuning.",
+      "sourceLocator": "§4.1, Fig. 5",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true,
+      "note": "Fig. 5 (PDF p.4) fine-tuning: 60 % gives 85.0, 75 % gives 84.9; paper says 75 % is 'good' for both and 40–80 % all work for fine-tuning. Optimal only for linear probing.",
+      "proposedFix": "\"75 % is best for linear probing and within 0.1 of the best fine-tuning ratio\"",
+      "resolution": null
+    },
+    {
+      "id": "c053",
+      "claim": "the linear-probe gap from 50 % to 75 % is approximately 8 %",
+      "location": "# Assessment Novelty",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "abstract level. This design can yield up to 8% improvement",
+      "sourceLocator": "Fig. 5 (PDF p.4); §4.1 Decoder design",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true,
+      "note": "Fig. 5 linear probing: 50 % → 69.9, 75 % → 73.5, a 3.6-point gap. The '8 %' in the paper is the decoder-depth effect on linear probing (Table 1a), not the masking ratio.",
+      "proposedFix": "\"from 50 % to 75 % approximately 3.6 points (69.9 → 73.5)\"",
+      "resolution": null
+    },
+    {
+      "id": "c054",
+      "claim": "from no masking to 75 % approximately 20 % (54.6 % → 73.5 %)",
+      "location": "# Assessment Novelty",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "sweet point: the accuracy gap is up to ∼20% (54.6% vs.",
+      "sourceLocator": "§4.1 Masking ratio, Fig. 5",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true,
+      "note": "54.6 % is at a 10 % masking ratio, the lowest ratio tested; there is no no-masking point in Fig. 5.",
+      "proposedFix": "\"from 10 % masking to 75 % approximately 19 points (54.6 % → 73.5 %)\"",
+      "resolution": null
+    },
+    {
+      "id": "c057",
+      "claim": "Per-patch normalisation (subtract mean, divide by standard deviation) is necessary; unnormalized pixel targets reduce fine-tuning accuracy by approximately 0.5 %",
+      "location": "# Assessment Novelty",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "pixel (w/ norm) 85.4 73.9",
+      "sourceLocator": "Table 1d",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true,
+      "note": "The 0.5 fine-tuning drop matches Table 1d (85.4 vs 84.9), but 'necessary' overstates it: unnormalised pixels are the default target of every Table 1 ablation and the paper only says normalisation 'improves representation quality'.",
+      "proposedFix": "Replace 'is necessary' with 'improves accuracy'.",
+      "resolution": null
+    },
+    {
+      "id": "c061",
+      "claim": "The asymmetric encoder-decoder generalises beyond MAE: SAM v1's ViT-H image encoder is MAE-pretrained",
+      "location": "# Assessment Strengths",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "uses an MAE [46] pre-trained ViT-H [32] image encoder",
+      "sourceLocator": "SAM §5 Implementation",
+      "sourceId": "kirillov2023-sam",
+      "quoteVerified": true,
+      "note": "SAM supports only that its ViT-H encoder is initialised from MAE pretraining; SAM does not reuse the asymmetric encoder-decoder design (the MAE decoder is discarded). 'Generalises beyond MAE' misdescribes what SAM inherits.",
+      "proposedFix": "\"MAE-pretrained encoders are reused downstream: SAM's ViT-H image encoder is initialised from MAE.\"",
+      "resolution": null
+    },
+    {
+      "id": "c062",
+      "claim": "SAM 2's Hiera (hierarchical ViT) backbone is also MAE-pretrained, making MAE the de-facto SSL recipe for vision foundation models",
+      "location": "# Assessment Strengths",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "No listed source covers SAM 2 / Hiera. 'De-facto SSL recipe for vision foundation models' is an unsupported generalisation; SAM itself says its capabilities come mainly from supervised training.",
+      "proposedFix": "Remove, or cite a SAM 2 source for the Hiera claim and drop 'de-facto'.",
+      "resolution": null
+    },
+    {
+      "id": "c063",
+      "claim": "CC-BY-NC-4.0 license: official code and pretrained weights restricted to research and non-commercial use",
+      "location": "# Assessment Limitations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "No cached source covers the repo licence.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c064",
+      "claim": "SAM v1's ViT-H weights and other Meta-released MAE-pretrained checkpoints inherit this constraint unless Meta separately re-released the trained weights under a permissive licence",
+      "location": "# Assessment Limitations",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "open license (Apache 2.0) at https://segment-anything.com.",
+      "sourceLocator": "SAM §1 Release",
+      "sourceId": "kirillov2023-sam",
+      "quoteVerified": true,
+      "note": "SAM states it is released 'under a permissive open license (Apache 2.0)', so SAM v1 weights do not carry the NC constraint; presenting SAM as an example of inherited NC restriction misleads.",
+      "proposedFix": "Drop SAM from this sentence or say SAM was released under Apache 2.0.",
+      "resolution": null
+    },
+    {
+      "id": "c067",
+      "claim": "ViT-L linear probe 73.5 % versus fine-tune 85.9 % (Table 1)",
+      "location": "# Assessment Limitations",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "not specified, the default is: the decoder has depth 8 and width 512, the reconstruction target is unnormalized pixels, the data augmentation",
+      "sourceLocator": "Table 1 caption; Table 3; Table 12",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true,
+      "note": "The two numbers come from different settings: 73.5 is the Table 1 default (800 ep, unnormalised pixels; its fine-tune is 84.9), 85.9 is Table 3 (1600 ep, normalised pixels; its linear probe is 75.8, Table 12). Neither pair is 73.5 vs 85.9.",
+      "proposedFix": "\"ViT-L linear probe 75.8 % versus fine-tune 85.9 % (Tables 12 and 3)\"",
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The page mixes results from two different settings without saying so: Table 1 / Fig. 5 / Fig. 7 ablations use 800-epoch pretraining with unnormalised pixel targets, while the headline Table 3–5 results use 1600 epochs with normalised pixels. This is what produces the mismatched 73.5 vs 85.9 pairing and the 'normalisation is essential' framing.",
+      "location": "# Architecture Training / # Assessment",
+      "sourceQuote": "reconstructs normalized pixels and is pre-trained for 1600 epochs.",
+      "sourceLocator": "Table 3 caption; Table 1 caption",
+      "sourceId": "he2021-mae",
+      "proposedFix": "State once that ablation numbers are 800-epoch / unnormalised-target and headline numbers are 1600-epoch / normalised-target.",
+      "resolution": null
+    },
+    {
+      "id": "o002",
+      "description": "The 4.1× (and 3.7×) speedups need a 1-block decoder; with the default 8-block decoder the speedup is 2.8× (ViT-L) and 3.5× (ViT-H). The page pairs the top speedup with the 8-block decoder.",
+      "location": "# Complexity",
+      "sourceQuote": "for a smaller decoder (1-block), a larger encoder (ViT-H),",
+      "sourceLocator": "§4.1 Mask token",
+      "sourceId": "he2021-mae",
+      "proposedFix": "Attribute the upper end of the range to the 1-block decoder / ViT-H configuration.",
+      "resolution": null
+    }
+  ],
+  "runNote": "Batch 7 first pass"
+}

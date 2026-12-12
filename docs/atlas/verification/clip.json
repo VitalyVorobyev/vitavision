@@ -1,0 +1,891 @@
+{
+  "slug": "clip",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "d14f23b96c334a31c89efb0ed39f1c5f88ab13d4068c3cc77eabc5afa7dfa532",
+  "sources": [
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.txt",
+      "cacheHash": "39dd980739af5cb652edef0b4f00113ca089a9e07ebde0266d49ae430d9c4ef7"
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.html",
+      "cacheHash": "eb72e74d9b2b554d4c32e202b872e01945e720f3f0f1e6bd8dd945ed159ee035"
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.pdf",
+      "cacheHash": "6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.txt",
+      "cacheHash": "6f00f0fd90f3f3da2945cdbb0b57968da5c14c5800e36c21bd3f836d96f2b632"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.html",
+      "cacheHash": "38433afece65ee3bcf76712d5d867efe3c6afad0e6a41dc495b38a0e4fbcf150"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.pdf",
+      "cacheHash": "8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6"
+    },
+    {
+      "id": "chen2020-simclr",
+      "cacheFile": "docs/papers/.cache/chen2020-simclr.txt",
+      "cacheHash": "568b320cfe898db85b402334f9b308b12022bc20fb698fda4eb315822846f6b9"
+    },
+    {
+      "id": "chen2020-simclr",
+      "cacheFile": "docs/papers/.cache/chen2020-simclr.html",
+      "cacheHash": "013485bea1105fade95b992f805f08e291b5b4e4f87a3fa357b4fdf3249dd0ba"
+    },
+    {
+      "id": "chen2020-simclr",
+      "cacheFile": "docs/papers/.cache/chen2020-simclr.pdf",
+      "cacheHash": "e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.txt",
+      "cacheHash": "39492f106201fc1faebe7b4253e1cc733824deb04a00bd630ca88079d7d9db0e"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.html",
+      "cacheHash": "7942eafba1efe8c7ba263eb633da731450a38b8f9de77216392d361c66fa8ce6"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.pdf",
+      "cacheHash": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91"
+    },
+    {
+      "id": "kirillov2023-sam",
+      "cacheFile": "docs/papers/.cache/kirillov2023-sam.txt",
+      "cacheHash": "9b25206de5d1dda71e5243324d31705830e2128aed188f0f73235df76a732d58",
+      "reason": "partial_cache: The cache has the main paper only (859 lines, ends at references). Appendix §E.5 on the text-prompt implementation is missing, so 'frozen' cannot be checked directly."
+    },
+    {
+      "id": "kirillov2023-sam",
+      "cacheFile": "docs/papers/.cache/kirillov2023-sam.pdf",
+      "cacheHash": "77992e7a518edcaf5200a750299b98f99de051066f7c1dac357e6baf8ce068bb",
+      "reason": "partial_cache: The cache has the main paper only (859 lines, ends at references). Appendix §E.5 on the text-prompt implementation is missing, so 'frozen' cannot be checked directly."
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 81,
+    "derived": 1,
+    "mismatch": 6,
+    "not-in-source": 1,
+    "unverifiable": 2
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Contrastive image–text pretraining on 400M web pairs",
+      "sourceQuote": "we constructed a new dataset of 400 million (image,",
+      "sourceLocator": "§2.2",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Supervised pre-training predicts a fixed set of category identifiers, which caps a model's usable vocabulary",
+      "sourceQuote": "trained to predict a fixed set of predetermined",
+      "sourceLocator": "Abstract",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Training consumes (image, text) pairs scraped from the public internet, with no per-image class label at any point.",
+      "sourceQuote": "CLIP jointly trains an image encoder and a text encoder to predict the correct pairings of a batch of (image, text) training",
+      "sourceLocator": "Figure 1 caption",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "The training corpus, WIT (\"WebImageText\"), is 400 million (image, text) pairs.",
+      "sourceQuote": "refer to this dataset as WIT for WebImageText.",
+      "sourceLocator": "§2.2",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "a list of 500,000 search terms",
+      "sourceQuote": "one of a set of 500,000 queries.",
+      "sourceLocator": "§2.2",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "all words occurring at least 100 times in English Wikipedia",
+      "sourceQuote": "The base query list is all words occurring at least 100 times in",
+      "sourceLocator": "§2.2 footnote 1",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "augmented with high-PMI bigrams, popular Wikipedia article titles, and WordNet synsets",
+      "sourceQuote": "WordNet synsets not already in the query list are added.",
+      "sourceLocator": "§2.2 footnote 1",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "each query capped at 20,000 pairs for approximate class balance",
+      "sourceQuote": "balance the results by including up to 20,000 (image, text)",
+      "sourceLocator": "§2.2",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "MS-COCO and Visual Genome hold ≈100K photos each",
+      "sourceQuote": "are small by modern standards with approximately 100,000",
+      "sourceLocator": "§2.2",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "filtered YFCC100M ≈15M",
+      "sourceQuote": "shrunk by a factor of 6 to only 15 million photos. This is",
+      "sourceLocator": "§2.2",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "At test time the text encoder is repurposed as a hypernetwork that synthesizes the weights of a zero-shot linear classifier from a list of class-name strings",
+      "sourceQuote": "hypernetwork (Ha et al., 2016) which generates the weights",
+      "sourceLocator": "§3.1.2",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Zero-shot ImageNet accuracy reaches 76.2%, matching the accuracy of the original ResNet-50 without using any of the 1.28 million training examples",
+      "sourceQuote": "of concept 11.5% to 76.2% and matches the performance",
+      "sourceLocator": "§3.1.3",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "That transformer language model — 63M parameters, already using 2x the compute of its ResNet-50 image encoder",
+      "sourceQuote": "already uses twice the compute of its ResNet-50 image",
+      "sourceLocator": "§2.3",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "learned to recognize ImageNet classes 3x slower than a simpler baseline predicting a bag-of-words encoding",
+      "sourceQuote": "encoder, learns to recognize ImageNet classes three times",
+      "sourceLocator": "§2.3, Figure 2",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Swapping the bag-of-words predictive objective for the contrastive objective gave a further 4x efficiency improvement",
+      "sourceQuote": "and observed a further 4x efficiency improvement in the rate",
+      "sourceLocator": "§2.3",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "The paper states these two ratios separately and does not compose them.",
+      "sourceQuote": "improves efficiency another 4x.",
+      "sourceLocator": "Figure 2 caption",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "predicting the exact words of a caption is unnecessarily hard given the variety of text co-occurring with an image",
+      "sourceQuote": "This is a difficult task due to the wide variety of descriptions,",
+      "sourceLocator": "§2.3",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "There is no cross-modal fusion module — the only interaction between the modalities is a dot product in the learned joint space.",
+      "sourceQuote": "single dot product in a learned joint embedding space. We",
+      "sourceLocator": "§8 Related Work",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "modified ResNet-50 base: ResNet-D stem and downsampling improvements, antialiased rect-2 blur pooling, global average pooling replaced by attention pooling — a single layer of transformer-style multi-head QKV attention whose query is conditioned on the global-average-pooled image representation",
+      "sourceQuote": "D improvements from He et al. (2019) and the antialiased",
+      "sourceLocator": "§2.4",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "ViT followed closely, with an extra layer normalization applied to the combined patch and position embeddings before the transformer and a different initialization scheme",
+      "sourceQuote": "an additional layer normalization to the combined patch",
+      "sourceLocator": "§2.4",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "RN50x4, RN50x16, RN50x64: ~4x/16x/64x RN50 compute, allocating additional compute equally to width, depth, and resolution",
+      "sourceQuote": "and use approximately 4x, 16x, and 64x the compute of a",
+      "sourceLocator": "§2.5 / §2.4",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "ViT-B/32, ViT-B/16, ViT-L/14 trained alongside the ResNets",
+      "sourceQuote": "train a ViT-B/32, a ViT-B/16, and a ViT-L/14. We train all",
+      "sourceLocator": "§2.5",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "ViT-L/14@336px: ViT-L/14 fine-tuned for one epoch at 336px input; the default \"CLIP\" model",
+      "sourceQuote": "all results reported in this paper as “CLIP” use this model",
+      "sourceLocator": "§2.5; §3.2",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Text encoder: Transformer with GPT-2-style architecture modifications, base size 63M parameters, 12 layers, 512-wide, 8 attention heads",
+      "sourceQuote": "layer 512-wide model with 8 attention heads. The trans-",
+      "sourceLocator": "§2.4",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "lower-cased byte-pair-encoded text with a 49,152-token vocabulary, max sequence length capped at 76, bracketed with [SOS] and [EOS]",
+      "sourceQuote": "sequence length was capped at 76. The text sequence is",
+      "sourceLocator": "§2.4",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "The highest-layer activation at the [EOS] position is the text feature; it is layer-normalized, then linearly projected.",
+      "sourceQuote": "which is layer normalized and then linearly projected into",
+      "sourceLocator": "§2.4",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Masked self-attention is used rather than bidirectional attention, preserving the option of adding a language-modeling objective later.",
+      "sourceQuote": "modeling as an auxiliary objective, though exploration of",
+      "sourceLocator": "§2.4",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Only the width of the text encoder is scaled with model size; depth is not scaled, because performance is less sensitive to text-encoder capacity.",
+      "sourceQuote": "only scale the width of the model to be proportional to the",
+      "sourceLocator": "§2.4",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "I_e = ℓ2(I_f W_i), T_e = ℓ2(T_f W_t); single linear projection, no non-linear projection head",
+      "sourceQuote": "I_e = l2_normalize(np.dot(I_f, W_i), axis=1)",
+      "sourceLocator": "Figure 3",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "SimCLR's 2-layer MLP projection head outperforms a linear one by +3% and a no-head identity by >10% top-1 under linear evaluation",
+      "sourceQuote": "nonlinear projection is better than a linear projection (+3%),",
+      "sourceLocator": "SimCLR §4.2",
+      "sourceId": "chen2020-simclr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "CLIP reports no efficiency difference between linear and non-linear projections in its own ablation, and speculates that non-linear projections may be co-adapted with image-only self-supervised methods",
+      "sourceQuote": "We did not notice a difference in training efficiency between",
+      "sourceLocator": "§2.3",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Image augmentation is likewise reduced to a single random square crop from a resized image.",
+      "sourceQuote": "crop from resized images is the only data augmentation",
+      "sourceLocator": "§2.3",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Given a minibatch of N pairs, the model predicts which N of the N×N possible pairings co-occurred; cross-entropy along both axes, averaged",
+      "sourceQuote": "predict which of the N × N possible (image, text) pairings",
+      "sourceLocator": "§2.3",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "logits = I_e T_e^T exp(t), L = ½(L_i + L_t)",
+      "sourceQuote": "logits = np.dot(I_e, T_e.T) * np.exp(t)",
+      "sourceLocator": "Figure 3",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "temperature t is a learned, log-parameterized scalar initialized to the equivalent of τ0 = 0.07 and clipped so the logits are never scaled by more than 100, found necessary to prevent training instability",
+      "sourceQuote": "τ was initialized to the equivalent of 0.07 from (Wu et al.,",
+      "sourceLocator": "§2.5",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Code snippet: logits = I_e @ T_e.T * exp(t); labels = arange(N); loss_i = cross_entropy(logits, labels, axis=0); loss_t = ... axis=1; loss = (loss_i + loss_t)/2",
+      "sourceQuote": "loss_i = cross_entropy_loss(logits, labels, axis=0)",
+      "sourceLocator": "Figure 3",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "The objective is not claimed as novel: multi-class N-pair loss, popularized as InfoNCE, adapted to (text, image) contrastive learning by prior medical-imaging work",
+      "sourceQuote": "area of deep metric learning as the multi-class N-pair loss",
+      "sourceLocator": "§2.3",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Five ResNets and three ViTs are trained for 32 epochs each with Adam, decoupled weight decay on all non-gain/bias weights, and a cosine learning-rate schedule",
+      "sourceQuote": "We train a series of 5 ResNets and 3 Vision Transformers.",
+      "sourceLocator": "§2.5",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Minibatch size is 32,768.",
+      "sourceQuote": "stability. We use a very large minibatch size of 32,768.",
+      "sourceLocator": "§2.5",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "image-only contrastive pre-training, where a batch of 8192 yields 16382 negative examples per positive pair",
+      "sourceQuote": "of 8192 gives us 16382 negative examples per positive pair",
+      "sourceLocator": "SimCLR §2.2",
+      "sourceId": "chen2020-simclr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "mixed precision, gradient checkpointing, half-precision Adam statistics, half-precision stochastically-rounded text-encoder weights, and sharded pairwise-similarity computation",
+      "sourceQuote": "half-precision Adam statistics",
+      "sourceLocator": "§2.5",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "RN50x64 took 18 days on 592 V100 GPUs; the largest ViT, ViT-L/14, took 12 days on 256 V100 GPUs",
+      "sourceQuote": "RN50x64, took 18 days to train on 592 V100 GPUs while",
+      "sourceLocator": "§2.5",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Every pre-training step can be read as optimizing a randomly created proxy dataset containing 1 example per class and 32,768 total classes.",
+      "sourceQuote": "example per class and has 32,768 total classes defined via",
+      "sourceLocator": "§3.1.2",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "The prediction layer is a multinomial logistic regression classifier with L2-normalized inputs, L2-normalized weights, no bias, and temperature scaling.",
+      "sourceQuote": "L2-normalized inputs, L2-normalized weights, no bias, and",
+      "sourceLocator": "§3.1.2",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "The synthesized classifier is cached once per dataset and reused across predictions.",
+      "sourceQuote": "cache the zero-shot classifier once it has been computed by",
+      "sourceLocator": "§3.1.2",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Embedding class names in the template `A photo of a {label}.` improves ImageNet accuracy by 1.3%",
+      "sourceQuote": "accuracy on ImageNet by 1.3%.",
+      "sourceLocator": "§3.1.4",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Task-specific customization: `{label}, a type of pet` for Oxford-IIIT Pets, `a type of food` for Food101, `a satellite photo of a {label}` for satellite imagery, quoted text for OCR tasks",
+      "sourceQuote": "specifying a type of food and on FGVC Aircraft a type of",
+      "sourceLocator": "§3.1.4",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Prompt-generated classifiers are ensembled in embedding space rather than probability space, so amortized inference cost is that of a single classifier",
+      "sourceQuote": "ensemble over the embedding space instead of probability",
+      "sourceLocator": "§3.1.4",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "On ImageNet, ensembling 80 different context prompts adds 3.5% over the single default prompt.",
+      "sourceQuote": "performance by an additional 3.5% over the single default",
+      "sourceLocator": "§3.1.4",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Several datasets in their released form omit a class-name mapping entirely, preventing zero-shot transfer.",
+      "sourceQuote": "in their released versions preventing zero-shot transfer en-",
+      "sourceLocator": "§3.1.4",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Code and pre-trained weights are released by the authors",
+      "sourceQuote": "release our code and pre-trained model weights at",
+      "sourceLocator": "Abstract",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "OpenCLIP-trained checkpoints are the text-supervised reference points against which later image-only backbones are benchmarked",
+      "sourceQuote": "this section, we report OpenCLIP-G as a reference for weakly-supervised models.",
+      "sourceLocator": "DINOv2 §7.1",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "the claim is that predicting which caption goes with which image is an efficient and scalable way to learn state-of-the-art image representations from scratch",
+      "sourceQuote": "age is an efficient and scalable way to learn SOTA",
+      "sourceLocator": "Abstract",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Evaluation spans over 30 existing computer vision datasets covering OCR, video action recognition, geo-localization, and fine-grained classification.",
+      "sourceQuote": "ing on over 30 different existing computer vi-",
+      "sourceLocator": "Abstract",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Across 7 natural-distribution-shift datasets, a ResNet-101 makes 5x as many errors as on the ImageNet validation set.",
+      "sourceQuote": "A ResNet-101 makes 5 times as many mistakes when eval-",
+      "sourceLocator": "§3.3",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Fitting a supervised linear probe on CLIP features raises ImageNet accuracy by 9.2% to 85.4%",
+      "sourceQuote": "accuracy by 9.2% to 85.4% overall, and ties the accuracy",
+      "sourceLocator": "§3.3",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Zero-shot ImageNet 76.2% … top-5 accuracy ≈95%",
+      "sourceQuote": "95% top-5 accuracy, matching Inception-V4 (Szegedy et al.,",
+      "sourceLocator": "§3.1.3",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "aYahoo 72.4 → 98.4, ImageNet 11.5 → 76.2, SUN 23.0 → 58.5",
+      "sourceQuote": "Visual N-Grams          72.4          11.5        23.0",
+      "sourceLocator": "Table 1",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "zero-shot CLIP beats a fully-supervised logistic-regression classifier on canonical ResNet-50 features on 16/27, with a margin above 20% on Stanford Cars and Food101",
+      "sourceQuote": "on ResNet-50 features by over 20% while on two others,",
+      "sourceLocator": "§3.1.5, Figure 5",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "99.3% on STL10, and gains of +14.5% on Kinetics700 and +7.7% on UCF101",
+      "sourceQuote": "CLIP achieves 99.3% overall which appears to be a new",
+      "sourceLocator": "§3.1.5",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "best model beats the best prior model by +2.6% average on the 12-dataset Kornblith suite and +5% on the 27-dataset suite, winning on 21/27, with +14.7% on GTSRB",
+      "sourceQuote": "previous systems increases from 2.6% to 5%. We also find",
+      "sourceLocator": "§3.2",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "CLIP ViTs are ~3x more compute-efficient than CLIP ResNets.",
+      "sourceQuote": "about 3x more compute efficient than CLIP ResNets, which",
+      "sourceLocator": "§3.2",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "half of the evaluated datasets need fewer than 5 labeled examples per class to match zero-shot (median 5.4); on ImageNet zero-shot matches a 16-shot linear classifier on the same features",
+      "sourceQuote": "zero-shot CLIP matches the performance of a 16-shot linear",
+      "sourceLocator": "§3.1.5, Figure 7",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Transfer performance is a smoothly predictable function of compute — a log-log linear trend across a 44x compute range spanning the five ResNet CLIP models.",
+      "sourceQuote": "across a 44x increase in model compute. While the overall",
+      "sourceLocator": "§3.1.5, Figure 9",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "per-dataset custom zero-shot classifiers rather than pooled ImageNet-class predictions improve average effective robustness by an additional 5%, and ObjectNet accuracy by +2.3%",
+      "sourceQuote": "bustness by 5% but is concentrated in large improvements",
+      "sourceLocator": "§3.3",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Zero-shot CLIP trails a ResNet-50 linear-probe baseline by more than 10% on Flowers102 and FGVCAircraft, and is weak on EuroSAT, RESISC45, PatchCamelyon, CLEVRCounts, GTSRB, KITTI Distance — several of which non-expert humans handle reasonably well",
+      "sourceQuote": "classification (EuroSAT and RESISC45), lymph node tumor",
+      "sourceLocator": "§3.1.5",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Zero-shot MNIST accuracy is 88%, below logistic regression on raw pixels; near-duplicate and semantic nearest-neighbour retrieval finds almost no MNIST-like images in WIT",
+      "sourceQuote": "However, CLIP only achieves 88% accu-",
+      "sourceLocator": "§6 Limitations",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "CLIP does little to address brittle generalization, and instead relies on pre-training breadth making most evaluation data effectively in-distribution",
+      "sourceQuote": "This suggests CLIP does little to address the underlying",
+      "sourceLocator": "§6",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "zero-shot underperforms a fully-supervised linear classifier on the same features by 10% to 25%; only 5/27 come within 3 points, all where both exceed 90%",
+      "sourceQuote": "pervised classifiers by 10% to 25%, suggesting that there is",
+      "sourceLocator": "§3.1.5, Figure 8",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "around a 1000x increase in compute is required for zero-shot CLIP to reach overall state-of-the-art performance, infeasible on 2021 hardware",
+      "sourceQuote": "tinued improvement, we estimate around a 1000x increase",
+      "sourceLocator": "§6",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "at one image per second, iterating the 12.8 billion images seen over 32 epochs would take 405 years",
+      "sourceQuote": "it would take 405 years to iterate through the 12.8 billion",
+      "sourceLocator": "§6",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Fitting a linear classifier on a few labeled examples initially underperforms the zero-shot classifier, surpassing it only around 4-shot on average.",
+      "sourceQuote": "that zero-shot CLIP matches the performance of 4-shot lo-",
+      "sourceLocator": "§3.1.5, Figure 6",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "WIT is scraped from the public internet without curation for representational balance; a dedicated section on bias probes; development repeatedly queried full validation sets",
+      "sourceQuote": "These image-text pairs are unfiltered and uncurated and",
+      "sourceLocator": "§6, §7.1",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "The zero-shot classifier can only choose among a supplied list of text candidates. Open-ended generative output is outside its interface.",
+      "sourceQuote": "to choosing from only those concepts in a given zero-shot",
+      "sourceLocator": "§6",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "dinov2 takes the opposite position on the supervision source: no text, no captions, discriminative self-distillation on curated images alone",
+      "sourceQuote": "An alternative to text-guided pretraining is self-supervised learning",
+      "sourceLocator": "DINOv2 §1",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "iNaturalist-2021 85.7%, +9.7% versus OpenCLIP-G",
+      "sourceQuote": "(+8.6% and +9.7% for 2018 and 2021 respectively)",
+      "sourceLocator": "DINOv2 §7.2, Table 7",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "DINOv2 leads … on dense pixel-level tasks",
+      "sourceQuote": "benchmarks at image and pixel levels.",
+      "sourceLocator": "DINOv2 Abstract",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "The capability CLIP retains and image-only backbones cannot supply is text-conditioned inference: zero-shot text-image matching requires a jointly trained text encoder.",
+      "sourceQuote": "representation to language which enables flexible zero-shot",
+      "sourceLocator": "§2.1",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "The frozen CLIP text encoder appears in exactly that role inside sam, as the free-form-text path of its prompt encoder.",
+      "sourceQuote": "with an off-the-shelf text encoder from CLIP [80]. Dense",
+      "sourceLocator": "SAM §3 Prompt encoder",
+      "sourceId": "kirillov2023-sam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "relation feeds_into sam (confidence medium); caution: SAM's prompt encoder uses a frozen CLIP text encoder for free-form text prompts — a proof-of-concept path in SAM v1, not its primary interface",
+      "sourceQuote": "Approach. This experiment is a proof-of-concept of",
+      "sourceLocator": "SAM §6.2 (and §3 Prompt encoder)",
+      "sourceId": "kirillov2023-sam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "relation compared_with dinov2 (confidence high); caution: Opposite supervision … converge on image-level benchmarks; DINOv2 leads on dense/retrieval tasks, CLIP alone offers text-conditioned inference",
+      "sourceQuote": "petitive with state-of-the-art open-source weakly supervised models",
+      "sourceLocator": "DINOv2 §7.1, Table 4",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c064",
+      "claim": "but decreases accuracy under shift on 4 of 7 datasets (-4.7% ImageNet-R, -3.8% ObjectNet, -2.8% ImageNet-Sketch, -1.9% ImageNet-A)",
+      "sourceQuote": "ImageNet-R, 3.8% on ObjectNet, 2.8% on ImageNet Sketch,",
+      "sourceLocator": "§3.3",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true,
+      "note": "Source: decreases of 4.7/3.8/2.8/1.9 on ImageNet-R/ObjectNet/Sketch/A; ImageNetV2 increases; changes on Youtube-BB and ImageNet Vid are insignificant. 4 of 7 decreases is correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c002",
+      "claim": "with unmatched robustness under distribution shift",
+      "location": "frontmatter summary",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "radford2021-clip",
+      "quoteVerified": null,
+      "note": "The paper says zero-shot CLIP is 'much more robust to distribution shift than standard ImageNet models' and shrinks the robustness gap 'by up to 75%' (Fig. 13); it never claims the robustness is unmatched, and the gain largely disappears once a supervised linear probe is fitted (Fig. 14).",
+      "proposedFix": "Replace 'unmatched robustness' with 'much higher effective robustness than equal-accuracy ImageNet models'.",
+      "resolution": null
+    },
+    {
+      "id": "c038",
+      "claim": "Code comments: axis=0 loss is the 'image -> text direction', axis=1 loss is the 'text -> image direction'",
+      "location": "Objective, code block comments",
+      "verdict": "mismatch",
+      "category": "code",
+      "sourceQuote": "loss_i = cross_entropy_loss(logits, labels, axis=0)",
+      "sourceLocator": "Figure 3",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true,
+      "note": "The paper gives no direction labels. logits[i, j] = image i · text j. With numpy axis semantics, cross-entropy along axis=0 normalises over images for each text column (given text j, pick its image) = text→image; axis=1 normalises over texts for each image = image→text. The page's comments are swapped relative to its own indexing.",
+      "proposedFix": "Swap the comments (axis=0: text -> image, i.e. softmax over images; axis=1: image -> text), or drop the direction comments.",
+      "resolution": null
+    },
+    {
+      "id": "c049",
+      "claim": "The default template's gain comes from closing the single-word vs full-sentence distribution gap 'and helping resolve polysemy' (boxer, crane)",
+      "location": "Zero-shot mechanics ¶2",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "describing the image in some way. To help bridge this",
+      "sourceLocator": "§3.1.4",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true,
+      "note": "The paper credits 'A photo of a {label}.' only with bridging the distribution gap. Polysemy (crane, boxer) is raised as a separate problem; the paper addresses it with task-specific context such as 'a type of pet'. A generic photo template does not tell a dog boxer from an athlete. The polysemy examples themselves match ('construction cranes and cranes that fly. Another example is').",
+      "proposedFix": "Attribute the 1.3% gain to bridging the distribution gap only; move the polysemy point to the task-specific-prompt sentence.",
+      "resolution": null
+    },
+    {
+      "id": "c053",
+      "claim": "Prompt engineering and ensembling together improve ImageNet accuracy by almost 5% — comparable to a 4x compute increase under the non-engineered baseline.",
+      "location": "Zero-shot mechanics ¶3",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "4 times more compute with the baseline zero-shot method but is",
+      "sourceLocator": "Figure 4 caption",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true,
+      "note": "The 'almost 5%' ImageNet figure is correct (§3.1.4). The 4x-compute equivalence is stated for a different quantity: the 'almost 5 points on average across 36 datasets' in Figure 4, not the ImageNet gain.",
+      "proposedFix": "'…improve ImageNet accuracy by almost 5%; averaged over 36 datasets the gain (almost 5 points) is similar to using 4x more compute with the baseline method.'",
+      "resolution": null
+    },
+    {
+      "id": "c056",
+      "claim": "An independent open reproduction of the training recipe is maintained as open_clip",
+      "location": "Implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": null,
+      "note": "DINOv2 cites OpenCLIP (Ilharco et al., 2021) but no cached source describes it as a reproduction of the CLIP recipe. Needs the open_clip README.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c058",
+      "claim": "implementations[]: openai/CLIP @ d05afc4, pytorch, license MIT, weights MIT; open_clip @ 602d4af, 'MIT (custom copyright notice)', weights vary",
+      "location": "frontmatter implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "radford2021-clip",
+      "quoteVerified": null,
+      "note": "The paper gives only the repo URL. Commit SHAs and licences need the repos' LICENSE files, which are not cached.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c062",
+      "claim": "Zero-shot CLIP shrinks the robustness gap — accuracy under shift versus accuracy predicted from ImageNet accuracy — by up to 75%.",
+      "location": "Assessment, robustness bullet",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "of the gap between ImageNet accuracy and accuracy under",
+      "sourceLocator": "§3.3, Figure 13",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true,
+      "note": "The 75% is right, but the page's parenthetical defines the gap as the effective-robustness residual (shift accuracy vs accuracy predicted from ImageNet accuracy). The paper defines the reduced gap as the gap between ImageNet accuracy and accuracy under distribution shift (distance to the y = x ideal robust model).",
+      "proposedFix": "'the robustness gap — the difference between ImageNet accuracy and accuracy under shift — by up to 75%'.",
+      "resolution": null
+    },
+    {
+      "id": "c084",
+      "claim": "DINOv2 ViT-g/14 reaches 86.5% ImageNet linear and 83.5% kNN against 86.4%/83.5% for EVA-CLIP/OpenCLIP-G",
+      "location": "Assessment, Relation to image-only self-supervision",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "OpenCLIP     ViT-G/14          LAION-2B            ✓          83.2       86.2    89.4    77.2",
+      "sourceLocator": "DINOv2 Table 4",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true,
+      "note": "DINOv2 ViT-g/14 86.5/83.5 is correct. Both 86.4 (linear) and 83.5 (kNN) are EVA-CLIP ViT-g/14's numbers. OpenCLIP ViT-G/14 is 86.2 linear / 83.2 kNN, so the 'EVA-CLIP/OpenCLIP-G' pairing gives OpenCLIP-G EVA-CLIP's kNN score.",
+      "proposedFix": "'against 86.4%/83.5% for EVA-CLIP ViT-g/14 (OpenCLIP-G: 86.2%/83.2%)'.",
+      "resolution": null
+    },
+    {
+      "id": "c085",
+      "claim": "DINOv2 leads on retrieval: Oxford-Hard 52.3 mAP, +34% versus OpenCLIP-G",
+      "location": "Assessment, Relation to image-only self-supervision",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "weakly-supervised (+34% mAP on Oxford-Hard)",
+      "sourceLocator": "DINOv2 §7.3, Table 9",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true,
+      "note": "Table 9: OpenCLIP-G Oxford-H = 19.7; DINOv2 ViT-g/14 = 52.3, ViT-L/14 = 54.0. 52.3 − 19.7 = +32.6; the paper's +34% matches ViT-L/14's 54.0 (54.0 − 19.7 = 34.3). The page pairs the ViT-g figure with the ViT-L margin.",
+      "proposedFix": "Use 'Oxford-Hard 54.0 mAP (ViT-L/14), +34% versus OpenCLIP-G', or keep 52.3 (ViT-g/14) with '+32.6'.",
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The paper warns that its main 27-dataset suite was assembled somewhat haphazardly and is co-adapted with CLIP's development and capabilities. That affects the headline 16/27 and 21/27 comparisons. The page mentions only the repeated validation-set queries.",
+      "location": "Assessment, Limitations, 'Data provenance and bias' bullet",
+      "sourceQuote": "lection of 27 datasets that is undeniably co-adapted with",
+      "sourceLocator": "§6",
+      "sourceId": "radford2021-clip",
+      "proposedFix": "Add: 'the 27-dataset evaluation suite is, by the authors' account, co-adapted with CLIP's development.'",
+      "resolution": null
+    }
+  ],
+  "runNote": "Batch 7 first pass"
+}

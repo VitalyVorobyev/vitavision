@@ -1,0 +1,684 @@
+{
+  "slug": "dinov3",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "1592a80d5dd529a12b366b622128e1a3d91b588d1c1389deef5b67744cc3184e",
+  "sources": [
+    {
+      "id": "simeoni2025-dinov3",
+      "cacheFile": "docs/papers/.cache/simeoni2025-dinov3.txt",
+      "cacheHash": "aba4b208349d2519505b48200d73ae8c51e240592401931298374b3a714d9e78"
+    },
+    {
+      "id": "simeoni2025-dinov3",
+      "cacheFile": "docs/papers/.cache/simeoni2025-dinov3.html",
+      "cacheHash": "97b9818e0052e8a5d4eecacd429701b3e9dcf29437a99c2ad70cf10b45b7c126"
+    },
+    {
+      "id": "simeoni2025-dinov3",
+      "cacheFile": "docs/papers/.cache/simeoni2025-dinov3.pdf",
+      "cacheHash": "c68dc50b1f73e1641a592f777984fc360759e84b7fe65ac4f6e1377927f20b2e"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.txt",
+      "cacheHash": "39492f106201fc1faebe7b4253e1cc733824deb04a00bd630ca88079d7d9db0e"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.html",
+      "cacheHash": "7942eafba1efe8c7ba263eb633da731450a38b8f9de77216392d361c66fa8ce6"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.pdf",
+      "cacheHash": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91"
+    },
+    {
+      "id": "caron2021-dino",
+      "cacheFile": "docs/papers/.cache/caron2021-dino.txt",
+      "cacheHash": "6484904357fe6c331c7af722e0dae0865d03fbd11c2c04a04f0f3ed69736ff82"
+    },
+    {
+      "id": "caron2021-dino",
+      "cacheFile": "docs/papers/.cache/caron2021-dino.html",
+      "cacheHash": "43668ac4ea0b51e103a0cc1c5ef3e86e0169e4898185f6034a0ec0dcda1d0f7d"
+    },
+    {
+      "id": "caron2021-dino",
+      "cacheFile": "docs/papers/.cache/caron2021-dino.pdf",
+      "cacheHash": "aa464cfd59a428890190bea1065823a491a853478b4fb2a25f5eb44d442ce296"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 61,
+    "derived": 5,
+    "mismatch": 2,
+    "not-in-source": 2,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c002",
+      "claim": "one frozen backbone whose patch features match or beat specialized fine-tuned pipelines on detection, segmentation, and depth",
+      "sourceQuote": "object detection (COCO detection, mAP 66.1) and image segmentation (ADE20k, mIoU 63.0), outperforming",
+      "sourceLocator": "Sec. 1 Overview of Contributions; Sec. 6.3.3 / Tab. 12 for depth",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "params: distilled ViT-S/S+/B/L/H+ (21M–0.84B)",
+      "sourceQuote": "ViT-H+ 840M 450 1903",
+      "sourceLocator": "Fig. 16a",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "ConvNeXt-T/S/B/L (29M–198M)",
+      "sourceQuote": "CNX-Large 198M 38 152",
+      "sourceLocator": "Fig. 16a",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "object detection and segmentation adapters are trained on top of a completely frozen encoder",
+      "sourceQuote": "which allows us to keep the DINOv3 backbone completely frozen during",
+      "sourceLocator": "Sec. 6.3.1 Implementation (also Sec. 6.3.2 'the DINOv3 backbone remains frozen')",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "ImageNet-1k linear classification accuracy improves monotonically through 1M iterations, but linear segmentation on Pascal VOC peaks around 200k iterations and then declines, falling below its early level by 1M iterations for the 7B model",
+      "sourceQuote": "after approximately 200k iterations, falling below its early levels in the case of the ViT-7B",
+      "sourceLocator": "Sec. 4.1; Figs. 5b-c",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Cosine-similarity maps ... smooth and well-localized at 200k iterations and degrade substantially by 600k iterations, with increasing numbers of spatially distant, semantically irrelevant patches scoring high similarity",
+      "sourceQuote": "However, by 600k iterations and beyond,",
+      "sourceLocator": "Sec. 4.1, Fig. 6",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "The CLS token's cosine similarity with patch outputs rises over training — patch features lose locality",
+      "sourceQuote": "the cosine similarity between the CLS token and the patch outputs gradually increases during",
+      "sourceLocator": "Sec. 4.1, Fig. 5a",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "This is distinct from the high-norm outlier patch artifact that register tokens address; patch norms stay stable throughout.",
+      "sourceQuote": "with the integration of register tokens, patch norms remain stable throughout training",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "The degradation appears in longer training runs with models above ViT-Large size (300M parameters)",
+      "sourceQuote": "runs with models above ViT-Large size (300M parameters), reducing the usefulness of scaling DINOv2.",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Teacher comparison table: params 1.1B/6.7B, blocks 40/40, embed 1536/4096, FFN 4096/8192, heads 24/32, head dim 64/128, patch 14/16, pos emb learnable/RoPE, DINO prototypes 128k/256k, iBOT prototypes 128k/96k",
+      "sourceQuote": "iBOT Prototypes 128k 96k",
+      "sourceLocator": "Tab. 2",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Position embedding: axial RoPE",
+      "sourceQuote": "include modern position embeddings (axial RoPE)",
+      "sourceLocator": "Sec. 1 Overview of Contributions",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "L_Pre = L_DINO + L_iBOT + 0.1 · L_DKoleo",
+      "sourceQuote": "LPre = LDINO + LiBOT + 0.1 ∗ LDKoleo.",
+      "sourceLocator": "Eq. (1), Sec. 3.2",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "A dedicated layer normalization is applied to backbone outputs before loss computation, worth +0.2 ImageNet-1k kNN accuracy late in training, +1 mIoU on ADE20k, and −0.02 RMSE on NYUv2",
+      "sourceQuote": "classification late in training (+0.2 accuracy) and improve dense performance (e.g. +1 mIoU on ADE20k",
+      "sourceLocator": "Sec. 3.2 Learning Objective",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Patch coordinates in a normalized [-1,1] box, relative-position bias in attention; box randomly rescaled to [-s,s] with s in [0.5,2] (RoPE-box jittering)",
+      "sourceQuote": "coordinate box [−1, 1] is randomly scaled to [−s, s], where s ∈ [0.5, 2]",
+      "sourceLocator": "Sec. 3.2 Updated Model Architecture",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "X_G ... from the Gram teacher — an EMA-teacher snapshot taken from early training, before dense degradation sets in",
+      "sourceQuote": "We select the Gram teacher by taking an early iteration of the teacher network, which exhibits",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "L_Gram = || X_S X_S^T − X_G X_G^T ||_F^2, X_S, X_G the P×d matrices of l2-normalized patch features",
+      "sourceQuote": "\\mathcal{L}_{\\text{Gram}}=\\left\\|\\mathbf{X}_{S}\\cdot\\mathbf{X}_{S}^{\\top}-\\mathbf{X}_{G}\\cdot\\mathbf{X}_{G}^{\\top}\\right\\|_{\\text{F}}^{2}",
+      "sourceLocator": "Eq. (2) (ar5iv LaTeX)",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Local features are free to move provided the structure of similarities remains the same.",
+      "sourceQuote": "features are free to move, provided the structure of similarities remains the same",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "It is computed on global crops only.",
+      "sourceQuote": "We only compute this loss on the global crops.",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "L_Ref = w_D L_DINO + L_iBOT + w_DK L_DKoleo + w_Gram L_Gram",
+      "sourceQuote": "\\mathcal{L}_{\\mathrm{Ref}}=w_{\\mathrm{D}}\\mathcal{L_{\\mathrm{DINO}}}+\\mathcal{L}_{\\mathrm{iBOT}}+w_{\\mathrm{DK}}\\mathcal{L}_{\\mathrm{DKoleo}}+w_{\\mathrm{Gram}}\\mathcal{L}_{\\mathrm{Gram}}",
+      "sourceLocator": "Eq. (3) (ar5iv LaTeX)",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "w_Gram = 2",
+      "sourceQuote": "we use a loss weight of wGram = 2",
+      "sourceLocator": "App. C",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "The phase starts only after the 1M-iteration phase-1 schedule, for efficiency — the mechanism can be applied earlier.",
+      "sourceQuote": "we start only after 1M iterations",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "The Gram teacher is refreshed every 10k steps, at which point it is reset to the current main EMA teacher, for a maximum of three updates",
+      "sourceQuote": "10k steps for a maximum of three updates",
+      "sourceLocator": "App. C; Sec. 4.2 ('becomes identical to the main EMA teacher')",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "L_HRef feeds images to the Gram teacher at 2× the normal resolution and downsamples the resulting feature map 2× with bicubic interpolation before computing X_G",
+      "sourceQuote": "first input images at twice the normal resolution into the Gram teacher",
+      "sourceLocator": "Sec. 4.3",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Ablation: Baseline 88.2/50.3/0.307; 200k×1 88.0/53.6/0.285; 200k×2 88.0/55.7/0.281; 100k×2 87.9/55.7/0.284; 1M×2 88.1/54.9/0.290",
+      "sourceQuote": "GRAM 200k ×2 88.0 55.7 0.281",
+      "sourceLocator": "Fig. 9b",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "The high-resolution teacher adds a further +2 mIoU on ADE20k over plain L_Ref.",
+      "sourceQuote": "yielding additional gains on top of the benefit brought by LRef (+2 mIoU on ADE20k)",
+      "sourceLocator": "Sec. 4.3",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "A Gram teacher drawn from 1M iterations is worse than one from 200k because its own patch-level consistency is inferior.",
+      "sourceQuote": "the patch-level consistency of such a teacher is inferior",
+      "sourceLocator": "Sec. 4.3",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Gram anchoring significantly influences the iBOT loss, causing it to decrease more rapidly, while leaving the DINO loss largely unaffected.",
+      "sourceQuote": "influences the iBOT loss, causing it to decrease more rapidly",
+      "sourceLocator": "Sec. 4.2, Fig. 7",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "an initial pool of approximately 17 billion images",
+      "sourceQuote": "17 billions of images",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "5-level hierarchical k-means clustering — 200M, 8M, 800k, 100k, and 25k clusters from lowest to highest level",
+      "sourceQuote": "highest levels being 200M, 8M, 800k, 100k, and 25k respectively",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "raw ImageNet-1k, ImageNet-22k, and Mapillary data",
+      "sourceQuote": "ImageNet22k (Russakovsky et al., 2015), and Mapillary Street-level Sequences",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "10% of training batches are homogeneous ImageNet-1k-only batches; the rest mix the curated, retrieval, and raw components.",
+      "sourceQuote": "In our training, homogeneous batches from ImageNet1k account for 10% of training.",
+      "sourceLocator": "Sec. 3.1 Data Sampling",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Constant hyperparameters replace DINOv2's cosine schedules, motivated by the difficulty of assessing the interplay between model capacity and data complexity a priori",
+      "sourceQuote": "Departing from the multiple cosine schedules in DINOv2, we train with constant hyperparameter",
+      "sourceLocator": "Sec. 1; Sec. 3.2 Optimization",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "learning rate 0.0004 with a linear warmup over 100k iterations, weight decay 0.04, per-layer learning-rate decay factor 0.98, stochastic depth 0.4, EMA teacher momentum 0.999",
+      "sourceQuote": "We use a constant learning rate of 0.0004 with a warmup of 100k",
+      "sourceLocator": "App. C",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Total batch size is 4096 images across 256 GPUs, with 2 global crops at 256px and 8 local crops at 112px per image, for a total sequence length of 3.7M tokens per batch.",
+      "sourceQuote": "a total sequence length of 3.7M tokens per batch",
+      "sourceLocator": "Sec. 3.2 Optimization",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "High-resolution adaptation: 10k additional iterations, global crops from {512, 768}, local crops from {112, 168, 224, 336}",
+      "sourceQuote": "consider global crop sizes from {512, 768} and local crop sizes from {112, 168, 224, 336} and train the model",
+      "sourceLocator": "Sec. 5.1",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "crop-resolution triples (512,112,768)@0.3, (768,112,1152)@0.3, (768,168,1152)@0.3, (768,224,1152)@0.05, (768,336,1152)@0.05",
+      "sourceQuote": "(768, 336, 1152) with p = 0.05",
+      "sourceLocator": "App. C",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "This phase also uses Gram anchoring, with the 7B teacher itself as Gram teacher. The component is essential — without it, dense-prediction performance degrades significantly",
+      "sourceQuote": "Gram anchoring, using the 7B teacher as Gram teacher. We found this component to be essential",
+      "sourceLocator": "Sec. 5.1",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "A single fixed 7B teacher supplies targets for all released variants in one multi-student procedure that shares teacher-inference cost across students.",
+      "sourceQuote": "train multiple students, and produce a whole family of distilled models from our flagship 7B model.",
+      "sourceLocator": "Sec. 5.2 Efficient Multi-Student Distillation",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Distilled family table: ViT-S 21M, ViT-S+ 29M, ViT-B 86M, ViT-L 0.3B, ViT-H+ 0.84B, ViT-7B 6.716B, CNX 29M/50M/89M/198M",
+      "sourceQuote": "ViT-7B 6716M 3550 14515",
+      "sourceLocator": "Fig. 16a",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Students train for 1M iterations, then 250k iterations of learning-rate cooldown, then the high-resolution phase without Gram anchoring.",
+      "sourceQuote": "train the models for 1M iterations then perform 250k iterations of learning-rate cooldown following a cosine",
+      "sourceLocator": "Sec. 5.2",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Gram anchoring is not applied during distillation at all: patch-level consistency issues are not observed against a fixed, non-EMA teacher.",
+      "sourceQuote": "In this case, the teacher model is fixed. We do not observe patch-level",
+      "sourceLocator": "Sec. 5.2",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "dino.txt is trained separately on top of a frozen ViT-L following the LiT paradigm, with two transformer layers on the frozen backbone and the mean-pooled patch embeddings concatenated with the CLS token",
+      "sourceQuote": "two transformer layers are introduced",
+      "sourceLocator": "Sec. 5.3; Sec. 7.3 (ViT-L)",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "COCO detection, frozen backbone, Plain-DETR at 100M trainable: mAP 66.1, ahead of EVA-02 + Co-DETR (65.9 with TTA, 300M trainable) and PEspatial + DETA (66.0 with TTA, 2B trainable)",
+      "sourceQuote": "100M 100M 65.6 66.1 66.4 36.8",
+      "sourceLocator": "Tab. 10",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "The paper describes this as the first competitive detection model to use a frozen backbone.",
+      "sourceQuote": "this makes it the first competitive detection model to",
+      "sourceLocator": "Sec. 6.3.1",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "ADE20k with frozen backbone and Mask2Former/ViT-Adapter: mIoU 62.6, or 63.0 with TTA — matching ONE-PEACE at 63.0 and ahead of InternImage-H (62.9) and BEiT-3 (62.8)",
+      "sourceQuote": "927M 927M 62.6 63.0",
+      "sourceLocator": "Tab. 11",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Dense linear probing, ViT-7B: ADE20k 55.9 vs DINOv2 49.5, PEspatial 49.3, SigLIP 2 42.7; Cityscapes 81.1; VOC 86.6; NYUv2 RMSE 0.309 vs DINOv2 0.372 and SigLIP 2 0.494",
+      "sourceQuote": "DINOv3 7B/16 55.9 81.1 86.6 0.309 2.346",
+      "sourceLocator": "Tab. 3",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "NAVI recall 64.4, +4.3 over DINOv2 at 60.1, SigLIP 2 49.4, PEcore 39.9; SPair 58.7 vs DINOv2 56.1",
+      "sourceQuote": "over the second best model (DINOv2) by 4.3% recall",
+      "sourceLocator": "Sec. 6.1.3, Tab. 4",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "ImageNet-1k linear probe 88.4 vs DINOv2 87.3; best corruption robustness (ImageNet-C 19.6)",
+      "sourceQuote": "DINOv3 7B/16 88.4 81.4 90.4 91.1 71.3 86.9 19.6 79.0",
+      "sourceLocator": "Tab. 7",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "+10% on ImageNet-R, +6% on Sketch, and +13% on ObjectNet over DINOv2",
+      "sourceQuote": "+6% on -Sketch, +13% on ObjectNet over the previously strongest SSL model DINOv2",
+      "sourceLocator": "Sec. 6.2.1",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "TokenCut CorLoc 66.1 / 69.5 / 55.1 on VOC07 / VOC12 / COCO, a 5.9 CorLoc improvement on VOC 2007 over predecessors",
+      "sourceQuote": "with a 5.9 CorLoc improvement on VOC 2007",
+      "sourceLocator": "Sec. 6.1.4, Fig. 14",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "SAT-493M — 493 million 512×512 images sampled from Maxar RGB ortho-rectified imagery at 0.6 m resolution",
+      "sourceQuote": "a dataset of 493 millions of 512 × 512 images",
+      "sourceLocator": "Sec. 8.1",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Released as a technical report, not a peer-reviewed publication.",
+      "sourceQuote": "This technical report introduces DINOv3",
+      "sourceLocator": "Abstract",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "a 6.7B-parameter teacher, batch size 4096 across 256 GPUs, 1M iterations, and a curation pipeline over a 17-billion-image pool",
+      "sourceQuote": "set the total batch size to 4096 images",
+      "sourceLocator": "Sec. 3.2; App. C ('We train for 1M iterations')",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "A teacher taken at 1M iterations rather than 200k gives 54.9 mIoU and 0.290 RMSE versus 55.7 and 0.281",
+      "sourceQuote": "GRAM 1M ×2 88.1 54.9 0.290",
+      "sourceLocator": "Fig. 9b",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "dino.txt on ViT-L reaches 82.3 ImageNet-1k zero-shot against SigLIP 2 at 83.1 and PE at 83.5; ADE20k 24.7 mIoU against 10.8 and 17.6",
+      "sourceQuote": "DINOv3 dino.txt 82.3 85.4 93.0 80.5 63.7 45.6 24.7 36.9",
+      "sourceLocator": "Tab. 16",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "on Something-Something V2, the dedicated video model V-JEPA 2 reaches 73.8 single-clip top-1 against DINOv3's 70.1",
+      "sourceQuote": "V-JEPA 2 g/16 94.0 93.8 73.8 75.4 83.3 84.3",
+      "sourceLocator": "Tab. 6",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Raw ImageNet-1k validation accuracy is still 0.7–0.9 points behind SigLIP 2 and Perception Encoder",
+      "sourceQuote": "validation scores are 0.7–0.9 points behind SigLIPv2 and PE",
+      "sourceLocator": "Sec. 6.2.1",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Image-level DINO loss (dino) and patch-level iBOT loss are the phase-1 components inherited from DINOv2",
+      "sourceQuote": "reconstruction objective (Zhou et al., 2021) LiBOT",
+      "sourceLocator": "Sec. 3.2 Learning Objective",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Reference 2: Oquab et al. DINOv2, TMLR 2024, arXiv 2304.07193",
+      "sourceQuote": "Published in Transactions on Machine Learning Research (01/2024)",
+      "sourceLocator": "DINOv2 title page",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Reference 3: Caron et al. Emerging Properties in Self-Supervised Vision Transformers, ICCV 2021, arXiv 2104.14294",
+      "sourceQuote": "Joulin. Emerging properties in self-supervised vision transformers. In ICCV, 2021.",
+      "sourceLocator": "DINOv3 bibliography",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Reference 1: Siméoni et al. DINOv3, technical report 2025, arXiv 2508.10104",
+      "sourceQuote": "arXiv:2508.10104v1",
+      "sourceLocator": "title page",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c001",
+      "claim": "A 6.7B-parameter self-supervised ViT trained on 1.7B curated images",
+      "sourceQuote": "This results in a curated subset of 1,689",
+      "sourceLocator": "Sec. 3.1 Data Collection and Curation; Tab. 2 (#Params 6.7B)",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true,
+      "note": "1,689M images rounds to 1.7B; Tab. 2 gives the ViT-7B teacher 6.7B params. Correct."
+    },
+    {
+      "id": "c024",
+      "claim": "Numeric values for w_D and w_DK are not stated in the paper text; they are referenced as living in the released config files.",
+      "sourceQuote": "Remaining hyperparameters can be found",
+      "sourceLocator": "App. C",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true,
+      "note": "Searched the full text: no numeric w_D or w_DK. The paper refers generically to 'remaining hyperparameters' in the config files, not to w_D/w_DK by name; 'referenced as' slightly overstates. Absence claim correct."
+    },
+    {
+      "id": "c050",
+      "claim": "the paper text itself states no license terms",
+      "sourceQuote": "in the configuration files in the code release.",
+      "sourceLocator": "App. C",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true,
+      "note": "Full-text search finds no 'licen' string; the only release mentions are to the code release. Correct."
+    },
+    {
+      "id": "c059",
+      "claim": "ViT-H+ at 840M parameters, roughly one eighth of the teacher, comes close to the 6.7B teacher across ImageNet-ReaL, ObjectNet, ADE20k, and Cityscapes",
+      "sourceQuote": "on par with the 8 times larger ViT-7B model",
+      "sourceLocator": "Sec. 7.1, Fig. 16b",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true,
+      "note": "840/6716 = 0.125, one eighth: correct. Fig. 16b benchmarks: IN1k, ObjectNet, ReaL, ADE20k, Cityscapes. (Fig. 16b caption says 'almost 10x less parameters', inconsistent with its own table.)"
+    },
+    {
+      "id": "c063",
+      "claim": "Two of the four refinement-loss weights, w_D and w_DK, have no numeric values in the paper text — they are referenced only as being in the released config files.",
+      "sourceQuote": "Remaining hyperparameters can be found",
+      "sourceLocator": "App. C",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true,
+      "note": "Same as c024. 'four weights' counts the implicit unit weight on L_iBOT; w_Gram=2 is given. Absence confirmed by full-text search."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c014",
+      "claim": "Phase 1 keeps the DINOv2 recipe ... with Sinkhorn-Knopp centering on the teacher branch. Two changes accompany it. Sinkhorn-Knopp replaces DINO's original centering in both heads.",
+      "location": "Architecture, Pretraining objective",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "teacher softmax-centering step of DINO and iBot by the Sinkhorn-Knopp (SK) batch normalization",
+      "sourceLocator": "DINOv2 Sec. 4 (Sinkhorn-Knopp centering bullet)",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true,
+      "note": "Page lists Sinkhorn-Knopp as one of 'two changes' accompanying the DINOv2 recipe, while also saying the recipe already has it. DINOv2 already replaced DINO/iBOT centering with SK; DINOv3 Sec. 3.2 ('We also replace the centering from DINO with the Sinkhorn-Knopp from SwAV ... in both objectives') states it relative to DINO, not as a change over DINOv2. The only new item relative to DINOv2 in that paragraph is the dedicated layer norm.",
+      "proposedFix": "Drop 'Two changes accompany it' framing: state that, as in DINOv2, Sinkhorn-Knopp replaces DINO's centering in both objectives, and that DINOv3 adds a dedicated layer norm on backbone outputs.",
+      "resolution": null
+    },
+    {
+      "id": "c020",
+      "claim": "This is why the term can be applied late, after global features are fully formed, without destroying them.",
+      "location": "Gram anchoring definition",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": null,
+      "note": "The paper does not give this causal argument. It says the loss could be applied early but starts after 1M iterations for efficiency, and observes that the late application 'still manages to repair very degraded local features'.",
+      "proposedFix": "Replace with: 'The paper applies it late, after 1M iterations, for efficiency, and observes that it still repairs badly degraded local features.'",
+      "resolution": null
+    },
+    {
+      "id": "c027",
+      "claim": "giving a refinement phase of roughly 30k iterations",
+      "location": "Architecture, Gram anchoring",
+      "verdict": "not-in-source",
+      "category": "derivation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": null,
+      "note": "The paper never states the refinement-phase length for the web 7B model. Three updates spaced 10k apart imply at least 30k iterations, not a total; Fig. 7c's Gram-loss axis spans 1M to 1.05M. (The satellite model uses '10k iterations using Gram regularization', Sec. 8.1.)",
+      "proposedFix": "Drop 'giving a refinement phase of roughly 30k iterations', or say 'the length of the refinement phase is not stated'.",
+      "resolution": null
+    },
+    {
+      "id": "c033",
+      "claim": "LVD-1689M holds 1,689 million images, curated from ... ~17 billion images. Curation combines 5-level hierarchical k-means ... with retrieval-based curation and raw ImageNet-1k, ImageNet-22k, and Mapillary data.",
+      "location": "Architecture, Data",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "This results in a curated subset of 1,689",
+      "sourceLocator": "Sec. 3.1 Data Collection and Curation",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true,
+      "note": "Sec. 3.1 names only the hierarchical k-means + balanced-sampling part 'LVD-1689M'; the retrieval part and raw datasets are separate parts mixed in by the sampler. The page presents LVD-1689M as the product of all three. (The paper itself is loose: Tab. 1 and Sec. 8.2 use 'LVD-1689M' for the full mix.)",
+      "proposedFix": "Say the k-means + balanced-sampling part is LVD-1689M (1,689M images), mixed during training with a retrieval-curated part and raw ImageNet-1k, ImageNet-22k and Mapillary.",
+      "resolution": null
+    },
+    {
+      "id": "c049",
+      "claim": "implementations[]: official repo facebookresearch/dinov3 @ 6876159, pytorch, DINOv3 License (bespoke), weights DINOv3 License; ships distilled ViT and ConvNeXt checkpoints alongside the teacher",
+      "location": "frontmatter implementations; Implementations section",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": null,
+      "note": "The paper mentions a 'code release' and sharing 'the DINOv3 suite of vision models', and training in PyTorch, but gives no repo URL, commit, or license. Repo/license facts need the repository itself.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The COCO 66.1 mAP is DINOv3's test-time-augmentation figure (single-scale 65.6). The page labels the competitors' numbers 'with TTA' but not DINOv3's, which invites reading 66.1 as single-scale.",
+      "location": "Assessment, Strengths bullet 1",
+      "sourceQuote": "100M 100M 65.6 66.1 66.4 36.8",
+      "sourceLocator": "Tab. 10",
+      "sourceId": "simeoni2025-dinov3",
+      "proposedFix": "Write 'mAP 66.1 with TTA (65.6 single-scale)'.",
+      "resolution": null
+    }
+  ],
+  "runNote": "Batch 7 first pass"
+}

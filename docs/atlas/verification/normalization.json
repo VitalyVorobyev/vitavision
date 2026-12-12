@@ -1,0 +1,928 @@
+{
+  "slug": "normalization",
+  "kind": "concept",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "49e2aff97e9ddf484fb5eb0a604d96e464145c9534ebb2dd3bfe29cf33e2f4b7",
+  "sources": [
+    {
+      "id": "ioffe2015-batchnorm",
+      "cacheFile": "docs/papers/.cache/ioffe2015-batchnorm.txt",
+      "cacheHash": "a11c3a834ad16f30ed88be04384de1547ea34af1b9934397209df7d1d89abdef"
+    },
+    {
+      "id": "ioffe2015-batchnorm",
+      "cacheFile": "docs/papers/.cache/ioffe2015-batchnorm.html",
+      "cacheHash": "0bf448992905137e6432f307e2a1e21844a942c7051f5a2c24c8a190c00df6cf"
+    },
+    {
+      "id": "ioffe2015-batchnorm",
+      "cacheFile": "docs/papers/.cache/ioffe2015-batchnorm.pdf",
+      "cacheHash": "bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655"
+    },
+    {
+      "id": "ba2016-layernorm",
+      "cacheFile": "docs/papers/.cache/ba2016-layernorm.txt",
+      "cacheHash": "57d38d003c164566849e5aa9d8bc88e400d87b4e5f0594a653f9515aedd48fe7"
+    },
+    {
+      "id": "ba2016-layernorm",
+      "cacheFile": "docs/papers/.cache/ba2016-layernorm.html",
+      "cacheHash": "f49deb7cb6327dc267c7530dee6d779f292ead58c60c12468b3c060ca16972fd"
+    },
+    {
+      "id": "ba2016-layernorm",
+      "cacheFile": "docs/papers/.cache/ba2016-layernorm.pdf",
+      "cacheHash": "c464f839fb8d59f7fde92f9b4caa67c2d1f2f196b88f93fb60502249df0aaef7"
+    },
+    {
+      "id": "wu2018-groupnorm",
+      "cacheFile": "docs/papers/.cache/wu2018-groupnorm.txt",
+      "cacheHash": "bc1ede486cdaf78119db8c9f551d5c6b41d9bf14a7bc0bb137300e2ca91771f5"
+    },
+    {
+      "id": "wu2018-groupnorm",
+      "cacheFile": "docs/papers/.cache/wu2018-groupnorm.html",
+      "cacheHash": "7c92038cf8446b201dd58cc22977d574e50f7229a3f7f778d995deb2227ca993"
+    },
+    {
+      "id": "wu2018-groupnorm",
+      "cacheFile": "docs/papers/.cache/wu2018-groupnorm.pdf",
+      "cacheHash": "b2863f7fc089095da466c4318a4764ae666ce60b7d264b5de129d1867a4541a3"
+    },
+    {
+      "id": "vaswani2017-attention",
+      "cacheFile": "docs/papers/.cache/vaswani2017-attention.txt",
+      "cacheHash": "ccc9fd3451dc99e8822b747f53c1351dce55c04fc649fced4052070951a758e7"
+    },
+    {
+      "id": "vaswani2017-attention",
+      "cacheFile": "docs/papers/.cache/vaswani2017-attention.html",
+      "cacheHash": "0c54ea2f265d4f7a24111c8703d51acdcfc0ae8b0c559e36a98e21cf62ce4e19"
+    },
+    {
+      "id": "vaswani2017-attention",
+      "cacheFile": "docs/papers/.cache/vaswani2017-attention.pdf",
+      "cacheHash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.txt",
+      "cacheHash": "0f1be1d5737f27511355591fc9e1aca3946715bc647b2e15b12f539d499b0257"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.html",
+      "cacheHash": "f985001547df5c5d0246c0bbf0e6f2a1c1ae9d44acd72fe790a67fb067bef998"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.pdf",
+      "cacheHash": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+    },
+    {
+      "id": "szegedy2015-inception",
+      "cacheFile": "docs/papers/.cache/szegedy2015-inception.txt",
+      "cacheHash": "9573377424b3f0119bb20c297c24cfbb820241df3710a65a27ca43902cf41534"
+    },
+    {
+      "id": "szegedy2015-inception",
+      "cacheFile": "docs/papers/.cache/szegedy2015-inception.html",
+      "cacheHash": "e78b8f8396ff2bea37384c5f83ff035b763e903a67610284bef00c4813ed96a9"
+    },
+    {
+      "id": "szegedy2015-inception",
+      "cacheFile": "docs/papers/.cache/szegedy2015-inception.pdf",
+      "cacheHash": "66a9f13f2635290ca3900a87a6548badbe8fba154a0478555a16e15a8c907c96"
+    },
+    {
+      "id": "sandler2018-mobilenetv2",
+      "cacheFile": "docs/papers/.cache/sandler2018-mobilenetv2.txt",
+      "cacheHash": "d393ea42201734d1be88db36f0454468214515c694bb256863ca2d21996dbdf2"
+    },
+    {
+      "id": "sandler2018-mobilenetv2",
+      "cacheFile": "docs/papers/.cache/sandler2018-mobilenetv2.html",
+      "cacheHash": "a1f7123477a577bcd5139da8a3e5e35f846583ceaf23cd699d72aa834b2e0f1a"
+    },
+    {
+      "id": "sandler2018-mobilenetv2",
+      "cacheFile": "docs/papers/.cache/sandler2018-mobilenetv2.pdf",
+      "cacheHash": "1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736"
+    },
+    {
+      "id": "poudel2019-fast-scnn",
+      "cacheFile": "docs/papers/.cache/poudel2019-fast-scnn.txt",
+      "cacheHash": "28fd43931f6eed595db7993a843d22b62997e06c16e79b213a712e72b95c216b"
+    },
+    {
+      "id": "poudel2019-fast-scnn",
+      "cacheFile": "docs/papers/.cache/poudel2019-fast-scnn.html",
+      "cacheHash": "73401866edda7c05d8af4199fd15c65e964753f62693f4a1c2d80938c73107d6"
+    },
+    {
+      "id": "poudel2019-fast-scnn",
+      "cacheFile": "docs/papers/.cache/poudel2019-fast-scnn.pdf",
+      "cacheHash": "693009951b82a621eb051606fe3780ab547b05dca171a7082021ee3b6ad0f611"
+    },
+    {
+      "id": "detone2018-superpoint",
+      "cacheFile": "docs/papers/.cache/detone2018-superpoint.txt",
+      "cacheHash": "0733e653f8b37ca11c0a74ae7f0074a38dc3ce88d7498d866250b9fe3668b882"
+    },
+    {
+      "id": "detone2018-superpoint",
+      "cacheFile": "docs/papers/.cache/detone2018-superpoint.html",
+      "cacheHash": "50dbd58d022cbd7f27c8f0fc32f51d84967023bcff22aab045c043dcc52c44b2"
+    },
+    {
+      "id": "detone2018-superpoint",
+      "cacheFile": "docs/papers/.cache/detone2018-superpoint.pdf",
+      "cacheHash": "69ec3dfaab5d6b6a4f6b21379c47d657b8889150811637684a39a487c813be62"
+    },
+    {
+      "id": "potje2024-xfeat",
+      "cacheFile": "docs/papers/.cache/potje2024-xfeat.txt",
+      "cacheHash": "bde7ee8550a16d9d97cc1f54d46090f71339a8a7005a656327369223657bf533"
+    },
+    {
+      "id": "potje2024-xfeat",
+      "cacheFile": "docs/papers/.cache/potje2024-xfeat.html",
+      "cacheHash": "181091c44886cf5ab18c5b0f9a0a11e48377f053199924fa97f8cf5167997bef"
+    },
+    {
+      "id": "potje2024-xfeat",
+      "cacheFile": "docs/papers/.cache/potje2024-xfeat.pdf",
+      "cacheHash": "cbd26c13d29aafdcfc473f6eeba870ccc90325b264e5b974acff7fbc3a56ef43"
+    },
+    {
+      "id": "yu2018-bisenet",
+      "cacheFile": "docs/papers/.cache/yu2018-bisenet.txt",
+      "cacheHash": "f7abb6ea580f3209b9e261f534dffdc8abb94545eb9672b372a387e537b1d677"
+    },
+    {
+      "id": "yu2018-bisenet",
+      "cacheFile": "docs/papers/.cache/yu2018-bisenet.html",
+      "cacheHash": "663cd378f0ed8bc91128c991f24d8aa39783eb22ee6ff0fb9789e1b032e81e06"
+    },
+    {
+      "id": "yu2018-bisenet",
+      "cacheFile": "docs/papers/.cache/yu2018-bisenet.pdf",
+      "cacheHash": "fd90c8558fecf108be8159aa7eae1234a097153d36973f142d98bf318b4d4cb4"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.txt",
+      "cacheHash": "6f00f0fd90f3f3da2945cdbb0b57968da5c14c5800e36c21bd3f836d96f2b632"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.html",
+      "cacheHash": "38433afece65ee3bcf76712d5d867efe3c6afad0e6a41dc495b38a0e4fbcf150"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.pdf",
+      "cacheHash": "8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.txt",
+      "cacheHash": "419157a1a3add8a8250698c7e9bdb24d99664b8eadcdf085021eca29622d0d67"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.html",
+      "cacheHash": "e52115fc50525e7271b509028806dac66155a5dd593b7a2990bf7c0bef4db4ca"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.pdf",
+      "cacheHash": "d4b846bd44896e1d21527f48eddc422c263c9a4f8a3fa4be249750956882698d"
+    },
+    {
+      "id": "robinson2025-rf-detr",
+      "cacheFile": "docs/papers/.cache/robinson2025-rf-detr.txt",
+      "cacheHash": "7003fbe3febd981654ed7a4c7917a9993e1da431b85a29d21d6c9a62aaf4e798"
+    },
+    {
+      "id": "robinson2025-rf-detr",
+      "cacheFile": "docs/papers/.cache/robinson2025-rf-detr.html",
+      "cacheHash": "7b6630dea46b8bf6025045e0c7cabbefecbfd518ce720029881a3cf84cf672a7"
+    },
+    {
+      "id": "robinson2025-rf-detr",
+      "cacheFile": "docs/papers/.cache/robinson2025-rf-detr.pdf",
+      "cacheHash": "803f2189de2f705a5a7906537cb9ca93448a5352979e505cbd00e86ea5c9505f"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 67,
+    "derived": 5,
+    "mismatch": 1,
+    "not-in-source": 7,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c002",
+      "claim": "Activation normalization standardises a network's intermediate activations to zero mean and unit variance",
+      "sourceQuote": "have the mean of zero and the variance of 1",
+      "sourceLocator": "Sec. 3, p. 3",
+      "sourceId": "ioffe2015-batchnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "The normalization step is differentiable and participates in backpropagation, so it is part of the model rather than a preprocessing stage.",
+      "sourceQuote": "Thus, BN transform is a differentiable transformation that",
+      "sourceLocator": "Sec. 3, p. 4",
+      "sourceId": "ioffe2015-batchnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "x̂_i = (x_i − μ_i)/σ_i, μ_i = (1/m)Σ_{k∈S_i} x_k, σ_i = sqrt((1/m)Σ_{k∈S_i}(x_k − μ_i)² + ε)",
+      "sourceQuote": "\\sigma_{i}=\\sqrt{\\frac{1}{m}\\sum_{k\\in\\mathcal{S}_{i}}(x_{k}-\\mu_{i})^{2}+\\epsilon}",
+      "sourceLocator": "Eqs. (1)-(2), Sec. 3.1 (ar5iv LaTeX)",
+      "sourceId": "wu2018-groupnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "followed by a learned per-channel affine transform y_i = γ x̂_i + β",
+      "sourceQuote": "where γ and β are trainable scale and shift (indexed by iC",
+      "sourceLocator": "Eq. (6), Sec. 3.1",
+      "sourceId": "wu2018-groupnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "S_i is the index set over which statistics are pooled and m = |S_i| is its size.",
+      "sourceQuote": "Si is the set of pixels in which",
+      "sourceLocator": "Sec. 3.1, after Eq. (2)",
+      "sourceId": "wu2018-groupnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Batch, layer, instance, and group normalization are the four standard choices of S_i.",
+      "sourceQuote": "ily of feature normalization methods, including BN, LN, IN,",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "wu2018-groupnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "The affine parameters γ and β let the transform represent the identity map, so normalization does not reduce the network's representational capacity.",
+      "sourceQuote": "tity transformation and preserves the network capacity.",
+      "sourceLocator": "Sec. 3, p. 4",
+      "sourceId": "ioffe2015-batchnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Batch normalization pools statistics over the batch axis, independently per scalar feature.",
+      "sourceQuote": "normalize each scalar feature independently, by making it",
+      "sourceLocator": "Sec. 3, p. 3",
+      "sourceId": "ioffe2015-batchnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "μ_B = (1/m)Σ x_i, σ_B² = (1/m)Σ(x_i − μ_B)², x̂_i = (x_i − μ_B)/sqrt(σ_B² + ε), y_i = γ x̂_i + β",
+      "sourceQuote": "\\displaystyle\\leftarrow\\frac{x_{i}-\\mu_{\\mathcal{B}}}{\\sqrt{\\sigma_{\\mathcal{B}}^{2}+\\epsilon}}",
+      "sourceLocator": "Algorithm 1 (ar5iv LaTeX)",
+      "sourceId": "ioffe2015-batchnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "internal covariate shift, defined as the change in the distribution of network activations due to the change in network parameters during training",
+      "sourceQuote": "We define Internal Covariate Shift as the change in the",
+      "sourceLocator": "Sec. 2, p. 2",
+      "sourceId": "ioffe2015-batchnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Normalization is applied to the pre-activation Wu + b rather than the layer input u",
+      "sourceQuote": "nonlinearity, by normalizing x = W u + b. We could have",
+      "sourceLocator": "Sec. 3.2, p. 5",
+      "sourceId": "ioffe2015-batchnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "the bias b is dropped because mean subtraction cancels it and β subsumes its role",
+      "sourceQuote": "ignored since its effect will be canceled by the subsequent",
+      "sourceLocator": "Sec. 3.2, p. 5",
+      "sourceId": "ioffe2015-batchnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "For convolutional layers the transform is applied per feature map, sharing γ(k) and β(k) across all spatial locations and mini-batch elements, so the effective normalization set has size m' = m·p·q",
+      "sourceQuote": "size m and feature maps of size p × q, we use the effec-",
+      "sourceLocator": "Sec. 3.2, p. 5",
+      "sourceId": "ioffe2015-batchnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Population statistics are substituted, E[x] ← E_B[μ_B] and Var[x] ← m/(m−1) E_B[σ_B²]",
+      "sourceQuote": "\\text{Var}[x]=\\frac{m}{m-1}\\cdot\\text{E}_{\\mathcal{B}}[\\sigma_{\\mathcal{B}}^{2}]",
+      "sourceLocator": "Sec. 3.1 and Algorithm 2 line 10 (ar5iv LaTeX)",
+      "sourceId": "ioffe2015-batchnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "accumulated by moving average over training mini-batches",
+      "sourceQuote": "Using moving averages in",
+      "sourceLocator": "Sec. 3.1, p. 4",
+      "sourceId": "ioffe2015-batchnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "y = γ/sqrt(Var[x] + ε) · x + (β − γ E[x]/sqrt(Var[x] + ε))",
+      "sourceQuote": "y=\\frac{\\gamma}{\\sqrt{\\text{Var}[x]+\\epsilon}}\\cdot x+\\big(\\beta-\\frac{\\gamma\\,\\text{E}[x]}{\\sqrt{\\text{Var}[x]+\\epsilon}}\\big)",
+      "sourceLocator": "Algorithm 2 line 11 (ar5iv LaTeX)",
+      "sourceId": "ioffe2015-batchnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Inference is therefore deterministic and batch-independent, while training is not.",
+      "sourceQuote": "the output to depend only on the input, deterministically.",
+      "sourceLocator": "Sec. 3.1, p. 4",
+      "sourceId": "ioffe2015-batchnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "The method presumes m > 1",
+      "sourceQuote": "size m > 1, or with any of its variants such as Adagrad",
+      "sourceLocator": "Sec. 3.1, p. 4",
+      "sourceId": "ioffe2015-batchnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "the original ImageNet experiments use m = 32",
+      "sourceQuote": "mini-batch size of 32",
+      "sourceLocator": "Sec. 4.2, p. 6 (ar5iv)",
+      "sourceId": "ioffe2015-batchnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Layer normalization transposes the pooling axis.",
+      "sourceQuote": "we transpose batch normalization into layer normalization by",
+      "sourceLocator": "Abstract",
+      "sourceId": "ba2016-layernorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "μ^l = (1/H)Σ_{i=1}^H a_i^l, σ^l = sqrt((1/H)Σ(a_i^l − μ^l)²), H the number of hidden units, a_i^l the summed input",
+      "sourceQuote": "\\mu^{l}=\\frac{1}{H}\\sum_{i=1}^{H}{a}^{l}_{i}\\qquad\\sigma^{l}=\\sqrt{\\frac{1}{H}\\sum_{i=1}^{H}\\left({a}^{l}_{i}-\\mu^{l}\\right)^{2}}",
+      "sourceLocator": "Eq. (3) (ar5iv LaTeX)",
+      "sourceId": "ba2016-layernorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "All hidden units in a layer share μ^l and σ^l, and different training cases have different normalization terms — the reverse of batch normalization.",
+      "sourceQuote": "is that under layer normalization, all the hidden units in a layer share the same normalization terms",
+      "sourceLocator": "Sec. 3, after Eq. (3)",
+      "sourceId": "ba2016-layernorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Each neuron keeps an adaptive gain g_i and bias b_i, giving the shared normalized-GLM form h_i = f(g_i/σ_i (a_i − μ_i) + b_i) that also covers batch normalization and weight normalization under different μ_i, σ_i.",
+      "sourceQuote": "adaptive bias b and gain g for each neuron after the normalization.",
+      "sourceLocator": "Sec. 5.1, Eq. (5)",
+      "sourceId": "ba2016-layernorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "there is no batch-size constraint and the pure online regime with batch size 1 works unchanged",
+      "sourceQuote": "the pure online regime with batch size 1.",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "ba2016-layernorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Training and test computation are identical.",
+      "sourceQuote": "normalization performs exactly the same computation at training and test times.",
+      "sourceLocator": "Abstract",
+      "sourceId": "ba2016-layernorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "In a recurrent layer the same layer-wise statistics are recomputed at each time step from that step's summed inputs a^t = W_hh h^{t−1} + W_xh x^t, so no per-time-step statistics need to be stored, unlike batch-normalized recurrent variants.",
+      "sourceQuote": "only on the summed inputs to a layer at the current time-step.",
+      "sourceLocator": "Sec. 3.1, Eq. (4)",
+      "sourceId": "ba2016-layernorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "The original transformer wraps each sublayer as LayerNorm(x + Sublayer(x)) — post-LN, with normalization applied after the residual add rather than before it.",
+      "sourceQuote": "LayerNorm(x + Sublayer(x)), where Sublayer(x) is the function implemented by the sub-layer",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Layer normalization is invariant to re-scaling and re-centering of the whole weight matrix, to dataset re-scaling, and to re-scaling of a single training case; it is not invariant to re-scaling an individual weight vector, and not to dataset re-centering.",
+      "sourceQuote": "Layer norm Invariant Invariant No Invariant No Invariant",
+      "sourceLocator": "Table 1",
+      "sourceId": "ba2016-layernorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Batch normalization is invariant to weight-matrix re-scaling, single-weight-vector re-scaling, dataset re-scaling, and dataset re-centering, but not to single-training-case re-scaling.",
+      "sourceQuote": "Batch norm Invariant No Invariant Invariant Invariant No",
+      "sourceLocator": "Table 1",
+      "sourceId": "ba2016-layernorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Table rows: Batch norm S_i = {k | k_C = i_C}, (N,H,W) per channel, batch-dependent; Layer norm {k | k_N = i_N}, (C,H,W) per sample; Instance norm {k | k_N = i_N, k_C = i_C}, (H,W) per sample and channel; LN/IN/GN not batch-dependent",
+      "sourceQuote": "meaning that LN computes µ and σ along the (C, H, W )",
+      "sourceLocator": "Eqs. (3)-(5), Sec. 3.1; 'Relation to Prior Work'",
+      "sourceId": "wu2018-groupnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Group norm S_i = {k | k_N = i_N, ⌊k_C/(C/G)⌋ = ⌊i_C/(C/G)⌋}, pooled over (H,W) and intra-group C per sample",
+      "sourceQuote": "\\mathcal{S}_{i}=\\{k\\penalty\\ |\\penalty\\ k_{N}=i_{N},\\lfloor\\frac{k_{C}}{C/G}\\rfloor=\\lfloor\\frac{i_{C}}{C/G}\\rfloor\\}.",
+      "sourceLocator": "Eq. (7) (ar5iv LaTeX)",
+      "sourceId": "wu2018-groupnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "G is a predefined hyperparameter, default G = 32, and C/G is the number of channels per group.",
+      "sourceQuote": "hyper-parameter (G = 32 by default). C/G is the num-",
+      "sourceLocator": "Sec. 3.1, after Eq. (7)",
+      "sourceId": "wu2018-groupnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Channels are assumed stored in sequential order along the C axis, so a contiguous block of C/G channels forms one group.",
+      "sourceQuote": "nels are stored in a sequential order along the C axis",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "wu2018-groupnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Setting G = 1 recovers layer normalization; one channel per group recovers instance normalization.",
+      "sourceQuote": "if we set the group number as G = C (i.e., one channel per",
+      "sourceLocator": "Sec. 3.1, Relation to Prior Work",
+      "sourceId": "wu2018-groupnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "At batch size 2, batch normalization reaches 34.7% error against group normalization's 24.1%, a 10.6-point gap (ResNet-50, ImageNet)",
+      "sourceQuote": "lower error rate than its BN counterpart (24.1% vs. 34.7%).",
+      "sourceLocator": "Sec. 4.1, Table 2",
+      "sourceId": "wu2018-groupnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "at batch size 4 the figures are 27.3% and 24.2%",
+      "sourceQuote": "BN 23.6 23.7 24.8 27.3 34.7",
+      "sourceLocator": "Table 2",
+      "sourceId": "wu2018-groupnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "At batch size 32 ... 23.6% for batch normalization against 24.1% for group normalization, a 0.5-point gap attributed to group normalization lacking batch normalization's stochastic regularization from batch sampling.",
+      "sourceQuote": "the stochastic batch sampling, which helps regularization",
+      "sourceLocator": "Sec. 4.1, Table 1",
+      "sourceId": "wu2018-groupnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Batch statistics are the strongest option when the per-worker batch is large and stable, and the workload is plain image classification.",
+      "sourceQuote": "In this regime where BN works well, GN is able to ap-",
+      "sourceLocator": "Sec. 4.1, Table 1",
+      "sourceId": "wu2018-groupnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "They degrade once the batch falls to 4 or 2 samples",
+      "sourceQuote": "estimation can be overly stochastic and inaccurate, espe-",
+      "sourceLocator": "Sec. 4.1, Small batch sizes",
+      "sourceId": "wu2018-groupnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "batch normalization on Mask R-CNN region-of-interest features, where 512 regions are sampled from the same image, is about 9 AP worse",
+      "sourceQuote": "does not provide satisfactory result and is ∼9 AP worse —",
+      "sourceLocator": "Sec. 4.2, Results of FPN backbone",
+      "sourceId": "wu2018-groupnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Layer normalization is the choice for recurrent and variable-length sequence models, for online learning at batch size 1, and wherever identical train and test computation is required.",
+      "sourceQuote": "Layer normalization does not have such problem because its normalization terms depend",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "ba2016-layernorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "It is measurably weaker in convolutional networks: the assumption that all hidden units contribute comparably fails there, because the many hidden units whose receptive fields lie near the image boundary are rarely activated and have different statistics from the rest of the layer.",
+      "sourceQuote": "receptive fields lie near the boundary of the image are rarely turned on and thus have very different",
+      "sourceLocator": "Sec. 6.7",
+      "sourceId": "ba2016-layernorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Group normalization is the option for small-batch dense-prediction workloads — detection, segmentation, and video — and for fine-tuning that must transfer across a change of batch size.",
+      "sourceQuote": "batch size may change, GN can naturally transfer from pre-",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "wu2018-groupnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "ε is a constant added to the mini-batch variance for numerical stability",
+      "sourceQuote": "added to the mini-batch variance for numerical stability.",
+      "sourceLocator": "Sec. 3, before Algorithm 1",
+      "sourceId": "ioffe2015-batchnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Group normalization places it inside the square root by the same convention; the reference implementation uses eps=1e-5.",
+      "sourceQuote": "x = (x − mean) / tf.sqrt(var + eps)",
+      "sourceLocator": "Figure 3 (signature 'eps=1e−5'); Eq. (2)",
+      "sourceId": "wu2018-groupnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Training uses the biased 1/m estimator inside the normalization step. Inference uses the unbiased population estimate Var[x] = m/(m−1) E_B[σ_B²].",
+      "sourceQuote": "\\displaystyle\\leftarrow\\frac{1}{m}\\sum_{i=1}^{m}(x_{i}-\\mu_{\\mathcal{B}})^{2}",
+      "sourceLocator": "Algorithm 1; Sec. 3.1",
+      "sourceId": "ioffe2015-batchnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Batch mean and variance estimation becomes overly stochastic and inaccurate when computed over 4 or 2 images.",
+      "sourceQuote": "estimation can be overly stochastic and inaccurate, espe-",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "wu2018-groupnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "The measured extremes are 25.3% error at G = 1 and 28.4% at one channel per group, against 24.1% at G = 32.",
+      "sourceQuote": "24.6 24.1 24.6 24.4 24.6 24.7 25.3",
+      "sourceLocator": "Table 3 (top: G = 64..1; bottom: 1 channel/group = 28.4)",
+      "sourceId": "wu2018-groupnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "BN(Wu) = BN((aW)u), ∂BN((aW)u)/∂u = ∂BN(Wu)/∂u, ∂BN((aW)u)/∂(aW) = (1/a) ∂BN(Wu)/∂W",
+      "sourceQuote": "BN(W u) = BN((aW )u)",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "ioffe2015-batchnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Larger weights therefore produce smaller gradients, which is the stated mechanism behind tolerance of higher learning rates.",
+      "sourceQuote": "weights lead to smaller gradients, and Batch Normaliza-",
+      "sourceLocator": "Sec. 3.3 'Batch Normalization enables higher learning rates'",
+      "sourceId": "ioffe2015-batchnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Computing the statistics outside the gradient-descent loop causes parameter blow-up: with x̂ = x − E[x], a bias update Δb is exactly cancelled by the corresponding shift in E[x], so b grows without bound while the loss stays flat.",
+      "sourceQuote": "continues, b will grow indefinitely while the loss remains",
+      "sourceLocator": "Sec. 2, p. 2",
+      "sourceId": "ioffe2015-batchnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Weight decay of 0 on γ and β is reported as important for good detection results when those parameters are being tuned during fine-tuning.",
+      "sourceQuote": "for the γ and β parameters, which is important for good de-",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "wu2018-groupnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "resnet — BatchNorm after each convolution and before the ReLU throughout the bottleneck design",
+      "sourceQuote": "normalization (BN) [16] right after each convolution and",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "the degradation problem is identified as an optimization difficulty precisely because plain nets trained with BatchNorm still degrade with depth",
+      "sourceQuote": "trained with BN [16], which ensures forward propagated",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "googlenet — predates batch normalisation; its auxiliary classifiers exist as the gradient-flow workaround",
+      "sourceQuote": "thought to combat the vanishing gradient problem while",
+      "sourceLocator": "Sec. 5",
+      "sourceId": "szegedy2015-inception",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "mobilenetv2 — batch normalization after every layer in the inverted-residual block.",
+      "sourceQuote": "We use batch normalization after every layer, and the",
+      "sourceLocator": "Sec. 6.1 Training setup",
+      "sourceId": "sandler2018-mobilenetv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "fast-scnn — batch normalization and ReLU on all three stride-2 learning-to-downsample layers.",
+      "sourceQuote": "ule use stride 2, followed by batch normalization [12] and",
+      "sourceLocator": "Sec. 3.2.1",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "superpoint — ReLU followed by BatchNorm after every convolution of the shared VGG-style encoder.",
+      "sourceQuote": "lowed by ReLU non-linear activation and BatchNorm nor-",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "xfeat — the basic layer is convolution, ReLU, BatchNorm.",
+      "sourceQuote": "to 3, ReLU + BatchNorm, and a stride of 2 for res-",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "bisenet — BatchNorm inside the attention-refinement and fusion branches.",
+      "sourceQuote": "ization [15] to balance the scales of the features",
+      "sourceLocator": "Sec. 3.3 Feature Fusion Module; Fig. 2(b) ARM 'batch norm'",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "attention-mechanism — attention is the sublayer that the residual-plus-LayerNorm wrapper encloses.",
+      "sourceQuote": "the two sub-layers, followed by layer normalization [1]. That is, the output of each sub-layer is",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "transformer — the encoder and decoder stacks apply LayerNorm(x + Sublayer(x)), the post-LN convention.",
+      "sourceQuote": "around each of the sub-layers, followed by layer normalization",
+      "sourceLocator": "Sec. 3.1 Decoder",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "vit — pre-LayerNorm blocks, with normalization before the multi-head self-attention and before the MLP",
+      "sourceQuote": "Layernorm (LN) is applied before",
+      "sourceLocator": "Sec. 3.1, Eqs. (2)-(3)",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "rf-detr — a layer-norm projector rather than batch norm, chosen for consumer-GPU training.",
+      "sourceQuote": "facilitate training on consumer-grade GPUs via gradient accumulation by using layer norm instead",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "S. Ioffe, C. Szegedy. Batch Normalization ... ICML, 2015.",
+      "sourceQuote": "deep network training by reducing internal covariate shift. In",
+      "sourceLocator": "GN reference [26]",
+      "sourceId": "wu2018-groupnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "J. L. Ba, J. R. Kiros, G. E. Hinton. Layer Normalization. arXiv preprint, 2016.",
+      "sourceQuote": "J. L. Ba, J. R. Kiros, and G. E. Hinton. Layer normalization.",
+      "sourceLocator": "GN reference [3]",
+      "sourceId": "wu2018-groupnorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Vaswani et al. Attention Is All You Need. NeurIPS, 2017.",
+      "sourceQuote": "31st Conference on Neural Information Processing Systems (NIPS 2017)",
+      "sourceLocator": "p. 1 footer",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c047",
+      "claim": "The layer-normalization paper's own canonical operator omits an explicit ε in its notation, so stability against σ → 0 is not addressed there and must be supplied by the implementation.",
+      "sourceQuote": "\\mu^{l}=\\frac{1}{H}\\sum_{i=1}^{H}{a}^{l}_{i}\\qquad\\sigma^{l}=\\sqrt{\\frac{1}{H}\\sum_{i=1}^{H}\\left({a}^{l}_{i}-\\mu^{l}\\right)^{2}}",
+      "sourceLocator": "Eq. (3), Eq. (4) (ar5iv LaTeX)",
+      "sourceId": "ba2016-layernorm",
+      "quoteVerified": true,
+      "note": "Checked: Eqs. (3)-(4) carry no ε, and the ar5iv HTML contains no 'epsilon' token anywhere. Correct."
+    },
+    {
+      "id": "c050",
+      "claim": "Group normalization requires no moving-average machinery at all, because its statistics never touch the batch axis, which eliminates the discrepancy rather than tuning it.",
+      "sourceQuote": "often by running average; conse-",
+      "sourceLocator": "Sec. 1 (BN inference statistics); Sec. 3.1 (GN per-sample sets)",
+      "sourceId": "wu2018-groupnorm",
+      "quoteVerified": true,
+      "note": "Source: BN's mean/variance are pre-computed 'often by running average' and this leads to inconsistency at training, transferring and testing time; GN's S_i is per sample (k_N = i_N), so no population statistic is needed. Deduction correct."
+    },
+    {
+      "id": "c052",
+      "claim": "For group normalization m = (C/G) × H × W",
+      "sourceQuote": "computes µ and σ along the (H, W ) axes and along a group",
+      "sourceLocator": "Sec. 3.1, Eq. (7)",
+      "sourceId": "wu2018-groupnorm",
+      "quoteVerified": true,
+      "note": "S_i fixes the sample and a block of C/G channels, spanning all H×W positions: |S_i| = (C/G)·H·W. Correct."
+    },
+    {
+      "id": "c055",
+      "claim": "The floor-division grouping formula requires C divisible by G so that all groups have equal size.",
+      "sourceQuote": "x = tf.reshape(x, [N, G, C // G, H, W])",
+      "sourceLocator": "Figure 3",
+      "sourceId": "wu2018-groupnorm",
+      "quoteVerified": true,
+      "note": "The reshape to [N, G, C//G, H, W] only succeeds when C is divisible by G; Eq. (7) with C/G non-integer would give unequal groups. Correct."
+    },
+    {
+      "id": "c074",
+      "claim": "detr — LayerNorm on each of the three residual paths of the decoder layer.",
+      "sourceQuote": "Using self- and encoder-decoder attention over these embeddings,",
+      "sourceLocator": "Sec. 3.2; Appendix A.1 Eq. (6) and FFN paragraph",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true,
+      "note": "Decoder layer = self-attention + encoder-decoder attention + FFN; App. A.1 puts residual/dropout/layernorm after each multi-head attention (Eq. 6) and after the FFN. Three paths: correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c001",
+      "claim": "batch, layer, instance, and group normalization differ only in which indices are pooled / The variants used in practice differ in one choice only: which indices are pooled to form the mean and variance.",
+      "location": "frontmatter summary; # Definition, para 1",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "Many types of feature normalization methods mainly differ",
+      "sourceLocator": "Sec. 3.1, after Eq. (2)",
+      "sourceId": "wu2018-groupnorm",
+      "quoteVerified": true,
+      "note": "Page says the variants differ in one choice only; the GN paper says they 'mainly differ' in how S_i is defined. The page itself documents a second difference (BN substitutes population statistics with an unbiased variance at inference; LN/GN do not), so 'only' overstates the source.",
+      "proposedFix": "Replace 'differ only in' / 'differ in one choice only' with 'differ mainly in'.",
+      "resolution": null
+    },
+    {
+      "id": "c049",
+      "claim": "Reusing one estimator in both places is a silent mismatch.",
+      "location": "# Numerical Concerns, Biased versus unbiased variance",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Editorial claim; no source discusses the consequence of using the biased estimator at inference. With conv layers m' = m·p·q, the m/(m−1) factor is near 1, so the practical effect is small.",
+      "proposedFix": "Drop the sentence or soften to 'the paper specifies the unbiased estimate for inference'.",
+      "resolution": null
+    },
+    {
+      "id": "c053",
+      "claim": "fewer, larger groups give lower-variance estimates and coarser per-group specialization; more, smaller groups trade the reverse.",
+      "location": "# Numerical Concerns, Estimator variance at small m",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "The GN paper explains the G trade-off by representational flexibility (LN 'assumes all channels ... similar contributions'; IN 'misses the opportunity of exploiting the channel dependence'), not by estimator variance. The variance framing is the page's own and is not tested by the source.",
+      "proposedFix": "Re-attribute: present the variance argument as the page's reasoning, or replace with the paper's representational-power explanation.",
+      "resolution": null
+    },
+    {
+      "id": "c062",
+      "claim": "convolutional-neural-network — records that deep bottleneck ResNets do not converge stably without batch normalisation, and that its per-channel batch statistics are sensitive to batch size.",
+      "location": "# Where it appears, convolutional-neural-network",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "The CNN page's primary source (krizhevsky2012-alexnet) predates BN and only discusses local response normalization; he2016-resnet does not state that bottleneck ResNets fail to converge without BN. Batch-size sensitivity alone is supported by wu2018-groupnorm.",
+      "proposedFix": "Drop the convergence clause or cite a source that states it; keep the batch-size sensitivity (GN).",
+      "resolution": null
+    },
+    {
+      "id": "c064",
+      "claim": "googlenet — ... the gradient-flow workaround that BN-Inception superseded.",
+      "location": "# Where it appears, googlenet",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Neither ioffe2015-batchnorm nor szegedy2015-inception mentions auxiliary classifiers being removed or superseded in BN-Inception; the BN paper's list of Inception changes (Sec. 4.2.1, Appendix) does not cover them.",
+      "proposedFix": "Drop 'that BN-Inception superseded' or cite a source that says so.",
+      "resolution": null
+    },
+    {
+      "id": "c066",
+      "claim": "hrnet — batch normalisation in the per-branch residual units and in both the downsample and upsample paths of the exchange units.",
+      "location": "# Where it appears, hrnet",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "The cached sun2019-hrnet text (txt and html) contains no mention of batch normalization at all.",
+      "proposedFix": "Cite a source that states it (e.g. a cached HRNet paper that does) or drop the detail.",
+      "resolution": null
+    },
+    {
+      "id": "c075",
+      "claim": "sam — LayerNorm on the two-way cross-attention mask decoder's residual paths.",
+      "location": "# Where it appears, sam",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "The cached kirillov2023-sam.txt mentions layer normalization only in its reference list; no statement places LayerNorm on the mask decoder's residual paths (html cache MISSING).",
+      "proposedFix": "Verify against the SAM PDF appendix or drop the detail.",
+      "resolution": null
+    },
+    {
+      "id": "c079",
+      "claim": "Y. Wu, K. He. Group Normalization. ECCV, 2018.",
+      "location": "# References 3",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "The cache is arXiv 1803.08494v3 and carries no ECCV venue line; venue not confirmable from cached sources.",
+      "proposedFix": "None if docs/papers/index.yaml records the ECCV venue; otherwise cite as arXiv.",
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "Batch 7 first pass"
+}

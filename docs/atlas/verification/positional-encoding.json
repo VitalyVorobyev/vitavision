@@ -1,0 +1,882 @@
+{
+  "slug": "positional-encoding",
+  "kind": "concept",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "bcbfcc486db8b755b90b7c308eb23bd977ec0621f9effc1c6f5119aaab943a04",
+  "sources": [
+    {
+      "id": "vaswani2017-attention",
+      "cacheFile": "docs/papers/.cache/vaswani2017-attention.txt",
+      "cacheHash": "ccc9fd3451dc99e8822b747f53c1351dce55c04fc649fced4052070951a758e7"
+    },
+    {
+      "id": "vaswani2017-attention",
+      "cacheFile": "docs/papers/.cache/vaswani2017-attention.html",
+      "cacheHash": "0c54ea2f265d4f7a24111c8703d51acdcfc0ae8b0c559e36a98e21cf62ce4e19"
+    },
+    {
+      "id": "vaswani2017-attention",
+      "cacheFile": "docs/papers/.cache/vaswani2017-attention.pdf",
+      "cacheHash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+    },
+    {
+      "id": "su2021-roformer",
+      "cacheFile": "docs/papers/.cache/su2021-roformer.txt",
+      "cacheHash": "12e648a3cbbbb7f38fe66f7d4c68fbf15ae61b895402fd239dcc8c7ad731aac3"
+    },
+    {
+      "id": "su2021-roformer",
+      "cacheFile": "docs/papers/.cache/su2021-roformer.html",
+      "cacheHash": "0ca8e7113a625f2d66f7eb239c9223fbd75e639f5a4718eaee97b7ef0d0ded95"
+    },
+    {
+      "id": "su2021-roformer",
+      "cacheFile": "docs/papers/.cache/su2021-roformer.pdf",
+      "cacheHash": "e9a481fbe1c8a20b7b1fa566b13102a1896c7829fa9a8b4c80528452a5ddaf79"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.txt",
+      "cacheHash": "6f00f0fd90f3f3da2945cdbb0b57968da5c14c5800e36c21bd3f836d96f2b632"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.html",
+      "cacheHash": "38433afece65ee3bcf76712d5d867efe3c6afad0e6a41dc495b38a0e4fbcf150"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.pdf",
+      "cacheHash": "8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6"
+    },
+    {
+      "id": "lindenberger2023-lightglue",
+      "cacheFile": "docs/papers/.cache/lindenberger2023-lightglue.txt",
+      "cacheHash": "0ddde9eab2c3600675cc2477af343e1e29cab5312d116f2dce1206dd2f8cfc0a"
+    },
+    {
+      "id": "lindenberger2023-lightglue",
+      "cacheFile": "docs/papers/.cache/lindenberger2023-lightglue.html",
+      "cacheHash": "f1d4ac0f3d81c6f0d1bc8a1f5990fb66f867b170287bd8fbf71db1ec52f971e3"
+    },
+    {
+      "id": "lindenberger2023-lightglue",
+      "cacheFile": "docs/papers/.cache/lindenberger2023-lightglue.pdf",
+      "cacheHash": "2d77fcdfdc38cc4704bee343092502f819e9c7119ca4fd907ef10f2efa47891f"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.txt",
+      "cacheHash": "419157a1a3add8a8250698c7e9bdb24d99664b8eadcdf085021eca29622d0d67"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.html",
+      "cacheHash": "e52115fc50525e7271b509028806dac66155a5dd593b7a2990bf7c0bef4db4ca"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.pdf",
+      "cacheHash": "d4b846bd44896e1d21527f48eddc422c263c9a4f8a3fa4be249750956882698d"
+    },
+    {
+      "id": "sun2021-loftr",
+      "cacheFile": "docs/papers/.cache/sun2021-loftr.txt",
+      "cacheHash": "250e0f09e87c58dbe3b92493d3b0bdf2bee050c63278fe88314a81b308f3449e"
+    },
+    {
+      "id": "sun2021-loftr",
+      "cacheFile": "docs/papers/.cache/sun2021-loftr.html",
+      "cacheHash": "fc3f952255db8584f379f8dc7bb3d703a231c09d870a85db82382e4212d3452d"
+    },
+    {
+      "id": "sun2021-loftr",
+      "cacheFile": "docs/papers/.cache/sun2021-loftr.pdf",
+      "cacheHash": "d2f18e76fd92f234362f72d01ecf99d37d144f488360aca809bdeefed7fd2cef"
+    },
+    {
+      "id": "he2021-mae",
+      "cacheFile": "docs/papers/.cache/he2021-mae.txt",
+      "cacheHash": "61f46bc42fb6eb5a2a4def3f5057c532d188f6f39a3fb1f854cd0ed6bd313b13"
+    },
+    {
+      "id": "he2021-mae",
+      "cacheFile": "docs/papers/.cache/he2021-mae.html",
+      "cacheHash": "daa48d33997e375c43a192ee229612af1d8653f2c85926b16b0ffb70642a160e"
+    },
+    {
+      "id": "he2021-mae",
+      "cacheFile": "docs/papers/.cache/he2021-mae.pdf",
+      "cacheHash": "1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b"
+    },
+    {
+      "id": "kirillov2023-sam",
+      "cacheFile": "docs/papers/.cache/kirillov2023-sam.txt",
+      "cacheHash": "9b25206de5d1dda71e5243324d31705830e2128aed188f0f73235df76a732d58"
+    },
+    {
+      "id": "kirillov2023-sam",
+      "cacheFile": "docs/papers/.cache/kirillov2023-sam.pdf",
+      "cacheHash": "77992e7a518edcaf5200a750299b98f99de051066f7c1dac357e6baf8ce068bb"
+    },
+    {
+      "id": "cheng2022-mask2former",
+      "cacheFile": "docs/papers/.cache/cheng2022-mask2former.txt",
+      "cacheHash": "35e1849e2b9d6045eb2c2b304abd688d6ec99938639a76f43df0dbb704316abf"
+    },
+    {
+      "id": "cheng2022-mask2former",
+      "cacheFile": "docs/papers/.cache/cheng2022-mask2former.html",
+      "cacheHash": "2b422e5d97dfde027602917cebff29ca635193c8b6775bc8563f0e237d4e509a"
+    },
+    {
+      "id": "cheng2022-mask2former",
+      "cacheFile": "docs/papers/.cache/cheng2022-mask2former.pdf",
+      "cacheHash": "a360185a7682efb920247c916c448555a5262e3c52e0710192626592ea267d6f"
+    },
+    {
+      "id": "robinson2025-rf-detr",
+      "cacheFile": "docs/papers/.cache/robinson2025-rf-detr.txt",
+      "cacheHash": "7003fbe3febd981654ed7a4c7917a9993e1da431b85a29d21d6c9a62aaf4e798"
+    },
+    {
+      "id": "robinson2025-rf-detr",
+      "cacheFile": "docs/papers/.cache/robinson2025-rf-detr.html",
+      "cacheHash": "7b6630dea46b8bf6025045e0c7cabbefecbfd518ce720029881a3cf84cf672a7"
+    },
+    {
+      "id": "robinson2025-rf-detr",
+      "cacheFile": "docs/papers/.cache/robinson2025-rf-detr.pdf",
+      "cacheHash": "803f2189de2f705a5a7906537cb9ca93448a5352979e505cbd00e86ea5c9505f"
+    },
+    {
+      "id": "xie2021-segformer",
+      "cacheFile": "docs/papers/.cache/xie2021-segformer.txt",
+      "cacheHash": "d4ebec9070fe63ab7a53db956ed9c543672fa6e1c38699a51000949ceca42911"
+    },
+    {
+      "id": "xie2021-segformer",
+      "cacheFile": "docs/papers/.cache/xie2021-segformer.html",
+      "cacheHash": "332ba4199f92a76a9a0cd9c8f9134ca5c80a8135b879724a707556919dc84c8d"
+    },
+    {
+      "id": "xie2021-segformer",
+      "cacheFile": "docs/papers/.cache/xie2021-segformer.pdf",
+      "cacheHash": "6f8867c9600277fe39e046ad1ef9050f0c7087a24736284b85710265821c1027"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 61,
+    "derived": 8,
+    "mismatch": 4,
+    "not-in-source": 4,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Attention maps a query and a set of key–value pairs to a weighted sum of the values.",
+      "sourceQuote": "An attention function can be described as mapping a query and a set of key-value pairs to an output",
+      "sourceLocator": "§3.2",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "The operation is permutation-invariant ... token order is invisible to the mechanism. Sequence order must therefore be injected explicitly.",
+      "sourceQuote": "transformer architecture is permutation-invariant, we supplement it with fixed",
+      "sourceLocator": "§3.2 Transformer encoder",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "The general form makes the query, key, and value projections f_q, f_k, f_v depend on the token index in addition to the token content.",
+      "sourceQuote": "where q m , kn and v n incorporate the mth and nth positions through fq , fk and fv , respectively.",
+      "sourceLocator": "§2.1 Eq. (1)",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Additive: position vector summed into the token embedding at the bottom of the stack; requires dim(PE) = d_model.",
+      "sourceQuote": "The positional encodings have the same dimension dmodel",
+      "sourceLocator": "§3.5",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Multiplicative, at score level: rotating the already-projected query and key vectors. Values are left untouched.",
+      "sourceQuote": "our approach is multiplicative",
+      "sourceLocator": "§3.2.2 after Eq. (16)",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Sinusoidal position vectors added to the input embeddings at the bottom of both encoder and decoder stacks.",
+      "sourceQuote": "to the input embeddings at the bottoms of the encoder and decoder stacks",
+      "sourceLocator": "§3.5",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "PE_(pos,2i) = sin(pos/10000^{2i/d_model}), PE_(pos,2i+1) = cos(pos/10000^{2i/d_model})",
+      "sourceQuote": "PE_{(pos,2i)}=sin(pos/10000^{2i/d_{\\text{model}}})",
+      "sourceLocator": "§3.5 (ar5iv LaTeX)",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "the wavelengths form a geometric progression from 2π to 10000·2π across the dimensions",
+      "sourceQuote": "The wavelengths form a geometric progression from 2π to 10000 · 2π.",
+      "sourceLocator": "§3.5",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "for any fixed offset k, PE_{pos+k} can be represented as a linear function of PE_pos ... hypothesised to let the model learn to attend by relative positions. It is stated as a hypothesis, not proven.",
+      "sourceQuote": "we hypothesized it would allow the model to easily learn to attend by relative positions",
+      "sourceLocator": "§3.5",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "extrapolation: 'may allow the model to extrapolate to sequence lengths longer than the ones encountered during training'",
+      "sourceQuote": "because it may allow the model to extrapolate to sequence lengths longer than the ones encountered",
+      "sourceLocator": "§3.5",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Learned positional embeddings were tested against the sinusoidal form in the same architecture; nearly identical results at the evaluated sequence lengths.",
+      "sourceQuote": "found that the two versions produced nearly identical results (see Table 3 row (E))",
+      "sourceLocator": "§3.5; Table 3 row (E)",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "The sinusoidal form was chosen on the extrapolation argument, not on a measured quality difference.",
+      "sourceQuote": "We chose the sinusoidal version because it may allow the model to extrapolate",
+      "sourceLocator": "§3.5",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "ViT: N patches plus one class token receive learned 1D positional embeddings E_pos ∈ R^{(N+1)×D}, added to all N+1 tokens before the encoder stack.",
+      "sourceQuote": "We use standard learnable 1D position embeddings",
+      "sourceLocator": "§3.1, Eq. (1) (E_pos ∈ R^{(N+1)×D})",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "ImageNet 5-shot accuracy: no positional embedding 0.614; 1D learned 0.642; 2D learned 0.640; relative 0.640.",
+      "sourceQuote": "No Pos. Emb. 0.61382",
+      "sourceLocator": "Appendix D.4, Table 8 (ViT-B/16, ImageNet 5-shot linear)",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "The difference between positional encoding strategies is negligible; the large gap is only between none and any.",
+      "sourceQuote": "there is little to no difference between different ways of encoding",
+      "sourceLocator": "Appendix D.4",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "The 1D table nevertheless learns row–column structure from data.",
+      "sourceQuote": "Further, the row-column structure appears",
+      "sourceLocator": "§4.5, Fig. 7 (center)",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Pre-training runs at a fixed resolution of 224×224.",
+      "sourceQuote": "Training resolution is 224.",
+      "sourceLocator": "Appendix B.1, Table 3 caption",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Fine-tuning at other resolutions requires 2D interpolation of the positional embeddings",
+      "sourceQuote": "We therefore perform 2D interpolation of the pre-trained position embeddings",
+      "sourceLocator": "§3.2",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "<f_q(x_m,m), f_k(x_n,n)> = g(x_m, x_n, m−n)",
+      "sourceQuote": "⟨fq (xm , m), fk (xn , n)⟩ = g(xm , xn , m − n).",
+      "sourceLocator": "§3.1 Eq. (11)",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "f_q(x_m,m) = (W_q x_m)e^{imθ}, f_k(x_n,n) = (W_k x_n)e^{inθ}",
+      "sourceQuote": "=({\\boldsymbol{W}}_{q}{\\boldsymbol{x}}_{m})e^{im\\theta}",
+      "sourceLocator": "§3.2.1 Eq. (12) (ar5iv LaTeX)",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "The polar-form derivation forces the angular part into an arithmetic progression, φ(m) = mθ + γ",
+      "sourceQuote": "ϕ(m) with continuous integer inputs produce an arithmetic progression:",
+      "sourceLocator": "§3.4.1 Eq. (30)",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "R^{(2)}_{θm} = [[cos mθ, −sin mθ],[sin mθ, cos mθ]]; f_{q,k}(x_m,m) = R^{(2)}_{θm} W_{q,k} x_m",
+      "sourceQuote": "cos mθ − sin mθ",
+      "sourceLocator": "§3.2.1 Eq. (13)",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "For general even d, the space is split into d/2 independent 2D sub-planes ... R^d_{Θ,m} is a sparse block-diagonal orthogonal matrix",
+      "sourceQuote": "we divide the d-dimension space into d/2",
+      "sourceLocator": "§3.2.2 Eqs. (14)-(15), (16)",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Θ = {θ_i = 10000^{−2(i−1)/d}, i ∈ [1,…,d/2]}",
+      "sourceQuote": "\\Theta=\\{\\theta_{i}=10000^{-2(i-1)/d},i\\in[1,2,...,d/2]\\}",
+      "sourceLocator": "§3.2.2 (ar5iv LaTeX)",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "An even d is a hard requirement of the construction; an unpaired trailing dimension is undefined.",
+      "sourceQuote": "In order to generalize our results in 2D to any xi ∈ Rd where d is even",
+      "sourceLocator": "§3.2.2",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "so the score depends on n−m only",
+      "sourceQuote": "RoPE naturally incorporates relative position information through rotation matrix product",
+      "sourceLocator": "§3.2.2",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "the inner product is bounded via an Abel summation-by-parts transformation by max_i|h_{i+1}−h_i|·Σ_i|S_{i+1}|, where S_j = Σ_{i<j} e^{i(m−n)θ_i}",
+      "sourceQuote": "we can rewrite the summation using Abel transformation",
+      "sourceLocator": "§3.4.3 Eqs. (35)-(37)",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Under θ_i = 10000^{−2i/d} the average partial-sum magnitude (1/(d/2))Σ|S_i| empirically decays as |m−n| grows, plotted against relative distance up to 250.",
+      "sourceQuote": "decay with the relative distance m − n increases by setting",
+      "sourceLocator": "§3.4.3, Fig. 2 (x-axis to 250)",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Decay is a property of the chosen schedule, not of rotary encoding in general.",
+      "sourceQuote": "One can prove that this setting provides",
+      "sourceLocator": "§3.3",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Because rotation preserves norm, the scheme composes with kernelised linear attention: the non-negative feature maps φ(q_m), φ(k_n) are rotated before the kernel product",
+      "sourceQuote": "we can combine RoPE with linear attention by multiplying the rotation matrix with the",
+      "sourceLocator": "§3.3 Eq. (19)",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Additive relative-position schemes alter the expanded bilinear terms of the score decomposition",
+      "sourceQuote": "instead of altering terms in the expanded formulation of additive position encoding",
+      "sourceLocator": "§3.2.2",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "On WMT14 En-De, Transformer-base with sinusoidal absolute encoding reaches 27.3 BLEU against 27.5 for the rotary variant.",
+      "sourceQuote": "RoFormer 27.5",
+      "sourceLocator": "§4.1, Table 1",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "On GLUE fine-tuning, the rotary model wins on MRPC, STS-B and QQP but underperforms on SST-2, QNLI and both MNLI splits — 'significantly outperform… in three out of six datasets'.",
+      "sourceQuote": "RoFormer 89.5 90.7 88.0 87.0 86.4 80.2/79.8",
+      "sourceLocator": "§4.3, Table 2",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Pairing rotary encoding with a Performer linear-attention backbone on Enwik8 gives faster convergence and lower loss.",
+      "sourceQuote": "substituting RoPE into Performer leads to rapid convergence and lower loss",
+      "sourceLocator": "§4.4.2, Fig. 3 right",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "On the CAIL2019-SCM long-text task, the 1024-token rotary model gives an absolute improvement of 1.5%.",
+      "sourceQuote": "RoFormer outperforms WoBERT by an absolute",
+      "sourceLocator": "§4.5.4, Table 5",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "The source paper states its own open gaps: no theoretical explanation for the faster convergence",
+      "sourceQuote": "there lacks of thorough explanations on why it converges faster than baseline models",
+      "sourceLocator": "§4.5.5",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "no faithful explanation for the long-text advantage beyond the decay property shared with prior relative schemes",
+      "sourceQuote": "we have not come up with a faithful explanation",
+      "sourceLocator": "§4.5.5",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "At patch level in image classification the choice is close to free: the encoding family barely matters, its presence does.",
+      "sourceQuote": "there is a large gap between the performances of the model with no positional embedding",
+      "sourceLocator": "Appendix D.4",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "LightGlue self-attention score a_ij = q_i^T R(p_j − p_i) k_j with R block-diagonal in 2×2 rotation blocks",
+      "sourceQuote": "is a rotary encoding [67] of the relative",
+      "sourceLocator": "§3.1 Eqs. (3)-(4)",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "rationale: encodes relative rather than absolute geometry",
+      "sourceQuote": "This calls for an encoding that only captures the relative but",
+      "sourceLocator": "§3.1",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "added at every self-attention layer rather than only at input",
+      "sourceQuote": "is added in each self-attention unit",
+      "sourceLocator": "§3.3 'Positional encoding'",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "shared and cached across layers",
+      "sourceQuote": "for all layers and is thus computed once and cached.",
+      "sourceLocator": "§3.1",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "It replaces the absolute MLP positional encoding of the predecessor matcher.",
+      "sourceQuote": "Positional encoding: SuperGlue encodes the absolute point",
+      "sourceLocator": "§3.3",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "In the original transformer the embedding weights are multiplied by √d_model",
+      "sourceQuote": "In the embedding layers, we multiply those weights by",
+      "sourceLocator": "§3.4 Embeddings and Softmax",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Residual dropout is applied to sub-layer outputs pre-residual-add and to embedding+PE sums, so the dropout rate also acts on the position signal.",
+      "sourceQuote": "In addition, we apply dropout to the sums of the embeddings and the",
+      "sourceLocator": "§5.4 Residual Dropout",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "R^d_{Θ,m} is exactly orthogonal by construction, so it cannot inflate or shrink vector norms regardless of m.",
+      "sourceQuote": "Note that RdΘ is an orthogonal matrix, which ensures stability during the process of",
+      "sourceLocator": "§3.2.2",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "R^d_{Θ,m} is sparse block-diagonal; direct dense matrix multiplication is flagged as not computationally efficient.",
+      "sourceQuote": "Equation (16) is not computationally efficient; we provide another realization in theoretical explanation.",
+      "sourceLocator": "§3.2.2",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "The intended realisation splits the embedding into interleaved channel pairs and multiplies against precomputed cos mθ_i / sin mθ_i vectors.",
+      "sourceQuote": "Taking the advantage of the sparsity of RdΘ,m in Equation (15), a more computational efficient realization of a",
+      "sourceLocator": "§3.4.2 Eq. (34)",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "In the sparse-matching setting, keypoint positions are normalised to [0,1]^2 by image dimensions.",
+      "sourceQuote": "malized by the image size, and a visual descriptor di ∈ Rd .",
+      "sourceLocator": "§3 Problem formulation",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "learned basis vectors b_k ∈ R^2, one per 2D subspace, fixed after training",
+      "sourceQuote": "onto a learned basis bk ∈ R2 :",
+      "sourceLocator": "§3.1 Eq. (4)",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "A learned 1D table is defined only for the sequence length it was trained at. Changing the patch grid requires 2D interpolation of the table onto the new length",
+      "sourceQuote": "the pre-trained position embeddings may no longer be meaningful",
+      "sourceLocator": "§3.2",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "vit — learned 1D positional embeddings added to patch plus class tokens, 2D-interpolated when the fine-tuning resolution differs from pre-training.",
+      "sourceQuote": "We therefore perform 2D interpolation of the pre-trained position embeddings",
+      "sourceLocator": "§3.1–3.2",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "lightglue — rotary encoding of relative keypoint displacement, injected at every one of its 9 self-attention layers",
+      "sourceQuote": "LighGlue has L=9 layers.",
+      "sourceLocator": "§3.5 Implementation details",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "loftr — 2D sinusoidal positional encoding added once to the coarse feature maps at backbone output.",
+      "sourceQuote": "The coarse feature maps are flattened to 1-D vectors and added with the positional encoding.",
+      "sourceLocator": "Fig. 2 caption; §3.2 'Positional Encoding' ('backbone output once', 'sinusoidal format')",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "detr — fixed 2D sinusoidal encodings added before every encoder self-attention layer",
+      "sourceQuote": "spatial positional encoding that are added to queries and keys at every multi-",
+      "sourceLocator": "Appendix A.3; A.4 'Spatial positional encoding' (fixed absolute, 2D generalisation of sine/cosine)",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "detr — 100 learned object queries acting as decoder-side positional embeddings",
+      "sourceQuote": "small fixed number of learned positional embeddings, which we call object queries",
+      "sourceLocator": "§3.2; N = 100 (Fig. caption 'N = 100 decoder query slots')",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "mae — the decoder receives all positions, each encoded visible token and each shared mask token summed with its positional embedding.",
+      "sourceQuote": "We add positional embeddings to all tokens in this full set",
+      "sourceLocator": "§3 MAE decoder",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "sam — prompt encoder sums positional encodings with learned type embeddings for points and boxes",
+      "sourceQuote": "points and boxes by positional encodings [93] summed with",
+      "sourceLocator": "§3 Prompt encoder",
+      "sourceId": "kirillov2023-sam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "mask2former — sinusoidal positional and learnable scale-level embeddings added at each of the three decoder feature scales.",
+      "sourceQuote": "and a learnable scale-level embedding elvl ∈ R1×C",
+      "sourceLocator": "§3.2.2 (resolutions 1/32, 1/16, 1/8)",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "rf-detr — positional embeddings pre-allocated and interpolated across the 11 searched input resolutions.",
+      "sourceQuote": "We pre-allocate N positional embeddings correspond-",
+      "sourceLocator": "§3 Image Resolution; Appendix (11 resolutions 320–960)",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "segformer — positional encodings removed entirely, with a 3×3 depthwise convolution inside the feed-forward block supplying position implicitly.",
+      "sourceQuote": "provide positional information for Transformers. In particular, we use depth-wise convolutions for",
+      "sourceLocator": "§3.1 Mix-FFN",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c008",
+      "claim": "$i$ the dimension-pair index. Each dimension pair carries one sinusoid",
+      "sourceQuote": "where pos is the position and i is the dimension. That is, each dimension of the positional encoding corresponds to a sinusoid.",
+      "sourceLocator": "§3.5",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true,
+      "note": "Source calls i 'the dimension' and says each dimension is a sinusoid. Since i indexes columns 2i and 2i+1, i is indeed a pair index; the pair shares one frequency (a sine and a cosine), so 'each pair carries one sinusoid' is a loose rewording of 'each pair shares one frequency'. Correct in substance."
+    },
+    {
+      "id": "c010",
+      "claim": "The sinusoidal scheme fixes the encoding in closed form, with no learned parameters.",
+      "sourceQuote": "In this work, we use sine and cosine functions of different frequencies:",
+      "sourceLocator": "§3.5",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true,
+      "note": "The formula has no trainable quantity; contrasted in the paper with 'learned positional embeddings'. Correct."
+    },
+    {
+      "id": "c013",
+      "claim": "A learned embedding table has no value past its trained range.",
+      "sourceQuote": "We also experimented with using learned positional embeddings [9] instead",
+      "sourceLocator": "§3.5",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true,
+      "note": "Page's own reasoning: a learned table has a fixed number of rows, so positions past the last row have no entry. True by construction; not stated by Vaswani."
+    },
+    {
+      "id": "c026",
+      "claim": "the initial condition f_q(x_q,0) = W_q x_q fixes γ = 0, tying the encoding at position 0 to the ordinary position-free linear projection",
+      "sourceQuote": "Then, we simply set γ = 0 in Equation (31) of the final solution:",
+      "sourceLocator": "§3.4.1 Eqs. (22), (25), (28), (31)-(33)",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true,
+      "note": "Check: Eq. (25) makes Θ_q(x_q,0)=θ_q, and Eq. (28) gives Θ_f(x,0)=φ(0)+θ, so φ(0)=γ=0 follows from the initial condition — the page's deduction is correct. Note the paper itself presents γ=0 as a choice ('we simply set'), after defining q=W_q x in Eq. (32)."
+    },
+    {
+      "id": "c030",
+      "claim": "This is the same geometric base (10000) and per-pair frequency schedule as the sinusoidal encoding, reused as rotation frequencies",
+      "sourceQuote": "Following Vaswani et al. [2017], we set θi = 10000−2i/d",
+      "sourceLocator": "§3.3",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true,
+      "note": "Check: sinusoid argument pos/10000^{2i/d} = pos·10000^{-2i/d}, i=0..d/2−1; RoPE θ_i = 10000^{-2(i−1)/d}, i=1..d/2 — same set of frequencies after the index shift. Correct."
+    },
+    {
+      "id": "c032",
+      "claim": "q_m^T k_n = x_m^T W_q^T R^d_{Θ,n−m} W_k x_n, R^d_{Θ,n−m} = (R^d_{Θ,m})^T R^d_{Θ,n}",
+      "sourceQuote": "R}}^{d}_{\\Theta,n-m}=({\\boldsymbol{R}}^{d}_{\\Theta,m})^{\\intercal}{\\boldsymbol{R}}^{d}_{\\Theta,n}",
+      "sourceLocator": "§3.2.2 Eq. (16) (ar5iv LaTeX)",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true,
+      "note": "Source prints the right-hand side as x^T W_q R^d_{Θ,n−m} W_k x_n (drops the transpose on W_q and the subscript on x). Expanding (R_m W_q x_m)^T (R_n W_k x_n) = x_m^T W_q^T R_m^T R_n W_k x_n gives the page's form, which is correct."
+    },
+    {
+      "id": "c034",
+      "claim": "Sinusoidal encodings are added before the projections; rotary rotate the projected q and k: position enters multiplicatively through R^d_{Θ,n−m}, and the value branch is never modified, so values carry no position information.",
+      "sourceQuote": "In contrast to the additive nature of position embedding method adopted in the previous works",
+      "sourceLocator": "§3.2.2 after Eq. (16); Eqs. (14), (19)",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true,
+      "note": "Additive vs multiplicative contrast is stated. 'Value branch never modified' is not stated in words by RoFormer; it follows from Eq. (14) defining only f_{q,k} and Eq. (19) leaving v_n unrotated. Correct for RoFormer as written."
+    },
+    {
+      "id": "c054",
+      "claim": "Both schemes use base 10000. Sinusoidal wavelengths run from 2π to 10000·2π across the d_model dimensions, so changing d_model changes the spectrum.",
+      "sourceQuote": "The wavelengths form a geometric progression from 2π to 10000 · 2π.",
+      "sourceLocator": "§3.5; RoFormer §3.2.2",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true,
+      "note": "Base 10000 in both: correct. The endpoints are (nearly) independent of d_model — the top wavelength is 2π·10000^{(d−2)/d} — so changing d_model mainly changes how densely the range is sampled, not the range. 'Changes the spectrum' is loosely true."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c022",
+      "claim": "fine-tuning is always done at higher resolution than pre-training — 384 standard, up to 518 for ViT-H/14.",
+      "location": "# Mathematical Description / Learned absolute encodings ¶3",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "It is often beneficial to fine-tune at higher resolution than pre-training",
+      "sourceLocator": "§3.2; Appendix B.1.1 ('fine-tuning resolution is 384'); §4.1 ('512 for ViT-L/16 and 518 for ViT-H/14')",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true,
+      "note": "Page says 'always'; ViT says it is 'often beneficial' and that 384 applies 'if not mentioned otherwise'. 384 and 518 values match (ViT-L/16 headline uses 512).",
+      "proposedFix": "'Fine-tuning at higher resolution than pre-training is often beneficial; the default fine-tuning resolution is 384, with 512 (ViT-L/16) and 518 (ViT-H/14) for the headline ImageNet results.'",
+      "resolution": null
+    },
+    {
+      "id": "c040",
+      "claim": "[Additive relative-position schemes] do not factor through a linear kernel.",
+      "location": "# Mathematical Description / Rotary (relative) encodings ¶8",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "RoFormer says RoPE can be combined with linear attention because rotation keeps the norm; it never claims additive relative schemes cannot be used with a linear kernel.",
+      "proposedFix": "Remove the clause or soften to 'RoFormer contrasts this with additive schemes that modify the expanded score terms'.",
+      "resolution": null
+    },
+    {
+      "id": "c043",
+      "claim": "GLUE comparison is 'against a learned-absolute BERT baseline'",
+      "location": "# Mathematical Description / When absolute vs relative matters ¶2",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "we replace the original sinusoidal position encoding of BERT with our RoPE",
+      "sourceLocator": "§4.2 (the pre-trained model fine-tuned in §4.3)",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true,
+      "note": "Page characterises the BERT baseline as learned-absolute; the listed source describes BERT's encoding as sinusoidal (Table 3 only says 'abs.'). No listed source supports 'learned'.",
+      "proposedFix": "Drop the qualifier: 'against a BERT baseline'.",
+      "resolution": null
+    },
+    {
+      "id": "c055",
+      "claim": "The rotary schedule spans the corresponding dynamic range: near 1 for low i, near 10^{−4·(d/2−1)/d} for high i.",
+      "location": "# Numerical Concerns Frequency schedule range",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "\\Theta=\\{\\theta_{i}=10000^{-2(i-1)/d},i\\in[1,2,...,d/2]\\}",
+      "sourceLocator": "§3.2.2",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true,
+      "note": "Arithmetic error. θ_{d/2} = 10000^{−2(d/2−1)/d} = 10^{−8(d/2−1)/d} = 10^{−4(d−2)/d}. The page's 10^{−4(d/2−1)/d} is the square root of that (exponent off by 2). E.g. d=64: true θ_min ≈ 1.33e−4, page gives ≈ 1.15e−2. (θ_1 = 1 exactly.)",
+      "proposedFix": "'θ_1 = 1 for i = 1, down to 10000^{−(d−2)/d} ≈ 10^{−4} for i = d/2.'",
+      "resolution": null
+    },
+    {
+      "id": "c057",
+      "claim": "each sinusoid is O(1) per dimension. The two magnitudes must match for the sum to be well-conditioned.",
+      "location": "# Numerical Concerns Additive encoding perturbs embedding scale",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "O(1) bound is trivially true (|sin|,|cos| ≤ 1), but Vaswani gives no rationale for the √d_model scaling and no listed source says the magnitudes 'must match' for conditioning.",
+      "proposedFix": "Present as the page's own interpretation, or remove the 'must match' sentence.",
+      "resolution": null
+    },
+    {
+      "id": "c060",
+      "claim": "This is the stated stability argument for encoding position by rotation at long sequence lengths, against an additive position vector whose norm perturbs the embedding scale directly.",
+      "location": "# Numerical Concerns Rotation cannot rescale",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "Note that RdΘ is an orthogonal matrix, which ensures stability during the process of",
+      "sourceLocator": "§3.2.2",
+      "sourceId": "su2021-roformer",
+      "quoteVerified": true,
+      "note": "The source's stated argument is only that orthogonality 'ensures stability during the process of encoding position information'. It says nothing about long sequence lengths or about additive position vectors perturbing embedding scale; the page attributes an elaborated argument to the source.",
+      "proposedFix": "'RoFormer notes that orthogonality ensures stability while encoding position'; drop or mark as the page's own the long-sequence/additive contrast.",
+      "resolution": null
+    },
+    {
+      "id": "c064",
+      "claim": "Passing raw pixel coordinates breaks the rotary encoding, since the rotation angles are computed from those coordinates against learned basis vectors",
+      "location": "# Numerical Concerns Coordinate normalisation",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "LightGlue never discusses feeding raw pixel coordinates or what breaks; the consequence is the page's inference.",
+      "proposedFix": "Present as the page's inference ('the learned basis b_k assumes normalised coordinates') or remove 'breaks'.",
+      "resolution": null
+    },
+    {
+      "id": "c067",
+      "claim": "attention-mechanism: its efficiency-lineage paragraph records rotary embeddings as the dominant current positional treatment.",
+      "location": "# Where it appears attention-mechanism",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Claim about the content of another Atlas page (outside the verifier's read scope); no listed source states rotary embeddings are the dominant current positional treatment.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c075",
+      "claim": "SAM 2 applies temporal position embeddings to recent-frame memories.",
+      "location": "# Where it appears sam",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "SAM 2 is a separate paper; the cached kirillov2023-sam (SAM 1) has no temporal/memory mechanism and no listed source covers SAM 2.",
+      "proposedFix": "Remove the SAM 2 clause or cite the SAM 2 paper.",
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "RoPE with linear attention keeps the denominator unrotated, so the numerator can contain negative terms and the attention weights are no longer strictly probability-normalised; the page presents the composition as clean.",
+      "location": "# Mathematical Description / Rotary (relative) encodings ¶8",
+      "sourceQuote": "It is noteworthy that we keep the denominator unchanged to avoid the risk of dividing zero",
+      "sourceLocator": "§3.3 after Eq. (19)",
+      "sourceId": "su2021-roformer",
+      "proposedFix": "Add: 'the denominator is left unrotated, so the weights are not strictly normalised (the numerator may contain negative terms).'",
+      "resolution": null
+    }
+  ],
+  "runNote": "Batch 7 first pass"
+}

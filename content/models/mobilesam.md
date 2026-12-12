@@ -14,7 +14,7 @@ failureModes: []
 relations:
   - type: compared_with
     target: focalclick
-    confidence: medium
+    confidence: low
     caution: "Both target lightweight on-device interactive segmentation: MobileSAM distils SAM's encoder into TinyViT (zero-shot, no mask correction); FocalClick is a small two-stage net with mask refinement."
 sources:
   primary: zhang2023-mobilesam

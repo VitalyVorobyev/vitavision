@@ -14,7 +14,7 @@ failureModes: []
 relations:
   - type: feeds_into
     target: sam
-    confidence: high
+    confidence: medium
     caution: "SAM's mask decoder is inspired by MaskFormer (v1 of this family) and DETR; Mask2Former itself is not named as a component."
   - type: compared_with
     target: mask-rcnn

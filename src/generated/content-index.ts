@@ -1169,6 +1169,46 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     }
   },
   {
+    "slug": "klt-tracker",
+    "frontmatter": {
+      "title": "Kanade-Lucas-Tomasi Feature Tracker",
+      "summary": "Selects point-feature windows whose 2x2 gradient matrix has a large minimum eigenvalue, then tracks each window across frames by Newton-Raphson iteration on a pure-translation displacement.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 6,
+      "access": "public",
+      "prerequisites": [
+        "image-gradient",
+        "structure-tensor",
+        "optical-flow"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "extended_by",
+          "target": "shi-tomasi-corner-detector",
+          "confidence": "medium",
+          "caution": "Shi-Tomasi 1994 restates the minimum-eigenvalue criterion and adds affine dissimilarity monitoring; it does not cite the 1991 report."
+        }
+      ],
+      "tags": [
+        "optical-flow",
+        "classical"
+      ],
+      "domain": "features",
+      "sources": {
+        "primary": "tomasi1991-detection-tracking",
+        "references": [
+          "lucas1981-lucas-kanade",
+          "shi-tomasi1994-features"
+        ],
+        "notes": "Tracking system G d = e (eq. 3.2) with G = int_W g g^T w dA, e = int_W (I-J) g w dA.\nAcceptance rule min(lambda1, lambda2) > tau (eq. 4.1). tau = 10 for a 15x15 window,\nchosen in the gap of the minor-eigenvalue histogram (sec. 5.1). Iteration stops when the\nupdate is below 1/100 pixel; typically fewer than 5 iterations (sec. 5.2).\n"
+      },
+      "date": "2026-12-12",
+      "year": 1991
+    }
+  },
+  {
     "slug": "kannala-brandt-model",
     "frontmatter": {
       "title": "Kannala–Brandt Generic Camera Model",
@@ -1462,6 +1502,12 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "target": "shi-tomasi-corner-detector",
           "confidence": "high",
           "caution": "Shi-Tomasi derives the feature-selection threshold from the conditioning of the LK normal-equation matrix and adds a 6-DOF affine variant with dissimilarity monitoring."
+        },
+        {
+          "type": "extended_by",
+          "target": "klt-tracker",
+          "confidence": "high",
+          "caution": "Tomasi-Kanade keep the translational Newton-Raphson step and add the window-selection rule Lucas-Kanade left open."
         },
         {
           "type": "extended_by",
@@ -2730,6 +2776,107 @@ export const modelPages: ModelIndexEntry[] = [
     }
   },
   {
+    "slug": "anomalyclip",
+    "frontmatter": {
+      "title": "AnomalyCLIP",
+      "summary": "Zero-shot anomaly detection and segmentation on a frozen CLIP: two learned object-agnostic text prompts (normal, abnormal), trained once on auxiliary data with a global-plus-local loss and V-V attention in the visual encoder, then applied to unseen domains with no target images.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 6,
+      "access": "public",
+      "prerequisites": [
+        "visual-anomaly-detection",
+        "clip",
+        "vit",
+        "attention-mechanism"
+      ],
+      "tags": [
+        "deep-learning",
+        "dense-prediction"
+      ],
+      "domain": "anomaly-detection",
+      "tasks": [
+        "anomaly-detection",
+        "anomaly-segmentation"
+      ],
+      "arch_family": "vit",
+      "sources": {
+        "primary": "zhou2023-anomalyclip",
+        "references": [
+          "radford2021-clip",
+          "roth2022-patchcore",
+          "lin2017-retinanet"
+        ],
+        "notes": "Eq. 1 (CLIP two-class softmax with temperature), Eq. 2 (glocal loss),\nEq. 3 (layer-wise text-token refinement), the inference map formula\n(Sec. 3.3) and the hyper-parameters (Sec. 4.1, Appendix A.1) are taken\nfrom the research note. Headline numbers are Table 1 (industrial) and\nTable 7 (comparison with PatchCore / RD4AD, Appendix D).\n\nProtocol caveat carried onto the page: the method is tuned on the TEST\nsplit of MVTec AD to evaluate the other datasets (and on VisA to\nevaluate MVTec AD), so \"zero-shot\" means no target-domain data, not no\nanomalous labels in training. The CLIP temperature value is not stated\nin the paper. The paper text says depth 9 in Appendix D while Fig. 7b\ndrops after 9; the page follows the figure.\n\nNo relations authored here. The clip -> anomalyclip feeds_into edge is\nforward from clip and must be authored on the clip page; WinCLIP has no\npage yet.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/zqhang/AnomalyCLIP",
+          "commit": "3911738c0867544f545a076ad78f3f11d9ecbfdf",
+          "framework": "pytorch",
+          "license": "MIT"
+        }
+      ],
+      "date": "2026-12-12",
+      "year": 2023
+    }
+  },
+  {
+    "slug": "asymmetric-student-teacher",
+    "frontmatter": {
+      "title": "Asymmetric Student-Teacher (AST)",
+      "summary": "Image-level industrial anomaly detection from defect-free images only, scoring each position by the distance between a conventional CNN student and a bijective normalizing-flow teacher whose outputs it regresses, on RGB and/or depth input.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 7,
+      "access": "public",
+      "prerequisites": [
+        "visual-anomaly-detection",
+        "convolutional-neural-network"
+      ],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "patchcore",
+          "confidence": "high",
+          "caution": "Peer choice. PatchCore leads on MVTec AD objects and pixel-level AUROC; AST leads on MVTec 3D-AD image-level detection."
+        }
+      ],
+      "tags": [
+        "deep-learning",
+        "dense-prediction",
+        "probabilistic"
+      ],
+      "domain": "anomaly-detection",
+      "tasks": [
+        "anomaly-detection",
+        "anomaly-segmentation"
+      ],
+      "arch_family": "hybrid",
+      "sources": {
+        "primary": "rudolph2023-ast",
+        "references": [
+          "bergmann2020-uninformed-students",
+          "roth2022-patchcore",
+          "bergmann2019-mvtec-ad"
+        ],
+        "notes": "Equations 1-5 (coupling block, change of variables, teacher NLL, student\nloss, masked loss), Tables 2-7 and Section 4.2 hyperparameters are from the\npaper as recorded in the research note.\n\nLatency evidence is limited to Table 6 (student depth sweep on an RTX\n1080 Ti); the paper reports no single end-to-end throughput figure and\nmakes no comparison to EfficientAD.\n\nThe official repository (marco-rudolph/ast) ships no LICENSE file, so its\nlicence is recorded as unlicensed (verified: no LICENSE in the repository\nroot listing, GitHub API reports no licence).\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/marco-rudolph/ast",
+          "commit": "8c243ad9adac68e874f87edc6618aa5ea2827228",
+          "framework": "pytorch",
+          "license": "unlicensed"
+        }
+      ],
+      "date": "2026-12-12",
+      "year": 2023
+    }
+  },
+  {
     "slug": "bisenet",
     "frontmatter": {
       "title": "BiSeNet",
@@ -2954,6 +3101,12 @@ export const modelPages: ModelIndexEntry[] = [
           "target": "dinov2",
           "confidence": "high",
           "caution": "Opposite supervision: text-supervised vs image-only self-distillation. They converge on image-level benchmarks; DINOv2 leads on dense/retrieval tasks, CLIP alone offers text-conditioned inference."
+        },
+        {
+          "type": "feeds_into",
+          "target": "anomalyclip",
+          "confidence": "high",
+          "caution": "AnomalyCLIP keeps CLIP frozen and learns object-agnostic text prompts on top of it for zero-shot anomaly detection."
         }
       ],
       "tags": [
@@ -3295,9 +3448,9 @@ export const modelPages: ModelIndexEntry[] = [
         },
         {
           "type": "feeds_into",
-          "target": "mask2former",
+          "target": "maskformer",
           "confidence": "high",
-          "caution": "Mask2Former inherits DETR's set-prediction objective via MaskFormer; it replaces DETR's zero-initialised query features with learnable, supervised ones (§3.2.3)."
+          "caution": "MaskFormer adopts DETR's set-prediction mechanism and Transformer decoder design; its authors call it a box-free version of DETR."
         }
       ],
       "tags": [
@@ -3944,6 +4097,18 @@ export const modelPages: ModelIndexEntry[] = [
           "target": "mask-rcnn",
           "confidence": "high",
           "caution": "Mask R-CNN's headline configuration uses a ResNet-FPN backbone; FPN §5.2.3 points to Mask R-CNN as the follow-up."
+        },
+        {
+          "type": "feeds_into",
+          "target": "retinanet",
+          "confidence": "high",
+          "caution": "RetinaNet attaches its classification and box subnets to an FPN (levels P3-P7) on a ResNet backbone."
+        },
+        {
+          "type": "feeds_into",
+          "target": "maskformer",
+          "confidence": "high",
+          "caution": "MaskFormer's default pixel decoder is a light-weight FPN."
         }
       ],
       "tags": [
@@ -4463,6 +4628,70 @@ export const modelPages: ModelIndexEntry[] = [
       ],
       "date": "2026-05-27",
       "year": 2022
+    }
+  },
+  {
+    "slug": "maskformer",
+    "frontmatter": {
+      "title": "MaskFormer",
+      "summary": "Mask-classification segmenter — backbone, FPN-style pixel decoder and a DETR-style transformer decoder with $N=100$ queries predict $N$ (binary mask, class) pairs trained by bipartite matching; one model, loss and recipe serve semantic and panoptic segmentation, with 55.6 mIoU on ADE20K and 52.7 PQ on COCO panoptic (Swin-L).",
+      "author": "Vitaly Vorobyev",
+      "draft": false,
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 8,
+      "access": "public",
+      "prerequisites": [
+        "convolutional-neural-network",
+        "attention-mechanism",
+        "transformer"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "extended_by",
+          "target": "mask2former",
+          "confidence": "high",
+          "caution": "Mask2Former keeps the mask-classification meta-architecture and adds masked attention and multi-scale decoding."
+        },
+        {
+          "type": "alternative_formulation_of",
+          "target": "fcn-semantic-segmentation",
+          "confidence": "medium",
+          "caution": "The paper presents mask classification as an alternative paradigm to per-pixel classification; it matches per-pixel models on 19-class Cityscapes and never benchmarks FCN itself."
+        }
+      ],
+      "tags": [
+        "deep-learning",
+        "dense-prediction"
+      ],
+      "domain": "segmentation",
+      "tasks": [
+        "image-segmentation"
+      ],
+      "arch_family": "hybrid",
+      "params": "41M (R50), 212M (Swin-L†)",
+      "flops": "53G (R50), 375G (Swin-L†), ADE20K crop",
+      "sources": {
+        "primary": "cheng2021-maskformer",
+        "references": [
+          "carion2020-detr",
+          "long2015-fcn",
+          "lin2017-fpn",
+          "cheng2022-mask2former"
+        ],
+        "notes": "Eq. 1 (Sec. 3.2): L_mask-cls = sum_j [ -log p_sigma(j)(c_j^gt) +\n1[c_j^gt != none] L_mask(m_sigma(j), m_j^gt) ], sigma the optimal\nbipartite matching; L_mask = focal (weight 20.0) + dice (weight 1.0)\n(Sec. 4.1); matching cost -p_i(c_j^gt) + L_mask (Sec. 3.2). Mask\nprediction (Sec. 3.3): m_i[h,w] = sigmoid(E_mask[:,i]^T E_pixel[:,h,w]).\nArchitecture (Sec. 3.3, Fig. 2): backbone stride 32, pixel decoder with\n256 channels stopping at stride 4 (Sec. 4.1), 6 decoder layers, N=100\nqueries, 2-hidden-layer 256-channel MLP, \"no object\" weight 0.1.\nTable 1 (ADE20K val): R50 44.5 s.s. / 46.7 m.s., 41M, 53G, 24.5 fps\nvs DeepLabV3+ R50c 21.0 fps; Swin-L† 54.1 / 55.6, 212M, 375G.\nTable 2: gain over PerPixelBaseline+ of +2.6 ADE20K, +2.9 COCO-Stuff,\n+3.5 ADE20K-Full, 0.0 Cityscapes mIoU. Table 3 (COCO panoptic val):\nDETR R50+6Enc 43.4 PQ, MaskFormer R50+6Enc 46.5, Swin-L† 52.7\n(PQ_Th 58.5, PQ_St 44.0). Query-count ablation (Sec. 4.4): N=100 gives\n44.5 mIoU, N=1000 gives 35.4. Training (Sec. 4.1-4.2): AdamW, poly LR,\nlr 1e-4 (ResNet) / 6e-5 (Swin), weight decay 1e-4 / 1e-2, 160k\niterations on 8 V100 for ADE20K.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/facebookresearch/MaskFormer",
+          "commit": "da3e60d85fdeedcb31476b5edd7d328826ce56cc",
+          "framework": "pytorch",
+          "license": "CC-BY-NC-4.0"
+        }
+      ],
+      "date": "2026-12-12",
+      "year": 2021
     }
   },
   {
@@ -5165,6 +5394,72 @@ export const modelPages: ModelIndexEntry[] = [
     }
   },
   {
+    "slug": "retinanet",
+    "frontmatter": {
+      "title": "RetinaNet",
+      "summary": "One-stage anchor-based CNN object detector on a ResNet-FPN backbone, trained on all ~100k anchors per image with the focal loss, which down-weights easy background anchors and lifts one-stage COCO accuracy to two-stage levels (39.1 AP test-dev).",
+      "author": "Vitaly Vorobyev",
+      "draft": false,
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 7,
+      "access": "public",
+      "prerequisites": [
+        "convolutional-neural-network",
+        "image-pyramid",
+        "non-maximum-suppression"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "faster-rcnn",
+          "confidence": "medium",
+          "caution": "One-stage vs two-stage peers; the paper's headline comparison is Faster R-CNN with FPN (Table 2)."
+        },
+        {
+          "type": "compared_with",
+          "target": "yolo-v1",
+          "confidence": "medium",
+          "caution": "Paper positions YOLO and SSD as speed-tuned one-stage detectors trailing in accuracy; its tables report YOLOv2, not YOLOv1."
+        }
+      ],
+      "tags": [
+        "deep-learning",
+        "dense-prediction",
+        "multi-scale"
+      ],
+      "domain": "detection",
+      "arch_family": "cnn",
+      "sources": {
+        "primary": "lin2017-retinanet",
+        "references": [
+          "lin2017-fpn",
+          "he2016-resnet",
+          "ren2015-faster"
+        ],
+        "notes": "Focal loss (Eqs. 1-5): FL(p_t) = -alpha_t (1-p_t)^gamma log(p_t); gamma = 2, alpha = 0.25\n(Table 1b, §4.1). Prior bias b = -log((1-pi)/pi), pi = 0.01 (§3.3, §4.1).\nFPN levels P3-P7, C = 256, A = 9 anchors per level, areas 32^2 to 512^2 (§4).\nCOCO test-dev AP 39.1 for ResNet-101-FPN at 800 px (Table 2); Faster R-CNN w FPN 36.2.\nFL 36.0 vs best OHEM 32.8 AP (Table 1d). RetinaNet-101-600 runs in 122 ms (Table 1e, §5.2).\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/facebookresearch/Detectron",
+          "commit": "04155a01a6ea68f22ac27c79a822066457941ece",
+          "framework": "other",
+          "license": "Apache-2.0"
+        },
+        {
+          "role": "community",
+          "repo": "https://github.com/facebookresearch/detectron2",
+          "commit": "d1e04565d3bec8719335b88be9e9b961bf3ec464",
+          "framework": "pytorch",
+          "license": "Apache-2.0"
+        }
+      ],
+      "date": "2026-12-12",
+      "year": 2017
+    }
+  },
+  {
     "slug": "rf-detr",
     "frontmatter": {
       "title": "RF-DETR",
@@ -5727,6 +6022,12 @@ export const modelPages: ModelIndexEntry[] = [
           "target": "efficientad",
           "confidence": "high",
           "caution": "EfficientAD keeps the student-teacher principle but uses a single lightweight patch description network pair, not an ensemble, with loss-induced asymmetry."
+        },
+        {
+          "type": "feeds_into",
+          "target": "asymmetric-student-teacher",
+          "confidence": "medium",
+          "caution": "AST keeps the student-teacher discrepancy score but replaces the distilled teacher with a normalizing flow and drops the student ensemble."
         }
       ],
       "tags": [
@@ -7520,7 +7821,7 @@ export const narrativePages: NarrativeIndexEntry[] = [
     "stats": {
       "nodes": 21,
       "steps": 7,
-      "debt": 5
+      "debt": 4
     },
     "areas": [
       {

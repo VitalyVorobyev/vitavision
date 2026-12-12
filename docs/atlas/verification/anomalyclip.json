@@ -1,0 +1,628 @@
+{
+  "slug": "anomalyclip",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "c6abd0954447ab558f8e10b12e1f70bc05e44355abc760c901060b0bf4bfae3c",
+  "sources": [
+    {
+      "id": "zhou2023-anomalyclip",
+      "cacheFile": "docs/papers/.cache/zhou2023-anomalyclip.txt",
+      "cacheHash": "62c66f9e529ba045c68629e0507264936d8842ac61ed27c73e66906ec2fa3eb6"
+    },
+    {
+      "id": "zhou2023-anomalyclip",
+      "cacheFile": "docs/papers/.cache/zhou2023-anomalyclip.html",
+      "cacheHash": "996fd05998cbe4f1847e02477cefa04c200a93fb1f3afaf5889736f69841e8bd"
+    },
+    {
+      "id": "zhou2023-anomalyclip",
+      "cacheFile": "docs/papers/.cache/zhou2023-anomalyclip.pdf",
+      "cacheHash": "866380d391bd39c304153aa19ac8520aba412d5615c74a9d542170f7c4c8a7b4"
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.txt",
+      "cacheHash": "39dd980739af5cb652edef0b4f00113ca089a9e07ebde0266d49ae430d9c4ef7"
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.html",
+      "cacheHash": "eb72e74d9b2b554d4c32e202b872e01945e720f3f0f1e6bd8dd945ed159ee035"
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.pdf",
+      "cacheHash": "6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5"
+    },
+    {
+      "id": "roth2022-patchcore",
+      "cacheFile": "docs/papers/.cache/roth2022-patchcore.txt",
+      "cacheHash": "59226f5911b58c3877324adcb5ce8d132c35afde1fa6d47bd031a9c605e80d8d"
+    },
+    {
+      "id": "roth2022-patchcore",
+      "cacheFile": "docs/papers/.cache/roth2022-patchcore.html",
+      "cacheHash": "7cb0c1bdab6d24f1f7eea1533146b07a875782a2fea366024a08de714b830586"
+    },
+    {
+      "id": "roth2022-patchcore",
+      "cacheFile": "docs/papers/.cache/roth2022-patchcore.pdf",
+      "cacheHash": "371ef2388859aa2a102442c37f55cc6f4a87350ae83036b3174ea0726c3ccddd"
+    },
+    {
+      "id": "lin2017-retinanet",
+      "cacheFile": "docs/papers/.cache/lin2017-retinanet.txt",
+      "cacheHash": "9c5def2c76cd1ef0304620aacc7d0dd439f1ed3112856a6249fb51e4d7079363"
+    },
+    {
+      "id": "lin2017-retinanet",
+      "cacheFile": "docs/papers/.cache/lin2017-retinanet.html",
+      "cacheHash": "65c9b2bcdfb34ad8f9c27967dae6f2287ee139a31e869cf9844e3be59b904131"
+    },
+    {
+      "id": "lin2017-retinanet",
+      "cacheFile": "docs/papers/.cache/lin2017-retinanet.pdf",
+      "cacheHash": "957060a5139b26ff4a41af8af84ad6be57495f11e349b805f48a1ecbdfc8cc6f"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 60,
+    "derived": 5,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "two learned object-agnostic text prompts (normal, abnormal), trained once on auxiliary data with a global-plus-local loss and V-V attention in the visual encoder, then applied to unseen domains with no target images",
+      "sourceQuote": "utilizes only two object-agnostic learnable text prompts to optimize the generic text prompts",
+      "sourceLocator": "Sec. 5 Related Work",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Input: one RGB image resized to $518\\times518$.",
+      "sourceQuote": "images to a resolution of (518, 518) to obtain an appropriate visual feature map resolution",
+      "sourceLocator": "Appendix B, More dataset details",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Output: an image-level anomaly score $P(g_a, f_i)\\in[0,1]$",
+      "sourceQuote": "as the image-level anomaly score, with the anomaly score leaning toward one when the",
+      "sourceLocator": "Sec. 3.3, Training and Inference",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "a pixel-level anomaly map $Map\\in\\mathbb{R}^{H_{image}\\times W_{image}}$",
+      "sourceQuote": "Formally, our anomaly score map M ap ∈ RHimage ×Wimage",
+      "sourceLocator": "Sec. 3.3, Training and Inference",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "without any target-domain training image, class name or anomaly vocabulary",
+      "sourceQuote": "knowledge about the object name or anomaly types in a target dataset",
+      "sourceLocator": "Sec. 3.2 (end)",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "trained once on auxiliary data (images with image-level labels and pixel-level anomaly masks) from a different domain",
+      "sourceQuote": "suffer from poor generalization across different domains, while our AnomalyCLIP in (f) can well",
+      "sourceLocator": "Fig. 1 caption",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "This zero-shot setting differs from the one-class setting ... where a detector is fit to defect-free images of the target category.",
+      "sourceQuote": "training examples in a target application domain are available for learning the detection models",
+      "sourceLocator": "Sec. 1 Introduction",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "A frozen CLIP ViT-L/14@336px (image encoder and text encoder)",
+      "sourceQuote": "In this paper, we use the publicly available CLIP model (VIT-L/14@336px) as our backbone.",
+      "sourceLocator": "Appendix A.1",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "with a small set of trainable text-side parameters; the visual encoder is not trained",
+      "sourceQuote": "Model parameters of CLIP are all frozen.",
+      "sourceLocator": "Sec. 4.1 Implementation details; Appendix A.1",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "One forward pass yields both the image-level score and the pixel-level map",
+      "sourceQuote": "and it can obtain segmentation results with just a single forward pass.",
+      "sourceLocator": "Sec. 5 Related Work",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "in contrast to WinCLIP's multiple window passes over image patches (§5)",
+      "sourceQuote": "number of hand-crafted text prompts and involves multiple forward passes of image patches for",
+      "sourceLocator": "Sec. 5 Related Work",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "$g_n=[V_1]\\dots[V_E][object]$ and $g_a=[W_1]\\dots[W_E][damaged][object]$ ... the class name is the literal word \"object\" (§3.2)",
+      "sourceQuote": "replace the class name in gn and ga with object, blocking out the class semantics of objects:",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "learnable word embeddings ($E=12$)",
+      "sourceQuote": "Therefore, an appropriate value for E, such as E = 12,",
+      "sourceLocator": "Appendix D, Hyparameter analysis; also Sec. 4.1",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "The hypothesis is that anomaly patterns are shared across classes and domains while object semantics are not.",
+      "sourceQuote": "We hypothesize that the key of accurate ZSAD is to identify these generic",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "P(g_c,f_i)=exp(<g_c,f_i>/τ) / Σ_{c∈C} exp(<g_c,f_i>/τ), softmax over cosine similarities with temperature τ (Eq. 1)",
+      "sourceQuote": "where τ is a temperature hyperparameter, and the operator < ·, · > represents the computation of",
+      "sourceLocator": "Sec. 2, Eq. 1 (ar5iv LaTeX)",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "applying the same formula to patch tokens $f_i^{m(j,k)}$ gives the pixel-level maps $S_n,S_a$",
+      "sourceQuote": "dings to local visual embeddings to derive the corresponding segmentation maps Sn ∈ RH×W and",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Learnable token embeddings replace the first $Q$ of $P$ token embeddings in each of the first layers of the text encoder",
+      "sourceQuote": "the prefix part of the original token embeddings with learnable token embeddings in the text en",
+      "sourceLocator": "Sec. 3.3, Refinement of the textual space; Eq. 3",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "re-initialised at every layer (Eq. 3)",
+      "sourceQuote": "adaptation, we discard the obtained rm+1",
+      "sourceLocator": "Sec. 3.3, Refinement of the textual space",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "They are attached to the first 9 layers, each of length 4.",
+      "sourceQuote": "length of 4. We fine-tune AnomalyCLIP on the test data on MVTec AD and test the performance",
+      "sourceLocator": "Appendix A.1 (preceding line: 'trainable text tokens are attached to the first 9 layers of the text encoder')",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "the Q-K self-attention of the later blocks (from the 6th layer) is replaced by a diagonally prominent variant",
+      "sourceQuote": "Starting from the 6th layer, we apply DPAM to the architecture of the visual encoder according to",
+      "sourceLocator": "Appendix A.1",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "(Q-Q, K-K or V-V; V-V is the default)",
+      "sourceQuote": "AnomalyCLIP utilizes V -V self-attention due to its superior overall performance.",
+      "sourceLocator": "Sec. 3.3, Refinement of the local visual space",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "which improves local patch semantics without training the encoder (§3.3, Appendix C)",
+      "sourceQuote": "Diagonally Prominent Attention Map to refine the local visual space, with the visual encoder kept",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Q-Q matches V-V on segmentation but loses image-level accuracy; K-K is good for classification but worse at segmentation (§4.3, Fig. 6).",
+      "sourceQuote": "AnomalyCLIPkk performs well in anomaly classification, its segmentation performance is less ef",
+      "sourceLocator": "Sec. 4.3, DPAM strategy ablation",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "L_total = L_global + λ Σ_{M_l∈M} L_local^{M_l}; L_local = Focal(Up([S_n,S_a]),S) + Dice(Up(S_n),I−S) + Dice(Up(S_a),S) (Eq. 2)",
+      "sourceQuote": "Dice(U p(Sn,Ml ), I − S) + Dice(U p(Sa,Ml ), S)",
+      "sourceLocator": "Sec. 3.3, Eq. 2",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "with $\\lambda=4$",
+      "sourceQuote": "Additionally, we set the balanced weight λ to 4 in our loss function.",
+      "sourceLocator": "Appendix A.1; Sec. 4.1",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "A global cross-entropy on image-level normal/abnormal labels",
+      "sourceQuote": "Lglobal is a cross-entropy loss",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "where $S$ is the ground-truth pixel mask and $\\mathrm{Up}$ is upsampling to the image size (§3.3)",
+      "sourceQuote": "The operators U p(·) and [·, ·] represent the unsampling and concatenation along with",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "anomaly_map: m = sum over layers of 0.5*(1 - up(S_n)) + 0.5*up(S_a); return gaussian_blur(m), G_sigma with sigma=4",
+      "sourceQuote": "σ = 4 to smooth the anomaly score map. The epoch is 15 for all experiments, which are performed",
+      "sourceLocator": "Sec. 3.3 Map formula; Appendix A.1",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "the focal loss is the one of Lin et al. (2017) and the dice loss of Li et al. (2019)",
+      "sourceQuote": "denote a focal loss (Lin et al., 2017) and a Dice loss (Li et al., 2019)",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Adam ... batch size 8",
+      "sourceQuote": "resized to a size of 518 with batch size 8, and we use the Adam optimizer (Kingma & Ba, 2014) with",
+      "sourceLocator": "Appendix A.1",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "learning rate 0.001",
+      "sourceQuote": "a learning rate of 0.001 to update model parameters.",
+      "sourceLocator": "Appendix A.1",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "15 epochs",
+      "sourceQuote": "The epoch is 15 for all experiments",
+      "sourceLocator": "Appendix A.1",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "on a single RTX 3090 (Appendix A.1)",
+      "sourceQuote": "in PyTorch-2.0.0 with a single NVIDIA RTX 3090 24GB GPU.",
+      "sourceLocator": "Appendix A.1; Sec. 4.1",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Local features are taken from the top layer only in the reported configuration (§3.1, footnote 1).",
+      "sourceQuote": "Although we use only the top feature map of visual encoder in the code implementation, AnomalyCLIP is",
+      "sourceLocator": "Sec. 3.1 footnote 1; Sec. 4.1 ('We use the top feature map as local visual details')",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Evaluation protocol: tuning on the test split of MVTec AD to evaluate the other datasets, and on VisA to evaluate MVTec AD (§4.1, Appendix A.1).",
+      "sourceQuote": "for other datasets. As for MVTec AD, we fine-tune AomalyCLIP on test data on VisA.",
+      "sourceLocator": "Appendix A.1",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Across 17 datasets (7 industrial, 10 medical)",
+      "sourceQuote": "10 medical image datasets of different organs across different imaging devices",
+      "sourceLocator": "Sec. 4.2; Sec. 4.1 lists 7 industrial datasets",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "image-level metrics are AUROC and AP and pixel-level metrics are AUROC and AUPRO",
+      "sourceQuote": "Additionally, average precision (AP) for anomaly detection and AUPRO (Bergmann et al., 2020) for",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "as dataset means over sub-categories (§4.1)",
+      "sourceQuote": "We report dataset-level results, which are averaged across their respective",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "MVTec AD image-level (91.5, 96.2) (Table 1)",
+      "sourceQuote": "(88.8, 94.8)    (91.5, 96.2)",
+      "sourceLocator": "Table 1, MVTec AD image-level",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "MVTec AD pixel-level (91.1, 81.4) (Table 1)",
+      "sourceQuote": "(33.3, 6.7)    (91.1, 81.4)",
+      "sourceLocator": "Table 1, MVTec AD pixel-level",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "VisA image-level (82.1, 85.4) (Table 1)",
+      "sourceQuote": "(62.8, 68.1)    (82.1, 85.4)",
+      "sourceLocator": "Table 1, VisA image-level",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "VisA pixel-level (95.5, 87.0) (Table 1)",
+      "sourceQuote": "(24.2, 3.8)    (95.5, 87.0)",
+      "sourceLocator": "Table 1, VisA pixel-level",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "the trainable part is the two prompt sets and the layer-wise text tokens on a frozen backbone",
+      "sourceQuote": "trainable text tokens are attached to the first 9 layers of the text encoder, and each text token has a",
+      "sourceLocator": "Appendix A.1",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Official PyTorch release by the paper's authors; repo https://github.com/zqhang/AnomalyCLIP, framework pytorch",
+      "sourceQuote": "at https://github.com/zqhang/AnomalyCLIP.",
+      "sourceLocator": "Abstract",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "contrast to CLIP's \"A photo of a [cls]\" and to WinCLIP's hundreds of manually defined prompts",
+      "sourceQuote": "on extensive engineering on hundreds of manually defined prompts.",
+      "sourceLocator": "Sec. 1 contributions; Sec. 2 for 'A photo of a [cls]'",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Glocal loss (Eq. 2) trains the prompts on both image-level labels and pixel-level masks; per-layer learnable text tokens (Eq. 3) refine the text space.",
+      "sourceQuote": "object-agnostic prompt template and a glocal abnormality loss function (i.e., a combination",
+      "sourceLocator": "Sec. 1 contributions",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Applies to unseen industrial and medical domains with no target images or class names, over 17 datasets (Tables 1-3).",
+      "sourceQuote": "Large-scale experiments on 17 real-world anomaly detection datasets",
+      "sourceLocator": "Abstract",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Competitive with WinCLIP on MVTec AD image-level (91.5, 96.2) against WinCLIP's (91.8, 96.5), at the cost of needing auxiliary data with masks (Table 1).",
+      "sourceQuote": "(91.8, 96.5)†   (86.1, 93.5)†   (88.8, 94.8)    (91.5, 96.2)",
+      "sourceLocator": "Table 1, MVTec AD image-level",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Trails the full-shot PatchCore and RD4AD, which see target normal images, on MVTec AD, VisA, MPDD and BTAD",
+      "sourceQuote": "MPDD                    6      (77.0, 82.0)      (94.1, 96.3)          (91.6, 93.8)",
+      "sourceLocator": "Appendix D, Table 7",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "PatchCore (99.0, 99.7) and RD4AD (98.7, 99.4) on MVTec AD image-level (Table 7)",
+      "sourceQuote": "(91.5, 96.2)      (99.0, 99.7)          (98.7, 99.4)",
+      "sourceLocator": "Appendix D, Table 7",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "VisA is (82.1, 85.4) against (94.6, 95.9) and (95.3, 95.7) (Table 7)",
+      "sourceQuote": "(82.1, 85.4)      (94.6, 95.9)          (95.3, 95.7)",
+      "sourceLocator": "Appendix D, Table 7",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "for the medical study the paper had to construct one from ColonDB plus Endo normals (163 normal, 380 anomalous samples, Appendix B)",
+      "sourceQuote": "medical dataset contains 163 normal samples and 380 anomaly samples, supporting both anomaly",
+      "sourceLocator": "Appendix B, Fine-tuning medical dataset",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "image-level COVID-19 AUROC is 80.1 when tuned on MVTec AD (Table 2)",
+      "sourceQuote": "(25.3, 9.2)    (80.1, 58.7)",
+      "sourceLocator": "Table 2, COVID-19",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "and 70.9 when tuned on the ColonDB-derived set (Table 3)",
+      "sourceQuote": "COVID-19      (15.5, 8.5)    (70.9, 33.7)",
+      "sourceLocator": "Table 3, COVID-19",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "medical performance is lower than industrial (§4.2)",
+      "sourceQuote": "the promising performance in industrial datasets, AnomalyCLIP presents a relatively low perfor",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "performance declines for $E$ above 12",
+      "sourceQuote": "16, we notice a decline in performance, which suggests that excessively long learnable text prompts",
+      "sourceLocator": "Appendix D, Hyparameter analysis; Fig. 7a",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "and beyond refinement depth 9 (Appendix D, Fig. 7)",
+      "sourceQuote": "textual embeddings for normal and anomaly. However, the performance drops when the refinement",
+      "sourceLocator": "Appendix D; Fig. 7b (PDF p. 18)",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "so zero-shot here means zero target-domain data",
+      "sourceQuote": "liary data to detect anomalies without any training sample in a target dataset. It",
+      "sourceLocator": "Abstract",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "The paper text says depth 9 in Appendix D while Fig. 7b drops after 9",
+      "sourceQuote": "is excessive and impairs the generalization of AnomalyCLIP, as seen in the case when M equals 9.",
+      "sourceLocator": "Appendix D, Hyparameter analysis",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Headline numbers are Table 1 (industrial) and Table 7 (comparison with PatchCore / RD4AD, Appendix D)",
+      "sourceQuote": "Table 7: Comparison of ZSAD performance between AnomalyCLIP and SOTA full-shot methods.",
+      "sourceLocator": "Appendix D",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c043",
+      "claim": "The paper reports no parameter count, FLOPs or latency",
+      "sourceQuote": "Model parameters of CLIP are all frozen.",
+      "sourceLocator": "Sec. 4.1 / Appendix A.1 (only mention of parameters)",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true,
+      "note": "Re-check: correct. A search of the full paper text finds no parameter count, FLOPs or latency figure; the only parameter statement is that CLIP is frozen."
+    },
+    {
+      "id": "c051",
+      "claim": "Competitive or better than the full-shot PatchCore and RD4AD on DAGM and SDD (Appendix D, Table 7).",
+      "sourceQuote": "DAGM                   10      (97.5, 92.3)      (92.7, 81.3)          (92.9, 79.1)",
+      "sourceLocator": "Appendix D, Table 7",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true,
+      "note": "Checked: image DAGM 97.5/92.3 beats PC 92.7/81.3 and RD 92.9/79.1; image SDD 84.7/80.0 beats PC 64.9/48.3, slightly below RD 86.8/81.3; pixel DAGM 95.6/91.0 vs 95.9/87.9 and 96.8/91.9; pixel SDD 90.6/67.8 vs 87.9/46.3 and 92.2/72.0. 'Competitive or better' is correct."
+    },
+    {
+      "id": "c052",
+      "claim": "swapping \"damaged\" for \"anomalous\", \"flawed\", \"defective\" or \"blemished\" changes MVTec AD image AUROC by at most about 0.2 points (Table 8)",
+      "sourceQuote": "MVTec AD                 (91.5, 96.2)          (91.4, 96.2)          (91.3, 96.2)       (91.4, 96.2)           (91.5, 96.2)",
+      "sourceLocator": "Appendix D, Table 8",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true,
+      "note": "Checked: 91.5, 91.4, 91.3, 91.4, 91.5 -> max change 0.2. Correct for MVTec AD; note other datasets move more (VisA image AUROC 82.1 -> 80.7-80.9; BTAD 88.3 -> 84.8-85.9), though the paper calls the results 'steady'."
+    },
+    {
+      "id": "c062",
+      "claim": "the paper has no Limitations section",
+      "sourceQuote": "In this paper, we tackle a challenging yet significant area of anomaly detection, ZSAD, in which",
+      "sourceLocator": "Sec. 6 Conclusion",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true,
+      "note": "Checked the section list: 1 Introduction, 2 Preliminary, 3 Method, 4 Experiments, 5 Related Work, 6 Conclusion, Appendices A-F; no Limitations section. Correct."
+    },
+    {
+      "id": "c064",
+      "claim": "The CLIP temperature value is not stated in the paper.",
+      "sourceQuote": "where τ is a temperature hyperparameter, and the operator < ·, · > represents the computation of",
+      "sourceLocator": "Sec. 2, Eq. 1",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true,
+      "note": "Checked: τ appears only in Eq. 1 and its definition; no value is given anywhere (A.1 lists none). Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c046",
+      "claim": "commit 3911738c0867544f545a076ad78f3f11d9ecbfdf, license MIT",
+      "location": "frontmatter implementations[]",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": null,
+      "note": "Licence and commit are repo facts not covered by any cached source; needs the repo LICENSE at that commit.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "repository fact outside the paper; commit and MIT licence file checked on GitHub by the drafter",
+        "date": "2026-12-12"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "wave 1 new page, final"
+}

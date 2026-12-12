@@ -28,6 +28,7 @@ export const algorithmHtmlLoaders: Record<string, () => Promise<GeneratedHtmlMod
   "hartley-projective-rectification": () => import("./content/algorithms/hartley-projective-rectification.ts"),
   "hog-descriptor": () => import("./content/algorithms/hog-descriptor.ts"),
   "horn-schunck": () => import("./content/algorithms/horn-schunck.ts"),
+  "klt-tracker": () => import("./content/algorithms/klt-tracker.ts"),
   "kannala-brandt-model": () => import("./content/algorithms/kannala-brandt-model.ts"),
   "kumar-generalized-rac": () => import("./content/algorithms/kumar-generalized-rac.ts"),
   "lin-sva-stitching": () => import("./content/algorithms/lin-sva-stitching.ts"),

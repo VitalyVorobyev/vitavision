@@ -486,6 +486,12 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
       "title": "Vision Under a Latency Budget"
     }
   ],
+  "anomalyclip": [
+    {
+      "slug": "foundation-models-for-vision",
+      "title": "Foundation Models for Vision"
+    }
+  ],
   "stereo-rectification": [
     {
       "slug": "four-answers-to-rectification",

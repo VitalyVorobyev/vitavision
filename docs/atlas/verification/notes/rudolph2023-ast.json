@@ -1,0 +1,806 @@
+{
+  "slug": "rudolph2023-ast",
+  "kind": "note",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "e062794b309cd852c0c187f591ae370a9f8f866dac62757adec140736d550758",
+  "sources": [
+    {
+      "id": "rudolph2023-ast",
+      "cacheFile": "docs/papers/.cache/rudolph2023-ast.txt",
+      "cacheHash": "05e19da7e24b89df9d5c59d130f01eb06b8eda129f1cedf8f50148e8b3a8a73c"
+    },
+    {
+      "id": "rudolph2023-ast",
+      "cacheFile": "docs/papers/.cache/rudolph2023-ast.html",
+      "cacheHash": "e79dda582d1700e92e69c838c67f36fdc5255e337537ffc21305b906e747a480"
+    },
+    {
+      "id": "rudolph2023-ast",
+      "cacheFile": "docs/papers/.cache/rudolph2023-ast.pdf",
+      "cacheHash": "e5b52f52f4b83fc01fa1ee37c20d11f94de957f92ead91ccfa3dab7c8ad00e25"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 87,
+    "derived": 8,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Training set contains defect-free examples only; test set contains both normal and defective examples (§1, §4.1)",
+      "sourceQuote": "the training set only contains defect-free data and the test set",
+      "sourceLocator": "§4.1",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "MVT2D side length 700–1024 px, resized to 768×768 px",
+      "sourceQuote": "The images have a side length of 700 to 1024 pixels.",
+      "sourceLocator": "§4.1; §4.2.1 (768 × 768)",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "MVT3D RGB side length 400–800 px",
+      "sourceQuote": "ages have a resolution of 400 to 800 pixels per side, paired",
+      "sourceLocator": "§4.1, Table 1",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "per-pixel depth value in centimeters used as the only 3D signal (x, y coordinates are discarded)",
+      "sourceQuote": "We discard the x and y coordinates due to the low",
+      "sourceLocator": "§4.2.2",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Outputs: image-level anomaly score (AUROC) and per-pixel anomaly map evaluated by pixel-level AUROC",
+      "sourceQuote": "the segmentation of anomalies at pixel-level, we compute",
+      "sourceLocator": "§4.3",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Frozen ImageNet-pretrained EfficientNet-B5 features as input",
+      "sourceQuote": "This feature extractor is not trained during",
+      "sourceLocator": "§4.2.1",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Teacher: Real-NVP-style conditional NF trained by max likelihood as a pretext task, not used directly for scoring",
+      "sourceQuote": "this training as a pretext task to create targets for our",
+      "sourceLocator": "§3.1",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Student trained after teacher to regress teacher per-pixel output by squared L2 loss",
+      "sourceQuote": "distance computation. We minimize the squared",
+      "sourceLocator": "§3.2, Eq. 4",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Image-level aggregation: max if a foreground mask is available, mean (RGB-only)",
+      "sourceQuote": "tion at image level by the maximum distance if a foreground",
+      "sourceLocator": "§4.2.4",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Quote (§1): 'A student with similar architecture tends to undesired generalization, such that it extrapolates similar outputs as the teacher ...'",
+      "sourceQuote": "tends to undesired generalization, such that it",
+      "sourceLocator": "§1",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Quote attributed to the Abstract: 'The bijectivity of the normalizing flow enforces a divergence ... fundamentally different architecture.' (also listed under the Abstract in Provenance)",
+      "sourceQuote": "The bijectivity of the normalizing flow enforces a divergence",
+      "sourceLocator": "Abstract",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Toy 1-D experiment (Figure 2): same-architecture student follows teacher on OOD inputs",
+      "sourceQuote": "If the same neural network with one hidden layer is used for",
+      "sourceLocator": "§1, Figure 2",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Paper cites Le & Dinh 2021 (ref [28], 'Perfect density models cannot guarantee anomaly detection')",
+      "sourceQuote": "Le and Dinh [28] have shown that even perfect density",
+      "sourceLocator": "§1; ref [28]",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Compensation quote 'If a low likelihood of being normal is incorrectly assigned to normal data ...'",
+      "sourceQuote": "assigned to normal data, this output can be predicted by the",
+      "sourceLocator": "§1",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "4 coupling blocks",
+      "sourceQuote": "4 coupling blocks which are conditioned on a positional",
+      "sourceLocator": "§4.2.3",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "channels split evenly into x1, x2 after a random, then fixed, permutation; concatenated with static positional condition c",
+      "sourceQuote": "a permutation that remains fixed.",
+      "sourceLocator": "§3.1",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Eq. 1: y2 = x2 ⊙ e^{s1([x1,c])} + t1([x1,c]); y1 = x1 ⊙ e^{s2([x2,c])} + t2([x2,c])",
+      "sourceQuote": "networks si and ti for each part:",
+      "sourceLocator": "§3.1, Eq. 1 (confirmed in ar5iv TeX)",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Block output concatenation; dimensionality preserved",
+      "sourceQuote": "number of dimensions of input and output does not change",
+      "sourceLocator": "§3.1",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "(s_i,t_i) as one shallow conv subnetwork r_i, one hidden layer, ReLU, split into scale/shift",
+      "sourceQuote": "is designed as one shallow convolutional network",
+      "sourceLocator": "§4.2.3",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Eq. 2: p_X(x) = p_Z(z)|det(∂z/∂x)|",
+      "sourceQuote": "change-of-variable formula with z as our final output",
+      "sourceLocator": "§3.1, Eq. 2 (confirmed in ar5iv TeX)",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Eq. 3: L^t_ij = -log p_X(x_ij) = ||z_ij||^2/2 - log|det(∂z_ij/∂x_ij)|, p_Z = N(0,I), mean over (foreground) pixels",
+      "sourceQuote": "we minimize the negative log likelihood with pZ as the",
+      "sourceLocator": "§3.1, Eq. 3 (confirmed in ar5iv TeX)",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Alpha-clamping from Ardizzone et al. [4]; gamma-trick from CS-Flow [39] (same authors)",
+      "sourceQuote": "and the gamma-trick as in [39].",
+      "sourceLocator": "§3.1; refs [4], [39]",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Sinusoidal positional encoding (ref [50]), 32 channels, as condition c, similar to CFlow-AD [22]; purpose relating feature occurrence to position (misplaced objects)",
+      "sourceQuote": "Similar to [22], we use a sinusoidal positional",
+      "sourceLocator": "§3; §4.2.3 (32 channels)",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Student is non-injective, non-surjective fully convolutional residual network",
+      "sourceQuote": "feed-forward network that does not map injectively or",
+      "sourceLocator": "§3.2",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Residual block: two sequences of 3×3 conv → BN → leaky-ReLU",
+      "sourceQuote": "lutional layers, batch normalization [25] and leaky ReLU",
+      "sourceLocator": "§3.2",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "First/last plain convolutions change feature dimensionality to match teacher output",
+      "sourceQuote": "activations. We add convolutions as the first and last layer",
+      "sourceLocator": "§3.2",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Eq. 4: L^s_ij = ||f_s(x)_ij - f_t(x)_ij||_2^2",
+      "sourceQuote": "pixel position (i, j) of the output:",
+      "sourceLocator": "§3.2, Eq. 4 (confirmed in ar5iv TeX)",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Averaged over (foreground) pixels for training; reused and aggregated as test-time score",
+      "sourceQuote": "over all (foreground) pixels gives us the final",
+      "sourceLocator": "§3.2",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Mask M downsampled by bilinear interpolation f↓ then binarized",
+      "sourceQuote": "linear interpolation f↓ followed by a binarization where all",
+      "sourceLocator": "§4.2.2",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Eq. 5 masked loss, applied to both teacher NLL and student regression loss",
+      "sourceQuote": "mask the loss for student and teacher",
+      "sourceLocator": "§4.2.2, Eq. 5 (confirmed in ar5iv TeX)",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "C1 quotes (Abstract; §1 'we discovered that both teacher and student are conventional (i. e. non-injective) neural networks with similar architecture.')",
+      "sourceQuote": "discovers previously unknown problems of",
+      "sourceLocator": "Abstract; §1",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "C2 quote",
+      "sourceQuote": "Our method avoids the undesired generalization from",
+      "sourceLocator": "§1, contributions bullet 1",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "C3 quote",
+      "sourceQuote": "We improve student-teacher networks by",
+      "sourceLocator": "§1, contributions bullet 2",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "C4 quote",
+      "sourceQuote": "Our AST outperforms the density estimation capability",
+      "sourceLocator": "§1, contributions bullet 3",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "C5 quote",
+      "sourceQuote": "our method produces state-of-the-art results on the two",
+      "sourceLocator": "Abstract",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "C6 'Code is available on GitHub'",
+      "sourceQuote": "Code is available on GitHub",
+      "sourceLocator": "§1, contributions bullet 4; footnote 1",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Assumption 1: EfficientNet-B5 layer 36 frozen ImageNet features — 'soft; the paper does not test robustness to domain gap from ImageNet'",
+      "sourceQuote": "Following [12, 39], we use the layer 36 output of",
+      "sourceLocator": "§4.2.1",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Assumption 2: defect-free training only",
+      "sourceQuote": "the training set only contains defect-free data and the test set",
+      "sourceLocator": "§4.1",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Assumption 3: static/planar background, plane from 4 corner pixels; quote 'reasonable whenever the background is static or planar...'",
+      "sourceQuote": "ever the background is static or planar, which is the case",
+      "sourceLocator": "§3; §4.2.2",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Assumption 4: quote normal examples 'similar to each other and to defective products' (§1)",
+      "sourceQuote": "examples are similar to each other and to defective",
+      "sourceLocator": "§1",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Table 5: NF student (symm.) 81.8/76.0/88.9 vs AST 83.3/88.0/93.7",
+      "sourceQuote": "NF student (symm.) 81.8 76.0 88.9",
+      "sourceLocator": "Table 5",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Deeper NF student (coupling blocks doubled to 8): 81.8/76.7/92.7",
+      "sourceQuote": "NF student (deeper) 81.8 76.7 92.7",
+      "sourceLocator": "Table 5; §4.4.2",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Localization: AST 95.0 ± 0.03 vs PatchCore 98.4 on MVT2D pixel AUROC; caption quote 'Despite image-level detection is the focus...'",
+      "sourceQuote": "method is able to localize defects for practical purposes with an",
+      "sourceLocator": "Table 4 and caption",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "MVT2D objects avg PatchCore 99.2 vs AST 99.1; quote 'we outperform previous work by a comparatively large margin of 0.9%, except for PatchCore'",
+      "sourceQuote": "by a comparatively large margin of 0.9%",
+      "sourceLocator": "Table 2; §4.4.1",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Weakest MVT3D classes: 3D Cable Gland 57.6 ± 6.9, Tire 61.1 ± 3.4; RGB Potato 61.3 ± 2.4; RGB+3D Tire 79.7 ± 1.0; Potato 98.1 with 3D+RGB",
+      "sourceQuote": "57.6 ± 6.9",
+      "sourceLocator": "Table 3 (column order Bagel, Cable Gland, Carrot, Cookie, Dowel, Foam, Peach, Potato, Rope, Tire confirmed in ar5iv)",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Foreground masking: 3D-only without mask teacher 59.4 / AST 67.2; with mask 82.2 / 83.3",
+      "sourceQuote": "59.4 67.2",
+      "sourceLocator": "Table 7",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Positional encoding +1.4 on 3D-only AST (81.9->83.3), quote; 3D+RGB 93.8 vs 93.7; '32 additional channels'",
+      "sourceQuote": "encoding improves the detection by 1.4% of our AST-pair",
+      "sourceLocator": "§4.4.2, Table 7",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "alpha-clamping 'to stabilize training'; α=3 MVT2D, α=1.9 MVT3D",
+      "sourceQuote": "for MVT2D and α = 1.9 for MVT3D.",
+      "sourceLocator": "§3.1; §4.2.3",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "The paper does not state a gamma value (§3.1 only cites [39])",
+      "sourceQuote": "and the gamma-trick as in [39].",
+      "sourceLocator": "§3.1",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Channel permutation 'randomly choosing a permutation that remains fixed'",
+      "sourceQuote": "a permutation that remains fixed.",
+      "sourceLocator": "§3.1",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Teacher hidden width 1024 (MVT2D) vs 64 (MVT3D); the paper does not explain the reason; treat as empirically tuned",
+      "sourceQuote": "and a hidden channel size of 1024 for MVT2D and 64 for",
+      "sourceLocator": "§4.2.3",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Table 6 rows (1:92.8/26.0/3.4; 2:93.3/44.8/6.1; 4:93.7/82.6/10.4; 8:93.7/151.1/19.8; 12:93.8/233.6/29.4; teacher 90.9/3.8/4.5), MVT3D 3D+RGB, RTX 1080 Ti",
+      "sourceQuote": "with a NVIDIA RTX 1080 Ti.",
+      "sourceLocator": "Table 6 and caption",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Quotes 'almost saturated after 4 blocks' and 'not in relation to the linearly increasing additional computational effort per block'; 4 blocks default",
+      "sourceQuote": "almost saturated after 4 blocks.",
+      "sourceLocator": "§4.4.2",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Table 6 is the only inference-time data the paper reports",
+      "sourceQuote": "The inference time was measured",
+      "sourceLocator": "Table 6 caption",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Depth preprocessing: 8-connected fill 3 iterations; plane from 4 corners; 7 mm threshold; 192×192 bilinear; d=8; dilation square of size 8; mean foreground depth subtracted, background 0",
+      "sourceQuote": "neighborhood for 3 iterations.",
+      "sourceLocator": "§4.2.2",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Don't use when pixel-precise localization is primary: PatchCore beats AST on segmentation AUROC (Table 4)",
+      "sourceQuote": "PatchCore [36] 98.4",
+      "sourceLocator": "Table 4",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Compared against: PatchCore [36], CS-Flow [39], CFlow-AD [22], Uninformed Students [7], STFPM [51], PaDiM [12], DifferNet [38]",
+      "sourceQuote": "Uninf. STFPM* AST",
+      "sourceLocator": "Table 2 header",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "relation extended_by uninformed-students -> AST (confidence medium)",
+      "sourceQuote": "We improve student-teacher networks by",
+      "sourceLocator": "§1; §2.1; §4.4.1",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "relation compared_with patchcore (confidence high); quote located at (§4.4.1)",
+      "sourceQuote": "comparable performance to us on MVT2D, struggles with",
+      "sourceLocator": "§4.4.1",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "relation feeds_into CS-Flow -> AST (medium), not registered",
+      "sourceQuote": "Similar to [22, 38, 39], we train a normalizing flow based",
+      "sourceLocator": "§3.1; §4.4.1",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "CFlow-AD row: §2.2 quote; 'Likelihood-scoring normalizing-flow baseline in Table 2'",
+      "sourceQuote": "by Gudovskiy et al. [22] computes a density on",
+      "sourceLocator": "§2.2; Table 2",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "DifferNet row: quote; baseline in Tables 2 and 3",
+      "sourceQuote": "al. [38] make use of this concept by modeling the density",
+      "sourceLocator": "§2.2; Tables 2, 3",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "STFPM row: quote; reimplemented (Table 2 footnote)",
+      "sourceQuote": "The numbers of STFPM* [51] were obtained by a reimplementation.",
+      "sourceLocator": "§2.1; Table 2 caption",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "PaDiM row: Mahalanobis quote; Table 2 average only",
+      "sourceQuote": "were not provided by the authors.",
+      "sourceLocator": "§2.2; Table 2 caption",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Real-NVP row quote 'we train a normalizing flow based on Real-NVP [15]'",
+      "sourceQuote": "on Real-NVP [15] to transform the training distribution",
+      "sourceLocator": "§3.1",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "MVTec AD row: evaluation dataset; MVTec 3D-AD (ref [8]) not registered",
+      "sourceQuote": "and MVTec 3D-AD regarding image-level anomaly detec-",
+      "sourceLocator": "Abstract",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Connections: Uninformed Students used as baseline (§2.1, Table 2)",
+      "sourceQuote": "Uninf. STFPM* AST",
+      "sourceLocator": "Table 2 header",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Connections: AST beats PatchCore on MVT3D RGB (88.0 vs 77.0) and PatchCore+FPFH on 3D+RGB (93.7 vs 86.5) image-level (Table 3); PatchCore+FPFH leads MVT3D segmentation (99.2 vs 97.6, Table 4)",
+      "sourceQuote": "PatchCore+FPFH [24] 91.8",
+      "sourceLocator": "Table 3",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "AST predates EfficientAD (arXiv timestamp)",
+      "sourceQuote": "arXiv:2210.07829v2 [cs.LG] 18 Oct 2022",
+      "sourceLocator": "cache header",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Not linked: CFlow-AD [22], CS-Flow [39], STFPM [51], PaDiM [12] not registered",
+      "sourceQuote": "[22] Denis Gudovskiy, Shun Ishizaka, and Kazuki Kozuka.",
+      "sourceLocator": "References",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "'AST (WACV 2023 per the paper index; arXiv October 2022, ...)'",
+      "sourceQuote": "arXiv:2210.07829v2 [cs.LG] 18 Oct 2022",
+      "sourceLocator": "cache header",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Table 6 latency summary in Atlas plan: 3.4 ms (1 block) to 29.4 ms (12), default 10.4 ms, teacher 4.5 ms; no end-to-end FPS",
+      "sourceQuote": "teacher 90.9 3.8 4.5",
+      "sourceLocator": "Table 6",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Uninformed Students 93.2 vs AST 99.2 on MVT2D; 'a significant improvement of 6%'",
+      "sourceQuote": "[7, 51], a significant improvement of 6% and 3.6% respec-",
+      "sourceLocator": "Table 2; §4.4.1",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Provenance Table 2: 'AST and 11 baselines (...)'",
+      "sourceQuote": "Category ARNet DRÆM GAN Rippel PatchCore DifferNet PaDiM CFlow CS-Flow Uninf. STFPM* AST",
+      "sourceLocator": "Table 2 header",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "Provenance Table 3: baselines list, AST means 83.3 ± 0.8 / 88.0 ± 0.6 / 93.7 ± 0.2; ☎ entries by request; PatchCore from [24]",
+      "sourceQuote": "reimplementation. The numbers from PatchCore are taken from [24].",
+      "sourceLocator": "Table 3 caption (☎ symbol confirmed in ar5iv)",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "Provenance §4.4.1: margins 5.1% 3D, 5% RGB, 7.2% 3D+RGB; 21 of 30; 99.1% vs 86.5%",
+      "sourceQuote": "state-of-the-art in 21 of 30 cases.",
+      "sourceLocator": "§4.4.1",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Provenance §4.2.3: 240/72 epochs, Adam β1=0.9, β2=0.999, lr 2·10^-4, weight decay 10^-5",
+      "sourceQuote": "works are trained for 240 epochs for MVT2D and 72 epochs",
+      "sourceLocator": "§4.2.3",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Provenance §4.2.4: n_st_blocks=4, leaky slope 0.2, n_hidden=1024",
+      "sourceQuote": "Leaky-ReLU-activations use a slope of 0.2 for negative val-",
+      "sourceLocator": "§4.2.4",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Provenance Table 7 rows (3D: 78.4/81.9, 59.4/67.2, 82.2/83.3; RGB: 69.3/87.8, 69.8/88.0, n.a.; 3D+RGB: 90.9/93.8, 66.2/84.0, 90.9/93.7)",
+      "sourceQuote": "66.2 84.0",
+      "sourceLocator": "Table 7",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Provenance §4.1: 15 vs 10 categories, 73 defect types",
+      "sourceQuote": "10 object and 5 texture categories. The total of 73 defect",
+      "sourceLocator": "§4.1",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "Provenance §4.2.1: layer 36, 24×24×304 feature maps",
+      "sourceQuote": "Following [12, 39], we use the layer 36 output of",
+      "sourceLocator": "§4.2.1",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "Provenance §2.1/§2.2 citation groupings ([5,7,19,51,53]; [14,22,38,39,41,44]; [3,15,34,52]; [12,35]; [4]; [28])",
+      "sourceQuote": "els that map bijectively by construction [3, 15, 34, 52] as",
+      "sourceLocator": "§1; §2.1; §2.2",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "Figure 5: histogram for class peach, MVT3D",
+      "sourceQuote": "and anomalous regions of the class peach in MVT3D. Bottom:",
+      "sourceLocator": "Figure 5 caption",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "§5 future-work quote",
+      "sourceQuote": "domains and improve the localization resolution.",
+      "sourceLocator": "§5",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "References list attributions ([4],[7],[22],[26],[28],[36],[38],[39],[47],[50],[51],[56])",
+      "sourceQuote": "[56] Kai Zhang, Wangmeng Zuo, and Lei Zhang. Ffdnet: Toward",
+      "sourceLocator": "References",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "The score map is computed at feature-map resolution (24×24 for a 768×768 input); the paper calls this low resolution and lists improving localization resolution as future work (§4.4.1, §5)",
+      "sourceQuote": "the low resolution, the regions of the anomaly can still be",
+      "sourceLocator": "§4.4.1 (beside Table 4); §5; §4.2.1 (24 × 24)",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "On MVT3D (RGB+3D) PatchCore+FPFH also leads, 99.2 vs AST 97.6 (Table 4)",
+      "sourceQuote": "PatchCore+FPFH [24] - 99.2",
+      "sourceLocator": "Table 4",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c006",
+      "claim": "No calibrated probability is produced — the score is a raw student–teacher L2 distance, meaningful only for ranking/thresholding",
+      "sourceQuote": "is also used in testing to obtain an",
+      "sourceLocator": "§3.2, Eq. 4",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true,
+      "note": "Correct inference: the score is the (squared) l2 distance of Eq. 4 reused at test time and only threshold-free AUROC is reported; strictly it is the squared l2 distance."
+    },
+    {
+      "id": "c013",
+      "claim": "Bijective teacher cannot collapse OOD inputs; conventional nets have no such guarantee",
+      "sourceQuote": "the teacher guarantees to be sensitive to changes in",
+      "sourceLocator": "§1",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true,
+      "note": "Paraphrase of §1: 'conventional networks have no guarantee to provide out-of-distribution outputs for out-of-distribution inputs'. Sound."
+    },
+    {
+      "id": "c043",
+      "claim": "Assumption 5: teacher must stay bijective end-to-end; asymmetry argument depends on it",
+      "sourceQuote": "due to the missing injectivity of common neural",
+      "sourceLocator": "§1",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true,
+      "note": "Follows from §1 argument contrasting bijective NF teacher with non-injective nets. Sound."
+    },
+    {
+      "id": "c044",
+      "claim": "Symmetric pair underperforms AST by 1.5 (3D), 4.8 (3D+RGB), 12.0 (RGB); falls below teacher-only on 3D (−0.4) and 3D+RGB (−2.0), which the paper summarises as 'by 1 to 2%, excepting the RGB case'",
+      "sourceQuote": "teacher pair worsens the results by 1 to 2%, excepting the",
+      "sourceLocator": "§4.4.2, Table 5",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true,
+      "note": "Table 5: 83.3−81.8=1.5; 93.7−88.9=4.8; 88.0−76.0=12.0; 81.8−82.2=−0.4; 88.9−90.9=−2.0. Correct; quote verbatim."
+    },
+    {
+      "id": "c047",
+      "claim": "Deeper NF student only partially recovers; depth-asymmetry weaker than structural asymmetry",
+      "sourceQuote": "the performance is already improved",
+      "sourceLocator": "§4.4.2",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true,
+      "note": "Paper: improved for RGB and 3D+RGB by the deeper student, 'further enhanced' by a conventional feedforward student. 3D unchanged (81.8). Sound."
+    },
+    {
+      "id": "c051",
+      "claim": "Tire weakest or near-weakest in every modality",
+      "sourceQuote": "61.1 ± 3.4",
+      "sourceLocator": "Table 3",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true,
+      "note": "3D: 2nd lowest (61.1 after 57.6); RGB: 2nd lowest (82.1 after Potato 61.3, Cookie 82.5); 3D+RGB: lowest (79.7). Correct."
+    },
+    {
+      "id": "c053",
+      "claim": "'roughly a 20-point swing from masking alone'",
+      "sourceQuote": "82.2 83.3",
+      "sourceLocator": "Table 7",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true,
+      "note": "Teacher +22.8, AST +16.1: 'roughly 20' is a loose average; acceptable, could be made exact."
+    },
+    {
+      "id": "c063",
+      "claim": "192/8 = 24 matches the 24×24 feature-map grid",
+      "sourceQuote": "feature maps of size 24 × 24 with 304 channels.",
+      "sourceLocator": "§4.2.1; §4.2.2",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true,
+      "note": "192/8 = 24. Correct."
+    }
+  ],
+  "findings": [],
+  "omissions": []
+}

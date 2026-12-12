@@ -117,7 +117,7 @@ nodes:
     role: "bridge"
     takeaway: "CLIP walks into the factory: windowed vision features matched against textual state descriptions give zero-shot anomaly classification and localization."
   - id: anomalyclip
-    paper: zhou2023-anomalyclip
+    page: anomalyclip
     area: anomaly
     label: "AnomalyCLIP"
     role: "frontier"

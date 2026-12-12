@@ -1,0 +1,468 @@
+{
+  "slug": "tomasi1991-detection-tracking",
+  "kind": "note",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "73d44b1917b119ea09b245721c09bd9933573b161a408fe97817a1abb87e9b9f",
+  "sources": [
+    {
+      "id": "tomasi1991-detection-tracking",
+      "cacheFile": "docs/papers/.cache/tomasi1991-detection-tracking.txt",
+      "cacheHash": "21b2b351bb46568907859f97417f3411abfdeaef63183f5f0160ac6e0a52c515"
+    },
+    {
+      "id": "tomasi1991-detection-tracking",
+      "cacheFile": "docs/papers/.cache/tomasi1991.pdf",
+      "cacheHash": "fe69b766e89284fe93b4308d311e179852c3f54b7db8fe737dc2cc5464b71e07"
+    },
+    {
+      "id": "shi-tomasi1994-features",
+      "cacheFile": "docs/papers/.cache/shi-tomasi1994-features.txt",
+      "cacheHash": "e8bc40e60ed5fe899ee30ac13e981c81ee28fe0a9a3cba8dee5534769d45562f"
+    },
+    {
+      "id": "shi-tomasi1994-features",
+      "cacheFile": "docs/papers/.cache/shi-tomasi1994-features.pdf",
+      "cacheHash": "644976855e1176f73d0b96a6684e80d8260b80cb8119b841b474a8057e368e6b"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 44,
+    "derived": 4,
+    "mismatch": 1,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "title \"Detection and Tracking of Point Features\", authors C. Tomasi, T. Kanade, year 1991",
+      "sourceQuote": "CMU-CS-91-132",
+      "sourceLocator": "title page (Carlo Tomasi, Takeo Kanade, April 1991)",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "front end for the factorization shape-and-motion pipeline of Tomasi and Kanade (CMU-CS-90-166 and CMU-CS-91-105)",
+      "sourceQuote": "The rst two report, already published as CMU-CS-90-166",
+      "sourceLocator": "Preface",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "the paper's experiments use a 100-frame translation sequence with ≈1 pixel inter-frame displacement (chap. 5 opening; fig. 5.2)",
+      "sourceQuote": "displacement of about one pixel per frame.",
+      "sourceLocator": "Chapter 5 opening paragraph (before §5.1); Figure 5.2 caption",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "each maintained at sub-pixel accuracy by Newton-Raphson iteration on the brightness residual",
+      "sourceQuote": "a Newton-Raphson style minimization.",
+      "sourceLocator": "Abstract; Chapter 3 end (bilinear resampling for subpixel accuracy)",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "the experiments terminate iteration when the displacement update falls below 1/100 pixel",
+      "sourceQuote": "that is, to bring the change in displacement due to a new iteration below one",
+      "sourceLocator": "§5.2, feature 79 paragraph",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "linearise I(x−d) ≈ I(x) − g·d",
+      "sourceQuote": "approximated by its Taylor series truncated to the linear term:",
+      "sourceLocator": "Chapter 3, p. 6 (PDF p. 12)",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "minimise ε = ∫_W (h − g·d)^2 w dA with h = I − J",
+      "sourceQuote": "where h = I (x) , J (x).",
+      "sourceLocator": "eq. 3.1, p. 6 (PDF p. 12)",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "(eq. 3.2) G d = e where G = ∫_W g g^T w dA and e = ∫_W (I−J) g w dA",
+      "sourceQuote": "and the right-hand side is the two-dimensional vector",
+      "sourceLocator": "eq. 3.2, p. 7 (PDF p. 13)",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "a window can be tracked well iff G is above the noise level and well-conditioned, which in practice usually follows from min(λ1, λ2) > τ (eq. 4.1)",
+      "sourceQuote": "noise criterion, the matrix G is usually also well conditioned. This is due",
+      "sourceLocator": "Chapter 4, paragraph before eq. 4.1 (PDF p. 19)",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "τ set empirically by histogramming the minor eigenvalues of an image and picking a value in the gap between the uniform-region cluster and the textured-region cluster — the experiments use τ = 10 (§5.1)",
+      "sourceQuote": "gap, the threshold value is not critical. We select a value of 10.",
+      "sourceLocator": "§5.1, Figure 5.4",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "C1 quote: \"after rederiving the method in a physically intuitive way\" (Abstract; Chapter 3 \"Physical Interpretation\")",
+      "sourceQuote": "In this report, after rederiving the method in a physically intuitive way, we",
+      "sourceLocator": "Abstract",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "C2 quote: \"we answer the crucial question ... the criterion is optimal by construction.\" (Abstract; Chapter 4)",
+      "sourceQuote": "As a result, the criterion is optimal by construction.",
+      "sourceLocator": "Abstract",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "C3 quote: \"it subsumes previous feature selection criteria, in that it detects corners equally well as regions with high spatial frequency content, or with high second-order derivatives, or high values of intensity variance.\" (Chapter 6)",
+      "sourceQuote": "subsumes previous feature selection criteria, in that it detects corners equally",
+      "sourceLocator": "Chapter 6, Conclusion",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "C4 quote: \"We show by experiment that the performance of both the selection and the tracking algorithm are adequate for our factorization method, and we address the issue of how to detect occlusions.\"",
+      "sourceQuote": "We show by experiment that the performance of both the selection and the",
+      "sourceLocator": "Abstract",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Brightness constancy under translation: I(x, y, t+τ) = I(x−ξ, y−η, t) (eq. 2.1); violated at occluding boundaries and view-dependent reflectance",
+      "sourceQuote": "visible surface changes when re ectivity is a function of the viewpoint.",
+      "sourceLocator": "eq. 2.1, p. 3 (PDF p. 9)",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Inter-frame displacement is small relative to the texture scale within the window, so the Taylor linearisation is accurate (chap. 3); fails at high intensity curvature, fixed by iteration",
+      "sourceQuote": "d especially at high-curvature points in the image intensity function.",
+      "sourceLocator": "Chapter 3 opening and end",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Local rigidity: a single displacement vector d describes the whole window; sliding occlusions (feature 45 in §5.2) violate this without changing window appearance",
+      "sourceQuote": "not change, but its position in space slides along both edges. The tracker",
+      "sourceLocator": "Chapter 3 (d constant within W); §5.2 False Features",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "when λ2 > τ the matrix G is generally also well-conditioned because pixel-value bounds cap the larger eigenvalue (chap. 4, paragraph before eq. 4.1)",
+      "sourceQuote": "to the fact that the intensity variations in a window are bounded by the",
+      "sourceLocator": "Chapter 4, paragraph before eq. 4.1",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Pure translation is adequate; more parameters (affine warp) would require larger windows, increasing the chance of straddling depth or occlusion discontinuities (chap. 2, The Approach, final paragraphs)",
+      "sourceQuote": "model. More parameters to estimate require the use of larger windows to",
+      "sourceLocator": "Chapter 2, The Approach",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "feature 79 lost at frame 40 because the 2×2 solve had not converged within 10 iterations (it would have needed 14) on a glossy mug surface at substantial slant (§5.2)",
+      "sourceQuote": "ten iterations. It would have taken 14 iterations for complete convergence,",
+      "sourceLocator": "§5.2",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Chapter 4 calibrates τ between a lower bound (uniform-brightness images, same camera) and an upper bound (corners/textured features), \"chosen halfway in-between\"; §5.1 instead thresholds in the histogram gap and notes the value \"is not critical\" — robustness comes from the bimodal distribution of λ2 (§4 final paragraph; fig. 5.4 ...)",
+      "sourceQuote": "chosen halfway in-between, is not",
+      "sourceLocator": "Chapter 4 final paragraph; §5.1; Figure 5.4",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "fig. 5.4 shows a gap between near-zero and a cluster reaching ≈300 for the 15×15 window used",
+      "sourceQuote": "Figure 5.4: Histogram of the minor eigenvalues. Notice the wide gap between",
+      "sourceLocator": "Figure 5.4 (PDF p. 25); Figure 5.3 caption for 15×15",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Iterations apply bilinear-interpolation resampling to achieve sub-pixel accuracy at each step (§3, end). Convergence to 1/100 pixel in fewer than 5 iterations for typical features (§5.2 opening)",
+      "sourceQuote": "fewer than ve iterations of the basic tracking step (see equation 3.2) to",
+      "sourceLocator": "Chapter 3 end; §5.2 first paragraph",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Window size trades noise rejection (larger W) against occlusion/distortion exposure (smaller W); experiments use 15×15; the 31×31 comparison demonstrates the failure (§5.2)",
+      "sourceQuote": "As discussed in chapter 3, smaller windows are more sensitive to noise. How",
+      "sourceLocator": "§5.2 Window Size and Occlusion",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Cumulative residue — RMS intensity difference between the first and current window — grows at ≈1 intensity level per pixel per 100 frames (fig. 5.9); residue threshold detects six genuine occlusions; false alarms on glossy mug reflections",
+      "sourceQuote": "the residue curves grow at the rate of about one intensity level per pixel",
+      "sourceLocator": "§5.2, Figure 5.9",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "feature 2 with a 31×31 window ... artichoke boundary entered partway ... 3-pixel horizontal / 0.8-pixel vertical error (§5.2; figs. 5.10–5.11)",
+      "sourceQuote": "results: the discrepancy is of about 3 pixels horizontally, and about 0.8 pixels",
+      "sourceLocator": "§5.2 Window Size and Occlusion; Figs. 5.10-5.11",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Feature 45 (artichoke boundary ∩ traffic-sign edge) sliding aperture; detectable only at a higher 3-D stage (False Features, §5.2)",
+      "sourceQuote": "three dimensions, after the motion and shape algorithm has been applied.",
+      "sourceLocator": "§5.2 False Features",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "no features are selected along the straight mug edges because λ2 ≈ 0 there (§5.1, fig. 5.5)",
+      "sourceQuote": "No features are found along the straight edges on the mug. These edges are",
+      "sourceLocator": "§5.1",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Positioned against (cited in chap. 1, not experimentally compared; chap. 6 lists that comparison as future work): the Moravec and Thorpe interest operator, Marr-Poggio-Ullman, Kitchen-Rosenfeld / Dreschler-Nagel. The report argues (chaps. 1, 4) the criterion, unlike these, is derived from the conditioning of the tracking system (§4). Chap. 6 asserts it subsumes them because it detects corners as well as high-frequency, high-second-derivative and high-variance regions.",
+      "sourceQuote": "First, the methods should be compared experimentally with those previously",
+      "sourceLocator": "Chapter 6, Future Work (final paragraph); Chapter 1 (operators cited); Chapter 6 Conclusion (subsumes)",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "relation extended_by lucas-kanade (confidence high): \"We base our solution to the tracking problem on a previous result by Lucas and Kanade\"; \"The first question posed above, however, was left unanswered in [Lucas and Kanade, 1981]: how to select the windows that are suitable for accurate tracking.\"",
+      "sourceQuote": "to the tracking problem on a previous result by Lucas and Kanade [Lucas",
+      "sourceLocator": "Chapter 1",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "relation none Moravec 1980 / Thorpe 1984 (confidence low): quotes \"Moravec and Thorpe propose ...\" and \"In contrast with these selection criteria ...\"; note that Chapter 6 lists experimental comparison as future work",
+      "sourceQuote": "In contrast with these selection criteria, which are de ned independently",
+      "sourceLocator": "Chapter 1; Chapter 6 Future Work",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "relation none Marr-Poggio-Ullman 1979; Kitchen-Rosenfeld 1980; Dreschler-Nagel 1981 (confidence low)",
+      "sourceQuote": "Laplacian of the image intensity [Marr et al., 1979], and Kitchen, Rosen",
+      "sourceLocator": "Chapter 1; Bibliography",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "relation none horn-schunck (confidence high): aperture-problem citation quote (Chapter 3)",
+      "sourceQuote": "of constraints is called the aperture problem in the literature [Hildreth,",
+      "sourceLocator": "Chapter 3",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "relation none Anandan 1989 (confidence low): quote from Chapter 2, The Approach",
+      "sourceQuote": "(see [Anandan, 1989] for a survey). When the displacement d is much smaller",
+      "sourceLocator": "Chapter 2, The Approach",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "relation none Rehg and Witkin 1991 (confidence low): quote from Chapter 2, The Approach",
+      "sourceQuote": "was recently explored in a more general setting in [Rehg and Witkin, 1991].",
+      "sourceLocator": "Chapter 2, The Approach",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Builds on: lucas1981-lucas-kanade (eq. 3.2 is a rederivation), horn1981-horn-schunck (aperture-problem framing)",
+      "sourceQuote": "We chose to use the window-based technique proposed in [Lucas and",
+      "sourceLocator": "Chapter 6; Chapter 3",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Enables: shi-tomasi1994-features (CVPR 1994 paper by Shi and Tomasi that extends the present report with an affine-model dissimilarity test for tracked features); Atlas plan: the 1994 paper \"adds the affine-consistency dissimilarity test\" / \"adds a dissimilarity-based occlusion check using an affine warp model\"",
+      "sourceQuote": "based on a new tracking algorithm that extends pre",
+      "sourceLocator": "shi-tomasi1994-features Abstract, §5, §8",
+      "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "the report explicitly positions itself as a systematic replacement for ad-hoc \"interest operators\"",
+      "sourceQuote": "Instead, we propose a more principled approach. Rather than de ning",
+      "sourceLocator": "Chapter 4",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "translated by δ = d·u along the gradient direction u, the vertical gap h = I − J satisfies h ≈ δ g = (g·d) ... eq. 3.3",
+      "sourceQuote": "measured along the gradient direction is the projection of d along u:",
+      "sourceLocator": "Chapter 3 Physical Interpretation, p. 9 (PDF p. 15)",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Provenance: Eqs. 2.1, 2.2, 2.3, 3.1, 3.2, 3.3, 4.1 located in chaps. 2-4",
+      "sourceQuote": "J (x) = I (x , d) + n(x) ;",
+      "sourceLocator": "eqs. 2.1-4.1 (PDF pp. 9, 11, 12, 13, 15, 19)",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Provenance: \"Empirical τ = 10 at 15×15 window, gap visible in the minor-eigenvalue histogram: §5.1; figs. 5.4-5.5 captions.\"",
+      "sourceQuote": "values of gure 5.3 with a value of 10. Some features are numbered for",
+      "sourceLocator": "§5.1 text; Figure 5.5 caption",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Provenance: quoted sentence \"Each feature required typically fewer than five iterations of the basic tracking step (see equation 3.2) to stabilize the displacement estimate to within one hundredth of a pixel\"; 217/226, 6 off boundary; features 7, 8, 12, 16, 17, 97",
+      "sourceQuote": "217 of the 226 features selected in the rst frame survive tracking through",
+      "sourceLocator": "§5.2",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Selection sorts the minor eigenvalues in decreasing order, takes features from the top, and deletes any candidate whose window overlaps an already selected one (relaxable to a minimum centre distance smaller than the window) (§5.1).",
+      "sourceQuote": "The feature selection algorithm sorts the minor eigenvalues in decreasing",
+      "sourceLocator": "§5.1",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Off-centre corner windows: at corners the selector places the window so the corner sits at its edge. The report conjectures this may lose features in noisy images and leaves it open (§5.1, chap. 6).",
+      "sourceQuote": "tioned so that the corner in each of them is at the very edge of the window,",
+      "sourceLocator": "§5.1; Chapter 6 Future Work",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c025",
+      "claim": "With λ2 = 10 accepted, the conditioning number is bounded but not uniformly small; the report does not quantify the bound explicitly",
+      "sourceQuote": "maximum allowable pixel value, so that the greater eigenvalue cannot be",
+      "sourceLocator": "Chapter 4, paragraph before eq. 4.1",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true,
+      "note": "8-bit wording removed from all three places. The report bounds the larger eigenvalue only qualitatively and gives no number, so the note's inference is sound."
+    },
+    {
+      "id": "c031",
+      "claim": "Don't use when motion between frames is large relative to texture scale (requires a coarse-to-fine pyramid not described here, but compatible)",
+      "sourceQuote": "than the window size, the linearization method presented in [Lucas and",
+      "sourceLocator": "Chapter 2, The Approach",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true,
+      "note": "The report requires d much smaller than the window and describes no pyramid; 'compatible' is the note's inference. Sound."
+    },
+    {
+      "id": "c041",
+      "claim": "the selection criterion itself first appeared here; CMU-CS-91-132 technical report; eq. 4.1",
+      "sourceQuote": "Chapter 4 introduces the selection criterion.",
+      "sourceLocator": "Chapter 1",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true,
+      "note": "The report introduces the criterion as its own (chap. 4). \"First appeared here\" relative to the 1994 paper holds by chronology: 1994 restates it as eq. 8. Priority over other contemporaneous work is not established by either source."
+    },
+    {
+      "id": "c042",
+      "claim": "the canonical 15×15 comes from this trade-off, not from any optimality argument",
+      "sourceQuote": "should be as small as possible, compatibly with good noise rejection. How",
+      "sourceLocator": "Chapter 6 Future Work",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true,
+      "note": "The report gives no optimality argument for 15 and calls automatic window-size selection future work. Sound."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c044",
+      "claim": "Currently the Atlas page describes τ as \"a feature-tracking quality bound\" but does not show the empirical histogram-gap recipe; corner detector sourced from the 1994 paper as primary; LK page: \"the 2-D translation kernel on the Atlas page\", \"the basin-of-attraction bullet\", \"the eigenvalue criterion already cited inside that page\"",
+      "location": "# Atlas update plan",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": "The threshold $\\tau$ encodes a feature-tracking quality bound",
+      "sourceLocator": "shi-tomasi-corner-detector.md Algorithm step 5 (line 80); frontmatter sources.primary; lucas-kanade.md line 111 (2-D translation kernel), Remarks lines 155-156",
+      "sourceId": "content/algorithms/shi-tomasi-corner-detector.md",
+      "quoteVerified": false,
+      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Checked against the Atlas pages, not the 1991 cache, so the quote greps in the page. The Shi-Tomasi page has no histogram recipe; its primary source is shi-tomasi1994-features; neither page cites tomasi1991 yet, so the plan still applies.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "claim about current Atlas pages; checked by the verifier against lucas-kanade.md and shi-tomasi-corner-detector.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "c048",
+      "claim": "it deepens the existing `lucas-kanade` ↔ `shi-tomasi-corner-detector` `extended_by` edge already authored on the LK page",
+      "location": "# Atlas update plan, UPDATE: lucas-kanade, Relations",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "type: feeds_into",
+      "sourceLocator": "lucas-kanade.md frontmatter relations[0] (target shi-tomasi-corner-detector, confidence high)",
+      "sourceId": "content/algorithms/lucas-kanade.md",
+      "quoteVerified": false,
+      "note": "QUOTE NOT FOUND in cache: read the source passage before acting. The LK page authors an asymmetric feeds_into edge to shi-tomasi-corner-detector, not a (symmetric-looking) extended_by edge. Checked against the page; the quote is not in the 1991 cache.",
+      "proposedFix": "\"`lucas-kanade` ↔ `shi-tomasi-corner-detector` `extended_by` edge\" -> \"`lucas-kanade` → `shi-tomasi-corner-detector` `feeds_into` edge\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/tomasi1991-detection-tracking.md",
+        "date": "2026-12-12"
+      }
+    }
+  ],
+  "omissions": []
+}

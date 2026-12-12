@@ -26,6 +26,10 @@ relations:
     target: dinov2
     confidence: high
     caution: "Opposite supervision: text-supervised vs image-only self-distillation. They converge on image-level benchmarks; DINOv2 leads on dense/retrieval tasks, CLIP alone offers text-conditioned inference."
+  - type: feeds_into
+    target: anomalyclip
+    confidence: high
+    caution: "AnomalyCLIP keeps CLIP frozen and learns object-agnostic text prompts on top of it for zero-shot anomaly detection."
 implementations:
   - role: official
     repo: https://github.com/openai/CLIP

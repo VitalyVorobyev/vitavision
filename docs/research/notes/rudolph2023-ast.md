@@ -5,6 +5,7 @@ authors: ["M. Rudolph", "T. Wehrbein", "B. Rosenhahn", "B. Wandt"]
 year: 2023
 url: https://arxiv.org/pdf/2210.07829
 created: 2026-08-06
+refreshed: 2026-12-12
 relevant_atlas_pages: [resnet, convolutional-neural-network, convolution, feature-descriptors]
 ---
 
@@ -49,7 +50,7 @@ The paper's central architectural claim (quoted, §1): "A student with
 similar architecture tends to undesired generalization, such that it
 extrapolates similar outputs as the teacher for inputs that are out of the
 training distribution, which, in turn, gives an undesired low anomaly
-score." The proposed fix, also quoted (§1): "The bijectivity of the
+score." The proposed fix, quoted from the Abstract: "The bijectivity of the
 normalizing flow enforces a divergence of teacher outputs for anomalies
 compared to normal data. Outside the training distribution the student
 cannot imitate this divergence due to its fundamentally different
@@ -150,11 +151,20 @@ L^masked_ij = L_ij  if f↓(M)_ij > 0,  else 0             (Eq. 5)
 applied to both the teacher's NLL loss and the student's regression loss
 (§4.2.2, immediately preceding Eq. 5).
 
+# Claimed contributions
+
+- C1: Diagnosis of a problem in existing student-teacher anomaly detection. "This work discovers previously unknown problems of student-teacher approaches for AD and proposes a solution" (Abstract); "we discovered that both teacher and student are conventional (i. e. non-injective) neural networks with similar architecture." (§1)
+- C2: Avoiding teacher-to-student over-generalisation through asymmetry. "Our method avoids the undesired generalization from teacher to student by having highly asymmetric networks as a student-teacher pair." (§1, contribution list, bullet 1)
+- C3: A bijective normalizing flow as the teacher. "We improve student-teacher networks by incorporating a bijective normalizing flow as a teacher." (§1, contribution list, bullet 2)
+- C4: Student-teacher distance scores better than the teacher's own likelihood. "Our AST outperforms the density estimation capability of the teacher by utilizing student-teacher distances." (§1, contribution list, bullet 3)
+- C5: State-of-the-art image-level results. "We show that our method produces state-of-the-art results on the two currently most relevant defect detection datasets MVTec AD and MVTec 3D-AD regarding image-level anomaly detection on RGB and 3D data." (Abstract)
+- C6: Code release. "Code is available on GitHub" (§1, contribution list, bullet 4)
+
 # Assumptions
 
 1. The frozen ImageNet-pretrained feature extractor (EfficientNet-B5,
    layer 36) yields an embedding in which normal/anomalous separability
-   survives — soft, degrades gracefully with domain gap from ImageNet
+   survives — soft; the paper does not test robustness to domain gap from ImageNet
    (§3, §4.2.1).
 2. Training data is defect-free only (the semi-supervised/one-class
    premise) — hard, standard across the whole student–teacher family
@@ -175,8 +185,7 @@ applied to both the teacher's NLL loss and the student's regression loss
 # Failure regime
 
 - **Symmetric student–teacher pair** (identical architecture for student
-  and teacher) underperforms AST by 1–2 AUROC points on MVT3D 3D and
-  3D+RGB inputs, and by much more on RGB: Table 5 reports "NF student
+  and teacher) underperforms AST by 1.5 AUROC points on MVT3D 3D, 4.8 on 3D+RGB and 12.0 on RGB, and even falls below the teacher-only likelihood score on 3D (−0.4) and 3D+RGB (−2.0), which the paper summarises as worsening the results "by 1 to 2%, excepting the RGB case": Table 5 reports "NF student
   (symm.)" at 81.8 / 76.0 / 88.9 (3D / RGB / 3D+RGB) versus AST's 83.3 /
   88.0 / 93.7 (§4.4.2, Table 5).
 - **Deepening a still-bijective NF student** (doubling coupling blocks to
@@ -188,7 +197,7 @@ applied to both the teacher's NLL loss and the student's regression loss
   0.03 vs PatchCore 98.4 (Table 4). The paper is explicit that this is a
   secondary objective: "Despite image-level detection is the focus of this
   work, our method is able to localize defects for practical purposes with
-  an AUROC of 95% or 97.6%" (Table 4 caption).
+  an AUROC of 95% or 97.6%" (Table 4 caption). The score map is computed at feature-map resolution (24×24 for a 768×768 input); the paper calls this low resolution and lists improving localization resolution as future work (§4.4.1, §5). On MVT3D (RGB+3D) PatchCore+FPFH also leads, 99.2 vs AST 97.6 (Table 4).
 - On MVT2D "objects," PatchCore edges out AST on the category average
   (99.2 vs AST's 99.1, Table 2); the paper concedes this directly: "we
   outperform previous work by a comparatively large margin of 0.9%,
@@ -222,15 +231,13 @@ applied to both the teacher's NLL loss and the student's regression loss
   for MVT3D (§4.2.3) — no principled rule is given for choosing it beyond
   per-dataset tuning.
 - The "gamma-trick" (from the authors' own prior CS-Flow work, ref [39])
-  is invoked alongside alpha-clamping for stabilization (§3.1); this note
-  cannot find a gamma value stated in this paper — mark uncertain (`?`).
+  is invoked alongside alpha-clamping for stabilization (§3.1); the paper does not state a gamma value.
 - The channel-split permutation inside each coupling block is "randomly
   choosing a permutation that remains fixed" (§3.1) — a fixed random
   hyperparameter realization per training run, not learned or explicitly
   seeded/reported.
 - Teacher hidden channel width differs sharply by dataset: 1024 for
-  MVT2D vs 64 for MVT3D (§4.2.3) — no stated justification beyond dataset
-  differences; treat as empirically tuned (`?` on the underlying reason).
+  MVT2D vs 64 for MVT3D (§4.2.3) — no stated justification beyond dataset differences; the paper does not explain the reason; treat as empirically tuned.
 - Student depth/width tradeoff is characterized quantitatively (Table 6,
   measured on MVT3D 3D+RGB, NVIDIA RTX 1080 Ti):
 
@@ -259,7 +266,7 @@ applied to both the teacher's NLL loss and the student's regression loss
   subtraction, background pixels then set to exactly 0. All of these are
   absolute physical/pixel constants (mm, pixel counts), not scale-free —
   sensitivity to depth-sensor calibration or a different sensor's noise
-  floor is not discussed in the paper (`?`).
+  floor is not discussed in the paper.
 
 # Applicability
 
@@ -281,17 +288,30 @@ applied to both the teacher's NLL loss and the student's regression loss
   [51]), PaDiM (Mahalanobis-distance patch modeling, ref [12]), DifferNet
   (normalizing-flow likelihood scoring, ref [38]).
 
+# Stated relations
+
+| target (paper-id or slug) | paper's claim (quote + §) | proposed type | confidence | notes |
+|---|---|---|---|---|
+| uninformed-students (paper id bergmann2020-uninformed-students) | "Bergmann et al. [7] propose an ensemble of students which are trained to regress the output of a teacher for image patches." (§2.1); "All of the existing work is based on identical and conventional (non-injective) networks for student and teacher, which causes undesired generalization of the student as explained in Section 1." (§2.1); "Especially compared to the two student-teacher approaches [7, 51], a significant improvement of 6% and 3.6% respectively is archieved." (§4.4.1) | extended_by (uninformed-students -> this paper) | medium | AST keeps the student-regresses-teacher idea and changes the teacher/student architectures and scoring (one student, regression error only: "By contrast, our method requires only one student and the regression error as the only criterion to detect anomalies." §2.1). Same-problem improvement but not a drop-in replacement; the 6% gap is the paper's own comparison on MVT2D (Table 2). |
+| patchcore (paper id roth2022-patchcore) | "In contrast, the nearest-neighbor approach PatchCore [36], which provides comparable performance to us on MVT2D, struggles with the increased demands of the dataset and is outperformed by 11% on RGB." (§4.4.1) | compared_with | high | Peer practitioner choice; Table 2 shows PatchCore ahead on MVT2D object average (99.2 vs 99.1) and Table 4 on segmentation, AST ahead on MVT3D. |
+| CS-Flow (Rudolph et al. 2022, ref [39]; not registered) | "Similar to [22, 38, 39], we train a normalizing flow based on Real-NVP [15] to transform the training distribution to a normal distribution" (§3.1); "To stabilize training, we apply alpha-clamping of scalar coefficients as in [4] and the gamma-trick as in [39]." (§3.1) | feeds_into (CS-Flow -> this paper) | medium | Same authors; the teacher design and the gamma trick are reused components. Also the likelihood-based baseline AST claims to beat: "our student-teacher distances show to be a better indicator of anomalies compared to the likelihoods of current state-of-the-art density estimators [22, 39]" (§4.4.1). Not registered, so no edge can be written. |
+| CFlow-AD (Gudovskiy et al. 2022, ref [22]; not registered) | "A similar approach by Gudovskiy et al. [22] computes a density on feature maps with a conditional normalizing flow, where likelihoods are estimated on the level of local positions which act as a condition for the NF." (§2.2) | compared_with | medium | Likelihood-scoring normalizing-flow baseline in Table 2; not registered. |
+| DifferNet (Rudolph et al. 2021, ref [38]; not registered) | "Rudolph et al. [38] make use of this concept by modeling the density of multi-scale feature vectors obtained by pre-trained networks." (§2.2) | compared_with | medium | Earlier normalizing-flow likelihood scorer by the same authors; baseline in Tables 2 and 3; not registered. |
+| STFPM (Wang et al. 2021, ref [51]; not registered) | "Wang et al. [51] extend the student task by regressing a feature pyramid rather than a single output of a pre-trained network." (§2.1) | compared_with | medium | Symmetric student-teacher baseline (reimplemented, Table 2 footnote); not registered. |
+| PaDiM (Defard et al. 2020, ref [12]; not registered) | "the Mahalanobis distance of pre-extracted features can be applied as an anomaly score [12, 35] which is equivalent to computing the negative log likelihood of a multivariate Gaussian. However, this method is very inflexible to the training distributions, since the assumption of a Gaussian distribution is a strong simplification." (§2.2) | none (target not registered) | low | Density-estimation baseline; only its Table 2 average is available ("detailed results of PaDiM [12] were not provided by the authors"). |
+| Real-NVP (Dinh et al. 2017, ref [15]; not registered) | "we train a normalizing flow based on Real-NVP [15]" (§3.1) | none (target not registered) | medium | Named building block of the teacher (would be feeds_into if a page existed). |
+| bergmann2019-mvtec-ad (no page) | "We show that our method produces state-of-the-art results on the two currently most relevant defect detection datasets MVTec AD and MVTec 3D-AD" (Abstract) | none (data-flow) | high | Evaluation dataset only; MVTec 3D-AD (ref [8]) is not registered. |
+
 # Connections
 
 - Builds on: [bergmann2020-uninformed-students]  — the student-teacher AD
   framing this paper critiques and extends; cited as ref [7] and used
-  directly as an evaluation baseline (§2.1, Table 2, Table 3).
+  directly as an evaluation baseline (§2.1, Table 2).
 - Builds on: [bergmann2019-mvtec-ad]  — MVTec AD is the primary 2D
   benchmark (Table 1, Table 2).
 - Compared against (peer, not lineage): [roth2022-patchcore]  — PatchCore
   beats AST on the MVT2D objects average and on MVT2D pixel-level AUROC
-  (Table 2, Table 4); AST beats PatchCore on MVT3D across all modalities
-  (Table 3).
+  (Table 2, Table 4); AST beats PatchCore on MVT3D RGB (88.0 vs 77.0) and PatchCore+FPFH on 3D+RGB (93.7 vs 86.5) image-level (Table 3), though PatchCore+FPFH leads MVT3D segmentation (99.2 vs 97.6, Table 4).
 - Downstream, per this repo's paper index (not verified from within this
   paper, since AST predates it): [batzner2023-efficientad]  — EfficientAD
   names AST as a direct rival in the same student-teacher family; see
@@ -311,10 +331,7 @@ This paper is ingested as a **supplementary source only** — it does not
 receive its own Atlas page in this batch. AST is the direct architectural
 rival to EfficientAD within the student–teacher family, so its role here
 is to ground the student-teacher-family discussion on pages planned
-elsewhere in this batch. All three pages named below are **planned, not
-yet on disk** (`ls content/{algorithms,models,concepts}/` confirms none of
-`visual-anomaly-detection.md`, `efficientad.md`, `uninformed-students.md`
-exist as of this note) — nothing here should be read as a resolved
+elsewhere in this batch. All three pages named below were planned, not yet on disk when this note was written (2026-08-06); all three now exist — nothing here should be read as a resolved
 Atlas link, and no `relations[]` entries are proposed, since the Atlas
 authoring policy requires relation targets to already resolve to a
 non-draft on-disk page.
@@ -340,7 +357,7 @@ non-draft on-disk page.
   29.4 ms at 12 blocks, with the paper's chosen default (4 blocks) at
   10.4 ms; the teacher alone measured separately at 4.5 ms. **This paper
   reports no single end-to-end/full-pipeline throughput or FPS figure**,
-  and — because AST (WACV 2023, submitted based on the arXiv timestamp
+  and — because AST (WACV 2023 per the paper index; arXiv October 2022, submitted based on the arXiv timestamp
   before EfficientAD) predates EfficientAD — it makes no comparison to
   EfficientAD at all. Any "24× latency reduction" claim attributed to
   EfficientAD over AST must be sourced from EfficientAD's own paper, not
@@ -362,14 +379,11 @@ non-draft on-disk page.
 
 # Provenance
 
-- Abstract: overall claim (asymmetric student-teacher networks, Real-NVP
-  teacher + conventional student), state-of-the-art claim on MVTec AD /
-  MVTec 3D-AD.
+- Abstract: overall claim (asymmetric student-teacher networks, Real-NVP teacher + conventional student), state-of-the-art claim on MVTec AD / MVTec 3D-AD; the asymmetry fix quote ("The bijectivity of the normalizing flow enforces...").
 - §1 (Introduction), paragraph 4 ("Several approaches try to solve..."):
   student-teacher framing, refs [5,7,19,51,53]; the undesired-generalization
   critique quote ("A student with similar architecture...").
-- §1, paragraph 6 ("These problems motivate us..."): the asymmetry fix
-  quote ("The bijectivity of the normalizing flow enforces...").
+- §1, paragraph 6 ("These problems motivate us...").
 - §1, paragraph on the density-estimation pretext task ("As a pretext
   task..."): maximum-likelihood framing, citation of Le & Dinh [28]
   ("Perfect density models cannot guarantee anomaly detection"), and the
@@ -437,7 +451,7 @@ non-draft on-disk page.
   otherwise (RGB only).
 - §4.3 (Evaluation Metrics): image-level and pixel-level AUROC definitions.
 - Table 2: MVT2D per-category and averaged detection AUROC (textures,
-  objects, overall) for AST and 10 baselines (ARNet, DRÆM, GAN, Rippel,
+  objects, overall) for AST and 11 baselines (ARNet, DRÆM, GAN, Rippel,
   PatchCore, DifferNet, PaDiM, CFlow, CS-Flow, Uninformed Students,
   STFPM*); AST overall mean 99.2 ± 0.04%; PaDiM average-only note; STFPM*
   reimplementation note.

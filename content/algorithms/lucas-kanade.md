@@ -24,6 +24,10 @@ relations:
     confidence: high
     caution: "Shi-Tomasi derives the feature-selection threshold from the conditioning of the LK normal-equation matrix and adds a 6-DOF affine variant with dissimilarity monitoring."
   - type: extended_by
+    target: klt-tracker
+    confidence: high
+    caution: "Tomasi-Kanade keep the translational Newton-Raphson step and add the window-selection rule Lucas-Kanade left open."
+  - type: extended_by
     target: black-anandan-robust-flow
     confidence: high
     caution: "Robust M-estimator version of the parametric variant; same machinery as Black-Anandan's piecewise-smooth flow."

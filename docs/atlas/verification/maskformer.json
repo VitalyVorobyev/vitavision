@@ -1,0 +1,553 @@
+{
+  "slug": "maskformer",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "c64e9bfe5fa4263b6675900e7a37daee60dd6f72a6ed501b8b1ef6933794539b",
+  "sources": [
+    {
+      "id": "cheng2021-maskformer",
+      "cacheFile": "docs/papers/.cache/cheng2021-maskformer.txt",
+      "cacheHash": "c61347a5b92de4ff5437ef0c928d7cc84c1e6ed9a7d6410b67d3fd162d705541"
+    },
+    {
+      "id": "cheng2021-maskformer",
+      "cacheFile": "docs/papers/.cache/cheng2021-maskformer.html",
+      "cacheHash": "b8fffbe01989377fc7ce1f98a2f76571bc4b78ecef5f9b448397f7679f18b092"
+    },
+    {
+      "id": "cheng2021-maskformer",
+      "cacheFile": "docs/papers/.cache/cheng2021-maskformer.pdf",
+      "cacheHash": "9f6e06631b70cad77b65dd80699a1ac89e82c4bb4818be6957c657675f615509"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.txt",
+      "cacheHash": "419157a1a3add8a8250698c7e9bdb24d99664b8eadcdf085021eca29622d0d67"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.html",
+      "cacheHash": "e52115fc50525e7271b509028806dac66155a5dd593b7a2990bf7c0bef4db4ca"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.pdf",
+      "cacheHash": "d4b846bd44896e1d21527f48eddc422c263c9a4f8a3fa4be249750956882698d"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.txt",
+      "cacheHash": "7652680b25a564c02929e53e135f221048e13a2f2a19d147863b62ac1d44f739"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.html",
+      "cacheHash": "52366eaf4615ec1ab098106cc1b37ee82b53d3120ea765752323b00c88d44589"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.pdf",
+      "cacheHash": "c6396bd8405157633a81da8d38bfd15fe8cf804d03fa37d7f0a022451149c372"
+    },
+    {
+      "id": "lin2017-fpn",
+      "cacheFile": "docs/papers/.cache/lin2017-fpn.txt",
+      "cacheHash": "db90f2e11e518d134aac90d063d62f885006a47218842a8eb570b975020ea8bd"
+    },
+    {
+      "id": "lin2017-fpn",
+      "cacheFile": "docs/papers/.cache/lin2017-fpn.html",
+      "cacheHash": "79b638dda6368e4de4c639656c61fb1b11455e94559d18e86a97991542065280"
+    },
+    {
+      "id": "lin2017-fpn",
+      "cacheFile": "docs/papers/.cache/lin2017-fpn.pdf",
+      "cacheHash": "3a33e7ad38c17037624defde57f380f49dee918c1c14abd5dbcad032bae91428"
+    },
+    {
+      "id": "cheng2022-mask2former",
+      "cacheFile": "docs/papers/.cache/cheng2022-mask2former.txt",
+      "cacheHash": "35e1849e2b9d6045eb2c2b304abd688d6ec99938639a76f43df0dbb704316abf"
+    },
+    {
+      "id": "cheng2022-mask2former",
+      "cacheFile": "docs/papers/.cache/cheng2022-mask2former.html",
+      "cacheHash": "2b422e5d97dfde027602917cebff29ca635193c8b6775bc8563f0e237d4e509a"
+    },
+    {
+      "id": "cheng2022-mask2former",
+      "cacheFile": "docs/papers/.cache/cheng2022-mask2former.pdf",
+      "cacheHash": "a360185a7682efb920247c916c448555a5262e3c52e0710192626592ea267d6f"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 51,
+    "derived": 1,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 2
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "with 55.6 mIoU on ADE20K and 52.7 PQ on COCO panoptic (Swin-L)",
+      "sourceQuote": "(55.6 mIoU on ADE20K) and panoptic segmentation (52.7 PQ on COCO)",
+      "sourceLocator": "Abstract",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "params: \"41M (R50), 212M (Swin-L†)\"",
+      "sourceQuote": "54.1 ±0.2       55.6 ±0.1        212M          375G",
+      "sourceLocator": "Table 1 (R50 row: 41M, 53G)",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "flops: \"53G (R50), 375G (Swin-L†), ADE20K crop\"",
+      "sourceQuote": "FLOPs are computed for the given crop size.",
+      "sourceLocator": "Table 1 caption",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Mask-classification loss (Eq. 1): sum_j [ -log p_sigma(j)(c_j^gt) + 1[c_j^gt != none] L_mask(m_sigma(j), m_j^gt) ]",
+      "sourceQuote": "the main mask classification loss Lmask-cls is composed",
+      "sourceLocator": "Sec. 3.2, Eq. (1)",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "L_mask is a linear combination of focal loss and dice loss with lambda_focal = 20.0 and lambda_dice = 1.0",
+      "sourceQuote": "set the hyper-parameters to λfocal = 20.0 and λdice =",
+      "sourceLocator": "Sec. 4.1, Loss weights",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "The matching cost between prediction i and ground truth j is -p_i(c_j^gt) + L_mask(m_i, m_j^gt); no boxes are used.",
+      "sourceQuote": "Unlike DETR [4] that uses bounding boxes to compute the assignment costs",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "m_i[h,w] = sigma(E_mask[:,i]^T · E_pixel[:,h,w])",
+      "sourceQuote": "product is followed by a sigmoid activation, i.e., mi [h, w] = sigmoid(Emask [:, i]T · Epixel [:, h, w]).",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Masks come from a sigmoid of a dot product, so masks may overlap",
+      "sourceQuote": "beneficial to not enforce mask predictions to be mutually exclusive",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "The backbone yields features F at stride S = 32 (Sec. 3.3).",
+      "sourceQuote": "we use S = 32 in this",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Pixel decoder: light FPN-style upsampler that progressively upsamples F by 2x; upsampling stops at stride 4, followed by a 1x1 convolution. All its feature maps have 256 channels.",
+      "sourceQuote": "All feature maps in the pixel decoder have a dimension of 256 channels.",
+      "sourceLocator": "Sec. 4.1, Pixel decoder",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Standard decoder with N = 100 learnable queries ... over 6 layers ... A loss is applied after every decoder layer.",
+      "sourceQuote": "We use 6 Transformer decoder layers with 100 queries by default, and, following DETR,",
+      "sourceLocator": "Sec. 4.1, Transformer decoder",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "queries (zero-initialised, with learnable per-query positional encoding)",
+      "sourceQuote": "The N query embeddings are initialized as zero vectors, and we associate each query with a learnable positional",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "queries that cross-attend to F ... giving per-segment embeddings Q in R^{C_Q x N}",
+      "sourceQuote": "Transformer module uses the standard Transformer decoder [41] to compute from image features",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "A linear classifier on Q gives {p_i}; a 2-hidden-layer MLP (256 channels) gives mask embeddings E_mask in R^{256 x N}",
+      "sourceQuote": "has 2 hidden layers of 256",
+      "sourceLocator": "Sec. 4.1, Segmentation module; Sec. 3.3",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Output: N pairs z = {(p_i, m_i)} with p_i in Delta^{K+1} (the K classes plus a 'no object' label) and m_i in [0,1]^{H x W}",
+      "sourceQuote": "for mask classification the probability distribution pi ∈ ∆K+1 contains an auxiliary “no object” label",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "a CNN (ResNet-50/101/101c) or Transformer (Swin-T/S/B/L) backbone",
+      "sourceQuote": "In addition, we use the R101c model [7] which replaces the first 7 × 7 convolution layer of R101 with 3 consecutive 3 × 3",
+      "sourceLocator": "Sec. 4.1, Backbone; Table 1",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Inference for semantic segmentation combines the masks by matrix multiplication into argmax_{c in 1..K} sum_i p_i(c) m_i[h,w] with no-object excluded.",
+      "sourceQuote": "Semantic inference is designed specifically for semantic segmentation and is done via a simple",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Panoptic inference assigns each pixel to the pair maximising p_i(c_i) m_i[h,w]",
+      "sourceQuote": "assigns a pixel at location [h, w] to probability-mask pair i only if both the most likely class probability",
+      "sourceLocator": "Sec. 3.4, General inference",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "drops masks with class confidence below 0.8 ... and marks masks that keep less than 80% of their area as VOID (Sec. 4.2)",
+      "sourceQuote": "confidence below 0.8 and set masks whose contribution to the final panoptic segmentation is less",
+      "sourceLocator": "Sec. 4.2 (Panoptic segmentation)",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "(0.7 on ADE20K)",
+      "sourceQuote": "(we use 0.7 for ADE20K)",
+      "sourceLocator": "Appendix A.2",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Datasets: ADE20K (150 classes), COCO-Stuff-10K, ADE20K-Full (847 classes), Cityscapes, Mapillary Vistas, COCO panoptic and ADE20K-Panoptic.",
+      "sourceQuote": "resulting in a total of 847 categories",
+      "sourceLocator": "Appendix A.1",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "AdamW with a poly schedule; learning rate 10^-4 (ResNet) ... weight decay 10^-4",
+      "sourceQuote": "with an initial learning rate of 10−4 and a weight decay of 10−4 for ResNet [22] backbones, and an",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "learning rate 6 x 10^-5 (Swin), weight decay 10^-2",
+      "sourceQuote": "initial learning rate of 6 · 10−5 and a weight decay of 10−2 for Swin-Transformer [29] backbones.",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "160k iterations on 8 V100 GPUs for ADE20K",
+      "sourceQuote": "train all models for 160k iterations",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "\"no object\" class weight 0.1",
+      "sourceQuote": "the weight for the “no object” (∅) in the classification loss is set to 0.1",
+      "sourceLocator": "Sec. 4.1, Loss weights",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "† denotes an ImageNet-22K pretrained backbone",
+      "sourceQuote": "Backbones pre-trained on ImageNet-22K are marked with",
+      "sourceLocator": "Table 1 caption",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Table: R50 44.5 / 46.7 / 41M / 53G",
+      "sourceQuote": "44.5 ±0.5       46.7 ±0.6         41M           53G       24.5",
+      "sourceLocator": "Table 1",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Table: R101c 46.0 / 48.1 / 60M / 80G",
+      "sourceQuote": "46.0 ±0.1       48.1 ±0.2         60M           80G",
+      "sourceLocator": "Table 1",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Table: Swin-S 49.8 / 51.0 / 63M / 79G",
+      "sourceQuote": "49.8 ±0.4       51.0 ±0.4         63M           79G",
+      "sourceLocator": "Table 1",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Table: Swin-L† 54.1 / 55.6 / 212M / 375G",
+      "sourceQuote": "54.1 ±0.2       55.6 ±0.1        212M          375G",
+      "sourceLocator": "Table 1",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "COCO panoptic table: DETR R50+6Enc 43.4 / 48.2 / 36.3",
+      "sourceQuote": "R50 + 6 Enc   43.4   48.2          36.3",
+      "sourceLocator": "Table 3",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "COCO panoptic table: MaskFormer R50+6Enc 46.5 / 51.0 / 39.8",
+      "sourceQuote": "R50 + 6 Enc   46.5   51.0 (+2.8)   39.8 (+3.5)",
+      "sourceLocator": "Table 3",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "COCO panoptic table: MaskFormer Swin-L† 52.7 / 58.5 / 44.0",
+      "sourceQuote": "Swin-L†      52.7   58.5          44.0",
+      "sourceLocator": "Table 3",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "The R50 model runs at 24.5 fps against 21.0 fps for DeepLabV3+ R50c (Table 1; the paper cautions that fps from different environments is not directly comparable).",
+      "sourceQuote": "It isn’t recommended to compare fps from different papers: speed is measured in different environments.",
+      "sourceLocator": "Table 1 and footnote 3",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Against Swin-UperNet, Swin-L† MaskFormer uses 212M vs 234M parameters and 375G vs 647G FLOPs (Sec. 1).",
+      "sourceQuote": "Swin-L†    640 × 640      -              53.5             234M          647G",
+      "sourceLocator": "Table 1 (Swin-UperNet row); Sec. 1 gives only the 10% / 40% reductions",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "One pixel decoder is shared by all queries, whereas DETR's mask head upsamples independently per query (Sec. 5).",
+      "sourceQuote": "the per-pixel embeddings from the upsampling module (i.e., pixel decoder) are shared",
+      "sourceLocator": "Sec. 5",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Replaces per-pixel classification (FCN and its successors) with mask classification for semantic segmentation, trained by the loss of Eq. 1 alone (Sec. 3.2).",
+      "sourceQuote": "allows end-to-end training with Lmask-cls alone",
+      "sourceLocator": "end of Sec. 3.2",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Applies DETR's set-prediction mechanism to masks instead of boxes, as a box-free simplification of DETR (Table 3 caption).",
+      "sourceQuote": "can be regarded as a box-free simplification of",
+      "sourceLocator": "Table 3 caption",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "One model, loss and training procedure for semantic and panoptic segmentation (Sec. 4.3).",
+      "sourceQuote": "unifies semantic- and instance-level segmentation with the exact same model, loss, and training pipeline.",
+      "sourceLocator": "Sec. 4.3",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Mask2Former extends this design with masked attention.",
+      "sourceQuote": "Transformer decoder with masked attention instead of the standard",
+      "sourceLocator": "Mask2Former Fig. 2 caption",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "The gain over the per-pixel baseline grows with vocabulary size: +0.0 mIoU on Cityscapes (19 classes), +2.6 on ADE20K (150), +2.9 on COCO-Stuff (171), +3.5 on ADE20K-Full (847) (Table 2).",
+      "sourceQuote": "MaskFormer (ours) 78.5 (+0.0)   63.1 (+2.9)                       44.5 (+2.6) 33.4 (+5.1)   37.1 (+2.9)  28.9 (+4.3)    17.4 (+3.5)",
+      "sourceLocator": "Table 2",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "ADE20K mIoU 55.6 with Swin-L†, +2.1 over the prior Swin-UperNet state of the art (2021), with 10% fewer parameters and 40% fewer FLOPs (Sec. 1, Table 1).",
+      "sourceQuote": "while being more efficient (10% reduction in parameters and 40% reduction in FLOPs).",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Training cost is high: the paper reports single panoptic runs \"due to prohibitive training costs\" and trains COCO models on 64 V100 GPUs (Sec. 4, 4.2). Mask2Former later reports that MaskFormer fits only one image per 32 GB GPU, because of high-resolution mask prediction, and needs 300 COCO epochs (Mask2Former Sec. 1, 3.3).",
+      "sourceQuote": "report single run results due to prohibitive training costs",
+      "sourceLocator": "Sec. 4 (Evaluation metrics); Sec. 4.2; Mask2Former Sec. 1, 3.3",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Mask quality is the limiting factor: on Cityscapes it matches the per-pixel baseline in mIoU and recognises regions better (RQ^St), but lags in per-pixel segmentation quality (SQ^St, a metric that treats every class as stuff); the paper concludes that where recognition is easy, pixel-level accuracy is the main challenge for mask classification (Sec. 4.3, App. B).",
+      "sourceQuote": "This observation suggests that on datasets where class recognition is relatively easy to solve, the main",
+      "sourceLocator": "Sec. 4.3; Sec. 4 (Evaluation metrics); Appendix B, Table IIIb",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "N must be at least the number of ground-truth segments",
+      "sourceQuote": "we assume N ≥ N gt and pad the set of ground truth",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "N = 1000 drops ADE20K mIoU from 44.5 to 35.4 (Sec. 3.2, 4.4)",
+      "sourceQuote": "1000           35.4",
+      "sourceLocator": "Sec. 4.4, Number of queries table",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "A single decoder layer suffices for semantic segmentation but not for panoptic, where duplicate predictions need several layers (Sec. 4.4).",
+      "sourceQuote": "segmentation multiple layers are necessary to remove duplicates from the final predictions.",
+      "sourceLocator": "Sec. 4.1 (Transformer decoder); Sec. 4.4; Appendix D, Table VIII",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "The advantage of this formulation grows with the number of classes.",
+      "sourceQuote": "MaskFormer improvement is larger when the number of classes is larger.",
+      "sourceLocator": "Table 2 caption",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "relation extended_by mask2former (confidence high); caution: \"Mask2Former keeps the mask-classification meta-architecture and adds masked attention and multi-scale decoding.\"",
+      "sourceQuote": "Mask2Former adopts the",
+      "sourceLocator": "Mask2Former Fig. 2 caption; Sec. 1; Sec. 3.2.2",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Hybrid encoder-decoder ... an FPN-style pixel decoder and a standard Transformer decoder",
+      "sourceQuote": "light-weight pixel decoder based on the popular FPN [26] architecture.",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "relation alternative_formulation_of fcn-semantic-segmentation (confidence medium); caution: \"The paper presents mask classification as an alternative paradigm to per-pixel classification; it matches per-pixel models on 19-class Cityscapes and never benchmarks FCN itself.\"",
+      "sourceQuote": "Mask classification is an alternative paradigm that disentangles the image partitioning and classifica-",
+      "sourceLocator": "Sec. 1; Sec. 2; Sec. 5; Tables 1-3",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c017",
+      "claim": "predict_masks: torch.einsum(\"bnc,bchw->bnhw\", mask_embed, pixel_embed) returns per-query mask logits; sigmoid gives m_i[h,w]",
+      "sourceQuote": "product is followed by a sigmoid activation, i.e., mi [h, w] = sigmoid(Emask [:, i]T · Epixel [:, h, w]).",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true,
+      "note": "Traced: out[b,n,h,w] = sum_c mask_embed[b,n,c] * pixel_embed[b,c,h,w] = E_mask[:,n]^T E_pixel[:,h,w], i.e. the pre-sigmoid logit; docstring correctly leaves the sigmoid to the caller. Shapes [B,N,256] x [B,256,H,W] -> [B,N,H,W] consistent with C_E = 256."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c049",
+      "claim": "implementations: official repo facebookresearch/MaskFormer, commit da3e60d..., framework pytorch, license CC-BY-NC-4.0; 'Official PyTorch release from Facebook AI Research'",
+      "location": "frontmatter implementations; Implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": null,
+      "note": "The paper gives only a project page (bowenc0221.github.io/maskformer) and says it uses Detectron2; repo URL, commit and licence are not in any cached source. Needs the repo LICENSE at the pinned commit.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "repository fact outside the paper; commit and CC-BY-NC-4.0 licence file checked on GitHub by the drafter",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "c050",
+      "claim": "The official repository carries the CC-BY-NC-4.0 licence, so code use is restricted to non-commercial purposes.",
+      "location": "Assessment, Limitations bullet 4",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": null,
+      "note": "Licence not covered by any cached source; needs the repo LICENSE file.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "repository fact outside the paper; commit and CC-BY-NC-4.0 licence file checked on GitHub by the drafter",
+        "date": "2026-12-12"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "wave 1 new page, final"
+}

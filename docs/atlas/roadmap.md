@@ -30,8 +30,8 @@ strictly one PR at a time; PRs must be substantial — every main commit trigger
 
 ## Current state (2026-12-12)
 
-143 published pages (54 algorithms · 54 models · 35 concepts) · 13 narratives · 170 registered
-sources (168 papers, 2 repos) · 157 research notes (37 v2, 120 v1) · 41 notes with no page of their
+148 published pages (55 algorithms · 58 models · 35 concepts) · 13 narratives · 170 registered
+sources (168 papers, 2 repos) · 157 research notes (41 v2, 116 v1) · 41 notes with no page of their
 own. Per-field coverage: `docs/atlas/coverage.md`.
 
 ## Workstream status
@@ -40,7 +40,7 @@ own. Per-field coverage: `docs/atlas/coverage.md`.
 |---|---|---|---|
 | V — Verification | Every page and note checked claim-by-claim against its sources | **pages done** for 141 of 143; residuals open | reference debt (wave 0); 2 blocked pages; 2 open mismatches; note ledgers |
 | I — Coverage waves | Systematic field coverage per `coverage.md` | **next** | wave 0 (reference debt), then waves 1–3 |
-| H — Note v2 migration | Every relation rests on a note with `# Stated relations` | in progress — 37 of 157 notes v2 | batch 2 (status to confirm) |
+| H — Note v2 migration | Every relation rests on a note with `# Stated relations` | in progress — 41 of 157 notes v2 | batch 2 (status to confirm) |
 | U — Atlas UI/UX | One page shell, ui controls, narrative and graph navigation | **proposal pending owner review** | owner review of the items below |
 | J — Quality tiers | Canonical rollout per domain; second audit pass | planned | `atlas-audit` batch 2 over BL-001's remainder |
 | K — Citation & influence graph | Surface `cites` as paper→paper and author→author influence | long-term | — |
@@ -64,7 +64,7 @@ Ledgers: `docs/atlas/verification/<slug>.json`; status: `bun run atlas:verify-st
 - **Unverifiable findings** (178): mostly licence, checkpoint size and repo facts that need the
   implementation repo at the pinned commit, and attributions to uncached sources. Triage per domain;
   cache the repos where a page states repo facts.
-- **Note ledgers:** 3 of 157 notes have a ledger (`docs/atlas/verification/notes/`). New notes get one
+- **Note ledgers:** 8 of 157 notes have a ledger (`docs/atlas/verification/notes/`). New notes get one
   at ingestion (rule above); whether to backfill existing notes — status to confirm.
 
 ### I — Coverage waves
@@ -92,7 +92,7 @@ ingest → verify notes → pages → verify pages → one PR.
 
 ### H — Note v2 migration
 
-120 of 157 notes predate the structured-ingestion pivot (no `# Claimed contributions` /
+116 of 157 notes predate the structured-ingestion pivot (no `# Claimed contributions` /
 `# Stated relations`), so relations on most pages cannot be confirmed against the counterpart's note.
 Method: paper-ingest **Refresh mode** (insert-only sections, one Sonnet agent per note, `git diff` shows
 insertions only), then a per-page relation audit — each edge *supported* / *unsupported* / *new

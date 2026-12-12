@@ -18,10 +18,10 @@ Re-run the same inventory before planning a wave; the counts below go stale with
 
 | Item | Count |
 |---|---|
-| Published pages | 143 — 54 algorithms · 54 models · 35 concepts (0 drafts) |
+| Published pages | 148 — 55 algorithms · 58 models · 35 concepts (0 drafts) |
 | Narratives | 13 published (+ `example-draft`) |
 | Registered sources | 170 — 168 papers · 2 repos · 0 docs |
-| Research notes | 157 (37 v2 · 120 v1); every note has an index entry |
+| Research notes | 157 (41 v2 · 116 v1); every note has an index entry |
 | Registered, no note | 9 |
 | Note, but not `sources.primary` of any page ("note-only") | 41 (39 papers · 2 repos) |
 | Cited ids missing from the index | 0 |
@@ -181,7 +181,7 @@ no interaction-matrix concept, no IBVS/PBVS/2.5D pages. Existing anchors that wo
 | Work | Status | Ref |
 |---|---|---|
 | Harris & Stephens 1988 | page | `harris-corner-detector` |
-| Tomasi & Kanade 1991, detection and tracking of point features | note-only | `tomasi1991-detection-tracking` |
+| Tomasi & Kanade 1991, detection and tracking of point features | page | `klt-tracker` |
 | Shi & Tomasi 1994 | page | `shi-tomasi-corner-detector` |
 | Matas et al. 2002, MSER (BMVC) | missing | |
 | Lowe 2004, SIFT | page | `sift` |
@@ -317,7 +317,7 @@ Gap: whole field; central to robot guidance and bin picking.
 | Redmon et al. 2016, YOLO | page | `yolo-v1` |
 | Liu et al. 2016, SSD (ECCV) | missing | |
 | Lin et al. 2017, FPN | page | `fpn` |
-| Lin et al. 2017, RetinaNet / focal loss | note-only | `lin2017-retinanet` |
+| Lin et al. 2017, RetinaNet / focal loss | page | `retinanet` |
 | Tian et al. 2019, FCOS (ICCV) | missing | |
 | Carion et al. 2020, DETR | page | `detr` |
 | Zhu et al. 2021, Deformable DETR (ICLR) | missing | |
@@ -343,7 +343,7 @@ DETR. Open-vocabulary detection is under VLM.
 | He et al. 2017, Mask R-CNN / Kirillov et al. 2020, PointRend | page | `mask-rcnn`, `pointrend` |
 | Kirillov et al. 2019, panoptic segmentation (CVPR) | missing | |
 | Isensee et al. 2021, nnU-Net (Nature Methods) | missing | |
-| Cheng et al. 2021, MaskFormer | note-only | `cheng2021-maskformer` |
+| Cheng et al. 2021, MaskFormer | page | `maskformer` |
 | Cheng et al. 2022, Mask2Former / Xie et al. 2021, SegFormer | page | `mask2former`, `segformer` |
 | Kirillov et al. 2023, SAM (+ SAM 2, SAM 3 notes) | page | `sam` |
 | Real-time / interactive: BiSeNet, Fast-SCNN, MobileSAM, RITM, FocalClick | page | `bisenet`, `fast-scnn`, `mobilesam`, `ritm-interactive-segmentation`, `focalclick` |
@@ -389,9 +389,9 @@ depth (Marigold).
 | Zou et al. 2022, VisA | note-only | `zou2022-visa` |
 | Jeong et al. 2023, WinCLIP | registered | `jeong2023-winclip` |
 | Liu et al. 2023, SimpleNet | registered | `liu2023-simplenet` |
-| Rudolph et al. 2023, AST | note-only | `rudolph2023-ast` |
+| Rudolph et al. 2023, AST | page | `asymmetric-student-teacher` |
 | Batzner et al. 2023, EfficientAD | page | `efficientad` |
-| Zhou et al. 2023, AnomalyCLIP | note-only | `zhou2023-anomalyclip` |
+| Zhou et al. 2023, AnomalyCLIP | page | `anomalyclip` |
 
 Plus 8 uncited 2024–26 notes (see Inventory). Concept: `visual-anomaly-detection`. Coverage: 3 page /
 5 note-only / 2 registered / 5 missing. Gaps: PaDiM, DRAEM, reverse distillation; zero-shot CLIP-based
@@ -658,15 +658,15 @@ Plus: re-fetch the 5 cited editions, obtain the 2 blocked PDFs, add `sources:` t
 
 | Id | Proposed page |
 |---|---|
-| `lin2017-retinanet` | model `retinanet` (FPN backbone; detection) |
-| `cheng2021-maskformer` | model `maskformer` (between DETR and Mask2Former) |
+| `lin2017-retinanet` | model `retinanet` (FPN backbone; detection) — **done** |
+| `cheng2021-maskformer` | model `maskformer` (between DETR and Mask2Former) — **done** |
 | `chen2005-xcorner` | algorithm (X-corner subpixel; 5 citing pages) |
 | `rufli2008-blurred` | algorithm (OpenCV checkerboard detector lineage; 7 citing pages) |
 | `wu2021-highly` | model (deep checkerboard corners) |
-| `tomasi1991-detection-tracking` | algorithm `klt-tracker` |
+| `tomasi1991-detection-tracking` | algorithm `klt-tracker` — **done** |
 | `weng1992-camera` | algorithm or reference-only — decide at page time |
-| `rudolph2023-ast` | model (student–teacher VAD) |
-| `zhou2023-anomalyclip` | model (narrative debt) |
+| `rudolph2023-ast` | model (student–teacher VAD) — **done** |
+| `zhou2023-anomalyclip` | model (narrative debt) — **done** |
 | `darcet2023-registers` | model or concept (narrative debt) |
 
 Stay references (no page): sam2/sam3, mobilesamv2, hrnetv2/hrnet-journal, bisenet v2, niblack1992,

@@ -1,0 +1,950 @@
+{
+  "slug": "lin2017-retinanet",
+  "kind": "note",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "b89c6144b22a00480361b58020bcdc9b3083ece1b69a0c8a7e19be67afbee081",
+  "sources": [
+    {
+      "id": "lin2017-retinanet",
+      "cacheFile": "docs/papers/.cache/lin2017-retinanet.txt",
+      "cacheHash": "9c5def2c76cd1ef0304620aacc7d0dd439f1ed3112856a6249fb51e4d7079363",
+      "reason": "source_version_mismatch: .txt/.pdf are ICCV 2017 (matches index venue); .html is arXiv v2 (reference numbers +1, Appendix A/B, ResNeXt 40.8 AP row). Reference numbers judged against ICCV; see the numbering item."
+    },
+    {
+      "id": "lin2017-retinanet",
+      "cacheFile": "docs/papers/.cache/lin2017-retinanet.html",
+      "cacheHash": "65c9b2bcdfb34ad8f9c27967dae6f2287ee139a31e869cf9844e3be59b904131",
+      "reason": "source_version_mismatch: .txt/.pdf are ICCV 2017 (matches index venue); .html is arXiv v2 (reference numbers +1, Appendix A/B, ResNeXt 40.8 AP row). Reference numbers judged against ICCV; see the numbering item."
+    },
+    {
+      "id": "lin2017-retinanet",
+      "cacheFile": "docs/papers/.cache/lin2017-retinanet.pdf",
+      "cacheHash": "957060a5139b26ff4a41af8af84ad6be57495f11e349b805f48a1ecbdfc8cc6f",
+      "reason": "source_version_mismatch: .txt/.pdf are ICCV 2017 (matches index venue); .html is arXiv v2 (reference numbers +1, Appendix A/B, ResNeXt 40.8 AP row). Reference numbers judged against ICCV; see the numbering item."
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 100,
+    "derived": 6,
+    "mismatch": 1,
+    "not-in-source": 2,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "training uses shorter side 400–800 px",
+      "sourceQuote": "for input image scale (defined by the shorter image side)",
+      "sourceLocator": "§5.2; Table 1e; Fig. 2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "class label from the K COCO object classes",
+      "sourceQuote": "where K is the number of object",
+      "sourceLocator": "§4 Anchors",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "10⁴–10⁵ candidate anchor locations per image (Section 2, Class Imbalance paragraph)",
+      "sourceQuote": "candidate locations per image but only a few",
+      "sourceLocator": "§2 Class Imbalance",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "imbalance roughly 1:1000 (Section 3, first paragraph)",
+      "sourceQuote": "training (e.g., 1:1000). We introduce the focal loss starting",
+      "sourceLocator": "§3",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "easy background examples overwhelm the loss sum and the gradients",
+      "sourceQuote": "the majority of the loss and dominate the gradient",
+      "sourceLocator": "§3.2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Eq. 1 CE(p,y)",
+      "sourceQuote": "− log(1 − p) otherwise.",
+      "sourceLocator": "Eq. (1)",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "p_t definition; CE(p,y) = -log(p_t) (Eq. 2)",
+      "sourceQuote": "and rewrite CE(p, y) = CE(pt ) = − log(pt ).",
+      "sourceLocator": "Eq. (2)",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Eq. 3 CE(p_t) = -α_t log(p_t)",
+      "sourceQuote": "CE(pt ) = −αt log(pt ).",
+      "sourceLocator": "Eq. (3)",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Eq. 4 FL(p_t) = -(1-p_t)^γ log(p_t)",
+      "sourceQuote": "FL(pt ) = −(1 − pt )γ log(pt ).",
+      "sourceLocator": "Eq. (4)",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "p_t -> 1: modulating factor -> 0, loss vanishes",
+      "sourceQuote": "the factor goes to 0 and the loss for well-classified",
+      "sourceLocator": "§3.2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "γ = 0: FL reduces to CE",
+      "sourceQuote": "When γ = 0, FL is equivalent to CE",
+      "sourceLocator": "§3.2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Eq. 5 FL(p_t) = -α_t (1-p_t)^γ log(p_t)",
+      "sourceQuote": "FL(pt ) = −αt (1 − pt )γ log(pt ).",
+      "sourceLocator": "Eq. (5)",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "γ = 2, α = 0.25 primary operating point (Table 1b caption and Section 4.1)",
+      "sourceQuote": "(for γ = 2, α = 0.25 works best)",
+      "sourceLocator": "§4.1; §5.1",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "p_t=0.9: 100× lower loss",
+      "sourceQuote": "example classified with pt = 0.9 would have 100× lower",
+      "sourceLocator": "§3.2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "p_t≈0.968: 1000× lower loss",
+      "sourceQuote": "loss compared with CE and with pt ≈ 0.968 it would have",
+      "sourceLocator": "§3.2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "ResNet + FPN P3–P7 + two subnets on each level",
+      "sourceQuote": "We construct a pyramid with levels P3",
+      "sourceLocator": "§4 FPN Backbone",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "All pyramid levels have C=256 channels",
+      "sourceQuote": "have C = 256 channels",
+      "sourceLocator": "§4 FPN Backbone",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "class subnet: four 3×3 conv (256, ReLU), 3×3 conv KA filters, sigmoid",
+      "sourceQuote": "conv layers, each with C filters and each followed by ReLU",
+      "sourceLocator": "§4 Classification Subnet",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "box subnet terminates in 4A linear outputs",
+      "sourceQuote": "classification subnet except that it terminates in 4A linear",
+      "sourceLocator": "§4 Box Regression Subnet",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "The box regressor is class-agnostic (§4).",
+      "sourceQuote": "class-agnostic bounding box regressor which uses fewer",
+      "sourceLocator": "§4 Box Regression Subnet",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "subnets share architecture but not parameters",
+      "sourceQuote": "sharing a common structure, use separate parameters.",
+      "sourceLocator": "§4",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "C=256 and A=9 in most experiments",
+      "sourceQuote": "use C = 256 and A = 9 in most experiments.",
+      "sourceLocator": "§4 Classification Subnet",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "P3–P5 from C3–C5; P6 3×3 stride-2 conv on C5; P7 ReLU + 3×3 stride-2 conv on P6; no P2 (footnote 2)",
+      "sourceQuote": "obtained via a 3×3 stride-2 conv on C5",
+      "sourceLocator": "footnote 2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "aspect ratios {1:2, 1:1, 2:1}",
+      "sourceQuote": "three aspect ratios {1:2, 1:1, 2:1}",
+      "sourceLocator": "§4 Anchors",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "sub-octave scales {2^0, 2^(1/3), 2^(2/3)}",
+      "sourceQuote": "at each level we add anchors of sizes",
+      "sourceLocator": "§4 Anchors",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "anchor areas 32² to 512² on P3–P7",
+      "sourceQuote": "areas of 322 to 5122 on pyramid levels P3 to P7",
+      "sourceLocator": "§4 Anchors",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "scale range 32–813 px",
+      "sourceQuote": "813 pixels with respect to the network’s input image.",
+      "sourceLocator": "§4 Anchors",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "IoU ≥ 0.5 fg; [0, 0.4) bg; [0.4, 0.5) ignored",
+      "sourceQuote": "ground if their IoU is in [0, 0.4)",
+      "sourceLocator": "§4 Anchors",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "b = -log((1-π)/π), π = 0.01 (Sections 3.3, 4.1)",
+      "sourceQuote": "b = − log((1 − π)/π)",
+      "sourceLocator": "§4.1 Initialization",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "initial foreground probability ≈ 0.01 for every anchor",
+      "sourceQuote": "with confidence of ∼π. We use π = .01 in all",
+      "sourceLocator": "§4.1",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "prevents instability on the first training iteration",
+      "sourceQuote": "bilizing loss value in the first iteration of training.",
+      "sourceLocator": "§4.1",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "C1 quote (Abstract)",
+      "sourceQuote": "foreground-background class imbalance encountered",
+      "sourceLocator": "Abstract",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "C2 quotes (Abstract; §1)",
+      "sourceQuote": "scaled cross entropy loss, where the scaling factor",
+      "sourceLocator": "Abstract; §1 para 6",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "C3 quote (§1, paragraph 3)",
+      "sourceQuote": "stage object detector that, for the first time, matches the",
+      "sourceLocator": "§1 para 3",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "C4 quotes (Abstract; §2 One-stage Detectors)",
+      "sourceQuote": "our simple detector achieves top results not based",
+      "sourceLocator": "§2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "C5 quote (§1, paragraph 6; Appendix A)",
+      "sourceQuote": "and we show other instantiations can achieve similar results.",
+      "sourceLocator": "§1 para 6",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "C6 quote (§3.3)",
+      "sourceQuote": "we introduce the concept of a ‘prior’ for the value of p",
+      "sourceLocator": "§3.3",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "all ~100k anchors; no sub-sampling; normalized by number of assigned anchors",
+      "sourceQuote": "applied to all ∼100k anchors in each sampled image",
+      "sourceLocator": "§4.1 Focal Loss",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "final ResNet layer only yielded significantly lower AP",
+      "sourceQuote": "from only the final ResNet layer yielded low AP.",
+      "sourceLocator": "§4 FPN Backbone",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "ImageNet pretraining assumed",
+      "sourceQuote": "ResNet-101 models are pre-trained on ImageNet1k",
+      "sourceLocator": "§4.1",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "γ/α were selected on COCO minival only (Tables 1a/1b); other imbalance ratios are untested",
+      "sourceQuote": "evaluating on the minival split",
+      "sourceLocator": "§5",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "APS 21.8, APM 42.7, APL 50.2 (Table 2)",
+      "sourceQuote": "RetinaNet (ours) ResNet-101-FPN 39.1 59.1 42.3 21.8 42.7 50.2",
+      "sourceLocator": "Table 2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "no small-object analysis; P2 dropped for computational reasons (footnote 2)",
+      "sourceQuote": "we don’t use the high-resolution pyramid level P2",
+      "sourceLocator": "footnote 2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "RetinaNet-101-FPN 600 px ~122 ms (Table 1e)",
+      "sourceQuote": "101 600 36.0 55.2 38.7 17.4 39.6 49.7 122",
+      "sourceLocator": "Table 1e",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "high frame rates need special network design, out of scope",
+      "sourceQuote": "frame rate regime will likely require special network design,",
+      "sourceLocator": "§5.2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "without prior init, CE training diverges immediately",
+      "sourceQuote": "fails quickly, with the network diverging during training.",
+      "sourceLocator": "§5.1",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "prior improves stability for both CE and FL (§3.3); FL without it not tested",
+      "sourceQuote": "to improve training stability for both the cross entropy and",
+      "sourceLocator": "§3.3",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "γ ∈ [0.5, 5] robust",
+      "sourceQuote": "and the RetinaNet is relatively robust to γ ∈ [0.5, 5]. We",
+      "sourceLocator": "§4.1",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "α must be co-tuned with γ",
+      "sourceQuote": "ing it necessary to select the two together (see Tables 1a",
+      "sourceLocator": "§4.1",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "best α across γ in [0.25, 0.75]; at γ=2 α=0.5 is 0.4 AP below α=0.25",
+      "sourceQuote": "experiments but α = .5 works nearly as well (.4 AP lower).",
+      "sourceLocator": "§5.1",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "With α-balanced CE (γ=0), α=0.10 collapses AP to 0 (Table 1a)",
+      "sourceQuote": "(a) Varying α for CE loss (γ = 0)",
+      "sourceLocator": "Table 1a",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "γ sweep table (Table 1b) rows γ=0/0.5/1/2/5",
+      "sourceQuote": "2.0 .25 34.0 52.5 36.5",
+      "sourceLocator": "Table 1b",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "γ=2 beats α-CE by 2.9 AP",
+      "sourceQuote": "With γ = 2, FL yields a 2.9 AP",
+      "sourceLocator": "§5.1",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "CE α sweep .75/.25/.10 -> 31.1/10.8/0.0",
+      "sourceQuote": ".25 10.8 16.0 11.7",
+      "sourceLocator": "Table 1a",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "quote 'Results are insensitive to the exact value of π ...' (Section 5.1)",
+      "sourceQuote": "the exact value of π so we use π = .01 for all experiments.",
+      "sourceLocator": "§5.1",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Without it, training with plain CE diverges (§5.1).",
+      "sourceQuote": "uses standard cross entropy (CE) loss without any",
+      "sourceLocator": "§5.1",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "subnet init bias 0, σ=0.01 except final classification conv",
+      "sourceQuote": "and a Gaussian weight fill with σ = 0.01. For the final conv",
+      "sourceLocator": "§4.1",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "1×1 anchors 30.3; 3×3 34.0",
+      "sourceQuote": "good AP (30.3) is achieved using just one square anchor.",
+      "sourceLocator": "§5.2; Table 1c",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "saturates beyond 6–9 anchors; 2 scales × 3 ratios 34.2 AP",
+      "sourceQuote": "2 3 34.2 53.1 36.5",
+      "sourceLocator": "Table 1c; §5.2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Optimization: SGD 8 GPUs, 16 img, 90k it, lr 0.01 /10 at 60k, 80k, wd 0.0001, momentum 0.9, h-flip only",
+      "sourceQuote": "with a total of 16 images per minibatch (2 images per GPU).",
+      "sourceLocator": "§4.1 Optimization",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "normalized by assigned anchors since most anchors get negligible loss",
+      "sourceQuote": "not total anchors, since the vast majority of anchors are easy",
+      "sourceLocator": "§4.1",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "OHEM 32.8 vs FL 36.0, gap 3.2",
+      "sourceQuote": "achieves 32.8 AP. This is a gap of 3.2 AP",
+      "sourceLocator": "§5.1; Table 1d",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "paper's setting ~1:1000; other heads untested extrapolation",
+      "sourceQuote": "training (e.g., 1:1000). We introduce the focal loss starting",
+      "sourceLocator": "§3",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "latency budget precludes two-stage, near two-stage accuracy",
+      "sourceQuote": "naNet to surpass the accuracy of all two-stage approaches,",
+      "sourceLocator": "§5.2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "very high frame rates need specialisation beyond ResNet-FPN",
+      "sourceQuote": "frame rate regime will likely require special network design,",
+      "sourceLocator": "§5.2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Faster R-CNN w FPN 36.2, 172 ms",
+      "sourceQuote": "[G] FPN FRCN [19] 36.2 172",
+      "sourceLocator": "Fig. 2; Table 2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "TDM 36.8 -> 2.3 AP better",
+      "sourceQuote": "RetinaNet achieves a 2.3 point gap",
+      "sourceLocator": "§5.3",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "DSSD513 33.2, 156 ms -> 5.9 better",
+      "sourceQuote": "AP gap (39.1 vs. 33.2) with the closest competitor, DSSD",
+      "sourceLocator": "§5.3; Fig. 2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "RetinaNet-101-600 matches FPN FRCN 36.2, 122 vs 172 ms",
+      "sourceQuote": "in 122 ms per image compared to 172 ms (both measured on",
+      "sourceLocator": "§5.2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "39.1 AP model: scale jitter, 1.5× longer (+1.3 AP); 198 ms is Table 1e timing",
+      "sourceQuote": "Table 1e (giving a 1.3 AP gain)",
+      "sourceLocator": "§5.3",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "relation feeds_into faster-rcnn -> this paper (confidence medium)",
+      "sourceQuote": "the assignment rule from RPN [27] but modified for",
+      "sourceLocator": "§4 Anchors; §2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "relation compared_with faster-rcnn (confidence medium)",
+      "sourceQuote": "state-of-the-art two-stage detectors like Faster R-CNN with FPN",
+      "sourceLocator": "Fig. 3 caption; Table 2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "relation feeds_into fpn -> this paper (confidence high)",
+      "sourceQuote": "Pyramid Network (FPN) from [19] as the backbone",
+      "sourceLocator": "§4 FPN Backbone",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "relation feeds_into resnet -> this paper (confidence low)",
+      "sourceQuote": "we build FPN on top of the ResNet",
+      "sourceLocator": "§4",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "relation compared_with yolo-v1 (confidence medium)",
+      "sourceQuote": "SSD has a 10-20% lower AP, while YOLO",
+      "sourceLocator": "§2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "relation compared_with mask-rcnn (confidence low)",
+      "sourceQuote": "or Mask R-CNN [13] variants of Faster R-CNN [27]",
+      "sourceLocator": "§1 para 3",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "SSD row (not registered)",
+      "sourceQuote": "SSD has a 10-20% lower AP",
+      "sourceLocator": "§2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "OHEM row (§1, paragraph 6)",
+      "sourceQuote": "In this paper, we propose a new loss function that acts",
+      "sourceLocator": "§1 para 6",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "viola-jones-detector: none (background only)",
+      "sourceQuote": "Both classic one-stage object detection",
+      "sourceLocator": "§2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "felzenszwalb-deformable-parts: none (background only)",
+      "sourceQuote": "DPMs [8] helped extend dense detectors to more general",
+      "sourceLocator": "§2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "hog-descriptor: none (Rule B)",
+      "sourceQuote": "The introduction of HOG [4] and integral channel features",
+      "sourceLocator": "§2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Huber loss: none",
+      "sourceQuote": "loss performs the opposite role of a robust loss: it focuses",
+      "sourceLocator": "§2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "Builds on FPN [19], ResNet [15], RPN [27]",
+      "sourceQuote": "Feature pyramid networks for object detection.",
+      "sourceLocator": "References (ICCV)",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "plan relation compared_with yolo-v1 (confidence medium)",
+      "sourceQuote": "SSD has a 10-20% lower AP, while YOLO",
+      "sourceLocator": "§2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "plan relation compared_with faster-rcnn (confidence high)",
+      "sourceQuote": "state-of-the-art two-stage detectors like Faster R-CNN with FPN",
+      "sourceLocator": "Fig. 3 caption; Table 2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "plan relation compared_with mask-rcnn (confidence low)",
+      "sourceQuote": "or Mask R-CNN [13] variants of Faster R-CNN [27]",
+      "sourceLocator": "§1 para 3",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "Goal: 39.1 vs best two-stage 36.8",
+      "sourceQuote": "Inception-ResNet-v2-TDM 36.8 57.7 39.2",
+      "sourceLocator": "Table 2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "smooth-L1 on box regression",
+      "sourceQuote": "the focal loss and the standard smooth L1 loss used for box",
+      "sourceLocator": "§4.1",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "class subnet shared across FPN levels",
+      "sourceQuote": "this subnet are shared across all pyramid levels",
+      "sourceLocator": "§4",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c099",
+      "claim": "Inference: top 1k per level after 0.05 threshold; NMS 0.5",
+      "sourceQuote": "1k top-scoring predictions per FPN level",
+      "sourceLocator": "§4.1 Inference",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "Reference: https://github.com/facebookresearch/Detectron",
+      "sourceQuote": "Source code is available at https://github.com/facebookresearch/Detectron",
+      "sourceLocator": "arXiv html §6",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c101",
+      "claim": "sigmoid fused with loss for numerical stability",
+      "sourceQuote": "the sigmoid operation for computing p with the loss",
+      "sourceLocator": "§3.2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "paper credits results to the loss, not network design (§2)",
+      "sourceQuote": "our simple detector achieves top results not based",
+      "sourceLocator": "§2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c103",
+      "claim": "gap attributed to class imbalance",
+      "sourceQuote": "In this work, we identify class imbalance as the primary",
+      "sourceLocator": "§6",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c104",
+      "claim": "γ=2 beats OHEM by 3.2 AP (Table 1d)",
+      "sourceQuote": "achieves 32.8 AP. This is a gap of 3.2 AP",
+      "sourceLocator": "§5.1",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c105",
+      "claim": "UPDATE yolo-v1: 39.1 AP, surpassing all two-stage detectors",
+      "sourceQuote": "outperforming both one-stage and two-stage models",
+      "sourceLocator": "Table 2 caption",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c106",
+      "claim": "UPDATE faster-rcnn: RetinaNet-101-600 36.0 vs 36.2 AP, 122 vs 172 ms",
+      "sourceQuote": "101 600 36.0 55.2 38.7 17.4 39.6 49.7 122",
+      "sourceLocator": "Table 1e",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c107",
+      "claim": "UPDATE viola-jones: 10⁴–10⁵ locations (Section 2)",
+      "sourceQuote": "candidate locations per image but only a few",
+      "sourceLocator": "§2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c108",
+      "claim": "UPDATE viola-jones: Viola-Jones listed among hard-example-mining works; OHEM discards easy examples, FL down-weights",
+      "sourceQuote": "bootstrapping [32, 28] or hard example mining [36, 8, 30].",
+      "sourceLocator": "§1 para 5; §5.1",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c109",
+      "claim": "Provenance txt line references",
+      "sourceQuote": "applied to all ∼100k anchors in each sampled image",
+      "sourceLocator": "txt",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c038",
+      "claim": "Objects far outside the 32–813 px anchor range cannot reach the 0.5 IoU needed for a positive match (inference; not stated in the paper).",
+      "sourceQuote": "813 pixels with respect to the network’s input image.",
+      "sourceLocator": "§4 Anchors",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true,
+      "note": "Correctly labelled inference from the stated anchor range and 0.5 IoU rule."
+    },
+    {
+      "id": "c040",
+      "claim": "Balanced settings are not tested in the paper.",
+      "sourceQuote": "training (e.g., 1:1000). We introduce the focal loss starting",
+      "sourceLocator": "§3; §5",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true,
+      "note": "All experiments are COCO dense detection with extreme imbalance; statement correct."
+    },
+    {
+      "id": "c068",
+      "claim": "balanced distribution (not tested in the paper)",
+      "sourceQuote": "training (e.g., 1:1000). We introduce the focal loss starting",
+      "sourceLocator": "§3",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true,
+      "note": "Correct: no balanced experiments."
+    },
+    {
+      "id": "c071",
+      "claim": "RetinaNet-101-800 39.1, 198 ms (2.9 AP better)",
+      "sourceQuote": "RetinaNet-101-800 37.8 198",
+      "sourceLocator": "Fig. 2; Table 1e",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true,
+      "note": "198 ms timed on the same network (37.8 AP schedule); now stated in the note. 39.1−36.2=2.9."
+    },
+    {
+      "id": "c073",
+      "claim": "YOLOv2 21.6 -> 17.5 better",
+      "sourceQuote": "YOLOv2 [26] DarkNet-19 [26] 21.6",
+      "sourceLocator": "Table 2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true,
+      "note": "39.1−21.6=17.5."
+    },
+    {
+      "id": "c074",
+      "claim": "SSD513 31.2 -> 7.9 better",
+      "sourceQuote": "SSD513 [21, 9] ResNet-101-SSD 31.2",
+      "sourceLocator": "Table 2",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true,
+      "note": "39.1−31.2=7.9."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c043",
+      "claim": "6. (Hard) 80-class COCO-style setting",
+      "location": "Assumptions 6",
+      "verdict": "not-in-source",
+      "category": "constant",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": null,
+      "note": "The paper never states K=80 (same issue as the fixed Setting line).",
+      "proposedFix": "'6. (Hard) 80-class COCO-style setting —' -> '6. (Hard) COCO setting —'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/lin2017-retinanet.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "c090",
+      "claim": "Reference numbering per section: Stated relations uses arXiv v2 (html) numbers; Connections and Provenance use ICCV (txt/pdf) numbers; no other section cites bracket numbers",
+      "location": "Stated relations / Connections / Provenance",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "[25] J. Redmon, S. Divvala",
+      "sourceLocator": "References (ICCV)",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true,
+      "note": "Against the ICCV text, Stated relations numbers are +1: RPN/Faster R-CNN [27] not [28], FPN [19] not [20], Mask R-CNN [13] not [14], SSD [21] not [22], ResNet [15] not [16], YOLO [25, 26] not [26, 27], Viola-Jones [36] not [37]. Connections ([19],[15],[27]) and Provenance ([36], [19], [26], [21, 9]) are ICCV-correct.",
+      "proposedFix": "In Stated relations replace all: '[28]'->'[27]'; '[20]'->'[19]'; '[14]'->'[13]'; 'SSD [22'->'SSD [21'; 'ResNet architecture [16]'->'ResNet architecture [15]'; 'YOLO [26, 27]'->'YOLO [25, 26]'; '[26] is YOLO v1, [27] is YOLOv2'->'[25] is YOLO v1, [26] is YOLOv2'; '[37'->'[36'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/lin2017-retinanet.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "c092",
+      "claim": "Enables: later detection models; RetinaNet used as reference one-stage detector in many subsequent works",
+      "location": "Connections",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": null,
+      "note": "Post-publication adoption; nothing in the paper.",
+      "proposedFix": "'RetinaNet backbone used as reference one-stage detector in many subsequent works' -> 'RetinaNet used as a reference one-stage detector in later work (post-publication; not in the paper)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/lin2017-retinanet.md",
+        "date": "2026-12-12"
+      }
+    }
+  ],
+  "omissions": []
+}

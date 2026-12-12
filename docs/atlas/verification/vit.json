@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "a95883ff0d18a66ccfac3c72774db7d8410b21646c05ddc7293844dc9d625f46",
+  "pageHash": "da0e352947ed75216900a51f318edd5e3d360320d0fab95cae67207adccdd70c",
   "sources": [
     {
       "id": "dosovitskiy2020-vit",
@@ -36,6 +36,21 @@
       "cacheHash": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
     },
     {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.txt",
+      "cacheHash": "39dd980739af5cb652edef0b4f00113ca089a9e07ebde0266d49ae430d9c4ef7"
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.html",
+      "cacheHash": "eb72e74d9b2b554d4c32e202b872e01945e720f3f0f1e6bd8dd945ed159ee035"
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.pdf",
+      "cacheHash": "6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5"
+    },
+    {
       "id": "xie2021-segformer",
       "cacheFile": "docs/papers/.cache/xie2021-segformer.txt",
       "cacheHash": "d4ebec9070fe63ab7a53db956ed9c543672fa6e1c38699a51000949ceca42911"
@@ -64,21 +79,6 @@
       "id": "touvron2020-deit",
       "cacheFile": "docs/papers/.cache/touvron2020-deit.pdf",
       "cacheHash": "a0fbdd27c115594326fd75b3a0f569fb94cbf0b5c34c84fdc204d993064188bb"
-    },
-    {
-      "id": "radford2021-clip",
-      "cacheFile": "docs/papers/.cache/radford2021-clip.txt",
-      "cacheHash": "39dd980739af5cb652edef0b4f00113ca089a9e07ebde0266d49ae430d9c4ef7"
-    },
-    {
-      "id": "radford2021-clip",
-      "cacheFile": "docs/papers/.cache/radford2021-clip.html",
-      "cacheHash": "eb72e74d9b2b554d4c32e202b872e01945e720f3f0f1e6bd8dd945ed159ee035"
-    },
-    {
-      "id": "radford2021-clip",
-      "cacheFile": "docs/papers/.cache/radford2021-clip.pdf",
-      "cacheHash": "6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5"
     },
     {
       "id": "kirillov2023-sam",
@@ -123,10 +123,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 42,
-    "derived": 4,
-    "mismatch": 10,
-    "not-in-source": 9,
+    "match": 56,
+    "derived": 7,
+    "mismatch": 0,
+    "not-in-source": 1,
     "unverifiable": 0
   },
   "matches": [
@@ -155,6 +155,22 @@
       "quoteVerified": true
     },
     {
+      "id": "c005",
+      "claim": "1D learned: 0.642 ImageNet 5-shot linear accuracy (ViT-B/16) vs 0.640 for 2D and relative variants",
+      "sourceQuote": "Table 8: Results of the ablation study on positional embeddings with ViT-B/16 model evaluated on",
+      "sourceLocator": "Appendix D.4, Table 8",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Positional embedding ablation (Table 8, Appendix D.4): 1D learned vs none = 0.642 vs 0.614 ImageNet 5-shot linear (ViT-B/16); 2D learned matches 1D.",
+      "sourceQuote": "Table 8: Results of the ablation study on positional embeddings with ViT-B/16 model evaluated on",
+      "sourceLocator": "Appendix D.4, Table 8",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
       "id": "c007",
       "claim": "$L$ identical blocks, each applying pre-LayerNorm multi-head self-attention (MSA) followed by a pre-LayerNorm MLP with GELU activations, both with residual connections (Eqs. 2–3).",
       "sourceQuote": "every block, and residual connections after every block",
@@ -167,6 +183,14 @@
       "claim": "Classification head. MLP with one tanh-activated hidden layer at pretraining time; a single zero-initialised linear layer at fine-tuning time.",
       "sourceQuote": "The classification head is implemented by a MLP with one hidden layer at pre-training",
       "sourceLocator": "§3.1; §3.2; Appendix D.3; Appendix B.1.1",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Classification head reads $\\mathbf{z}_L^0$ (final [CLS]) via MLP-with-one-hidden-layer (pretraining) or single linear layer (fine-tune).",
+      "sourceQuote": "The classification head is implemented by a MLP with one hidden layer at pre-training",
+      "sourceLocator": "§3.1",
       "sourceId": "dosovitskiy2020-vit",
       "quoteVerified": true
     },
@@ -199,6 +223,14 @@
       "claim": "Table 1: ViT-B L=12 D=768 MLP 3072 heads 12 86M; ViT-L 24/1024/4096/16 307M; ViT-H 32/1280/5120/16 632M (also frontmatter params)",
       "sourceQuote": "Table 1: Details of Vision Transformer model variants.",
       "sourceLocator": "§4.1, Table 1",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Canonical variants (Table 1, §4.1)",
+      "sourceQuote": "Table 1: Details of Vision Transformer model variants.",
+      "sourceLocator": "§4.1 (Setup), Table 1",
       "sourceId": "dosovitskiy2020-vit",
       "quoteVerified": true
     },
@@ -259,6 +291,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c023",
+      "claim": "Loss: supervised classification.",
+      "sourceQuote": "the model on image classification in supervised fashion.",
+      "sourceLocator": "Abstract/§1",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
       "id": "c024",
       "claim": "Fine-tuning optimizer: SGD with momentum, batch size 512, cosine decay",
       "sourceQuote": "Table 4: Hyperparameters for fine-tuning. All models are fine-tuned with cosine learning rate decay,",
@@ -279,6 +319,14 @@
       "claim": "BiT-L (ResNet-152x4 ...): 87.54 ± 0.02 % top-1, using 9.9k TPUv3-core-days.",
       "sourceQuote": "87.54 ± 0.02",
       "sourceLocator": "§4.2, Table 2",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "BiT-L (ResNet-152x4, JFT-300M pretrain)",
+      "sourceQuote": "(which is pre-trained on the same dataset) on all tasks, while requiring substantially less computa-",
+      "sourceLocator": "§4.2",
       "sourceId": "dosovitskiy2020-vit",
       "quoteVerified": true
     },
@@ -304,6 +352,14 @@
       "sourceQuote": "large scale training trumps inductive bias",
       "sourceLocator": "§1",
       "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Introduces the image-as-patches token representation that became the standard input pipeline for subsequent vision foundation models (the CLIP image encoder and the SAM image encoder both use ViT patch tokenisation).",
+      "sourceQuote": "(ViT) (Dosovitskiy et al., 2020). We closely follow their",
+      "sourceLocator": "CLIP §2.4",
+      "sourceId": "radford2021-clip",
       "quoteVerified": true
     },
     {
@@ -339,6 +395,30 @@
       "quoteVerified": true
     },
     {
+      "id": "c042",
+      "claim": "well below BiT-L (ResNet-152x4) at 87.54 %, which is JFT-300M-pretrained (not a like-for-like comparison; the paper's like-for-like comparison is the ImageNet-pretrained BiT band in Figure 3); CNN backbones with their built-in spatial inductive bias remain preferable without large-scale pretraining (Table 5, Appendix C; Figure 3, §4.3)",
+      "sourceQuote": "(which is pre-trained on the same dataset) on all tasks, while requiring substantially less computa-",
+      "sourceLocator": "§4.2; Table 5 (Appendix C); Figure 3",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "$O(N^2)$ self-attention cost makes very-high-resolution inputs (1024×1024 at $P=16$ yields 4096 tokens) costly; the paper reports the quadratic scaling only barely starts to matter for the largest models at the largest resolutions tried, up to 512 px (Appendix D.5)",
+      "sourceQuote": "the theoretical bi-quadratic scaling of ViT with image size only barely starts happening",
+      "sourceLocator": "Appendix D.5, Figure 12",
+      "sourceId": null,
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "High-resolution fine-tuning requires 2D interpolation of the 1D positional embeddings when the patch grid changes (§3.2)",
+      "sourceQuote": "2D interpolation of the pre-trained position embeddings, according to their location in the original",
+      "sourceLocator": "§3.2",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
       "id": "c046",
       "claim": "a workable but unprincipled step that can degrade for large resolution changes or unusual aspect ratios",
       "sourceQuote": "positional code needs to be interpolated and this often leads to dropped accuracy. To alleviate this",
@@ -348,9 +428,25 @@
     },
     {
       "id": "c047",
-      "claim": "Self-supervised pretraining with masked patch prediction yields only 79.9 % ImageNet top-1 for ViT-B/16, +2 % over training from scratch but 4 % below JFT-supervised pretraining (§4.6)",
+      "claim": "Self-supervised pretraining with masked patch prediction (BERT-style) yields only 79.9 % ImageNet top-1 for ViT-B/16, +2 % over training from scratch but 4 % below JFT-supervised pretraining (§4.6, Appendix B.1.2).",
       "sourceQuote": "self-supervised pre-training, our smaller ViT-B/16 model achieves 79.9% accuracy on ImageNet, a",
-      "sourceLocator": "§4.6",
+      "sourceLocator": "§4.6; Appendix B.1.2",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "ViT-B/16 self-supervised (Masked Patch Prediction) ImageNet top-1: 79.9%, +2% over scratch but -4% under JFT-supervised pretraining (§4.6, Appendix B.1.2).",
+      "sourceQuote": "self-supervised pre-training, our smaller ViT-B/16 model achieves 79.9% accuracy on ImageNet, a",
+      "sourceLocator": "§4.6; Appendix B.1.2",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Hybrid (ResNet stem + ViT body): hybrids slightly outperform ViT at small compute budgets on JFT-300M; the difference vanishes for larger models (Fig. 5, §4.4).",
+      "sourceQuote": "tational budgets, but the difference vanishes for larger models.",
+      "sourceLocator": "§4.4, Figure 5",
       "sourceId": "dosovitskiy2020-vit",
       "quoteVerified": true
     },
@@ -436,9 +532,9 @@
     },
     {
       "id": "c061",
-      "claim": "relations: compared_with resnet (high); caution: ViT vs ResNet (BiT) is the headline classification comparison ... ResNet's conv inductive bias dominates in small-data regimes; ViT scales better with large pretraining (JFT-300M).",
-      "sourceQuote": "bias is useful for smaller datasets, but for larger ones, learning the relevant patterns directly from",
-      "sourceLocator": "§4.3; §4.1 Model Variants",
+      "claim": "relations: compared_with resnet (high); caution: ViT vs ResNet (BiT: GroupNorm and weight-standardised convolutions, not vanilla He et al.) is the headline classification comparison in the paper. Both coexist as production backbones — ResNet's conv inductive bias dominates in small-data regimes; ViT scales better with large pretraining (JFT-300M).",
+      "sourceQuote": "ers (Ioffe & Szegedy, 2015) with Group Normalization (Wu & He, 2018), and used standardized",
+      "sourceLocator": "§4.1",
       "sourceId": "dosovitskiy2020-vit",
       "quoteVerified": true
     },
@@ -465,9 +561,34 @@
       "sourceLocator": "ViT reference list",
       "sourceId": "dosovitskiy2020-vit",
       "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "weight decay $0.1$ (the JFT-300M setting; ImageNet-21k used weight decay 0.03 with dropout 0.1, and ImageNet used weight decay 0.3, dropout 0.1 and cosine decay, Table 3)",
+      "sourceQuote": "Table 3: Hyperparameters for training. All models are trained with a batch size of 4096 and learn-",
+      "sourceLocator": "Appendix B.1, Table 3",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "The baselines are ResNet (BiT) variants (GroupNorm and weight-standardised convolutions in place of BatchNorm), not vanilla He et al. ResNets (§4.1).",
+      "sourceQuote": "ers (Ioffe & Szegedy, 2015) with Group Normalization (Wu & He, 2018), and used standardized",
+      "sourceLocator": "§4.1",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
     }
   ],
   "derived": [
+    {
+      "id": "c003",
+      "claim": "Commonly implemented as a single $P \\times P$ convolution with stride $P$ (an equivalent implementation convention, not the paper's formulation).",
+      "sourceQuote": "E ∈ R(P ·C)×D , Epos ∈ R(N +1)×D",
+      "sourceLocator": "§3.1, Eq. 1",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true,
+      "note": "Now explicitly attributed as an implementation convention. Equivalence check: a P×P kernel with stride P over non-overlapping patches applies the same D×(P²C) weight matrix to each flattened patch, i.e. Eq. 1's linear projection E. Correct."
+    },
     {
       "id": "c028",
       "claim": "winning by 1.01 points at 4× lower pretraining cost (2.5k vs 9.9k TPUv3-core-days)",
@@ -487,13 +608,31 @@
       "note": "0.68k is in Table 2; 9.9 / 0.68 = 14.6, so '14×' is a correct round-down."
     },
     {
+      "id": "c030",
+      "claim": "The paper's central empirical finding is the pretraining-scale crossover (Figure 3 for the dataset progression, Figure 4 for the JFT-subset crossover, §4.3): on ImageNet-1k alone ViT underperforms equivalent-compute ResNets; on ImageNet-21k the large ViTs reach the top of the BiT range; on JFT-300M ViT decisively wins at substantially lower pretraining cost.",
+      "sourceQuote": "region spanned by BiT models of different sizes. The BiT CNNs outperform ViT on ImageNet, but",
+      "sourceLocator": "§4.3, Figure 3 and Figure 4 (PDF p.7)",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true,
+      "note": "Figure numbering now correct. The ImageNet-21k statement is a figure reading: in Fig. 3 (PDF p.7) ViT-L/16 (~85.3) sits at the top edge of the BiT band (~85.5) at ImageNet-21k. The text says 'with the larger datasets, ViT overtakes', so 'reach the top' is a fair, slightly conservative reading."
+    },
+    {
+      "id": "c032",
+      "claim": "reach only the top of the BiT range at medium scale (ImageNet-21k, 14 M images, Figure 3)",
+      "sourceQuote": "region spanned by BiT models of different sizes. The BiT CNNs outperform ViT on ImageNet, but",
+      "sourceLocator": "§4.3, Figure 3 (PDF p.7)",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true,
+      "note": "Figure reading checked on PDF p.7: at ImageNet-21k the largest ViTs (L/16, H/14) are at the BiT band's upper edge, the smaller ones inside it. Consistent. Also in notes ('the large ViTs reach the top of the BiT range (Fig. 3)')."
+    },
+    {
       "id": "c033",
-      "claim": "the crossover occurring around 100 M pretraining images (Figure 4, §4.3)",
+      "claim": "the JFT-subset crossover occurring by about 90 M pretraining images (ViT-L/16 vs ResNet152x2; earlier for smaller models) (Figure 4)",
       "sourceQuote": "ResNet50; it performs much worse on the 9M subset, but better on 90M+ subsets. The same is true",
       "sourceLocator": "§4.3, Figure 4",
       "sourceId": "dosovitskiy2020-vit",
       "quoteVerified": true,
-      "note": "The source places the crossover between 9M and 90M (ViT-B/32 vs R50; ViT-L/16 vs R152x2). In Figure 4, ViT-L/16 overtakes R152x2 at about 90M and ViT-B/32 is already ahead at 30M. 'Around 100M' is a loose upper bound, roughly right for the large models. The notes cite Fig. 3 for this; it is Fig. 4."
+      "note": "Source: ViT-B/32 'performs much worse on the 9M subset, but better on 90M+ subsets. The same is true for ResNet152x2 and ViT-L/16.' Fig. 4 (PDF p.7): ViT-L/16 is below R152x2 at 30M (~58 vs ~67) and slightly above it at 90M (~69.5 vs ~68.7). ViT-B/32 is already ahead of R50x1 at 30M (~53 vs ~51). So 'by about 90M, earlier for smaller models' is correct. Wording is identical in all three places."
     },
     {
       "id": "c043",
@@ -507,260 +646,8 @@
   ],
   "findings": [
     {
-      "id": "c003",
-      "claim": "Implemented as a single $P \\times P$ convolution with stride $P$.",
-      "location": "# Architecture > Blocks > Patch embedding",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "dosovitskiy2020-vit",
-      "quoteVerified": null,
-      "note": "The paper describes only a trainable linear projection of flattened patches (Eq. 1). The stride-P convolution is a mathematically equivalent implementation choice, not stated in the source.",
-      "proposedFix": "Attribute as an implementation convention ('commonly implemented as ...'), or drop.",
-      "resolution": null
-    },
-    {
-      "id": "c005",
-      "claim": "1D learned: 0.642 IN-Real linear-eval vs 0.640 for 2D and relative variants",
-      "location": "# Assessment > Novelty, bullet 4",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "Table 8: Results of the ablation study on positional embeddings with ViT-B/16 model evaluated on",
-      "sourceLocator": "Appendix D.4, Table 8 caption",
-      "sourceId": "dosovitskiy2020-vit",
-      "quoteVerified": true,
-      "note": "Numbers are right (0.64206 vs 0.64001 / 0.64032) but the metric is ImageNet 5-shot linear (caption continues 'ImageNet 5-shot linear.'), not ImageNet-ReaL linear-eval.",
-      "proposedFix": "Replace 'IN-Real linear-eval' with 'ImageNet 5-shot linear accuracy (ViT-B/16)'.",
-      "resolution": null
-    },
-    {
-      "id": "c006",
-      "claim": "Positional embedding ablation (Table 7, §4.5 / Appendix D.4): 1D learned vs none = 0.642 vs 0.614 IN-Real linear-eval; 2D learned matches 1D.",
-      "location": "frontmatter sources.notes",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "Table 8: Results of the ablation study on positional embeddings with ViT-B/16 model evaluated on",
-      "sourceLocator": "Appendix D.4, Table 8",
-      "sourceId": "dosovitskiy2020-vit",
-      "quoteVerified": true,
-      "note": "Values 0.642/0.614 are correct (0.64206 / 0.61382), but the table is Table 8 (Table 7 is Adam vs SGD for ResNets) and the metric is ImageNet 5-shot linear, not IN-Real linear-eval. §4.5 discusses learned position-embedding similarity, not this ablation.",
-      "proposedFix": "'(Table 8, Appendix D.4): ... ImageNet 5-shot linear'.",
-      "resolution": null
-    },
-    {
-      "id": "c009",
-      "claim": "Classification head reads $\\mathbf{z}_L^0$ (final [CLS]) via single linear layer (pretraining) or MLP-with-one-hidden-layer (fine-tune).",
-      "location": "frontmatter sources.notes",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "The classification head is implemented by a MLP with one hidden layer at pre-training",
-      "sourceLocator": "§3.1",
-      "sourceId": "dosovitskiy2020-vit",
-      "quoteVerified": true,
-      "note": "Reversed. Source: MLP with one hidden layer at pre-training, single linear layer at fine-tuning. The page body states it correctly.",
-      "proposedFix": "Swap: 'MLP with one hidden layer (pretraining) or single zero-initialised linear layer (fine-tune)'.",
-      "resolution": null
-    },
-    {
-      "id": "c014",
-      "claim": "Canonical variants (Table 1, §3.1)",
-      "location": "frontmatter sources.notes",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "Model Variants. We base ViT configurations on those used for BERT (Devlin et al., 2019), as",
-      "sourceLocator": "§4.1 (Setup > Model Variants)",
-      "sourceId": "dosovitskiy2020-vit",
-      "quoteVerified": true,
-      "note": "Table 1 sits in §4.1, not §3.1. The body cites §4.1 correctly.",
-      "proposedFix": "'(Table 1, §4.1)'.",
-      "resolution": null
-    },
-    {
-      "id": "c015",
-      "claim": "flops: \"17.6 GMAC (B/16), 61.6 GMAC (L/16), 167.4 GMAC (H/14) @ 224×224 (Table 6)\"",
-      "location": "frontmatter flops",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "Table 6: Detailed results of model scaling experiments. These correspond to Figure 5 in the main",
-      "sourceLocator": "Appendix C, Table 6",
-      "sourceId": "dosovitskiy2020-vit",
-      "quoteVerified": true,
-      "note": "Table 6 reports total pre-training compute in exaFLOPs (e.g. ViT-B/16 224, ViT-L/16 783/1567, ViT-H/14 4262), not per-image GMACs. No per-image GMAC figures appear in the ViT paper or any listed source.",
-      "proposedFix": "Remove the Table 6 attribution and cite a source for the per-image GMAC figures, or drop the field.",
-      "resolution": null
-    },
-    {
-      "id": "c023",
-      "claim": "Loss: cross-entropy on labels.",
-      "location": "# Architecture > Training",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "dosovitskiy2020-vit",
-      "quoteVerified": null,
-      "note": "The ViT paper says supervised classification training but never names the loss (JFT is multi-label; the loss is unstated).",
-      "proposedFix": "Drop, or say 'supervised classification loss'.",
-      "resolution": null
-    },
-    {
-      "id": "c027",
-      "claim": "BiT-L (ResNet-152x4, ImageNet-21k pretrain)",
-      "location": "# Architecture > Training headline bullet 2",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "(which is pre-trained on the same dataset) on all tasks",
-      "sourceLocator": "§4.2",
-      "sourceId": "dosovitskiy2020-vit",
-      "quoteVerified": true,
-      "note": "Source: 'The smaller ViT-L/16 model pre-trained on JFT-300M outperforms BiT-L (which is pre-trained on the same dataset)', i.e. BiT-L's 87.54% is JFT-300M-pretrained, not ImageNet-21k.",
-      "proposedFix": "'BiT-L (ResNet-152x4, JFT-300M pretrain)'.",
-      "resolution": null
-    },
-    {
-      "id": "c030",
-      "claim": "The paper's central empirical finding is the pretraining-scale crossover (Figure 4, §4.3): on ImageNet-1k alone ViT underperforms equivalent-compute ResNets; on ImageNet-21k they roughly break even; on JFT-300M ViT decisively wins",
-      "location": "# Architecture > Training (last paragraph)",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "parameters – weight decay, dropout, and label smoothing. Figure 3 shows the results after fine-",
-      "sourceLocator": "§4.3, Figure 3 vs Figure 4",
-      "sourceId": "dosovitskiy2020-vit",
-      "quoteVerified": true,
-      "note": "The ImageNet → ImageNet-21k → JFT-300M progression is Figure 3. Figure 4 is the JFT-subset (9M/30M/90M/300M) few-shot study.",
-      "proposedFix": "Cite Figure 3 for the dataset progression, Figure 4 for the subset crossover.",
-      "resolution": null
-    },
-    {
-      "id": "c032",
-      "claim": "break roughly even at medium scale (ImageNet-21k, 14 M images)",
-      "location": "# Motivation; # Architecture > Training; notes ('on ImageNet-21k they break even')",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "dosovitskiy2020-vit",
-      "quoteVerified": null,
-      "note": "The text never says ViT and ResNet break even on ImageNet-21k. Its only 'similar at ImageNet-21k' sentence compares ViT-Large with ViT-Base ('With ImageNet-21k pre-training, their performances are similar.'), and it says that with the larger datasets ViT overtakes BiT. In Figure 3 (PDF p.7), ViT-L/16 sits at the top edge of the BiT band at ImageNet-21k, so 'roughly even' is a figure reading at best.",
-      "proposedFix": "Rephrase as 'on ImageNet-21k the large ViTs reach the top of the BiT range (Fig. 3)', or drop.",
-      "resolution": null
-    },
-    {
-      "id": "c036",
-      "claim": "image-as-patches token representation ... subsequent vision foundation models (SAM, MAE, DINO, CLIP image encoder all use the same patch tokenisation)",
-      "location": "# Assessment > Novelty bullet 3",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The CLIP part is supported (radford2021-clip: '(ViT) (Dosovitskiy et al., 2020). We closely follow their'), and so is SAM (kirillov2023-sam: 'we use an MAE [46] pre-trained Vision'). No listed source covers MAE or DINO.",
-      "proposedFix": "Restrict to CLIP and SAM, or cite MAE/DINO sources.",
-      "resolution": null
-    },
-    {
-      "id": "c040",
-      "claim": "without the explicit multi-scale design (FPN, U-Net skip) required by CNN architectures",
-      "location": "# Assessment > Strengths bullet 4",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No listed source compares ViT with FPN/U-Net. Related sources (DPT, SegFormer) say the opposite for dense prediction: ViT gives single-scale features and needs reassembly/decoders (segformer: 'Unlike ViT that can only generate a single-resolution feature').",
-      "proposedFix": "Remove the FPN/U-Net clause, or restrict it to classification.",
-      "resolution": null
-    },
-    {
-      "id": "c042",
-      "claim": "far below BiT-L (ResNet-152x4) at 87.54 %; CNN backbones ... remain preferable without large-scale pretraining",
-      "location": "# Assessment > Limitations bullet 1",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "(which is pre-trained on the same dataset) on all tasks",
-      "sourceLocator": "§4.2, Table 2; §4.3, Figure 3",
-      "sourceId": "dosovitskiy2020-vit",
-      "quoteVerified": true,
-      "note": "The page sets ImageNet-1k-pretrained ViT (76.5–77.9%) against BiT-L's 87.54%, which is JFT-300M-pretrained with Polyak averaging. The paper's like-for-like small-data comparison is the BiT band in Figure 3 (BiT pretrained on ImageNet), not BiT-L.",
-      "proposedFix": "Compare against the ImageNet-pretrained BiT models of Figure 3, or note that BiT-L's 87.54% uses JFT-300M pretraining.",
-      "resolution": null
-    },
-    {
-      "id": "c044",
-      "claim": "computationally prohibitive without windowed or sparse attention variants such as Swin Transformer",
-      "location": "# Architecture > Complexity; # Assessment > Limitations bullet 2",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No listed source states this or covers Swin. ViT App. D.5 only says that the bi-quadratic scaling 'only barely starts happening for the largest models at the largest resolutions' (up to 512 px).",
-      "proposedFix": "Cite a source (e.g. Swin), or soften.",
-      "resolution": null
-    },
-    {
-      "id": "c045",
-      "claim": "High-resolution fine-tuning requires 2D bilinear interpolation of the 1D positional embeddings (§3.2)",
-      "location": "# Assessment > Limitations bullet 3",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "dosovitskiy2020-vit",
-      "quoteVerified": null,
-      "note": "ViT §3.2 says only '2D interpolation' and never names the kernel. DeiT (related) notes that bilinear interpolation shrinks embedding norms and uses bicubic instead.",
-      "proposedFix": "'2D interpolation' (drop 'bilinear').",
-      "resolution": null
-    },
-    {
-      "id": "c048",
-      "claim": "ViT-L/16 self-supervised (Masked Patch Prediction) ImageNet top-1: 79.9%, +2% over scratch but -4% under JFT-supervised pretraining (Appendix D, §4)",
-      "location": "frontmatter sources.notes",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "self-supervised pre-training, our smaller ViT-B/16 model achieves 79.9% accuracy on ImageNet, a",
-      "sourceLocator": "§4.6; Appendix B.1.2",
-      "sourceId": "dosovitskiy2020-vit",
-      "quoteVerified": true,
-      "note": "The model is ViT-B/16, not ViT-L/16. The details are in §4.6 and Appendix B.1.2, not Appendix D. The body states ViT-B/16 correctly.",
-      "proposedFix": "'ViT-B/16 ... (§4.6, Appendix B.1.2)'.",
-      "resolution": null
-    },
-    {
-      "id": "c049",
-      "claim": "a gap that masked autoencoder methods (MAE) subsequently closed",
-      "location": "# Assessment > Limitations bullet 4",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "MAE is not a listed source. SAM (related) mentions an MAE-pretrained ViT but makes no claim about closing this gap.",
-      "proposedFix": "Cite MAE, or drop.",
-      "resolution": null
-    },
-    {
-      "id": "c050",
-      "claim": "Hybrid (ResNet stem + ViT body): improves small/medium models on small-data regimes but ViT-L/H pure transformer wins at large pretraining (Fig. 5, §4.4 — hybrid catches ViT at small budget, ViT pulls ahead at larger budget).",
-      "location": "frontmatter sources.notes",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "Second, hybrids slightly outperform ViT at small compu-",
-      "sourceLocator": "§4.4, Figure 5",
-      "sourceId": "dosovitskiy2020-vit",
-      "quoteVerified": true,
-      "note": "Source: hybrids slightly outperform ViT at small compute budgets and 'the difference vanishes for larger models'. ViT does not pull ahead. The study is on JFT-300M, where 'data size does not bottleneck', so it says nothing about small-data regimes.",
-      "proposedFix": "'Hybrids slightly outperform ViT at small compute budgets on JFT-300M; the gap vanishes for larger models (Fig. 5, §4.4).'",
-      "resolution": null
-    },
-    {
       "id": "c063",
-      "claim": "the timm (pytorch-image-models) PyTorch port maintained by Hugging Face is the de-facto reference in the PyTorch ecosystem and ships with pretrained weights for all canonical configurations",
+      "claim": "the `timm` (`pytorch-image-models`) repository provides a PyTorch port.",
       "location": "# Implementations; frontmatter implementations[1]",
       "verdict": "not-in-source",
       "category": "other",
@@ -768,32 +655,11 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No cached source covers timm, its maintainer, its license or its weight coverage.",
-      "proposedFix": "Cite the repo source (repo:...@sha), or soften.",
+      "note": "Softened to a bare description of frontmatter implementations[1]. Low severity. Still no cached source (no repo: entry) covers timm; the maintainer, 'de-facto' and weights claims are removed.",
+      "proposedFix": "Register the timm repo as a repo: source, or accept it as a description of the implementations[] entry.",
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The training recipe is given as one setting (weight decay 0.1, linear decay). The paper's training from scratch on ImageNet-1k used different, stronger regularisation: wd 0.3, dropout 0.1, cosine decay, gradient clipping. ImageNet-21k used wd 0.03 and dropout 0.1, and the paper calls strong regularisation key for small-data training. This matters for the small-data failure-mode claims.",
-      "location": "# Architecture > Training",
-      "sourceQuote": "We found strong regularization",
-      "sourceLocator": "Appendix B.1, Table 3",
-      "sourceId": "dosovitskiy2020-vit",
-      "proposedFix": "State that wd 0.1 is the JFT-300M setting, and that ImageNet / ImageNet-21k used stronger regularisation (Table 3).",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "The ResNet baselines are 'ResNet (BiT)': BatchNorm replaced by GroupNorm, with standardised convolutions. They are not vanilla He et al. ResNets. The compared_with resnet relation and the body say 'ResNet' without this qualification.",
-      "location": "relations compared_with resnet caution; # Motivation",
-      "sourceQuote": "For the baseline CNNs, we use ResNet (He et al., 2016), but replace the Batch Normalization lay-",
-      "sourceLocator": "§4.1 Model Variants",
-      "sourceId": "dosovitskiy2020-vit",
-      "proposedFix": "Mention 'ResNet (BiT, GN + weight standardisation)' once.",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 1, rubric v2"
+  "omissions": [],
+  "runNote": "batch 1, after fixes (targeted re-verification)"
 }

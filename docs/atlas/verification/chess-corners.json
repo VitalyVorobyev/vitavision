@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "a98d0e685eaac72304bb089d74a54c5d0f194e7f384806250ab6d86a49e414c2",
+  "pageHash": "8c4066df4b22afb1c74e4d077540bf089b51d940cf96c0c93fb51d2339a7d876",
   "sources": [
     {
       "id": "bennett2013-chess",
@@ -93,10 +93,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 40,
-    "derived": 9,
-    "mismatch": 15,
-    "not-in-source": 8,
+    "match": 58,
+    "derived": 14,
+    "mismatch": 1,
+    "not-in-source": 0,
     "unverifiable": 0
   },
   "matches": [
@@ -109,10 +109,26 @@
       "quoteVerified": true
     },
     {
+      "id": "c003",
+      "claim": "The ring resembles the 16-point FAST/PTAM ring (Bennett §3); frontmatter note: RING5 = 16-point integer-offset ring at r≈5, resembling the FAST/PTAM ring",
+      "sourceQuote": "indeed is quite similar to that used in the PTAM",
+      "sourceLocator": "§3, p.3",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
       "id": "c005",
       "claim": "The angular spacing alternates between 21.8° and 23.2°, close to the ideal 22.5°",
       "sourceQuote": "sampling points spaced by either 21.8° or 23.2°",
       "sourceLocator": "§3, p.3",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Local mean μ_ℓ averages 5 central pixels at the candidate (the paper fixes the count; the cross shape is an implementation convention); frontmatter note likewise",
+      "sourceQuote": "considers a few (say, for a radius 5 px circle, 5) pixels at the centre",
+      "sourceLocator": "§4, p.5",
       "sourceId": "bennett2013-chess",
       "quoteVerified": true
     },
@@ -206,8 +222,8 @@
     },
     {
       "id": "c021",
-      "claim": "Subpixel localization, orientation recovery ... are standard extensions, not part of the base detector; sub-pixel refinement is not built into the detector",
-      "sourceQuote": "be used, but are beyond the scope of this work’s aim of detecting",
+      "claim": "Subpixel localization and orientation recovery are standard extensions, not part of the base detector; the paper suggests a 5×5 centre-of-mass refinement on the response map for the sub-pixel step",
+      "sourceQuote": "a specific example being a 5 × 5 patch centred on the maximal",
       "sourceLocator": "§5, p.6",
       "sourceId": "bennett2013-chess",
       "quoteVerified": true
@@ -245,9 +261,25 @@
       "quoteVerified": true
     },
     {
+      "id": "c029",
+      "claim": "R is approximately rotation-invariant: the ring spacing is 21.8°/23.2° rather than 22.5°, so the response is periodic at about 22.5°",
+      "sourceQuote": "icity about 22.5°, due to the angular spacing in the sampling ring",
+      "sourceLocator": "§7.1.2, p.8",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
       "id": "c030",
       "claim": "M_n = (I_n + I_{n+8}) − (I_{n+4} + I_{n+12})",
       "sourceQuote": "Mn = (In + In+8 ) − (In+4 + In+12 )",
+      "sourceLocator": "§6, p.6",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Orientation is recovered separately from the same ring samples via M_n: smooth M over adjacent phases, take i = argmax_{n=0..3} |AM_n|, and use the sign of M_i to select one of eight 22.5° bins",
+      "sourceQuote": "is taken, i.e. i = arg maxn |AMn |. To find the final orientation bin",
       "sourceLocator": "§6, p.6",
       "sourceId": "bennett2013-chess",
       "quoteVerified": true
@@ -301,6 +333,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c041",
+      "claim": "Extreme-pose regime: ROCHADE strong (Mesa 91 / 103 vs OpenCV 8 / 103, §3.2, Table 1 of paper)",
+      "sourceQuote": "Stereo Mesa SR4000 setup 103 91 8 50",
+      "sourceLocator": "§3.2, Table 1",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
+    },
+    {
       "id": "c044",
       "claim": "relation compared_with pyramidal-blur-aware-xcorner (confidence high)",
       "sourceQuote": "Circle sampling pattern stored in array",
@@ -321,6 +361,14 @@
       "claim": "Pyramidal computes a ChESS-style 16-sample template at every pyramid level",
       "sourceQuote": "Let L be the set of images in a pyramid",
       "sourceLocator": "Algorithm 1",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Pyramidal selects per corner the level that maximises intensity/(level + 1), trading response against resolution",
+      "sourceQuote": "max intensity(c, level)/(level + 1)",
+      "sourceLocator": "Eq. (2), §III-B",
       "sourceId": "abeles2021-pyramidal",
       "quoteVerified": true
     },
@@ -373,10 +421,42 @@
       "quoteVerified": true
     },
     {
+      "id": "c057",
+      "claim": "ChESS noise robustness: raw single-pixel ring sampling (mitigated by pre-blur, Bennett §7.1.2)",
+      "sourceQuote": "tector’s resilience to noise, allowing approximately double the",
+      "sourceLocator": "§7.1.2, p.8",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
       "id": "c058",
       "claim": "Duda noise robustness strong (box-filter integration attenuates noise)",
       "sourceQuote": "Radon transform approximated by box filters which is far less affected by image noise than",
       "sourceLocator": "§2",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "ChESS subpixel accuracy: not built in (paper uses 5×5 centre of mass)",
+      "sourceQuote": "a specific example being a 5 × 5 patch centred on the maximal",
+      "sourceLocator": "§5, p.6",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Duda subpixel accuracy: mean calibration re-projection residual 0.0332 px indoor / 0.0459 px outdoor",
+      "sourceQuote": "Mean Residual in pixel 0.0332",
+      "sourceLocator": "Tables 1-2, §4.2",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "The paper reports Duda-Radon outperforming OpenCV's implementation in the authors' tests",
+      "sourceQuote": "Here, the proposed method is outperforming the OpenCV implementation under all",
+      "sourceLocator": "§4.2",
       "sourceId": "duda2018-accurate",
       "quoteVerified": true
     },
@@ -405,6 +485,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c068",
+      "claim": "Majority-voting error correction tolerating up to ≈40% bit errors for a sufficiently large visible board",
+      "sourceQuote": "1002 bits are the same. Since 804/2 = 402, for a sufficiently large calibration",
+      "sourceLocator": "§4",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
       "id": "c069",
       "claim": "PuzzleBoard augments checker squares with binary circles at edge midpoints",
       "sourceQuote": "Representing the code as circles on the centers of the checkerboard edges",
@@ -413,10 +501,66 @@
       "quoteVerified": true
     },
     {
+      "id": "c070",
+      "claim": "PuzzleBoard augments the checker squares with binary circles at edge midpoints; it still works as a plain checkerboard, but classical boards carry no code",
+      "sourceQuote": "is backward compatible to both checkerboard calibration patterns and",
+      "sourceLocator": "Abstract",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
       "id": "c071",
       "claim": "Reference 1: Bennett & Lasenby, ChESS, arXiv 1301.5491, 2013",
       "sourceQuote": "arXiv:1301.5491v1 [cs.CV] 23 Jan 2013",
       "sourceLocator": "p.1",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Reference 2: Rosten & Drummond, ECCV 2006 — FAST-16 circle (introduced in Rosten & Drummond 2005, popularised in 2006); the ChESS ring resembles it",
+      "sourceQuote": "around the corner candidate p. The original detector [2,3] classifies p as a corner",
+      "sourceLocator": "§2.1; refs [2],[3]",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "R scales with local contrast and the detector has no contrast normalisation, so thresholds should be relative to the strongest responses",
+      "sourceQuote": "intensity/contrast normalization in the detector.",
+      "sourceLocator": "§5, p.6",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Choose ROCHADE when accuracy or robustness to extreme pose is the gating requirement — ROCHADE reports high detection rates under extreme pose and a sub-pixel cone-quadratic fit that ChESS lacks",
+      "sourceQuote": "Stereo Mesa SR4000 setup 103 91 8 50",
+      "sourceLocator": "§3.2, Table 1; §2.2",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "ChESS has no smoothing step",
+      "sourceQuote": "kernel. As the ChESS detector has no such smoothing step, it is",
+      "sourceLocator": "§7.1.2, p.8",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "An optional 5×5 Gaussian pre-blur (σ ≈ 1.04) roughly doubles the tolerable noise variance",
+      "sourceQuote": "tector’s resilience to noise, allowing approximately double the",
+      "sourceLocator": "§7.1.2, p.8",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Pre-blur costs about 10–15% extra and is recommended for noisy data",
+      "sourceQuote": "ous: a basic C language implementation adds around 15% to the",
+      "sourceLocator": "§7.3.1, p.12",
       "sourceId": "bennett2013-chess",
       "quoteVerified": true
     }
@@ -459,6 +603,15 @@
       "note": "Margin not stated in the paper; it follows from the max |offset| of 5 in a radius-5 ring. Correct consequence, but an implementation convention."
     },
     {
+      "id": "c024",
+      "claim": "The 16 ring accesses and 5 cross accesses are fixed offsets, with no interpolation",
+      "sourceQuote": "centre (the hatched squares denoting sampled pixels).",
+      "sourceLocator": "§3, p.3 (Fig. 2)",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true,
+      "note": "Re-verified after fix: compiler-behaviour claim removed; remaining statement is consistent with the snippet (constant offsets, direct pixel reads) and the paper's whole-pixel sampling."
+    },
+    {
       "id": "c026",
       "claim": "Complexity O(|Ω|) per scale — 16 ring reads, 5 cross reads, fixed additions per pixel",
       "sourceQuote": "els (px) with sixteen samples gives a good response",
@@ -495,6 +648,42 @@
       "note": "Paper: highly distorted intersections still get a (lower) response. Qualitative consistency only."
     },
     {
+      "id": "c043",
+      "claim": "A single-pass ring detector avoids the graph stage and the fit and is good enough for moderately distorted, well-lit, in-focus chessboards",
+      "sourceQuote": "5. Graph saddle points extraction",
+      "sourceLocator": "§2.1 step 5; §2.2",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true,
+      "note": "Re-verified after fix: the ~10x speed figure is gone. 'Avoids the graph stage and the fit' follows from ROCHADE's pipeline vs ChESS's per-pixel score. The 'good enough for ...' clause is a qualitative editorial judgement, untouched."
+    },
+    {
+      "id": "c048",
+      "claim": "The single-scale detector avoids the per-level overhead of running the operator on a pyramid",
+      "sourceQuote": "Let L be the set of images in a pyramid",
+      "sourceLocator": "Algorithm 1",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true,
+      "note": "Re-verified after fix: the incorrect ~log L figure is removed; qualitative statement follows from Pyramidal evaluating the detector at every level. Correct."
+    },
+    {
+      "id": "c055",
+      "claim": "Duda sampling: thin 1-px rays of half-length m (kernel 1×3 to 1×9)",
+      "sourceQuote": "to the windows size of the detector and is usually in the range between 1 × 3 and 1 × 9. It",
+      "sourceLocator": "§3.1",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true,
+      "note": "Eq. (2)/(3) sum k=-m..m (length 2m+1), so 1×3..1×9 ↔ m = 1..4; the kernel is 1 px thick by default ('could also be generalized to more than 1 pixel'). Correct."
+    },
+    {
+      "id": "c063",
+      "claim": "Choose Duda-Radon for crisp, noisy images where subpixel accuracy is the primary requirement — box-filter integration is more noise-tolerant than ChESS's ring difference",
+      "sourceQuote": "achieves its optimum already for crisp input data.",
+      "sourceLocator": "§4.1, Fig. 5(a)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true,
+      "note": "Re-verified after fix: σ_b>2 blur claim removed. 'Crisp' from Fig. 5(a) text; 'noisy' from §2 'far less affected by image noise'. Duda never tests ChESS, so 'more noise-tolerant than ChESS' remains a reasoned inference (box-filter averaging vs single-pixel samples)."
+    },
+    {
       "id": "c067",
       "claim": "Any local window of ~5×5 corners decodes to its absolute (u,v) ∈ {0..500}² position",
       "sourceQuote": "larger pattern of 4×4 PuzzleBoard pieces (see Figure 3c), all these patterns are",
@@ -505,272 +694,6 @@
     }
   ],
   "findings": [
-    {
-      "id": "c003",
-      "claim": "The offsets are the FAST-16 pattern scaled to radius 5 (frontmatter note: RING5 = FAST-16 sampling pattern scaled to r=5)",
-      "location": "# Algorithm; sources.notes",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Bennett says the ChESS ring is 'quite similar to that used in the PTAM code' (PTAM uses the FAST ring); neither Bennett nor the Rosten text states that the ChESS ring is FAST-16 scaled to r=5 (Rosten's text gives only 'a circle of sixteen pixels', radius in a figure).",
-      "proposedFix": "Say the ring resembles the FAST/PTAM 16-point ring (Bennett §3) rather than asserting it is a scaled FAST-16 pattern, or mark it as an implementation convention.",
-      "resolution": null
-    },
-    {
-      "id": "c007",
-      "claim": "Local mean μ_ℓ averages the 5-pixel cross at the candidate (centre + 4-neighbours)",
-      "location": "# Algorithm, μ_ℓ equation",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "bennett2013-chess",
-      "quoteVerified": null,
-      "note": "Paper: 'considers a few (say, for a radius 5 px circle, 5) pixels at the centre of the sampling circle' — the count 5 is in the source, the cross shape is not stated (Fig. 6 at PDF p.5 is too coarse to confirm).",
-      "proposedFix": "Attribute the cross shape as an implementation convention; keep '5 central pixels' as the paper's statement.",
-      "resolution": null
-    },
-    {
-      "id": "c017",
-      "claim": "NMS neighbourhood typically 3×3 or 5×5",
-      "location": "## Procedure step 3",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Paper says only 'a small area around each pixel'.",
-      "proposedFix": "Drop the sizes or attribute them as an implementation choice.",
-      "resolution": null
-    },
-    {
-      "id": "c022",
-      "claim": "multiscale detection via a Gaussian pyramid is a standard extension",
-      "location": "## Procedure (closing)",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Bennett discusses only an alternative radius-10 ring for blurred images; no pyramid.",
-      "proposedFix": "Cite a source or drop.",
-      "resolution": null
-    },
-    {
-      "id": "c024",
-      "claim": "Hot loop compiles to straight-line integer code with no branches and no interpolation",
-      "location": "# Implementation",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Compiler-behaviour claim not in any source; the snippet also uses f32 for the means, so it is not purely integer.",
-      "proposedFix": "Remove or rephrase as an implementation note.",
-      "resolution": null
-    },
-    {
-      "id": "c029",
-      "claim": "Orientation is ambiguous from ring samples alone — the response is symmetric under rotation by 90°",
-      "location": "# Remarks",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "the sampling ring at which the sum response is maximal, each",
-      "sourceLocator": "§6, p.6",
-      "sourceId": "bennett2013-chess",
-      "quoteVerified": true,
-      "note": "Paper derives orientation from the ring samples themselves (rotation of the sum-response measure around the ring), assigning one of eight orientations. R is indeed invariant to cyclic index shifts, but orientation is not 'ambiguous from ring samples alone'.",
-      "proposedFix": "Say R is rotation-invariant by construction; orientation is recovered separately from the same ring samples via M_n (§6).",
-      "resolution": null
-    },
-    {
-      "id": "c031",
-      "claim": "Orientation is recovered by maximizing the signed measure M_n over the eight discrete directions",
-      "location": "# Remarks",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "is taken, i.e. i = arg maxn |AMn |.",
-      "sourceLocator": "§6, p.6",
-      "sourceId": "bennett2013-chess",
-      "quoteVerified": true,
-      "note": "Paper averages neighbouring measures (3AM_n = M_{n−1}+M_n+M_{n+1}, n∈{0,1,2,3}), takes i = argmax |AM_n| over four values, then uses the sign of M_i to choose among eight 22.5° bins. Page says maximize signed M_n over eight directions.",
-      "proposedFix": "Describe: smooth M over adjacent phases, argmax |AM_n| over n=0..3, sign of M_i selects one of 8 bins (22.5°).",
-      "resolution": null
-    },
-    {
-      "id": "c040",
-      "claim": "Heavy-blur regime: ChESS degrades quickly; ROCHADE strong (centreline survives blur)",
-      "location": "table, ChESS vs ROCHADE",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Neither Bennett nor Placht evaluates blur robustness of ROCHADE or states ChESS degrades quickly; Bennett offers a radius-10 ring and pre-blur for blurred/noisy data.",
-      "proposedFix": "Remove the row or cite evidence.",
-      "resolution": null
-    },
-    {
-      "id": "c041",
-      "claim": "Extreme pose: ROCHADE strong, Mesa 91/103 vs OpenCV 8/103 (§IV of paper)",
-      "location": "table, ChESS vs ROCHADE",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "Stereo Mesa SR4000 setup 103 91 8 50",
-      "sourceLocator": "§3.2, Table 1",
-      "sourceId": "placht2014-rochade",
-      "quoteVerified": true,
-      "note": "Numbers match, but the locator is wrong: they are in §3.2 'Overall Detection Rate', Table 1 (the paper has no §IV; 'Part IV' is the LNCS volume part).",
-      "proposedFix": "Change '§IV' to '§3.2, Table 1'.",
-      "resolution": null
-    },
-    {
-      "id": "c043",
-      "claim": "A single-pass ring detector is ~10× faster than the ROCHADE pipeline",
-      "location": "## When to choose ChESS over ROCHADE",
-      "verdict": "not-in-source",
-      "category": "figure",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No source reports ROCHADE runtime or a ChESS/ROCHADE speed ratio.",
-      "proposedFix": "Remove the figure or cite a benchmark.",
-      "resolution": null
-    },
-    {
-      "id": "c047",
-      "claim": "Pyramidal selects per corner the level that maximises intensity-per-resolution",
-      "location": "## When to choose ChESS over Pyramidal",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "max intensity(c, level)/(level + 1)",
-      "sourceLocator": "Eq. (2), §III-B",
-      "sourceId": "abeles2021-pyramidal",
-      "quoteVerified": true,
-      "note": "Source maximises intensity/(level+1), i.e. 'maximizes resolution and intensity' (favours finer levels). 'Intensity-per-resolution' reads as intensity divided by resolution, the inverse.",
-      "proposedFix": "Write 'maximises intensity/(level+1), trading response against resolution'.",
-      "resolution": null
-    },
-    {
-      "id": "c048",
-      "claim": "Single-scale ChESS is ~log L times cheaper than running the operator at L pyramid levels",
-      "location": "## When to choose ChESS over Pyramidal",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "Corners detected across pyramid levels. Higher levels have lower",
-      "sourceLocator": "Fig. 4",
-      "sourceId": "abeles2021-pyramidal",
-      "quoteVerified": true,
-      "note": "Incorrect derivation: with downsampled levels the extra pyramid cost is a bounded geometric series (≤4/3 total for factor-2 downsampling); with full-resolution levels it would be L×. No case gives log L.",
-      "proposedFix": "Replace with 'a pyramid adds a modest constant factor (≈4/3 for 2× downsampling) plus per-level overhead'.",
-      "resolution": null
-    },
-    {
-      "id": "c050",
-      "claim": "On the standard ROCHADE benchmark Pyramidal reaches F1 = 0.97 vs ChESS's ~0.84 on the most blurred subset (Table III of paper)",
-      "location": "## When to choose ChESS over Pyramidal",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "an F1-score of 0.97 using a 5 pixel threshold. The next best",
-      "sourceLocator": "§V Results",
-      "sourceId": "abeles2021-pyramidal",
-      "quoteVerified": true,
-      "note": "Source: 0.97 is the overall F1 across all scenarios (5 px threshold); next best is Geiger 0.92. The paper has no Table III, does not evaluate ChESS (compared: DelChe, Geiger, OCamCalib, Binary, ChessSB), and does not use a 'ROCHADE benchmark'.",
-      "proposedFix": "Remove the ChESS 0.84 / Table III claim; if kept, state 'overall F1 0.97 vs Geiger 0.92 (Abeles §V)'.",
-      "resolution": null
-    },
-    {
-      "id": "c055",
-      "claim": "Duda sampling: thick rays of half-width m (typically 3–5 px)",
-      "location": "table, ChESS vs Duda-Radon",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "to the windows size of the detector and is usually in the range between 1 × 3 and 1 × 9. It",
-      "sourceLocator": "§3.1",
-      "sourceId": "duda2018-accurate",
-      "quoteVerified": true,
-      "note": "Kernel 1×3 to 1×9 ⇒ ray half-length m = 1–4 and ray thickness 1 px by default ('could also be generalized to more than 1 pixel'). Page says thick rays with half-width 3–5.",
-      "proposedFix": "'thin 1-px rays of half-length m (kernel 1×3 to 1×9)'.",
-      "resolution": null
-    },
-    {
-      "id": "c057",
-      "claim": "Noise robustness: ChESS 'gradient-magnitude limited'",
-      "location": "table, ChESS vs Duda-Radon",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "SR = ∑ |(In + In+8 ) − (In+4 + In+12 )|",
-      "sourceLocator": "Eq. (1)",
-      "sourceId": "bennett2013-chess",
-      "quoteVerified": true,
-      "note": "ChESS computes no gradient; it uses raw intensity sums/differences of ring samples. Duda's 'gradient based' criticism is aimed at gradient methods, not ChESS. Bennett reports pre-blur roughly doubles tolerable noise variance.",
-      "proposedFix": "Describe ChESS noise sensitivity as raw single-pixel sampling (mitigated by pre-blur, Bennett §7.1.2).",
-      "resolution": null
-    },
-    {
-      "id": "c059",
-      "claim": "ChESS subpixel accuracy: not built in (paired with Hessian saddle)",
-      "location": "table, ChESS vs Duda-Radon",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "calization a centre of mass technique will give reasonable results,",
-      "sourceLocator": "§5, p.6",
-      "sourceId": "bennett2013-chess",
-      "quoteVerified": true,
-      "note": "Bennett pairs ChESS with a 5×5 centre-of-mass refinement, not a Hessian saddle fit.",
-      "proposedFix": "'not built in (paper uses 5×5 centre of mass)'.",
-      "resolution": null
-    },
-    {
-      "id": "c060",
-      "claim": "Duda subpixel accuracy: 0.0332 px indoor / 0.0459 px outdoor reported; published accuracy numbers (0.03–0.05 px)",
-      "location": "table + prose, ChESS vs Duda-Radon",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "Mean Residual in pixel 0.0332",
-      "sourceLocator": "Tables 1-2",
-      "sourceId": "duda2018-accurate",
-      "quoteVerified": true,
-      "note": "Numbers match but they are mean re-projection residuals after camera calibration, not corner localisation accuracy.",
-      "proposedFix": "Label them 'mean calibration re-projection residual 0.0332 px indoor / 0.0459 px outdoor'.",
-      "resolution": null
-    },
-    {
-      "id": "c061",
-      "claim": "Duda's accuracy numbers outperform most chessboard detectors in the same regime",
-      "location": "## When to choose ChESS over Duda-Radon",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Duda compares only with OpenCV ('compared to OpenCV’s implementation').",
-      "proposedFix": "Restrict to 'outperforms OpenCV in the authors' tests'.",
-      "resolution": null
-    },
-    {
-      "id": "c063",
-      "claim": "Choose Duda-Radon when the input is moderately blurred (σ_b > 2) — box-filter integration more noise-tolerant",
-      "location": "## When to choose ChESS over Duda-Radon",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "Here, the baseline algorithm performs better for blurred images while the proposed method",
-      "sourceLocator": "§4.1, Fig. 5(a)",
-      "sourceId": "duda2018-accurate",
-      "quoteVerified": true,
-      "note": "Duda reports the OpenCV baseline is better on blurred images and the proposed method 'achieves its optimum already for crisp input data'; no σ_b > 2 recommendation.",
-      "proposedFix": "Recommend Duda for crisp, noisy images; drop the σ_b > 2 blur claim.",
-      "resolution": null
-    },
     {
       "id": "c064",
       "claim": "relation compared_with puzzleboard (confidence high)",
@@ -784,81 +707,8 @@
       "note": "PuzzleBoard is a calibration pattern with position decoding whose corner stage is pluggable; the source lists other corner detectors as substitutable components. ChESS is a candidate component, not a peer alternative; 'compared_with' at high confidence is not supported.",
       "proposedFix": "Drop the relation or lower confidence with a caution that PuzzleBoard is a target/decoder whose corner stage ChESS could fill.",
       "resolution": null
-    },
-    {
-      "id": "c068",
-      "claim": "majority-voting error correction tolerating up to 40% corrupted bits (stated for a local ~5×5 window)",
-      "location": "## When to choose ChESS over PuzzleBoard",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "1002 bits are the same. Since 804/2 = 402, for a sufficiently large calibration",
-      "sourceLocator": "§4",
-      "sourceId": "stelldinger2024-puzzleboard",
-      "quoteVerified": true,
-      "note": "The ≈40% bound holds 'for a sufficiently large calibration board' after averaging over repetitions (full 3×167 codes), not for a ~5×5 window.",
-      "proposedFix": "Qualify: 'up to ≈40% bit errors for a sufficiently large visible board'.",
-      "resolution": null
-    },
-    {
-      "id": "c070",
-      "claim": "PuzzleBoard requires a custom pattern, so the calibration target is not interchangeable with classical chessboards",
-      "location": "## When to choose ChESS over PuzzleBoard",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "is backward compatible to both checkerboard calibration patterns and",
-      "sourceLocator": "Abstract",
-      "sourceId": "stelldinger2024-puzzleboard",
-      "quoteVerified": true,
-      "note": "Source states the approach is backward compatible with checkerboard patterns and checkerboard calibration algorithms (a PuzzleBoard can be used as a plain checkerboard).",
-      "proposedFix": "Say a PuzzleBoard still works as a checkerboard, but classical boards carry no code.",
-      "resolution": null
-    },
-    {
-      "id": "c072",
-      "claim": "Reference 2: Rosten & Drummond, ECCV 2006 — origin of the FAST-16 sampling pattern adopted for the ring",
-      "location": "# References",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "around the corner candidate p. The original detector [2,3] classifies p as a corner",
-      "sourceLocator": "§2.1",
-      "sourceId": "rosten2006-fast",
-      "quoteVerified": true,
-      "note": "The ECCV 2006 paper itself attributes the 16-pixel segment-test circle to earlier work ([2,3], Rosten & Drummond 2005); Bennett does not say ChESS adopted the FAST ring (only that PTAM uses it and ChESS's ring is 'quite similar').",
-      "proposedFix": "Say 'FAST-16 circle (introduced in Rosten & Drummond 2005, popularised in 2006); the ChESS ring resembles it'.",
-      "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "Bennett shows ChESS has no smoothing step and that a 5×5 Gaussian pre-blur roughly doubles the tolerable noise variance and is recommended for noisy data; the page presents the detector without it and later characterises ChESS noise robustness without mentioning pre-blur.",
-      "location": "# Algorithm / ## Procedure or # Remarks",
-      "sourceQuote": "tector’s resilience to noise, allowing approximately double the",
-      "sourceLocator": "§7.1.2, p.8",
-      "sourceId": "bennett2013-chess",
-      "proposedFix": "Add a remark: optional 5×5 Gaussian pre-blur (σ≈1.04) improves noise resilience at ~10–15% extra cost.",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "The paper proposes and uses throughout its evaluation a 5×5 centre-of-mass sub-pixel step on the response map; the page says sub-pixel refinement is not built in and elsewhere implies a Hessian pairing.",
-      "location": "## Procedure closing / # Remarks",
-      "sourceQuote": "a specific example being a 5 × 5 patch centred on the maximal",
-      "sourceLocator": "§5, p.6",
-      "sourceId": "bennett2013-chess",
-      "proposedFix": "Mention the paper's 5×5 centre-of-mass refinement as its suggested sub-pixel step.",
-      "resolution": null
-    },
-    {
-      "id": "o003",
-      "description": "The response has no contrast normalisation (per-pixel division by the neighbour mean was rejected for noise amplification), so absolute thresholds are contrast-dependent; this is why neighbourhood comparison is relative.",
-      "location": "## Procedure step 5",
-      "sourceQuote": "intensity/contrast normalization in the detector.",
-      "sourceLocator": "§5, p.6",
-      "sourceId": "bennett2013-chess",
-      "proposedFix": "Note that R scales with local contrast, so thresholds should be relative to the strongest responses.",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 1, rubric v2"
+  "omissions": [],
+  "runNote": "batch 1, after fixes (targeted re-verification)"
 }

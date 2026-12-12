@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "0c364049a6271aab32ee09cf908726f544535f60147a59bef0eaec437c39d2a3",
+  "pageHash": "f1e92023142a7abce2066660fc4dead61b9c92fd7200f78ec84ef6ecee918644",
   "sources": [
     {
       "id": "lepetit2009-epnp",
@@ -28,10 +28,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 35,
-    "derived": 2,
-    "mismatch": 5,
-    "not-in-source": 4,
+    "match": 43,
+    "derived": 3,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 1
   },
   "matches": [
@@ -180,6 +180,30 @@
       "quoteVerified": true
     },
     {
+      "id": "c021",
+      "claim": "Case N = 1: β_1 is obtained in closed form as a least-squares ratio of products of norms over squared norms, across all control-point pairs, β = Σ_{i<j} ‖v_1^[i] − v_1^[j]‖ ‖c_i^w − c_j^w‖ / Σ_{i<j} ‖v_1^[i] − v_1^[j]‖²",
+      "sourceQuote": "closed-form as",
+      "sourceLocator": "Sect. 3.3, Eq. 11 (PDF p.6)",
+      "sourceId": "lepetit2009-epnp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "The sign of β_1 is chosen so that all camera-frame reference points p_i^c have positive z-coordinates.",
+      "sourceQuote": "the signs for the βa so that all the pci have positive z coordi-",
+      "sourceLocator": "Sect. 3.3, Case N = 2 (PDF p.7)",
+      "sourceId": "lepetit2009-epnp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Choose signs of β_a so that all reference points p_i^c = Σ_j α_ij c_j^c have positive z.",
+      "sourceQuote": "the signs for the βa so that all the pci have positive z coordi-",
+      "sourceLocator": "Sect. 3.3, Case N = 2; Eq. 2",
+      "sourceId": "lepetit2009-epnp",
+      "quoteVerified": true
+    },
+    {
       "id": "c024",
       "claim": "Cases N = 2: linearise β_ab = β_a β_b; L ∈ R^{6×3}, β = [β11, β12, β22]ᵀ, solved by pseudoinverse; ρ the 6-vector of squared world-frame inter-control-point distances",
       "sourceQuote": "where L is a 6×3 matrix formed with the elements of v1 and",
@@ -208,6 +232,14 @@
       "claim": "β_ab β_cd = β_a β_b β_c β_d = β_a'b' β_c'd', {a',b',c',d'} any permutation of {a,b,c,d}",
       "sourceQuote": "represents any permutation of the inte-",
       "sourceLocator": "Sect. 3.3, Eq. 14",
+      "sourceId": "lepetit2009-epnp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "The β_ab lie in the null space of a first homogeneous linear system built from the distance constraints; the commutativity equations, linearised again, fix the null-space coefficients.",
+      "sourceQuote": "The solution for the βab is in the null space of a first",
+      "sourceLocator": "Sect. 3.3, Case N = 4 (PDF p.7)",
       "sourceId": "lepetit2009-epnp",
       "quoteVerified": true
     },
@@ -252,16 +284,40 @@
       "quoteVerified": true
     },
     {
+      "id": "c035",
+      "claim": "Planar reference-point configurations require three control points. The 2n × 9 system has only three pairwise distance constraints (not six); relinearisation is required for N ≥ 3.",
+      "sourceQuote": "the number of quadratic constraints drops from 6 to 3. As a",
+      "sourceLocator": "Sect. 3.4",
+      "sourceId": "lepetit2009-epnp",
+      "quoteVerified": true
+    },
+    {
       "id": "c036",
-      "claim": "Extract the N smallest-eigenvalue eigenvectors v_i of the 12×12 MᵀM",
+      "claim": "Compute MᵀM: the product is 12 × 12 (9 × 9 in the planar case) and costs O(n). Extract the N smallest-eigenvalue eigenvectors v_i.",
       "sourceQuote": "can be found efficiently as the null eigenvectors of matrix",
       "sourceLocator": "Sect. 3.2",
       "sourceId": "lepetit2009-epnp",
       "quoteVerified": true
     },
     {
+      "id": "c037",
+      "claim": "Compute p_i^c = Σ_j α_ij c_j^c and apply absolute orientation (Horn, Arun, Umeyama) aligning {p_i^c} with {p_i^w}; [Implementation] recover [R|t] by absolute orientation between the camera-frame and world-frame reference points.",
+      "sourceQuote": "translation as the Euclidean motion that aligns both sets of",
+      "sourceLocator": "Sect. 3 (first paragraph)",
+      "sourceId": "lepetit2009-epnp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Tilted planar reference points carry an inherent pose ambiguity.",
+      "sourceQuote": "pose ambiguity problem appears only for inclined planes,",
+      "sourceLocator": "Sect. 5.1.2",
+      "sourceId": "lepetit2009-epnp",
+      "quoteVerified": true
+    },
+    {
       "id": "c040",
-      "claim": "The closed-form solution does not arbitrate between the two valid poses, and the Gauss-Newton step on inter-control-point distances cannot break the ambiguity either.",
+      "claim": "The closed-form solution does not arbitrate between the ambiguous poses, and the Gauss-Newton step on inter-control-point distances cannot break the ambiguity either.",
       "sourceQuote": "tion could not help to resolve the ambiguity in the rest of",
       "sourceLocator": "Sect. 5.1.2",
       "sourceId": "lepetit2009-epnp",
@@ -314,9 +370,26 @@
       "sourceLocator": "Sect. 3.1",
       "sourceId": "lepetit2009-epnp",
       "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "the input is planar when the moment matrix of the reference points has one very small eigenvalue",
+      "sourceQuote": "In the planar case, that is, when the moment matrix of the",
+      "sourceLocator": "Sect. 3.4",
+      "sourceId": "lepetit2009-epnp",
+      "quoteVerified": true
     }
   ],
   "derived": [
+    {
+      "id": "c013",
+      "claim": "The matrix MᵀM is 12 × 12 (9 × 9 in the planar case) and is computed in O(n) time.",
+      "sourceQuote": "reduced to 2n × 9 with 9D eigenvectors vi , but the above",
+      "sourceLocator": "Sect. 3.4 The Planar Case",
+      "sourceId": "lepetit2009-epnp",
+      "quoteVerified": true,
+      "note": "Planar M is 2n×9, so MᵀM is 9×9; general M is 2n×12, so MᵀM is 12×12 (Sect. 3.2 'small constant (12 × 12) size'). Correct. Round 2 added the planar qualifier to step 4, the Implementation paragraph and Remarks bullet 1 as well."
+    },
     {
       "id": "c030",
       "claim": "Error(β) = Σ_{i<j} (‖c_i^c − c_j^c‖² − ‖c_i^w − c_j^w‖²)², minimised by Gauss-Newton over four β_j",
@@ -328,7 +401,7 @@
     },
     {
       "id": "c038",
-      "claim": "its eigendecomposition is constant-time ... below that threshold the constant-time eigendecomposition and β-solve remain the bottleneck",
+      "claim": "The MᵀM product is 12 × 12 (9 × 9 in the planar case) and costs O(n); its eigendecomposition is constant-time ... below that threshold the constant-time eigendecomposition and β-solve remain the bottleneck",
       "sourceQuote": "which is of small constant (12 × 12) size. Comput-",
       "sourceLocator": "Sect. 3.2",
       "sourceId": "lepetit2009-epnp",
@@ -337,20 +410,6 @@
     }
   ],
   "findings": [
-    {
-      "id": "c013",
-      "claim": "The matrix MᵀM is always 12 × 12 and is computed in O(n) time.",
-      "location": "Algorithm, after Mx = 0",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "reduced to 2n × 9 with 9D eigenvectors vi , but the above",
-      "sourceLocator": "Sect. 3.4 The Planar Case",
-      "sourceId": "lepetit2009-epnp",
-      "quoteVerified": true,
-      "note": "Page says MᵀM is always 12×12, in the sentence right after naming the 2n×9 planar M. Source: in the planar case M is 2n×9 with 9D eigenvectors, so MᵀM is 9×9. 12×12 holds only for the non-planar case. The O(n) cost part matches.",
-      "proposedFix": "\"The matrix MᵀM is 12 × 12 (9 × 9 in the planar case) and is computed in O(n) time.\"",
-      "resolution": null
-    },
     {
       "id": "c018",
       "claim": "At higher noise, the distribution of N shifts toward N = 3 and N = 4.",
@@ -364,131 +423,8 @@
       "note": "Only in the Fig. 4 bar plot, not in text. Visual reading of PDF p.6: as noise grows N=1 falls from ~100% to ~25% while N=2, N=3 and N=4 all grow (N=2 remains the largest non-1 share). 'toward N = 3 and N = 4' omits N=2; needs the figure data to confirm.",
       "proposedFix": "\"At higher noise, N = 1 becomes less frequent and larger N (2–4) more frequent (Fig. 4).\"",
       "resolution": null
-    },
-    {
-      "id": "c021",
-      "claim": "Case N = 1: β_1 obtained in closed form as a ratio of dot products over squared norms, β = sqrt(‖c_i^w − c_j^w‖² / ‖v_1^[i] − v_1^[j]‖²)",
-      "location": "β recovery, Case N = 1",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "closed-form as",
-      "sourceLocator": "Sect. 3.3, Eq. 11 (PDF p.6)",
-      "sourceId": "lepetit2009-epnp",
-      "quoteVerified": true,
-      "note": "Page gives a single-pair square-root ratio and describes it as 'dot products over squared norms'. Source Eq. 11 (read on PDF p.6) is a least-squares fit over all six pairs: β = Σ_{i,j∈[1;4]} ‖v[i] − v[j]‖·‖c_i^w − c_j^w‖ / Σ_{i,j∈[1;4]} ‖v[i] − v[j]‖², i.e. products of norms (not dot products) summed over pairs. The page formula uses one pair (i,j undefined) and is not the paper's estimator. The .txt mangles Eq. 11, so the quote is only the preceding line.",
-      "proposedFix": "Replace with β = Σ_{i<j} ‖v^[i] − v^[j]‖ ‖c_i^w − c_j^w‖ / Σ_{i<j} ‖v^[i] − v^[j]‖², described as a least-squares ratio of products of norms over squared norms across all control-point pairs.",
-      "resolution": null
-    },
-    {
-      "id": "c022",
-      "claim": "The sign of β_1 is chosen so that all camera-frame control points have positive z-coordinates.",
-      "location": "β recovery, Case N = 1",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "the signs for the βa so that all the pci have positive z coordi-",
-      "sourceLocator": "Sect. 3.3, Case N = 2 (PDF p.7)",
-      "sourceId": "lepetit2009-epnp",
-      "quoteVerified": true,
-      "note": "Page: sign makes control points c_j^c have positive z. Source: the sign rule (stated in Case N = 2) makes the camera-frame reference points p_i^c have positive z. Control points (e.g. along principal directions) can lie behind the camera even when all reference points are in front.",
-      "proposedFix": "\"... so that all camera-frame reference points p_i^c have positive z-coordinates.\"",
-      "resolution": null
-    },
-    {
-      "id": "c023",
-      "claim": "Choose signs of β_a so that all z_j^c > 0.",
-      "location": "Procedure step 6",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "the signs for the βa so that all the pci have positive z coordi-",
-      "sourceLocator": "Sect. 3.3, Case N = 2",
-      "sourceId": "lepetit2009-epnp",
-      "quoteVerified": true,
-      "note": "Same as c022: z_j^c are control-point depths; the source constrains the reference points p_i^c.",
-      "proposedFix": "\"Choose signs of β_a so that all reference points p_i^c = Σ_j α_ij c_j^c have positive z.\"",
-      "resolution": null
-    },
-    {
-      "id": "c028",
-      "claim": "These four additional scalar equations close a 10 × 10 linear system.",
-      "location": "β recovery, Case N = 4",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "lepetit2009-epnp",
-      "quoteVerified": null,
-      "note": "Source says only that the β_ab solution lies in the null space of a first homogeneous system and that new quadratic equations from commutativity are solved again by linearization. No count of 'four additional equations' and no '10 × 10 system' appear; the relinearization actually solves for the null-space coefficients, not a square 10×10 system in β_ab.",
-      "proposedFix": "Replace with the source's description: the β_ab lie in the null space of the 6×10 linearised system; the commutativity equations (14), linearised again, fix the null-space coefficients.",
-      "resolution": null
-    },
-    {
-      "id": "c035",
-      "claim": "Planar reference-point configurations ... The rank-9 system has only three pairwise distance constraints",
-      "location": "Remarks bullet 3",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "reduced to 2n × 9 with 9D eigenvectors vi , but the above",
-      "sourceLocator": "Sect. 3.4",
-      "sourceId": "lepetit2009-epnp",
-      "quoteVerified": true,
-      "note": "Page calls it a 'rank-9 system'. Source: M is 2n × 9 (9 columns); the solution lies in its null space, so M has rank < 9 (rank 8 or less). 'rank-9' contradicts the null-space formulation.",
-      "proposedFix": "\"The 2n × 9 system has only three pairwise distance constraints ...\"",
-      "resolution": null
-    },
-    {
-      "id": "c037",
-      "claim": "Recover [R|t] by absolute orientation (Horn / Arun) aligning {c_j^c} onto {c_j^w}; operates on exactly four point pairs and is constant-time",
-      "location": "Procedure step 7; Implementation closing paragraph",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": "Sect. 3 (first paragraph)",
-      "sourceId": "lepetit2009-epnp",
-      "quoteVerified": null,
-      "note": "Horn/Arun attribution matches ('coordinates (Horn et al. 1988; Arun et al. 1987; Umeyama'). But the source frames the goal as retrieving the reference points' camera coordinates and then the Euclidean motion that 'aligns both sets of coordinates' (the n reference points); the sign rule and Eq. 9 also use p_i. Aligning only the four control points is not stated in the source; it is an implementation choice presented as the method.",
-      "proposedFix": "\"Compute p_i^c = Σ_j α_ij c_j^c and recover [R|t] by absolute orientation (Horn, Arun, Umeyama) aligning {p_i^c} with {p_i^w}\", or attribute the four-pair variant explicitly as an implementation convention.",
-      "resolution": null
-    },
-    {
-      "id": "c039",
-      "claim": "Tilted planar reference points carry an inherent two-fold pose ambiguity.",
-      "location": "Remarks bullet 4",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": "Sect. 5.1.2",
-      "sourceId": "lepetit2009-epnp",
-      "quoteVerified": null,
-      "note": "Source supports a pose ambiguity for inclined planes ('The pose ambiguity problem appears only for inclined planes,'; 'camera pose suffers from an'), citing Schweighofer and Pinz 2006, but never says 'two-fold'.",
-      "proposedFix": "Drop 'two-fold' or cite Schweighofer and Pinz (2006) for the two-minima characterisation.",
-      "resolution": null
-    },
-    {
-      "id": "c043",
-      "claim": "The optional Gauss-Newton step is independent of the outlier-rejection loop.",
-      "location": "Remarks bullet 5",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "lepetit2009-epnp",
-      "quoteVerified": null,
-      "note": "No source statement about how GN interacts with the RANSAC loop.",
-      "proposedFix": "Remove or state as an implementation remark.",
-      "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The page does not say how the planar case is detected; the source triggers the three-control-point variant when the moment matrix of the reference points has one very small eigenvalue.",
-      "location": "Procedure step 1",
-      "sourceQuote": "In the planar case, that is, when the moment matrix of the",
-      "sourceLocator": "Sect. 3.4",
-      "sourceId": "lepetit2009-epnp",
-      "proposedFix": "Add: 'planar when the reference-point covariance (moment) matrix has one near-zero eigenvalue'.",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 1, rubric v2"
+  "omissions": [],
+  "runNote": "batch 1, after fixes (targeted re-verification)"
 }

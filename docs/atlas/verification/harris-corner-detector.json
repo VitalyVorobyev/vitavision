@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "6472e7b5d199aa17ddbb899e1b89232001ed0be0c7b2041d0863bb4a65527ba8",
+  "pageHash": "e01bc85c4ae89c8fb8a2b76bbd3a9368a1212c74bce1fdf45f4ecbf00f7e139a",
   "sources": [
     {
       "id": "harris1988-corner",
@@ -75,10 +75,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 38,
-    "derived": 8,
-    "mismatch": 6,
-    "not-in-source": 18,
+    "match": 51,
+    "derived": 13,
+    "mismatch": 0,
+    "not-in-source": 1,
     "unverifiable": 0
   },
   "matches": [
@@ -87,6 +87,14 @@
       "claim": "summary: R = det(M) − k·tr(M)², M the gradient covariance matrix summed over a Gaussian window",
       "sourceQuote": "R = Det - k Tr 2",
       "sourceLocator": "p.150, Corner/Edge Response Function",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "summary: returns integer pixel locations where R is positive (in practice above a threshold) and an 8-way local maximum",
+      "sourceQuote": "A corner region pixel (ie. one with a positive response) is",
+      "sourceLocator": "p.150-151",
       "sourceId": "harris1988-corner",
       "quoteVerified": true
     },
@@ -155,6 +163,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c012",
+      "claim": "Sobel kernels are a common alternative",
+      "sourceQuote": "uses a 5 × 5 Sobel aperture",
+      "sourceLocator": "Bennett & Lasenby, Sec. 7.1",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
       "id": "c013",
       "claim": "Gaussian window w(u,v) = exp(-(u^2+v^2)/(2 sigma^2))",
       "sourceQuote": "e x P -(u2+v2)/2(T2",
@@ -203,6 +219,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c019",
+      "claim": "k is an empirical sensitivity constant; the paper specifies no value (k = 0.04 is used for the Harris baseline in Bennett & Lasenby, 2013)",
+      "sourceQuote": "k = 0.04; and the",
+      "sourceLocator": "Bennett & Lasenby, Sec. 7.1",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
       "id": "c020",
       "claim": "R > 0 in corner regions, R < 0 on edges, |R| small in flat regions",
       "sourceQuote": "R is positive in the corner region, negative in",
@@ -227,11 +251,27 @@
       "quoteVerified": true
     },
     {
+      "id": "c023",
+      "claim": "Step 5: Keep only corner-region pixels (R > 0); the paper removes flat regions by a threshold on tr(M)",
+      "sourceQuote": "The flat region is specified by Tr falling below",
+      "sourceLocator": "p.150-151",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    },
+    {
       "id": "c024",
       "claim": "Step 6: retain only pixels whose R is an 8-way local maximum",
       "sourceQuote": "selected as a nominated corner pixel if its response is an 8-",
       "sourceLocator": "p.151",
       "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "The paper specifies no value for the sensitivity constant k; Bennett & Lasenby (2013) use k = 0.04 for their Harris baseline.",
+      "sourceQuote": "k = 0.04; and the",
+      "sourceLocator": "Bennett & Lasenby, Sec. 7.1",
+      "sourceId": "bennett2013-chess",
       "quoteVerified": true
     },
     {
@@ -252,7 +292,7 @@
     },
     {
       "id": "c033",
-      "claim": "not scale-invariant; multi-scale requires a Gaussian pyramid",
+      "claim": "The detector is not scale-invariant. Multi-scale detection requires running the detector on a Gaussian image pyramid.",
       "sourceQuote": "The Harris corner detector is very sensitive to changes in image scale, so it does not",
       "sourceLocator": "Lowe 2004, Sec. 2",
       "sourceId": "lowe2004-sift",
@@ -283,8 +323,16 @@
       "quoteVerified": true
     },
     {
+      "id": "c038",
+      "claim": "at each pyramid level, FAST-9 generates candidates, then R orders them and the top-N survive",
+      "sourceQuote": "(filtered by Harris) at each level in the pyramid.",
+      "sourceLocator": "Rublee 2011, Sec. 3.1",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
       "id": "c039",
-      "claim": "Harris det term rejects edge responses that FAST produces on linear features",
+      "claim": "Harris is used for ordering because FAST has large responses along edges.",
       "sourceQuote": "have found that it has large responses along edges. We em-",
       "sourceLocator": "Rublee 2011, Sec. 3.1",
       "sourceId": "rublee2011-orb",
@@ -323,10 +371,26 @@
       "quoteVerified": true
     },
     {
+      "id": "c049",
+      "claim": "FAST per-pixel cost: about 2.3 pixel tests per pixel on average (learned decision tree)",
+      "sourceQuote": "Examining the decision tree shows that on average, 2.26 (for n = 9) and 2.39",
+      "sourceLocator": "Rosten 2006, Sec. 2.4",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
       "id": "c051",
       "claim": "Noise robustness: Harris strong, FAST weak",
       "sourceQuote": "FAST, however, is not very robust to the presence of noise.",
       "sourceLocator": "Rosten 2006, Sec. 4",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "FAST rotation invariance: not claimed; depends on threshold t and can respond to 1-pixel-wide lines at certain angles",
+      "sourceQuote": "It can respond to 1 pixel wide lines at certain angles, when the quantisation",
+      "sourceLocator": "Rosten 2006, Sec. 5",
       "sourceId": "rosten2006-fast",
       "quoteVerified": true
     },
@@ -339,11 +403,35 @@
       "quoteVerified": true
     },
     {
+      "id": "c055",
+      "claim": "NMS works on Harris responses",
+      "sourceQuote": "selected as a nominated corner pixel if its response is an 8-",
+      "sourceLocator": "p.151",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    },
+    {
       "id": "c056",
       "claim": "Rosten 2006 reports FAST's repeatability collapses faster than Harris under additive noise (Figure 6D)",
       "sourceQuote": "varied. D: repeatability results for the bas-relief data set (500 features per frame) as",
       "sourceLocator": "Rosten 2006, Fig. 6 caption, p.14",
       "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Choose FAST when detection time is the bottleneck (Rosten reports about 1.33 ms vs 24.0 ms per 768×288 field for FAST-9 vs Harris)",
+      "sourceQuote": "Table 1. Timing results for a selection of feature detectors run on fields (768 × 288)",
+      "sourceLocator": "Rosten 2006, Table 1",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "ChESS computes a continuous response R = sum response − diff response − 16 × mean response on a 16-sample ring",
+      "sourceQuote": "R = sum response − diff response − 16 × mean response.",
+      "sourceLocator": "Bennett & Lasenby, Sec. 4, eq. (4)",
+      "sourceId": "bennett2013-chess",
       "quoteVerified": true
     },
     {
@@ -358,6 +446,22 @@
       "id": "c061",
       "claim": "Harris on a chessboard fires at X-corners, edge intersections and texture",
       "sourceQuote": "grid corners likely to be found by Harris and Stephens",
+      "sourceLocator": "Bennett Sec. 2",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "ChESS sub-pixel refinement: not built in (the authors suggest centre-of-mass refinement)",
+      "sourceQuote": "calization a centre of mass technique will give reasonable results,",
+      "sourceLocator": "Bennett Sec. 5",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Harris on a chessboard needs a downstream filter (one scheme: Hough-based line constraints, as in de la Escalera, cited by Bennett & Lasenby)",
+      "sourceQuote": "ing the Hough transform on the image to enforce linearity con-",
       "sourceLocator": "Bennett Sec. 2",
       "sourceId": "bennett2013-chess",
       "quoteVerified": true
@@ -389,6 +493,15 @@
   ],
   "derived": [
     {
+      "id": "c007",
+      "claim": "sources.notes: R = det(M) - k * tr(M)^2 with empirical constant k (no value given in the paper)",
+      "sourceQuote": "R = Det - k Tr 2",
+      "sourceLocator": "p.150",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "Checked: the Harris cache contains no numeric k (grep for k= / 0.0x finds none); the paper calls the formulation 'inspired'. 'Empirical' agrees with Bennett ('The Harris parameters have been found empirically'). Correct."
+    },
+    {
       "id": "c025",
       "claim": "Rust harris_response: central-difference gradients, products, Gaussian blur, (a*b − c*c) − k*(a+b)^2",
       "sourceQuote": "R = Det - k Tr 2",
@@ -408,7 +521,7 @@
     },
     {
       "id": "c028",
-      "claim": "smaller k suppresses edge responses less aggressively",
+      "claim": "The response is a continuous function of k; smaller values suppress edge responses less aggressively",
       "sourceQuote": "R = Det - k Tr 2",
       "sourceLocator": "p.150",
       "sourceId": "harris1988-corner",
@@ -444,12 +557,12 @@
     },
     {
       "id": "c044",
-      "claim": "Harris threshold in algebraic units of gradient-squared-squared; Shi-Tomasi threshold is directly the smaller principal curvature",
+      "claim": "Harris threshold in algebraic units of gradient-squared-squared; Shi-Tomasi threshold is proportional to the smaller principal curvature",
       "sourceQuote": "proportional to the principal curvatures of the local auto-",
       "sourceLocator": "p.149-150",
       "sourceId": "harris1988-corner",
       "quoteVerified": true,
-      "note": "det has units of (gradient²)²: correct. Eigenvalues are 'proportional to' principal curvatures, not equal, so 'directly the smaller principal curvature' is loose but not wrong in kind."
+      "note": "det has units of (gradient^2)^2; eigenvalues are 'proportional to' principal curvatures (Harris p.149-150), so the min-eigenvalue threshold is proportional to the smaller one. Correct."
     },
     {
       "id": "c045",
@@ -459,68 +572,48 @@
       "sourceId": "shi-tomasi1994-features",
       "quoteVerified": true,
       "note": "min(·,·) is non-differentiable where the arguments are equal; Harris R is polynomial in A,B,C. Correct."
+    },
+    {
+      "id": "c047",
+      "claim": "the min-eigenvalue scales as rho^2 under I -> rho I, whereas Harris's R scales as rho^4, so the Shi-Tomasi threshold is less contrast-sensitive but still needs adaptation across exposures",
+      "sourceQuote": "increase of image contrast by a factor of p will increase a",
+      "sourceLocator": "p.150",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "Harris: alpha and beta scale by rho^2, so min(alpha,beta) scales by rho^2 and R by rho^4. Correct."
+    },
+    {
+      "id": "c050",
+      "claim": "FAST output: binary segment test; adds a score V for NMS, but a weak cornerness measure (ORB re-ranks with Harris)",
+      "sourceQuote": "a score function, V must be computed for each detected corner, and",
+      "sourceLocator": "Rosten 2006, Sec. 2.3, eq. (8); Rublee 2011, Sec. 3.1",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true,
+      "note": "Rosten defines V for NMS; ORB states 'FAST does not produce a measure of cornerness' and orders by Harris. 'Weak cornerness measure' is a fair reconciliation of the two."
+    },
+    {
+      "id": "c064",
+      "claim": "ChESS contrast sensitivity: R scales linearly with contrast; fixed positive-response threshold plus relative-to-strongest filtering",
+      "sourceQuote": "Positive response threshold – discard response pixels with",
+      "sourceLocator": "Bennett Sec. 4-5, eqs. (1)-(4)",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true,
+      "note": "Linearity checked: SR, DR and MR ('mean response = |neighbour mean − local mean|') are absolute values of linear intensity combinations, so R is homogeneous of degree 1 in I. Filtering: 'those less than some proportion of the greatest responses ... are viewed as false features'. Correct."
+    },
+    {
+      "id": "c069",
+      "claim": "SIFT per-detection cost: full pyramid, refinement, orientation histogram, descriptor — substantially more",
+      "sourceQuote": "Table 1. Timing results for a selection of feature detectors run on fields (768 × 288)",
+      "sourceLocator": "Rosten 2006, Table 1",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true,
+      "note": "DoG detection alone 60.1 ms vs Harris 24.0 ms (~2.5x), before descriptor stages. 'Substantially more' is consistent."
     }
   ],
   "findings": [
     {
-      "id": "c002",
-      "claim": "summary: returns integer pixel locations where R exceeds a threshold and is a local maximum",
-      "location": "frontmatter summary",
-      "verdict": "not-in-source",
-      "category": "definition",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "harris1988-corner",
-      "quoteVerified": null,
-      "note": "Paper selects corner-region pixels with positive response (R > 0) that are 8-way local maxima; the flat region is excluded by a threshold on Tr(M), not on R ('The flat region is specified by Tr falling below some selected threshold'). A tunable threshold tau on R is an implementation convention.",
-      "proposedFix": "Say 'where R is positive (in practice above a threshold) and an 8-way local maximum'; attribute tau on R as common practice.",
-      "resolution": null
-    },
-    {
-      "id": "c007",
-      "claim": "sources.notes: R = det(M) - k*tr(M)^2 with empirical k ~ 0.04-0.06",
-      "location": "frontmatter sources.notes",
-      "verdict": "not-in-source",
-      "category": "constant",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "bennett2013-chess",
-      "quoteVerified": null,
-      "note": "Harris 1988 gives no value or range for k. The only value in any listed source is k = 0.04 used for the Harris baseline in Bennett & Lasenby ('k = 0.04; and the' ... 'The Harris parameters have been found empirically'). The 0.04-0.06 range is unsourced.",
-      "proposedFix": "Drop the range or cite a source for it; at most note k = 0.04 as used in the ChESS evaluation.",
-      "resolution": null
-    },
-    {
-      "id": "c012",
-      "claim": "Sobel or Scharr kernels are common alternatives with improved high-frequency response",
-      "location": "Algorithm",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "bennett2013-chess",
-      "quoteVerified": null,
-      "note": "Bennett's Harris baseline uses a 5x5 Sobel aperture ('uses a 5 × 5 Sobel aperture'), so Sobel use is attested; Scharr and the 'improved high-frequency response' claim are not in any listed source (Bennett notes the 5x5 Sobel acts as smoothing).",
-      "proposedFix": "Drop the high-frequency claim or cite it.",
-      "resolution": null
-    },
-    {
-      "id": "c019",
-      "claim": "k is an empirical sensitivity constant, typically in the range 0.04–0.06",
-      "location": "Algorithm, Harris response definition",
-      "verdict": "not-in-source",
-      "category": "constant",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "harris1988-corner",
-      "quoteVerified": null,
-      "note": "Harris 1988 calls the formulation 'inspired' but gives no k value; no listed source gives the range (Bennett uses k = 0.04 only).",
-      "proposedFix": "Cite a source for the range or drop it.",
-      "resolution": null
-    },
-    {
-      "id": "c023",
-      "claim": "Step 5: Discard pixels with R ≤ tau",
+      "id": "c071",
+      "claim": "A threshold tau on R (discard R <= tau) is a common implementation convention, not the paper's rule.",
       "location": "Procedure step 5",
       "verdict": "not-in-source",
       "category": "implementation-detail",
@@ -528,288 +621,11 @@
       "sourceLocator": null,
       "sourceId": "harris1988-corner",
       "quoteVerified": null,
-      "note": "Paper: 'A corner region pixel (ie. one with a positive response) is selected as a nominated corner pixel if its response is an 8-way local maximum'; flat regions are removed via a Tr threshold. A threshold tau on R is presented as the paper's step but is a convention.",
-      "proposedFix": "State the paper's rule (R > 0, flat region by Tr below a threshold) and label tau on R as common practice.",
-      "resolution": null
-    },
-    {
-      "id": "c027",
-      "claim": "k typically in 0.04–0.06",
-      "location": "Remarks bullet 2",
-      "verdict": "not-in-source",
-      "category": "constant",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "harris1988-corner",
-      "quoteVerified": null,
-      "note": "Duplicate of the unsourced range; only k = 0.04 appears (Bennett).",
-      "proposedFix": "Cite or remove.",
-      "resolution": null
-    },
-    {
-      "id": "c034",
-      "claim": "Response peaks at the scale of the integration window sigma",
-      "location": "Remarks bullet 5",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "harris1988-corner",
-      "quoteVerified": null,
-      "note": "No listed source states this.",
-      "proposedFix": "Cite or drop.",
-      "resolution": null
-    },
-    {
-      "id": "c038",
-      "claim": "ORB: top-N per pyramid level",
-      "location": "Remarks bullet 8",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "rublee2011-orb",
-      "quoteVerified": null,
-      "note": "ORB says FAST features 'filtered by Harris' are produced at each pyramid level and the top N of a target N are kept; it does not state a per-level N.",
-      "proposedFix": "Say 'top-N' without 'per level', or cite the per-level allocation.",
-      "resolution": null
-    },
-    {
-      "id": "c040",
-      "claim": "two-stage arrangement avoids the per-pixel cost of a full Harris pass",
-      "location": "Remarks bullet 8",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "rublee2011-orb",
-      "quoteVerified": null,
-      "note": "ORB gives no such cost argument.",
-      "proposedFix": "Mark as reasoning or drop.",
-      "resolution": null
-    },
-    {
-      "id": "c047",
-      "claim": "Shi-Tomasi min-eigenvalue threshold transfers more cleanly across exposures (physical units), whereas Harris needs per-image rescaling",
-      "location": "Choose Shi-Tomasi paragraph",
-      "verdict": "not-in-source",
-      "category": "derivation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "harris1988-corner",
-      "quoteVerified": null,
-      "note": "No source supports this. From Harris's contrast argument the eigenvalues scale as rho², so the Shi-Tomasi threshold also scales with exposure (rho² vs rho⁴); it is less sensitive but still exposure-dependent. Shi & Tomasi tie the threshold to the image noise level, not to physical units.",
-      "proposedFix": "Say min-eigenvalue scales as rho² vs rho⁴, so it is less contrast-sensitive but still needs adaptation.",
-      "resolution": null
-    },
-    {
-      "id": "c049",
-      "claim": "FAST per-pixel cost: 4–9 integer comparisons (cardinal-test early reject)",
-      "location": "FAST table",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "Examining the decision tree shows that on average, 2.26 (for n = 9) and 2.39",
-      "sourceLocator": "Rosten 2006, Sec. 2.4",
-      "sourceId": "rosten2006-fast",
-      "quoteVerified": true,
-      "note": "Page: 4–9 comparisons with cardinal early reject. Source: the learned tree asks 2.26 (n=9) / 2.39 (n=12) questions per pixel on average (2.8 for the handwritten detector); the 4-pixel cardinal test belongs to the original n=12 detector and 'does not generalise well for n < 12'.",
-      "proposedFix": "Replace with 'about 2.3 pixel tests per pixel on average (learned decision tree)'.",
-      "resolution": null
-    },
-    {
-      "id": "c050",
-      "claim": "FAST output: binary classification, no ranking",
-      "location": "FAST table",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "a score function, V must be computed for each detected corner, and",
-      "sourceLocator": "Rosten 2006, Sec. 2.3, eq. (8)",
-      "sourceId": "rosten2006-fast",
-      "quoteVerified": true,
-      "note": "Page says FAST gives no ranking. Source: the segment test has no response function, so FAST defines a score V (eq. 8) for non-maximal suppression. ORB does say FAST lacks a cornerness measure, and uses Harris for ordering.",
-      "proposedFix": "Say 'segment test is binary; FAST adds a score V for NMS, but it is a weak cornerness measure (ORB re-ranks with Harris)'.",
-      "resolution": null
-    },
-    {
-      "id": "c052",
-      "claim": "FAST rotation invariance: yes, but the threshold t shifts the operating point",
-      "location": "FAST table",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "rosten2006-fast",
-      "quoteVerified": null,
-      "note": "Not stated; Rosten notes FAST 'can respond to 1 pixel wide lines at certain angles' and 'is dependent on a threshold'.",
-      "proposedFix": "Cite or drop.",
-      "resolution": null
-    },
-    {
-      "id": "c053",
-      "claim": "Repeatability under blur: Harris high, FAST degrades faster",
-      "location": "FAST table",
-      "verdict": "not-in-source",
-      "category": "figure",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "rosten2006-fast",
-      "quoteVerified": null,
-      "note": "Rosten 2006 has no blur experiment; no listed source supports this.",
-      "proposedFix": "Remove or cite.",
-      "resolution": null
-    },
-    {
-      "id": "c055",
-      "claim": "Shi-Tomasi-style NMS works on Harris responses",
-      "location": "choose-Harris (1)",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "harris1988-corner",
-      "quoteVerified": null,
-      "note": "Not a statement in any source; the Harris paper uses 8-way local maxima.",
-      "proposedFix": "Rephrase as 'NMS works on Harris responses'.",
-      "resolution": null
-    },
-    {
-      "id": "c057",
-      "claim": "pairing FAST with Harris for ranking eliminates FAST's main advantage",
-      "location": "choose-Harris (3)",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "rublee2011-orb",
-      "quoteVerified": null,
-      "note": "Not in any source, and in tension with the page's own ORB remark (two-stage arrangement avoids a full Harris pass) and with ORB's design.",
-      "proposedFix": "Drop or reconcile with the ORB remark.",
-      "resolution": null
-    },
-    {
-      "id": "c058",
-      "claim": "Choose FAST when sub-millisecond per-pixel detection is the bottleneck",
-      "location": "Choose FAST paragraph",
-      "verdict": "not-in-source",
-      "category": "figure",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "rosten2006-fast",
-      "quoteVerified": null,
-      "note": "'Per-pixel sub-millisecond' is not a measure any source uses; Rosten reports ~1.33 ms per 768x288 field for FAST-9 vs 24.0 ms for Harris.",
-      "proposedFix": "Use per-frame timings, e.g. Rosten Table 1.",
-      "resolution": null
-    },
-    {
-      "id": "c059",
-      "claim": "ChESS computes a sign-alternation count on a 16-pixel ring",
-      "location": "When to choose Harris over ChESS",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "R = sum response − diff response − 16 × mean response.",
-      "sourceLocator": "Bennett & Lasenby, Sec. 4, eq. (4)",
-      "sourceId": "bennett2013-chess",
-      "quoteVerified": true,
-      "note": "Page: sign-alternation count. Source: ChESS is a continuous response R = SR − DR − 16·MR on a 16-sample radius-5 ring; counting threshold transitions is the PTAM / Sun et al. approach that ChESS explicitly replaces ('Proceeding around the ring the number of transitions').",
-      "proposedFix": "Describe ChESS as sum response minus diff response minus 16 x mean response.",
-      "resolution": null
-    },
-    {
-      "id": "c062",
-      "claim": "Per-pixel cost comparable (ChESS: 16 ring samples + small arithmetic)",
-      "location": "ChESS table",
-      "verdict": "not-in-source",
-      "category": "figure",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "bennett2013-chess",
-      "quoteVerified": null,
-      "note": "Bennett gives ChESS throughput (>700 VGA fps) but no Harris cost comparison.",
-      "proposedFix": "Drop or cite.",
-      "resolution": null
-    },
-    {
-      "id": "c063",
-      "claim": "ChESS sub-pixel refinement not built in, commonly paired with Hessian saddle",
-      "location": "ChESS table",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "calization a centre of mass technique will give reasonable results,",
-      "sourceLocator": "Bennett Sec. 5",
-      "sourceId": "bennett2013-chess",
-      "quoteVerified": true,
-      "note": "Source proposes 5x5 centre-of-mass sub-pixel localisation; Hessian saddle refinement is not mentioned in any listed source.",
-      "proposedFix": "Say 'centre-of-mass refinement suggested by the authors'.",
-      "resolution": null
-    },
-    {
-      "id": "c064",
-      "claim": "ChESS contrast sensitivity: adaptive threshold via mean-of-ring (more contrast-portable)",
-      "location": "ChESS table",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "intensity/contrast normalization in the detector.",
-      "sourceLocator": "Bennett Sec. 5",
-      "sourceId": "bennett2013-chess",
-      "quoteVerified": true,
-      "note": "Page: adaptive mean-of-ring threshold. Source: the mean response is a subtractive penalty and features pass a fixed positive-response threshold; the authors note a 'lack of intensity/contrast normalization', compensated by comparing against the strongest responses. A threshold relative to the ring mean is PTAM's ('a fixed intensity distance from the mean of the sixteen sam-').",
-      "proposedFix": "Say 'R scales linearly with contrast; fixed R > 0 test plus relative-to-max filtering'.",
-      "resolution": null
-    },
-    {
-      "id": "c065",
-      "claim": "Harris on a chessboard typically requires a downstream topology filter (Shu, Laureano)",
-      "location": "ChESS choose paragraph",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "bennett2013-chess",
-      "quoteVerified": null,
-      "note": "Bennett cites Shu et al. [2003] only as a paper employing Harris, and de la Escalera's Hough-based line filter; Laureano is not in any listed source.",
-      "proposedFix": "Cite de la Escalera (Hough line constraints) via Bennett, or drop the names.",
-      "resolution": null
-    },
-    {
-      "id": "c069",
-      "claim": "SIFT per-detection cost is orders of magnitude more than Harris",
-      "location": "SIFT table",
-      "verdict": "not-in-source",
-      "category": "figure",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "rosten2006-fast",
-      "quoteVerified": null,
-      "note": "No source gives this. Rosten Table 1 shows DoG detection at 60.1 ms vs Harris 24.0 ms per field (about 2.5x); descriptor cost is not timed.",
-      "proposedFix": "Drop 'orders of magnitude' or cite.",
-      "resolution": null
-    },
-    {
-      "id": "c070",
-      "claim": "Choose Harris when the per-frame compute budget is sub-millisecond",
-      "location": "choose-Harris over SIFT (3)",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "Harris                                         24.0     120     166         830",
-      "sourceLocator": "Rosten 2006, Table 1",
-      "sourceId": "rosten2006-fast",
-      "quoteVerified": true,
-      "note": "Page implies Harris fits a sub-millisecond per-frame budget. The only timing in listed sources has Harris at 24.0 ms per 768x288 field (2.6 GHz Opteron), vs ~1.3 ms for FAST. Hardware is dated, but no source supports sub-millisecond Harris.",
-      "proposedFix": "Remove the sub-millisecond figure or cite a current timing.",
+      "note": "Explicitly labelled on the page as a convention, not the paper's rule; acceptable.",
+      "proposedFix": null,
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "Harris (1988) removes flat regions with a threshold on Tr(M), and selects corners as positive-R 8-way local maxima. The page replaces both with a single tau on R and presents it as the method.",
-      "location": "Procedure step 5",
-      "sourceQuote": "The flat region is specified by Tr falling below",
-      "sourceLocator": "p.151",
-      "sourceId": "harris1988-corner",
-      "proposedFix": "Add the Tr(M) flat-region threshold and the R > 0 corner-region rule from the paper; label tau on R as a convention.",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 1, rubric v2"
+  "omissions": [],
+  "runNote": "batch 1, after fixes (targeted re-verification)"
 }

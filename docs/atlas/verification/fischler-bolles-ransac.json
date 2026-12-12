@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "67cfaff8b575aee5fdca7b14de020a0b9ab5042a2c6d9d27bacefba22b757f3b",
+  "pageHash": "a94a6fe0209614a0a757c87dd5d48d058f5db130daa61f9a5d9a8ebaae1e6d70",
   "sources": [
     {
       "id": "fischler1981-ransac",
@@ -39,18 +39,22 @@
     },
     {
       "id": "chum2003-lo-ransac",
-      "cacheFile": null,
-      "cacheHash": null,
-      "reason": "no cache file present (expected docs/papers/.cache/chum2003-lo-ransac.txt, docs/papers/.cache/chum2003-lo-ransac.pdf); cache_missing: No .txt or .pdf cache; LO-RANSAC claims were checked only against USAC's description of Lo-RANSAC."
+      "cacheFile": "docs/papers/.cache/chum2003-lo-ransac.txt",
+      "cacheHash": "7beae5d8fe2e49b18e8c068c92e70c00df5f11ac7b9d63a225c69b46c36c6809"
+    },
+    {
+      "id": "chum2003-lo-ransac",
+      "cacheFile": "docs/papers/.cache/chum2003-lo-ransac.pdf",
+      "cacheHash": "0a37d34cd1203968e42978296f611139d695abee0c339679b5c9ee396a24fce7"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 29,
-    "derived": 4,
-    "mismatch": 3,
-    "not-in-source": 5,
-    "unverifiable": 1
+    "match": 36,
+    "derived": 6,
+    "mismatch": 0,
+    "not-in-source": 1,
+    "unverifiable": 0
   },
   "matches": [
     {
@@ -122,6 +126,14 @@
       "claim": "k = log(1 − p) / log(1 − w^s)",
       "sourceQuote": "k = [log(1 - z)]/[log(1 - b)].",
       "sourceLocator": "§II.B, p.384 (b = w^n)",
+      "sourceId": "fischler1981-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Iteration count k = log(1 − p)/log(1 − w^s) derived from (1 − w^s)^k = 1 − p (§II.B). / 'Derived in §II.B from (1 − w^s)^k = 1 − p, the probability that all k samples are contaminated.'",
+      "sourceQuote": "k = [log(1 - z)]/[log(1 - b)].",
+      "sourceLocator": "§II.B, p.384 (PDF page 4 shows '(1 − b)^k = (1 − z), k = [log(1 − z)]/[log(1 − b)]', b = w^n)",
       "sourceId": "fischler1981-ransac",
       "quoteVerified": true
     },
@@ -198,6 +210,22 @@
       "quoteVerified": true
     },
     {
+      "id": "c025",
+      "claim": "High variance of the trial count: SD(k) ≈ E[k]",
+      "sourceQuote": "then E ( k ) -- 16 and S D ( k ) --- 15.5. This means that one",
+      "sourceLocator": "§II.B, p.384",
+      "sourceId": "fischler1981-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Fischler and Bolles suggest 2–3× E[k] trials (2.3× for p = 0.90, 3.0× for p = 0.95)",
+      "sourceQuote": "might want to try two or three times the expected n u m b e r",
+      "sourceLocator": "§II.B, p.384; also 'z = 0.90 and w\" << 1, then k ~ 2.3E(k); if z = 0.95 a n d' / 'w\" << 1, then k ~ 3.0E(k).'",
+      "sourceId": "fischler1981-ransac",
+      "quoteVerified": true
+    },
+    {
       "id": "c028",
       "claim": "Founding application: the Location Determination Problem — recovering camera pose from aerial-image landmark correspondences (§IV).",
       "sourceQuote": "application of RANSAC to the Location Determination",
@@ -210,6 +238,14 @@
       "claim": "w ∈ {0.8, 0.6}",
       "sourceQuote": "probability of a good correspondence was 0.8, and in the",
       "sourceLocator": "§IV.D (50 synthetic LDPs), Table I, p.390",
+      "sourceId": "fischler1981-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "final standard deviations of the camera parameters X: 0.1 ft, Y: 6.4 ft, Z: 2.1 ft, Heading: 0.01°, Pitch: 0.10°, Roll: 0.12°",
+      "sourceQuote": "least-squares fit. The final standard deviations about the",
+      "sourceLocator": "§IV.E, p.390 ('camera parameters were as follows: X: 0.1 ft Heading: 0.01 ° / Y: 6.4 ft Pitch: 0. l0 ° / Z: 2.1 ft Roll: 0.12 °')",
       "sourceId": "fischler1981-ransac",
       "quoteVerified": true
     },
@@ -256,33 +292,57 @@
     {
       "id": "c038",
       "claim": "relations: extended_by lo-ransac (confidence high)",
-      "sourceQuote": "In [48], an algorithm for Locally Optimized RANSAC (Lo-",
-      "sourceLocator": "USAC §3.5.1, p.2029",
-      "sourceId": "raguram2013-usac",
+      "sourceQuote": "A new enhancement of RANSAC, the locally optimized RANSAC (LO - RANSAC), is intro-",
+      "sourceLocator": "Chum et al. 2003, Abstract; §1 cites 'RANSAC algorithm introduced by Fishler and Bolles in 1981 [3]'",
+      "sourceId": "chum2003-lo-ransac",
       "quoteVerified": true
     },
     {
       "id": "c039",
       "claim": "LO-RANSAC adds a local-optimization step whenever a new best hypothesis is found",
-      "sourceQuote": "the algorithm, using the current best solution as the starting",
-      "sourceLocator": "USAC §3.5.1, p.2029",
-      "sourceId": "raguram2013-usac",
+      "sourceQuote": "step is carried out only if a new maximum in the number of inliers from the current",
+      "sourceLocator": "Chum et al. 2003, §2 and Algorithm 1 step 4 ('If new maximum has occurred ... run local optimiza-')",
+      "sourceId": "chum2003-lo-ransac",
       "quoteVerified": true
     },
     {
       "id": "c040",
       "claim": "correcting the implicit assumption that a minimal-sample model already matches all inliers",
-      "sourceQuote": "(3) that a model generated from an all-inlier sample",
-      "sourceLocator": "USAC §3 item 1, p.2025 ('will be \"perfect,\" resulting in all inliers being found')",
-      "sourceId": "raguram2013-usac",
+      "sourceQuote": "ters computed from an outlier-free sample is consistent with all inliers. The assumption",
+      "sourceLocator": "Chum et al. 2003, Abstract ('it makes the above-mentioned assumption valid')",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "it makes no new assumptions about the data",
+      "sourceQuote": "rarely holds in practice. The locally optimized RANSAC makes no new assumptions",
+      "sourceLocator": "Chum et al. 2003, Abstract",
+      "sourceId": "chum2003-lo-ransac",
       "quoteVerified": true
     },
     {
       "id": "c042",
       "claim": "reaches the same termination guarantee in roughly two to three times fewer samples",
-      "sourceQuote": "RANSAC by a factor of 2-3, bringing it to agreement with",
-      "sourceLocator": "USAC §3.5.1, p.2029",
-      "sourceId": "raguram2013-usac",
+      "sourceQuote": "RANSAC exceeds this limit 2.5 – 3.3 times. In Figure 2 the histograms of the sizes of",
+      "sourceLocator": "Chum et al. 2003, §4 and Table 2; Abstract 'the speed-up achieved is two to three fold'",
+      "sourceId": "chum2003-lo-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "If |I*| ≥ t, return θ* and I*; otherwise return the largest set found or report failure.",
+      "sourceQuote": "model with the largest consensus set found, or terminate in failure.",
+      "sourceLocator": "§II formal statement, p.383 ('no consensus set with t or more members has been found, either solve the'); §IV.A step (6)",
+      "sourceId": "fischler1981-ransac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "The geometric-series identity gives the expected value and standard deviation of the trial count",
+      "sourceQuote": "but (using the geometric series identity and two differ-",
+      "sourceLocator": "§II.B, p.384 (also 'A n identity for the sum o f a geometric series is' before E(k) = 1/b = w^-n)",
+      "sourceId": "fischler1981-ransac",
       "quoteVerified": true
     }
   ],
@@ -306,6 +366,15 @@
       "note": "Source formula yields non-integer values (35.7); rounding up to an integer trial count is the correct way to keep the probability ≥ p ('at least k selections')."
     },
     {
+      "id": "c020",
+      "claim": "Complexity: O(k · (c_fit + N · c_res)) (derived here, not stated in the paper), where c_fit is the cost of one model instantiation and c_res the cost of one residual evaluation.",
+      "sourceQuote": "model M1 to determine the subset SI* of points in P that are within",
+      "sourceLocator": "§II formal statement, p.383",
+      "sourceId": "fischler1981-ransac",
+      "quoteVerified": true,
+      "note": "Check: each of k trials instantiates one model from a minimal subset (c_fit) and tests all N points of P for consistency (N·c_res), so the total is k·(c_fit + N·c_res); an upper bound when early termination at t fires. Correct, and now labelled as page-derived."
+    },
+    {
       "id": "c021",
       "claim": "halving w with s = 4 raises E[k] from 16 to 256 (§II.B)",
       "sourceQuote": "0.5 2.0 4.0 8.0 16 32 64",
@@ -322,93 +391,18 @@
       "sourceId": "fischler1981-ransac",
       "quoteVerified": true,
       "note": "Check: with k = E(k) = 1/b, success = 1 − (1 − b)^{1/b} → 1 − e^{-1} = 0.632 as b → 0 (for b = 1/16: 0.644). Equivalently log(1/(1−z)) = 1 ⇒ z = 0.632. Correct. It follows from the k formula, not from SD ≈ E as the bullet's 'so' implies."
+    },
+    {
+      "id": "c045",
+      "claim": "higher p needs more, k ≈ ln(1/(1−p)) E[k]",
+      "sourceQuote": "z = 0.90 and w\" << 1, then k ~ 2.3E(k); if z = 0.95 a n d",
+      "sourceLocator": "§II.B, p.384 (PDF prints 'k ≈ log(1 − z)E(k)')",
+      "sourceId": "fischler1981-ransac",
+      "quoteVerified": true,
+      "note": "Check: k = log(1−z)/log(1−b) ≈ −log(1−z)/b = ln(1/(1−z))·E(k) for b << 1; ln 10 = 2.30, ln 20 = 3.00, matching the source's 2.3 and 3.0. The PDF prints 'log(1 − z)E(k)', dropping the minus sign; the page's form is the correct one. Omits the w^s << 1 condition, which the bullet states earlier."
     }
   ],
   "findings": [
-    {
-      "id": "c010",
-      "claim": "Iteration count k = log(1 − p)/log(1 − w^s) derived from the geometric-series identity (§II.B). / 'Derived in §II.B from the geometric-series identity.'",
-      "location": "frontmatter sources.notes; :::definition[Iteration count] line after the display equation",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "k = [log(1 - z)]/[log(1 - b)].",
-      "sourceLocator": "§II.B, p.384 (PDF page 4: '(1 − b)^k = (1 − z), k = [log(1 − z)]/[log(1 − b)]')",
-      "sourceId": "fischler1981-ransac",
-      "quoteVerified": true,
-      "note": "Page says k follows from the geometric-series identity. Source derives k from (1 − b)^k = (1 − z), the probability that all k samples are contaminated; the geometric-series identity ('A n identity for the sum o f a geometric series is') is used to derive E(k) = w^-n and SD(k), not k.",
-      "proposedFix": "Say k follows from (1 − w^s)^k = 1 − p; the geometric-series identity gives E[k] and SD(k).",
-      "resolution": null
-    },
-    {
-      "id": "c020",
-      "claim": "Complexity: O(k · N · c_model), where c_model is the cost of one model instantiation plus N residual evaluations.",
-      "location": "Remarks bullet 1",
-      "verdict": "not-in-source",
-      "category": "derivation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No complexity statement in the source. Also internally inconsistent: if c_model already includes N residual evaluations, k·c_model is the total and multiplying again by N double-counts. Correct form is O(k·(c_fit + N·c_res)).",
-      "proposedFix": "Write O(k·(c_fit + N·c_res)) and present it as a page-derived statement.",
-      "resolution": null
-    },
-    {
-      "id": "c023",
-      "claim": "E[k] = 625 is impractical without guided sampling.",
-      "location": "Remarks bullet 2",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Editorial judgement; the source neither calls 625 trials impractical nor mentions guided sampling (it only suggests a deterministic selection 'if there is a problem related rationale').",
-      "proposedFix": "Drop or mark as editorial; 625 minimal-sample trials is cheap for many models.",
-      "resolution": null
-    },
-    {
-      "id": "c025",
-      "claim": "Fat-tailed convergence",
-      "location": "Remarks bullet 3",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The source does not use the term. The trial count is geometric (source's E(k) series), which has an exponentially decaying, i.e. light, tail; SD ≈ mean does not make it fat-tailed.",
-      "proposedFix": "Replace 'Fat-tailed convergence' with e.g. 'High variance of the trial count'.",
-      "resolution": null
-    },
-    {
-      "id": "c027",
-      "claim": "Production budgets 3–5× E[k] trials.",
-      "location": "Remarks bullet 3",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "might want to try two or three times the expected n u m b e r",
-      "sourceLocator": "§II.B, p.384; also 'z = 0.90 ... k ~ 2.3E(k); if z = 0.95 ... k ~ 3.0E(k)'",
-      "sourceId": "fischler1981-ransac",
-      "quoteVerified": true,
-      "note": "Page (in a bullet citing §II.B) gives 3–5× E[k]; the source recommends two or three times E(k) (2.3× for 90%, 3.0× for 95% assurance). 5× corresponds to z ≈ 0.993, a value the source does not give.",
-      "proposedFix": "Fischler and Bolles suggest 2–3× E[k] (2.3× for p = 0.90, 3.0× for p = 0.95); higher p needs more (k ≈ ln(1/(1−p))·E[k]).",
-      "resolution": null
-    },
-    {
-      "id": "c030",
-      "claim": "achieved accuracy X: 0.1 ft, Y: 6.4 ft, Z: 2.1 ft, Heading: 0.01°, Pitch: 0.10°, Roll: 0.12°",
-      "location": "Remarks bullet 4",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "least-squares fit. The final standard deviations about the",
-      "sourceLocator": "§IV.E, p.390",
-      "sourceId": "fischler1981-ransac",
-      "quoteVerified": true,
-      "note": "Numbers match ('X: 0.1 ft Heading: 0.01 °', 'Z: 2.1 ft Roll: 0.12 °'; Pitch OCR'd as '0. l0 °'), but the source reports them as final standard deviations of the camera parameters from the least-squares fit, not achieved accuracy against ground truth.",
-      "proposedFix": "Replace 'achieved accuracy' with 'final standard deviations of the camera parameters'.",
-      "resolution": null
-    },
     {
       "id": "c032",
       "claim": "See ransac for the four design axes — sampling, verification, local optimisation, threshold treatment — that organise the modern RANSAC family.",
@@ -422,47 +416,8 @@
       "note": "Editorial taxonomy; the ransac page has no primary source. USAC's Fig. 1 decomposes RANSAC into more stages (prefiltering, sampling, model generation, verification, degeneracy, local optimisation); threshold treatment is MAGSAC's axis. Low stakes pointer.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c037",
-      "claim": "caution: — orthogonal axis to USAC's framework refactor",
-      "location": "frontmatter relations[1].caution",
-      "verdict": "not-in-source",
-      "category": "relation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Editorial comparison not stated in either source. USAC describes itself as a framework that extends RANSAC with modules (not a 'refactor'), and its Section 3.5.2 discusses threshold/error-propagation issues, so 'orthogonal' is debatable.",
-      "proposedFix": "Keep only 'MAGSAC marginalises the noise scale (threshold) rather than fixing it'.",
-      "resolution": null
-    },
-    {
-      "id": "c041",
-      "claim": "it makes no new assumptions about the data",
-      "location": "Remarks bullet 6",
-      "verdict": "unverifiable",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "chum2003-lo-ransac",
-      "quoteVerified": null,
-      "note": "Not stated in USAC or MAGSAC; LO-RANSAC's own source chum2003-lo-ransac has no cache (.txt/.pdf missing). Needed: `bun run papers:fetch chum2003-lo-ransac` and re-check.",
-      "proposedFix": null,
-      "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The source's RANSAC can fail: if no consensus set reaches t within the trial budget it either uses the largest set or terminates in failure (RANSAC/LD fails if the largest set has fewer than six members). The page's Procedure and code always return the best hypothesis, so a reader is not told RANSAC can report failure.",
-      "location": "Procedure step 5; # Implementation",
-      "sourceQuote": "model with the largest consensus set found, or terminate in failure.",
-      "sourceLocator": "§II formal statement, p.383; §IV.A step (6)",
-      "sourceId": "fischler1981-ransac",
-      "proposedFix": "Step 5: return θ*, I* if |I*| ≥ t, else either return the largest set or report failure.",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 1, rubric v2"
+  "omissions": [],
+  "runNote": "batch 1, after fixes (targeted re-verification)"
 }

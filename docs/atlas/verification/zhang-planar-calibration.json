@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "1d2698e9f05a12f3b34a89c614b53afd9d5576c18882db2400fc47b7d81199db",
+  "pageHash": "c1ac9864033b962ba08150ee208b1318ec8794ba5e871ee5265a910b4f6a12f6",
   "sources": [
     {
       "id": "zhang2000-flexible",
@@ -69,18 +69,22 @@
     },
     {
       "id": "kannala2006-generic",
-      "cacheFile": null,
-      "cacheHash": null,
-      "reason": "no cache file present (expected docs/papers/.cache/kannala2006-generic.txt, docs/papers/.cache/kannala2006-generic.pdf); missing_cache: Related source for kannala-brandt-model has no .txt or .pdf cache. The feeds_into relation and the Kannala remark are unverifiable."
+      "cacheFile": "docs/papers/.cache/kannala2006-generic.txt",
+      "cacheHash": "3b34ad7516477e0d6405fb9718c8e507871ab81d773ee51f7cd2a1ac00c7e7f8"
+    },
+    {
+      "id": "kannala2006-generic",
+      "cacheFile": "docs/papers/.cache/kannala2006-generic.pdf",
+      "cacheHash": "d864ba8ac007577ddf0ddb504ba0de52dc64e83e3ec9243f2066fc5620695f4d"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 46,
-    "derived": 2,
-    "mismatch": 6,
-    "not-in-source": 5,
-    "unverifiable": 3
+    "match": 56,
+    "derived": 5,
+    "mismatch": 0,
+    "not-in-source": 1,
+    "unverifiable": 1
   },
   "matches": [
     {
@@ -356,6 +360,30 @@
       "quoteVerified": true
     },
     {
+      "id": "c039",
+      "claim": "The full CCS framework reduces real-data reprojection error from 0.45 px (STD 0.10) for a Matlab Zhang implementation to 0.37 px (STD 0.02) on a HIKROBOT 1440×1080 sensor (Table II)",
+      "sourceQuote": "RPE       0.37        0.45         0.47",
+      "sourceLocator": "Table II; §IV-B",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Kannala–Brandt reuses this page's homography-based initialise-then-refine structure — linear homography estimation, SVD-orthogonalised extrinsics, nonlinear refinement — adapted to a spherical back-projection and polynomial radial model",
+      "sourceQuote": "orthogonal matrices in the sense of Frobenius norm [4] and use them as initial guess for each",
+      "sourceLocator": "Kannala-Brandt §IV-A, Steps 2-4; ref [4] = Zhang TPAMI 22(11)",
+      "sourceId": "kannala2006-generic",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "relations: feeds_into kannala-brandt-model (high); caution 'Kannala–Brandt reuses Zhang's homography-initialise-then-refine calibration structure with a spherical back-projection.'",
+      "sourceQuote": "orthogonal matrices in the sense of Frobenius norm [4] and use them as initial guess for each",
+      "sourceLocator": "Kannala-Brandt §IV-A Step 3; ref [4]",
+      "sourceId": "kannala2006-generic",
+      "quoteVerified": true
+    },
+    {
       "id": "c042",
       "claim": "relations: parallel_foundation_with sturm-plane-based-calibration (high)",
       "sourceQuote": "where hi is the ith column of H. These are our basic calibration equations.",
@@ -365,7 +393,7 @@
     },
     {
       "id": "c044",
-      "claim": "caution: 'Sturm-Maybank remains theoretically broader on singularity analysis'",
+      "claim": "caution: 'Sturm-Maybank remains theoretically broader on singularity analysis.'",
       "sourceQuote": "and it is easy to incorporate known values of intrinsic parameters. For some minimal cases, we describe all singularities,",
       "sourceLocator": "Sturm-Maybank Abstract",
       "sourceId": "sturm2003-plane-based",
@@ -377,6 +405,14 @@
       "sourceQuote": "IEEE Conference on Computer Vision and Pattern Recognition (CVPR ’99), Jun 1999",
       "sourceLocator": "HAL cover page",
       "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Zhang (technical report December 1998; TPAMI 2000)",
+      "sourceQuote": "December 2, 1998",
+      "sourceLocator": "MSR-TR-98-71 title page",
+      "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
@@ -412,6 +448,22 @@
       "quoteVerified": true
     },
     {
+      "id": "c052",
+      "claim": "Table: Zhang singularity catalogue 'explicit but limited (§4: pure translation; Proposition 1, parallel planes)'",
+      "sourceQuote": "particular, if a plane undergoes a pure translation, then R2 = R1 and image 2 is not helpful for",
+      "sourceLocator": "Zhang §4; Proposition 1",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Table: Sturm-Maybank singularity catalogue 'exhaustive for one- and two-plane cases (Tables 1-2)'",
+      "sourceQuote": "All singularities for one- and two-plane calibration and for different levels of prior knowledge are described in tables",
+      "sourceLocator": "Sturm-Maybank §5; Tables 1-2",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
       "id": "c055",
       "claim": "Table: Sturm-Maybank end-to-end pipeline no (linear IAC step only; downstream refinement deferred)",
       "sourceQuote": "Naturally, the solution may be optimized subsequently using non linear least squares techniques.",
@@ -424,6 +476,14 @@
       "claim": "Choose Sturm-Maybank when the camera intrinsics vary per view (zooming or focusing camera)",
       "sourceQuote": "rameters have changed with respect to the preceding view (e.g. due to zooming), we just have to introduce additional",
       "sourceLocator": "Sturm-Maybank §4.2",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Choose Sturm-Maybank when you want the systematic singularity tables, which build on the same circular-point framing that Zhang §2.4 uses to explain the parallel-plane degeneracy",
+      "sourceQuote": "conic that satisfies the calibration equations (4), contains the projections of the circular points of the calibration planes.",
+      "sourceLocator": "Sturm-Maybank §5; Zhang §2.4 and §4",
       "sourceId": "sturm2003-plane-based",
       "quoteVerified": true
     },
@@ -450,9 +510,42 @@
       "sourceLocator": "Weng p.965 header",
       "sourceId": "weng1992-camera",
       "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "The figures are for the full CCS framework (learned distortion correction, UNet corner detection, view-level RANSAC); no ablation isolates the RANSAC step.",
+      "sourceQuote": "correction part are evaluated respectively where",
+      "sourceLocator": "§V Conclusions; §IV-C/D, Tables III-IV",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Table row 'Skew': Zhang estimates gamma; Sturm-Maybank fixed to zero (rectangular pixels)",
+      "sourceQuote": "homographies. As mentioned previously, we consider pixels to be rectangular, and thus the IAC has the following form",
+      "sourceLocator": "Sturm-Maybank §3; Zhang Appendix B",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "the pixel-domain form below is derived assuming gamma = 0; in general, apply distortion in normalised coordinates, then map through A",
+      "sourceQuote": "same as the principal point. From∗ ŭ = u0 + αx̆ + γ y̆ and v̆ = v0 + β y̆ and assuming γ = 0, we have",
+      "sourceLocator": "§3.3, before Eq. 11",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
     }
   ],
   "derived": [
+    {
+      "id": "c025",
+      "claim": "homography fit O(N) in the number of correspondences; the residual and Jacobian evaluation in each LM iteration is O(n·m) in the image count n and target-point count m",
+      "sourceQuote": "where m̆(A, k1, k2, Ri , ti , Mj ) is the projection of point Mj in image i according to equation (2),",
+      "sourceLocator": "§3.3, Eq. 14",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true,
+      "note": "No source states a complexity; the page deduces it from the objective. Check: Eq. 14 has 2nm residuals, and each depends only on the 7 shared parameters plus its own view's 6. Counting Jacobian non-zeros, evaluation is O(nm). The homography DLT (Appendix A, 2N×9 system) is O(N) for a fixed width. Both are correct. The fix scoped the bound to residual and Jacobian evaluation, so it no longer claims the full dense LM step."
+    },
     {
       "id": "c027",
       "claim": "does not enforce positive definiteness of B; the recovered alpha, beta can turn imaginary under heavy noise",
@@ -470,23 +563,27 @@
       "sourceId": "zhang2022-learning-based",
       "quoteVerified": true,
       "note": "Correct: 0.10/0.02 = 5. The STD is that of RPE over 20 repeated calibrations."
+    },
+    {
+      "id": "c047",
+      "claim": "contemporaneous derivations ... Zhang's report predates Sturm-Maybank's CVPR paper (June 1999), so Zhang hosts this comparison under the 'older paper hosts' tiebreaker, and Zhang's page is also the more general in scope",
+      "sourceQuote": "December 2, 1998",
+      "sourceLocator": "MSR-TR-98-71 title page; Sturm-Maybank HAL cover ('Jun 1999')",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true,
+      "note": "The dates check: the TR (2 Dec 1998) predates CVPR (June 1999), and 'contemporaneous' is accurate. Caution on the hosting basis: the tiebreaker is applied on the TR date, but the registered primary source zhang2000-flexible has index year 2000 against 1999 for sturm2003-plane-based. By registered years Sturm-Maybank is older and would host. This is a policy call for the owner (the fixer's log flags it too), not a source error."
+    },
+    {
+      "id": "c054",
+      "claim": "Table: closed-form K extraction Zhang Appendix B vs Sturm-Maybank Eq. 5 (equivalent under zero skew)",
+      "sourceQuote": "homographies. As mentioned previously, we consider pixels to be rectangular, and thus the IAC has the following form",
+      "sourceLocator": "Sturm-Maybank §3, Eqs. 3 and 5; Zhang Appendix B",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true,
+      "note": "Check: with B12 = 0, Zhang's Appendix B gives gamma = 0 and leaves alpha, beta, u0, v0 as functions of the remaining IAC entries. That is the same parameter set Sturm-Maybank Eq. 5 extracts from a zero-skew omega. Equivalence under zero skew is correct."
     }
   ],
   "findings": [
-    {
-      "id": "c025",
-      "claim": "homography fit O(N) in the number of correspondences; LM refinement is O(n·m) per iteration",
-      "location": "# Remarks, complexity",
-      "verdict": "not-in-source",
-      "category": "figure",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No source gives complexity. O(n·m) covers only residual/Jacobian evaluation; a dense LM step over 7+6n parameters costs more (normal-equation build/solve). The source does say LM takes '3 to 5 iterations to converge' (§5).",
-      "proposedFix": "Qualify as per-iteration residual/Jacobian cost, or remove.",
-      "resolution": null
-    },
     {
       "id": "c033",
       "claim": "Generalises Tsai 1987: the planar method recovers everything Tsai recovers from a 3D fixture",
@@ -499,160 +596,6 @@
       "quoteVerified": null,
       "note": "Tsai's cache is text-empty, so it cannot be grepped. PDF p.1 lists what Tsai computes: external position and orientation, effective focal length, radial lens distortion and image scanning parameters. Whether each of these is covered by Zhang's parameters is an inference. Zhang's TR cites Tsai only for the precisely-known-translation setup and never claims to generalise it. Confirming this needs Tsai's full method section (image centre and the coplanar variant).",
       "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c039",
-      "claim": "The CCS RANSAC extension reduces real-data reprojection error from 0.45 px ... to 0.37 px ... attributed to the view-selection step",
-      "location": "# Remarks",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "bration framework containing three parts: distortion",
-      "sourceLocator": "§V Conclusions; Table II",
-      "sourceId": "zhang2022-learning-based",
-      "quoteVerified": true,
-      "note": "The page credits the RANSAC/view-selection step alone. In Table II, 'Ours' is the full framework (learned distortion correction + UNet corner detection + view-level RANSAC) compared against the Matlab toolbox, and no ablation isolates the RANSAC step. The source credits stability to 'the robust parameter estimation' only qualitatively (§IV-B, for synthetic Table I).",
-      "proposedFix": "Attribute the Table II numbers to the full CCS framework, not to the RANSAC step.",
-      "resolution": null
-    },
-    {
-      "id": "c040",
-      "claim": "Kannala–Brandt reuses this page's homography-based initialise-then-refine structure — linear homography estimation, SVD-orthogonalised extrinsics, nonlinear refinement — adapted to a spherical back-projection and polynomial radial model",
-      "location": "# Remarks",
-      "verdict": "unverifiable",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "kannala2006-generic",
-      "quoteVerified": null,
-      "note": "The related source kannala2006-generic has no cache (MISSING .txt/.pdf), and Zhang's source predates it. Checking this needs: bun run papers:fetch kannala2006-generic.",
-      "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c041",
-      "claim": "relations: feeds_into kannala-brandt-model (high); caution 'Kannala–Brandt reuses Zhang's homography-initialise-then-refine calibration structure with a spherical back-projection.'",
-      "location": "frontmatter relations[1]",
-      "verdict": "unverifiable",
-      "category": "relation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "kannala2006-generic",
-      "quoteVerified": null,
-      "note": "The target's primary source has no cache. Chronology (2000 <= 2006) is consistent with the index years, but the build-on claim cannot be checked against Kannala 2006.",
-      "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c043",
-      "claim": "caution: 'Zhang became the practical industry standard'",
-      "location": "frontmatter relations[0].caution",
-      "verdict": "not-in-source",
-      "category": "relation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No listed source states industry adoption.",
-      "proposedFix": "Cite a source or soften.",
-      "resolution": null
-    },
-    {
-      "id": "c046",
-      "claim": "Zhang (ICCV 1999 / TPAMI 2000)",
-      "location": "## When to choose Zhang over Sturm-Maybank",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No cache mentions ICCV 1999. TPAMI vol. 22 (2000) is supported by zhang2022's reference list ('vol. 22, pp. 1330 – 1334, 12 2000'), but the cached Zhang document is MSR-TR-98-71.",
-      "proposedFix": "Cite ICCV 1999 from a registered source or drop it.",
-      "resolution": null
-    },
-    {
-      "id": "c047",
-      "claim": "concurrent derivations ... Neither paper predates the other ... Per the 'same year → more general scope' tiebreaker, Zhang hosts",
-      "location": "## When to choose Zhang over Sturm-Maybank",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "December 2, 1998",
-      "sourceLocator": "MSR-TR-98-71 title page",
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": true,
-      "note": "The cached Zhang TR is dated 2 Dec 1998 and Sturm-Maybank is CVPR June 1999, so Zhang's TR predates it. Zhang's TPAMI (2000) postdates it, and the index years are 2000 vs 1999. 'Same year' and 'neither predates' do not hold under any of these dates. Zhang still hosts under 'older paper hosts' if the TR date counts.",
-      "proposedFix": "Say 'contemporaneous (Zhang TR Dec 1998 / Sturm-Maybank CVPR Jun 1999)' and restate the tiebreaker basis.",
-      "resolution": null
-    },
-    {
-      "id": "c052",
-      "claim": "Table: Zhang singularity catalogue 'implicit (\"parallel orientations are degenerate\")'",
-      "location": "comparison table",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "Proposition 1. If the model plane at the second position is parallel to its first position, then the second",
-      "sourceLocator": "Zhang §4",
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": true,
-      "note": "Zhang §4 gives an explicit Proposition 1 with proof, plus the pure-translation case. It is not implicit, and the quoted phrase is not verbatim in the source. It is less exhaustive than Sturm-Maybank's tables.",
-      "proposedFix": "Use 'explicit but limited (§4: pure translation; Proposition 1, parallel planes)'.",
-      "resolution": null
-    },
-    {
-      "id": "c053",
-      "claim": "Table: Sturm-Maybank singularity catalogue exhaustive (Tables 1 and 2 enumerate every singular plane configuration)",
-      "location": "comparison table",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "All singularities for one- and two-plane calibration and for different levels of prior knowledge are described in tables",
-      "sourceLocator": "Sturm-Maybank §5",
-      "sourceId": "sturm2003-plane-based",
-      "quoteVerified": true,
-      "note": "The tables cover one- and two-plane calibration only ('For some minimal cases, we describe all singularities'), not every configuration.",
-      "proposedFix": "Use 'exhaustive for one- and two-plane cases (Tables 1-2)'.",
-      "resolution": null
-    },
-    {
-      "id": "c054",
-      "claim": "Table: closed-form K extraction Zhang Appendix B vs Sturm-Maybank Eq. 5 (algebraically equivalent)",
-      "location": "comparison table",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "homographies. As mentioned previously, we consider pixels to be rectangular, and thus the IAC has the following form",
-      "sourceLocator": "Sturm-Maybank §3, Eqs. 3 and 5",
-      "sourceId": "sturm2003-plane-based",
-      "quoteVerified": true,
-      "note": "Sturm-Maybank Eq. 5 extracts (tau, u0, v0, f) from a zero-skew omega. Zhang's Appendix B extracts five parameters including the skew gamma. The two are equivalent only when gamma = 0.",
-      "proposedFix": "Use 'Eq. 5 (equivalent under zero skew)'.",
-      "resolution": null
-    },
-    {
-      "id": "c056",
-      "claim": "Zhang's page is the practical end-to-end recipe used by OpenCV, MATLAB, and Kalibr",
-      "location": "## When to choose ...",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No listed source states library adoption.",
-      "proposedFix": "Cite or remove.",
-      "resolution": null
-    },
-    {
-      "id": "c058",
-      "claim": "Choose Sturm-Maybank when you want the cleaner geometric framing via circular-point projections to the IAC",
-      "location": "## When to choose ...",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "The result is self-evident because parallel planes intersect with the plane at infinity at the same",
-      "sourceLocator": "Zhang §2.4 and §4",
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": true,
-      "note": "The page implies circular-point framing sets Sturm-Maybank apart. Zhang §2.4 derives Eq. 3-4 from the circular points on the IAC and uses them to explain the §4 degeneracy. The real difference is Sturm-Maybank's systematic use of it for the singularity tables.",
-      "proposedFix": "Credit both and keep only the singularity-table advantage.",
       "resolution": null
     },
     {
@@ -670,27 +613,6 @@
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The pixel-domain distortion form (Eq. 11-12) is derived assuming zero skew. The page applies it in the LM step with a full five-parameter A (including gamma) and does not say so.",
-      "location": "Algorithm step 7, distortion equation",
-      "sourceQuote": "and assuming γ = 0, we have",
-      "sourceLocator": "§3.3, before Eq. 11",
-      "sourceId": "zhang2000-flexible",
-      "proposedFix": "Add 'derived assuming gamma = 0; in general apply distortion in normalised coordinates, then map through A'.",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "The comparison table never says that Sturm-Maybank assume zero skew (rectangular pixels), while Zhang estimates gamma. The rows 'identical content' and 'algebraically equivalent' hide this difference in parameterisation.",
-      "location": "## When to choose Zhang over Sturm-Maybank, table",
-      "sourceQuote": "homographies. As mentioned previously, we consider pixels to be rectangular, and thus the IAC has the following form",
-      "sourceLocator": "Sturm-Maybank §3",
-      "sourceId": "sturm2003-plane-based",
-      "proposedFix": "Add a 'Skew' row: Zhang estimates gamma; Sturm-Maybank fix s = 0.",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 1, rubric v2"
+  "omissions": [],
+  "runNote": "batch 1, after fixes (targeted re-verification)"
 }

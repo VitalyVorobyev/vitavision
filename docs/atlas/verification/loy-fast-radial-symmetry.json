@@ -3,19 +3,19 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "0a8f4750f776c789134d9b071b7ddb6820582411467bd7c7c3c6005f4f34ae1b",
+  "pageHash": "96ed78dc5743cbd34d877cf3b36f9bc368270fc73f6a42203c50000492a5d22a",
   "sources": [
     {
       "id": "loy2003-frst",
       "cacheFile": "docs/papers/.cache/loy2003-frst.txt",
       "cacheHash": "321f1dfae84a38e5d818c45d66a2b7a3da949112bb194fd1647d0837ab1a1010",
-      "reason": "source_version_mismatch: Cache (.txt and .pdf) is the ECCV 2002 conference paper 'A Fast Radial Symmetry Transform for Detecting Points of Interest'; the index entry and page References cite IEEE TPAMI 25(8), 2003. All claims were judged against the ECCV text. Ni 2012's summary indicates the TPAMI formulation differs (k_n normalisation)."
+      "reason": "source_version_mismatch: Cache (.txt and .pdf) is the ECCV 2002 conference paper 'A Fast Radial Symmetry Transform for Detecting Points of Interest'; the index entry and page References cite IEEE TPAMI 25(8), 2003. All claims were judged against the ECCV text. Ni 2012's summary indicates the TPAMI formulation differs (k_n normalisation). The page now discloses (Algorithm :::note) that its equations follow the ECCV version and that TPAMI uses k_n scaling/clipping per Ni 2012; the TPAMI text is still not cached."
     },
     {
       "id": "loy2003-frst",
       "cacheFile": "docs/papers/.cache/loy2003-frst.pdf",
       "cacheHash": "cff858802fb3d2f52e5a798b2c86eaacaf6db8c68c8fb669e7f5647136860b28",
-      "reason": "source_version_mismatch: Cache (.txt and .pdf) is the ECCV 2002 conference paper 'A Fast Radial Symmetry Transform for Detecting Points of Interest'; the index entry and page References cite IEEE TPAMI 25(8), 2003. All claims were judged against the ECCV text. Ni 2012's summary indicates the TPAMI formulation differs (k_n normalisation)."
+      "reason": "source_version_mismatch: Cache (.txt and .pdf) is the ECCV 2002 conference paper 'A Fast Radial Symmetry Transform for Detecting Points of Interest'; the index entry and page References cite IEEE TPAMI 25(8), 2003. All claims were judged against the ECCV text. Ni 2012's summary indicates the TPAMI formulation differs (k_n normalisation). The page now discloses (Algorithm :::note) that its equations follow the ECCV version and that TPAMI uses k_n scaling/clipping per Ni 2012; the TPAMI text is still not cached."
     },
     {
       "id": "ni2012-gfrs",
@@ -30,10 +30,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 26,
-    "derived": 2,
-    "mismatch": 4,
-    "not-in-source": 8,
+    "match": 31,
+    "derived": 6,
+    "mismatch": 0,
+    "not-in-source": 5,
     "unverifiable": 0
   },
   "matches": [
@@ -66,6 +66,14 @@
       "claim": "no neighbourhood convolution loops over pixel pairs / No pairwise pixel comparisons are performed",
       "sourceQuote": "without specifically considering neighbourhoods about each point, as did [6, 8],",
       "sourceLocator": "Sec. 4, final paragraphs",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Let α denote the radial strictness parameter",
+      "sourceQuote": "α is the radial strictness parameter, and An is a two-dimensional Gaussian.",
+      "sourceLocator": "Sec. 2, below Eq. (2)",
       "sourceId": "loy2003-frst",
       "quoteVerified": true
     },
@@ -199,7 +207,7 @@
     },
     {
       "id": "c028",
-      "claim": "α = 2 eliminates line responses while preserving circular-feature responses (frontmatter: α = 2 eliminates line responses)",
+      "claim": "a higher α attenuates line responses (α = 2 is suitable for most applications); frontmatter: 'α = 2 (suitable for most applications)'",
       "sourceQuote": "such as lines. A choice of α = 2 is suitable for most applications. Choosing a",
       "sourceLocator": "Sec. 3, Fig. 4 discussion",
       "sourceId": "loy2003-frst",
@@ -222,8 +230,24 @@
       "quoteVerified": true
     },
     {
+      "id": "c032",
+      "claim": "elongated structures produce diffuse responses — a higher α suppresses this bias; the paper reports that a higher α eliminates non-radially-symmetric features and finds α = 2 suitable for most applications",
+      "sourceQuote": "around the eyes. Note how a higher α eliminates non-radially symmetric features",
+      "sourceLocator": "Sec. 3, Fig. 4 discussion (α = 1, 2, 3)",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true
+    },
+    {
       "id": "c037",
       "claim": "Sparse subset {1, 3, 5} closely approximates the full-range {1,…,5} output (frontmatter: 'with negligible loss')",
+      "sourceQuote": "n from 1 to 5 (b) is closely approximated by combining only n = 1, 3 and 5 (c).",
+      "sourceLocator": "Sec. 3, Fig. 2",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "computing S over a representative sparse subset of radii (e.g. {1, 3, 5}) closely approximates the full-range output with 3 of 5 radii",
       "sourceQuote": "n from 1 to 5 (b) is closely approximated by combining only n = 1, 3 and 5 (c).",
       "sourceLocator": "Sec. 3, Fig. 2",
       "sourceId": "loy2003-frst",
@@ -244,17 +268,69 @@
       "sourceLocator": "Ni 2012 reference [1] ('August 2003', which is issue 8)",
       "sourceId": "ni2012-gfrs",
       "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Variants: to look only for dark (or only bright) regions, only the negatively- (or positively-) affected pixels need be considered, reducing computation (Table 1, 'Fast Dark')",
+      "sourceQuote": "try. To look exclusively for dark regions, only the negatively-affected pixels need",
+      "sourceLocator": "Sec. 3; Sec. 5 ('considered exclusively with an associated reduction in computation.'); Table 1 'Fast Dark' column",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "The equations here follow the ECCV 2002 version (max-normalised Õ_n, M̃_n). The TPAMI 2003 version, per Ni 2012's summary, instead scales by a per-radius factor k_n and clips O_n; it has not been checked against the TPAMI text.",
+      "sourceQuote": "the radial strictness parameter, and kn is a scaling fac-",
+      "sourceLocator": "Ni 2012 Sec. 2.1, Eqs. (4)-(5) (PDF p. 3: F_n = (M_n/k_n)(|Õ_n|/k_n)^α, Õ_n = O_n if O_n < k_n else k_n; 'kn is a scaling factor across different radii'); Ni ref. [1] = TPAMI 25, 2003",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true
     }
   ],
   "derived": [
     {
       "id": "c003",
-      "claim": "Summing contributions across all radii yields S at O(K · |N|) cost for a K-pixel image with |N| detection radii",
+      "claim": "Summing contributions across all radii yields S at O(K · |N|) cost (bounded radii) for a K-pixel image with |N| detection radii (summary and Complexity bullet: 'for bounded radii')",
       "sourceQuote": "very efficient, being of order O(KN ) when considering local radial symmetry in",
       "sourceLocator": "Sec. 1; Sec. 4 / Table 3",
       "sourceId": "loy2003-frst",
       "quoteVerified": true,
-      "note": "The paper's N is the neighbourhood size (all ranges 1..N), not the number of radii; the paper adds 'it is not necessary to calculate the new transform at all ranges 1..N, so the computational order can be further reduced'. Re-expressing as K·|N| for an arbitrary radius set is a reasonable reading (Ni 2012 also states 'linear in the size of the image (for each scale)'), provided the per-radius Gaussian cost is treated as bounded (see c027)."
+      "note": "The paper's N is the neighbourhood size (all ranges 1..N), not the number of radii; the paper adds 'it is not necessary to calculate the new transform at all ranges 1..N, so the computational order can be further reduced'. Re-expressing as K·|N| for an arbitrary radius set is a reasonable reading (Ni 2012 also states 'linear in the size of the image (for each scale)'), provided the per-radius Gaussian cost is treated as bounded (see c027). Round 2: the 'for bounded radii' qualifier now appears in the summary, Goal and Complexity bullet. This is correct: the per-radius Gaussian costs O(K·n) ≤ O(K·n_max), so the total is O(K·|N|) when n_max is bounded and O(K·Σn) otherwise."
+    },
+    {
+      "id": "c015",
+      "claim": "Rounding the continuous unit-gradient offset to the nearest integer pixel introduces a quantisation error of up to ≈ 0.71 pixels per vote (half a pixel per coordinate; derived here)",
+      "sourceQuote": "where ’round’ rounds each vector element to the nearest integer.",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true,
+      "note": "Check: per-element rounding error ≤ 0.5, so the Euclidean error ≤ √(0.5²+0.5²) = √2/2 ≈ 0.707 px; a supremum approached for large n (e.g. n = 5, n·ĝ ≈ (3.50, 3.57) gives 0.66 px), at most 0.41 px for n = 1. Bound correct and labelled as the page's own; the source states no bound. The 0.41 figure in Remarks (Scope) was removed. Round 2: the label now reads 'derived here'."
+    },
+    {
+      "id": "c026",
+      "claim": "One shared gradient pass, then per radius one vote-accumulation pass (O(K)) and one separable Gaussian convolution",
+      "sourceQuote": "gradient g at each point p from which a corresponding positively-affected pixel",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true,
+      "note": "Correct: g(p) does not depend on n, so one gradient pass serves all radii; each pixel casts at most two votes per radius, so the vote pass is O(K). Now consistent with Procedure step 1."
+    },
+    {
+      "id": "c027",
+      "claim": "separable Gaussian convolution (O(K·n), or O(K) for bounded n)",
+      "sourceQuote": "consistent effect over all gradient orientations, and it is separable so its convolu-",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true,
+      "note": "Correct: a separable n×n kernel costs 2n multiply-adds per pixel, O(K·n) per radius. The earlier tension with the unqualified O(K·|N|) headline is resolved: the headline now says 'for bounded radii' (see c003)."
+    },
+    {
+      "id": "c030",
+      "claim": "α = 1 reduces F_n to the plain product |Õ_n|·M̃_n (no exponentiation)",
+      "sourceQuote": "Fn (p) = ||Õn (p)||(α) M̃n (p),",
+      "sourceLocator": "Eq. (2) (PDF p. 3)",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true,
+      "note": "Correct: with α = 1, Eq. (2) is the pointwise product |Õ_n|·M̃_n. Consistent with the source's 'choosing α as 1 minimises the computation when determining Fn in Equation 2'."
     },
     {
       "id": "c033",
@@ -282,36 +358,8 @@
       "resolution": null
     },
     {
-      "id": "c007",
-      "claim": "Let α ≥ 1 denote the radial strictness parameter",
-      "location": "# Algorithm (definitions)",
-      "verdict": "not-in-source",
-      "category": "definition",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "loy2003-frst",
-      "quoteVerified": null,
-      "note": "The source names α the radial strictness parameter and illustrates α = 1, 2, 3 (Fig. 4), but states no lower bound. The name is in the source ('α is the radial strictness parameter'); the constraint α ≥ 1 is not.",
-      "proposedFix": "Drop the '≥ 1' bound or mark it as a practical convention.",
-      "resolution": null
-    },
-    {
-      "id": "c015",
-      "claim": "Rounding the continuous unit-gradient offset to the nearest integer pixel introduces a quantisation error of up to ≈ 0.41 pixels per vote at oblique gradient angles; (Remarks) rounding of p± limits intrinsic accuracy to ≈ 0.41 pixels",
-      "location": "# Algorithm, p± definition; # Remarks (Scope)",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "where ’round’ rounds each vector element to the nearest integer.",
-      "sourceLocator": "Sec. 2",
-      "sourceId": "loy2003-frst",
-      "quoteVerified": true,
-      "note": "The source gives no error bound. Derivation check: per-element rounding has error ≤ 0.5 per component, so the Euclidean bound is √2/2 ≈ 0.71 px, not 0.41. The value 0.41 = √2 − 1 is the error only for n = 1 at exactly 45° ((0.707,0.707) → (1,1)). Example: n = 5, g ∝ (0.70, 0.714) gives n·ĝ = (3.50, 3.57) → (4, 4), error ≈ 0.66 px. The stated bound is wrong in general.",
-      "proposedFix": "Replace with 'up to ≈ 0.71 px (half a pixel per coordinate)', or drop the figure; mark it as the page's own analysis.",
-      "resolution": null
-    },
-    {
       "id": "c024",
-      "claim": "Local maxima and minima of S are the detected points of interest",
+      "claim": "interest points are typically taken as local maxima and minima of S (Goal; Procedure output; step 4: 'Interest points are typically taken as local maxima (bright features) and local minima (dark features) of S')",
       "location": "# Goal; Procedure output and step 4",
       "verdict": "not-in-source",
       "category": "other",
@@ -319,69 +367,13 @@
       "sourceLocator": null,
       "sourceId": "loy2003-frst",
       "quoteVerified": null,
-      "note": "The cached paper presents S as an interest map and never states a local-extremum detection step for FRST (the 'identifying local maximums' remark in the Fig. 7 caption refers to Sela & Levine's method). It is a standard and plausible use, but it is not stated in the source.",
-      "proposedFix": "Phrase as the usual post-processing ('interest points are typically taken as extrema of S') rather than part of the paper's transform.",
-      "resolution": null
-    },
-    {
-      "id": "c026",
-      "claim": "Each radius requires one gradient pass, one vote-accumulation pass, and one Gaussian convolution",
-      "location": "# Remarks (Complexity)",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "loy2003-frst",
-      "quoteVerified": null,
-      "note": "Not in the source, and it contradicts the page's own Procedure, which computes the gradient once (step 1) outside the radius loop. The gradient is shared across radii.",
-      "proposedFix": "Say 'one shared gradient pass, then per radius one vote pass and one Gaussian convolution'.",
-      "resolution": null
-    },
-    {
-      "id": "c027",
-      "claim": "all three are O(K) with separable filters",
-      "location": "# Remarks (Complexity)",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "consistent effect over all gradient orientations, and it is separable so its convolu-",
-      "sourceLocator": "Sec. 3",
-      "sourceId": "loy2003-frst",
-      "quoteVerified": true,
-      "note": "Derivation check: a separable n×n Gaussian costs 2n multiply-adds per pixel, i.e. O(K·n) per radius, not O(K), unless n is treated as a constant. The paper only claims separability makes the convolution efficient, and states the overall order as KN.",
-      "proposedFix": "State the per-radius Gaussian cost as O(K·n) separable, or say 'O(K) per radius for bounded n'.",
-      "resolution": null
-    },
-    {
-      "id": "c030",
-      "claim": "α = 1 reduces to a linear combination",
-      "location": "# Remarks (Parameter sensitivity)",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "Fn (p) = ||Õn (p)||(α) M̃n (p),",
-      "sourceLocator": "Eq. (2)",
-      "sourceId": "loy2003-frst",
-      "quoteVerified": true,
-      "note": "Not stated in the source, and the derivation is wrong: with α = 1, F_n = |Õ_n|·M̃_n is still a pointwise product of the two projections, not a linear combination.",
-      "proposedFix": "Replace with 'α = 1 reduces F_n to the plain product |Õ_n|·M̃_n (no exponentiation)'.",
-      "resolution": null
-    },
-    {
-      "id": "c032",
-      "claim": "elongated structures produce diffuse responses; α ≥ 2 attenuates but does not eliminate the bias",
-      "location": "# Remarks (Failure modes)",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "around the eyes. Note how a higher α eliminates non-radially symmetric features",
-      "sourceLocator": "Sec. 3, Fig. 4 discussion",
-      "sourceId": "loy2003-frst",
-      "quoteVerified": true,
-      "note": "The page says α ≥ 2 'attenuates but does not eliminate' line bias. The source says a higher α 'eliminates non-radially symmetric features such as lines'. The page's own Parameter-sensitivity bullet also says 'α = 2 eliminates line responses', so the page contradicts itself.",
-      "proposedFix": "Align with the source ('higher α suppresses line responses; the paper reports α = 2 eliminates them in its examples'), or cite evidence for residual bias.",
+      "note": "Fix applied: now phrased as usual post-processing, not as part of Loy's transform. Loy never states an extremum step for FRST. Partial related-source support: Ni 2012 Sec. 3.2 retains 'all non-maximally suppressed locations above a certain threshold value' of a GFRS map (maxima only, GFRS not FRS). Acceptable as hedged; no further fix needed.",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c034",
-      "claim": "Sparse-gradient regions (low-contrast scenes, uniform patches) produce a near-zero S because few votes are cast",
+      "claim": "Sparse-gradient regions (low-contrast scenes, uniform patches) likely produce a near-zero S because few votes are cast (an inference, not stated in the paper)",
       "location": "# Remarks (Failure modes)",
       "verdict": "not-in-source",
       "category": "other",
@@ -389,13 +381,13 @@
       "sourceLocator": null,
       "sourceId": "loy2003-frst",
       "quoteVerified": null,
-      "note": "Plausible consequence of the β threshold, but not stated in the source.",
-      "proposedFix": "Mark as the page's own analysis or drop.",
+      "note": "Now labelled as an inference that the paper does not state. It is a plausible consequence of the β threshold.",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c035",
-      "claim": "The transform localises interest points to integer pixel precision only",
+      "claim": "the transform is defined on the pixel grid, so localisation is to integer pixel precision unless refined (a consequence of the method, not stated in the paper)",
       "location": "# Remarks (Scope)",
       "verdict": "not-in-source",
       "category": "other",
@@ -403,13 +395,13 @@
       "sourceLocator": null,
       "sourceId": "loy2003-frst",
       "quoteVerified": null,
-      "note": "Follows from S being defined on the pixel grid, but the paper does not discuss localisation precision. The accompanying ≈0.41 px bound is wrong (c015).",
-      "proposedFix": "Keep as the page's own observation without the 0.41 figure.",
+      "note": "Now labelled as a consequence of the method that the paper does not state. The wrong 0.41 px figure was removed. The paper does not discuss localisation precision.",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c036",
-      "claim": "The original formulation operates on a scalar gradient field; multi-channel images require a channel-fusion step before the vote stage",
+      "claim": "The paper never discusses multi-channel input; a practical note is that colour images need a channel-fusion step before the vote stage",
       "location": "# Remarks (Scope)",
       "verdict": "not-in-source",
       "category": "other",
@@ -417,46 +409,11 @@
       "sourceLocator": null,
       "sourceId": "loy2003-frst",
       "quoteVerified": null,
-      "note": "The paper never mentions colour or multi-channel input.",
-      "proposedFix": "Attribute as a practical note or remove.",
-      "resolution": null
-    },
-    {
-      "id": "c038",
-      "claim": "at roughly half the cost",
-      "location": "# Remarks (Multi-radius strategy)",
-      "verdict": "not-in-source",
-      "category": "figure",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "loy2003-frst",
-      "quoteVerified": null,
-      "note": "The paper gives no cost ratio for {1,3,5} vs {1..5}. Table 2 compares Full (n = 1..6, β = 0) at 19.7 Mflop with Fast ({1,3,5}, β = 20%) at 7.93 Mflop, which mixes the effects of the radius subset and β. A naive radius count gives 3/5 = 60%.",
-      "proposedFix": "Drop 'roughly half the cost' or say 'with 3 of 5 radii'.",
+      "note": "Fix applied: now attributed as a practical note. The absence claim holds for the cached ECCV 2002 text (no occurrence of colour/color/channel); the TPAMI 2003 text the page cites was not checked, so 'the paper never discusses' is verified for the conference version only.",
+      "proposedFix": "Optionally say 'the conference version never discusses multi-channel input' until the TPAMI text is cached.",
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The page cites the TPAMI 2003 article but gives the ECCV 2002 normalisation (max-normalised Õ_n, M̃_n). Per Ni 2012's summary of the TPAMI paper, FRST there uses F_n = (M_n/k_n)(|Õ_n|/k_n)^α with Õ_n clipped at a per-radius scaling factor k_n, chosen empirically. A reader implementing 'the TPAMI algorithm' from this page gets the conference variant without being told; only σ is flagged as a conference-version detail.",
-      "location": "# Algorithm (Õ_n, M̃_n, F_n definitions) and the :::note",
-      "sourceQuote": "the radial strictness parameter, and kn is a scaling fac-",
-      "sourceLocator": "Ni 2012 Sec. 2.1, Eqs. (4)-(5)",
-      "sourceId": "ni2012-gfrs",
-      "proposedFix": "State that the equations follow the ECCV 2002 version and that the TPAMI 2003 version replaces max-normalisation with k_n scaling and clipping of O_n (after ingesting the TPAMI text).",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "The paper allows a dark-only or bright-only variant: use only negatively- (or positively-) affected pixels, with an associated reduction in computation (Table 1 'Fast Dark'). The page always accumulates both, and its frontmatter describes Table 1 parameters without mentioning this variant.",
-      "location": "# Remarks (Parameter sensitivity)",
-      "sourceQuote": "try. To look exclusively for dark regions, only the negatively-affected pixels need",
-      "sourceLocator": "Sec. 3; Table 1",
-      "sourceId": "loy2003-frst",
-      "proposedFix": "Add one Remarks bullet on the dark-only / bright-only variant.",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 1, rubric v2"
+  "omissions": [],
+  "runNote": "batch 1, after fixes (targeted re-verification)"
 }

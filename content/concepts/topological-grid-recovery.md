@@ -40,7 +40,7 @@ Neighbouring Delaunay triangles of similar average colour are merged into quads.
 :::
 
 :::definition[Triangle-level filter (Laureano 2013)]
-Same Delaunay graph, but the unit of filtering is the triangle. A triangle is legal iff (i) its three vertices have uniform interior colour after Bradley-Roth adaptive binarisation (§3 of the paper), (ii) it has at least one same-colour neighbouring triangle, (iii) it has at most two same-colour neighbours. Iterate the filter until a fixed point is reached, then drop orphan vertices. Coordinate propagation from a seed triangle pair via reflection across shared edges (§4) carries the pattern indices.
+Same Delaunay graph, but the unit of filtering is the triangle. A triangle is legal iff (i) its interior has no colour transition in the Bradley-Roth adaptive binarisation (§3 of the paper), (ii) it has a neighbouring triangle of the same colour (its partner in the same square), and (iii) its other neighbours, at most two, are of the opposite colour. Iterate the filter until a fixed point is reached, then drop orphan vertices. Coordinate propagation from a seed triangle pair via reflection across shared edges (§4) carries the pattern indices.
 :::
 
 :::definition[Subgraph-isomorphism filter (OCPAD, Fürsattel 2016)]
@@ -67,11 +67,11 @@ The sources demonstrate partial-occlusion tolerance (all four) and, for OCPAD an
 | [Shu](/atlas/shu-topological-grid) | Delaunay | 4-cycle | Yes (locally) | Requires three-circle markers |
 | [Laureano](/atlas/laureano-topological-chessboard) | Delaunay | Triangle | Yes (locally) | No — relative indices from an arbitrary seed triangle pair |
 | [OCPAD](/atlas/ocpad) | Quad-mesh + reference graph | Subgraph isomorphism | Yes (error-tolerant subgraph search) | No — mapping to $G^*$ may be non-unique |
-| [PuzzleBoard](/atlas/puzzleboard) | 9-NN | MSF on direct edges | Yes (any local window) | From cross-correlation against de-Bruijn map |
+| [PuzzleBoard](/atlas/puzzleboard) | 9-NN | MSF on direct edges | Yes (any window of ≥ 3×3 pieces) | From cross-correlation against the sub-perfect maps A and B |
 
 # Numerical Concerns
 
-**Delaunay degeneracy at small angles.** The Delaunay triangulation is unique only when no four candidates are co-circular. Under heavy projective distortion or very densely packed corners (low-resolution boards), near-degenerate configurations occur and the resulting triangulation is unstable — a small perturbation flips edges. Shu demonstrates grid finding for camera orientations of 0–60° from the plane normal (Fig. 10); at about 10° from the pattern plane Delaunay triangles span tiles and detection fails (Fig. 4). Shu leaves the theoretical angle bound open; Stelldinger et al. note that even under orthographic projection checkerboard edges are not guaranteed to be Delaunay edges at projection angles of 66° or more (§4.2).
+**Delaunay degeneracy at small angles.** The Delaunay triangulation is unique only when no four candidates are co-circular. Under strong perspective (very oblique views) Delaunay triangles can span several tiles (Shu Fig. 4). Shu demonstrates grid finding for camera orientations of 0–60° from the plane normal (Fig. 10); at about 10° from the pattern plane Delaunay triangles span tiles and detection fails (Fig. 4). Shu leaves the theoretical angle bound open; Stelldinger et al. note that even under orthographic projection checkerboard edges are not guaranteed to be Delaunay edges at projection angles of 66° or more (§4.2).
 
 **Same-colour-neighbour boundary.** Laureano uses a "same-colour neighbour" predicate that depends on a binarisation of the image (Bradley-Roth); Shu instead compares the average colours of triangles. At pattern boundaries the colour test can be inconsistent, so both ignore pixels near the triangle edges in the colour test.
 
@@ -85,7 +85,7 @@ The sources demonstrate partial-occlusion tolerance (all four) and, for OCPAD an
 
 # Where it appears
 
-The four methods listed above are the atlas instances; ChESS itself does not include topological recovery (it's a pure per-pixel detector), which is one reason it is often paired with one of the topology filters as a downstream verifier in larger pipelines.
+The four methods listed above are the atlas instances. ChESS itself does not include topological recovery: it detects chessboard corners but, as Fürsattel et al. note, does not recover the complete checkerboard structure that calibration requires.
 
 # References
 

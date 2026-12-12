@@ -130,7 +130,7 @@ The structure tensor also appears in anisotropic diffusion, where the coherence 
 
 # References
 
-- W. Förstner, E. Gülch. "A Fast Operator for Detection and Precise Location of Distinct Points, Corners and Centres of Circular Features." *ISPRS Intercommission Workshop*, 1987. Introduces the harmonic-mean cornerness measure and the two-scale framework.
+- W. Förstner, E. Gülch. "A Fast Operator for Detection and Precise Location of Distinct Points, Corners and Centres of Circular Features." *ISPRS Intercommission Workshop*, 1987. Introduces the det(M)/tr(M) (half-harmonic-mean) cornerness measure and the two-scale framework.
 - C. Harris, M. Stephens. *A Combined Corner and Edge Detector.* Alvey Vision Conference, 1988. Original motivation via the autocorrelation surface and the trace-determinant response.
 - J. Shi, C. Tomasi. "Good Features to Track." *IEEE CVPR*, 1994. Derives $\min(\lambda_1, \lambda_2)$ as the theoretically correct tracking-quality measure.
 - H. Knutsson. "Representing Local Structure Using Tensors." *Scandinavian Conference on Image Analysis*, 1989. General framework for the structure tensor in signal processing.

@@ -1,7 +1,7 @@
 ---
 title: "Hessian Saddle Response"
 date: 2026-05-02
-summary: "A scalar response computed from the determinant of the image Hessian, negative at saddle points (X-corners) and zero at flat regions, edges, and blobs — a common X-corner discriminator (Chen-Zhang, PuzzleBoard; Laureano for refinement)."
+summary: "A scalar response computed from the determinant of the image Hessian, negative at saddle points (X-corners), positive at blobs and near zero at edges and flat regions — a common X-corner discriminator (Chen-Zhang, PuzzleBoard; Laureano for refinement)."
 tags: ["keypoint-detection", "blob-detection"]
 author: "Vitaly Vorobyev"
 domain: features
@@ -24,7 +24,7 @@ $$
 S(x, y) = \det H = r_{xx}\,r_{yy} - r_{xy}^2,
 $$
 
-where $H = \begin{bmatrix} r_{xx} & r_{xy} \\ r_{xy} & r_{yy} \end{bmatrix}$ is the image Hessian and the second derivatives are computed via convolution with differential Gaussian kernels. At a checkerboard X-junction the smoothed intensity has the shape of a saddle: the Hessian is indefinite ($\lambda_1 > 0$, $\lambda_2 < 0$), so $\det H < 0$ and $S$ is strongly negative. In practice the bare determinant gives many false positives (PuzzleBoard §4.1 adds a trace penalty and a centrosymmetry check, see Variants). At blobs (both eigenvalues same sign) $\det H > 0$; at edges or flat regions one eigenvalue vanishes and $\det H \approx 0$. X-corners are detected as local minima of $S$ — equivalently, local maxima of $-S$.
+where $H = \begin{bmatrix} r_{xx} & r_{xy} \\ r_{xy} & r_{yy} \end{bmatrix}$ is the image Hessian and the second derivatives are computed via convolution with differential Gaussian kernels. At a checkerboard X-junction the smoothed intensity has the shape of a saddle: the Hessian is indefinite ($\lambda_1 > 0$, $\lambda_2 < 0$), so $\det H < 0$ and $S$ is strongly negative. In practice the bare determinant gives many false positives (PuzzleBoard §4.1 adds a trace penalty and a centrosymmetry check, see Variants). At blobs (both eigenvalues same sign) $\det H > 0$; at edges one eigenvalue vanishes and in flat regions both vanish, so $\det H \approx 0$. X-corners are detected as local minima of $S$ — equivalently, local maxima of $-S$.
 
 The response is rotation-invariant by construction (both $\det H$ and $\mathrm{tr} H$ are invariants of $H$) and contrast-invariant up to a quadratic scale factor (under $I \to \rho I$, $H \to \rho H$ and $S \to \rho^2 S$).
 
@@ -38,7 +38,7 @@ $$
 r(x, y) = (g * f)(x, y), \qquad g(x, y) = \frac{1}{2\pi\sigma^2}\,e^{-(x^2+y^2)/(2\sigma^2)}.
 $$
 
-Under this model, $r$ has saddle shape and $r_{xy} = 2\varphi(x)\varphi(y)$ peaks at the junction while $r_{xx} = r_{yy} = 0$ there, so $S = -r_{xy}^2$ is strongly negative at the corner.
+Under this model (Chen-Zhang Eq. 2: $r = \Phi(x)\Phi(y) + \Phi(-x)\Phi(-y)$, with $\Phi(x) = \frac{1}{\sqrt{2\pi}\,\sigma}\int_{-\infty}^{x} e^{-t^2/(2\sigma^2)}\,dt$), $r$ has saddle shape and $r_{xy} = 2\,\Phi'(x)\,\Phi'(y) = 2\,g(x, y)$ peaks at the junction while $r_{xx} = r_{yy} = 0$ there, so $S = -r_{xy}^2 = -1/(\pi^2\sigma^4)$ is strongly negative at the corner.
 
 ## Variants in the wild
 
@@ -76,7 +76,7 @@ A Harris-style structure-tensor detector also peaks at X-junctions (Chen-Zhang �
 
 ## ChESS as an alternative discriminator
 
-[ChESS corners](/atlas/chess-corners) (Bennett-Lasenby 2013) computes a different operator on a 16-sample ring around each pixel — the response $R = \text{sum response} - \text{diff response} - 16 \times \text{mean response}$ (Bennett-Lasenby §4). Algebraically this approximates the second harmonic of the discrete Fourier transform around the ring, which is also large at 4-quadrant alternation patterns. ChESS and the Hessian saddle response thus serve the **same role** (discriminate X-junctions from blobs/edges/flat) via different operators: ChESS is intensity-based; the Hessian is curvature-based and requires Gaussian pre-smoothing. The choice usually follows downstream needs (Hessian refinement composes with the same Hessian; ChESS does not).
+[ChESS corners](/atlas/chess-corners) (Bennett-Lasenby 2013) computes a different operator on a 16-sample ring around each pixel — the response $R = \text{sum response} - \text{diff response} - 16 \times \text{mean response}$ (Bennett-Lasenby §4). Algebraically this approximates the second harmonic of the discrete Fourier transform around the ring, which is also large at 4-quadrant alternation patterns. ChESS and the Hessian saddle response thus serve the **same role** (discriminate X-junctions from blobs/edges/flat) via different operators: ChESS is intensity-based; the Hessian is curvature-based and requires Gaussian pre-smoothing. The choice usually follows downstream needs Hessian outputs can be reused downstream (PuzzleBoard §4.1 uses its eigenvectors for grid orientation).
 
 # Numerical Concerns
 

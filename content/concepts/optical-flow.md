@@ -54,7 +54,7 @@ The aperture problem can be resolved by penalising spatial variation in the flow
 
 $$\mathcal{E}^2 = \iint \!\left[(I_x u + I_y v + I_t)^2 + \alpha^2\left(\|\nabla u\|^2 + \|\nabla v\|^2\right) \right] dx\, dy,$$
 
-where $\alpha^2$ weights the smoothness penalty $\|\nabla u\|^2 + \|\nabla v\|^2$ against data fidelity. Applying the Euler-Lagrange equations and approximating the Laplacian as $\nabla^2 u \approx K(\bar{u} - u)$ with proportionality factor $K = 3$ for the weighted 3×3 stencil yields the per-pixel iterative update
+where $\alpha^2$ weights the smoothness penalty $\|\nabla u\|^2 + \|\nabla v\|^2$ against data fidelity. Applying the Euler-Lagrange equations and approximating the Laplacian as $\nabla^2 u \approx K(\bar{u} - u)$ with proportionality factor $K = 3$ for the weighted 3×3 stencil, and absorbing $K$ into $\alpha^2$ as Horn and Schunck do, yields the per-pixel iterative update
 
 $$u^{n+1} = \bar{u}^n - \frac{I_x\!\left[I_x \bar{u}^n + I_y \bar{v}^n + I_t\right]}{\alpha^2 + I_x^2 + I_y^2}, \qquad v^{n+1} = \bar{v}^n - \frac{I_y\!\left[I_x \bar{u}^n + I_y \bar{v}^n + I_t\right]}{\alpha^2 + I_x^2 + I_y^2},$$
 

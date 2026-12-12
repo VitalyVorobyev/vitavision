@@ -76,11 +76,11 @@ repeat until none remain. The procedure is a heuristic — not a globally optima
 
 Non-maximum suppression is a post-processing step shared across gradient-based, intensity-comparison, and learned detectors.
 
-- [canny-edge-detector](/atlas/canny-edge-detector) — gradient-direction (1-D) suppression on the gradient-magnitude map, thinning the response ridge to one pixel wide; the only registered page where the neighbourhood follows a continuous direction.
+- [canny-edge-detector](/atlas/canny-edge-detector) — gradient-direction (1-D) suppression on the gradient-magnitude map, thinning the response ridge; the only registered page where the neighbourhood follows a continuous direction.
 - [harris-corner-detector](/atlas/harris-corner-detector) — 8-connected $3 \times 3$ grid suppression on the signed Harris response; retained corner pixels satisfy $R > 0$ and are local maxima.
 - [shi-tomasi-corner-detector](/atlas/shi-tomasi-corner-detector) — Shi & Tomasi (1994) threshold $\min(\lambda_1, \lambda_2) > \lambda$ with a non-overlapping-window constraint; $3 \times 3$ suppression on this response is a common implementation addition, and because the response is non-negative everywhere, no sign gating is needed.
 - [fast-corner-detector](/atlas/fast-corner-detector) — $3 \times 3$ grid suppression on the corner score $V$; the mechanism that resolves the adjacent-corner clustering produced by the segment test.
-- [yolo-v1](/atlas/yolo-v1) — greedy IoU-based suppression applied to the bounding-box candidates produced per image.
+- [yolo-v1](/atlas/yolo-v1) — non-maximal suppression of duplicate bounding-box predictions (98 per image on PASCAL VOC), reported to add 2–3% mAP.
 
 # References
 

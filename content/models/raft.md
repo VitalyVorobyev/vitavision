@@ -39,7 +39,7 @@ sources:
     (Eq. 7). Training: FlyingChairs → FlyingThings3D, optional Sintel /
     KITTI-2015 / HD1K finetuning; AdamW, gradient clip $[-1,1]$; unroll
     depth 12 at training. Headline results (Abstract, Table 1): KITTI
-    F1-all 5.10% (16% reduction from 6.10%); Sintel-final EPE 2.855 px
+    F1-all 5.10% (16% reduction from 6.10%); Sintel-final EPE 2.855 px (warm-start; 3.18 two-frame)
     (30% reduction from 4.098 px); synthetic-only KITTI EPE 5.04 vs
     VCN's 8.36 (Table 1, C+T row). Ablations (Table 2): lookup radius
     $r=0$ degrades Sintel-clean EPE 3.41 vs 1.63 at $r=4$; untied update

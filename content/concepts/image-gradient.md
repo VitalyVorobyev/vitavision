@@ -17,7 +17,7 @@ $$
 \nabla I(x, y) = \begin{bmatrix} I_x \\ I_y \end{bmatrix} = \begin{bmatrix} \partial I / \partial x \\ \partial I / \partial y \end{bmatrix}.
 $$
 
-It points in the direction of steepest ascent of $I$ and has magnitude equal to the rate of change in that direction. Because $I$ is defined on a discrete pixel grid, $\nabla I$ is computed by convolving $I$ with a discrete derivative kernel rather than by analytic differentiation.
+It points in the direction of steepest ascent of $I$ and has magnitude equal to the rate of change in that direction. Because $I$ is defined on a discrete pixel grid, $\nabla I$ is computed by applying a discrete derivative kernel to $I$ rather than by analytic differentiation.
 
 The gradient is the foundational quantity in image analysis: many edge, corner, descriptor, and optical-flow methods are built on $I_x$ and $I_y$. It is not itself a feature; it is the raw material from which features are constructed.
 
@@ -25,7 +25,7 @@ The gradient is the foundational quantity in image analysis: many edge, corner, 
 
 ## Discrete derivative kernels
 
-On a discrete image $I: \mathbb{Z}^2 \to \mathbb{R}$, differentiation in the $x$-direction is approximated by a finite-difference kernel $d_x$ applied row-wise. The kernels below are written for application by correlation, $(I \star d)(x) = \sum_k d(k)\,I(x+k)$, with $y$ pointing down the image; true convolution flips the kernel and negates the result. The three standard choices trade isotropy against noise sensitivity:
+On a discrete image $I: \mathbb{Z}^2 \to \mathbb{R}$, differentiation in the $x$-direction is approximated by a finite-difference kernel $d_x$ applied row-wise. The kernels below are written for application by correlation, $(I \star d)(x) = \sum_k d(k)\,I(x+k)$, with $y$ pointing down the image; true convolution flips the kernel, which for the antisymmetric central-difference and Sobel kernels negates the result. The three standard choices trade isotropy against noise sensitivity:
 
 :::definition[Forward difference]
 The simplest approximation; a two-tap stencil with one-pixel spacing, giving $I(x+1) - I(x)$.
@@ -60,7 +60,7 @@ The Scharr kernel is a 3×3 optimised variant of Sobel with improved rotational 
 Smoothing before differentiation is the standard practice for noisy images. Let $G_\sigma$ denote the Gaussian with standard deviation $\sigma$. By the associativity of convolution (Canny 1986, §VII), differentiating the smoothed image is the same as convolving with the derivative of the Gaussian:
 
 $$
-I_x^{(\sigma)} = I * \partial_x G_\sigma = \partial_x (G_\sigma * I) \approx (I * G_\sigma) * d_x,
+I_x^{(\sigma)} = I * \partial_x G_\sigma = \partial_x (G_\sigma * I) \approx (I * G_\sigma) \star d_x,
 $$
 
 so the smoothed gradient is obtained by convolving with the derivative of a Gaussian, or approximately by smoothing and then applying the discrete $d_x$. The parameter $\sigma$ sets the spatial scale at which structure is detected: small $\sigma$ resolves fine structure but amplifies noise; large $\sigma$ suppresses noise but smears thin edges.
@@ -107,7 +107,7 @@ The outer product $\nabla I \, (\nabla I)^T$ is a $2\times 2$ rank-1 matrix whos
 
 # Where it appears
 
-The image gradient is the lowest-level quantity on which feature detection and image analysis are built. Nearly every algorithm on this site that operates on raw pixel data computes $\nabla I$ as its first step.
+The image gradient is the lowest-level quantity on which feature detection and image analysis are built. Many algorithms on this site compute $\nabla I$ as their first step; some corner detectors deliberately avoid it.
 
 - **harris-corner-detector** — builds the structure tensor from $I_x^2$, $I_x I_y$, $I_y^2$; the Harris response $R = \det(M) - k\,\mathrm{tr}(M)^2$ is a function of these gradient products.
 - **shi-tomasi-corner-detector** — uses the identical gradient-based structure tensor; replaces the Harris response with the minimum eigenvalue $\min(\lambda_1, \lambda_2)$.

@@ -74,9 +74,9 @@ with temperature $\tau$. Coarse matches are selected by a confidence threshold p
 
 **Cost-matrix conditioning.** The Sinkhorn algorithm operates on the exponential of the score matrix, which grows rapidly with score magnitude; a log-domain implementation is the usual implementation convention for numerical stability (not stated by SuperGlue). SuperGlue's matching descriptors are deliberately not $L_2$-normalised — their magnitude encodes confidence — so scores are unbounded.
 
-**Unmatched handling.** SuperGlue's dustbin is a single learned scalar filling the augmented row and column; LightGlue notes that the dustbin entangles the similarity scores of all points and yields suboptimal training dynamics. Its explicit matchability score decouples unmatchability from similarity, which is easier to predict and gives cleaner gradients.
+**Unmatched handling.** SuperGlue's dustbin is a single learned scalar filling the augmented row and column; LightGlue notes that the dustbin entangles the similarity scores of all points and yields suboptimal training dynamics. LightGlue's explicit matchability score decouples unmatchability from similarity, which is easier to predict and gives cleaner gradients.
 
-**Coarse-to-fine alignment.** A detector-free matcher cannot recover a coarse match whose predicted position error exceeds the fine refinement window; errors in the coarse stage are fatal. In classical pipelines, correspondence accuracy is the detector's keypoint accuracy; SIFT, for example, refines keypoints to sub-pixel precision by a quadratic fit.
+**Coarse-to-fine alignment.** A detector-free matcher cannot recover a coarse match whose predicted position error exceeds the fine refinement window; errors in the coarse stage are fatal. In classical pipelines, correspondence accuracy is the detector's keypoint accuracy; SIFT, for example, interpolates each keypoint's location and scale to sub-sample accuracy by fitting a 3D quadratic to the difference-of-Gaussian function.
 
 # Where it appears
 

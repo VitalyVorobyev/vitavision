@@ -2626,7 +2626,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/atlas/hessian-saddle-response",
     "type": "concept",
     "title": "Hessian Saddle Response",
-    "summary": "A scalar response computed from the determinant of the image Hessian, negative at saddle points (X-corners) and zero at flat regions, edges, and blobs — a common X-corner discriminator (Chen-Zhang, PuzzleBoard; Laureano for refinement).",
+    "summary": "A scalar response computed from the determinant of the image Hessian, negative at saddle points (X-corners), positive at blobs and near zero at edges and flat regions — a common X-corner discriminator (Chen-Zhang, PuzzleBoard; Laureano for refinement).",
     "tags": [
       "keypoint-detection",
       "blob-detection"

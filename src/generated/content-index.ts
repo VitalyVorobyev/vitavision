@@ -1816,6 +1816,54 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     }
   },
   {
+    "slug": "rufli-blurred-checkerboard-detection",
+    "frontmatter": {
+      "title": "Rufli Blurred-Checkerboard Detector",
+      "summary": "Detect a checkerboard of known size in a blurred, radially distorted, low-resolution image by thresholding, eroding and extracting quadrangles at several erosion levels, then linking them with a distortion-tolerant midline test and stitching the levels into one pattern.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 5,
+      "access": "public",
+      "prerequisites": [
+        "chessboard-x-corner-detection",
+        "camera-distortion-models"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "rochade",
+          "confidence": "medium",
+          "caution": "ROCHADE benchmarks against the OCamCalib toolbox, which ships this detector."
+        },
+        {
+          "type": "compared_with",
+          "target": "ocpad",
+          "confidence": "medium",
+          "caution": "OCPAD benchmarks against the OCamCalib toolbox; it targets partly occluded patterns."
+        }
+      ],
+      "tags": [
+        "classical",
+        "chessboard"
+      ],
+      "domain": "targets",
+      "tasks": [
+        "corner-detection",
+        "chessboard-detection"
+      ],
+      "sources": {
+        "primary": "rufli2008-blurred",
+        "references": [
+          "scaramuzza2006-omni"
+        ],
+        "notes": "Adaptation of the erosion-quadrangle checkerboard finder (adaptive\nthreshold with a mean mask, 3x3 erosion, quadrangle extraction by\ncontour finding + polygon approximation, quadrangle linking, pattern\nselection by most corners, surplus corners pruned by smallest convex hull).\nChanges (§III): alternate \"cross\" and \"rect\" 3x3 erosion kernels\n(III-A); midline linking test, two lines per quadrangle through the\nmidsections of its edges, accept if both candidate corners lie on the\nsame side of all four lines (III-B, Fig. 6); adaptive linking\ndistance d_limit = shortest edge length + 2 * erosion (III-C, Eq. 1);\nmulti-run linking around the most populated erosion run (III-D,\nFig. 7); two-level polygon approximation, conservative first (III-E).\nKernel alternation and the linking test are the two dominant gains\n(III-F). Polygon-approximation threshold values are not given.\n"
+      },
+      "date": "2026-12-13",
+      "year": 2008
+    }
+  },
+  {
     "slug": "scaramuzza-omni-calibration",
     "frontmatter": {
       "title": "Scaramuzza Omnidirectional Camera Calibration",
@@ -6272,6 +6320,58 @@ export const modelPages: ModelIndexEntry[] = [
       ],
       "date": "2026-05-27",
       "year": 2020
+    }
+  },
+  {
+    "slug": "wu-deep-checkerboard-detector",
+    "frontmatter": {
+      "title": "Wu-Wan Deep Checkerboard Corner Detector",
+      "summary": "Small CNN that scores every 15×15 grayscale patch for the confidence that its centre is a checkerboard corner, trained entirely on synthetic images rendered with exact sub-pixel corner ground truth, and converted to detections by a 7×7 non-maximum suppression.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 6,
+      "access": "public",
+      "prerequisites": [
+        "chessboard-x-corner-detection",
+        "convolutional-neural-network"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "ccdn-checkerboard-detector",
+          "confidence": "medium",
+          "caution": "Wu-Wan's only head-to-head reports CCDN at CDR 0 on real data, unexplained; CCDN's own paper reports 0.9% missed corners on the same GoPro set."
+        },
+        {
+          "type": "compared_with",
+          "target": "mate-checkerboard-detector",
+          "confidence": "low",
+          "caution": "Cited as prior work only; the paper reports no head-to-head result against MATE."
+        }
+      ],
+      "tags": [
+        "deep-learning",
+        "chessboard"
+      ],
+      "domain": "calibration",
+      "tasks": [
+        "corner-detection",
+        "chessboard-detection"
+      ],
+      "noPublicImpl": true,
+      "arch_family": "cnn",
+      "sources": {
+        "primary": "wu2021-highly",
+        "references": [
+          "chen2023-ccdn",
+          "donne2016-mate",
+          "zhang2000-flexible"
+        ],
+        "notes": "Imaging model: Eq. (1)-(5) — corner c' = Ph(Rt(c)), c = [m, n, z0],\nz0 = 6; pixel-centre Eq. (2); Gaussian-weighted resampling Eq. (3)-(4)\nwith sigma = w_p / 6; full pipeline Eq. (5). Network: 64-channel 3x3\nconv, 64-channel 3x3 residual block, FC(255), FC(1), sigmoid, leaky ReLU\nslope 0.1; 15x15 patch; (H-7) x (W-7) confidence map; 7x7 NMS at 0.2.\nTraining: 2000 images (1800/100/100), N = 360, batch 16, Adam, L2 loss,\ncosine annealing 1e-3 to 1e-6. Metrics: CDR and MELE defined on a 3x3\nneighbourhood. Benchmarks: Table 1 (MELE 0.024/0.029/0.039/0.057 px at\nsigma_n 0/2/4/8), Tables 2-4 (synthetic comparisons), Table 6 (MERE) and\nTable 7 (CDR) on real datasets.\n"
+      },
+      "date": "2026-12-13",
+      "year": 2021
     }
   },
   {

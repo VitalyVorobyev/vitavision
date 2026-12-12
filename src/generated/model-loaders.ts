@@ -58,6 +58,7 @@ export const modelHtmlLoaders: Record<string, () => Promise<GeneratedHtmlModule>
   "vgg": () => import("./content/models/vgg.ts"),
   "vggt": () => import("./content/models/vggt.ts"),
   "vit": () => import("./content/models/vit.ts"),
+  "wu-deep-checkerboard-detector": () => import("./content/models/wu-deep-checkerboard-detector.ts"),
   "xfeat": () => import("./content/models/xfeat.ts"),
   "yolo-v1": () => import("./content/models/yolo-v1.ts"),
 };

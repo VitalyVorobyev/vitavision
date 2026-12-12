@@ -1,0 +1,639 @@
+{
+  "slug": "wu2021-highly",
+  "kind": "note",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "ed7f2f4a1367465373bc51d318545b9e0ce8f7d02b0c9829ca933194775f86b4",
+  "sources": [
+    {
+      "id": "wu2021-highly",
+      "cacheFile": "docs/papers/.cache/wu2021-highly.txt",
+      "cacheHash": "034a949183bab9c107dd8daad856c05f1b43a1e0bda79a7ed17ec9b833aad246"
+    },
+    {
+      "id": "wu2021-highly",
+      "cacheFile": "docs/papers/.cache/wu2021-highly.pdf",
+      "cacheHash": "eb0ca93af0693f8fb3298c36f8bbac07608953c547e8d875c304979fd2c48306"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 70,
+    "derived": 3,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "The method internally slides a 15 × 15 pixel patch window over the full image.",
+      "sourceQuote": "we slide the 15 × 15 window",
+      "sourceLocator": "Checkerboard corner detection network, p.318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "A set of pixel-integer corner locations (x, y) in image coordinates.",
+      "sourceQuote": "aims at locating the corners at integer pixel positions",
+      "sourceLocator": "Experiments, p.318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Sub-pixel positions from competing methods are rounded to nearest integer for fair comparison",
+      "sourceQuote": "refinement is employed in any comparing method, we round the result to",
+      "sourceLocator": "Experiments, p.318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "(Note's suggestion, not in the paper: a sub-pixel refinement step could be applied after NMS.)",
+      "sourceQuote": "aims at locating the corners at integer pixel positions",
+      "sourceLocator": "Experiments, p.318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Evaluated on synthetic data (100 images, 16,511 corner points)",
+      "sourceQuote": "contains a total of 16,511 corner points",
+      "sourceLocator": "Synthetic data results, p.318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "two real datasets (Mono 1072×712; ...)",
+      "sourceQuote": "1072 × 712 checkerboard dataset with no lens distortion",
+      "sourceLocator": "Real data results, p.318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "GoPro resampled to 1200×900, 800×600, 400×300",
+      "sourceQuote": "we resize GoPro to 1200 × 900, 800 × 600 and 400 × 300",
+      "sourceLocator": "Real data results, p.318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "CDR = 1.0 (full recall) achieved on every real dataset and on all synthetic noise levels tested.",
+      "sourceQuote": "detect all the corners at different noise levels",
+      "sourceLocator": "Synthetic data results p.318; Table 7 p.319 (Ours 1 1 1 1)",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Zero false positives and zero failed detections reported on the synthetic test set across all noise levels.",
+      "sourceQuote": "Ours 0.057 1 0 0",
+      "sourceLocator": "Tables 2-4, p.319",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "(1) traditional detectors, \"such as those based on the Harris corner detector\", \"are usually affected by image artefacts such as noise and blur\" (Abstract)",
+      "sourceQuote": "affected by image artefacts such as noise and blur",
+      "sourceLocator": "Abstract, p.317",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "(2) learning-based detectors (MATE, CCDN) are trained on real images with manually labelled corners that carry labelling error.",
+      "sourceQuote": "that are trained on real datasets with manually annotated corner",
+      "sourceLocator": "Implementation details p.318; Introduction p.317 ([8-10])",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "places an ideal analog checkerboard at depth z_0 = 6",
+      "sourceQuote": "Fixing z0 = 6, we sample the analog checkerboard at intervals of",
+      "sourceLocator": "Step ii, p.317",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "pinhole operator Ph(p) = [x/z, y/z, 1]; rigid transform Rt (rotation + translation)",
+      "sourceQuote": "So Ph(p) = [x/z, y/z, 1]",
+      "sourceLocator": "Methods, p.317",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Gaussian kernel with sigma = w_p / 6 where w_p = 1/N is the pixel pitch in normalised coordinates",
+      "sourceQuote": "where w p = 1/N",
+      "sourceLocator": "Step v(a) and Eq. (4), p.317",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Blur (5×5 Gaussian, sigma_b in [0, 1.6]) and additive Gaussian noise (sigma_n in [0, 8]) are then applied stochastically.",
+      "sourceQuote": "Gaussian blur (5 × 5 window size) with random standard deviation",
+      "sourceLocator": "Step vi, p.318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "I_2 = Ph(Rt(I_0)), I = Blur(G_i(I_2)) + Noise (5)",
+      "sourceQuote": "I = Blur(Gi(I2 )) + Noise",
+      "sourceLocator": "Eq. (5), p.318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "a small five-layer CNN (one 3×3 conv, one 3×3 residual block, two fully-connected layers, one sigmoid) ... 64-channel ... FC(255) + FC(1) + sigmoid",
+      "sourceQuote": "a 64-channel 3 × 3 residual block, two linear layers which have 255 and",
+      "sourceLocator": "Checkerboard corner detection network, p.318; Conclusion ('five-layer'), p.319",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Sliding this window with stride 1 over the image produces a (H-7) × (W-7) confidence map.",
+      "sourceQuote": "over the whole H × W checkerboard image and then get a (H − 7) ×",
+      "sourceLocator": "p.318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "A 7×7 NMS with threshold 0.2 converts the map to a binary detection image.",
+      "sourceQuote": "than 0.2, we set it to 1.0",
+      "sourceLocator": "Non-maximum suppression post-processing, p.318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "C1: \"First, we propose a synthetic training data generation method that simulates the real imaging process, with the most notable being that the exact sub-pixel corner positions in the image become readily available.\"",
+      "sourceQuote": "we propose a synthetic training data generation method that simulates",
+      "sourceLocator": "Abstract, p.317",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "C2: \"Second, we design a relatively simple deep network and train it using the synthetic data generated by the proposed method.\"",
+      "sourceQuote": "we design a relatively simple deep network and train it using the",
+      "sourceLocator": "Abstract, p.317",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "C3: \"this article paves a way for objectively comparing different checkerboard corner detectors in terms of metrics such as the mean Euclidean location error\"",
+      "sourceQuote": "this article paves a way for objectively comparing different",
+      "sourceLocator": "Abstract, p.317",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "C4: \"the proposed detector significantly outperforms typical methods, including the commonly used Matlab camera calibration toolbox, the OpenCV checkerboard corner detectors, and the more recently proposed deep learning-based methods\"",
+      "sourceQuote": "the proposed detector significantly outperforms typical",
+      "sourceLocator": "Abstract, p.317",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "The method models corner points as [m, n, z_0] with m, n in Z",
+      "sourceQuote": "corner points take the form of [m, n, z0 ] where m and n are integers",
+      "sourceLocator": "Generating synthetic training data, p.317",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "(Hard assumption; the paper trains and evaluates on checkerboards only and does not test other target types.)",
+      "sourceQuote": "We generate synthetic checkerboard",
+      "sourceLocator": "Generating synthetic training data p.317; Experiments p.318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "The network takes a single-channel 15×15 patch.",
+      "sourceQuote": "takes 15 × 15 greyscale image as input and output a value which represents",
+      "sourceLocator": "Fig. 3 caption, p.318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Corners within 7 pixels of the image border are excluded from evaluation (\"border regions of the images of seven pixels wide do not participate in the experiments\")",
+      "sourceQuote": "border regions of the images of seven pixels",
+      "sourceLocator": "Experiments, p.318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "black intensity in [0, 0.3] and white intensity in [0.7, 1.0]",
+      "sourceQuote": "checkerboard’s surface is uniformly random in the ranges of [0, 0.3]",
+      "sourceLocator": "Step i, p.317",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "the paper rounds competitors' sub-pixel results for comparison, implying the primary output is integer-pixel. Sub-pixel accuracy requires a downstream refinement step not described in the paper.",
+      "sourceQuote": "aims at locating the corners at integer pixel positions",
+      "sourceLocator": "Experiments, p.318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "The paper notes this is \"only an approximation to the real imaging process\" yet reports CDR = 1.0 on the GoPro dataset which has \"slight lens distortion.\"",
+      "sourceQuote": "We note that although the above procedure is only an approximation",
+      "sourceLocator": "p.318; GoPro: 'dataset with slight lens distortion' p.318; Table 7 p.319",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "CCDN ... CDR = 0 on every real dataset (Mono, GoPro1200, GoPro800, GoPro400) and MERE = Infinity.",
+      "sourceQuote": "CCDN [9] 0 0 0 0",
+      "sourceLocator": "Table 7 (and Table 6: 'CCDN [9] Infinity Infinity Infinity Infinity'), p.319",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "The paper does not explain this result; it only says, in general, that deep detectors [8–10] trained on manually annotated real images \"invariably introduce additional labelling error\".",
+      "sourceQuote": "which will invariably introduce additional labelling error",
+      "sourceLocator": "Introduction, p.317",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "the patch size is fixed (chosen \"for low computational cost\"); training images are N = 360, with z-translations giving \"different image resolutions\".",
+      "sourceQuote": "For low computational cost, we feed the network with",
+      "sourceLocator": "Network section p.318; step iii p.317; Implementation details p.318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "the MELE advantage (0.024 px vs. Matlab 0.044 px at sigma_n = 0)",
+      "sourceQuote": "Matlab [13] 0.044 0.055 0.063 0.086",
+      "sourceLocator": "Table 1, p.319",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "the MELE advantage ... is measured with every method at integer-pixel positions; the paper does not discuss how this rounding affects MELE.",
+      "sourceQuote": "refinement is employed in any comparing method, we round the result to",
+      "sourceLocator": "Experiments, p.318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Ha et al. CDR 0.9999 at sigma_n = 4 ... At sigma_n = 8, Ha et al.'s CDR drops to 0.7798 with 22 failed detections, while this method remains at CDR = 1.0, zero FD.",
+      "sourceQuote": "Ha et al. [5] 0.068 0.7798 0 22",
+      "sourceLocator": "Table 4 (Table 3: 'Ha et al. [5] 0.050 0.9999 0 0'), p.319",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "The choice of $w_p/6$ is a design constant",
+      "sourceQuote": "σ = w p /6.",
+      "sourceLocator": "Eq. (4), p.317",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "batch size 16, cosine-annealing learning rate from 1e-3 to 1e-6, warm restart period 1e6 batches, total 4e6 batches, Adam optimiser, L2 loss.",
+      "sourceQuote": "During training, we use the batch size of 16, adapt a cosine-annealing",
+      "sourceLocator": "Implementation details, p.318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "2000 images (1800 train, 100 val, 100 test), ~160 corners each, all at N = 360 resolution.",
+      "sourceQuote": "Among them, 1800 images are used for training, 100",
+      "sourceLocator": "Implementation details, p.318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Four balanced patch classes ... 25% each.",
+      "sourceQuote": "with each type accounting for 25% of the training dataset",
+      "sourceLocator": "Implementation details and Fig. 5, p.318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "leaky ReLU slope = 0.1",
+      "sourceQuote": "The leaky ReLU unit uses",
+      "sourceLocator": "p.318 ('the slope of 0.1')",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Compared against: OpenCV (goodFeaturesToTrack + cornerSubPix), Matlab Camera Calibration Toolbox, Ha et al., CCDN (Ben et al. 2018). MATE ([8]), Geiger ([3]) and ROCHADE ([4]) cited in the introduction but absent from the quantitative tables.",
+      "sourceQuote": "OpenCV [12], Matlab [13], Ha et al. [5] and CCDN [9]",
+      "sourceLocator": "Experiments p.318; Tables 1-7 p.319",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "relation compared_with ccdn-checkerboard-detector (confidence medium)",
+      "sourceQuote": "OpenCV [12], Matlab [13], Ha et al. [5] and CCDN [9]",
+      "sourceLocator": "Experiments p.318; Tables 1-7 p.319",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Caution: ... the paper gives no cause for this; its labelling-error remark is a general one about [8–10].",
+      "sourceQuote": "which will invariably introduce additional labelling error",
+      "sourceLocator": "Introduction, p.317 (on [8-10])",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "relation compared_with mate-checkerboard-detector (confidence low)",
+      "sourceQuote": "that are trained on real datasets with manually annotated corner",
+      "sourceLocator": "Implementation details p.318 (on [8-10]); ref [8] p.320",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "relation learned_alternative_of harris-corner-detector (confidence low)",
+      "sourceQuote": "In [2], a gradient co-variance matrix is computed for every pixel and",
+      "sourceLocator": "Introduction p.317; ref [2] Harris & Stephens 1988, p.320",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "geiger-chessboard-detector: none (description only, not evaluated)",
+      "sourceQuote": "corner prototypes to convolve with the image for corner candidates, and",
+      "sourceLocator": "Introduction, p.317",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "rochade: none (description only, not evaluated); Placht's GoPro images are reused as the real dataset",
+      "sourceQuote": "lab Calibration Toolbox [13]) and GoPro (provided by [4])",
+      "sourceLocator": "Introduction p.317; Real data results p.318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "zhang-planar-calibration: none (data-flow) — Zhang's method is the calibration back-end used to compute MERE",
+      "sourceQuote": "used to calibrate the camera [14] and calculate the mean Euclidean re-",
+      "sourceLocator": "Experiments p.318; ref [14] p.320",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Ha et al. 2017 Deltille grids (not registered): compared_with medium; strongest classical competitor in the tables (CDR 0.7798 at sigma_n = 8)",
+      "sourceQuote": "based on fitting a monkey saddle point surface directly to",
+      "sourceLocator": "Introduction p.317; Experiments p.318; Table 4 p.319",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Cites as prior work / baselines (none used as a component): [harris1988-corner, geiger2012-automatic, placht2014-rochade, donne2016-mate, chen2023-ccdn, zhang2000-flexible]",
+      "sourceQuote": "OpenCV [12], Matlab [13], Ha et al. [5] and CCDN [9]",
+      "sourceLocator": "Introduction p.317; Experiments p.318; References p.320",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Refutes / supersedes: [] (the paper reports outperforming CCDN — CDR 0 vs 1.0 on all real datasets — but claims no supersession)",
+      "sourceQuote": "CCDN [9] 0 0 0 0",
+      "sourceLocator": "Table 7, p.319; Abstract",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "the only method in the survey that uses fully synthetic training data (no manual labelling), enabling exact sub-pixel ground-truth corner coordinates.",
+      "sourceQuote": "we train our network on synthetic dataset with exact ground",
+      "sourceLocator": "Implementation details, p.318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "CCDN CDR = 0 on all real datasets tested in this paper; the paper does not explain this result.",
+      "sourceQuote": "CCDN [9] 0 0 0 0",
+      "sourceLocator": "Table 7, p.319",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "CCDN achieves CDR = 0 on Mono and all GoPro resolutions and MERE = Infinity on all real datasets, while achieving CDR = 0.75 at sigma_n = 0 on synthetic data (vs. this paper's CDR = 1.0).",
+      "sourceQuote": "CCDN [9] 0.419 0.75 0 2",
+      "sourceLocator": "Table 2 p.319; Tables 6-7 p.319",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "The paper does not explain the gap.",
+      "sourceQuote": "CCDN [9] Infinity Infinity Infinity Infinity",
+      "sourceLocator": "Tables 6-7, p.319",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Wu & Wan (2021) cite MATE (as reference [8] / Donné et al. 2017) ... do not include it in their quantitative experiments",
+      "sourceQuote": "Donné, S., et al.: Mate: Machine learning for adaptive calibration",
+      "sourceLocator": "References [8], p.320",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "The paper gives no reason for the exclusion.",
+      "sourceQuote": "OpenCV [12], Matlab [13], Ha et al. [5] and CCDN [9]",
+      "sourceLocator": "Experiments, p.318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Eq. (1) — exact image coordinates of a checkerboard corner: c' = Ph(Rt(c)), with c = [m, n, z_0]. Lines 33–35.",
+      "sourceQuote": "point c = [m, n, z0 ], its exact image coordinates are",
+      "sourceLocator": "Eq. (1), p.317 (txt lines 33-35)",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Eq. (2): [c_i, c_j]^T = [(i+0.5) × w_p - 0.5, (j+0.5) × w_p - 0.5]^T",
+      "sourceQuote": "[ci , c j ]T = [(i + 0.5) × w p − 0.5, ( j + 0.5) × w p − 0.5]T (2)",
+      "sourceLocator": "Eq. (2), p.317",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Eq. (3): I_3(i,j) = sum_{p in A(i,j)} k(x_p - c_i, y_p - c_j) × I_2(p) / sum_{p in A(i,j)} k(x_p - c_i, y_p - c_j)",
+      "sourceQuote": "k(x p − ci , y p − c j ) × I2 (p)",
+      "sourceLocator": "Eq. (3), p.317",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Table 1 — MELE on synthetic data at sigma_n in {0,2,4,8}: Ours = 0.024, 0.029, 0.039, 0.057 px.",
+      "sourceQuote": "Ours 0.024 0.029 0.039 0.057",
+      "sourceLocator": "Table 1, p.319",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Table 2 — Results at sigma_n = 0: Ours MELE = 0.024, CDR = 1, FP = 0, FD = 0.",
+      "sourceQuote": "Ours 0.024 1 0 0",
+      "sourceLocator": "Table 2, p.319",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Table 3 — Results at sigma_n = 4: CCDN CDR = 0.0234, FP = 300, FD = 91.",
+      "sourceQuote": "CCDN [9] 0.949 0.0234 300 91",
+      "sourceLocator": "Table 3, p.319",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Table 6 — MERE on real datasets: CCDN = Infinity on all; Ours = 0.4028 (Mono), 0.3983 (GoPro1200), 0.3806 (GoPro800), 0.3713 (GoPro400).",
+      "sourceQuote": "Ours 0.4028 0.3983 0.3806 0.3713",
+      "sourceLocator": "Table 6, p.319",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "CDR definition — N1/N0 where N1 detected within 3×3 neighbourhood; MELE — mean distance between N1 detected corners and their ground truths.",
+      "sourceQuote": "have detected corners located in their 3 × 3 neighbourhoods, then we",
+      "sourceLocator": "Synthetic data results, p.318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Reference [9] = CCDN — \"Ben, C., Cai, H.X., Zhang, Q.: CCDN: Checkerboard corner detection network for robust camera calibration. ICIRA 2018, pp. 324–334.\"",
+      "sourceQuote": "9 Ben, C., Cai, H.X., Zhang, Q.: CCDN: Checkerboard corner detection",
+      "sourceLocator": "References, p.320",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Reference [14] = Zhang calibration — IEEE Trans. PAMI 22(11), 1330–1334 (2000).",
+      "sourceQuote": "Trans. Pattern Anal. Mach. Intell. 22(11), 1330–1334 (2000)",
+      "sourceLocator": "References, p.320",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "The synthetic test images come from the same generator as the training set (1800/100/100 split of one 2000-image set), so synthetic results are in-distribution for this method only.",
+      "sourceQuote": "images for validation and 100 images for testing",
+      "sourceLocator": "Implementation details, p.318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "On real data there is no ground truth, so only MERE (Matlab-toolbox calibration reprojection error) and CDR are reported; MELE is synthetic-only.",
+      "sourceQuote": "ground truth for real data, we only compute the MERE index, as is done",
+      "sourceLocator": "Real data results, p.319",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c033",
+      "claim": "MELE rises from 0.024 px at sigma_n = 0 to 0.057 px at sigma_n = 8 on the synthetic test set — a ~2.4× increase.",
+      "sourceQuote": "Ours 0.024 0.029 0.039 0.057",
+      "sourceLocator": "Table 1, p.319",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true,
+      "note": "0.057 / 0.024 = 2.375 ≈ 2.4×. Correct. Values checked on PDF p.319."
+    },
+    {
+      "id": "c038",
+      "claim": "sigma = w_p / 6 where w_p = 1/N and N = 360 for training. This means sigma ≈ 4.6 × 10^-4 in normalised coordinates.",
+      "sourceQuote": "the 360 × 360 gray-scale checkerboard image I has its intensity range",
+      "sourceLocator": "Implementation details p.318; Eq. (4) p.317",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true,
+      "note": "1/(6 × 360) = 1/2160 = 4.63e-4. Correct."
+    },
+    {
+      "id": "c041",
+      "claim": "NMS window size: 7×7 pixels. Two maxima within 3 px of each other (inside one 7 × 7 window) cannot both survive; the paper states no minimum spacing.",
+      "sourceQuote": "we apply a standard 7 × 7",
+      "sourceLocator": "NMS post-processing, p.318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true,
+      "note": "A centred 7×7 window has half-width 3 px, so maxima within 3 px (Chebyshev) of a stronger one are suppressed. Correct; the paper gives no spacing."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c040",
+      "claim": "Gaussian blur sigma_b in [0, 1.6] pixels, additive Gaussian noise sigma_n in [0, 8] intensity units (on a [0, 255] or [0, 1] scale — the text states intensity normalised to [0, 1], and sigma_n values 0, 2, 4, 8 match the evaluation tables)",
+      "location": "Numerical sensitivity bullet 2",
+      "verdict": "unverifiable",
+      "category": "constant",
+      "sourceQuote": "ranging from 0 to 1.6 and Gaussian noise with random standard de-",
+      "sourceLocator": "Step vi p.318; Implementation details p.318; Tables 1-5 p.319",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true,
+      "note": "Numeric ranges and test levels match (step vi; Tables 1-5). The paper never states the noise intensity scale. The note's '[0, 1]' justification is misleading: the normalisation to [0,1] applies to I before it is fed to the network, after noise is added; noise is added to I3, whose surface intensities are set in [0, 1] in step i (so sigma_n = 8 on that scale would be implausible, but the paper is silent).",
+      "proposedFix": "'(on a [0, 255] or [0, 1] scale — the text states intensity normalised to [0, 1], and $\\sigma_n$ values 0, 2, 4, 8 match the evaluation tables)' -> '(scale not stated in the paper: noise is added to $I_3$, whose surface intensities are set in [0, 1], and $I$ is afterwards \"linearly normalised to [0,1]\" for the network; $\\sigma_n$ values 0, 2, 4, 8 match the evaluation tables)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/wu2021-highly.md",
+        "date": "2026-12-12"
+      }
+    }
+  ],
+  "omissions": []
+}

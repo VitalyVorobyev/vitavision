@@ -1,0 +1,783 @@
+{
+  "slug": "rufli2008-blurred",
+  "kind": "note",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "7f7b9d71e4d67ff13e11e1ce196adcda3c443b888a0b7412c3431d429fb25e3d",
+  "sources": [
+    {
+      "id": "rufli2008-blurred",
+      "cacheFile": "docs/papers/.cache/rufli2008-blurred.txt",
+      "cacheHash": "76ae0e8a3c18ec877ac4f756c7386994d9c63e27aa9b3819c1e2dd4f54c9b4b6"
+    },
+    {
+      "id": "rufli2008-blurred",
+      "cacheFile": "docs/papers/.cache/rufli2008-blurred.pdf",
+      "cacheHash": "c3bc550e99a53f2b2747fc49179ad5353910b6b5713ef6ffdec68eb2cfb1d1fb"
+    },
+    {
+      "id": "placht2014-rochade",
+      "cacheFile": "docs/papers/.cache/placht2014-rochade.txt",
+      "cacheHash": "a1bf62904951c87cafa8ea60716e1c087ef6c444ab24783f0e966027f83535ae"
+    },
+    {
+      "id": "placht2014-rochade",
+      "cacheFile": "docs/papers/.cache/placht2014-rochade.pdf",
+      "cacheHash": "e728d43008d9cd5b07e0e0e51c623aee72e20151c7a0d4d5d630de981a5c8b56"
+    },
+    {
+      "id": "fuersattel2016-ocpad",
+      "cacheFile": "docs/papers/.cache/fuersattel2016-ocpad.txt",
+      "cacheHash": "d2973fa12831e572be8fbdc3f77dba744cae5940f57196a64c339b7bf9764659"
+    },
+    {
+      "id": "fuersattel2016-ocpad",
+      "cacheFile": "docs/papers/.cache/fuersattel2016-ocpad.pdf",
+      "cacheHash": "e4f2bed7baf4c468ce4a9ab26d3c0b36c95bc0051be22269e068e3a52588fd07"
+    },
+    {
+      "id": "duda2018-accurate",
+      "cacheFile": "docs/papers/.cache/duda2018-accurate.txt",
+      "cacheHash": "1940da37e8c90fae58bf891e24afc33852d1918429dbb446a86a1a08b2962546"
+    },
+    {
+      "id": "duda2018-accurate",
+      "cacheFile": "docs/papers/.cache/duda2018-accurate.pdf",
+      "cacheHash": "5fcb0624f67d4ed802433541c006180f81401524e2ee56861de3708ab2d407b7"
+    },
+    {
+      "id": "chen2023-ccdn",
+      "cacheFile": "docs/papers/.cache/chen2023-ccdn.txt",
+      "cacheHash": "be67ad776053ec1d9d24eb1a9c3f65491cd028f1cfffc281973970e4f4d5c0bb"
+    },
+    {
+      "id": "chen2023-ccdn",
+      "cacheFile": "docs/papers/.cache/chen2023-ccdn.html",
+      "cacheHash": "840eec2e06a29fe827f9d161da6d986805185942e18bd92d99d6b4948e21126c"
+    },
+    {
+      "id": "chen2023-ccdn",
+      "cacheFile": "docs/papers/.cache/chen2023-ccdn.pdf",
+      "cacheHash": "c8e6ec92afc229cac2f925b2e0b3695f255c92700980964d8eab13a4db20363f"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 76,
+    "derived": 3,
+    "mismatch": 2,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "drop-in automatic front-end for existing calibration toolboxes (OCamCalib [15], Bouguet [14], Mei [16]) that previously required the user to click corner positions manually",
+      "sourceQuote": "it was decided to design an automatic checkerboard extractor",
+      "sourceLocator": "§I",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "blurred (depth-of-field fall-off across a convex mirror) ... low-resolution (VGA-class sensors)",
+      "sourceQuote": "least down to VGA, still widely in use",
+      "sourceLocator": "§I",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "OpenCV's quadrangle-based checkerboard finder (Vezhnevets [17]) is the direct starting point (§II analysis, §III improvements)",
+      "sourceQuote": "the checkerboard extraction algorithm by Vezhnevets [17],",
+      "sourceLocator": "§I",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Inputs: greyscale image (colour converted); known pattern dimensions (r, c)",
+      "sourceQuote": "checkerboard of a given size",
+      "sourceLocator": "§II-A.1",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "No assumption about perspective vs omnidirectional projection",
+      "sourceQuote": "applied to both perspective and omnidirectional cameras",
+      "sourceLocator": "Abstract",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Outputs: corner positions with adjacency (neighbourhood) structure",
+      "sourceQuote": "form a pattern described",
+      "sourceLocator": "§II-A.5",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Subpixel refinement delegated to Harris (§IV-C: \"a Harris corner finder as implemented into most toolboxes is able to negate this error\")",
+      "sourceQuote": "implemented into most toolboxes is able to negate this error",
+      "sourceLocator": "§IV-C",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "The paper makes this conditional: it holds \"if not much blur is present in the calibration images\" (§IV-C).",
+      "sourceQuote": "If not much blur is",
+      "sourceLocator": "§IV-C",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Consistently >=80% of corners on VGA omni images with blur (vs OpenCV ~20%); approaches 100% at higher resolution",
+      "sourceQuote": "80% and more of the corners present, compared to as low as",
+      "sourceLocator": "§V; Abstract",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "corner inaccuracy <= ~1 pixel prior to Harris refinement",
+      "sourceQuote": "corner localization is shown to have an average error of less",
+      "sourceLocator": "§IV-C",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "On test set 1 ..., which §IV-C calls equal footing, OpenCV still finds a mean 37.2 vs 42 of 42 corners (Table II)",
+      "sourceQuote": "37.2 of 42 42 of 42",
+      "sourceLocator": "Table II (PDF p.5)",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "test set 6 (640x480, blur, spherical) mean 33.4 vs 8.3 of 42 (Table VII)",
+      "sourceQuote": "8.3 of 42 33.4 of 42",
+      "sourceLocator": "Table VII (PDF p.6)",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "The original OpenCV implementation uses a single 3x3 \"rect\" erosion kernel.",
+      "sourceQuote": "3x3 “rect” kernel, see Fig. 5 right) is the main ingenious idea",
+      "sourceLocator": "§II-A.3",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "small checkers become comparable in size to the kernel; rect kernel erodes corners depending on orientation",
+      "sourceQuote": "if they become of comparable",
+      "sourceLocator": "§III-A",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "alternate between \"cross\" and \"rect\" 3x3 kernels; preserves aspect ratio independent of orientation",
+      "sourceQuote": "Alternating between the two has the effect of preserving",
+      "sourceLocator": "§III-A",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "kernel alternation and linking heuristic are the two most important enhancements (§III-F)",
+      "sourceQuote": "the introduction of a new linking heuristic were found",
+      "sourceLocator": "§III-F",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "original links quads if closest corner pair is within the shortest edge length of both",
+      "sourceQuote": "edge length of both quadrangles. This is intended to",
+      "sourceLocator": "§II-A.5",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "under severe distortion the correct neighbour is not the nearest",
+      "sourceQuote": "not necessarily the closest",
+      "sourceLocator": "§III-B",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "four lines through the edge midsections of both quads; accept if both corners on same side of all four (Fig. 6)",
+      "sourceQuote": "same side of every of the four straight lines drawn this",
+      "sourceLocator": "§III-B; Fig. 6",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "The paper states this test can be geometrically verified to work even under severe distortions (§III-B)",
+      "sourceQuote": "heuristic which can be geometrically veriﬁed to work even",
+      "sourceLocator": "§III-B",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Multi-run: reference = run with most quads; greedily add border-matched quads from other runs (§III-D, Fig. 7)",
+      "sourceQuote": "pattern, where most quadrangles had been found is selected",
+      "sourceLocator": "§III-D",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "some checkers separate only when others have dissolved",
+      "sourceQuote": "Some of them may even only start to separate",
+      "sourceLocator": "§III-D",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "(§III-E: \"correct pattern extraction is therefore favored over corner accuracy\")",
+      "sourceQuote": "extraction is therefore favored over corner accuracy",
+      "sourceLocator": "§III-E",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Runs are tried in reverse order, most strongly eroded first, because separated checkers are most likely there (§III-E).",
+      "sourceQuote": "(i.e. introducing runs in reverse order), as there the chance",
+      "sourceLocator": "§III-E",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "d_limit = shortest edge length + 2 * erosion (Eq. 1; factor 2 because erosion acts on both quads)",
+      "sourceQuote": "where the factor two is due to the erosion acting on both",
+      "sourceLocator": "§III-C Eq. (1)",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "conservative deviation threshold in pass one, looser in pass two (§III-E)",
+      "sourceQuote": "the polygonal approximation threshold is again increased",
+      "sourceLocator": "§III-E",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "C1 quote (§I-A)",
+      "sourceQuote": "The main contribution of this paper is a novel heuristic to",
+      "sourceLocator": "§I-A",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "C2 quote (§I-A)",
+      "sourceQuote": "increases from 20% up to 80%, reaching almost 100%",
+      "sourceLocator": "§I-A",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "C3 quote (§III-F)",
+      "sourceQuote": "the introduction of a new linking heuristic were found",
+      "sourceLocator": "§III-F",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "C4 quote (§I-A)",
+      "sourceQuote": "available online, both in its source form and incorporated",
+      "sourceLocator": "§I-A",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "C5 quote (Abstract); §IV experiments omnidirectional only",
+      "sourceQuote": "applied to both perspective and omnidirectional cameras",
+      "sourceLocator": "Abstract; Table I",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Assumption 1: full pattern visible (§IV-A quote); OpenCV only returns complete patterns (§II-B quote)",
+      "sourceQuote": "the checkers touch the border or got occluded",
+      "sourceLocator": "§IV-A; §II-B",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Pattern dimensions known a priori",
+      "sourceQuote": "checkerboard of a given size",
+      "sourceLocator": "§II-A.1",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Black-and-white checkerboard",
+      "sourceQuote": "is dependent on a black and white checkerboard of any",
+      "sourceLocator": "§IV-A",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "White border >= one checker width; back-light makes threshold read border as black",
+      "sourceQuote": "white checkerboard border is actually black",
+      "sourceLocator": "§IV-A; §IV-D.1",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "a very small checker can be too small for one erosion run and already merged in the next / too small in one run and grown together in the next (§IV-D.2, Fig. 11)",
+      "sourceQuote": "already grown together with their neighbor checker",
+      "sourceLocator": "§IV-D.2",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Assumption 7: 5x6 and 6x7 boards work well (§IV-A); low false positives only when §IV-A prerequisites met (§V)",
+      "sourceQuote": "reasonable size (sizes of 5x6 and 6x7 inner corners have",
+      "sourceLocator": "§IV-A; §V",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "The fix recommended by the paper is an even wider white border (§IV-A).",
+      "sourceQuote": "consider using a checkerboard with an",
+      "sourceLocator": "§IV-A",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "The paper lists full visibility as an acquisition prerequisite (§IV-A).",
+      "sourceQuote": "the checkers touch the border or got occluded",
+      "sourceLocator": "§IV-A",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "(§III-E: adding heavily eroded quadrangles \"decreases corner localization\")",
+      "sourceQuote": "quadrangles to the reference structure decreases corner",
+      "sourceLocator": "§III-E",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "erosion \"is gradually increased\" while no pattern is found (§II-A.3)",
+      "sourceQuote": "Therefore erosion is gradually increased and the following",
+      "sourceLocator": "§II-A.3",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "reference = most populated single run (greedy max)",
+      "sourceQuote": "pattern, where most quadrangles had been found is selected",
+      "sourceLocator": "§III-D",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "\"restrict the approximation of contours to a conservative level\" is qualitative; no values",
+      "sourceQuote": "the approximation of contours to a conservative level",
+      "sourceLocator": "§III-E",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "The paper does not state the unit of erosion; factor two \"due to the erosion acting on both\" quadrangles",
+      "sourceQuote": "where the factor two is due to the erosion acting on both",
+      "sourceLocator": "§III-C",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "\"mean\" mask kept for speed; §II-B lists it as a limitation; §III does not change it",
+      "sourceQuote": "fast execution times, hence the use of a",
+      "sourceLocator": "§II-A.2; §II-B",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "reference: manual preselection + Harris for sets 1,2,4,5; manual alone for blurred sets 3,6 (§IV-B)",
+      "sourceQuote": "For sets no. 3 and 6 (blur), manual corner",
+      "sourceLocator": "§IV-B",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Mean errors 0.62-1.05 px for the proposed method",
+      "sourceQuote": "Mean 1.48 0.62",
+      "sourceLocator": "Tables II-VII",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "1.05-1.77 px for OpenCV",
+      "sourceQuote": "1.46 0.68 Mean 1.77 0.97",
+      "sourceLocator": "Tables II-VII",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "no post-refinement accuracy reported",
+      "sourceQuote": "If not much blur is",
+      "sourceLocator": "§IV-C",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Each test set has 10 images (§IV).",
+      "sourceQuote": "6 test image sets containing 10 images",
+      "sourceLocator": "§IV",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "OCamCalib ([15]) incorporates this detector",
+      "sourceQuote": "complete source code, the executable and a sample interface",
+      "sourceLocator": "§V",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "ROCHADE provides integrated subpixel refinement via the cone-filter quadratic fit.",
+      "sourceQuote": "Fitting a bivariate polynomial of degree 2 represented by the parameters",
+      "sourceLocator": "placht2014-rochade §2 (cone filter, Eq. 5)",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Use OCPAD instead: it was designed specifically for this failure mode (partial patterns).",
+      "sourceQuote": "are partially occluded or not fully contained in the field of",
+      "sourceLocator": "fuersattel2016-ocpad Abstract",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Gain is small at high resolution / low distortion: §IV-C equal footing on set 1, though Table II shows 42 vs 37.2",
+      "sourceQuote": "images (test set no. 1) where they are on equal footage",
+      "sourceLocator": "§IV-C; Table II",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Vezhnevets: outperformed on problem sets, matched on clean high-res",
+      "sourceQuote": "images (test set no. 1) where they are on equal footage",
+      "sourceLocator": "§IV-C",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "relation extended_by Vezhnevets OpenCV finder (confidence high); quotes §I and §V",
+      "sourceQuote": "shows the strength of the algorithm: it builds on top of and",
+      "sourceLocator": "§I; §V",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "relation none (data-flow) scaramuzza-omni-calibration (confidence high); [15] toolbox, [6] = scaramuzza2006-omni",
+      "sourceQuote": "it was decided to design an automatic checkerboard extractor",
+      "sourceLocator": "§I; refs [6],[15]",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "relation none (data-flow) harris-corner-detector (confidence high)",
+      "sourceQuote": "implemented into most toolboxes is able to negate this error",
+      "sourceLocator": "§IV-C",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Vezhnevets [17]: OpenCV findChessboardCorners (adaptive threshold + erosion + quads + linking + pattern selection by most corners, convex-hull tiebreak)",
+      "sourceQuote": "checkerboard detector (findChessboardCorners) uses an adaptive",
+      "sourceLocator": "duda2018-accurate §2",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Zhang 2000 [4]: cited only as one example of pattern-based calibration",
+      "sourceQuote": "see [3], [4], [5], [6], [7]) or lines",
+      "sourceLocator": "§I",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Scaramuzza 2006 OCamCalib [6]: co-authored by Scaramuzza",
+      "sourceQuote": "Scaramuzza, D., Martinelli, A. and Siegwart, R. A Toolbox for Easy",
+      "sourceLocator": "ref [6]",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "ROCHADE compares against OCamCalib (which uses this detector) in §3.2",
+      "sourceQuote": "rate of the OCamCalib Toolbox [10] which implements an improved version of",
+      "sourceLocator": "placht2014-rochade §3",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Mesa SR4000 stereo: ROCHADE 91/103 vs OCamCalib 50/103; GoPro Hero 3: 100/100 vs ROCHADE 96/100 (also Atlas plan rochade)",
+      "sourceQuote": "Stereo Mesa SR4000 setup 103 91 8 50",
+      "sourceLocator": "placht2014-rochade Table 1",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "reflecting OCamCalib's specific tuning for wide-angle optics",
+      "sourceQuote": "the adaptions for the detection of checkerboards captured with omnidirectional",
+      "sourceLocator": "placht2014-rochade §3.2",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "CCDN (Chen 2023) includes OCamCalib/Rufli as one of the classical baselines",
+      "sourceQuote": "with the state-of-the-art methods MATE, ChESS, ROCHADE and OCamCalib with",
+      "sourceLocator": "chen2023-ccdn §4",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "only such implementation readily available (§I-A); position between Vezhnevets and saddle-graph methods",
+      "sourceQuote": "is the only such implementation readily available [15]",
+      "sourceLocator": "§I-A",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Duda 2018 uses line-integral responses (Radon projections) per candidate corner; Rufli adds alternating erosion kernels and a new linking heuristic",
+      "sourceQuote": "on a localized Radon transform implemented by large box filters making it robust to low",
+      "sourceLocator": "duda2018-accurate Abstract",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "CCDN plan: Rufli extends the erosion-quadrangle lineage in OCamCalib",
+      "sourceQuote": "Rufli et al. extend this algorithm in OCamCalib",
+      "sourceLocator": "chen2023-ccdn §2",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "6 pages, IEEE/RSJ IROS 2008",
+      "sourceQuote": "[18] Intel Corporation. Open Source Computer Vision Library:",
+      "sourceLocator": "PDF p.6",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Abstract quote",
+      "sourceQuote": "consistently identify 80% of the corners on omnidirectional",
+      "sourceLocator": "Abstract",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "§II-B quote",
+      "sourceQuote": "function properly with any combination of low resolution",
+      "sourceLocator": "§II-B",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "§III-F: others matter only for very low resolution and blurred images",
+      "sourceQuote": "effect on very low resolution and blurred images",
+      "sourceLocator": "§III-F",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "§IV-A: full visibility, white border >= one checker width, resolution as high as possible and minimal blur",
+      "sourceQuote": "high a resolution as possible, try to minimize overall blur, but",
+      "sourceLocator": "§IV-A",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "§IV-B: six test sets 1280x960 to 640x480, hyperbolic/spherical/Christmas-ball",
+      "sourceQuote": "6 test image sets containing 10 images",
+      "sourceLocator": "§IV; Table I",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "§IV-C quote '... (test set no. 1) where they are on equal footage.'",
+      "sourceQuote": "images (test set no. 1) where they are on equal footage",
+      "sourceLocator": "§IV-C",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "§V quote",
+      "sourceQuote": "described earlier, and thus works just as well on nondistorted",
+      "sourceLocator": "§V",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c033",
+      "claim": "The paper does not discuss partial-pattern recovery.",
+      "sourceQuote": "complete checkerboard was successfully detected",
+      "sourceLocator": "§II-B; full text",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true,
+      "note": "Checked: the only mention of partial patterns is §II-B's critique of OpenCV; no partial-recovery mechanism is discussed. (OCPAD reports OCamCalib does return partial patterns; see o001.)"
+    },
+    {
+      "id": "c040",
+      "claim": "Whether the invariant holds beyond severe distortion is not tested.",
+      "sourceQuote": "heuristic which can be geometrically veriﬁed to work even",
+      "sourceLocator": "§III-B; §IV",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true,
+      "note": "Correct: tests cover the Table I mirrors only."
+    },
+    {
+      "id": "c054",
+      "claim": "about 4x on test set 6 (33.4 vs 8.3 of 42); 2.6x on set 3",
+      "sourceQuote": "8.3 of 42 33.4 of 42",
+      "sourceLocator": "Tables IV, VII",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true,
+      "note": "33.4/8.3 = 4.02; 29.7/11.4 = 2.61. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c068",
+      "claim": "the Duda 2018 paper cites Rufli–Scaramuzza as one of several prior x-corner methods",
+      "location": "Connections / duda-radon-corners",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "adapting the erosion kernels and by introducing a new linking heuristic for the quadrilaterals",
+      "sourceLocator": "duda2018-accurate §2",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true,
+      "note": "Duda cites Rufli [14] as an improvement of OpenCV's quadrilateral checkerboard detector, not as an x-corner method.",
+      "proposedFix": "'cites Rufli–Scaramuzza as one of several prior x-corner methods' -> 'cites Rufli–Scaramuzza as an improvement of OpenCV's quadrilateral checkerboard detector (adapted erosion kernels, new linking heuristic)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/rufli2008-blurred.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "c070",
+      "claim": "OCPAD chains on ROCHADE's stage-1 graph, which was in part motivated by ROCHADE's comparison against OCamCalib. OCPAD's own references do not include rufli2008-blurred directly (only placht2014-rochade), but the lineage runs through it.",
+      "location": "Connections / ocpad",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "Rufli et al. [15] increased the robustness of OpenCV",
+      "sourceLocator": "fuersattel2016-ocpad §2; ref [15]",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true,
+      "note": "OCPAD plugs behind ROCHADE's graph construction (correct), but it cites Rufli [15] directly and benchmarks against OCamCalib [16]. The 'motivated by' claim is unsupported.",
+      "proposedFix": "'OCPAD (Fürsattel 2016) chains on ROCHADE's stage-1 graph, which was in part motivated by ROCHADE's comparison against OCamCalib in [placht2014-rochade]. OCPAD's own references do not include rufli2008-blurred directly (only placht2014-rochade), but the lineage runs through it.' -> 'OCPAD (Fürsattel 2016) plugs behind ROCHADE's graph construction, cites Rufli et al. directly as its ref [15], and benchmarks against OCamCalib [16].'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/rufli2008-blurred.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "c072",
+      "claim": "Atlas plan: rochade/duda/ccdn pages already reference rufli2008-blurred; rochade sources.notes quote",
+      "location": "Atlas update plan",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": null,
+      "note": "Claims about repository page content; the verify contract forbids reading other pages.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "claim about which Atlas pages cite this paper; a repository fact, not a paper claim",
+        "date": "2026-12-12"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "OCPAD reports that the OCamCalib toolbox, which implements this detector, does find partially occluded patterns (18 of 26 corners in its Fig. 4d). So the full-visibility rule is acquisition advice from Rufli §IV-A, not a demonstrated hard limit; Assumption 1 '(hard)' and the 'partial pattern' bullet read as absolute.",
+      "location": "Applicability, 'Don't use when: partial pattern support' bullet",
+      "sourceQuote": "to detect more corners as OCamCalib (25 vs. 18)",
+      "sourceLocator": "fuersattel2016-ocpad §2, Fig. 4d",
+      "sourceId": "fuersattel2016-ocpad",
+      "proposedFix": "Append to that bullet: 'OCPAD (§2, Fig. 4d) does treat the OCamCalib toolbox as a detector of partially occluded patterns (18 of 26 visible corners on its occluded example), so the toolbox degrades rather than fails; OCPAD finds more corners.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/rufli2008-blurred.md",
+        "date": "2026-12-12"
+      }
+    }
+  ]
+}

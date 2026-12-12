@@ -1,0 +1,735 @@
+{
+  "slug": "weng1992-camera",
+  "kind": "note",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "8f7eeb8aee85d779a2a09c173ba1b07dbbda62f6f29685fb3e64ac5b7fd695be",
+  "sources": [
+    {
+      "id": "weng1992-camera",
+      "cacheFile": "docs/papers/.cache/weng1992-camera.txt",
+      "cacheHash": "d486c2b2661ecb353b0a002b0e052fc4ac0e138835be078790a0762c60c7e0ad",
+      "reason": "internal_inconsistency: The wide-angle lens is 'f = 8.5' in §V-B-1 and the Fig. 8 caption but 'f = 8 mm' in the §V-B-4 heading and the Table IV/V captions; the .txt cache is two-column OCR with garbled equations and tables (Table II g4 column and Table III triangulation block unreadable), so these were read from the PDF pages."
+    },
+    {
+      "id": "weng1992-camera",
+      "cacheFile": "docs/papers/.cache/weng1992-camera.pdf",
+      "cacheHash": "bace8c8824076176b38eddb96d54a9426634585704b2bf1915c2138a50d989e0",
+      "reason": "internal_inconsistency: The wide-angle lens is 'f = 8.5' in §V-B-1 and the Fig. 8 caption but 'f = 8 mm' in the §V-B-4 heading and the Table IV/V captions; the .txt cache is two-column OCR with garbled equations and tables (Table II g4 column and Table III triangulation block unreadable), so these were read from the PDF pages."
+    },
+    {
+      "id": "tsai1987-versatile",
+      "cacheFile": "docs/papers/.cache/tsai1987-versatile.txt",
+      "cacheHash": "ddaf6072011c8b22992fd52acc953b742c630bbc4af67f17b989640a3684a515",
+      "reason": "text-empty: tsai1987-versatile.txt is 22 bytes (scanned PDF); Tsai claims were checked visually on PDF p. 328 and are recorded as unverifiable."
+    },
+    {
+      "id": "tsai1987-versatile",
+      "cacheFile": "docs/papers/.cache/tsai1987-versatile.pdf",
+      "cacheHash": "78b0fe6c59cab752dd77b5e61a4d8a57e144243c8fc4b61e1894174deedc55bf",
+      "reason": "text-empty: tsai1987-versatile.txt is 22 bytes (scanned PDF); Tsai claims were checked visually on PDF p. 328 and are recorded as unverifiable."
+    },
+    {
+      "id": "zhang2000-flexible",
+      "cacheFile": "docs/papers/.cache/zhang2000-flexible.txt",
+      "cacheHash": "35ee089e8ae8ddf1c1fbec3a8a68d1984e58c4ec7e7e683c65b24567a6fc5b2d"
+    },
+    {
+      "id": "zhang2000-flexible",
+      "cacheFile": "docs/papers/.cache/zhang2000-flexible.pdf",
+      "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 61,
+    "derived": 3,
+    "mismatch": 5,
+    "not-in-source": 2,
+    "unverifiable": 2
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Image dimensions (to select the central points). The scale factors s_u, s_v of eq. 3 need not be known: they are absorbed into the estimated f_u = s_u f, f_v = s_v f.",
+      "sourceQuote": "called row focal length and column focal length, respectively.",
+      "sourceLocator": "§II-A, eqs. 3-4, p. 968",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Corresponding pixel positions $(r'_i, c'_i)$ ... extracted with sub-pixel accuracy by fitting polynomial curves to the edge profiles of a calibration pattern (§V-B-2).",
+      "sourceQuote": "by a third-order polynomial least-squares fit to the intensity",
+      "sourceLocator": "§V-B-2, p. 977",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Per-camera vector of external and non-distortion internal parameters m = (r0, c0, f_u, f_v, T, alpha, beta, gamma)",
+      "sourceQuote": "vector m, which comprises the external parameters (rotation",
+      "sourceLocator": "§II-C and §III, p. 970",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "distortion parameter vector $d = (k_1, g_1, g_2, g_3, g_4)$",
+      "sourceQuote": "that these expressions are linear with respect to the distortion",
+      "sourceLocator": "§II-C, p. 970 (d = (k1, g1, g2, g3, g4)^T on the PDF page)",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Telelens ($f = 25$ mm, FOV $\\approx 23°$): NSCE $\\approx 1.06$ after complete distortion model (§V-B-3, Table III).",
+      "sourceQuote": "estimation is, however, just about 6% larger than 1, which",
+      "sourceLocator": "§V-B-3, p. 977; Table III p. 978 (NSCE nonlinear 1.0598)",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Wide-angle ($f = 8.5$ mm, FOV $\\approx 64°$): NSCE $\\approx 1.41$ with radial-only model vs. $\\approx 1.16$ with complete model (§V-B-4, Table V)",
+      "sourceQuote": "NSCE 1.4081 1.1627",
+      "sourceLocator": "Table V, p. 979",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "deviate by a sum of three contributions (§II-B-4, eq. 15; eq. 14 is the same sum in p1, p2, s1, s2)",
+      "sourceQuote": "expressions in (14) become",
+      "sourceLocator": "§II-B-4, eq. 15, p. 969",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "k1 from delta_rho_r = k1 rho^3 + k2 rho^5 + k3 rho^7 + ..., eq. 6; the paper retains only k1, eqs. 8 and 14",
+      "sourceQuote": "is the radial distance from the principal point of",
+      "sourceLocator": "§II-B-1, eq. 6, p. 968",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "$g_1 = s_1 + p_1$, $g_2 = s_2 + p_2$, $g_3 = 2p_1$, $g_4 = 2p_2$ (eq. 15)",
+      "sourceQuote": "expressions in (14) become",
+      "sourceLocator": "§II-B-4, text before eq. 15, p. 969",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "The key structural observation (§II-C): linear in (k1, g1..g4) with m fixed",
+      "sourceQuote": "that these expressions are linear with respect to the distortion",
+      "sourceLocator": "§II-C, p. 970",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Step 1 uses only the central image points (within radius ≈ one-quarter of the image side)",
+      "sourceQuote": "within a radius that equals a quarter of the image side length",
+      "sourceLocator": "§III-A, p. 971",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "set up a homogeneous linear system $AW = 0$ with 12 unknowns ... (eqs. 24–26). Solve by constrained least squares (normalising $t_3 = 1$, eq. 29–30)",
+      "sourceQuote": "where A is a matrix with 2n rows and 12 columns, as is",
+      "sourceLocator": "§III-B-1, eqs. 24-31, pp. 971-972",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "compute first estimates (eq. 32), orthonormalise R (eq. 33, Appendix eqs. 51-54), recompute r0, c0, f_u, f_v, T (eq. 34)",
+      "sourceQuote": "leads to the improved initial estimate",
+      "sourceLocator": "§III-B-1, eqs. 32-34, p. 972",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Because the image centre has little distortion, this initialisation \"is not affected very much by distortion\" (§I).",
+      "sourceQuote": "solution is not affected very much by distortion and is good",
+      "sourceLocator": "§I, item 2a, p. 966",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Step 2: minimise the total pixel reprojection error (eq. 41) by alternating between (a) nonlinear optimisation over m with d fixed, and (b) closed-form linear solution for d with m fixed (eq. 43, a 2n × 5 linear least-squares in (k1, g1, g2, g3, g4)).",
+      "sourceQuote": "where Q is a 2n x 5 matrix",
+      "sourceLocator": "§III-C, eq. 43, p. 973",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "The loop stops after a preset number of iterations (§III-A step 4); \"a few repeated iterations\" suffice.",
+      "sourceQuote": "Go to step 2 unless a certain number of iterations have",
+      "sourceLocator": "§III-A, step 4, p. 970; Fig. 5",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "The alternating decoupling suppresses harmful interactions between m and d that cause divergence in a direct joint nonlinear search (§III-A rationale).",
+      "sourceQuote": "parameters can lead to divergence or false solutions.",
+      "sourceLocator": "§I (category 1), p. 965; §III-A, p. 971",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "NSCE defined as the mean over test points of the ratio of lateral triangulation error to the lateral std of digitisation noise; variance ẑ_i^2(f_u^-2+f_v^-2)/12 (eq. 46; eq. 47 RMS-ratio variant)",
+      "sourceQuote": "This measure represents the mean of the ratio of the lateral",
+      "sourceLocator": "§IV, eqs. 46-47, p. 974",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "NSCE < 1: sub-pixel-level accuracy; NSCE ≈ 1: calibration residual equals digitisation noise (good calibration); NSCE ≫ 1: poor calibration.",
+      "sourceQuote": "indicates a good calibration",
+      "sourceLocator": "§IV, p. 974",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "This measure is insensitive to baseline, image resolution, FOV and object distance (§IV)",
+      "sourceQuote": "of 3-D errors, they are insensitive to baseline length of the",
+      "sourceLocator": "§IV, p. 974",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "The single-camera variant is the Normalised Calibration Error (NCE), using ground-truth depth instead of stereo triangulation.",
+      "sourceQuote": "normalized calibration error (NCE), which is the same as the",
+      "sourceLocator": "§IV, p. 974",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "C1: \"we derive a model that takes into account major distortions and investigate the amount of penalty caused by less general camera models\" (§I, item 1)",
+      "sourceQuote": "we derive a model that takes into account major distortions",
+      "sourceLocator": "§I, item 1, p. 966",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "C2: \"We adopt a two-step approach to the calibration of our stereo camera system.\" ... \"our second step is an optimization that computes and improves all the parameters\" (§I)",
+      "sourceQuote": "We adopt a two-step approach to the calibration of",
+      "sourceLocator": "§I, item 2, p. 966",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "C3: \"We introduce a new measure to assess the accuracy of camera calibration with digital images.\"; \"The measure introduced in this paper is called normalized stereo camera error\" (§I)",
+      "sourceQuote": "We introduce a new measure to assess the accuracy",
+      "sourceLocator": "§I, item 3, p. 967",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "C4: \"Correcting tangential distortion also leads to a considerable improvement over just correcting radial distortion.\" (§VI)",
+      "sourceQuote": "distortion also leads to a considerable improvement over just",
+      "sourceLocator": "§VI, p. 979",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "\"several orders [of magnitude] higher\" ... (§IV, last paragraph)",
+      "sourceQuote": "difficult to make a calibration pattern with an accuracy that is",
+      "sourceLocator": "§IV, last paragraph, p. 974",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "The paper justifies k1-only explicitly by assuming terms of order higher than 3 are negligible (§II-B-4); five parameters \"accommodate up to third-order terms\" (§VI). Fisheye remark labelled as inference.",
+      "sourceQuote": "that terms of order higher than 3 are negligible, we obtain",
+      "sourceLocator": "§II-B-4, before eq. 14, p. 969; §VI",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Assumption 3: tradeoff between low distortion bias and good estimation of external parameters; the quarter-image-side heuristic is not theoretically optimal (§III-A).",
+      "sourceQuote": "be adopted between the amount of scattering of the control",
+      "sourceLocator": "§III-A, p. 971",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Eq. 41 follows from the minimum-variance criterion (eq. 40) with diagonal covariance and noise proportional to row/column spacing; the 'overtrust' critique applies to the linear step.",
+      "sourceQuote": "the straightforward least-squares solutions will overtrust the",
+      "sourceLocator": "§III-B-1 (p. 972) and §III-B-2, eqs. 39-41 (pp. 972-973)",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Assumption 5: Distortion is small enough at the image centre that d = 0 is a valid initialisation assumption.",
+      "sourceQuote": "only, we can confidently assume that distortion is small for",
+      "sourceLocator": "§III-A, p. 971",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "The paper notes the model is \"far from exhausting all possible distortions\"; read as a polynomial fit, it also absorbs other distortion types, but less effectively (§II-C).",
+      "sourceQuote": "can be applied not only to the three types of distortion",
+      "sourceLocator": "§II-C, p. 970",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Failure regime: f = 8.5 mm lens: radial-only NSCE = 1.41; tangential correction reduces NSCE to 1.16; distortion-free model (d = 0) NSCE = 3.98 and the nonlinear search diverges to a worse solution than the linear initialisation because m absorbs the unmodelled distortion.",
+      "sourceQuote": "NSCE 2.9952 3.9793",
+      "sourceLocator": "Tables IV-V and §V-B-4, pp. 978-979",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Table II: all-points linear init raises linear-step residual ~10x and final nonlinear residual ~2x, with divergence in a substantial number of simulations (§V-A); real f = 25 mm run: similar accuracy but 130% more CPU time (§V-B-3).",
+      "sourceQuote": "to the corresponding one shown in Table 111, but it took 130%",
+      "sourceLocator": "§V-B-3, p. 978 (130% CPU); §V-A and Table II, p. 976 (factor 10)",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "The paper states that it is \"not a reasonable practice\" to use a poorly made or poorly positioned calibration pattern in an attempt to correct lens distortion (§IV).",
+      "sourceQuote": "using a poorly made or poorly positioned calibration pattern",
+      "sourceLocator": "§IV, last paragraph, p. 974",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Table II (central points, nonlinear): relative errors g3 0.61, g4 0.46, k1 0.047, g1 0.013, g2 0.021; compensating polynomial effect (§V-A).",
+      "sourceQuote": "0.185069 0.605030",
+      "sourceLocator": "Table II, p. 976 (PDF); §V-A text",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "NSCE not applicable for single-camera calibration without ground-truth depth. The NCE variant requires knowing the test-point depths from a separate source.",
+      "sourceQuote": "The NSCE measure is not applicable to a system in which",
+      "sourceLocator": "§IV, p. 974",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "The alternating scheme is not analysed for convergence in the paper; it terminates after a preset number of iterations (§III-A step 4), and \"a few repeated iterations lead to improved m and d\".",
+      "sourceQuote": "A few repeated iterations lead to improved m and",
+      "sourceLocator": "§III-A, p. 971",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Single k1 vs two terms ... (Inference; the paper does not discuss k2.)",
+      "sourceQuote": "that terms of order higher than 3 are negligible, we obtain",
+      "sourceLocator": "§II-B-4, p. 969",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "B = sum_i B_i^T B_i with B_i = [[0,(C_i-D_i)^T],[D_i-C_i,[D_i+C_i]_x]] (eqs. 52-53), smallest-eigenvalue unit eigenvector (eqs. 51-54); degeneracy remark labelled as inference.",
+      "sourceQuote": "be a unit eigenvector of B associated",
+      "sourceLocator": "Appendix, eqs. 51-54, p. 979",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Tsai's Stage 2 fixes R, T_x, T_y and refines only f, T_z, κ1 nonlinearly; Weng's Stage 2 refines all parameters jointly. Weng's linear Stage 1 derives a 2n × 12 system.",
+      "sourceQuote": "is used to estimate three parameters: the depth component",
+      "sourceLocator": "§I (category 3), p. 966",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Zhang takes its two-term radial model from Brown and Wei-Ma ([2, 25] in Zhang); §3.3 cites Weng 1992 ([26]) only among references for \"more elaborated models\" (lines 111, 132, 144).",
+      "sourceQuote": "The reader is referred to [20, 2, 4, 26] for more elaborated models.",
+      "sourceLocator": "Zhang 2000 §3.3",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Stated relation: tsai-versatile-calibration — generalized_by (Tsai to Weng; weaker form), confidence medium; quotes \"Their method can only handle radial distortion and cannot be extended to other types of distortion\" and \"the second step iteratively computes only a few parameters that cannot be provided by the first step\"",
+      "sourceQuote": "can only handle radial distortion and cannot be extended",
+      "sourceLocator": "§I (category 3 and item 2), p. 966",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Stated relation: Lenz and Tsai 1987 (not registered) — quote \"two additional parameters (the image coordinates of the principal point, which were considered to be known in [13]) have been included into the set of iteratively determined parameters\" (§I, on [10])",
+      "sourceQuote": "point, which were considered to be known in [13]) have been",
+      "sourceLocator": "§I (category 3), p. 966",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "The paper's model shares two of Faig's four effects (radial, decentering), drops affinity and axis non-perpendicularity, and adds thin prism (lines 119 and 127).",
+      "sourceQuote": "decentering distortion, affinity distortion, and",
+      "sourceLocator": "§I, p. 966",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Stated relation: Abdel-Aziz and Karara 1971 DLT — \"the corresponding formulation is not exact\" (§I)",
+      "sourceQuote": "However, the corresponding formulation is not",
+      "sourceLocator": "§I (category 2), p. 966",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Stated relation: camera-distortion-models — \"we present a camera model that accounts for major sources of camera distortion, namely, radial, decentering, and thin prism distortions\" (Abstract)",
+      "sourceQuote": "present a camera model that accounts for major sources of",
+      "sourceLocator": "Abstract, p. 965",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "The thin-prism model is attributed to Brown 1966 and Faig 1975 ([3], [4]); the decentering expressions cite Brown and the Manual of Photogrammetry ([3], [11]).",
+      "sourceQuote": "and tangential distortions [3], [4]. Such distortions can be",
+      "sourceLocator": "§II-B-2 and §II-B-3, p. 969",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "tsai1987-versatile — cited as reference [13] in Weng's text as \"a simple one-parameter radial distortion model.\"",
+      "sourceQuote": "with a simple one-parameter radial distortion model",
+      "sourceLocator": "§I, p. 966; reference [13]",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Ganapathy 1984 (ref [8] in Weng) — closed-form linear decomposition of the camera matrix that forms the basis of Weng's Stage 1 linear solve.",
+      "sourceQuote": "intermediate parameters [8], [6]:",
+      "sourceLocator": "§III-B-1, eq. 25, p. 971",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "§II-B-1: delta_rho_r = k1 rho^3 + k2 rho^5 + k3 rho^7 + ... (eq. 6)",
+      "sourceQuote": "is the radial distance from the principal point of",
+      "sourceLocator": "§II-B-1, eq. 6, p. 968",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "§II-B-2: Decentering distortion: δ_u^d = p1(3u² + v²) + 2p2 uv, δ_v^d = 2p1 uv + p2(u² + 3v²) (eq. 11).",
+      "sourceQuote": "described analytically by the following expressions [3],",
+      "sourceLocator": "§II-B-2, eq. 11, p. 969",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Thin prism (eq. 13) causes both radial and tangential distortion (eq. 12).",
+      "sourceQuote": "to the optical system, causing additional amounts of radial",
+      "sourceLocator": "§II-B-3, eqs. 12-13, p. 969",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Eq. 19: u/f = û + δ'_u(û, v̂), v/f = v̂ + δ'_v(û, v̂); with eq. 4 gives eq. 20.",
+      "sourceQuote": "the arguments of the modeled",
+      "sourceLocator": "§II-B-4/§II-C, eqs. 19-20, pp. 969-970",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "§I item 2 (pp. 966-967): motivation (a)-(e), (d) = good initial guess vs local extremum; m-d false minima is §III-A a).",
+      "sourceQuote": "optimization algorithm may converge to a local extremum that",
+      "sourceLocator": "§I, item 2 a)-e), pp. 966-967; §III-A a)-c), p. 970",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "§V-A: Table II ground truth: k1 = 0.01, g1 = 0.02, g2 = −0.009, g3 = −0.02, g4 = 0.009, n = 64. Central-point linear init reduces residual p' by factor of 10 vs. all-points init. Using all points caused nonlinear divergence in \"a substantial number of simulations.\"",
+      "sourceQuote": "g1 = 0.02 g2 = -0.009 g3 = -0.02 g4 = 0.009",
+      "sourceLocator": "Table II and §V-A, p. 976",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "§V-B-3: Linear NSCE = 1.748; nonlinear NSCE = 1.0598; radial 3-4 px; tangential 5-7x smaller.",
+      "sourceQuote": "estimation is, however, just about 6% larger than 1, which",
+      "sourceLocator": "Table III, p. 978 (PDF)",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Page ranges (pp. 968–969), (pp. 969–970), (pp. 971–972), (pp. 972–973), (pp. 966–967)",
+      "sourceQuote": "IEEE TRANSACTIONS ON PATTERN ANALYSIS AND MACHINE INTELLIGENCE, VOL. 14, NO. 10, OCTOBER 1992",
+      "sourceLocator": "running heads, pp. 965-980",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Appendix (pp. 479–480): ... Based on Shuster 1978 and Faugeras-Hebert 1983 ([12] and [5] in the paper's references).",
+      "sourceQuote": "see [12], [5], and [14].",
+      "sourceLocator": "Appendix, p. 979",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "In the calibrated model the distortion terms are evaluated at the observed normalised coordinates û, v̂ ... (eqs. 17–19), so eq. 20 maps a sensed pixel directly to its distortion-corrected normalised projection and back-projection line, without iteration (§II-C).",
+      "sourceQuote": "the arguments of the modeled",
+      "sourceLocator": "§II-B-4/§II-C, eqs. 17-20, pp. 969-970",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "On the first pass the nonlinear optimisation over m still uses only the central points Ω1; all points enter from the first d solve onward (§III-A, Fig. 5).",
+      "sourceQuote": "of step 2 will be restricted to the subset R1 if step 2 is",
+      "sourceLocator": "§III-A, p. 971; Fig. 5",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "The estimator (eq. 41) treats control-point 3-D coordinates as exact; their error is assumed negligible (§IV).",
+      "sourceQuote": "do not take into account the error in the 3-D coordinates of the",
+      "sourceLocator": "§IV, p. 974",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c040",
+      "claim": "The paper's f = 8.5 mm results show the tangential correction reduces the residual error from 41% to 16% above the digitisation noise floor.",
+      "sourceQuote": "consideration, the NSCE value is 41% larger than 1, whereas",
+      "sourceLocator": "§V-B-4 and Table V, p. 979",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true,
+      "note": "NSCE 1.4081 -> 1.1627, i.e. 41% -> 16% above 1. Correct."
+    },
+    {
+      "id": "c041",
+      "claim": "The linear Stage 1 requires known z coordinates; unlike Zhang 2000, this method cannot use a flat planar pattern with multiple views.",
+      "sourceQuote": "where A is a matrix with 2n rows and 12 columns, as is",
+      "sourceLocator": "§III-B-1, eq. 27, p. 971",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true,
+      "note": "Not stated by the paper, but it follows from eq. 27. If all control points have z_i = 0, the columns multiplying r_{1,3}, r_{2,3}, r_{3,3} vanish, W3 = R3 is undetermined, and the closed form fails. The paper's own experiments move a planar plate to several known z positions. Correct as an inference; label it as such."
+    },
+    {
+      "id": "c055",
+      "claim": "Table V shows a 17% NSCE reduction (1.41 to 1.16)",
+      "sourceQuote": "NSCE 1.4081 1.1627",
+      "sourceLocator": "Table V, p. 979",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true,
+      "note": "(1.4081-1.1627)/1.4081 = 17.4%. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c042",
+      "claim": "Tsai uses only one radial term κ1 and explicitly excludes tangential distortion (\"only radial distortion needs to be considered,\" §II-B of Tsai).",
+      "location": "Applicability, Compared against (line 108); Connections, Refutes (line 135)",
+      "verdict": "unverifiable",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": "Tsai 1987 §II-B, p. 328",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": null,
+      "note": "The Tsai .txt cache is empty (scanned). Read visually on PDF p. 328: 'for industrial machine vision application, only radial distortion needs to be considered, and only one term is needed.' The content is confirmed, but the quote cannot be grepped. Weng's own cache supports the one-term part ('with a simple one-parameter radial distortion model').",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "claim about Tsai 1987; its text cache is empty (scan needs OCR), so it cannot be checked yet",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "c043",
+      "claim": "Tsai's RAC-based Stage 1 derives a linear system for five or seven unknowns",
+      "location": "Applicability, Compared against (line 108)",
+      "verdict": "unverifiable",
+      "category": "constant",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": null,
+      "note": "Not in Weng's text. The Tsai cache has no text layer, and the relevant PDF page was not checked.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "claim about Tsai 1987; its text cache is empty (scan needs OCR), so it cannot be checked yet",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "c046",
+      "claim": "Line 111: \"In OpenCV's `calibrateCamera`, tangential distortion is the two-parameter Brown-Conrady extension (p1, p2) of the radial model — the same decentering form that Weng takes from Brown 1966 ([3] in Weng).\" Line 134 carries the caveat \"(OpenCV details are outside the cited sources.)\"",
+      "location": "Applicability, Compared against (line 111)",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": "§II-B-2, p. 969",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": null,
+      "note": "The Brown attribution now matches ('described analytically by the following expressions [3], [11]'). The OpenCV statement on line 111 is still unsourced and, unlike line 134, carries no caveat.",
+      "proposedFix": "Line 111: '([3] in Weng).' -> '([3] in Weng). (OpenCV details are outside the cited sources.)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/weng1992-camera.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "c063",
+      "claim": "§V-B-4: Distortion-free nonlinear NSCE = 3.98 (fails). Radial-only NSCE = 1.41. Complete model NSCE = 1.16. Maximum radial ≈ 23 pixels; maximum tangential ≈ 3 pixels. k1 estimate is virtually identical between radial-only and complete model, confirming no coupling.",
+      "location": "Provenance (line 171)",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "complete model, which appears to indicate that the parameters",
+      "sourceLocator": "§V-B-4, Tables IV-V, pp. 978-979",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true,
+      "note": "Numbers match. The paper hedges (k1 being the same 'appears to indicate' little mutual compensation); 'confirming no coupling' overstates it.",
+      "proposedFix": "'confirming no coupling' -> 'which the paper says \"appears to indicate\" little mutual compensation'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/weng1992-camera.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "c066",
+      "claim": "The NSCE/NCE measure normalises out FOV, baseline, and depth range.",
+      "location": "Applicability, bullet 3 (line 106)",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "stereo setup. These measures are also insensitive to factors",
+      "sourceLocator": "§IV, p. 974",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true,
+      "note": "Same overstatement that c020 fixed in Core idea: the paper says 'insensitive', not normalised out.",
+      "proposedFix": "'The NSCE/NCE measure normalises out FOV, baseline, and depth range.' -> 'The NSCE/NCE measure is insensitive to baseline, image resolution, FOV and object distance (§IV).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/weng1992-camera.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "c067",
+      "claim": "Zhang 2000's planar calibration, which adopts a two-term radial model (k1, k2) and optionally extends to the Brown-Conrady model.",
+      "location": "Applicability, bullet 4 (line 107)",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": "Zhang 2000 §3.3",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": null,
+      "note": "Zhang uses two radial terms and refers readers to [20, 2, 4, 26] for more elaborate models. It offers no Brown-Conrady extension.",
+      "proposedFix": "'and optionally extends to the Brown-Conrady model.' -> 'and refers readers to other work (including Weng 1992) for more elaborate models.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/weng1992-camera.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "c068",
+      "claim": "Add bullet — Weng 1992 as the source of the Brown-Conrady distortion model. ... Weng 1992 is the paper that codified the full parameterisation: radial (k1, k2, ...) + decentering (p1, p2) + thin-prism (s1, s2)",
+      "location": "Atlas update plan, zhang-planar-calibration, bullet 1 (line 144)",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "described analytically by the following expressions [3],",
+      "sourceLocator": "§II-B-2/3, p. 969; §II-B-4",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true,
+      "note": "Weng is not the source. It takes the decentering expressions from Brown [3] and the Manual of Photogrammetry [11], and thin prism from Brown and Faig [3], [4]. It keeps only k1, dropping terms above third order, so it did not 'codify' k2.",
+      "proposedFix": "'Weng 1992 as the source of the Brown-Conrady distortion model.' -> 'Weng 1992 as the computer-vision calibration that combined radial, decentering and thin-prism distortion.' and 'Weng 1992 is the paper that codified the full parameterisation: radial $(k_1, k_2, \\ldots)$ + decentering $(p_1, p_2)$ + thin-prism $(s_1, s_2)$' -> 'Weng 1992 combined radial ($k_1$ only) + decentering $(p_1, p_2)$ + thin-prism $(s_1, s_2)$, taken from Brown 1966 and Faig 1975, in a two-step computer-vision calibration'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/weng1992-camera.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "c069",
+      "claim": "Weng 1992 demonstrates that the alternating decoupled optimisation resolves the instability and that tangential correction is measurably beneficial for wide-angle cameras.",
+      "location": "Atlas update plan, zhang-planar-calibration, bullet 2 (line 145)",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "which makes the nonlinear optimization more stable.",
+      "sourceLocator": "§VI, p. 979",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true,
+      "note": "Weng says decoupling suppresses harmful m-d interactions and 'makes the nonlinear optimization more stable'. It never addresses Tsai's instability claim, so 'resolves the instability' overstates. The tangential part matches Table V.",
+      "proposedFix": "'Weng 1992 demonstrates that the alternating decoupled optimisation resolves the instability' -> 'Weng 1992 reports that decoupling distortion and non-distortion parameters makes the nonlinear optimisation more stable (§VI)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/weng1992-camera.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "c070",
+      "claim": "Page ranges '(p. 473)', '(pp. 473–474)', '(pp. 475–476)', '(pp. 476–477)', '(pp. 477–479)', '(p. 479)', '(pp. 479–480)'",
+      "location": "Provenance (lines 169-175)",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "IEEE TRANSACTIONS ON PATTERN ANALYSIS AND MACHINE INTELLIGENCE, VOL. 14, NO. 10, OCTOBER 1992",
+      "sourceLocator": "running heads, pp. 965-980",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true,
+      "note": "Typos for pp. 973-980. §V-B-3 spans pp. 977-978 (Table III on p. 978); §V-B-4 spans pp. 978-979.",
+      "proposedFix": "'(p. 473)' -> '(p. 973)'; '(pp. 473–474)' -> '(pp. 973–974)'; '(pp. 475–476)' -> '(pp. 975–976)'; '(pp. 476–477)' -> '(pp. 977–978)'; '(pp. 477–479)' -> '(pp. 978–979)'; '(p. 479)' -> '(p. 979)'; '(pp. 479–480)' -> '(pp. 979–980)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/weng1992-camera.md",
+        "date": "2026-12-12"
+      }
+    }
+  ],
+  "omissions": []
+}

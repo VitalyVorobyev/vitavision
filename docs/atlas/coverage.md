@@ -18,10 +18,10 @@ Re-run the same inventory before planning a wave; the counts below go stale with
 
 | Item | Count |
 |---|---|
-| Published pages | 148 — 55 algorithms · 58 models · 35 concepts (0 drafts) |
+| Published pages | 150 — 56 algorithms · 59 models · 35 concepts (0 drafts) |
 | Narratives | 13 published (+ `example-draft`) |
 | Registered sources | 170 — 168 papers · 2 repos · 0 docs |
-| Research notes | 157 (41 v2 · 116 v1); every note has an index entry |
+| Research notes | 157 (46 v2 · 111 v1); every note has an index entry |
 | Registered, no note | 9 |
 | Note, but not `sources.primary` of any page ("note-only") | 41 (39 papers · 2 repos) |
 | Cited ids missing from the index | 0 |
@@ -89,7 +89,7 @@ Targets and target detectors:
 |---|---|---|
 | Chen & Zhang 2005, sub-pixel X-corner detector | note-only | `chen2005-xcorner` |
 | Lucchese & Mitra 2003, saddle points for sub-pixel target features | registered | `lucchese2003-saddle` |
-| Rufli et al. 2008, checkerboards on blurred and distorted images | note-only | `rufli2008-blurred` |
+| Rufli et al. 2008, checkerboards on blurred and distorted images | page | `rufli-blurred-checkerboard-detection` |
 | Geiger et al. 2012, single-shot camera/range calibration | page | `geiger-chessboard-detector` |
 | Bennett & Lasenby 2013, ChESS | page | `chess-corners` |
 | Placht et al. 2014, ROCHADE | page | `rochade` |
@@ -98,7 +98,7 @@ Targets and target detectors:
 | Olson 2011, AprilTag (ICRA) | missing | |
 | Garrido-Jurado et al. 2014, ArUco markers (Pattern Recognition) | missing | |
 | Deep checkerboard corners (MATE 2016, CCDN 2023) | page | `mate-checkerboard-detector` (stub), `ccdn-checkerboard-detector` |
-| Wu & Wan 2021, deep checkerboard corner detector | note-only | `wu2021-highly` |
+| Wu & Wan 2021, deep checkerboard corner detector | page | `wu-deep-checkerboard-detector` |
 
 Further pages in the field: `ocpad`, `laureano-topological-chessboard`, `shu-topological-grid`,
 `pyramidal-blur-aware-xcorner`, `gp-checkerboard-enhancement`, `yang-sub-pixel-corner-fit`, concepts
@@ -660,14 +660,14 @@ Plus: re-fetch the 5 cited editions, obtain the 2 blocked PDFs, add `sources:` t
 |---|---|
 | `lin2017-retinanet` | model `retinanet` (FPN backbone; detection) — **done** |
 | `cheng2021-maskformer` | model `maskformer` (between DETR and Mask2Former) — **done** |
-| `chen2005-xcorner` | algorithm (X-corner subpixel; 5 citing pages) |
-| `rufli2008-blurred` | algorithm (OpenCV checkerboard detector lineage; 7 citing pages) |
-| `wu2021-highly` | model (deep checkerboard corners) |
+| `chen2005-xcorner` | reference-only for now (note verified; covered by `hessian-saddle-response`) |
+| `rufli2008-blurred` | algorithm `rufli-blurred-checkerboard-detection` — **done** |
+| `wu2021-highly` | model `wu-deep-checkerboard-detector` — **done** |
 | `tomasi1991-detection-tracking` | algorithm `klt-tracker` — **done** |
-| `weng1992-camera` | algorithm or reference-only — decide at page time |
+| `weng1992-camera` | reference-only for now (note verified; covered by `camera-distortion-models`) |
 | `rudolph2023-ast` | model (student–teacher VAD) — **done** |
 | `zhou2023-anomalyclip` | model (narrative debt) — **done** |
-| `darcet2023-registers` | model or concept (narrative debt) |
+| `darcet2023-registers` | concept later, once ≥3 sources (note verified; narrative debt) |
 
 Stay references (no page): sam2/sam3, mobilesamv2, hrnetv2/hrnet-journal, bisenet v2, niblack1992,
 schaefer2006, igarashi2005, rasmussen2006, bahdanau2014, katharopoulos2020, su2021, ba2016, wu2018,

@@ -911,6 +911,29 @@ export const searchRecords: SearchRecord[] = [
     "venue": "ECCV"
   },
   {
+    "slug": "rufli-blurred-checkerboard-detection",
+    "path": "/atlas/rufli-blurred-checkerboard-detection",
+    "type": "algorithm",
+    "title": "Rufli Blurred-Checkerboard Detector",
+    "summary": "Detect a checkerboard of known size in a blurred, radially distorted, low-resolution image by thresholding, eroding and extracting quadrangles at several erosion levels, then linking them with a distortion-tolerant midline test and stitching the levels into one pattern.",
+    "tags": [
+      "classical",
+      "chessboard"
+    ],
+    "domain": "targets",
+    "headings": [
+      "Baseline pipeline",
+      "Modifications",
+      "Procedure"
+    ],
+    "authors": [
+      "M. Rufli",
+      "D. Scaramuzza",
+      "R. Siegwart"
+    ],
+    "venue": "IEEE/RSJ IROS"
+  },
+  {
     "slug": "scaramuzza-omni-calibration",
     "path": "/atlas/scaramuzza-omni-calibration",
     "type": "algorithm",
@@ -2418,6 +2441,26 @@ export const searchRecords: SearchRecord[] = [
       "N. Houlsby"
     ],
     "venue": "ICLR 2021 (arXiv 2020)"
+  },
+  {
+    "slug": "wu-deep-checkerboard-detector",
+    "path": "/atlas/wu-deep-checkerboard-detector",
+    "type": "model",
+    "title": "Wu-Wan Deep Checkerboard Corner Detector",
+    "summary": "Small CNN that scores every 15×15 grayscale patch for the confidence that its centre is a checkerboard corner, trained entirely on synthetic images rendered with exact sub-pixel corner ground truth, and converted to detections by a 7×7 non-maximum suppression.",
+    "tags": [
+      "deep-learning",
+      "chessboard"
+    ],
+    "domain": "calibration",
+    "headings": [
+      "Limitations"
+    ],
+    "authors": [
+      "Hao Wu",
+      "Yi Wan"
+    ],
+    "venue": "Electronics Letters"
   },
   {
     "slug": "xfeat",

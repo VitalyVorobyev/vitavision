@@ -1,0 +1,455 @@
+{
+  "slug": "rufli-blurred-checkerboard-detection",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "5ef48890f1da2b19f7168d54184a5e205e22f8f63a88073e24b213d526f1737c",
+  "sources": [
+    {
+      "id": "rufli2008-blurred",
+      "cacheFile": "docs/papers/.cache/rufli2008-blurred.txt",
+      "cacheHash": "76ae0e8a3c18ec877ac4f756c7386994d9c63e27aa9b3819c1e2dd4f54c9b4b6"
+    },
+    {
+      "id": "rufli2008-blurred",
+      "cacheFile": "docs/papers/.cache/rufli2008-blurred.pdf",
+      "cacheHash": "c3bc550e99a53f2b2747fc49179ad5353910b6b5713ef6ffdec68eb2cfb1d1fb"
+    },
+    {
+      "id": "scaramuzza2006-omni",
+      "cacheFile": "docs/papers/.cache/scaramuzza2006-omni.txt",
+      "cacheHash": "5e6262f8857c3608499ab91a51fecd440f3b2424c08ee3126185dc822c8cea04"
+    },
+    {
+      "id": "scaramuzza2006-omni",
+      "cacheFile": "docs/papers/.cache/scaramuzza2006-omni.pdf",
+      "cacheHash": "f2b638b14d253934212b5b8b227982427b20098e2d23acda5eb69b97df77e90c"
+    },
+    {
+      "id": "placht2014-rochade",
+      "cacheFile": "docs/papers/.cache/placht2014-rochade.txt",
+      "cacheHash": "a1bf62904951c87cafa8ea60716e1c087ef6c444ab24783f0e966027f83535ae"
+    },
+    {
+      "id": "placht2014-rochade",
+      "cacheFile": "docs/papers/.cache/placht2014-rochade.pdf",
+      "cacheHash": "e728d43008d9cd5b07e0e0e51c623aee72e20151c7a0d4d5d630de981a5c8b56"
+    },
+    {
+      "id": "fuersattel2016-ocpad",
+      "cacheFile": "docs/papers/.cache/fuersattel2016-ocpad.txt",
+      "cacheHash": "d2973fa12831e572be8fbdc3f77dba744cae5940f57196a64c339b7bf9764659"
+    },
+    {
+      "id": "fuersattel2016-ocpad",
+      "cacheFile": "docs/papers/.cache/fuersattel2016-ocpad.pdf",
+      "cacheHash": "e4f2bed7baf4c468ce4a9ab26d3c0b36c95bc0051be22269e068e3a52588fd07"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 41,
+    "derived": 7,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "relation compared_with rochade (confidence medium); caution: \"ROCHADE benchmarks against the OCamCalib toolbox, which ships this detector.\"",
+      "sourceQuote": "rate of the OCamCalib Toolbox [10] which implements an improved version of",
+      "sourceLocator": "placht2014-rochade §3, Table 1",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "relation compared_with ocpad (confidence medium); caution: \"OCPAD benchmarks against the OCamCalib toolbox; it targets partly occluded patterns.\"",
+      "sourceQuote": "OCamCalib toolbox [16] and the PTAM algorithm [12],",
+      "sourceLocator": "fuersattel2016-ocpad §5, Table 1; Abstract",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Detect a checkerboard of known size in a blurred, radially distorted, low-resolution image by thresholding, eroding and extracting quadrangles at several erosion levels, then linking them with a distortion-tolerant midline test and stitching the levels into one pattern.",
+      "sourceQuote": "in blurred and heavily distorted images",
+      "sourceLocator": "Abstract; §III-A..D",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "adaptive threshold with a mean mask, 3x3 erosion, quadrangle extraction by contour finding + polygon approximation, quadrangle linking, pattern selection by most corners, surplus corners pruned by smallest convex hull",
+      "sourceQuote": "the largest pattern features too many corners (i.e. due to an",
+      "sourceLocator": "§II-A.2-6",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Changes (§III): ... (III-A); ... (III-B, Fig. 6); d_limit = shortest edge length + 2 * erosion (III-C, Eq. 1); ... (III-D, Fig. 7); two-level polygon approximation, conservative first (III-E). Kernel alternation and the linking test are the two dominant gains (III-F).",
+      "sourceQuote": "The adaptation of the erosion kernels and especially",
+      "sourceLocator": "§III-A..F, Eq. 1, Figs. 6-7",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Input: a grayscale image and the pattern dimensions (r, c); the whole pattern must be visible.",
+      "sourceQuote": "the checkers touch the border or got occluded.",
+      "sourceLocator": "§IV-A; §II-A.1",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "The method retains the quadrangle-based pipeline ... and modifies the erosion kernels, the linking test and the use of multiple erosion levels.",
+      "sourceQuote": "shows the strength of the algorithm: it builds on top of and",
+      "sourceLocator": "§V; §III",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "The base procedure, the OpenCV checkerboard detector by Vezhnevets, which the method extends",
+      "sourceQuote": "checkerboard corner extraction functionality developed by",
+      "sourceLocator": "§II",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "adaptive thresholding with a mean mask; erosion with a 3x3 kernel; quadrangle generation by binary contour finding followed by polygon approximation; linking of quadrangles whose corners are close ... Erosion is increased gradually while no pattern is found.",
+      "sourceQuote": "Therefore erosion is gradually increased and the following",
+      "sourceLocator": "§II-A.2-5",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "pattern selection, which keeps the erosion run whose pattern has the most corners and, if that pattern has more corners than the board (e.g. a spurious checker from glare), keeps the corners giving the smallest convex hull.",
+      "sourceQuote": "the largest pattern features too many corners (i.e. due to an",
+      "sourceLocator": "§II-A.6",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Alternating the two shapes over successive erosion iterations preserves the aspect ratio of small checkers independently of orientation, so the checkers shrink uniformly.",
+      "sourceQuote": "the aspect ratio of (small) checkers independent of their",
+      "sourceLocator": "§III-A; Fig. 5",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "A single shape rounds the corners of small checkers by an amount that depends on the checker orientation.",
+      "sourceQuote": "exact amount depending on the orientation of the checker",
+      "sourceLocator": "§III-A",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "two straight lines are drawn through the midsections of the edges of each quadrangle, giving four lines. The pair is matched if the candidate corner and the source corner lie on the same side of every one of the four lines",
+      "sourceQuote": "same side of every of the four straight lines drawn this",
+      "sourceLocator": "§III-B; Fig. 6",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "The test replaces the original criterion of nearest corners, which fails when distortion makes the true neighbour not the closest one.",
+      "sourceQuote": "omnidirectional cameras, however, not necessarily the closest",
+      "sourceLocator": "§III-B",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "d_limit = min(l_min(q_a), l_min(q_b)) + 2 e",
+      "sourceQuote": "dlimit = shortest edge length + 2 · erosion,",
+      "sourceLocator": "§III-C Eq. (1)",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "where the factor two accounts for erosion acting on both quadrangles",
+      "sourceQuote": "where the factor two is due to the erosion acting on both",
+      "sourceLocator": "§III-C",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "At low resolution erosion shrinks quadrangles substantially and can drastically reduce the shortest edge length, which would make the unadjusted shortest-edge limit too tight.",
+      "sourceQuote": "quadrangle, which may result in a drastic reduction of the",
+      "sourceLocator": "§III-C",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Radially uneven blur makes checkers separate at different erosion levels.",
+      "sourceQuote": "radially unevenly spread: depending on the focal distance",
+      "sourceLocator": "§III-D",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "The level e* = argmax_e |Q_e| with the most quadrangles supplies the reference pattern.",
+      "sourceQuote": "pattern, where most quadrangles had been found is selected",
+      "sourceLocator": "§III-D",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "The remaining levels are visited from the most strongly eroded downwards, and each unmatched quadrangle that can be matched geometrically to the current border of the reference pattern is added to it.",
+      "sourceQuote": "(i.e. introducing runs in reverse order), as there the chance",
+      "sourceLocator": "§III-D, §III-E, Fig. 7",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "1. Binarise I with an adaptive threshold using a mean mask.",
+      "sourceQuote": "binarizes the image locally according to a given mask size",
+      "sourceLocator": "§II-A.2",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "2. ... Use a conservative polygon-approximation level (low deviation threshold) here, which avoids approximating blur-merged checkers as one quadrangle at the cost of fewer quadrangles; the looser level is used only in the multi-run matching of step 4, where it yields more candidate quadrangles.",
+      "sourceQuote": "mistakenly approximated as a single quadrangle, which",
+      "sourceLocator": "§III-E",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "3. Within each level, link quadrangles: form candidate corner pairs with distance below d_limit, then accept those that pass the midline linking test.",
+      "sourceQuote": "If true, accept the two corners as a candidate neighbor",
+      "sourceLocator": "§III-B, §III-C",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "4. Take the level e* with the most quadrangles as the reference pattern. Match the quadrangles of all erosion levels to its border, most strongly eroded level first, with the looser polygon-approximation level; add each match and repeat until no quadrangle is added.",
+      "sourceQuote": "the new quadrangle and the whole process is repeated until",
+      "sourceLocator": "§III-D, §III-E",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "The distortion-tolerant linking test (with kernel alternation, one of the paper's two most important changes) and the adaptive distance limit, in Rust.",
+      "sourceQuote": "The adaptation of the erosion kernels and especially",
+      "sourceLocator": "§III-F",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "The side test uses, for each quadrangle, the two lines through the midpoints of its opposite edges",
+      "sourceQuote": "draw two straight lines passing through",
+      "sourceLocator": "§III-B; Fig. 6 (PDF p.3)",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "fn midlines(q) -> [(mid(q[0],q[1]), mid(q[2],q[3])), (mid(q[1],q[2]), mid(q[3],q[0]))]",
+      "sourceQuote": "the midsections of the respective quadrangle edges (see",
+      "sourceLocator": "§III-B; Fig. 6",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "midlines(qa).chain(midlines(qb)).all(|(a,b)| side(a,b,src)*side(a,b,cand) > 0.0)",
+      "sourceQuote": "same side of every of the four straight lines drawn this",
+      "sourceLocator": "§III-B",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "let d_limit = shortest_edge(qa).min(shortest_edge(qb)) + 2.0 * erosion; if dist(src, cand) >= d_limit { return false; } ... fn link(...) -> bool",
+      "sourceQuote": "dlimit = shortest edge length + 2 · erosion,",
+      "sourceLocator": "§III-C Eq. (1); §III-B bullet 1",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "requires the full pattern to be visible with known (r, c), a black-and-white pattern, and a white border around it of at least one checker width",
+      "sourceQuote": "of at least one checker width (see Fig. 8). If you plan",
+      "sourceLocator": "§IV-A",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "under bright back-lighting the adaptive threshold can classify a narrow white border as dark",
+      "sourceQuote": "the adaptive threshold is disturbed into believing that the",
+      "sourceLocator": "§IV-D.1",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "It has a resolution floor: a checker that is too small ... at one erosion level and already merged with a neighbour at the next never appears in any run",
+      "sourceQuote": "bottom right checkers are too small to be recognized as",
+      "sourceLocator": "§IV-D.2; Fig. 11",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Stitching quadrangles from heavily eroded levels lowers corner localisation accuracy; the method favours correct pattern extraction over corner accuracy.",
+      "sourceQuote": "quadrangles to the reference structure decreases corner",
+      "sourceLocator": "§III-E",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "subpixel accuracy is left to a downstream Harris-based corner refiner, which the paper states removes the error only when little blur is present",
+      "sourceQuote": "implemented into most toolboxes is able to negate this error.",
+      "sourceLocator": "§IV-C",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "six test sets of 10 images each",
+      "sourceQuote": "In this section, 6 test image sets containing 10 images",
+      "sourceLocator": "§IV",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "reference corners from manual selection on the two blurred sets",
+      "sourceQuote": "For sets no. 3 and 6 (blur), manual corner",
+      "sourceLocator": "§IV-B",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "42 against 37.2 of 42 on the near-planar, unblurred 1280x960 set, where the paper calls the two methods equal in footing",
+      "sourceQuote": "images (test set no. 1) where they are on equal footage",
+      "sourceLocator": "Table II; §IV-C",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "the midline test is evaluated only on the hyperbolic, spherical and Christmas-ball mirror setups tested; the paper argues it can be verified geometrically to work under severe distortion but gives no quantitative limit.",
+      "sourceQuote": "For set no. 4, we used a Christmas ball in order to show that",
+      "sourceLocator": "Table I; §III-B",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Experiments use omnidirectional camera rigs only; the paper states the method applies to perspective cameras as well.",
+      "sourceQuote": "applied to both perspective and omnidirectional cameras. An",
+      "sourceLocator": "Abstract; Table I",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "M. Rufli, D. Scaramuzza, R. Siegwart. Automatic detection of checkerboards on blurred and distorted images. IEEE/RSJ IROS, 2008. DOI: 10.1109/IROS.2008.4650703",
+      "sourceQuote": "Automatic Detection of Checkerboards on Blurred and Distorted Images",
+      "sourceLocator": "title block",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "D. Scaramuzza, A. Martinelli, R. Siegwart. A Toolbox for Easily Calibrating Omnidirectional Cameras. IEEE/RSJ IROS, 2006.",
+      "sourceQuote": "A Toolbox for Easily Calibrating Omnidirectional",
+      "sourceLocator": "title block",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c006",
+      "claim": "Polygon-approximation threshold values are not given.",
+      "sourceQuote": "select a low deviation threshold",
+      "sourceLocator": "§III-E",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true,
+      "note": "Checked: §III-E is qualitative only and no number appears anywhere in the paper."
+    },
+    {
+      "id": "c008",
+      "claim": "Output: the detected inner-corner positions with their grid adjacency, at roughly one-pixel accuracy; the paper counts a partial pattern as a result (on its hardest set, 33.4 of 42 corners on average).",
+      "sourceQuote": "80% and more of the corners present, compared to as low as",
+      "sourceLocator": "§V; §IV-C; Table VII",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true,
+      "note": "Checked: results are counted as corners found per image (Table VII, set 6: mean 33.4, min 23 of 42); mean error under 1 px (§IV-C); §II-B criticises the baseline's all-or-nothing output. The paper never states an output rule in words, so 'counts a partial pattern as a result' is a sound inference from the tables."
+    },
+    {
+      "id": "c009",
+      "claim": "::output[The detected inner-corner positions with their grid adjacency (possibly a partial pattern).] ... 5. Return the corners of the extended reference pattern with their adjacency; the paper evaluates the method by the number of corners found per image, so a partial pattern is a valid result.",
+      "sourceQuote": "80% and more of the corners present, compared to as low as",
+      "sourceLocator": "§V; Tables II-VII; §III-D",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true,
+      "note": "Same inference as the Goal item; correct. The result is the reference pattern extended in §III-D."
+    },
+    {
+      "id": "c010",
+      "claim": "It performs no subpixel refinement of its own.",
+      "sourceQuote": "and the extracted corner position is set to the arithmetic",
+      "sourceLocator": "§II-A.5; §IV-C",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true,
+      "note": "Checked: corners are means of linked quadrangle corners, and sub-pixel refinement is deferred to toolbox Harris finders."
+    },
+    {
+      "id": "c041",
+      "claim": "33.4 against 8.3 of 42 corners (roughly fourfold) on the hardest set (640x480, blurred, spherical mirror); also Goal 'on its hardest set, 33.4 of 42 corners on average'",
+      "sourceQuote": "33.4 of 42",
+      "sourceLocator": "Table VII; Table I",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true,
+      "note": "33.4/8.3 = 4.02. Set 6 is 640x480, blurred, spherical, and has the lowest counts of any set."
+    },
+    {
+      "id": "c043",
+      "claim": "Mean corner error is 0.62 to 1.05 px for the method and 1.05 to 1.77 px for the OpenCV baseline.",
+      "sourceQuote": "Mean 1.77 0.97",
+      "sourceLocator": "Tables II-VII",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true,
+      "note": "Ours: 0.68, 0.69, 0.62, 0.97, 0.79, 1.05. OpenCV: 1.46, 1.43, 1.48, 1.77, 1.05, 1.08. Both ranges are correct."
+    },
+    {
+      "id": "c044",
+      "claim": "The polygon-approximation thresholds and the erosion schedule are not specified numerically",
+      "sourceQuote": "Therefore erosion is gradually increased and the following",
+      "sourceLocator": "§II-A.3, §III-E",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true,
+      "note": "Checked: neither is given numerically."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "wave 1b: re-check after fixes"
+}

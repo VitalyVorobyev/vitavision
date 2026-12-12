@@ -1,0 +1,554 @@
+{
+  "slug": "sift",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "152f9a062b2736b8e5589d5081a339a2425f8fdb7b826d7aac2382e526cc3dff",
+  "sources": [
+    {
+      "id": "lowe2004-sift",
+      "cacheFile": "docs/papers/.cache/lowe2004-sift.txt",
+      "cacheHash": "3deffd466c5bb52ce8544fc405c1533b95e3a0dcca4f7d7b8a43dc3ff79f64ad"
+    },
+    {
+      "id": "lowe2004-sift",
+      "cacheFile": "docs/papers/.cache/lowe2004-sift.pdf",
+      "cacheHash": "1353e3b23429c20b5245094f3d2132dc48a867c0c90263e12b2aabcf316b5184"
+    },
+    {
+      "id": "harris1988-corner",
+      "cacheFile": "docs/papers/.cache/harris1988-corner.txt",
+      "cacheHash": "ef1cdbe8a7203e5ddf0e76c9ef41a632b302b6ca63ef5c0b8ec2fa8baa72b599"
+    },
+    {
+      "id": "harris1988-corner",
+      "cacheFile": "docs/papers/.cache/harris1988-corner.pdf",
+      "cacheHash": "bcb99d041482940429b81fe7fa832670dc94099fb4eb8f9dad481b9b62842b0b"
+    },
+    {
+      "id": "rublee2011-orb",
+      "cacheFile": "docs/papers/.cache/rublee2011-orb.txt",
+      "cacheHash": "bb6941516d6de3ee75dec21b3e9223cd27ed2b8ddc7716e132f253e3a57291e9"
+    },
+    {
+      "id": "rublee2011-orb",
+      "cacheFile": "docs/papers/.cache/rublee2011-orb.pdf",
+      "cacheHash": "1b2018118468edf9f29fea42ad1cf9579ff3cd63a7c4e836bfc18d16cacd95b7"
+    },
+    {
+      "id": "rosten2006-fast",
+      "cacheFile": "docs/papers/.cache/rosten2006-fast.txt",
+      "cacheHash": "1ea1d4ea513eb986208db2131d120287595e6ab3d78b95b5780278381ee801dc"
+    },
+    {
+      "id": "rosten2006-fast",
+      "cacheFile": "docs/papers/.cache/rosten2006-fast.pdf",
+      "cacheHash": "40886d4bd0993a48d46ee2e72312b9b79e8e1507ba6120cbe7fcb8d6d00a871c"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 48,
+    "derived": 7,
+    "mismatch": 0,
+    "not-in-source": 3,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Gaussian pyramid with s=3 intervals/octave (k=2^(1/3)) ... k = 2^{1/s} denote the constant multiplicative scale step, with s = 3 intervals per octave",
+      "sourceQuote": "the highest repeatability is obtained when sampling 3 scales per octave",
+      "sourceLocator": "§3.2, p.9 (k = 2^{1/s} defined §3, p.7)",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "σ=1.6 initial blur / scale-space parameters ... σ_0 = 1.6",
+      "sourceQuote": "so we have chosen to use σ = 1.6,",
+      "sourceLocator": "§3.3, p.10",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "G(x, y, σ) = 1/(2πσ²) exp(−(x²+y²)/(2σ²)); L(x, y, σ) = G(x, y, σ) ∗ I(x, y)",
+      "sourceQuote": "L(x, y, σ) = G(x, y, σ) ∗ I(x, y),",
+      "sourceLocator": "§3, p.5",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "D(x, y, σ) = L(x, y, kσ) − L(x, y, σ), approximating the scale-normalized Laplacian σ²∇²G (Eq. 1)",
+      "sourceQuote": "= L(x, y, kσ) − L(x, y, σ).",
+      "sourceLocator": "§3, Eq. (1), p.5; σ²∇²G approximation p.6",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "3D quadratic fit by second-order Taylor expansion D(x) ≈ D + ∂D/∂x^T x + ½ x^T ∂²D/∂x² x, with x = (x, y, σ)^T the offset from the sample",
+      "sourceQuote": "Taylor expansion (up to the quadratic terms) of the scale-space function, D(x, y, σ), shifted",
+      "sourceLocator": "§4, Eq. (2), p.10",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "x̂ = −(∂²D/∂x²)^{-1} ∂D/∂x (Eq. 3)",
+      "sourceQuote": "The location of the extremum, x̂, is determined by taking the derivative of",
+      "sourceLocator": "§4, Eq. (3), p.10",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "If |x̂_i| > 0.5 in any dimension, the candidate is relocated to the neighbouring sample and the fit is repeated.",
+      "sourceQuote": "If the offset x̂ is larger than 0.5 in any dimension, then it means that the ex-",
+      "sourceLocator": "§4, p.11",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Discard the keypoint if |D(x̂)| < 0.03 (low contrast)",
+      "sourceQuote": "For the experiments in this paper, all extrema with a value of |D(x̂)| less than 0.03 were",
+      "sourceLocator": "§4, p.11",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Tr(H)²/Det(H) < (r+1)²/r with H the 2×2 spatial Hessian of D; r = 10",
+      "sourceQuote": "The experiments in this paper use a value of r = 10, which eliminates",
+      "sourceLocator": "§4.1, Eq. (4), p.12",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Candidates with Det(H) ≤ 0 (saddle points) are always rejected.",
+      "sourceQuote": "In the unlikely event that the determinant is negative, the curvatures have different signs so the",
+      "sourceLocator": "§4.1, p.12",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Descriptor: 16×16 sample neighbourhood rotated to keypoint orientation; 4×4 array of 8-bin orientation histograms → 128-D",
+      "sourceQuote": "the experiments in this paper use 4x4 descriptors computed from a 16x16 sample array.",
+      "sourceLocator": "§6.1, Fig. 7 caption, p.15; 4x4x8 = 128 on p.16",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "trilinear interpolation and Gaussian weighting (window σ = half the descriptor window width)",
+      "sourceQuote": "A Gaussian weighting function with σ equal to one half the width of the descriptor win-",
+      "sourceLocator": "§6.1, p.15",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "d ← d/||d||; d_i ← min(d_i, 0.2); d ← d/||d|| (illumination robustness)",
+      "sourceQuote": "magnitudes by thresholding the values in the unit feature vector to each be no larger than",
+      "sourceLocator": "§6.1, p.16",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Grayscale image with pixel values in [0,1], assumed to carry at least σ = 0.5 blur",
+      "sourceQuote": "We assume that the original image has a blur of at least σ = 0.5",
+      "sourceLocator": "§3.3, p.10",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Double the image resolution (bilinear or similar); the assumed input blur σ = 0.5 becomes σ = 1.0 in the doubled image.",
+      "sourceQuote": "has σ = 1.0 relative to its new pixel spacing.",
+      "sourceLocator": "§3.3, p.10",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "For each octave ... produce s + 3 = 6 blurred images. Downsample by a factor of 2 to advance to the next octave.",
+      "sourceQuote": "We must produce s + 3 images in the stack of blurred images for each octave, so that final",
+      "sourceLocator": "§3, p.7; Fig. 1 caption p.6",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "compare it with its 26 neighbours (8 in the same scale layer, 9 in the layer above, 9 below). Retain if strictly greater than or less than all 26.",
+      "sourceQuote": "It is selected only if it is larger than all of these neighbors or smaller than all",
+      "sourceLocator": "§3.1, p.7; Fig. 2",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "m(x,y) = sqrt((L_{x+1}−L_{x−1})² + (L_{y+1}−L_{y−1})²); θ = arctan((L_{y+1}−L_{y−1})/(L_{x+1}−L_{x−1}))",
+      "sourceQuote": "θ(x, y) = tan−1 ((L(x, y + 1) − L(x, y − 1))/(L(x + 1, y) − L(x − 1, y)))",
+      "sourceLocator": "§5, p.13",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "36-bin histogram covering [0°, 360°); Gaussian-weighted region σ_w = 1.5 × σ_keypoint",
+      "sourceQuote": "The orientation histogram has 36 bins covering the 360 degree",
+      "sourceLocator": "§5, p.13",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Fit a parabola over each local peak and its two neighbours. ... additional keypoints for any secondary peaks within 80% of the dominant peak height (~15% multi-orientation rate)",
+      "sourceQuote": "80% of the highest peak is used to also create a keypoint with that orientation.",
+      "sourceLocator": "§5, p.13",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Matching (§7.1): nearest/second-nearest ratio < 0.8 discards ~90% false matches with <5% correct-match loss.",
+      "sourceQuote": "distance ratio is greater than 0.8, which eliminates 90% of the false matches while discarding",
+      "sourceLocator": "§7.1, p.20",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "output is suitable for matching across images related by scale change, in-plane rotation, moderate affine distortion, illumination change, and noise",
+      "sourceQuote": "The features are invariant to image scale and rotation, and",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Code: finite-difference gradient and 3×3 Hessian of the DoG cube, x_hat = H⁻¹(−grad), d_interp = d + 0.5·grad·x_hat, contrast test 0.03, 2×2 edge test det ≤ 0 or tr²/det ≥ 12.1",
+      "sourceQuote": "As suggested by Brown, the Hessian and derivative of D are approximated by using dif-",
+      "sourceLocator": "§4, p.11; §4.1, p.12",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "refine_keypoint returns None when x_hat.amax() > 0.5 ('caller relocates to the neighbouring sample and refits'), before the contrast test",
+      "sourceQuote": "If the offset x̂ is larger than 0.5 in any dimension, then it means that the ex-",
+      "sourceLocator": "§4, p.11",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "A 500×500 image typically yields approximately 2000 stable keypoints.",
+      "sourceQuote": "500x500 pixels will give rise to about 2000 stable features",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "s = 3 ... maximises repeatability (Lowe §3.2, Fig. 3) and was chosen with computational cost in mind: more intervals detect more but less stable extrema, and the total number of correct matches still rises with s, so s = 3 is a repeatability/cost trade-off rather than an optimum for match count.",
+      "sourceQuote": "keypoints rises with increased sampling of scales and the total number of correct matches also",
+      "sourceLocator": "§3.2, Fig. 3, p.9",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Changing s materially affects keypoint count and stability.",
+      "sourceQuote": "The number of",
+      "sourceLocator": "§3.2, p.9",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Matching accuracy remains above 50% out to a 50° planar viewpoint change (Lowe §6.3, Fig. 9); larger tilts were not tested.",
+      "sourceQuote": "neighbor matching to a database as a function of rotation in depth of a plane away from a",
+      "sourceLocator": "§6.3, p.17; Fig. 9 (axis 0–50°)",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "The practitioner comparison of SIFT against the Harris corner detector is hosted on the Harris page (Harris 1988 is the older paper).",
+      "sourceQuote": "detector was improved by Harris and Stephens (1988) to make it more repeatable under small",
+      "sourceLocator": "§2, p.3",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "ORB (2011) couples FAST-9 with a steered, learned binary descriptor and matches via Hamming distance, eliminating the floating-point gradient histograms.",
+      "sourceQuote": "the Hamming distance.",
+      "sourceLocator": "§2 (FAST-9), §4.3 (learned rBRIEF), §5.1 (Hamming)",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "(ORB) eliminating the floating-point gradient histograms",
+      "sourceQuote": "binary descriptor based on BRIEF, called ORB, which is",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Rublee et al. (§4.4), citing Calonder et al., note that blob-detection keypoints like SIFT's tend to be better on graffiti-type images; on their own indoor textured set ORB and SIFT performed about the same, and on the outdoor set ORB was better.",
+      "sourceQuote": "detection keypoints like SIFT tend to be better on graffiti-",
+      "sourceLocator": "§4.4 Evaluation, p.5; ref [6] = Calonder et al. BRIEF",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "SIFT (2004) is the older method; this page hosts the comparison. (FAST and ORB sections)",
+      "sourceQuote": "12. Lowe, D.G.: Distinctive image features from scale-invariant keypoints. Interna-",
+      "sourceLocator": "References [12]",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "FAST operates at a single fixed scale; a scene captured at different resolutions ... will not produce matching FAST keypoints.",
+      "sourceQuote": "keypoints, although it must be augmented with pyramid",
+      "sourceLocator": "§2 Related Work, p.1",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "FAST is a detector only and must be paired with a separate descriptor (BRIEF, BRISK, ORB)",
+      "sourceQuote": "Our proposed feature builds on the well-known FAST",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "FAST was developed for real-time tracking (Rosten and Drummond).",
+      "sourceQuote": "real-time tracking [2] and AR label placement [3].",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "on Rosten and Drummond's repeatability benchmark of 3D scenes with perspective and scale change (Fig. 6, §4), FAST-9 was more repeatable than DoG (given more than about 200 corners per frame) ... the descriptor comparison against FAST + lightweight descriptors is not tested in the cited sources.",
+      "sourceQuote": "being designed only for speed, outperform the other feature detectors on these",
+      "sourceLocator": "§4 Results, p.11; Fig. 6",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "ORB detects FAST-9 corners at five discrete pyramid levels and ranks them by Harris cornerness.",
+      "sourceQuote": "computed separately",
+      "sourceLocator": "§3.1 and §6.1, p.2 and p.6",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "SIFT carries an explicit subpixel scale σ per keypoint via 3D quadratic interpolation in (x, y, σ). ORB's scale is the discrete pyramid level the keypoint survived at — there is no sub-level interpolation.",
+      "sourceQuote": "a method (Brown and Lowe, 2002) for fitting a 3D quadratic function to the local sample",
+      "sourceLocator": "§4, p.10",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "ORB emits a 256-bit binary descriptor with rotated pixel-pair tests",
+      "sourceQuote": "choose a vector length n = 256.",
+      "sourceLocator": "§4.1, p.3",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Rublee et al. report ORB matching on par with SIFT in most of their tests and better in nearest-neighbour search over large databases using LSH (§5); ... ORB relatively immune to Gaussian image noise, unlike SIFT, whose inlier rate drops steadily with noise (§4.4, Fig. 8). SIFT's advantages in that study are continuous scale and graffiti-type (blob) content.",
+      "sourceQuote": "In this section we show that ORB outperforms",
+      "sourceLocator": "§5 Scalable Matching of Binary Features, p.5",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "ORB is roughly two orders of magnitude faster than SIFT on the same CPU at 640 × 480",
+      "sourceQuote": "than SURF, and over two orders faster than SIFT.",
+      "sourceLocator": "§6.1, p.6",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "its integer-only pipeline (FAST + integral-image box-sums + bitwise tests + popcount)",
+      "sourceQuote": "ing an integral image, where each test point is a 5 × 5 sub-",
+      "sourceLocator": "§4.1, p.3; §5.3 (SSE 4.2 popcount)",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "relation compared_with harris-corner-detector (confidence high)",
+      "sourceQuote": "The Harris corner detector is very sensitive to changes in image scale, so it does not",
+      "sourceLocator": "§2, p.3",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "relation compared_with shi-tomasi-corner-detector (confidence high)",
+      "sourceQuote": "Shi and Tomasi [7], derive their result for better feature detection on the as-",
+      "sourceLocator": "§4 Results, p.10; Fig. 6 legend lists Shi & Tomasi and DoG",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "relation compared_with fast-corner-detector (confidence high)",
+      "sourceQuote": "comparison neither the Harris detector (120%) nor the detection stage",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "relation compared_with orb (confidence high)",
+      "sourceQuote": "ORB: an efficient alternative to SIFT or SURF",
+      "sourceLocator": "Title, p.1",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Noise. In the same study (§4) the DoG detector is remarkably robust to additive noise, since DoG is matched filtering, which is optimal for additive Gaussian noise; FAST is not very robust, because analysing the fewest pixels possible reduces its ability to average out noise.",
+      "sourceQuote": "The DoG detector is remarkably robust to the presence of noise. Since convo-",
+      "sourceLocator": "§4, p.11",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c010",
+      "claim": "With r = 10 the threshold is 121/10 = 12.1",
+      "sourceQuote": "The experiments in this paper use a value of r = 10, which eliminates",
+      "sourceLocator": "§4.1, p.12",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "(10+1)²/10 = 121/10 = 12.1. Correct."
+    },
+    {
+      "id": "c017",
+      "claim": "Apply an additional Gaussian with σ ≈ 1.25 to reach the target initial blur σ_0 = 1.6.",
+      "sourceQuote": "This means that little additional smoothing is",
+      "sourceLocator": "§3.3, p.10",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "sqrt(1.6² − 1.0²) = sqrt(1.56) = 1.249 ≈ 1.25. Correct (Gaussian blurs compose in quadrature); the value itself is not stated in the paper."
+    },
+    {
+      "id": "c019",
+      "claim": "This yields s + 2 = 5 DoG images per octave.",
+      "sourceQuote": "Adjacent image scales are subtracted to produce",
+      "sourceLocator": "§3, p.7",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "6 Gaussian images → 5 adjacent differences. Correct."
+    },
+    {
+      "id": "c032",
+      "claim": "The Hessian ratio threshold r = 10 ... is a geometric parameter that does not depend on image contrast. ... values smaller than 10 produce tighter edge rejection and fewer keypoints on elongated structures.",
+      "sourceQuote": "which depends only on the ratio of the eigenvalues rather than their individual values. The",
+      "sourceLocator": "§4.1, p.12",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "Correct: (r+1)²/r is increasing in r for r ≥ 1, so a smaller r lowers the limit and rejects more points; the test depends only on the eigenvalue ratio, hence is contrast-independent. 'Rarely tuned' is not in the source."
+    },
+    {
+      "id": "c043",
+      "claim": "FAST-9 is roughly 45× faster than SIFT's DoG detection stage (Rosten and Drummond, Table 1)",
+      "sourceQuote": "DoG                                            60.1     301     345        1280",
+      "sourceLocator": "Table 1, p.7",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true,
+      "note": "Fixed. 60.1 / 1.33 = 45.2 (Opteron, FAST n=9 with non-max suppression vs DoG). Correct."
+    },
+    {
+      "id": "c050",
+      "claim": "ORB's Hamming-distance matching is integer-only.",
+      "sourceQuote": "ming distance between two descriptors using an SSE 4.2",
+      "sourceLocator": "§5.3, p.5",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true,
+      "note": "Fixed ('order of magnitude faster' removed). Hamming distance on bitsets via popcount is integer-only. Correct."
+    },
+    {
+      "id": "c053",
+      "claim": "Storage is 32 bytes per ORB descriptor against 512 bytes per SIFT descriptor (128 floats).",
+      "sourceQuote": "choose a vector length n = 256.",
+      "sourceLocator": "§4.1, p.3; Lowe §6.1 (128 elements)",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true,
+      "note": "256 bits / 8 = 32 bytes, correct. 128 × 4-byte float = 512 bytes is correct under a float32 assumption, but Lowe does not specify the storage type (his reference implementation quantises to one byte per element, i.e. 128 bytes); the factor depends on the encoding."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c033",
+      "claim": "Low-texture or uniform regions produce no DoG extrema and thus no keypoints.",
+      "location": "# Remarks, bullet 4",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": null,
+      "note": "Plausible, not stated in any listed source (repetitive-pattern sentence removed).",
+      "proposedFix": "Mark as practitioner observation or cite.",
+      "resolution": null
+    },
+    {
+      "id": "c035",
+      "claim": "The descriptor encodes gradient magnitude and orientation from a grayscale image only. The detector is sparse by design and does not provide dense per-pixel correspondence.",
+      "location": "# Remarks, bullet 5",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": null,
+      "note": "RootSIFT/ColorSIFT error removed. Remaining sentence is editorial and not stated in the source (Lowe in fact stresses features that 'densely cover the image', meaning many features, not per-pixel). Harmless.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c059",
+      "claim": "Use SIFT for wide-baseline matching, panorama assembly, and structure-from-motion pipelines when scale change and a bundled descriptor are the concern.",
+      "location": "## When to choose SIFT over FAST, 'Wide-baseline accuracy'",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": null,
+      "note": "Editorial practitioner advice; Lowe lists structure from multiple images and recognition as applications but no listed source compares SIFT and FAST for these pipelines. Low severity now that the paragraph states repeatability does not favour SIFT.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "batch 4, after two fix rounds"
+}

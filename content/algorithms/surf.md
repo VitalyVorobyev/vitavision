@@ -33,9 +33,10 @@ sources:
     Three pillars (Bay et al. 2006). Pillar 1 — Fast-Hessian detector (§3):
     integral image $I_\Sigma(x,y) = \sum_{i \le x, j \le y} I(i, j)$ enables
     constant-time rectangular sums; box filters $D_{xx}, D_{yy}, D_{xy}$
-    approximate Gaussian second derivatives with empirical balancing
+    approximate Gaussian second derivatives with balancing factor 0.9
     $\det(\mathcal{H}_\text{approx}) = D_{xx} D_{yy} - (0.9\, D_{xy})^2$
-    (Eq. 2). The factor 0.9 ≈ ratio of Frobenius norms of the lobes;
+    (Eq. 2). The factor 0.9 ≈ $|L_{xy}(1.2)|_F |D_{xx}(9)|_F / (|L_{xx}(1.2)|_F |D_{xy}(9)|_F) = 0.912$,
+    a ratio of Frobenius norms of the Gaussian and box-filter kernels;
     squared as 0.81 in the cross-term. Scale-space upscales filters
     instead of downsampling: octave 1 uses 9×9, 15×15, 21×21, 27×27
     (σ = 1.2 at 9×9, σ = 3.6 at 27×27); octave step doubles per octave
@@ -47,7 +48,7 @@ sources:
     U-SURF skips this step (~28% speed gain). Pillar 3 — Descriptor
     (§4.2): aligned 20s × 20s window, 4×4 sub-region grid, 5×5 sample
     points per sub-region, Haar size 2s, Gaussian σ = 3.3s; per
-    sub-region $v = (\sum d_x, \sum |d_x|, \sum d_y, \sum |d_y|)$ ⇒ 64-D
+    sub-region $v = (\sum d_x, \sum d_y, \sum |d_x|, \sum |d_y|)$ ⇒ 64-D
     vector; L2-normalized to unit length. Laplacian-sign of the keypoint
     indexes matching for early reject. SURF-128 splits sums by sign of
     the orthogonal axis. Matching: nearest-neighbour-ratio at 0.7.
@@ -70,7 +71,7 @@ $$
 :::
 
 :::definition[Approximated Hessian determinant]
-Detector response combining box-filtered second-derivative approximations with an empirical balancing factor that compensates for the difference in lobe weights between true Gaussian derivatives and the box-filter approximation.
+Detector response combining box-filtered second-derivative approximations with a balancing factor $0.9 \approx |L_{xy}(1.2)|_F |D_{xx}(9)|_F / (|L_{xx}(1.2)|_F |D_{xy}(9)|_F) = 0.912$, a ratio of Frobenius norms of the Gaussian and box-filter kernels (Bay et al. §3).
 
 $$
 \det(\mathcal{H}_\text{approx}) = D_{xx}\, D_{yy} - (0.9\, D_{xy})^2.
@@ -81,7 +82,7 @@ $$
 Per-sub-region Haar-wavelet response statistics.
 
 $$
-\mathbf{v} = \left(\sum d_x,\; \sum |d_x|,\; \sum d_y,\; \sum |d_y|\right).
+\mathbf{v} = \left(\sum d_x,\; \sum d_y,\; \sum |d_x|,\; \sum |d_y|\right).
 $$
 :::
 
@@ -99,7 +100,7 @@ The first-octave box-filter sizes are $9, 15, 21, 27$ pixels with the $9 \times 
 6. Slide a $\pi/3$ angular window over the response vectors; assign the dominant orientation $\theta$ as the direction of the longest summed response. (Skip this step for U-SURF.)
 7. Build a $20s \times 20s$ window aligned to $\theta$ around the keypoint; split into a $4 \times 4$ grid of sub-regions with $5 \times 5$ sample points each.
 8. At each sample point, compute Haar responses $d_x, d_y$ with wavelet side $2s$, Gaussian-weighted with $\sigma = 3.3s$, expressed in the keypoint's rotated frame.
-9. For each sub-region, accumulate $\mathbf{v} = (\sum d_x, \sum |d_x|, \sum d_y, \sum |d_y|)$ and concatenate the sixteen 4-vectors into a 64-D descriptor.
+9. For each sub-region, accumulate $\mathbf{v} = (\sum d_x, \sum d_y, \sum |d_x|, \sum |d_y|)$ and concatenate the sixteen 4-vectors into a 64-D descriptor.
 10. L2-normalize the descriptor to a unit vector; record the sign of the Hessian trace (Laplacian sign) for matching pre-filter.
 :::
 
@@ -129,10 +130,10 @@ fn box_sum(ii: &[u32], w: usize, x0: i32, y0: i32, x1: i32, y1: i32) -> i32 {
 fn fast_hessian(ii: &[u32], w: usize, x: i32, y: i32, l: i32) -> f32 {
     let lobe = l / 3;
     let half = l / 2;
-    let dxx = box_sum(ii, w, x - l + 1, y - lobe, x + l - 1, y + lobe)
-            - 3 * box_sum(ii, w, x - lobe + 1, y - lobe, x + lobe - 1, y + lobe);
-    let dyy = box_sum(ii, w, x - lobe, y - l + 1, x + lobe, y + l - 1)
-            - 3 * box_sum(ii, w, x - lobe, y - lobe + 1, x + lobe, y + lobe - 1);
+    let dxx = box_sum(ii, w, x - half, y - lobe + 1, x + half, y + lobe - 1)
+            - 3 * box_sum(ii, w, x - lobe / 2, y - lobe + 1, x + lobe / 2, y + lobe - 1);
+    let dyy = box_sum(ii, w, x - lobe + 1, y - half, x + lobe - 1, y + half)
+            - 3 * box_sum(ii, w, x - lobe + 1, y - lobe / 2, x + lobe - 1, y + lobe / 2);
     let dxy = box_sum(ii, w, x - lobe, y - lobe, x - 1, y - 1)
             + box_sum(ii, w, x + 1, y + 1, x + lobe, y + lobe)
             - box_sum(ii, w, x + 1, y - lobe, x + lobe, y - 1)
@@ -147,23 +148,24 @@ fn fast_hessian(ii: &[u32], w: usize, x: i32, y: i32, l: i32) -> f32 {
 
 # Remarks
 
-- Detector cost is $O(N)$ pixels per scale layer, independent of filter size, because each box-filter response is four integral-image lookups regardless of $l$.
-- The descriptor is half the dimension of SIFT's 128-D vector; the Laplacian-sign index halves the candidate set for nearest-neighbour matching by polarity, both of which compound at match time.
-- Box-filter quantisation in scale $\sigma$ is roughly $\pm 0.1$ at the smallest scales; sub-scale quadratic refinement partially absorbs this, but the smallest detectable structures are bounded by the $9 \times 9$ filter ($\sigma = 1.2$).
-- Integral-image precision must be 64-bit for image dimensions beyond approximately $4100 \times 4100$ pixels; 32-bit unsigned overflows on the cumulative sum at 8-bit input.
+- Detector cost is $O(N)$ pixels per scale layer, independent of filter size, because each box-filter response is a fixed number of rectangle sums (two for $D_{xx}$/$D_{yy}$, four for $D_{xy}$), each four integral-image lookups regardless of $l$.
+- The descriptor is half the dimension of SIFT's 128-D vector; the Laplacian-sign index restricts matching to features of the same contrast polarity, which speeds matching (Bay et al. §4.2).
+- Adjacent filter sizes are far apart in scale ($\sigma = 1.2 \to 2.0$ in the first octave), which is why sub-scale interpolation matters (Bay et al. §3); the smallest detectable structures are bounded by the $9 \times 9$ filter ($\sigma = 1.2$).
+- Implementation note (not from the paper): at 8-bit input a 32-bit unsigned cumulative sum overflows beyond approximately $4100 \times 4100$ pixels, so use 64-bit or wrapping arithmetic.
 - Affine and large out-of-plane viewpoint changes are out of scope — the detector is scale- and rotation-invariant only.
 - U-SURF drops the orientation-assignment step for additional speed at the cost of in-plane rotation invariance; valid only when the camera stays approximately upright.
-- ORB (2011) replaces SURF's box-filter Hessian detector and 64-D Haar-wavelet descriptor with a FAST-9 + Harris-ranked detector and a 256-bit rBRIEF binary descriptor, yielding an order-of-magnitude speedup at comparable inlier rates on textured outdoor scenes — at the cost of SURF's continuous scale estimate and float descriptor capacity. See [§When to choose SURF over ORB](#when-to-choose-surf-over-orb).
+- Rotation invariance is approximate: matching peaks at multiples of 90° and drops in between, lowest near 45°, 135°, … — a quantisation effect Rublee et al. attribute to SURF's Haar-wavelet composition (Rublee et al. 2011, Fig. 7).
+- ORB (2011) replaces SURF's box-filter Hessian detector and 64-D Haar-wavelet descriptor with a FAST-9 + Harris-ranked detector and a 256-bit rBRIEF binary descriptor, yielding an order-of-magnitude speedup at comparable inlier rates on textured indoor scenes and higher ones on the outdoor set (Rublee et al. 2011) — at the cost of SURF's continuous scale estimate. See [§When to choose SURF over ORB](#when-to-choose-surf-over-orb).
 
 ## When to choose SURF over ORB
 
 SURF (2006) is the older method; this page hosts the comparison.
 
-**Subpixel scale.** SURF carries a continuous scale $\sigma$ per keypoint via quadratic interpolation in $(x, y, \sigma)$ across the box-filter response stack. ORB's scale is the discrete pyramid level on which the keypoint survived; there is no sub-level interpolation. Use SURF when downstream geometry — wide-baseline reconstruction, scale-precise stitching — needs an explicit per-keypoint scale.
+**Subpixel scale.** SURF carries a continuous scale $\sigma$ per keypoint via quadratic interpolation in $(x, y, \sigma)$ across the box-filter response stack. ORB's scale is the discrete pyramid level on which the keypoint survived; there is no sub-level interpolation. Use SURF when downstream geometry needs a continuous per-keypoint scale (editorial guidance; ORB also assigns a discrete scale).
 
 **Blob versus corner detection.** SURF's $\det(\mathcal{H}^\sigma)$ response detects blob-like structures: spots, junctions, and rounded features. ORB detects FAST-9 corners. On graffiti-style monochromatic regions with sparse corners but visible blobs (illumination gradients, painted shapes), SURF localises keypoints where ORB does not. Use SURF when the scene's salient structure is blob-like rather than corner-like.
 
-**Descriptor capacity.** SURF emits a 64-D float descriptor; ORB emits a 256-bit binary descriptor. SURF's float-valued Haar-wavelet responses retain more discriminative information per keypoint, helping in dense or repetitive scenes where binary tests collide. Use SURF when descriptor capacity dominates the decision — fine-grained recognition, retrieval over highly similar imagery, scene re-identification.
+**Descriptor capacity.** SURF emits a 64-D float descriptor; ORB emits a 256-bit binary descriptor. Rublee et al. report that ORB's descriptor performs as well as SIFT's and better than SURF's on their tasks, so a larger float descriptor is not borne out as an advantage in their tests.
 
 **Compute and storage.** ORB is roughly an order of magnitude faster than SURF on the same CPU at $640 \times 480$, with 32-byte binary descriptors against SURF's 256-byte float descriptors and Hamming-distance matching that reduces to bitwise XOR + popcount. Use ORB when frame budget, descriptor storage, or matching throughput dominates the decision.
 

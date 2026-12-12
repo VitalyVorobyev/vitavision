@@ -22,17 +22,19 @@ sources:
     ({0, π/4}) and two blur orientations per rotation (horizontal and
     vertical), yielding four directional integrals. Post-processing:
     box smoothing of the response, thresholding + NMS, Gaussian peak
-    fit for subpixel localisation. §4 uses 1×9 box filter (m=4) and
-    2× supersampling before rotation for antialiasing; baseline
+    fit for subpixel localisation. §4 uses 1×9 box filter (m=4); §3.1
+    supersamples the greyscale image 2× for anti-aliasing, while §4.1
+    describes it as supersampling the response map to decrease rounding
+    errors; baseline
     comparison is Förstner's subpixel operator (Eq. 1) with a 9×9
     window and ≥20 iterations. Performance: ≈1/100-pixel accuracy on
-    crisp synthetic corners (§4.1, Fig. 4b); superior to Förstner under
+    crisp synthetic corners (§5: close to the theoretical limit of 1/100 px); superior to Förstner under
     Gaussian image noise (Fig. 5b, 7a).
 ---
 
 # Goal
 
-Detect the inner corners of a checkerboard pattern in a grayscale image and return their subpixel coordinates. Input: an image $I : \Omega \to \mathbb{R}$ on pixel domain $\Omega \subset \mathbb{Z}^2$. Output: a set of subpixel pixel locations $\{(x_i^\ast, y_i^\ast)\}$ marking point-symmetric X-junctions of bright and dark quadrants. The response is built from 1-D line integrals rather than gradients, so it is robust to image noise, low contrast, and moderate blur; accuracy approaches $1/100$ pixel on crisp inputs.
+Detect the inner corners of a checkerboard pattern in a grayscale image and return their subpixel coordinates. Input: an image $I : \Omega \to \mathbb{R}$ on pixel domain $\Omega \subset \mathbb{Z}^2$. Output: a set of subpixel pixel locations $\{(x_i^\ast, y_i^\ast)\}$ marking point-symmetric X-junctions of bright and dark quadrants. The response is built from 1-D line integrals rather than gradients, so it is robust to image noise and low contrast; accuracy approaches $1/100$ pixel on crisp inputs.
 
 # Algorithm
 
@@ -41,7 +43,7 @@ Let $(x, y) \in \Omega$ denote pixel coordinates.
 Let $\alpha \in [0, \pi)$ denote a ray angle.
 Let $m$ denote the half-length of the line-integral window, in pixels.
 Let $\mathcal{A} = \{0,\, \pi/4,\, \pi/2,\, 3\pi/4\}$ denote the discrete angle set.
-Let $\mathrm{rot}_\beta$ denote rotation of an image about its centre by angle $\beta$ with bilinear sampling.
+Let $\mathrm{rot}_\beta$ denote rotation of an image about its centre by angle $\beta$.
 
 :::definition[Localized Radon transform]
 Directional line integral through $(x, y)$ at angle $\alpha$, of half-length $m$:
@@ -58,7 +60,7 @@ $$
 f_c[x, y] = \Bigl[\,\max_{\alpha \in \mathcal{A}} R_f^{\text{local}}[x, y, \alpha] \;-\; \min_{\alpha \in \mathcal{A}} R_f^{\text{local}}[x, y, \alpha]\,\Bigr]^{2}.
 $$
 
-At a point-symmetric X-junction the integral along a centreline through two bright sectors is maximal and along a centreline through two dark sectors is minimal; the gap is squared to keep the response non-negative and to sharpen the local maximum.
+At a point-symmetric X-junction the integral along a centreline through two bright sectors is maximal and along a centreline through two dark sectors is minimal; the paper squares the gap.
 :::
 
 :::definition[Box-filter approximation]
@@ -80,17 +82,17 @@ Restricting $\alpha$ to $\mathcal{A}$ halves the number of rotations: the image 
 ## Procedure
 
 :::algorithm[Localized Radon corner detection]
-::input[Grayscale image $I$; line half-length $m$; response-smoothing half-size $k$; response threshold $\tau$.]
+::input[Grayscale image $I$; line half-length $m$; response-smoothing box size $k$; response threshold $\tau$.]
 ::output[Set of subpixel corner locations $\{(x_i^\ast, y_i^\ast)\}$.]
 
-1. Supersample $I$ by a factor of two with bilinear interpolation to reduce aliasing in the rotated copies.
+1. Supersample $I$ by a factor of two to reduce aliasing in the rotated copies.
 2. Produce two rotated copies: $I_0 = I$ and $I_{\pi/4} = \mathrm{rot}_{-\pi/4}(I)$.
 3. Apply a $1 \times (2m+1)$ box blur to each copy along $x$ and a $(2m+1) \times 1$ box blur along $y$, producing four directional blurs corresponding to angles $\{0,\, \pi/2,\, \pi/4,\, 3\pi/4\}$.
 4. Rotate each blurred copy back to the original frame, obtaining $f_r[\,\cdot\,,\,\alpha]$ for $\alpha \in \mathcal{A}$.
 5. Compute $f_c[x, y] = (\max_\alpha f_r - \min_\alpha f_r)^2$ pixelwise.
 6. Smooth $f_c$ with a $k \times k$ box filter to suppress discretisation noise.
 7. Detect local maxima of the smoothed $f_c$; discard maxima with $f_c < \tau$ and apply non-maximum suppression.
-8. Subpixel refinement: fit a Gaussian peak to $f_c$ in a small neighbourhood of each retained maximum; downscale coordinates by two to undo the supersampling.
+8. Subpixel refinement: fit a Gaussian peak to $f_c$ in a small neighbourhood of each retained maximum; downscale coordinates by two to undo the supersampling (an implementation convention, not described in the paper; assumes a corner-at-origin sampling convention, with pixel-centre sampling the mapping is $(x+0.5)/2-0.5$).
 :::
 
 ```mermaid
@@ -145,15 +147,16 @@ fn line_integrals(i: &[f32], w: usize, h: usize, m: i32) -> [Vec<f32>; 4] {
 }
 ```
 
-`rotate` is an affine resampler with bilinear interpolation about the image centre; `box_blur_h` and `box_blur_v` are separable $(2m+1)$-tap box filters evaluated with a running-sum to stay $O(|\Omega|)$ independently of $m$. The response map is the output of `response_map` applied to the four planes returned by `line_integrals`.
+In this sketch (implementation choices, not stated in the paper), `rotate` is an affine resampler with bilinear interpolation about the image centre; `box_blur_h` and `box_blur_v` are separable $(2m+1)$-tap box filters evaluated with a running-sum to stay $O(|\Omega|)$ independently of $m$. The response map is the output of `response_map` applied to the four planes returned by `line_integrals`.
 
 # Remarks
 
-- Complexity: $O(|\Omega|)$ per image. Rotations are $O(|\Omega|)$ with bilinear sampling; box blurs are $O(|\Omega|)$ via running sums; the per-pixel max/min over four values is constant work. Supersampling multiplies $|\Omega|$ by four.
+- Complexity: $O(|\Omega|)$ per image. Rotations are $O(|\Omega|)$; box blurs are $O(|\Omega|)$ via running sums; the per-pixel max/min over four values is constant work. Supersampling multiplies $|\Omega|$ by four.
 - The four-angle discretisation is justified by point symmetry: $R_f^{\text{local}}[x, y, \alpha]$ at a true X-junction is a smooth, near-sinusoidal function of $\alpha$ with period $\pi$, and the max/min separation is well approximated by sampling two orthogonal pairs $\{0, \pi/2\}$ and $\{\pi/4, 3\pi/4\}$. The approximation degrades when the junction's centreline angle falls midway between sample angles.
-- Kernel half-length $m$ encodes the expected radius of the corner support. Typical values are $m \in \{1, \dots, 4\}$ (i.e.\ $1 \times 3$ to $1 \times 9$ blurs). A mismatched $m$ either truncates the line integral inside a single sector (small $m$) or crosses into neighbouring junctions (large $m$).
-- The detector is noise-robust because box-filter sums of intensities attenuate additive image noise by a factor proportional to $\sqrt{2m+1}$, whereas gradient-based detectors amplify the same noise through differentiation.
-- Skipping the $2\times$ supersample roughly doubles the subpixel error but roughly halves the runtime; the trade-off is linear in pixel count.
+- Kernel half-length $m$ encodes the expected size of the corner (§3). Typical values are $m \in \{1, \dots, 4\}$ (i.e.\ $1 \times 3$ to $1 \times 9$ blurs).
+- The detector is noise-robust because box-filter sums of intensities suppress image noise (§1), whereas gradient-based detectors amplify the same noise through differentiation.
+- Skipping the $2\times$ supersample roughly doubles the subpixel error but requires considerably less computing time (§4.1, Fig. 7b: ≈0.25 s vs ≈0.055 s at 2 MP, about 4× less); the supersample multiplies the pixel count by four.
+- Under Gaussian blur the Förstner refinement localises more accurately than the proposed detector (§4.1, Fig. 5a); the detector is at its best on crisp input and under noise.
 - The response map also yields per-corner orientation: fitting a subpixel peak to $f_r[x^\ast, y^\ast, \alpha]$ over $\alpha$ recovers both centreline angles, which a downstream grid-growing step can use to seed neighbour search.
 - Compared with ChESS: see [When to choose ChESS over Duda-Radon](/atlas/chess-corners#when-to-choose-chess-over-duda-radon) on the ChESS page, which hosts the comparison per the older-paper-hosts rule.
 

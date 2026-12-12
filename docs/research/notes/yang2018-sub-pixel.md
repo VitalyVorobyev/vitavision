@@ -14,24 +14,24 @@ relevant_atlas_pages: [chess-corners, chessboard-x-corner-detection, rochade, ge
 
 **Inputs:** A grayscale image containing a chessboard pattern; pixel-level corner positions $c_p = [u_p, v_p]$ pre-computed by any coarse detector (Harris, KLT, or similar). A square ROI of $(2r+1)^2$ pixels is extracted around each candidate corner. (§3, §4: experiments use $r = 15$, ROI 31×31.)
 
-**Output:** Sub-pixel corner locations $c_s = c_p - d$ (Eq. 10), where $d = [\mu, \upsilon]^T$ is the displacement from the pixel-level estimate to the fitted ideal corner centre. Optionally, a per-corner reliability weight $w_{m,n} \in \{0, 1\}$ for downstream PnP filtering (Eq. 12).
+**Output:** Sub-pixel corner locations $c_s = c_p - d$ (Eq. 10), where $d = [\mu, \upsilon]^T$ is the vector from the ideal corner to the centre of $C_s$ (the ROI centre; §3.2, after Eq. 7). Optionally, a per-corner reliability weight $w_{m,n} \in \{0, 1\}$ for downstream PnP filtering (Eq. 12).
 
 **Key downstream consumers:** Zhang planar calibration (intrinsic estimation from bundle adjustment) and EPnP pose estimation; both are explicitly named as motivating use cases (§1, §3.3).
 
 # Core idea
 
-The paper constructs an **ideal continuous chessboard corner model** $C_i(u,v)$ as the product of two Heaviside-like edges defined by angles $\alpha$ and $\beta$ (rotation and shear angles of the two crossing edges) (Eq. 3). Gaussian blur is applied analytically by convolving $C_i$ with a 2-D Gaussian of width $\sigma$ (Eq. 4), giving a blurred model $C_f(u,v)$. A linear intensity transform maps to the observed grayscale range via gain $\lambda$ and offset $\kappa$ (Eq. 5), yielding the full parametric model $C_s(u,v; \mu, \upsilon, \alpha, \beta, \lambda, \kappa, \sigma)$.
+The paper constructs an **ideal continuous chessboard corner model** $C_i(u,v)$ as the product of two Heaviside-like edges defined by the inclination angles $\alpha$ and $\beta$ of the two crossing edges, $E(\omega,u,v)=\operatorname{sgn}(u\sin\omega - v\cos\omega)$ (Eq. 1–3). Gaussian blur is applied analytically by convolving $C_i$ with a 2-D Gaussian of width $\sigma$ (Eq. 4), giving a blurred model $C_f(u,v)$. A linear intensity transform maps to the observed grayscale range via gain $\lambda$ and offset $\kappa$ (Eq. 5), yielding the full parametric model $C_s(u,v; \mu, \upsilon, \alpha, \beta, \lambda, \kappa, \sigma)$.
 
-The closed form of $C_f$ requires evaluating a Gaussian error function inside a 2-D convolution integral. The paper derives a tractable **surrogate** by separating the Gaussian kernel and applying integration by parts (Eq. 8), with an explicit remainder term $\Delta(u,v)$ (Eq. 9) estimated from the shear and rotation angles $\theta_1 = (\beta-\alpha)/2$, $\theta_2 = (\beta+\alpha)/2$. The Gaussian error function itself is further approximated by $\tanh(\rho x)$ with empirically chosen $\rho$ (Fig. 3; values $\rho \in \{1.0, 1.1, 1.2\}$ are shown; $\rho = 1.1$ is implicit as the best trade-off).
+The closed form of $C_f$ requires evaluating a Gaussian error function inside a 2-D convolution integral. The paper derives a tractable **surrogate** by separating the Gaussian kernel and applying integration by parts (Eq. 8), with an explicit remainder term $\Delta(u,v)$ (Eq. 9) estimated from the shear and rotation angles $\theta_1 = (\beta-\alpha)/2$, $\theta_2 = (\beta+\alpha)/2$. The Gaussian error function itself is further approximated by $\tanh(\rho x)$ with empirically chosen $\rho$ (Fig. 3; values $\rho \in \{1.0, 1.1, 1.2\}$ are shown; the paper does not state the value used).
 
 The seven free parameters $(\mu, \upsilon, \alpha, \beta, \lambda, \kappa, \sigma)$ are found by minimizing the sum of squared residuals between the model and the observed ROI patch — a **nonlinear LSQ fit** solved by Gauss–Newton iteration (Eq. 7). Initialization: $\mu = \upsilon = 0$; $\sigma = 1$; $\alpha, \beta$ from an edge extraction step (ref. [28]); $\kappa, \lambda$ from mean gray levels in the black and white areas near $c_p$ (§3.2).
 
-A **self-check** (§3.3) uses the RMSE of fit residuals $\tilde{E}_{m,n}$ (Eq. 11) as a per-corner quality metric. Corners are accepted ($w_{m,n}=1$) only when their $\tilde{E}_{m,n}$ falls inside the modified boxplot interval $[2.5Q_1 - 1.5Q_3,\ 2.5Q_3 - 1.5Q_1]$ computed across all detected corners in the board (Eq. 12). Outlier corners (e.g. from light pollution) are down-weighted to zero in the subsequent PnP estimator (Eq. 15, Rodrigues parameterisation recommended).
+A **self-check** (§3.3) uses the RMSE of fit residuals $\tilde{E}_{m,n}$ (Eq. 11) as a per-corner quality metric. Corners are accepted ($w_{m,n}=1$) only when their $\tilde{E}_{m,n}$ falls inside the standard boxplot (Tukey 1.5·IQR) interval $[2.5Q_1 - 1.5Q_3,\ 2.5Q_3 - 1.5Q_1]$ computed across all detected corners in the board (Eq. 12). Outlier corners (e.g. from light pollution) are down-weighted to zero in the subsequent PnP estimator (Eq. 15, Rodrigues parameterisation recommended).
 
 # Assumptions
 
 1. **Linear photometric response.** The vision system responds linearly to light intensity within the operating range; $\kappa$ and $\lambda$ are sufficient to account for brightness variation (§3.1, Eq. 5). Hard failure when the sensor is strongly nonlinear.
-2. **Locally straight edges.** Edge lines $E_1$ and $E_2$ are approximately straight within the ROI; the model degrades for very large ROI radii where lens distortion curves the edges noticeably (§3.1, note after Eq. 3). The authors state $r \approx 14\text{–}15$ pixels is a practical sweet spot (§3.2).
+2. **Locally straight edges.** Edge lines $E_1$ and $E_2$ are approximately straight within the ROI; the model degrades for very large ROI radii where lens distortion curves the edges noticeably (§3.1, note after Eq. 3). §3.2 recommends $r \approx 14$; experiments use 31×31 ($r = 15$).
 3. **Gaussian blur PSF.** The optics blur is modelled as a 2-D isotropic Gaussian (Eq. 4, citing [26]). A strongly anisotropic PSF (e.g. motion blur, astigmatism) would violate this assumption.
 4. **Pixel-level initialisation provided.** The method is a refinement step; it requires a reasonably accurate $c_p$ (within the ROI) from an upstream detector. No built-in coarse detection.
 5. **Adequate contrast.** Gain $\lambda > 0$; completely overexposed or underexposed corners cannot be refined reliably (mentioned implicitly by robustness experiments in §4.2 and Fig. 15).
@@ -42,16 +42,16 @@ A **self-check** (§3.3) uses the RMSE of fit residuals $\tilde{E}_{m,n}$ (Eq. 1
 - **Light pollution / imbalanced illumination:** $\tilde{E}_{m,n}$ rises markedly; these corners are flagged by the boxplot self-check. The practical on-site test (§4.3) shows infrared-pollution-induced failures are caught effectively — the built-in algorithm's IQR was several times larger in the interfered period.
 - **Large radial distortion:** For $|k_1| > 5$, edges are no longer locally straight; the polynomial approximation (§3.2) becomes inaccurate. The authors note that cameras with $k_1 > 5$ are rarely used in photogrammetry, so this is an edge case in practice (§4.1 distortion experiment, Fig. 9). At $|k_1| = 5$ the method's RMSE is still only 0.037 px vs 0.089/0.046/0.123 px for competitors (Fig. 9).
 - **Heavy Gaussian blur ($\sigma_f \to 3$) combined with noise ($\sigma_n = 0.2$):** Worst-case error of 0.024 px for the proposed method vs 0.154/0.041/0.077 px for refs [16,20,24] respectively (§4.1, Fig. 6). Performance degrades but remains best-in-class.
-- **Filtering preprocessing:** Methods that require a pre-filtered image (e.g. ROCHADE's cone-filter pretreatment [24]) add extra uncertainty on top of detector noise; Yang et al. operate directly on the raw image, avoiding this second noise source (§2.3, §4.1).
+- **Filtering preprocessing:** Methods that require a pre-filtered image (e.g. ROCHADE's cone-filter pretreatment [24]) are needed because their corner models are not accurate enough for direct processing (§2.3); Yang et al. operate directly on the raw image.
 - **Computational cost vs. cornerSubPix:** The method is ~2.3× slower than OpenCV `cornerSubPix` (3051 ms vs 1296 ms per 100 images) but orders of magnitude faster than `findChessboardcorners` pixel detection (41,715 ms). The bottleneck is coarse detection, not sub-pixel refinement (§4.4, Table 4).
 
 # Numerical sensitivity
 
-- **ROI size $r$:** The authors recommend $r \approx 14\text{–}15$ (§3.2). Larger $r$ increases sensitivity to lens distortion; smaller $r$ reduces the usable information. No sensitivity curve is published.
-- **$\tanh(\rho x)$ approximation of erf:** The paper shows the approximation error (Fig. 3b) is $<0.10$ in absolute terms for $\rho = 1.1$; the residual $\Delta(u,v)$ is also explicitly estimated and compensated (Eq. 9), making the surrogate tighter than prior polynomial-based approaches.
-- **Boxplot self-check threshold:** The interval $[2.5Q_1 - 1.5Q_3,\ 2.5Q_3 - 1.5Q_1]$ in Eq. 12 is wider than the standard $[Q_1 - 1.5\cdot\text{IQR},\ Q_3 + 1.5\cdot\text{IQR}]$ boxplot fence; this asymmetric-distribution-adjusted form (citing Hubert & Vandervieren 2008 [29]) is intentional for skewed noise distributions arising in on-site conditions.
+- **ROI size $r$:** §3.2 recommends $r \approx 14$; experiments use 31×31 ($r = 15$). Larger $r$ increases sensitivity to lens distortion; smaller $r$ reduces the usable information. No sensitivity curve is published.
+- **$\tanh(\rho x)$ approximation of erf:** The paper plots the approximation error in Fig. 3b for $\rho \in \{1.0, 1.1, 1.2\}$; the residual $\Delta(u,v)$ is also explicitly estimated and compensated (Eq. 9), making the surrogate tighter than prior polynomial-based approaches.
+- **Boxplot self-check threshold:** The interval $[2.5Q_1 - 1.5Q_3,\ 2.5Q_3 - 1.5Q_1]$ in Eq. 12 is algebraically the standard Tukey fence $[Q_1 - 1.5\cdot\text{IQR},\ Q_3 + 1.5\cdot\text{IQR}]$ (Fig. 4); [29] is cited only for preferring a boxplot to the 3-sigma rule, and no skewness adjustment is made.
 - **Initialization of $\alpha, \beta$:** Taken from edge extraction (citing Wang & Wu 2007 [28]); convergence quality depends on the quality of this initial angle estimate. No sensitivity analysis is provided.
-- **Precision:** All experiments are on 8-bit images; the authors explicitly note that the $\tanh$ approximation is designed for the 256-level dynamic range (§3.2). 16-bit inputs would require $\rho$ re-tuning.
+- **Precision:** The paper notes most applications use 8-bit images and the erf replacement should balance accuracy and efficiency (§3.2); it ties no $\rho$ value to bit depth.
 
 # Applicability
 
@@ -76,7 +76,7 @@ Primary source: yang2018-sub-pixel
 Relations:
   { type: compared_with, target: rochade, confidence: high }
   { type: compared_with, target: geiger-chessboard-detector, confidence: high }
-  { type: compared_with, target: pyramidal-blur-aware-xcorner, confidence: medium, caution: "Pyramidal builds on ROCHADE; yang2018 fits a parametric saddle model — different mechanism" }
+  { type: compared_with, target: pyramidal-blur-aware-xcorner, confidence: medium, caution: "Mean-shift refinement (Abeles) vs parametric blurred-corner fit (Yang); no source compares them directly" }
   { type: compared_with, target: duda-radon-corners, confidence: medium }
   { type: feeds_into, target: zhang-planar-calibration, confidence: medium, caution: "Yang2018 explicitly targets Zhang-style planar calibration as the downstream consumer" }
   { type: feeds_into, target: epnp, confidence: medium, caution: "Self-check is motivated by EPnP downstream use" }
@@ -91,14 +91,14 @@ Goal:
 
 Algorithm:
   - **Ideal model** $C_i(u,v) = E(\alpha,u,v)\cdot E(\beta,u,v)$ (Eq. 3): product of two Heaviside
-    sign-functions along line angles $\alpha$ (rotation) and $\beta$ (shear + rotation), giving
+    sign-functions along edge inclination angles $\alpha$ and $\beta$, giving
     $\pm 1$ grayscale in four quadrants of the ROI centered at the corner.
   - **Blurred model** $C_f = G_\sigma \ast C_i$ (Eq. 4): Gaussian PSF with width $\sigma$; cannot
     be evaluated in closed form for the product of two edge functions.
   - **Closed-form surrogate** (Eq. 8–9): separating the Gaussian, applying integration by parts,
     and estimating the remainder $\Delta(u,v)$ via shear/rotation angles $\theta_1 = (\beta-\alpha)/2$,
     $\theta_2 = (\beta+\alpha)/2$. The Gaussian error function erf is further replaced by
-    $\tanh(\rho x)$ with $\rho \approx 1.1$ for 8-bit images (Fig. 3).
+    $\tanh(\rho x)$ with empirically chosen $\rho$ (Fig. 3; value not stated).
   - **Scaled model** $C_s = \lambda C_f + \kappa$ (Eq. 5–6): gain $\lambda$ and offset $\kappa$
     map to the image's $[g_{\min}, g_{\max}]$ range.
   - **Nonlinear LSQ fit** (Eq. 7): minimise $\sum_{i,j} \varepsilon_{i,j}^2$ over
@@ -122,8 +122,8 @@ Remarks:
   - Outperforms Bok [16], Zhao [20], and ROCHADE/Placht [24] on synthetic (RMSE vs $\sigma_f$, $\sigma_n$,
     $k_1$) and real datasets (reprojection error, CMM-verified displacement/attitude RMS). At worst
     case ($\sigma_f=3, \sigma_n=0.2$): 0.024 px vs 0.154/0.041/0.077 px (Fig. 6, §4.1).
-  - Key claimed advantage over polynomial-fitting predecessors: no pre-filtering required; filtering
-    adds its own noise floor (the ROCHADE cone-filter is singled out as introducing extra uncertainty).
+  - Key claimed advantage over polynomial-fitting predecessors: no pre-filtering required; polynomial
+    methods need a filtered image because their models are not accurate enough on raw data (§2.3).
   - Self-check (boxplot outlier rejection) adds robustness beyond pure localization accuracy —
     particularly valuable in on-site visual measurement (wheel alignment demo, §4.3).
   - Limitation: computational cost ~2.3× `cornerSubPix`; authors note the bottleneck is pixel-level
@@ -188,5 +188,5 @@ All claims are sourced from the paper (DOI 10.3390/app8112118, Applied Sciences 
 | Ref [2] | Zhang Z. 2000 — flexible planar calibration |
 | Ref [5] | Lepetit, Moreno-Noguer, Fua 2009 — EPnP |
 | Ref [24] | Placht et al. 2014 — ROCHADE |
-| Ref [29] | Hubert & Vandervieren 2008 — adjusted boxplot for skewed distributions |
+| Ref [29] | Hubert & Vandervieren 2008 — cited for the 3-sigma-rule comparison |
 | Ref [28] | Wang & Wu 2007 — edge extraction for $\alpha, \beta$ initialisation |

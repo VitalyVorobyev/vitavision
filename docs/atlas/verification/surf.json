@@ -1,0 +1,594 @@
+{
+  "slug": "surf",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "b48b367fed49f150407d539c51d31ba0f40be95df2bbbed94e0085f0d0753d36",
+  "sources": [
+    {
+      "id": "bay2006-surf",
+      "cacheFile": "docs/papers/.cache/bay2006-surf.txt",
+      "cacheHash": "dc38da6eb79bd0d467817fc38eb4959ef68c6df6f0a6d942bc233d5e19f6c7ff"
+    },
+    {
+      "id": "bay2006-surf",
+      "cacheFile": "docs/papers/.cache/bay2006-surf.pdf",
+      "cacheHash": "d30b7b02071b1ec0f1854189e087b073619b8de22504ac8c6a6431d9f1d4368f"
+    },
+    {
+      "id": "lowe2004-sift",
+      "cacheFile": "docs/papers/.cache/lowe2004-sift.txt",
+      "cacheHash": "3deffd466c5bb52ce8544fc405c1533b95e3a0dcca4f7d7b8a43dc3ff79f64ad"
+    },
+    {
+      "id": "lowe2004-sift",
+      "cacheFile": "docs/papers/.cache/lowe2004-sift.pdf",
+      "cacheHash": "1353e3b23429c20b5245094f3d2132dc48a867c0c90263e12b2aabcf316b5184"
+    },
+    {
+      "id": "harris1988-corner",
+      "cacheFile": "docs/papers/.cache/harris1988-corner.txt",
+      "cacheHash": "ef1cdbe8a7203e5ddf0e76c9ef41a632b302b6ca63ef5c0b8ec2fa8baa72b599"
+    },
+    {
+      "id": "harris1988-corner",
+      "cacheFile": "docs/papers/.cache/harris1988-corner.pdf",
+      "cacheHash": "bcb99d041482940429b81fe7fa832670dc94099fb4eb8f9dad481b9b62842b0b"
+    },
+    {
+      "id": "viola2001-detector",
+      "cacheFile": "docs/papers/.cache/viola2001-detector.txt",
+      "cacheHash": "9357457a617ddab1ae2bcddcb34f6db2c3e0af857bbb5cdfa7644a8ba5ec324d"
+    },
+    {
+      "id": "viola2001-detector",
+      "cacheFile": "docs/papers/.cache/viola2001-detector.pdf",
+      "cacheHash": "f5cd97ab447857694bce52c7bef16d436068f4e3f52a264ee5fe63e78223d3f1"
+    },
+    {
+      "id": "rublee2011-orb",
+      "cacheFile": "docs/papers/.cache/rublee2011-orb.txt",
+      "cacheHash": "bb6941516d6de3ee75dec21b3e9223cd27ed2b8ddc7716e132f253e3a57291e9"
+    },
+    {
+      "id": "rublee2011-orb",
+      "cacheFile": "docs/papers/.cache/rublee2011-orb.pdf",
+      "cacheHash": "1b2018118468edf9f29fea42ad1cf9579ff3cd63a7c4e836bfc18d16cacd95b7"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 50,
+    "derived": 7,
+    "mismatch": 1,
+    "not-in-source": 3,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Detects scale- and rotation-invariant blob keypoints as scale-space maxima of the Hessian determinant, approximated with box filters on an integral image, and emits a 64-D Haar-wavelet response descriptor",
+      "sourceQuote": "using a Hessian matrix-based measure for the detector, and a",
+      "sourceLocator": "Abstract; §3; §4",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "matched by Euclidean distance with a Laplacian-sign pre-filter",
+      "sourceQuote": "In the matching stage, we only compare features if they have the same type of contrast.",
+      "sourceLocator": "§4.2 last paragraph; §5 Object Recognition",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Three pillars (Bay et al. 2006) ... Fast-Hessian detector (§3) ... Orientation (§4.1) ... Descriptor (§4.2) ... (Eq. 2)",
+      "sourceQuote": "we therefore call it the ’Fast-Hessian’ detector",
+      "sourceLocator": "§2 Our approach; §3, §4.1, §4.2, Eq. 2",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "I_Σ(x, y) = Σ_{i ≤ x, j ≤ y} I(i, j)",
+      "sourceQuote": "represents the sum of all pixels in the input image I of a rectangular",
+      "sourceLocator": "§2 Our approach (p.4)",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "any rectangular sum be computed with four lookups regardless of size",
+      "sourceQuote": "it only takes four additions to calculate the sum of the intensities",
+      "sourceLocator": "§2 Our approach (p.4)",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "det(H_approx) = D_xx D_yy − (0.9 D_xy)^2",
+      "sourceQuote": "det(Happrox ) = Dxx Dyy − (0.9Dxy )2",
+      "sourceLocator": "§3 Eq. (2), p.5",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "balancing factor 0.9 ≈ |L_xy(1.2)|_F |D_xx(9)|_F / (|L_xx(1.2)|_F |D_xy(9)|_F) = 0.912, a ratio of Frobenius norms of the Gaussian and box-filter kernels",
+      "sourceQuote": "= 0.912... ≃ 0.9, where |x|F is",
+      "sourceLocator": "§3, p.5 (formula confirmed on PDF page)",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "first-octave box-filter sizes are 9, 15, 21, 27 with the 9×9 filter corresponding to σ = 1.2",
+      "sourceQuote": "this results in ﬁlters of size 9 × 9, 15 × 15, 21 × 21, 27 × 27",
+      "sourceLocator": "§3 p.5",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "σ = 3.6 at 27×27",
+      "sourceQuote": "ﬁlter corresponds to σ = 3 × 1.2 = 3.6 = s",
+      "sourceLocator": "§3 p.5",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Subsequent octaves double the inter-filter step (octave step sizes 6, 12, 24, ...)",
+      "sourceQuote": "the ﬁlter size increase is doubled (going",
+      "sourceLocator": "§3 p.5",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Filter responses are area-normalized so that the Frobenius norm is constant across scales",
+      "sourceQuote": "This guarantees a constant Frobenius norm for any ﬁlter size.",
+      "sourceLocator": "§3 p.5",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "For each scale layer in each octave, evaluate det(H_approx) at every pixel using box filters via I_Σ",
+      "sourceQuote": "Simultaneously, the sampling intervals for the extraction of",
+      "sourceLocator": "§3 p.5",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Threshold the response at t and apply non-maximum suppression in the 3×3×3 image-and-scale neighbourhood",
+      "sourceQuote": "maximum suppression in a 3 × 3 × 3 neighbourhood is applied",
+      "sourceLocator": "§3 p.5; Table 1 (threshold 600)",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Refine each surviving extremum to sub-pixel and sub-scale accuracy by fitting a 3D quadratic to det(H_approx) (notes: quadratic fit (Brown))",
+      "sourceQuote": "a method (Brown and Lowe, 2002) for fitting a 3D quadratic function to the local sample",
+      "sourceLocator": "Lowe 2004 §4",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Haar responses at sample step s over a circular neighbourhood of radius 6s",
+      "sourceQuote": "radius 6s around the interest point, with s the scale at which the interest point",
+      "sourceLocator": "§4.1 p.6",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "wavelet side 4s",
+      "sourceQuote": "The side length of the wavelets is 4s.",
+      "sourceLocator": "§4.1 p.7",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "weight with Gaussian σ = 2.5s",
+      "sourceQuote": "2.5s) centered at the interest point",
+      "sourceLocator": "§4.1 p.7",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Slide a π/3 angular window; dominant orientation = direction of longest summed response",
+      "sourceQuote": "The longest such vector lends its orientation to the interest point.",
+      "sourceLocator": "§4.1 p.7",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "U-SURF drops orientation assignment at the cost of in-plane rotation invariance; valid only when the camera stays approximately upright",
+      "sourceQuote": "better suited for applications where the camera remains more or less horizontal",
+      "sourceLocator": "§4 p.6",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "20s × 20s window aligned to θ; 4×4 sub-regions with 5×5 sample points each",
+      "sourceQuote": "The size of this window is 20s.",
+      "sourceLocator": "§4.2 p.7",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Haar responses with wavelet side 2s, Gaussian-weighted with σ = 3.3s, in the keypoint's rotated frame",
+      "sourceQuote": "weighted with a Gaussian (σ = 3.3s) centered at the interest point",
+      "sourceLocator": "§4.2 p.7",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "v = (Σ d_x, Σ d_y, Σ |d_x|, Σ |d_y|)",
+      "sourceQuote": "v = ( dx , dy , |dx |, |dy |)",
+      "sourceLocator": "§4.2 p.7 (confirmed on PDF page)",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "concatenate the sixteen 4-vectors into a 64-D descriptor; L2-normalize to a unit vector",
+      "sourceQuote": "Invariance to contrast (a scale factor) is achieved by turning the descriptor into a unit vector.",
+      "sourceLocator": "§4.2 p.7",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "record the sign of the Hessian trace (Laplacian sign) for matching pre-filter",
+      "sourceQuote": "the sign of the Laplacian (i.e. the trace of the Hessian matrix)",
+      "sourceLocator": "§4.2 p.9",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "SURF-128 splits sums by sign of the orthogonal axis",
+      "sourceQuote": "The sums of dx and |dx | are computed separately for dy < 0 and dy ≥ 0.",
+      "sourceLocator": "§4.2 p.9",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Matching: nearest-neighbour-ratio at 0.7",
+      "sourceQuote": "if its distance is closer than 0.7 times the distance of the second nearest",
+      "sourceLocator": "§5 Object Recognition p.11",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "box-filter approximations of the Hessian determinant in O(1) per pixel regardless of scale, making detection cost independent of the filter size",
+      "sourceQuote": "can be evaluated very fast using integral images, independently of size",
+      "sourceLocator": "§3 p.4",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Input: a single-channel image (greyscale)",
+      "sourceQuote": "Notice that our detector and descriptor don’t use colour.",
+      "sourceLocator": "§1 p.2",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "The descriptor is half the dimension of SIFT's 128-D vector",
+      "sourceQuote": "stores the bins in a 128-dimensional vector",
+      "sourceLocator": "§2 p.3",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "the Laplacian-sign index restricts matching to features of the same contrast polarity, which speeds matching (Bay et al. §4.2)",
+      "sourceQuote": "information allows for faster matching and gives a slight increase in performance",
+      "sourceLocator": "§4.2 p.9",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "the smallest detectable structures are bounded by the 9×9 filter (σ = 1.2)",
+      "sourceQuote": "derivatives with σ = 1.2 and represent our lowest scale",
+      "sourceLocator": "§3 p.4",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Affine and large out-of-plane viewpoint changes are out of scope — the detector is scale- and rotation-invariant only",
+      "sourceQuote": "However, these fall outside the scope of this paper.",
+      "sourceLocator": "§2 p.3",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "ORB (2011) replaces SURF's detector/descriptor with a FAST-9 + Harris-ranked detector and a 256-bit rBRIEF binary descriptor",
+      "sourceQuote": "We use FAST-9 (circular radius of 9), which has good per-",
+      "sourceLocator": "§3.1",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "yielding an order-of-magnitude speedup",
+      "sourceQuote": "ORB is an order of magnitude faster",
+      "sourceLocator": "§6.1 Benchmarks",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "at comparable inlier rates on textured indoor scenes and higher ones on the outdoor set (Rublee et al. 2011)",
+      "sourceQuote": "ORB outperforms SIFT and SURF on the outdoor dataset.",
+      "sourceLocator": "§4 real-world test (inlier table)",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "at the cost of SURF's continuous scale estimate",
+      "sourceQuote": "a scale pyramid of the image, and produce FAST features",
+      "sourceLocator": "§3.1",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "SURF carries a continuous scale σ per keypoint via quadratic interpolation in (x, y, σ) across the box-filter response stack",
+      "sourceQuote": "image space with the method proposed by Brown et al.",
+      "sourceLocator": "§3 p.5",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "ORB's scale is the discrete pyramid level on which the keypoint survived; there is no sub-level interpolation",
+      "sourceQuote": "a scale pyramid of the image, and produce FAST features",
+      "sourceLocator": "§3.1",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "SURF's det(H) response detects blob-like structures: spots, junctions, and rounded features. ORB detects FAST-9 corners.",
+      "sourceQuote": "Typically, the interest points are found at blob-type structures.",
+      "sourceLocator": "§4.2 p.9",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Rublee et al. report that ORB's descriptor performs as well as SIFT's and better than SURF's on their tasks, so a larger float descriptor is not borne out as an advantage in their tests.",
+      "sourceQuote": "Our descriptor performs as well as SIFT on these tasks (and",
+      "sourceLocator": "§1 Introduction",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "ORB is roughly an order of magnitude faster than SURF on the same CPU at 640×480",
+      "sourceQuote": "than SURF, and over two orders faster than SIFT.",
+      "sourceLocator": "§6.1 Benchmarks",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Hamming-distance matching reduces to bitwise XOR + popcount",
+      "sourceQuote": "ming distance between two descriptors using an SSE 4.2",
+      "sourceLocator": "§5.3",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "box_sum: rectangle sum a − b − c + d from four integral-image lookups",
+      "sourceQuote": "computed with four array references",
+      "sourceLocator": "Viola-Jones §2.1",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "fast_hessian D_xx = box(x−half..x+half, y−lobe+1..y+lobe−1) − 3·box(x−lobe/2..x+lobe/2, y−lobe+1..y+lobe−1); D_yy transposed (lobe = l/3, half = l/2)",
+      "sourceQuote": "The 9 × 9 box ﬁlters in Fig. 1 are approximations for Gaussian second order",
+      "sourceLocator": "§3 Fig. 1 (PDF p.5)",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "fast_hessian D_xy: four lobe×lobe squares with a one-pixel gap, + top-left/bottom-right, − top-right/bottom-left",
+      "sourceQuote": "derivatives in y-direction and xy-direction, and our approximations thereof using box",
+      "sourceLocator": "§3 Fig. 1 (PDF p.5)",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "normalise by 1/l² and return dxx*dyy − (0.9*dxy)²",
+      "sourceQuote": "Furthermore, the ﬁlter responses are normalised with respect to the mask size.",
+      "sourceLocator": "§3 p.5",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "relation compared_with harris-corner-detector (confidence medium)",
+      "sourceQuote": "However, Harris corners are not scale-invariant.",
+      "sourceLocator": "§2 Related Work",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "relation compared_with orb (confidence high)",
+      "sourceQuote": "lower computation cost; arguably the best of these is SURF",
+      "sourceLocator": "Rublee 2011 §1",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "H. Bay, T. Tuytelaars, L. Van Gool. SURF: Speeded Up Robust Features. Lecture Notes in Computer Science, 2006.",
+      "sourceQuote": "SURF: Speeded Up Robust Features",
+      "sourceLocator": "Title page",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Rotation invariance is approximate: matching peaks at multiples of 90° and drops in between, lowest near 45°, 135°, … — a quantisation effect Rublee et al. attribute to SURF's Haar-wavelet composition (Rublee et al. 2011, Fig. 7).",
+      "sourceQuote": "outperforms SURF, which shows quantization effects at 45-",
+      "sourceLocator": "Rublee 2011 §4, Fig. 7 (PDF p.6)",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c008",
+      "claim": "squared as 0.81 in the cross-term",
+      "sourceQuote": "det(Happrox ) = Dxx Dyy − (0.9Dxy )2",
+      "sourceLocator": "§3 Eq. (2)",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true,
+      "note": "0.9^2 = 0.81. Correct."
+    },
+    {
+      "id": "c020",
+      "claim": "U-SURF skips this step (~28% speed gain)",
+      "sourceQuote": "time (ms): 255 354 391 1036",
+      "sourceLocator": "Table 2 p.11",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true,
+      "note": "Joint detector+descriptor times U-SURF 255 ms vs SURF 354 ms: (354−255)/354 = 28% time reduction (a 1.39× speed-up). Correct as a time reduction; 'speed gain' is loose wording."
+    },
+    {
+      "id": "c031",
+      "claim": "Detector cost is O(N) pixels per scale layer, independent of filter size, because each box-filter response is a fixed number of rectangle sums (two for D_xx/D_yy, four for D_xy), each four integral-image lookups regardless of l",
+      "sourceQuote": "it only takes four additions to calculate the sum of the intensities",
+      "sourceLocator": "§2 p.4",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true,
+      "note": "Fixed. Each rectangle sum is four lookups (source). The code uses 2 rectangles for D_xx/D_yy and 4 for D_xy, so the per-pixel cost is constant in l and O(N) per layer. Correct."
+    },
+    {
+      "id": "c034",
+      "claim": "Adjacent filter sizes are far apart in scale (σ = 1.2 → 2.0 in the first octave), which is why sub-scale interpolation matters (Bay et al. §3)",
+      "sourceQuote": "pecially important in our case, as the diﬀerence in scale between",
+      "sourceLocator": "§3 p.5-6",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true,
+      "note": "Fixed. σ scales linearly with filter size (27×27 ↔ 3×1.2 = 3.6), so 15×15 ↔ 1.2·15/9 = 2.0. Correct; the source's reason for interpolation is reproduced."
+    },
+    {
+      "id": "c044",
+      "claim": "Use SURF when downstream geometry needs a continuous per-keypoint scale (editorial guidance; ORB also assigns a discrete scale).",
+      "sourceQuote": "image space with the method proposed by Brown et al.",
+      "sourceLocator": "Bay §3 p.5; Rublee §3.1",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true,
+      "note": "Fixed. The guidance now follows directly from the two sourced facts (SURF interpolates scale; ORB detects per pyramid level), is labelled editorial, and no longer names untested applications."
+    },
+    {
+      "id": "c046",
+      "claim": "On graffiti-style monochromatic regions with sparse corners but visible blobs (illumination gradients, painted shapes), SURF localises keypoints where ORB does not",
+      "sourceQuote": "keypoints like SIFT tend to be better on graffiti-",
+      "sourceLocator": "§4 real-world test",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true,
+      "note": "ORB reports (citing BRIEF [6]) that blob-detection keypoints like SIFT tend to be better on graffiti-type images; SURF is a blob detector (Bay §4.2). So the direction is supported indirectly. The specifics (monochromatic, illumination gradients, painted shapes, 'where ORB does not') are not tested in any source."
+    },
+    {
+      "id": "c049",
+      "claim": "32-byte binary descriptors against SURF's 256-byte float descriptors",
+      "sourceQuote": "choose a vector length n = 256.",
+      "sourceLocator": "§3.3 / §4",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true,
+      "note": "256 bits = 32 bytes; SURF 64 dims × 4-byte float = 256 bytes (assumes float32 storage, not stated in Bay et al.). Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c036",
+      "claim": "Implementation note (not from the paper): at 8-bit input a 32-bit unsigned cumulative sum overflows beyond approximately 4100×4100 pixels, so use 64-bit or wrapping arithmetic.",
+      "location": "Remarks bullet 4",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Now explicitly attributed as an implementation note, as proposed. Arithmetic is correct: 255·4104² ≈ 2^32. The snippet's box_sum still uses non-wrapping i32 subtraction (see c051), which is fine in release but panics in debug past 2^31.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c055",
+      "claim": "relation alternative_formulation_of sift (confidence high)",
+      "location": "frontmatter relations[0]",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "approximates or even outperforms previously proposed",
+      "sourceLocator": "Abstract; §2; §5 (Table 2, Fig. 4)",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true,
+      "note": "SURF presents itself as a faster competitor to SIFT/DoG, tested head to head (detector speed, descriptor recall, recognition rate), and ORB calls SURF a cheaper 'replacement' for SIFT. The two detectors (Hessian determinant vs DoG) and descriptors (Haar sums vs gradient histograms) give different keypoints and vectors, so they are not one method formulated two ways. This is a peer practitioner choice.",
+      "proposedFix": "type: compared_with, confidence: high (SIFT is older, so the SIFT page should host 'When to choose SIFT over SURF').",
+      "resolution": null
+    },
+    {
+      "id": "c056",
+      "claim": "relation compared_with fast-corner-detector (confidence medium), caution 'FAST is detector-only; SURF bundles a descriptor.'",
+      "location": "frontmatter relations[1]",
+      "verdict": "not-in-source",
+      "category": "relation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Bay et al. 2006 never mention FAST. Rosten & Drummond 2006 compare FAST with Harris, DoG (SIFT) and SUSAN, not SURF. ORB (a related source, not FAST's) pairs FAST with a pyramid. No cached source positions SURF and FAST as a practitioner choice. The caution itself is accurate, and FAST is a single-scale corner detector.",
+      "proposedFix": "Remove the relation, or lower it to confidence: low with a caution that FAST is single-scale.",
+      "resolution": null
+    },
+    {
+      "id": "c058",
+      "claim": "relation compared_with shi-tomasi-corner-detector (confidence medium)",
+      "location": "frontmatter relations[3]",
+      "verdict": "not-in-source",
+      "category": "relation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Neither Bay et al. 2006 nor Shi & Tomasi 1994 mention the other method, and no other cached source compares them.",
+      "proposedFix": "Remove the relation, or lower it to confidence: low.",
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "batch 4, after two fix rounds"
+}

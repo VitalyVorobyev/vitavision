@@ -11,14 +11,14 @@ failureModes: []
 sources:
   primary: canny1986-edge
   notes: |
-    Variational derivation over three criteria: detection SNR Σ (Eq. 3),
-    localisation Λ (Eq. 9), and single-response spacing x_max = kW (Eq. 13).
-    Composite criterion ΣΛ is scale-invariant (Eq. 21), giving a unique
+    Variational derivation over three criteria: detection SNR (Eq. 3; filter-only form Σ, Eq. 19),
+    localisation (Eq. 9; filter-only form Λ, Eq. 20), and single-response spacing x_max = kW (Eq. 13).
+    Composite criterion ΣΛ is scale-invariant (Eq. 21: Σ and Λ change by √w), giving a unique
     operator shape up to spatial scaling. The first derivative of a Gaussian
     G'(x) = -(x/σ²) exp(-x²/(2σ²)) (Eq. 42) is ~20% below optimal in ΣΛ and
     ~10% below in r, but is preferred in 2D because of Gaussian separability.
-    Performance terms (Eq. 43): ∫f²= 1/(√2 σ), ∫f'²= 1/(4σ³), ∫f''²= 1/(8σ⁵).
-    FDoG values: ΣΛ = 0.92/(3σ) (Eq. 44), r ≈ 0.51 (Eq. 45). Optimal
+    Performance terms (Eq. 43): ∫f²= √π/(2σ), ∫f'²= 3√π/(4σ³), ∫f''²= 15√π/(8σ⁵).
+    FDoG values: ΣΛ = √(8/(3π)) ≈ 0.92 (Eq. 44), r = √(4/15) ≈ 0.51 (§V, from Eq. 41). Optimal
     constrained filter (filter 6, Fig. 4): r ≈ 0.576. Pipeline: smooth →
     gradient (Eq. 46) → NMS as zero-crossing of directional second derivative
     (Eq. 47) → hysteresis with T_h/T_l ∈ [2, 3] (§VI). Directional operators
@@ -33,19 +33,23 @@ Detect step edges in a greyscale image $I: \Omega \to \mathbb{R}$ by finding pix
 Let $I(x,y)$ denote the scalar greyscale image. Let $G_\sigma(x) = \exp(-x^2/(2\sigma^2))$ denote the 1D Gaussian with scale $\sigma$. Let $f(x)$ denote the impulse response of a candidate linear detection filter of finite support $[-W, +W]$. Let $n_0^2$ denote the mean-squared noise amplitude per unit length. Let $G(x) = A\,u_{-1}(x)$ denote the step-edge signal model, where $u_{-1}$ is the unit step (Eq. 16).
 
 :::definition[Detection criterion ($\Sigma$)]
-Signal-to-noise ratio of the filter response at the step-edge centre (Eq. 3):
+Output signal-to-noise ratio of the filter at the step-edge centre (Eq. 3):
 
 $$
-\Sigma(f) = \frac{\displaystyle\left|\int_{-W}^{+W} G(-x)\,f(x)\,dx\right|}{n_0\,\displaystyle\left(\int_{-W}^{+W} f^2(x)\,dx\right)^{1/2}}.
+\mathrm{SNR}(f) = \frac{\displaystyle\left|\int_{-W}^{+W} G(-x)\,f(x)\,dx\right|}{n_0\,\displaystyle\left(\int_{-W}^{+W} f^2(x)\,dx\right)^{1/2}}.
 $$
+
+For the step edge $G = A\,u_{-1}$ this becomes $\mathrm{SNR} = (A/n_0)\,\Sigma(f)$ with the filter-only measure $\Sigma(f) = \left|\int_{-W}^{0} f\,dx\right| / \left(\int_{-W}^{+W} f^2\,dx\right)^{1/2}$ (Eqs. 17, 19).
 :::
 
 :::definition[Localisation criterion ($\Lambda$)]
 Reciprocal of the root-mean-squared distance between the detected and true edge position (Eq. 9):
 
 $$
-\Lambda(f) = \frac{\displaystyle\left|\int_{-W}^{+W} G'(-x)\,f'(x)\,dx\right|}{n_0\,\displaystyle\left(\int_{-W}^{+W} f'^2(x)\,dx\right)^{1/2}}.
+\mathrm{Localisation}(f) = \frac{\displaystyle\left|\int_{-W}^{+W} G'(-x)\,f'(x)\,dx\right|}{n_0\,\displaystyle\left(\int_{-W}^{+W} f'^2(x)\,dx\right)^{1/2}}.
 $$
+
+For the step edge, $\mathrm{Localisation} = (A/n_0)\,\Lambda(f')$ with $\Lambda(f') = |f'(0)| / \left(\int_{-W}^{+W} f'^2\,dx\right)^{1/2}$ (Eqs. 18, 20).
 :::
 
 :::definition[Single-response constraint ($x_\text{max}$)]
@@ -55,13 +59,13 @@ $$
 x_\text{max}(f) = 2\,x_\text{zc}(f) = kW,
 $$
 
-where $k$ is a fixed fraction of the operator support and the expected number of noise maxima per support width is $N_n = 2W/x_\text{max} = 2/k$ (Eq. 14). The parameter $k$ is chosen so that the probability of a multiple response $p_m$ equals the probability of a false detection $p_f$ (Eq. 40).
+where $k$ is a fixed fraction of the operator support and the expected number of noise maxima per support width is $N_n = 2W/x_\text{max} = 2/k$ (Eq. 14). The parameter $k$ is chosen so that the probability of a multiple response $p_m$ is comparable to the probability of a false detection $p_f$. The equality $p_m = p_f$ (Eq. 40) could not be met by any filter in practice, so filters are compared by $r$ in $|f'(0)|/\sigma_s = r\Sigma$ (Eq. 41), the best achieved being $r \approx 0.576$ (§IV, Fig. 4).
 :::
 
 The composite criterion is the product $\Sigma \cdot \Lambda$ (Eq. 10), optimised subject to the constraint Eq. 13. The scale-invariance result (Eq. 21) states that for a spatially scaled filter $f_w(x) = f(x/w)$:
 
 $$
-\Sigma(f_w) = w\,\Sigma(f), \qquad \Lambda(f_w) = \tfrac{1}{w}\,\Lambda(f),
+\Sigma(f_w) = \sqrt{w}\,\Sigma(f), \qquad \Lambda(f'_w) = \tfrac{1}{\sqrt{w}}\,\Lambda(f'),
 $$
 
 so the product $\Sigma \cdot \Lambda$ is invariant under spatial scaling. The design problem therefore has a single solution shape.
@@ -75,13 +79,13 @@ $$
 is the efficient approximation. Its performance terms are (Eq. 43):
 
 $$
-\int_0^\infty f\,dx = 1, \quad
-\int_{-\infty}^{+\infty} f^2\,dx = \frac{1}{\sqrt{2}\,\sigma}, \quad
-\int_{-\infty}^{+\infty} f'^2\,dx = \frac{1}{4\sigma^3}, \quad
-\int_{-\infty}^{+\infty} f''^2\,dx = \frac{1}{8\sigma^5}.
+\int_{-\infty}^{0} f\,dx = 1, \quad
+\int_{-\infty}^{+\infty} f^2\,dx = \frac{\sqrt{\pi}}{2\sigma}, \quad
+\int_{-\infty}^{+\infty} f'^2\,dx = \frac{3\sqrt{\pi}}{4\sigma^3}, \quad
+\int_{-\infty}^{+\infty} f''^2\,dx = \frac{15\sqrt{\pi}}{8\sigma^5}.
 $$
 
-These yield the composite criterion $\Sigma\Lambda = 0.92/(3\sigma)$ (Eq. 44) and multiple-response value $r \approx 0.51$ (Eq. 45) — approximately 20% below the optimal $\Sigma\Lambda$ and 10% below the constrained-optimal $r \approx 0.576$.
+These yield the composite criterion $\Sigma\Lambda = \sqrt{8/(3\pi)} \approx 0.92$ (Eq. 44), independent of $\sigma$, and multiple-response value $r = \sqrt{4/15} \approx 0.51$ (§V, from Eq. 41) — approximately 20% below the optimal $\Sigma\Lambda$ and 10% below the constrained-optimal $r \approx 0.576$.
 
 ## Procedure
 
@@ -90,9 +94,9 @@ These yield the composite criterion $\Sigma\Lambda = 0.92/(3\sigma)$ (Eq. 44) an
 ::output[Thin binary edge map; each marked pixel is a local gradient-magnitude maximum along the gradient direction and is connected to at least one above-$T_h$ seed.]
 
 1. **Smooth.** Compute $S = G_\sigma * I$ via two separable 1D Gaussian convolutions — one along rows, one along columns.
-2. **Gradient.** Compute $S_x = \partial S / \partial x$ and $S_y = \partial S / \partial y$ via finite differences. Magnitude: $|\nabla S| = \sqrt{S_x^2 + S_y^2}$. Unit normal: $\hat{n} = (S_x, S_y)/|\nabla S|$ (Eq. 46).
-3. **Non-maximum suppression (NMS).** Retain pixel $(x,y)$ only if $|\nabla S|(x,y)$ is greater than or equal to the gradient magnitude at both sub-pixel neighbours along $\hat{n}$, i.e. at $(x,y) \pm \hat{n}$ (Eq. 47). Suppressed pixels are set to zero. This condition is equivalent to a zero-crossing of the directional second derivative $\partial^2 S / \partial \hat{n}^2$.
-4. **Hysteresis double-threshold.** Pixels surviving NMS with $|\nabla S| \geq T_h$ are accepted as edge seeds. A BFS flood-fill (8-connectivity) propagates each seed through neighbouring NMS-survivors with $|\nabla S| \geq T_l$. Pixels in $[T_l, T_h)$ not reachable from any seed are discarded. The recommended ratio is $T_h/T_l \in [2, 3]$ (§VI).
+2. **Gradient.** Compute $S_x = \partial S / \partial x$ and $S_y = \partial S / \partial y$ of the Gaussian-smoothed image (finite differences in the code below are an implementation convention, not the paper's). Magnitude: $|\nabla S| = \sqrt{S_x^2 + S_y^2}$. Unit normal: $\hat{n} = (S_x, S_y)/|\nabla S|$ (Eq. 46).
+3. **Non-maximum suppression (NMS).** Retain pixel $(x,y)$ only if $|\nabla S|(x,y)$ is greater than or equal to the gradient magnitude at both neighbours along $\hat{n}$ (quantised to 4 directions or interpolated — a discrete implementation convention for the paper's local-maximum condition, whose location is given by Eq. 47). Suppressed pixels are set to zero. This condition is equivalent to a zero-crossing of the directional second derivative $\partial^2 S / \partial \hat{n}^2$.
+4. **Hysteresis double-threshold.** Pixels surviving NMS with $|\nabla S| \geq T_h$ are accepted as edge seeds. A flood-fill (BFS with 8-connectivity, an implementation convention) propagates each seed through neighbouring NMS-survivors with $|\nabla S| \geq T_l$. Pixels in $[T_l, T_h)$ not reachable from any seed are discarded. The recommended ratio is $T_h/T_l \in [2, 3]$ (§VI). In the paper the thresholds are set from an estimate of the image noise (a fixed percentile of a global histogram of the Wiener-filtered noise response, §VI; §X), not supplied as free inputs.
 :::
 
 ![canny-edge-detector pipeline: 6-stage flow from the input image through Gaussian smoothing, gradient magnitude and direction, non-maximum suppression along the gradient direction, hysteresis double-thresholding, to the final thin binary edge map.](./images/canny-edge-detector/pipeline.svg)
@@ -123,9 +127,9 @@ fn canny(img: &[f32], w: usize, h: usize, sigma: f32, t_low: f32, t_high: f32) -
         let i = y * w + x;
         let (p, q) = match bin[i] {
             0 => (mag[i + 1],     mag[i - 1]),                //   0°
-            1 => (mag[i + 1 - w], mag[i - 1 + w]),            //  45°
+            1 => (mag[i + 1 + w], mag[i - 1 - w]),            //  45°
             2 => (mag[i - w],     mag[i + w]),                //  90°
-            _ => (mag[i - 1 - w], mag[i + 1 + w]),            // 135°
+            _ => (mag[i - 1 + w], mag[i + 1 - w]),            // 135°
         };
         if mag[i] >= p && mag[i] >= q { nms[i] = mag[i]; }
     }}
@@ -184,12 +188,12 @@ def canny(img, sigma, t_low, t_high):
 
 # Remarks
 
-- The three criteria $\Sigma$ (Eq. 3), $\Lambda$ (Eq. 9), and $x_\text{max}$ (Eq. 13) define a unique linear operator shape for the step-edge model. The first derivative of a Gaussian is the standard approximation; it achieves $\Sigma\Lambda = 0.92/(3\sigma)$ and $r \approx 0.51$ — approximately 20% below the optimal $\Sigma\Lambda$ — at a large computational saving from Gaussian separability.
-- Detection and localisation trade off via $\sigma$ (Eq. 21): doubling $\sigma$ doubles $\Sigma$ and halves $\Lambda$. The product $\Sigma\Lambda$ is scale-invariant; no choice of $\sigma$ improves both simultaneously.
-- The locally-straight-edge precondition fails at corners and junctions. NMS along the gradient direction $\hat{n}$ smears the response across several pixels at junctions; the exact location is not recovered.
+- The three criteria SNR (Eq. 3), localisation (Eq. 9), and $x_\text{max}$ (Eq. 13) define a unique linear operator shape for the step-edge model. The first derivative of a Gaussian is the standard approximation; it achieves $\Sigma\Lambda = \sqrt{8/(3\pi)} \approx 0.92$ and $r \approx 0.51$ — approximately 20% below the optimal $\Sigma\Lambda$ — at a large computational saving from Gaussian separability.
+- Detection and localisation trade off via $\sigma$ (Eq. 21): doubling $\sigma$ multiplies $\Sigma$ by $\sqrt{2}$ and divides $\Lambda$ by $\sqrt{2}$. The product $\Sigma\Lambda$ is scale-invariant; no choice of $\sigma$ improves both simultaneously.
+- The locally-straight-edge precondition fails at corners and junctions. The edge model does not hold there, so the detector does not localise corners.
 - Single-threshold marking causes streaking: a contour fluctuating near threshold is broken into segments. Hysteresis with $T_h/T_l \in [2, 3]$ (§VI) eliminates most false breaks; a contour must drop below $T_l$, not merely below $T_h$, to be interrupted.
-- The separable 2D Gaussian gives $O(N\sigma)$ smoothing cost for an $N$-pixel image, where $\sigma$ is the kernel radius in pixels (§VII).
-- A single scale $\sigma$ either misses fine detail (large $\sigma$) or generates excessive false responses in textured regions (small $\sigma$). The multi-scale feature-synthesis scheme (§VIII) is noted in the paper's conclusions as an open problem; most edge information is recovered at the smallest channel.
+- The 2D Gaussian is separable into 1D filters (§VII), giving $O(N\sigma)$ smoothing cost for an $N$-pixel image, where the kernel length is proportional to $\sigma$.
+- The signal-to-noise ratio differs from edge to edge, so several operator widths are needed and the smallest width with sufficient SNR is preferred (§VIII); the paper's feature-synthesis scheme integrates them, and most edge information is recovered at the smallest channel. The open problem named in the conclusions is integrating different detector types (edge and ridge) into one description (§X).
 
 # References
 

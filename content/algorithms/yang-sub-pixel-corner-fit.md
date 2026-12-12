@@ -19,7 +19,7 @@ relations:
   - type: compared_with
     target: pyramidal-blur-aware-xcorner
     confidence: medium
-    caution: "Pyramidal builds on ROCHADE; yang2018 fits a parametric saddle model — different mechanism"
+    caution: "Mean-shift refinement (Abeles) vs parametric blurred-corner fit (Yang); no source compares them directly"
   - type: compared_with
     target: duda-radon-corners
     confidence: medium
@@ -31,39 +31,39 @@ sources:
     C_s(u,v; μ, υ, α, β, λ, κ, σ) = λ·G_σ ⊛ [E(α)·E(β)] + κ
     fit by Gauss–Newton over a (2r+1)² ROI, r ≈ 14–15 px (§3.1–3.2,
     Eq. 3–7). Gaussian erf inside the convolution is replaced by
-    tanh(ρx) with ρ ≈ 1.1 (§3.2, Fig. 3); residual Δ(u,v) from the
+    tanh(ρx), ρ chosen empirically (§3.2, Fig. 3 compares 1.0/1.1/1.2); residual Δ(u,v) from the
     integration-by-parts surrogate is compensated explicitly (Eq. 8–9).
     Sub-pixel output c_s = c_p − [μ, υ]ᵀ (Eq. 10). Self-check (§3.3,
-    Eq. 11–12): per-corner RMSE Ẽ_{m,n} compared against the modified
-    boxplot interval [2.5Q₁ − 1.5Q₃, 2.5Q₃ − 1.5Q₁]; failing corners
+    Eq. 11–12): per-corner RMSE Ẽ_{m,n} compared against the standard
+    boxplot (Tukey 1.5·IQR) interval [2.5Q₁ − 1.5Q₃, 2.5Q₃ − 1.5Q₁]; failing corners
     receive PnP weight w_{m,n} = 0 (Eq. 15, Rodrigues recommended).
 ---
 
 # Goal
 
-Refine pixel-level chessboard corner positions to sub-pixel accuracy by fitting a seven-parameter continuous model of an ideal chessboard corner directly to a raw image patch, without prior filtering. Input: a grayscale image $I : \Omega \to [0, 255]$ and a set of pixel-level corner positions $c_p = [u_p, v_p]^T$ supplied by any coarse detector. Output: sub-pixel corner locations $c_s = c_p - d$ where $d = [\mu, \upsilon]^T$ is the displacement from the pixel-level estimate to the fitted corner centre, together with a per-corner fit-quality weight $w_{m,n} \in \{0, 1\}$ for use in downstream pose estimation. The model encodes Gaussian optical blur and a linear photometric transform, and the fit residual serves as a built-in quality metric for outlier rejection.
+Refine pixel-level chessboard corner positions to sub-pixel accuracy by fitting a seven-parameter continuous model of an ideal chessboard corner directly to a raw image patch, without prior filtering. Input: a grayscale image $I : \Omega \to [0, 255]$ and a set of pixel-level corner positions $c_p = [u_p, v_p]^T$ supplied by any coarse detector. Output: sub-pixel corner locations $c_s = c_p - d$ where $d = [\mu, \upsilon]^T$ is the vector from the true (sub-pixel) corner to the pixel-level estimate $c_p$ (the ROI centre), together with a per-corner fit-quality weight $w_{m,n} \in \{0, 1\}$ for use in downstream pose estimation. The model encodes Gaussian optical blur and a linear photometric transform, and the fit residual serves as a built-in quality metric for outlier rejection.
 
 # Algorithm
 
 Let $I : \Omega \to [0, 255]$ denote the grayscale image.
 Let $(u, v)$ denote coordinates within the $(2r+1) \times (2r+1)$ ROI centred on $c_p$, with $r \approx 14$–$15$ px.
-Let $\mu, \upsilon$ denote the sub-pixel offset of the true corner from the pixel-level estimate, along $u$ and $v$ respectively.
-Let $\alpha$ denote the rotation angle of the first edge crossing the corner.
-Let $\beta$ denote the rotation-plus-shear angle of the second edge.
+Let $\mu, \upsilon$ denote the components of the vector $d$ from the true corner to the pixel-level estimate (the ROI centre), along $u$ and $v$ respectively; the model is evaluated at $(u+\mu, v+\upsilon)$ (Eq. 7).
+Let $\alpha$ denote the inclination angle of the first edge crossing the corner.
+Let $\beta$ denote the inclination angle of the second edge, with $0 \le \alpha < \pi$, $\alpha < \beta < \pi + \alpha$ (Eq. 3).
 Let $\lambda$ denote the intensity gain mapping the binary model to the observed grayscale range.
 Let $\kappa$ denote the intensity offset.
 Let $\sigma$ denote the width of the Gaussian blur PSF.
 Let $G_\sigma$ denote a 2-D isotropic Gaussian kernel with standard deviation $\sigma$.
-Let $\rho$ denote the approximation constant for the $\tanh$-based surrogate of the Gaussian error function; $\rho \approx 1.1$ for 8-bit images.
+Let $\rho$ denote the approximation constant for the $\tanh$-based surrogate of the Gaussian error function. The paper selects $\rho$ empirically (Fig. 3 compares $\rho = 1.0, 1.1, 1.2$) without stating the value used.
 
 :::definition[Ideal corner model]
-A sign function along edge angle $\phi$ through the shifted corner:
+A sign function along an edge of inclination $\omega$ through the shifted corner:
 
 $$
-E(\phi, u, v) = \operatorname{sgn}\bigl((u - \mu)\cos\phi + (v - \upsilon)\sin\phi\bigr).
+E(\omega, u, v) = \operatorname{sgn}\bigl(\chi(\omega, u+\mu, v+\upsilon)\bigr), \qquad \chi(\omega, u, v) = u \sin\omega - v \cos\omega.
 $$
 
-The ideal corner model is the product of two such sign functions along edges at angles $\alpha$ (rotation) and $\beta$ (rotation plus shear):
+The ideal corner model is the product of two such sign functions along edges of inclination $\alpha$ and $\beta$:
 
 $$
 C_i(u, v) = E(\alpha, u, v) \cdot E(\beta, u, v),
@@ -96,10 +96,10 @@ $$
 The Gaussian convolution integral is separated by integration by parts; the cross-term remainder $\Delta(u, v)$ is estimated explicitly from $\theta_1, \theta_2$ and added back. The Gaussian error function appearing in the separated integrals is replaced by
 
 $$
-\operatorname{erf}(x) \approx \tanh(\rho\, x), \qquad \rho \approx 1.1,
+\operatorname{erf}(x) \approx \tanh(\rho\, x),
 $$
 
-yielding a tractable closed-form expression for $C_f$.
+yielding a tractable closed-form expression for $C_f$. In Eq. 8 the product term uses the edge angles, $\operatorname{erf}\bigl(\chi(\alpha,u,v)/\sqrt2\sigma\bigr)\operatorname{erf}\bigl(\chi(\beta,u,v)/\sqrt2\sigma\bigr)$; $\theta_1$ (shear) and $\theta_2$ (rotation) enter only through $\Delta$ (Eq. 9).
 :::
 
 :::definition[Nonlinear least-squares objective]
@@ -135,7 +135,7 @@ $$
 w_{m,n} = \begin{cases} 1 & \tilde{E}_{m,n} \in \bigl[2.5Q_1 - 1.5Q_3,\; 2.5Q_3 - 1.5Q_1\bigr], \\ 0 & \text{otherwise.} \end{cases}
 $$
 
-The interval is the adjusted boxplot fence of Hubert and Vandervieren — wider than the standard $1.5 \cdot \mathrm{IQR}$ fence — to accommodate skewed residual distributions. The downstream PnP cost is weighted by $w_{m,n}$, so corners failing the self-check do not influence pose estimation.
+The interval equals the standard Tukey boxplot fence $[Q_1 - 1.5\,\mathrm{IQR},\; Q_3 + 1.5\,\mathrm{IQR}]$ (since $2.5Q_1 - 1.5Q_3 = Q_1 - 1.5(Q_3 - Q_1)$); the paper prefers a boxplot to the 3-sigma rule because it relies on quantiles rather than an assumed distribution (§3.3). The downstream PnP cost is weighted by $w_{m,n}$, so corners failing the self-check do not influence pose estimation.
 :::
 
 ## Procedure
@@ -146,13 +146,13 @@ The interval is the adjusted boxplot fence of Hubert and Vandervieren — wider 
 
 1. Extract the $(2r+1) \times (2r+1)$ ROI patch around each $c_p$.
 2. Initialise parameters: $\mu = \upsilon = 0$, $\sigma = 1$; set $\alpha, \beta$ from the upstream edge-extraction result; set $\kappa$ and $\lambda$ from the mean gray levels of the local black and white patch regions.
-3. Evaluate $C_s(u, v)$ using the closed-form $\tanh$-based surrogate for $C_f$, with remainder $\Delta(u, v)$ compensated via $\theta_1, \theta_2$.
+3. Evaluate $C_s(u, v)$ using the closed-form $\tanh$-based surrogate for $C_f$, with remainder $\Delta(u, v)$ (Eq. 9, from $\theta_1, \theta_2$) added back.
 4. Compute residuals $\varepsilon_{i,j} = I_{i,j} - C_s(u_i, v_j)$ over all ROI pixels.
 5. Form the Gauss–Newton normal system on the seven parameters and apply the update; repeat until convergence.
 6. Recover the refined corner: $c_s = c_p - [\mu, \upsilon]^T$.
 7. Compute $\tilde{E}_{m,n}$ for every corner on the board.
-8. Compute the adjusted boxplot interval from $Q_1, Q_3$ of the board-level RMSE distribution and assign $w_{m,n}$.
-9. Pass $(c_s^{(m,n)}, w_{m,n})$ to the downstream PnP or planar-calibration solver as weighted correspondences.
+8. Compute the boxplot interval from $Q_1, Q_3$ of the board-level RMSE distribution and assign $w_{m,n}$.
+9. After correcting $c_s$ for lens distortion (Sec. 3.3, after Eq. 15), pass $(c_s^{(m,n)}, w_{m,n})$ to the downstream PnP solver as weighted correspondences; the PnP self-check (Eq. 13–15) assumes a calibrated camera.
 :::
 
 # Implementation
@@ -160,9 +160,10 @@ The interval is the adjusted boxplot fence of Hubert and Vandervieren — wider 
 The closed-form surrogate model evaluator and per-pixel residual — the inner kernel called by every Gauss–Newton iteration — in Rust:
 
 ```rust
-/// Evaluate the scaled blurred-corner model C_s(u,v) at one pixel.
-/// Inputs: ROI-centred coordinates (u, v), seven model parameters.
-/// Returns the predicted intensity, using tanh(ρ·) as the erf surrogate.
+/// Evaluate the product term of the scaled blurred-corner model C_s(u,v)
+/// at one pixel (Eq. 8 with tanh(ρ·) as the erf surrogate; the remainder
+/// Δ(u,v) of Eq. 9 is omitted). Inputs: ROI-centred coordinates (u, v),
+/// seven model parameters; ρ = 1.1 is an implementation choice.
 fn model_intensity(
     u: f32, v: f32,
     mu: f32, nu: f32,
@@ -170,11 +171,11 @@ fn model_intensity(
     lambda: f32, kappa: f32, sigma: f32,
 ) -> f32 {
     const RHO: f32 = 1.1;
-    let theta1 = 0.5 * (beta - alpha);
-    let theta2 = 0.5 * (beta + alpha);
     let s = sigma * core::f32::consts::SQRT_2;
-    let x1 = ((u - mu) * theta1.cos() + (v - nu) * theta1.sin()) / s;
-    let x2 = ((u - mu) * theta2.cos() + (v - nu) * theta2.sin()) / s;
+    // chi(w, u, v) = u sin w - v cos w, evaluated at (u + mu, v + nu) (Eq. 1, 7)
+    let (uu, vv) = (u + mu, v + nu);
+    let x1 = (uu * alpha.sin() - vv * alpha.cos()) / s;
+    let x2 = (uu * beta.sin() - vv * beta.cos()) / s;
     let cf = (RHO * x1).tanh() * (RHO * x2).tanh();
     lambda * cf + kappa
 }
@@ -203,17 +204,17 @@ fn corner_rmse(roi: &[f32], r: usize, p: &[f32; 7]) -> f32 {
 }
 ```
 
-A standard Gauss–Newton or Levenberg–Marquardt loop wraps these primitives, using either an analytic Jacobian derived from `model_intensity` or finite differences. The fit's only paper-specific element is the surrogate evaluator above; the rest of the pipeline reuses generic LSQ machinery. The board-level boxplot weight $w_{m,n}$ is computed once after all corners are fit by quantile estimation on $\{\tilde{E}_{m,n}\}$.
+A standard Gauss–Newton or Levenberg–Marquardt loop wraps these primitives, using either an analytic Jacobian derived from `model_intensity` or finite differences. The fit's only paper-specific element is the surrogate evaluator above (without the $\Delta$ term of Eq. 9, which a full implementation adds); the rest of the pipeline reuses generic LSQ machinery. The board-level boxplot weight $w_{m,n}$ is computed once after all corners are fit by quantile estimation on $\{\tilde{E}_{m,n}\}$.
 
 # Remarks
 
 - Per-corner cost is $O((2r+1)^2 \cdot N_{\text{iter}})$ for a fixed seven-parameter system; each Gauss–Newton step solves a $7 \times 7$ normal system, independent of $r$. Total cost scales linearly with the number of detected corners on the board.
 - ROI radius $r \approx 14$–$15$ px is the practical sweet spot: smaller radii reduce the available fitting support; larger radii capture lens-distortion curvature that violates the locally-straight-edge assumption built into the model.
-- The $\tanh(\rho x)$ approximation introduces a closed-form error that is small for $\rho \approx 1.1$ on 8-bit images; the explicit remainder $\Delta(u, v)$ via $\theta_1, \theta_2$ tightens the surrogate further. The constant $\rho$ requires re-tuning for inputs with dynamic range other than 8 bits.
-- The method operates on raw image patches without pre-filtering, eliminating the noise floor introduced by preprocessing steps such as cone or Gaussian filtering used by polynomial-saddle approaches.
-- The boxplot self-check uses the Hubert–Vandervieren adjusted fence, which is wider than the standard $1.5 \cdot \mathrm{IQR}$ fence; this accommodates skewed residual distributions arising under non-uniform illumination without rejecting valid corners unnecessarily.
+- The explicit remainder $\Delta(u, v)$ (Eq. 9, via $\theta_1, \theta_2$) compensates the kernel-separation remainder of Eq. 8; the $\tanh(\rho x)$ substitution adds a separate, $\rho$-dependent error (Fig. 3b), with $\rho$ chosen empirically by the paper.
+- The method operates on raw image patches without pre-filtering, whereas polynomial-saddle approaches (Lucchese, ROCHADE) need a low-pass or cone-filtered image because their models are not accurate enough for direct processing (Sec. 2.3).
+- The boxplot self-check uses the standard $1.5 \cdot \mathrm{IQR}$ boxplot fence on the board's RMSE values; it flags corners whose fit is degraded, e.g. by light pollution or imbalanced illumination (Sec. 3.3).
 - The method is a refinement step, not a standalone detector: it requires pixel-level corner positions $c_p$ from an upstream coarse detector and produces no result when $c_p$ is missing or lies outside the ROI of the true corner.
-- Convergence assumes the upstream initialisation of $\alpha, \beta$ from edge extraction is accurate enough that the seven-parameter Gauss–Newton system is in the basin of the true minimum; quality of the angle initialisation directly affects the final fit.
+- As with any local nonlinear least-squares fit (a general property, not analysed in the paper), the result depends on the initial values; the paper initialises $\alpha, \beta$ by edge extraction.
 
 # References
 

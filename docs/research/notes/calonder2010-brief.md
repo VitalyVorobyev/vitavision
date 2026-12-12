@@ -24,16 +24,16 @@ relevant_atlas_pages:
 # Setting
 
 Problem class: local binary descriptor for keypoint matching. Given a smoothed
-image patch of size S × S centred on a previously detected keypoint (S = 48
-pixels in the paper's experiments), BRIEF produces a compact binary string of
+image patch of size S × S centred on a previously detected keypoint (the paper
+gives no numerical S), BRIEF produces a compact binary string of
 $n_d$ bits by running $n_d$ pairwise pixel-intensity tests on the smoothed patch.
 The descriptor string is then matched against other BRIEF descriptors by
 computing the Hamming distance — a bitwise XOR followed by a popcount —
 rather than an L2 norm.
 
 Inputs:
-- A greyscale image patch, Gaussian-smoothed (σ = 2, discrete kernel 9 × 9
-  pixels) centred on a detected keypoint.
+- A greyscale image patch, Gaussian-smoothed (smoothing value 2, discrete kernel 9 × 9
+  pixels; the §3.1 text says "variances", the Fig. 1 legend says σ) centred on a detected keypoint.
 - A fixed set of $n_d$ integer pixel-pair offsets $(x_i, y_i)$ sampled once at
   compile/setup time and reused for every descriptor computation.
 
@@ -64,7 +64,7 @@ The paper evaluates five spatial sampling distributions for the test pairs
 - **G I** — $(X, Y) \sim \text{i.i.d. Uniform}(-S/2,\, S/2)$: locations drawn
   independently and uniformly over the full patch, tests can lie near the border.
 - **G II** — $(X, Y) \sim \text{i.i.d. Gaussian}(0,\, \tfrac{1}{25}S^2)$: isotropic
-  Gaussian centred at the patch origin; experimentally best overall (used in all
+  Gaussian centred at the patch origin; small advantage in most Wall pairs (used in all
   further experiments).
 - **G III** — $X \sim \text{Gaussian}(0,\, \tfrac{1}{25}S^2)$, $Y \sim \text{Gaussian}(x_i,\, \tfrac{1}{100}S^2)$: a two-stage
   sample that forces tests to be more local; locations outside the patch are
@@ -77,8 +77,8 @@ The paper evaluates five spatial sampling distributions for the test pairs
 
 The Gaussian smoothing step is essential: without it, each test evaluates a
 single pixel and is highly noise-sensitive; with smoothing, the test is
-equivalent to measuring the sign of a local derivative. The paper recommends
-σ = 2 with a 9 × 9 discrete kernel. Matching is performed by computing the
+equivalent to measuring the sign of a local derivative. The paper uses
+a smoothing value of 2 (§3.1 text: variance; Fig. 1 legend: σ) with a 9 × 9 discrete kernel. Matching is performed by computing the
 Hamming distance between two binary strings using bitwise XOR + popcount,
 which modern CPUs can execute as a single instruction (SSE4.2 POPCNT).
 
@@ -118,10 +118,10 @@ which modern CPUs can execute as a single instruction (SSE4.2 POPCNT).
 Fig. 9-right) matches the first Wall image against a rotated copy of itself. Both
 BRIEF-32 and U-SURF (which also omits orientation correction) show little
 degradation up to 10–15° then a precipitous drop, approaching 0 % recognition
-rate near 90°. SURF, which does correct for orientation, does better for large
+rate by about 40° (Fig. 9-right). SURF, which does correct for orientation, does better for large
 rotations.
 
-**Graffiti sequence**: BRIEF-64 is the only dataset where BRIEF is outperformed
+**Graffiti sequence**: Graffiti is the only sequence where BRIEF-64 is outperformed
 by SURF (§4, Fig. 6c). Two causes are identified: (a) the Graffiti scene involves
 strong in-plane rotation, and (b) the large monochrome colour areas make
 intensity tests frequently uninformative — a condition that inherently favours
@@ -129,7 +129,7 @@ gradient-histogram descriptors such as SURF.
 
 **Very short bit lengths**: BRIEF-16 (128 bits) shows clear limits relative to
 BRIEF-32 and BRIEF-64 in Fig. 6 and Fig. 8; the saturation curve in Fig. 8
-suggests diminishing returns beyond 512 tests for easy pairs but continuing
+suggests diminishing returns beyond 200 tests for easy pairs but continuing
 improvement up to 512 bits for hard pairs (wide-baseline Wall 1|5, 1|6).
 
 **Scale change without scale-aware detector**: BRIEF is not designed for scale
@@ -139,10 +139,10 @@ does not quantify this bound.
 
 # Numerical sensitivity
 
-**Smoothing kernel sensitivity**: σ values between 1 and 3 yield similar
-recognition rates (Fig. 1); very low σ (≈ 0, no smoothing) sharply degrades
-performance, especially on hard pairs. A 9 × 9 discrete Gaussian with σ = 2 is
-the recommended operating point. Changing kernel size by one pixel has only
+**Smoothing kernel sensitivity**: values between 1 and 3 (the §3.1 text says variance; the Fig. 1 legend says σ) yield similar
+recognition rates on the Wall sequence (Fig. 1); very low σ (≈ 0, no smoothing) sharply degrades
+performance, especially on hard pairs. A 9 × 9 discrete Gaussian with smoothing value 2 is
+the paper's operating point. Changing kernel size by one pixel has only
 minor impact at this σ; the choice between exact Gaussian and a box-filter
 approximation is noted as a further speed option (§4, "approximate smoothing
 techniques based on integral images").
@@ -159,8 +159,8 @@ x86-64 for 512 keypoints are (Table in §4, "Estimating Speed"):
 | BRIEF-64    |  9.57        |  8.16      |
 | SURF-64     | 335          | 28.3       |
 
-BRIEF-32 descriptor computation is 35–41× faster than SURF-64; BRIEF-32
-matching is 4–13× faster than SURF-64 matching (§4). U-SURF is ~1/3 faster
+BRIEF-32 descriptor computation is ~38× faster than SURF-64 (35–41× across BRIEF-16/32/64); BRIEF-32
+matching is ~6.5× faster than SURF-64 matching (4–13× across lengths) (§4). U-SURF is ~1/3 faster
 than SURF, making the equivalent BRIEF speed-up 23–27× for description.
 
 **Hamming distance quantisation**: each bit flip corresponds to one Hamming
@@ -199,8 +199,7 @@ and inference is required for correct bit packing.
   [`bay2006-surf`] (primary comparator for recognition rate and timing),
   [`lowe2004-sift`] (motivation for fast alternatives to SIFT)
 - Enables: binary descriptor matching pipelines; ORB (not in this paper's scope,
-  but explicitly extends BRIEF with orientation, as noted in the Conclusion's
-  future-work paragraph); downstream feature-matching stages in image stitching,
+  but ORB later adds the orientation invariance the Conclusion leaves to future work); downstream feature-matching stages in image stitching,
   SLAM, object recognition.
 - Refutes / supersedes: the pattern of first computing a full float descriptor
   then applying dimensionality reduction (PCA/LDA/quantisation approaches);
@@ -223,8 +222,8 @@ Primary source: calonder2010-brief
   applications.
 
 - **Algorithm**:
-  - Pre-smooth the image patch of size S × S (S = 48 px) with a Gaussian
-    kernel (σ = 2, 9 × 9 window) before any tests are applied.
+  - Pre-smooth the image patch of size S × S with a Gaussian
+    kernel (smoothing value 2 — variance in the §3.1 text, σ in the Fig. 1 legend; 9 × 9 window) before any tests are applied.
   - Define binary test τ(p; x, y) = 1 if p(x) < p(y), else 0 (Eq. 1),
     where p(x) is the smoothed intensity at pixel x.
   - Pack $n_d$ test results into a binary descriptor:
@@ -233,12 +232,12 @@ Primary source: calonder2010-brief
     number is bytes); BRIEF-32 is the practical default.
   - Pixel-pair offsets $(x_i, y_i)$ are drawn once from sampling distribution
     G II (i.i.d. Gaussian, σ² = S²/25) and fixed for all subsequent use;
-    this distribution outperforms four alternatives empirically (Fig. 3).
+    this distribution has a small advantage over G I, G III, G IV in most Wall pairs (Fig. 3).
   - No orientation normalisation is performed; descriptors are rotation-sensitive.
   - Matching: compute Hamming distance between two $n_d$-bit strings with
     bitwise XOR and popcount (SSE4.2 POPCNT instruction when available).
-  - Nearest-neighbour search in descriptor space; left-right consistency check
-    recommended for outlier removal.
+  - Nearest-neighbour search in descriptor space (the paper also reports results
+    with a left-right consistency check, §4).
 
 - **Implementation**:
   - The test-pair offset table is generated once (at compile time or
@@ -258,7 +257,7 @@ Primary source: calonder2010-brief
 
 - **Remarks**:
   - Description is 35–41× faster than SURF-64 and matching 4–13× faster
-    for 512 keypoints on a 2.66 GHz x86-64 (Table, §4); BRIEF spends most
+    (ranges across BRIEF-16/32/64; BRIEF-32: ~38× and ~6.5×) for 512 keypoints on a 2.66 GHz x86-64 (Table, §4); BRIEF spends most
     CPU time on patch smoothing, not on the binary tests themselves.
   - Memory footprint is 16–64 bytes per descriptor, 4–16× smaller than
     SURF-64 (256 bytes); enables large-scale storage of millions of descriptors.
@@ -308,21 +307,10 @@ All citations are to the cached pdftotext of Calonder et al., ECCV 2010
 - **$n_d$ ∈ {128, 256, 512}**: §3 "Method", line 141: "In this paper we consider
   nd = 128, 256, and 512".
 - **BRIEF-k naming convention** (k = n_d / 8 bytes): §3, lines 144–147.
-- **Patch size S = 48 px**: §3.2 heading ("Spatial Arrangement of the Binary
-  Tests"), line 184: "a patch of size S × S". The value S = 48 is the default
-  used throughout (implied by the σ² = S²/25 formula where the experiments
-  use σ² = 48²/25 ≈ 92.16, i.e. σ ≈ 9.6 for G II — but note the Gaussian
-  smoothing kernel σ = 2 is a separate parameter from the patch size). The
-  explicit "48" pixel patch size appears in the G II formula context:
-  experimentally best σ² = S²/25 (lines 227–228). The specific value S = 48
-  is confirmed by §3.2 reference to "size 48 × 48" in the related work
-  (Ozuysal et al., ref [9]) and by the standard BRIEF implementation; the
-  paper body implies S = 48 through the Gaussian variance formulae. **Caveat**:
-  the text file does not state "48" explicitly in a single sentence — this
-  value is the standard interpretation of the S used in the paper.? Readers
-  should treat S = 48 px as the established convention from this and companion
-  papers.
-- **Gaussian smoothing σ = 2**: §3.1 "Smoothing Kernels", lines 176–178:
+- **Patch size S**: §3.2, line 184: "a patch of size S × S". The paper gives no
+  numerical value for S; 48 is a later implementation convention, not stated in
+  the cached text.
+- **Gaussian smoothing, value 2 (text: variance)**: §3.1 "Smoothing Kernels", lines 176–178:
   "in practice, we use a value of 2".
 - **9 × 9 discrete kernel window**: §3.1, lines 177–178: "For the corresponding
   discrete kernel window we found a size of 9 × 9 pixels be necessary and
@@ -332,7 +320,7 @@ All citations are to the cached pdftotext of Calonder et al., ECCV 2010
   range".
 - **G I** distribution: §3.2, lines 186–187: "i.i.d. Uniform(−S/2, S/2)".
 - **G II** distribution: §3.2, lines 227–228: "i.i.d. Gaussian(0, 1/25 · S²)",
-  experimentally best.
+  small advantage in most Wall pairs.
 - **G III** distribution: §3.2, lines 231–238: two-step Gaussian; σ² = S²/100
   for second Gaussian.
 - **G IV** distribution: §3.2, lines 240–241: "randomly sampled from discrete

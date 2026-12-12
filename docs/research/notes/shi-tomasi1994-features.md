@@ -88,7 +88,7 @@ The paper's second contribution is a $6 \times 6$ affine extension of Lucas-Kana
 
 # Connections
 
-- Builds on: harris1988-corner (same $M$, different response derivation; Harris is cited as the closest "interest operator" and explicitly contrasted with the tracking-quality criterion in §4 of the paper).
+- Related (not cited by the paper): harris1988-corner (same $M$ when $w$ is Gaussian, different response; the paper cites Kitchen-Rosenfeld [9] and Dreschler-Nagel [5] for corners; §4 contrasts the tracking-quality criterion with "interest operators" generally).
 - Builds on: lucas-kanade 1981 (same Newton-Raphson tracker for translation; Shi-Tomasi extends the formulation to affine deformation). lucas-kanade is not currently in `docs/papers/index.yaml`; would warrant addition if a KLT-tracker page is created.
 - Enables (in the atlas):
   - shi-tomasi-corner-detector — primary source for the existing page.
@@ -151,4 +151,4 @@ The page already lists `shi-tomasi1994-features` in `sources.references` and the
 - §4 closing paragraph: pseudo-inverse + minimum-norm recommendation for the affine system $Tz = a$ when components are unobservable.
 - §5 Dissimilarity (figure 3, figure 15): translation dissimilarity is "nearly useless for feature monitoring" (caption of figure 12); affine dissimilarity provides "good discrimination between good and bad features" (caption of figure 15).
 - §8 Conclusion: "rigidity is not a local feature, so a local method cannot be expected to always detect its violation" — direct quote, on the inherent limit of dissimilarity-based monitoring for glossy features.
-- Comparison framing in §4: the paper's introduction of the new criterion explicitly contrasts with Harris-style "interest operators" — "they are often based on a preconceived and arbitrary idea of what a good window looks like. The resulting features may be intuitive, but are not guaranteed to be the best for the tracking algorithm to produce good results."
+- Comparison framing in §4: the paper's introduction of the new criterion explicitly contrasts with "interest operators" (Harris is not named) — "they are often based on a preconceived and arbitrary idea of what a good window looks like. The resulting features may be intuitive, but are not guaranteed to be the best for the tracking algorithm to produce good results."

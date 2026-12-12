@@ -18,16 +18,17 @@ sources:
   notes: |
     16-pixel Bresenham ring at radius 3. Segment-test parameter N
     typically 9 or 12. The high-speed early-rejection test on the four
-    cardinal points (indices 1, 5, 9, 13) is what makes the detector
-    fast in practice; the full segment test runs only on candidates
-    that pass it. The decision-tree variant trained via ID3 on labeled
-    corners is described in §3 of the paper but is out of scope here
+    cardinal points (indices 1, 5, 9, 13) is the speed device of the
+    original hand-written FAST-12; it does not generalise well for
+    n < 12 (§2.1), and the paper's learned decision tree replaces it
+    and is up to twice as fast (§2.4). The decision-tree variant
+    trained via ID3 on labeled corners is described in §2.2 of the paper but is out of scope here
     (the page covers the segment test as the primitive).
 ---
 
 # Goal
 
-Detect corners in a grayscale image $I: \Omega \to \mathbb{R}$ on pixel domain $\Omega \subset \mathbb{Z}^2$. Output: a set of integer pixel locations $\{(x_i, y_i)\} \subset \Omega$. Instead of computing a continuous response from gradients, FAST applies a binary segment test on a 16-pixel Bresenham ring (the integer-pixel discretisation of a circle produced by [Bresenham's midpoint circle algorithm](https://en.wikipedia.org/wiki/Midpoint_circle_algorithm)) of radius 3: an arc of $N$ contiguous ring pixels must all be brighter than $I(p) + t$ or all darker than $I(p) - t$. The test requires only integer comparisons; the high-speed cardinal-point early rejection reads only four ring pixels to discard the majority of candidates before the full ring is examined.
+Detect corners in a grayscale image $I: \Omega \to \mathbb{R}$ on pixel domain $\Omega \subset \mathbb{Z}^2$. Output: a set of integer pixel locations $\{(x_i, y_i)\} \subset \Omega$. Instead of computing a continuous response from gradients, FAST applies a binary segment test on a 16-pixel Bresenham ring (the integer-pixel discretisation of a circle produced by [Bresenham's midpoint circle algorithm](https://en.wikipedia.org/wiki/Midpoint_circle_algorithm)) of radius 3: an arc of $N$ contiguous ring pixels must all be brighter than $I(p) + t$ or all darker than $I(p) - t$ (non-strict, as in Eq. 5 of the paper). The test requires only integer comparisons; the high-speed cardinal-point early rejection reads only four ring pixels to discard the majority of candidates before the full ring is examined.
 
 # Algorithm
 
@@ -49,15 +50,15 @@ For each ring sample $I_n$ relative to centre $I(p)$ with threshold $t$:
 
 $$
 S_n = \begin{cases}
-+1 & \text{if } I_n > I(p) + t \quad (\text{brighter}) \\
--1 & \text{if } I_n < I(p) - t \quad (\text{darker}) \\
++1 & \text{if } I_n \geq I(p) + t \quad (\text{brighter}) \\
+-1 & \text{if } I_n \leq I(p) - t \quad (\text{darker}) \\
 0  & \text{otherwise} \quad (\text{similar})
 \end{cases}
 $$
 :::
 
 :::definition[Segment-test corner criterion]
-$p$ is a corner if there exists a contiguous arc of length $N$ on the cyclic ring where every $S_n$ has the same non-zero sign: $N$ consecutive ring pixels are all brighter than $I(p) + t$, or $N$ consecutive ring pixels are all darker than $I(p) - t$. Common values are $N = 9$ (FAST-9) and $N = 12$ (FAST-12). FAST-9 has higher repeatability under noise; FAST-12 admits a more aggressive cardinal-point early rejection.
+$p$ is a corner if there exists a contiguous arc of length $N$ on the cyclic ring where every $S_n$ has the same non-zero sign: $N$ consecutive ring pixels are all brighter than $I(p) + t$, or $N$ consecutive ring pixels are all darker than $I(p) - t$ (non-strict inequalities, as in Eq. 5). Common values are $N = 9$ (FAST-9) and $N = 12$ (FAST-12). FAST-9 is the most repeatable of the FAST detectors; for $N \leq 8$ the detector starts to respond strongly to edges (Figure 6 caption), so use $N \geq 9$. FAST-12 admits the cardinal-point early rejection of the original hand-written detector.
 :::
 
 :::definition[Cardinal-point high-speed test]
@@ -67,11 +68,11 @@ $$
 M_N = \min_{s \in [0, 16)} \bigl|\,\{0, 4, 8, 12\} \cap \{s, s\!+\!1, \ldots, s\!+\!N\!-\!1\}\,\bigr|,
 $$
 
-which evaluates to $M_{12} = 3$ and $M_{9} = 2$. For a candidate to satisfy the segment-test criterion, at least $M_N$ of the four cardinals must be all-brighter-by-$t$ or all-darker-by-$t$. If fewer qualify, $p$ is rejected without reading the remaining 12 ring pixels. Using the wrong $M_N$ (for example, requiring $M_N = 3$ on FAST-9) causes false rejections.
+which evaluates to $M_{12} = 3$ and $M_{9} = 2$. For a candidate to satisfy the segment-test criterion, at least $M_N$ of the four cardinals must be all-brighter-by-$t$ or all-darker-by-$t$. If fewer qualify, $p$ is rejected without reading the remaining 12 ring pixels. Using the wrong $M_N$ (for example, requiring $M_N = 3$ on FAST-9) causes false rejections. The paper designs this test for $n = 12$ and notes it does not generalise well for $n < 12$ (§2.1); it replaces it with an ID3-learned decision tree (§2.2).
 :::
 
 :::definition[Corner score ($V$)]
-The maximum threshold $t$ for which $p$ still passes the segment test, used for non-maximum suppression. Computed in closed form as:
+A modified sum-of-absolute-differences score (Eq. 8 of the paper, §2.3), used for non-maximum suppression:
 
 $$
 V = \max\!\left(\sum_{x \in S_{\mathrm{bright}}} \lvert I_x - I(p) \rvert - t,\quad \sum_{x \in S_{\mathrm{dark}}} \lvert I(p) - I_x \rvert - t\right),
@@ -90,7 +91,7 @@ where $S_{\mathrm{bright}} = \{x \mid I_x \geq I(p) + t\}$ and $S_{\mathrm{dark}
 2. Apply the cardinal-point test on one-based indices 1, 5, 9, 13 (zero-based: 0, 4, 8, 12). If fewer than $M_N$ of these four are all-brighter-by-$t$ or all-darker-by-$t$, reject $p$ ($M_{12} = 3$, $M_9 = 2$).
 3. Read all 16 ring samples and compute $S_1, \ldots, S_{16}$.
 4. Test for $N$ contiguous same-sign non-zero values on the cyclic ring. If found, mark $p$ as a corner candidate.
-5. Compute the corner score $V$ for each candidate via binary search on $t$ or the closed-form sum in equation (8) of the paper.
+5. Compute the corner score $V$ for each candidate by equation (8) of the paper.
 6. Apply non-maximum suppression on $V$ over a $3 \times 3$ neighbourhood; retain only local maxima.
 :::
 
@@ -106,15 +107,15 @@ const RING16: [(i32, i32); 16] = [
 
 fn is_fast_corner(img: &[u8], w: usize, x: i32, y: i32, t: i32, n: usize) -> bool {
     let centre = img[(y as usize) * w + x as usize] as i32;
-    // Min cardinals in any N-arc on the 16-cycle: 3 for N>=12, 2 for N>=9, 1 otherwise.
-    let card_min = if n >= 12 { 3 } else if n >= 9 { 2 } else { 1 };
+    // Min cardinals in any N-arc on the 16-cycle: floor(N/4) (3 for N=12, 2 for N=9).
+    let card_min = n / 4;
     let mut bright_card = 0;
     let mut dark_card = 0;
     for &k in &[0usize, 4, 8, 12] {
         let (dx, dy) = RING16[k];
         let v = img[((y + dy) as usize) * w + (x + dx) as usize] as i32;
-        if v > centre + t { bright_card += 1; }
-        else if v < centre - t { dark_card += 1; }
+        if v >= centre + t { bright_card += 1; }
+        else if v <= centre - t { dark_card += 1; }
     }
     if bright_card < card_min && dark_card < card_min { return false; }
 
@@ -123,7 +124,7 @@ fn is_fast_corner(img: &[u8], w: usize, x: i32, y: i32, t: i32, n: usize) -> boo
     for k in 0..16 {
         let (dx, dy) = RING16[k];
         let v = img[((y + dy) as usize) * w + (x + dx) as usize] as i32;
-        s[k] = if v > centre + t { 1 } else if v < centre - t { -1 } else { 0 };
+        s[k] = if v >= centre + t { 1 } else if v <= centre - t { -1 } else { 0 };
     }
     let mut run = 0usize;
     let mut sign = 0i8;
@@ -140,13 +141,14 @@ The cardinal-point check uses zero-based indices 0, 4, 8, 12 (one-based 1, 5, 9,
 
 # Remarks
 
-- Complexity: $O(|\Omega|)$ per scale. The per-pixel cost is dominated by the cardinal-point test for non-corners (4 reads and 8 comparisons) and the full segment test for candidates (16 reads). The inner loop vectorizes over rows.
-- Choice of $N$: FAST-9 has the highest repeatability of the FAST family (Figure 6A of the paper). FAST-12 is faster per pixel because the cardinal-point test rejects more aggressively, but produces fewer detections under noise.
-- Threshold $t$: a fixed integer offset in pixel intensity units. The detector's recall–precision tradeoff is controlled directly by $t$; no implicit sensitivity parameter exists.
+- Complexity: $O(|\Omega|)$ per scale. The per-pixel cost is dominated by the cardinal-point test for non-corners (4 reads and 8 comparisons) and the full segment test for candidates (16 reads).
+- Choice of $N$: FAST-9 has the highest repeatability of the FAST family (Figure 6A of the paper). The paper's learned FAST-9 and FAST-12 run at comparable speed (Table 1); the cardinal-point advantage applies only to the hand-written $n = 12$ detector.
+- Threshold $t$: a fixed integer offset in pixel intensity units. The detector's output depends on $t$, which the paper lists as a disadvantage (§5).
 - Limitation: the segment-test criterion produces no continuous gradient response. Non-maximum suppression relies on the score $V$ from equation (8), which adds a constant per-corner cost.
-- Limitation: not rotation-invariant in the strict sense — the discrete ring breaks rotation symmetry. The detector also responds to one-pixel-wide lines at certain angles where the quantised circle misses the line.
-- The 16-pixel ring offset table $\Delta$ is reused by the ChESS corner detector at a scaled radius of 5 pixels (see related algorithms).
+- Limitation: the detector responds to one-pixel-wide lines at certain angles where the quantised circle misses the line.
 - ORB consumes FAST-9 as its detection primitive in a multi-scale pipeline: candidates are produced at each level of a 5-level $\sqrt{2}$ image pyramid with adaptively-set threshold, then ranked by Harris cornerness response and orientation-tagged via the intensity-centroid moment $\theta = \operatorname{atan2}(m_{01}, m_{10})$ — yielding rotation- and scale-tagged keypoints suitable for binary description.
+- Limitation: FAST is not very robust to image noise; it analyses as few pixels as possible, so its ability to average out noise is reduced (§4), and its repeatability drops with added noise (Figure 6).
+- Limitation: patch-based detectors such as FAST tend to perform poorly on images with only large-scale features such as blurred images (§1.1).
 - Compared with Harris: see [When to choose Harris over FAST](/atlas/harris-corner-detector#when-to-choose-harris-over-fast) on the Harris page, which hosts the comparison per the older-paper-hosts rule.
 
 # References

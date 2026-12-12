@@ -25,7 +25,7 @@ The corner-detection subsystem (Sec. III-A/B) is self-contained and re-usable ou
 - Camera side: all visible checkerboard corner sets, with subpixel coordinates. Intrinsic parameters (10 DoF: $f_u, f_v, c_u, c_v, \alpha, k_1, \ldots, k_5$) per camera; extrinsic parameters (6 DoF per camera pair).
 - Range side: the 6-DoF rigid transformation $\theta = (r_x, r_y, r_z, t_x, t_y, t_z)^T$ aligning camera and sensor frames.
 
-**Guarantees.** No mathematical guarantee on corner detection. Calibration accuracy is empirically validated (Table I): mean reprojection error 0.18 pixels across 10 settings. Camera-to-range accuracy degrades under high lidar noise and when checkerboards do not span sufficient orientation diversity (Fig. 7). When the calibration configuration is ambiguous (orthogonal boards), multiple solutions are returned and rendered for manual disambiguation (Fig. 6).
+**Guarantees.** No mathematical guarantee on corner detection. Calibration accuracy is empirically validated (§V-B text; Table I reports focal length and baseline only): mean reprojection error 0.18 pixels across 10 settings. Camera-to-range accuracy degrades under high lidar noise and when checkerboards do not span sufficient orientation diversity (Fig. 7). When the calibration configuration is ambiguous (orthogonal boards), multiple solutions are returned and rendered for manual disambiguation (Fig. 6).
 
 # Core idea
 
@@ -52,7 +52,7 @@ After computing $C$, conservative NMS is applied (parameters $n_\text{nms}$, $\t
 
 In practice the filter is run at **three scales** ($4 \times 4$, $8 \times 8$, $12 \times 12$ pixel windows) and the maximum of the three scores is taken — a coarse multi-scale strategy to improve robustness to blur (paper §V-A).
 
-abeles2021-pyramidal notes that this likelihood function has "many more logical branches making it expensive to compute" compared to the `xscore` formulation, but credits it as one of the foundational X-corner response functions in the calibration literature.
+abeles2021-pyramidal notes that this likelihood function has "many more logical branches making it expensive to compute" compared to the `xscore` formulation, but calls the likelihood "an inspiration" for `xscore`.
 
 ## Sub-pixel corner and orientation refinement (Sec. III-B)
 
@@ -90,15 +90,15 @@ Range sensor planes are segmented by region-growing on normal-vector similarity 
 2. (hard) The physical inner-corner spacing is known (required for scale resolution in the 3D reconstruction step).
 3. (soft) The four-quadrant contrast assumption: a valid X-corner has two bright and two dark quadrants. Non-checkerboard patterns with four-quadrant structure can produce false positives.
 4. (soft) The two dominant gradient directions at a corner can be identified by mean shift on a 32-bin orientation histogram. Cluttered backgrounds or heavy blur can produce spurious modes.
-5. (soft) Multi-scale robustness via three fixed window sizes ($4 \times 4$, $8 \times 8$, $12 \times 12$) provides partial blur tolerance. Only three fixed scales — not a full pyramid. Severe blur at a scale that falls between these window sizes may be missed.
+5. (soft) Multi-scale robustness via three fixed window sizes ($4 \times 4$, $8 \times 8$, $12 \times 12$) provides partial blur tolerance. Only three fixed scales — not a full pyramid. The paper itself calls this "a modest level of scale invariance".
 6. (soft) Structure recovery assumes approximately collinear triples along rows and columns. Strong fisheye distortion violates this locally; the energy function uses a local collinearity term that partially accommodates distorted patterns (paper §III-C: "we gain flexibility and also allow for strongly distorted patterns").
 7. (hard) The calibration setup requires multiple checkerboards at sufficient orientation and distance diversity for the camera-to-range calibration to be well-constrained. Single-board configurations lead to high errors (paper §V-C, Fig. 7 conclusion: "Only configurations where the checkerboards cover most parts of the image and they are presented at various distances and orientations" yield low errors).
 8. (soft) Camera-to-range calibration assumes the camera intrinsics are already solved. Errors in intrinsics propagate into the extrinsic estimate.
 
 # Failure regime
 
-- **Heavy blur at intermediate scales.** Three fixed filter scales ($4 \times 4$, $8 \times 8$, $12 \times 12$) provide limited scale coverage. Blur that peaks between these scales produces weak responses at all three. By contrast, the pyramidal approach (abeles2021-pyramidal) selects continuously across levels. In the abeles benchmark, Geiger's F1 degrades in challenging scenarios (motion blur, large shadows) while maintaining F1 = 0.92 overall vs. 0.97 for the pyramidal detector.
-- **Cast shadows and outdoor lighting.** Settings 7 and 8 in Table I are outdoor and produce the largest calibration errors. The corner detector is gradient-based and does not compensate for low-contrast shadow regions.
+- **Heavy blur.** Three fixed filter scales ($4 \times 4$, $8 \times 8$, $12 \times 12$) provide limited scale coverage. By contrast, the pyramidal approach (abeles2021-pyramidal) selects continuously across levels. In the abeles benchmark, Geiger's F1 degrades in challenging scenarios (motion blur, large shadows) while maintaining F1 = 0.92 overall vs. 0.97 for the pyramidal detector.
+- **Cast shadows and outdoor lighting.** Settings 7 and 8 (Table I: hall/outdoor, outdoor) give the largest errors; the paper attributes this to fewer matched corners under cast shadows and difficult lighting (§V-B).
 - **Cluttered backgrounds.** The gradient-distribution verification step suppresses non-checkerboard corners, but the likelihood function (eq. 1) can still fire on textured backgrounds with approximately four-quadrant contrast patterns. The paper claims outperformance over Harris, Ha et al., and Kassir et al. in terms of recall on the 126-image test set (Fig. 5), but does not characterise false-positive rate on highly cluttered backgrounds.
 - **Degenerate checkerboard constellations for range calibration.** When all checkerboards are co-planar or parallel-planar, the normal-vector alignment (eq. 10) under-constrains the rotation. The paper handles this by returning multiple solutions; the user selects manually (Fig. 6).
 - **Known inner-corner spacing required.** Without this, scale is unresolved and the 3D reconstruction step fails silently.
@@ -109,7 +109,7 @@ Range sensor planes are segmented by region-growing on normal-vector similarity 
 
 - **Filter window size $n$.** Empirically set to $4 \times 4$, $8 \times 8$, $12 \times 12$ for multi-scale response. The paper keeps these fixed across all 10 calibration settings (§V): "As parameters, we empirically picked..." This is a strong usability claim but untested sensitivity.
 - **NMS parameters $n_\text{nms}$, $\tau_\text{nms}$, $\tau_\text{corner}$.** All set to 0.02 empirically and fixed. Conservative NMS is chosen deliberately to avoid false suppressions at the cost of more candidates to verify.
-- **Gradient neighbourhood $11 \times 11$ pixels.** The subpixel refinement integrates over 121 pixels — larger than many alternatives (Harris uses 5–9 px, ROCHADE's cone window is $2\kappa + 1$ with $\kappa = 2$–$5$). Larger neighbourhood reduces sensitivity to single-pixel noise but can cross checkerboard edges if the field is small.
+- **Gradient neighbourhood $11 \times 11$ pixels.** The subpixel refinement integrates over 121 pixels — larger than many alternatives (ROCHADE's cone window is $2\kappa + 1$ with $\kappa = 2$–$5$). Larger neighbourhood reduces sensitivity to single-pixel noise but can cross checkerboard edges if the field is small.
 - **Gradient weighting.** The squared-gradient weighting $g_p g_p^T$ in eq. (3) down-weights low-gradient pixels automatically. This is numerically well-conditioned as long as at least one gradient direction is strong in the neighbourhood; pathological cases where all four quadrants are uniformly bright/dark yield an ill-conditioned $2 \times 2$ matrix.
 - **Orientation histogram binning (32 bins).** Mean-shift peak finding in a 32-bin circular histogram. Two modes separated by $< 360/32 \approx 11°$ cannot be resolved. On strongly distorted patterns, the two edge directions at a corner deviate further from $90°$ and can collapse into one apparent mode in a $32$-bin histogram at low resolution.
 - **Camera-to-range scoring ($\tau_\text{score}$, $\tau_\text{comb}$).** Set to 1.5 and 25 respectively. These control the trade-off between generating enough transformation hypotheses and terminating early. The paper notes dependence on checkerboard constellation quality — parameter sensitivity is absorbed by the robust scoring function.
@@ -130,7 +130,7 @@ Range sensor planes are segmented by region-growing on normal-vector similarity 
   - **Kassir et al. [4]**: more robust than OpenCV, uses multi-scale Harris; Geiger outperforms in precision-recall (Fig. 5).
   - **chess-corners (bennett2013-chess)**: different response formulation (SR/DR/MR); single-scale unless wrapped in a pyramid; no built-in subpixel refinement or structure recovery.
   - **rochade (placht2014-rochade)**: graph-based centreline detector with cone-filtered quadratic subpixel refinement; higher subpixel accuracy on clean data but requires the full pattern and does not do range calibration.
-  - **pyramidal-blur-aware-xcorner (abeles2021-pyramidal)**: successor in the per-pixel x-corner detector family; full image pyramid; F1 = 0.97 vs Geiger's 0.92 in the abeles benchmark; faster.
+  - **pyramidal-blur-aware-xcorner (abeles2021-pyramidal)**: later per-pixel x-corner detector inspired by Geiger's likelihood; full image pyramid; F1 = 0.97 vs Geiger's 0.92 in the abeles benchmark; faster.
 
 # Connections
 
@@ -139,7 +139,7 @@ Range sensor planes are segmented by region-growing on normal-vector similarity 
   - **shi-tomasi1994-features** — cited as a common choice for junction localisation before the Geiger likelihood was proposed (paper §III-A: "Harris points [8] or Shi-Tomasi corners [17] are a common choice... However, we found that the following procedure gives more robust results").
   - **lucchese2003-saddle** — cited [20] in the references for the benefit of subpixel-accurate corner localisation in calibration (paper §III-B footnote: "It is well-known that calibration benefits from sub-pixel accurate corner locations [20], [21], [2]").
   - **rufli2008-blurred** — cited [7] as an extension of OpenCV's checkerboard detector that Geiger notes cannot be directly compared because it returns a single checkerboard per image.
-  - **zhang2000-flexible** — cited [24] as the Zhang calibration method; Geiger extends the Matlab Camera Calibration Toolbox (Bouguet, [1]) for multi-camera use.
+  - **zhang2000-flexible** — cited [24] (Zhang, ICCV 1999); Geiger finds its own initialisation more robust than Zhang's closed form and uses Zhang's homographies only for extrinsic initialisation; Geiger extends the Matlab Camera Calibration Toolbox (Bouguet, [1]) for multi-camera use.
 - Enables (in the atlas):
   - **pyramidal-blur-aware-xcorner** — abeles2021-pyramidal benchmarks Geiger's detector as "Geiger [18]", second-best F1 = 0.92. The `xscore` design in the pyramidal paper is informed by the Geiger likelihood: "Geiger et al. ... uses a likelihood function [with] many more logical branches making it expensive to compute" (abeles2021-pyramidal §II).
   - Potentially **geiger-chessboard-detector** (new atlas page — see Atlas update plan).
@@ -151,7 +151,7 @@ Range sensor planes are segmented by region-growing on normal-vector similarity 
 ## NEW: geiger-chessboard-detector
 
 **Justification.** No existing atlas page covers this detector. The detector is:
-- A foundational X-corner response function in the calibration literature (ICRA 2012, Karlsruhe Institute of Technology).
+- An X-corner response function from the calibration literature (ICRA 2012, Karlsruhe Institute of Technology).
 - The origin of the libcbdetect / libomnical open-source implementation referenced in subsequent works.
 - Cited as a direct competitor in abeles2021-pyramidal (the existing `pyramidal-blur-aware-xcorner` page), where it ranks second overall (F1 = 0.92 vs 0.97).
 - Technically distinct from all existing pages: neither a graph-based detector (rochade, ocpad), nor a single-scale ring-intensity detector (chess-corners), nor a full pyramid detector (pyramidal). It uses a four-kernel prototype filter + multi-scale maximum at three fixed scales + gradient-orientation verification + gradient-orthogonality subpixel refinement.
@@ -209,16 +209,16 @@ sources:
   - Energy minimisation $E = E_\text{corners} + E_\text{struct}$ (eq. 6/7) over corner label assignments.
   - Greedy expansion from seed corners; multiple checkerboards recovered; duplicate removal by shared-corner criterion.
 
-**Implementation.** Open-source: libcbdetect (C++), libomnical (extended for omnidirectional cameras) from Geiger's Karlsruhe lab (www.cvlibs.net). The toolbox also implements the range calibration pipeline (Sec. IV).
+**Implementation.** Open-source: libcbdetect (C++), libomnical (extended for omnidirectional cameras) from Geiger's Karlsruhe lab (www.cvlibs.net). The paper's toolbox (web interface) also covers the range calibration pipeline (Sec. IV); the sources do not say libcbdetect itself contains it.
 
 **Remarks.**
-- The corner likelihood (eq. 1) is structurally similar to the `xscore` in the pyramidal detector (abeles2021-pyramidal), but uses two full quadrant-kernel convolutions rather than 16 ring samples. abeles2021-pyramidal notes the Geiger likelihood has "many more logical branches making it expensive to compute" but credits it as the foundational design.
+- The corner likelihood (eq. 1) is structurally similar to the `xscore` in the pyramidal detector (abeles2021-pyramidal), but uses two four-kernel prototypes (eight quadrant-kernel convolutions per scale) rather than 16 ring samples. abeles2021-pyramidal notes the Geiger likelihood has "many more logical branches making it expensive to compute" but calls the likelihood an inspiration for `xscore`.
 - The multi-scale approach (three fixed window sizes) provides limited blur tolerance compared to a full image pyramid; it is sufficient for typical indoor calibration conditions but degrades under severe blur or high-resolution images.
 - The gradient-orthogonality subpixel refinement (eq. 3) integrates over 121 pixels — a large neighbourhood that reduces noise sensitivity at the cost of potential bias near small checkerboard fields or pattern boundaries. 
 - The single-shot joint calibration capability (multiple cameras + range sensor, one image each) was a significant practical advance over multi-pose toolboxes (Bouguet Matlab toolbox, OpenCV) at the time of publication; it remains the design model for modern calibration rigs using multiple cameras and one lidar.
 - **Comparison with ChESS (`chess-corners`)**: Geiger's likelihood uses four rectangular quadrant kernels (not a fixed ring pattern); applies at three scales; includes gradient verification. ChESS uses 16 ring offsets, is single-scale (or multi-scale only via external pyramid), and does not include a built-in structure-recovery step. ChESS is faster for per-pixel scoring; Geiger's full pipeline produces a structured checkerboard grid. See the `chess-corners` page for the hosted comparison section.
 - **Comparison with ROCHADE (`rochade`)**: Geiger detects corners per-pixel, then grows a grid graph from seed points; ROCHADE extracts a centreline graph and detects saddle points. ROCHADE provides tighter subpixel accuracy via cone-filtered quadratic fitting; Geiger's gradient-orthogonality refinement is simpler and larger-neighbourhood. ROCHADE requires all pattern corners to be visible; Geiger's energy minimisation can handle partially discovered boards.
-- **Comparison with pyramidal (`pyramidal-blur-aware-xcorner`)**: the pyramidal detector is the successor in the per-pixel x-corner family. Full pyramid vs three fixed scales; `xscore` vs four-quadrant prototypes; blur-aware edge spacing vs fixed spacing. F1 comparison: 0.97 vs 0.92 (abeles2021 benchmark). See the `pyramidal-blur-aware-xcorner` page for the hosted comparison section (pyramidal is the more recent paper and hosts).
+- **Comparison with pyramidal (`pyramidal-blur-aware-xcorner`)**: the pyramidal detector is a later per-pixel x-corner detector whose score was inspired by Geiger's likelihood. Full pyramid vs three fixed scales; `xscore` vs four-quadrant prototypes; blur-aware edge spacing vs fixed spacing. F1 comparison: 0.97 vs 0.92 (abeles2021 benchmark). See the `pyramidal-blur-aware-xcorner` page for the hosted comparison section (pyramidal is the more recent paper and hosts).
 
 ## UPDATE: pyramidal-blur-aware-xcorner
 
@@ -246,5 +246,5 @@ Translated to `relations[]`: add `{ type: compared_with, target: chess-corners, 
 - §V-B (p. 5): mean reprojection error 0.18 pixels across all 10 calibration settings.
 - §V-C (p. 6, Fig. 7): camera-to-range errors "highly dependent on the calibration setting: Only configurations where the checkerboards cover most parts of the image... lead to low errors."
 - §VI (p. 6): "The main limiting assumption of our approach is a common field of view of the camera and range sensors."
-- References: [8] Harris 1988, [17] Shi-Tomasi 1994, [19] Comaniciu-Meer mean shift, [20] Lucchese-Mitra 2003, [24] Zhang 1999, [25] Besl-McKay ICP.
+- References: [8] Harris 1988, [17] Shi-Tomasi 1994, [19] Comaniciu-Meer mean shift, [20] Lucchese-Mitra 2002, [24] Zhang 1999 (ICCV), [25] Besl-McKay ICP.
 - abeles2021-pyramidal §II (from research note): "Geiger et al. ... uses a likelihood function ... [with] many more logical branches making it expensive to compute." Benchmark result: Geiger second-best F1 = 0.92.

@@ -156,7 +156,7 @@ export const contentGraph: ContentGraph = {
       "slug": "geiger-chessboard-detector",
       "type": "algorithm",
       "title": "Geiger Chessboard Corner Detector",
-      "summary": "Detect checkerboard X-corners by computing a four-quadrant corner likelihood at each pixel using axis-aligned and 45°-rotated prototype filters at three fixed scales, verifying candidates by gradient-orientation statistics, and refining to subpixel accuracy via gradient-orthogonality weighted least squares — the libcbdetect detector that anchors many subsequent calibration pipelines.",
+      "summary": "Detect checkerboard X-corners by computing a four-quadrant corner likelihood at each pixel using axis-aligned and 45°-rotated prototype filters at three fixed scales, verifying candidates by gradient-orientation statistics, and refining to subpixel accuracy via gradient-orthogonality weighted least squares — the libcbdetect detector.",
       "path": "/atlas/geiger-chessboard-detector",
       "draft": false
     },
@@ -228,7 +228,7 @@ export const contentGraph: ContentGraph = {
       "slug": "horn-schunck",
       "type": "algorithm",
       "title": "Horn-Schunck Optical Flow",
-      "summary": "Dense optical flow recovered by minimising a variational energy that combines the brightness-constancy constraint with a global smoothness prior on the velocity field, solved by per-pixel Gauss-Seidel relaxation.",
+      "summary": "Dense optical flow recovered by minimising a variational energy that combines the brightness-constancy constraint with a global smoothness prior on the velocity field, solved by iterative Jacobi-style relaxation (the paper suggests Gauss-Seidel-type methods).",
       "path": "/atlas/horn-schunck",
       "draft": false
     },
@@ -1922,7 +1922,7 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "yang-sub-pixel-corner-fit",
           "confidence": "medium",
-          "caution": "Pyramidal builds on ROCHADE; yang2018 fits a parametric saddle model — different mechanism",
+          "caution": "Mean-shift refinement (Abeles) vs parametric blurred-corner fit (Yang); no source compares them directly",
           "mirrored": true
         }
       ]
@@ -2211,7 +2211,7 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "pyramidal-blur-aware-xcorner",
           "confidence": "medium",
-          "caution": "Pyramidal builds on ROCHADE; yang2018 fits a parametric saddle model — different mechanism"
+          "caution": "Mean-shift refinement (Abeles) vs parametric blurred-corner fit (Yang); no source compares them directly"
         },
         {
           "type": "compared_with",

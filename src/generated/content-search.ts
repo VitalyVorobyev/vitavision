@@ -350,7 +350,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/atlas/geiger-chessboard-detector",
     "type": "algorithm",
     "title": "Geiger Chessboard Corner Detector",
-    "summary": "Detect checkerboard X-corners by computing a four-quadrant corner likelihood at each pixel using axis-aligned and 45°-rotated prototype filters at three fixed scales, verifying candidates by gradient-orientation statistics, and refining to subpixel accuracy via gradient-orthogonality weighted least squares — the libcbdetect detector that anchors many subsequent calibration pipelines.",
+    "summary": "Detect checkerboard X-corners by computing a four-quadrant corner likelihood at each pixel using axis-aligned and 45°-rotated prototype filters at three fixed scales, verifying candidates by gradient-orientation statistics, and refining to subpixel accuracy via gradient-orthogonality weighted least squares — the libcbdetect detector.",
     "tags": [
       "chessboard"
     ],
@@ -551,7 +551,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/atlas/horn-schunck",
     "type": "algorithm",
     "title": "Horn-Schunck Optical Flow",
-    "summary": "Dense optical flow recovered by minimising a variational energy that combines the brightness-constancy constraint with a global smoothness prior on the velocity field, solved by per-pixel Gauss-Seidel relaxation.",
+    "summary": "Dense optical flow recovered by minimising a variational energy that combines the brightness-constancy constraint with a global smoothness prior on the velocity field, solved by iterative Jacobi-style relaxation (the paper suggests Gauss-Seidel-type methods).",
     "tags": [
       "optical-flow",
       "variational"

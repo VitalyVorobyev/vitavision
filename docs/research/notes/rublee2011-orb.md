@@ -37,9 +37,7 @@ ORB = oFAST (detector) + rBRIEF (descriptor). **oFAST**: detect FAST-9 keypoint 
 
 - Patch size wp = 31 pixels and sub-window size wt = 5 pixels are fixed; the N = (wp − wt)² = 676 possible sub-windows, yielding M = 205,590 test pairs after excluding overlapping pairs.
 - The greedy correlation threshold is adaptive: raised and retried if 256 uncorrelated tests cannot be found.
-- Orientation discretization to 2π/30 (12°) is coarser than SIFT's histogram bin width; finer discretization would increase table size without measurable gain (empirically chosen).
 - FAST-9 threshold is a free parameter; the paper sets it low enough to obtain at least N candidate keypoints, then Harris-ranks to keep N.
-- Pyramid scale factor √2 and 5 levels: changing either requires re-training the rBRIEF test table if the goal is matched variance statistics.
 - 256-bit descriptor: shorter descriptors reduce storage and matching cost but increase false-match rate; longer descriptors may improve recall but the paper does not evaluate beyond 256 bits.
 
 # Applicability
@@ -68,7 +66,7 @@ Primary source: rublee2011-orb
 - BSD-licensed at release (2011); reference implementation in OpenCV 2.3+.
 
 **Algorithm**
-- oFAST: run FAST-9 at each of 5 pyramid levels (scale factor √2); rank candidates by Harris cornerness; keep top-N per level. Assign orientation θ = atan2(m₀₁, m₁₀) from the intensity centroid of a circular patch of radius r equal to the 31-pixel patch half-width (Eq. 3).
+- oFAST: run FAST-9 at each of 5 pyramid levels (scale factor √2); rank candidates by Harris cornerness; keep top-N per level. Assign orientation θ = atan2(m₀₁, m₁₀) from the intensity centroid of a circular region of radius r, with r chosen as the patch size so x, y ∈ [−r, r] (Eq. 3).
 - rBRIEF: smooth patch via integral image; each binary test compares mean intensity of two 5×5 sub-windows within the 31×31 patch. Steer the test set Sθ = Rθ S using the discretized orientation (lookup table at 2π/30 resolution, 30 bins). Use the learned 256-test table rather than random BRIEF to maximise variance and minimise pairwise correlation.
 - Greedy learning (§4.3): evaluate M = 205,590 candidate test pairs on ~300k keypoints from PASCAL 2006; greedily select 256 tests with mean near 0.5 and absolute pairwise correlation below threshold.
 - Matching: Hamming distance via bitwise XOR + SSE 4.2 popcount; large-scale retrieval via multi-probe LSH (sub-signature-of-bits hash, 16-bit sub-signature, 4–20 hash tables).
@@ -81,7 +79,7 @@ Primary source: rublee2011-orb
 - Scale factor √2 and 5 levels; FAST-9 threshold set adaptively to yield at least N candidates.
 
 **Remarks**
-- rBRIEF recovers the variance lost by naively steering BRIEF (steered BRIEF eigenvalue spectrum collapses — Fig. 4); the learned 256 tests show better diversity and lower pairwise correlation (Fig. 6).
+- rBRIEF recovers the variance lost by naively steering BRIEF (steered BRIEF's PCA eigenvalues are lower (less variance) — Fig. 4); the learned 256 tests show better diversity and lower pairwise correlation (Fig. 6).
 - ORB outperforms SIFT and SURF on the outdoor Boat dataset (45.8% vs 28.6% vs 30.2% inlier rate — Table, §4.4); comparable on indoor Magazines.
 - BRIEF degrades steeply beyond ~10° in-plane rotation (Fig. 7); ORB maintains >70% inliers at all rotation angles under Gaussian noise = 10.
 - Patent-free at time of publication; SIFT (Lowe) and SURF (Bay et al.) were patent-restricted.
@@ -125,7 +123,7 @@ Section: Remarks (and Relations)
 Section: Remarks (and Relations)
 
 - Add Relations entry: `{ type: feeds_into, target: orb, confidence: medium, caution: "Used only as a corner-strength filter to rank FAST keypoints, not as a detector." }`
-- In Remarks: ORB uses the Harris cornerness response to rank FAST keypoints and select the top-N per pyramid level; Harris is not used as a stand-alone detector. This two-stage approach (FAST speed + Harris quality) avoids the quadratic per-pixel cost of the full Harris detector while retaining its edge-rejection properties.
+- In Remarks: ORB uses the Harris cornerness response to rank FAST keypoints and select the top-N per pyramid level; Harris is not used as a stand-alone detector. This is a two-stage approach (FAST speed + Harris quality).
 
 ---
 
@@ -172,7 +170,7 @@ Section: Remarks (and Relations)
 - Eq. 1: moment definition m_pq = Σ_{x,y} x^p y^q I(x,y).
 - Eq. 2: centroid C = (m₁₀/m₀₀, m₀₁/m₀₀).
 - Eq. 3: θ = atan2(m₀₁, m₁₀).
-- Patch radius r = patch size (31 pixels), so x, y ∈ [−r, r].
+- Patch radius r = the patch size (no number given), x, y ∈ [−r, r].
 
 **§4 intro / §4.1 (BRIEF overview, p. 3)**
 - Eq. 4: τ(p; x, y) = 1 if p(x) < p(y), else 0.

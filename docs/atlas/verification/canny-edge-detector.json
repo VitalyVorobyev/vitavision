@@ -1,0 +1,452 @@
+{
+  "slug": "canny-edge-detector",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "0b4e137019cd13db4f12f53f9a36cdfd7d8df1f7a1248944849257aaff674434",
+  "sources": [
+    {
+      "id": "canny1986-edge",
+      "cacheFile": "docs/papers/.cache/canny1986-edge.txt",
+      "cacheHash": "265b7075e92a59967705a22f6b1009ac2939f1b036149bdb124c0e989ffad900"
+    },
+    {
+      "id": "canny1986-edge",
+      "cacheFile": "docs/papers/.cache/canny1986-edge.pdf",
+      "cacheHash": "2464c59390109588c4e505d66be833395290254d6e922e7a926912c88cb21c90"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 47,
+    "derived": 3,
+    "mismatch": 0,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "filter shape is derived as the variational optimum of three criteria ... under an additive-white-Gaussian-noise step-edge model",
+      "sourceQuote": "We will assume that the image consists of the edge and",
+      "sourceLocator": "§II, p.680",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Detect ... by smoothing with a Gaussian, computing gradient magnitude and direction, suppressing non-maxima along the gradient direction, then linking ... via hysteresis",
+      "sourceQuote": "implementation in which edges are marked at maxima in gradient mag-",
+      "sourceLocator": "Abstract, p.679",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "SNR(f) = |∫G(-x)f(x)dx| / (n0 (∫f²)^{1/2}) (Eq. 3); for the step edge SNR = (A/n0)Σ(f), Σ(f) = |∫_{-W}^0 f dx| / (∫_{-W}^{+W} f²)^{1/2} (Eqs. 17, 19)",
+      "sourceQuote": "noise ratio, as the quotient of these two responses.",
+      "sourceLocator": "Eq. 3 p.681; Eqs. 17, 19 p.684",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Localisation(f) = |∫G'(-x)f'(x)dx| / (n0 (∫f'²)^{1/2}) (Eq. 9); for the step edge Localisation = (A/n0)Λ(f'), Λ(f') = |f'(0)| / (∫f'²)^{1/2} (Eqs. 18, 20)",
+      "sourceQuote": "The localization is defined as the reciprocal of 6xo.",
+      "sourceLocator": "Eq. 9 p.681; Eqs. 18, 20 p.684",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Reciprocal of the root-mean-squared distance between the detected and true edge position",
+      "sourceQuote": "the reciprocal of the root-mean-squared distance of the",
+      "sourceLocator": "§II-A, p.681",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "n0² denotes the mean-squared noise amplitude per unit length; f has finite support [-W, +W]",
+      "sourceQuote": "where n2 is the mean-squared noise amplitude per unit",
+      "sourceLocator": "§II-A, p.681",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "G(x) = A u_{-1}(x) step-edge signal model (Eq. 16)",
+      "sourceQuote": "case where the input G(x) is step edge. Specifically we set",
+      "sourceLocator": "§IV, Eq. 16, p.684",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "G_σ(x) = exp(-x²/(2σ²)) 1D Gaussian",
+      "sourceQuote": "first derivative of a Gaussian G'(x), where",
+      "sourceLocator": "§V, p.687",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "x_max(f) = 2 x_zc(f) = kW (Eq. 13); mean distance between adjacent noise response maxima",
+      "sourceQuote": "Xmax(f) = 2x,,(f) = kW.",
+      "sourceLocator": "Eq. 13, p.682",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "N_n = 2W/x_max = 2/k (Eq. 14)",
+      "sourceQuote": "Fixing k fixes the number of noise maxima that could lead",
+      "sourceLocator": "Eq. 14, p.682",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "k is chosen so that p_m is comparable to p_f; the equality p_m = p_f (Eq. 40) could not be met in practice, so filters are compared by r in |f'(0)|/σ_s = rΣ (Eq. 41), best r ≈ 0.576 (§IV, Fig. 4)",
+      "sourceQuote": "In practice it was impossible to find filters which sat-",
+      "sourceLocator": "§IV, Eqs. 38-41, p.687",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "The composite criterion is the product Σ·Λ (Eq. 10), optimised subject to the constraint Eq. 13",
+      "sourceQuote": "we maximize the product of (3) and (9)",
+      "sourceLocator": "§II-A, Eq. 10, p.681",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Σ(f_w) = √w Σ(f), Λ(f'_w) = (1/√w) Λ(f') (Eq. 21)",
+      "sourceQuote": "are inversely related, that is, both criteria either increase",
+      "sourceLocator": "Eq. 21, p.684",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "so the product Σ·Λ is invariant under spatial scaling; the design problem has a single solution shape (unique up to spatial scaling)",
+      "sourceQuote": "single uniquie (up to spa-",
+      "sourceLocator": "§IV, p.684",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "The constrained optimum achieves r ≤ 0.576 (filter 6, Fig. 4); frontmatter: 'Optimal constrained filter (filter 6, Fig. 4): r ≈ 0.576'",
+      "sourceQuote": "largest value of r that could be obtained using the con-",
+      "sourceLocator": "§IV, p.687, Fig. 4",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "G'(x) = -(x/σ²) exp(-x²/(2σ²)) (Eq. 42)",
+      "sourceQuote": "The impulse response of the first derivative filter is",
+      "sourceLocator": "§V, Eq. 42, p.687",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "∫_{-∞}^{0} f dx = 1 (Eq. 43)",
+      "sourceQuote": "and the terms in the performance criteria have the values",
+      "sourceLocator": "Eq. 43, p.687",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "∫f² dx = √π/(2σ) (Eq. 43); also frontmatter notes",
+      "sourceQuote": "and the terms in the performance criteria have the values",
+      "sourceLocator": "Eq. 43, p.687",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "∫f'² dx = 3√π/(4σ³) (Eq. 43); also frontmatter notes",
+      "sourceQuote": "and the terms in the performance criteria have the values",
+      "sourceLocator": "Eq. 43, p.687",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "∫f''² dx = 15√π/(8σ⁵) (Eq. 43); also frontmatter notes",
+      "sourceQuote": "and the terms in the performance criteria have the values",
+      "sourceLocator": "Eq. 43, p.687",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "ΣΛ = √(8/(3π)) ≈ 0.92 (Eq. 44), independent of σ — body, Remarks bullet 1, frontmatter notes",
+      "sourceQuote": "The overall performance index for this operator is",
+      "sourceLocator": "Eq. 44, p.688",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "r = √(4/15) ≈ 0.51 (§V, from Eq. 41)",
+      "sourceQuote": "while the r value is, from",
+      "sourceLocator": "§V, p.688 (unnumbered, follows Eq. 44; derived from Eq. 41)",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "approximately 20% below the optimal ΣΛ and 10% below the constrained-optimal r ≈ 0.576",
+      "sourceQuote": "worse than the optimal operator by about",
+      "sourceLocator": "§V, p.688",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "first derivative of a Gaussian is the efficient approximation ... at a large computational saving from Gaussian separability",
+      "sourceQuote": "computed with much less effort in two dimensions, it has",
+      "sourceLocator": "§V, p.688",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Smooth: S = G_σ * I via two separable 1D Gaussian convolutions",
+      "sourceQuote": "Gaussian is separable into n one-dimensional filters.",
+      "sourceLocator": "§VII, p.691",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Gradient of the Gaussian-smoothed image; finite differences in the code are an implementation convention, not the paper's",
+      "sourceQuote": "age with a symmetric two-dimensional Gaussian and then",
+      "sourceLocator": "§VII, p.691",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Unit normal n̂ = (S_x, S_y)/|∇S| (Eq. 46)",
+      "sourceQuote": "the smoothed gradient direction",
+      "sourceLocator": "§VII, Eq. 46, p.691",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "NMS: keep (x,y) if |∇S| ≥ both neighbours along n̂ (quantised to 4 directions or interpolated — a discrete implementation convention for the paper's local-maximum condition, whose location is given by Eq. 47)",
+      "sourceQuote": "An edge point is defined to be a local maximum (in the",
+      "sourceLocator": "§VII, p.691",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "This condition is equivalent to a zero-crossing of the directional second derivative ∂²S/∂n̂²",
+      "sourceQuote": "direction is equivalent to finding zero-crossings of a cer-",
+      "sourceLocator": "§X Conclusions, p.697; Eq. 47 p.691",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "each marked pixel ... carries an edge-strength value equal to |∇(G_σ * I)|",
+      "sourceQuote": "At such an edge point, the edge strength will be the mag-",
+      "sourceLocator": "§VII, Eq. 48, p.691",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Hysteresis: pixels ≥ T_h are seeds; propagate through connected NMS survivors ≥ T_l; pixels in [T_l, T_h) not reachable are discarded",
+      "sourceQuote": "those points are immediately output, as is the entire con-",
+      "sourceLocator": "§VI, p.690",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "A flood-fill (BFS with 8-connectivity, an implementation convention)",
+      "sourceQuote": "those points are immediately output, as is the entire con-",
+      "sourceLocator": "§VI, p.690",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "The recommended ratio is T_h/T_l ∈ [2, 3] (§VI)",
+      "sourceQuote": "high to low threshold in the implementation is in the range",
+      "sourceLocator": "§VI, p.690",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Multi-scale feature synthesis (§VIII) runs the detector at multiple σ and suppresses large-σ responses already predicted by smaller-σ responses; most edge information is recovered at the smallest scale",
+      "sourceQuote": "only if the large operator has significantly greater re-",
+      "sourceLocator": "§VIII, p.692",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "d/σ ≈ 1.4 sample spacing and 5 samples per mask",
+      "sourceQuote": "In the current implementation the value of dla is about",
+      "sourceLocator": "§IX, p.696; p.695",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "worst-case angle error is 15° and the minimum response fall-off is approximately 85% of the on-axis maximum",
+      "sourceQuote": "fall to about 85 percent of its maximum value.",
+      "sourceLocator": "§IX, Eq. 50, p.696",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Rust: NMS neighbour offsets bin 1 (45°) = (i+1+w, i-1-w), bin 3 (135°) = (i-1+w, i+1-w), with gx,gy from central differences on row-major image",
+      "sourceQuote": "An edge point is defined to be a local maximum (in the",
+      "sourceLocator": "§VII, p.691",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Procedure step 3 now says neighbours along n̂ are 'quantised to 4 directions or interpolated'; the code quantises to 4 bins",
+      "sourceQuote": "An edge point is defined to be a local maximum (in the",
+      "sourceLocator": "§VII, p.691",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Python snippet hysteresis and Rust Stage 4 implement seeds ≥ t_high grown through 8-neighbours with nms ≥ t_low",
+      "sourceQuote": "teresis. If any part of a contour is above a high threshold,",
+      "sourceLocator": "§VI, p.690",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "The locally-straight-edge precondition fails at corners and junctions",
+      "sourceQuote": "smooth edge contours or of ridges, but not true of corners.",
+      "sourceLocator": "§II, p.680",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "The edge model does not hold [at corners], so the detector does not localise corners",
+      "sourceQuote": "example, we may wish to design detectors for nonlinear",
+      "sourceLocator": "§X Conclusions, p.697",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Single-threshold marking causes streaking ... a contour must drop below T_l, not merely below T_h, to be interrupted; hysteresis eliminates most false breaks",
+      "sourceQuote": "streaking is greatly reduced because for a contour to be",
+      "sourceLocator": "§VI, p.690",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "The signal-to-noise ratio differs from edge to edge, so several operator widths are needed and the smallest width with sufficient SNR is preferred (§VIII)",
+      "sourceQuote": "to-noise ratio will be different for each edge within an",
+      "sourceLocator": "§VIII, p.692",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "feature synthesis integrates the widths ... The open problem named in the conclusions is integrating different detector types (edge and ridge) into one description (§X)",
+      "sourceQuote": "interesting unsolved problem is the integration of different",
+      "sourceLocator": "§X Conclusions, p.697",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Reference: J. Canny, IEEE TPAMI 8(6):679–698, 1986",
+      "sourceQuote": "A Computational Approach to Edge Detection",
+      "sourceLocator": "p.679 header",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "In the paper the thresholds are set from an estimate of the image noise (a fixed percentile of a global histogram of the Wiener-filtered noise response, §VI; §X), not supplied as free inputs",
+      "sourceQuote": "noise amplitude, and estimate the noise strength from",
+      "sourceLocator": "§VI, p.689",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "frontmatter notes: 'detection SNR (Eq. 3; filter-only form Σ, Eq. 19), localisation (Eq. 9; filter-only form Λ, Eq. 20)'",
+      "sourceQuote": "We now remove this dependence on the image",
+      "sourceLocator": "§IV, Eqs. 19-20, p.684",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c036",
+      "claim": "6 elongated masks oriented at 30° intervals",
+      "sourceQuote": "1.4 and there are 6 operator directions. The worst case for",
+      "sourceLocator": "§IX, p.696",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true,
+      "note": "Paper: adjacent directions 180/m apart; m = 6 gives 30°. Correct."
+    },
+    {
+      "id": "c042",
+      "claim": "doubling σ multiplies Σ by √2 and divides Λ by √2 (Eq. 21)",
+      "sourceQuote": "are inversely related, that is, both criteria either increase",
+      "sourceLocator": "Eq. 21, p.684",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true,
+      "note": "Fixed. From Eq. 21 with w = 2: Σ×√2, Λ/√2. Correct."
+    },
+    {
+      "id": "c046",
+      "claim": "The 2D Gaussian is separable into 1D filters (§VII), giving O(Nσ) smoothing cost for an N-pixel image, where the kernel length is proportional to σ",
+      "sourceQuote": "Gaussian is separable into n one-dimensional filters.",
+      "sourceLocator": "§VII, p.691",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true,
+      "note": "Fixed. Separability is in the source; O(Nσ) derived correctly (two 1D passes, kernel length ∝ σ)."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c003",
+      "claim": "tags: [\"keypoint-detection\"]",
+      "location": "frontmatter tags",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "canny1986-edge",
+      "quoteVerified": null,
+      "note": "The paper is an edge detector (title: 'A Computational Approach to Edge Detection'); nothing in the source positions it as keypoint detection. Tag vocabulary issue rather than a sourced claim.",
+      "proposedFix": "Use an edge-detection tag if the taxonomy has one.",
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "batch 4, after two fix rounds"
+}

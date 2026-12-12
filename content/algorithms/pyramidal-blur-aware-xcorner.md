@@ -20,7 +20,7 @@ sources:
     score with level-dependent sample spacing. Cascade filters in §III-A
     end with a Shi-Tomasi eigenvalue test. Subpixel refinement is mean-shift
     in the intensity image; orientation comes from 32 spokes with a 90° pair
-    difference. Grid graph properties from §III-D: every corner has 2, 3,
+    difference. Grid graph properties from §III-D: all corners are mutually connected, every corner has 2, 3,
     or 4 neighbours; two adjacent neighbours share exactly one common corner.
 ---
 
@@ -32,7 +32,7 @@ Detect inner X-junction corners of a planar chessboard in a grayscale image and 
 
 Symbols.
 
-- $I_\ell : \Omega_\ell \to [0, 1]$ — pyramid image at level $\ell$, with $\ell = 0$ at full resolution and $I_{\ell+1}$ a 2× downsample of $I_\ell$.
+- $I_\ell : \Omega_\ell \to [0, 1]$ — pyramid image at level $\ell$, with $\ell = 0$ at full resolution and higher levels at lower resolution.
 - $v[0..15]$ — sixteen ring samples around a candidate pixel, indexed cyclically (Figure 1 of the paper).
 - $a, b, c, d, e, f, g, h$ — eight three-sample group sums constructed from $v$.
 - $I(c, \ell)$ — x-corner intensity at corner candidate $c$ on level $\ell$.
@@ -85,7 +85,7 @@ $$
 L_{ij} = \frac{\sum_k E^\perp_k - E^\parallel_k}{\mathrm{contrast}(c_i) + \mathrm{contrast}(c_j)}.
 $$
 
-Level-dependent spacing keeps samples away from the smeared centre of edges incident to blurred corners; constant spacing produces a uniformly low score regardless of whether an edge exists.
+Level-dependent spacing keeps samples away from the smeared centre of edges incident to blurred corners; constant spacing would sample poorly defined edge regions near blurred corners.
 :::
 
 ## Procedure
@@ -98,11 +98,11 @@ Level-dependent spacing keeps samples away from the smeared centre of edges inci
 2. For each level $I_\ell$:
    1. Convert to grayscale and rescale to $[0, 1]$; apply a $3 \times 3$ Gaussian blur.
    2. For every interior pixel, sample the sixteen ring values $v$ and compute the x-corner intensity $I$.
-   3. Convolve $I$ with a $2 \times 2$ box kernel and apply a $(0.5, 0.5)$ pixel offset to break the symmetric two-maximum pattern of an ideal X-junction.
+   3. Convolve $I$ with a $2 \times 2$ box kernel and apply a $(0.5, 0.5)$ pixel offset to obtain a unique local maximum at the symmetric ideal X-junction (Eq. 1 alone has none), with the offset undoing the half-pixel shift the box filter introduces.
    4. Apply non-maximum suppression to $I$.
    5. Cascade filters: (a) reject pixels with $I$ below $\theta$ times the maximum on the top pyramid level; (b) reject if too many neighbours have positive $I$; (c) reject if the local up-down grayscale pattern around the corner is wrong; (d) Shi-Tomasi eigenvalue test on the structure tensor.
    6. Mean-shift refinement of each surviving corner in the intensity image.
-   7. Compute orientation by integrating along $32$ spokes; pair each spoke with the one offset by $90°$ and smooth the resulting array with a Gaussian kernel; the orientation is the smoothed maximum, and the corner contrast is the magnitude of the best-orientation spoke difference.
+   7. Compute orientation by integrating along $32$ spokes; pair each spoke with the one offset by $90°$ and smooth the resulting array with a Gaussian kernel; the orientation is the smoothed maximum, refined by fitting a quadratic; and the corner contrast is the magnitude of the best-orientation spoke difference. The spoke score at the best orientation replaces the Eq. 1 intensity (better rotational invariance) and is the $I(c, \ell)$ used in the level-selection rule.
 3. For each persistent corner $c$, set $\ell^\ast(c)$ from the level-selection rule.
 4. For each corner $c_i$, find its $k$ nearest neighbours $C_n$ in the same pyramid level or higher. For each $c_j \in C_n$:
    1. Discard if the orientations of $c_i$ and $c_j$ are not perpendicular.
@@ -110,8 +110,8 @@ Level-dependent spacing keeps samples away from the smeared centre of edges inci
    3. Compute the edge score $L_{ij}$; keep the connection if $L_{ij}$ exceeds threshold.
 5. For each corner, vote on its connected neighbours; resolve ambiguity by selecting the connection that best fits perspective geometry and grid topology.
 6. Discard ambiguous corners with insufficient votes.
-7. Enforce grid graph properties: every corner must have $2$, $3$, or $4$ neighbours, and two adjacent neighbours must share exactly one common corner. Prune connections that violate either property.
-8. Reorder each grid graph into a counter-clockwise chessboard graph: assign axes from corner orientation, anchor $(0, 0)$ to a corner square, and trim outer rows or columns with missing corners.
+7. Enforce grid graph properties: all corners must be mutually connected, every corner must have $2$, $3$, or $4$ neighbours, and two adjacent neighbours must share exactly one common corner. Prune connections or corners that violate these properties.
+8. Reorder each grid graph into a counter-clockwise chessboard graph: assign axes from corner orientation, anchor $(0, 0)$ to a corner square, and optionally trim outer rows or columns with missing corners.
 9. If the pattern shape $(r, c)$ is given, return only chessboard graphs of that shape; otherwise return all valid graphs.
 :::
 
@@ -160,12 +160,13 @@ The intensity loop is the pixel hot path and is run once per pyramid level. Each
 
 # Remarks
 
-- Complexity per pyramid level is $O(|\Omega_\ell|)$ for the intensity pass; summed across the pyramid this is $O(\tfrac{4}{3}|\Omega_0|)$.
+- Complexity per pyramid level is $O(|\Omega_\ell|)$ for the intensity pass; for a factor-2 pyramid (an assumption, not stated in the paper) the total is at most $\tfrac{4}{3}|\Omega_0|$ pixels.
 - The level-selection rule is the central blur-handling mechanism. A corner that responds weakly at level $0$ because of motion or focus blur is recovered at the lowest level where the response per resolution is maximal; choosing level $0$ unconditionally yields noise-dominated subpixel coordinates.
-- The $2 \times 2$ box filter step is necessary because the two-template $\max$ admits two adjacent local maxima at an ideal X-junction; without it, non-maximum suppression picks one arbitrarily and subpixel refinement is unstable.
-- Sample spacing along candidate edges is set per edge from the pyramid levels of its endpoints. Constant spacing samples the smeared centre of edges incident to blurred corners and produces a uniformly low score regardless of whether an edge exists.
-- The detector returns one or more chessboard graphs and rejects graphs that do not match the requested shape; self-identifying patterns are out of scope and must be decoded by a downstream stage.
-- Output metadata includes the chosen pyramid level per corner. This can be repurposed for autofocus diagnostics, per-corner uncertainty estimates, or rejection of blur-induced false positives.
+- At an ideal, undistorted X-junction Eq. 1 has no unique local maximum because of the corner's symmetry; the $2 \times 2$ box filter breaks the tie, and in typical situations gives sub-pixel refinement a better initial estimate.
+- Sample spacing along candidate edges is set per edge from the pyramid levels of its endpoints. Level-dependent spacing avoids sampling poorly defined edges near blurred corners.
+- The detector returns one or more chessboard graphs and rejects graphs that do not match the requested shape.
+- Output metadata includes the levels at which each corner was observed; the first observed level indicates local blur/noise and can be used for autofocus, corner-accuracy estimates, or fault detection during calibration.
+- The paper describes its graph-formation stage (Sec. III-C to III-E) as simplified and defers specifics to its source code (BoofCV).
 - Compared with ChESS: see [When to choose ChESS over Pyramidal](/atlas/chess-corners#when-to-choose-chess-over-pyramidal) on the ChESS page, which hosts the comparison per the older-paper-hosts rule.
 - Compared with ROCHADE: see [When to choose ROCHADE over Pyramidal](/atlas/rochade#when-to-choose-rochade-over-pyramidal) on the ROCHADE page, which hosts the comparison per the older-paper-hosts rule.
 
@@ -174,5 +175,5 @@ The intensity loop is the pixel hot path and is run once per pyramid level. Each
 1. P. Abeles. *Pyramidal Blur Aware X-Corner Chessboard Detector.* arXiv 2110.13793, 2021. [arxiv.org/abs/2110.13793](https://arxiv.org/abs/2110.13793)
 2. S. Placht, P. Fürsattel, E. A. Mengue, H. Hofmann, C. Schaller, M. Balda, E. Angelopoulou. *ROCHADE: Robust Checkerboard Advanced Detection for Camera Calibration.* ECCV, 2014. DOI: [10.1007/978-3-319-10593-2_50](https://doi.org/10.1007/978-3-319-10593-2_50)
 3. S. Bennett, J. Lasenby. *ChESS — Quick and Robust Detection of Chess-board Features.* arXiv 1301.5491, 2013. [arxiv.org/abs/1301.5491](https://arxiv.org/abs/1301.5491)
-4. L. Lucchese, S. K. Mitra. *Using saddle points for subpixel feature detection in camera calibration targets.* Asia Pacific Conference on Circuits and Systems, 2003. DOI: [10.1109/APCCAS.2002.1115151](https://doi.org/10.1109/apccas.2002.1115151)
+4. L. Lucchese, S. K. Mitra. *Using saddle points for subpixel feature detection in camera calibration targets.* Asia Pacific Conference on Circuits and Systems, 2002. DOI: [10.1109/APCCAS.2002.1115151](https://doi.org/10.1109/apccas.2002.1115151)
 5. J. Shi, C. Tomasi. *Good Features to Track.* IEEE CVPR, 1994. DOI: [10.1109/CVPR.1994.323794](https://doi.org/10.1109/cvpr.1994.323794)

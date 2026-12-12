@@ -40,26 +40,26 @@ with respect to the six affine parameters **a**, solved by Simultaneous Over-Rel
 1. **Temporal brightness constancy (soft).** I(x,y,t) ≈ I(x+u·dt, y+v·dt, t+dt). Violated at specularities, shadows, and transparency; the robust data term degrades gracefully by treating those pixels as data outliers rather than failing globally.
 2. **Piecewise spatial smoothness (soft).** Neighbouring pixels belong to the same surface and hence have similar flow; violated at depth/motion boundaries. The robust smoothness term handles this by down-weighting large inter-pixel flow differences.
 3. **First-order Taylor linearizability.** The brightness function must be sufficiently smooth to admit the gradient-based linearization I_x·u + I_y·v + I_t ≈ 0 locally. Requires small inter-frame motions at each pyramid level (soft, handled by coarse-to-fine warping).
-4. **Motions resolvable via pyramid.** The maximum displacement in the original images must be capturable within the pyramid range; motions much larger than the pyramid extent cause failure (hard).
-5. **σ schedule tunable to noise level.** GNC convergence depends on choosing the initial σ large enough that the objective is convex. The paper uses σ proportional to maximum expected residual magnitude divided by √2 (Lorentzian) or √3 (Geman-McClure); wrong σ initialization can trap the solver in a bad local minimum (hard).
+4. **Motions resolvable via pyramid.** The maximum displacement in the original images must be capturable within the pyramid range; motions much larger than the pyramid extent are a general coarse-to-fine limitation (not stated in the paper).
+5. **σ schedule tunable to noise level.** GNC convergence depends on choosing the initial σ large enough that the objective is convex. The paper gives σ = maximum expected residual magnitude divided by √2 for the Lorentzian (§4.1.1); wrong σ initialization can trap the solver in a bad local minimum (hard).
 6. **Dominant motion covers most of the region (for regression).** Robust regression identifies the dominant motion; if two motions occupy nearly equal fractions of the region, the breakdown point (~40–50% outliers for the tested sequences) is approached and neither motion is reliably recovered (soft threshold).
 
 # Failure regime
 
-- **Motions beyond pyramid range.** GNC begins at the coarsest level with flow = 0; if the true displacement exceeds what the pyramid can resolve at that level, the solution drifts. Hard failure.
+- **Motions beyond pyramid range.** GNC begins at the coarsest level with flow = 0; if the true displacement exceeds what the pyramid can resolve at that level, the solution drifts (general coarse-to-fine limitation; not stated in the paper).
 - **Near-equal competing motions.** When the distractor occupies ~40% or more of the regression window the robust estimator can no longer cleanly separate the two motions (Fig. 11, §5.1). Empirically demonstrated: at 40% distractor the robust estimate begins to deviate from the dominant motion.
-- **Wrong σ schedule.** If the initial σ is too small, the objective is already non-convex at iteration 0 and convergence to the global minimum is not guaranteed. The paper's rule (σ_init ≥ max_residual / √2 for Lorentzian) provides the convexity guarantee, but max_residual must be estimated a priori.
+- **Wrong σ schedule.** If the initial σ is too small, the objective is already non-convex at iteration 0 and convergence to the global minimum is not guaranteed. The paper's rule (σ_init ≥ max_residual / √2 for Lorentzian) makes the initial objective convex, but max_residual must be estimated a priori, and GNC is not guaranteed to reach the global minimum (§4.1.1).
 - **Fully transparent superposition.** The paper explicitly notes (§5.3) that for general transparency a brightness-constancy-based approach is insufficient; a phase-based or transparency model is needed. The standard brightness constancy assumption "will not work for general transparent motion."
 - **Aperture-problem regions (regularization variant).** In uniform-texture areas the data term provides no constraints regardless of robustness; the smoothness term propagates information from neighbours, but if robustness decisions are made prematurely at those sites the propagation is cut. Parametric variant sidesteps this by pooling over large regions.
-- **Severe illumination changes.** Non-brightness-constancy violations that are dense and large-magnitude (e.g., global flash) will not be absorbed by the robust data term since the majority of pixels become outliers, flipping the dominant-motion assumption.
+- **Severe illumination changes.** Non-brightness-constancy violations that are dense and large-magnitude (e.g., global flash; not discussed in the paper) will not be absorbed by the robust data term since the majority of pixels become outliers, flipping the dominant-motion assumption.
 
 # Numerical sensitivity
 
-- **Scale parameter σ.** The convexity threshold for the Lorentzian is σ = r_max / √2, where r_max is the maximum expected residual before GNC begins. For the Geman-McClure norm the threshold is σ = r_max · √3 (from §4.1.1). In regression experiments the schedule reduces σ geometrically: σ_{i+1} = 0.95 · σ_i (§5, Eq. implied). In regularization experiments a linear schedule is preferred for slower convergence (§6, "linear continuation schedule").
+- **Scale parameter σ.** The convexity threshold for the Lorentzian is σ = r_max / √2, where r_max is the maximum expected residual before GNC begins. The paper gives this convexity rule for the Lorentzian only. In regression experiments the schedule reduces σ geometrically: σ_{i+1} = 0.95 · σ_i (§5, Eq. implied). In regularization experiments a linear schedule is preferred for slower convergence (§6, "linear continuation schedule").
 - **Specific σ values used.** Regularization experiments (§6): σ_D ranged linearly from 18/√2 to 5/√2; σ_S ranged from 3/√2 to 0.03/√2; λ_D = 5, λ_S = 1. All regularization experiments used these identical parameters to demonstrate stability. Regression experiments: σ ranged from 20√3–25√3 down to 7.5√3–15√3 depending on sequence.
 - **Overrelaxation parameter ω.** SOR uses ω = 1.995 for all parametric regression experiments (§5). The optimal ω for the regularization variant is computed via the Jacobi eigenvalue approximation (Eq. 25–26): ω_opt = 2 / (1 + √(1 − β_max²)), where β_max = cos(π/(n+1)) for an n×n image.
-- **Influence function weights.** The IRLS weight is w(x, σ) = ψ(x, σ)/x. For the Lorentzian: w(x, σ) = 2σ² / (2σ² + x²) (Fig. 8d). For Geman-McClure: w(x, σ) = 2σ / (σ + x²)² (Fig. 8c). Neither requires double precision; 32-bit float is sufficient for the image-scale residuals involved.
-- **Pyramid levels and iterations.** Regression: 4-level Gaussian pyramid, 30 SOR iterations per level, convergence threshold 10⁻⁵ on parameter change (§5). Regularization: 3-level pyramid, 20 SOR iterations per level, 6 continuation stages (§6).
+- **Influence function weights.** The weight is w(x, σ) = ψ(x, σ)/x. For the Lorentzian: w(x, σ) = 2 / (2σ² + x²) (Fig. 8d, Appendix A ψ). For Geman-McClure: w(x, σ) = 2σ / (σ + x²)² (Fig. 8c). Neither requires double precision; 32-bit float is sufficient for the image-scale residuals involved.
+- **Pyramid levels and iterations.** Regression: Gaussian pyramid (four levels in §5.2, three in §5.3–5.4), n = 30 SOR iterations per level, convergence threshold 10⁻⁶ on parameter change (§5). Regularization: 3-level pyramid, 20 SOR iterations per level, 6 continuation stages (§6).
 - **Outlier threshold τ.** Lorentzian: τ = √(2) · σ (§4.1.1, derived where ρ'' = 0). Geman-McClure: τ = σ / √3 (§5, inferred from "γ = σ/√3"). Pixels/sites with |residual| ≥ τ are classified as outliers.
 
 # Applicability
@@ -109,12 +109,11 @@ Algorithm:
   a second motion; iterated until no consistent motion remains.
 
   Both variants use: ρ = Lorentzian or Geman-McClure; ψ(x,σ) = ρ'(x,σ)
-  gives IRLS weights; convexity threshold σ_init = r_max/√2 (Lorentzian)
-  or r_max·√3 (Geman-McClure); outlier threshold τ = √2·σ (Lorentzian),
+  gives weights ψ/x; convexity threshold σ_init = r_max/√2 (Lorentzian); outlier threshold τ = √2·σ (Lorentzian),
   σ/√3 (Geman-McClure).
 
 Implementation:
-  - IRLS (SOR): update u_s^{n+1} = u_s^n − (1/T(u_s)) · ∂E/∂u_s,
+  - SOR: update u_s^{n+1} = u_s^n − (ω/T(u_s)) · ∂E/∂u_s,
     where T(u_s) is an upper bound on ∂²E/∂u_s².
   - GNC schedule: geometric (σ_{i+1} = 0.95·σ_i) for parametric;
     linear ramp for dense regularization.
@@ -164,9 +163,9 @@ Relations:
 Section: Remarks (and Relations)
 Bullets:
   - Add one Remarks bullet: "Black & Anandan (1996, §5–6) derive a robust
-    variant for parametric motion (planar affine, plane+parallax) by
+    variant for parametric motion (constant and affine) by
     replacing the L2 residual with a Lorentzian / Geman-McClure
-    M-estimator solved by IRLS within a Graduated Non-Convexity schedule.
+    M-estimator solved by SOR within a Graduated Non-Convexity schedule.
     The same machinery extends to the piecewise-smooth dense flow case.
     See [black-anandan-robust-flow]."
 Relations:
@@ -187,8 +186,8 @@ Relations:
 - **§4.1.1, Eq. (15–16):** SOR update u_s^{n+1} = u_s^n − (ω/T(u_s))·∂E/∂u_s; overrelaxation parameter ω ∈ (0,2).
 - **§4.1.1:** GNC — convex approximation by choosing σ so that ρ''(x,σ) > 0 ∀x. For the Lorentzian: ρ''=0 at x=±√2·σ, so σ_init = r_max/√2 gives a convex objective. σ-schedule: σ is lowered until the true non-convex ρ is recovered.
 - **§4.1.1:** Lorentzian second derivative equals zero when x = ±√2·σ (exact text: "equals zero when r = ±√2σ"). Outlier if |x| ≥ √2·σ.
-- **§4.2:** Coarse-to-fine pyramid with image warping (Eq. implied; Appendix B gives backward-warp formula Eq. 29–34).
-- **§5, Eq. (17–19):** Robust parametric regression objective and SOR update for affine parameters; ω = 1.995 for all experiments; σ_{i+1} = 0.95·σ_i geometric schedule; convergence threshold 10⁻⁵; 30 iterations per pyramid level.
+- **§4.2:** Coarse-to-fine pyramid with image warping (Eq. implied; Eq. 29 (§6) gives the dense-flow warp; Appendix B gives the affine backward-warp Eq. 30–34).
+- **§5, Eq. (17–19):** Robust parametric regression objective and SOR update for affine parameters; ω = 1.995 for all experiments; σ_{i+1} = 0.95·σ_i geometric schedule; convergence threshold 10⁻⁶; 30 iterations per pyramid level.
 - **§5, threshold:** Geman-McClure outlier threshold: γ = σ/√3 (stated "γ is determined by the error norm and the control parameter. For the Geman-McClure norm γ = σ/√3").
 - **§5.1, Fig. 11:** Robust regression breakdown at ~40% distractor occupancy.
 - **§5.3:** "this approach, however, will not work for general transparent motion" — explicit failure acknowledgement.
@@ -197,5 +196,5 @@ Relations:
 - **§6 experimental parameters:** σ_D: 18/√2 → 5/√2; σ_S: 3/√2 → 0.03/√2; λ_D=5, λ_S=1; 3-level pyramid; 20 SOR iterations; 6 continuation stages.
 - **§6.1, Table 1:** Both-terms-robust achieves RMS flow error 0.0986 vs 0.1814 (both quadratic) and 0.2208 (quadratic data + robust smoothness).
 - **§6.4, Table 2:** Yosemite benchmark comparison: robust dense 4.46°/4.21° at 100%; HS 32.43° at 100%; LK 4.10° at 35.1%; Fleet-Jepson 4.29° at 34.1%.
-- **Appendix A:** Partial derivatives of robust regression objective for affine parameters a_0…a_5; scale bounds T_{a_i} = Σ_{x,y} {x²,y²,…} · max ρ''(x).
-- **Appendix B, Eq. (29–34):** Backward-warp formula for affine image warping.
+- **Appendix A:** Partial derivatives of robust regression objective for affine parameters a_0…a_5; scale bounds T_{a_0} = I_x² max ρ'', T_{a_1} = I_x² x² max ρ'', T_{a_2} = I_x² y² max ρ'', and likewise with I_y² for a_3…a_5; max ρ'' = 1/σ² (Lorentzian), 2/σ (Geman-McClure).
+- **Appendix B, Eq. (30–34):** Backward-warp formula for affine image warping.

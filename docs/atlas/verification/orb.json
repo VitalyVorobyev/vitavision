@@ -1,0 +1,500 @@
+{
+  "slug": "orb",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "b23b06e442990f8bd2ff0f70b9711e144e514eb909cbe3879640e39978290bfa",
+  "sources": [
+    {
+      "id": "rublee2011-orb",
+      "cacheFile": "docs/papers/.cache/rublee2011-orb.txt",
+      "cacheHash": "bb6941516d6de3ee75dec21b3e9223cd27ed2b8ddc7716e132f253e3a57291e9"
+    },
+    {
+      "id": "rublee2011-orb",
+      "cacheFile": "docs/papers/.cache/rublee2011-orb.pdf",
+      "cacheHash": "1b2018118468edf9f29fea42ad1cf9579ff3cd63a7c4e836bfc18d16cacd95b7"
+    },
+    {
+      "id": "calonder2010-brief",
+      "cacheFile": "docs/papers/.cache/calonder2010-brief.txt",
+      "cacheHash": "ba11a027bb8616954b7fe366081d99735fbe9154c655826b57d0fd65527a615c"
+    },
+    {
+      "id": "calonder2010-brief",
+      "cacheFile": "docs/papers/.cache/calonder2010-brief.pdf",
+      "cacheHash": "f177ff997117d98439f5f65cd3a6606b4068e011696c7eb9b28baa52c937321b"
+    },
+    {
+      "id": "rosten2006-fast",
+      "cacheFile": "docs/papers/.cache/rosten2006-fast.txt",
+      "cacheHash": "1ea1d4ea513eb986208db2131d120287595e6ab3d78b95b5780278381ee801dc"
+    },
+    {
+      "id": "rosten2006-fast",
+      "cacheFile": "docs/papers/.cache/rosten2006-fast.pdf",
+      "cacheHash": "40886d4bd0993a48d46ee2e72312b9b79e8e1507ba6120cbe7fcb8d6d00a871c"
+    },
+    {
+      "id": "harris1988-corner",
+      "cacheFile": "docs/papers/.cache/harris1988-corner.txt",
+      "cacheHash": "ef1cdbe8a7203e5ddf0e76c9ef41a632b302b6ca63ef5c0b8ec2fa8baa72b599"
+    },
+    {
+      "id": "harris1988-corner",
+      "cacheFile": "docs/papers/.cache/harris1988-corner.pdf",
+      "cacheHash": "bcb99d041482940429b81fe7fa832670dc94099fb4eb8f9dad481b9b62842b0b"
+    },
+    {
+      "id": "lowe2004-sift",
+      "cacheFile": "docs/papers/.cache/lowe2004-sift.txt",
+      "cacheHash": "3deffd466c5bb52ce8544fc405c1533b95e3a0dcca4f7d7b8a43dc3ff79f64ad"
+    },
+    {
+      "id": "lowe2004-sift",
+      "cacheFile": "docs/papers/.cache/lowe2004-sift.pdf",
+      "cacheHash": "1353e3b23429c20b5245094f3d2132dc48a867c0c90263e12b2aabcf316b5184"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 51,
+    "derived": 2,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "running FAST-9 ... FAST-9 segment test",
+      "sourceQuote": "We use FAST-9 (circular radius of 9)",
+      "sourceLocator": "§3.1",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "5-level image pyramid (scale factor √2, area-based interpolation)",
+      "sourceQuote": "We used an area-based interpolation for",
+      "sourceLocator": "§6.1 Benchmarks",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Harris cornerness response orders them (ranking FAST candidates by Harris cornerness)",
+      "sourceQuote": "Harris corner measure [11] to order the FAST key-",
+      "sourceLocator": "§3.1",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Adaptive intensity threshold yields ≥ N candidates; Harris cornerness response orders them and the top-N per level survive.",
+      "sourceQuote": "For a target number N of keypoints, we first set the",
+      "sourceLocator": "§3.1",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "run the FAST-9 segment test with threshold t set low enough to produce more than N candidate keypoints ... retain the top N candidates ranked by R_H (the paper applies the Harris filtering at each pyramid level)",
+      "sourceQuote": "For a target number N of keypoints, we first set the",
+      "sourceLocator": "§3.1",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "m_{pq} = \\sum_{x^2 + y^2 \\le r^2} x^p y^q I(x, y), x, y ∈ [-r, r] — moments over the circular region of radius r",
+      "sourceQuote": "maining within a circular region of radius r",
+      "sourceLocator": "§3.2, after Eq. 3",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Let r denote the radius of the circular orientation region, with x, y ∈ [-r, r]; the paper sets r to the patch size, and r = 15, matching the 31×31 descriptor patch, is the usual choice (notes: radius r chosen as the patch size, x, y ∈ [−r, r])",
+      "sourceQuote": "choose r to be the patch size, so that that x and y run from",
+      "sourceLocator": "§3.2",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "C = (m10/m00, m01/m00) (Eq. 2)",
+      "sourceQuote": "and with these moments we may find the centroid:",
+      "sourceLocator": "§3.2 Eq. 2",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "θ = atan2(m01, m10) (Eq. 3)",
+      "sourceQuote": "θ = atan2(m01 , m10 ),",
+      "sourceLocator": "§3.2 Eq. 3",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Rotation ... intensity-centroid orientation, which is reliable only when |C| is bounded away from zero",
+      "sourceQuote": "As |C| approaches 0, the measure becomes unsta-",
+      "sourceLocator": "§3.2",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "discretised to 2π/30 (12°) increments via a precomputed lookup table — 30 LUT entries; quantised to the nearest of 30 bins",
+      "sourceQuote": "We discretize the angle to increments of 2π/30 (12 de-",
+      "sourceLocator": "§4.1 Steered BRIEF",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "For each surviving keypoint, accumulate m00, m10, m01 by summing over the circular region of radius r.",
+      "sourceQuote": "maining within a circular region of radius r",
+      "sourceLocator": "§3.2",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "τ(p; x, y) = 1 if p(x) < p(y), 0 otherwise (Eq. 4)",
+      "sourceQuote": "1 : p(x) < p(y)",
+      "sourceLocator": "§4.1 Eq. 4",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "f_n(p) = Σ_{1≤i≤n} 2^{i-1} τ(p; x_i, y_i) (Eq. 5)",
+      "sourceQuote": "fn (p) := 2i−1 τ (p; xi , yi ) (5)",
+      "sourceLocator": "§4.1 Eq. 5",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "g_n(p, θ) = f_n(p) | (x_i, y_i) ∈ S_θ, S_θ = R_θ S (Eq. 6)",
+      "sourceQuote": "gn (p, θ) := fn (p)|(xi , yi ) ∈ Sθ",
+      "sourceLocator": "§4.1 Eq. 6",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "each test compares the mean intensity of two 5×5 sub-windows of the smoothed 31×31 patch via an integral image",
+      "sourceQuote": "ing an integral image, where each test point is a 5 × 5 sub-",
+      "sourceLocator": "§4.1",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "n = 256 (256-bit descriptor)",
+      "sourceQuote": "choose a vector length n = 256.",
+      "sourceLocator": "§4.1",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "w_p = 31 ... w_t = 5",
+      "sourceQuote": "as wp = 31 and the width of the test sub-window as wt = 5,",
+      "sourceLocator": "§4.3",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "The candidate test pool is drawn from the (w_p − w_t)^2 = 676 possible 5×5 sub-window positions inside the 31×31 patch.",
+      "sourceQuote": "then we have N = (wp − wt )2 possible sub-windows.",
+      "sourceLocator": "§4.3",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "M = 205,590 usable test pairs (pairs of sub-windows, overlapping pairs discarded); notes: M = (wp − wt)² choose-2 with overlap eliminated → 205,590",
+      "sourceQuote": "with M = 205590 possible tests.",
+      "sourceLocator": "§4.3",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Greedy learning selects 256 tests on ~300k PASCAL 2006 keypoints",
+      "sourceQuote": "some 300k keypoints, drawn from images in the PASCAL",
+      "sourceLocator": "§4.3",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "sort pairs in ascending order of |τ̄ − 0.5| (pairs near 0.5 have maximum variance)",
+      "sourceQuote": "2. Order the tests by their distance from a mean of 0.5,",
+      "sourceLocator": "§4.3 step 2",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Initialise the selected set to the highest-variance pair.",
+      "sourceQuote": "(a) Put the first test into the result vector R and re-",
+      "sourceLocator": "§4.3 step 3(a)",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "admit the candidate if its maximum absolute correlation with the current selection is below the adaptive threshold",
+      "sourceQuote": "than a threshold, discard it; else add it to R.",
+      "sourceLocator": "§4.3 step 3(b)",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "If fewer than 256 tests are admitted, raise the correlation threshold and restart",
+      "sourceQuote": "in R. If there are fewer than 256, raise the thresh-",
+      "sourceLocator": "§4.3 step 3(c)",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "the 30 steered versions S_θ = R_θ S are precomputed for θ ∈ {0, 2π/30, ..., 29·2π/30} and stored as integer tables",
+      "sourceQuote": "construct a lookup table of precomputed BRIEF",
+      "sourceLocator": "§4.1",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "The defining property is a rotation-invariant binary descriptor pipeline (oFAST + rBRIEF)",
+      "sourceQuote": "rotation invariant and resistant to noise.",
+      "sourceLocator": "Abstract",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "operates at video rate in a single CPU thread (about 15 ms per 640×480 frame on an i7)",
+      "sourceQuote": "in a single thread running on an Intel i7 2.8 GHz processor:",
+      "sourceLocator": "§6.1",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Benchmarks (§6.1, 640×480, Intel i7 2.8 GHz, single thread): Pyramid 4.43 ms, oFAST 8.68 ms, rBRIEF 2.12 ms",
+      "sourceQuote": "Time (ms) 4.43 8.68 2.12",
+      "sourceLocator": "§6.1 table",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "total ≈ 15.3 ms; SURF 217.3 ms, SIFT 5228.7 ms on the same data",
+      "sourceQuote": "Time per frame (ms) 15.3 217.3 5228.7",
+      "sourceLocator": "§6.1 second table",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Cellphone (1 GHz ARM, ~400 points): ORB 66.6 ms, matching 72.8 ms, H-fit 20.9 ms",
+      "sourceQuote": "Time (ms) 66.6 72.8 20.9",
+      "sourceLocator": "§6.3 table",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "~7 Hz at 640×480 (§6.3)",
+      "sourceQuote": "We were able to run ORB with 640 × 480 resolution at 7",
+      "sourceLocator": "§6.3",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "outdoor 'Boat' — ORB 45.8%, SURF 28.6%, SIFT 30.2%",
+      "sourceQuote": "ORB 45.8 789",
+      "sourceLocator": "§4.4 inlier table",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "indoor 'Magazines' — ORB 36.2%, SURF 38.3%, SIFT 34.0%",
+      "sourceQuote": "ORB 36.180 548.50",
+      "sourceLocator": "§4.4 inlier table",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Rotation robustness (Fig. 7) > 70% inliers across all angles under Gaussian noise σ = 10",
+      "sourceQuote": "has the best performance, with over 70% inliers.",
+      "sourceLocator": "§4.4, Fig. 7",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "BRIEF (without steering) drops sharply beyond ~10°",
+      "sourceQuote": "operator falls off dramatically after about 10 degrees. SIFT",
+      "sourceLocator": "§4.4",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Hamming distance via XOR + popcount (SSE 4.2 in the paper)",
+      "sourceQuote": "ming distance between two descriptors using an SSE 4.2",
+      "sourceLocator": "§5.3",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "multi-probe LSH with a sub-signature-of-bits hash, 16-bit sub-signature, 4–20 hash tables",
+      "sourceQuote": "4 to 20 hash tables for rBRIEF",
+      "sourceLocator": "Fig. 11 caption",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "per-keypoint scale is a discrete pyramid level, not a continuous estimate",
+      "sourceQuote": "for scale, we have not explored per keypoint scale from",
+      "sourceLocator": "§7 Conclusion",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "BSD-licensed reference implementation in OpenCV 2.3+",
+      "sourceQuote": "contributed a BSD licensed implementation of ORB to the",
+      "sourceLocator": "§7 Conclusion",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "a keypoint's scale is the pyramid level at which it was detected (and survived Harris top-N filtering)",
+      "sourceQuote": "(filtered by Harris) at each level in the pyramid.",
+      "sourceLocator": "§3.1",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Naively rotating the BRIEF test set collapses descriptor variance: the PCA eigenvalues of steered BRIEF are uniformly lower than BRIEF's (Fig. 4 of the paper), so it is less discriminative.",
+      "sourceQuote": "icantly lower variance, however, since the eigenvalues are",
+      "sourceLocator": "§4.2, Fig. 4",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "The greedy decorrelated selection is what restores the variance",
+      "sourceQuote": "To recover from the loss of variance in steered BRIEF,",
+      "sourceLocator": "§4.3",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "steering alone costs variance and discriminability, and the learned offset table recovers it",
+      "sourceQuote": "To recover from the loss of variance in steered BRIEF,",
+      "sourceLocator": "§4.3",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "ORB is in-plane rotation invariant only",
+      "sourceQuote": "We would like to allow BRIEF to be invariant to in-plane",
+      "sourceLocator": "§4.1 Steered BRIEF",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "orientation compensates only in-plane rotation, and viewpoint robustness comes from the descriptor's tolerance, not from explicit modelling",
+      "sourceQuote": "including robustness to lighting, blur, and perspective dis-",
+      "sourceLocator": "§2 Related Work (Descriptors)",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "The paper lists as future work per-keypoint scale from depth cues, tuning the number of octaves, and GPU/SSE optimisation (§7).",
+      "sourceQuote": "depth cues, tuning the number of octaves, etc.. Future work",
+      "sourceLocator": "§7 Conclusion",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "box_sum on a zero-padded (w+1)×(h+1) integral image (ii[y*stride+x] = sum of pixels with row < y, col < x): x0 = cx − r, y0 = cy − r, x1 = cx + r + 1, y1 = cy + r + 1; returns the (2r+1)×(2r+1) = 5×5 window sum",
+      "sourceQuote": "ing an integral image, where each test point is a 5 × 5 sub-",
+      "sourceLocator": "§4.1",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "compute τ_i as a single integer comparison of the sub-window sums (equal areas, so equivalent to comparing means; this implementation convention assumes every steered sub-window lies inside the image, and keypoints that violate this are skipped); code: s1 < s2, no clamping",
+      "sourceQuote": "1 : p(x) < p(y)",
+      "sourceLocator": "§4.1 Eq. 4",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "bin = round(θ/step) rem_euclid 30; bit i set as d[i/64] |= 1 << (i%64) when s1 < s2",
+      "sourceQuote": "fn (p) := 2i−1 τ (p; xi , yi ) (5)",
+      "sourceLocator": "§4.1 Eq. 5",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Section/equation references: oFAST §3, rBRIEF §4, greedy learning §4.3, benchmarks §6.1, cellphone §6.3, inliers §4.4, Fig. 7; Eqs. 1-6",
+      "sourceQuote": "4. rBRIEF: Rotation-Aware Brief",
+      "sourceLocator": "§4 heading",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c041",
+      "claim": "Pyramid construction, FAST, and the Harris ranking dominate frame time over the descriptor packing itself.",
+      "sourceQuote": "Time (ms) 4.43 8.68 2.12",
+      "sourceLocator": "§6.1 table",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true,
+      "note": "Pyramid + oFAST = 13.11 ms vs rBRIEF 2.12 ms per frame: correct."
+    },
+    {
+      "id": "c052",
+      "claim": "256-bit descriptor stored as 4 × 64-bit words",
+      "sourceQuote": "choose a vector length n = 256.",
+      "sourceLocator": "§4.1",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true,
+      "note": "256/64 = 4: correct. Word layout itself is an implementation choice."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "batch 4, after two fix rounds"
+}

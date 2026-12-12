@@ -1,0 +1,474 @@
+{
+  "slug": "chen2017-deeplabv3",
+  "kind": "note",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "bcba1f89b952f59c20d1f3c4c0abcc72d91df65ccdfc56905a38c1f378b3ae21",
+  "sources": [
+    {
+      "id": "chen2017-deeplabv3",
+      "cacheFile": "docs/papers/.cache/chen2017-deeplabv3.txt",
+      "cacheHash": "1ebadb81612e281336859fc2a7b59286bf57f43e99cf48b3321c2380e13730ac"
+    },
+    {
+      "id": "chen2017-deeplabv3",
+      "cacheFile": "docs/papers/.cache/chen2017-deeplabv3.html",
+      "cacheHash": "08291e8e23415affb20241602a84f0e5b8b9ca587c105932c92d12d551eacad3"
+    },
+    {
+      "id": "chen2017-deeplabv3",
+      "cacheFile": "docs/papers/.cache/chen2017-deeplabv3.pdf",
+      "cacheHash": "3a6759c7f26d9aec1f2aefad3c86ea103627c0e450c42f3f41f05f0bdb805ae4"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 51,
+    "derived": 1,
+    "mismatch": 1,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Input: an RGB image; the experiments use an ImageNet-pretrained ResNet (50 or 101) backbone and crops of 513 x 513 on PASCAL VOC 2012 (Sec. 4, 4.1)",
+      "sourceQuote": "crop size to be 513",
+      "sourceLocator": "Sec. 4.1 Crop size; Sec. 4 ('We adapt the ImageNet-pretrained [72] ResNet [32]')",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "per-pixel class logits (21 classes on VOC, 19 on Cityscapes), upsampled to input resolution (Sec. 4.1 \"Upsampling logits\")",
+      "sourceQuote": "19 semantic labels are used for evaluation",
+      "sourceLocator": "Appendix C; Sec. 4 ('20 foreground object classes and one background class'); Sec. 4.1 Upsampling logits",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Two stated challenges: reduced feature resolution from pooling/striding, and objects at multiple scales (Sec. 1)",
+      "sourceQuote": "Another difficulty comes from the existence of objects at multiple scales",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Eq. (1), stated for two-dimensional signals (bold vector indices $\\mathbf{i}$, $\\mathbf{k}$): $y[i] = \\sum_k x[i + r\\cdot k]\\,w[k]$",
+      "sourceQuote": "Consider two-dimensional signals",
+      "sourceLocator": "Sec. 3.1, Eq. (1) (PDF p. 3)",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "atrous rate $r$ equal to the stride at which the input is sampled; $r=1$ is standard convolution (Sec. 3.1)",
+      "sourceQuote": "the atrous rate r corresponds to the stride with which",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "\"Output stride\" is the ratio of input to final feature resolution; classification ResNets have output stride 32",
+      "sourceQuote": "we denote by output stride the ratio",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "(rate 2 after the first removed stride, doubled for each further one: at output stride 8, block3/block4 use rates 2 and 4, Sec. 4)",
+      "sourceQuote": "layers having rate r = 2",
+      "sourceLocator": "Sec. 3.1 ('layers having rate r = 2' for output_stride 16); Sec. 4 (output_stride 8: block3 rate = 2, block4 rate = 4)",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Cascade (Sec. 3.2): replicate the last ResNet block (block4) as block5-block7 in series",
+      "sourceQuote": "extra block5, block6, block7 as replicas of block4",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "output stride 16 gives rates 2, 4, 8, 16 for blocks 4-7, Fig. 3b",
+      "sourceQuote": "rate=16",
+      "sourceLocator": "Fig. 3(b) labels rate=2, rate=4, rate=8, rate=16 over block4-block7 (PDF p. 4)",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "multi-grid variant (Sec. 3.2.1) gives the three 3x3 convolutions in each such block unit rates $(r_1,r_2,r_3)$ that multiply the base rate; with output stride 16 and $(1,2,4)$ the rates in block4 are $2\\cdot(1,2,4)=(2,4,8)$",
+      "sourceQuote": "the unit rates for the three convolutional layers within block4 to block7",
+      "sourceLocator": "Sec. 3.2.1 (example 'rates = 2 · (1, 2, 4) = (2, 4, 8) in the block4', PDF p. 4)",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Parallel ASPP (Sec. 3.3): one 1x1 convolution plus three 3x3 atrous convolutions with rates $(6,12,18)$ at output stride 16 (rates doubled at output stride 8), all with 256 filters and batch normalization",
+      "sourceQuote": "rates = (6, 12, 18) when",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "image-level branch (global average pooling, then 1x1 conv with 256 filters and BN, bilinearly upsampled); branches are concatenated, passed through a 1x1 conv (256 filters, BN), then a final 1x1 conv for logits (Sec. 3.3, Fig. 5)",
+      "sourceQuote": "bilinearly upsample the feature to the desired spatial dimension",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "as the rate approaches the feature-map size a 3x3 filter degenerates to a 1x1 filter because only the centre weight lands on valid (non-padded) positions (Sec. 3.3, Fig. 4)",
+      "sourceQuote": "the rate value is close to the feature map size",
+      "sourceLocator": "Sec. 3.3, Fig. 4 (65x65 feature map)",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "No DenseCRF post-processing is used (Abstract, Sec. 1)",
+      "sourceQuote": "without DenseCRF post-processing",
+      "sourceLocator": "Abstract; Sec. 1",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "C1 quote: \"we revisit applying atrous convolution ... in the framework of both cascaded modules and spatial pyramid pooling\", Sec. 1",
+      "sourceQuote": "in the framework of both cascaded modules and spatial pyramid pooling",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "C2: Modules use atrous convolution with various rates and batch normalization layers, which are \"found important to be trained as well\". (Sec. 1)",
+      "sourceQuote": "which we found important to be trained as well",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "C3 quote: \"fails to capture long range information due to image boundary effects, effectively simply degenerating to 1 x 1 convolution\", and proposes adding image-level features to ASPP",
+      "sourceQuote": "fails to capture long range information due to image boundary effects",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "C4: \"simple yet effective bootstrapping method for handling rare and finely annotated objects\" (duplicate images containing hard classes). (Sec. 1, Sec. 4.3)",
+      "sourceQuote": "simple yet effective bootstrapping method for handling rare and finely annotated objects",
+      "sourceLocator": "Sec. 1; Sec. 4.3 ('we duplicate the images that contain hard classes')",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "C5: \"DeepLabv3\" improves over previous DeepLab versions \"without DenseCRF post-processing\" and reaches 85.7% mIOU on the PASCAL VOC 2012 test set (86.9% with JFT-300M pretraining). (Abstract, Sec. 1, Table 7)",
+      "sourceQuote": "resulting in a performance of 86.9% on PASCAL VOC 2012 test set",
+      "sourceLocator": "Sec. 4.3; Table 7 (DeepLabv3 85.7, DeepLabv3-JFT 86.9)",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "framework is \"general in the sense that it could be applied to any network\" (Sec. 2) - the evidence is ResNet-50/101 only",
+      "sourceQuote": "general in the sense that it could be applied to any network",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "with large atrous rates, a small crop makes weights fall mostly on padded zeros; 513 is used, and 321 drops val mIOU from 77.21 to 67.22 (Sec. 4.1, Appendix A, Table 8)",
+      "sourceQuote": "the performance significantly decreases to 67.22%",
+      "sourceLocator": "Appendix A, Table 8; Sec. 4.1 Crop size",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Batch normalization parameters are trained, which requires a large batch (16 with output stride 16); batch size 4 gives 64.43 vs 77.21 at 16 (Sec. 4.1, Table 9)",
+      "sourceQuote": "with a batch size of 16",
+      "sourceLocator": "Sec. 4.1; Table 9 (4: 64.43, 16: 77.21)",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Ground truth is kept at full resolution and logits are upsampled (Sec. 4.1); downsampling the ground truth lowers val mIOU to 76.01 (Table 8)",
+      "sourceQuote": "the performance decreases to 76.01%",
+      "sourceLocator": "Appendix A, Table 8",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Adding a fourth ASPP branch with rate 24 reduced val mIOU by 0.12% (Sec. 4.3, Table 5: 76.58 vs 76.46)",
+      "sourceQuote": "the performance drops slightly by 0.12%",
+      "sourceLocator": "Sec. 4.3, Table 5",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Adding a fourth ASPP branch with rate 24 reduced val mIOU by 0.12% (...; the paper does not attribute this drop to the degeneration effect)",
+      "sourceQuote": "for longer range context",
+      "sourceLocator": "Sec. 4.3, Table 5",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "output stride 256 (no atrous) gives 20.29 mIOU vs 75.18 at stride 8 with ResNet-50 block7 (Table 1)",
+      "sourceQuote": "the performance improves from 20.29% to 75.18%",
+      "sourceLocator": "Sec. 4.2, Table 1",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Qualitative failures on VOC: sofa vs chair, dining table vs chair, rare views of objects (Sec. 4.3 \"Failure mode\", Fig. 6)",
+      "sourceQuote": "(a) sofa vs. chair, (b) dining table and chair, and (c) rare view of objects",
+      "sourceLocator": "Sec. 4.3 Failure mode, Fig. 6",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Training with output stride 8 under a fixed memory budget limits batch size (6) and gives 74.45 (Appendix A, Table 10); output stride 32 training loses detail (75.90 at eval stride 16)",
+      "sourceQuote": "only attains the performance of 74.45%",
+      "sourceLocator": "Appendix A, Table 10 (train OS 32 / eval 16: 75.90)",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "ResNet-50 with block7 is slightly worse than block6 (73.88 vs 74.29, Table 2). Plain doubling of the multi-grid unit rates (2,2,2) is not effective (Table 3)",
+      "sourceQuote": "employing block7 to ResNet-50 decreases slightly the performance",
+      "sourceLocator": "Sec. 4.2, Tables 2-3 ('simply doubling the unit rates')",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Poly learning rate: initial rate times $(1-\\mathrm{iter}/\\mathrm{max\\_iter})^{\\mathrm{power}}$ with power 0.9 (Sec. 4.1)",
+      "sourceQuote": "power = 0.9",
+      "sourceLocator": "Sec. 4.1 Learning rate policy",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "BN decay 0.9997; batch size 16 for BN statistics (Sec. 4.1)",
+      "sourceQuote": "decay = 0.9997",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "30K iterations on trainaug at initial rate 0.007 (output stride 16), then freeze BN, output stride 8, 30K iterations on trainval at base rate 0.001 (Sec. 4.1)",
+      "sourceQuote": "smaller base learning rate = 0.001",
+      "sourceLocator": "Sec. 4.1 ('initial learning rate = 0.007', 'we then freeze batch normalization parameters')",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "After MS-COCO pretraining, fine-tuning on VOC 2012 uses initial rate 0.0001 (Sec. 4.3)",
+      "sourceQuote": "smaller initial learning rate = 0.0001",
+      "sourceLocator": "Sec. 4.3 Pretrained on COCO ('... when fine-tuning on PASCAL VOC 2012 dataset')",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Augmentation: random scale 0.5 to 2.0, left-right flip (Sec. 4.1)",
+      "sourceQuote": "from 0.5 to 2.0",
+      "sourceLocator": "Sec. 4.1 Data augmentation",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Evaluation at output stride 8 after training at 16 gives +1.39 (cascade) and +1.3 (ASPP) mIOU on val (Sec. 4.2, 4.3); multi-scale {0.5, 0.75, 1.0, 1.25, 1.5, 1.75} and flip add more (Tables 4, 6)",
+      "sourceQuote": "brings 1.3% improvement",
+      "sourceLocator": "Sec. 4.3 (ASPP); Sec. 4.2 'by 1.39%' (cascade); Tables 4, 6",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Output stride 8 costs more memory; output stride 16 training is \"several times faster\" (Sec. 4.1, Table 1 caption)",
+      "sourceQuote": "is several times faster than",
+      "sourceLocator": "Sec. 4.1; Table 1 caption ('at the cost of more memory usage')",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Appendix B: 3.65 days on one K80 baseline, 2.74 hours with 32 replicas",
+      "sourceQuote": "significantly reduced to 2.74 hours",
+      "sourceLocator": "Appendix B, Table 11 ('requires training time 3.65 days with a K80 GPU')",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "DeepLabv2-CRF 79.7, PSPNet 85.4, RefineNet 84.2, DIS 86.8 etc. on VOC test (Table 7); PSPNet 81.2, DeepLabv3 81.3 on Cityscapes test with coarse data (Table 13)",
+      "sourceQuote": "81.3% on the test set",
+      "sourceLocator": "Table 7 (DeepLabv2-CRF 79.7, Multipath-RefineNet 84.2, PSPNet 85.4, DIS 86.8); Table 13 (PSPNet 81.2, DeepLabv3 81.3, both with Coarse)",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "relation extended_by chen2018-deeplab / deeplab-semantic-segmentation -> DeepLabv3 (confidence medium); quotes \"our proposed model, 'DeepLabv3' improves over our previous works [10, 11] and attains performance of 85.7% ... without DenseCRF post-processing.\" (§1) and \"Both our best cascaded model ... and ASPP model ... already outperform DeepLabv2 (77.69% with DenseCRF and pretrained on MS-COCO ...) on the PASCAL VOC 2012 val set.\" (§4.3)",
+      "sourceQuote": "We revisit the Atrous Spatial Pyramid Pooling proposed",
+      "sourceLocator": "Sec. 1; Sec. 3.3; Sec. 4.3 Comparison with DeepLabv2",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "relation none long2015-fcn / fcn-semantic-segmentation (confidence low); quotes \"deployed in fully convolutional fashion [74, 60] have shown to be effective for the task of semantic segmentation\" (§3.1), \"we discuss four types of Fully Convolutional Networks (FCNs) [74, 60]\" (§2)",
+      "sourceQuote": "Networks (FCNs) [74, 60]",
+      "sourceLocator": "Sec. 2; Sec. 3.1",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "relation none ronneberger2015-unet / unet-segmentation (confidence low), 'related-work mention only'; quote \"U-Net [71] adds skip connections from the encoder features to the corresponding decoder activations\" (§2)",
+      "sourceQuote": "U-Net [71] adds skip connections",
+      "sourceLocator": "Sec. 2 Encoder-decoder",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "relation feeds_into he2016-resnet / resnet -> DeepLabv3 host page (confidence medium); quotes \"we duplicate several copies of the original last block in ResNet [32] and arrange them in cascade\" (§2); \"We adapt the ImageNet-pretrained [72] ResNet [32] to the semantic segmentation\" (§4)",
+      "sourceQuote": "We adapt the ImageNet-pretrained [72] ResNet [32] to",
+      "sourceLocator": "Sec. 2; Sec. 3.2; Sec. 4",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "relation none (Rule B) lin2017-fpn / fpn (confidence low); quote \"RefineNet [54] and [70, 68, 39] ... encoder-decoder ... also explored in the context of object detection [56, 77]\" (§2; [56] is FPN)",
+      "sourceQuote": "Feature pyramid networks for object detection",
+      "sourceLocator": "Sec. 2 Encoder-decoder; reference [56]",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "relation compared_with Pyramid Scene Parsing Net [95] (Zhao et al., arXiv:1612.01105; not registered, ingest before use) (confidence low); quote \"Pyramid Scene Parsing Net (PSP) [95] performs spatial pooling at several grid scales\" (§2); \"similar to [58, 95]\" (§3.3); PSPNet 85.4 vs 85.7 (Table 7)",
+      "sourceQuote": "Pyramid Scene Parsing Net (PSP) [95]",
+      "sourceLocator": "Sec. 2 Spatial pyramid pooling; Sec. 3.3; Tables 7, 13; reference [95]",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Builds on: [chen2018-deeplab, long2015-fcn, he2016-resnet, ioffe2015-batchnorm] (the DeepLab line [10, 11]; FCN [74, 60]; ResNet [32]; BN [38])",
+      "sourceQuote": "For the proposed modules, we experimentally find it important to train with batch normalization",
+      "sourceLocator": "Sec. 2; references [10], [11], [32], [38], [60], [74]",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Refutes / supersedes: none stated; supersedes the authors' own DeepLabv2 numbers (Sec. 4.3) without declaring it obsolete",
+      "sourceQuote": "The improvement mainly comes from including and fine-tuning batch normalization parameters",
+      "sourceLocator": "Sec. 4.3 Comparison with DeepLabv2",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "v3 drops the dense CRF, adds batch normalization inside ASPP, adds an image-level pooling branch, uses rates (6, 12, 18) at output stride 16 (doubled at 8), and trains with large crop (513), upsampled logits, BN fine-tuning (Sec. 3.3, 4.1)",
+      "sourceQuote": "(1) larger crop size, (2) upsampling logits during training, and (3) fine-tuning batch normalization",
+      "sourceLocator": "Appendix A; Sec. 3.3 ('we include batch normalization within ASPP')",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "DeepLabv3 \"advocate[s] the use of 'atrous convolution'\" instead of deconvolutional layers (Sec. 3.1)",
+      "sourceQuote": "Instead, we advocate the use of ‘atrous",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Tables 12-13 (Cityscapes: 77.23 val, 81.3 test); crop 769",
+      "sourceQuote": "DeepLabv3 attains the performance of 77.23%",
+      "sourceLocator": "Appendix C, Tables 12-13 ('crop size equal to 769')",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "The final DeepLabv3 is the ASPP model (multi-grid (1,2,4), 79.77% on val), not the cascade model (Sec. 4.3).",
+      "sourceQuote": "and thus is selected as our final model for test set evaluation",
+      "sourceLocator": "Sec. 4.3 Inference strategy on val set; Table 6 (MG(1, 2, 4) + ASPP(6, 12, 18) + Image Pooling, 79.77)",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "The 81.3% Cityscapes test result uses the coarse annotations in training and output-stride-4 inference (Appendix C, Table 13).",
+      "sourceQuote": "the extra 20000 coarsely annotated images",
+      "sourceLocator": "Appendix C ('evaluation output_stride=4 with CPUs', scales {0.75,1,1.25,1.5,1.75,2}); Table 13",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c047",
+      "claim": "Ablation: image pooling +0.63 (76.58 to 77.21, Table 5)",
+      "sourceQuote": "reaching the final performance of 77.21%",
+      "sourceLocator": "Sec. 4.3, Table 5 (MG(1,2,4)+ASPP(6,12,18): 76.58; + Image Pooling: 77.21)",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true,
+      "note": "77.21 - 76.58 = 0.63, correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c051",
+      "claim": "The 85.7% VOC 2012 test result depends on the full recipe: MS-COCO pretraining, fine-tuning on trainval at output stride 8, bootstrapping on hard images, and multi-scale plus left-right-flip inference (Sec. 4.3, Table 7).",
+      "location": "# Failure regime bullet 2",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "achieves the performance of 85.7% on the test set",
+      "sourceLocator": "Sec. 4.3 'Pretrained on COCO' and 'Test set result and an effective bootstrapping method'; Table 7",
+      "sourceId": "chen2017-deeplabv3",
+      "quoteVerified": true,
+      "note": "COCO pretraining, trainval fine-tuning at output_stride 8 (BN frozen) and hard-image bootstrapping are stated for the test model. The test-time inference setting is not stated: multi-scale + flip inference is reported only for the 82.7% COCO-pretrained val result ('multi-scale inputs and adding left-right flipped images during inference'). Locators Sec. 4.3 / Table 7 are correct. (My earlier omission o001 overstated this.)",
+      "proposedFix": "\"bootstrapping on hard images, and multi-scale plus left-right-flip inference (Sec. 4.3, Table 7).\" -> \"bootstrapping on hard images, with batch normalization frozen (Sec. 4.3, Table 7); the test-time inference setting is not stated (multi-scale + flip inference is reported for the 82.7% COCO-pretrained val result).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/chen2017-deeplabv3.md",
+        "date": "2026-12-12"
+      }
+    }
+  ],
+  "omissions": []
+}

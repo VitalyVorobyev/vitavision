@@ -20,8 +20,8 @@ Re-run the same inventory before planning a wave; the counts below go stale with
 |---|---|
 | Published pages | 143 — 54 algorithms · 54 models · 35 concepts (0 drafts) |
 | Narratives | 13 published (+ `example-draft`) |
-| Registered sources | 163 — 161 papers · 2 repos · 0 docs |
-| Research notes | 154 (34 v2 · 120 v1); every note has an index entry |
+| Registered sources | 170 — 168 papers · 2 repos · 0 docs |
+| Research notes | 157 (37 v2 · 120 v1); every note has an index entry |
 | Registered, no note | 9 |
 | Note, but not `sources.primary` of any page ("note-only") | 41 (39 papers · 2 repos) |
 | Cited ids missing from the index | 0 |
@@ -121,8 +121,8 @@ Mei unified omnidirectional model.
 | Hartley & Zisserman 2003, Multiple View Geometry (2nd ed.) | missing | |
 | Gao et al. 2003, P3P solution classification (TPAMI) | missing | |
 | Chum, Matas, Kittler 2003, LO-RANSAC | page | `lo-ransac` |
-| Nistér 2004, five-point relative pose (TPAMI) | missing | |
-| Schweighofer & Pinz 2006, robust pose from a planar target (TPAMI) | missing | |
+| Nistér 2004, five-point relative pose (TPAMI) | registered | |
+| Schweighofer & Pinz 2006, robust pose from a planar target (TPAMI) | registered | |
 | Lepetit, Moreno-Noguer, Fua 2009, EPnP | page | `epnp` |
 | Kneip, Scaramuzza, Siegwart 2011, P3P parametrisation (CVPR) | missing | |
 | Raguram et al. 2013, USAC | page | `raguram-usac` |
@@ -336,10 +336,10 @@ DETR. Open-vocabulary detection is under VLM.
 | Shi & Malik 2000, normalized cuts (TPAMI) | missing | |
 | Achanta et al. 2012, SLIC superpixels (TPAMI) | missing | |
 | Long et al. 2015, FCN / Ronneberger et al. 2015, U-Net | page | `fcn-semantic-segmentation`, `unet-segmentation` |
-| Çiçek et al. 2016, 3D U-Net (MICCAI; arXiv 1606.06650) | missing | |
+| Çiçek et al. 2016, 3D U-Net (MICCAI; arXiv 1606.06650) | note-only | |
 | Zhao et al. 2017, PSPNet (CVPR) | missing | |
 | Badrinarayanan et al. 2017, SegNet (TPAMI) | missing | |
-| Chen et al. 2017, DeepLabV3 (arXiv 1706.05587) / 2018 DeepLabV3+ (arXiv 1802.02611) | missing | (page `deeplab-semantic-segmentation` covers v1/v2) |
+| Chen et al. 2017, DeepLabV3 (arXiv 1706.05587) / 2018 DeepLabV3+ (arXiv 1802.02611) | note-only | (page `deeplab-semantic-segmentation` covers v1/v2) |
 | He et al. 2017, Mask R-CNN / Kirillov et al. 2020, PointRend | page | `mask-rcnn`, `pointrend` |
 | Kirillov et al. 2019, panoptic segmentation (CVPR) | missing | |
 | Isensee et al. 2021, nnU-Net (Nature Methods) | missing | |
@@ -429,14 +429,14 @@ Anchors: `canny-edge-detector` (BL-027 waits on a peer edge detector), `image-gr
 | Brown 1971, close-range camera calibration (distortion model) | missing | |
 | Marr & Hildreth 1980, theory of edge detection | missing | |
 | Witkin 1983, scale-space filtering (IJCAI) | missing | |
-| Burt & Adelson 1983, Laplacian pyramid (IEEE T-Comm) | missing | |
+| Burt & Adelson 1983, Laplacian pyramid (IEEE T-Comm) | registered | |
 | Koenderink 1984, the structure of images | missing | |
 | Crow 1984, summed-area tables | page | `integral-image` |
 | Förstner & Gülch 1987, fast interest operator | missing | |
 | Bigün & Granlund 1987, linear-symmetry orientation | missing | |
 | Knutsson 1989, local structure tensors (SCIA) | missing | |
 | Perona & Malik 1990, anisotropic diffusion (TPAMI) | missing | |
-| Lindeberg 1994, scale-space theory (book; J. Applied Statistics paper) | missing | |
+| Lindeberg 1994, scale-space theory (book; J. Applied Statistics paper) | registered | |
 | Tomasi & Manduchi 1998, bilateral filter (ICCV) | missing | |
 | Scharr 2000, optimal derivative filters (thesis) | missing | |
 | Buades, Coll, Morel 2005, non-local means (CVPR) | missing | |
@@ -635,8 +635,8 @@ Split in two PRs if it exceeds 10 sources.
 
 | # | Source | Status | Outcome |
 |---|---|---|---|
-| 0a | Lindeberg 1994, J. Applied Statistics scale-space paper | missing | `scale-space` sources |
-| 0a | Burt & Adelson 1983, Laplacian pyramid | missing | `image-pyramid`, stitching |
+| 0a | Lindeberg 1994, J. Applied Statistics scale-space paper | registered | `scale-space` sources |
+| 0a | Burt & Adelson 1983, Laplacian pyramid | registered | `image-pyramid`, stitching |
 | 0a | Förstner & Gülch 1987 | missing | `structure-tensor` |
 | 0a | Bigün & Granlund 1987 | missing | `structure-tensor` |
 | 0a | Knutsson 1989 | missing | `structure-tensor` |
@@ -644,11 +644,11 @@ Split in two PRs if it exceeds 10 sources.
 | 0a | Prewitt 1970 | missing | `image-gradient`, BL-027 peer |
 | 0a | Szeliski 2022 (2nd ed.) | missing | low-level + stitching references |
 | 0a | Hartley & Zisserman 2003; Gonzalez & Woods | missing | book registration; re-source per statement |
-| 0b | Nistér 2004, five-point | missing | `epipolar-geometry`, `pose-estimation`; page |
-| 0b | Schweighofer & Pinz 2006 | missing | `pose-estimation` |
-| 0b | Chen et al. 2017, DeepLabV3 (arXiv 1706.05587) | missing | prose-cited by `pointrend` (BL-010) |
-| 0b | Chen et al. 2018, DeepLabV3+ (arXiv 1802.02611) | missing | prose-cited by `ritm-interactive-segmentation` (BL-016) |
-| 0b | Çiçek et al. 2016, 3D U-Net (arXiv 1606.06650) | missing | `unet-segmentation` reference |
+| 0b | Nistér 2004, five-point | registered | `epipolar-geometry`, `pose-estimation`; page |
+| 0b | Schweighofer & Pinz 2006 | registered | `pose-estimation` |
+| 0b | Chen et al. 2017, DeepLabV3 (arXiv 1706.05587) | note-only | prose-cited by `pointrend` (BL-010) |
+| 0b | Chen et al. 2018, DeepLabV3+ (arXiv 1802.02611) | note-only | prose-cited by `ritm-interactive-segmentation` (BL-016) |
+| 0b | Çiçek et al. 2016, 3D U-Net (arXiv 1606.06650) | note-only | `unet-segmentation` reference |
 | 0b | Isensee et al. 2021, nnU-Net (doi 10.1038/s41592-020-01008-z) | missing | `unet-segmentation` reference |
 | 0b | HRNet TPAMI 2020 | note-only (`wang2020-hrnet-journal`) | already registered — only re-verify `hrnet` against it |
 

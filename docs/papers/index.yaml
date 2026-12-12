@@ -2110,3 +2110,109 @@
   arxiv: "2606.28688"
   pdf: zhang2026-logico.pdf
   cites: []
+
+- id: lindeberg1994-scale-space
+  title: "Scale-space theory: a basic tool for analyzing structures at different scales"
+  authors: ["T. Lindeberg"]
+  authorIds: [A5054396186]
+  year: 1994
+  venue: Journal of Applied Statistics
+  url: http://urn.kb.se/resolve?urn=urn:nbn:se:kth:diva-40216
+  doi: "10.1080/757582976"
+  pdf: lindeberg1994-scale-space.pdf
+  cites:
+  - canny1986-edge
+
+- id: burt1983-laplacian-pyramid
+  title: "The Laplacian Pyramid as a Compact Image Code"
+  authors: ["P. J. Burt", "E. H. Adelson"]
+  authorIds: [A5103477370, A5021989698]
+  year: 1983
+  venue: IEEE Transactions on Communications
+  url: https://doi.org/10.1109/tcom.1983.1095851
+  doi: "10.1109/tcom.1983.1095851"
+  pdf: burt1983-laplacian-pyramid.pdf
+  cites: []
+
+- id: nister2004-five-point
+  title: "An efficient solution to the five-point relative pose problem"
+  authors: ["D. Nistér"]
+  authorIds: [A5022721299]
+  year: 2004
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  url: https://doi.org/10.1109/tpami.2004.17
+  doi: "10.1109/tpami.2004.17"
+  pdf: nister2004-five-point.pdf
+  cites:
+  - longuet-higgins1981-eight-point
+  - fischler1981-ransac
+  - hartley1997-eight-point
+
+- id: schweighofer2006-planar-pose
+  title: "Robust Pose Estimation from a Planar Target"
+  authors: ["G. Schweighofer", "A. J. Pinz"]
+  authorIds: [A5048011872, A5034013413]
+  year: 2006
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  url: https://doi.org/10.1109/tpami.2006.252
+  doi: "10.1109/tpami.2006.252"
+  pdf: schweighofer2006-planar-pose.pdf
+  cites:
+  - fischler1981-ransac
+
+- id: chen2017-deeplabv3
+  title: "Rethinking Atrous Convolution for Semantic Image Segmentation"
+  authors: ["L. Chen", "G. Papandreou", "F. Schroff", "H. Adam"]
+  authorIds: [A5103273466, A5034294456, A5048629871, A5030402556]
+  year: 2017
+  venue: arXiv
+  url: https://arxiv.org/pdf/1706.05587
+  arxiv: "1706.05587"
+  doi: "10.48550/arxiv.1706.05587"
+  pdf: chen2017-deeplabv3.pdf
+  cites:
+  - hinton2015-distillation
+  - ioffe2015-batchnorm
+  - ronneberger2015-unet
+  - long2015-fcn
+  - chen2018-deeplab
+  - lin2017-fpn
+  - he2016-resnet
+  - krizhevsky2012-alexnet
+  - simonyan2014-vgg
+
+- id: chen2018-deeplabv3plus
+  title: "Encoder-Decoder with Atrous Separable Convolution for Semantic Image Segmentation"
+  authors: ["L. Chen", "Y. Zhu", "G. Papandreou", "F. Schroff", "H. Adam"]
+  authorIds: [A5103273466, A5006455453, A5034294456, A5048629871, A5030402556]
+  year: 2018
+  venue: ECCV 2018
+  url: https://arxiv.org/pdf/1802.02611
+  arxiv: "1802.02611"
+  doi: "10.1007/978-3-030-01234-2_49"
+  pdf: chen2018-deeplabv3plus.pdf
+  cites:
+  - chen2017-deeplabv3
+  - ronneberger2015-unet
+  - long2015-fcn
+  - szegedy2015-inception
+  - he2016-resnet
+  - chen2018-deeplab
+  - lin2017-fpn
+  - krizhevsky2012-alexnet
+  - simonyan2014-vgg
+
+- id: cicek2016-3d-unet
+  title: "3D U-Net: Learning Dense Volumetric Segmentation from Sparse Annotation"
+  authors: ["Ö. Çiçek", "A. Abdulkadir", "S. S. Lienkamp", "T. Brox", "O. Ronneberger"]
+  authorIds: [A5083821728, A5074268098, A5041575226, A5070290355, A5045981348]
+  year: 2016
+  venue: MICCAI 2016
+  url: https://arxiv.org/pdf/1606.06650
+  arxiv: "1606.06650"
+  doi: "10.1007/978-3-319-46723-8_49"
+  pdf: cicek2016-3d-unet.pdf
+  cites:
+  - ioffe2015-batchnorm
+  - ronneberger2015-unet
+  - long2015-fcn

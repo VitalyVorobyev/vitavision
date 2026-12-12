@@ -1,0 +1,514 @@
+{
+  "slug": "cicek2016-3d-unet",
+  "kind": "note",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "2e23376e634bd118c4129ce5c036c42f57f23c5a7f57f9e66d94973ae0652d40",
+  "sources": [
+    {
+      "id": "cicek2016-3d-unet",
+      "cacheFile": "docs/papers/.cache/cicek2016-3d-unet.txt",
+      "cacheHash": "5b982eaef56134c4f78b86cd39e7cced8d7d02fee2159c9f0da5f62260269133"
+    },
+    {
+      "id": "cicek2016-3d-unet",
+      "cacheFile": "docs/papers/.cache/cicek2016-3d-unet.html",
+      "cacheHash": "5fda08d2df80afebe42271cb6db0ef28de0827e724530c80da11c8f0c441c554"
+    },
+    {
+      "id": "cicek2016-3d-unet",
+      "cacheFile": "docs/papers/.cache/cicek2016-3d-unet.pdf",
+      "cacheHash": "267ba70094e23ce2655481eec5bca7cea98eb4797390daa94476196a1aa31067"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 55,
+    "derived": 4,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "(a) semi-automated, where the user annotates some slices of a volume and the network densifies the segmentation of that same volume",
+      "sourceQuote": "In a semi-automated setup, the user annotates some slices in the volume to be segmented.",
+      "sourceLocator": "Abstract; Fig. 1(a)",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "(b) fully-automated, where the network is trained on a sparsely annotated set and applied to unseen volumes",
+      "sourceQuote": "Trained on this data set, the network densely segments new volumetric images.",
+      "sourceLocator": "Abstract",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Input: a 132 x 132 x 116 voxel tile with 3 channels (§2)",
+      "sourceQuote": "The input to the network is a 132 × 132 × 116 voxel tile of the image with 3",
+      "sourceLocator": "§2, p.4",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Output: 44 x 44 x 28 voxels (x, y, z) with 3 label channels (§2)",
+      "sourceQuote": "Our output in the final layer is 44×44×28 voxels in x, y, and z directions",
+      "sourceLocator": "§2, p.4",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Evaluated on confocal microscopy of Xenopus kidney, three samples, with channels for lectin, DAPI nuclei and beta-catenin membranes (§3.1)",
+      "sourceQuote": "We have three samples of Xenopus kidney embryos",
+      "sourceLocator": "§3.1",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "replacing every 2D operation with its 3D counterpart: 3D convolutions, 3D max pooling and 3D up-convolutions (§1, Abstract)",
+      "sourceQuote": "3D convolutions, 3D max pooling, and 3D up-convolutional layers",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "an analysis and a synthesis path with four resolution steps each",
+      "sourceQuote": "analysis and a synthesis path each with four resolution steps",
+      "sourceLocator": "§2",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "shortcut connections between equal-resolution layers (§2)",
+      "sourceQuote": "Shortcut connections from layers of equal",
+      "sourceLocator": "§2",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Bottlenecks are avoided by doubling the channel count before max pooling, following Szegedy et al. (§2)",
+      "sourceQuote": "by doubling the number of channels already before max pooling",
+      "sourceLocator": "§2, p.4 (\"Like suggested in [13]\")",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Batch normalization is added before each ReLU (§2)",
+      "sourceQuote": "We also introduce batch normalization",
+      "sourceLocator": "§2, p.4",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "unlabeled voxels (label 3) get weight 0 and so do not contribute to the loss",
+      "sourceQuote": "do not contribute to the loss computation, i.e. have a weight",
+      "sourceLocator": "§3.2",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "class weights balance background against tubule (§2, §3.2)",
+      "sourceQuote": "a balanced influence of tubule and background voxels on the loss",
+      "sourceLocator": "§3.2",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "on-the-fly smooth dense elastic deformation of data and labels plus rotation, scaling and gray-value augmentation (§3.2)",
+      "sourceQuote": "Besides rotation, scaling and gray value augmentation, we apply a smooth dense",
+      "sourceLocator": "§3.2",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "analysis layer = two 3x3x3 convolutions each followed by ReLU, then 2x2x2 max pooling with stride 2",
+      "sourceQuote": "each layer contains two 3 × 3 × 3 convolutions each followed by a rectified",
+      "sourceLocator": "§2",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "synthesis layer = 2x2x2 up-convolution with stride 2, then two 3x3x3 convolutions each followed by ReLU",
+      "sourceQuote": "In the synthesis path, each layer consists of an upconvolution",
+      "sourceLocator": "§2",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "last layer is a 1x1x1 convolution reducing channels to the number of labels (3)",
+      "sourceQuote": "In the last layer a 1×1×1 convolution reduces the number of",
+      "sourceLocator": "§2, p.4",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Total parameters: 19069955 (§2)",
+      "sourceQuote": "has 19069955 parameters in total",
+      "sourceLocator": "§2, p.4",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "C1: \"learns to generate dense volumetric segmentations, but only requires some annotated 2D slices for training\" (§1)",
+      "sourceQuote": "but only requires some annotated 2D slices for training",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "C2: \"by replacing all 2D operations with their 3D counterparts\" (Abstract)",
+      "sourceQuote": "by replacing all 2D operations with their 3D counterparts",
+      "sourceLocator": "Abstract",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "C3: Training from scratch, end-to-end: \"no pre-trained network is required\" (Abstract)",
+      "sourceQuote": "no pre-trained network is required",
+      "sourceLocator": "Abstract",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "C4: (§2: \"Setting the weights of unlabeled pixels to zero makes it possible to learn from only the labelled ones\")",
+      "sourceQuote": "makes it possible to learn from only the labelled ones",
+      "sourceLocator": "§2, p.4",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "C5: Bottleneck avoidance and batch normalization \"for faster convergence\" (§1)",
+      "sourceQuote": "avoid bottlenecks in the network architecture [13] and use batch normalization",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "C6: \"The highlight of the present paper is that it can be trained from scratch on sparsely annotated volumes and can work on arbitrarily large volumes due to its seamless tiling strategy\" (§1.1)",
+      "sourceQuote": "on sparsely annotated volumes and can work on arbitrarily large volumes due",
+      "sourceLocator": "§1.1",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "C7: Open-source Caffe implementation (§1, Conclusion)",
+      "sourceQuote": "The Caffe[5] based network implementation is provided as OpenSource",
+      "sourceLocator": "§1, p.3",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "C8: Average IoU 0.863 in 3-fold cross validation, semi-automated setup (Conclusion; Table 1)",
+      "sourceQuote": "We achieve an average IoU of 0.863 in 3-fold cross validation experiments for",
+      "sourceLocator": "§5; Table 1",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "annotation positions were chosen \"as uniformly as possible in all 3 dimensions\" (§3.1)",
+      "sourceQuote": "annotation slices were sampled as uniformly as possible in all",
+      "sourceLocator": "§3.1",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "for the fully-automated use case \"a representative training data set can be assembled\" (§4.2)",
+      "sourceQuote": "that a representative training data set can be assembled",
+      "sourceLocator": "§4.2",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "The authors attribute the failure on test volume 3 to \"large differences in the data sets\" (§4.2)",
+      "sourceQuote": "that the large differences in the data sets are responsible for this effect",
+      "sourceLocator": "§4.2",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "biomedical structures stay plausible under rigid transforms and slight elastic deformation (§1.1, quoted of the 2D u-net)",
+      "sourceQuote": "slight elastic deformations still yield biologically plausible images",
+      "sourceLocator": "§1.1",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "batch size of one with few samples, so batch statistics are also used at test time (§2)",
+      "sourceQuote": "using the current statistics also at test time works the best",
+      "sourceLocator": "§2, p.4",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Experiments use data down-sampled by a factor of two in each dimension (§3.1)",
+      "sourceQuote": "We ran all our experiments on down-sampled",
+      "sourceLocator": "§3.1",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Fully-automated test volume 3: IoU with BN is 0.554 versus 0.779 without BN; BN was \"counterproductive\" there (§4.2, Table 3); authors' belief (\"We think\")",
+      "sourceQuote": "3 0.779 0.554 0.325",
+      "sourceLocator": "Table 3; §4.2 ('where it was counterproductive. We think')",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "IoU for one slice per orthogonal direction (1,1,1; 2.5% labelled voxels) is 0.331 / 0.483 / 0.475 for S1/S2/S3 (Table 2)",
+      "sourceQuote": "1,1,1 2.5% 0.331 0.483 0.475",
+      "sourceLocator": "Table 2",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "training of \"big 3D networks\" relied on the memory-efficient cuDNN3 convolution implementation (§3.2)",
+      "sourceQuote": "To enable training of big 3D networks we used the memory",
+      "sourceLocator": "§3.2",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "70000 iterations on one NVIDIA TitanX, approximately 3 days (§3.2)",
+      "sourceQuote": "70000 training iterations on an NVIDIA TitanX GPU, which took approximately",
+      "sourceLocator": "§3.2",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Table 2 networks were trained for 10 hours (§4.1)",
+      "sourceQuote": "networks which were trained for 10 hours with batch normalization",
+      "sourceLocator": "§4.1",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "generalisation across volumes recorded under comparable settings (§4)",
+      "sourceQuote": "a large number of images recorded in a comparable setting",
+      "sourceLocator": "§4.2",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "\"We expect that it will be applicable to many other biomedical volumetric segmentation tasks\", Conclusion",
+      "sourceQuote": "We expect that it will be applicable to many other biomedical volumetric",
+      "sourceLocator": "§5",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "pure 2D implementation treating labelled slices as independent images (3D with BN 0.863 versus 2D with BN 0.796 average IoU, Table 1); 0.842 without BN, Table 1",
+      "sourceQuote": "average 0.842 0.863 0.796",
+      "sourceLocator": "Table 1; §4.1 ('treats all labelled slices as independent')",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "0.704 versus 0.547 in Table 3; Table 3 averages 0.723, 0.704, 0.547",
+      "sourceQuote": "average 0.723 0.704 0.547",
+      "sourceLocator": "Table 3",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "relation extended_by unet-segmentation -> 3D U-Net (confidence medium), quote \"The proposed network extends the previous u-net architecture from Ronneberger et al. by replacing all 2D operations with their 3D counterparts.\" (Abstract)",
+      "sourceQuote": "The proposed network extends the previous u-net architecture from Ronneberger et",
+      "sourceLocator": "Abstract; also §1.1 'Our work is based on the 2D u-net [11]'",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "fcn-semantic-segmentation: none (context only), quote \"Up-convolutional architectures like the fully convolutional networks for semantic segmentation [8] and the u-net are still not wide spread and we know of only one attempt to generalize such an architecture to 3D [14].\" (§1.1)",
+      "sourceQuote": "we know of only one attempt to generalize such an architecture to 3D [14]",
+      "sourceLocator": "§1.1",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Tran et al. [14]: none (Rule B), quote \"In this work by Tran et al., the architecture is applied to videos and full annotation is available for training.\" (§1.1)",
+      "sourceQuote": "the architecture is applied to videos and full annotation is available for",
+      "sourceLocator": "§1.1; ref [14]",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Milletari et al. [9]: none, quote \"their method is not end-to-end and only works for compact blob-like structures.\" (§1.1)",
+      "sourceQuote": "their method is not end-to-end and only works for",
+      "sourceLocator": "§1.1; ref [9]",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Kleesiek et al. [6]: none, quote \"their network is not deep and has only one max-pooling after the first convolutions; therefore, it is unable to analyze structures at multiple scales.\" (§1.1)",
+      "sourceQuote": "has only one max-pooling after the first convolutions",
+      "sourceLocator": "§1.1; ref [6]",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "ioffe2015-batchnorm: none (component use), quote \"we avoid bottlenecks in the network architecture [13] and use batch normalization [4] for faster convergence.\" (§1)",
+      "sourceQuote": "Batch normalization: Accelerating deep network training by",
+      "sourceLocator": "§1; ref [4] (Ioffe & Szegedy, CoRR abs/1502.03167, 2015)",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Builds on: [ronneberger2015-unet, ioffe2015-batchnorm]; long2015-fcn is cited only as background (§1.1).",
+      "sourceQuote": "the 2D u-net [11] which won several international segmentation and tracking",
+      "sourceLocator": "§1.1 ('Our work is based on the 2D u-net [11]'); §1 ([13], [4])",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Szegedy et al. [13] (\"Rethinking the inception architecture for computer vision\") is cited for bottleneck avoidance (§2); it is not registered in docs/papers/index.yaml (the registered szegedy2015-inception is a different paper, \"Going deeper with convolutions\").",
+      "sourceQuote": "tion architecture for computer vision. CoRR abs/1512.00567 (2015)",
+      "sourceLocator": "§2 ('Like suggested in [13]'); ref [13]",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "IoU definition: §4.1 (true positives / (true positives + false negatives + false positives))",
+      "sourceQuote": "The IoU is defined as true positives/(true pos-",
+      "sourceLocator": "§4.1",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "77 annotated slices, slice counts per sample (7,5,21), (6,7,12), (4,5,10)",
+      "sourceQuote": "(7, 5, 21), (6, 7, 12), and (4, 5, 10) for sample 1, 2, and 3, respectively",
+      "sourceLocator": "§3.1; §4.1 ('all 77 manually annotated slices')",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "augmentation (normal distribution std 4, grid spacing 32 voxels, B-spline)",
+      "sourceQuote": "random vectors from a normal distribution with standard deviation of 4 in a",
+      "sourceLocator": "§3.2",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Receptive field 155 x 155 x 180 micrometres per voxel, voxel size 1.76x1.76x2.04 micrometres: §2.",
+      "sourceQuote": "field becomes 155 × 155 × 180µm3 for each voxel in the predicted segmentation",
+      "sourceLocator": "§2, p.4",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Table 1 averages 0.842, 0.863, 0.796",
+      "sourceQuote": "average 0.842 0.863 0.796",
+      "sourceLocator": "Table 1",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Averaged over the three fully-automated test volumes, batch normalization lowers IoU: 0.704 with BN versus 0.723 without (Table 3).",
+      "sourceQuote": "average 0.723 0.704 0.547",
+      "sourceLocator": "Table 3",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Every IoU value is measured only on held-out annotated 2D slices, never on dense 3D ground truth.",
+      "sourceQuote": "Union (IoU) is used as accuracy measure to compare dropped out ground truth",
+      "sourceLocator": "§4.1; §4.2 ('over all annotated 2D slices of the left out volume'); Table 2 ('slices not used in any setup')",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c018",
+      "claim": "The paper gives no equations.",
+      "sourceQuote": "The IoU is defined as true positives/(true pos-",
+      "sourceLocator": "§4.1",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true,
+      "note": "Checked full text: no displayed or numbered equations; the only formula (IoU) is given in prose. Correct."
+    },
+    {
+      "id": "c025",
+      "claim": "The tiling strategy is not described elsewhere; the only related detail is that the network maps a 132 x 132 x 116 voxel input tile to a 44 x 44 x 28 voxel output (§2).",
+      "sourceQuote": "The input to the network is a 132 × 132 × 116 voxel tile of the image with 3",
+      "sourceLocator": "§2, p.4",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true,
+      "note": "Checked full text: the tiling procedure is never described; the §2 tile sizes are correctly stated."
+    },
+    {
+      "id": "c039",
+      "claim": "Precision, dtype and conditioning: not discussed; the only solver detail is Caffe SGD with cuDNN3 convolutions, and no learning rate, momentum or class-weight values are given (§3.2).",
+      "sourceQuote": "We use the stochastic gradient descent solver of the Caffe [5] framework",
+      "sourceLocator": "§3.2",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true,
+      "note": "Checked full text: none of precision, dtype, conditioning, learning rate, momentum or class-weight values appear; §3.2 names only Caffe SGD and cuDNN3. Correct."
+    },
+    {
+      "id": "c041",
+      "claim": "Don't use when: training volumes are few and heterogeneous (fully-automated Table 3, volume 3)",
+      "sourceQuote": "The typical use case for the fully-automated segmentation will work on much larger",
+      "sourceLocator": "§4.2",
+      "sourceId": "cicek2016-3d-unet",
+      "quoteVerified": true,
+      "note": "Reasonable inference from §4.2 (trained on two volumes; BN degraded on volume 3; authors expect larger sample sizes). Not a paper-stated contraindication; the note's wording is acceptable as an inference."
+    }
+  ],
+  "findings": [],
+  "omissions": []
+}

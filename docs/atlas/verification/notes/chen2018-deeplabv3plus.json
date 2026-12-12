@@ -1,0 +1,625 @@
+{
+  "slug": "chen2018-deeplabv3plus",
+  "kind": "note",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "282c871b6cd466d18a69198a177aa2259e93e2d25b643aad2bb06a6579fbc065",
+  "sources": [
+    {
+      "id": "chen2018-deeplabv3plus",
+      "cacheFile": "docs/papers/.cache/chen2018-deeplabv3plus.txt",
+      "cacheHash": "5be9198e9640909d571f6319660715e8f50d0af7d9587f8a250ef6ef9a0d1113"
+    },
+    {
+      "id": "chen2018-deeplabv3plus",
+      "cacheFile": "docs/papers/.cache/chen2018-deeplabv3plus.html",
+      "cacheHash": "01667fa37bb699e6cde6a082220d02704a40a14c3bd55646252666a574261b80"
+    },
+    {
+      "id": "chen2018-deeplabv3plus",
+      "cacheFile": "docs/papers/.cache/chen2018-deeplabv3plus.pdf",
+      "cacheHash": "6d266d4f88f6314c423c9e0156b3a0969068d1d9991228ce3d7de5b16540a2d3"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 70,
+    "derived": 3,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "PASCAL VOC 2012 (20 foreground classes plus background; 1,464 train / 1,449 val / 1,456 test images, 10,582 trainaug; metric mIOU over 21 classes)",
+      "sourceQuote": "1, 456 (test) pixel-level annotated images",
+      "sourceLocator": "Sec. 4, p. 7",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Cityscapes (5000 finely annotated images: 2975 / 500 / 1525 for train / val / test, plus about 20000 coarsely annotated images)",
+      "sourceQuote": "(2975, 500, and 1525 for the training, validation, and test sets respectively) and",
+      "sourceLocator": "Sec. 4.5",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "output is a dense label map, with a model output stride of 4 (Sec. 4.1)",
+      "sourceQuote": "We do not pursue further denser output feature map",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "The backbone is initialised from ImageNet-1k pretraining (ResNet-101 or a modified Xception) (Sec. 4).",
+      "sourceQuote": "Xception [26,31] to extract dense feature maps by atrous convolution.",
+      "sourceLocator": "Sec. 4, first paragraph",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "The encoder output (256 channels, normally at output stride 16)",
+      "sourceQuote": "output feature map contains 256 channels and rich semantic information",
+      "sourceLocator": "Sec. 3.1, DeepLabv3 as encoder / Proposed decoder",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "bilinearly upsampled by 4, concatenated with low-level backbone features of the same spatial resolution (Conv2 before striding in ResNet-101) reduced by a 1x1 convolution, refined by a few 3x3 convolutions, then bilinearly upsampled by 4 again",
+      "sourceQuote": "factor of 4 and then concatenated with the corresponding low-level features [73]",
+      "sourceLocator": "Sec. 3.1, Proposed decoder",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "The selected configuration is [1x1, 48] channel reduction followed by two [3x3, 256] convolutions on Conv2 only (Sec. 4.1, Tables 1-2).",
+      "sourceQuote": "We thus adopt [1 × 1, 48] for channel reduction.",
+      "sourceLocator": "Sec. 4.1; Table 2 (PDF p. 9)",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "atrous separable convolution is used in ASPP and the decoder, cutting Multiply-Adds by 33% to 41% at similar mIOU (Sec. 4.3, Table 5); the Xception backbone is also modified (Sec. 3.2, Fig. 4).",
+      "sourceQuote": "the computation complexity in terms of Multiply-Adds is significantly reduced by 33% to 41%, while similar mIOU performance is obtained",
+      "sourceLocator": "Sec. 4.3, Using depthwise separable convolution; Table 5 third block",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Equation (Eq. 1, Sec. 3.1), stated for two-dimensional signals (i and k are 2-D index vectors, bold in the paper): y[i] = sum_k x[i + r k] w[k]",
+      "sourceQuote": "In the case of two-dimensional signals, for each location",
+      "sourceLocator": "Sec. 3.1, Eq. 1 (ar5iv TeX: \\boldsymbol{y}[\\boldsymbol{i}]=\\sum_{\\boldsymbol{k}}\\boldsymbol{x}[\\boldsymbol{i}+r\\cdot\\boldsymbol{k}]\\boldsymbol{w}[\\boldsymbol{k}])",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Standard convolution is the case r = 1 (Sec. 3.1).",
+      "sourceQuote": "convolution is a special case in which rate r = 1",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Output stride definition; classification OS 32; segmentation 16 (or 8) by removing striding in the last one (or two) blocks; rate 2 and rate 4 for the last two blocks at OS 8",
+      "sourceQuote": "ingly (e.g., we apply rate = 2 and rate = 4 to the last two blocks respectively",
+      "sourceLocator": "Sec. 3.1, DeepLabv3 as encoder",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Modified Aligned Xception: (1) deeper, entry flow unmodified; (2) all max pooling replaced by strided depthwise separable convolution; (3) extra BN and ReLU after each 3x3 depthwise conv, as in MobileNet",
+      "sourceQuote": "all max pooling operations are replaced by depthwise separable",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Fig. 4 shows the middle flow repeated 16 times, with 728-channel 3x3 separable convolutions.",
+      "sourceQuote": "Repeat 16 times",
+      "sourceLocator": "Fig. 4 (middle flow: Sep Conv 728, 3x3 x3)",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Naive decoder (bilinear x16) DeepLabv3, ResNet-101, OS 16: 77.21% VOC val; 1.2% better than not using this naive decoder during training",
+      "sourceQuote": "better than not using this naive decoder during training",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Table 1: 8 / 16 / 32 / 48 / 64 channels give 77.61 / 77.92 / 78.16 / 78.21 / 77.94",
+      "sourceQuote": "mIOU 77.61% 77.92% 78.16% 78.21% 77.94%",
+      "sourceLocator": "Table 1",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Table 2: [3x3,256] 78.21; x2 78.85; x3 78.02; [3x3,128] 77.25; [1x1,256] 78.07; Conv2+Conv3 [3x3,256] 78.61 (check-mark columns lost ... ?)",
+      "sourceQuote": "[3 × 3, 256] × 2 78.85%",
+      "sourceLocator": "Table 2, PDF p. 9",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "ResNet-101, train OS 16: eval OS 16 77.21% (81.02B) without decoder, 78.85% (101.28B) with; eval OS 8 78.51% (276.18B) without, 79.35% (297.92B) with (Table 3)",
+      "sourceQuote": "16 16 X 78.85% 101.28B",
+      "sourceLocator": "Table 3, PDF p. 9",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Train OS 32 with decoder, eval OS 32: 77.37% (74.20B), versus 75.43% (52.43B) without decoder (Table 3)",
+      "sourceQuote": "32 32 X 77.37% 74.20B",
+      "sourceLocator": "Table 3, PDF p. 9",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "ImageNet-1K val: reproduced ResNet-101 22.40% / 6.02%; modified Xception 20.19% / 5.17% (Table 4)",
+      "sourceQuote": "Modified Xception 20.19% 5.17%",
+      "sourceLocator": "Table 4",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Omitting the extra BN+ReLU after depthwise convs costs 0.75% Top-1 and 0.29% Top-5 (Sec. 4.3)",
+      "sourceQuote": "0.75% and 0.29% performance degradation for Top1 and Top5 accuracy when",
+      "sourceLocator": "Sec. 4.3, ImageNet pretraining",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Xception, train/eval OS 16: no decoder 79.17% (68.00B); with decoder 79.93% (89.76B); with decoder and separable convolution 79.79% (54.17B) (Table 5; flag-column alignment ... uncertain ?)",
+      "sourceQuote": "16 16 X X 79.79% 54.17B",
+      "sourceLocator": "Table 5, PDF p. 12",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "separable convolution cuts Multiply-Adds \"by 33% to 41%\" at similar mIOU (Sec. 4.3)",
+      "sourceQuote": "the computation complexity in terms of Multiply-Adds is significantly reduced by 33% to 41%, while similar mIOU performance is obtained",
+      "sourceLocator": "Sec. 4.3",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Pretraining on COCO gives \"about extra 2%\", JFT \"extra 0.8% to 1%\" (Sec. 4.3)",
+      "sourceQuote": "which yields about extra 2% improvement for all different inference strategies",
+      "sourceLocator": "Sec. 4.3, Pretraining on COCO / JFT",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Best VOC val row in Table 5: 84.56% (3055.35B) at eval OS 8 with MS, Flip, SC, COCO, JFT (column assignment of the final rows uncertain ?)",
+      "sourceQuote": "16 8 X X X X X X 84.56% 3055.35B",
+      "sourceLocator": "Table 5 last row, PDF p. 12",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "VOC test: DeepLabv3+ (Xception) 87.8%; (Xception-JFT) 89.0%; DeepLabv3 85.7, DeepLabv3-JFT 86.9, PSPNet 85.4 (Table 6)",
+      "sourceQuote": "DeepLabv3+ (Xception-JFT) 89.0",
+      "sourceLocator": "Table 6",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Trimap: improvement of 4.8% (ResNet-101) and 5.4% (Xception) at the smallest trimap width relative to bilinear upsampling (Sec. 4.4, Fig. 5)",
+      "sourceQuote": "We have observed 4.8% and 5.4% mIOU improvement for ResNet-101 and Xception respectively",
+      "sourceLocator": "Sec. 4.4",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Cityscapes val: X-65 + ASPP + image-level 77.33%; with decoder 78.79% (+1.46); removing image-level 79.14%; X-71 79.55% (Table 7a)",
+      "sourceQuote": "Adding the proposed decoder module significantly improves the performance to 78.79% (1.46% improvement)",
+      "sourceLocator": "Sec. 4.5; Table 7a, PDF p. 14",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Cityscapes test with coarse data: DeepLabv3+ 82.1, DeepLabv3 81.3, PSPNet 81.2, ResNet-38 80.6, Mapillary 82.0 (Table 7b)",
+      "sourceQuote": "DeepLabv3+ X 82.1",
+      "sourceLocator": "Table 7b, PDF p. 14",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "C1 quote",
+      "sourceQuote": "We propose a novel encoder-decoder structure which employs DeepLabv3 as a powerful encoder module and a simple yet effective decoder module.",
+      "sourceLocator": "Sec. 1, contributions",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "C2 quote",
+      "sourceQuote": "In our structure, one can arbitrarily control the resolution of extracted encoder features by atrous convolution to trade-off precision and runtime, which is not possible with existing encoder-decoder models.",
+      "sourceLocator": "Sec. 1, contributions",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "C3 quote",
+      "sourceQuote": "We adapt the Xception model for the segmentation task and apply depthwise separable convolution to both ASPP module and decoder module, resulting in a faster and stronger encoder-decoder network.",
+      "sourceLocator": "Sec. 1, contributions",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "C4 quote",
+      "sourceQuote": "Our proposed model attains a new state-of-art performance on PASCAL VOC 2012 and Cityscapes datasets. We also provide detailed analysis of design choices and model variants.",
+      "sourceLocator": "Sec. 1, contributions",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "C5 quote and URL",
+      "sourceQuote": "We make our Tensorflow-based implementation of the proposed model publicly available",
+      "sourceLocator": "Sec. 1, contributions; Abstract",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Hard: ImageNet-1k pretrained ResNet-101 or modified Xception pretrained under a protocol like [26] (Sec. 4, Sec. 4.3)",
+      "sourceQuote": "with similar training protocol in [26]",
+      "sourceLocator": "Sec. 4.3, ImageNet pretraining",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Soft: OS 16 is \"the best trade-off between speed and accuracy\"; OS 8 marginal gain at extra cost",
+      "sourceQuote": "for the encoder module strikes the best trade-off between speed and accuracy",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Soft: DeepLabv3 protocol: poly LR, initial 0.007, crop 513x513, BN fine-tuning when OS = 16, random scale augmentation, end-to-end",
+      "sourceQuote": "same initial learning rate 0.007), crop size 513 × 513,",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Soft: benchmark results assume extra data (COCO, JFT-300M) and frozen BN with OS 8 for the best test numbers",
+      "sourceQuote": "with output stride = 8 and frozen batch normalization parameters",
+      "sourceLocator": "Sec. 4.3, Test set results",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "denser outputs were not pursued \"given the limited GPU resources\"",
+      "sourceQuote": "given the limited GPU resources",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "\"difficulty in segmenting (a) sofa vs. chair, (b) heavily occluded objects, and (c) objects with rare view\" (Sec. 4.3, Fig. 6 last row)",
+      "sourceQuote": "in segmenting (a) sofa vs. chair, (b) heavily occluded objects, and (c) objects",
+      "sourceLocator": "Sec. 4.3, Failure mode",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "ResNet-101: OS 16 dilates the last 3 residual blocks (9 layers); OS 8 affects 26 residual blocks (78 layers)",
+      "sourceQuote": "features within the last 3 residual blocks (9 layers) have to be dilated",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Multiply-Adds at OS 8 with multi-scale and flip inference reach 5247.07B for ResNet-101 (Table 3)",
+      "sourceQuote": "16 8 X X X 80.57% 5247.07B",
+      "sourceLocator": "Table 3",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "OS 32 training \"always about 1% to 1.5% below\" the OS 16 training case (Sec. 4.2)",
+      "sourceQuote": "However, the performance is always about 1% to 1.5% below the case in which",
+      "sourceLocator": "Sec. 4.2, Coarser feature maps",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "The multi-grid method did not help: \"does not improve the performance\" (Sec. 4.3)",
+      "sourceQuote": "employ the multi-grid method [77,78,23], which we found does not improve the",
+      "sourceLocator": "Sec. 4.3, Baseline",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "On Cityscapes removing the image-level feature raised val mIOU from 78.79% to 79.14%, with the paper's VOC interpretation",
+      "sourceQuote": "removing the augmented image-level feature improves the performance to 79.14%",
+      "sourceLocator": "Sec. 4.5",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Adding a Conv3 skip (U-Net/SegNet-like) gave no gain: \"we have not observed significant improvement\" (Sec. 4.1; Table 2: 78.61% with Conv2+Conv3 vs 78.85% with Conv2 only).",
+      "sourceQuote": "However, we have not observed significant improvement.",
+      "sourceLocator": "Sec. 4.1; Table 2 last row",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "BN fine-tuned when OS = 16; frozen BN at OS 8 for test-set model; BN also in decoder",
+      "sourceQuote": "normalization parameters in the proposed decoder module",
+      "sourceLocator": "Sec. 4; Sec. 4.3",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "low-level features reduced from \"256 or 512\" channels to 48 so they do not outweigh the encoder features (only 256 channels); Table 1 78.21% at 48 vs 77.61% at 8",
+      "sourceQuote": "may outweigh the importance of the rich encoder features (only 256 channels in",
+      "sourceLocator": "Sec. 3.1; Table 1",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "decoder gain about 0.8% with Xception at eval OS 16, less at eval OS 8",
+      "sourceQuote": "decoder brings about 0.8% improvement when using eval output stride = 16 for",
+      "sourceLocator": "Sec. 4.3, Adding decoder",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Batch size, optimizer and iteration counts are deferred to DeepLabv3 [23] (\"refer the interested readers to [23]\")",
+      "sourceQuote": "We follow the same training protocol as in [23] and refer the interested readers",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Xception ImageNet pretraining: Nesterov momentum 0.9, LR 0.05, decay 0.94 every 2 epochs, weight decay 4e-5, 50 GPUs async, batch 32 per GPU, 299x299",
+      "sourceQuote": "adopt Nesterov momentum optimizer with momentum = 0.9, initial learning",
+      "sourceLocator": "Sec. 4.3, ImageNet pretraining",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "about 20B extra Multiply-Adds for ResNet-101 decoder (Sec. 4.2)",
+      "sourceQuote": "at the cost of about 20B extra computation overhead",
+      "sourceLocator": "Sec. 4.2, Adding decoder",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "cheapest evaluated settings: ResNet-101 train/eval OS 32 without decoder, 52.43B at 75.43% (Table 3); Xception with decoder and SC at train/eval OS 16, 54.17B at 79.79% (Table 5); cheapest ResNet-101 decoder setting train/eval OS 32, 74.20B",
+      "sourceQuote": "32 32 75.43% 52.43B",
+      "sourceLocator": "Table 3; Table 5 (54.17B row)",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Compared against: DeepLabv3, DeepLabv3-JFT, PSPNet, Deep Layer Cascade, TuSimple, Large Kernel Matters, Multipath-RefineNet, ResNet-38, IDW-CNN, CASIA IVA SDN, DIS (Table 6); ResNet-38, PSPNet, Mapillary, DeepLabv3 (Table 7b)",
+      "sourceQuote": "CASIA IVA SDN [63] 86.6",
+      "sourceLocator": "Table 6; Table 7b",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "relation extended_by chen2017-deeplabv3 (confidence high); quote \"our proposed model, DeepLabv3+, extends DeepLabv3 by adding a simple yet effective decoder module to refine the segmentation results especially along object boundaries\" (Abstract; Sec. 1)",
+      "sourceQuote": "our proposed model, DeepLabv3+, extends DeepLabv3 by adding a simple yet effective decoder module to refine the segmentation results especially along object boundaries",
+      "sourceLocator": "Abstract",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "relation extended_by deeplab-semantic-segmentation (confidence medium); the paper attributes ASPP jointly to DeepLab [39,23] (Sec. 2) and to DeepLabv3 [23] (Sec. 1), without saying which introduced it",
+      "sourceQuote": "Spatial pyramid pooling: Models, such as PSPNet [24] or DeepLab [39,23],",
+      "sourceLocator": "Sec. 2; Sec. 1",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "relation compared_with unet-segmentation (confidence low); quotes from Sec. 4.1 and Sec. 1",
+      "sourceQuote": "The whole decoding procedure is then similar to the U-Net/SegNet design [21,22].",
+      "sourceLocator": "Sec. 4.1; Sec. 1",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "fcn-semantic-segmentation: background citation, no relation",
+      "sourceQuote": "Models based on Fully Convolutional Networks (FCNs) [8,11] have demonstrated",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "relation feeds_into resnet (confidence medium); quote Sec. 4",
+      "sourceQuote": "We employ ImageNet-1k [74] pretrained ResNet-101 [25] or modified aligned",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Xception [26] / MSRA aligned Xception [31]: no registered paper id",
+      "sourceQuote": "we explore the Xception model [26], similar",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "PSPNet [24]: quote Sec. 1, Table 6 85.4, Table 7b 81.2",
+      "sourceQuote": "PSPNet [24] 85.4",
+      "sourceLocator": "Sec. 1; Table 6; Table 7b",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "MobileNet [29] is MobileNet v1 (arXiv 1704.04861); quote Sec. 3.2",
+      "sourceQuote": "mobile vision applications. arXiv:1704.04861 (2017)",
+      "sourceLocator": "Reference 29; Sec. 3.2",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "FPN [54] cited in a list for object detection (Sec. 2)",
+      "sourceQuote": "Feature pyramid networks for object detection",
+      "sourceLocator": "Sec. 2; Reference 54",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Builds on: nine ids (the `cites:` list in docs/papers/index.yaml plus chen2017-deeplabv3, which the paper cites as [23] but the index list omits)",
+      "sourceQuote": "23. Chen, L.C., Papandreou, G., Schroff, F., Adam, H.: Rethinking atrous convolution",
+      "sourceLocator": "Reference 23",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Refutes / supersedes: none stated; empirical improvement over DeepLabv3 and PSPNet (Table 6, Table 7b)",
+      "sourceQuote": "setting a new state-of-art performance on Cityscapes",
+      "sourceLocator": "Sec. 4.5; Table 6; Table 7b",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "This paper's Table 7(a) reports X-71 at 79.55% on Cityscapes val (fine train set); Multiply-Adds reported only for VOC (Tables 3, 5)",
+      "sourceQuote": "Table 7. (a) DeepLabv3+ on the Cityscapes val set when trained with train fine set.",
+      "sourceLocator": "Table 7a",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Source file read: pdftotext, arXiv v3, 22 Aug 2018",
+      "sourceQuote": "arXiv:1802.02611v3 [cs.CV] 22 Aug 2018",
+      "sourceLocator": "p. 1",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Motivation: dilating dense features is expensive; encoder-decoder gives sharp boundaries without dilation (Sec. 1)",
+      "sourceQuote": "encoder-decoder models [21,22] lend themselves to faster computation (since no",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Chollet's Xception, MobileNet [29] and MSRA aligned Xception [31] are cited in the paper but have no registered id ?",
+      "sourceQuote": "mobile vision applications. arXiv:1704.04861 (2017)",
+      "sourceLocator": "References 26, 29, 31",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "X-71 adds layers to the entry flow, as MSRA [31] did, unlike the X-65 backbone of Sec. 3.2",
+      "sourceQuote": "to increase more layers in the entry flow in the Xception [26], the same as what [31] did",
+      "sourceLocator": "Sec. 4.5",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "trimap gains measured at train OS = eval OS = 16, VOC val",
+      "sourceQuote": "when employing train output stride = eval output stride = 16",
+      "sourceLocator": "Fig. 5 caption; Sec. 4.4 (val set)",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c035",
+      "claim": "Hard: the backbone exposes a low-level feature map at 1/4 resolution (Conv2 before striding for ResNet-101) to feed the decoder",
+      "sourceQuote": "from the network backbone that have the same spatial resolution (e.g., Conv2",
+      "sourceLocator": "Sec. 3.1, Proposed decoder",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true,
+      "note": "Encoder at OS 16 upsampled by 4 gives OS 4; the low-level features have the same spatial resolution, hence 1/4. Correct."
+    },
+    {
+      "id": "c047",
+      "claim": "No cross-domain or robustness analysis is reported; evaluation is limited to PASCAL VOC 2012 and Cityscapes (Sec. 4, Sec. 4.5).",
+      "sourceQuote": "The proposed models are evaluated on the PASCAL VOC 2012 semantic",
+      "sourceLocator": "Sec. 4; Sec. 4.5",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true,
+      "note": "Full read: only VOC 2012 and Cityscapes are evaluated; absence confirmed."
+    },
+    {
+      "id": "c051",
+      "claim": "Floating-point precision, normalisation constants and input preprocessing are not discussed in the paper; the only stated input handling is 513x513 crops and random scale augmentation (Sec. 4).",
+      "sourceQuote": "random scale data augmentation during training",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "chen2018-deeplabv3plus",
+      "quoteVerified": true,
+      "note": "Full read: absence confirmed; crop 513x513 and random scale augmentation are the only input handling stated."
+    }
+  ],
+  "findings": [],
+  "omissions": []
+}

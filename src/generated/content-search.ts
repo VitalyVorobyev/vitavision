@@ -4810,7 +4810,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/authors/A5045981348",
     "type": "author",
     "title": "Olaf Ronneberger",
-    "summary": "1 paper",
+    "summary": "2 papers",
     "tags": [],
     "headings": []
   },
@@ -4828,7 +4828,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/authors/A5070290355",
     "type": "author",
     "title": "Thomas Brox",
-    "summary": "3 papers",
+    "summary": "4 papers",
     "tags": [],
     "headings": []
   },
@@ -4837,7 +4837,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/authors/A5103273466",
     "type": "author",
     "title": "Liang-Chieh Chen",
-    "summary": "3 papers",
+    "summary": "5 papers",
     "tags": [],
     "headings": []
   },
@@ -4846,7 +4846,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/authors/A5034294456",
     "type": "author",
     "title": "George Papandreou",
-    "summary": "1 paper",
+    "summary": "3 papers",
     "tags": [],
     "headings": []
   },
@@ -6367,7 +6367,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/authors/A5006455453",
     "type": "author",
     "title": "Yukun Zhu",
-    "summary": "1 paper",
+    "summary": "2 papers",
     "tags": [],
     "headings": []
   },
@@ -6385,7 +6385,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/authors/A5030402556",
     "type": "author",
     "title": "Hartwig Adam",
-    "summary": "1 paper",
+    "summary": "3 papers",
     "tags": [],
     "headings": []
   },
@@ -8266,6 +8266,96 @@ export const searchRecords: SearchRecord[] = [
     "path": "/authors/A5085431435",
     "type": "author",
     "title": "Xiuzhuang Zhou",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5054396186",
+    "path": "/authors/A5054396186",
+    "type": "author",
+    "title": "Tony Lindeberg",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5103477370",
+    "path": "/authors/A5103477370",
+    "type": "author",
+    "title": "Peter J. Burt",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5021989698",
+    "path": "/authors/A5021989698",
+    "type": "author",
+    "title": "Edward H. Adelson",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5022721299",
+    "path": "/authors/A5022721299",
+    "type": "author",
+    "title": "D. Nistér",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5048011872",
+    "path": "/authors/A5048011872",
+    "type": "author",
+    "title": "Gerald Schweighofer",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5034013413",
+    "path": "/authors/A5034013413",
+    "type": "author",
+    "title": "Axel J. Pinz",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5048629871",
+    "path": "/authors/A5048629871",
+    "type": "author",
+    "title": "Florian Schroff",
+    "summary": "2 papers",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5083821728",
+    "path": "/authors/A5083821728",
+    "type": "author",
+    "title": "Özgün Çiçek",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5074268098",
+    "path": "/authors/A5074268098",
+    "type": "author",
+    "title": "Ahmed Abdulkadir",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5041575226",
+    "path": "/authors/A5041575226",
+    "type": "author",
+    "title": "Soeren S. Lienkamp",
     "summary": "1 paper",
     "tags": [],
     "headings": []
@@ -11320,5 +11410,128 @@ export const searchRecords: SearchRecord[] = [
       "X. Zhou"
     ],
     "venue": "ECCV 2026"
+  },
+  {
+    "slug": "paper:lindeberg1994-scale-space",
+    "path": "/papers/lindeberg1994-scale-space",
+    "type": "paper",
+    "title": "Scale-space theory: a basic tool for analyzing structures at different scales",
+    "summary": "Journal of Applied Statistics 1994",
+    "tags": [
+      "scale",
+      "space"
+    ],
+    "headings": [],
+    "authors": [
+      "T. Lindeberg"
+    ],
+    "venue": "Journal of Applied Statistics"
+  },
+  {
+    "slug": "paper:burt1983-laplacian-pyramid",
+    "path": "/papers/burt1983-laplacian-pyramid",
+    "type": "paper",
+    "title": "The Laplacian Pyramid as a Compact Image Code",
+    "summary": "IEEE Transactions on Communications 1983",
+    "tags": [
+      "laplacian",
+      "pyramid"
+    ],
+    "headings": [],
+    "authors": [
+      "P. J. Burt",
+      "E. H. Adelson"
+    ],
+    "venue": "IEEE Transactions on Communications"
+  },
+  {
+    "slug": "paper:nister2004-five-point",
+    "path": "/papers/nister2004-five-point",
+    "type": "paper",
+    "title": "An efficient solution to the five-point relative pose problem",
+    "summary": "IEEE Transactions on Pattern Analysis and Machine Intelligence 2004",
+    "tags": [
+      "five",
+      "point"
+    ],
+    "headings": [],
+    "authors": [
+      "D. Nistér"
+    ],
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence"
+  },
+  {
+    "slug": "paper:schweighofer2006-planar-pose",
+    "path": "/papers/schweighofer2006-planar-pose",
+    "type": "paper",
+    "title": "Robust Pose Estimation from a Planar Target",
+    "summary": "IEEE Transactions on Pattern Analysis and Machine Intelligence 2006",
+    "tags": [
+      "planar",
+      "pose"
+    ],
+    "headings": [],
+    "authors": [
+      "G. Schweighofer",
+      "A. J. Pinz"
+    ],
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence"
+  },
+  {
+    "slug": "paper:chen2017-deeplabv3",
+    "path": "/papers/chen2017-deeplabv3",
+    "type": "paper",
+    "title": "Rethinking Atrous Convolution for Semantic Image Segmentation",
+    "summary": "arXiv 2017",
+    "tags": [
+      "deeplabv3"
+    ],
+    "headings": [],
+    "authors": [
+      "L. Chen",
+      "G. Papandreou",
+      "F. Schroff",
+      "H. Adam"
+    ],
+    "venue": "arXiv"
+  },
+  {
+    "slug": "paper:chen2018-deeplabv3plus",
+    "path": "/papers/chen2018-deeplabv3plus",
+    "type": "paper",
+    "title": "Encoder-Decoder with Atrous Separable Convolution for Semantic Image Segmentation",
+    "summary": "ECCV 2018",
+    "tags": [
+      "deeplabv3plus"
+    ],
+    "headings": [],
+    "authors": [
+      "L. Chen",
+      "Y. Zhu",
+      "G. Papandreou",
+      "F. Schroff",
+      "H. Adam"
+    ],
+    "venue": "ECCV 2018"
+  },
+  {
+    "slug": "paper:cicek2016-3d-unet",
+    "path": "/papers/cicek2016-3d-unet",
+    "type": "paper",
+    "title": "3D U-Net: Learning Dense Volumetric Segmentation from Sparse Annotation",
+    "summary": "MICCAI 2016",
+    "tags": [
+      "3d",
+      "unet"
+    ],
+    "headings": [],
+    "authors": [
+      "Ö. Çiçek",
+      "A. Abdulkadir",
+      "S. S. Lienkamp",
+      "T. Brox",
+      "O. Ronneberger"
+    ],
+    "venue": "MICCAI 2016"
   }
 ];

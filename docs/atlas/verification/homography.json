@@ -3,7 +3,7 @@
   "kind": "concept",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "e63a908b47415853b7d669d9c7b12a990a144a8244c497574efd70917a05173f",
+  "pageHash": "a52ced4716f56253f1472b8338ac7858b0e8418b29282965146f7149938a23f4",
   "sources": [
     {
       "id": "hartley1997-eight-point",
@@ -32,10 +32,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 14,
-    "derived": 8,
-    "mismatch": 4,
-    "not-in-source": 17,
+    "match": 22,
+    "derived": 12,
+    "mismatch": 0,
+    "not-in-source": 9,
     "unverifiable": 0
   },
   "matches": [
@@ -60,6 +60,14 @@
       "claim": "Physical situation 1: two cameras view the same planar surface; the projection onto each image is a homography of the plane.",
       "sourceQuote": "Therefore, a model point M and its image m is related by a",
       "sourceLocator": "Sect. 2.2, eq. (2)",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "DLT rows [-x,-y,-1,0,0,0,x'x,x'y,x'; 0,0,0,-x,-y,-1,y'x,y'y,y'] h = 0 with h = (h11,h12,h13,h21,...,h33)^T (row-major stacking).",
+      "sourceQuote": "Let x = [h̄T1 , h̄T2 , h̄T3 ]T . Then equation (2) can be rewritten as",
+      "sourceLocator": "Appendix A",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
@@ -96,11 +104,51 @@
       "quoteVerified": true
     },
     {
+      "id": "c020",
+      "claim": "Hartley measured the condition number of the linear system dropping by about 10^8 with normalization (in the fundamental-matrix case).",
+      "sourceQuote": "improvement is approximately 108",
+      "sourceLocator": "Graph 1 caption (PDF p.7); 10^8 in the PDF",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Without normalization the design matrix is badly conditioned, leading to large numerical errors in the recovered H.",
+      "sourceQuote": "This makes L poorly conditioned numerically.",
+      "sourceLocator": "Appendix A",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
       "id": "c025",
       "claim": "Fixing ||H||_F = 1 or H33 = 1 removes the scale ambiguity.",
       "sourceQuote": "An alternative is to set F",
       "sourceLocator": "Sect. 2, footnote 1 ('...F33 = 1 and solving a linear least squares minimization problem')",
       "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "When one point set is exact, the meaningful refinement cost is the one-image error sum_i d(x'_i, H x_i)^2 (Zhang App. A); the symmetric transfer error is an option when both sets are noisy.",
+      "sourceQuote": "the maximum likelihood estimation of H is obtained by minimizing",
+      "sourceLocator": "Appendix A",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Zhang Sect. 3.2 refines all intrinsic and extrinsic parameters jointly by reprojection error.",
+      "sourceQuote": "The maximum likelihood estimate can be obtained by minimizing the following functional:",
+      "sourceLocator": "Sect. 3.2, eq. (10)",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "H = lambda K [r1 r2 t]; r1 = lambda K^{-1} h1, r2 = lambda K^{-1} h2, r3 = r1 x r2, t = lambda K^{-1} h3, with lambda = 1/||K^{-1} h1|| (reciprocal of the scale in H = lambda K[...]).",
+      "sourceQuote": "with λ = 1/kA−1 h1 k = 1/kA−1 h2 k",
+      "sourceLocator": "Sect. 3.1",
+      "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
@@ -121,7 +169,7 @@
     },
     {
       "id": "c036",
-      "claim": "The homography is the primitive underlying planar calibration; every time a calibration target is flat, the mapping from its surface to the image is a homography.",
+      "claim": "Every time a calibration target is flat, the mapping from its surface to the image is a homography, exactly for a distortion-free pinhole camera; real lenses add radial distortion, which must be modelled or removed first (Zhang Sect. 3.3).",
       "sourceQuote": "Therefore, a model point M and its image m is related by a",
       "sourceLocator": "Sect. 2.2",
       "sourceId": "zhang2000-flexible",
@@ -148,6 +196,22 @@
       "claim": "Reference 3: Zhang, TPAMI 22(11), 2000 - Sections 2-3 derive the two linear constraints per homography on the image of the absolute conic.",
       "sourceQuote": "Note that A−T A−1 actually",
       "sourceLocator": "Sect. 2.3 ('...describes the image of the absolute conic'); Sect. 3.1",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "With noisy data [r1 r2 r3] is not exactly a rotation; it is replaced by the nearest rotation matrix (Zhang Appendix C).",
+      "sourceQuote": "R = [r1 , r2 , r3 ] does not in general satisfy the properties of a rotation matrix.",
+      "sourceLocator": "Sect. 3.1 / Appendix C",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "At least three views are needed in general (two if zero skew is assumed); parallel planes, including pure translation, add no constraints (Zhang Sect. 4).",
+      "sourceQuote": "If n ≥ 3, we will have in general a unique solution b defined up to a scale",
+      "sourceLocator": "Sect. 3.1; Sect. 4 Proposition 1",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     }
@@ -181,13 +245,31 @@
       "note": "Counting check: affine = 4 (A) + 2 (t) = 6; similarity = s, theta, tx, ty = 4; Euclidean = theta, tx, ty = 3; projective = 8. Nesting correct. Textbook; no cached source lists the hierarchy."
     },
     {
+      "id": "c008",
+      "claim": "Pure rotation about the optical center gives a homography H = K' R K^{-1} between the two image planes.",
+      "sourceQuote": "is modeled by the usual pinhole: the relationship between a 3D point M and its image projection m is",
+      "sourceLocator": "Sect. 2.1, eq. (1)",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true,
+      "note": "Check: with t = 0, eq. (1) gives m ~ K X and m' ~ K' R X, so m' ~ K' R K^{-1} m. Correct. No cached source discusses pure rotation explicitly."
+    },
+    {
       "id": "c012",
       "claim": "The corner bounding-box shortcut is valid only when H is quasi-affine over the source rectangle, i.e. the line h3^T x = 0 (preimage of the line at infinity) does not cross it; check the sign of h3^T x at the four corners.",
       "sourceQuote": "As is clear, the 3 × 3 matrix H is defined up to a scale factor.",
       "sourceLocator": "Sect. 2.2",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true,
-      "note": "Check: the third homogeneous coordinate of Hx is h3^T x with h3 the third ROW of H; it is affine in (x, y), so on a convex rectangle it keeps one sign iff it does at the four vertices. The claim and the test are correct. Notation clash: here h3 is the third row, while in 'Decomposition for calibration' h1, h2 denote COLUMNS of H. No cached source discusses quasi-affinity."
+      "note": "Fixed: now written with the third row h̄_3^T (explicitly defined), consistent in both occurrences and distinct from the column notation h_i in the decomposition. Check of the quasi-affine test as before: correct."
+    },
+    {
+      "id": "c013",
+      "claim": "The divergence near the line at infinity is the effect to control whenever a homography is used to warp an image, for example in stereo rectification.",
+      "sourceQuote": "As is clear, the 3 × 3 matrix H is defined up to a scale factor.",
+      "sourceLocator": "Sect. 2.2",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true,
+      "note": "Fixed: the unsourced epipole claim was removed; the remaining statement follows directly from dehomogenization (c012). Correct."
     },
     {
       "id": "c015",
@@ -217,6 +299,24 @@
       "note": "8 DoF / 2 equations per point = 4. Correct."
     },
     {
+      "id": "c024",
+      "claim": "A 4-point sample is degenerate if three of its points are collinear; in general H is determined only if the set contains four points with no three collinear.",
+      "sourceQuote": "homography has 8 degrees of freedom",
+      "sourceLocator": "Sect. 2.3",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true,
+      "note": "Fixed (conic clause removed). Check: if no four points are in general position, the points lie on one line plus at most one point off it, giving 2 (line image) + 3 (1D map) + 2 = 7 < 8 constraints, so H is underdetermined; four points in general position fix H. Correct. Textbook; no cached source states it."
+    },
+    {
+      "id": "c026",
+      "claim": "The Frobenius gauge avoids the singularity when H33 -> 0, which occurs when the coordinate origin maps near the line at infinity.",
+      "sourceQuote": "An alternative is to set F",
+      "sourceLocator": "Sect. 2, footnote 1",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true,
+      "note": "Fixed. Check: H33 is the third coordinate of H(0,0,1)^T, so H33 = 0 iff the origin maps to the line at infinity. Correct."
+    },
+    {
       "id": "c032",
       "claim": "Iterations for 99% success with 50% inliers: 1 - (1 - 0.5^4)^N >= 0.99 gives N >= 72.",
       "sourceQuote": "homography has 8 degrees of freedom",
@@ -237,27 +337,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Standard projective-geometry fact (collinearity follows from the line rule in c004), but neither cached source (Hartley 8-point, Zhang calibration) states invariance of collinearity or cross-ratio. The page's own reference to Hartley-Zisserman / Faugeras is not a listed source.",
-      "proposedFix": "Add a source that states the invariants (e.g. register Hartley-Zisserman MVG) or keep as unsourced textbook background.",
-      "resolution": null
-    },
-    {
-      "id": "c008",
-      "claim": "Physical situation 2: a camera rotating about its optical center with no translation gives a homography between the two image planes.",
-      "location": "Physical correspondences, item 2",
-      "verdict": "not-in-source",
-      "category": "definition",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Correct textbook fact (H = K R K^{-1}) but neither cached source discusses the pure-rotation case.",
-      "proposedFix": "Cite a source covering the rotation homography or give the one-line derivation H = K R K^{-1}.",
+      "note": "Standard projective-geometry fact (collinearity follows from the line rule in c004), but neither cached source (Hartley 8-point, Zhang calibration) states invariance of collinearity or cross-ratio. The page's own reference to Hartley-Zisserman / Faugeras is not a listed source. Re-check: unchanged; may stay as textbook background if the one-line justification is added.",
+      "proposedFix": "Append after the sentence: 'Collinearity follows from the line rule: if $\\mathbf{l}^\\top\\mathbf{x}_i = 0$ then $(H^{-T}\\mathbf{l})^\\top H\\mathbf{x}_i = 0$.' Otherwise may stay.",
       "resolution": null
     },
     {
       "id": "c009",
-      "claim": "Physical situation 3: the mapping from a reference texture atlas to a rendered image is a homography of the texture plane.",
+      "claim": "Projective texture-mapping: the mapping from a planar textured surface (or each planar facet) to a rendered image is a homography of that plane.",
       "location": "Physical correspondences, item 3",
       "verdict": "not-in-source",
       "category": "definition",
@@ -265,27 +351,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No cached source. As stated it is too broad: a texture atlas mapped onto a general surface is a homography only per planar facet (texture on a planar surface), not globally.",
-      "proposedFix": "Restrict to 'a planar textured surface (or each planar facet)' or remove.",
-      "resolution": null
-    },
-    {
-      "id": "c010",
-      "claim": "Physical situation 4: the warp that remaps two perspective images into a common rectified plane is a homography applied to each image.",
-      "location": "Physical correspondences, item 4",
-      "verdict": "not-in-source",
-      "category": "definition",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Neither cached source treats rectification; the linked stereo-rectification page has no primary source.",
-      "proposedFix": "Cite a rectification source (e.g. the primary source of hartley-projective-rectification or fusiello-compact-rectification).",
+      "note": "Fixed: now restricted to planar surfaces/facets, which is correct (it is the same plane-to-image case as c007). Still no cached source; may stay.",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c011",
-      "claim": "Forward mapping leaves holes; inverse mapping (x = H^{-1} x' per destination pixel) guarantees full coverage and is standard; the sample is taken by bilinear interpolation over the four surrounding pixels.",
+      "claim": "Forward mapping leaves holes; inverse mapping x = H^{-1}x' guarantees coverage and is standard; the sample is typically taken by bilinear interpolation.",
       "location": "Applying a homography: warping and resampling, line 70",
       "verdict": "not-in-source",
       "category": "other",
@@ -293,92 +365,8 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Standard image-warping practice, correct, but no cached source covers resampling. Bilinear is a common choice, not the only one.",
-      "proposedFix": "Cite an image-warping source or phrase bilinear interpolation as a typical choice.",
-      "resolution": null
-    },
-    {
-      "id": "c013",
-      "claim": "A rectifying homography sends the epipole toward infinity, so an epipole close to the view window drives the output size toward divergence.",
-      "location": "Applying a homography, line 74",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Rectification is not covered by any cached source; the linked stereo-rectification page has no primary source. Geometrically plausible.",
-      "proposedFix": "Cite a rectification source for this statement.",
-      "resolution": null
-    },
-    {
-      "id": "c014",
-      "claim": "DLT rows [-x, -y, -1, 0, 0, 0, x'x, x'y, x'; 0, 0, 0, -x, -y, -1, y'x, y'y, y'] h = 0 with h = vec(H).",
-      "location": "Estimation: DLT and normalized DLT, lines 80-86",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "Let x = [h̄T1 , h̄T2 , h̄T3 ]T . Then equation (2) can be rewritten as",
-      "sourceLocator": "Appendix A",
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": true,
-      "note": "The row coefficients are correct (they are -1 times Zhang's rows [M~^T 0^T -u M~^T; 0^T M~^T -v M~^T]) only if h stacks H ROW-wise, as Zhang's x = [h̄1^T, h̄2^T, h̄3^T]^T does. The page writes h = vec(H), whose standard meaning is column stacking (h11, h21, h31, h12, ...); with that ordering the displayed rows are wrong.",
-      "proposedFix": "Write h = (h11, h12, h13, h21, ..., h33)^T (row-major stacking of H) instead of vec(H).",
-      "resolution": null
-    },
-    {
-      "id": "c020",
-      "claim": "Without normalization, the condition number of A is proportional to the squared image coordinate range (typically ~10^6).",
-      "location": "Numerical Concerns, line 102",
-      "verdict": "not-in-source",
-      "category": "figure",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Hartley gives a lower bound kappa(A^T A) >= 10^8/(10^4+1) for coordinates ~100 (Sect. 4) and Graph 1 shows kappa(A^T A) ~ 10^11-10^12 unnormalized for a 512x512 image, i.e. kappa(A) ~ 10^6 by square root, so the magnitude is consistent, but no source states proportionality to the squared coordinate range, and the figures are for the F problem, not homography DLT.",
-      "proposedFix": "Replace with the source's statement: Hartley measured kappa(A^T A) improving by about 10^8 with normalization (fundamental-matrix case).",
-      "resolution": null
-    },
-    {
-      "id": "c021",
-      "claim": "The normalized DLT conditions A to a condition number near 1.",
-      "location": "Numerical Concerns, line 102",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "improvement is approximately 108",
-      "sourceLocator": "Graph 1 (PDF p.7)",
-      "sourceId": "hartley1997-eight-point",
-      "quoteVerified": true,
-      "note": "Graph 1's normalized curve sits around 10^3-10^5 for kappa(A^T A) (kappa(A) roughly 30-300), not near 1. Hartley claims improvement, never a condition number near 1.",
-      "proposedFix": "Say normalization reduces the condition number by many orders of magnitude (about 10^8 for A^T A in Hartley's experiment), dropping 'near 1'.",
-      "resolution": null
-    },
-    {
-      "id": "c024",
-      "claim": "Degenerate configurations: if three or more points are collinear in either image, or if all points lie on a conic, the homography is not uniquely determined.",
-      "location": "Numerical Concerns, line 104",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No cached source states this, and it is wrong as written. Points on a non-degenerate conic are not a homography degeneracy (four points on a conic have no three collinear, so H is unique); the conic/quadric degeneracy belongs to fundamental-matrix estimation. Three collinear points make a MINIMAL 4-point sample degenerate, but with n > 4 points H is unique as long as some four are in general position.",
-      "proposedFix": "State: a 4-point sample is degenerate if three of its points are collinear; in general H is determined only if the set contains four points with no three collinear. Remove the conic clause.",
-      "resolution": null
-    },
-    {
-      "id": "c026",
-      "claim": "The Frobenius normalization avoids the singularity when H33 -> 0 (which occurs for nearly-affine homographies).",
-      "location": "Numerical Concerns, line 106",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No source; the parenthetical is wrong. H33 is the third coordinate of H(0,0,1)^T, so H33 -> 0 when the image origin maps to (near) the line at infinity. For a nearly-affine H, H31, H32 -> 0 and H33 dominates, so H33 = 1 is perfectly safe there.",
-      "proposedFix": "Replace with '(which occurs when the coordinate origin maps near the line at infinity)'.",
+      "note": "Now hedged ('typically'). Standard warping practice, correct, no cached source. May stay.",
+      "proposedFix": null,
       "resolution": null
     },
     {
@@ -391,50 +379,8 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Zhang Appendix A refines H with Levenberg-Marquardt (Minpack) but states no parameterization or gauge. The recommendation is the page's own.",
-      "proposedFix": "Attribute as an implementation convention or remove.",
-      "resolution": null
-    },
-    {
-      "id": "c028",
-      "claim": "The algebraic error ||Ah||^2 minimized by DLT does not correspond to a geometric distance; the symmetric transfer error in pixels is the geometrically meaningful cost for nonlinear refinement.",
-      "location": "Numerical Concerns, line 108",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "the maximum likelihood estimation of H is obtained by minimizing",
-      "sourceLocator": "Appendix A",
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": true,
-      "note": "Zhang's cited refinement minimizes the one-sided image error sum ||m_i - m_hat_i||^2 (model points exact, noise only in the image), not the symmetric transfer error. The symmetric transfer error as stated is not in any cached source and is presented as THE meaningful cost.",
-      "proposedFix": "Say: when one point set is exact (e.g. a calibration target), minimize the one-image error sum ||m_i - H M_i||^2 (Zhang App. A); the symmetric transfer error is an option when both sets are noisy.",
-      "resolution": null
-    },
-    {
-      "id": "c029",
-      "claim": "The reprojection error using the full camera model is preferred when K is known.",
-      "location": "Numerical Concerns, line 108",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Zhang Sect. 3.2 refines all intrinsic and extrinsic parameters by reprojection error, but makes no statement about preferring it when K is known.",
-      "proposedFix": "Cite Zhang Sect. 3.2 for joint reprojection refinement, or drop the claim.",
-      "resolution": null
-    },
-    {
-      "id": "c030",
-      "claim": "Near-affine homographies: DLT is stable, but the normalized DLT can over-condition by removing perspective structure genuinely present at the few-pixel level; the Sampson error is more numerically stable near the affine regime.",
-      "location": "Numerical Concerns, line 110",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No cached source supports any of this, and the central claim is doubtful: normalization is an invertible similarity transform and cannot remove perspective structure (H = T'^{-1} H_hat T recovers it exactly); Hartley's sources argue normalization always helps conditioning. The Sampson-error claim is also unsourced.",
-      "proposedFix": "Remove the paragraph, or replace with a sourced statement.",
+      "note": "Now explicitly attributed as an implementation convention 'not from a cited source'. Resolved per contract; may stay.",
+      "proposedFix": null,
       "resolution": null
     },
     {
@@ -447,27 +393,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "The 4-point uniqueness follows from c023, but the RANSAC usage and the 1-3 px threshold are in no cached source (the ransac prerequisite page has no primary source).",
-      "proposedFix": "Cite a RANSAC source for the threshold or mark it as a typical practice value.",
-      "resolution": null
-    },
-    {
-      "id": "c033",
-      "claim": "Decomposition: H = lambda K [r1 r2 t]; h1 = lambda K r1, h2 = lambda K r2; r1 = lambda^{-1} K^{-1} h1, r2 = lambda^{-1} K^{-1} h2, r3 = r1 x r2, with lambda = 1/||K^{-1} h1||.",
-      "location": "Decomposition for calibration, lines 92-96",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "with λ = 1/kA−1 h1 k = 1/kA−1 h2 k",
-      "sourceLocator": "Sect. 3.1 (r1 = lambda A^{-1} h1, ..., lambda = 1/||A^{-1} h1||)",
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": true,
-      "note": "Internally inconsistent. With h1 = lambda K r1 and ||r1|| = 1, ||K^{-1} h1|| = |lambda|, so lambda = ||K^{-1} h1||, not 1/||K^{-1} h1||. Plugging the page's lambda into r1 = lambda^{-1} K^{-1} h1 gives r1 = ||K^{-1} h1|| K^{-1} h1, which has norm ||K^{-1} h1||^2, not 1. Zhang writes r1 = lambda A^{-1} h1 with lambda = 1/||A^{-1} h1|| (his lambda there is the reciprocal of the one in Sect. 2.3). The page mixed the two conventions. Translation t = lambda^{-1} K^{-1} h3 is mentioned but not written.",
-      "proposedFix": "Write r1 = lambda K^{-1} h1, r2 = lambda K^{-1} h2, r3 = r1 x r2, t = lambda K^{-1} h3 with lambda = 1/||K^{-1} h1|| (Zhang Sect. 3.1), and drop the lambda in H = lambda K[...] or name it differently.",
+      "note": "The 4-point uniqueness follows from c023, but the RANSAC usage and the 1-3 px threshold are in no cached source (the ransac prerequisite page has no primary source). Re-check: the threshold is now explicitly labelled 'a common practice value, not from a cited source'. May stay.",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c038",
-      "claim": "apap-image-stitching: global DLT homography is the baseline; APAP replaces it with a spatially-varying field of per-pixel homographies estimated by Moving DLT, weighted by proximity to matched feature points.",
+      "claim": "APAP replaces the global homography with a spatially-varying field of per-cell (or per-pixel) homographies estimated by Moving DLT, weighted by proximity to matched feature points.",
       "location": "Where it appears, line 119",
       "verdict": "not-in-source",
       "category": "attribution",
@@ -475,13 +407,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "The APAP paper is not among this page's sources or resolved related sources. (APAP's MDLT is typically per-cell rather than per-pixel; needs checking against its primary source.)",
-      "proposedFix": "Check against the APAP primary source; consider 'per-cell (or per-pixel)' wording.",
+      "note": "Wording hedged per the earlier fix. APAP's primary source is not among this page's resolved sources; verified on the apap-image-stitching page's own ledger. May stay.",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c039",
-      "claim": "stereo-rectification: three of the four surveyed methods represent the rectifying map as a homography (or homography pair).",
+      "claim": "stereo-rectification: the rectification survey; most of its surveyed methods represent the rectifying map as a homography (or homography pair).",
       "location": "Where it appears, line 120",
       "verdict": "not-in-source",
       "category": "other",
@@ -489,8 +421,8 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "stereo-rectification has no primary source; nothing cached supports the count.",
-      "proposedFix": "Verify against the stereo-rectification page's surveyed sources.",
+      "note": "Hedged per dictation. No cached source covers the survey; may stay.",
+      "proposedFix": null,
       "resolution": null
     },
     {
@@ -503,13 +435,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "None of these methods' primary sources are among the page's sources or the resolved related sources (these bullets are not links).",
-      "proposedFix": "Verify each against its page's primary source.",
+      "note": "None of these methods' primary sources are among the page's sources or the resolved related sources (these bullets are not links). Re-check: unchanged. These summarize other Atlas pages, which are verified against their own primary sources on their own ledgers; may stay.",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c043",
-      "claim": "Reference 1: Hartley-Zisserman MVG 2nd ed. sections 4-5 cover projective transformations; section 13 covers homography estimation and its role in calibration. Reference 4: Faugeras 1993, Chapter 3 covers the homography group.",
+      "claim": "References 1 and 4: Hartley-Zisserman MVG 2nd ed. (2004) and Faugeras (1993), now without chapter mappings.",
       "location": "References, items 1 and 4",
       "verdict": "not-in-source",
       "category": "attribution",
@@ -517,42 +449,11 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Neither book is in sources or cached; the chapter mappings cannot be checked and should be verified against the books (the HZ chapter assignment in particular looks doubtful).",
-      "proposedFix": "Register the books as sources or verify chapter numbers before keeping them.",
+      "note": "Fixed: the unverifiable chapter mappings were removed. The books are still not in sources/cached; bibliographic entries may stay.",
+      "proposedFix": null,
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The plane-to-image (and image-to-image) homography holds only for an ideal distortion-free pinhole camera; real lenses add radial distortion that breaks it, and Zhang models it separately. The page states 'every time a calibration target is a flat object, the mapping ... is a homography' without that caveat.",
-      "location": "Where it appears (line 116) and Decomposition for calibration",
-      "sourceQuote": "Up to now, we have not considered lens distortion of a camera. However, a desktop camera usually",
-      "sourceLocator": "Sect. 3.3",
-      "sourceId": "zhang2000-flexible",
-      "proposedFix": "Add: 'for a distortion-free pinhole camera; lens distortion must be modelled or removed first (Zhang Sect. 3.3)'.",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "Under noise, the decomposed [r1 r2 r3] is not a rotation matrix and must be projected to the nearest rotation; the page presents the decomposition as directly yielding R.",
-      "location": "Decomposition for calibration",
-      "sourceQuote": "R = [r1 , r2 , r3 ] does not in general satisfy the properties of a rotation matrix.",
-      "sourceLocator": "Sect. 3.1 / Appendix C",
-      "sourceId": "zhang2000-flexible",
-      "proposedFix": "Add one sentence: with noisy H the recovered R is orthogonalised (e.g. via SVD, Zhang App. C).",
-      "resolution": null
-    },
-    {
-      "id": "o003",
-      "description": "Planar calibration requires at least three views in general (two with zero skew) and differently oriented planes; parallel planes or pure translation add no constraints. The page says n views give n homographies without the minimum or the degeneracy.",
-      "location": "Decomposition for calibration, line 98",
-      "sourceQuote": "If n ≥ 3, we will have in general a unique solution b defined up to a scale",
-      "sourceLocator": "Sect. 3.1; Sect. 4 Proposition 1",
-      "sourceId": "zhang2000-flexible",
-      "proposedFix": "Add: 'n >= 3 views with different plane orientations (n = 2 with zero skew); parallel planes are degenerate'.",
-      "resolution": null
-    }
-  ],
-  "runNote": "Batch 9 first pass"
+  "omissions": [],
+  "runNote": "Batch 9: first pass, two fix rounds, final check"
 }

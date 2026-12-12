@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "dae212e2d190295ba54242290be2c725ecdade366607ea3fc97804852c6918bc",
+  "pageHash": "4d07d6ecafd17f8ef85460ebcc3dddf136bf3ed167134294fc66904e3b170920",
   "sources": [
     {
       "id": "zaragoza2013-apap",
@@ -58,12 +58,12 @@
       "cacheHash": "e9851f8507baa3fcb7d8bd7536674ac74ed265d84784244628bdab48e38da0fa"
     }
   ],
-  "status": "verified-with-findings",
+  "status": "verified",
   "counts": {
-    "match": 30,
-    "derived": 5,
-    "mismatch": 4,
-    "not-in-source": 5,
+    "match": 35,
+    "derived": 7,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 0
   },
   "matches": [
@@ -253,7 +253,7 @@
     },
     {
       "id": "c029",
-      "claim": "The paper's defaults span σ ∈ [8, 12] pixels for 1024×768 to 1500×2000 images.",
+      "claim": "The paper's experiments use σ ∈ [8, 12] pixels for 1024×768 to 1500×2000 images.",
       "sourceQuote": "varied the scale σ within the range [8 12] for images of sizes",
       "sourceLocator": "§4 Preprocessing and parameter settings",
       "sourceId": "zaragoza2013-apap",
@@ -276,6 +276,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c033",
+      "claim": "The paper removes gross mismatches with RANSAC (§3) and leaves moving objects and serious misalignments to deghosting (seam cutting, blending) (§1).",
+      "sourceQuote": "algorithms, which are still useful if there are serious mis-",
+      "sourceLocator": "§1 Introduction; §1.1 (seam cutting, Poisson blending as the post-alignment group); §3 RANSAC",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
       "id": "c034",
       "claim": "Cell partitioning is a computational shortcut, not a regularisation; within a cell every pixel uses the same H_*.",
       "sourceQuote": "computational efﬁciency and not to impose rigidity.",
@@ -292,10 +300,18 @@
       "quoteVerified": true
     },
     {
+      "id": "c039",
+      "claim": "Compared with the smoothly varying affine warp ([Lin SVA](/atlas/lin-sva-stitching)).",
+      "sourceQuote": "per, we introduce a smoothly varying affine stitching field",
+      "sourceLocator": "Lin 2011 abstract",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
       "id": "c040",
-      "claim": "APAP's projective per-cell grid is strictly more general than SVA's affine field.",
+      "claim": "SVA regularises toward a global affinity, which lacks the degrees of freedom of a perspective warp and distorts extrapolation regions; APAP regularises toward a global homography (§1.1, Fig. 1b).",
       "sourceQuote": "optimal, since an afﬁnity does not contain sufﬁcient de-",
-      "sourceLocator": "§1.1 Related work",
+      "sourceLocator": "§1.1 Related work; Fig. 1(b)",
       "sourceId": "zaragoza2013-apap",
       "quoteVerified": true
     },
@@ -306,9 +322,42 @@
       "sourceLocator": "§2.1-§2.2",
       "sourceId": "zaragoza2013-apap",
       "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "§3 partitions the source image into C1 × C2 cells (e.g. 100×100 for a 1500×2000 pair, Fig. 3).",
+      "sourceQuote": "100 × 100 cells for a 1500 × 2000-pixel image pair.",
+      "sourceLocator": "§3, Fig. 3",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "§4 parameter settings: σ ∈ [8, 12], γ ∈ [0.0025, 0.025], grid 50–100 cells per axis.",
+      "sourceQuote": "both taken from the range [50 100]; on each image pair, the",
+      "sourceLocator": "§4 Preprocessing and parameter settings",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "APAP is meant for moderate departures from the projective model, not arbitrary camera motion; serious misalignments and moving objects still need deghosting (§1).",
+      "sourceQuote": "arbitrary camera motions (e.g., [12]). Rather, our aim is to",
+      "sourceLocator": "§1 Introduction",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
     }
   ],
   "derived": [
+    {
+      "id": "c017",
+      "claim": "Implementation convention (not the paper's): Hartley pre-conditioning is applied once before the per-cell SVDs, building the conditioned A once and de-normalising one level up, with the weights computed from unconditioned pixel coordinates.",
+      "sourceQuote": "estimated H then denormalised before executing (5).",
+      "sourceLocator": "§2.1",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true,
+      "note": "Now labelled as an implementation convention, as proposed. The paper only normalises before global DLT (§2.1). The pixel-coordinate requirement for the weights follows from σ ∈ [8,12] being in pixels (§4); conditioning A does not change the weights, so one-shot conditioning is valid. Check passes."
+    },
     {
       "id": "c019",
       "claim": "De-normalise via H_* ← T'^{-1} H_* T.",
@@ -337,6 +386,15 @@
       "note": "C1·C2 WSVD instances × O(N) each (without rank-one updating), plus one pass over pixels. Correct."
     },
     {
+      "id": "c028",
+      "claim": "Small σ tightens locality.",
+      "sourceQuote": "Intuitively, since (8) assigns higher weights to data closer",
+      "sourceLocator": "§2.2 after Eq. 8",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true,
+      "note": "Unsupported 'improves overlap-region alignment' removed. Smaller σ makes the Eq. 8 Gaussian narrower, so fewer neighbours carry weight: correct."
+    },
+    {
       "id": "c032",
       "claim": "The estimator is local in the source image only; two correspondences with similar x_i but very different x'_i receive equal weights and pull the local homography toward an average.",
       "sourceQuote": "source image I of one-half of the i-th point match",
@@ -355,145 +413,7 @@
       "note": "Strictly, a piecewise-constant H gives small jumps in warped position at cell boundaries; the page's hedge ('to within cell-boundary precision') makes it an approximate-continuity statement, consistent with the source's 'practically the same estimates'."
     }
   ],
-  "findings": [
-    {
-      "id": "c017",
-      "claim": "Build the conditioned design matrix A once; Hartley pre-conditioning (Eq. T, T') is applied once before the per-cell SVDs and de-normalisation lives one level up, outside the per-cell loop.",
-      "location": "Procedure step 2; frontmatter notes; # Implementation closing paragraph",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "zaragoza2013-apap",
-      "quoteVerified": null,
-      "note": "APAP §2.1 only says the data 'can first be normalised in the manner of [7]' before (global) DLT; §2.2/§3 say nothing about conditioning for Moving DLT, nor about doing it once outside the cell loop. No 'Eq. T, T'' exists in either paper. Also note σ ∈ [8,12] is in pixels, so the weights must be computed in unconditioned coordinates while A is conditioned; the page does not say so.",
-      "proposedFix": "Present one-shot conditioning as an implementation convention, drop the 'Eq. T, T'' reference, and state that the weights use pixel (unconditioned) coordinates.",
-      "resolution": null
-    },
-    {
-      "id": "c028",
-      "claim": "Small σ tightens locality and improves overlap-region alignment.",
-      "location": "# Remarks bullet 2",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "zaragoza2013-apap",
-      "quoteVerified": null,
-      "note": "The paper says higher weights for nearby data make H_* respect local structure, but never studies the effect of σ on alignment accuracy.",
-      "proposedFix": "Drop 'and improves overlap-region alignment' or state it as an expectation, not a paper finding.",
-      "resolution": null
-    },
-    {
-      "id": "c033",
-      "claim": "The paper relies on RANSAC to remove such matches (moving objects, occluding edges) before MDLT and on downstream blending or seam cutting to absorb residuals.",
-      "location": "# Remarks bullet 4",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "algorithms, which are still useful if there are serious mis-",
-      "sourceLocator": "§1 Introduction; §3",
-      "sourceId": "zaragoza2013-apap",
-      "quoteVerified": true,
-      "note": "Page: paper relies on RANSAC to remove moving-object/occlusion matches. Source: RANSAC removes mismatches whose error is 'orders of magnitude larger than the inlier deviations'; moving objects and serious misalignments are explicitly left to deghosting algorithms. The experiments deliberately avoid seam cutting and blend by averaging.",
-      "proposedFix": "The paper removes gross mismatches with RANSAC and leaves moving objects and serious misalignments to deghosting (seam cutting, blending).",
-      "resolution": null
-    },
-    {
-      "id": "c036",
-      "claim": "The as-natural-as-possible warp (Lin 2015) attaches a global similarity prior to the boundary cells to suppress perspective distortion in extrapolation regions.",
-      "location": "# Remarks bullet 6",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "zaragoza2013-apap",
-      "quoteVerified": null,
-      "note": "No listed source covers Lin 2015 (AANAP); the description cannot be checked.",
-      "proposedFix": "Register and cite the AANAP paper, or remove the sentence.",
-      "resolution": null
-    },
-    {
-      "id": "c037",
-      "claim": "Bundle-adjusted multi-image stitching iterates MDLT and a shared similarity over > 2 views.",
-      "location": "# Remarks bullet 6",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "zaragoza2013-apap",
-      "quoteVerified": null,
-      "note": "The CVPR paper builds multi-image panoramas by incremental pairwise APAP and leaves simultaneous alignment as future work ('we leave this as future work'); no listed source describes a bundle-adjusted extension or a 'shared similarity'.",
-      "proposedFix": "Cite the source for the bundle-adjusted extension and check its description, or remove.",
-      "resolution": null
-    },
-    {
-      "id": "c039",
-      "claim": "Generalises the as-similar-as-possible warp (Lin SVA).",
-      "location": "# Remarks bullet 8",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "per, we introduce a smoothly varying affine stitching field",
-      "sourceLocator": "Lin 2011 abstract",
-      "sourceId": "lin2011-svastitching",
-      "quoteVerified": true,
-      "note": "Page names Lin's method 'as-similar-as-possible'. Lin 2011 is 'Smoothly Varying Affine' stitching; in the APAP paper 'as-similar-as-possible warp' refers to the content-preserving warps of Liu et al. [10] (built on [8]), a different method.",
-      "proposedFix": "Generalises the smoothly varying affine warp (Lin SVA).",
-      "resolution": null
-    },
-    {
-      "id": "c041",
-      "claim": "The affine deviation field remains a useful baseline for moderate-parallax planar-scene panoramas.",
-      "location": "# Remarks bullet 8",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "zaragoza2013-apap",
-      "quoteVerified": null,
-      "note": "No listed source recommends SVA for this case. APAP's own evidence points the other way: SVA gives 'highly distorted' extrapolation, is worse than the global-homography baseline on temple and chess/girl (Table 1), and takes 15 min to 1 h per pair.",
-      "proposedFix": "Remove, or replace with what the sources support (SVA interpolates flexibly in the overlap but extrapolates affinely and scales badly with image size).",
-      "resolution": null
-    },
-    {
-      "id": "c043",
-      "claim": "§3 partitions the source image into C1 × C2 cells (default 100×100 for 1500×2000 images).",
-      "location": "frontmatter notes",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "100 × 100 cells for a 1500 × 2000-pixel image pair.",
-      "sourceLocator": "§3, Fig. 3",
-      "sourceId": "zaragoza2013-apap",
-      "quoteVerified": true,
-      "note": "Page calls 100×100 a default. Source: 100×100 is the Fig. 3 example; the experiments draw C1, C2 from [50, 100].",
-      "proposedFix": "e.g. 100×100 cells for a 1500×2000 pair (Fig. 3); grid sizes 50-100 per axis in the experiments.",
-      "resolution": null
-    },
-    {
-      "id": "c044",
-      "claim": "§6 defaults: σ ∈ [8, 12], γ ∈ [0.0025, 0.025], grid 50–100 cells per axis.",
-      "location": "frontmatter notes",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "both taken from the range [50 100]; on each image pair, the",
-      "sourceLocator": "§4 Preprocessing and parameter settings",
-      "sourceId": "zaragoza2013-apap",
-      "quoteVerified": true,
-      "note": "Values match, but the paper has no §6 (sections 1-5); the settings are in §4. They are the ranges used in the experiments, not stated defaults.",
-      "proposedFix": "§4 parameter settings: σ ∈ [8, 12], γ ∈ [0.0025, 0.025], grid 50–100 cells per axis.",
-      "resolution": null
-    }
-  ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The paper scopes APAP to tweaking the projective model for moderate deviations, not to stitching under arbitrary camera motion, and says deghosting is still needed for serious misalignments or moving objects. The Goal's 'deviates locally to absorb model inadequacy (parallax, non-rotational camera motion, non-planar scene)' reads as handling parallax in general.",
-      "location": "# Goal",
-      "sourceQuote": "arbitrary camera motions (e.g., [12]). Rather, our aim is to",
-      "sourceLocator": "§1 Introduction",
-      "sourceId": "zaragoza2013-apap",
-      "proposedFix": "Add: APAP is meant for moderate departures from the projective model, not arbitrary camera motion; large parallax and moving objects still need deghosting.",
-      "resolution": null
-    }
-  ],
-  "runNote": "Batch 9 first pass"
+  "findings": [],
+  "omissions": [],
+  "runNote": "Batch 9: first pass, two fix rounds, final check"
 }

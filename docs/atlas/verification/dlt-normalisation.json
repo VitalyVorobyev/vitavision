@@ -3,7 +3,7 @@
   "kind": "concept",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "4836cac00ac3cd434ff20c96188f1f213c6e1c4e47be7f0267cef1ea1a9ed33a",
+  "pageHash": "985e1b9bd0329d2b4c054d59cc6c1d9329ab8d047bf4f65a3400ab1a05fad7fc",
   "sources": [
     {
       "id": "hartley1997-eight-point",
@@ -30,10 +30,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 24,
-    "derived": 10,
-    "mismatch": 3,
-    "not-in-source": 10,
+    "match": 31,
+    "derived": 14,
+    "mismatch": 0,
+    "not-in-source": 3,
     "unverifiable": 1
   },
   "matches": [
@@ -78,6 +78,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c008",
+      "claim": "conditions the design matrix of any DLT-based estimator (homography, fundamental matrix, Moving DLT) — by ~10⁸ in Hartley's F-matrix experiment",
+      "sourceQuote": "improvement is approximately 108",
+      "sourceLocator": "Graph 1 caption (house images)",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
       "id": "c009",
       "claim": "is the difference between unusable and reliable linear solutions",
       "sourceQuote": "as 10 pixels, which makes it virtually useless",
@@ -102,10 +110,34 @@
       "quoteVerified": true
     },
     {
+      "id": "c013",
+      "claim": "The transform is invertible ... The normalised least-squares problem is a different problem, though: its denormalised solution is not the unnormalised solution, because ||F||=1 is not equivalent to ||F̂||=1 (Hartley §3).",
+      "sourceQuote": "conclusion is false however",
+      "sourceLocator": "§3 Transformation of the Input (PDF p.3)",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
       "id": "c014",
       "claim": "A_i = [u_i u'_i, u_i v'_i, u_i, v_i u'_i, v_i v'_i, v_i, u'_i, v'_i, 1]",
       "sourceQuote": "The row of the equation matrix may be represented as",
       "sourceLocator": "§2, row vector (uu', uv', u, vu', vv', v, u', v', 1); confirmed on PDF p.2",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "The diagonal of AᵀA spans the fourth power of the coordinate magnitude (~10^12 for 1000-pixel coordinates); Hartley's interlacing bound guarantees only κ ≳ coordinate², and in practice κ is far larger (§4).",
+      "sourceQuote": "will contain entries ranging between 108 and 1",
+      "sourceLocator": "§4 Condition Number (checked on PDF p.4)",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "When κ is large, small changes in the data (noise) cause large changes in the solution f (Hartley §4).",
+      "sourceQuote": "If κ is large, then very small changes",
+      "sourceLocator": "§4 Condition Number",
       "sourceId": "hartley1997-eight-point",
       "quoteVerified": true
     },
@@ -118,16 +150,24 @@
       "quoteVerified": true
     },
     {
+      "id": "c020",
+      "claim": "Hartley's §5 insight: the entries of F multiplied by the largest point coordinates are the smallest entries of F.",
+      "sourceQuote": "by the smallest, and hence least relatively stable en-",
+      "sourceLocator": "§5 Effect of Scaling in Stage 2 (checked on PDF p.5)",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
       "id": "c021",
-      "claim": "These are exactly the entries most corrupted by the rank-2 SVD truncation ... This is the structural reason normalisation matters for the F-matrix specifically",
-      "sourceQuote": "However, the relative perturbation will be",
-      "sourceLocator": "§5",
+      "claim": "The rank-2 truncation perturbs all entries by roughly the same absolute amount, so these smallest entries suffer the largest relative perturbation. ... This is the structural reason normalisation matters for the F-matrix specifically",
+      "sourceQuote": "will tend to be perturbed by approximately the same",
+      "sourceLocator": "§5 (PDF p.5)",
       "sourceId": "hartley1997-eight-point",
       "quoteVerified": true
     },
     {
       "id": "c022",
-      "claim": "Normalisation makes all entries of $F$ comparable in magnitude, so the rank-2 projection perturbs all of them equally",
+      "claim": "Normalisation makes all entries of F comparable in magnitude, so the rank-2 projection perturbs all of them about equally",
       "sourceQuote": "tries of the fundamental matrix will be treated ap-",
       "sourceLocator": "§5 (last paragraph)",
       "sourceId": "hartley1997-eight-point",
@@ -143,7 +183,7 @@
     },
     {
       "id": "c025",
-      "claim": "and gives equivalently good conditioning. Use isotropic.",
+      "claim": "The isotropic version is ... simpler to implement, and gives equivalently good results. Use isotropic.",
       "sourceQuote": "isotropic scaling performs just as well",
       "sourceLocator": "§8 Conclusions",
       "sourceId": "hartley1997-eight-point",
@@ -151,7 +191,7 @@
     },
     {
       "id": "c028",
-      "claim": "the only remaining numerical concern is the floor γ on the Gaussian weights (which prevents data-poor cells from going singular)",
+      "claim": "a remaining numerical concern is the floor γ on the Gaussian weights (which prevents data-poor cells from going singular)",
       "sourceQuote": "Problem (9) may be unstable when many of the weights",
       "sourceLocator": "§2.2, eq. (11)",
       "sourceId": "zaragoza2013-apap",
@@ -170,6 +210,14 @@
       "claim": "The normalised linear DLT is almost the gold-standard estimator.",
       "sourceQuote": "algorithm is almost indistinguishable from the opti-",
       "sourceLocator": "§7.3 Graph 4 discussion",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Hartley's experiments use the mean; a median variant is an unsourced implementation option.",
+      "sourceQuote": "average distance from the origin is equal to",
+      "sourceLocator": "§6.1 step 2; §7 ('isotropic scalings as described in section 6.1')",
       "sourceId": "hartley1997-eight-point",
       "quoteVerified": true
     },
@@ -228,6 +276,14 @@
       "sourceLocator": "title page",
       "sourceId": "zaragoza2013-apap",
       "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "DLT normalisation is a similarity preconditioning of point sets before solving any Direct Linear Transform (DLT) problem — fundamental matrix, homography, Moving-DLT cell.",
+      "sourceQuote": "To avoid issues with numerical precision, prior to DLT the",
+      "sourceLocator": "APAP §2.1 (homography DLT); Hartley §6.1 (F-matrix)",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -259,15 +315,6 @@
       "note": "APAP states denormalisation but not the formula. Check: û' = T'u', û = Tu, û' ~ Ĥû ⇒ u' ~ T'^{-1} Ĥ T u. Correct."
     },
     {
-      "id": "c013",
-      "claim": "The normalisation is exact and invertible: solve in normalised coordinates, then recover the original-coordinate solution by denormalisation.",
-      "sourceQuote": "conclusion is false however",
-      "sourceLocator": "§3 Transformation of the Input",
-      "sourceId": "hartley1997-eight-point",
-      "quoteVerified": true,
-      "note": "T is invertible for d̄ > 0, so the denormalisation is well defined (correct). But Hartley stresses that the denormalised solution is NOT the solution of the unnormalised least-squares problem, because ||F||=1 is not equivalent to ||F̂||=1; the two 'may be considerably different in the presence of moderate amounts of noise'. See omission o001."
-    },
-    {
       "id": "c015",
       "claim": "For typical ~1000-pixel image coordinates, the entries of $A_i$ span ~1 to ~10^6.",
       "sourceQuote": "ical image point will be of the form (100, 100, 1)",
@@ -295,6 +342,33 @@
       "note": "Beyond the shared translation, isotropic scaling has 1 dof; a principal-moment (whitening) linear map has 3 dof (symmetric 2×2 or rotation + two scales). Correct for the linear part."
     },
     {
+      "id": "c026",
+      "claim": "APAP (Zaragoza 2013) normalises the data before the DLT (APAP §2.1). Since each Moving-DLT cell reweights the same A, the normalisation carries over to the per-cell weighted SVDs (an inference; APAP states it only for the global DLT). / [Where it appears] ... applied before the Moving-DLT per-cell solves ... (carry-over from the global DLT is an inference).",
+      "sourceQuote": "normalised in the manner of [7], with the",
+      "sourceLocator": "§2.1; eq. (9)",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true,
+      "note": "APAP §2.1 normalisation is stated for the global DLT, phrased as optional ('the data can first be normalised'). Eq. (9) solves argmin ||W∗Ah|| with the same A, so normalised A carries over to every cell; the inference is correct and now labelled."
+    },
+    {
+      "id": "c027",
+      "claim": "Without it, each per-cell SVD would face the same ill-conditioning.",
+      "sourceQuote": "is a weighted SVD (WSVD) problem, and the solution is",
+      "sourceLocator": "§2.2, eqs. (9)-(10)",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true,
+      "note": "W∗ only rescales rows of the same A by weights ≤ 1, so the column-scale imbalance of unnormalised A persists in each cell. Correct."
+    },
+    {
+      "id": "c029",
+      "claim": "Not a choice of solver (Cholesky, QR, SVD). Those factor the same system; Hartley normalisation changes the data",
+      "sourceQuote": "of Jacobi ([10]) or the Singular Value Decomposition",
+      "sourceLocator": "§2",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true,
+      "note": "Hartley names Jacobi or SVD as interchangeable solvers of the same eigenproblem; the transformation changes the problem (§3). Factorisation terminology now correct."
+    },
+    {
       "id": "c035",
       "claim": "If all points coincide ($\\bar d = 0$), the normalisation transform is undefined.",
       "sourceQuote": "average distance from the origin is equal to",
@@ -302,6 +376,15 @@
       "sourceId": "hartley1997-eight-point",
       "quoteVerified": true,
       "note": "s = √2/d̄ is undefined at d̄ = 0. Correct."
+    },
+    {
+      "id": "c039",
+      "claim": "Compute T separately for each image; a shared T helps only when the point sets have similar centroid and spread.",
+      "sourceQuote": "Such a transformation is applied to each of the two",
+      "sourceLocator": "§6.1",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true,
+      "note": "Hartley applies a separate transform per image. A shared T centres and scales both sets to ~unit only if their centroids and spreads agree. Correct."
     },
     {
       "id": "c040",
@@ -320,138 +403,49 @@
       "sourceId": "hartley1997-eight-point",
       "quoteVerified": true,
       "note": "A product of similarities (isotropic unit scaling, translation) is a similarity. Correct, provided the other preconditioner is itself a similarity."
+    },
+    {
+      "id": "c050",
+      "claim": "(Hartley normalisation before the DLT, §2.1; per-cell carry-over is an inference.)",
+      "sourceQuote": "normalised in the manner of [7], with the",
+      "sourceLocator": "APAP §2.1; eq. (9)",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true,
+      "note": "APAP §2.1 states normalisation before the DLT; the per-cell carry-over is correctly labelled as an inference (eq. 9 reweights the same A)."
     }
   ],
   "findings": [
     {
-      "id": "c008",
-      "claim": "conditions the design matrix of any DLT-based estimator (homography, fundamental matrix, projective camera, Moving DLT) by ~10⁸",
-      "location": "frontmatter summary",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "hartley1997-eight-point",
-      "quoteVerified": null,
-      "note": "Hartley measures ~10^8 only for the F-matrix on the house image pair (Graph 1). APAP supports normalisation for homography/DLT but gives no conditioning figure. Projective-camera (resectioning) DLT is in no listed source; the cited Hartley-Zisserman book is not a registered/cached source.",
-      "proposedFix": "Say 'by ~10⁸ in Hartley's F-matrix experiment'; drop 'projective camera' or register a source that covers camera DLT normalisation.",
-      "resolution": null
-    },
-    {
-      "id": "c016",
-      "claim": "The condition number of $A^T A$ scales with the square of the coordinate range, so $\\kappa(A^T A) \\sim 10^{12}$ on un-normalised data",
-      "location": "## Why the design matrix needs conditioning",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "will contain entries ranging between 108 and 1",
-      "sourceLocator": "§4 Condition Number",
-      "sourceId": "hartley1997-eight-point",
-      "quoteVerified": true,
-      "note": "Internally inconsistent: 'square of the coordinate range' with range ~10^3 gives 10^6, not 10^12, and the next paragraph says κ ~ u_max^4. In Hartley's analysis the diagonal of AᵀA spans the fourth power of the coordinate magnitude (10^8..1 for coordinates ~100), while the rigorous interlacing bound is only κ ≥ 10^8/(10^4+1) (≈ coordinate²), 'usually ... far greater'. 10^12 is the diagonal spread for 1000-px coordinates, not a consequence of a square law.",
-      "proposedFix": "'The diagonal of AᵀA spans the fourth power of the coordinate magnitude (~10^12 for 1000-pixel coordinates); Hartley's interlacing bound guarantees κ ≥ ~coordinate², and in practice κ is far larger.'",
-      "resolution": null
-    },
-    {
-      "id": "c017",
-      "claim": "well beyond the ~10^7 resolution of single-precision floating-point. The smallest right singular vector of $A$ (the DLT solution $\\mathbf{f}$) is dominated by floating-point error.",
-      "location": "## Why the design matrix needs conditioning",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "If κ is large, then very small changes",
-      "sourceLocator": "§4 Condition Number",
-      "sourceId": "hartley1997-eight-point",
-      "quoteVerified": true,
-      "note": "Hartley's mechanism is sensitivity of the solution to small changes (noise) in the data: 'If κ is large, then very small changes to the data can cause large changes to the solution'; his evidence is noise-driven errors up to 10 px with ~1 px matching accuracy. No source attributes the failure to floating-point resolution, and a double-precision SVD of A (κ(A) ~ 10^6) is not floating-point limited. The single-precision 10^7 figure is in no listed source.",
-      "proposedFix": "'...so small noise in the point coordinates is amplified into large changes in f (Hartley §4).' Drop the floating-point framing or attribute it to a source.",
-      "resolution": null
-    },
-    {
-      "id": "c020",
-      "claim": "Hartley's §5 insight: the entries of $F$ multiplied by the largest point coordinates correspond to the smallest singular values of $A^T A$ ... when $A^T A$ is ill-conditioned.",
-      "location": "## Why the rank-2 SVD truncation is the most-perturbed step",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "by the smallest, and hence least relatively stable en-",
-      "sourceLocator": "§5 Effect of Scaling in Stage 2",
-      "sourceId": "hartley1997-eight-point",
-      "quoteVerified": true,
-      "note": "Hartley §5 says the largest coordinates are multiplied by the smallest-magnitude entries of F, which suffer the largest relative perturbation in the rank-2 (closest-singular-matrix, SVD of F) step. It says nothing about singular values of AᵀA; §5 is explicitly about the second stage, separate from the AᵀA conditioning argument of §4.",
-      "proposedFix": "'the entries of F multiplied by the largest point coordinates are the smallest in magnitude, so the rank-2 truncation (which perturbs all entries by roughly the same absolute amount) perturbs them most in relative terms.' Remove 'smallest singular values of AᵀA' and 'when AᵀA is ill-conditioned'.",
-      "resolution": null
-    },
-    {
-      "id": "c026",
-      "claim": "APAP (Zaragoza 2013) reuses Hartley normalisation once per image pair, before its per-cell weighted SVDs. / Hartley pre-conditioning is applied once before the Moving-DLT per-cell solves",
-      "location": "## Reuse in Moving-DLT (APAP); # Where it appears (apap-image-stitching)",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "zaragoza2013-apap",
-      "quoteVerified": null,
-      "note": "APAP mentions normalisation only for the global DLT in §2.1 ('prior to DLT the data can first be normalised in the manner of [7], with the estimated H then denormalised'), phrased as optional ('can'). It does not state that the Moving-DLT per-cell WSVDs use normalised data or that normalisation is done once per pair; this is a plausible inference (W*A reuses the same A) but not stated.",
-      "proposedFix": "'APAP normalises the data before DLT (§2.1); since each Moving-DLT cell reweights the same A, the normalisation carries over to the per-cell solves.' Mark the carry-over as an inference.",
-      "resolution": null
-    },
-    {
-      "id": "c027",
-      "claim": "Without this, every cell's local DLT inherits the same κ ~ 10^12 catastrophe on each per-pixel SVD — which would amplify per-cell across the grid.",
-      "location": "## Reuse in Moving-DLT (APAP)",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "zaragoza2013-apap",
-      "quoteVerified": null,
-      "note": "No listed source says this. Also APAP solves one WSVD per cell, not per pixel ('Solving (9) for all pixel positions' is replaced by partitioning into C1×C2 cells).",
-      "proposedFix": "Remove, or rephrase as 'each per-cell WSVD would face the same ill-conditioning'; write 'per-cell' not 'per-pixel'.",
-      "resolution": null
-    },
-    {
-      "id": "c029",
-      "claim": "Not Cholesky / QR. Those are linear-system solver preconditioners; they don't change the data.",
-      "location": "## What normalisation is not",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No listed source. Also inaccurate terminology: Cholesky and QR are factorisations/solvers, not preconditioners.",
-      "proposedFix": "'Not a choice of solver (Cholesky, QR, SVD): those factor the same system; normalisation changes the system.'",
-      "resolution": null
-    },
-    {
       "id": "c031",
-      "claim": "RANSAC handles outliers by sampling. Normalisation handles noise by conditioning. Use both: RANSAC sample → normalise inliers → DLT-solve → denormalise.",
+      "claim": "In practice (not stated in the cited sources), use both: RANSAC sample → normalise inliers → DLT-solve → denormalise.",
       "location": "## What normalisation is not",
       "verdict": "not-in-source",
-      "category": "other",
+      "category": "implementation-detail",
       "sourceQuote": null,
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "The ransac prerequisite page has no primary source. Hartley removed outliers (by least-median-squares) before running the normalised algorithm ('methods for eliminating bad matches (outliers)'), and APAP uses RANSAC before DLT, which is consistent, but no source states this pipeline.",
-      "proposedFix": "Keep as a practice note or cite a source; optionally note Hartley removed outliers before normalising.",
+      "note": "Now explicitly labelled as practice, not attributed to a source. Consistent with Hartley removing outliers before the normalised algorithm and APAP using RANSAC. Acceptable as labelled.",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c033",
-      "claim": "For calibration-grade accuracy (sub-pixel epipolar error), follow with Levenberg-Marquardt minimisation of the Sampson or gold-standard error using the normalised DLT result as the initial guess.",
+      "claim": "For higher accuracy, a nonlinear refinement can follow, initialised from the normalised DLT result (an implementation practice, not from the cited sources).",
       "location": "## What normalisation is not",
       "verdict": "not-in-source",
-      "category": "other",
+      "category": "implementation-detail",
       "sourceQuote": null,
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Neither cached source mentions Sampson error, LM refinement, or initialising from the normalised DLT. Hartley-Zisserman (listed only in the References body) is not a registered/cached source.",
-      "proposedFix": "Cite a registered source or drop the specifics.",
+      "note": "Now labelled as practice; Sampson/LM/Hartley-Zisserman attribution removed. Acceptable as labelled.",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c034",
-      "claim": "SVD in 64-bit double-precision is essential — single-precision can lose accuracy in the smallest singular vector even after normalisation when N is large.",
+      "claim": "As an implementation recommendation (not from the cited sources), use 64-bit double precision for the SVD.",
       "location": "# Numerical Concerns, Floating-point precision",
       "verdict": "not-in-source",
       "category": "implementation-detail",
@@ -459,36 +453,8 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No listed source discusses floating-point precision of the SVD.",
-      "proposedFix": "Present as an implementation recommendation, or remove.",
-      "resolution": null
-    },
-    {
-      "id": "c036",
-      "claim": "Implementations that use the median (more robust to outliers) work equally well in Hartley's experiments; the precise choice is not load-bearing.",
-      "location": "# Numerical Concerns, Mean vs median distance",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "hartley1997-eight-point",
-      "quoteVerified": null,
-      "note": "Hartley tested only isotropic (mean distance √2) vs non-isotropic affine scaling (§6.2). No median-distance variant appears in his experiments or in any listed source. Misattribution.",
-      "proposedFix": "Remove the attribution to Hartley's experiments; if kept, state it as an unsourced implementation remark.",
-      "resolution": null
-    },
-    {
-      "id": "c039",
-      "claim": "Do not apply the same normalisation across views — the conditioning gain comes from each design-matrix block having O(1) entries, which requires per-image scaling.",
-      "location": "# Numerical Concerns, Independent per-image normalisation",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Hartley uses a different transform per image but never says a shared transform fails; a shared T gives the same conditioning when the two point sets have similar centroid and spread. The prohibition is the page's own.",
-      "proposedFix": "Soften to 'Compute T separately for each image; a shared T helps only when the point sets have similar centroid and spread.'",
+      "note": "Now labelled as an implementation recommendation. Acceptable as labelled.",
+      "proposedFix": null,
       "resolution": null
     },
     {
@@ -504,33 +470,8 @@
       "note": "A claim about another Atlas page's content; the verifier may not read other pages. Needs an orchestrator check of content/concepts/epipolar-geometry.md.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c048",
-      "claim": "R. Hartley, A. Zisserman. Multiple View Geometry ... Chapters 4 and 11. (§4.4 explicitly recommends normalisation as a default for any DLT problem.)",
-      "location": "# References 3",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Hartley-Zisserman is not in frontmatter sources and has no cache; the §4.4 claim cannot be checked.",
-      "proposedFix": "Register the book as a source (with a cache) or drop the §4.4 claim.",
-      "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "Normalisation changes the estimator, not only its numerical precision: because the constraint ||F|| = 1 is not equivalent to ||F̂|| = 1, the denormalised solution differs from the unnormalised least-squares solution, considerably so under moderate noise. The page's 'exact and invertible' and floating-point framing suggest the two coincide in exact arithmetic.",
-      "location": "# Definition (paragraph 'The normalisation is exact and invertible') and ## Why the design matrix needs conditioning",
-      "sourceQuote": "conclusion is false however",
-      "sourceLocator": "§3 Transformation of the Input",
-      "sourceId": "hartley1997-eight-point",
-      "proposedFix": "Add: 'The transform is invertible, but the normalised least-squares problem is a different problem: its denormalised solution is not the unnormalised solution (Hartley §3), and that difference is the point of normalising.'",
-      "resolution": null
-    }
-  ],
-  "runNote": "Batch 9 first pass"
+  "omissions": [],
+  "runNote": "Batch 9: first pass, two fix rounds, final check"
 }

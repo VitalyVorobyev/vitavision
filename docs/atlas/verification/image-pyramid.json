@@ -3,7 +3,7 @@
   "kind": "concept",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "4abeefecfb37db80c6ce0c919583bbf8d076d2fe22b610c6bbcc39f72b7aa8fd",
+  "pageHash": "ae67e5247078a6475b8c83ebc5522002287e88a14b1a1e02905c03c738b04d5b",
   "sources": [
     {
       "id": "lowe2004-sift",
@@ -51,12 +51,12 @@
       "cacheHash": "1b2018118468edf9f29fea42ad1cf9579ff3cd63a7c4e836bfc18d16cacd95b7"
     }
   ],
-  "status": "verified-with-findings",
+  "status": "verified",
   "counts": {
-    "match": 24,
-    "derived": 6,
-    "mismatch": 8,
-    "not-in-source": 6,
+    "match": 32,
+    "derived": 10,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 0
   },
   "matches": [
@@ -65,14 +65,6 @@
       "claim": "summary: a sequence of images at progressively coarser resolution, each smoothed and downsampled from its predecessor",
       "sourceQuote": "After each octave, the Gaussian image is",
       "sourceLocator": "Sec. 3, Figure 1 caption (p. 6)",
-      "sourceId": "lowe2004-sift",
-      "quoteVerified": true
-    },
-    {
-      "id": "c002",
-      "claim": "L_{k+1} = down(G_sigma * L_k), where down(.) discards every other row and column",
-      "sourceQuote": "by taking every second pixel in each row and column",
-      "sourceLocator": "Sec. 3, p. 7",
       "sourceId": "lowe2004-sift",
       "quoteVerified": true
     },
@@ -88,6 +80,14 @@
       "id": "c006",
       "claim": "k = 2^{1/s}",
       "sourceQuote": "into an integer number, s, of intervals, so k = 2 1/s .",
+      "sourceLocator": "Sec. 3, p. 7",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "The image starting octave o+1 is the sub-level j = s of octave o (blur 2 sigma_0, two images from the top of the s+3 stack), downsampled by two.",
+      "sourceQuote": "processed, we resample the Gaussian image that has twice the initial value of σ (it will be 2",
       "sourceLocator": "Sec. 3, p. 7",
       "sourceId": "lowe2004-sift",
       "quoteVerified": true
@@ -189,11 +189,35 @@
       "quoteVerified": true
     },
     {
+      "id": "c021",
+      "claim": "Filters are applied directly to the full-resolution image with no iterative resampling, but SURF doubles the sampling interval for interest-point extraction in each octave, so coarse-scale responses are still sampled sparsely",
+      "sourceQuote": "from 6 to 12 to 24). Simultaneously, the sampling intervals for the extraction of",
+      "sourceLocator": "Sec. 3, p. 5",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
       "id": "c025",
-      "claim": "SIFT assumes the input already carries sigma = 0.5 blur from camera optics",
+      "claim": "SIFT assumes the input already carries at least sigma = 0.5 blur (the minimum needed to prevent significant aliasing)",
       "sourceQuote": "efficient implementation. We assume that the original image has a blur of at least σ = 0.5",
       "sourceLocator": "Sec. 3.3, p. 10",
       "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "a common implementation convention (not from the cited sources) is to stop when the shorter side falls below roughly 8–16 pixels; ORB fixes five scales",
+      "sourceQuote": "on five scales of the image, with a scal-",
+      "sourceLocator": "Sec. 6, p. 6",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "The image pyramid is the shared multi-resolution data structure behind most algorithms that must detect or describe features across scale change.",
+      "sourceQuote": "Scale spaces are usually implemented as image pyramids. The images are",
+      "sourceLocator": "Sec. 3, p. 5",
+      "sourceId": "bay2006-surf",
       "quoteVerified": true
     },
     {
@@ -206,18 +230,42 @@
     },
     {
       "id": "c034",
-      "claim": "surf — Hessian-determinant responses from integral-image box filters at sizes 9x9 to 27x27, every level at input resolution",
-      "sourceQuote": "we rely on the determinant of the Hessian for both",
-      "sourceLocator": "Sec. 3, p. 4",
+      "claim": "surf bullet: every level filtered on the input-resolution image, with the sampling interval doubling per octave; trade-off: filters every scale on the full-resolution image (sampling interval doubling per octave)",
+      "sourceQuote": "from 6 to 12 to 24). Simultaneously, the sampling intervals for the extraction of",
+      "sourceLocator": "Sec. 3, p. 5",
       "sourceId": "bay2006-surf",
       "quoteVerified": true
     },
     {
       "id": "c035",
-      "claim": "orb — a scale pyramid for multi-scale FAST detection, applying the FAST detector independently at each level",
+      "claim": "orb — scale pyramid, FAST applied independently at each level, without a Gaussian scale-space, inter-level ratio √2 over five levels with area-based decimation",
       "sourceQuote": "a scale pyramid of the image, and produce FAST features",
       "sourceLocator": "Sec. 3.1, p. 2",
       "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "orb — for multi-scale detection ... (the authors note scale invariance is not fully addressed)",
+      "sourceQuote": "here is scale invariance. Although we use a pyramid scheme",
+      "sourceLocator": "Sec. 8 (Conclusion), p. 7",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "pyramidal-blur-aware-xcorner — an image pyramid for chessboard X-corner detection under blur",
+      "sourceQuote": "1  Let L be the set of images in a pyramid",
+      "sourceLocator": "Algorithm 1, p. 2",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "selecting per corner the level that maximises corner intensity divided by (level + 1), trading response strength against resolution; corners have no unique maximum across scale, so the level is chosen heuristically",
+      "sourceQuote": "localization maximizes resolution and intensity:",
+      "sourceLocator": "Sec. III-B, Eq. (2), p. 3",
+      "sourceId": "abeles2021-pyramidal",
       "quoteVerified": true
     },
     {
@@ -230,7 +278,7 @@
     },
     {
       "id": "c042",
-      "claim": "Reference 2: D. G. Lowe, IJCV 60(2):91–110, 2004",
+      "claim": "Reference 1: D. G. Lowe, IJCV 60(2):91–110, 2004",
       "sourceQuote": "Accepted for publication in the International Journal of Computer Vision, 2004.",
       "sourceLocator": "title page, p. 1",
       "sourceId": "lowe2004-sift",
@@ -238,7 +286,7 @@
     },
     {
       "id": "c043",
-      "claim": "Reference 3: H. Bay, T. Tuytelaars, L. Van Gool. SURF: Speeded Up Robust Features. ECCV, 2006.",
+      "claim": "Reference 2: H. Bay, T. Tuytelaars, L. Van Gool. SURF: Speeded Up Robust Features. ECCV, 2006.",
       "sourceQuote": "SURF: Speeded Up Robust Features",
       "sourceLocator": "title page, p. 1",
       "sourceId": "bay2006-surf",
@@ -246,31 +294,56 @@
     },
     {
       "id": "c044",
-      "claim": "Reference 4: P. Abeles. Pyramidal Blur Aware X-Corner Chessboard Detector. arXiv 2110.13793, 2021.",
+      "claim": "Reference 3: P. Abeles. Pyramidal Blur Aware X-Corner Chessboard Detector. arXiv 2110.13793, 2021.",
       "sourceQuote": "2110.13793v1 [cs.CV] 26 Oct 2021",
       "sourceLocator": "arXiv stamp, p. 1",
       "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Lindeberg-dependent statements after dropping the Lindeberg 1994 book reference: DoG approximates the scale-normalised Laplacian; scale space L = G_sigma * I",
+      "sourceQuote": "scale-normalized Laplacian of Gaussian, σ 2 ∇2 G, as studied by Lindeberg (1994). Lindeberg",
+      "sourceLocator": "Sec. 3, p. 6",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Let L_0 be the input image I blurred to the base scale sigma_0.",
+      "sourceQuote": "there is a cost to using a large σ in terms of efficiency, so we have chosen to use σ = 1.6,",
+      "sourceLocator": "Sec. 3.3, p. 9",
+      "sourceId": "lowe2004-sift",
       "quoteVerified": true
     }
   ],
   "derived": [
     {
+      "id": "c002",
+      "claim": "L_{o+1} = down(G_{sqrt3 sigma_0} * L_o), the Gaussian raising the blur from sigma_0 to 2 sigma_0; down(.) takes every second pixel in each row and column",
+      "sourceQuote": "processed, we resample the Gaussian image that has twice the initial value of σ (it will be 2",
+      "sourceLocator": "Sec. 3, p. 7",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "Check: sqrt(sigma_0^2 + 3 sigma_0^2) = 2 sigma_0. After taking every second pixel, 2 sigma_0 on the fine grid is sigma_0 on the coarse grid, so each octave base again has blur sigma_0. This is consistent with Lowe, who builds the same blur incrementally (by the semigroup property)."
+    },
+    {
       "id": "c003",
-      "claim": "Output: a stack of K+1 images at resolutions W/2^k x H/2^k",
+      "claim": "Output: octave bases L_0,...,L_K at resolutions W/2^o x H/2^o",
       "sourceQuote": "down-sampled by a factor of 2, and the process repeated",
       "sourceLocator": "Figure 1 caption (p. 6)",
       "sourceId": "lowe2004-sift",
       "quoteVerified": true,
-      "note": "Halving per level for k = 0..K gives W/2^k x H/2^k: correct."
+      "note": "Fixed. One factor-2 downsampling per octave gives W/2^o x H/2^o for octave base o: correct."
     },
     {
       "id": "c005",
-      "claim": "sigma_{k,j} = sigma_0 * 2^{k + j/s} (also sigma_{o,j} = sigma_0 * 2^{o + j/s})",
+      "claim": "sigma_{o,j} = sigma_0 * 2^{o + j/s} (# Definition and ## Gaussian pyramid)",
       "sourceQuote": "of scale space (i.e., doubling of σ) into an integer number, s, of intervals, so k = 2 1/s .",
       "sourceLocator": "Sec. 3, p. 7",
       "sourceId": "lowe2004-sift",
       "quoteVerified": true,
-      "note": "sigma_0 * k^j * 2^o = sigma_0 * 2^{o + j/s}: correct. In the # Definition section the symbol k is the octave index, but ## Gaussian pyramid reuses k for the scale ratio 2^{1/s}. This is a notation clash, not a numerical error."
+      "note": "Fixed. The notation is now consistent and sigma_0 * k^j * 2^o = sigma_0 * 2^{o+j/s} is correct."
     },
     {
       "id": "c009",
@@ -300,6 +373,24 @@
       "note": "All listed sizes are odd, so the claim is true. The actual quantisation is coarser: steps of 6, then 12, then 24, imposed by 'the discrete nature of integral images and the specific structure of our filters'."
     },
     {
+      "id": "c024",
+      "claim": "pre-smoothing to at least sigma = 1.0 pixel before halving (sigma = 0.5 on the coarse grid, Lowe's stated minimum) keeps aliasing insignificant; a Gaussian never removes it entirely",
+      "sourceQuote": "(the minimum needed to prevent significant aliasing), and that therefore the doubled image",
+      "sourceLocator": "Sec. 3.3, p. 10",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "Fixed. The rescaling is correct: sigma 1.0 on the fine grid is sigma 0.5 after halving, which is Lowe's minimum for avoiding significant aliasing. \"Never removes it entirely\" agrees with SURF Sec. 3 (\"even with Gaussian filters aliasing still occurs as soon as the resulting images are sub-sampled\")."
+    },
+    {
+      "id": "c026",
+      "claim": "sigma_Delta = sqrt(sigma_0^2 - sigma_assumed^2); after SIFT's 2x upsampling sigma_assumed = 1.0 in the new pixel spacing, so sigma_Delta = sqrt(1.6^2 - 1.0^2) ≈ 1.25",
+      "sourceQuote": "has σ = 1.0 relative to its new pixel spacing. This means that little additional smoothing is",
+      "sourceLocator": "Sec. 3.3, p. 10",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "Fixed. sqrt(2.56 - 1.00) = sqrt(1.56) = 1.249, which rounds to 1.25: correct. The input (doubled image has sigma = 1.0) is quoted; the semigroup formula is standard Gaussian algebra."
+    },
+    {
       "id": "c027",
       "claim": "the corrective computation is undefined when the assumed blur already exceeds sigma_0",
       "sourceQuote": "so we have chosen to use σ = 1.6,",
@@ -307,227 +398,18 @@
       "sourceId": "lowe2004-sift",
       "quoteVerified": true,
       "note": "When sigma_assumed > sigma_0 the radicand is negative, so the formula is undefined: correct arithmetic."
-    }
-  ],
-  "findings": [
-    {
-      "id": "c007",
-      "claim": "The image starting octave o+1 is the downsampled last sub-level of octave o.",
-      "location": "## Gaussian pyramid",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "processed, we resample the Gaussian image that has twice the initial value of σ (it will be 2",
-      "sourceLocator": "Sec. 3, p. 7",
-      "sourceId": "lowe2004-sift",
-      "quoteVerified": true,
-      "note": "The page says the last sub-level. Lowe resamples the image with twice the initial sigma, which is 2 images from the top of the s+3 stack (index s, sigma = 2 sigma_0), not the last image (index s+2, sigma = 2^{(s+2)/s} sigma_0). Downsampling the last image would break the sigma_{o,j} = sigma_0 * 2^{o+j/s} progression the page states.",
-      "proposedFix": "The image starting octave o+1 is the sub-level j = s of octave o (blur 2 sigma_0, i.e. 2 images from the top of the s+3 stack), downsampled by two.",
-      "resolution": null
-    },
-    {
-      "id": "c021",
-      "claim": "All scale levels keep the input resolution, so detected extrema have identical spatial precision at every scale and no resampling error is incurred",
-      "location": "## Fixed-image, growing-filter alternative",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "from 6 to 12 to 24). Simultaneously, the sampling intervals for the extraction of",
-      "sourceLocator": "Sec. 3, p. 5",
-      "sourceId": "bay2006-surf",
-      "quoteVerified": true,
-      "note": "The source continues 'the interest points can be doubled as well'. SURF applies filters to the original image but doubles the sampling interval per octave, so spatial precision is not identical across scales. SURF also stresses that scale-space interpolation is 'especially important' because the scale difference between the first layers of each octave is large. The 'no resampling error' and 'identical spatial precision' claims are not supported.",
-      "proposedFix": "Filters are applied directly to the full-resolution image (no iterative resampling), but SURF doubles the sampling interval for interest-point extraction in each octave, so coarse-scale responses are still sampled sparsely.",
-      "resolution": null
-    },
-    {
-      "id": "c024",
-      "claim": "pre-smoothing to at least sigma = 1.0 pixel before halving satisfies the Nyquist condition",
-      "location": "# Numerical Concerns, Aliasing",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "even with Gaussian ﬁlters aliasing still occurs as soon as the resulting images are",
-      "sourceLocator": "Sec. 3, p. 4",
-      "sourceId": "bay2006-surf",
-      "quoteVerified": true,
-      "note": "Rescaling is consistent: sigma = 1.0 on the fine grid is sigma = 0.5 on the halved grid, and Lowe gives 0.5 as 'the minimum needed to prevent significant aliasing' (Sec. 3.3). But no source says this 'satisfies the Nyquist condition'. SURF states that Gaussian pre-filtering does not eliminate aliasing on sub-sampling, and Lowe only claims it prevents significant aliasing.",
-      "proposedFix": "Pre-smoothing to at least sigma = 1.0 pixel before halving (sigma = 0.5 on the coarse grid, Lowe's stated minimum) keeps aliasing insignificant; a Gaussian never removes it entirely.",
-      "resolution": null
-    },
-    {
-      "id": "c026",
-      "claim": "reaching the base scale sigma_0 requires a corrective Gaussian sigma_Delta = sqrt(sigma_0^2 - sigma_assumed^2) (in the SIFT context, with sigma_assumed = 0.5)",
-      "location": "# Numerical Concerns, Assumed input blur",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "has σ = 1.0 relative to its new pixel spacing. This means that little additional smoothing is",
-      "sourceLocator": "Sec. 3.3, p. 10",
-      "sourceId": "lowe2004-sift",
-      "quoteVerified": true,
-      "note": "The Gaussian semigroup formula is correct in general. Applied as written to SIFT, which upsamples by two (stated on this page), the assumed blur of the doubled image is 1.0, not 0.5. So sigma_Delta = sqrt(1.6^2 - 1.0^2) ≈ 1.25, not sqrt(1.6^2 - 0.5^2) ≈ 1.52. The page pairs sigma_assumed with 0.5 and omits the doubling.",
-      "proposedFix": "State that after SIFT's 2x upsampling the assumed blur becomes sigma = 1.0 in the new pixel spacing, so sigma_Delta = sqrt(1.6^2 - 1.0^2) ≈ 1.25.",
-      "resolution": null
-    },
-    {
-      "id": "c028",
-      "claim": "If the assumed blur is wrong, under-smoothing produces spurious DoG extrema and over-smoothing destroys fine features",
-      "location": "# Numerical Concerns, Assumed input blur",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "lowe2004-sift",
-      "quoteVerified": null,
-      "note": "Lowe has only nearby statements. Repeatability rises with prior smoothing sigma (Fig. 4), and pre-smoothing discards the highest spatial frequencies. No source says under-smoothing yields spurious DoG extrema.",
-      "proposedFix": "Remove, or rephrase to Lowe's finding: repeatability increases with prior smoothing; heavier smoothing discards high frequencies and costs efficiency.",
-      "resolution": null
-    },
-    {
-      "id": "c029",
-      "claim": "Resampling a coarse-level result back to full resolution by bilinear interpolation introduces a smoothing bias proportional to the local image Hessian — negligible for display, significant for sub-pixel localisation",
-      "location": "# Numerical Concerns, Interpolation in upsampling",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "None of lowe2004-sift, bay2006-surf, abeles2021-pyramidal, or rublee2011-orb discusses a bilinear-upsampling bias proportional to the Hessian.",
-      "proposedFix": "Cite a source or remove.",
-      "resolution": null
-    },
-    {
-      "id": "c030",
-      "claim": "The pyramid terminates when the shorter side falls below roughly 8–16 pixels; further levels are dominated by Gaussian boundary effects",
-      "location": "# Numerical Concerns, Level count",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No cached source gives a termination size. ORB fixes five scales; Abeles says the last level 'is based on ratio of marker size and distance'.",
-      "proposedFix": "Attribute as a common implementation convention, or remove the 8–16 px figure.",
-      "resolution": null
     },
     {
       "id": "c031",
-      "claim": "The classical pyramid discards half the pixels per octave",
-      "location": "# Numerical Concerns, Fixed-image vs fixed-filter trade-off",
-      "verdict": "mismatch",
-      "category": "derivation",
+      "claim": "The classical pyramid keeps a quarter of the pixels per octave (halving each dimension)",
       "sourceQuote": "by taking every second pixel in each row and column",
       "sourceLocator": "Sec. 3, p. 7",
       "sourceId": "lowe2004-sift",
       "quoteVerified": true,
-      "note": "Taking every second pixel in both rows and columns keeps 1/4 of the pixels, so 3/4 are discarded per octave, not half. The page's own resolution formula W/2^k x H/2^k gives the same 4x reduction.",
-      "proposedFix": "The classical pyramid keeps a quarter of the pixels per octave (halving each dimension).",
-      "resolution": null
-    },
-    {
-      "id": "c032",
-      "claim": "The image pyramid is the shared multi-resolution data structure behind every algorithm that must detect or describe features across scale change.",
-      "location": "# Where it appears, lead sentence",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "Scale spaces are usually implemented as image pyramids. The images are",
-      "sourceLocator": "Sec. 3, p. 5",
-      "sourceId": "bay2006-surf",
-      "quoteVerified": true,
-      "note": "SURF says 'usually', then explicitly does not build an image pyramid: it up-scales the filter rather than iteratively reducing the image size. The page itself lists SURF as the fixed-image alternative, so 'every algorithm' contradicts both the page and SURF.",
-      "proposedFix": "Replace 'every algorithm' with 'most algorithms'; SURF achieves scale coverage with growing filters instead.",
-      "resolution": null
-    },
-    {
-      "id": "c036",
-      "claim": "orb — ... for scale-invariant keypoints",
-      "location": "# Where it appears, orb bullet",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "here is scale invariance. Although we use a pyramid scheme",
-      "sourceLocator": "Sec. 8 (Conclusion), p. 7",
-      "sourceId": "rublee2011-orb",
-      "quoteVerified": true,
-      "note": "ORB's own conclusion lists scale invariance among the issues not adequately addressed: the pyramid gives multi-scale detection but no per-keypoint scale selection. The page presents ORB keypoints as scale-invariant without qualification.",
-      "proposedFix": "Replace 'for scale-invariant keypoints' with 'for multi-scale detection (the authors note scale invariance is not fully addressed)'.",
-      "resolution": null
-    },
-    {
-      "id": "c037",
-      "claim": "pyramidal-blur-aware-xcorner — a Gaussian pyramid for chessboard X-corner detection under blur",
-      "location": "# Where it appears, pyramidal-blur-aware-xcorner bullet",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "abeles2021-pyramidal",
-      "quoteVerified": null,
-      "note": "Abeles says only 'Let L be the set of images in a pyramid' and does not say the pyramid is Gaussian. Gaussian blur appears only as a 3x3 pre-blur in the x-corner intensity step. The X-corner-under-blur purpose matches the paper's title.",
-      "proposedFix": "Use 'an image pyramid' instead of 'a Gaussian pyramid'.",
-      "resolution": null
-    },
-    {
-      "id": "c038",
-      "claim": "selecting per corner the level that maximises the response-to-resolution ratio",
-      "location": "# Where it appears, pyramidal-blur-aware-xcorner bullet",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "localization maximizes resolution and intensity:",
-      "sourceLocator": "Sec. III-B, Eq. (2), p. 3",
-      "sourceId": "abeles2021-pyramidal",
-      "quoteVerified": true,
-      "note": "Eq. (2) is max over level of intensity(c, level)/(level + 1): intensity divided by (level index + 1), favouring both a strong response and a fine level (high resolution). A 'response-to-resolution ratio' reads as intensity/resolution, which would favour coarse levels, the opposite of the criterion.",
-      "proposedFix": "selecting per corner the level that maximises corner intensity divided by (level + 1), trading response strength against resolution.",
-      "resolution": null
-    },
-    {
-      "id": "c040",
-      "claim": "Reference 1: P. J. Burt, E. H. Adelson. The Laplacian Pyramid as a Compact Image Code. IEEE Trans. Communications, 31(4):532–540, 1983.",
-      "location": "# References, item 1",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Not a registered source (absent from sources.primary/references) and none of the cached sources cites it, so the bibliographic details cannot be checked. The # Definition box is the Burt-Adelson-style recursion.",
-      "proposedFix": "Register burt1983 in docs/papers/index.yaml and sources.references, or drop it from the reference list.",
-      "resolution": null
-    },
-    {
-      "id": "c041",
-      "claim": "Reference 5: T. Lindeberg. Scale-Space Theory in Computer Vision. Kluwer, 1994.",
-      "location": "# References, item 5",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "lowe2004-sift",
-      "quoteVerified": null,
-      "note": "Not a registered source. The Lindeberg 1994 work that Lowe cites is a different item: 'Scale-space theory: A basic tool for analysing structures at different scales', Journal of Applied Statistics 21(2), not the Kluwer book.",
-      "proposedFix": "Register the book, or drop it.",
-      "resolution": null
+      "note": "Fixed. Taking every second pixel in rows and columns keeps 1/2 x 1/2 = 1/4: correct."
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The # Definition presents halving (factor 2) as definitional, but the pyramid listed for ORB uses a scale factor of √2 over five levels with area-based decimation. So a pyramid's inter-level ratio is a design parameter, not always 2.",
-      "location": "# Definition or orb bullet",
-      "sourceQuote": "ing factor of 2. We used an area-based interpolation for",
-      "sourceLocator": "Sec. 6, p. 6",
-      "sourceId": "rublee2011-orb",
-      "proposedFix": "Add: 'the inter-level ratio need not be 2; ORB uses √2 over five levels with area-based decimation'.",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "The Abeles bullet relies on per-level selection, but the source stresses that corners, unlike blobs, have no unique maximum across scale space. That is why a heuristic level criterion replaces scale-space extremum selection. Without it, the page's SIFT-style 'scale of the extremal response' reading appears to carry over to corners.",
-      "location": "# Where it appears, pyramidal-blur-aware-xcorner bullet",
-      "sourceQuote": "corners do not have a unique maximum in intensity across",
-      "sourceLocator": "Sec. III-B, p. 3",
-      "sourceId": "abeles2021-pyramidal",
-      "proposedFix": "Add: 'corners have no unique maximum across scale, so the level is chosen heuristically'.",
-      "resolution": null
-    }
-  ],
-  "runNote": "Batch 9 first pass"
+  "findings": [],
+  "omissions": [],
+  "runNote": "Batch 9: first pass, two fix rounds, final check"
 }

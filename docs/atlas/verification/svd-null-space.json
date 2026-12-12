@@ -3,7 +3,7 @@
   "kind": "concept",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "4b541e384ddf6c83e4abaa760521412a002a2f49b22532ff46cb3020d8f8dc51",
+  "pageHash": "6d391d02124cd48aaf144ea8142159879f01bf7264a4494ec1cdba6cb04b8801",
   "sources": [
     {
       "id": "longuet-higgins1981-eight-point",
@@ -52,10 +52,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 16,
-    "derived": 8,
-    "mismatch": 7,
-    "not-in-source": 4,
+    "match": 25,
+    "derived": 10,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 2
   },
   "matches": [
@@ -68,10 +68,26 @@
       "quoteVerified": true
     },
     {
+      "id": "c003",
+      "claim": "In computer vision A is called the design matrix (Hartley calls it the equation matrix)",
+      "sourceQuote": "The row of the equation matrix may be represented as",
+      "sourceLocator": "Sect. 2",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
       "id": "c004",
-      "claim": "the pattern of stacking constraints and extracting the smallest right-singular vector appears identically in fundamental-matrix estimation, homography estimation, and camera calibration",
+      "claim": "the pattern of stacking constraints per correspondence and extracting the smallest right-singular vector appears identically in fundamental-matrix estimation, homography estimation, and camera calibration",
       "sourceQuote": "to be the right singular vector of L associated with the smallest singular value",
       "sourceLocator": "Appendix A (homography); also Sect. 3.1 for Vb = 0",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Each measurement contributes one or more linear equations (one per correspondence for F, two for a homography or for each view in Zhang's Vb = 0); definition: 'stacking linear constraints from the measurements'",
+      "sourceQuote": "2 homogeneous equations in b",
+      "sourceLocator": "Sect. 3.1, eq. (8); Appendix A ('Lx = 0, where L is a 2n × 9 matrix')",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
@@ -132,6 +148,38 @@
       "quoteVerified": true
     },
     {
+      "id": "c018",
+      "claim": "This projection treats all entries of F equally rather than minimising a geometric error; with normalised coordinates Hartley finds the result close to iterative geometric-error minimisation, which can still serve as a final refinement",
+      "sourceQuote": "that it treats all entries of the matrix equally",
+      "sourceLocator": "Sect. 5; Sect. 7.3 Graph 4 ('almost indistinguishable from the optimal algorithm'); Sect. 1",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Hartley's Graph 1 (512 x 512 house images) shows a condition number of A^T A of roughly 10^11–10^13 on un-normalised data",
+      "sourceQuote": "because the image has dimension 512 × 512",
+      "sourceLocator": "Graph 1 (PDF p.7); Sect. 5 (house images 512 x 512)",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "At such conditioning, very small changes in the data (noise) cause large changes in the solution (Hartley §4)",
+      "sourceQuote": "If κ is large, then very small changes",
+      "sourceLocator": "Sect. 4",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "dlt-normalisation translates each point set to zero centroid and scales isotropically to mean distance sqrt(2) from the origin (Hartley §6.1)",
+      "sourceQuote": "average distance from the origin is equal to",
+      "sourceLocator": "Sect. 6.1 Isotropic Scaling (PDF: average distance equal to √2)",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
       "id": "c023",
       "claim": "dropping the condition number by roughly 10^8 and bringing all design-matrix entries to O(1)",
       "sourceQuote": "improvement is approximately 108",
@@ -172,11 +220,27 @@
       "quoteVerified": true
     },
     {
+      "id": "c032",
+      "claim": "longuet-higgins-eight-point — the 1981 origin: ... solving eight simultaneous linear equations (the 8 x 9 system's one-dimensional null space); the SVD/least-eigenvector formulation came later (used by Hartley, who calls it well known)",
+      "sourceQuote": "obtained, in general, by solving eight simultaneous linear equa-",
+      "sourceLocator": "p.133, after eq. (13)",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
       "id": "c033",
       "claim": "fundamental-matrix-eight-point — Hartley's normalised extension; SVD of the m x 9 matrix yields f-hat = v_9, followed by a second SVD enforcing rank 2",
       "sourceQuote": "of Jacobi ([10]) or the Singular Value Decomposition",
       "sourceLocator": "Sect. 2 (linear solution and singularity constraint)",
       "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "gao-dual-homography-stitching — fits one homography per correspondence cluster (two clusters, each estimated with RANSAC)",
+      "sourceQuote": "Consensus (RANSAC) [10] is used to robustly estimate",
+      "sourceLocator": "Sect. 3.1",
+      "sourceId": "gao2011-dual-homography",
       "quoteVerified": true
     },
     {
@@ -186,9 +250,26 @@
       "sourceLocator": "Appendix A (x = [h1^T, h2^T, h3^T]^T, rows of H)",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "The ||x|| = 1 constraint is not invariant to coordinate transforms, so the solution itself (not only its precision) depends on normalisation (Hartley §3); denormalise afterwards",
+      "sourceQuote": "imposed as a constraint on the solution, is",
+      "sourceLocator": "Sect. 3 (and step 3 'Set F = T′⊤ F̂ T')",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
     }
   ],
   "derived": [
+    {
+      "id": "c002",
+      "claim": "A minimiser of ||Ax|| subject to ||x|| = 1 (unique up to sign when sigma_{n-1} > sigma_n) is x* = v_n, the last column of V, the right-singular vector of the smallest singular value",
+      "sourceQuote": "8, and there will be a unique solution for f",
+      "sourceLocator": "Sect. 2 (rank exactly 8 'except for exceptional configurations')",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true,
+      "note": "Fixed. Correct: v_n minimises; -v_n too; unique up to sign iff sigma_{n-1} > sigma_n. Zhang states the right-singular-vector solution; Hartley ties uniqueness to rank exactly 8."
+    },
     {
       "id": "c006",
       "claim": "A geometric entity described by n parameters but defined only up to scale has n - 1 effective degrees of freedom",
@@ -236,12 +317,12 @@
     },
     {
       "id": "c027",
-      "claim": "The eight-point algorithm is most stable from roughly ten correspondences onward",
+      "claim": "In Hartley's experiments the normalised algorithm is unreliable at 8 points and settles from roughly 10–15 correspondences",
       "sourceQuote": "mal algorithm performed well with 8 points (1.2 pixels",
-      "sourceLocator": "Sect. 7.3, Graph 3 (PDF p.7)",
+      "sourceLocator": "Sect. 7.3, Graphs 2–3 (PDF p.7)",
       "sourceId": "hartley1997-eight-point",
       "quoteVerified": true,
-      "note": "Read off Hartley's graphs: with 8 points the normalised 8-point is 'off the graph'; Graph 3 shows error ~1 px at N=10 settling by N≈13; Graph 2 (houses) settles ~10–15. 'Roughly ten' is a loose but defensible reading; the source gives no threshold. Should be attributed to Hartley's experiments."
+      "note": "Fixed and attributed. Graph 3: only the optimal algorithm performs well at 8 points, others off the graph; normalised error ~1 px at N=10, settled by N≈13. Graph 2 (houses): settles by ~12. '10–15' is a fair reading of the graphs."
     },
     {
       "id": "c028",
@@ -260,51 +341,18 @@
       "sourceId": "hartley1997-eight-point",
       "quoteVerified": true,
       "note": "Correct: cond(A^T A) = cond(A)^2. Hartley allows either Jacobi on A^T A or SVD; the preference for SVD of A is the page's own (sound) numerical-analysis statement."
+    },
+    {
+      "id": "c037",
+      "claim": "Removal of Reference 5 (Hartley–Zisserman, MVG 2004): does any remaining statement depend on it?",
+      "sourceQuote": "of Jacobi ([10]) or the Singular Value Decomposition",
+      "sourceLocator": "Sect. 2",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true,
+      "note": "Removal is safe: no remaining statement is attributed to HZ, and the HZ-only items (Sampson error, double precision, 'DLT matrix') were removed. The remaining uncited textbook statements (Rayleigh quotient, sigma gap, SVD-of-A vs A^T A, outlier sensitivity) are derived correctly. The correspondence-count claim (c027) is now attributed to Hartley's experiments."
     }
   ],
   "findings": [
-    {
-      "id": "c002",
-      "claim": "The unique minimiser of ||Ax|| subject to ||x|| = 1 is x* = v_n, the last column of V in the SVD A = U Sigma V^T, i.e. the right-singular vector corresponding to the smallest singular value",
-      "location": "Definition block, lines 22-28",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "8, and there will be a unique solution for f",
-      "sourceLocator": "Sect. 2 (rank exactly 8 'except for exceptional configurations')",
-      "sourceId": "hartley1997-eight-point",
-      "quoteVerified": true,
-      "note": "That v_n is a minimiser is correct (Zhang App. A states the right singular vector with the smallest singular value). But it is not 'the unique minimiser': -v_n is equally a minimiser, and if sigma_{n-1} = sigma_n the minimiser is any unit vector in a 2-D subspace. Hartley conditions uniqueness on rank exactly 8 / non-exceptional configurations. The page itself later discusses the sigma_{n-1}/sigma_n gap, so the definition overstates.",
-      "proposedFix": "Say 'a minimiser (unique up to sign when sigma_{n-1} > sigma_n) is x* = v_n'.",
-      "resolution": null
-    },
-    {
-      "id": "c003",
-      "claim": "In computer vision A is called the design matrix or DLT matrix",
-      "location": "Definition, line 30",
-      "verdict": "not-in-source",
-      "category": "definition",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Hartley calls A 'the equation matrix'; Zhang calls it L or V. Neither cached source uses 'design matrix' or 'DLT matrix'. Terminology is common but uncited.",
-      "proposedFix": "Add 'also called the equation matrix (Hartley)' or drop the terminology claim.",
-      "resolution": null
-    },
-    {
-      "id": "c005",
-      "claim": "Each measurement contributes one linear equation; stacking m >= n - 1 constraints yields Ax = 0 (and the definition: 'stacking one linear constraint per measurement')",
-      "location": "Mathematical Description, line 36; Definition line 23",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "2 homogeneous equations in b",
-      "sourceLocator": "Sect. 3.1, eq. (8); Appendix A ('Lx = 0, where L is a 2n × 9 matrix')",
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": true,
-      "note": "True for the fundamental matrix (one equation per correspondence), but Zhang's homography DLT gives two rows per point and each homography gives two equations in b. The page itself later uses 2m x 9 and 2n x 6 matrices, contradicting 'one equation per measurement'.",
-      "proposedFix": "Say 'each measurement contributes one or more linear equations (one per correspondence for F, two for a homography or for each view in Zhang's Vb = 0)'.",
-      "resolution": null
-    },
     {
       "id": "c009",
       "claim": "This is the Rayleigh-quotient argument applied to A^T A, whose eigenvalues are sigma_i^2 and eigenvectors the columns of V",
@@ -320,104 +368,6 @@
       "resolution": null
     },
     {
-      "id": "c018",
-      "claim": "This projection is optimal in Frobenius norm but not in geometric (Sampson) error; iterative refinement is needed for calibration-grade accuracy",
-      "location": "Rank enforcement, line 54",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "algorithm is almost indistinguishable from the opti",
-      "sourceLocator": "Sect. 7.3 Graph 4; Sect. 8 Conclusions",
-      "sourceId": "hartley1997-eight-point",
-      "quoteVerified": true,
-      "note": "Hartley's critique of Frobenius projection is that it 'treats all entries of the matrix equally' (Sect. 5), fixed by normalisation; Sampson error is not mentioned in any cited source. On the calibration jig, the normalised 8-point result is 'almost indistinguishable' from the iterative optimal algorithm, so 'iterative refinement is needed for calibration-grade accuracy' is not supported and runs against the cited source.",
-      "proposedFix": "Replace with: 'The projection treats all entries of F equally rather than minimising a geometric error; with normalised coordinates Hartley finds the result close to iterative geometric-error minimisation, which can still be used as a final refinement.' Drop 'Sampson' unless a source is added.",
-      "resolution": null
-    },
-    {
-      "id": "c020",
-      "claim": "making the condition number of A^T A of order 10^11–10^13 on un-normalised data",
-      "location": "Numerical Concerns, line 58",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "because the image has dimension 512 × 512",
-      "sourceLocator": "Graph 1 (PDF p.7) and Sect. 5",
-      "sourceId": "hartley1997-eight-point",
-      "quoteVerified": true,
-      "note": "Hartley's Graph 1 shows the un-normalised condition number at about 10^11–10^12.5 for the house images, which are 512 x 512, not ~1000-pixel coordinates as the sentence implies. The range is read off the figure for a different image size than the page states.",
-      "proposedFix": "Attribute to Hartley's Graph 1 for 512 x 512 house images (≈10^11–10^13), or drop the '~1000-pixel' framing for this figure.",
-      "resolution": null
-    },
-    {
-      "id": "c021",
-      "claim": "At such conditioning, 64-bit floating point retains only a few significant digits in the smallest singular vector",
-      "location": "Numerical Concerns, line 58",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "If κ is large, then very small changes",
-      "sourceLocator": "Sect. 4",
-      "sourceId": "hartley1997-eight-point",
-      "quoteVerified": true,
-      "note": "Hartley's argument is sensitivity of the solution to small changes in the data (measurement noise), not floating-point round-off; no source quantifies digits lost. The figure also mixes metrics: kappa ~10^12 is for A^T A, whereas the SVD of A (recommended by the page) sees roughly its square root.",
-      "proposedFix": "Rephrase: 'At such conditioning, very small changes in the data (noise) cause large changes in the solution (Hartley §4).'",
-      "resolution": null
-    },
-    {
-      "id": "c022",
-      "claim": "dlt-normalisation translates each point set to zero centroid and scales isotropically to unit mean distance",
-      "location": "Numerical Concerns, line 58",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "average distance from the origin is equal to",
-      "sourceLocator": "Sect. 6.1 Isotropic Scaling (PDF: average distance equal to √2)",
-      "sourceId": "hartley1997-eight-point",
-      "quoteVerified": true,
-      "note": "Page says unit mean distance; Hartley scales so the average distance from the origin is √2 (so a typical point is (1, 1, 1)).",
-      "proposedFix": "Replace 'unit mean distance' with 'mean distance √2 from the origin'.",
-      "resolution": null
-    },
-    {
-      "id": "c031",
-      "claim": "Even after normalisation, the smallest singular value and its right-singular vector should be computed in 64-bit double precision",
-      "location": "Numerical Concerns, line 66",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No cited source discusses floating-point precision.",
-      "proposedFix": "Attribute as an implementation recommendation or remove.",
-      "resolution": null
-    },
-    {
-      "id": "c032",
-      "claim": "longuet-higgins-eight-point — the 1981 origin: eight correspondences determine the nine entries of the essential matrix up to scale via SVD of the 8 x 9 design matrix",
-      "location": "Where it appears, line 72",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "obtained, in general, by solving eight simultaneous linear equa-",
-      "sourceLocator": "p.133, after eq. (13)",
-      "sourceId": "longuet-higgins1981-eight-point",
-      "quoteVerified": true,
-      "note": "Longuet-Higgins obtains the ratios of the nine Q entries by solving eight simultaneous linear equations; SVD (or least squares) is not used or mentioned. The SVD/least-eigenvector formulation appears in Hartley (Sect. 2).",
-      "proposedFix": "Replace 'via SVD of the 8 x 9 design matrix' with 'by solving eight simultaneous linear equations (the 8 x 9 system's one-dimensional null space); the SVD formulation came later (Hartley)'.",
-      "resolution": null
-    },
-    {
-      "id": "c034",
-      "claim": "gao-dual-homography-stitching — fits one homography per correspondence cluster, each solved by SVD null-space estimation from its cluster's DLT design matrix",
-      "location": "Where it appears, line 74",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": "Sect. 3.1",
-      "sourceId": "gao2011-dual-homography",
-      "quoteVerified": null,
-      "note": "Gao clusters correspondences into two groups (K-means) and estimates each group's homography with RANSAC from four points per trial; the paper never mentions SVD, DLT or a design matrix. The per-cluster homography part is supported ('ter the correspondences into two groups Gg and Gd based'); the SVD/DLT solver is not.",
-      "proposedFix": "Say 'fits one homography per correspondence cluster (two clusters, RANSAC over 4-point samples)' and drop the SVD/DLT attribution, or cite a source for the solver.",
-      "resolution": null
-    },
-    {
       "id": "c036",
       "claim": "Reference 2: R. I. Hartley. In Defense of the Eight-Point Algorithm. IEEE TPAMI 19(6):580–593, 1997",
       "location": "References, line 80",
@@ -430,33 +380,8 @@
       "note": "The cached text is the earlier conference version ('In Defence of the 8-point Algorithm', GE CRD address, ICCV 1995), not the TPAMI 1997 article. All Hartley claims here were judged against the cached conference version; section/graph numbering may differ in TPAMI.",
       "proposedFix": "Cache the TPAMI 1997 version or re-cite the ICCV 1995 version.",
       "resolution": null
-    },
-    {
-      "id": "c037",
-      "claim": "Reference 5: R. Hartley, A. Zisserman. Multiple View Geometry in Computer Vision, 2nd ed., 2004",
-      "location": "References, line 83",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Listed in the body's References but not registered in frontmatter sources; no claim on the page is attributed to it, so uncited statements (Sampson error, design-matrix terminology, double precision) cannot be checked against it.",
-      "proposedFix": "Register the book in sources or remove the reference.",
-      "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The null-space solution minimises algebraic error under ||x|| = 1, and that objective is not invariant to the coordinate frame: normalised and un-normalised data give genuinely different solutions under noise (not only different round-off). The page presents normalisation purely as numerical conditioning/precision.",
-      "location": "Numerical Concerns, 'Conditioning of the design matrix'",
-      "sourceQuote": "tions for the fundamental matrix may be considerably",
-      "sourceLocator": "Sect. 3",
-      "sourceId": "hartley1997-eight-point",
-      "proposedFix": "Add: 'The ||x|| = 1 constraint is not invariant to coordinate transforms, so the solution itself (not just its precision) depends on normalisation; denormalise afterwards (F = T'^T F-hat T).'",
-      "resolution": null
-    }
-  ],
-  "runNote": "Batch 9 first pass"
+  "omissions": [],
+  "runNote": "Batch 9: first pass, two fix rounds, final check"
 }

@@ -3,7 +3,7 @@
   "kind": "concept",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "8842373555e075fcb3cf85c60076919a3f831fac0cec8edf7a8a2b08148dbb41",
+  "pageHash": "00e863dab67ca5b4f30991ec83e3e38c8b4b651b13bd9dbd4878ef5979064c17",
   "sources": [
     {
       "id": "canny1986-edge",
@@ -43,10 +43,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 16,
-    "derived": 8,
-    "mismatch": 3,
-    "not-in-source": 14,
+    "match": 21,
+    "derived": 10,
+    "mismatch": 0,
+    "not-in-source": 8,
     "unverifiable": 1
   },
   "matches": [
@@ -91,8 +91,16 @@
       "quoteVerified": true
     },
     {
+      "id": "c011",
+      "claim": "Canny's variational analysis yields a numerically optimised step-edge operator under three criteria ...; the first derivative of a Gaussian ... approximates it closely (about 20% worse in the detection-localisation product, about 10% in the multiple-response measure)",
+      "sourceQuote": "worse than the optimal operator by about",
+      "sourceLocator": "Sec. V, p. 688, after eq. (44); filter 6 / Fig. 6",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
       "id": "c012",
-      "claim": "simultaneous signal-to-noise, localisation, and single-response criteria",
+      "claim": "three criteria (good detection, good localisation, a single response per edge)",
       "sourceQuote": "Good localization. The points marked as edge points",
       "sourceLocator": "Sec. II, p. 680 (criteria 1-3: good detection, good localization, only one response to a single edge)",
       "sourceId": "canny1986-edge",
@@ -155,6 +163,22 @@
       "quoteVerified": true
     },
     {
+      "id": "c034",
+      "claim": "the first derivative of a Gaussian is a close, cheap approximation to the step-edge operator Canny derives by variational analysis.",
+      "sourceQuote": "approximated this filter using the first derivative of a",
+      "sourceLocator": "Sec. V, pp. 687-688, eq. (44)",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "AlexNet showed that a large, deep learned-convolution network trained on ImageNet outperforms prior approaches",
+      "sourceQuote": "considerably better than the previous state-of-the-art",
+      "sourceLocator": "Abstract",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
       "id": "c038",
       "claim": "VGG showed that stacked 3 x 3 kernels dominate larger single kernels.",
       "sourceQuote": "which confirms that a deep net with small filters outperforms a shallow net",
@@ -176,6 +200,22 @@
       "sourceQuote": "Published as a conference paper at ICLR 2015",
       "sourceLocator": "page header",
       "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "[the first derivative of a Gaussian] is used in practice because it is much cheaper to compute in two dimensions.",
+      "sourceQuote": "computed with much less effort in two dimensions",
+      "sourceLocator": "Sec. V, p. 688",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Canny (p. 691) notes that an abruptly truncated window gives a non-smooth output",
+      "sourceQuote": "the filtered image will not be smooth because",
+      "sourceLocator": "p. 691, right column",
+      "sourceId": "canny1986-edge",
       "quoteVerified": true
     }
   ],
@@ -244,33 +284,37 @@
       "note": "Canny requires zero DC response for detection operators and makes the step operator antisymmetric (which implies zero sum). Sum-to-1 for smoothing kernels is textbook and correct (preserves mean brightness)."
     },
     {
+      "id": "c028",
+      "claim": "A k x k kernel over an 8-bit image accumulates up to 255 sum|h|, which is k^2 x 255 for unit-magnitude weights; the accumulator must be wide enough for this bound.",
+      "sourceQuote": "form at every point in the output a weighted sum of some",
+      "sourceLocator": "p. 691, right column",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true,
+      "note": "Check: with 0 <= I <= 255, |sum I h| <= sum |I||h| <= 255 sum|h|; for |h| = 1 everywhere this is k^2 x 255. Correct and conservative (tight range is [255*sum(h<0), 255*sum(h>0)], magnitude <= 255*max(sum h+, sum|h-|)). For kernels with negative weights the accumulator must also be signed, which the page does not say; minor."
+    },
+    {
+      "id": "c031",
+      "claim": "Cross-correlation equals convolution with the flipped kernel h(-u,-v).",
+      "sourceQuote": "where the correlation of two real functions is de",
+      "sourceLocator": "p. 689, right column",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true,
+      "note": "Fixed (round 2). Identity correct: sum_{u,v} I(x+u,y+v) h(u,v) = sum_{u,v} I(x-u,y-v) h(-u,-v), i.e. convolution with h(-u,-v); Canny defines correlation with the + offset."
+    },
+    {
       "id": "c032",
-      "claim": "applying cross-correlation where convolution is intended flips the sign of an asymmetric kernel such as a derivative-of-Gaussian",
+      "claim": "applying cross-correlation where convolution is intended flips the sign of an antisymmetric kernel such as a derivative-of-Gaussian",
       "sourceQuote": "f(-x) = -f(x). The four boundary conditions enable us",
       "sourceLocator": "Sec. IV, p. 686",
       "sourceId": "canny1986-edge",
       "quoteVerified": true,
-      "note": "Check: correlation with h equals convolution with h(-u,-v); for an antisymmetric kernel h(-u) = -h(u) this is -h, so the response changes sign. Correct for antisymmetric kernels like G'; 'asymmetric' is too broad (a general asymmetric kernel is mirrored, not negated)."
+      "note": "Fixed ('antisymmetric'). Check: for h(-u) = -h(u), correlation = convolution with -h. Correct."
     }
   ],
   "findings": [
     {
-      "id": "c011",
-      "claim": "Canny's variational analysis establishes the first derivative of a Gaussian ... as the optimal 1-D step-edge filter under simultaneous signal-to-noise, localisation, and single-response criteria.",
-      "location": "## Gaussian and derivative-of-Gaussian kernels, lines 47-50",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "approximated this filter using the first derivative of a",
-      "sourceLocator": "Sec. IV end and Sec. V, pp. 687-688, eq. (44), Fig. 6",
-      "sourceId": "canny1986-edge",
-      "quoteVerified": true,
-      "note": "Page says the derivative of Gaussian is the optimal filter. Canny says the optimal step-edge operator is the numerically optimised filter 6 (Fig. 6a); the first derivative of a Gaussian is an efficient approximation that is 'worse than the optimal operator by about 20 percent' in the Sigma-Lambda product and about 10 percent in r, used because it is much cheaper to compute in 2-D. Canny also says it 'should not be taken as the final word'.",
-      "proposedFix": "Canny's variational analysis yields a numerically optimised step-edge operator under the three criteria; the first derivative of a Gaussian approximates it closely (about 20% worse in the detection-localisation product, about 10% in the multiple-response measure) and is used in practice because it is cheap to compute in two dimensions.",
-      "resolution": null
-    },
-    {
       "id": "c013",
-      "claim": "Convolution is undefined within floor(k/2) pixels of the image border for a width-k kernel.",
+      "claim": "Convolution is undefined within floor(k/2) pixels of the image border for an odd width-k kernel.",
       "location": "## Boundary handling, line 55",
       "verdict": "not-in-source",
       "category": "derivation",
@@ -278,13 +322,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Correct arithmetic for an odd width-k kernel (half-width floor(k/2)), but no cited source discusses image borders.",
-      "proposedFix": "Keep as a stated convention or cite a textbook source registered in docs/papers/index.yaml.",
+      "note": "Correct arithmetic for an odd width-k kernel; no cited source discusses image borders. Acceptable as uncited textbook material.",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c014",
-      "claim": "Zero padding sets exterior pixels to zero, introducing a dark-border artefact; replicate padding repeats border pixels, biasing gradient estimates near edges; reflect padding mirrors the image at the boundary, preserving local gradient structure and being the usual choice for derivative kernels.",
+      "claim": "Common implementation conventions (not from the cited papers) are zero padding, which sets exterior pixels to zero; replicate padding, which repeats border pixels; and reflect padding, which mirrors the image at the boundary.",
       "location": "## Boundary handling, line 55",
       "verdict": "not-in-source",
       "category": "implementation-detail",
@@ -292,8 +336,8 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No cited source discusses padding. 'Preserving local gradient structure' is overstated: mirror (reflect-101) padding also forces the central-difference derivative normal to the border to zero at the border pixel, just as replicate padding does one pixel out.",
-      "proposedFix": "Attribute as an implementation convention with a registered source, or drop the reflect-padding superiority claim.",
+      "note": "Not in any cited source, but now explicitly labelled as implementation convention and reduced to correct definitions; the overstated reflect-padding claim is gone.",
+      "proposedFix": null,
       "resolution": null
     },
     {
@@ -306,13 +350,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Textbook-correct, but no cited source states it. Gonzalez & Woods and Szeliski appear in the References list but are not in sources.primary/references and have no cache.",
-      "proposedFix": "Register a textbook source (e.g. Szeliski) and cite it, or leave as uncited textbook material.",
+      "note": "Textbook-correct, but no cited source states it. The fixer removed the uncached Gonzalez & Woods and Szeliski references; they were never registered sources, so no verified claim lost support, but this theorem (and the LSI characterisation, c003) now rests on no listed reference.",
+      "proposedFix": "Optional: register a textbook (e.g. Szeliski 2022) in docs/papers/index.yaml and cite it for the convolution theorem.",
       "resolution": null
     },
     {
       "id": "c016",
-      "claim": "Direct spatial convolution costs O(N k^2) for an N-pixel image and a k x k kernel; FFT-based convolution costs O(N log N) regardless of kernel size, making it preferable for large kernels such as wide Gaussians.",
+      "claim": "Direct spatial convolution costs O(N k^2) for an N-pixel image and a k x k kernel.",
       "location": "## Convolution theorem and FFT evaluation, line 59",
       "verdict": "not-in-source",
       "category": "other",
@@ -320,41 +364,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "O(N k^2) is arithmetically correct; the FFT cost and the crossover advice are not in any cited source. FFT evaluation is circular convolution and needs zero-padding to reproduce linear convolution, which the page does not mention. For separable wide Gaussians, two 1-D passes at O(N k) compete with FFT, which weakens the 'preferable' advice.",
-      "proposedFix": "Cite a source for the FFT complexity and note the padding requirement for linear convolution.",
-      "resolution": null
-    },
-    {
-      "id": "c020",
-      "claim": "[Weight sharing] enforces translation equivariance.",
-      "location": "## Learned convolution in CNNs, line 63",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Neither AlexNet nor VGG mentions equivariance; AlexNet speaks only of assumptions of 'stationarity of statistics and locality of pixel dependencies'. True for stride-1 convolution only; strided layers (e.g. AlexNet's stride 4) break exact equivariance.",
-      "proposedFix": "Cite a source or qualify (exact only for stride 1, before pooling/subsampling).",
-      "resolution": null
-    },
-    {
-      "id": "c025",
-      "claim": "The stacked 3 x 3 block became the standard convolutional primitive.",
-      "location": "## Learned convolution in CNNs, line 63",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "A historical-impact claim that VGG (2014) cannot support about itself; no later source is cited.",
-      "proposedFix": "Cite a later source or remove.",
+      "note": "Correct arithmetic (k^2 multiply-adds per output pixel); not stated in a cited source. The FFT-cost sentence was removed: O(N log N) FFT convolution is true (with zero-padding against circular wrap) but was uncited; removal is acceptable.",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c027",
-      "claim": "the standard rule retains +/-3 sigma, giving a width of 2 floor(3 sigma) + 1. Truncating at +/-2 sigma produces visible ringing; the truncated kernel must be renormalised.",
+      "claim": "a common implementation convention (not from the cited papers) retains +/-3 sigma, giving a width of 2 ceil(3 sigma) + 1 ... the truncated kernel must be renormalised.",
       "location": "# Numerical Concerns, Gaussian truncation, line 69",
       "verdict": "not-in-source",
       "category": "implementation-detail",
@@ -362,27 +378,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No cited source gives a truncation rule. Canny (p. 691) only warns that an abruptly truncated (e.g. rectangular) window gives a non-smooth output (Gibbs-like), which is why a Gaussian window is used. Arithmetic: 2 floor(3 sigma)+1 retains less than +/-3 sigma for non-integer 3 sigma (sigma = 1.5 gives width 9, half-width 4 < 4.5); 2 ceil(3 sigma)+1 is the rule that actually retains +/-3 sigma.",
-      "proposedFix": "Attribute as an implementation convention, use ceil instead of floor, and drop or cite the +/-2 sigma ringing claim.",
-      "resolution": null
-    },
-    {
-      "id": "c028",
-      "claim": "A k x k kernel over an 8-bit image accumulates up to k^2 x 255; unnormalised 8-bit accumulation overflows for kernels larger than 3 x 3.",
-      "location": "# Numerical Concerns, Accumulator precision, line 71",
-      "verdict": "not-in-source",
-      "category": "derivation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Not in any source, and the threshold does not follow from the page's own arithmetic: an 8-bit accumulator overflows already for a 3 x 3 unit-weight sum (9 x 255 = 2295 > 255), while a 16-bit unsigned accumulator holds unit-weight k x k sums until k^2 x 255 > 65535, i.e. k >= 17. 'Up to k^2 x 255' also assumes weights of magnitude at most 1.",
-      "proposedFix": "State the bound as sum|h| x 255 and the accumulator width it needs, or remove the 3 x 3 threshold.",
+      "note": "Labelled as convention; ceil now correctly retains +/-3 sigma (sigma = 1.5: width 2*5+1 = 11, half-width 5 >= 4.5). Renormalisation is correct textbook practice. The unsupported +/-2 sigma ringing claim was removed.",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c029",
-      "claim": "16-bit integer intermediates introduce quantisation error that the second pass amplifies; 32-bit float intermediates are the safe choice.",
+      "claim": "rounding the intermediate to a narrow integer type introduces quantisation error that the second pass inherits.",
       "location": "# Numerical Concerns, Separable-pass intermediate precision, line 73",
       "verdict": "not-in-source",
       "category": "implementation-detail",
@@ -390,55 +392,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No cited source discusses intermediate precision.",
-      "proposedFix": "Attribute as an implementation note or remove.",
-      "resolution": null
-    },
-    {
-      "id": "c030",
-      "claim": "zero padding depresses gradient magnitudes, replicate padding inflates corner gradients. Algorithms detecting features near the image boundary should either exclude a border strip of width floor(k/2) or use reflect padding throughout.",
-      "location": "# Numerical Concerns, Boundary bias, line 75",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No cited source supports this, and the directions look inverted: zero padding creates an artificial step at the border, producing spurious large gradients normal to the border for any non-dark image, while replicate padding suppresses the normal gradient there. Also inconsistent with the Boundary-handling paragraph, which says zero padding gives a 'dark-border artefact'.",
-      "proposedFix": "Remove, or rewrite: zero padding introduces a spurious border edge; replicate/reflect padding suppress the gradient normal to the border.",
-      "resolution": null
-    },
-    {
-      "id": "c031",
-      "claim": "Most deep-learning frameworks implement cross-correlation and call it convolution; this equals convolution with the flipped kernel.",
-      "location": "# Numerical Concerns, Cross-correlation convention, line 77",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The identity (correlation = convolution with flipped kernel) is correct mathematics; the claim about deep-learning frameworks is not in AlexNet or VGG.",
-      "proposedFix": "Cite framework documentation or a textbook source.",
-      "resolution": null
-    },
-    {
-      "id": "c034",
-      "claim": "the first derivative of a Gaussian is established by variational analysis as the optimal step-edge kernel.",
-      "location": "# Where it appears, canny bullet, line 83",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "approximated this filter using the first derivative of a",
-      "sourceLocator": "Sec. V, pp. 687-688, eq. (44)",
-      "sourceId": "canny1986-edge",
-      "quoteVerified": true,
-      "note": "Same error as c011: Canny derives a numerically optimised operator; the derivative of Gaussian approximates it and is about 20% worse in Sigma-Lambda and 10% in r.",
-      "proposedFix": "...; the first derivative of a Gaussian is a close, cheap approximation to the step-edge operator Canny derives by variational analysis.",
+      "note": "Not in any cited source; plausible and no longer overclaims (old '16-bit ... amplifies; 32-bit float is the safe choice' removed).",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c035",
-      "claim": "image-gradient — every discrete derivative kernel (forward difference, central difference, Sobel, Scharr) is a convolution kernel",
+      "claim": "image-gradient — every discrete derivative kernel is a convolution kernel",
       "location": "# Where it appears, image-gradient bullet, line 84",
       "verdict": "not-in-source",
       "category": "other",
@@ -446,36 +406,22 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Correct as mathematics, but no cited source names these kernels; image-gradient has no primary source to route to.",
+      "note": "True for linear derivative filters; no cited source (image-gradient has no primary source). Kernel names removed.",
       "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c036",
-      "claim": "scale-space — the Gaussian scale-space L(x,y;sigma) = I * G_sigma ...; SIFT and SURF approximate the Laplacian by differences of Gaussian convolutions.",
+      "claim": "scale-space — the Gaussian scale-space L(x,y;sigma) = I * G_sigma is a family of convolutions with Gaussians of increasing width.",
       "location": "# Where it appears, scale-space bullet, line 85",
       "verdict": "not-in-source",
-      "category": "attribution",
+      "category": "definition",
       "sourceQuote": null,
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No cited or related source covers scale-space, SIFT or SURF (scale-space has no primary source). The SURF part appears wrong: SURF approximates Hessian (second-derivative) entries with box filters on an integral image, not the Laplacian by differences of Gaussians; only SIFT uses DoG. Needs the SIFT/SURF sources to confirm.",
-      "proposedFix": "SIFT approximates the scale-normalised Laplacian by differences of Gaussians; SURF approximates Hessian entries with box filters. Cite the SIFT and SURF papers.",
-      "resolution": null
-    },
-    {
-      "id": "c037",
-      "claim": "AlexNet established the multi-layer learned-convolution pipeline",
-      "location": "# Where it appears, convolutional-neural-network bullet, line 86",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "(CNNs) constitute one such class of models [16, 11, 13, 18, 15, 22, 26].",
-      "sourceLocator": "Sec. 1 (Introduction)",
-      "sourceId": "krizhevsky2012-alexnet",
-      "quoteVerified": true,
-      "note": "Page credits AlexNet with establishing multi-layer learned convolution; AlexNet presents CNNs as an existing model class with seven prior citations (incl. LeCun et al.). Its contribution is a large, GPU-trained CNN on ImageNet.",
-      "proposedFix": "AlexNet showed that a large, deep learned-convolution network trained on ImageNet outperforms prior approaches",
+      "note": "Correct definition; no cited/related source (scale-space has no primary source). The removed SIFT/SURF clause: the SURF part was wrong (box-filter Hessian, not DoG), but the SIFT part (DoG approximating the scale-normalised Laplacian) was correct and could be restored citing the registered lowe2004-sift.",
+      "proposedFix": "Optional: add 'SIFT approximates the scale-normalised Laplacian by differences of Gaussians' with lowe2004-sift in sources.references.",
       "resolution": null
     },
     {
@@ -491,22 +437,8 @@
       "note": "Title and authors match the cache; the cached text carries no venue or year. Needs the index entry or proceedings front matter.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c042",
-      "claim": "R. C. Gonzalez, R. E. Woods. Digital Image Processing, 4th ed. / R. Szeliski. Computer Vision: Algorithms and Applications, 2nd ed.",
-      "location": "# References, items 4-5",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Listed in the body References but absent from frontmatter sources and with no cache; the textbook claims (convolution theorem, padding, truncation, precision) therefore have no checkable source.",
-      "proposedFix": "Register these as sources (docs/papers/index.yaml) and add them to sources.references, or remove them from the References list.",
-      "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "Batch 9 first pass"
+  "runNote": "Batch 9: first pass, two fix rounds, final check"
 }

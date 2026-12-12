@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "f09a1073e69faa519a69a9f1d2172122f9792f35ec82314478bd33fda129424f",
+  "pageHash": "9eb49a52dd58e413eca2311c637fc8641f393421e28ba4d590184456c9bc95d0",
   "sources": [
     {
       "id": "gao2011-dual-homography",
@@ -48,12 +48,12 @@
       "cacheHash": "e9851f8507baa3fcb7d8bd7536674ac74ed265d84784244628bdab48e38da0fa"
     }
   ],
-  "status": "verified-with-findings",
+  "status": "verified",
   "counts": {
-    "match": 31,
-    "derived": 1,
-    "mismatch": 3,
-    "not-in-source": 3,
+    "match": 33,
+    "derived": 2,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 0
   },
   "matches": [
@@ -258,10 +258,26 @@
       "quoteVerified": true
     },
     {
+      "id": "c027",
+      "claim": "The continuous-grid formulation makes no two-plane assumption and needs no fixed homography count, adapting the warp locally to the data",
+      "sourceQuote": "aim to be globally projective, yet allow local non-projective",
+      "sourceLocator": "Abstract",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
       "id": "c028",
       "claim": "produces a proper projective matrix at every cell by construction",
       "sourceQuote": "location dependent homography",
       "sourceLocator": "§2.2 Eq. 6",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "citation root for the explicit 'parallax bin → per-bin homography' decomposition, which APAP cites as a special case of piece-wise projective warps",
+      "sourceQuote": "case of a piece-wise projective warp",
+      "sourceLocator": "§1.1 (p. 2340)",
       "sourceId": "zaragoza2013-apap",
       "quoteVerified": true
     },
@@ -283,7 +299,7 @@
     },
     {
       "id": "c035",
-      "claim": "R. Hartley. In Defense of the Eight-Point Algorithm. IEEE TPAMI 19(6):580–593, 1997",
+      "claim": "R. Hartley. In Defense of the Eight-Point Algorithm. IEEE TPAMI 19(6):580–593, 1997 (implementation clause removed)",
       "sourceQuote": "TPAMI, 19(6):580–593, 1997",
       "sourceLocator": "APAP ref. [7]",
       "sourceId": "zaragoza2013-apap",
@@ -308,6 +324,15 @@
   ],
   "derived": [
     {
+      "id": "c021",
+      "claim": "Two known artefacts followed from the element-wise convex combination of homographies: each per-pixel blend is a homography, but because the blend varies across the image the overall warp is non-linear (quadratic, per §4.2)",
+      "sourceQuote": "images warp in a quadratic fashion. This can introduce a",
+      "sourceLocator": "§4.2 (p. 52)",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true,
+      "note": "Fixed. Source states the linear interpolation of homographies makes the warp quadratic. Per-pixel part checked: ωH_g+(1−ω)H_d of two non-singular 3x3 matrices is singular only at roots of a cubic det in ω, so generically each per-pixel matrix is a homography. Correct."
+    },
+    {
       "id": "c032",
       "claim": "J. Gao, S. J. Kim, M. S. Brown. Constructing Image Panoramas Using Dual-Homography Warping. IEEE CVPR 2011, pp. 49–56",
       "sourceQuote": "Constructing Image Panoramas using Dual-Homography Warping",
@@ -317,92 +342,7 @@
       "note": "Cache page footers run 49..56 — correct. Venue CVPR 2011 per APAP ref [4]."
     }
   ],
-  "findings": [
-    {
-      "id": "c021",
-      "claim": "the element-wise convex combination of homographies: the resulting matrix is not in general a valid rank-3 projective transform",
-      "location": "# Historical context ¶2",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "images warp in a quadratic fashion. This can introduce a",
-      "sourceLocator": "§4.2 (p. 52)",
-      "sourceId": "gao2011-dual-homography",
-      "quoteVerified": true,
-      "note": "Page: blended matrix is not in general a valid rank-3 projective transform. Check: ωH_g+(1−ω)H_d of two non-singular 3x3 matrices is singular only where det(.)=0, a cubic in ω with at most 3 roots — generically each per-pixel H_ij IS a valid homography. Source attributes the artefact to the per-pixel variation: 'linear interpolation of the homographies makes the images warp in a quadratic fashion', i.e. the overall warp is non-projective, not the per-pixel matrix.",
-      "proposedFix": "Replace with: 'each per-pixel blend is a homography, but because the blend varies across the image the overall warp is non-linear (quadratic, per §4.2), so a content-aware straightening post-process was required...'",
-      "resolution": null
-    },
-    {
-      "id": "c027",
-      "claim": "The continuous-grid formulation makes no two-plane assumption, handles arbitrary scene geometry including mid-ground structures (the original page's Figure 7 failure case)",
-      "location": "# Historical context ¶3",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "arbitrary camera motions (e.g., [12]). Rather, our aim is to",
-      "sourceLocator": "§1 (p. 2339)",
-      "sourceId": "zaragoza2013-apap",
-      "quoteVerified": true,
-      "note": "APAP disclaims arbitrary geometry/motion: its aim is to 'tweak the projective model' with local deviations. APAP never tests Gao's Fig. 7 mid-ground scene. Also 'original page's Figure 7' should read 'original paper's'.",
-      "proposedFix": "'...makes no two-plane assumption and needs no fixed homography count, adapting the warp locally to the data' — drop 'arbitrary scene geometry' and the claim that it handles the Fig. 7 case; fix 'page's' → 'paper's'.",
-      "resolution": null
-    },
-    {
-      "id": "c029",
-      "claim": "removes the need for a post-hoc straightening step",
-      "location": "# Historical context ¶3",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "zaragoza2013-apap",
-      "quoteVerified": null,
-      "note": "APAP only says it avoided seam cutting and straightening in its comparisons 'to cogently differentiate the methods' and that pyramid blending suffices for exposure/blend; it never discusses straight-line curvature or claims straightening is unnecessary.",
-      "proposedFix": "Drop, or reword to 'reduces the burden on post-processing' (APAP §4.1).",
-      "resolution": null
-    },
-    {
-      "id": "c030",
-      "claim": "APAP became the reference spatially-varying-warp baseline for the next decade of image-stitching work",
-      "location": "# Historical context ¶3",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No cached source (all ≤2013) can support a decade-later citation claim.",
-      "proposedFix": "Remove or cite a later survey.",
-      "resolution": null
-    },
-    {
-      "id": "c031",
-      "claim": "explicit 'parallax bin → per-bin homography' decomposition that motivates APAP's continuous-grid framing",
-      "location": "# Historical context ¶4",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "lowing [14], we partition the source image I into a grid of",
-      "sourceLocator": "§3 (p. 2340)",
-      "sourceId": "zaragoza2013-apap",
-      "quoteVerified": true,
-      "note": "APAP attributes its grid to Schaefer et al. [14] and Moving DLT to MLS ('Conceptually, Moving DLT can be seen as the projective version of MLS [2]'); it cites DHW only as related work, a 'special case of a piece-wise projective warp'. 'Motivates' is not stated.",
-      "proposedFix": "'...decomposition, which APAP cites as a special case of piece-wise projective warps.'",
-      "resolution": null
-    },
-    {
-      "id": "c036",
-      "claim": "Hartley normalisation; reused before each per-group DLT",
-      "location": "# References 5",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Gao only says 'In each trial, we select four matched feature points to compute the homography'; no normalisation or DLT is mentioned. (APAP normalises before DLT, but that is APAP's pipeline.)",
-      "proposedFix": "Remove the 'reused before each per-group DLT' clause or label it an implementation convention.",
-      "resolution": null
-    }
-  ],
+  "findings": [],
   "omissions": [],
-  "runNote": "Batch 9 first pass"
+  "runNote": "Batch 9: first pass, two fix rounds, final check"
 }

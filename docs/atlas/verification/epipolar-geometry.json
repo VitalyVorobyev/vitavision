@@ -3,7 +3,7 @@
   "kind": "concept",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "bc5c32ba4c441b209460380e48223365d366d997017fc96556be4157b2068f12",
+  "pageHash": "420d68988be419d9fe50b04a2e1e7c457109fb03e51c759881858a472541c028",
   "sources": [
     {
       "id": "hartley1997-eight-point",
@@ -16,6 +16,16 @@
       "cacheFile": "docs/papers/.cache/hartley1997-eight-point.pdf",
       "cacheHash": "2677b8165066f691b542170dd6c0c85e00b1ea735a729749f101b1739dc64a3d",
       "reason": "source_version_mismatch: Cache is the ICCV 1995 conference paper 'In Defence of the 8-point Algorithm' (index url .../ICCV-final/fundamental.pdf); the index entry and page reference 3 cite IEEE TPAMI 19(6) 1997 'In Defense of the Eight-Point Algorithm'. All claims attributed to it were judged against the ICCV text."
+    },
+    {
+      "id": "longuet-higgins1981-eight-point",
+      "cacheFile": "docs/papers/.cache/longuet-higgins1981-eight-point.txt",
+      "cacheHash": "b5ef782994c6118cc9e8a5f52caa24028f22f6800036d3eed841096a704dc9ea"
+    },
+    {
+      "id": "longuet-higgins1981-eight-point",
+      "cacheFile": "docs/papers/.cache/longuet-higgins1981-eight-point.pdf",
+      "cacheHash": "be313a97e6fc02f73e454c905f20d2acc086a09e840b992c69e94d786c9a5208"
     },
     {
       "id": "hartley1999-projective-rectification",
@@ -56,27 +66,25 @@
       "id": "fusiello2000-compact-rectification",
       "cacheFile": "docs/papers/.cache/fusiello2000-compact-rectification.pdf",
       "cacheHash": "c7338ce3f6c87a5e61362286aa8623fbc5907ef6bdb9685d3f25922722045d1f"
-    },
-    {
-      "id": "longuet-higgins1981-eight-point",
-      "cacheFile": "docs/papers/.cache/longuet-higgins1981-eight-point.txt",
-      "cacheHash": "b5ef782994c6118cc9e8a5f52caa24028f22f6800036d3eed841096a704dc9ea"
-    },
-    {
-      "id": "longuet-higgins1981-eight-point",
-      "cacheFile": "docs/papers/.cache/longuet-higgins1981-eight-point.pdf",
-      "cacheHash": "be313a97e6fc02f73e454c905f20d2acc086a09e840b992c69e94d786c9a5208"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 25,
+    "match": 36,
     "derived": 7,
-    "mismatch": 6,
-    "not-in-source": 11,
+    "mismatch": 0,
+    "not-in-source": 1,
     "unverifiable": 0
   },
   "matches": [
+    {
+      "id": "c001",
+      "claim": "summary: line \"determined entirely by the two cameras (intrinsics and relative pose), independent of the scene structure\"",
+      "sourceQuote": "the other image. Thus, the complete geometry and correspondence of epipolar lines is",
+      "sourceLocator": "Hartley 1999 §2, after Proposition 2.2 (encapsulated in the fundamental matrix)",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
     {
       "id": "c002",
       "claim": "x, x' and the two camera centres are coplanar (epipolar plane); the epipolar plane meets each image along an epipolar line",
@@ -134,6 +142,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c010",
+      "claim": "\"The epipoles span the null spaces ...; equivalently F = [e']_x M for a non-singular M\"",
+      "sourceQuote": "for some non-singular matrix M .",
+      "sourceLocator": "Hartley 1999 Proposition 2.2(2)",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
       "id": "c011",
       "claim": "With known K, K', the constraint becomes x̂'^T E x̂ = 0 in normalized coordinates x̂ = K^{-1} x; E is the fundamental matrix in calibrated coordinates",
       "sourceQuote": "calibrated, and the fundamental matrix becomes the essen-",
@@ -182,8 +198,16 @@
       "quoteVerified": true
     },
     {
+      "id": "c022",
+      "claim": "Hartley normalization: translate to zero mean, scale isotropically so the average distance from the origin is sqrt(2)",
+      "sourceQuote": "average distance from the origin is equal to",
+      "sourceLocator": "Hartley (ICCV'95 cache) §6.1 Isotropic Scaling, step 2",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
       "id": "c023",
-      "claim": "Normalization conditions the design matrix and gives accurate results",
+      "claim": "Normalization conditions the design matrix and produces numerically accurate results",
       "sourceQuote": "the condition of the problem and hence of the stability",
       "sourceLocator": "Hartley (ICCV'95 cache) §1",
       "sourceId": "hartley1997-eight-point",
@@ -199,9 +223,17 @@
     },
     {
       "id": "c026",
-      "claim": "Projection not optimal in geometric error; iterative refinement with geometric error preferred for accuracy",
+      "claim": "Projection optimal in Frobenius norm but not in geometric (reprojection) error; iterative refinement with geometric error preferred for accuracy",
       "sourceQuote": "I have generally considered this algorithm to be",
       "sourceLocator": "Hartley (ICCV'95 cache) §7.1, 'Optimal Algorithm'",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Unnormalized A has a large condition number: that of A^TA is at least of order the squared coordinate magnitude and in practice far larger; Hartley reports an improvement of about 10^8 from normalization",
+      "sourceQuote": "improvement is approximately 108 .",
+      "sourceLocator": "Hartley (ICCV'95 cache) §7.3 Graph 1; §4 Condition Number",
       "sourceId": "hartley1997-eight-point",
       "quoteVerified": true
     },
@@ -222,8 +254,16 @@
       "quoteVerified": true
     },
     {
+      "id": "c032",
+      "claim": "F cannot be estimated when scene points are coplanar (family of solutions; rank-deficient A); Longuet-Higgins: seven of eight coplanar, four collinear, hexagon, cube; Hartley: exceptional configurations",
+      "sourceQuote": "seven of them lie in a plane. Quite unexpectedly, degeneracy",
+      "sourceLocator": "Longuet-Higgins 1981 p.134 (degenerate configurations)",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
       "id": "c035",
-      "claim": "Under forward motion (\"second camera looking at the first camera\") e' lies inside or near the image",
+      "claim": "\"When the motion has a large component along the optical axis (forward motion), e' lies inside or near the image\"",
       "sourceQuote": "component of camera displacement is parallel to the images",
       "sourceLocator": "Pollefeys et al. 1999 §1",
       "sourceId": "pollefeys1999-polar-rectification",
@@ -238,9 +278,25 @@
       "quoteVerified": true
     },
     {
+      "id": "c039",
+      "claim": "Pure translation gives E = [t]_x, which is skew-symmetric and has right null vector t",
+      "sourceQuote": "For any non-zero vector t, matrix [t]× has rank 2. Furthermore, the null-space of [t]× is",
+      "sourceLocator": "Hartley 1999 §1.1",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
       "id": "c041",
       "claim": "5 correspondences suffice for E since it has 5 DOF",
       "sourceQuote": "tions is uniquely determined, in general, by the photographic",
+      "sourceLocator": "Longuet-Higgins 1981 p.133 introduction",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "\"photogrammetric relative orientation from five points requires solving a non-linear polynomial system rather than a linear one (Longuet-Higgins 1981)\"",
+      "sourceQuote": "third-order equations",
       "sourceLocator": "Longuet-Higgins 1981 p.133 introduction",
       "sourceId": "longuet-higgins1981-eight-point",
       "quoteVerified": true
@@ -275,6 +331,38 @@
       "sourceQuote": "epipolar lines in the original images map to horizontally",
       "sourceLocator": "Loop & Zhang 1999 Abstract",
       "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Epipolar geometry is the foundational constraint for two-or-more-view algorithms; reduces stereo matching to 1-D search",
+      "sourceQuote": "the search space to one dimension (i.e. corresponding rows",
+      "sourceLocator": "Pollefeys et al. 1999 §1",
+      "sourceId": "pollefeys1999-polar-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "For a planar scene, correspondences are related by a homography and F cannot be recovered from them",
+      "sourceQuote": "seven of them lie in a plane. Quite unexpectedly, degeneracy",
+      "sourceLocator": "Longuet-Higgins 1981 p.134",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Rank-2 projection is done on the normalized estimate F̂, then denormalized as F = T'^T F̂ T",
+      "sourceQuote": "Set F = T",
+      "sourceLocator": "Hartley (ICCV'95 cache) §3 step 3; §7 (step 2 = Linear solution + Constraint enforcement)",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Baseline: Longuet-Higgins (1981, p. 134): most accurate when the distance between the centres of projection is not too small compared with their distances from the scene points",
+      "sourceQuote": "The algorithm yields the most accurate results when applied",
+      "sourceLocator": "Longuet-Higgins 1981 p.134",
+      "sourceId": "longuet-higgins1981-eight-point",
       "quoteVerified": true
     }
   ],
@@ -326,12 +414,12 @@
     },
     {
       "id": "c016",
-      "claim": "SVD E = U diag(σ,σ,0) V^T; four candidates (UWV^T, ±u3), (UW^TV^T, ±u3) with W = [[0,-1,0],[1,0,0],[0,0,1]]",
+      "claim": "SVD E = U diag(σ,σ,0) V^T; four candidates (UWV^T, ±u3), (UW^TV^T, ±u3), W = [[0,-1,0],[1,0,0],[0,0,1]], with U, V sign-adjusted so det U = det V = +1",
       "sourceQuote": "There are, in fact, four distinct solutions to the problem,",
       "sourceLocator": "Longuet-Higgins 1981 p.134 (after Eq. 32)",
       "sourceId": "longuet-higgins1981-eight-point",
       "quoteVerified": true,
-      "note": "Four-fold ambiguity matches LH; the SVD/W construction itself is in no cached source (Hartley-Zisserman is cited but not cached). Checked: it is the standard construction and correct, but only when det(U) = det(V) = +1. Simulated with random E: UWV^T had det -1 in 51% of 200 cases without that sign fix, i.e. a reflection rather than R in SO(3)."
+      "note": "Four-fold ambiguity matches LH. The SVD/W construction is in no cached source but is the standard one and correct. The det caveat added in round 2 is right: negating U or V only flips the sign of E, which is defined up to scale, and it removes the reflection case (51% of random trials without it)."
     },
     {
       "id": "c031",
@@ -345,204 +433,8 @@
   ],
   "findings": [
     {
-      "id": "c001",
-      "claim": "summary: a point visible in one image must lie on a specific line in the other image \"determined entirely by the camera positions\"",
-      "location": "frontmatter summary",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "the other image. Thus, the complete geometry and correspondence of epipolar lines is",
-      "sourceLocator": "Hartley 1999 §2, after Proposition 2.2 (encapsulated in the fundamental matrix)",
-      "sourceId": "hartley1999-projective-rectification",
-      "quoteVerified": true,
-      "note": "Page says the epipolar line is determined by the camera positions alone. The source says the epipolar correspondence is encapsulated in F, which depends on both camera matrices (intrinsics, orientation and centres), not only on the centres; only the epipoles depend on the centres alone.",
-      "proposedFix": "\"... determined entirely by the two cameras (intrinsics and relative pose), independent of the scene structure.\"",
-      "resolution": null
-    },
-    {
-      "id": "c010",
-      "claim": "\"Skew-symmetric part is related to the epipole\"",
-      "location": "Properties of F, bullet 3 label",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "for some non-singular matrix M .",
-      "sourceLocator": "Hartley 1999 Proposition 2.2(2)",
-      "sourceId": "hartley1999-projective-rectification",
-      "quoteVerified": true,
-      "note": "Page attributes the epipole relation to F's 'skew-symmetric part', which in matrix terms means (F - F^T)/2 and is not what holds the epipole. The source says F factors as the skew-symmetric matrix of the epipole times a non-singular matrix; the null-vector equations come from that factor. (Proposition 2.2(2): 'F factors as a product F = [p']_x M = M* [p]_x for some non-singular matrix M'; the quote is the tail of that line because the cache has a control character after p'.)",
-      "proposedFix": "\"The epipoles span the null spaces: F e = 0, F^T e' = 0; equivalently F = [e']_x M for a non-singular M.\"",
-      "resolution": null
-    },
-    {
-      "id": "c022",
-      "claim": "Hartley normalization: translate to zero mean, scale to sqrt(2) RMS distance",
-      "location": "## Estimation, Normalized 8-point",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "average distance from the origin is equal to",
-      "sourceLocator": "Hartley (ICCV'95 cache) §6.1 Isotropic Scaling, step 2",
-      "sourceId": "hartley1997-eight-point",
-      "quoteVerified": true,
-      "note": "Page says sqrt(2) RMS distance; source says the average (mean) distance from the origin equals sqrt(2). Translation to the centroid matches (step 1).",
-      "proposedFix": "\"scale isotropically so that the average distance from the origin is sqrt(2)\"",
-      "resolution": null
-    },
-    {
-      "id": "c024",
-      "claim": "\"even from hundreds of noisy correspondences\"",
-      "location": "## Estimation, Normalized 8-point",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The source's experiments use N from 8 up to about 100 points (128 points in the calibration-jig test); nothing about 'hundreds'. The point count is not what normalization addresses.",
-      "proposedFix": "Drop \"even from hundreds of noisy correspondences\".",
-      "resolution": null
-    },
-    {
-      "id": "c027",
-      "claim": "\"geometric (Sampson) error\" treats the Sampson error as the geometric error",
-      "location": "# Numerical Concerns, Rank-2 enforcement",
-      "verdict": "not-in-source",
-      "category": "definition",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No cached source mentions Sampson error. The Sampson error is a first-order approximation of the geometric error, not the same thing.",
-      "proposedFix": "\"geometric (reprojection) error, or its first-order Sampson approximation\"",
-      "resolution": null
-    },
-    {
-      "id": "c028",
-      "claim": "Without normalization the condition number of A is large, \"proportional to the image coordinate range squared\"",
-      "location": "# Numerical Concerns, Hartley normalization",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "Usually, in",
-      "sourceLocator": "Hartley (ICCV'95 cache) §4 Condition Number; Graph 1",
-      "sourceId": "hartley1997-eight-point",
-      "quoteVerified": true,
-      "note": "Source analyses the condition number of A^T A (not A) and gives a lower bound κ >= 10^8/(10^4+1) for coordinates ~100, i.e. at least about (coordinate magnitude)^2, adding 'Usually, in fact λ8 will be much smaller ... and the condition number will be far greater'; Graph 1 shows normalization improves it by about 10^8. 'Proportional to range squared' misstates both the matrix (A^T A vs A; cond(A) is the square root) and the relation (a lower bound, not a proportionality).",
-      "proposedFix": "\"the condition number of A^T A is at least of order (coordinate magnitude)^2 and in practice far larger (Hartley reports an improvement of about 10^8 from normalization)\"",
-      "resolution": null
-    },
-    {
-      "id": "c032",
-      "claim": "\"The fundamental matrix is undefined when all scene points are coplanar\"",
-      "location": "# Numerical Concerns, Degenerate configurations",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "seven of them lie in a plane. Quite unexpectedly, degeneracy",
-      "sourceLocator": "Longuet-Higgins 1981 p.134 (degenerate configurations)",
-      "sourceId": "longuet-higgins1981-eight-point",
-      "quoteVerified": true,
-      "note": "The source describes degeneracy of the estimation: the eight-point equations 'become non-independent' when as many as seven points lie in a plane, or four lie on a line, or in hexagon or cube configurations. F itself is still defined by the cameras; only its recovery from those points fails, because a family of F fits the data. Hartley 1997 likewise refers to 'exceptional configurations' (Maybank's ambiguous surfaces).",
-      "proposedFix": "\"F cannot be estimated from the correspondences when the scene points are coplanar (the linear system admits a family of solutions); Longuet-Higgins already notes degeneracy when seven of eight points are coplanar.\"",
-      "resolution": null
-    },
-    {
-      "id": "c033",
-      "claim": "Planar degeneracy detected when A is rank-deficient \"or has two near-equal small singular values\"",
-      "location": "# Numerical Concerns, Degenerate configurations",
-      "verdict": "not-in-source",
-      "category": "derivation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No cached source states it. Simulated a planar scene (50 points, general pose): A has three zero singular values (rank 6), not 'two near-equal small' ones. The rank-deficiency part is right; the 'two near-equal' criterion is wrong.",
-      "proposedFix": "\"... detected when A has a (near-)three-dimensional null space (rank <= 6)\", or drop the criterion.",
-      "resolution": null
-    },
-    {
-      "id": "c034",
-      "claim": "SfM pipelines run a homography-vs-fundamental test comparing inlier counts to detect planar scenes",
-      "location": "# Numerical Concerns, Degenerate configurations",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Not in any cached source.",
-      "proposedFix": "Cite a source for model selection, or drop.",
-      "resolution": null
-    },
-    {
-      "id": "c036",
-      "claim": "Algorithms that parameterize F via the epipole \"(e.g., 7-point solver)\" become poorly conditioned",
-      "location": "# Numerical Concerns, Epipole near or in the image",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No cached source states this. The example is also wrong: the 7-point solver does not parameterize F by the epipole (it solves det(αF1 + (1-α)F2) = 0 on a 2-D null space). Hartley 1997 §7.1 mentions Luong's iterative 7-parameter parametrization, which is a different method.",
-      "proposedFix": "Replace \"(e.g., 7-point solver)\" with \"(e.g., epipole-based minimal parametrizations used in iterative refinement)\" plus a source, or drop the sentence.",
-      "resolution": null
-    },
-    {
-      "id": "c037",
-      "claim": "\"The Sampson correction to the algebraic error is well-behaved even in this case.\"",
-      "location": "# Numerical Concerns, Epipole near or in the image",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No cached source mentions Sampson.",
-      "proposedFix": "Cite or drop.",
-      "resolution": null
-    },
-    {
-      "id": "c039",
-      "claim": "Pure translation gives E = [t]_x, \"which is symmetric\" and has unique right null vector t",
-      "location": "# Numerical Concerns, Translation-only degeneracy",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "Given a vector, t = (tx , ty , tz )T it is convenient to introduce the skew-symmetric matrix",
-      "sourceLocator": "Hartley 1999 §1.1 Eq. (1)",
-      "sourceId": "hartley1999-projective-rectification",
-      "quoteVerified": true,
-      "note": "[t]_x is skew-symmetric, not symmetric (checked numerically). The null-vector part matches Hartley 1999: 'the null-space of [t]× is generated by the vector t'. E = [t]_x for R = I follows from E = [t]_x R.",
-      "proposedFix": "\"... gives E = [t]_x, which is skew-symmetric and has right null vector t.\"",
-      "resolution": null
-    },
-    {
-      "id": "c040",
-      "claim": "Under pure translation the 5-point solver does not degenerate but the 8-point solver gives inaccurate rotation \"because the off-diagonal terms are dominated by the skew-symmetric part\"",
-      "location": "# Numerical Concerns, Translation-only degeneracy",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No cached source discusses pure translation. The stated mechanism does not hold up: under pure translation E is entirely skew-symmetric, and the linear 8-point system is not degenerate for general 3-D points.",
-      "proposedFix": "Drop the paragraph or replace it with a sourced statement.",
-      "resolution": null
-    },
-    {
-      "id": "c042",
-      "claim": "Nistér (2004) 5-point solver: polynomial system with up to 10 real solutions, picks the valid one by depth positivity; the minimal solver inside RANSAC for calibrated SfM",
-      "location": "## Estimation, 5-point",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Nistér 2004 is cited in the References but is not a registered or cached source. Also 'up to 10 real solutions' overstates: the degree-10 polynomial has up to 10 roots, of which only the real ones count. Inside RANSAC the surviving solutions are scored on inliers; cheirality alone does not reduce them to one.",
-      "proposedFix": "Register and cache nister2004 (paper-ingest), or soften to \"up to 10 solutions, disambiguated by cheirality and inlier scoring\".",
-      "resolution": null
-    },
-    {
       "id": "c045",
-      "claim": "Refs 1, 5: Hartley-Zisserman 2nd ed. 2004 Ch. 9-11, Szeliski 2nd ed. 2022 §11.1-11.3",
+      "claim": "Refs 1, 4: Hartley-Zisserman 2nd ed. 2004 Ch. 9-11, Szeliski 2nd ed. 2022 §11.1-11.3 (unsourced further reading)",
       "location": "# References, items 1 and 5",
       "verdict": "not-in-source",
       "category": "attribution",
@@ -550,70 +442,11 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Neither book is registered or cached; chapter and section numbers can't be checked. The SVD decomposition, 5-DOF and Sampson claims probably rest on these books.",
-      "proposedFix": "Register them as sources, or keep them as unsourced further reading.",
-      "resolution": null
-    },
-    {
-      "id": "c048",
-      "claim": "Epipolar geometry is the core relation recovered in the first step of structure-from-motion; triangulation and SfM are not covered by any page on the site",
-      "location": "# Where it appears",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The SfM-first-step claim is not in any cached source (Pollefeys only mentions uncalibrated SfM as motivation). The site-coverage statement describes the site, not a source, and can't be checked here; it may go stale.",
-      "proposedFix": "Drop the site-coverage sentence, or keep it under editorial review.",
-      "resolution": null
-    },
-    {
-      "id": "c049",
-      "claim": "The homography is the degenerate case of epipolar geometry for planar scenes",
-      "location": "# Where it appears, last sentence",
-      "verdict": "not-in-source",
-      "category": "definition",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No cached source says this. Related: Hartley 1999 Prop. 2.2 (F = [p']_x M with M a homography) and Pollefeys Eq. (3), a homography obtained from F. Loose but defensible as framing.",
-      "proposedFix": "\"for a planar scene, correspondences are related by a homography and F cannot be recovered from them\"",
+      "note": "Not registered; chapter and section numbers cannot be checked. No body statement names them. Kept as further reading, which is acceptable.",
+      "proposedFix": null,
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The normalized 8-point algorithm must denormalize the result (F = T'^T F̂ T), with the rank-2 step done on F̂ in normalized coordinates. The page describes only the normalization before forming A.",
-      "location": "## Estimation, Normalized 8-point",
-      "sourceQuote": "Set F = T",
-      "sourceLocator": "Hartley (ICCV'95 cache) §3 step 3; §7 (steps 1-3, Linear solution and Constraint enforcement inside step 2)",
-      "sourceId": "hartley1997-eight-point",
-      "proposedFix": "Add: \"compute and rank-2-project F̂ on the normalized points, then denormalize F = T'^T F̂ T.\"",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "Degeneracy is broader than coplanarity: Longuet-Higgins lists four collinear points, seven coplanar points, hexagon and cube configurations, and Hartley refers to 'exceptional configurations' (Maybank's ambiguous/critical surfaces). The page presents planarity as the degenerate case.",
-      "location": "# Numerical Concerns, Degenerate configurations",
-      "sourceQuote": "seven of them lie in a plane. Quite unexpectedly, degeneracy",
-      "sourceLocator": "Longuet-Higgins 1981 p.134",
-      "sourceId": "longuet-higgins1981-eight-point",
-      "proposedFix": "Mention critical-surface configurations alongside planar scenes.",
-      "resolution": null
-    },
-    {
-      "id": "o003",
-      "description": "Accuracy depends on the baseline: Longuet-Higgins says the method is most accurate when the baseline is not too small compared with scene depth. The page does not mention small-baseline ill-conditioning.",
-      "location": "# Numerical Concerns",
-      "sourceQuote": "The algorithm yields the most accurate results when applied",
-      "sourceLocator": "Longuet-Higgins 1981 p.134",
-      "sourceId": "longuet-higgins1981-eight-point",
-      "proposedFix": "Add a short note that a small baseline relative to depth degrades E/F and structure estimates.",
-      "resolution": null
-    }
-  ],
-  "runNote": "Batch 9 first pass"
+  "omissions": [],
+  "runNote": "Batch 9: first pass, two fix rounds, final check"
 }

@@ -3,7 +3,7 @@
   "kind": "concept",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "e4190a3f457c563d66d5b0774f98973574dbd49c49a34a4da90e0f75cca75e63",
+  "pageHash": "43c433e2598b4fe77d86f23b749bf4a63baf1ea2c9b33ac0b40567ac7ccfbbb5",
   "sources": [
     {
       "id": "gao2011-dual-homography",
@@ -48,12 +48,12 @@
       "reason": "source_version_mismatch: The cache is the ICCV conference version ('In Defence of the 8-point Algorithm', GE CRD; the index url points to ICCV-final). The index cites the TPAMI 1997 journal paper. Claims were judged against the conference text."
     }
   ],
-  "status": "verified-with-findings",
+  "status": "verified",
   "counts": {
-    "match": 52,
-    "derived": 6,
-    "mismatch": 10,
-    "not-in-source": 7,
+    "match": 68,
+    "derived": 9,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 0
   },
   "matches": [
@@ -186,6 +186,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c020",
+      "claim": "Decision table: APAP scene assumption = locally projective; degrades gracefully with growing parallax (most accurate of those compared), but not designed for arbitrary camera motion",
+      "sourceQuote": "Note that our aim is not to perform image stitching for",
+      "sourceLocator": "Sec. 1; Sec. 4.2 Fig. 6 ('provides the most accurate alignment as the translation increases')",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
       "id": "c021",
       "claim": "Decision table: Gao extrapolation = inverse-distance from the two RANSAC inlier sets",
       "sourceQuote": "where dg and dd are the",
@@ -210,6 +218,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c024",
+      "claim": "Decision table runtime: Gao = seconds (APAP §4: 'DHW runs in the order of seconds'; Gao reports 5–10 s per stage for five images)",
+      "sourceQuote": "The run time of our approach is around 5∼10 seconds",
+      "sourceLocator": "Gao Sec. 5; APAP Sec. 4",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true
+    },
+    {
       "id": "c025",
       "claim": "Decision table runtime: SVA ~15 minutes (APAP timing; SVA reports ~8 min for 1200 features)",
       "sourceQuote": "in our experiments SVA takes 15 mins for temple",
@@ -226,11 +242,35 @@
       "quoteVerified": true
     },
     {
+      "id": "c027",
+      "claim": "Decision table: Gao Hartley normalisation = not stated",
+      "sourceQuote": "Consensus (RANSAC) [10] is used to robustly estimate",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Decision table: APAP = optional normalisation as in Hartley (APAP ref. [7]) (§2.1)",
+      "sourceQuote": "data can ﬁrst be normalised in the manner of [7], with the",
+      "sourceLocator": "Sec. 2.1",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
       "id": "c029",
       "claim": "Decision table: Gao multi-image = concatenation by inverse-distance boundary blend (Eq. 4)",
       "sourceQuote": "scalar ζq = 1/kH2→1 (p) − qk2 is computed using the",
       "sourceLocator": "Sec. 3.2, Eq. (4)",
       "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Decision table: SVA multi-image = panoramas from a series of images (§5.2, App. 8.1); no explicit concatenation scheme given",
+      "sourceQuote": "Our algorithm can be used for panorama creation.",
+      "sourceLocator": "Sec. 5.2 Panoramic stitching; Appendix 8.1, Fig. 10 (long panorama)",
+      "sourceId": "lin2011-svastitching",
       "quoteVerified": true
     },
     {
@@ -258,6 +298,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c034",
+      "claim": "Decision table: APAP reported failure mode = none reported; data-free regions revert to the global H by design",
+      "sourceQuote": "Observe that the warp is globally projective for extrapolation,",
+      "sourceLocator": "Fig. 3(c) caption; Fig. 1(c) caption",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
       "id": "c036",
       "claim": "Gao: K-means clusters SIFT correspondences by image position alone, seeds at top and bottom of the image",
       "sourceQuote": "on the spatial location in the image",
@@ -278,6 +326,14 @@
       "claim": "H_ij = ω_ij H_g + (1 − ω_ij) H_d with ω_ij = d_g/(d_g + d_d) a reciprocal-distance weight",
       "sourceQuote": "ωij = dg /(dg + dd ),",
       "sourceLocator": "Sec. 3.1, Eqs. (1), (3)",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Each blended H_ij is a valid 3×3 matrix, but the position-dependent overall mapping is not a homography (Gao: 'in a quadratic fashion'); the paper accepts this as a relaxation and adds a content-aware straightening step (§4.2) to counter the curved effect, alongside MRF seam cutting and seam blending (§4.1) to hide seams",
+      "sourceQuote": "Content-aware straightening is unique to our mosaic-",
+      "sourceLocator": "Sec. 4 intro; Sec. 4.1 (seam cutting), Sec. 4.2 (straightening)",
       "sourceId": "gao2011-dual-homography",
       "quoteVerified": true
     },
@@ -394,10 +450,34 @@
       "quoteVerified": true
     },
     {
+      "id": "c055",
+      "claim": "APAP notes that the data can be normalised as in Hartley (APAP ref. [7]) before DLT (§2.1); unnormalised linear systems are badly conditioned (Hartley: ~10^8 improvement for the 8-point equations)",
+      "sourceQuote": "data can ﬁrst be normalised in the manner of [7], with the",
+      "sourceLocator": "Sec. 2.1",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
       "id": "c056",
       "claim": "Gao DHW is the cheapest of the three",
       "sourceQuote": "DHW runs in the order of seconds, While CPW and APAP",
       "sourceLocator": "Sec. 4, Run time information",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Outside its assumed scene class Gao DHW produces visible artefacts (Gao Fig. 7)",
+      "sourceQuote": "Our approach fails when the scene contains a relatively",
+      "sourceLocator": "Sec. 5, Fig. 7",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "SVA is appropriate for smooth scenes without abrupt protrusions; its affine regularisation leaves residual error even at small translation (APAP Fig. 6)",
+      "sourceQuote": "the errors of SVA and CPW do not reduce to zero as the",
+      "sourceLocator": "Sec. 4.2, Fig. 6",
       "sourceId": "zaragoza2013-apap",
       "quoteVerified": true
     },
@@ -427,10 +507,34 @@
     },
     {
       "id": "c065",
-      "claim": "Hartley normalisation reduces κ(A^T A) by ~10^8",
+      "claim": "Hartley reports a ~10^8 improvement (in condition number) for the 8-point equations",
       "sourceQuote": "improvement is approximately 108",
       "sourceLocator": "Graph 1 caption (p. 7)",
       "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "DLT normalisation is recommended (Hartley shows it for the 8-point algorithm); APAP §2.1 notes the data can be normalised before DLT; Gao does not discuss it; link line: 'recommended pre-conditioning for DLT solves; APAP §2.1 mentions it as an option'",
+      "sourceQuote": "data can ﬁrst be normalised in the manner of [7], with the",
+      "sourceLocator": "APAP Sec. 2.1; Hartley Sec. 8",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "SVA normalises coordinates to zero mean and unit variance so that parameter settings are invariant to image size (Lin §3)",
+      "sourceQuote": "variance, thus making the remaining parameter settings in-",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "A position-dependent blend of homographies is not a single homography; Gao's warp is quadratic and needs a straightening post-process",
+      "sourceQuote": "images warp in a quadratic fashion",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "gao2011-dual-homography",
       "quoteVerified": true
     },
     {
@@ -472,6 +576,30 @@
       "sourceLocator": "References [7]",
       "sourceId": "zaragoza2013-apap",
       "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "APAP first removes mismatches with a global-homography RANSAC, which relies on outlier errors being orders of magnitude larger than inlier deviations (§3)",
+      "sourceQuote": "the error of the outliers is orders of magnitude larger than",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "APAP's aim is not stitching under arbitrary camera motion; its error, like every compared method's, grows with inter-camera translation (§4.2, Fig. 6)",
+      "sourceQuote": "Note that our aim is not to perform image stitching for",
+      "sourceLocator": "Sec. 1; Sec. 4.2 Fig. 6 ('all methods deterio-rate with the increase in distance')",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "SVA regulariser has tunable strength; over-regularising flattens toward global warp, under-regularising lets noise dominate",
+      "sourceQuote": "The smoothing weight λ and outlier handling term",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -512,6 +640,15 @@
       "note": "Check: ln(0.1)/ln(0.97) = 75.6, so about 76 annealing steps, each with an inner loop run to convergence. '~75 outer iterations' is correct."
     },
     {
+      "id": "c059",
+      "claim": "Against Gao DHW the results are mixed (APAP Table 1: SVA better on 3 of 5 pairs, worse on temple and chess/girl)",
+      "sourceQuote": "temple -TR 2.66 6.64 12.30 2.48 1.36",
+      "sourceLocator": "Table 1",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true,
+      "note": "Checked against Table 1, DHW vs SVA, TR/TE. railtracks: 14.09/14.12 vs 7.48/7.30, SVA better. temple: 6.64/6.84 vs 12.30/12.21, SVA worse. carpark: 4.36/5.67 vs 4.19/4.05, SVA better. chess/girl: 10.72/12.38 vs 21.28/20.78, SVA worse. rooftops: 4.80/4.95 vs 3.96/4.11, SVA better. SVA is better on 3 of 5 for both TR and TE, so the claim is correct."
+    },
+    {
       "id": "c061",
       "claim": "SVA's EM loop costs an order of magnitude more runtime",
       "sourceQuote": "in our experiments SVA takes 15 mins for temple",
@@ -528,279 +665,27 @@
       "sourceId": "zaragoza2013-apap",
       "quoteVerified": true,
       "note": "APAP says solving per pixel is wasteful because neighbouring positions give practically the same H*. Consistent."
-    }
-  ],
-  "findings": [
-    {
-      "id": "c020",
-      "claim": "Decision table: APAP scene assumption = locally projective; large or small-scale parallax both OK",
-      "location": "# Decision table, Scene assumption row",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "Note that our aim is not to perform image stitching for",
-      "sourceLocator": "Sec. 1 ('...arbitrary camera motions'); Sec. 4.2, Fig. 6",
-      "sourceId": "zaragoza2013-apap",
-      "quoteVerified": true,
-      "note": "The page says APAP handles large parallax. APAP says its aim is not stitching under arbitrary camera motion, and its Fig. 6 shows that every method, APAP included, gets worse as inter-camera translation grows. APAP is only the most accurate of the methods compared.",
-      "proposedFix": "Replace with 'locally projective; degrades gracefully with growing parallax (most accurate of those compared), but not designed for arbitrary camera motion'.",
-      "resolution": null
-    },
-    {
-      "id": "c024",
-      "claim": "Decision table runtime (1024 × 768 pair): Gao ~1 minute (paper unspecified, dominated by RANSAC + MRF)",
-      "location": "# Decision table, Runtime row",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "The run time of our approach is around 5∼10 seconds",
-      "sourceLocator": "Sec. 5",
-      "sourceId": "gao2011-dual-homography",
-      "quoteVerified": true,
-      "note": "Gao does give a runtime: 5–10 s each for homography estimation, seam cut and straightening, for a typical five-image input. APAP §4 measured DHW on its 1024x768–1500x2000 pairs and reports 'DHW runs in the order of seconds'. The page's '~1 minute' and 'paper unspecified' are both wrong.",
-      "proposedFix": "Replace with 'seconds (APAP §4: \"DHW runs in the order of seconds\"; Gao reports 5–10 s per stage for five images)'.",
-      "resolution": null
-    },
-    {
-      "id": "c027",
-      "claim": "Decision table: Gao uses Hartley DLT normalisation, per RANSAC homography",
-      "location": "# Decision table, Hartley normalisation row",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "gao2011-dual-homography",
-      "quoteVerified": null,
-      "note": "Gao never mentions coordinate normalisation or Hartley.",
-      "proposedFix": "Replace with 'not stated' or remove the Gao cell.",
-      "resolution": null
-    },
-    {
-      "id": "c028",
-      "claim": "Decision table: APAP applies Hartley normalisation once globally before the per-cell SVDs",
-      "location": "# Decision table, Hartley normalisation row",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "zaragoza2013-apap",
-      "quoteVerified": null,
-      "note": "APAP §2.1 says only that 'prior to DLT the data can first be normalised in the manner of [7]', for global DLT. It says nothing about the normalisation being applied once and shared by all cells. That is plausible, because the rank-one update reuses one A, but the paper does not state it.",
-      "proposedFix": "Replace with 'optional normalisation as in Hartley [7] (§2.1)'.",
-      "resolution": null
-    },
-    {
-      "id": "c030",
-      "claim": "Decision table: SVA multi-image panorama 'not addressed in paper'",
-      "location": "# Decision table, Multi-image row",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "Our algorithm can be used for panorama creation.",
-      "sourceLocator": "Sec. 5.2 Panoramic stitching; Appendix 8.1, Fig. 10 (long panorama)",
-      "sourceId": "lin2011-svastitching",
-      "quoteVerified": true,
-      "note": "The page says multi-image panoramas are not addressed. Lin §5.2 and Appendix 8.1 show multi-image panoramas, including a long panorama.",
-      "proposedFix": "Replace with 'panoramas from a series of images (§5.2, App. 8.1); no explicit concatenation scheme given'.",
-      "resolution": null
-    },
-    {
-      "id": "c034",
-      "claim": "Decision table: APAP reported failure mode = data-free extrapolation reverts to global H",
-      "location": "# Decision table, Failure mode row",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "Observe that the warp is globally projective for extrapolation,",
-      "sourceLocator": "Fig. 3(c) caption; Fig. 1(c) caption",
-      "sourceId": "zaragoza2013-apap",
-      "quoteVerified": true,
-      "note": "The page lists reverting to the global H as a reported failure mode. APAP presents global-projective extrapolation as the intended, correct behaviour ('extrapolates correctly following a global projective trend') and reports no failure mode of its own.",
-      "proposedFix": "Replace with 'none reported; data-free regions revert to the global H by design'.",
-      "resolution": null
-    },
-    {
-      "id": "c035",
-      "claim": "Decision table: open source — Gao and SVA 'implementation distributed with paper'; APAP 'reference Matlab + several reimplementations'",
-      "location": "# Decision table, Open source row",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "zaragoza2013-apap",
-      "quoteVerified": null,
-      "note": "None of the three papers mentions code release. APAP footnote 2 says the authors re-implemented DHW and SVA and checked them by personal communication, which suggests the code was not distributed with those papers.",
-      "proposedFix": "Remove the row or cite a source for each entry.",
-      "resolution": null
-    },
-    {
-      "id": "c039",
-      "claim": "Linear-blended homographies are not in general projective matrices; the paper accepts this as a relaxation",
-      "location": "## Gao DHW, para 1",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "The linear interpolation of the homographies makes the",
-      "sourceLocator": "Sec. 4.2 ('...images warp in a quadratic fashion'); Sec. 6 ('relaxing the imaging model')",
-      "sourceId": "gao2011-dual-homography",
-      "quoteVerified": true,
-      "note": "Wrong as stated. At each pixel, ω H_g + (1−ω) H_d is a 3x3 matrix, generically nonsingular, so it is a projective matrix. What is not projective is the overall map x ↦ H(x)x, because H varies with x. Gao calls this a 'quadratic' warp, which needs post-hoc straightening. The 'relaxation' half of the claim matches Gao §6.",
-      "proposedFix": "Replace with 'Each blended H_ij is a valid 3×3 matrix, but because it varies with position the overall mapping is not a homography (Gao: the images warp \"in a quadratic fashion\"); the paper accepts this as a relaxation of the imaging model.'",
-      "resolution": null
-    },
-    {
-      "id": "c055",
-      "claim": "Hartley normalisation applied once globally before per-cell solves; without it every per-cell DLT inherits the standard κ ~ 10^12 ill-conditioning and the grid becomes unstable",
-      "location": "## APAP, para 2",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "hartley1997-eight-point",
-      "quoteVerified": null,
-      "note": "APAP §2.1 says only that the data 'can' be normalised before global DLT. Hartley's condition-number graph (unnormalised about 10^11–10^12.5) is for the fundamental-matrix 8-point equations on the house images, not for homography DLT or APAP cells. No source states that the per-cell solves become unstable without normalisation.",
-      "proposedFix": "Soften to: 'APAP normalises the data as in Hartley [7] before DLT (§2.1); unnormalised linear systems are badly conditioned (Hartley reports ~10^8 improvement for the 8-point equations).'",
-      "resolution": null
-    },
-    {
-      "id": "c057",
-      "claim": "Outside its assumed scene class Gao DHW produces visible artefacts that no post-processing fixes",
-      "location": "# When to choose what, bullet 1",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "gao2011-dual-homography",
-      "quoteVerified": null,
-      "note": "Gao reports the failure case (Fig. 7) but makes no claim that no post-processing can fix it.",
-      "proposedFix": "Drop 'that no post-processing fixes'.",
-      "resolution": null
-    },
-    {
-      "id": "c058",
-      "claim": "SVA is appropriate when the scene is smooth and the camera is roughly co-located between exposures (small translation)",
-      "location": "# When to choose what, bullet 2",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "a translating camera or integration of images taken at differ-",
-      "sourceLocator": "Sec. 6 Conclusion; APAP Sec. 4.2 / Fig. 6",
-      "sourceId": "lin2011-svastitching",
-      "quoteVerified": true,
-      "note": "The page limits SVA to small translation. Lin targets general motion, including panoramas from a translating camera. APAP Fig. 6 also finds that SVA's error 'do[es] not reduce to zero as the translation tends to zero', so SVA has no special advantage at small translation.",
-      "proposedFix": "Replace with 'appropriate for smooth scenes without abrupt protrusions; its affine regularisation leaves residual error even at small translation (APAP Fig. 6)'.",
-      "resolution": null
-    },
-    {
-      "id": "c059",
-      "claim": "SVA outperforms Gao DHW on multi-plane scenes by virtue of its continuous field",
-      "location": "# When to choose what, bullet 2",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "temple -TR 2.66 6.64 12.30 2.48 1.36",
-      "sourceLocator": "Table 1",
-      "sourceId": "zaragoza2013-apap",
-      "quoteVerified": true,
-      "note": "APAP Table 1 is mixed. SVA beats DHW on railtracks, carpark and rooftops, but DHW beats SVA on temple (6.64 vs 12.30) and chess/girl (10.72 vs 21.28). No source tests 'multi-plane scenes' as a category.",
-      "proposedFix": "Replace with 'Against Gao DHW the results are mixed (APAP Table 1: SVA better on 3 of 5 pairs, worse on temple and chess/girl).'",
-      "resolution": null
-    },
-    {
-      "id": "c066",
-      "claim": "DLT normalisation is non-optional; both Gao DHW and APAP rely on it (and DLT normalisation page: 'required pre-conditioning shared by Gao DHW and APAP')",
-      "location": "# Numerical concerns, bullet 1; # Where this concept appears",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "gao2011-dual-homography",
-      "quoteVerified": null,
-      "note": "Gao never mentions normalisation. APAP §2.1 says the data 'can first be normalised', which makes it optional.",
-      "proposedFix": "Replace with 'recommended for any DLT solve (Hartley); APAP §2.1 normalises before DLT; Gao does not discuss it'.",
-      "resolution": null
-    },
-    {
-      "id": "c067",
-      "claim": "SVA normalises coordinates to zero mean and unit variance 'for the same reason' (conditioning)",
-      "location": "# Numerical concerns, bullet 1",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "get and base points are normalized to have zero mean, unit",
-      "sourceLocator": "Sec. 3",
-      "sourceId": "lin2011-svastitching",
-      "quoteVerified": true,
-      "note": "The page gives conditioning as the reason. Lin normalises because coordinates are concatenated with SIFT descriptors, and to make the parameter settings invariant to image size; it does not mention conditioning.",
-      "proposedFix": "Replace 'for the same reason' with 'so that parameter settings are invariant to image size (Lin §3)'.",
-      "resolution": null
-    },
-    {
-      "id": "c068",
-      "claim": "Gao DHW's per-pixel mean of H_g and H_d is not in PGL(3); the pixel mapping can fold where the two homographies diverge strongly",
-      "location": "# Numerical concerns, bullet 2",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "images warp in a quadratic fashion",
-      "sourceLocator": "Sec. 4.2",
-      "sourceId": "gao2011-dual-homography",
-      "quoteVerified": true,
-      "note": "Mathematically wrong. Each per-pixel blend is a 3x3 matrix, generically invertible, so it is in PGL(3). What is not a homography is the spatially varying overall mapping. Gao calls the result 'quadratic' and fixes the curvature by straightening. 'Can fold' is not stated in any source.",
-      "proposedFix": "Replace with 'The position-dependent blend is not a single homography: Gao's warp is quadratic and needs a straightening post-process; APAP instead solves one projective DLT per cell.'",
-      "resolution": null
     },
     {
       "id": "c070",
-      "claim": "Extrapolation regulariser: APAP γ-floor; SVA smoothness penalty; Gao DHW spatial weight ω → 0.5 as a default; in every case the regulariser has tunable strength",
-      "location": "# Numerical concerns, bullet 3",
-      "verdict": "mismatch",
-      "category": "other",
+      "claim": "Extrapolation regulariser: APAP γ-floor; SVA smoothness penalty; Gao's ω has no tunable strength (Eq. 3) and tends to 0.5 only far from both inlier sets; for APAP and SVA the regulariser has tunable strength",
       "sourceQuote": "ωij = dg /(dg + dd ),",
       "sourceLocator": "Sec. 3.1, Eq. (3)",
       "sourceId": "gao2011-dual-homography",
       "quoteVerified": true,
-      "note": "The APAP and SVA parts are supported: γ in Eq. 11, and Lin's λ with its bias toward the global affine. For Gao, ω → 0.5 holds only asymptotically far from both inlier sets, and Eq. (3) has no tunable strength parameter. 'In every case ... tunable' is therefore wrong for Gao, and Gao never calls ω a regulariser.",
-      "proposedFix": "Replace the Gao part with 'Gao's ω has no tunable strength (Eq. 3) and tends to 0.5 only far from both inlier sets'; restrict 'tunable' to APAP and SVA.",
-      "resolution": null
+      "note": "Check: d_g = 1/a and d_d = 1/b, so ω = b/(a+b), which tends to 0.5 as a/b → 1 far from both sets. Eq. 3 has no parameter. SVA's λ is set to 10 (Lin §3) and APAP's γ is tunable (Eq. 11). Correct."
     },
     {
       "id": "c073",
-      "claim": "APAP's per-cell Moving DLT generalises both Gao DHW and SVA",
-      "location": "# Where this concept appears, bullet 1",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
+      "claim": "APAP's per-cell projective field subsumes Gao's piece-wise projective DHW and replaces SVA's affine regularisation with projective regularisation",
+      "sourceQuote": "case of a piece-wise projective warp, which is more ﬂexible",
+      "sourceLocator": "Sec. 1.1 DHW paragraph; SVA paragraph ('using afﬁne regularisation may be sub-optimal')",
       "sourceId": "zaragoza2013-apap",
-      "quoteVerified": null,
-      "note": "APAP §1.1 calls DHW 'a special case of a piece-wise projective warp', which partly supports the DHW half. For SVA, APAP contrasts projective with affine regularisation and never says Moving DLT generalises SVA. SVA's joint correspondence estimation has no counterpart in APAP.",
-      "proposedFix": "Replace with 'its per-cell projective field subsumes Gao's piece-wise projective DHW and replaces SVA's affine regularisation with projective regularisation'.",
-      "resolution": null
+      "quoteVerified": true,
+      "note": "APAP calls DHW 'a special case of a piece-wise projective warp', and APAP's grid warp is piece-wise projective, so 'subsumes' follows. The SVA half restates APAP's projective-vs-affine regularisation contrast. It does not claim generalisation, so it is consistent with the compared_with relation between lin-sva-stitching and apap-image-stitching."
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "Gao's position-dependent blend makes the images warp 'in a quadratic fashion', producing curvilinear artefacts. The method depends on a content-aware straightening post-process (plus MRF seam cutting) to correct them. The page describes DHW as trivially cheap ('two RANSAC homographies plus a per-pixel weight') and leaves this out.",
-      "location": "## Gao DHW; # When to choose what, bullet 1",
-      "sourceQuote": "The linear interpolation of the homographies makes the",
-      "sourceLocator": "Sec. 4.2",
-      "sourceId": "gao2011-dual-homography",
-      "proposedFix": "Add: 'the blended warp bends straight lines (quadratic warp); Gao adds a mesh-based straightening step to counter it.'",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "APAP is explicitly not aimed at arbitrary camera motion. Its alignment error, like every compared method's, grows with inter-camera translation (Fig. 6). The page presents APAP as handling large parallax.",
-      "location": "# Decision table, Scene assumption; ## APAP",
-      "sourceQuote": "Note that our aim is not to perform image stitching for",
-      "sourceLocator": "Sec. 1; Sec. 4.2, Fig. 6",
-      "sourceId": "zaragoza2013-apap",
-      "proposedFix": "State that APAP tweaks the projective model for moderate deviations and that its error grows with baseline.",
-      "resolution": null
-    },
-    {
-      "id": "o003",
-      "description": "APAP (and its DHW/SVA comparisons) first removes mismatches with a global-homography RANSAC. This relies on outlier errors being orders of magnitude larger than the inlier deviations from the projective model.",
-      "location": "## APAP",
-      "sourceQuote": "the error of the outliers is orders of magnitude larger than",
-      "sourceLocator": "Sec. 3",
-      "sourceId": "zaragoza2013-apap",
-      "proposedFix": "Add one sentence on the global-H RANSAC prefilter and its assumption.",
-      "resolution": null
-    }
-  ],
-  "runNote": "Batch 9 first pass"
+  "findings": [],
+  "omissions": [],
+  "runNote": "Batch 9: first pass, two fix rounds, final check"
 }

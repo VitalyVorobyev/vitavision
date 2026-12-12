@@ -3,7 +3,7 @@
   "kind": "concept",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "b08b1cf1645aee121cdd89a21edd3878aee25b591b66943ad7db6d0d20d4fb53",
+  "pageHash": "8797c3dd30ac478a60ab502f84d4b6d61689d4166bb62a7415d48e9727fa1586",
   "sources": [
     {
       "id": "lepetit2009-epnp",
@@ -60,11 +60,11 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 25,
+    "match": 36,
     "derived": 3,
-    "mismatch": 8,
-    "not-in-source": 5,
-    "unverifiable": 0
+    "mismatch": 0,
+    "not-in-source": 1,
+    "unverifiable": 1
   },
   "matches": [
     {
@@ -81,6 +81,22 @@
       "sourceQuote": "all n ≥ 4 and handles properly both planar and non-planar",
       "sourceLocator": "Abstract",
       "sourceId": "lepetit2009-epnp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Relative pose: x_i'^T E x_i = 0 where E = R [T]_x is the essential matrix",
+      "sourceQuote": "We define a new matrix Q by",
+      "sourceLocator": "Eqs. (7)-(8), (12), p. 133 (PDF p.1)",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Input: n >= 5 corresponding normalised points (n >= 8 for the linear eight-point solution)",
+      "sourceQuote": "coordinates of just five distinguishable points; but actually",
+      "sourceLocator": "p. 133, intro paragraph",
+      "sourceId": "longuet-higgins1981-eight-point",
       "quoteVerified": true
     },
     {
@@ -148,6 +164,30 @@
       "quoteVerified": true
     },
     {
+      "id": "c013",
+      "claim": "EPnP uses four control points in general and three for planar reference points (a 2n x 9 system); it applies for all n >= 4 in both cases.",
+      "sourceQuote": "trol points for general configurations, and only 3 for pla",
+      "sourceLocator": "Sec. 3 intro; Sec. 3.4; Abstract",
+      "sourceId": "lepetit2009-epnp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "E = R S, S = -[T]_x, the skew-symmetric matrix of the unit translation T (Longuet-Higgins's sign convention)",
+      "sourceQuote": "where S is the skew-symmetric matrix",
+      "sourceLocator": "Eqs. (7)-(9), (12), p. 133 (PDF p.1)",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Each correspondence supplies one linear constraint on the nine entries of E; eight correspondences determine their ratios by solving eight simultaneous linear equations",
+      "sourceQuote": "obtained, in general, by solving eight simultaneous linear equa-",
+      "sourceLocator": "Eq. (13), p. 133",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
       "id": "c016",
       "claim": "the scale is fixed by tr(E^T E) = 2",
       "sourceQuote": "The nine elements of Qcan therefore be normalized by dividing",
@@ -180,8 +220,16 @@
       "quoteVerified": true
     },
     {
+      "id": "c020",
+      "claim": "A metric relative pose (R, t), together with the intrinsics, determines the two projection matrices that calibrated stereo rectification (e.g. Fusiello compact rectification) takes as input.",
+      "sourceQuote": "perspective projection matrices of the original cameras, and",
+      "sourceLocator": "Abstract; Sec. 3; Sec. 5 usage ('PPMs Po1,Po2 (obtained by calibration)')",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
       "id": "c021",
-      "claim": "H = lambda K [r1 r2 t]; r1 = lambda K^-1 h1, r2 = lambda K^-1 h2, t = lambda K^-1 h3, lambda = 1/||K^-1 h1||, r3 = r1 x r2",
+      "claim": "H = lambda K [r1 r2 t]; r1 = lambda K^-1 h1, r2 = lambda K^-1 h2, t = lambda K^-1 h3, lambda = 1/||K^-1 h1||, r3 = r1 x r2 completing the rotation",
       "sourceQuote": "r3 = r1 × r2",
       "sourceLocator": "Sec. 2.3 and Sec. 3.1",
       "sourceId": "zhang2000-flexible",
@@ -204,11 +252,27 @@
       "quoteVerified": true
     },
     {
+      "id": "c027",
+      "claim": "A planar target inclined to the image plane suffers from a pose ambiguity that does not arise for a fronto-parallel plane (proved by Schweighofer and Pinz, as reported in EPnP, Sec. 5.1.2).",
+      "sourceQuote": "ence points lie on a plane, camera pose suffers from an",
+      "sourceLocator": "Sec. 5.1.2",
+      "sourceId": "lepetit2009-epnp",
+      "quoteVerified": true
+    },
+    {
       "id": "c029",
       "claim": "For the eight-point algorithm, coplanar or collinear configurations similarly cause rank loss",
       "sourceQuote": "as many as four of the points lie in a straight line, or if as many as",
       "sourceLocator": "p. 134, degenerate configurations paragraph",
       "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "PnP solvers and the eight-point algorithm are sensitive to mismatched correspondences. EPnP's authors run RANSAC over 7-correspondence subsets with EPnP as the hypothesis solver (Sec. 5.2).",
+      "sourceQuote": "sets made of 7 correspondences from which we estimate the",
+      "sourceLocator": "Sec. 5.2",
+      "sourceId": "lepetit2009-epnp",
       "quoteVerified": true
     },
     {
@@ -260,11 +324,35 @@
       "quoteVerified": true
     },
     {
+      "id": "c040",
+      "claim": "fusiello-compact-rectification — builds its new, shared-orientation projection matrices from the two calibrated projection matrices (optical centres and baseline).",
+      "sourceQuote": "cal centers c1 and c2 are given by the old optical centers,",
+      "sourceLocator": "Sec. 3, Eq. (9)",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
       "id": "c041",
       "claim": "Pose is defined within the pinhole-camera-model: it is precisely the extrinsic component [R | t] of the central projection equation",
       "sourceQuote": "called the extrinsic parameters, is the rotation and trans",
       "sourceLocator": "Sec. 2.1, Eq. (1)",
       "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "with noisy data [r1 r2 r3] is not orthonormal and is projected onto SO(3) (Zhang, Appendix C)",
+      "sourceQuote": "R = [r1 , r2 , r3 ] does not in general satisfy the properties of a rotation matrix",
+      "sourceLocator": "Sec. 3.1; Appendix C ('Approximating a 3 × 3 matrix by a Rotation Matrix', min ||R - Q||_F s.t. R^T R = I, via SVD)",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Relative-pose accuracy also degrades when the baseline is small compared with the scene depth (Longuet-Higgins, p. 134).",
+      "sourceQuote": "projection is not too small compared with their distances from",
+      "sourceLocator": "p. 134 (PDF p.2), final paragraph",
+      "sourceId": "longuet-higgins1981-eight-point",
       "quoteVerified": true
     }
   ],
@@ -299,90 +387,6 @@
   ],
   "findings": [
     {
-      "id": "c003",
-      "claim": "Relative pose: x_i'^T E x_i = 0 where E = [T]_x R is the essential matrix",
-      "location": "# Definition, definition[Relative pose from two views]",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "We define a new matrix Q by",
-      "sourceLocator": "Eqs. (4), (7), (8), (12), p. 133 (PDF p.1)",
-      "sourceId": "longuet-higgins1981-eight-point",
-      "quoteVerified": true,
-      "note": "Page's definition block writes E = [T]_x R, but the source (and the page's own Mathematical Description, line 48) uses Q = R S with S built from T, under the convention X' = R(X - T). [T]_x R and R [T]_x are different matrices for the same T (R[T]_x = [RT]_x R), so the two formulas on the page are inconsistent unless T is re-expressed in the second camera frame.",
-      "proposedFix": "Write E = R [T]_x in the definition block (matching Eq. (7) and line 48), or state that T there is the translation expressed in the second camera frame.",
-      "resolution": null
-    },
-    {
-      "id": "c004",
-      "claim": "Relative pose input: n >= 8 corresponding normalised points (as the problem definition)",
-      "location": "# Definition, definition[Relative pose from two views]",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "coordinates of just five distinguishable points; but actually",
-      "sourceLocator": "p. 133, intro paragraph",
-      "sourceId": "longuet-higgins1981-eight-point",
-      "quoteVerified": true,
-      "note": "Source: relative orientation is determined in general by five points; eight is the requirement of the linear (eight-point) method, not of the problem. The page itself later (Numerical Concerns) names the five-point algorithm as the minimal relative-pose solver, contradicting the definition's n >= 8.",
-      "proposedFix": "Input: n >= 5 correspondences (n >= 8 for the linear eight-point solution).",
-      "resolution": null
-    },
-    {
-      "id": "c013",
-      "claim": "The minimal cases are n = 3 (planar) and n = 4 (general position).",
-      "location": "## Absolute pose: Perspective-n-Point, last sentence",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "trol points for general configurations, and only 3 for pla",
-      "sourceLocator": "Sec. 3 intro; Sec. 3.4; Abstract",
-      "sourceId": "lepetit2009-epnp",
-      "quoteVerified": true,
-      "note": "The source's 4 vs 3 is the number of virtual CONTROL POINTS (non-planar vs planar), not the number of correspondences n. EPnP is stated to be 'applicable for all n ≥ 4' in both planar and non-planar configurations; the page conflates control points with correspondences and invents an n = 3 planar minimum.",
-      "proposedFix": "EPnP uses four control points in general and three for planar reference points (2n x 9 system); it applies for all n >= 4 in both cases.",
-      "resolution": null
-    },
-    {
-      "id": "c014",
-      "claim": "x_i'^T E x_i = 0 with E = R S, S = [T]_x, the skew-symmetric matrix of the unit translation T",
-      "location": "## Relative pose: the essential matrix, display eq",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "where S is the skew-symmetric matrix",
-      "sourceLocator": "Eqs. (7)-(9), (12), p. 133 (PDF p.1)",
-      "sourceId": "longuet-higgins1981-eight-point",
-      "quoteVerified": true,
-      "note": "Q = RS and the bilinear constraint match. But the PDF shows S = [[0, T3, -T2], [-T3, 0, T1], [T2, -T1, 0]], i.e. S_{lambda nu} = eps_{lambda nu sigma} T_sigma = -[T]_x in the standard cross-product convention. Immaterial up to the overall sign/scale of E, but the page's S = [T]_x is not the source's S.",
-      "proposedFix": "Write S = -[T]_x (Longuet-Higgins's convention) or note that the sign is absorbed by the scale of E.",
-      "resolution": null
-    },
-    {
-      "id": "c015",
-      "claim": "Each correspondence supplies one linear constraint on the nine entries of E; eight correspondences determine their ratios by linear least squares",
-      "location": "## Relative pose: the essential matrix",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "obtained, in general, by solving eight simultaneous linear equa-",
-      "sourceLocator": "Eq. (13), p. 133",
-      "sourceId": "longuet-higgins1981-eight-point",
-      "quoteVerified": true,
-      "note": "One equation per point and ratios-from-eight match. The source solves eight simultaneous linear equations exactly (algorithm step 1: 'Set up eight equations ... and solve them'); 'linear least squares' is not in the source (it is the later overdetermined extension).",
-      "proposedFix": "'eight correspondences determine their ratios by solving eight simultaneous linear equations (least squares when more are available)'.",
-      "resolution": null
-    },
-    {
-      "id": "c020",
-      "claim": "This recovered (R, T) is precisely the input calibrated stereo rectification consumes ... as in Fusiello compact rectification",
-      "location": "## Relative pose: the essential matrix, last sentence",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "perspective projection matrices of the original cameras, and",
-      "sourceLocator": "Abstract; Sec. 3; Sec. 5 usage ('PPMs Po1,Po2 (obtained by calibration)')",
-      "sourceId": "fusiello2000-compact-rectification",
-      "quoteVerified": true,
-      "note": "Fusiello's input is the two calibrated perspective projection matrices 'obtained by calibration' (known internal parameters, mutual position and orientation), not the eight-point (R, T) with unit-norm T. A relative pose can be turned into PPMs, but 'precisely the input' overstates what the source states.",
-      "proposedFix": "'A metric relative pose (R, t), together with the intrinsics, determines the two projection matrices that calibrated rectification (e.g. Fusiello) takes as input.'",
-      "resolution": null
-    },
-    {
       "id": "c025",
       "claim": "a unit quaternion is the alternative, with a unit-norm side constraint handled by normalisation",
       "location": "# Numerical Concerns, Rotation parameterisation",
@@ -397,111 +401,20 @@
       "resolution": null
     },
     {
-      "id": "c027",
-      "claim": "A coplanar, tilted point set admits two valid PnP solutions",
-      "location": "# Numerical Concerns, Planar and collinear degeneracy",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "EPnP (Sec. 5.1.2) supports a planar pose ambiguity that 'appears only for inclined planes' (citing Schweighofer and Pinz 2006), but no cached source states that there are exactly two solutions. Schweighofer-Pinz is in the page's References list but not in frontmatter sources and has no cache.",
-      "proposedFix": "Say 'a tilted planar target suffers from a pose ambiguity (Schweighofer & Pinz 2006)', or add schweighofer2006 as a registered source.",
-      "resolution": null
-    },
-    {
-      "id": "c028",
-      "claim": "collinear points make the constraint matrix rank-deficient regardless of n",
-      "location": "# Numerical Concerns, Planar and collinear degeneracy",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No listed source discusses collinear PnP degeneracy.",
-      "proposedFix": "Cite a source or remove.",
-      "resolution": null
-    },
-    {
-      "id": "c030",
-      "claim": "PnP solvers and the eight-point algorithm are pure model fitters — a single mismatch degrades the solution. The standard remedy wraps the solver in a RANSAC loop over minimal samples.",
-      "location": "# Numerical Concerns, Sensitivity to correspondence noise",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "EPnP's only RANSAC use (Sec. 5.2) draws non-minimal subsets: 'sets made of 7 correspondences from which we estimate the' pose with EPnP itself. No listed source states the single-mismatch claim or the minimal-sample RANSAC remedy.",
-      "proposedFix": "Drop 'minimal' or note that EPnP's authors ran RANSAC over 7-point subsets with EPnP as the hypothesis solver.",
-      "resolution": null
-    },
-    {
-      "id": "c034",
-      "claim": "Reprojection error is the measurable surrogate for pose error, but minimising it does not strictly minimise rotation or translation error; near degeneracy or at high noise the two criteria disagree",
-      "location": "# Numerical Concerns, Reprojection error vs pose error",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No listed source makes this statement.",
-      "proposedFix": "Cite a source or soften to general remark.",
-      "resolution": null
-    },
-    {
       "id": "c038",
-      "claim": "tsai-versatile-calibration — recovers extrinsic pose from a 3-D calibration rig via the radial alignment constraint",
+      "claim": "tsai-versatile-calibration — recovers extrinsic pose from a coplanar or non-coplanar set of known calibration points via the radial alignment constraint",
       "location": "# Where it appears, tsai bullet",
-      "verdict": "mismatch",
+      "verdict": "unverifiable",
       "category": "other",
-      "sourceQuote": "F. Calibrating a Camera Using a Monoview Coplanar Set of Points",
-      "sourceLocator": "Sec. II-F, p. 329 (PDF p.7; text-empty cache, read from PDF image)",
+      "sourceQuote": "G. Calibrating a Camera Using Monoview Noncoplanar Points",
+      "sourceLocator": "Sec. II-F (p. 329, PDF p.7) and Sec. II-G (p. 332, PDF p.10); text-empty cache, read from PDF images",
       "sourceId": "tsai1987-versatile",
       "quoteVerified": false,
-      "note": "QUOTE NOT FOUND in cache: read the source passage before acting. RAC-based extrinsic recovery is supported (Observation IV, PDF p.7: the RAC 'is actually sufficient to determine the 3D rotation R, X, and Y component of 3D translation'). But Tsai's worked procedure is for a monoview COPLANAR set of points (with a noncoplanar variant), so 'from a 3-D calibration rig' is too narrow. Quote transcribed from the scanned PDF; not greppable.",
-      "proposedFix": "'recovers extrinsic pose from a coplanar or non-coplanar set of known calibration points via the radial alignment constraint'.",
-      "resolution": null
-    },
-    {
-      "id": "c040",
-      "claim": "fusiello-compact-rectification — builds its new, shared-orientation projection matrices directly from this relative pose",
-      "location": "# Where it appears, fusiello bullet",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "cal centers c1 and c2 are given by the old optical centers,",
-      "sourceLocator": "Sec. 3, Eq. (9)",
-      "sourceId": "fusiello2000-compact-rectification",
-      "quoteVerified": true,
-      "note": "Fusiello builds Pn1 = A[R | -R c1], Pn2 = A[R | -R c2] from the two old PPMs: optical centres via Eq. (6), new X axis along c1 - c2, new Y from the old left Z axis. The input is the pair of calibrated PPMs, not an (R, T) relative pose; the relationship is indirect.",
-      "proposedFix": "'builds its new, shared-orientation projection matrices from the two calibrated projection matrices (optical centres and baseline)'.",
+      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Re-read the PDF: Sec. II-F covers a monoview coplanar set, Sec. II-G monoview noncoplanar points, both with the RAC in stage 1. Nuance: the RAC (stage 1) gives R, Tx, Ty (and s_x in the noncoplanar case); Tz is recovered in stage 2 together with f (Eq. 15). Acceptable at bullet altitude. Quote transcribed from the scan, so the quote check will downgrade this to unverifiable (expected for a text-empty source).",
+      "proposedFix": null,
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "Zhang's closed-form extraction r1 = lambda K^-1 h1, r2 = lambda K^-1 h2, r3 = r1 x r2 does not in general give a valid rotation under noise; Zhang projects it onto the nearest rotation (Appendix C). The page says r3 = r1 x r2 'completes the rotation', implying R is orthonormal.",
-      "location": "## Pose from a calibration target",
-      "sourceQuote": "R = [r1 , r2 , r3 ] does not in general satisfy the properties of a rotation matrix",
-      "sourceLocator": "Sec. 3.1; Appendix C",
-      "sourceId": "zhang2000-flexible",
-      "proposedFix": "Add: 'with noisy data [r1 r2 r3] is not orthonormal and is projected onto SO(3) (e.g. by SVD).'",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "Longuet-Higgins states the eight-point algorithm is most accurate only when the baseline D is not too small compared with the scene depth; the page's numerical concerns omit this baseline/depth condition for relative pose.",
-      "location": "# Numerical Concerns",
-      "sourceQuote": "projection is not too small compared with their distances from",
-      "sourceLocator": "p. 134, final paragraph",
-      "sourceId": "longuet-higgins1981-eight-point",
-      "proposedFix": "Add a short note: relative-pose accuracy degrades as the baseline shrinks relative to scene depth.",
-      "resolution": null
-    }
-  ],
-  "runNote": "Batch 9 first pass"
+  "omissions": [],
+  "runNote": "Batch 9: first pass, two fix rounds, final check"
 }

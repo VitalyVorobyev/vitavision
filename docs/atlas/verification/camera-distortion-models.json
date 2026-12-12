@@ -3,7 +3,7 @@
   "kind": "concept",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "7bbf6ecacde0ee6a0d6b4515ae52982c061d97484fce35f8441755c789cdca1a",
+  "pageHash": "0f54428a103ff914611f9e24b2b2a9c9b5a2b61c3c8d071f87679c58f6fc47d0",
   "sources": [
     {
       "id": "tsai1987-versatile",
@@ -80,11 +80,11 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 34,
-    "derived": 2,
-    "mismatch": 22,
-    "not-in-source": 19,
-    "unverifiable": 3
+    "match": 57,
+    "derived": 7,
+    "mismatch": 0,
+    "not-in-source": 10,
+    "unverifiable": 5
   },
   "matches": [
     {
@@ -97,10 +97,18 @@
     },
     {
       "id": "c002",
-      "claim": "\"Barrel\" distortion (negative coefficient — straight lines bow outward) ... \"pincushion\" distortion (positive coefficient — straight lines bow inward)",
+      "claim": "\"Barrel\" distortion (negative coefficient — straight lines bow outward) and \"pincushion\" distortion (positive coefficient — straight lines bow inward) are its two signs",
       "sourceQuote": "does not correspond to the real distortion (with negative k1 , called barrel distortion).",
       "sourceLocator": "Sec. 5.2 (real data discussion of Table 1), p. 11",
       "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "wide-angle lenses show more distortion than telephoto lenses (Weng, Sec. VI)",
+      "sourceQuote": "Generally, a wide-angle lens causes more distortion than a",
+      "sourceLocator": "Sec. VI, p. 979",
+      "sourceId": "weng1992-camera",
       "quoteVerified": true
     },
     {
@@ -120,6 +128,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c010",
+      "claim": "Brown's decentering profile is itself a series in rho, of which the (p1, p2) terms are the leading (quadratic, j1 rho^2) truncation used by Weng; Brown is the source of the decentering expressions (Weng eq. 9) and of the radial form Zhang cites (Brown 1971).",
+      "sourceQuote": "described analytically by the following expressions [3], [111:",
+      "sourceLocator": "Weng Sec. II-B-2, eqs. (9)-(11), p. 969 (PDF)",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
       "id": "c014",
       "claim": "This claim is correct for the era's industrial CCD cameras with high-quality lenses, but is not generally true for modern wide-angle, fisheye, or low-cost optics.",
       "sourceQuote": "remaining distortion makes the NSCE decrease from 1.41 to",
@@ -129,17 +145,57 @@
     },
     {
       "id": "c015",
-      "claim": "The exclusion of tangential terms is the structural limitation that Weng's Brown-Conrady extension lifts.",
+      "claim": "The exclusion of tangential terms is the structural limitation that Weng's decentering and thin-prism extension lifts.",
       "sourceQuote": "can only handle radial distortion and cannot be extended",
       "sourceLocator": "Sec. I-3, p. 966",
       "sourceId": "weng1992-camera",
       "quoteVerified": true
     },
     {
-      "id": "c021",
-      "claim": "demonstrate measurable accuracy improvements on non-industrial lenses",
-      "sourceQuote": "remaining distortion makes the NSCE decrease from 1.41 to",
-      "sourceLocator": "Sec. V-B-4, Table V, p. 979",
+      "id": "c016",
+      "claim": "J. Weng, P. Cohen, M. Herniou (TPAMI 1992) bring radial, decentering and thin-prism distortion into a two-step computer-vision calibration",
+      "sourceQuote": "camera distortion, namely, radial, decentering, and thin prism",
+      "sourceLocator": "Abstract; Sec. I-2",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "the model is linear in the distortion coefficients, so they can be solved by linear least squares with the other parameters fixed (Sec. II-C, III)",
+      "sourceQuote": "that these expressions are linear with respect to the distortion",
+      "sourceLocator": "Sec. II-C, p. 970; Sec. III-C",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Weng eq. 14: delta_u = s1(u^2+v^2) + 3p1 u^2 + p1 v^2 + 2p2 uv + k1 u(u^2+v^2); delta_v = s2(u^2+v^2) + 2p1 uv + p2 u^2 + 3p2 v^2 + k1 v(u^2+v^2)",
+      "sourceQuote": "that terms of order higher than 3 are negligible, we obtain",
+      "sourceLocator": "Sec. II-B-4, eq. (14), p. 969 (PDF page 5)",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "With g1 = s1 + p1, g2 = s2 + p2, g3 = 2p1, g4 = 2p2 there are five distortion parameters d = (k1, g1, g2, g3, g4): one radial term plus combined decentering and thin-prism coefficients, estimated alongside the image-centre offset among the other camera parameters.",
+      "sourceQuote": "and thin prism distortions. These three effects result in five",
+      "sourceLocator": "Sec. II-B-4, eq. (15), p. 969; Sec. II-C (m, d), p. 970",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Weng's experiments compare distortion-free, radial-only (k1) and complete (radial + decentering + thin prism) models on real data (Tables IV–V).",
+      "sourceQuote": "three different models: the distortion-free model, the radial",
+      "sourceLocator": "Sec. I, p. 966; Tables IV-V",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "summary: \"...through Tsai's one-term radial, Weng's radial + decentering + thin-prism model, and Zhang's two-term planar formulation.\"",
+      "sourceQuote": "and thin prism distortions. These three effects result in five",
+      "sourceLocator": "Sec. VI, p. 979",
       "sourceId": "weng1992-camera",
       "quoteVerified": true
     },
@@ -152,18 +208,10 @@
       "quoteVerified": true
     },
     {
-      "id": "c027",
-      "claim": "matches the Brown radial form with a 2-coefficient truncation",
-      "sourceQuote": "x̆ = x + x[k1 (x2 + y 2 ) + k2 (x2 + y 2 )2 ]",
-      "sourceLocator": "Sec. 3.3, p. 7",
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": true
-    },
-    {
-      "id": "c028",
-      "claim": "The exclusion of tangential is consistent with most checkerboard-target use cases on standard machine-vision lenses",
-      "sourceQuote": "Based on the reports in the literature [2, 23, 25], it is likely that the distortion function is totally",
-      "sourceLocator": "Sec. 3.3, p. 7",
+      "id": "c026",
+      "claim": "The MSR-TR-98-71 report cites Brown (1971) for the two-coefficient radial form (Sec. 3.3, \"We have [2, 25]\").",
+      "sourceQuote": "real (distorted) normalized image coordinates. We have [2, 25]",
+      "sourceLocator": "Sec. 3.3, p. 7; reference [2]",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
@@ -180,6 +228,14 @@
       "claim": "the incidence angle theta (the angle between the principal axis and the incoming ray)",
       "sourceQuote": "where θ is the angle between the principal axis and the incoming ray, r is the distance",
       "sourceLocator": "Sec. II-A, after eq. (1)",
+      "sourceId": "kannala2006-generic",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "approximating the pinhole projection r = f tan theta and the classical fish-eye projections (...), the equidistance projection r = f theta exactly (Sec. II-A)",
+      "sourceQuote": "freedom for good approximation of different projection curves.",
+      "sourceLocator": "Sec. II-A, after eq. (6)",
       "sourceId": "kannala2006-generic",
       "quoteVerified": true
     },
@@ -233,7 +289,7 @@
     },
     {
       "id": "c040",
-      "claim": "CCS's downstream collineation post-processing — line fitting through sorted inlier corners followed by intersection to recover lost corners — assumes the corrected image is distortion-free",
+      "claim": "CCS's downstream collineation post-processing ... relies on prior distortion removal (§III-B)",
       "sourceQuote": "Due to the distortion being removed firstly by",
       "sourceLocator": "Sec. III-B, last paragraph",
       "sourceId": "zhang2022-learning-based",
@@ -264,6 +320,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c045",
+      "claim": "where the Matlab toolbox's joint optimisation degrades to E_IP = 5.35 px",
+      "sourceQuote": "4.35 6.33 5.35",
+      "sourceLocator": "Table I, distortion level 2, Matlab",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
       "id": "c046",
       "claim": "combining a Matlab corner detector with the CCS distortion correction shows limited improvement because \"the distortion correction brings into noise caused by image interpolation\" (§IV-D, Table IV)",
       "sourceQuote": "because the distortion correction brings into noise",
@@ -280,10 +344,34 @@
       "quoteVerified": true
     },
     {
+      "id": "c048",
+      "claim": "(tested at 3–4° of sensor tilt)",
+      "sourceQuote": "Marlin F-033C camera with sensor tilted ≈ 3-4 degrees and",
+      "sourceLocator": "Sec. VI-B",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "The distortion model is two-term radial (k1, k2), applied to the frontal-sensor points",
+      "sourceQuote": "first compute the radial distortion parameters of (k1 , k2 ) by",
+      "sourceLocator": "Sec. V-B-2, eq. (36); Table I",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
       "id": "c050",
       "claim": "the radial axis is in the lens frame, not the sensor frame — the projection between them is governed by the tilt angles (rho, sigma) which the calibration recovers as part of the linear stage",
       "sourceQuote": "As (A, b) are known, Eq. 7 can be solved in least squares",
       "sourceLocator": "Sec. IV, eq. (7)-(15); Sec. V",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "gRAC reduces to Tsai's RAC when (rho, sigma) = 0.",
+      "sourceQuote": "was an identity matrix and their solution was derived based on",
+      "sourceLocator": "Sec. IV, after eq. (15)",
       "sourceId": "kumar2014-grac",
       "quoteVerified": true
     },
@@ -296,11 +384,35 @@
       "quoteVerified": true
     },
     {
+      "id": "c057",
+      "claim": "The estimation scheme differs by method: Zhang jointly refines by Levenberg-Marquardt, Tsai refines only f, T_z, kappa1, and Weng alternates between the distortion and non-distortion parameters",
+      "sourceQuote": "first measure we take is the partition of m and d so that",
+      "sourceLocator": "Weng Sec. III-A, p. 971; Tsai Sec. II-F-2e; Zhang Sec. 3.3",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "(k1, k2) are initialised to zero or by linear least squares on the residuals between observed and ideally projected points after the linear intrinsic recovery (Sec. 3.3).",
+      "sourceQuote": "estimated the other parameters, which will give us the ideal pixel coordinates (u, v). Then, from (11)",
+      "sourceLocator": "Sec. 3.3, eq. (13)",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
       "id": "c060",
       "claim": "The full LM step then jointly refines (A, k1, k2, R_i, t_i) across all views.",
       "sourceQuote": "is solved with the Levenberg-Marquardt Algorithm as implemented in Minpack [18]",
       "sourceLocator": "Sec. 3.3, eq. (14)",
       "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "d = (k1, g1, ..., g4) is initialised to zero; linear least squares for d alternates with nonlinear optimisation of the other parameters (Sec. III-A).",
+      "sourceQuote": "1. First, let d = 0.",
+      "sourceLocator": "Sec. III-A, steps 1-4, p. 970-971; Sec. III-C",
+      "sourceId": "weng1992-camera",
       "quoteVerified": true
     },
     {
@@ -312,11 +424,43 @@
       "quoteVerified": true
     },
     {
+      "id": "c064",
+      "claim": "Weng notes that the distortion parameters can be coupled with the other parameters (including the image centre) to give false minima (Sec. III-A).",
+      "sourceQuote": "The distortion parameter vector d can be coupled",
+      "sourceLocator": "Sec. III-A, p. 970",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
       "id": "c065",
       "claim": "Small calibration sets (few views, narrow viewing-angle distribution) yield principal-point estimates with high standard error.",
       "sourceQuote": "the final estimate decreases with the number of images.",
       "sourceLocator": "Sec. 5.2, Table 1",
       "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Tsai warns that more elaborate modelling would cause numerical instability (§II-B, Step 3), and Zhang repeats the warning citing Tsai and Wei & Ma; Weng simply assumes terms above order 3 are negligible (Sec. II-B-4). A plausible reading (the page's own interpretation) is that the higher terms are poorly constrained by noisy target data.",
+      "sourceQuote": "sensor quantization), but also would cause numerical instability [23, 25].",
+      "sourceLocator": "Zhang Sec. 3.3; refs [23] Tsai, [25] Wei & Ma; Weng eq. (14) preamble; Tsai PDF p. 328",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Zhang's planar calibration — uses two-term radial.",
+      "sourceQuote": "first two terms of radial distortion. The reader is referred to [20, 2, 4, 26] for more elaborated models.",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Kumar gRAC — two-term radial (k1, k2) in the lens frame; reduces to Tsai when sensor-lens tilt is zero.",
+      "sourceQuote": "first compute the radial distortion parameters of (k1 , k2 ) by",
+      "sourceLocator": "Sec. V-B-2, eq. (36)",
+      "sourceId": "kumar2014-grac",
       "quoteVerified": true
     },
     {
@@ -352,15 +496,64 @@
       "quoteVerified": true
     },
     {
+      "id": "c077",
+      "claim": "A. Kumar, N. Ahuja. Generalized Radial Alignment Constraint for Camera Calibration. IEEE ICPR, 2014.",
+      "sourceQuote": "Avinash Kumar, Narendra Ahuja",
+      "sourceLocator": "Title block",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
       "id": "c078",
-      "claim": "D. C. Brown. Decentering distortion of lenses. Photogrammetric Engineering 32(3):444-462, 1966. (Foundational; introduces both radial and decentering polynomial.)",
+      "claim": "D. C. Brown. Decentering distortion of lenses. Photogrammetric Engineering 32(3):444-462, 1966.",
       "sourceQuote": "D. C. Brown, “Decentering distortion of lenses,” Photogrammetric Eng.",
       "sourceLocator": "Weng reference [3]",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "The polynomial models also assume the centre of distortion is the principal point (Zhang, Sec. 3.3); gRAC estimates a separate centre of distortion under sensor tilt.",
+      "sourceQuote": "where k1 and k2 are the coefficients of the radial distortion. The center of the radial distortion is the",
+      "sourceLocator": "Zhang Sec. 3.3; Kumar Sec. V-C",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "where (u, v) are image-plane coordinates (u = f x_c/z_c); the fitted model (eq. 20) redefines k1, g1..g4 on normalised coordinates (u-hat, v-hat).",
+      "sourceQuote": "where U and U are the nonobservable, distortion-free image",
+      "sourceLocator": "Sec. II-A eq. (2) and II-B eq. (5), p. 967-968; eq. (16)-(20) (PDF)",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "In the fitted model (eq. 19–20) the distortion is evaluated at the observed coordinates (u-hat, v-hat) and maps them to the undistorted ones.",
+      "sourceQuote": "This replacement is reasonable because a) the distortion at the",
+      "sourceLocator": "Sec. II-C, eq. (19)-(20), p. 969-970",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "(Foundational for decentering distortion; the radial form is cited to Brown 1971.)",
+      "sourceQuote": "described analytically by the following expressions [3], [111:",
+      "sourceLocator": "Weng eq. (9) cites [3] = Brown 1966; Zhang Sec. 3.3 cites [2] = Brown 1971",
       "sourceId": "weng1992-camera",
       "quoteVerified": true
     }
   ],
   "derived": [
+    {
+      "id": "c007",
+      "claim": "Thin-prism distortion ... with the same functional form as decentering but its own axis of maximum tangential distortion and a different radial-to-tangential ratio (Weng, Sec. II-B)",
+      "sourceQuote": "distortion lead to similar forms of coefficients in (9) and (12),",
+      "sourceLocator": "Sec. II-B-2..4, eqs. (9), (12), p. 969",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true,
+      "note": "Checked on PDF p. 969. Eq. (9): delta_rho = 3(j1 rho^2+...) sin(phi-phi0), delta_t = (j1 rho^2+...) cos(phi-phi0), so radial:tangential is 3:1. Eq. (12): thin prism (i1 rho^2+...) sin/cos(phi-phi1), so 1:1, with its own axis phi1. The statement is correct."
+    },
     {
       "id": "c009",
       "claim": "Each calibration paper picks a subset of these — there is no universal \"correct\" set.",
@@ -371,6 +564,15 @@
       "note": "Consistent with the sources: Tsai uses kappa1 only, Zhang k1,k2, Weng k1 plus four decentering/thin-prism coefficients."
     },
     {
+      "id": "c022",
+      "claim": "The OpenCV-style form given in the Definition differs from Weng's (one radial term, thin prism included, swapped p convention); the library conventions are not described by the cited sources.",
+      "sourceQuote": "that terms of order higher than 3 are negligible, we obtain",
+      "sourceLocator": "Weng eq. (14)",
+      "sourceId": null,
+      "quoteVerified": true,
+      "note": "Correct comparison of Weng eq. (14) with the Definition equation."
+    },
+    {
       "id": "c035",
       "claim": "An optional 14-parameter asymmetric term (separable in theta and azimuth phi) captures decentering and tilt beyond radial symmetry.",
       "sourceQuote": "now have seven parameters.",
@@ -378,54 +580,39 @@
       "sourceId": "kannala2006-generic",
       "quoteVerified": true,
       "note": "Delta_r (l1..l3, i1..i4) and Delta_t (m1..m3, j1..j4) have 7 parameters each, so 14 in total: correct. The full model p23 = 5 radial + 14 asymmetric + 4 affine. Kannala says the terms are separable in theta and phi, and motivates them by decentering and image-plane tilt."
+    },
+    {
+      "id": "c041",
+      "claim": "by inference, residual distortion would bias the fitted lines",
+      "sourceQuote": "sorted inlier corners to fit lines and then calculate",
+      "sourceLocator": "Sec. III-B, last paragraph",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true,
+      "note": "Now labelled as inference; it follows from line fitting after distortion removal."
+    },
+    {
+      "id": "c081",
+      "claim": "Weng (1992, eq. 14) swaps the roles of p1 and p2 relative to this form",
+      "sourceQuote": "that terms of order higher than 3 are negligible, we obtain",
+      "sourceLocator": "eq. (14), p. 969 (PDF)",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true,
+      "note": "Weng: 3p1 u^2 + p1 v^2 + 2p2 uv = p1(r^2 + 2u^2) + 2p2 uv in delta_u. The OpenCV form has 2p1 xy + p2(r^2 + 2x^2). So p1 and p2 are swapped: correct."
+    },
+    {
+      "id": "c082",
+      "claim": "Tsai's and Weng's fitted models are written as corrections from observed (distorted) to ideal coordinates (Tsai eq. 5; Weng eq. 19–20), whereas Zhang's and the form above are forward distortions, so coefficient values do not transfer between them.",
+      "sourceQuote": "This replacement is reasonable because a) the distortion at the",
+      "sourceLocator": "Weng eq. (19); Tsai eq. (5) PDF p. 327; Zhang Sec. 3.3",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true,
+      "note": "Tsai eq. (5): X_u = X_d + X_d(kappa1 r^2 + ...) with r from distorted coordinates. Weng eq. (19): u/f = u-hat + delta'(u-hat, v-hat). Zhang: x-breve = x + x[k1 r^2 + k2 r^4], forward. The statement is correct (resolves former o001)."
     }
   ],
   "findings": [
     {
-      "id": "c003",
-      "claim": "Barrel distortion is typical of wide-angle lenses; pincushion distortion is typical of telephoto.",
-      "location": "Definition, item 1",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "weng1992-camera",
-      "quoteVerified": null,
-      "note": "Weng's conclusion only says a wide-angle lens causes more distortion than a telelens; no listed source associates pincushion with telephoto lenses.",
-      "proposedFix": "Drop the telephoto association or cite a source; keep 'wide-angle lenses show more distortion' (Weng Sec. VI).",
-      "resolution": null
-    },
-    {
-      "id": "c005",
-      "claim": "Significantly larger on cheap lenses and on lenses where the optical assembly is mechanically loose.",
-      "location": "Definition, item 2",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No listed source compares decentering magnitude by lens price or mechanical looseness.",
-      "proposedFix": "Remove or cite.",
-      "resolution": null
-    },
-    {
-      "id": "c007",
-      "claim": "Thin-prism distortion ... but with different angular dependence than pure decentering.",
-      "location": "Definition, item 3",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "may have a different axis of maximum tangential distortion.",
-      "sourceLocator": "Sec. II-B-4, p. 969",
-      "sourceId": "weng1992-camera",
-      "quoteVerified": true,
-      "note": "Weng says decentering and thin prism 'lead to similar forms of coefficients in (9) and (12)'. Both use the same sin/cos angular dependence about their own axis. What differs is the axis of maximum tangential distortion (phi_0 vs phi_1) and the radial/tangential ratio (3:1 for decentering, 1:1 for thin prism). The page's 'different angular dependence' is loose.",
-      "proposedFix": "Say instead: 'with the same functional form as decentering but its own axis of maximum tangential distortion and a different radial-to-tangential ratio'.",
-      "resolution": null
-    },
-    {
       "id": "c008",
-      "claim": "x_d = x(1 + k1 r^2 + k2 r^4 + k3 r^6 + ...) + 2 p1 x y + p2 (r^2 + 2 x^2) + s1 r^2 + ...; y_d = y(1 + ...) + p1 (r^2 + 2 y^2) + 2 p2 x y + s2 r^2 + ... (conventional notation)",
+      "claim": "In the conventional (OpenCV-style) notation ... x_d = x(1 + k1 r^2 + ...) + 2 p1 x y + p2 (r^2 + 2 x^2) + s1 r^2 + ...",
       "location": "Definition, display equation",
       "verdict": "not-in-source",
       "category": "equation",
@@ -433,27 +620,13 @@
       "sourceLocator": "Weng eq. (14)",
       "sourceId": "weng1992-camera",
       "quoteVerified": null,
-      "note": "No listed source writes this form. The radial part matches Zhang (two terms) and the thin-prism s1 r^2, s2 r^2 terms match Weng eq. (13). The tangential terms follow the OpenCV convention. Weng's eq. (14) — the only listed source with tangential terms — has the p1/p2 roles swapped: delta_u = ... + 3p1 u^2 + p1 v^2 + 2p2 uv, i.e. p1(r^2+2u^2) + 2p2 uv. Weng also uses only k1, with order >3 terms dropped.",
-      "proposedFix": "Label this as the OpenCV-convention form and note that Weng (1992) swaps p1 and p2 (p1 multiplies r^2+2x^2 in x).",
-      "resolution": null
-    },
-    {
-      "id": "c010",
-      "claim": "D. C. Brown's photogrammetric distortion model (1966, 1971) is the canonical full distortion polynomial. The radial component is the infinite series above; the tangential and thin-prism components are first-order in (p1, p2) and (s1, s2).",
-      "location": "Mathematical Description / The Brown polynomial (1966)",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "described analytically by the following expressions [3], [111:",
-      "sourceLocator": "Sec. II-B-2, eq. (9), p. 969",
-      "sourceId": "weng1992-camera",
-      "quoteVerified": true,
-      "note": "Brown is not cached. Weng attributes the decentering expressions to Brown [3] (eq. 9), and these are a series: delta = 3(j1 rho^2 + j2 rho^4 + ...) sin(phi - phi0). The p1, p2 form in eq. (11) is a truncation to third order made by Weng, not the full Brown term. The radial series (eq. 6) Weng cites to [11],[4], not to Brown. Zhang cites Brown 1971 for the radial form.",
-      "proposedFix": "Say Brown's decentering profile is itself a series in rho, of which the (p1,p2) terms are the leading (third-order) truncation used by Weng and later libraries.",
+      "note": "The page now labels this as the OpenCV-style convention and notes Weng's p1/p2 swap (c081). No listed source writes the form itself; this is acceptable as a labelled convention.",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c011",
-      "claim": "Most modern calibration libraries (OpenCV, Bouguet, Kalibr) implement a truncated version — typically (k1, k2, p1, p2, k3) as a 5-parameter \"Brown-Conrady\" model, with k4, k5, k6 as optional rational-distortion extensions.",
+      "claim": "Library conventions (OpenCV, Bouguet, Kalibr) are not described by the cited sources; the (k1, k2, p1, p2, k3) form is commonly called \"Brown-Conrady\" in that practice.",
       "location": "The Brown polynomial (1966)",
       "verdict": "not-in-source",
       "category": "implementation-detail",
@@ -461,8 +634,8 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No listed source describes OpenCV, Bouguet or Kalibr distortion parameterisations.",
-      "proposedFix": "Cite the libraries' documentation or attribute this explicitly as a library convention.",
+      "note": "Now explicitly flagged by the page as outside the cited sources.",
+      "proposedFix": null,
       "resolution": null
     },
     {
@@ -481,7 +654,7 @@
     },
     {
       "id": "c013",
-      "claim": "> \"For industrial machine vision application, only radial distortion needs to be considered, and only one term is needed. Any more elaborate modelling not only would not help but also would cause numerical instability.\" (§II-B)",
+      "claim": "> \"...my experience shows that for industrial machine vision application, only radial distortion needs to be considered, and only one term is needed. Any more elaborate modeling not only would not help but also would cause numerical instability.\" (§II-B, Step 3)",
       "location": "Tsai 1987 — one term, radial only (quotation)",
       "verdict": "unverifiable",
       "category": "attribution",
@@ -489,237 +662,13 @@
       "sourceLocator": "Sec. II-B, Step 3, p. 328 (PDF page 6)",
       "sourceId": "tsai1987-versatile",
       "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Read from the PDF. Substance and location are correct. The quotation is not verbatim: it drops 'my experience shows that', capitalises 'For' and spells 'modelling' where Tsai has 'modeling'.",
-      "proposedFix": "Quote verbatim: '...my experience shows that for industrial machine vision application, only radial distortion needs to be considered, and only one term is needed. Any more elaborate modeling not only would not help but also would cause numerical instability.'",
-      "resolution": null
-    },
-    {
-      "id": "c016",
-      "claim": "J. Weng, P. Cohen, M. Herniou (TPAMI 1992) introduce the Brown-Conrady model to camera calibration",
-      "location": "Weng 1992 — full Brown-Conrady with tangential",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "elaborate model [4], four types of distortion were considered",
-      "sourceLocator": "Sec. I, p. 966",
-      "sourceId": "weng1992-camera",
-      "quoteVerified": true,
-      "note": "Weng never uses the term 'Brown-Conrady'. Weng also cites earlier calibration models that already include decentering distortion: Faig's model [4] (radial, decentering, affinity, non-perpendicularity), and DLT extended with distortion parameters. Weng's contribution is a computer-vision camera model with radial + decentering + thin prism terms, two-step estimation and the NSCE accuracy measure — not the first use of decentering distortion in calibration.",
-      "proposedFix": "Say instead: 'Weng et al. bring radial, decentering and thin-prism distortion into a two-step computer-vision calibration'. Drop 'introduce the Brown-Conrady model'.",
-      "resolution": null
-    },
-    {
-      "id": "c017",
-      "claim": "including both radial and tangential terms with closed-form derivatives suitable for nonlinear refinement",
-      "location": "Weng 1992 section",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "that these expressions are linear with respect to the distortion",
-      "sourceLocator": "Sec. II-C, p. 970; Sec. III-C",
-      "sourceId": "weng1992-camera",
-      "quoteVerified": true,
-      "note": "Weng's stated property is that the model is linear in the distortion coefficients (k1, g1..g4). This lets d be estimated in closed form by linear least squares with m fixed (eq. 42-43). Weng does not discuss closed-form derivatives.",
-      "proposedFix": "Replace with 'linear in the distortion coefficients, so they can be solved by linear least squares with the other parameters fixed'.",
-      "resolution": null
-    },
-    {
-      "id": "c018",
-      "claim": "Weng model: x_d = x + x(k1 r^2 + k2 r^4) + 2 p1 x y + p2 (r^2 + 2 x^2); y_d = y + y(k1 r^2 + k2 r^4) + p1 (r^2 + 2 y^2) + 2 p2 x y.",
-      "location": "Weng 1992 section, display equation",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "that terms of order higher than 3 are negligible, we obtain",
-      "sourceLocator": "Sec. II-B-4, eq. (14)-(15); eq. (20), pp. 969-970",
-      "sourceId": "weng1992-camera",
-      "quoteVerified": true,
-      "note": "Checked on PDF p. 969. Weng's total distortion is delta_u = s1(u^2+v^2) + 3p1 u^2 + p1 v^2 + 2p2 uv + k1 u(u^2+v^2), delta_v = s2(u^2+v^2) + 2p1 uv + p2 u^2 + 3p2 v^2 + k1 v(u^2+v^2). It differs from the page's equation in four ways: (a) there is no k2 r^4 term — only k1, with orders above 3 dropped; (b) the thin-prism s1, s2 terms are included; (c) p1/p2 are swapped relative to the page's equation; (d) in the fitted model (eq. 19-20) the distortion is evaluated at the observed (distorted) normalised coordinates and maps them to undistorted ones.",
-      "proposedFix": "Replace with Weng eq. (14): include s1, s2, drop k2, use Weng's p convention (or state the swap), and note the observed-to-ideal direction of eq. (19)-(20).",
-      "resolution": null
-    },
-    {
-      "id": "c019",
-      "claim": "Five parameters (k1, k2, p1, p2) plus image-centre offset.",
-      "location": "Weng 1992 section",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "and thin prism distortions. These three effects result in five",
-      "sourceLocator": "Sec. VI, p. 979; Sec. II-C d = (k1, g1, g2, g3, g4)",
-      "sourceId": "weng1992-camera",
-      "quoteVerified": true,
-      "note": "Weng's five distortion parameters are k1 and g1..g4 (g1 = s1+p1, g2 = s2+p2, g3 = 2p1, g4 = 2p2). There is no k2. The page's own tuple also lists only four symbols for 'five parameters'.",
-      "proposedFix": "Change to 'Five distortion parameters d = (k1, g1, g2, g3, g4): one radial term plus combined decentering and thin-prism coefficients'.",
-      "resolution": null
-    },
-    {
-      "id": "c020",
-      "claim": "Weng's experiments compare the four-parameter and five-parameter variants against Tsai's one-parameter model",
-      "location": "Weng 1992 section",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "three different models: the distortion-free model, the radial",
-      "sourceLocator": "Sec. I, p. 966; Tables IV-V",
-      "sourceId": "weng1992-camera",
-      "quoteVerified": true,
-      "note": "Weng compares three models: distortion-free, radial-only (k1) and the complete five-parameter model. There is no four-parameter variant. Tsai's method is not run; Weng only cites Tsai's reported one-parameter result in prose.",
-      "proposedFix": "Change to 'compare distortion-free, radial-only (k1) and complete (k1 + decentering + thin prism) models'.",
-      "resolution": null
-    },
-    {
-      "id": "c022",
-      "claim": "This is the model adopted by OpenCV, MATLAB Camera Calibration Toolbox (Bouguet), Kalibr, and most modern open-source calibration pipelines.",
-      "location": "Weng 1992 section",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No listed source describes these libraries' models. Weng's actual model (k1 only, thin prism included, swapped p convention) is also not what OpenCV's default (k1,k2,p1,p2,k3) implements, so the claim conflicts with Weng eq. (14).",
-      "proposedFix": "Remove, or say the libraries use a Brown-style radial+tangential polynomial with a convention that differs from Weng's.",
-      "resolution": null
-    },
-    {
-      "id": "c023",
-      "claim": "When a paper says \"Brown-Conrady distortion\" or \"OpenCV distortion model,\" they mean Weng 1992.",
-      "location": "Weng 1992 section",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No listed source supports this equivalence, and Weng's model differs from the OpenCV model (see c018).",
-      "proposedFix": "Remove.",
-      "resolution": null
-    },
-    {
-      "id": "c024",
-      "claim": "summary: \"...through Tsai's one-term radial, Weng's full Brown-Conrady, and Zhang's two-term planar formulation.\"",
-      "location": "frontmatter summary",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "and thin prism distortions. These three effects result in five",
-      "sourceLocator": "Sec. VI, p. 979",
-      "sourceId": "weng1992-camera",
-      "quoteVerified": true,
-      "note": "Weng's model is one radial term plus decentering and thin-prism terms up to third order. It is not a 'full Brown-Conrady' polynomial, and Weng does not use that name.",
-      "proposedFix": "Use 'Weng's radial + decentering + thin-prism model'.",
-      "resolution": null
-    },
-    {
-      "id": "c026",
-      "claim": "The authoritative MSR-TR-98-71 paper does not cite Brown directly",
-      "location": "Zhang 2000 section",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "real (distorted) normalized image coordinates. We have [2, 25]",
-      "sourceLocator": "Sec. 3.3, p. 7; reference [2]",
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": true,
-      "note": "Zhang introduces the k1,k2 model with 'We have [2, 25]', and reference [2] is 'D. C. Brown. Close-range camera calibration. Photogrammetric Engineering, 37(8):855-866, 1971'. Zhang does cite Brown directly for the radial form.",
-      "proposedFix": "Say Zhang cites Brown (1971) and Wei & Ma for the two-coefficient radial form.",
-      "resolution": null
-    },
-    {
-      "id": "c029",
-      "claim": "it is the default in MATLAB's cameraCalibrator \"Standard\" option (vs \"Three Coefficients\" which adds k3).",
-      "location": "Zhang 2000 section",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No listed source documents MATLAB's cameraCalibrator options.",
-      "proposedFix": "Remove or attribute as a tool convention with a citation.",
-      "resolution": null
-    },
-    {
-      "id": "c032",
-      "claim": "generalising the pinhole projection r = f tan theta and the classical fish-eye projections (stereographic, equidistant, equisolid-angle, orthogonal) as special cases",
-      "location": "Kannala-Brandt 2006 section",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "freedom for good approximation of different projection curves.",
-      "sourceLocator": "Sec. II-A, after eq. (6)",
-      "sourceId": "kannala2006-generic",
-      "quoteVerified": true,
-      "note": "Only the equidistance projection (r = f theta) is an exact special case of the five-term odd polynomial. Kannala presents the polynomial as giving a 'good approximation' of the projection curves (1)-(5), not as containing them as special cases.",
-      "proposedFix": "Change to 'approximating the pinhole projection and the classical fish-eye projections (equidistance exactly)'.",
-      "resolution": null
-    },
-    {
-      "id": "c041",
-      "claim": "if the CNN correction stage fails, downstream stages produce wrong corners (§III-B last paragraph)",
-      "location": "CCS 2022 section",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "zhang2022-learning-based",
-      "quoteVerified": null,
-      "note": "Sec. III-B states only that collineation relies on prior distortion removal. It does not discuss failure of the correction stage. The consequence is the page's own inference, but the page cites it to the paper's section.",
-      "proposedFix": "Present as an inference ('so residual distortion would bias the fitted lines'), without the section citation.",
-      "resolution": null
-    },
-    {
-      "id": "c045",
-      "claim": "where simultaneous optimisation diverges",
-      "location": "CCS 2022 section",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "other methods get accuracy reduce due to their",
-      "sourceLocator": "Sec. IV-A; Table I level-2 row",
-      "sourceId": "zhang2022-learning-based",
-      "quoteVerified": true,
-      "note": "Table I shows the baselines degrade, not diverge: Matlab E_IP = 5.35 and Chen et al. 2.69 at level 2, against 1.12 for CCS. The paper says the other methods' accuracy is reduced.",
-      "proposedFix": "Change to 'where the Matlab toolbox's joint optimisation degrades to E_IP = 5.35 px'.",
-      "resolution": null
-    },
-    {
-      "id": "c048",
-      "claim": "(lens-sensor tilt up to ~10 degrees)",
-      "location": "Kumar gRAC 2014 section",
-      "verdict": "not-in-source",
-      "category": "constant",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "kumar2014-grac",
-      "quoteVerified": null,
-      "note": "Kumar's experiments use a 4 deg synthetic tilt and a real camera tilted about 3-4 deg. No 10 deg bound is stated.",
-      "proposedFix": "Replace with 'tested at 3-4 degrees of sensor tilt' or remove the bound.",
-      "resolution": null
-    },
-    {
-      "id": "c049",
-      "claim": "The distortion model is again one-term radial kappa1",
-      "location": "Kumar gRAC 2014 section",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "first compute the radial distortion parameters of (k1 , k2 ) by",
-      "sourceLocator": "Sec. V-B-2, eq. (36); Table I",
-      "sourceId": "kumar2014-grac",
-      "quoteVerified": true,
-      "note": "gRAC uses two radial coefficients (k1, k2) on the frontal-sensor points. Table I reports k1 and k2 for both RAC and gRAC.",
-      "proposedFix": "Change to 'two-term radial (k1, k2)'.",
-      "resolution": null
-    },
-    {
-      "id": "c051",
-      "claim": "gRAC reduces to Tsai's RAC when (rho, sigma) = 0 and the model coincides with Tsai's one-term radial in that case.",
-      "location": "Kumar gRAC 2014 section",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "was an identity matrix and their solution was derived based on",
-      "sourceLocator": "Sec. IV, after eq. (15)",
-      "sourceId": "kumar2014-grac",
-      "quoteVerified": true,
-      "note": "The reduction is supported: Tsai's RAC is the R = I case, and R(0,0,0) = I. But 'coincides with Tsai's one-term radial' is wrong, because gRAC's distortion model is two-term (k1, k2); see c049.",
-      "proposedFix": "Keep the reduction; drop 'one-term radial'.",
+      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Re-read on PDF page 6 (journal p. 328, top of the left column, just before 'Step 4'). Now verbatim. The location §II-B Step 3 is correct (the text continues the Step 3 radial-distortion paragraph).",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c053",
-      "claim": "Iterative. Newton's method on the residual ... initialised at (x_d, y_d) itself. Three to five iterations converge to sub-pixel residual on standard distortion magnitudes. This is what OpenCV's cv::undistortPoints does internally.",
+      "claim": "Iterative (implementation practice, not from the cited sources). Newton's method ... Three to five iterations converge to sub-pixel residual",
       "location": "Inverse distortion (rectification)",
       "verdict": "not-in-source",
       "category": "implementation-detail",
@@ -727,13 +676,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No listed source describes Newton inversion, iteration counts or OpenCV internals. Kannala uses a first-order Taylor approximation (eq. 15-16) for the asymmetric part and root-finding for theta.",
-      "proposedFix": "Cite or attribute as an implementation convention. Verify the OpenCV claim (it is not established by any listed source).",
+      "note": "Now explicitly attributed as implementation practice; no listed source covers it.",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c054",
-      "claim": "Lookup table. Precompute the inverse on a dense pixel grid; bilinearly interpolate at query time. Used in real-time rectification pipelines (camera streamers, AR/VR engines).",
+      "claim": "Lookup table (implementation practice). ...",
       "location": "Inverse distortion (rectification)",
       "verdict": "not-in-source",
       "category": "implementation-detail",
@@ -741,13 +690,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "",
-      "proposedFix": "Attribute as implementation practice or cite.",
+      "note": "Now explicitly attributed as implementation practice; no listed source covers it.",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c055",
-      "claim": "Approximation polynomial. Fit a separate polynomial g(x_d, y_d) ~ (x, y) to the ground-truth inverse on training samples.",
+      "claim": "Approximation polynomial (implementation practice). ...",
       "location": "Inverse distortion (rectification)",
       "verdict": "not-in-source",
       "category": "implementation-detail",
@@ -755,13 +704,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Kannala approximates the inverse analytically (first-order Taylor, eq. 16), not by fitting a polynomial on samples. CCS regresses a separate correction model with a CNN, which is the closest listed analogue.",
-      "proposedFix": "Cite or attribute as practice.",
+      "note": "Now explicitly attributed as implementation practice; no listed source covers it.",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c056",
-      "claim": "lens undistortion and stereo rectification compose in a fixed order — undistort first, then rectify — and are normally fused into a single per-pixel remap",
+      "claim": "In practice the two compose in a fixed order — undistort first, then rectify — and are normally fused into a single per-pixel remap",
       "location": "Inverse distortion (rectification)",
       "verdict": "not-in-source",
       "category": "implementation-detail",
@@ -769,69 +718,27 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "The linked stereo-rectification page has no primary source, and no listed source discusses this.",
-      "proposedFix": "Attribute as implementation practice.",
-      "resolution": null
-    },
-    {
-      "id": "c057",
-      "claim": "Distortion coefficients are estimated jointly with intrinsics and per-view extrinsics by Levenberg-Marquardt minimisation of the total reprojection error.",
-      "location": "Coefficient estimation in calibration",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "first measure we take is the partition of m and d so that",
-      "sourceLocator": "Weng Sec. III-A, p. 971; Tsai Sec. II-F-2e; Zhang Sec. 3.3",
-      "sourceId": "weng1992-camera",
-      "quoteVerified": true,
-      "note": "Only Zhang uses joint LM (Minpack). Weng deliberately alternates: m by nonlinear optimisation with d fixed, d by linear least squares with m fixed. Tsai refines only (f, Tz, kappa1) by 'standard optimization scheme such as steepest descent'.",
-      "proposedFix": "Change to 'In Zhang's method, jointly by LM; Tsai refines only f, Tz, kappa1; Weng alternates between the distortion and non-distortion parameters'.",
+      "note": "Now explicitly attributed as implementation practice; no listed source covers it.",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c058",
-      "claim": "Tsai 1987. Stage 2 estimates kappa1 jointly with f and T_z from the linear approximation (Eq. 15 -> Eq. 8b); the linear approximation seeds the LM step.",
+      "claim": "The linear approximation (Eq. 15, kappa1 = 0) seeds f and T_z, kappa1 starts at zero, and (8b) is solved for (f, T_z, kappa1) by a standard nonlinear optimiser (Tsai names steepest descent; Sec. II-F-2e).",
       "location": "Coefficient estimation in calibration",
-      "verdict": "mismatch",
+      "verdict": "unverifiable",
       "category": "attribution",
       "sourceQuote": "Solve (8b) with f, Tz, κ1 as unknowns using standard optimization scheme such as steepest descent. Use the approximation for f and Tz computed in d) as initial guess, and zero as the initial guess for κ1.",
       "sourceLocator": "Sec. II-F-2e, p. 332 (PDF page 10)",
       "sourceId": "tsai1987-versatile",
       "quoteVerified": false,
-      "note": "QUOTE NOT FOUND in cache: read the source passage before acting. Read from the PDF. Eq. 15 -> Eq. 8b and the joint (f, Tz, kappa1) refinement are correct. But Tsai names steepest descent, not LM. Eq. 15 approximates only f and Tz, with kappa1 set to zero, and kappa1 starts at zero.",
-      "proposedFix": "Change to '...the linear approximation (Eq. 15, kappa1 = 0) seeds f and T_z, kappa1 starts at zero, and (8b) is solved by a standard nonlinear optimiser (Tsai names steepest descent)'.",
-      "resolution": null
-    },
-    {
-      "id": "c059",
-      "claim": "Zhang 2000. (k1, k2) are initialised to zero or by linear least squares on the homography residuals after the linear intrinsic recovery.",
-      "location": "Coefficient estimation in calibration",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "estimated the other parameters, which will give us the ideal pixel coordinates (u, v). Then, from (11)",
-      "sourceLocator": "Sec. 3.3, eq. (13)",
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": true,
-      "note": "The zero-or-least-squares choice is correct ('or simply by setting them to 0'). But the least-squares system Dk = d is built on the differences between observed and ideal projected pixel coordinates (u-breve minus u). These are reprojection residuals from the estimated A, R_i, t_i, not homography residuals.",
-      "proposedFix": "Replace 'homography residuals' with 'residuals between observed and ideally projected points'.",
-      "resolution": null
-    },
-    {
-      "id": "c061",
-      "claim": "Weng 1992. All five (k1, k2, p1, p2) initialised to zero; the full polynomial is refined by LM together with the intrinsic and extrinsic parameters.",
-      "location": "Coefficient estimation in calibration",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "first measure we take is the partition of m and d so that",
-      "sourceLocator": "Sec. III-A, steps 1-4, p. 970-971; Sec. III-C",
-      "sourceId": "weng1992-camera",
-      "quoteVerified": true,
-      "note": "The zero initialisation of d is correct ('First, let d = 0'). Wrong: the parameters are d = (k1, g1..g4), not (k1, k2, p1, p2). And d is not refined jointly by LM: Weng alternates, solving d in closed form by linear least squares (eq. 43) with m fixed, and m by nonlinear optimisation with d fixed.",
-      "proposedFix": "Change to 'd = (k1, g1..g4) initialised to zero; alternate linear least squares for d with nonlinear optimisation of the other parameters'.",
+      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Re-read on PDF page 10 (journal p. 332). Step d): 'Equation (15) is derived by setting kappa1 to zero in (8b)' and yields f, Tz. Step e) is as quoted. Section II-F (monoview coplanar), 2) Stage 2, item e: the locator is correct.",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c063",
-      "claim": "Default: (k1, k2, p1, p2) for general use; add k3 for wide-angle (>90 degree FoV); use a fisheye-specific model (Kannala-Brandt) for fisheye lenses",
+      "claim": "Editorial rule of thumb: (k1, k2, p1, p2) for general use, adding k3 for wide-angle lenses; use a fisheye-specific model (Kannala-Brandt) for fisheye lenses",
       "location": "Numerical Concerns / Truncation order",
       "verdict": "not-in-source",
       "category": "constant",
@@ -839,50 +746,8 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "The >90 deg threshold and the default parameter set are not in any listed source. Only the fisheye recommendation is supported, by Kannala Sec. I.",
-      "proposedFix": "Present as an editorial rule of thumb or cite.",
-      "resolution": null
-    },
-    {
-      "id": "c064",
-      "claim": "Radial distortion coefficients are statistically correlated with the principal point (c_x, c_y): a small shift of the centre can be compensated by a different k1.",
-      "location": "Numerical Concerns / Distortion-intrinsic correlation",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "weng1992-camera",
-      "quoteVerified": null,
-      "note": "No listed source states a k1/principal-point correlation. Weng only says that d 'can be coupled with m to give false minima' (m includes r0, c0).",
-      "proposedFix": "Cite a source, or reword to Weng's statement about coupling between distortion and other parameters.",
-      "resolution": null
-    },
-    {
-      "id": "c066",
-      "claim": "This is the rationale for \"calibrating the principal point separately\" in some pipelines (Lenz-Tsai 1987 is one).",
-      "location": "Numerical Concerns / Distortion-intrinsic correlation",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "included into the set of iteratively determined parameters. The",
-      "sourceLocator": "Sec. I-3, p. 966",
-      "sourceId": "weng1992-camera",
-      "quoteVerified": true,
-      "note": "Weng describes Lenz & Tsai [10] as adding the principal-point coordinates to the iteratively estimated parameters, i.e. jointly with f, Tz and kappa1, not separately. Tsai's note in proof cites Lenz & Tsai's 'Techniques for calibration of the scale factor and image center' but gives no correlation rationale.",
-      "proposedFix": "Remove the Lenz-Tsai example, or say Lenz & Tsai add the principal point to the iterative stage.",
-      "resolution": null
-    },
-    {
-      "id": "c067",
-      "claim": "Weng 1992 explicitly warns against adding k3, k4 on standard lenses because the higher terms are dominated by gradient noise on the calibration target — the LM Hessian has very small eigenvalues in the high-order directions, leading to coefficient estimates with large variance. This is the \"numerical instability\" Tsai warns about (§II-B).",
-      "location": "Numerical Concerns / Numerical instability of higher-order terms",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "that terms of order higher than 3 are negligible, we obtain",
-      "sourceLocator": "Sec. II-B-4, p. 969",
-      "sourceId": "weng1992-camera",
-      "quoteVerified": true,
-      "note": "Weng simply assumes terms above order 3 are negligible. It does not discuss k3/k4, gradient noise, Hessian eigenvalues or estimator variance. The numerical-instability warning comes from Tsai (Sec. II-B, Step 3; location correct), and Zhang repeats it citing Tsai and Wei & Ma [23, 25], not Weng. The Hessian explanation is not in any listed source.",
-      "proposedFix": "Attribute the warning to Tsai (and Zhang's citation of Tsai and Wei & Ma). Present the Hessian-eigenvalue explanation as the page's own interpretation or remove it.",
+      "note": "Now labelled editorial; the >90 deg threshold was removed. The fisheye part is supported by Kannala Sec. I.",
+      "proposedFix": null,
       "resolution": null
     },
     {
@@ -895,13 +760,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No listed source gives these thresholds or iteration counts.",
-      "proposedFix": "Cite or attribute as implementation convention.",
+      "note": "Now labelled as an implementation convention; not in any listed source.",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c069",
-      "claim": "When undistorting an entire image ... for each output pixel (x, y), compute (x_d, y_d) = f(x, y), sample the input image at (x_d, y_d). This avoids the inverse-distortion problem entirely ... The lookup-table optimisation precomputes the (x_d, y_d) map and reuses it across frames.",
+      "claim": "As implementation practice, when undistorting an entire image, the standard recipe is: for each output pixel (x, y), compute (x_d, y_d) = f(x, y), sample the input image at (x_d, y_d). ...",
       "location": "Numerical Concerns / Rectification grid sampling",
       "verdict": "not-in-source",
       "category": "implementation-detail",
@@ -909,64 +774,22 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Standard practice and logically sound for a forward model, but not stated in any listed source.",
-      "proposedFix": "Attribute as implementation practice.",
+      "note": "Now explicitly attributed as implementation practice; no listed source covers it.",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c070",
-      "claim": "Distortion coefficients are defined on normalised image coordinates (after dividing by focal length, before adding principal point).",
+      "claim": "In Zhang and Weng, distortion coefficients act on normalised image coordinates ...; Tsai's kappa1 acts on metric image-plane coordinates, so its value depends on sensor units.",
       "location": "Numerical Concerns / Coordinate system conventions",
-      "verdict": "mismatch",
+      "verdict": "unverifiable",
       "category": "definition",
       "sourceQuote": "where (Xd, Yd) is the distorted or true image coordinate on the image plane",
       "sourceLocator": "Sec. II-B, Step 3, eq. (5), p. 327 (PDF page 5)",
       "sourceId": "tsai1987-versatile",
       "quoteVerified": false,
-      "note": "QUOTE NOT FOUND in cache: read the source passage before acting. Read from the PDF. True for Zhang ('normalized image coordinates') and Weng eq. (20) (u-hat, v-hat normalised). Not true for Tsai: kappa1 acts on metric image-plane coordinates (X_d, Y_d), with r = sqrt(X_d^2 + Y_d^2) in sensor units (eq. 6a-6d convert pixels with d_x, d_y), so its value is not comparable to a normalised-coordinate k1.",
-      "proposedFix": "Say instead: 'In Zhang and Weng, coefficients act on normalised coordinates; Tsai's kappa1 acts on metric image-plane coordinates, so its value depends on sensor units'.",
-      "resolution": null
-    },
-    {
-      "id": "c071",
-      "claim": "Zhang's planar calibration — uses two-term radial; the most widely deployed model for chessboard-based calibration.",
-      "location": "Where it appears",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The two-term radial part matches (c025). No listed source makes the 'most widely deployed' claim.",
-      "proposedFix": "Remove 'most widely deployed' or cite.",
-      "resolution": null
-    },
-    {
-      "id": "c072",
-      "claim": "Kumar gRAC — one-term radial in the lens frame; reduces to Tsai when sensor-lens tilt is zero.",
-      "location": "Where it appears",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "first compute the radial distortion parameters of (k1 , k2 ) by",
-      "sourceLocator": "Sec. V-B-2, eq. (36)",
-      "sourceId": "kumar2014-grac",
-      "quoteVerified": true,
-      "note": "Same error as c049: gRAC uses two radial terms.",
-      "proposedFix": "Change to 'two-term radial (k1, k2)'.",
-      "resolution": null
-    },
-    {
-      "id": "c077",
-      "claim": "M. K. Kumar, N. Ahuja. A Generalized Radial Alignment Constraint for Camera Calibration. IEEE ICPR, 2014.",
-      "location": "References 4",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "Avinash Kumar, Narendra Ahuja",
-      "sourceLocator": "Title block",
-      "sourceId": "kumar2014-grac",
-      "quoteVerified": true,
-      "note": "The first author is Avinash Kumar (A. Kumar), not 'M. K. Kumar'. The cached title has no leading 'A' ('Generalized Radial Alignment Constraint for Camera Calibration'). The venue (ICPR) is not in the cache.",
-      "proposedFix": "Change to 'A. Kumar, N. Ahuja. Generalized Radial Alignment Constraint for Camera Calibration. ICPR 2014.' Also fix 'Kumar-Ahuja' attributions accordingly.",
+      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Re-read on PDF pages 5-6 (journal pp. 327-328). Eq. (5): X_d + D_x = X_u, D_x = X_d(kappa1 r^2 + ...), r = sqrt(X_d^2 + Y_d^2). X_d = s_x^-1 d'_x (X_f - C_x), with d_x the sensor element spacing, so the coordinates are metric. Zhang: normalised (Sec. 3.3). Weng's fitted model (20): normalised (u-hat, v-hat) after redefining the coefficients.",
+      "proposedFix": null,
       "resolution": null
     },
     {
@@ -998,27 +821,6 @@
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "Direction of the model: Tsai's kappa1 (eq. 5: X_d + D_x = X_u with D_x = X_d(kappa1 r^2 + ...), r computed from distorted coordinates) and Weng's fitted model (eq. 19-20, distortion evaluated at the observed coordinates) map distorted to undistorted coordinates. This is the reverse of the page's forward (x, y) -> (x_d, y_d) convention and of Zhang's forward k1, k2. The coefficients are therefore not interchangeable in sign or magnitude across these papers. The page presents all models under one forward convention.",
-      "location": "Definition (after the general equation) and the Tsai / Weng subsections",
-      "sourceQuote": "This replacement is reasonable because a) the distortion at the",
-      "sourceLocator": "Weng Sec. II-C, eq. (19); Tsai Sec. II-B eq. (5)",
-      "sourceId": "weng1992-camera",
-      "proposedFix": "Add a sentence: Tsai's and Weng's models are written as corrections from observed (distorted) to ideal coordinates, Zhang's and OpenCV's as forward distortions, so coefficient values do not transfer between them.",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "Zhang's model assumes the centre of radial distortion coincides with the principal point (and gamma = 0 for eqs. 11-12). Kumar & Ahuja show this fails under lens-sensor tilt, where the centre of distortion differs from the principal point. The page's principal-point / distortion discussion treats the distortion centre as the principal point without stating the assumption.",
-      "location": "Zhang 2000 subsection and Numerical Concerns / Distortion-intrinsic correlation",
-      "sourceQuote": "where k1 and k2 are the coefficients of the radial distortion. The center of the radial distortion is the",
-      "sourceLocator": "Zhang Sec. 3.3; Kumar Sec. I and V-C",
-      "sourceId": "zhang2000-flexible",
-      "proposedFix": "State that the polynomial models assume the distortion centre equals the principal point, and that gRAC estimates a separate centre of distortion under sensor tilt.",
-      "resolution": null
-    }
-  ],
-  "runNote": "Batch 9 first pass"
+  "omissions": [],
+  "runNote": "Batch 9: first pass, two fix rounds, final check"
 }

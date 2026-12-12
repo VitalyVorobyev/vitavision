@@ -10,7 +10,7 @@ relevant_atlas_pages: [scaramuzza-omni-calibration, zhang-planar-calibration, ts
 
 # Setting
 
-**Problem class.** Central omnidirectional camera calibration — covering both catadioptric systems (mirror + conventional camera) and dioptric fisheye lenses. The single-effective-viewpoint (central) constraint is the governing assumption: all world rays must pass through one geometric point $O$.
+**Problem class.** Central omnidirectional camera calibration — covering both catadioptric systems (mirror + conventional camera) and dioptric fisheye lenses. The paper assumes a (approximately) central camera whose imaging function is rotationally symmetric and expressible as a polynomial in $\rho''$ with $a_1 = 0$; fisheye lenses are only approximately central.
 
 **Inputs.**
 - Multiple views (the paper demonstrates as few as 3) of a planar checkerboard pattern at different, unknown poses.
@@ -50,7 +50,7 @@ using Levenberg–Marquardt (`lsqnonlin` in MATLAB), split into two sub-steps (e
 
 # Assumptions
 
-1. **Central single viewpoint (hard).** Every 3D ray passes through a single effective viewpoint $O$. Violated by non-central catadioptric systems (mirror mis-aligned with optical axis) — the model will then accumulate systematic error.
+1. **Central single viewpoint (hard).** Every 3D ray passes through a single effective viewpoint $O$. The paper chooses the polynomial $f$ to compensate for misalignment between the mirror (or lens) focus and the camera optical centre, so the property need only hold approximately.
 
 2. **Planar calibration target with known geometry (hard).** The method relies on $Z_{ij} = 0$ for all checkerboard points (Eq. 8), reducing the projection equation to a two-column homography-like form. A 3D target would require rederiving the linear system.
 
@@ -66,7 +66,7 @@ using Levenberg–Marquardt (`lsqnonlin` in MATLAB), split into two sub-steps (e
 
 # Failure regime
 
-- **Non-central catadioptric sensor.** If the mirror focus and camera optical centre are significantly mis-aligned, the single-viewpoint assumption is violated. The model still converges but intrinsic parameters carry systematic bias; reprojection error cannot be driven below the baseline structural error.
+- **Non-central catadioptric sensor.** The paper states the polynomial $f$ is chosen to compensate for misalignment between the focus point of the mirror (or fisheye lens) and the camera optical centre; no residual-error analysis is given.
 
 - **Too few views or near-coplanar views.** The linear system $M \cdot H = 0$ (Eq. 11) becomes ill-conditioned when corner configurations from different views span a low-dimensional subspace. In the limit (all views coplanar), $r_1, r_2, t_1, t_2$ cannot be disentangled from the Taylor coefficients.
 
@@ -136,7 +136,7 @@ Primary source: scaramuzza2006-omni
 - The model-free Taylor polynomial approach means the same toolbox works for hyperbolic, parabolic, elliptical, and most fisheye sensors without changing code.
 - Eliminating the $a_1$ term reduces the parameter count by 1 with no accuracy loss (all standard models satisfy $df/d\rho|_{\rho=0}=0$).
 - Simulation results: reprojection error < 0.4 pixels at $\sigma=1.0$ pixel noise; extrinsic translation error < 2 mm; orientation error < 2°.
-- The method assumes central projection; non-central catadioptric systems (mis-aligned mirror) will show irreducible systematic residuals.
+- The method assumes a single effective viewpoint; the paper chooses the polynomial $f$ to compensate for misalignment between the mirror (or lens) focus and the camera optical centre, and to hold approximately for sensors where the single-viewpoint property is not exactly verified.
 - `prerequisites` candidate: `camera-distortion-models` (polynomial distortion parameterisation background).
 
 **References:**

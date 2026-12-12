@@ -34,8 +34,8 @@ VF2 (Cordella 2004) is the inner exact-match engine. It is *not* error-tolerant 
 The five-stage cascade (§4):
 
 1. **Size pre-filter:** reject if $|V_d| < 0.5\,|V_m|$. Below 50%, calibration becomes unreliable regardless.
-2. **Spatial consistency:** every edge length $\geq w$, and $\sigma(|E_d|) < \mu(|E_d|)$. Cheap rejection of garbage before the costly matcher.
-3. **Quad filter:** retain only vertices on some 4-cycle. Removes triangles (background clutter that pretends to be checkerboard structure but lacks the four-quadrant alternation) and isolated edges.
+2. **Spatial consistency:** minimum inter-node distance $\geq w$, and $\sigma(|E_d|) < \mu(|E_d|)$. Cheap rejection of garbage before the costly matcher.
+3. **Quad filter:** retain only vertices on some 4-cycle. Removes isolated lines and stand-alone triangles (vertices on no 4-cycle); triangle structures touching valid quads survive (Fig. 4a).
 4. **Largest component:** keep only the largest connected component of the quad-filtered graph. Removes ambiguous secondary components.
 5. **Subgraph match:** the binary-search driver of Algorithm 1, followed by BFS region-growing.
 

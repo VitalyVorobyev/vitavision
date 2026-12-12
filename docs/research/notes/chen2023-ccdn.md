@@ -55,7 +55,7 @@ Post-processing removes false positives in three successive stages (§2.2):
 2. **4 × 4 NMS**: construct 4 × 4 bounding boxes around surviving pixels, apply NMS
    with IoU threshold 0.5, sorted by response. Eliminates clustered false positives caused
    by annotation error and local optima in the network's output.
-3. **k-means++ clustering** with $k = 10$, discarding any cluster with fewer than $N_i \geq 2$
+3. **k-means++ clustering** with $k = 10$, discarding any cluster with $N_i \leq 2$
    points. Rationale: false positives in complex background scenes scatter randomly away
    from the checkerboard, while true corners cluster tightly; the cluster-size floor prunes
    singletons that cannot be real corners.
@@ -101,7 +101,7 @@ corner-like locations.
 - **$k = 10$ insufficient.** If the image contains 10 or more distinct compact regions with
   corner-like responses, the cluster assignment is arbitrary and corners may be pruned with
   the false positives. The paper does not report results on such scenarios.
-- **Cluster-size floor $N_i \geq 2$ prunes valid sparse corners.** Checkerboard edges
+- **Cluster pruning ($N_i \leq 2$ removed) prunes valid sparse corners.** Checkerboard edges
   at the image boundary produce partially-visible corners that may have only one surviving
   pixel after NMS, dropping below the floor. Effectively, CCDN shares ROCHADE's
   "partial pattern" failure mode by a different mechanism: the cluster pruner discards
@@ -249,7 +249,7 @@ bullets identify gaps, corrections, and extensions relative to the actual paper 
   of responses" (§2.2). Add this one sentence.
 - The k-means++ rationale is missing. Paper §2.2: "the checkerboard has a very regular
   geometric property, while the false positives are distributed randomly and a little away
-  from the checkerboard in the image." The cluster-size floor $N_i \geq 2$ drops
+  from the checkerboard in the image." The cluster pruning rule ($N_i \leq 2$ removed) drops
   singletons that by definition cannot be checkerboard corners (a corner always has at
   least a few response pixels in its vicinity after NMS). Add as a brief note.
 - The value $k = 10$ is stated but not motivated on the page. The paper does not provide
@@ -353,7 +353,7 @@ is also ingested.
 - §2.2 Clustering (p. 6): "the checkerboard has a very regular geometric property,
   while the false positives are distributed randomly and a little away from the checkerboard
   in the image." Rationale for spatial clustering. "k = 10"; "eliminate points in the
-  cluster with $N_i < 2$."
+  cluster with $N_i \leq 2$."
 - §3 Datasets (pp. 6–7): 8,900 total images; 8,000 train / 900 validation; five board
   types (7×7, 6×9, 7×11, 9×9, 12×13); augmentation: 90/180/270° rotation, intensity
   inversion, Gaussian noise, radial + tangential distortion; all converted to VGA greyscale.

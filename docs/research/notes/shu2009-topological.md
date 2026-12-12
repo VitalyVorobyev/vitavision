@@ -14,7 +14,7 @@ relevant_atlas_pages: [shu-topological-grid, laureano-topological-chessboard]
 
 **Inputs.**
 - A grayscale image $I : \Omega \to \mathbb{R}$.
-- A set of subpixel corner locations $\{n_k\} \subset \Omega$ produced by Harris corner detection with subpixel refinement (§2). Any corner detector that produces subpixel points on pattern intersections is compatible.
+- A set of subpixel corner locations $\{n_k\} \subset \Omega$ produced by Harris corner detection with subpixel refinement (§2). The paper uses Harris and does not discuss substituting another detector.
 - The calibration pattern includes three circular orientation markers (one black, two white) used to fix the grid origin and x-axis direction after grid labelling (§5).
 
 **Outputs.** A partial map $\Phi : \{n_k\} \to \mathbb{Z}^2$ assigning integer pattern coordinates to corners that lie on the pattern grid. Corners outside the pattern — from the scene background, image noise, or spurious detections — are rejected by topological and geometric filtering. The output feeds directly into Zhang's calibration algorithm.

@@ -36,8 +36,8 @@ Hyperparameters $(\sigma_f^2, l)$ are optimised by maximising the log marginal l
 1. Train GPs on current `(boardXY, boardUV)`.
 2. Predict UV for the next ring of grid positions `newXY`.
 3. Match each prediction to the nearest unallocated detected corner within a distance threshold (a fraction of mean inter-corner spacing, tunable).
-4. Augment `boardXY, boardUV` with matched pairs; iterate until no new corners are found, no predicted UV falls inside the image, or `maxNrOfIterations` (default 10) is reached.
-5. Corners without a matching prediction are classified as false positives.
+4. Augment `boardXY, boardUV` with matched pairs; iterate until no predicted UV falls inside the image, every detected corner is allocated, or `maxNrOfIterations` (default 10) is reached; if an iteration finds no new corners, expand by two rows/columns instead of one to bridge large gaps (§2.2).
+5. Detected corners still unallocated when the loop ends are classified as false positives; unmatched predictions are dropped within an iteration.
 
 **GP refinement (§2.3).** After allocation, GPs are retrained on all allocated corners. Two uses: (a) predict UV for grid positions with no detected corner (occluded or outside frame — extrapolation beyond the board boundary); (b) re-predict UV for each allocated corner — the smooth SE kernel imposes global consistency, acting as a non-local smoothing refinement that differs from pixel-neighbourhood methods (Harris, cone-quadratic) in that every corner's location is influenced by all other corners' positions.
 
@@ -55,7 +55,7 @@ Hyperparameters $(\sigma_f^2, l)$ are optimised by maximising the log marginal l
 
 # Failure regime
 
-- **Zero initial detections.** If the upstream detector finds no board at all, the GP has no training data and the enhancement cannot run. The paper uses Geiger as upstream; Geiger itself fails more easily than OpenCV on low-blur/high-noise images (§4.1 left graphs, Figure 4a, 4b).
+- **Zero initial detections.** If the upstream detector finds no board at all, the GP has no training data and the enhancement cannot run. The paper uses Geiger as upstream; Geiger itself breaks down at lower levels of blur and shot noise than OpenCV (§4.1 left graphs, Figure 4a, 4b).
 - **Extreme warping + SE kernel.** The squared exponential kernel yields smooth interpolation; under severe fisheye or extreme oblique pose, the board-to-pixel mapping has high local curvature. The GP may over-smooth the mapped corner positions (§5: "caution is advised when working with heavily warped checkerboards"). The paper proposes but does not implement more complex kernels or deep GPs as future work.
 - **Small boards (e.g. 3 × 3 inner corners).** Very few training points per GP — numerical instability, implausible predictive means. The paper describes this explicitly in §5 and provides workarounds as code comments (bounded hyperparameters).
 - **Occlusion magnitude threshold.** The iterative allocation bridges gaps up to the extrapolation range. Very large occlusions spanning many rows and columns accumulate extrapolation error; the GP posterior variance increases with distance from training data, but the paper does not report a maximum bridgeable gap in calibration units.
@@ -164,9 +164,9 @@ Bullets for page sections:
 - GP matrix inversion is $O(n^3)$ in number of corners; for boards ≤ 15 × 10, this is fast in practice.
 
 **Remarks.**
-- The SE kernel's smoothness assumption means the method may over-smooth corners under extreme fisheye or heavy perspective (the board-to-image mapping has high local curvature). The paper recommends more complex kernels as future work.
-- Small boards (< 4 × 4 inner corners) are numerically problematic: the GP may collapse to the prior. Mitigate by constraining length-scale lower bound.
-- The upstream detector is the weakest link: if it finds no corners, the enhancement has no training data. The paper uses Geiger 2012 as upstream; Geiger fails more easily than OpenCV on high-noise, low-blur inputs.
+- The SE kernel's smoothness assumption means the method may over-smooth corners under heavily warped boards or fisheye lenses. The paper recommends more complex kernels as future work.
+- Very small boards (the paper's example is a slightly warped 3 × 3) are problematic: the fit can explain the corners as pure noise. Mitigate with a lower limit on the length scales and an upper limit on the noise.
+- The upstream detector is the weakest link: if it finds no corners, the enhancement has no training data. The paper uses Geiger 2012 as upstream; Geiger breaks down at lower levels of blur and shot noise than OpenCV on synthetic images.
 - Compared with OCPAD: OCPAD recovers partially visible boards by subgraph isomorphism on the detected corner graph — a combinatorial approach that requires no training. GP enhancement fills in occluded corners by learned interpolation/extrapolation — a regression approach that requires at least a partial board as training data. The two approaches are complementary: OCPAD handles missing-subgraph recovery; GP handles within-frame and beyond-border gap-filling with smooth refinement.
 
 ## UPDATE: geiger-chessboard (if page is created)

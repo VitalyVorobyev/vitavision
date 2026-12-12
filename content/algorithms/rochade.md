@@ -22,20 +22,21 @@ sources:
     windows with τ = 4 and a 60% upper-intensity rule; conditional
     dilation requiring ≥ 6 of 8 "true" neighbours; centreline extraction
     by Niblack 1992 distance-transform thinning; graph interpretation
-    G = (V, E) with 8-connectivity (dist ≤ √2); saddle set S = {v : deg(v) ≥ 3};
-    acyclic-path pruning + rethinning; clustering of nearby saddles with
-    combination distance α starting at 2 and growing to ≤ 5; grid
+    G = (V, E) with 8-connectivity (dist ≤ √2);
+    acyclic-path pruning + rethinning;
+    saddle set S = {v : deg(v) ≥ 3} on the rethinned graph; clustering of nearby saddles with
+    combination distance α increased iteratively from 2 up to 5; grid
     verification by counting cluster-adjacent saddles in G. Stage 2
     (§2.2): cone-filter preprocessing with kernel c_{i,j} = max(0, γ + 1 −
     √((γ−i)² + (γ−j)²)); fit bivariate quadratic p(x,y) = a₁x² + a₂xy +
     a₃y² + a₄x + a₅y + a₆ over a (2κ+1)×(2κ+1) window; refined corner is
-    the stationary point (∂p/∂x = ∂p/∂y = 0). The saddle condition is
-    4a₁a₃ − a₂² < 0.
+    the stationary point (∂p/∂x = ∂p/∂y = 0). A saddle test
+    4a₁a₃ − a₂² < 0 is an implementation safeguard, not stated in the paper.
 ---
 
 # Goal
 
-Locate the inner corners of a planar $r \times c$ checkerboard pattern in a grayscale image and return their subpixel coordinates. Input: a grayscale image $I : \Omega \to [0, 255]$ and the pattern dimensions $(r, c)$. Output: a set of $rc$ subpixel corner coordinates $\{(x_k, y_k)\}$ ordered on the grid. The method tolerates extreme poses, lens distortion, low resolution, and non-uniform square sizes, but requires that the full pattern lies inside $\Omega$.
+Locate the inner corners of a planar $r \times c$ checkerboard pattern in a grayscale image and return their subpixel coordinates. Input: a grayscale image $I : \Omega \to [0, 255]$ and the pattern dimensions $(r, c)$. Output: a set of $rc$ subpixel corner coordinates $\{(x_k, y_k)\}$. The method tolerates extreme poses, lens distortion, low resolution, and non-uniform square sizes, but requires that the full pattern lies inside $\Omega$.
 
 # Algorithm
 
@@ -73,7 +74,7 @@ $$
 c_{i,j} = \max\!\bigl(0,\; \gamma + 1 - \sqrt{(\gamma - i)^2 + (\gamma - j)^2}\bigr).
 $$
 
-Convolving a step-function checkerboard with a sectionally linear kernel yields a sectionally defined bivariate quadratic, which a quadratic surface fit can represent exactly.
+Convolving a step-function checkerboard with a sectionally linear kernel yields a sectionally defined bivariate quadratic, which a single bivariate quadratic approximates well near the junction.
 :::
 
 :::definition[Bivariate quadratic fit]
@@ -92,24 +93,24 @@ $$
 \qquad 4 a_1 a_3 - a_2^2 < 0.
 $$
 
-The inequality enforces that the stationary point is a saddle (Hessian eigenvalues of opposite sign).
+The inequality checks that the stationary point is a saddle (Hessian eigenvalues of opposite sign); this check is an implementation safeguard, not stated in the paper.
 :::
 
 ## Procedure
 
 :::algorithm[ROCHADE — checkerboard detection]
-::input[Grayscale image $I$; pattern dimensions $(r, c)$; parameters $\tau = 4$, dilation threshold $6$, combination schedule $\alpha \in \{2, 3, 4, 5\}$, cone half-size $\gamma$, fit half-size $\kappa$.]
-::output[Set of $rc$ subpixel corner coordinates $\{(x_k^\ast, y_k^\ast)\}$ in grid order, or $\bot$ if no valid pattern is found.]
+::input[Grayscale image $I$; pattern dimensions $(r, c)$; parameters $\tau = 4$, dilation threshold $6$, combination distance $\alpha$ increased from $2$ up to $5$, cone half-size $\gamma$, fit half-size $\kappa$.]
+::output[Set of $rc$ subpixel corner coordinates $\{(x_k^\ast, y_k^\ast)\}$ or $\bot$ if no valid pattern is found.]
 
 1. Optional: downsample $I$ to control processing time; the refinement step runs on the original resolution.
 2. Compute the Scharr $3 \times 3$ gradient magnitude $\|\nabla I\|$.
 3. In every $(2\tau + 1) \times (2\tau + 1)$ window, set $g(v) = 1$ if the centre gradient lies in the upper $60\%$ of the window's intensity range; otherwise $g(v) = 0$.
 4. Conditional dilation: for every $v$ with $g(v) = 0$, set $g(v) \leftarrow 1$ iff at least $6$ of $N_n(v)$ satisfy $g = 1$.
 5. Reduce $g$ to a single-pixel centreline by distance-transform thinning. Interpret the result as $G = (V, E)$.
-6. Extract $S = \{v : \deg(v) \geq 3\}$. Prune dead-end paths: starting from every pixel with $\deg(v) = 1$, delete vertices until a saddle is reached, except at the image border. Rethin to restore centreline thickness $1$.
-7. Cluster $S$ by single-linkage with distance $\alpha$; replace each cluster by its centroid. Start with $\alpha = 2$ and, if verification fails, increment to $3$, $4$, $5$.
+6. Prune dead-end paths: starting from every pixel with $\deg(v) = 1$, delete vertices until a saddle is reached, except at the image border. Rethin to restore centreline thickness $1$. Extract $S = \{v : \deg(v) \geq 3\}$ from the rethinned graph.
+7. Cluster the saddles of $S$ lying within distance $\alpha$ of each other; replace each cluster by its centroid. Start with $\alpha = 2$ and, if verification fails, increase $\alpha$ iteratively up to $5$.
 8. For every connected component of $G$ with exactly $rc$ cluster centroids: check that the induced adjacency between centroids matches the $r \times c$ grid topology. If it does, pass the centroids as initial corners to the refinement step.
-9. For each initial corner $(x, y)$: convolve $I$ with the cone kernel $c$; fit $p$ by least squares in the $(2\kappa + 1) \times (2\kappa + 1)$ window around $(x, y)$; solve for $(x^\ast, y^\ast)$; accept iff $4 a_1 a_3 - a_2^2 < 0$.
+9. For each initial corner $(x, y)$: convolve $I$ with the cone kernel $c$; fit $p$ by least squares in the $(2\kappa + 1) \times (2\kappa + 1)$ window around $(x, y)$; solve for $(x^\ast, y^\ast)$; reject if $4 a_1 a_3 - a_2^2 \geq 0$ (a safeguard not stated in the paper).
 :::
 
 ![ROCHADE pipeline: 10-stage flow from input image to subpixel corners.](./images/rochade/pipeline.svg)
@@ -153,37 +154,36 @@ fn refine_saddle(f: &[f64], w: usize, x: usize, y: usize, kappa: usize) -> Optio
 }
 ```
 
-The cone filter $c$ is convolved with $I$ before `refine_saddle` runs; `solve_6x6` is any dense symmetric solver (Cholesky on the $6 \times 6$ normal matrix suffices because the Vandermonde-like design matrix has full column rank for $\kappa \geq 3$).
+The cone filter $c$ is convolved with $I$ before `refine_saddle` runs; `solve_6x6` is any dense symmetric solver (Cholesky on the $6 \times 6$ normal matrix suffices because the Vandermonde-like design matrix has full column rank for $\kappa \geq 1$).
 
 # Remarks
 
-- Stage 1 is $O(|\Omega|)$ per image: gradient, thresholding, dilation, centreline, and graph walks are all linear in pixel count; the cluster schedule is a constant-depth loop over $\alpha \in \{2, 3, 4, 5\}$.
-- Stage 2 is $O(r c (2 \kappa + 1)^2)$ per image: the quadratic fit is solved in closed form for each of $r c$ corners.
-- Detection requires the full pattern to be present. Partial visibility, occlusion, or pattern edges running outside $\Omega$ fail step 8 because the inner-corner count no longer matches $r c$.
-- Parameter dependence is local: $\tau$ sets the spatial scale of the edge-vs-flat decision; the $60\%$ threshold trades false-positive edges against missed edges on low-contrast images; $\alpha$ collapses saddle multiplets produced by centreline imperfections at X-junctions; $\gamma$ and $\kappa$ must jointly exceed the radius over which the cone-convolved pattern is still piecewise quadratic — undersized $\gamma$ leaves flat plateaux that the fit cannot localise.
-- The cone kernel is preferred over a Gaussian because convolution of step-function checkerboards with a sectionally linear kernel produces sectionally defined bivariate quadratics, matching the fit exactly; a Gaussian smears the quadratic structure and biases the saddle location under anisotropic sampling.
+- The quadratic fit alone is $O(r c (2 \kappa + 1)^2)$ per image: it is solved in closed form for each of $r c$ corners, excluding the cone filtering.
+- Detection requires the full pattern to be present. Partial visibility, occlusion, or inner corners falling outside $\Omega$ fail step 8 because the inner-corner count no longer matches $r c$. Outer margin squares may extend past the image border, since dead-end pruning is skipped at the border.
+- Parameter dependence is local: $\tau$ sets the spatial scale of the edge-vs-flat decision; the $60\%$ threshold was set heuristically on the authors' test data; $\alpha$ collapses saddle multiplets produced by centreline imperfections at X-junctions; $\gamma$ must be at least $\kappa$, otherwise the fit window contains constant regions the quadratic cannot represent. The paper uses $\gamma = \kappa$ throughout ($\kappa = 2$ px at $176 \times 144$, $5$ px at $752 \times 480$ and above).
+- The cone kernel is used instead of a Gaussian because convolution of step-function checkerboards with a sectionally linear kernel produces sectionally defined bivariate quadratics, a surface amenable to quadratic fitting.
+- ROCHADE's accuracy advantage over OpenCV is largest at low resolution and strong distortion; on the high-resolution, low-distortion IDS setup the measurement error is almost identical for ROCHADE and OpenCV.
 - Dead-end pruning plus rethinning in step 6 eliminates degree-$3$ artefacts induced by short centreline spurs; without it, every spur branch contributes a spurious saddle at its root.
-- The stage-1 graph is the input required by OCPAD to recover partially occluded patterns — OCPAD replaces step 8 with a VF2 subgraph-isomorphism search and the rest of the pipeline is reused verbatim.
 - Compared with ChESS: see [When to choose ChESS over ROCHADE](/atlas/chess-corners#when-to-choose-chess-over-rochade) on the ChESS page, which hosts the comparison per the older-paper-hosts rule.
 
 ## When to choose ROCHADE over Pyramidal
 
-[Pyramidal blur-aware X-corner](/atlas/pyramidal-blur-aware-xcorner) (Abeles 2021) computes a ChESS-style 16-sample template at every level of an image pyramid and selects per corner the level that maximises intensity-per-resolution. ROCHADE is a single-scale detector that achieves blur robustness through a different mechanism — the gradient-magnitude centreline survives heavy blur because the centreline graph is topological, not intensity-based.
+[Pyramidal blur-aware X-corner](/atlas/pyramidal-blur-aware-xcorner) (Abeles 2021) computes a ChESS-style 16-sample template at every level of an image pyramid and selects per corner the level that maximises intensity/(level + 1), trading response against resolution. ROCHADE is a single-scale detector; the ROCHADE paper evaluates resolution, lens distortion and pose, not blur.
 
 | | ROCHADE (2014) | Pyramidal (2021) |
 |---|---|---|
-| Scale handling | single-scale | full image pyramid (typically 4–6 levels) |
-| Blur strategy | centreline + cone-quadratic refinement | scale-pyramid + blur-aware edge validation |
+| Scale handling | single-scale | full image pyramid |
+| Blur strategy | not evaluated in the paper (centreline + cone-quadratic refinement) | scale-pyramid + blur-aware edge validation |
 | Per-image cost | one pass through the centreline pipeline | $L$ passes through the X-corner detector + edge validation |
 | Subpixel accuracy | high (cone-quadratic) | high (mean-shift in intensity image) |
-| Extreme-pose regime | strong (Mesa 91/103 vs OpenCV 8/103) | strong (per-corner level selection compensates for foreshortening) |
+| Extreme-pose regime | strong (Mesa 91/103 vs OpenCV 8/103) | not assessed in the sources |
 
-Choose ROCHADE when (1) the image is moderately blurred and the corner sizes are roughly known a priori — the single-scale pipeline is faster and well-tuned for the common machine-vision case; (2) the centreline-graph stage is useful as input to downstream pipelines like OCPAD (which reuses ROCHADE Stage 1 verbatim before applying VF2 subgraph isomorphism). Choose Pyramidal when corner sizes vary widely across a single image (close-range plus long-range targets), when the pipeline must work across extreme blur regimes (fast-moving scenes, motion blur), or when per-corner pyramid-level metadata is useful downstream (autofocus diagnostics, per-corner uncertainty estimates).
+Choose ROCHADE when the pattern dimensions are known and the full pattern is visible in a low-resolution or strongly distorted image, where the paper reports it outperforming OpenCV. Choose Pyramidal when corner sizes vary widely across a single image (close-range plus long-range targets), when the pipeline must work across extreme blur regimes (fast-moving scenes, motion blur), or when per-corner pyramid-level metadata is useful downstream (autofocus diagnostics, per-corner uncertainty estimates).
 
 # References
 
 1. S. Placht, P. Fürsattel, E. A. Mengue, H. Hofmann, C. Schaller, M. Balda, E. Angelopoulou. *ROCHADE: Robust Checkerboard Advanced Detection for Camera Calibration.* ECCV, 2014. DOI: [10.1007/978-3-319-10593-2_50](https://doi.org/10.1007/978-3-319-10593-2_50)
-2. L. Lucchese, S. K. Mitra. *Using saddle points for subpixel feature detection in camera calibration targets.* Asia Pacific Conference on Circuits and Systems, 2003. DOI: [10.1109/APCCAS.2002.1115151](https://doi.org/10.1109/APCCAS.2002.1115151)
+2. L. Lucchese, S. K. Mitra. *Using saddle points for subpixel feature detection in camera calibration targets.* Asia Pacific Conference on Circuits and Systems, 2002. DOI: [10.1109/APCCAS.2002.1115151](https://doi.org/10.1109/APCCAS.2002.1115151)
 3. C. W. Niblack, P. B. Gibbons, D. W. Capson. *Generating skeletons and centerlines from the distance transform.* CVGIP: Graphical Models and Image Processing, 1992. DOI: [10.1016/1049-9652(92)90026-T](https://doi.org/10.1016/1049-9652%2892%2990026-T)
 4. M. Rufli, D. Scaramuzza, R. Siegwart. *Automatic detection of checkerboards on blurred and distorted images.* IEEE/RSJ IROS, 2008. DOI: [10.1109/IROS.2008.4650703](https://doi.org/10.1109/IROS.2008.4650703)
 5. D. Chen, G. Zhang. *A New Sub-Pixel Detector for X-Corners in Camera Calibration Targets.* WSCG Short Papers, 2005. [PDF](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.87.5833&rep=rep1&type=pdf)

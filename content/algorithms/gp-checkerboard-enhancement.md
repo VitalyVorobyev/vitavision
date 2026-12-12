@@ -33,7 +33,7 @@ sources:
     detections; retrained GPs fill in occluded grid positions and
     smooth all allocated corners via posterior mean. Cost dominated
     by O(n^3) Cholesky factorisation; sparse-GP extension (Rasmussen
-    Ch. 8) not implemented in PyCBD. Library:
+    Ch. 8) is a possible reduction. Library:
     `pip install pycbd` / github.com/InViLabUAntwerp/PyCBD.
     Complementary to OCPAD (subgraph isomorphism) — covered in the
     Remarks comparison.
@@ -53,7 +53,7 @@ Let $\{(\mathbf{X}_{b,i}, \mathbf{u}_{b,i})\}_{i=1}^{n}$ denote the allocated tr
 Let $\sigma_f^2$ denote the GP output variance (signal variance).
 Let $l$ denote the GP length scale.
 Let $\sigma_\varepsilon^2$ denote the GP observation noise variance.
-Let $K \in \mathbb{R}^{n \times n}$ denote the Gram matrix with $K_{ij} = k_{\text{SE}}(\mathbf{X}_{b,i}, \mathbf{X}_{b,j}) + \sigma_\varepsilon^2 \delta_{ij}$.
+Let $K \in \mathbb{R}^{n \times n}$ denote the Gram matrix with $K_{ij} = k_{\text{SE}}(\mathbf{X}_{b,i}, \mathbf{X}_{b,j})$ (noise-free; the noise term enters below as $\sigma_\varepsilon^2 I$).
 Let $\mathbf{k}_* \in \mathbb{R}^n$ denote the cross-covariance vector between training points and a query point $\mathbf{X}_*$.
 
 ![gp-checkerboard-enhancement pipeline: 5-stage flow from upstream detector partial output through iterative GP-guided corner allocation, GP retraining, occluded fill-in and global smoothing, to the augmented corner set with per-corner variance.](./images/gp-checkerboard-enhancement/pipeline.svg)
@@ -74,13 +74,13 @@ The SE kernel implies an infinitely differentiable mapping from board space to p
 Hyperparameters $(\sigma_f^2, l, \sigma_\varepsilon^2)$ are selected by maximising the log marginal likelihood of the training data (Hillen Eq. 7) via L-BFGS, which incorporates an automatic complexity penalty that prevents overfitting.
 
 :::definition[GP posterior mean (refined corner position)]
-The posterior mean pixel coordinate at a query board position $\mathbf{X}_*$, after conditioning on the training set:
+The posterior mean pixel coordinate at a query board position $\mathbf{X}_*$, after conditioning on the training set (the data are normalised to zero mean first, so the prior-mean term is dropped):
 
 $$
 \bar{u}(\mathbf{X}_*) = \mathbf{k}_*^\top (K + \sigma_\varepsilon^2 I)^{-1} \mathbf{u}_b.
 $$
 
-The posterior covariance $\text{cov}(u_*) = k(\mathbf{X}_*, \mathbf{X}_*) - \mathbf{k}_*^\top (K + \sigma_\varepsilon^2 I)^{-1} \mathbf{k}_*$ provides a per-corner confidence measure at no additional cost.
+The posterior covariance $\text{cov}(u_*) = k(\mathbf{X}_*, \mathbf{X}_*) - \mathbf{k}_*^\top (K + \sigma_\varepsilon^2 I)^{-1} \mathbf{k}_*$ provides a per-corner confidence measure at little additional cost (one extra triangular solve per query, reusing the Cholesky factor).
 :::
 
 Inference requires solving the linear system $(K + \sigma_\varepsilon^2 I)^{-1} \mathbf{u}_b$ via Cholesky factorisation — $O(n^3)$ in the number of training points.
@@ -92,11 +92,11 @@ Inference requires solving the linear system $(K + \sigma_\varepsilon^2 I)^{-1} 
 1. Train two GPs on the current $(\mathbf{X}_b, \mathbf{u}_b)$ using $k_{\text{SE}}$ and L-BFGS hyperparameter optimisation.
 2. For each grid position in the next outward ring `newXY`, predict pixel coordinates $\bar{\mathbf{u}}$ from the GP posterior mean.
 3. Match each prediction to the nearest unallocated detected corner within a distance threshold (a fraction of the mean inter-corner spacing).
-4. Augment $(\mathbf{X}_b, \mathbf{u}_b)$ with matched pairs; classify unmatched detections as false positives.
-5. Repeat steps 1–4 until no new corners are allocated, no predicted UV falls inside the image, or `maxNrOfIterations` (default 10) is reached.
+4. Augment $(\mathbf{X}_b, \mathbf{u}_b)$ with matched pairs (detected UV, not predicted); drop unmatched predictions.
+5. Repeat steps 1–4 until every detected corner is allocated, no predicted UV falls inside the image, or `maxNrOfIterations` (default 10) is reached. If an iteration allocates no corner, expand by two rows or columns instead of one to bridge large gaps. Detections still unallocated when the loop ends are classified as false positives.
 6. Retrain both GPs on the full allocated set.
 7. For every grid position with no detected corner (occluded or outside the image), predict UV from the retrained GP posterior mean.
-8. For every allocated corner, replace its position with the GP posterior mean evaluated at its board coordinate.
+8. For every allocated corner, replace its position with the GP posterior mean evaluated at its board coordinate. On distorted synthetic images this smoothing only slightly reduces Geiger's corner error and does not make it better than OpenCV's sub-pixel corners.
 :::
 
 ## Stage 1 — Iterative corner allocation (§2.2, Algorithm 1)
@@ -119,30 +119,31 @@ The core GP regression in Python follows the standard equations directly:
 
 ```python
 from sklearn.gaussian_process import GaussianProcessRegressor
-from sklearn.gaussian_process.kernels import RBF, WhiteKernel
+from sklearn.gaussian_process.kernels import ConstantKernel, RBF, WhiteKernel
 
 # boardXY: (n, 2) integer grid coordinates
 # boardUV: (n,)   pixel coordinates for one axis (u or v)
-kernel = RBF() + WhiteKernel()
-gp = GaussianProcessRegressor(kernel=kernel, n_restarts_optimizer=5)
+kernel = ConstantKernel() * RBF() + WhiteKernel()
+gp = GaussianProcessRegressor(kernel=kernel, normalize_y=True)
 gp.fit(boardXY, boardUV)
 
 # Predict UV for new grid positions newXY: (m, 2)
 u_pred, u_std = gp.predict(newXY, return_std=True)
-# u_pred: posterior mean (Hillen Eq. 6 + GP posterior)
+# u_pred: posterior mean (Hillen Eq. 4)
 # u_std:  posterior standard deviation (confidence)
 ```
 
-Key tunables: the distance-threshold fraction for the matching step in Stage 1 (lower → fewer false matches; higher → more recovered corners); a lower bound on the RBF length scale (prevents collapse on small boards with fewer than $\sim 4 \times 4$ inner corners).
+Key tunables: the distance-threshold fraction for the matching step in Stage 1 (lower → fewer false matches; higher → more recovered corners); a lower bound on the RBF length scale and an upper bound on the noise variance (on very small boards, e.g. a slightly warped $3 \times 3$, the fit can explain the corners as pure noise).
 
 # Remarks
 
-- **Complexity.** Stage 1 trains the GPs once per iteration; each training involves an $O(n^3)$ Cholesky factorisation of the $n \times n$ Gram matrix, where $n$ is the current allocated count. For boards $\leq 15 \times 10$ ($n \leq 150$), this is fast; for very large boards, sparse GP approximations reduce cost to $O(nm^2)$ where $m$ is the number of inducing points (Rasmussen 2006 Ch. 8) — not implemented in PyCBD.
-- **Smoothness bias under extreme warping.** The SE kernel imposes a stationary smoothness prior on the board-to-pixel mapping. Strong fisheye or heavy perspective produces high local curvature in this mapping; the SE posterior mean over-smooths corner positions in those regimes. Non-stationary kernels or deep GPs are deferred as future work in the paper.
-- **Small-board numerical instability.** Below $\sim 4 \times 4$ inner corners, the marginal likelihood surface becomes uninformative and the GP collapses toward the prior. Mitigate by constraining the length-scale lower bound in software.
-- **Upstream detector is the weakest link.** The enhancement requires at least a minimal connected board fragment as training data. If the upstream detector finds nothing, the enhancement cannot run. The paper benchmarks Geiger 2012 as upstream; Geiger fails more easily than OpenCV on high-noise, low-blur inputs but recovers more partial boards on multispectral and thermal IR imagery.
+- **Complexity.** Stage 1 trains the GPs once per iteration; each training involves an $O(n^3)$ Cholesky factorisation of the $n \times n$ Gram matrix, where $n$ is the current allocated count. For boards $\leq 15 \times 10$ ($n \leq 150$), this is fast; for very large boards, sparse GP approximations reduce cost to $O(nm^2)$ where $m$ is the number of inducing points (Rasmussen 2006 Ch. 8).
+- **Smoothness bias under extreme warping.** The SE kernel imposes a stationary smoothness prior on the board-to-pixel mapping. Strong fisheye or heavy warping produces high local curvature in this mapping; the SE posterior mean over-smooths corner positions in those regimes. Non-stationary kernels or deep GPs are deferred as future work in the paper.
+- **Small-board numerical instability.** On very small boards (the paper's example is a slightly warped $3 \times 3$), the fit can explain the corners as pure noise. Mitigate with a lower limit on the length scales and an upper limit on the noise variance.
+- **Upstream detector is the weakest link.** The enhancement requires at least a minimal connected board fragment as training data. If the upstream detector finds nothing, the enhancement cannot run. The paper benchmarks Geiger 2012 as upstream; Geiger breaks down at lower levels of blur and shot noise than OpenCV on synthetic images. On raw thermal IR and large multispectral boards Geiger detects more than OpenCV, and across all IR and multispectral sets Geiger + GP detects the most (Table 3).
 - **Compared with OCPAD.** [OCPAD](/atlas/ocpad) (Fürsattel 2016) recovers partial boards by subgraph isomorphism on the detected corner graph — a combinatorial approach that requires no training. GP enhancement fills in occluded corners by learned interpolation and extrapolation — a regression approach that requires a partial board as training data but extends naturally beyond the image border and provides global smoothing. The two approaches address complementary failure modes.
-- **Confidence by construction.** The GP posterior variance provides a per-corner confidence estimate at no additional cost. Available from PyCBD; not exploited downstream in the paper's pipeline.
+- **Board direction is ambiguous out of frame.** Extrapolating rows and columns outside the image does not determine which direction the board extends; the paper says fiducials are needed to decide this and leaves it to future work.
+- **Confidence by construction.** The GP posterior variance provides a per-corner confidence estimate at little additional cost. Not exploited downstream in the paper's pipeline.
 
 # References
 

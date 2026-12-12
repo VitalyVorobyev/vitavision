@@ -21,7 +21,7 @@ relevant_atlas_pages:
 
 **Inputs.** Chessboard images at 480×480 (training) [§IV-A]; arbitrary resolution at inference. Images may contain environmental noise (3×3 Gaussian blur σ=1.5 [§IV-B]), uneven illumination (specular lighting model), and radial distortion.
 
-**Outputs.** Intrinsic camera parameters (focal length, principal point, skew) and classical RPE in pixels. Also intermediate outputs: distortion-corrected image, per-corner sub-pixel coordinates with Gaussian confidence.
+**Outputs.** Intrinsic camera parameters (focal length, principal point) and classical RPE in pixels. Also intermediate outputs: distortion-corrected image, per-corner sub-pixel coordinates with Gaussian confidence.
 
 **Guarantees / units.** All error metrics in pixels. Intrinsic errors reported as L1 norm on focal length (E_FL) and principal point (E_PP), combined as E_IP = ½(E_FL + E_PP) [Eq. 9]. RPE is the mean Euclidean re-projection error over N images × M corners [Eq. 10].
 
@@ -49,7 +49,7 @@ The coupling between distortion-first ordering and the collineation post-process
 
 # Failure regime
 
-- **Severe distortion beyond training range**: CNN correction degrades when distortion parameters exceed sampled range, leading to residual distortion that violates collineation assumptions. Under distortion level 2 (0.8 ≤ k₀ ≤ 1.2, −0.35 ≤ k₁ ≤ −0.5, −0.3 ≤ k₃ ≤ −0.1 [§IV-B]) the proposed method still outperforms competitors but E_IP rises to 1.12 pixels vs 0.60 at level 1 [Table I].
+- **Severe distortion beyond training range**: Under distortion level 2 (0.8 ≤ k₀ ≤ 1.2, −0.35 ≤ k₁ ≤ −0.5, −0.3 ≤ k₃ ≤ −0.1 [§IV-B]) the proposed method still outperforms competitors but E_IP rises to 1.12 pixels vs 0.60 at level 1 [Table I].
 - **Lost / fake corners**: The heatmap outlier rejection flags these via abnormal σ distributions (Fig. 2) — but relies on the network having seen similar anomalies in training data. Novel anomaly types may escape rejection.
 - **Non-chessboard targets**: The UNet and collineation post-processing are specific to chessboard geometry and will fail on other patterns (ChArUco, ring grids, etc.).
 - **Image interpolation noise from distortion correction**: Applying CNN-estimated correction introduces interpolation artifacts. Table IV shows that Matlab detection combined with the proposed distortion correction gets accuracy improvement but limited gain "because the distortion correction brings into noise caused by image interpolation" [§IV-D]. This is acknowledged as a known limitation.
@@ -58,10 +58,10 @@ The coupling between distortion-first ordering and the collineation post-process
 # Numerical sensitivity
 
 - **Distortion model output parameters**: 5 parameters in practice (k₀', k₁', k₂' + 2 higher-order terms?) [§III-A says "output parameter number is set to 5"]. The exact parameterization is not fully explicit in the text — the correction model shown is $r_c = r_d(k_0' + k_1' r_d + k_2' r_d^2 + \ldots)$ suggesting k₀'…k₄' for 5 parameters.?
-- **Training intrinsic ranges**: focal lengths 100 ≤ fx, fy ≤ 300 pixels; principal points 120 ≤ px, py ≤ 360 pixels; skew 1 ≤ s ≤ 5 [§IV-A]. Calibration results for intrinsics outside this range are unknown.
+- **Training intrinsic ranges**: focal lengths 100 ≤ fx, fy ≤ 300 pixels; principal points 120 ≤ px, py ≤ 360 pixels; scale 1 ≤ s ≤ 5 [§IV-A]. Calibration results for intrinsics outside this range are unknown.
 - **Training image resolution**: 480×480 [§IV-A]. Real-data experiment uses 1440×1080 [§IV-B] — the generalization is demonstrated but the mechanism (e.g., scale normalization) is not described.
 - **Distortion level 1 training range**: k₀=1, −0.2 ≤ k₁ ≤ −0.35, −0.1 ≤ k₃ ≤ 0 [§IV-B, distortion levels]. Distortion level 2: 0.8 ≤ k₀ ≤ 1.2, −0.35 ≤ k₁ ≤ −0.5, −0.3 ≤ k₃ ≤ −0.1 [§IV-B].
-- **Corner detection detection accuracy**: on synthetic data, the proposed method achieves 0.78 (noise), 0.51 (bad lighting), 0.71 (distortion) pixels vs Chen et al. [ref 14] at 0.93, 1.21, 0.94 pixels respectively [Table III]. These are mean L2 errors.
+- **Corner detection detection accuracy**: on synthetic data, the proposed method achieves 0.78 (noise), 0.51 (bad lighting), 0.71 (distortion) pixels vs Chen et al. [ref 14] at 0.93, 1.21, 0.94 pixels respectively [Table III].
 - **Real-data RPE**: 0.37 pixels (ours) vs 0.45 (Matlab) vs 0.47 (Chen et al.), with STD 0.02 vs 0.10 vs 0.24 respectively [Table II]. The STD reduction (5× smaller than Matlab) is attributed to RANSAC parameter estimation.
 - **SVD-based Gaussian fitting**: the linear system $A = BC^T$ [Eq. 6] where $C^T$ contains μ and σ is solved via SVD. Conditioning depends on number of points around each distribution peak; near-empty neighborhoods (lost corners) produce poorly conditioned systems — caught by σ outlier rejection.
 - **Gaussian blur noise simulation**: σ=1.5 with 3×3 kernel [§IV-B]; this is a specific noise model and is not representative of camera sensor noise.
@@ -108,7 +108,7 @@ Section: Remarks or Related work
 
 ## UPDATE: ccdn-checkerboard-detector
 Section: Remarks or Related work
-- Add a Remarks bullet: Zhang et al. [zhang2022-learning-based] (RA-L 2022) cites CCDN [ref 12, donne2016-mate mistakenly? — no: CCDN = chen2023-ccdn] as another pixel-level CNN baseline and explicitly outperforms it in corner detection accuracy (Table III) and calibration E_IP (Table I). The paper also tests combining Chen et al.'s detection with the proposed distortion correction (Table IV), showing that even Chen et al.'s detector benefits from decoupled distortion correction.
+- Add a Remarks bullet: Zhang et al. [zhang2022-learning-based] (RA-L 2022) cites CCDN [ref 12, donne2016-mate mistakenly? — no: CCDN = chen2023-ccdn] as another pixel-level CNN detector (2018, ref [12]); CCDN itself is not benchmarked in Tables I–III, whose baseline is Chen et al. ICME 2021 [ref 14]. The paper also tests combining Chen et al.'s detection with the proposed distortion correction (Table IV), showing that even Chen et al.'s detector benefits from decoupled distortion correction.
 
 # Provenance
 

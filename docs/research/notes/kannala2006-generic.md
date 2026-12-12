@@ -29,8 +29,8 @@ fish-eye lenses, which instead approximately follow one of several
 alternative closed-form projections: stereographic $r=2f\tan(\theta/2)$
 (Eq. 2), equidistant $r=f\theta$ (Eq. 3), equisolid-angle $r=2f\sin(\theta/2)$
 (Eq. 4), or orthogonal $r=f\sin\theta$ (Eq. 5) (§II-A). Rather than picking
-one of these per-lens-type formulas, the paper generalizes all of them (and
-the pinhole model) as the odd-power polynomial
+one of these per-lens-type formulas, the paper approximates all of them (and
+the pinhole model) to sub-pixel accuracy over their working range by the odd-power polynomial
 $$r(\theta) = k_1\theta + k_2\theta^3 + k_3\theta^5 + k_4\theta^7 +
 k_5\theta^9 + \dots \qquad(6)$$
 truncated to 5 terms (up to $\theta^9$), justified because odd powers span
@@ -56,8 +56,8 @@ Fourier-series/odd-polynomial completeness arguments (more terms could model
 arbitrary continuous distortion). The distorted normalized coordinates are
 $$x_d = r(\theta)u_r(\phi) + \Delta_r(\theta,\phi)u_r(\phi) +
 \Delta_t(\theta,\phi)u_\phi(\phi) \qquad(10)$$
-and pixel coordinates follow from an affine map with focal-length-like scale
-factors $m_u, m_v$ and principal point $(u_0,v_0)$:
+and pixel coordinates follow from an affine map with pixel densities (pixels per unit distance)
+$m_u, m_v$ and principal point $(u_0,v_0)$:
 $$\begin{bmatrix}u\\v\end{bmatrix} = \begin{bmatrix}m_u&0\\0&m_v\end{bmatrix}
 x_d + \begin{bmatrix}u_0\\v_0\end{bmatrix} = A(x_d) \qquad(11)$$
 Combining (10)-(11) gives the full forward model $m = P_c(\Phi)$ (Eq. 12)
@@ -141,10 +141,10 @@ without it).
   $M2$: $r=(a-\sqrt{a^2-4b\theta^2})/(2b\theta)$) fail badly outside their
   design regime: $M1$'s maximum approximation error is 69px against the
   pinhole curve and 90px against the stereographic curve (vs. 0.1px/0.0px for
-  the 9-parameter polynomial $P9$); $M2$ has 9.7px error against the
-  orthogonal projection (Table I, §III) — i.e. narrow two-parameter fits
-  don't generalize across lens families, motivating the paper's 5-parameter
-  choice.
+  the five-term polynomial $P9$); $M2$ reaches 13px (9.7px against the
+  orthogonal projection) (Table I, §III) — i.e. each two-parameter model
+  fails on some projections (M1 on perspective/stereographic, M2 on
+  orthogonal), motivating the paper's 5-parameter choice.
 - With a single, non-uniformly-illuminated calibration image and incomplete
   corner coverage, the full 23-parameter model overfits systematic
   illumination-induced localization error rather than true lens geometry —

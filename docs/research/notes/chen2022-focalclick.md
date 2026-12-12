@@ -13,7 +13,7 @@ relevant_atlas_pages: [ritm-interactive-segmentation, sam, mobilesam, hrnet]
 
 **Problem class.** Click-based interactive image segmentation — a user-in-the-loop binary segmentation task where positive and negative clicks define foreground and background. FocalClick specifically addresses two practical gaps that prior work left open: (a) running on low-power devices (CPU laptops, edge hardware, high-volume web services) and (b) refining externally provided, preexisting masks without destroying already-correct regions.
 
-**Inputs.** An RGB image; a history of positive click locations encoded as binary disk maps (radius 2 pixels); a history of negative click locations encoded similarly; and optionally a preexisting binary mask from an upstream model or manual tool. All four are concatenated and passed into the pipeline.
+**Inputs.** An RGB image; a history of positive click locations encoded as binary disk maps (radius 2 pixels); a history of negative click locations encoded similarly; and optionally a preexisting binary mask from an upstream model or manual tool. The click maps and previous mask pass through two conv layers and are fused with image features after the stem layers (RITM Conv1S), not concatenated with the RGB input.
 
 **Outputs.** A refined binary foreground mask for a single target object.
 

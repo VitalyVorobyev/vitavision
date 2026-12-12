@@ -11,11 +11,11 @@ relevant_atlas_pages: [pointrend, mask-rcnn, deeplab-semantic-segmentation, fcn-
 # Setting
 
 Refinement of coarse pixel-grid segmentation to a high-resolution label map, for both
-instance and semantic segmentation, on top of an existing trained base network. Input:
+instance and semantic segmentation, built into a base network and trained jointly with it (§4 "Training": all losses summed). Input:
 (1) one or more CNN feature maps $f(x_i,y_i)$ defined over a regular grid, "typically 4×
 to 16× coarser than the image grid" (§3, opening paragraph after Fig. 3), and (2) an
-existing coarse prediction from that base network — e.g. a 7×7 mask from Mask R-CNN's
-box/RoI head for instance segmentation, or a stride-16 feature map's prediction for
+coarse prediction from the base network — e.g. a 7×7 mask from a new lightweight coarse
+head that replaces Mask R-CNN's 4×conv mask head (§4) for instance segmentation, or a stride-16 feature map's prediction for
 semantic segmentation (§3.2, "Coarse prediction features"; §5, "Implementation
 details"). Output: point predictions $p(x_i', y_i')$ over a finer, adaptively-selected
 grid — up to full input resolution (e.g. 224×224 masks, or 1024×2048 semantic maps) —
@@ -34,7 +34,7 @@ segmentation as a rendering problem," opening of §3).
 **Inference (adaptive subdivision).** Starting from a coarse $M_0\times M_0$ prediction,
 each step bilinearly upsamples 2× and re-predicts only the $N$ most uncertain points on
 the denser grid (uncertainty ≈ closeness to 0.5 for instance masks, §3.1 "Inference";
-top-1/top-2 class-probability gap for semantic segmentation, §5). This repeats until the
+top-1/top-2 class-probability gap for semantic segmentation, §5, with N=8096 per step there). This repeats until the
 desired resolution $M\times M$ is reached, requiring "no more than $N\log_2\frac{M}{M_0}$
 point predictions" rather than $M\times M$ — e.g. $M_0=7$, $M=224$ gives 5 subdivision
 steps, and with $N=28^2$ this is "28²·4.25 points, which is 15 times smaller than
@@ -62,7 +62,9 @@ have the same fine-grained features. Yet, the point can only be in the foregroun
 instance," §3.2, "Coarse prediction features"). A weight-shared MLP — "analogous to a
 graph convolution or a PointNet" (§3.2, "Point head") — predicts the $K$-class label
 from this concatenated vector independently per point, with ReLU on hidden layers and
-sigmoid output.
+sigmoid output; in the Mask R-CNN instantiation (3 hidden layers × 256 channels, §4) the K
+coarse prediction features are concatenated to each layer's 256 output channels to form the
+next layer's input.
 
 # Claimed contributions
 
@@ -90,7 +92,7 @@ Abstract and §3's framing.)*
 
 # Assumptions
 
-1. Requires an existing base segmentation network supplying (a) backbone feature maps
+1. Requires a base segmentation architecture, trained jointly with it, supplying (a) backbone feature maps
    coarser than the desired output grid and (b) a coarse prediction to seed the process
    (Fig. 3; §3, opening). PointRend is a refinement module, not a standalone segmenter —
    hard dependency.
@@ -137,8 +139,8 @@ Abstract and §3's framing.)*
 
 - Training point-selection hyperparameters $k$ (over-generation factor) and $\beta$
   (importance-sampling fraction) have a broad stable range — "a wide range of parameters
-  $2<k<5$ and $0.75<\beta<1.0$ delivers similar results" (§4.2) — but degrade sharply
-  outside it (Table 4, $k=10,\beta=1.0$).
+  $2<k<5$ and $0.75<\beta<1.0$ delivers similar results" (§4.2) — but only heavily
+  biased sampling ($k=10,\beta=1.0$, Table 4) drops AP markedly.
 - Number of training points per region is robust down to a point: "sampling only 49
   points per box still maintains AP, though we observe an increased variance in AP"
   (§4.2, "Point selection during training"), vs. the default $N=14^2$.
@@ -147,13 +149,10 @@ Abstract and §3's framing.)*
   unchanged from 112×112 through 224×224, and unchanged further increasing points per
   step from 28² to 112²), while qualitative detail keeps improving for complex objects
   (§4.1).
-- Uncertainty measures differ by task and are not on a common scale: instance
-  segmentation uses $|\,p - 0.5\,|$ against the coarse sigmoid probability (§3.1,
-  "Inference"; §4, "Inference"), while semantic segmentation uses the gap between the
-  top-1 and top-2 class probabilities (§5, "Implementation details") — no shared
-  normalization is defined between the two uncertainty definitions. ? Not discussed as a
-  design tension in the paper; noted here as an inference from the two definitions as
-  stated.
+- Uncertainty measures differ by task: instance segmentation uses $|\,p - 0.5\,|$ against the
+  coarse sigmoid probability (§3.1 "Inference"; §4 "Inference"), semantic segmentation the
+  gap between top-1 and top-2 class probabilities (§5). The paper transfers k=3, β=0.75 and
+  the same point head to semantic segmentation unchanged (§5); only N changes.
 - No explicit feature-scale normalization is described for the concatenated
   fine-grained + coarse-prediction point feature vector (§3.2) beyond what training
   induces implicitly.

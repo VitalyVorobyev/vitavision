@@ -48,7 +48,7 @@ This avoids the focal + dice loss combination required for end-to-end SAM traini
 
 # Failure regime
 
-- **Quality regression on fine-grained or ambiguous prompts:** The distilled encoder is 100x smaller; subtle encoder-level features (fine texture, small objects, partially occluded instances) that ViT-H captures will be coarser. The paper does not report quality numbers against an independent ground-truth benchmark — all quantitative results are relative to original SAM.
+- **Quality regression on fine-grained or ambiguous prompts:** The distilled encoder is 100x smaller; the paper does not characterise fine texture, small objects or occluded instances separately. The paper does not report quality numbers against an independent ground-truth benchmark — all quantitative results are relative to original SAM.
 - **Text-guided prompts not evaluated:** The paper explicitly notes (§4.2): "We do not report the results with text prompt because the official GitHub project of SAM does not provide pretrained models for text-guided mask decoder." Whether text-prompted MobileSAM is practical is unverified.
 - **Segment-everything mode: acceptable but noisier:** In the qualitative comparison (Figure 6, §4.3), MobileSAM's segment-everything output "aligns surprisingly well" with original SAM. FastSAM is worse, but the paper does not provide quantitative segment-everything metrics.
 - **Training data distribution shift:** SA-1B is a natural-image dataset. Performance on domain-specific inputs (medical images, satellite imagery, industrial inspection) is reported by independent works as degraded — this is an SAM-family limitation, not unique to MobileSAM.
@@ -62,7 +62,7 @@ This avoids the focal + dice loss combination required for end-to-end SAM traini
 | Image encoder | 632M | 5.78M |
 | Prompt encoder | 0.006M | 0.006M (frozen) |
 | Mask decoder | ~4M | ~4M (frozen) |
-| Total (model file size) | ~640M | ~9.66M |
+| Total | ~636M | ~9.66M |
 
 - MobileSAM is ~60x smaller in parameter count than SAM (ViT-H). (§1, §5)
 - MobileSAM (9.66M) is ~7x smaller than FastSAM (68M). (Table 6, §4.3)
@@ -79,7 +79,7 @@ This avoids the focal + dice loss combination required for end-to-end SAM traini
 
 **mIoU against SAM (ViT-H) predictions (Table 7, §4.3):**
 
-MobileSAM achieves mIoU ≈ 0.71–0.74 across 100–500 held-out SA-1B samples (point prompts). FastSAM achieves 0.27–0.41 on the same set — a large gap.
+MobileSAM achieves mIoU ≈ 0.71–0.74 against SAM ViT-H masks with a foreground+background two-point prompt at five point distances (100–500). FastSAM achieves 0.27–0.41 on the same set — a large gap.
 
 **Decoupled vs coupled distillation mIoU (Table 2, §3.2):**
 
@@ -138,7 +138,7 @@ Relations:
 - Official PyTorch repo: https://github.com/ChaoningZhang/MobileSAM (license must be verified at orchestrator step — likely Apache 2.0 or MIT based on SAM lineage, but not confirmed from cache).
 
 **Assessment:**
-- mIoU vs SAM (ViT-H): 0.71–0.74 on 500 SA-1B held-out samples (point prompts); vs FastSAM's 0.27–0.41 on same set (Table 7).
+- mIoU vs SAM (ViT-H): 0.71–0.74 with a two-point (foreground+background) prompt at five point distances; vs FastSAM's 0.27–0.41 on same set (Table 7).
 - Inference: ~12ms end-to-end on single GPU vs ~456ms for SAM (ViT-H) and ~64ms for FastSAM.
 - Decoupled distillation beats coupled (0.75 vs 0.72 mIoU) using <1% of compute (Table 2).
 - All quality numbers are relative to SAM's predictions as pseudo-ground-truth, not to independent human annotations.

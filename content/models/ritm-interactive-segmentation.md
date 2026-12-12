@@ -1,7 +1,7 @@
 ---
 title: "RITM"
 date: 2026-05-27
-summary: "Feedforward click-based interactive segmentation: HRNet+OCR encoder-decoder taking RGB + positive/negative disk-encoded clicks + previous mask, trained with iterative click simulation and Normalized Focal Loss on COCO+LVIS — sets a new state of the art without inference-time backward passes."
+summary: "Feedforward click-based interactive segmentation: HRNet+OCR model taking RGB + positive/negative disk-encoded clicks + previous mask, trained with iterative click simulation and Normalized Focal Loss on COCO+LVIS — sets a new state of the art without inference-time backward passes."
 tags: ["deep-learning", "dense-prediction"]
 domain: segmentation
 tasks: [image-segmentation]
@@ -24,7 +24,7 @@ relations:
   - type: extended_by
     target: focalclick
     confidence: high
-    caution: "FocalClick adds Focus View + Progressive Merge for CPU-feasible mask correction; RITM remains the foundational feedforward click-based reference."
+    caution: "FocalClick adds Focus Crop + Progressive Merge for CPU-feasible mask correction; RITM remains the foundational feedforward click-based reference."
 sources:
   primary: sofiiuk2021-ritm
   references:
@@ -32,7 +32,7 @@ sources:
     - sun2019-hrnet
   notes: |
     Inputs (Sec. 3): RGB image + two binary disk-encoded click maps (radius
-    5 px, Conv1S scheme) + previous binary mask channel; first interaction
+    5 px, Conv1S scheme) + previous mask channel; first interaction
     uses zero mask. Loss is Normalized Focal Loss (NFL, Eq. 2, Sec. 3.4):
     NFL(i,j,M̂) = -[1/P(M̂)] · (1-p_ij)^γ · log p_ij, with P(M̂) = Σ_ij
     (1-p_ij)^γ — divides Focal Loss (Eq. 1) by its total weight so the
@@ -43,7 +43,7 @@ sources:
     GFLOPs (Table 4); HRNet-18s small variant: 4.22M / 17.84 GFLOPs.
     DeepLabV3+-ResNet-34 baseline: 19.17M / 122.28 GFLOPs. Headline
     NoC@90 with HRNet-18 ITER-M (C+L) cited in note: GrabCut 1.54, SBD
-    5.43 (Table 7); contrast f-BRS GrabCut 2.50, SBD 8.08. NFL-vs-BCE
+    6.06 (Table 7); contrast f-BRS-B GrabCut 2.98, SBD 8.08. NFL-vs-BCE
     ablation NoC@90 on HRNet-18+OCR/COCO+LVIS baseline (Table 2): GrabCut
     1.70/1.82, Berkeley 2.48/3.13, SBD 6.72/7.58, DAVIS 5.90/6.31.
     Inference uses ZoomIn crop around predicted bbox after first click +
@@ -59,13 +59,13 @@ draft: false
 
 # Motivation
 
-Produce a binary segmentation mask for a user-selected object from a sequence of positive and negative clicks on an RGB image. Input: $H\times W\times 3$ RGB image plus an accumulated positive-click map, a negative-click map, and a previous-mask channel — forming a 5-channel tensor. Output: per-pixel foreground probability map of shape $H\times W$, binarised at 0.5. The model is specific to **feedforward** click-based interactive segmentation — a single forward pass per user interaction — in contrast to inference-time-optimisation methods (BRS, f-BRS) that run backward passes at test time to refine predictions.
+Produce a binary segmentation mask for a user-selected object from a sequence of positive and negative clicks on an RGB image. Input: $H\times W\times 3$ RGB image plus an accumulated positive-click map, a negative-click map, and a previous-mask channel. Output: per-pixel foreground probability map of shape $H\times W$. The model is specific to **feedforward** click-based interactive segmentation — a single forward pass per user interaction — in contrast to inference-time-optimisation methods (BRS, f-BRS) that run backward passes at test time to refine predictions.
 
 # Architecture
 
-**Family & shape.** Encoder-decoder. HRNet-W18 with OCR head as the canonical backbone; HRNet-W32 and HRNet-W18-small variants also reported. Input: 5-channel tensor — 3-channel RGB image plus 2 binary-disk click maps (positive, negative) plus 1 binary previous-mask channel. Output: $H\times W$ foreground probability map.
+**Family & shape.** HRNet-W18 with OCR head as the canonical backbone; HRNet-W32 and HRNet-W18-small variants also reported. Input: 3-channel RGB image plus a 3-channel auxiliary tensor (positive-click disk map, negative-click disk map, previous mask) fed through the Conv1S branch (Sec. 3.1, 3.3). Output: $H\times W$ foreground probability map.
 
-**Blocks.** Click maps and the previous-mask channel are fused into the backbone via **Conv1S**: a small convolutional branch processes the 3-channel auxiliary input (positive clicks, negative clicks, previous mask) and its output is summed element-wise with the output of the backbone's first convolutional layer (Sec. 3.1). This additive fusion allows the click-encoding weights to be initialised and trained independently from the ImageNet-pretrained backbone weights. Clicks are encoded as binary disks of radius 5 pixels — a local encoding that changes only in the neighbourhood of a new click, unlike distance-transform encodings (Conv1E, DMF) that shift globally across the entire map when any click is added or removed (Sec. 3.1, Table 1 ablation). At inference, ZoomIn crops the image around the predicted bounding box after the first click and averages predictions from the original and horizontally-flipped crop, adopted from f-BRS (Sec. 5).
+**Blocks.** Click maps and the previous-mask channel are fused into the backbone via **Conv1S**: a small convolutional branch processes the 3-channel auxiliary input (positive clicks, negative clicks, previous mask) and its output is summed element-wise with the output of the backbone's first convolutional layer (Sec. 3.1). This additive fusion allows the click-encoding weights to be initialised and trained independently from the ImageNet-pretrained backbone weights. Clicks are encoded as binary disks of radius 5 pixels — a local encoding that changes only in the neighbourhood of a new click, unlike distance-transform encodings, which can change drastically when a click is added, especially with few clicks (Sec. 3.1, Table 1 ablation). At inference, ZoomIn crops the image around the predicted bounding box after the first click and averages predictions from the original and horizontally-flipped crop, adopted from f-BRS (Sec. 5).
 
 The Conv1S auxiliary fusion block in PyTorch:
 
@@ -77,7 +77,9 @@ import torch.nn as nn
 class Conv1S(nn.Module):
     """Map the 3-channel auxiliary input (pos clicks, neg clicks, prev mask)
     to a 64-channel tensor summed into the first backbone conv output.
-    Corresponds to the Conv1S input scheme described in Sec. 3.1.
+    Illustrative implementation of the Conv1S scheme of Sec. 3.1; the layer
+    configuration (kernels, 16 hidden channels, BatchNorm, bilinear resize of
+    the auxiliary maps) is not specified in the paper.
     Channel count (64) is backbone-dependent; matches a typical HRNet-W18 stem.
     """
 
@@ -106,7 +108,7 @@ $$
 $$
 :::
 
-Schedule: Adam ($\beta_1{=}0.9$, $\beta_2{=}0.999$), initial learning rate $5\times 10^{-4}$ (backbone at $\tfrac{1}{10}$ head rate), decayed $\times 0.1$ at epochs 50 and 53, 55 total epochs, batch size 32. Augmentation: random crop $320\times 480$, random scale $0.75$–$1.40$. Click simulation: iterative — after the initial random-click set, $N_\text{iters}{=}3$ additional clicks are generated per training sample, each placed via morphological erosion of the largest erroneous region (erosion reduces the candidate area to roughly $\tfrac{1}{4}$ of the raw mislabelled region to avoid exact-centre overfitting; Sec. 3.2, Table 6 ablation). The model receives the mask from the previous forward pass as the binary third auxiliary channel; a zero mask is used for the first interaction step (Sec. 3.3). Headline results, HRNet-18 ITER-M (C+L): NoC@90 GrabCut 1.54, SBD 5.43 (Table 7), at the time the best reported feedforward numbers across the five standard benchmarks.
+Schedule: Adam ($\beta_1{=}0.9$, $\beta_2{=}0.999$), initial learning rate $5\times 10^{-4}$ (backbone at $\tfrac{1}{10}$ head rate), decayed $\times 0.1$ at epochs 50 and 53, 55 total epochs, batch size 32. Augmentation: random crop $320\times 480$, random scale $0.75$–$1.40$. Click simulation: iterative — after the initial random-click set, between 0 and $N_\text{iters}{=}3$ (Table 6) iterative clicks are added, the count drawn uniformly per batch, each sampled from the morphologically eroded mislabelled region following Mahadevan et al. 2018 (erosion reduces the candidate area to roughly $\tfrac{1}{4}$ of the raw mislabelled region to avoid exact-centre overfitting; Sec. 3.2, Table 6 ablation). The model receives the mask from the previous forward pass as the third auxiliary channel; a zero mask is used for the first interaction step (Sec. 3.3). Headline results, HRNet-18 ITER-M (C+L): NoC@90 GrabCut 1.54, SBD 6.06 (Table 7); the paper's iterative models set a new state of the art on all five benchmarks.
 
 **Complexity.** HRNet-W18+OCR: 10.03M parameters, 30.80 GFLOPs at $400\times 400$ input. HRNet-W18-small: 4.22M parameters, 17.84 GFLOPs. DeepLabV3+-ResNet-34 baseline: 19.17M parameters, 122.28 GFLOPs — RITM HRNet-W18 matches or exceeds DeepLabV3+-ResNet-34 accuracy at approximately $4\times$ lower FLOPs (Table 4).
 
@@ -118,24 +120,22 @@ The original Samsung AI Center Moscow release (`saic-vul/ritm_interactive_segmen
 
 **Novelty.**
 
-- Restores **iterative training with mask guidance** abandoned after ITIS (Mahadevan et al. 2019) — feeds the previous forward-pass prediction as a binary auxiliary channel, eliminating the train/test click-distribution mismatch present in DIOS-style (Xu et al. 2016) random-click training.
-- Introduces the **Conv1S disk-encoding fusion** — additive branch into the first backbone conv layer using radius-5 binary disks — which is locally stable (only the disk neighbourhood changes per new click) compared with the globally-shifted distance-transform encodings of Conv1E and DMF (Sec. 3.1, Table 1).
-- Proposes **Normalized Focal Loss** as a replacement for BCE, FL, and Soft-IoU in interactive segmentation training, stabilising gradient magnitude as model accuracy improves (Sec. 3.4, Table 2).
-- Shows that a well-trained **feedforward** model surpasses inference-time-optimisation methods (BRS, f-BRS) across all five standard benchmarks — eliminating the need for backward passes at test time.
+- Revives **iterative training with mask guidance**, proposed as an optional extension in ITIS (Mahadevan et al. 2018) and little used since — feeds the previous forward-pass prediction as an auxiliary channel, eliminating the train/test click-distribution mismatch present in DIOS-style (Xu et al. 2016) random-click training.
+- Introduces **Conv1S** additive fusion of the auxiliary channels into the first backbone conv layer, and adopts disk click encoding (Benenson et al.) with radius 5, which beats distance-transform encoding (Sec. 3.1, Table 1).
+- Adopts **Normalized Focal Loss** (introduced in AdaptIS, Sofiiuk et al. 2019) and shows it beats BCE, FL and Soft-IoU for interactive segmentation training (Sec. 3.4, Table 2).
+- Shows that a well-trained **feedforward** model surpasses inference-time-optimisation methods (BRS, f-BRS) on the four benchmarks they report, and sets a new state of the art on all five (Table 7) — eliminating the need for backward passes at test time.
 
 **Strengths.**
 
-- Top NoC@90 on the standard benchmarks with a single forward pass — GrabCut 1.54 vs f-BRS 2.50, SBD 5.43 vs f-BRS 8.08 (Table 7, HRNet-18 ITER-M C+L).
+- Top NoC@90 on the standard benchmarks with a single forward pass — GrabCut 1.54 vs f-BRS-B 2.98, SBD 6.06 vs f-BRS-B 8.08 (Table 7, NoC@90; RITM HRNet-18 ITER-M C+L, f-BRS-B SBD-trained).
 - Compact HRNet-W18-small (4.22M params, 17.84 GFLOPs) performs near parity with the full HRNet-W18 (10.03M, 30.80 GFLOPs), making resource-constrained deployment practical without an accuracy sacrifice (Table 4, Table 7).
-- COCO+LVIS training set (1.6M masks) markedly outperforms training on any single dataset — SBD, Pascal VOC+SBD, LVIS, or COCO alone — confirming scale and annotation quality as decisive factors (Table 3).
-- Mask-guidance pathway accepts an external mask (from an instance or semantic segmentation model) as the previous-mask input, enabling click-based correction of pre-existing predictions at no architectural change.
+- COCO+LVIS training gives the best overall results — clearly better than SBD, Pascal VOC+SBD or LVIS alone and close to COCO alone, with better generalisation (Sec. 5.2, Table 3).
+- Mask-guidance pathway accepts an external mask (from an instance or semantic segmentation model) as the previous-mask input, enabling click-based correction of pre-existing predictions at no architectural change. In FocalClick's DAVIS-585 mask-correction benchmark, however, RITM needs about as many clicks from an initial mask as from scratch and can alter regions away from the click (FocalClick Sec. 4.3, Table 4).
 
 **Limitations.**
 
-- **ZoomIn first-click cost**: the full image must be processed to establish the initial bounding box before ZoomIn crops are used; thin or elongated objects (cables, poles, ropes) that span a large bounding box lose spatial resolution under the crop.
 - **Training instability at depth**: $N_\text{iters} \geq 5$ causes training collapse after 10–20 epochs (Sec. 5.2, Table 6); the iterative unrolling approach is not stable beyond $N_\text{iters}{=}4$.
 - **Reproducibility**: the original authors' repository and pretrained weights are no longer reachable on GitHub (404); only community-mirror weights are available with no first-party guarantee of weight integrity.
-- **Domain shift**: COCO+LVIS training is dominated by natural-photo classes; medical, aerial, satellite, or industrial imagery requires retraining or fine-tuning.
 
 # References
 

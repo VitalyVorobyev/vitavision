@@ -1,7 +1,7 @@
 ---
 paper_id: yu2018-bisenet
 title: "BiSeNet: Bilateral Segmentation Network for Real-time Semantic Segmentation"
-authors: ["C. Yu", "J. Wang", "C. Peng", "C. Gao", "G. Yu", "S. Nong"]
+authors: ["C. Yu", "J. Wang", "C. Peng", "C. Gao", "G. Yu", "N. Sang"]
 year: 2018
 url: https://arxiv.org/pdf/1808.00897
 created: 2026-05-28
@@ -35,7 +35,7 @@ BiSeNet runs two independent paths **in parallel**, then fuses them with a learn
 
 **Attention Refinement Module (ARM):** Applied inside the Context Path at each stage output. Operations in sequence: global average pooling → 1×1 convolution → Batch Normalization → ReLU → element-wise sigmoid → element-wise multiplication (re-weighting) of the original stage feature. The result is an attention vector that re-weights each channel of the stage feature using global context, without any upsampling. The ARM demands negligible computation because it operates on a spatially collapsed representation. [§3.2 "Attention refinement module", §4.2 "Ablation for attention refinement module"]
 
-**Feature Fusion Module (FFM):** The Spatial Path output (low-level, detail-rich) and the Context Path output (high-level, context-rich) are at different feature levels and cannot be naively summed. FFM: concatenate the two path outputs → Batch Normalization (to balance scale) → global average pooling → 1×1 convolution → ReLU → 1×1 convolution → sigmoid → element-wise multiplication with the concatenated feature → element-wise addition (residual). This SE-style channel attention re-weights the concatenated feature before the skip-add, acting as feature selection. [§3.3 "Feature fusion module", citing SENet]
+**Feature Fusion Module (FFM):** The Spatial Path output (low-level, detail-rich) and the Context Path output (high-level, context-rich) are at different feature levels and cannot be naively summed. FFM: concatenate the two path outputs → conv+BN+ReLU (Fig. 2(c); §3.3 text mentions BN to balance scale) → global average pooling → 1×1 convolution → ReLU → 1×1 convolution → sigmoid → element-wise multiplication with the concatenated feature → element-wise addition (residual). This SE-style channel attention re-weights the concatenated feature before the skip-add, acting as feature selection. [§3.3 "Feature fusion module", citing SENet]
 
 **Loss function:** Principal loss $l_p$ on the FFM output + two auxiliary losses $l_i$ ($i = 2, 3$, one per Context Path stage), all Softmax cross-entropy:
 
@@ -55,7 +55,7 @@ Auxiliary losses supervise Context Path stage outputs during training only; $\al
 
 1. **(Soft) Two-path complementarity holds:** The spatial and semantic information are sufficiently decoupled that a shallow wide path can recover spatial detail independently of the context path. If the two paths encode highly correlated information, the FFM gains little over a simpler merge. [§3.3]
 2. **(Hard) Batch Normalization is active:** BN is used in the SP (each conv layer), in the ARM, and in the FFM. BN statistics are unreliable at batch size 1 during inference unless converted to fixed BN. The paper trains with batch size 16. [§4.1, §3.1, §3.2]
-3. **(Soft) ImageNet pre-training available for the Context Path backbone:** Xception39 and ResNet backbones are ImageNet pre-trained. The SP is trained from scratch. [§4.2 "Baseline"]
+3. **(Soft) ImageNet pre-training available for the Context Path backbone:** Xception39 and ResNet backbones are ImageNet pre-trained. The SP is not described as pretrained (implied from-scratch, not stated). [§4.2 "Baseline"]
 4. **(Soft) Input images are natural driving or scene photographs:** All benchmarks are street-scene (Cityscapes, CamVid) or natural-image (COCO-Stuff). Applicability to satellite, medical, or other domain images is not demonstrated.
 5. **(Soft) Fixed output stride of 1/8:** Both SP and CP output features at 1/8 of the input. This stride is baked into the SP design (3 × stride-2 convolutions). [§4.1 "Network"]
 
@@ -123,7 +123,7 @@ Note: This page covers **both** BiSeNet V1 (primary, foundational — this paper
   - Headline: 68.4% mIoU Cityscapes test at 105 FPS (Xception39 backbone, Titan XP, 1536×768 inference). ResNet18: 74.7% test / 65.5 FPS. ResNet101: 78.9% test.
   - CamVid: 65.6% mIoU (Xception39), 68.7% (ResNet18) [Table 8].
   - COCO-Stuff val: 22.8% mIoU (Xception39), 28.1% (ResNet18), 31.3% (ResNet101) [Table 9].
-  - The parallel two-path design computes SP and CP concurrently, making the SP's three conv layers nearly free in wall-clock terms.
+  - The parallel two-path design computes SP and CP concurrently, described in §3.3 as not computation intensive for the SP's three conv layers.
   - ARM and global pooling together add ~4 mIoU points on Cityscapes val (Table 3: 67.42% → 71.40%).
 - **References:** yu2018-bisenet (V1 primary), yu2020-bisenet (V2).
 

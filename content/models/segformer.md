@@ -54,28 +54,29 @@ sources:
 
     All-MLP decoder (Sec. 3.2, Eqs. 4a–4d): per-stage MLP projects channel
     $C_i$ to $C$; upsample to $H/4 \times W/4$; concat; fused MLP to $C$;
-    final MLP to $N_\text{cls}$. Decoder channel $C = 256$ (B0–B2) or $C=768$
-    (B3–B5).
+    final MLP to $N_\text{cls}$. Decoder channel $C = 256$ (B0, B1) or $C=768$
+    (B2–B5).
 
-    Variants (Table 7): B0 ($C_1..C_4 = 32,64,160,256$, 3.8M params), B1
-    (13.7M), B2 (27.5M), B3 (47.3M), B4 (64.1M), B5 (84.7M).
+    Variants: B0 ($C_1..C_4 = 32,64,160,256$, Table 6; 3.8M full-model
+    params, Table 1a), B1 (13.7M), B2 (27.5M), B3 (47.3M), B4 (64.1M), B5
+    (84.7M) — full-model (encoder + decoder) totals from Table 1a.
 
     Headline numbers — ADE20K val mIoU (Table 1): B0 37.4, B5 51.8 (best
     published at submission). Cityscapes val mIoU (Table 2): B0 76.2, B5
-    84.0. COCO-Stuff test mIoU (Table 3): B5 46.7. Cityscapes-C robustness
-    (Table 5, mIoU averaged over 16 corruptions × 5 severities): B5 47.9
-    vs DeepLabV3+ R101 27.5 — zero-shot gain of 20.4 mIoU on corrupted data.
+    84.0. COCO-Stuff mIoU (Table 4): B5 46.7. Cityscapes-C robustness
+    (Table 5): up to 588% relative improvement over previous methods on
+    Gaussian noise (Sec. 4.4).
 
     Training (Sec. 4.1): AdamW, lr $6 \times 10^{-5}$ with poly decay
-    (power 1.0), weight decay 0.01, ImageNet-1k pretrained encoder, random
+    (power 1.0), ImageNet-1k pretrained encoder, random
     crop $512 \times 512$ (ADE20K) or $1024 \times 1024$ (Cityscapes),
-    horizontal flip + random scale $[0.5, 2.0]$ + random photometric
-    distortion. 160k iterations on ADE20K, batch size 16.
+    horizontal flip + random scale $[0.5, 2.0]$ (crop $640 \times 640$
+    for B5 on ADE20K, Sec. 4.1). 160k iterations on ADE20K, batch size 16.
 
-    Effective receptive field analysis (Fig. 3): stage-4 ERF of MiT already
-    covers the whole image, so the lightweight all-MLP decoder suffices —
-    motivation for replacing heavy ASPP / OCR / object-context heads with
-    plain MLP fusion.
+    Effective receptive field analysis (Fig. 3): stage-4 attention of MiT is
+    highly non-local, and the decoder fuses it with the local lower-stage
+    features (stage 4 alone underperforms, Table 1d) — motivation for
+    replacing heavy context modules such as ASPP with plain MLP fusion.
 implementations:
   - role: official
     repo: https://github.com/NVlabs/SegFormer
@@ -99,11 +100,11 @@ draft: false
 
 # Motivation
 
-SegFormer takes an RGB image of any resolution as input and produces a per-pixel semantic mask, assigning one of $N_\text{cls}$ category labels to each pixel. The defining property is a hierarchical Mix Transformer (MiT) encoder that generates multi-scale features at $\{1/4, 1/8, 1/16, 1/32\}$ resolution without positional encodings, paired with a lightweight all-MLP decoder that requires no ASPP, OCR, or other context modules. Prior Transformer-based segmentation (SETR) used a plain ViT backbone, yielding only single-scale features at low resolution and requiring ImageNet-22K pretraining; SegFormer replaces both with a four-stage hierarchy pretrained on ImageNet-1K. Models range from MiT-B0 through MiT-B5 and are evaluated on ADE20K, Cityscapes, and COCO-Stuff.
+SegFormer takes an RGB image of any resolution as input and produces a per-pixel semantic mask, assigning one of $N_\text{cls}$ category labels to each pixel. The defining property is a hierarchical Mix Transformer (MiT) encoder that generates multi-scale features at $\{1/4, 1/8, 1/16, 1/32\}$ resolution without positional encodings, paired with a lightweight all-MLP decoder that requires no heavy context modules such as ASPP. Prior Transformer-based segmentation (SETR) used a plain ViT backbone, yielding only single-scale features at low resolution and requiring ImageNet-22K pretraining; SegFormer replaces both with a four-stage hierarchy pretrained on ImageNet-1K. Models range from MiT-B0 through MiT-B5 and are evaluated on ADE20K, Cityscapes, and COCO-Stuff.
 
 # Architecture
 
-**Family & shape.** ViT-family hierarchical encoder (Mix Transformer, MiT) combined with an all-MLP decoder. Input: $H \times W \times 3$ RGB image; no resolution constraint at inference. Output: per-pixel category logits at $\frac{H}{4} \times \frac{W}{4} \times N_\text{cls}$, upsampled to full resolution. Backbone: one of MiT-B0 through MiT-B5.
+**Family & shape.** ViT-family hierarchical encoder (Mix Transformer, MiT) combined with an all-MLP decoder. Input: $H \times W \times 3$ RGB image; no resolution constraint at inference. Output: per-pixel category logits at $\frac{H}{4} \times \frac{W}{4} \times N_\text{cls}$. Backbone: one of MiT-B0 through MiT-B5.
 
 **Blocks.** Three named blocks distinguish MiT from plain ViT.
 
@@ -145,9 +146,9 @@ class MixFFN(nn.Module):
         return x + h
 ```
 
-The all-MLP decoder (Sec. 3.2, Eq. 4a–4d) operates in four steps. First, per-stage linear projections unify each feature map $F_i$ from its native $C_i$ channels to a shared $C$: $\hat{F}_i = \text{Linear}(C_i, C)(F_i)$. Second, all maps are bilinearly upsampled to $\frac{H}{4} \times \frac{W}{4}$. Third, a fused linear projects the concatenated $4C$-channel map back to $C$: $F = \text{Linear}(4C, C)(\text{Concat}(\hat{F}_i))$. Fourth, a classifier linear produces the final mask: $M = \text{Linear}(C, N_\text{cls})(F)$. Decoder channel is $C = 256$ for B0 and B1, and $C = 768$ for B2–B5. The MLP decoder suffices because SegFormer's stage-4 Transformer blocks already produce non-local attention covering the full image (Fig. 3), rendering ASPP and similar context modules redundant.
+The all-MLP decoder (Sec. 3.2, Eq. 4a–4d) operates in four steps. First, per-stage linear projections unify each feature map $F_i$ from its native $C_i$ channels to a shared $C$: $\hat{F}_i = \text{Linear}(C_i, C)(F_i)$. Second, all maps are upsampled to $\frac{H}{4} \times \frac{W}{4}$. Third, a fused linear projects the concatenated $4C$-channel map back to $C$: $F = \text{Linear}(4C, C)(\text{Concat}(\hat{F}_i))$. Fourth, a classifier linear produces the final mask: $M = \text{Linear}(C, N_\text{cls})(F)$. Decoder channel is $C = 256$ for B0 and B1, and $C = 768$ for B2–B5. The MLP decoder works because SegFormer's stage-4 attention is highly non-local (Fig. 3) and the decoder fuses it with the local lower-stage features; stage 4 alone underperforms (Table 1d). It relies on the MiT encoder: paired with a CNN encoder it gives lower accuracy because of the limited receptive field (Sec. 3.2, Table 1d).
 
-**Training.** Datasets: ADE20K (150 categories), Cityscapes (19 categories), COCO-Stuff (172 labels). Loss: standard cross-entropy on per-pixel logits. Optimizer: AdamW with initial learning rate $6\times10^{-5}$, polynomial decay (power 1.0), weight decay 0.01. Schedule: 160K iterations on ADE20K and Cityscapes, batch size 16 (ADE20K, COCO-Stuff) or 8 (Cityscapes). MiT encoder pretrained on ImageNet-1K. Augmentation: random resize ratio 0.5–2.0, horizontal flip, random crop $512\times512$ (ADE20K, COCO-Stuff) or $1024\times1024$ (Cityscapes). Headline results: ADE20K val mIoU 51.8% (B5, multi-scale) — Table 2; Cityscapes val mIoU 84.0% (B5, multi-scale) — Table 2; on Cityscapes-C, B5 outperforms DeepLabV3+ variants by up to 588% relative improvement on Gaussian noise — Table 5.
+**Training.** Datasets: ADE20K (150 categories), Cityscapes (19 categories), COCO-Stuff (172 labels). Optimizer: AdamW with initial learning rate $6\times10^{-5}$, polynomial decay (power 1.0), weight decay 0.01. Schedule: 160K iterations on ADE20K and Cityscapes, batch size 16 (ADE20K, COCO-Stuff) or 8 (Cityscapes). MiT encoder pretrained on ImageNet-1K. Augmentation: random resize ratio 0.5–2.0, horizontal flip, random crop $512\times512$ (ADE20K, COCO-Stuff) or $1024\times1024$ (Cityscapes); $640\times640$ for B5 on ADE20K (Sec. 4.1). Headline results: ADE20K val mIoU 51.8% (B5, multi-scale) — Table 2; Cityscapes val mIoU 84.0% (B5, multi-scale) — Table 2; on Cityscapes-C, B5 shows up to 588% relative improvement over previous methods on Gaussian noise — Table 5.
 
 **Complexity.** Variants span B0 (3.8M params, 8.4G FLOPs at $512\times512$) through B5 (84.7M params, 183.3G FLOPs at $640\times640$) — Table 2.
 
@@ -161,13 +162,13 @@ Official NVlabs PyTorch release, with widely-used community ports in HuggingFace
 
 - Replaces ViT's plain single-scale encoder with a four-stage MiT that produces multi-scale features at $\{1/4, 1/8, 1/16, 1/32\}$; SETR built on ViT retained a single scale and required a correspondingly heavy decoder.
 - Eliminates positional encodings entirely: Mix-FFN's $3 \times 3$ depthwise convolution supplies positional information via zero-padding, so the model accepts arbitrary input resolutions at inference without accuracy degradation. With PE, switching from $768\times768$ to $1024\times2048$ on Cityscapes drops mIoU 3.3 points (Table 1c); Mix-FFN reduces this to 0.7 points.
-- All-MLP decoder replaces ASPP, OCR, and UPerNet-style context modules, relying on the encoder's already-global stage-4 effective receptive field (Fig. 3).
+- All-MLP decoder avoids heavy context modules such as ASPP, fusing the encoder's highly non-local stage-4 attention (Fig. 3) with local lower-stage features.
 - Efficient self-attention with per-stage reduction ratio $R = [64, 16, 4, 1]$ (Eq. 2) cuts dense-prediction attention cost from $O(N^2)$ to $O(N^2/R)$.
 
 **Strengths.**
 
 - Strong accuracy across scales: B0 reaches 37.4% mIoU on ADE20K with 3.8M parameters (Table 2); B5 reaches 51.8% mIoU (Table 2).
-- Zero-shot robustness: on Cityscapes-C, B5 shows up to 588% relative improvement over DeepLabV3+ variants on Gaussian noise (Table 5) — attributable to the encoder's attention-pooled features smoothing over local corruption patterns.
+- Zero-shot robustness: on Cityscapes-C, B5 shows up to 588% relative improvement over previous methods on Gaussian noise (Table 5).
 - Resolution flexibility: no positional encoding means inference at any resolution without reinterpolation or accuracy penalty.
 - Adopted as a backbone in downstream tasks — SegFormer-B0 and B3 are explicit Segmentor backbone variants in FocalClick (2022).
 - For the segmentation-only vs. general-backbone trade-off against Swin Transformer, see [When to choose Swin over SegFormer](/atlas/swin#when-to-choose-swin-over-segformer).
@@ -175,7 +176,7 @@ Official NVlabs PyTorch release, with widely-used community ports in HuggingFace
 **Limitations.**
 
 - The official NVlabs/SegFormer code and NVIDIA-hosted pretrained weights are released under the NVIDIA Source Code License — research and evaluation use only. Commercial deployment requires reimplementing and retraining from scratch; the HuggingFace Transformers and MMSegmentation Apache-2.0 ports do not change the weights' license.
-- Efficient self-attention with $R = 64$ at stage 1 collapses 64 tokens into one for keys and values — a lossy approximation that can hurt very fine-grained boundary prediction at high input resolution.
+- Efficient self-attention with $R = 64$ at stage 1 collapses 64 tokens into one for keys and values — a lossy approximation.
 - Per-pixel classification (versus the mask-classification paradigm introduced by MaskFormer and Mask2Former) limits the architecture to semantic segmentation; instance and panoptic segmentation require architectural changes.
 
 # References
@@ -183,4 +184,4 @@ Official NVlabs PyTorch release, with widely-used community ports in HuggingFace
 1. Xie, Wang, Yu, Anandkumar, Alvarez, Luo. *SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers.* NeurIPS, 2021. [arXiv 2105.15203](https://arxiv.org/abs/2105.15203)
 2. Dosovitskiy et al. *An Image Is Worth 16×16 Words: Transformers for Image Recognition at Scale.* ICLR, 2021. [arXiv 2010.11929](https://arxiv.org/abs/2010.11929)
 3. Long, Shelhamer, Darrell. *Fully Convolutional Networks for Semantic Segmentation.* CVPR, 2015. [arXiv 1411.4038](https://arxiv.org/abs/1411.4038)
-4. Chen, Papandreou, Schroff, Adam. *Rethinking Atrous Convolution for Semantic Image Segmentation.* arXiv preprint, 2017. [arXiv 1706.05587](https://arxiv.org/abs/1706.05587)
+4. Chen, Papandreou, Kokkinos, Murphy, Yuille. *DeepLab: Semantic Image Segmentation with Deep Convolutional Nets, Atrous Convolution, and Fully Connected CRFs.* IEEE TPAMI, 2018. [arXiv 1606.00915](https://arxiv.org/abs/1606.00915)

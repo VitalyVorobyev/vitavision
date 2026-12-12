@@ -14,7 +14,7 @@ relevant_atlas_pages: [segformer, focalclick, fcn-semantic-segmentation, deeplab
 
 **Input**: an RGB image of size $H \times W \times 3$; no constraint on resolution at inference time.
 
-**Output**: a segmentation mask of size $\frac{H}{4} \times \frac{W}{4} \times N_\text{cls}$, where $N_\text{cls}$ is the number of semantic categories, subsequently upsampled to full resolution.
+**Output**: a segmentation mask of size $\frac{H}{4} \times \frac{W}{4} \times N_\text{cls}$, where $N_\text{cls}$ is the number of semantic categories, (the paper defines the mask at this resolution; final upsampling to full resolution is not stated).
 
 **Benchmarks**: ADE20K (150 categories, 20,210 images), Cityscapes (19 categories, 5,000 fine-annotated images), COCO-Stuff (172 labels, 164k images). Robustness evaluated on Cityscapes-C (16 algorithmically generated corruption types).
 
@@ -41,7 +41,7 @@ $$\hat{F}_i = \text{Upsample}\!\left(\frac{W}{4} \times \frac{W}{4}\right)(\hat{
 $$F = \text{Linear}(4C, C)\!\left(\text{Concat}(\hat{F}_i)\right), \quad \forall i \tag{4c}$$
 $$M = \text{Linear}(C, N_\text{cls})(F) \tag{4d}$$
 
-where $M$ is the predicted mask. The MLP decoder works because Transformer encoders already produce a large effective receptive field (ERF) at deep stages (visualised in Figure 3/Figure 6 of the paper), making complex context modules (e.g. ASPP) unnecessary.
+where $M$ is the predicted mask. The MLP decoder works because Transformer encoders already produce highly non-local attention at stage 4 (Figure 3), which the decoder fuses with the local lower-stage features; stage-4 alone is not enough (Table 1d). This avoids heavy context modules such as ASPP.
 
 # Claimed contributions
 
@@ -141,7 +141,7 @@ Primary source: this paper
   - Mix-FFN: $x_\text{out} = \text{MLP}(\text{GELU}(\text{Conv}_{3\times3}(\text{MLP}(x_\text{in})))) + x_\text{in}$ (Eq. 3). Replaces positional encoding; encodes position via zero-padding of the depthwise convolution, enabling variable-resolution inference with only 0.7% mIoU degradation across resolution changes.
   - Model variants MiT-B0 to MiT-B5 (parameters: 3.7M / 14.0M / 25.4M / 45.2M / 62.6M / 82.0M on ImageNet; see Table 7).
 - **All-MLP decoder**: four steps — (1) per-stage Linear to unify channels to $C$; (2) upsample all to $H/4 \times W/4$; (3) concatenate and fuse with Linear($4C, C$); (4) Linear($C, N_\text{cls}$) for final prediction. Decoder parameters range from 0.4M (B0) to 3.3M (B2–B5), representing $\le 4\%$ of total model size.
-- **Why MLP decoder works**: Effective Receptive Field (ERF) analysis (Figure 3) shows that SegFormer's stage-4 Transformer blocks already cover the full image context non-locally. The MLP decoder adds the complementary strong local attention from the MLP head (Figure 3 blue box), rendering both local and global information without ASPP or other context modules.
+- **Why MLP decoder works**: Effective Receptive Field (ERF) analysis (Figure 3) shows that SegFormer's stage-4 attention is highly non-local (it does not state that it covers the whole image). The MLP decoder adds the complementary strong local attention from the MLP head (Figure 3 blue box), rendering both local and global information without ASPP or other context modules.
 
 **Training**:
 - Pre-train MiT encoder on ImageNet-1K (not 22K). Decoder randomly initialised.
@@ -156,7 +156,7 @@ Primary source: this paper
 - SegFormer-B4: ADE20K 50.3% mIoU SS (51.1% MS) / 64.1M params / 95.7G FLOPs / 15.4 FPS. Previous best was 50.2% (SETR, 318M params).
 - SegFormer-B5: ADE20K 51.0% SS / 51.8% MS; Cityscapes val 84.0% mIoU MS / 84.7M params / 1447.6G FLOPs; COCO-Stuff 46.7% mIoU / 84.7M params.
 - SegFormer-B5 Cityscapes test: 82.2% mIoU (ImageNet-1K only), 83.1% (+ Mapillary Vistas).
-- Robustness: SegFormer-B5 on Cityscapes-C shows up to 588% relative improvement over DeepLabV3+ variants on Gaussian Noise (Table 5).
+- Robustness: SegFormer-B5 on Cityscapes-C shows up to 588% relative improvement over previous methods on Gaussian Noise (Table 5).
 
 **Implementations** (to be filled by deep-model-page skill from open-source repos):
 - Official: `NVlabs/SegFormer` (PyTorch, mmsegmentation-based). License to verify.

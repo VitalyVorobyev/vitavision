@@ -39,7 +39,7 @@ SAM decomposes into three components with deliberately asymmetric compute budget
 
 **Training objective**: linear combination of focal loss [63] and dice loss [71], applied to the selected mask. The IoU head is trained with MSE between predicted and true IoU. Training simulates an interactive loop: 11 rounds of random prompt sampling per mask per image, mirroring the data-engine annotation setup.
 
-**Data engine**: three-stage human-in-the-loop collection. Stage 1 (assisted-manual): annotators use SAM interactively; 4.3M masks from 120k images, annotation time reduced from 34 s to 14 s/mask as the model improved; image encoder scaled from ViT-B → ViT-H across 6 retraining rounds. Stage 2 (semi-automatic): automatically prefill confident masks, annotators label remaining; 10.2M masks total from 300k images. Stage 3 (fully automatic): 32×32 grid of point prompts per image; NMS deduplication + stability filter ($\delta = 0.5$ threshold perturbation); ~100 masks per image; all 11M images processed yielding 1.1B masks (99.1% of SA-1B generated automatically).
+**Data engine**: three-stage human-in-the-loop collection. Stage 1 (assisted-manual): annotators use SAM interactively; 4.3M masks from 120k images, annotation time reduced from 34 s to 14 s/mask as the model improved; image encoder scaled from ViT-B → ViT-H across 6 retraining rounds. Stage 2 (semi-automatic): automatically prefill confident masks, annotators label remaining; an additional 5.9M masks from 180k images (10.2M cumulative, 300k images). Stage 3 (fully automatic): 32×32 grid of point prompts per image; NMS deduplication + stability filter (thresholding at $0.5\pm\delta$ must give similar masks; $\delta$ not given in the main paper); ~100 masks per image; all 11M images processed yielding 1.1B masks (99.1% of SA-1B generated automatically).
 
 # Claimed contributions
 
@@ -166,9 +166,9 @@ Relations:
 14. **Dense mask prompts via convolution** — §3 "Prompt encoder" (p. 4019): "Dense prompts (i.e., masks) are embedded using convolutions and summed element-wise with the image embedding."
 15. **Two-way cross-attention in decoder** — §3 "Mask decoder" (p. 4019): "uses prompt self-attention and cross-attention in two directions (prompt-to-image embedding and vice-versa)."
 16. **Data engine stage 1: 4.3M masks from 120k images, 6 retraining rounds, 34→14 s/mask** — §4 "Assisted-manual stage" (p. 4019–4020).
-17. **Data engine stage 2: 10.2M masks from 300k images, 5 retraining rounds** — §4 "Semi-automatic stage" (p. 4020).
+17. **Data engine stage 2: additional 5.9M masks from 180k images (10.2M cumulative over stages 1+2, 300k images), 5 retraining rounds** — §4 "Semi-automatic stage" (p. 4020).
 18. **32×32 grid of points in fully automatic stage** — §4 "Fully automatic stage" (p. 4020): "we prompted the model with a 32×32 regular grid of points."
-19. **Stability filter: threshold perturbation δ = 0.5** — §4 "Fully automatic stage" (p. 4020): "we consider a mask stable if thresholding the probability map at 0.5−δ and 0.5+δ results in similar masks."
+19. **Stability filter: threshold perturbation δ (value not given in the main paper)** — §4 "Fully automatic stage" (p. 4020): "we consider a mask stable if thresholding the probability map at 0.5−δ and 0.5+δ results in similar masks."
 20. **99.1% of SA-1B masks generated automatically** — §5 "Masks" (p. 4020).
 21. **Mask quality: 94% of pairs >90% IoU vs. professional corrections** — §5 "Mask quality" (p. 4020).
 22. **SAM outperforms RITM on 16/23 datasets** — §6.1 "Results" (p. 4022): "SAM yields higher results on 16 of the 23 datasets."

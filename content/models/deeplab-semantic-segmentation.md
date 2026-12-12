@@ -1,7 +1,7 @@
 ---
 title: "DeepLab"
 date: 2026-05-11
-summary: "Dense semantic segmentation by repurposing an ImageNet classifier with atrous (dilated) convolution to preserve spatial resolution, an Atrous Spatial Pyramid Pooling head for multi-scale context, and a fully-connected CRF post-processor for boundary refinement — multi-year state of the art on PASCAL VOC 2012."
+summary: "Dense semantic segmentation by repurposing an ImageNet classifier with atrous (dilated) convolution to preserve spatial resolution, an Atrous Spatial Pyramid Pooling head for multi-scale context, and a fully-connected CRF post-processor for boundary refinement — state of the art on PASCAL VOC 2012 at publication (79.7% test mIoU)."
 tags: ["dense-prediction", "deep-learning"]
 domain: segmentation
 tasks: [image-segmentation]
@@ -36,8 +36,8 @@ sources:
     100 VOC val images. Training v2: SGD momentum 0.9, weight decay 5e-4,
     "poly" LR (init 0.001 / 0.01 classifier), batch 10, 20K iterations
     (§4.1.2); multi-scale fusion {0.5, 0.75, 1}. Headline: 79.7% VOC test mIoU
-    (Table V), 77.69% val (Table IV), 45.7% PASCAL-Context (Table VI), 63.1%
-    PASCAL-Person-Part (Table VII), 63.1% Cityscapes test (Table VIII). 8 FPS
+    (Table V), 77.69% val (Table IV), 45.7% PASCAL-Context (Table VI), 64.94%
+    PASCAL-Person-Part (Table VII), 70.4% Cityscapes test (Table VIII). 8 FPS
     Titan X / 0.5 s CRF per image (§1). Trainaug 10,582 images (§4.1).
 implementations:
   - role: official
@@ -71,11 +71,11 @@ where $r$ is the atrous rate. A $k \times k$ filter dilated at rate $r$ has effe
 
 *(b) Output-stride-8 backbone.* The last two strided max-pooling layers are set to stride 1; downstream convolutions are replaced with atrous convolutions at rates $r=2$ (pool5 region) and $r=4$ (subsequent convolutions). This chain reduces the output stride from 32 to 8 — an $8 \times$ bilinear upsampling then restores the input resolution (§3.1, Figure 1).
 
-*(c) ASPP head (DeepLab v2 / ASPP-L).* Four parallel $3 \times 3$ atrous convolutions operate on the same output-stride-8 feature map at rates $r \in \{6, 12, 18, 24\}$. Each branch is followed by a $1 \times 1$ projection to $K$ class logits; the four branch outputs are summed. This is the ASPP-L variant; ASPP-S uses $r \in \{2, 4, 8, 12\}$ (§4.1.2).
+*(c) ASPP head (DeepLab v2 / ASPP-L).* Four parallel $3 \times 3$ atrous convolutions operate on the same output-stride-8 feature map at rates $r \in \{6, 12, 18, 24\}$. In the VGG-16 variant each branch is fc6 ($3 \times 3$ atrous) $\to$ fc7 ($1 \times 1$) $\to$ fc8 ($1 \times 1$, $K$ class logits), and the four branch outputs are summed (§4.1.2, Fig. 7(b)); the paper does not give the ResNet-101 branch structure. This is the ASPP-L variant; ASPP-S uses $r \in \{2, 4, 8, 12\}$ (§4.1.2).
 
 *(d) Upsampling.* Bilinear interpolation by $8 \times$ restores the output to $H \times W \times K$ (§3.1).
 
-The ASPP module in PyTorch:
+A simplified PyTorch sketch of the ASPP module (one $3 \times 3$ atrous layer per branch, without the per-branch fc7/fc8 $1 \times 1$ layers of the paper's VGG-16 branches):
 
 ```python
 import torch
@@ -105,15 +105,15 @@ class ASPP(nn.Module):
         return out
 ```
 
-**Training.** Dataset: PASCAL VOC 2012 segmentation benchmark, trainaug split of 10,582 images (§4.1). Loss: per-pixel cross-entropy. Schedule: SGD with momentum 0.9, weight decay $5 \times 10^{-4}$, "poly" learning rate $\text{LR} \times (1 - \text{iter}/\text{max\_iter})^{0.9}$ starting at 0.001 (0.01 for the final classifier layer), batch size 10, 20,000 iterations (§4.1.2). Augmentation: multi-scale input fusion at scales $\{0.5, 0.75, 1\}$ with per-position maximum fusion across scale maps (§4.1.2). MS-COCO pre-training adds approximately 2 mIoU points on top of PASCAL VOC training.
+**Training.** Dataset: PASCAL VOC 2012 segmentation benchmark, trainaug split of 10,582 images (§4.1). Loss: per-pixel cross-entropy on the stride-8 score map against ground truth subsampled by 8 (§4). Schedule: SGD with momentum 0.9, weight decay $5 \times 10^{-4}$, "poly" learning rate $\text{LR} \times (1 - \text{iter}/\text{max\_iter})^{0.9}$ starting at 0.001 (0.01 for the final classifier layer), batch size 10, 20,000 iterations (§4.1.2). Multi-scale inputs: scales $\{0.5, 0.75, 1\}$ with per-position maximum fusion of the score maps (§4.1.2). Augmentation: random rescaling of the input images from 0.5 to 1.5 during training. MS-COCO pre-training adds approximately 2 mIoU points on top of PASCAL VOC training.
 
 Headline metrics (all figures from paper tables):
 
 - PASCAL VOC 2012 **test mIoU: 79.7%** — DeepLab-ASPP, ResNet-101, MS-COCO pre-training, multi-scale input, dense CRF (Table V, §4.1).
 - PASCAL VOC 2012 **val mIoU: 77.69%** — best val model with dense CRF (Table IV, §4.1.2).
-- PASCAL-Context **test mIoU: 45.7%** (60 classes) (Table VI, §4.2).
-- PASCAL-Person-Part **63.1%** — best model, multi-scale input, dense CRF, without COCO pre-training (Table VII, §4.3).
-- Cityscapes **test mIoU: 63.1%** (Table VIII, §4.4).
+- PASCAL-Context **mIoU: 45.7%** (59 classes + background; the paper does not name the evaluation split) (Table VI, §4.2).
+- PASCAL-Person-Part **64.94%** — ResNet-101, multi-scale input, MS-COCO pre-training, augmentation, dense CRF (Table VII, §4.3).
+- Cityscapes **test mIoU: 70.4%** — ResNet-101 DeepLab-CRF, official test set, train set only (Table VIII, §4.4).
 
 :::definition[Dense CRF energy]
 The pairwise potential of the fully-connected CRF (Eqs. 2–3, §3.3):
@@ -125,7 +125,7 @@ $$
 The bilateral appearance kernel (bandwidth $\sigma_\alpha$ for position, $\sigma_\beta$ for RGB colour) penalises label disagreement between nearby pixels of similar colour; the spatial smoothness kernel (bandwidth $\sigma_\gamma$) penalises disagreement between spatially close pixels regardless of colour. Mean-field inference runs for 10 iterations via the permutohedral lattice. Fixed defaults: $w_2 = 3$, $\sigma_\gamma = 3$; the remaining three parameters ($w_1$, $\sigma_\alpha$, $\sigma_\beta$) are cross-validated on 100 VOC val images (§4.1.1).
 :::
 
-**Complexity.** Atrous repurposing replaces strided convolutions with atrous convolutions at the same kernel sizes and channel widths — parameter count and FLOPs are unchanged relative to the underlying VGG-16 or ResNet-101 backbone. Inference: 8 FPS on NVIDIA Titan X for the DCNN alone; dense CRF post-processing adds approximately 0.5 s on CPU per VOC image (§1).
+**Complexity.** Per filter, atrous convolution adds no parameters and no operations per output position. Computing features at output stride 8 instead of 32 raises total computation in the later layers (the paper calls full-resolution atrous computation too costly and adopts a hybrid); parameters depend on the fc6/ASPP head (DeepLab-LargeFOV: 20.5M vs 134.3M for the direct VGG-16 adaptation, Table 1). Inference: 8 FPS on NVIDIA Titan X for the DCNN alone; dense CRF post-processing adds approximately 0.5 s on CPU per VOC image (§1).
 
 # Implementations
 
@@ -141,15 +141,15 @@ Official Caffe v2 release on Bitbucket; the most widely used PyTorch reimplement
 
 **Strengths.**
 
-- 79.7% PASCAL VOC 2012 test mIoU with ResNet-101 backbone, ASPP-L head, MS-COCO pre-training, multi-scale input, and dense CRF — Table V; multi-year SOTA on the VOC leaderboard.
-- 45.7% PASCAL-Context test mIoU on a 60-class dataset — Table VI; outperforms FCN and other contemporary methods at publication.
-- Atrous convolution is parameter-free relative to the standard convolution it replaces and FLOPs-equivalent — a direct consequence of the Eq. 1 reformulation.
+- 79.7% PASCAL VOC 2012 test mIoU with ResNet-101 backbone, ASPP-L head, MS-COCO pre-training, multi-scale input, and dense CRF — Table V; top of the PASCAL VOC 2012 leaderboard at publication (§4.1).
+- 45.7% PASCAL-Context mIoU on a 60-class labelling — Table VI; outperforms FCN and other contemporary methods at publication.
+- Atrous convolution adds no parameters and no per-position operations relative to the standard convolution it replaces — a direct consequence of the Eq. 1 reformulation.
 - Dense CRF post-processing tightens object boundaries that the CNN over-smooths — applied on top of the DCNN unary potentials at inference time and cross-validated against a fixed network on 100 VOC val images (§4.1.1).
 
 **Limitations.**
 
-- **Thin elongated structures** (poles, branches, plant stems): the output-stride-8 backbone over-smooths these, and the dense CRF cannot fully recover them when bilateral bandwidths are tuned for typical object scales.
-- **Instance-level distinctions impossible**: semantic segmentation only — two adjacent same-class instances (touching persons, adjacent dogs) cannot be separated; switch to Mask R-CNN or Panoptic FPN for instance or panoptic segmentation.
+- **Delicate structures** (e.g. bicycle and chair parts; §4.5): the DCNN unary term is not confident enough there, and the dense CRF cannot recover them. The authors suggest an encoder-decoder structure as a possible remedy.
+- **Instance-level distinctions impossible**: semantic segmentation only — two adjacent same-class instances cannot be separated.
 - **Decoupled CRF and DCNN training**: CRF parameters are cross-validated against a fixed DCNN on 100 VOC val images; end-to-end joint training of unary and pairwise terms is left to contemporaneous work (CRF-as-RNN).
 - **Caffe-only official build**: the paper authors' Bitbucket release (BSD-2-Clause) is a Caffe fork; modern users typically run the `kazuto1011/deeplab-pytorch` MIT-licensed community port for PyTorch integration. Both licenses are permissive — this is a portability caveat, not a license restriction.
 

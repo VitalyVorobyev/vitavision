@@ -500,7 +500,7 @@ export const contentGraph: ContentGraph = {
       "slug": "deeplab-semantic-segmentation",
       "type": "model",
       "title": "DeepLab",
-      "summary": "Dense semantic segmentation by repurposing an ImageNet classifier with atrous (dilated) convolution to preserve spatial resolution, an Atrous Spatial Pyramid Pooling head for multi-scale context, and a fully-connected CRF post-processor for boundary refinement — multi-year state of the art on PASCAL VOC 2012.",
+      "summary": "Dense semantic segmentation by repurposing an ImageNet classifier with atrous (dilated) convolution to preserve spatial resolution, an Atrous Spatial Pyramid Pooling head for multi-scale context, and a fully-connected CRF post-processor for boundary refinement — state of the art on PASCAL VOC 2012 at publication (79.7% test mIoU).",
       "path": "/atlas/deeplab-semantic-segmentation",
       "draft": false
     },
@@ -612,7 +612,7 @@ export const contentGraph: ContentGraph = {
       "slug": "fcn-semantic-segmentation",
       "type": "model",
       "title": "FCN: Fully Convolutional Networks",
-      "summary": "Encoder-decoder CNN for dense pixel-wise classification — converts ImageNet classifiers into fully convolutional networks via 1×1-conv reinterpretation, then upsamples via learnable bilinear-initialised deconvolution with skip connections from earlier pooling stages.",
+      "summary": "Encoder-decoder CNN for dense pixel-wise classification — converts ImageNet classifiers into fully convolutional networks via convolutionalisation of the fully-connected layers (fc6 → 7×7 conv, fc7 → 1×1 conv), then upsamples via learnable bilinear-initialised deconvolution with skip connections from earlier pooling stages.",
       "path": "/atlas/fcn-semantic-segmentation",
       "draft": false
     },
@@ -740,7 +740,7 @@ export const contentGraph: ContentGraph = {
       "slug": "mobilesam",
       "type": "model",
       "title": "MobileSAM",
-      "summary": "Lightweight SAM family — replaces SAM's heavy ViT-H image encoder (632M params, ~452 ms on a single GPU) with a distilled TinyViT encoder (5.78M params, ~8 ms), keeping SAM's prompt encoder + mask decoder frozen and unchanged; MobileSAMv2 adds an object-aware prompt sampler (YOLOv8-style detector → bounding-box prompts) that replaces SAM's 32×32 grid-prompt + NMS pipeline for the Segment-Everything task, cutting end-to-end latency from ≈1616 ms to ≈97 ms (>16×) at equivalent mask quality.",
+      "summary": "Lightweight SAM family — replaces SAM's heavy ViT-H image encoder (632M params, ~452 ms on a single GPU) with a distilled TinyViT encoder (5.78M params, ~8 ms), keeping SAM's prompt encoder + mask decoder frozen and unchanged; MobileSAMv2 adds an object-aware prompt sampler (YOLOv8-style detector → bounding-box prompts) that replaces SAM's 32×32 grid-prompt + NMS pipeline for the Segment-Everything task, cutting the prompt-encoding + mask-decoding stage of Segment-Everything from ≈1616 ms to ≈97 ms (≥16×, image encoder excluded) at equivalent mask AR.",
       "path": "/atlas/mobilesam",
       "draft": false
     },
@@ -788,7 +788,7 @@ export const contentGraph: ContentGraph = {
       "slug": "ritm-interactive-segmentation",
       "type": "model",
       "title": "RITM",
-      "summary": "Feedforward click-based interactive segmentation: HRNet+OCR encoder-decoder taking RGB + positive/negative disk-encoded clicks + previous mask, trained with iterative click simulation and Normalized Focal Loss on COCO+LVIS — sets a new state of the art without inference-time backward passes.",
+      "summary": "Feedforward click-based interactive segmentation: HRNet+OCR model taking RGB + positive/negative disk-encoded clicks + previous mask, trained with iterative click simulation and Normalized Focal Loss on COCO+LVIS — sets a new state of the art without inference-time backward passes.",
       "path": "/atlas/ritm-interactive-segmentation",
       "draft": false
     },
@@ -2734,7 +2734,7 @@ export const contentGraph: ContentGraph = {
           "type": "feeds_into",
           "target": "mask-rcnn",
           "confidence": "high",
-          "caution": "Mask R-CNN adopts FCN's per-pixel binary prediction for the mask branch inside an instance-segmentation pipeline; mask branch is decoupled from class prediction."
+          "caution": "Mask R-CNN's mask branch is a small FCN applied per RoI, but replaces FCN's per-pixel softmax with per-class binary sigmoid masks decoupled from classification."
         },
         {
           "type": "feeds_into",
@@ -2792,7 +2792,7 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "sam",
           "confidence": "medium",
-          "caution": "Opposite design points: SAM is a heavy promptable foundation model, zero-shot but no preexisting-mask refinement; FocalClick is small and specialised, with native mask correction but no zero-shot.",
+          "caution": "SAM is a general promptable model; FocalClick is a dedicated click-based segmenter with local zoom-in refinement that yields crisper boundaries and explicit mask correction.",
           "mirrored": true
         }
       ]
@@ -2972,7 +2972,7 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "mask2former",
           "confidence": "high",
-          "caution": "Mask R-CNN is the dominant per-RoI proposal-then-segment baseline; Mask2Former reframes it as mask classification + set prediction, unifying semantic, instance, and panoptic in one architecture.",
+          "caution": "Mask R-CNN predicts masks from detected boxes; Mask2Former predicts them from learned queries with set-prediction loss, one architecture for semantic, instance and panoptic.",
           "mirrored": true
         }
       ]
@@ -2988,13 +2988,13 @@ export const contentGraph: ContentGraph = {
           "type": "feeds_into",
           "target": "sam",
           "confidence": "high",
-          "caution": "SAM v1's mask decoder cites MaskFormer (Mask2Former's direct precursor) as an inspiration; SAM 3's mask head is adapted from MaskFormer/Mask2Former."
+          "caution": "SAM's mask decoder is inspired by MaskFormer (v1 of this family) and DETR; Mask2Former itself is not named as a component."
         },
         {
           "type": "compared_with",
           "target": "mask-rcnn",
           "confidence": "high",
-          "caution": "Mask R-CNN is the dominant per-RoI proposal-then-segment baseline; Mask2Former reframes it as mask classification + set prediction, unifying semantic, instance, and panoptic in one architecture."
+          "caution": "Mask R-CNN predicts masks from detected boxes; Mask2Former predicts them from learned queries with set-prediction loss, one architecture for semantic, instance and panoptic."
         },
         {
           "type": "compared_with",
@@ -3298,7 +3298,7 @@ export const contentGraph: ContentGraph = {
           "type": "extended_by",
           "target": "focalclick",
           "confidence": "high",
-          "caution": "FocalClick adds Focus View + Progressive Merge for CPU-feasible mask correction; RITM remains the foundational feedforward click-based reference."
+          "caution": "FocalClick adds Focus Crop + Progressive Merge for CPU-feasible mask correction; RITM remains the foundational feedforward click-based reference."
         },
         {
           "type": "compared_with",
@@ -3341,7 +3341,7 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "focalclick",
           "confidence": "medium",
-          "caution": "Opposite design points: SAM is a heavy promptable foundation model, zero-shot but no preexisting-mask refinement; FocalClick is small and specialised, with native mask correction but no zero-shot."
+          "caution": "SAM is a general promptable model; FocalClick is a dedicated click-based segmenter with local zoom-in refinement that yields crisper boundaries and explicit mask correction."
         },
         {
           "type": "extended_by",
@@ -4897,7 +4897,7 @@ export const contentGraph: ContentGraph = {
         {
           "slug": "ritm-interactive-segmentation",
           "confidence": "high",
-          "caution": "FocalClick adds Focus View + Progressive Merge for CPU-feasible mask correction; RITM remains the foundational feedforward click-based reference."
+          "caution": "FocalClick adds Focus Crop + Progressive Merge for CPU-feasible mask correction; RITM remains the foundational feedforward click-based reference."
         }
       ],
       "fedBy": [
@@ -4986,7 +4986,7 @@ export const contentGraph: ContentGraph = {
         {
           "slug": "fcn-semantic-segmentation",
           "confidence": "high",
-          "caution": "Mask R-CNN adopts FCN's per-pixel binary prediction for the mask branch inside an instance-segmentation pipeline; mask branch is decoupled from class prediction."
+          "caution": "Mask R-CNN's mask branch is a small FCN applied per RoI, but replaces FCN's per-pixel softmax with per-class binary sigmoid masks decoupled from classification."
         },
         {
           "slug": "fpn",
@@ -5210,7 +5210,7 @@ export const contentGraph: ContentGraph = {
         {
           "slug": "mask2former",
           "confidence": "high",
-          "caution": "SAM v1's mask decoder cites MaskFormer (Mask2Former's direct precursor) as an inspiration; SAM 3's mask head is adapted from MaskFormer/Mask2Former."
+          "caution": "SAM's mask decoder is inspired by MaskFormer (v1 of this family) and DETR; Mask2Former itself is not named as a component."
         },
         {
           "slug": "vit",

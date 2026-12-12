@@ -28,7 +28,7 @@ relations:
   - type: compared_with
     target: focalclick
     confidence: medium
-    caution: "Opposite design points: SAM is a heavy promptable foundation model, zero-shot but no preexisting-mask refinement; FocalClick is small and specialised, with native mask correction but no zero-shot."
+    caution: "SAM is a general promptable model; FocalClick is a dedicated click-based segmenter with local zoom-in refinement that yields crisper boundaries and explicit mask correction."
   - type: extended_by
     target: mobilesam
     confidence: high
@@ -58,11 +58,10 @@ sources:
     maps + object pointer vectors; (3) SAM-v1-compatible prompt encoder +
     mask decoder (minor modifications); (4) memory encoder that converts
     predicted mask + image embedding into a compact spatial memory
-    entry. Streaming/causal: frame t uses only frames ≤ t. SA-V dataset
+    entry. Streaming: frames are processed one at a time; the memory holds past frames plus any prompted frames, which may lie in the future. SA-V dataset
     — 50.9K videos, 642.6K masklets, 35.5M masks (53× scale-up vs prior
     largest video annotation set). Image-segmentation 6× faster than SAM
-    v1: Hiera-B+ 130.1 FPS vs SAM ViT-H 21.7 FPS (Table 15). MOSE J&F
-    60.3 vs 47.9 baseline (+12.4).
+    v1: Hiera-B+ 130.1 FPS vs SAM ViT-H 21.7 FPS (Table 15).
 
     SAM 3 (carion2025-sam3): introduces **Promptable Concept Segmentation
     (PCS)** — given an image/video and a *concept* (free-form noun
@@ -99,7 +98,7 @@ draft: false
 
 # Motivation
 
-Segment Anything (SAM) is a promptable segmentation foundation model family that accepts an image or video together with a prompt and returns binary instance masks. In SAM v1 and v2 the prompt specifies a single object — as one or more foreground/background clicks, an axis-aligned bounding box, a rough mask, or free-form text — and the model returns up to three candidate masks with associated IoU confidence scores. SAM v2 extends v1 to video: given prompts on any frame it tracks the object forward and backward through the clip using a streaming causal memory bank. SAM v3 introduces a qualitatively different prompt type — a *concept*, expressed as a free-form noun phrase (e.g., "striped cat") or a set of image exemplars — and shifts the output from one object per prompt to *all instances* matching the concept across every frame. This progression from single-object-per-prompt (Promptable Visual Segmentation, PVS) to all-instances-per-concept (Promptable Concept Segmentation, PCS) is a paradigm shift: where v1 and v2 are class-agnostic interactive tools, v3 is an open-vocabulary enumerator. All three variants stand in contrast to fully-supervised closed-vocabulary segmenters such as the Mask R-CNN family, which require category-label supervision, and to classical interactive methods such as GrabCut and graph-cut, which operate on hand-crafted energy functions without learned priors.
+Segment Anything (SAM) is a promptable segmentation foundation model family that accepts an image or video together with a prompt and returns binary instance masks. In SAM v1 and v2 the prompt specifies a single object — as one or more foreground/background clicks, an axis-aligned bounding box, a rough mask, or (in SAM v1 only, exploratory) free-form text — and the model returns up to three candidate masks with associated IoU confidence scores. SAM v2 extends v1 to video: given prompts on any frame it tracks the object forward and backward through the clip using a streaming memory bank. SAM v3 introduces a qualitatively different prompt type — a *concept*, expressed as a free-form noun phrase (e.g., "striped cat") or a set of image exemplars — and shifts the output from one object per prompt to *all instances* matching the concept across every frame. This progression from single-object-per-prompt (Promptable Visual Segmentation, PVS) to all-instances-per-concept (Promptable Concept Segmentation, PCS) is a paradigm shift: where v1 and v2 are class-agnostic interactive tools, v3 is an open-vocabulary enumerator. All three variants stand in contrast to fully-supervised closed-vocabulary segmenters such as the Mask R-CNN family, which require category-label supervision, and to classical interactive methods such as GrabCut and graph-cut, which operate on hand-crafted energy functions without learned priors.
 
 # Architecture
 
@@ -149,13 +148,13 @@ class TwoWayAttention(nn.Module):
         return image_embed, tokens
 ```
 
-SAM v2 wraps this block inside the memory attention stack: each of the $L$ memory attention blocks first runs self-attention on current-frame tokens, then cross-attends to the memory bank (spatial frame memories and object pointer vectors), before passing tokens to the prompt encoder and the two-way decoder. SAM v3 extends this further with the presence token, which adds a global concept-recognition query that cross-attends to the concept encoder's fused text-and-exemplar tokens before the two-way decoder computes per-instance proposals.
+SAM 2 places the memory attention stack before this block: $L$ blocks condition the frame embedding on the memory bank (spatial frame memories and object pointer vectors), and the conditioned embedding then enters the two-way mask decoder together with the prompt tokens. SAM 3 adds the presence token to its separate DETR-style detector decoder, alongside the object queries; the two-way block remains the tracker's mask decoder.
 
 **Training.** Training data and objectives differ across variants.
 
-- *v1:* SA-1B — 1.1 B masks on 11 M licensed images (400× more masks than Open Images, approximately 100 masks per image on average). Loss: linear combination of focal loss and dice loss applied to the minimum-loss mask of the 3 predictions; IoU head trained with MSE between predicted and true IoU. Training simulates an interactive loop with 11 rounds of random prompt sampling per mask. Data collected via a three-stage human-in-the-loop engine: Stage 1 (assisted-manual, 4.3 M masks from 120k images, annotation time reduced from 34 s to 14 s/mask), Stage 2 (semi-automatic, 10.2 M masks from 300k images), Stage 3 (fully automatic, 32×32 grid of point prompts per image with stability filter at $\delta = 0.5$; 99.1% of SA-1B's 1.1 B masks generated automatically).
+- *v1:* SA-1B — 1.1 B masks on 11 M licensed images (400× more masks than Open Images, approximately 100 masks per image on average). Loss: linear combination of focal loss and dice loss applied to the minimum-loss mask of the 3 predictions; IoU head trained with MSE between predicted and true IoU. Training simulates an interactive loop with 11 rounds of random prompt sampling per mask. Data collected via a three-stage human-in-the-loop engine: Stage 1 (assisted-manual, 4.3 M masks from 120k images, annotation time reduced from 34 s to 14 s/mask), Stage 2 (semi-automatic, an additional 5.9 M masks from 180k images; 10.2 M cumulative), Stage 3 (fully automatic, 32×32 grid of point prompts per image with stability filter (thresholding the probability map at $0.5-\delta$ and $0.5+\delta$ must give similar masks); 99.1% of SA-1B's 1.1 B masks generated automatically).
 
-- *v2:* SA-V — 50.9K videos, 642.6K masklets, 35.5 M masks total (53× more masks than any prior video object segmentation dataset). Same focal + dice + MSE recipe extended to video. Training uses 8-frame subsequences with up to 2 frames randomly selected for interactive prompting; initial prompts sampled as ground-truth mask ($p = 0.5$), single positive click ($p = 0.25$), or bounding box ($p = 0.25$). The data engine reduced annotation time from 37.8 s/frame (Phase 1, SAM per frame) to 4.5 s/frame (Phase 3, SAM 2 fully in the loop) — an 8.4× speedup.
+- *v2:* SA-V — 50.9K videos, 642.6K masklets, 35.5 M masks total (53× more masks than any prior video object segmentation dataset). Focal + dice for masks, an $\ell_1$ (MAE) loss for IoU prediction, and cross-entropy for the object-presence head (weights 20:1:1:1). Training uses 8-frame subsequences with up to 2 frames randomly selected for interactive prompting; initial prompts sampled as ground-truth mask ($p = 0.5$), single positive click ($p = 0.25$), or bounding box ($p = 0.25$). The data engine reduced annotation time from 37.8 s/frame (Phase 1, SAM per frame) to 4.5 s/frame (Phase 3, SAM 2 fully in the loop) — an 8.4× speedup.
 
 - *v3:* SA-Co — 5.2 M images, 4 M unique noun phrases, 52 M masks (SA-Co/HQ, Phase 1–4 combined), plus SA-Co/SYN (38 M unique noun phrases, 1.4 B synthetic masks) and SA-Co/VIDEO (52.5K videos, 24.8K unique noun phrases, 134K video–NP pairs). Four training stages: PE pre-training, detector pre-training, detector fine-tuning with hard-negative noun phrases, tracker training on frozen PE. The data engine uses Llama 3.2 AI verifiers that approximately double annotation throughput versus human-only annotation.
 
@@ -163,7 +162,7 @@ SAM v2 wraps this block inside the memory attention stack: each of the $L$ memor
 Given an image or short video $I$ (up to 30 s) and a concept prompt $c$ — a simple noun phrase, a set of positive/negative image exemplars, or both — return the set of all binary instance masks $\{M_i\}$ corresponding to instances of $c$ in every frame of $I$, each with a confidence score. Distinct from Promptable Visual Segmentation (PVS), which returns one object per prompt.
 :::
 
-**Complexity.** The prompt encoder and mask decoder run in approximately 50 ms on CPU in a browser (with a precomputed v1 image embedding). For image segmentation throughput, SAM v2 with Hiera-B+ reaches 130.1 FPS versus SAM v1 ViT-H at 21.7 FPS (approximately 6× faster); SAM v2 Hiera-L reaches 61.4 FPS (approximately 3.4× faster than ViT-H). SAM v3 processes a single image with 100+ objects in approximately 30 ms on an H200; near-real-time video segmentation is practical for approximately 5 concurrent objects.
+**Complexity.** The prompt encoder and mask decoder run in approximately 50 ms on CPU in a browser (with a precomputed v1 image embedding). For image segmentation throughput, SAM v2 with Hiera-B+ reaches 130.1 FPS versus SAM v1 ViT-H at 21.7 FPS (approximately 6× faster); SAM v2 Hiera-L reaches 61.4 FPS (approximately 2.8× faster than ViT-H, 61.4 vs 21.7 FPS, Table 15). SAM v3 processes a single image with 100+ objects in approximately 30 ms on an H200; near-real-time video segmentation is practical for approximately 5 concurrent objects.
 
 # Implementations
 
@@ -173,8 +172,8 @@ Three official PyTorch repositories from Meta FAIR — `segment-anything` (v1), 
 
 **Novelty.**
 
-- *v1:* Establishes **promptable segmentation as a foundation-model paradigm**, decoupling a heavy amortised image encoder from a cheap prompt-conditioned decoder to enable sub-50 ms in-browser interaction. SA-1B (1.1 B masks, three-stage data engine) is itself a substantive data contribution — the first segmentation dataset at this scale.
-- *v2:* Introduces a **streaming memory module** (FIFO spatial feature bank + object pointer vectors + temporal position embeddings) that extends promptable segmentation from images to videos with causal online inference. Establishes interactive video object segmentation as a capability for foundation models.
+- *v1:* Establishes **promptable segmentation as a foundation-model paradigm**, decoupling a heavy amortised image encoder from a cheap prompt-conditioned decoder to enable ~50 ms in-browser interaction. SA-1B (1.1 B masks, three-stage data engine) is itself a substantive data contribution — the first segmentation dataset at this scale.
+- *v2:* Introduces a **streaming memory module** (FIFO spatial feature bank + object pointer vectors + temporal position embeddings) that extends promptable segmentation from images to videos with streaming online inference. Establishes interactive video object segmentation as a capability for foundation models.
 - *v3:* Introduces **Promptable Concept Segmentation (PCS)** — a paradigm shift from single-object-per-prompt to all-instances-per-concept. The **presence token** is the key architectural novelty: a global learned query that decouples concept recognition ($p(\text{NP present})$) from per-instance localisation, enabling hard-negative phrase suppression. SA-Co (52 M masks + 1.4 B synthetic, Wikidata-grounded ontology with 22.4 M nodes) is a substantive data contribution.
 
 **Strengths.**
@@ -184,14 +183,14 @@ Three official PyTorch repositories from Meta FAIR — `segment-anything` (v1), 
 - Video PVS: SAM v3 MOSEv2 J&F 60.3 versus SAM 2.1-L 47.9 (+12.4 absolute points); DAVIS17 J&F 92.2 versus 90.7.
 - Open-vocabulary instance segmentation: SAM v3 LVIS zero-shot mask AP 48.5 versus prior best (DINO-X) 38.5 (+10 absolute points).
 - Concept segmentation: SAM v3 SA-Co/Gold cgF1 54.1 — approximately 2.2× stronger than the best baseline (OWLv2 24.6) and 74% of human-level performance (human 72.8).
-- 1-exemplar few-shot: SAM v3 COCO AP+ 76.8 versus T-Rex2 58.5 (+18.3 absolute points); ODinW AP+ 82.2 versus 61.8 (+20.5).
+- 1-exemplar few-shot: SAM v3 COCO AP+ 76.8 versus T-Rex2 58.5 (+18.3 absolute points); ODinW AP+ 82.2 versus 61.8 (+20.4).
 
 **Limitations.**
 
-- *v1:* Text prompting is exploratory and substantially weaker than geometric prompts; failures require a fallback point click to recover. Fine-structure boundaries (cables, hair, tendrils at ViT-H's 16 px patch scale) are a known limitation acknowledged in the paper.
-- *v2:* Causal streaming inference means the model cannot look ahead; after a long occlusion or shot change, the FIFO memory window no longer holds useful frames and re-prompting is required. Multiple objects are processed independently without inter-object communication, limiting consistency and efficiency in crowded scenes.
-- *v3:* **License restriction** — SAM 3 is released under a custom "SAM License" (Meta community licence, `LicenseRef-SAM-License`), not Apache-2.0. Production or commercial pipelines built on v3 must review the SAM License terms before redistribution; this is a concrete blocker for a drop-in replacement of v1/v2 in Apache-licensed projects.
-- Foundation-model compute cost: the ViT-H (v1) and Hiera-L (v2/v3) encoders are impractical for mobile or edge deployments; lightweight derivatives (MobileSAM family) exist for that regime but are not covered by this page.
+- *v1:* Text prompting is exploratory and not entirely robust; failures require a fallback point click to recover. Fine structures and boundary crispness are a known limitation acknowledged in the paper (§7); dedicated interactive segmenters are expected to outperform SAM when many points are provided, and SAM is not real-time end-to-end with the ViT-H encoder.
+- *v2:* Multiple objects are processed independently without inter-object communication, limiting consistency and efficiency in crowded scenes.
+- *v3:* Restricted to simple noun phrases; long referring expressions or reasoning queries need an MLLM wrapper (SAM 3 Agent). **License restriction** — SAM 3 is released under a custom "SAM License" (Meta community licence, `LicenseRef-SAM-License`), not Apache-2.0. Production or commercial pipelines built on v3 must review the SAM License terms before redistribution; this is a concrete blocker for a drop-in replacement of v1/v2 in Apache-licensed projects.
+- Foundation-model compute cost: the ViT-H (v1), Hiera (v2) and PE L+ (v3) encoders are impractical for mobile or edge deployments; lightweight derivatives (MobileSAM family) exist for that regime but are not covered by this page.
 
 # References
 

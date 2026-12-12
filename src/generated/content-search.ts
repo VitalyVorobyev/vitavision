@@ -1171,7 +1171,7 @@ export const searchRecords: SearchRecord[] = [
       "C. Peng",
       "C. Gao",
       "G. Yu",
-      "S. Nong"
+      "N. Sang"
     ],
     "venue": "ECCV 2018 (arXiv 2018)"
   },
@@ -1249,7 +1249,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/atlas/deeplab-semantic-segmentation",
     "type": "model",
     "title": "DeepLab",
-    "summary": "Dense semantic segmentation by repurposing an ImageNet classifier with atrous (dilated) convolution to preserve spatial resolution, an Atrous Spatial Pyramid Pooling head for multi-scale context, and a fully-connected CRF post-processor for boundary refinement — multi-year state of the art on PASCAL VOC 2012.",
+    "summary": "Dense semantic segmentation by repurposing an ImageNet classifier with atrous (dilated) convolution to preserve spatial resolution, an Atrous Spatial Pyramid Pooling head for multi-scale context, and a fully-connected CRF post-processor for boundary refinement — state of the art on PASCAL VOC 2012 at publication (79.7% test mIoU).",
     "tags": [
       "dense-prediction",
       "deep-learning"
@@ -1595,7 +1595,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/atlas/fcn-semantic-segmentation",
     "type": "model",
     "title": "FCN: Fully Convolutional Networks",
-    "summary": "Encoder-decoder CNN for dense pixel-wise classification — converts ImageNet classifiers into fully convolutional networks via 1×1-conv reinterpretation, then upsamples via learnable bilinear-initialised deconvolution with skip connections from earlier pooling stages.",
+    "summary": "Encoder-decoder CNN for dense pixel-wise classification — converts ImageNet classifiers into fully convolutional networks via convolutionalisation of the fully-connected layers (fc6 → 7×7 conv, fc7 → 1×1 conv), then upsamples via learnable bilinear-initialised deconvolution with skip connections from earlier pooling stages.",
     "tags": [
       "dense-prediction",
       "deep-learning"
@@ -1943,7 +1943,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/atlas/mobilesam",
     "type": "model",
     "title": "MobileSAM",
-    "summary": "Lightweight SAM family — replaces SAM's heavy ViT-H image encoder (632M params, ~452 ms on a single GPU) with a distilled TinyViT encoder (5.78M params, ~8 ms), keeping SAM's prompt encoder + mask decoder frozen and unchanged; MobileSAMv2 adds an object-aware prompt sampler (YOLOv8-style detector → bounding-box prompts) that replaces SAM's 32×32 grid-prompt + NMS pipeline for the Segment-Everything task, cutting end-to-end latency from ≈1616 ms to ≈97 ms (>16×) at equivalent mask quality.",
+    "summary": "Lightweight SAM family — replaces SAM's heavy ViT-H image encoder (632M params, ~452 ms on a single GPU) with a distilled TinyViT encoder (5.78M params, ~8 ms), keeping SAM's prompt encoder + mask decoder frozen and unchanged; MobileSAMv2 adds an object-aware prompt sampler (YOLOv8-style detector → bounding-box prompts) that replaces SAM's 32×32 grid-prompt + NMS pipeline for the Segment-Everything task, cutting the prompt-encoding + mask-decoding stage of Segment-Everything from ≈1616 ms to ≈97 ms (≥16×, image encoder excluded) at equivalent mask AR.",
     "tags": [
       "deep-learning",
       "dense-prediction",
@@ -2070,7 +2070,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/atlas/ritm-interactive-segmentation",
     "type": "model",
     "title": "RITM",
-    "summary": "Feedforward click-based interactive segmentation: HRNet+OCR encoder-decoder taking RGB + positive/negative disk-encoded clicks + previous mask, trained with iterative click simulation and Normalized Focal Loss on COCO+LVIS — sets a new state of the art without inference-time backward passes.",
+    "summary": "Feedforward click-based interactive segmentation: HRNet+OCR model taking RGB + positive/negative disk-encoded clicks + previous mask, trained with iterative click simulation and Normalized Focal Loss on COCO+LVIS — sets a new state of the art without inference-time backward passes.",
     "tags": [
       "deep-learning",
       "dense-prediction"
@@ -10039,7 +10039,7 @@ export const searchRecords: SearchRecord[] = [
       "C. Peng",
       "C. Gao",
       "G. Yu",
-      "S. Nong"
+      "N. Sang"
     ],
     "venue": "ECCV 2018 (arXiv 2018)"
   },
@@ -10059,7 +10059,7 @@ export const searchRecords: SearchRecord[] = [
       "J. Wang",
       "G. Yu",
       "C. Shen",
-      "S. Nong"
+      "N. Sang"
     ],
     "venue": "IJCV 2021 (arXiv 2020)"
   },

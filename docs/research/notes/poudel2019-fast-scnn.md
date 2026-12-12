@@ -21,9 +21,9 @@ The LtD module consists of exactly three stride-2 layers: one regular Conv2d (3�
 
 The **Global Feature Extractor** (GFE) takes the 1/8-resolution LtD output and applies nine MobileNetV2 inverted-residual bottleneck blocks arranged in three groups (expansion factor t=6 throughout): 3 blocks at 64→64 ch with initial stride 2 (output 1/16), 3 blocks at 64→96 ch with initial stride 2 (output 1/32), 3 blocks at 96→128 ch with stride 1 (stays at 1/32). A Pyramid Pooling Module (PPM) is appended at the end to aggregate multi-scale context. The GFE therefore operates at much lower resolution than the LtD skip path.
 
-The **Feature Fusion Module** (FFM) merges the high-resolution skip from LtD and the upsampled GFE output. On the lower-resolution (GFE) branch: bilinear upsample ×4 to align with the LtD resolution, then dilated depthwise conv (3×3, dilation = upsample factor, stride 1) with nonlinearity f, then pointwise conv (no nonlinearity). On the skip (LtD) branch: pointwise conv (no nonlinearity). Both branches are added, then a final nonlinearity f is applied. The result stays at 1/8 input resolution with 128 channels.
+The **Feature Fusion Module** (FFM) merges the high-resolution skip from LtD and the upsampled GFE output. On the lower-resolution (GFE) branch: upsample ×4 to align with the LtD resolution, then dilated depthwise conv (3×3, dilation = upsample factor, stride 1) with nonlinearity f, then pointwise conv (no nonlinearity). On the skip (LtD) branch: pointwise conv (no nonlinearity). Both branches are added, then a final nonlinearity f is applied. The result stays at 1/8 input resolution with 128 channels.
 
-The **Classifier** applies two DSConvs (128 ch) followed by a pointwise Conv2d projecting to 19 classes, then bilinear upsample ×8 back to full resolution. Softmax is used at training time; argmax (Fast-SCNN cls) may be substituted at inference for speed, since both are monotonically increasing.
+The **Classifier** applies two DSConvs (128 ch) followed by a pointwise Conv2d projecting to 19 classes, then upsample ×8 back to full resolution. Softmax is used at training time; argmax (Fast-SCNN cls) may be substituted at inference for speed, since both are monotonically increasing.
 
 # Claimed contributions
 
@@ -44,7 +44,7 @@ The **Classifier** applies two DSConvs (128 ch) followed by a pointwise Conv2d p
 
 - **Object boundaries at small-scale**: zeroing the skip connection reduces val mIoU by ~5 pp and qualitatively degrades boundary sharpness and small-object recall (Figure 3, § 4.2). The LtD skip is the primary mechanism for boundary recovery; if it is removed or too heavily regularized, fine boundary detail is lost.
 - **Small objects and fine structures**: the global feature extractor operates at 1/32 resolution; objects smaller than roughly 32×32 px in the input may be lost in the GFE and can only be recovered through the skip. This is inherent to the architecture's depth–speed trade-off.
-- **Quarter-resolution input degradation**: at 256×512 input, mIoU drops to 51.9% (from 68.0% at full resolution), a 16 pp gap (Table 7, § 4.4). The architecture handles reduced resolution without retraining, but accuracy loss is substantial.
+- **Quarter-resolution input degradation**: at 256×512 input, mIoU drops to 51.9% (from 68.0% at full resolution), a 16 pp gap (Table 7, § 4.4). The architecture handles reduced resolution without network modification, but accuracy loss is substantial.
 - **Domain shift**: no coarse Cityscapes pre-training or ImageNet pre-training significantly helps (≤+0.6 pp, Table 6, § 4.3); this also implies that for a new target domain the model will need full fine-tuning rather than just classifier replacement.
 - **Context at very low resolution**: GFE bottleneck blocks operate at 1/32 of input, so very large-scale context relationships (scene-level layout across the full 2048 px width) are only approximately captured through the PPM pooling.
 
@@ -52,11 +52,11 @@ The **Classifier** applies two DSConvs (128 ch) followed by a pointwise Conv2d p
 
 - **Batch normalization**: All activations pass through BN before the nonlinearity (§ 4.1). Depthwise layers skip ℓ₂ regularization (following MobileNetV2); other layers use ℓ₂ = 0.00004 (§ 4.1). Omitting BN or wrong decay on non-depthwise layers will measurably degrade accuracy.
 - **Learning rate schedule**: poly schedule, base lr = 0.045, power = 0.9 (§ 4.1). The exponent is sensitive; the paper found this schedule with SGD momentum = 0.9 and batch size = 12. Deviating significantly (e.g., Adam without schedule tuning) may require re-tuning.
-- **Training length**: without pre-training, the model needs ~1,000 epochs on Cityscapes to converge to its full accuracy; the pre-trained version reaches comparable accuracy by ~400 epochs (Figure 4, § 4.3). Training fewer epochs from scratch leaves 1–2 pp on the table.
+- **Training length**: without pre-training, the model needs ~1,000 epochs on Cityscapes to converge to its full accuracy; the pre-trained version performs better for early epochs, up to ~400 epochs (Figure 4, § 4.3). Training fewer epochs from scratch leaves 1–2 pp on the table.
 - **Auxiliary losses**: auxiliary cross-entropy heads at the end of LtD and GFE with weight 0.4 are beneficial (§ 4.1). Removing them will degrade training-time gradient signal to the early modules.
 - **ReLU vs ReLU6**: the paper finds ReLU trains slightly faster and yields marginally better accuracy than ReLU6 for this architecture, contrary to MobileNet experience (§ 4.1).
 - **Dropout**: applied only on the final layer before softmax; broader dropout would hurt the already-low-capacity model.
-- **Input resolution**: FPS scales super-linearly — 123.5 fps (1024×2048), 285.8 fps (512×1024), 485.4 fps (256×512) — because the GFE operates at 1/32 of input, so halving input resolution shrinks the most expensive convolutions by 4× (Table 7, § 4.4).
+- **Input resolution**: FPS rises sub-linearly as the input shrinks — 123.5 fps (1024×2048), 285.8 fps (512×1024), 485.4 fps (256×512); 4× fewer pixels gives ×2.3 then ×1.7 (Table 7, § 4.4).
 
 # Applicability
 
@@ -93,11 +93,11 @@ Primary source: this paper (poudel2019-fast-scnn)
 - **Architecture**: four sequential modules.
   - *Learning to Downsample (LtD)*: Conv2d 3×3 stride-2 (32 ch) + DSConv 3×3 stride-2 (48 ch) + DSConv 3×3 stride-2 (64 ch). Output at 1/8 input resolution. Features shared between skip path and GFE.
   - *Global Feature Extractor (GFE)*: nine MobileNetV2 inverted-residual bottleneck blocks (all t=6): 3× (64→64, init stride 2), 3× (64→96, init stride 2), 3× (96→128, stride 1). Followed by a Pyramid Pooling Module. Operates down to 1/32 resolution.
-  - *Feature Fusion Module (FFM)*: bilinear upsample ×4 of GFE + dilated DWConv + 1×1 conv on GFE side; 1×1 conv on LtD skip side; element-wise add + ReLU. Fused at 1/8 resolution, 128 channels.
-  - *Classifier*: 2× DSConv (128 ch) + Conv2d 1×1 (19 ch) + bilinear upsample ×8 to full resolution. Softmax (training) or argmax (inference cls mode).
+  - *Feature Fusion Module (FFM)*: upsample ×4 of GFE + dilated DWConv + 1×1 conv on GFE side; 1×1 conv on LtD skip side; element-wise add + ReLU. Fused at 1/8 resolution, 128 channels.
+  - *Classifier*: 2× DSConv (128 ch) + Conv2d 1×1 (19 ch) + upsample ×8 to full resolution. Softmax (training) or argmax (inference cls mode).
   - Total: 1.11 M parameters.
 - **Implementations**: original TensorFlow implementation by authors (Toshiba Research Europe); PyTorch re-implementations available in community segmentation toolboxes (e.g., pytorch-fast-scnn on GitHub, license varies by fork — verify before use).
-- **Assessment**: 68.0% mIoU at 123.5 fps on Cityscapes test at 1024×2048 on Nvidia Titan Xp (Pascal) (Table 5, §4.2). Roughly 2× faster than BiSeNet with ~3.4 pp lower mIoU. 1.11 M parameters vs BiSeNet's 5.8 M (5× smaller). ImageNet pre-training not necessary (+0.53 pp only, Table 6 §4.3). Degrades to 62.8% mIoU at 285.8 fps (512×1024) and 51.9% at 485.4 fps (256×512) without retraining (Table 7, §4.4). Strongest weakness: small objects and fine boundaries depend critically on the single skip connection.
+- **Assessment**: 68.0% mIoU at 123.5 fps on Cityscapes test at 1024×2048 on Nvidia Titan Xp (Pascal) (Table 5, §4.2). Roughly 2× faster than BiSeNet with ~3.4 pp lower mIoU. 1.11 M parameters vs BiSeNet's 5.8 M (5× smaller). ImageNet pre-training not necessary (+0.53 pp only, Table 6 §4.3). Degrades to 62.8% mIoU at 285.8 fps (512×1024) and 51.9% at 485.4 fps (256×512) without network modification (Table 7, §4.4). Strongest weakness: small objects and fine boundaries depend critically on the single skip connection.
 
 Relations:
 - { type: compared_with, target: bisenet, confidence: high }

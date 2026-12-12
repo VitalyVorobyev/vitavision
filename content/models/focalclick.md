@@ -61,8 +61,10 @@ sources:
     crops, Focus Crop simulated as 0.2–0.5 object-length local crops with
     random 1.1–2.0 expansion.
 
-    DAVIS-585 benchmark construction (Sec. 3.2): 30 videos × 10 frames =
-    300 base masks → 585 corrupted samples after filtering masks < 300 px;
+    DAVIS-585 benchmark construction (Sec. 3.2): 10 frames from each of 30
+    DAVIS validation videos = 300 images, each object annotated separately;
+    masks < 300 px removed, leaving 585 samples, each with a simulated
+    defective initial mask;
     initial-mask IoU ∈ [75%, 85%]; error-type probabilities boundary 0.65,
     external false-positive 0.25, internal true-negative 0.10.
 implementations:
@@ -76,11 +78,11 @@ draft: false
 
 # Motivation
 
-Produce a refined binary foreground mask for a user-selected object from a sequence of positive and negative clicks on an RGB image, with the ability to correct a preexisting mask supplied by an upstream model or manual tool. Input: an $H\times W\times 3$ RGB image together with positive-click binary-disk maps, negative-click binary-disk maps, and an optional prior binary mask — concatenated into a 6-channel tensor (Sec. 3.1). Output: a per-pixel foreground probability map of shape $H\times W$. The defining property is that each click triggers inference on two small local crops only — a Target Crop fed to a lightweight Segmentor and a Focus Crop fed to a Refiner — rather than a full-image forward pass, combined with Progressive Merge compositing that writes only the largest connected update region containing the new click, preserving correctly-segmented parts of any preexisting mask.
+Produce a refined binary foreground mask for a user-selected object from a sequence of positive and negative clicks on an RGB image, with the ability to correct a preexisting mask supplied by an upstream model or manual tool. Input: an $H\times W\times 3$ RGB image together with positive-click binary-disk maps, negative-click binary-disk maps, and an optional prior binary mask; the auxiliary maps pass through two conv layers and are fused with image features after the stem (RITM Conv1S; Sec. 3.1). Output: a per-pixel foreground probability map of shape $H\times W$. The defining property is that each click triggers inference on two small local crops only — a Target Crop fed to a lightweight Segmentor and a Focus Crop fed to a Refiner — rather than a full-image forward pass, combined with Progressive Merge compositing that writes only the largest connected update region containing the new click, preserving correctly-segmented parts of any preexisting mask.
 
 # Architecture
 
-**Family & shape.** Encoder-decoder, two-stage. Input: 6-channel tensor (3-channel RGB + positive-click disk map + negative-click disk map + previous-mask channel). Output: $H\times W$ foreground probability map. Stage 1 is a Segmentor (HRNet-W18s+OCR, HRNet-W32+OCR, SegFormer-B0, or SegFormer-B3) that operates on the Target Crop resized to $128\times 128$ (S1) or $256\times 256$ (S2). Stage 2 is a lightweight Refiner (Xception depthwise convolutions, 0.011–0.025 MB parameters) that operates on a smaller Focus Crop. The canonical configuration is hrnet18s-S2.
+**Family & shape.** Encoder-decoder, two-stage. Input: the RGB image plus three auxiliary maps (positive clicks, negative clicks, previous mask), fused after the stem layers rather than concatenated. Output: $H\times W$ foreground probability map. Stage 1 is a Segmentor (HRNet-W18s+OCR, HRNet-W32+OCR, SegFormer-B0, or SegFormer-B3) that operates on the Target Crop resized to $128\times 128$ (S1) or $256\times 256$ (S2). Stage 2 is a lightweight Refiner (Xception depthwise convolutions, 0.011–0.025 MB parameters) that operates on a smaller Focus Crop. This page uses hrnet18s-S2 as the reference configuration.
 
 **Blocks.** Four sub-operations execute per click (Sec. 3.1).
 
@@ -137,7 +139,7 @@ $$L = L_{\mathrm{bce}} + L_{\mathrm{nfl}} + L_{\mathrm{bnfl}}$$
 
 where $L_{\mathrm{bce}}$ is binary cross-entropy on the boundary head, $L_{\mathrm{nfl}}$ is Normalized Focal Loss on the coarse Segmentor output, and $L_{\mathrm{bnfl}}$ is boundary-weighted NFL on the Refiner output with boundary weight 1.5. Optimizer: Adam ($\beta_1{=}0.9$, $\beta_2{=}0.999$), initial learning rate $5\times10^{-4}$, decayed $\times 0.1$ at epochs 190 and 220, 230 epochs total (1 epoch = 30 000 images), batch size 32, 2×V100, approximately 24 h. Headline results from Table 4 (DAVIS-585, from initial mask): hrnet18s-S1 NoC85=2.72, NoC90=3.82 vs RITM-hrnet18s NoC85=3.71, NoC90=5.96; segformerB3-S2 NoC85=2.00, NoC90=2.76. From Table 2 (standard DAVIS, from scratch, COCO+LVIS): hrnet18s-S2 NoC85=3.90, NoC90=5.25; segformerB3-S2 NoC85=3.61, NoC90=4.90.
 
-**Complexity.** Six variants span a wide compute range (Table 3). hrnet18s-S2: 4.22M Segmentor parameters + 0.011M Refiner parameters, 3.66 G Segmentor FLOPs + 0.16 G Refiner FLOPs, 213 ms Segmentor + 51 ms Refiner on a 2.4 GHz 4-core Intel Core i5 CPU. B0-S1: 0.43 G + 0.17 G FLOPs — 15× lower than the lightest RITM variant (hrnet18s-400, 8.96 G FLOPs). B3-S2 is the heaviest at 12.72 G + 0.20 G FLOPs (634 ms + 72 ms). The Refiner contributes 0.011–0.025M parameters and 0.15–0.20 G FLOPs regardless of Segmentor size.
+**Complexity.** Six variants span a wide compute range (Table 3). hrnet18s-S2: 4.22M Segmentor parameters + 0.011M Refiner parameters, 3.66 G Segmentor FLOPs + 0.16 G Refiner FLOPs, 213 ms Segmentor + 51 ms Refiner on a 2.4 GHz 4-core Intel Core i5 CPU. B0-S1: 0.43 G + 0.17 G FLOPs — 15× lower than the lightest RITM variant (hrnet18s-400, 8.96 G FLOPs). hrnet32-S2 is the heaviest in FLOPs at 16.92 G + 0.20 G (650 ms + 51 ms); B3-S2 has the most parameters (45.6M) and 12.72 G + 0.20 G FLOPs (634 ms + 72 ms). The Refiner contributes 0.011–0.025M parameters and 0.15–0.20 G FLOPs regardless of Segmentor size.
 
 # Implementations
 
@@ -147,26 +149,27 @@ Official Apache-2.0 release `XavierCHEN34/ClickSEG` bundles training, evaluation
 
 **Novelty.**
 
-- Two-stage local inference — Target Crop through Segmentor followed by Focus Crop through Refiner — replaces the whole-image forward pass used on every click by RITM, f-BRS, and CDNet, enabling CPU-feasible per-click latency without accuracy regression.
-- Progressive Merge is the first algorithmic treatment of preexisting-mask preservation in click-based interactive segmentation: a morphological compositing rule that restricts each update to the largest connected change region containing the new click, leaving correctly-segmented pixels unmodified.
-- DAVIS-585 benchmark contribution: 300 base masks expanded to 585 corrupted samples with controlled IoU range (75%–85%) and explicit error-type probabilities (boundary 0.65, external false-positive 0.25, internal true-negative 0.10), filling a gap left by prior from-scratch-only evaluation protocols (Sec. 3.2).
+- Two-stage local inference — Target Crop through Segmentor followed by Focus Crop through Refiner — unlike RITM, f-BRS, and CDNet, which also crop around the target but must keep that crop at full resolution because they predict the final mask on it, downsizes the Target Crop and recovers detail only in a small Focus Crop, enabling CPU-feasible per-click latency at competitive accuracy (some light variants trail RITM from scratch).
+- Introduces the Interactive Mask Correction sub-task (with the DAVIS-585 benchmark) and Progressive Merge as its solution: a morphological compositing rule that restricts each update to the largest connected change region containing the new click, leaving correctly-segmented pixels unmodified.
+- DAVIS-585 benchmark contribution: 300 frames (10 per video from 30 DAVIS validation videos), each object annotated separately, with per-object masks under 300 px removed to give 585 samples, each given a simulated defective initial mask with controlled IoU range (75%–85%) and explicit error-type probabilities (boundary 0.65, external false-positive 0.25, internal true-negative 0.10), filling a gap left by prior from-scratch-only evaluation protocols (Sec. 3.2).
 
 **Strengths.**
 
 - 15× lower FLOPs than the lightest RITM variant at competitive NoC numbers: B0-S1 uses 0.43 + 0.17 G FLOPs vs RITM-hrnet18s-400's 8.96 G (Table 3).
-- Native preexisting-mask correction: hrnet18s-S1 NoC90 drops from 5.25 (from scratch, Table 2) to 3.82 (from initial mask, Table 4), while RITM-hrnet18s NoC90 stays at 5.96 from-initial-mask (Table 4).
+- Native preexisting-mask correction: on DAVIS-585 (Table 4), hrnet18s-S1 NoC90 drops from 8.08 (from scratch) to 3.82 (from initial mask), while RITM-hrnet18s only goes from 7.57 to 5.96.
 - Sub-300 ms per click on a 2.4 GHz 4-core i5 CPU for hrnet18s-S2 — 213 ms Segmentor + 51 ms Refiner (Table 3) — practical for desktop annotation tools without GPU.
-- Drop-in backbone swap: the same two-stage pipeline accommodates HRNet+OCR and SegFormer variants, spanning a 6-point accuracy–latency design space from 0.43 + 0.17 G FLOPs to 12.72 + 0.20 G FLOPs (Table 3).
+- Drop-in backbone swap: the same two-stage pipeline accommodates HRNet+OCR and SegFormer variants, spanning a 6-point accuracy–latency design space from 0.43 + 0.17 G FLOPs to 16.92 + 0.20 G FLOPs (hrnet32-S2; Table 3).
 
 **Limitations.**
 
 - Single-component assumption: Focus Crop selection and Progressive Merge both isolate the largest connected XOR-region containing the new click; multi-region edits per click are silently truncated to the dominant component.
 - Tiny and filamentary structures (parachute ropes, hair, cables): B3-S2 reaches only 23.7% IoU at 20 clicks on a thin-structure example (Fig. 5, row 5).
 - Progressive Merge is inactive for the first 10 clicks when annotating from scratch; during that phase, predictions are applied globally and can overwrite well-segmented detail.
-- Iterative training carries RITM's instability: $N_\text{iters} \geq 5$ causes training collapse; FocalClick inherits the $N_\text{iters} = 3$ ceiling without an explicit mitigation strategy.
+- Uses RITM's iterative training, in which $N_\text{iters} \geq 5$ caused training collapse (RITM Sec. 5.2); FocalClick does not report its own value.
+- Timings are model inference only; for 4K images, image loading, panning, zoom and visualisation become the bottleneck (Sec. 5).
 
 # References
 
 1. Chen, X., Zhao, Z., Zhang, Y., Duan, M., Qi, D., & Zhao, H. *FocalClick: Towards Practical Interactive Image Segmentation.* CVPR, 2022. [arxiv](https://arxiv.org/abs/2204.02574)
 2. Sofiiuk, K., Petrov, I. A., & Konushin, A. *Reviving Iterative Training with Mask Guidance for Interactive Segmentation.* arXiv 2102.06583, 2021. [arxiv](https://arxiv.org/abs/2102.06583)
-3. Sun, K., Xiao, B., Liu, D., & Wang, J. *Deep High-Resolution Representation Learning for Human Pose Estimation (HRNet).* CVPR, 2019. [arxiv](https://arxiv.org/abs/1902.09212)
+3. Sun, K., Xiao, B., Liu, D., & Wang, J. *Deep High-Resolution Representation Learning for Human Pose Estimation (HRNet).* CVPR, 2019. [arxiv](https://arxiv.org/abs/1902.09212) Origin of the HRNet backbone; FocalClick itself cites the segmentation HRNet of Wang et al. (TPAMI 2020) plus OCR.

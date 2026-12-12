@@ -1288,7 +1288,7 @@
 
 - id: yu2018-bisenet
   title: "BiSeNet: Bilateral Segmentation Network for Real-time Semantic Segmentation"
-  authors: ["C. Yu", "J. Wang", "C. Peng", "C. Gao", "G. Yu", "S. Nong"]
+  authors: ["C. Yu", "J. Wang", "C. Peng", "C. Gao", "G. Yu", "N. Sang"]
   authorIds: [A5013651586, A5100456762, A5020100372, A5035295689, A5003400275, A5013734579]
   year: 2018
   venue: ECCV 2018 (arXiv 2018)
@@ -1306,7 +1306,7 @@
 
 - id: yu2020-bisenet
   title: "BiSeNet V2: Bilateral Network with Guided Aggregation for Real-time Semantic Segmentation"
-  authors: ["C. Yu", "C. Gao", "J. Wang", "G. Yu", "C. Shen", "S. Nong"]
+  authors: ["C. Yu", "C. Gao", "J. Wang", "G. Yu", "C. Shen", "N. Sang"]
   authorIds: [A5013651586, A5035295689, A5100456762, A5003400275, A5006294869, A5013734579]
   year: 2020
   venue: IJCV 2021 (arXiv 2020)

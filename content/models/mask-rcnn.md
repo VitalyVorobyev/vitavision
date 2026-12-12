@@ -34,7 +34,7 @@ sources:
     m=14 for ResNet-C4 head, m=28 for FPN head (Figure 4). RoIAlign uses
     x/16 (no rounding) with bilinear interpolation at four regularly
     spaced sampling points per bin; RoIPool used [x/16] quantization
-    instead (§3 RoIAlign, Figure 3). Training: COCO train2017, 80 classes,
+    instead (§3 RoIAlign, Figure 3). Training: COCO trainval35k, 80 classes,
     SGD momentum 0.9, weight decay 1e-4, LR 0.02 → 0.002 step at 120k of
     160k iters, 8 GPUs at 2 images/GPU effective batch 16 (§3.1 Training);
     ResNeXt variants 1 image/GPU, LR 0.01. Headline COCO test-dev mask AP
@@ -60,7 +60,7 @@ draft: false
 
 # Motivation
 
-Instance segmentation assigns, for each detected object in an RGB image, a class label, a confidence score, a bounding box, and a per-instance binary pixel mask. Input: RGB image, shorter edge resized to 800 px (§3.1). Output: per detection, a class label + score + bounding box + binary mask at $m \times m$ RoI resolution ($m = 14$ for the ResNet-C4 head, $m = 28$ for the FPN head), resized to the box extent at inference. The task is **instance segmentation** — distinct from semantic segmentation (per-pixel class labels, no instance identity) and from detection-only pipelines (bounding boxes, no pixel masks). The defining contribution is the extension of Faster R-CNN's two-stage pipeline (RPN + classification/box-regression RoI head) with a third parallel **mask branch** — a small FCN producing $K$ independent per-class binary masks at each RoI — combined with **RoIAlign**, which replaces RoIPool's two coarse coordinate quantizations $[x/16]$ with continuous bilinear sampling at $x/16$ (no rounding), recovering pixel-accurate spatial alignment that detection's box-level losses do not require but pixel-level mask prediction does.
+Instance segmentation assigns, for each detected object in an RGB image, a class label, a confidence score, a bounding box, and a per-instance binary pixel mask. Input: RGB image, shorter edge resized to 800 px (§3.1). Output: per detection, a class label + score + bounding box + binary mask at $m \times m$ RoI resolution ($m = 14$ for the ResNet-C4 head, $m = 28$ for the FPN head), resized to the box extent at inference. The task is **instance segmentation** — distinct from semantic segmentation (per-pixel class labels, no instance identity) and from detection-only pipelines (bounding boxes, no pixel masks). The defining contribution is the extension of Faster R-CNN's two-stage pipeline (RPN + classification/box-regression RoI head) with a third parallel **mask branch** — a small FCN producing $K$ independent per-class binary masks at each RoI — combined with **RoIAlign**, which replaces RoIPool's two coarse coordinate quantizations $[x/16]$ with continuous bilinear sampling at $x/16$ (no rounding), recovering pixel-accurate spatial alignment that classification (robust to small translations) does not require but pixel-level mask prediction does (§3, RoIAlign).
 
 # Architecture
 
@@ -70,9 +70,9 @@ Instance segmentation assigns, for each detected object in an RGB image, a class
 
 *(a) Region Proposal Network (RPN).* The RPN proposes candidate RoIs on the backbone feature map. This component is inherited directly from Faster R-CNN (Ren et al. 2015); Mask R-CNN "adopts the same two-stage procedure" (§3).
 
-*(b) RoIAlign.* RoIPool quantizes the continuous floating-point coordinate $x$ to $[x/16]$ — the stride-16 feature-map cell — and then quantizes a second time when partitioning the RoI into spatial bins. Both steps introduce spatial misalignment negligible for bounding-box regression but catastrophic for pixel-accurate masks. RoIAlign removes both quantizations: it samples at the exact floating-point position $x/16$ and computes the feature value by bilinear interpolation at four regularly spaced sampling points per bin (§3, RoIAlign; Figure 3).
+*(b) RoIAlign.* RoIPool quantizes the continuous floating-point coordinate $x$ to $[x/16]$ — the stride-16 feature-map cell — and then quantizes a second time when partitioning the RoI into spatial bins. Both steps introduce spatial misalignment that may not impact classification, which is robust to small translations, but has a large negative effect on pixel-accurate masks (§3, RoIAlign). RoIAlign removes both quantizations: it samples at the exact floating-point position $x/16$ and computes the feature value by bilinear interpolation at four regularly spaced sampling points per bin (§3, RoIAlign; Figure 3).
 
-*(c) Three parallel heads.* After RoIAlign, each RoI is routed simultaneously to: (i) the classification head, producing $L_\text{cls}$; (ii) the bounding-box regression head, producing $L_\text{box}$; and (iii) the mask branch, a small FCN producing a $Km^2$-dimensional output encoding $K$ binary masks of resolution $m \times m$ per RoI, followed by per-pixel sigmoid and the mask loss $L_\text{mask}$ (§3, Mask R-CNN).
+*(c) Three parallel heads.* After RoIAlign, during training each RoI is routed in parallel to: (i) the classification head, producing $L_\text{cls}$; (ii) the bounding-box regression head, producing $L_\text{box}$; and (iii) the mask branch, a small FCN producing a $Km^2$-dimensional output encoding $K$ binary masks of resolution $m \times m$ per RoI, followed by per-pixel sigmoid and the mask loss $L_\text{mask}$ (§3, Mask R-CNN). At test time the mask branch is applied only to the top 100 detections after NMS, not in parallel with the box branch (§3.1, Inference).
 
 *(d) Decoupled mask-class prediction.* The mask branch outputs $K$ independent per-class binary masks per RoI; a per-pixel sigmoid (not a per-pixel softmax across $K$ classes) is applied to each. $L_\text{mask}$ is the average binary cross-entropy computed **only on the $k$-th mask channel**, where $k$ is the ground-truth class of the RoI. Masks for the remaining $K-1$ classes contribute nothing to the loss. The classification head selects which of the $K$ masks to use at inference. This decoupling avoids inter-class competition during mask training and is the paper's key departure from FCN-style per-pixel softmax prediction (§3, Mask R-CNN, paragraph 3).
 
@@ -98,14 +98,14 @@ def mask_head_loss(
     return F.binary_cross_entropy_with_logits(chosen, targets.float())
 ```
 
-**Training.** Dataset: COCO `train2017` (80 classes). Loss: $L = L_\text{cls} + L_\text{box} + L_\text{mask}$ per RoI, where $L_\text{cls}$ and $L_\text{box}$ are identical to Faster R-CNN and $L_\text{mask}$ is the per-class sigmoid BCE on the ground-truth class channel only. Schedule: SGD with momentum 0.9, weight decay $10^{-4}$, initial LR 0.02 reduced $10\times$ at 120k iterations of 160k total, 8 GPUs at 2 images/GPU (effective mini-batch 16); ResNeXt variants use 1 image/GPU and starting LR 0.01 (§3.1, Training). Augmentation: standard horizontal flipping. Headline metrics (Table 1, COCO test-dev): ResNet-101-FPN **mask AP 35.7**; ResNeXt-101-FPN **mask AP 37.1**; both surpass FCIS+++ (AP 33.6) without test-time augmentation.
+**Training.** Dataset: COCO trainval35k (80k train + 35k val images; 80 classes) (§4). Loss: $L = L_\text{cls} + L_\text{box} + L_\text{mask}$ per RoI, where $L_\text{cls}$ and $L_\text{box}$ are identical to Faster R-CNN and $L_\text{mask}$ is the per-class sigmoid BCE on the ground-truth class channel only. Schedule: SGD with momentum 0.9, weight decay $10^{-4}$, initial LR 0.02 reduced $10\times$ at 120k iterations of 160k total, 8 GPUs at 2 images/GPU (effective mini-batch 16); ResNeXt variants use 1 image/GPU and starting LR 0.01 (§3.1, Training). Headline metrics (Table 1, COCO test-dev): ResNet-101-FPN **mask AP 35.7**; ResNeXt-101-FPN **mask AP 37.1**; both surpass FCIS+++ (AP 33.6) without test-time augmentation.
 
 :::definition[Mask R-CNN multi-task loss]
 $$L = L_\text{cls} + L_\text{box} + L_\text{mask}$$
 $L_\text{cls}$ and $L_\text{box}$ inherit from Faster R-CNN; $L_\text{mask}$ is the average binary cross-entropy over the $k$-th mask channel only (where $k$ is the ground-truth class of the RoI), preventing inter-class competition during mask training (§3, Mask R-CNN).
 :::
 
-**Complexity.** The mask branch adds approximately 20% inference overhead over the Faster R-CNN counterpart (§3.1, Inference). Inference: ~5 fps on a Tesla M40 GPU at approximately 195 ms per image for ResNet-101-FPN; the ResNet-101-C4 variant runs at approximately 400 ms per image because the C4 box head incorporates the heavy res5 stage (§4.4).
+**Complexity.** The mask branch adds approximately 20% inference overhead over the Faster R-CNN counterpart (§3.1, Inference). Inference: ~5 fps on a Tesla M40 GPU at approximately 195 ms per image (plus 15 ms CPU output resizing) for ResNet-101-FPN, a model sharing features between RPN and Mask R-CNN (§4.4); the ResNet-101-C4 variant runs at approximately 400 ms per image because the C4 box head incorporates the heavy res5 stage (§4.4).
 
 # Implementations
 
@@ -117,22 +117,20 @@ Official PyTorch implementation in `facebookresearch/detectron2` (FAIR's success
 
 - Adds a parallel **mask branch** (small FCN per RoI) to Faster R-CNN's two-head detector (class + box) — extends the architecture rather than replacing the detection backbone with a segmentation network. Contrast: FCIS, which couples detection and segmentation in a single position-sensitive output, and MNC, which uses a multi-stage cascade.
 - **Decoupled per-class binary masks** with per-pixel sigmoid + binary cross-entropy on the ground-truth class channel — contrast to FCN-style per-pixel softmax across classes, which forces inter-class competition during mask training.
-- **RoIAlign** replaces RoIPool's two coarse quantizations $[x/16]$ with continuous-coordinate bilinear sampling — direct response to the localization-sensitivity gap that detection's box-only losses hide.
+- **RoIAlign** replaces RoIPool's two coarse quantizations $[x/16]$ with continuous-coordinate bilinear sampling — direct response to the misalignment that classification tolerates but pixel-accurate mask prediction does not (§3, RoIAlign).
 - Same framework extends naturally to **person keypoint detection** by treating each joint type as a one-hot binary mask channel (§5).
-- Functions as the deep-learning replacement for the classical part-based detection paradigm (Felzenszwalb et al. 2010): CNN features + region proposals supplant HOG + root/part filters, and per-RoI mask prediction extends the output beyond DPM's bounding boxes.
 
 **Strengths.**
 
 - ResNet-101-FPN COCO test-dev mask AP 35.7; ResNeXt-101-FPN test-dev mask AP 37.1 (Table 1) — surpassed the official COCO 2016 instance-segmentation winner FCIS+++ (AP 33.6) without test-time augmentation.
-- RoIAlign alone contributes approximately +3 AP and +5 AP$_{75}$ over RoIPool on ResNet-50-C4 (Table 2c) — the largest single ablation gain.
+- RoIAlign alone contributes approximately +3 AP and +5 AP$_{75}$ over RoIPool on ResNet-50-C4 (Table 2c).
 - Per-class sigmoid (decoupled) vs per-pixel softmax (FCN-style): +5.5 AP at ResNet-50-C4 (Table 2b, 30.3 vs 24.8) — confirms decoupling masks from class prediction.
-- Framework generality demonstrated across instance segmentation, bounding-box object detection, and person keypoint detection without architectural changes (§5).
+- Framework generality demonstrated across instance segmentation, bounding-box object detection, and person keypoint detection with minimal modification (§5).
 
 **Limitations.**
 
-- Two-stage pipeline (RPN → RoI head) is slow for real-time deployment — approximately 5 fps on a Tesla M40 GPU (Abstract); not suitable for mobile or edge inference at <10 ms budgets.
-- Fixed mask resolution per RoI ($14 \times 14$ for C4, $28 \times 28$ for FPN; Figure 4) — small or thin instances are resampled from low-resolution masks and lose fine boundary detail.
-- NMS during inference suppresses heavily overlapping detections of the same class — two adjacent same-class instances that overlap above the NMS threshold lose one mask silently.
+- Two-stage pipeline (RPN → RoI head) is approximately 5 fps on a Tesla M40 GPU (Abstract, §4.4); the paper notes its design is not optimized for speed.
+- Fixed mask resolution per RoI ($14 \times 14$ for C4, $28 \times 28$ for FPN; Figure 4) — the fixed $28 \times 28$ grid is sufficient for small objects but over-smooths boundary detail for large objects ("blobby" output; PointRend §1).
 - Closed-vocabulary mask head: $K$ output channels for the $K$ training classes; novel classes require retraining or adaptation.
 
 # References

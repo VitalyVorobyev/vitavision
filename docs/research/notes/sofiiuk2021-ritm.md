@@ -32,7 +32,7 @@ relevant_atlas_pages:
 
 RITM makes three concrete changes relative to f-BRS (the 2020 SOTA):
 
-**(a) Iterative training with mask guidance.** At training time, a random initial click set is simulated following Xu et al.'s random-sampling strategy, then up to N_iters additional clicks are generated iteratively (each new click placed in the largest erroneous region of the current prediction using morphological erosion to avoid exact-center overfitting — the eroded region is ~4× smaller than the raw mislabeled region; Sec. 3.2). The model receives the mask produced after the previous forward pass as a binary third input channel; a zero mask is used for the first interaction. This match between training and test dynamics resolves the training/inference mismatch in prior random-click methods. Best results at N_iters = 3 (Table 6 ablation).
+**(a) Iterative training with mask guidance.** At training time, a random initial click set is simulated following Xu et al.'s random-sampling strategy, then up to N_iters additional clicks are generated iteratively (each new click sampled from the morphologically eroded mislabelled region of the current prediction to avoid exact-center overfitting — the eroded region is ~4× smaller than the raw mislabeled region; Sec. 3.2). The model receives the mask produced after the previous forward pass as the third input channel; a zero mask is used for the first interaction. This match between training and test dynamics resolves the training/inference mismatch in prior random-click methods. Best results at N_iters = 3 (Table 6 ablation).
 
 **(b) Disk click encoding (Conv1S input scheme).** Clicks are encoded as circular disks of radius 5 in a separate channel, summed element-wise with the output of the first backbone convolutional layer (Conv1S), rather than distance-transform maps concatenated at input (Conv1E / DMF). Disk encoding changes only locally when a click is added or moved, whereas a distance transform can shift globally when even one new point appears; this stability improves learning (Sec. 3.1). HRNet-18+OCR with Conv1S+Disk5 beats DeepLabV3+-ResNet-34 at ~5× fewer FLOPs (Table 4: 30.80G vs 122.28G; Table 1).
 
@@ -46,7 +46,7 @@ has the property that its total weight P(M̂) = Σ_{i,j} (1-p_{i,j})^γ shrinks 
 
 This keeps the aggregate gradient constant, matching the total gradient of BCE. NFL wins over BCE, FL, and Soft-IoU on all four benchmarks in the loss-function ablation (Sec. 3.4, Table 2 — HRNet-18+OCR/COCO+LVIS baseline: NFL NoC@90 GrabCut=1.70, Berkeley=2.48, SBD=6.72, DAVIS=5.90 vs BCE 1.82/3.13/7.58/6.31).
 
-**Dataset.** A combined COCO+LVIS training set (Sec. 4.2) is constructed by merging all COCO and LVIS masks on the shared 104k images, deduplicating: COCO masks whose IoU with an overlapping LVIS mask exceeds 80% are dropped in favour of the (higher-quality) LVIS annotation. Result: 1.6M instance masks. This markedly outperforms training on SBD, Pascal VOC+SBD, LVIS, or COCO alone (Table 3 dataset comparison).
+**Dataset.** A combined COCO+LVIS training set (Sec. 4.2) is constructed by merging all COCO and LVIS masks on the shared 104k images, deduplicating: COCO masks whose IoU with an overlapping LVIS mask exceeds 80% are dropped in favour of the (higher-quality) LVIS annotation. Result: 1.6M instance masks. This gives the best overall results: clearly better than SBD, VOC+SBD or LVIS alone, close to COCO alone (Sec. 5.2, Table 3).
 
 **ZoomIn inference.** Adopted from f-BRS: after the first click the input image is cropped around the predicted object bounding box with an expansion margin, then predictions are averaged with the horizontally-flipped crop (Sec. 5, implementation). This is an inference-time crop trick, not a backward-pass optimization.
 
@@ -87,7 +87,7 @@ This keeps the aggregate gradient constant, matching the total gradient of BCE. 
 
 - **Use when:** segmenting arbitrary-class objects via point clicks in an annotation pipeline; correcting masks output by semantic/instance segmentation models (the mask-guidance pathway enables this); deploying on resource-constrained hardware where inference-time backward passes (BRS/f-BRS) are infeasible.
 - **Don't use when:** the runtime environment does not support PyTorch forward passes; objects are extremely thin structures or require sub-pixel-accurate boundary segmentation; domain is far from natural images without fine-tuning; a fully automatic segmentation (no user interaction) is preferred.
-- **Compared against:** GrabCut (classical energy minimisation, Rother et al. 2004), BRS (jang2019-brs, backward-pass refinement), f-BRS (sofiiuk2020-fbrs, feature-level backward refinement), DIOS (xu2016-deep-interactive, first CNN-based), FCA-Net (attention-based), ITIS (Mahadevan et al. 2019, mask-feedback predecessor). RITM outperforms all of them on NoC@90 across all five benchmarks at state-of-the-art as of Table 7 at publication time.
+- **Compared against:** GrabCut (classical energy minimisation, Rother et al. 2004), BRS (jang2019-brs, backward-pass refinement), f-BRS (sofiiuk2020-fbrs, feature-level backward refinement), DIOS (xu2016-deep-interactive, first CNN-based), FCA-Net (attention-based), ITIS (Mahadevan et al. 2018, mask-feedback predecessor). RITM's iterative models set a new state of the art on all five benchmarks per Table 7 at publication time.
 
 # Stated relations
 
@@ -106,11 +106,11 @@ This keeps the aggregate gradient constant, matching the total gradient of BCE. 
 
 - **Builds on:**
   - Xu et al. 2016 (DIOS) — first CNN interactive segmentation, random-click simulation strategy, distance-transform encoding; RITM inherits the training protocol then modifies it.
-  - Mahadevan et al. 2019 (ITIS) — introduced iterative sampling + optional previous-mask channel; RITM restores and systematically ablates this mechanism.
+  - Mahadevan et al. 2018 (ITIS) — introduced iterative sampling + optional previous-mask channel; RITM restores and systematically ablates this mechanism.
   - Sofiiuk et al. 2020 (f-BRS) — provides the strong feedforward baseline architecture, DMF input scheme, and ZoomIn inference trick that RITM builds upon and improves.
   - HRNet (Wang et al.) — backbone; RITM uses HRNet-W18 / HRNet-W32 with OCR head.
   - Lin et al. 2017 (RetinaNet) — origin of Focal Loss (FL), referenced in Sec. 3.4.
-  - Peng et al. 2020 — origin of Normalized Focal Loss (NFL), referenced in Sec. 3.4.
+  - Sofiiuk et al. 2019 (AdaptIS, ref. [38]) — origin of Normalized Focal Loss (NFL), referenced in Sec. 3.4.
 
 - **Enables:**
   - SimpleClick (Liu et al. 2022) — adopts RITM's iterative mask-guidance training regime, replacing the HRNet backbone with a ViT encoder.
@@ -134,13 +134,13 @@ Bullets per public-page section:
 
   - Motivation: Prior DL interactive segmenters (BRS, f-BRS) achieve accuracy via expensive inference-time backward passes that cannot run on mobile; RITM shows that a well-trained feedforward model—using iterative click simulation and previous-mask guidance—matches or exceeds them with a single forward pass per click.
 
-  - Architecture: HRNet-W18 (or W32, or W18-small) with OCR head as segmentation backbone. Input is a 5-channel tensor: RGB image + two binary-disk maps (radius 5 pixels) for positive and negative clicks + one binary previous-mask channel. The click maps and mask channel are fused via a Conv1S block: a small convolutional branch outputs a 64-channel tensor that is summed element-wise with the first backbone convolutional layer output, allowing separate learning rates for new weights. The model is trained end-to-end with Normalized Focal Loss (NFL). At inference, ZoomIn crops the image around the predicted bounding box after the first click and averages predictions with a horizontally-flipped crop.
+  - Architecture: HRNet-W18 (or W32, or W18-small) with OCR head as segmentation backbone. Input is a 3-channel RGB image plus a 3-channel auxiliary tensor: two disk maps (radius 5 pixels) for positive and negative clicks + the previous-mask channel. The click maps and mask channel are fused via a Conv1S block: a small convolutional branch outputs a 64-channel tensor that is summed element-wise with the first backbone convolutional layer output, allowing separate learning rates for new weights. The model is trained end-to-end with Normalized Focal Loss (NFL). At inference, ZoomIn crops the image around the predicted bounding box after the first click and averages predictions with a horizontally-flipped crop.
 
   - Implementations: Official PyTorch implementation at https://github.com/saic-vul/ritm_interactive_segmentation (Samsung AI Center Moscow). Pretrained weights for HRNet-18s, HRNet-18, HRNet-32 on COCO+LVIS are provided.
 
-  - Assessment: Sets new state-of-the-art across all five standard interactive segmentation benchmarks at publication (2021). On GrabCut NoC@90: RITM HRNet-18 ITER-M (C+L) = 1.54 vs f-BRS 2.50 vs BRS 2.60. On SBD NoC@90: 5.43 vs f-BRS 8.08. HRNet-18s (4.22M params) performs nearly on par with HRNet-18 (10.03M), making mobile deployment plausible. No backward-pass required at inference.
+  - Assessment: Sets new state-of-the-art across all five standard interactive segmentation benchmarks at publication (2021). On GrabCut NoC@90: RITM HRNet-18 ITER-M (C+L) = 1.54 vs f-BRS-B 2.98 vs BRS 3.60. On SBD NoC@90: 6.06 vs f-BRS-B 8.08. HRNet-18s (4.22M params) performs nearly on par with HRNet-18 (10.03M), making mobile deployment plausible. No backward-pass required at inference.
 
-  - References: Sofiiuk et al. 2021 (arXiv 2102.06583); also cite f-BRS (sofiiuk2020-fbrs), DIOS (xu2016-deep-interactive), ITIS (Mahadevan et al. 2019), BRS (jang2019-brs).
+  - References: Sofiiuk et al. 2021 (arXiv 2102.06583); also cite f-BRS (sofiiuk2020-fbrs), DIOS (xu2016-deep-interactive), ITIS (Mahadevan et al. 2018), BRS (jang2019-brs).
 
 ## REFS:
 Light architectural-ancestor references for completeness — no typed Atlas relations warranted:

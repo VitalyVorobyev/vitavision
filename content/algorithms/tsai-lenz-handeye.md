@@ -1,7 +1,7 @@
 ---
 title: "Tsai-Lenz Hand-Eye Calibration"
 date: 2026-04-20
-summary: "Recover the constant rigid transform from a robot gripper to a rigidly mounted camera by solving the AX=XB equation in two stages — modified Rodrigues rotation, then translation."
+summary: "Recover the constant rigid transform from a rigidly mounted camera to the robot gripper (camera-to-gripper) by solving the AX=XB equation in two stages — modified Rodrigues rotation, then translation."
 tags: ["linear-algebra"]
 domain: calibration
 tasks: [hand-eye-calibration]
@@ -21,7 +21,7 @@ sources:
     - shiu1989-calibration
     - tsai1987-versatile
   notes: |
-    Page tracks Tsai & Lenz 1989 §II.B–II.C. Rotation parametrised by the
+    Page tracks Tsai & Lenz 1989 §II.B and §II.D (lemmas). Rotation parametrised by the
     modified Rodrigues vector P_r = 2 sin(θ/2) n (Eq. 9), with recovery
     R = (1 - |P_r|²/2) I + ½(P_r P_r^T + α [P_r]_×), α = √(4 - |P_r|²)
     (Eq. 10). Two-stage solver: (a) rotation — Lemma VI gives
@@ -133,6 +133,7 @@ fn skew(v: &Vector3<f64>) -> Matrix3<f64> {
     )
 }
 
+// Precondition: 0 < theta < pi; divides by sin(theta), so it is ill-conditioned near pi and fails at theta = pi.
 fn rodrigues_of(r: &Matrix3<f64>) -> Vector3<f64> {
     let cos_t = ((r.trace() - 1.0) * 0.5).clamp(-1.0, 1.0);
     let theta = cos_t.acos();
@@ -181,9 +182,9 @@ fn solve_handeye(pairs: &[(Matrix3<f64>, Vector3<f64>,
 
 - Two-stage decoupling makes the rotation independent of the translation but couples the translation error to the rotation error: the residual on $T_{cg}$ inherits any bias in $R_{cg}$ through the $R_{cg} T_{c_{ij}}$ term in step 5.
 - Minimum three stations (two motion pairs); uniqueness requires the inter-station rotation axes to be non-collinear across pairs. Pairs with rotation angles close to zero contribute almost no information — both $[P_g + P_c]_\times$ and $R_g - I$ vanish in that limit.
-- The modified Rodrigues parametrisation is singularity-free for $\theta \in [0, \pi)$ but degenerates at $\theta = \pi$, where $P_r$ is well-defined ($|P_r| = 2$) but the recovery formula in step 4 has to be replaced by the explicit branch in step 6.
+- $P_r$ is defined for $0 \leq \theta \leq \pi$. When the hand-eye rotation angle $\theta_{cg} = \pi$, $P_{cg}' = \tan(\theta_{cg}/2)\,n$ is unbounded and the rotation constraint cannot be used; steps 3–4 are replaced by the explicit branch in step 6.
 - Computational cost is dominated by the two $3M \times 3$ least-squares solves and is $O(M)$ in the number of station pairs.
-- The decoupled formulation amplifies translation error when the camera baseline between stations is short relative to the target depth; simultaneous rotation-and-translation solvers (Park-Martin on the Lie algebra, Daniilidis dual-quaternion) treat the residual jointly and tend to be more robust under that regime.
+- Translation error is dominated by the camera-to-target distance $|T_{c_i}|$ times the rotation error and by the gripper translation between stations; the paper reports that distances between camera stations are not important. To improve accuracy, keep the target close, keep gripper translation between stations small, maximise inter-station rotation angles and the angle between rotation axes, and use redundant stations (error falls as $1/\sqrt{N}$).
 
 ## When to choose Tsai-Lenz over Daniilidis
 
@@ -195,10 +196,9 @@ fn solve_handeye(pairs: &[(Matrix3<f64>, Vector3<f64>,
 | Rotation parametrisation | modified Rodrigues vector | dual quaternion (unit norm + perpendicularity constraint) |
 | Translation handling | second linear solve, biased by Stage 1 rotation error | jointly optimised; residuals shared across rotation and translation |
 | Min stations | 3 (two motion pairs) | 3 (two motion pairs) |
-| Singular configurations | $\theta = \pi$ requires explicit branch handling | dual-quaternion parametrisation is singularity-free |
-| Robustness when baseline is short | translation error inflates | jointly optimised; better behaviour |
+| Singular configurations | hand-eye rotation $\theta_{cg} = \pi$ requires explicit branch handling | dual-quaternion parametrisation is singularity-free |
 
-Choose Tsai-Lenz when (1) you want a clean two-stage decomposition where rotation and translation can be inspected separately — useful for diagnosing which component is the dominant error source; (2) the implementation simplicity of the modified Rodrigues parametrisation matters more than singularity safety; (3) the rotation angles between station pairs are far from $\pi$ (the standard machine-vision case). Choose Daniilidis when (1) the inter-station rotation angles can reach $\pi$ (workspace-wide motion); (2) the camera baseline is short relative to the target depth — the joint solve handles the translation-amplification regime where Tsai-Lenz's decoupling fails; (3) you need a singularity-free parametrisation throughout the rotation domain.
+Editorial judgement, not from the Tsai-Lenz paper: choose Tsai-Lenz when (1) you want a clean two-stage decomposition where rotation and translation can be inspected separately — useful for diagnosing which component is the dominant error source; (2) the implementation simplicity of the modified Rodrigues parametrisation matters more than singularity safety; (3) the hand-eye rotation angle $\theta_{cg}$ is not near $\pi$. Choose Daniilidis when (1) the hand-eye rotation angle $\theta_{cg}$ can reach $\pi$; (2) you need a singularity-free parametrisation throughout the rotation domain.
 
 # References
 

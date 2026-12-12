@@ -13,7 +13,7 @@ relations:
   - type: parallel_foundation_with
     target: sturm-plane-based-calibration
     confidence: high
-    caution: "Zhang became the practical industry standard; Sturm-Maybank remains theoretically broader on singularity analysis."
+    caution: "Sturm-Maybank remains theoretically broader on singularity analysis."
   - type: feeds_into
     target: kannala-brandt-model
     confidence: high
@@ -120,7 +120,7 @@ Stacking the rows from $n$ views produces a $2n \times 6$ matrix $V$ and the hom
    \sum_{i=1}^{n} \sum_{j=1}^{m} \bigl\lVert\, m_{ij} - \breve m\bigl(A, k_1, k_2, R_i, t_i, M_j\bigr)\bigr\rVert^2,
    $$
 
-   where $\breve m$ is the pinhole projection of $M_j$ followed by radial distortion
+   where $\breve m$ is the pinhole projection of $M_j$ followed by radial distortion (the pixel-domain form below is derived assuming $\gamma = 0$; in general, apply distortion in normalised coordinates, then map through $A$)
 
    $$
    \breve u = u + (u - u_0)\bigl[k_1 r^2 + k_2 r^4\bigr], \qquad r^2 = x^2 + y^2,
@@ -202,30 +202,31 @@ Nonlinear refinement of $(A, k_1, k_2, \{R_i, t_i\})$ over the total reprojectio
 
 # Remarks
 
-- Complexity per calibration is dominated by the per-view homography fit ($O(N)$ in the number of correspondences) and the closed-form $2n \times 6$ SVD of $V$; the LM refinement is $O(n \cdot m)$ per iteration in the image count $n$ and target-point count $m$.
+- Complexity per calibration is dominated by the per-view homography fit ($O(N)$ in the number of correspondences) and the closed-form $2n \times 6$ SVD of $V$; the residual and Jacobian evaluation in each LM iteration is $O(n \cdot m)$ in the image count $n$ and target-point count $m$.
 - The linear step minimises an algebraic distance on $b$ and does not enforce positive definiteness of $B$; the recovered $\alpha, \beta$ can turn imaginary under heavy noise. The LM stage on the geometric reprojection error is what delivers calibration-grade accuracy — the closed form supplies the initial guess only.
 - Parallel orientations of the planar target are degenerate: a second view obtained from the first by a rotation about the plane normal (and any translation) contributes constraints linearly dependent on those of the first view.
 - Minimum view count depends on which intrinsics are fixed: $n \geq 3$ for the full five-parameter $A$, $n \geq 2$ with skew fixed to $\gamma = 0$, and $n = 1$ can only solve two parameters (typical choice: $(\alpha, \beta)$ with principal point at the image centre).
 - Distortion scope is two-term radial only; tangential (decentering) and thin-prism terms belong to the Brown-Conrady / Weng model and are a drop-in extension of the projection function $\breve m$ and its Jacobian in the LM step.
 - Generalises Tsai 1987: the planar method recovers everything Tsai recovers from a 3D fixture; Tsai is preserved as a historical page — see [its historical context](/atlas/tsai-versatile-calibration#historical-context).
 - Image-level RANSAC extension: [CCS](/atlas/ccs-camera-calibration) (Zhang et al., RA-L 2022) augments the LM stage with a view-selection RANSAC — randomly sample a subset of views, estimate intrinsics via the linear + LM steps above, score by reprojection error on all views, retain views below an inlier threshold, repeat until inlier count is sufficient (§III-C). View-level (rather than corner-level) RANSAC suffices because the upstream UNet detector already rejects per-corner outliers via the heatmap variance $\sigma$.
-- The CCS RANSAC extension reduces real-data reprojection error from 0.45 px (STD 0.10) for a Matlab Zhang implementation to 0.37 px (STD 0.02) on a HIKROBOT 1440×1080 sensor (Table II) — a five-fold reduction in run-to-run standard deviation attributed to the view-selection step.
+- The CCS RANSAC extension reduces real-data reprojection error from 0.45 px (STD 0.10) for a Matlab Zhang implementation to 0.37 px (STD 0.02) on a HIKROBOT 1440×1080 sensor (Table II) — a five-fold reduction in run-to-run standard deviation. The figures are for the full CCS framework (learned distortion correction, UNet corner detection, view-level RANSAC); no ablation isolates the RANSAC step.
 - [Kannala–Brandt](/atlas/kannala-brandt-model) reuses this page's homography-based initialise-then-refine calibration structure — linear homography estimation, SVD-orthogonalised extrinsics, nonlinear refinement — adapted to a spherical back-projection and a polynomial radial model in place of the pinhole homography, to extend calibration to wide-angle and fish-eye lenses.
 
 ## When to choose Zhang over Sturm-Maybank
 
-[Sturm-Maybank](/atlas/sturm-plane-based-calibration) (CVPR 1999) and Zhang (ICCV 1999 / TPAMI 2000) are concurrent derivations of the same two linear IAC constraints per planar homography. Neither paper predates the other; both share the core algorithm. Per the "same year → more general scope" tiebreaker, Zhang hosts this comparison: Zhang's page covers the end-to-end calibration pipeline (homography fit, IAC linear initialisation, intrinsic + extrinsic recovery, two-term radial distortion, LM refinement) while Sturm-Maybank focuses on the linear IAC step plus singularity analysis and the variable-intrinsics generalisation.
+[Sturm-Maybank](/atlas/sturm-plane-based-calibration) (CVPR 1999) and Zhang (technical report December 1998; TPAMI 2000) are contemporaneous derivations of the same two linear IAC constraints per planar homography; both share the core algorithm. Zhang's report predates Sturm-Maybank's CVPR paper (June 1999), so Zhang hosts this comparison under the "older paper hosts" tiebreaker, and Zhang's page is also the more general in scope: Zhang's page covers the end-to-end calibration pipeline (homography fit, IAC linear initialisation, intrinsic + extrinsic recovery, two-term radial distortion, LM refinement) while Sturm-Maybank focuses on the linear IAC step plus singularity analysis and the variable-intrinsics generalisation.
 
 | | Zhang 2000 | Sturm-Maybank 1999 |
 |---|---|---|
 | Core constraint | Eq. 3-4 (rotation column orthonormality) | Eq. 4 (identical content) |
 | Distortion model | two-term radial $(k_1, k_2)$ + LM refinement | none (pinhole-only; future work in §4.3) |
 | Variable intrinsics | constant across views | per-view $f$ (or $f, u_0, v_0$) accommodated as new design-matrix columns (§4.2) |
-| Singularity catalogue | implicit ("parallel orientations are degenerate") | exhaustive (Tables 1 and 2 enumerate every singular plane configuration) |
-| Closed-form $K$ extraction | Appendix B formulas | Eq. 5 (algebraically equivalent) |
+| Singularity catalogue | explicit but limited (§4: pure translation; Proposition 1, parallel planes) | exhaustive for one- and two-plane cases (Tables 1-2) |
+| Closed-form $K$ extraction | Appendix B formulas | Eq. 5 (equivalent under zero skew) |
+| Skew | estimates $\gamma$ | fixed to zero (rectangular pixels) |
 | End-to-end pipeline | yes (full chain to LM-refined intrinsics + extrinsics + distortion) | no (linear IAC step only; downstream refinement deferred) |
 
-Choose Zhang when (1) you want a complete calibration pipeline including distortion and LM refinement — Zhang's page is the practical end-to-end recipe used by OpenCV, MATLAB, and Kalibr; (2) the camera intrinsics are constant across views (the standard machine-vision case). Choose Sturm-Maybank when (1) the camera intrinsics vary per view (zooming or focusing camera) — this is Sturm-Maybank's unique extension; (2) you need to diagnose a calibration failure and want the explicit singularity catalogue (Tables 1 and 2) to identify which plane orientations make a parameter unrecoverable; (3) you want the cleaner geometric framing via circular-point projections to the IAC, which makes the singularity arguments transparent.
+Choose Zhang when (1) you want a complete calibration pipeline including distortion and LM refinement — Zhang's page covers the end-to-end recipe; (2) the camera intrinsics are constant across views (the standard machine-vision case). Choose Sturm-Maybank when (1) the camera intrinsics vary per view (zooming or focusing camera) — this is Sturm-Maybank's unique extension; (2) you need to diagnose a calibration failure and want the explicit singularity catalogue (Tables 1 and 2) to identify which plane orientations make a parameter unrecoverable; (3) you want the systematic singularity tables, which build on the same circular-point framing that Zhang §2.4 uses to explain the parallel-plane degeneracy.
 
 # References
 

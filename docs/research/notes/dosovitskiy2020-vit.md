@@ -43,8 +43,8 @@ at a fixed resolution (standard pre-training: 224×224; fine-tuning: 384×384 fo
 via a single linear layer applied to the [class] token's final-layer representation.
 
 The key precondition is access to a large-scale pre-training dataset. On ImageNet-1k alone (1.3M
-images), ViT underperforms ResNet. Performance matches ResNet with ImageNet-21k (14M) and
-exceeds it with JFT-300M (303M).
+images), ViT underperforms ResNet. With ImageNet-21k (14M) the large ViTs reach the top of the BiT range (Figure 3); ViT
+exceeds BiT with JFT-300M (303M).
 
 # Core idea
 
@@ -91,7 +91,7 @@ embeddings when the fine-tuning resolution differs from pre-training.
 # Failure regime
 
 - **Small-data regime.** On ImageNet-1k alone, ViT-L/16 reaches 76.53% top-1; ViT-B/16 reaches
-  77.91% (Table 5). A comparable BiT ResNet (R152x4, ImageNet-21k) reaches 87.54% (Table 2).
+  77.91% (Table 5). BiT-L (R152x4, JFT-300M pretrained) reaches 87.54% (Table 2).
   The gap narrows with dataset size and disappears above roughly 100M training images (Figure 4).
 - **ViT-B/32 on 9M JFT subset vs ResNet50.** ViT-B/32 is slightly faster than ResNet50x1 but
   performs "much worse" on the 9M subset and better on 90M+ subsets (§4.3). Convolutional

@@ -65,7 +65,7 @@ Again $R_{g_{ij}} - I$ is rank-2 (Lemma IX), so two pairs suffice. The system is
 3. (hard) Nontrivial interstation rotations ($\theta_{g_{ij}} > 0$). Pure-translation motions contribute no information to the rotation system and near-zero contributions to the translation system.
 4. (soft) Accurate extrinsic calibration at each station. The error in $R_{cg}$ propagates from $\sigma_{R_{c_{ij}}}$ and $\sigma_{R_{g_{ij}}}$ (Eq. 28); the error in $T_{cg}$ has an additional $|T_{c_i}|$-scaling term (Eq. 31) that dominates when the camera-to-target distance is large.
 5. (soft) Accurate robot kinematics. The translation error has a contribution from $\sigma_{T_{g_{ij}}}$ (robot positional repeatability). Poor kinematics inflate the translation residual; the rotation residual is less sensitive to translational kinematics errors.
-6. (hard) Rodrigues parametrisation: $\theta \in [0, \pi)$. At $\theta = \pi$ the normal Rodrigues recovery formula degenerates (the denominator in $P_{cg}$ recovery is handled by a special branch). The paper provides an explicit exception: if $P_{g_{i_1 j_1}} + P_{c_{i_1 j_1}}$ is collinear across pairs while $P_{g_{ij}}$ varies, then $\theta_{cg} = \pi$ and the axis is parallel to the collinear sum (§II.B3).
+6. (hard) Rodrigues parametrisation: $P_r$ is defined for $\theta \in [0, \pi]$ (Eq. 9). Only when the hand-eye rotation angle $\theta_{cg} = \pi$ does $P'_{cg} = \tan(\theta_{cg}/2)\,n$ become unbounded, so that Eq. 12 cannot be used (§II.D, Lemma X). The paper provides an explicit exception: if $P_{g_{i_1 j_1}} + P_{c_{i_1 j_1}}$ is collinear across pairs while $P_{g_{ij}}$ varies, then $\theta_{cg} = \pi$ and the axis is parallel to the collinear sum (§II.B3).
 7. (soft) Calibration is performed on a flat calibration block. The paper uses a planar array of 36 circular discs at 5000 µm spacing (§IV.B1). Non-planar or less accurate calibration objects inflate $\sigma_{R_{c_i}}$ and $\sigma_{T_{c_i}}$.
 
 # Failure regime
@@ -82,7 +82,7 @@ Again $R_{g_{ij}} - I$ is rank-2 (Lemma IX), so two pairs suffice. The system is
 
 - **Large robot positional uncertainty.** Translation error also has a $\sigma_{T_{g_{ij}}}$ term (the robot's positional repeatability in interstation translation). For the IBM CRR, positional repeatability is ~4 mil and rotary repeatability ~1 mrad (§IV.B1). A less precise robot would dominate the translation error.
 
-- **$\theta = \pi$ singularity in Rodrigues recovery.** The formula $P_{cg} = 2P_{cg}' / \sqrt{1 + |P_{cg}'|^2}$ is stable for $\theta \in [0, \pi)$ but hits an exception at $\theta = \pi$ where $|P_{cg}'| \to \infty$. The paper identifies this case by checking collinearity of axis sums across pairs and routes to the explicit exception branch.
+- **$\theta = \pi$ singularity in Rodrigues recovery.** The formula $P_{cg} = 2P_{cg}' / \sqrt{1 + |P_{cg}'|^2}$ is used for $\theta_{cg} < \pi$; at $\theta_{cg} = \pi$ (hand-eye rotation, not inter-station), $|P_{cg}'| \to \infty$ and Eq. 12 cannot be used. The paper identifies this case by checking collinearity of axis sums across pairs and routes to the explicit exception branch.
 
 # Numerical sensitivity
 
@@ -102,15 +102,15 @@ Again $R_{g_{ij}} - I$ is rank-2 (Lemma IX), so two pairs suffice. The system is
 
 - Use when: implementation simplicity is a priority. The method reduces to two $3M \times 3$ linear least-squares solves plus one Rodrigues conversion — straightforward to implement with any basic linear algebra library.
 - Use when: rotation accuracy is the primary goal. The rotation subsystem is solved independently of translation and achieves accuracy limited only by the inter-station axis spread and rotation angle. The paper reports $\sigma_{R_{cg}} \approx 2.88$ mrad on a real IBM Cartesian robot with 3-station data, agreeing with the predicted 2.56 mrad (§IV.B).
-- Use when: the camera-to-target distance is large relative to the camera baseline between stations, i.e., when the $R_{cg} T_{c_{ij}}$ coupling term in the translation system is small relative to $T_{g_{ij}}$. In that regime the rotation-into-translation error propagation is less harmful.
+- Use when: the camera-to-target distance $|T_{c_i}|$ and the gripper translation between stations are small; these dominate the translation error (§III.B Observations 3-4). The paper states distances between camera stations are not important.
 - Use when: the calibration can be automated: the robot plans its own station positions and sequences, and the whole pipeline (motion, image grab, extrinsic calibration, hand-eye solve) runs without human intervention. The paper implements this on an IBM Clean Room Robot (§IV.B).
-- Don't use when: translational accuracy is the primary constraint and camera baselines between stations are short. In that regime $R_{cg} T_{c_{ij}}$ is small, making the translation result sensitive to rotation bias. Simultaneous methods (Daniilidis dual quaternions, Park-Martin Lie algebra) avoid this coupling.
+- Caution: translation error grows with $|T_{c_i}|$ times the rotation error and with gripper translation between stations. A short camera baseline is not identified by the paper as a failure regime.
 - Don't use when: the robot's motion is constrained to a single rotation axis (planar work cells with no wrist rotation freedom). The method degenerates on parallel interstation axes.
 - Don't use when: only two stations are available ($M = 1$ pair). A minimum of three stations (two pairs) is required.
 - Compared against:
   - **Shiu-Ahmad 1989** (`shiu1989-calibration`): also decoupled, also solves $AX = XB$, but treats $\sin$ and $\cos$ as independent unknowns, doubling the number of unknowns per pair. The Tsai-Lenz method fixes the unknown count to 6 regardless of $M$. (§I.E)
   - **State-of-the-art at 1989**: large-scale nonlinear optimization coupling robot kinematics and hand-eye parameters jointly (>30 unknowns). Tsai-Lenz avoids this by decoupling hand-eye from robot kinematic calibration entirely. (§I.E)
-  - **Daniilidis 1999** (`daniilidis1999-hand-eye`): simultaneous rotation and translation via dual quaternions. Avoids the rotation-into-translation error propagation; preferred when translational accuracy matters and camera baselines between stations are short. See `## When to choose Tsai-Lenz over Daniilidis` below.
+  - **Daniilidis 1999** (`daniilidis1999-hand-eye`): simultaneous rotation and translation via dual quaternions. Estimates rotation and translation simultaneously. See `## When to choose Tsai-Lenz over Daniilidis` below.
 
 # Connections
 
@@ -134,10 +134,10 @@ Section: Algorithm
 - **Clarify why each station pair contributes rank 2, not rank 3.** The current page says "The skew matrix $[P_{g_{ij}} + P_{c_{ij}}]_\times$ has rank 2" and "$R_{g_{ij}} - I$ has rank 2" without explaining why. Add: $\mathrm{Skew}(v)$ has rank 2 for any nonzero $v$ because its null space is spanned by $v$ itself (Lemma VII); similarly, $R - I$ has rank 2 for any nontrivial rotation because $R - I$ kills the rotation axis (Lemma IX).
 
 Section: Remarks
-- **Add bullet — error propagation quantified.** The paper's Eq. 31 shows that the dominant contribution to $\sigma_{T_{cg}}$ is $\sigma_{R_{c_{ij}}} |T_{c_i}|$ — the extrinsic rotation RMS error multiplied by the camera-to-target distance. With $|T_{c_i}| = 5$ in and $\sigma_{R_{c_{ij}}} = 3$ mrad (practical figures from §III.B), this produces ~15 mil of translation error. The current Remarks bullet on the decoupled amplification is correct in direction; adding the quantitative form from Eq. 31 gives the reader a practical calibration setup guideline (minimise $|T_{c_i}|$).
+- **Add bullet — error propagation quantified.** The paper's Eq. 31 shows that the dominant contribution to $\sigma_{T_{cg}}$ is $\sigma_{R_{c_{ij}}} |T_{c_i}|$ — the extrinsic rotation RMS error multiplied by the camera-to-target distance. With $|T_{c_i}| = 5$ in and $\sigma_{R_{c_{ij}}} = 3$ mrad (practical figures from §III.B), this produces ~15 mil of translation error. The earlier short-baseline reading is not supported by the paper (Observations 3-4); adding the quantitative form from Eq. 31 gives the reader a practical calibration setup guideline (minimise $|T_{c_i}|$).
 - **Add bullet — noise averaging scales as $1/\sqrt{N}$.** Both $\sigma_{R_{cg}}$ and $\sigma_{T_{cg}}$ decrease as $1/\sqrt{M}$ in the number of station pairs (Observation §III.B, verified Figs. 12–13). Because each additional station costs only ~60 arithmetic operations (§II.C), the paper recommends using as many stations as feasible — the setup and robot motion planning are fully automated. Currently absent from the page.
 - **Add bullet — axis-spread and rotation-angle requirements, with thresholds.** The paper identifies two first-degree accuracy factors: (1) angle between interstation rotation axes should be as large as possible (Fig. 10: $\sigma_{R_{cg}}$ grows linearly as $1/\sin(\angle)$; (2) interstation rotation angle should be as large as possible (Figs. 8–9). Practical guidance: use a star-drawing station placement that maximises both simultaneously, as described in §IV.A1. This recommendation is implied by the existing "Prefer pairs with large rotation angles and pairwise non-parallel axes" in the algorithm box but not highlighted as an accuracy observation.
-- **Strengthen existing decoupling Remark with the Daniilidis comparison hook.** The current Remark on decoupled translation error amplification is correct. Add a cross-reference pointer: "For the inverse regime — short camera baselines, high translational accuracy requirements — see the comparison with Daniilidis below." This links the Remark to the upcoming comparison subsection.
+- **Strengthen existing decoupling Remark with the Daniilidis comparison hook.** The short-baseline amplification reading is not supported by the paper; do not add the short-baseline pointer.
 
 Section: Remarks — add subsection
 - **Add `## When to choose Tsai-Lenz over Daniilidis`** (the tsai-lenz-handeye page hosts this comparison because Tsai-Lenz 1989 predates Daniilidis 1999):
@@ -145,7 +145,7 @@ Section: Remarks — add subsection
   - **Same data minimum.** Both methods require $M \geq 2$ non-parallel-axis station pairs (three stations). There is no practical data-requirement advantage for either method.
   - **When rotation is the primary output.** Tsai-Lenz solves rotation independently of translation; if only $R_{cg}$ is needed (e.g., for workspace orientation registration), the translation step can be skipped entirely.
   - **When camera-to-target distance is small relative to interstation translation.** The coupling term $R_{cg} T_{c_{ij}}$ in Eq. 15 is proportional to $|T_{c_{ij}}|$. When the interstation gripper displacement is large, this term dominates the translation right-hand side and the rotation-bias contribution is relatively small. Tsai-Lenz translation accuracy is adequate in this geometry.
-  - **Daniilidis is preferred when translational accuracy matters and camera baselines between stations are short.** In that regime $|T_{c_{ij}}|$ is small, the $R_{cg} T_{c_{ij}}$ term is comparable to the translation error from rotation bias, and the joint estimation of Daniilidis avoids the cascade.
+  - **Daniilidis estimates rotation and translation jointly** (unverified here; no cached source). The short-baseline preference is not supported by the Tsai paper.
   - **Both methods degenerate on planar or single-axis trajectories.** Neither solver is superior under the parallel-axes failure regime — the same non-collinear-axis requirement applies to both.
 
 ## UPDATE: daniilidis-dual-quaternion-handeye

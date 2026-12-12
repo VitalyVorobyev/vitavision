@@ -52,7 +52,7 @@ RANSAC inverts the strategy of classical smoothing. Instead of fitting a model t
 k = log(1 - z) / log(1 - w^n)
 ```
 
-This is derived in §II.B from the geometric-series identity. Expected number of trials E(k) = w^(−n), so a halving of w with n = 4 drives k from 16 to 256. For z = 0.99 and w = 0.5, n = 4 gives k ≈ 72.
+This is derived in §II.B from (1 − w^n)^k = 1 − z. The geometric-series identity gives the expected number of trials E(k) = w^(−n), so a halving of w with n = 4 drives k from 16 to 256. For z = 0.99 and w = 0.5, n = 4 gives k ≈ 72.
 
 The paper also gives the standard deviation of k: SD(k) = sqrt(1 − w^n) / w^n, which is approximately equal to E(k) for small w^n — meaning the distribution of trials-to-success has a very fat tail. The paper suggests running 2–3× E(k) trials in practice.
 
@@ -106,7 +106,7 @@ Prerequisites: [ransac]
 
 Relations:
 - `{ type: extended_by, target: raguram-usac, confidence: high, caution: "USAC is a unifying engineering framework, not a single new technique" }`
-- `{ type: extended_by, target: barath-magsac, confidence: high, caution: "MAGSAC marginalises the inlier threshold rather than fixing it — orthogonal axis to USAC's framework refactor" }`
+- `{ type: extended_by, target: barath-magsac, confidence: high, caution: "MAGSAC marginalises the inlier threshold rather than fixing it" }`
 
 **Goal section bullets:**
 - Fit a parametric model to data containing a significant fraction of gross errors (outliers), without prior knowledge of which observations are corrupted.
@@ -127,7 +127,7 @@ Relations:
 
 **Remarks section bullets:**
 - The paper proves that P3P has at most four physically real solutions; P4P can have two when control points are not in a common plane; P6P always has a unique solution when points are in general position (§III, §V). These geometry results are new at publication.
-- The fat tail of the trial-count distribution (SD(k) ≈ E(k)) means the practical rule of k = E(k) gives only ~63% success probability; budget at least 3–5× E(k) for production use.
+- The fat tail of the trial-count distribution (SD(k) ≈ E(k)) means the practical rule of k = E(k) gives only ~63% success probability; the paper suggests 2–3× E(k) (2.3× for z = 0.90, 3.0× for z = 0.95).
 - The consensus-set re-fit with least squares is optional; the paper also mentions averaging parameters from random triples within the consensus set histogram (footnote 1, §IV.A).
 
 ## NEW: ransac
@@ -141,7 +141,7 @@ No `primary` source on the concept page (paradigm concept spans multiple sources
 
 **Body sections at Phase 1:**
 - **Definition:** Random Sample Consensus — a meta-algorithm for robust model fitting that tolerates a large fraction of gross errors by repeatedly drawing minimal random subsets, instantiating a model, and measuring global consensus.
-- **Iteration count math:** N = log(1 − p) / log(1 − w^s), where p is the desired probability of at least one all-inlier draw, w is the inlier ratio, s is the minimal sample size. Derived in Fischler & Bolles (1981) §II.B from the geometric series identity.
+- **Iteration count math:** N = log(1 − p) / log(1 − w^s), where p is the desired probability of at least one all-inlier draw, w is the inlier ratio, s is the minimal sample size. Derived in Fischler & Bolles (1981) §II.B from (1 − w^s)^k = 1 − p.
 - **The four design axes:** (1) sampling strategy (pure random vs. guided: PROSAC, NAPSAC); (2) inlier verification (hard threshold vs. soft: MLESAC, MAGSAC); (3) local optimisation of accepted hypotheses (none vs. LO-RANSAC); (4) threshold treatment (fixed ε vs. marginalised: MAGSAC). Axis (1) and (2) are identified in the founding paper; (3) and (4) emerged in subsequent work.
 - **Where it appears in the Atlas:** prerequisites field of fischler-bolles-ransac, raguram-usac, barath-magsac; retrofit into the 17 candidate pages listed below.
 - **No decision table at Phase 1** (deferred to survey-concept upgrade).
@@ -224,6 +224,6 @@ Section: Prerequisites
 - §II.D (p. 285): RANSAC applied to the Figure 1 line example; w = 0.85, ε = 0.8 units; result: correct six-point consensus set found within two or three trials.
 - §III.A (pp. 385–386): PnP geometry; PIP (n=1) and P2P (n=2) give infinitely many solutions; P3P system of three equations [A*] (law of cosines on tetrahedron legs, equations labelled A1–A3 in Appendix A); maximum four real solutions for P3P; unique solution assured for P6P in general position.
 - §IV.A (pp. 388–389): RANSAC/LD algorithm implementation; k = log(1 − G) / log(1 − w^3) stopping criterion for LDP (n = 3 draws of 3-tuples → triplets of control-point correspondences); consensus threshold t nominally set between 7 and m/w; footnote 1 mentions histogram-averaging alternative to least squares.
-- §IV.B–E (pp. 389–390): experimental results — 50 synthetic LDPs, real aerial image at 4000 ft with 6 in lens (2000 × 2000 grid, ~2 ft/pixel); Table I summary of trial counts for w = 0.8 and w = 0.6; final accuracy: X: 0.1 ft, Y: 6.4 ft, Z: 2.1 ft, Heading: 0.01°, Pitch: 0.10°, Roll: 0.12°.
+- §IV.B–E (pp. 389–390): experimental results — 50 synthetic LDPs, real aerial image at 4000 ft with 6 in lens (2000 × 2000 grid, ~2 ft/pixel); Table I summary of trial counts for w = 0.8 and w = 0.6; final standard deviations of the camera parameters: X: 0.1 ft, Y: 6.4 ft, Z: 2.1 ft, Heading: 0.01°, Pitch: 0.10°, Roll: 0.12°.
 - Appendix A (pp. 391–393): closed-form P3P solution; reduction to biquadratic polynomial (Eq. A18) with coefficients G0–G4 (Eqs. A19–A23); equations A24–A28 for recovering leg lengths; iterative alternative in §A.3; 3-D CP location procedure in §A.4.
 - §V (Concluding Comments, pp. 390–391): characterisation of P3P (≤ 4 real solutions, closed form); open problem of maximum solutions for P4P/P5P; unique solution for P6P.

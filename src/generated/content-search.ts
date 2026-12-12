@@ -490,7 +490,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/atlas/harris-corner-detector",
     "type": "algorithm",
     "title": "Harris Corner Detector",
-    "summary": "Scores each pixel by the Harris response R = det(M) − k·tr(M)², where M is the gradient covariance matrix summed over a Gaussian window; returns integer pixel locations where R exceeds a threshold and is a local maximum.",
+    "summary": "Scores each pixel by the Harris response R = det(M) − k·tr(M)², where M is the gradient covariance matrix summed over a Gaussian window; returns integer pixel locations where R is positive (in practice above a threshold) and an 8-way local maximum.",
     "tags": [
       "keypoint-detection"
     ],
@@ -1018,7 +1018,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/atlas/tsai-lenz-handeye",
     "type": "algorithm",
     "title": "Tsai-Lenz Hand-Eye Calibration",
-    "summary": "Recover the constant rigid transform from a robot gripper to a rigidly mounted camera by solving the AX=XB equation in two stages — modified Rodrigues rotation, then translation.",
+    "summary": "Recover the constant rigid transform from a rigidly mounted camera to the robot gripper (camera-to-gripper) by solving the AX=XB equation in two stages — modified Rodrigues rotation, then translation.",
     "tags": [
       "linear-algebra"
     ],

@@ -1,7 +1,7 @@
 ---
 title: "Normalization"
 date: 2026-08-23
-summary: "Standardises intermediate activations over a chosen index set, then restores capacity with a learned affine transform; batch, layer, instance, and group normalization differ only in which indices are pooled."
+summary: "Standardises intermediate activations over a chosen index set, then restores capacity with a learned affine transform; batch, layer, instance, and group normalization differ mainly in which indices are pooled."
 tags: ["deep-learning"]
 author: "Vitaly Vorobyev"
 domain: representation-learning
@@ -17,7 +17,7 @@ sources:
 
 # Definition
 
-Activation normalization standardises a network's intermediate activations to zero mean and unit variance over a chosen set of tensor indices, then restores representational capacity with a learned affine transform. The normalization step is differentiable and participates in backpropagation, so it is part of the model rather than a preprocessing stage. The variants used in practice differ in one choice only: which indices are pooled to form the mean and variance.
+Activation normalization standardises a network's intermediate activations to zero mean and unit variance over a chosen set of tensor indices, then restores representational capacity with a learned affine transform. The normalization step is differentiable and participates in backpropagation, so it is part of the model rather than a preprocessing stage. The variants used in practice differ mainly in one choice: which indices are pooled to form the mean and variance.
 
 :::definition[Unifying formulation]
 For a feature tensor $x$ indexed by $i = (i_N, i_C, i_H, i_W)$, every normalization variant computes
@@ -108,11 +108,11 @@ Batch statistics are the strongest option when the per-worker batch is large and
 
 **The $\epsilon$ term.** $\epsilon$ is a constant added to the mini-batch variance for numerical stability, guarding the division when the variance is near zero. Group normalization places it inside the square root by the same convention; the reference implementation uses `eps=1e-5`. The layer-normalization paper's own canonical operator omits an explicit $\epsilon$ in its notation, so stability against $\sigma \to 0$ is not addressed there and must be supplied by the implementation.
 
-**Biased versus unbiased variance.** Training uses the biased $1/m$ estimator inside the normalization step. Inference uses the unbiased population estimate $\mathrm{Var}[x] = \frac{m}{m-1} E_B[\sigma_B^2]$. Reusing one estimator in both places is a silent mismatch.
+**Biased versus unbiased variance.** Training uses the biased $1/m$ estimator inside the normalization step. Inference uses the unbiased population estimate $\mathrm{Var}[x] = \frac{m}{m-1} E_B[\sigma_B^2]$.
 
 **Train/serve skew from moving averages.** Batch normalization's inference path substitutes moving-average population statistics for the mini-batch statistics used during training, so the training and inference computations are not the same function. Group normalization requires no moving-average machinery at all, because its statistics never touch the batch axis, which eliminates the discrepancy rather than tuning it.
 
-**Estimator variance at small $m$.** The pooling-set size $m = |S_i|$ is the numerical lever. Batch mean and variance estimation becomes overly stochastic and inaccurate when computed over 4 or 2 images. For group normalization $m = (C/G) \times H \times W$: fewer, larger groups give lower-variance estimates and coarser per-group specialization; more, smaller groups trade the reverse. The measured extremes are 25.3% error at $G = 1$ and 28.4% at one channel per group, against 24.1% at $G = 32$.
+**Estimator variance at small $m$.** The pooling-set size $m = |S_i|$ is the numerical lever. Batch mean and variance estimation becomes overly stochastic and inaccurate when computed over 4 or 2 images. For group normalization $m = (C/G) \times H \times W$: the group count trades off between the extremes of layer normalization (which assumes all channels contribute similarly) and instance normalization (which does not exploit channel dependence). The measured extremes are 25.3% error at $G = 1$ and 28.4% at one channel per group, against 24.1% at $G = 32$.
 
 **Divisibility.** The floor-division grouping formula requires $C$ divisible by $G$ so that all groups have equal size.
 
@@ -127,10 +127,9 @@ Batch statistics are the strongest option when the per-worker batch is large and
 Convolutional backbones in the register use batch normalization as a structural component:
 
 - [resnet](/atlas/resnet) — BatchNorm after each convolution and before the ReLU throughout the bottleneck design; the degradation problem is identified as an optimization difficulty precisely because plain nets trained with BatchNorm still degrade with depth.
-- [convolutional-neural-network](/atlas/convolutional-neural-network) — records that deep bottleneck ResNets do not converge stably without batch normalisation, and that its per-channel batch statistics are sensitive to batch size.
-- [googlenet](/atlas/googlenet) — predates batch normalisation; its auxiliary classifiers exist as the gradient-flow workaround that BN-Inception superseded.
+- [convolutional-neural-network](/atlas/convolutional-neural-network) — records that its per-channel batch statistics are sensitive to batch size.
+- [googlenet](/atlas/googlenet) — predates batch normalisation; its auxiliary classifiers exist as a gradient-flow workaround.
 - [mobilenetv2](/atlas/mobilenetv2) — batch normalization after every layer in the inverted-residual block.
-- [hrnet](/atlas/hrnet) — batch normalisation in the per-branch residual units and in both the downsample and upsample paths of the exchange units.
 - [fast-scnn](/atlas/fast-scnn) — batch normalization and ReLU on all three stride-2 learning-to-downsample layers.
 - [superpoint](/atlas/superpoint) — ReLU followed by BatchNorm after every convolution of the shared VGG-style encoder.
 - [xfeat](/atlas/xfeat) — the basic layer is convolution, ReLU, BatchNorm.
@@ -142,7 +141,6 @@ Transformer-family pages use layer normalization:
 - [transformer](/atlas/transformer) — the encoder and decoder stacks apply $\mathrm{LayerNorm}(x + \mathrm{Sublayer}(x))$, the post-LN convention.
 - [vit](/atlas/vit) — pre-LayerNorm blocks, with normalization before the multi-head self-attention and before the MLP rather than after the residual add.
 - [detr](/atlas/detr) — LayerNorm on each of the three residual paths of the decoder layer.
-- [sam](/atlas/sam) — LayerNorm on the two-way cross-attention mask decoder's residual paths.
 - [rf-detr](/atlas/rf-detr) — a layer-norm projector rather than batch norm, chosen for consumer-GPU training.
 
 # References

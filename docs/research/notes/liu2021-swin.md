@@ -21,9 +21,9 @@ backbone: ImageNet-1K classification, COCO object detection/instance
 segmentation, and ADE20K semantic segmentation (§4, p.5).
 
 Precondition: input is tiled into non-overlapping $4\times4$ patches (like
-ViT's patch tokenization) before any Transformer computation; patch/window
-sizes must evenly divide the feature-map resolution at each stage (bottom-right
-padding is applied otherwise, footnote 4, p.5).
+ViT's patch tokenization) before any Transformer computation; the window
+size $M$ is accommodated by bottom-right padding of the feature map if needed
+(footnote 4, p.5).
 
 # Core idea
 
@@ -71,13 +71,12 @@ window grid (Fig. 4, §3.2, p.5).
 
 # Assumptions
 
-1. Window size $M$ must evenly divide the feature-map size at every stage;
-   the paper pads bottom-right when it doesn't (footnote 4, p.5) — soft,
-   handled automatically.
+1. The paper pads the feature map bottom-right if needed to fit the window
+   size $M$ (footnote 4, p.5) — handled automatically.
 2. The relative-position bias table $\hat{B}$ is sized for a fixed window
-   size $M=7$; using a different window size at fine-tuning time requires
-   bi-cubic interpolation of $\hat{B}$ (§3.2, p.5) — soft, but an explicit
-   extra step, not automatic.
+   size $M=7$; the pretrained $\hat{B}$ "can be also used to initialize a model
+   for fine-tuning with a different window size through bi-cubic
+   interpolation" (§3.2, p.5) — an option, not a stated requirement.
 3. Translation-invariance-friendly inductive bias (via windowing + relative
    position) is assumed beneficial for general-purpose vision; the paper
    explicitly argues this against ViT/DeiT's abandonment of it (§4.4, p.8) —
@@ -123,9 +122,8 @@ window grid (Fig. 4, §3.2, p.5).
 - Use when: a single backbone must serve both classification and dense
   prediction (detection/segmentation) tasks at variable input resolution,
   and hierarchical multi-scale features (FPN/U-Net-style) are needed.
-- Don't use when: only image-level classification at fixed resolution is
-  needed and a single-scale, architecturally simpler backbone (plain ViT)
-  is sufficient — Swin's windowing/merging machinery adds no benefit there.
+- Fixed-resolution ImageNet-1K classification: Swin-T 81.3 vs DeiT-S 79.8
+  at similar FLOPs (§4.1, Table 1(a)), so the paper shows a gain there too.
 - Compared against: ViT [20] / DeiT [63] (Transformer backbones), ResNe(X)t
   [30, 70] / RegNet [48] / EfficientNet [58] (CNN backbones), Performer [14]
   and prior sliding-window self-attention [33, 50] (efficient-attention
@@ -278,9 +276,10 @@ Bullets to add (pending orchestrator confirmation of relation type):
   (default) 81.3/50.5/43.7/46.1 — matches prose "+1.2%/+0.8% top-1... +1.3/
   +1.5 box AP and +1.1/+1.3 mask AP on COCO, and +2.3/+2.9 mIoU on ADE20K in
   relation to those without position encoding and with absolute position
-  embedding"; absolute-position-embedding harms detection/segmentation
+  embedding"; absolute-position-embedding alone (vs no pos.) harms detection/segmentation
   ("-0.2 box/mask AP on COCO and -0.6 mIoU on ADE20K") despite +0.4%
-  classification gain.
+  classification gain; abs.+rel. vs rel. alone: 81.3 vs 81.3 top-1, 50.2 vs
+  50.5 box AP, 43.4 vs 43.7 mask AP, 44.0 vs 46.1 mIoU.
 - Table 5/6, p.8: cyclic-shift speedups "13%, 18% and 18%" for Swin-T/S/B
   over naive padding; shifted-window efficiency multiples over sliding
   window naive/kernel implementations — "40.8×/2.5×, 20.2×/2.5×, 9.3×/2.1×,

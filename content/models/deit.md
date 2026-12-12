@@ -20,7 +20,7 @@ relations:
   - type: compared_with
     target: swin
     confidence: high
-    caution: "Direct head-to-head backbone comparison at matched complexity; Swin reuses DeiT's training recipe but is a different, hierarchical architecture."
+    caution: "Direct head-to-head backbone comparison at matched complexity; Swin follows most of DeiT's training recipe (without repeated augmentation or EMA) but is a different, hierarchical architecture."
 implementations:
   - role: official
     repo: https://github.com/facebookresearch/deit
@@ -32,7 +32,7 @@ implementations:
 
 # Motivation
 
-Takes a fixed-size RGB image, splits it into $16 \times 16$ patches, and produces a class-probability distribution over the 1000 ImageNet classes. The architecture is [vit](/atlas/vit) unchanged — same patch embedding, same class token, same encoder blocks. The defining property is the data regime: competitive ImageNet top-1 accuracy trained on ImageNet-1k alone (1.28M images), with no external or private pretraining corpus, on a single node with 4 GPUs in three days. ViT as published required a 300M-image curated corpus (JFT-300M) to be competitive, on the stated grounds that transformers do not generalise well when trained on insufficient amounts of data. Two contributions remove that requirement: a heavy augmentation-and-regularization training recipe, and distillation through attention — a dedicated distillation token that carries a teacher's decision into the encoder through self-attention rather than through an output-side loss term alone.
+Takes a fixed-size RGB image, splits it into $16 \times 16$ patches, and produces a class-probability distribution over the 1000 ImageNet classes. The architecture is [vit](/atlas/vit) unchanged — same patch embedding, same class token, same encoder blocks. The defining property is the data regime: competitive ImageNet top-1 accuracy trained on ImageNet-1k alone (1.28M images), with no external or private pretraining corpus, on a single 8-GPU node in two to three days. ViT as published required large-scale pretraining (ImageNet-21k or JFT-300M, 14M–300M images) to be competitive, on the stated grounds that transformers do not generalise well when trained on insufficient amounts of data. Two contributions remove that requirement: a heavy augmentation-and-regularization training recipe, and distillation through attention — a dedicated distillation token that carries a teacher's decision into the encoder through self-attention rather than through an output-side loss term alone.
 
 # Architecture
 
@@ -90,7 +90,7 @@ Hard-label distillation outperforms soft distillation: 83.0% versus 81.8% top-1 
 
 **Teacher choice.** The default teacher is a convnet, RegNetY-16GF (84M parameters, 82.9% top-1), trained with the same data and the same data augmentation as DeiT. A convnet teacher outperforms a transformer teacher of comparable accuracy.
 
-**Complexity.** DeiT-B has 86M parameters at 292 im/s; DeiT-Ti has 5M at 2536 im/s. A full run is 53 hours of pre-training plus optionally 20 hours of fine-tuning.
+**Complexity.** DeiT-B has 86M parameters at 292 im/s; DeiT-Ti has 5M at 2536 im/s. For DeiT-B, a full run is 53 hours of pre-training on a single 8-GPU node plus optionally 20 hours of fine-tuning.
 
 # Implementations
 
@@ -100,7 +100,7 @@ Official PyTorch release from Facebook AI Research; ships training code and pret
 
 ## What DeiT introduced
 
-- **A convolution-free ImageNet-competitive network with no external data.** ViT's own requirement for JFT-300M-scale pretraining is replaced by a training recipe on ImageNet-1k alone.
+- **A convolution-free ImageNet-competitive network with no external data.** ViT's own requirement for large-scale pretraining (ImageNet-21k / JFT-300M) is replaced by a training recipe on ImageNet-1k alone.
 - **Hard-label distillation.** The teacher's argmax decision is used as a second ground-truth target at equal weight, removing the $\tau$ and $\lambda$ of the soft objective inherited from classical knowledge distillation.
 - **The distillation token.** The teacher signal enters the encoder through self-attention at every layer via a dedicated token with its own head, rather than only through an output-side loss term.
 - **Convnet teachers for transformer students.** Image transformers learn more from a convnet than from another transformer of comparable performance.
@@ -110,17 +110,17 @@ Official PyTorch release from Facebook AI Research; ships training code and pret
 
 - Without distillation, DeiT-B reaches 81.8% top-1 at 224 px and 83.1% at 384 px after fine-tuning. ViT-B/16 trained on ImageNet-1k alone reaches 77.91% top-1.
 - With distillation, DeiT-B⚗ reaches 83.4% at 224 px; DeiT-B⚗↑384 reaches 84.5% at 300 epochs and 85.2% at 1000 epochs. The 85.2% figure exceeds the cited JFT-300M-pretrained ViT-B/16 at 384 px (84.15%) while training substantially faster.
-- Training cost is a single node with 4 GPUs for three days — 53 hours of pre-training, optionally 20 hours of fine-tuning.
+- Training cost: DeiT-B takes 53 hours of pre-training on a single 8-GPU node (optionally 20 hours of fine-tuning); DeiT-S and DeiT-Ti train in under 3 days on 4 GPUs.
 - Transfer to fine-grained classification is competitive: DeiT-B⚗↑384 reaches CIFAR-10 99.2%, CIFAR-100 91.4%, Flowers 98.9%, Stanford Cars 93.9%, iNaturalist-18 80.1%, iNaturalist-19 83.0%.
 - The DeiT-S configuration became a standard small-ViT backbone in later self-supervised work, including [dino](/atlas/dino).
 
 **Limitations.**
 
-- The headline distilled numbers require a strong pretrained teacher. The reference RegNetY-16GF (84M parameters, 82.9% top-1) must itself be trained with matching data augmentation. Undistilled DeiT still trains and reaches 81.8% at 224 px, so this is a soft rather than hard precondition.
-- The recipe is load-bearing, not optional. Disabling either stochastic depth or repeated augmentation while keeping everything else collapses training to 3.4–4.3% pre-training top-1 and 0.1% after fine-tuning. Replacing AdamW with SGD for pre-training gives 74.5% versus 81.8% at 224 px and 77.3% versus 83.1% at 384 px.
+- The headline distilled numbers require a strong pretrained teacher. The reference RegNetY-16GF (84M parameters, 82.9% top-1) was itself trained with the same data and augmentation as DeiT. Undistilled DeiT still trains and reaches 81.8% at 224 px, so this is a soft rather than hard precondition. The distilled 384 px fine-tuning additionally uses a teacher at the same target resolution, typically obtained from the lower-resolution teacher by the method of Touvron et al.; true labels only lower the performance (Sec. 4, fine-tuning with distillation).
+- The recipe is load-bearing. Disabling random erasing or stochastic depth (others unchanged, hyper-parameters not re-tuned) made training fail: 4.3% and 3.4% pre-training top-1, 0.1% after fine-tuning (Table 8, flagged by the paper as possibly due to unadapted hyper-parameters). Disabling repeated augmentation drops DeiT-B to 76.5% / 77.4%. Replacing AdamW with SGD for pre-training gives 74.5% versus 81.8% at 224 px and 77.3% versus 83.1% at 384 px.
 - Transformers are sensitive to initialization and to weight decay in this regime; the ViT-reported weight decay of 0.3 hurts convergence and 0.05 is used instead.
-- Fine-tuning at a different resolution requires bicubic interpolation of the positional embeddings. Bilinear interpolation reduces their $\ell_2$-norm relative to neighbours and produces a significant accuracy drop if used without fine-tuning.
-- The large-data regime is out of reach. The best DeiT variant at 85.2% still trails the cited ViT-H/14 JFT-300M result at 512 px (88.55%). The ablations are DeiT-B/ImageNet-1k specific and are not expected to transfer unmodified to other architectures or dataset scales.
+- Fine-tuning at a different resolution requires interpolating the positional embeddings; DeiT uses bicubic interpolation because it approximately preserves their norm. Bilinear interpolation reduces their $\ell_2$-norm relative to neighbours and produces a significant accuracy drop if used without fine-tuning.
+- The large-data regime is out of reach. The best DeiT variant at 85.2% still trails the cited ViT-H/14 JFT-300M result (88.55%, fine-tuned at 518 px). The Table 8 ablations keep the default hyper-parameters fixed, which may be suboptimal.
 - The architecture is inherited from ViT unchanged, so its structural constraints are inherited too: a single-scale feature map and attention cost quadratic in the number of patches. Windowed-attention variants such as [swin](/atlas/swin) address that separately; DeiT does not.
 
 # References

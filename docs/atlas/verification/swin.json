@@ -1,0 +1,577 @@
+{
+  "slug": "swin",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "9719cde58c0aad8368818dc307cc8fab4ad91b8ddca420242c9dc644d61f6cf8",
+  "sources": [
+    {
+      "id": "liu2021-swin",
+      "cacheFile": "docs/papers/.cache/liu2021-swin.txt",
+      "cacheHash": "a0ca5fd014e05bbe8ba9e93b7ffe2dea5abd3de32907b51e5fd18e20eaf3059e"
+    },
+    {
+      "id": "liu2021-swin",
+      "cacheFile": "docs/papers/.cache/liu2021-swin.html",
+      "cacheHash": "de1dd4d1fe28c41acaa799340f0add0706c70b78461bb734bc5f9bc1de9260e6"
+    },
+    {
+      "id": "liu2021-swin",
+      "cacheFile": "docs/papers/.cache/liu2021-swin.pdf",
+      "cacheHash": "dfdc7631fe2a35bb5892080b9c0eeadc4432d55cf1856f84bc88802efa877a7c"
+    },
+    {
+      "id": "vaswani2017-attention",
+      "cacheFile": "docs/papers/.cache/vaswani2017-attention.txt",
+      "cacheHash": "ccc9fd3451dc99e8822b747f53c1351dce55c04fc649fced4052070951a758e7"
+    },
+    {
+      "id": "vaswani2017-attention",
+      "cacheFile": "docs/papers/.cache/vaswani2017-attention.html",
+      "cacheHash": "0c54ea2f265d4f7a24111c8703d51acdcfc0ae8b0c559e36a98e21cf62ce4e19"
+    },
+    {
+      "id": "vaswani2017-attention",
+      "cacheFile": "docs/papers/.cache/vaswani2017-attention.pdf",
+      "cacheHash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+    },
+    {
+      "id": "touvron2020-deit",
+      "cacheFile": "docs/papers/.cache/touvron2020-deit.txt",
+      "cacheHash": "78318eddef8a5422d87cf3709b958673bc7158c8fb4b39a26b78a53be9d87ba0"
+    },
+    {
+      "id": "touvron2020-deit",
+      "cacheFile": "docs/papers/.cache/touvron2020-deit.html",
+      "cacheHash": "f5a851836da4992309fb2da5d55b67e37c7e37cfd8a2fbbb3ea76880735849ad"
+    },
+    {
+      "id": "touvron2020-deit",
+      "cacheFile": "docs/papers/.cache/touvron2020-deit.pdf",
+      "cacheHash": "a0fbdd27c115594326fd75b3a0f569fb94cbf0b5c34c84fdc204d993064188bb"
+    },
+    {
+      "id": "xie2021-segformer",
+      "cacheFile": "docs/papers/.cache/xie2021-segformer.txt",
+      "cacheHash": "d4ebec9070fe63ab7a53db956ed9c543672fa6e1c38699a51000949ceca42911"
+    },
+    {
+      "id": "xie2021-segformer",
+      "cacheFile": "docs/papers/.cache/xie2021-segformer.html",
+      "cacheHash": "332ba4199f92a76a9a0cd9c8f9134ca5c80a8135b879724a707556919dc84c8d"
+    },
+    {
+      "id": "xie2021-segformer",
+      "cacheFile": "docs/papers/.cache/xie2021-segformer.pdf",
+      "cacheHash": "6f8867c9600277fe39e046ad1ef9050f0c7087a24736284b85710265821c1027"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 53,
+    "derived": 6,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Hierarchical vision transformer with shifted-window attention: linear complexity in image area, CNN-style multi-scale feature maps, and a drop-in backbone for dense prediction",
+      "sourceQuote": "which constructs hierarchical feature maps and has linear",
+      "sourceLocator": "Sec. 1 Introduction",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "with relative position bias replacing absolute embeddings",
+      "sourceQuote": "slightly, thus it is not adopted in our implementation.",
+      "sourceLocator": "Sec. 3.2, Relative position bias",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "params: 29M (Swin-T), 50M (Swin-S), 88M (Swin-B); variant table Params/FLOPs 29M/4.5G, 50M/8.7G, 88M/15.4G at 224^2",
+      "sourceQuote": "Swin-B 2242 88M 15.4G 278.1 83.5",
+      "sourceLocator": "Table 1(a)",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "produces a hierarchy of feature maps at four resolutions, H/4 x W/4 down to H/32 x W/32, with channel widths doubling at each stage",
+      "sourceQuote": "The procedure is repeated twice",
+      "sourceLocator": "Sec. 3.1; Table 7",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "That is the resolution and channel convention of a convolutional backbone such as VGG or resnet",
+      "sourceQuote": "with the same feature map resolutions as those of typical",
+      "sourceLocator": "Sec. 3.1 (continues 'convolutional networks, e.g., VGG [52] and ResNet [30]')",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "so the encoder is a drop-in replacement inside FPN- and U-Net-style dense-prediction heads",
+      "sourceQuote": "conveniently leverage advanced techniques for dense prediction such as feature pyramid networks",
+      "sourceLocator": "Sec. 1 (continues '(FPN) [42] or U-Net [51]')",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "A single pretrained backbone is evaluated on ImageNet-1K classification, COCO object detection and instance segmentation, and ADE20K semantic segmentation.",
+      "sourceQuote": "We conduct experiments on ImageNet-1K image classification",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Previous vision Transformers \"produce feature maps of a single low resolution and have quadratic computation complexity to input image size due to computation of self-attention globally\"",
+      "sourceQuote": "single low resolution and have quadratic computation complexity to input image size due to computation of self-attention globally",
+      "sourceLocator": "Figure 1 caption (b)",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "that architecture \"is unsuitable for use as a general-purpose backbone network on dense vision tasks or when the input image resolution is high\"",
+      "sourceQuote": "unsuitable for use as a general-purpose backbone network on dense vision tasks or when the input image resolution is high",
+      "sourceLocator": "Sec. 2, Transformer based vision backbones",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Swin replaces global self-attention with attention computed inside non-overlapping local windows, giving linear computational complexity with respect to image size",
+      "sourceQuote": "locally within non-overlapping windows that partition an",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "The input is tiled into non-overlapping 4x4 patches, each a raw feature vector of dimension 4x4x3=48, linearly embedded to C channels",
+      "sourceQuote": "a patch size of 4 × 4 and thus the feature dimension of each",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "a patch-merging layer concatenates each 2x2 neighbourhood of tokens into a 4C-dimensional vector and linearly projects it to 2C, halving spatial resolution and doubling channel width",
+      "sourceQuote": "applies a linear layer on the 4C-dimensional concatenated",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Bottom-right padding is applied to the feature map if needed to fit the window size M (Sec. 3.2, footnote 4).",
+      "sourceQuote": "bottom-right padding is employed on the feature map if needed",
+      "sourceLocator": "Sec. 3.2, footnote 4",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Each block is a standard Transformer block with the multi-head self-attention module replaced by a window-based variant, \"with other layers kept the same\"",
+      "sourceQuote": "with other layers kept the same",
+      "sourceLocator": "Sec. 3.1, Swin Transformer block",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "M=7 by default and window size 7x7 fixed across all stages and variants",
+      "sourceQuote": "latter is linear when M is fixed (set to 7 by default)",
+      "sourceLocator": "Sec. 3.2; Table 7 (win. sz. 7x7 in every stage of T/S/B/L)",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Block l+1 repartitions with the window grid displaced by (floor(M/2), floor(M/2)) patches (SW-MSA)",
+      "sourceQuote": "by displacing the windows by",
+      "sourceLocator": "Sec. 3.2, Shifted window partitioning",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "\\hat z^l = W-MSA(LN(z^{l-1})) + z^{l-1}; Block l+1 substitutes SW-MSA for W-MSA in the same skeleton. The LN, residual and MLP sub-layers are unchanged.",
+      "sourceQuote": "=\\text{W-MSA}\\left({\\text{LN}\\left({{{\\bf{z}}^{l-1}}}\\right)}\\right)+{\\bf",
+      "sourceLocator": "Eq. (3), first line (html LaTeX)",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "The shifted partition produces more windows than the regular one, several of them smaller than M x M",
+      "sourceQuote": "some of the windows will be smaller than",
+      "sourceLocator": "Sec. 3.2, Efficient batch computation",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Enlarging the grid by padding is expensive — \"the increased computation with this naive solution is considerable (2x2->3x3, which is 2.25 times greater)\"",
+      "sourceQuote": "the increased computation with this naive solution is considerable (2 × 2 → 3 × 3, which is 2.25 times greater)",
+      "sourceLocator": "Sec. 3.2, Efficient batch computation",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Batched computation is instead performed by a cyclic shift of the feature map followed by attention masking, which keeps the window count of the regular partition.",
+      "sourceQuote": "the number of batched windows remains the same as that of regular window partitioning",
+      "sourceLocator": "Sec. 3.2, Efficient batch computation",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Omega(MSA) = 4hwC^2 + 2(hw)^2 C",
+      "sourceQuote": "\\Omega(\\text{MSA})=4hwC^{2}+2(hw)^{2}C,",
+      "sourceLocator": "Eq. (1)",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Omega(W-MSA) = 4hwC^2 + 2M^2 hwC",
+      "sourceQuote": "\\Omega(\\text{W-MSA})=4hwC^{2}+2M^{2}hwC,",
+      "sourceLocator": "Eq. (2)",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "The first is quadratic in patch count hw; the second is linear in hw for fixed M. The quadratic term dominates at high resolution, which is the stated motivation for windowing.",
+      "sourceQuote": "where the former is quadratic to patch number hw, and the",
+      "sourceLocator": "Sec. 3.2, after Eq. (2)",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "A learned relative position bias is added inside the softmax of every window.",
+      "sourceQuote": "by including a relative position bias",
+      "sourceLocator": "Sec. 3.2, Relative position bias",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Attention(Q,K,V) = SoftMax(QK^T/sqrt d + B)V",
+      "sourceQuote": "Attention}(Q,K,V)=\\text{SoftMax}(QK^{T}/\\sqrt{d}+B)V,",
+      "sourceLocator": "Eq. (4)",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "relative coordinates along each axis lie in [-M+1, M-1]; B in R^{M^2 x M^2}; \\hat B in R^{(2M-1)x(2M-1)}; values of B taken from \\hat B",
+      "sourceQuote": "Since the relative position along each axis lies in the range",
+      "sourceLocator": "Sec. 3.2, after Eq. (4)",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "\\hat B is sized for a fixed window size. The pretrained \\hat B can initialize a model with a different window size via bi-cubic interpolation (Sec. 3.2). / Limitations bullet 1: same statement.",
+      "sourceQuote": "can be also used to initialize a model for fine-tuning with a different window size through bi-cubic interpolation",
+      "sourceLocator": "Sec. 3.2, Relative position bias",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Query/key dimension per head is fixed at d=32 and MLP expansion ratio at alpha=4 across all variants",
+      "sourceQuote": "sion of each head is d = 32, and the expansion layer of",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "only the base channel width C and the per-stage layer counts change. Head counts follow the channel doubling — Swin-T uses dim 96/head 3, dim 192/head 6, dim 384/head 12, dim 768/head 24",
+      "sourceQuote": "dim 768, head 24",
+      "sourceLocator": "Table 7",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Variant table: Swin-T C=96 {2,2,6,2}; Swin-S C=96 {2,2,18,2}; Swin-B C=128 {2,2,18,2}; Swin-L C=192 {2,2,18,2}",
+      "sourceQuote": "Swin-L: C = 192, layer numbers ={2, 2, 18, 2}",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Swin-L row: Params 197M, FLOPs —; 'Swin-L is reported only under ImageNet-22K pretraining, at 384^2 input with 103.9G FLOPs (Table 1(b))'",
+      "sourceQuote": "Swin-L 3842 197M 103.9G 42.1 87.3",
+      "sourceLocator": "Table 1(b)",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "The complexity of Swin-T and Swin-S \"are similar to those of ResNet-50 (DeiT-S) and ResNet-101\" respectively.",
+      "sourceQuote": "of ResNet-50 (DeiT-S) and ResNet-101, respectively",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "The recipe is borrowed from deit — most of its augmentation and regularization strategies are included in training.",
+      "sourceQuote": "We include most of the augmentation and regularization strategies of",
+      "sourceLocator": "Sec. 4.1 / A2.1",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Stochastic-depth ratio is scaled with capacity, 0.2/0.3/0.5 for Swin-T/S/B.",
+      "sourceQuote": "0.2, 0.3, 0.5 for Swin-T, Swin-S, and Swin-B",
+      "sourceLocator": "Appendix A2.1, Regular ImageNet-1K training",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "implementations[0]: role official, repo https://github.com/microsoft/Swin-Transformer",
+      "sourceQuote": "https://github.com/microsoft/Swin-Transformer",
+      "sourceLocator": "Abstract",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "implementations[0].framework: pytorch; 'Official PyTorch release from Microsoft'",
+      "sourceQuote": "is implemented with built-in PyTorch functions that are not",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Shifted windows. Alternating regular and displaced window partitions across consecutive blocks restore cross-window information flow without any global attention step.",
+      "sourceQuote": "The shifted windows bridge the windows of the preceding layer",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "ImageNet-1K, 22K-pretrained — Swin-L at 384^2 reaches 87.3% top-1; Swin-B reaches 85.2% at 224^2 and 86.4% at 384^2.",
+      "sourceQuote": "Swin-L 3842 197M 103.9G 42.1 87.3",
+      "sourceLocator": "Table 1(b)",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "ImageNet-1K, trained from scratch — Swin-T 81.3% top-1 versus DeiT-S 79.8% at comparable complexity; Swin-S 83.0%; Swin-B 384^2 84.5% versus DeiT-B 83.1%.",
+      "sourceQuote": "+1.5% for Swin-T (81.3%) over",
+      "sourceLocator": "Sec. 4.1; Table 1(a)",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Swin-B at 224^2 is reported as 83.5% in Table 1(a) and as 83.3% in the paper's own prose and Table 8 for the identical configuration (throughput 278.1 img/s in both)",
+      "sourceQuote": "Swin-B (83.3%/84.5%) over DeiT-B (81.8%/83.1%) using",
+      "sourceLocator": "Sec. 4.1 prose; Table 1(a); Table 8",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "COCO — Swin-T with Cascade mask-rcnn reaches 50.5 box AP / 43.7 mask AP against 46.3 / 40.1 for a ResNet-50 backbone in the same framework.",
+      "sourceQuote": "Swin-T 50.5 69.3 54.9 43.7 66.6 47.1 86M 745G 15.3",
+      "sourceLocator": "Table 2(b)",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Swin-L with HTC++ and multi-scale testing reaches 58.7 box AP and 51.1 mask AP on test-dev, \"surpassing the previous best results by +2.7 box AP (Copy-paste without external data) and +2.6 mask AP (DetectoRS)\"",
+      "sourceQuote": "Swin-L (HTC++)* 58.0 50.4 58.7 51.1 284M",
+      "sourceLocator": "Table 2(c); Sec. 4.2",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "ADE20K — Swin-L with UperNet reaches 53.5 mIoU on val, \"surpassing the previous best model by +3.2 mIoU (50.3 mIoU by SETR)\"",
+      "sourceQuote": "with ImageNet-22K pre-training achieves 53.5 mIoU",
+      "sourceLocator": "Sec. 4.3; Table 3",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Swin-S reaches 49.3 mIoU against 44.0 mIoU for DeiT-S.",
+      "sourceQuote": "(49.3 vs. 44.0) than DeiT-S with similar computation cost",
+      "sourceLocator": "Sec. 4.3",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Removing [the shift] drops the model to 80.2 top-1 / 47.7 box AP / 41.5 mask AP / 43.3 mIoU against 81.3 / 50.5 / 43.7 / 46.1 with shifting — \"+1.1% top-1 accuracy on ImageNet-1K, +2.8 box AP/+2.2 mask AP on COCO, and +2.8 mIoU on ADE20K\"",
+      "sourceQuote": "+1.1% top-1 accuracy on ImageNet-1K, +2.8 box AP/+2.2 mask AP on COCO, and +2.8 mIoU on ADE20K",
+      "sourceLocator": "Sec. 4.4; Table 4 rows 'w/o shifting' and 'shifted windows'",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Relative position bias ... gives \"+1.2%/+0.8% top-1\", \"+1.3/+1.5 box AP and +1.1/+1.3 mask AP on COCO, and +2.3/+2.9 mIoU on ADE20K\"",
+      "sourceQuote": "+1.3/+1.5 box AP and +1.1/+1.3 mask AP on COCO, and +2.3/+2.9 mIoU on ADE20K",
+      "sourceLocator": "Sec. 4.4; Table 4",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Cyclic-shift batching is 13%, 18% and 18% faster than naive padding for Swin-T/S/B.",
+      "sourceQuote": "brings a 13%, 18% and 18% speed-up on Swin-T, Swin-S and Swin-B",
+      "sourceLocator": "Sec. 4.4; Table 5",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Bottom-right padding is applied when the feature map does not fit the window size. Extreme aspect ratios are not studied.",
+      "sourceQuote": "bottom-right padding is employed on the feature map if needed",
+      "sourceLocator": "Sec. 3.2, footnote 4",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Swin is a general-purpose backbone ... semantic segmentation still requires pairing it with a separately-designed decoder — the paper reports its ADE20K headline with UperNet, reaching 53.5 mIoU on val with Swin-L (ImageNet-22K pretrained).",
+      "sourceQuote": "UperNet Swin-L‡ 53.5 62.8 234M 3230G 6.2",
+      "sourceLocator": "Table 3",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "SegFormer is a segmentation-only design: its MiT encoder ships with a purpose-built lightweight all-MLP decoder, reaching 51.8 mIoU (multi-scale) on ADE20K val with SegFormer-B5 at 84.7M total encoder+decoder parameters.",
+      "sourceQuote": "SegFormer (Ours) MiT-B5 84.7 183.3 9.8 51.8",
+      "sourceLocator": "SegFormer Table 2 (ADE20K); Table 1(a) MiT-B5 encoder 81.4 + decoder 3.3, mIoU 51.0/51.8 SS/MS",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "relation compared_with resnet (confidence high); caution: 'Benchmarked as interchangeable backbones inside identical detection/segmentation frameworks at matched FLOPs tiers — a backbone-level practitioner choice across paradigms.'",
+      "sourceQuote": "The comparisons are conducted by changing only the backbones with other settings unchanged.",
+      "sourceLocator": "Sec. 4.2; Tables 2(a)-(b), 3; Sec. 3.3",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "relation compared_with segformer (confidence medium); caution: 'Swin is a general backbone (paired with a UperNet head for segmentation); SegFormer is a full segmenter with its own hierarchical encoder.'",
+      "sourceQuote": "these methods mainly consider the design of the Transformer encoder, neglecting the contribution of the decoder",
+      "sourceLocator": "SegFormer Sec. 1 (also Fig. 1, which plots Swin Transformer on ADE20K mIoU vs params)",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Swin-L with HTC++ (with an extra global self-attention layer appended to stage 4, ImageNet-22K pretraining) and multi-scale testing reaches 58.7 box AP and 51.1 mask AP",
+      "sourceQuote": "extra global self-attention layer appended at the output of last stage",
+      "sourceLocator": "Appendix A2.2",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c024",
+      "claim": "Omega(W-MSA) replaces the 2(hw)^2 C term of global attention",
+      "sourceQuote": "\\Omega(\\text{W-MSA})=4hwC^{2}+2M^{2}hwC,",
+      "sourceLocator": "Eqs. (1)-(2)",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true,
+      "note": "Correct. Eqs. (1) and (2) share 4hwC^2, and 2(hw)^2C becomes 2M^2hwC."
+    },
+    {
+      "id": "c036",
+      "claim": "All reported results use ImageNet-1K or ImageNet-22K pretraining before downstream fine-tuning; no from-scratch-on-small-data results are reported. / All results assume ImageNet-1K or ImageNet-22K pretraining; the low-data regime is not evaluated.",
+      "sourceQuote": "We conduct experiments on ImageNet-1K image classification",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true,
+      "note": "Correct as an absence claim. The only datasets are ImageNet-1K/22K, COCO 2017 and ADE20K, and the downstream backbones are ImageNet-pretrained. The paper makes no statement about low-data regimes."
+    },
+    {
+      "id": "c051",
+      "claim": "No ablation of window sizes below or above 7 is reported.",
+      "sourceQuote": "The window size is set to M = 7 by default",
+      "sourceLocator": "Sec. 3.3; Tables 4-6",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true,
+      "note": "Correct as an absence claim. The ablations (Tables 4-6) cover shifting, position encoding and attention implementations, and none varies M."
+    },
+    {
+      "id": "c052",
+      "claim": "Attention spans the whole feature map only when it fits in one window (e.g. stage 4 at 224^2 input). Elsewhere cross-window connectivity exists only through the alternating shift, so a query's effective receptive field grows with depth rather than being global from the first layer.",
+      "sourceQuote": "an input image size of 224×224 is assumed for",
+      "sourceLocator": "Appendix A1; Table 7 (stage 4: 32x, (7x7), win. sz. 7x7)",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true,
+      "note": "Correct. Table 7 has a 7x7 stage-4 map at 224^2 input and a 7x7 window, so stage-4 attention is global there. In other stages, cross-window flow comes only from the shift (Sec. 3.2)."
+    },
+    {
+      "id": "c054",
+      "claim": "Absolute position embedding alone (vs none) helps classification (+0.4% top-1) but hurts COCO (-0.2 box/mask AP) and ADE20K (-0.6 mIoU), so position-encoding choices cannot be tuned on classification alone. Adding it on top of the relative bias gives no top-1 gain and costs 0.3 AP and 2.1 mIoU (Table 4).",
+      "sourceQuote": "abs.+rel. pos. 81.3 95.6 50.2 43.4 44.0",
+      "sourceLocator": "Table 4; Sec. 4.4 Relative position bias",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true,
+      "note": "Correct. abs. vs no pos.: 80.5-80.1=+0.4, 49.0-49.2=-0.2, 42.4-42.6=-0.2, 43.2-43.8=-0.6, matching the Sec. 4.4 prose. abs.+rel. vs rel.: 81.3-81.3=0.0, 50.2-50.5=-0.3 box, 43.4-43.7=-0.3 mask, 44.0-46.1=-2.1 mIoU."
+    },
+    {
+      "id": "c058",
+      "claim": "Swin-L's higher mIoU comes with ImageNet-22K pretraining and about 3x the parameters, so the two headline numbers are not like-for-like.",
+      "sourceQuote": "We only use ImageNet-1K for pre-training.",
+      "sourceLocator": "SegFormer Sec. 4 (implementation details); Swin Table 3",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true,
+      "note": "Correct. Swin-L+UperNet has 234M parameters and ImageNet-22K pretraining (Swin Table 3). SegFormer-B5 has 84.7M and ImageNet-1K pretraining only. 234/84.7 = 2.76, so 'about 3x' holds. The earlier 'absolute mIoU ceiling' advice was removed."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c039",
+      "claim": "license: MIT; weights_license: MIT; commit f82860b...; 'ships training code, configs, and pretrained classification and dense-prediction checkpoints under MIT'",
+      "location": "frontmatter implementations; # Implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "liu2021-swin",
+      "quoteVerified": null,
+      "note": "No cached source covers the repo's licence, commit or contents. The paper says only 'code and models are publicly available'. Checking needs the repo at the pinned commit.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "Batch 7: first pass, two fix rounds, final check"
+}

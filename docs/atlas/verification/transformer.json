@@ -1,0 +1,840 @@
+{
+  "slug": "transformer",
+  "kind": "concept",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "df9da93c73ea402e0669dc6988c46ba91f4ef1fecf32da55f69b704472b57d03",
+  "sources": [
+    {
+      "id": "vaswani2017-attention",
+      "cacheFile": "docs/papers/.cache/vaswani2017-attention.txt",
+      "cacheHash": "ccc9fd3451dc99e8822b747f53c1351dce55c04fc649fced4052070951a758e7"
+    },
+    {
+      "id": "vaswani2017-attention",
+      "cacheFile": "docs/papers/.cache/vaswani2017-attention.html",
+      "cacheHash": "0c54ea2f265d4f7a24111c8703d51acdcfc0ae8b0c559e36a98e21cf62ce4e19"
+    },
+    {
+      "id": "vaswani2017-attention",
+      "cacheFile": "docs/papers/.cache/vaswani2017-attention.pdf",
+      "cacheHash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+    },
+    {
+      "id": "ba2016-layernorm",
+      "cacheFile": "docs/papers/.cache/ba2016-layernorm.txt",
+      "cacheHash": "57d38d003c164566849e5aa9d8bc88e400d87b4e5f0594a653f9515aedd48fe7"
+    },
+    {
+      "id": "ba2016-layernorm",
+      "cacheFile": "docs/papers/.cache/ba2016-layernorm.html",
+      "cacheHash": "f49deb7cb6327dc267c7530dee6d779f292ead58c60c12468b3c060ca16972fd"
+    },
+    {
+      "id": "ba2016-layernorm",
+      "cacheFile": "docs/papers/.cache/ba2016-layernorm.pdf",
+      "cacheHash": "c464f839fb8d59f7fde92f9b4caa67c2d1f2f196b88f93fb60502249df0aaef7"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.txt",
+      "cacheHash": "6f00f0fd90f3f3da2945cdbb0b57968da5c14c5800e36c21bd3f836d96f2b632"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.html",
+      "cacheHash": "38433afece65ee3bcf76712d5d867efe3c6afad0e6a41dc495b38a0e4fbcf150"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.pdf",
+      "cacheHash": "8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6"
+    },
+    {
+      "id": "katharopoulos2020-linear-attention",
+      "cacheFile": "docs/papers/.cache/katharopoulos2020-linear-attention.txt",
+      "cacheHash": "75798aec2b542e20eeac8bf3c1f6a40d962adbeab16c07a0023a860235e41fa5"
+    },
+    {
+      "id": "katharopoulos2020-linear-attention",
+      "cacheFile": "docs/papers/.cache/katharopoulos2020-linear-attention.html",
+      "cacheHash": "256190b1c53e337ec5454c9d6acdc87ac0f9b863fedb9a2b11a163c95d9895c8"
+    },
+    {
+      "id": "katharopoulos2020-linear-attention",
+      "cacheFile": "docs/papers/.cache/katharopoulos2020-linear-attention.pdf",
+      "cacheHash": "2e655ef4a8d85428b576c8e0827d68f1c97950318ba03c9887c5b019a9a332fd"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.txt",
+      "cacheHash": "419157a1a3add8a8250698c7e9bdb24d99664b8eadcdf085021eca29622d0d67"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.html",
+      "cacheHash": "e52115fc50525e7271b509028806dac66155a5dd593b7a2990bf7c0bef4db4ca"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.pdf",
+      "cacheHash": "d4b846bd44896e1d21527f48eddc422c263c9a4f8a3fa4be249750956882698d"
+    },
+    {
+      "id": "he2021-mae",
+      "cacheFile": "docs/papers/.cache/he2021-mae.txt",
+      "cacheHash": "61f46bc42fb6eb5a2a4def3f5057c532d188f6f39a3fb1f854cd0ed6bd313b13"
+    },
+    {
+      "id": "he2021-mae",
+      "cacheFile": "docs/papers/.cache/he2021-mae.html",
+      "cacheHash": "daa48d33997e375c43a192ee229612af1d8653f2c85926b16b0ffb70642a160e"
+    },
+    {
+      "id": "he2021-mae",
+      "cacheFile": "docs/papers/.cache/he2021-mae.pdf",
+      "cacheHash": "1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.txt",
+      "cacheHash": "39492f106201fc1faebe7b4253e1cc733824deb04a00bd630ca88079d7d9db0e"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.html",
+      "cacheHash": "7942eafba1efe8c7ba263eb633da731450a38b8f9de77216392d361c66fa8ce6"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.pdf",
+      "cacheHash": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91"
+    },
+    {
+      "id": "robinson2025-rf-detr",
+      "cacheFile": "docs/papers/.cache/robinson2025-rf-detr.txt",
+      "cacheHash": "7003fbe3febd981654ed7a4c7917a9993e1da431b85a29d21d6c9a62aaf4e798"
+    },
+    {
+      "id": "robinson2025-rf-detr",
+      "cacheFile": "docs/papers/.cache/robinson2025-rf-detr.html",
+      "cacheHash": "7b6630dea46b8bf6025045e0c7cabbefecbfd518ce720029881a3cf84cf672a7"
+    },
+    {
+      "id": "robinson2025-rf-detr",
+      "cacheFile": "docs/papers/.cache/robinson2025-rf-detr.pdf",
+      "cacheHash": "803f2189de2f705a5a7906537cb9ca93448a5352979e505cbd00e86ea5c9505f"
+    },
+    {
+      "id": "xie2021-segformer",
+      "cacheFile": "docs/papers/.cache/xie2021-segformer.txt",
+      "cacheHash": "d4ebec9070fe63ab7a53db956ed9c543672fa6e1c38699a51000949ceca42911"
+    },
+    {
+      "id": "xie2021-segformer",
+      "cacheFile": "docs/papers/.cache/xie2021-segformer.html",
+      "cacheHash": "332ba4199f92a76a9a0cd9c8f9134ca5c80a8135b879724a707556919dc84c8d"
+    },
+    {
+      "id": "xie2021-segformer",
+      "cacheFile": "docs/papers/.cache/xie2021-segformer.pdf",
+      "cacheHash": "6f8867c9600277fe39e046ad1ef9050f0c7087a24736284b85710265821c1027"
+    },
+    {
+      "id": "cheng2022-mask2former",
+      "cacheFile": "docs/papers/.cache/cheng2022-mask2former.txt",
+      "cacheHash": "35e1849e2b9d6045eb2c2b304abd688d6ec99938639a76f43df0dbb704316abf"
+    },
+    {
+      "id": "cheng2022-mask2former",
+      "cacheFile": "docs/papers/.cache/cheng2022-mask2former.html",
+      "cacheHash": "2b422e5d97dfde027602917cebff29ca635193c8b6775bc8563f0e237d4e509a"
+    },
+    {
+      "id": "cheng2022-mask2former",
+      "cacheFile": "docs/papers/.cache/cheng2022-mask2former.pdf",
+      "cacheHash": "a360185a7682efb920247c916c448555a5262e3c52e0710192626592ea267d6f"
+    },
+    {
+      "id": "kirillov2023-sam",
+      "cacheFile": "docs/papers/.cache/kirillov2023-sam.txt",
+      "cacheHash": "9b25206de5d1dda71e5243324d31705830e2128aed188f0f73235df76a732d58"
+    },
+    {
+      "id": "kirillov2023-sam",
+      "cacheFile": "docs/papers/.cache/kirillov2023-sam.pdf",
+      "cacheHash": "77992e7a518edcaf5200a750299b98f99de051066f7c1dac357e6baf8ce068bb"
+    },
+    {
+      "id": "zhang2023-mobilesam",
+      "cacheFile": "docs/papers/.cache/zhang2023-mobilesam.txt",
+      "cacheHash": "c21168679f46399705f5153f0e1a9c096caa51ef3462cf2ec840cfd811b572b6"
+    },
+    {
+      "id": "zhang2023-mobilesam",
+      "cacheFile": "docs/papers/.cache/zhang2023-mobilesam.html",
+      "cacheHash": "6d2715c86913453927f1b628b94e27e7d45cebff4b31de2b44bcc13c65d796e3"
+    },
+    {
+      "id": "zhang2023-mobilesam",
+      "cacheFile": "docs/papers/.cache/zhang2023-mobilesam.pdf",
+      "cacheHash": "499874fda6321c8e9171e9bceadc5b26bb0d5584396b56d6376173033e2e2f6d"
+    },
+    {
+      "id": "sarlin2020-superglue",
+      "cacheFile": "docs/papers/.cache/sarlin2020-superglue.txt",
+      "cacheHash": "0efdf9b766727361715c7bc58b73b91915f27ff57d316fd4cfd8e08c467004d5"
+    },
+    {
+      "id": "sarlin2020-superglue",
+      "cacheFile": "docs/papers/.cache/sarlin2020-superglue.html",
+      "cacheHash": "731308d88b71a824ed99e06ea69e9024bd8be29844f3ad2937b75fe4dc93091b"
+    },
+    {
+      "id": "sarlin2020-superglue",
+      "cacheFile": "docs/papers/.cache/sarlin2020-superglue.pdf",
+      "cacheHash": "ecda479b69be527724305cd748869f450fc635b9718d198e4e8c59a5ba8c5543"
+    },
+    {
+      "id": "lindenberger2023-lightglue",
+      "cacheFile": "docs/papers/.cache/lindenberger2023-lightglue.txt",
+      "cacheHash": "0ddde9eab2c3600675cc2477af343e1e29cab5312d116f2dce1206dd2f8cfc0a"
+    },
+    {
+      "id": "lindenberger2023-lightglue",
+      "cacheFile": "docs/papers/.cache/lindenberger2023-lightglue.html",
+      "cacheHash": "f1d4ac0f3d81c6f0d1bc8a1f5990fb66f867b170287bd8fbf71db1ec52f971e3"
+    },
+    {
+      "id": "lindenberger2023-lightglue",
+      "cacheFile": "docs/papers/.cache/lindenberger2023-lightglue.pdf",
+      "cacheHash": "2d77fcdfdc38cc4704bee343092502f819e9c7119ca4fd907ef10f2efa47891f"
+    },
+    {
+      "id": "sun2021-loftr",
+      "cacheFile": "docs/papers/.cache/sun2021-loftr.txt",
+      "cacheHash": "250e0f09e87c58dbe3b92493d3b0bdf2bee050c63278fe88314a81b308f3449e"
+    },
+    {
+      "id": "sun2021-loftr",
+      "cacheFile": "docs/papers/.cache/sun2021-loftr.html",
+      "cacheHash": "fc3f952255db8584f379f8dc7bb3d703a231c09d870a85db82382e4212d3452d"
+    },
+    {
+      "id": "sun2021-loftr",
+      "cacheFile": "docs/papers/.cache/sun2021-loftr.pdf",
+      "cacheHash": "d2f18e76fd92f234362f72d01ecf99d37d144f488360aca809bdeefed7fd2cef"
+    },
+    {
+      "id": "wang2025-vggt",
+      "cacheFile": "docs/papers/.cache/wang2025-vggt.txt",
+      "cacheHash": "8b61646d300af5d1db498fe47273def2d1841b628cb4b5740d527f4a03f74eb5"
+    },
+    {
+      "id": "wang2025-vggt",
+      "cacheFile": "docs/papers/.cache/wang2025-vggt.html",
+      "cacheHash": "596a0b3cc64ce501c55b6ee7a88c2c7a74187daf2152d5889c3a9767f98f361a"
+    },
+    {
+      "id": "wang2025-vggt",
+      "cacheFile": "docs/papers/.cache/wang2025-vggt.pdf",
+      "cacheHash": "5d7ab44d129172f39ef5918feb0014c4d041fd0e92f995d4dbbd7327a6e91d52"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 67,
+    "derived": 5,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Sequence-to-sequence architecture assembled entirely from attention and position-wise feedforward sublayers ... no recurrence, no convolution.",
+      "sourceQuote": "based solely on attention mechanisms, dispensing with recurrence and convolutions",
+      "sourceLocator": "Abstract",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "The encoder maps a source token sequence to a sequence of continuous representations; the decoder generates the target sequence autoregressively, one symbol at a time.",
+      "sourceQuote": "of symbols one element at a time. At each step the model is auto-regressive",
+      "sourceLocator": "§3",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Each sublayer is wrapped in a residual connection followed by layer normalisation: LayerNorm(x + Sublayer(x)).",
+      "sourceQuote": "LayerNorm(x + Sublayer(x)), where Sublayer(x) is the function implemented by the sub-layer",
+      "sourceLocator": "§3.1",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "All sublayers, including the embedding layers, produce outputs of dimension d_model so the residual sum is well-formed.",
+      "sourceQuote": "layers, produce outputs of dimension dmodel = 512.",
+      "sourceLocator": "§3.1",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Vision backbones such as ViT use the encoder stack alone over a sequence of image patch tokens; detection and segmentation models (DETR, Mask2Former, SAM) add a decoder.",
+      "sourceQuote": "model with 6 encoder, 6 decoder layers and width 256",
+      "sourceLocator": "DETR §4",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "The original (base-model) configuration stacks N = 6 identical layers in the encoder and N = 6 in the decoder; a decoder layer has three sublayers.",
+      "sourceQuote": "The decoder is also composed of a stack of N = 6 identical layers",
+      "sourceLocator": "§3.1",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Encoder self-attention — queries, keys, and values all come from the previous encoder layer.",
+      "sourceQuote": "The encoder contains self-attention layers. In a self-attention layer all of the keys, values",
+      "sourceLocator": "§3.2.3",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Masked decoder self-attention ... Combined with output embeddings offset by one position, this preserves the autoregressive property.",
+      "sourceQuote": "masking, combined with fact that the output embeddings are offset by one position, ensures that the",
+      "sourceLocator": "§3.1",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Encoder-decoder cross-attention — queries come from the previous decoder layer; keys and values come from the encoder output.",
+      "sourceQuote": "the queries come from the previous decoder layer,",
+      "sourceLocator": "§3.2.3",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "The masking is implemented inside scaled dot-product attention by setting to -inf all values in the input of the softmax which correspond to illegal connections.",
+      "sourceQuote": "of the softmax which correspond to illegal connections",
+      "sourceLocator": "§3.2.3",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "A single weight matrix is shared between the two embedding layers and the pre-softmax linear transformation.",
+      "sourceQuote": "we share the same weight matrix between the two embedding layers and the pre-softmax",
+      "sourceLocator": "§3.4",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "In the embedding layers those shared weights are additionally multiplied by sqrt(d_model).",
+      "sourceQuote": "In the embedding layers, we multiply those weights by",
+      "sourceLocator": "§3.4",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "FFN(x) = max(0, xW_1 + b_1)W_2 + b_2.",
+      "sourceQuote": "FFN(x) = max(0, xW1 + b1 )W2 + b2",
+      "sourceLocator": "§3.3, Eq. 2",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "In the base model d_ff = 2048 against d_model = 512 (the big model uses 4096 and 1024), so the transformation is 512 -> 2048 -> 512.",
+      "sourceQuote": "The dimensionality of input and output is dmodel = 512, and the inner-layer has dimensionality",
+      "sourceLocator": "§3.3",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Equivalently two convolutions with kernel size 1; parameters shared across positions within a layer and differ between layers.",
+      "sourceQuote": "While the linear transformations are the same across different positions, they use different parameters",
+      "sourceLocator": "§3.3",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Normalisation is applied after the residual add — the post-LN convention: LayerNorm(x + Sublayer(x)), not x + Sublayer(LayerNorm(x)).",
+      "sourceQuote": "the two sub-layers, followed by layer normalization [1]. That is, the output of each sub-layer is",
+      "sourceLocator": "§3.1",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "mu^l = (1/H) sum a_i^l, sigma^l = sqrt((1/H) sum (a_i^l - mu^l)^2).",
+      "sourceQuote": "\\mu^{l}=\\frac{1}{H}\\sum_{i=1}^{H}{a}^{l}_{i}\\qquad\\sigma^{l}=\\sqrt{\\frac{1}{H}\\sum_{i=1}^{H}\\left({a}^{l}_{i}-\\mu^{l}\\right)^{2}}",
+      "sourceLocator": "§3, Eq. 3 (.html)",
+      "sourceId": "ba2016-layernorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "H is the number of hidden units in layer l and a_i^l the summed input to unit i; statistics over all hidden units in the same layer for a single training case.",
+      "sourceQuote": "where H denotes the number of hidden units in a layer",
+      "sourceLocator": "§3",
+      "sourceId": "ba2016-layernorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "All hidden units in a layer share the same mu and sigma; different training cases have different normalisation terms.",
+      "sourceQuote": "is that under layer normalization, all the hidden units in a layer share the same normalization terms",
+      "sourceLocator": "§3",
+      "sourceId": "ba2016-layernorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "The applied operator is LN(z; alpha, beta) = (z - mu)/sigma ⊙ alpha + beta, retaining a per-unit gain and bias.",
+      "sourceQuote": "LN({\\bf z};\\bm{\\alpha},\\bm{\\beta})=\\frac{({\\bf z}-\\mu)}{\\sigma}\\odot\\bm{\\alpha}+\\bm{\\beta}",
+      "sourceLocator": "Supplementary, Eq. 15 (.html)",
+      "sourceId": "ba2016-layernorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "The statistics are independent of batch size ... works unchanged at batch size 1 and imposes no constraint on how many sequences are processed together.",
+      "sourceQuote": "the pure online regime with batch size 1.",
+      "sourceLocator": "§3",
+      "sourceId": "ba2016-layernorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "The statistics are identical at training and test time.",
+      "sourceQuote": "normalization performs exactly the same computation at training and test times.",
+      "sourceLocator": "Abstract",
+      "sourceId": "ba2016-layernorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "This makes LN applicable to variable-length token sequences, where batch-axis statistics would have to be maintained per position.",
+      "sourceQuote": "normalization to an RNN in the obvious way, we need to to compute and store separate statistics for",
+      "sourceLocator": "§3.1",
+      "sourceId": "ba2016-layernorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "ViT places normalisation before each sublayer: z'_l = MSA(LN(z_{l-1})) + z_{l-1}, z_l = MLP(LN(z'_l)) + z'_l.",
+      "sourceQuote": "attention (MSA, see Appendix A) and MLP blocks (Eq. 2, 3). Layernorm (LN) is applied before",
+      "sourceLocator": "§3.1, Eq. 2-3 (PDF p.4)",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "ViT ... with a final y = LN(z_L^0) on the classification token.",
+      "sourceQuote": "image representation y (Eq. 4). Both during pre-training and fine-tuning, a classification head is at-",
+      "sourceLocator": "§3.1, Eq. 4 (PDF p.4)",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "The attention sublayer carries no notion of sequence order; it is a set operation over key-value pairs.",
+      "sourceQuote": "transformer architecture is permutation-invariant, we supplement it with fixed",
+      "sourceLocator": "DETR §3.2",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Position information is added to the input embeddings at the bottom of both stacks, which requires the encoding to have dimension d_model.",
+      "sourceQuote": "The positional encodings have the same dimension dmodel",
+      "sourceLocator": "§3.5",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "PE(pos,2i) = sin(pos/10000^{2i/d_model}), PE(pos,2i+1) = cos(pos/10000^{2i/d_model}).",
+      "sourceQuote": "PE_{(pos,2i)}=sin(pos/10000^{2i/d_{\\text{model}}})",
+      "sourceLocator": "§3.5 (.html)",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Wavelengths form a geometric progression from 2π to 10000·2π across the dimensions.",
+      "sourceQuote": "The wavelengths form a geometric progression from 2π to 10000 · 2π.",
+      "sourceLocator": "§3.5",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "For any fixed offset k, PE_{pos+k} can be represented as a linear function of PE_pos (stated reason for the sinusoidal choice).",
+      "sourceQuote": "can be represented as a linear function of",
+      "sourceLocator": "§3.5",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Fixed sinusoids may allow the model to extrapolate to sequence lengths longer than the ones encountered during training.",
+      "sourceQuote": "because it may allow the model to extrapolate to sequence lengths longer than the ones encountered",
+      "sourceLocator": "§3.5",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Learned positional embeddings were also tested and produced nearly identical results.",
+      "sourceQuote": "versions produced nearly identical results (see Table 3 row (E))",
+      "sourceLocator": "§3.5; Table 3 row (E)",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Adam with beta1 = 0.9, beta2 = 0.98, epsilon = 1e-9.",
+      "sourceQuote": "with β1 = 0.9, β2 = 0.98 and",
+      "sourceLocator": "§5.3",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "lrate = d_model^{-0.5} · min(step_num^{-0.5}, step_num · warmup_steps^{-1.5}).",
+      "sourceQuote": "lrate=d_{\\text{model}}^{-0.5}\\cdot\\min({step\\_num}^{-0.5},{step\\_num}\\cdot{warmup\\_steps}^{-1.5})",
+      "sourceLocator": "§5.3, Eq. 3 (.html)",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "warmup_steps = 4000: linear increase for the first warmup_steps steps, then decay proportional to the inverse square root of the step number.",
+      "sourceQuote": "This corresponds to increasing the learning rate linearly for the first warmup_steps training steps,",
+      "sourceLocator": "§5.3",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "The paper announces three types of regularisation; two are described.",
+      "sourceQuote": "We employ three types of regularization during training:",
+      "sourceLocator": "§5.4",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Residual dropout P_drop = 0.1 (base model) applied to each sublayer's output before the residual add and to the embedding-plus-positional-encoding sum.",
+      "sourceQuote": "positional encodings in both the encoder and decoder stacks. For the base model, we use a rate of",
+      "sourceLocator": "§5.4",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Label smoothing uses epsilon_ls = 0.1.",
+      "sourceQuote": "During training, we employed label smoothing of value",
+      "sourceLocator": "§5.4",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "A 2D image is cut into N = HW/P^2 non-overlapping P×P patches, each flattened to R^{P^2 C} and projected by E ∈ R^{(P^2C)×D}.",
+      "sourceQuote": "is the resulting number of patches, which also serves as the effective input sequence length for the",
+      "sourceLocator": "§3.1, Eq. 1 (PDF p.3-4)",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "A single learnable [class] token is prepended.",
+      "sourceQuote": "we prepend a learnable embedding to the sequence of embed-",
+      "sourceLocator": "§3.1",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Learned 1D positional embeddings E_pos ∈ R^{(N+1)×D} are added to all N+1 tokens.",
+      "sourceQuote": "standard learnable 1D position embeddings, since we have not observed significant performance",
+      "sourceLocator": "§3.1, Eq. 1 (PDF p.4)",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "No decoder is used (ViT).",
+      "sourceQuote": "sequence of patches and process it by a standard Transformer encoder as used in NLP. This simple,",
+      "sourceLocator": "§5 Conclusion",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "ViT-B/16: L = 12 layers, D = 768, MLP size 3072, H = 12 heads, 86M parameters.",
+      "sourceQuote": "ViT-Base       12          768           3072        12      86M",
+      "sourceLocator": "Table 1",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "The Vision Transformer also uses linear warmup followed by decay.",
+      "sourceQuote": "rate warmup and decay, see Appendix B.1 for details",
+      "sourceLocator": "§4.1 Training & Fine-tuning",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Under layer normalisation, growing the weight-vector norm implicitly shrinks the effective learning rate along that direction, an implicit early stopping that stabilises learning.",
+      "sourceQuote": "effect on the weight vectors and help to stabilize learning towards",
+      "sourceLocator": "§5.2 Implicit learning rate reduction",
+      "sourceId": "ba2016-layernorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Embedding scaling. Embedding-layer weights are multiplied by sqrt(d_model) before the positional encoding is added.",
+      "sourceQuote": "In the embedding layers, we multiply those weights by",
+      "sourceLocator": "§3.4; §3.5",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "The hoped-for extrapolation to longer sequences is argued only for the closed-form sinusoid; a learned table has no entries beyond the training length.",
+      "sourceQuote": "because it may allow the model to extrapolate to sequence lengths longer than the ones encountered",
+      "sourceLocator": "§3.5",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Layer normalisation assumes all hidden units make similar contributions; this is no longer true for convolutional networks, where boundary units are rarely turned on and have very different statistics.",
+      "sourceQuote": "is no longer true for convolutional neural networks. The large number of the hidden units whose",
+      "sourceLocator": "§6.7",
+      "sourceId": "ba2016-layernorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Batch normalisation outperforms layer normalisation in convolutional networks.",
+      "sourceQuote": "but batch normalization outperforms the other methods. With fully connected layers, all the hidden",
+      "sourceLocator": "§6.7",
+      "sourceId": "ba2016-layernorm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Label smoothing at 0.1 hurts perplexity, as the model learns to be more unsure, but improves accuracy and BLEU score.",
+      "sourceQuote": "hurts perplexity, as the model learns to be more unsure, but improves accuracy and BLEU score.",
+      "sourceLocator": "§5.4",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "vit — encoder stack applied to patch tokens; L blocks of pre-LayerNorm MSA plus MLP with residual connections, [CLS] token readout.",
+      "sourceQuote": "every block, and residual connections after every block",
+      "sourceLocator": "§3.1",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "mae — decoder is 8 Transformer blocks at width 512.",
+      "sourceQuote": "8 blocks and a width of 512-d",
+      "sourceLocator": "§3 / Table 1 default",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "mae — decoder discarded after pretraining.",
+      "sourceQuote": "the decoder is discarded and the encoder is applied to uncorrupted",
+      "sourceLocator": "Abstract/§1",
+      "sourceId": "he2021-mae",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "dinov2 — ViT-S/B/L/g variants of 12 to 40 blocks, feedforward sublayer either MLP or SwiGLU.",
+      "sourceQuote": "feed-forward networks for distilled models, and SwiGLU (Shazeer, 2020) when training from scratch.",
+      "sourceLocator": "Table 17",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "detr — 6-layer transformer encoder over flattened CNN feature tokens plus a 6-layer decoder, model dimension d = 256.",
+      "sourceQuote": "model with 6 encoder, 6 decoder layers and width 256",
+      "sourceLocator": "§4",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "detr — decoder takes N = 100 learned object queries.",
+      "sourceQuote": "with N = 100 decoder query slots.",
+      "sourceLocator": "Appendix",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "rf-detr — DINOv2 ViT backbone, LW-DETR-derived.",
+      "sourceQuote": "RF-DETR modernizes LW-DETR (Chen et al., 2024a) by",
+      "sourceLocator": "§3",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "rf-detr — DINOv2 ViT backbone (windowed and non-windowed attention blocks) feeding an LW-DETR-derived deformable-attention transformer decoder with object queries.",
+      "sourceQuote": "scale features of the input image. We interleave windowed and non-windowed attention blocks to",
+      "sourceLocator": "Figure 2 caption",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "segformer — hierarchical Mix Transformer encoder, efficient self-attention, no positional encodings.",
+      "sourceQuote": "A novel positional-encoding-free and hierarchical Transformer encoder.",
+      "sourceLocator": "§1 contributions; §3.1 Efficient Self-Attention",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "mask2former — DETR-style transformer decoder over pixel-decoder features, cross-attention restricted to each query's predicted mask foreground.",
+      "sourceQuote": "attention that only attends within the foreground region of",
+      "sourceLocator": "§3.2.1",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "sam — two-way cross-attention transformer mask decoder.",
+      "sourceQuote": "block uses prompt self-attention and cross-attention in two",
+      "sourceLocator": "§3 Mask decoder",
+      "sourceId": "kirillov2023-sam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "mobilesam — TinyViT encoder using transformer blocks in stages 2-4, 5.78M parameters, distilled from the ViT-H teacher.",
+      "sourceQuote": "while the remaining three stages consist of transformer blocks.",
+      "sourceLocator": "§3 Lightweight Image Encoder; Table 3",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "superglue — L = 9 alternating self/cross attention layers, each a residual multi-head-attention message-passing update followed by an MLP.",
+      "sourceQuote": "D = 256 as the SuperPoint descriptors. We use L = 9 lay-",
+      "sourceLocator": "§4 Implementation details",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "lightglue — 9 self+cross attention layers with rotary positional encoding, per-layer confidence head, and early exit.",
+      "sourceQuote": "LighGlue has L=9 layers.",
+      "sourceLocator": "§5 Implementation details",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "loftr — N_c interleaved self- and cross-attention layers over flattened coarse feature maps, with the elu(·)+1 linear kernel.",
+      "sourceQuote": "which has Nc self-attention and cross-attention",
+      "sourceLocator": "Figure 2 caption; §3.2 (elu(·) + 1)",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "vggt — Alternating-Attention transformer of L = 24 blocks, each a frame-wise self-attention layer followed by a global self-attention layer.",
+      "sourceQuote": "default, we employ L = 24 layers of global and frame-wise",
+      "sourceLocator": "§3.2 Alternating-Attention",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "A single learnable [class] token is prepended, and its final-layer state z_L^0 carries the image representation.",
+      "sourceQuote": "image representation y (Eq. 4). Both during pre-training and fine-tuning, a classification head is at-",
+      "sourceLocator": "§3.1, Eq. 4 (PDF p.3-4)",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c029",
+      "claim": "i the dimension-pair index.",
+      "sourceQuote": "where pos is the position and i is the dimension",
+      "sourceLocator": "§3.5",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true,
+      "note": "Source calls i 'the dimension'; since the formula indexes 2i and 2i+1, i ranges over d_model/2 pairs. Page's reading is correct."
+    },
+    {
+      "id": "c045",
+      "claim": "N = (224/16)^2 = 196 patch tokens at 224×224 input.",
+      "sourceQuote": "Training resolution is 224.",
+      "sourceLocator": "Table 3 caption",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true,
+      "note": "224/16 = 14; 14^2 = 196. Correct."
+    },
+    {
+      "id": "c046",
+      "claim": "Every sublayer and every embedding layer must emit d_model = 512 outputs to facilitate the residual connections. A width mismatch anywhere breaks the residual sum rather than degrading it.",
+      "sourceQuote": "itself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding",
+      "sourceLocator": "§3.1",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true,
+      "note": "First sentence is in the source; the second is a trivial consequence (shape mismatch makes x + Sublayer(x) undefined). Correct."
+    },
+    {
+      "id": "c049",
+      "claim": "LayerNorm has no stated epsilon: LN(z; alpha, beta) = (z - mu)/sigma ⊙ alpha + beta, with no explicit stabilising term; behaviour as sigma -> 0 not addressed.",
+      "sourceQuote": "LN({\\bf z};\\bm{\\alpha},\\bm{\\beta})=\\frac{({\\bf z}-\\mu)}{\\sigma}\\odot\\bm{\\alpha}+\\bm{\\beta}",
+      "sourceLocator": "Supplementary Eq. 15-16 (.html)",
+      "sourceId": "ba2016-layernorm",
+      "quoteVerified": true,
+      "note": "Eq. 3, 15, 16 have no epsilon term in sigma or the denominator; no epsilon/σ→0 discussion found in the cache. Absence claim checked; correct."
+    },
+    {
+      "id": "c052",
+      "claim": "The encoding spectrum is tied to d_model: changing d_model changes the spectrum.",
+      "sourceQuote": "The wavelengths form a geometric progression from 2π to 10000 · 2π.",
+      "sourceLocator": "§3.5",
+      "sourceId": "vaswani2017-attention",
+      "quoteVerified": true,
+      "note": "Correct only weakly: lambda_i = 2π·10000^{2i/d}; the range endpoints (2π to ~10000·2π) are essentially independent of d_model; what changes is the number/spacing of sampled wavelengths (d/2 of them)."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "Batch 7: first pass, two fix rounds, final check"
+}

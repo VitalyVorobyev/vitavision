@@ -15,7 +15,7 @@ alone** (no external/private pretraining corpus). Input: a fixed-size RGB
 image, split into $16\times16$ patches exactly as in ViT. Output: a
 class-probability distribution over 1000 ImageNet classes. Precondition that
 motivates the paper: Dosovitskiy et al.'s ViT needed a large curated
-pretraining corpus (JFT-300M, 300M images) to be competitive — "transformers
+pretraining (ImageNet-21k or JFT-300M, 14M-300M images, per ViT §1) to be competitive — "transformers
 do not generalize well when trained on insufficient amounts of data" (quoted
 from ViT, §1, p.2). DeiT targets the regime where only ImageNet-1k (1.28M
 images) is available, trained on a single 8-GPU node in 2–3 days (§1, p.2).
@@ -69,8 +69,8 @@ our approach", p.7).
 *(§1, p.2, "In summary, our work makes the following contributions:")*
 
 - C1: A convolution-free network competitive with the state of the art on
-  ImageNet with **no external data**, trained on a single node with 4 GPUs in
-  three days. Two new smaller models, DeiT-S and DeiT-Ti, are introduced as
+  ImageNet with **no external data**, trained on a single 8-GPU node in two to
+  three days (53 h pre-training for DeiT-B; DeiT-S and DeiT-Ti under 3 days on 4 GPUs). Two new smaller models, DeiT-S and DeiT-Ti, are introduced as
   "the counterpart of ResNet-50 and ResNet-18" (§1, p.2).
 - C2: A new distillation procedure based on a distillation token that "plays
   the same role as the class token, except that it aims at reproducing the
@@ -97,15 +97,15 @@ our approach", p.7).
    architectural one.
 2. **A strong teacher must be available for the distillation variant.** The
    default reference teacher, RegNetY-16GF (84M params, 82.9% top-1),
-   requires its own training run with matching data augmentation (§5.2,
+   was trained by the authors with the same data and data augmentation as DeiT (§5.2,
    p.9). Soft precondition — DeiT without distillation ("DeiT–", Table 3)
    still trains and reaches competitive numbers alone.
-3. **Repeated augmentation and stochastic depth are required for
-   convergence at this data scale**, not merely helpful: removing either one
-   collapses training (top-1 drops to 3–4% pre-training, ~0.1% after
-   fine-tuning — Table 8, rows "Erasing"/next two rows under
-   "regularization", §6, p.15). Hard precondition for the recipe as
-   published.
+3. **Random erasing and stochastic depth are required for
+   convergence at this data scale** in the published recipe: removing
+   either one (hyper-parameters not re-tuned) makes training fail (4.3% and
+   3.4% pre-training top-1, 0.1% after fine-tuning — Table 8, first two rows
+   under "regularization", §6, p.15). Removing repeated augmentation costs
+   about 5 points (76.5% / 77.4%).
 4. **Batch-size-scaled learning rate** assumes the linear-scaling rule of
    Goyal et al., with base LR at batch size 512 rather than the 256 used in
    the original rule (§6, "Regularization & Optimizers", p.16):
@@ -120,10 +120,9 @@ our approach", p.7).
 # Failure regime
 
 - Training collapses (near-chance accuracy, 3.4–4.3% pre-training top-1,
-  0.1% after fine-tuning) when either stochastic depth or repeated
-  augmentation is disabled while everything else in the default recipe is
-  kept (Table 8, §6, p.15, rows marked with `*`: "the model did not train
-  well, possibly because hyper-parameters are not adapted").
+  0.1% after fine-tuning) when either random erasing (4.3%) or stochastic depth (3.4%)
+  is disabled while everything else in the default recipe is
+  kept (Table 8, §6, p.15, rows marked with `*`: "the model did not train well, possibly because hyper-parameters are not adapted"); disabling repeated augmentation instead gives 76.5% / 77.4%.
 - Replacing AdamW pre-training with SGD pre-training degrades accuracy sharply
   (74.5% vs 81.8% top-1 at 224px; 77.3% vs 83.1% at 384px after fine-tuning) —
   Table 8, §6, p.15, "optimizer" ablation row.
@@ -138,7 +137,7 @@ our approach", p.7).
   to its neighbors," producing low-norm vectors poorly matched to the
   pretrained transformer and "a significant drop in accuracy if we ...
   use directly without any form of fine-tuning" (§6, "Fine-tuning at
-  different resolution", p.16–17) — bicubic interpolation is used instead
+  different resolution", p.16–17) — bicubic interpolation is used instead (the paper says any classical scaling technique could in principle be used)
   because it approximately preserves vector norm.
 
 # Numerical sensitivity
@@ -171,11 +170,10 @@ our approach", p.7).
   strong pretrained convnet is available to use as a distillation teacher.
 - Don't use when: JFT-300M-scale (or comparably massive) pretraining data is
   available — the paper's own headline number, DeiT-B⚗↑384/1000ep at 85.2%
-  top-1, still trails the paper's cited ViT-H/14 JFT-300M-at-512 SOTA of
-  88.55% (§5.2, p.9); don't expect the training recipe (RandAugment, Mixup,
-  CutMix, repeated augmentation, stochastic depth) to transfer unmodified to
-  non-transformer architectures or to very different dataset scales without
-  re-ablating (Table 8 ablations are DeiT-B/ImageNet-1k specific).
+  top-1, still trails the paper's cited ViT-H/14 JFT-300M SOTA of
+  88.55% (§5.2, p.9; DeiT's text says 512 px, ViT's own paper fine-tuned
+  ViT-H/14 at 518); Table 8 ablation hyper-parameters are fixed per Table 9
+  and "may be suboptimal".
 - Compared against: ViT (same architecture, JFT-300M-pretrained, §5.2–5.3);
   ResNet-18/50/101/152 and RegNetY-4/8/12/16GF and EfficientNet-B0–B7
   (accuracy/throughput trade-off, Table 5, §5.3, p.11–12).
@@ -213,7 +211,7 @@ Relations to be confirmed by orchestrator from `# Stated relations` before
 drafting (pivot workflow) — do not commit any `relations[]` entry on `deit`
 or on `vit` until confirmed.
 
-- **Motivation**: ViT needs JFT-300M-scale pretraining to be competitive;
+- **Motivation**: ViT needs large-scale (ImageNet-21k / JFT-300M) pretraining to be competitive;
   DeiT reaches strong ImageNet-1k-only accuracy on a single 8-GPU node in
   2–3 days by pairing the unmodified ViT architecture with a heavier
   augmentation/regularization recipe and a new attention-based distillation
@@ -249,9 +247,9 @@ or on `vit` until confirmed.
   substantially faster (§5.3, p.11). Transfer-learning table (Table 7,
   §5.4): DeiT-B⚗↑384 CIFAR-10 99.2%, CIFAR-100 91.4%, Flowers 98.9%, Cars
   93.9%, iNat-18 80.1%, iNat-19 83.0%.
-- **Remarks candidates**: repeated augmentation and stochastic depth are
-  load-bearing, not optional (Failure regime above); AdamW required over SGD
-  for pretraining (Table 8); bicubic (not bilinear) interpolation required
+- **Remarks candidates**: random erasing and stochastic depth are
+  load-bearing in the published recipe (Failure regime above); AdamW beats SGD
+  for pretraining (Table 8); bicubic (not bilinear) interpolation is used
   for positional-embedding resizing across resolutions (Numerical
   sensitivity above).
 - **References**: touvron2020-deit (primary); dosovitskiy2020-vit,

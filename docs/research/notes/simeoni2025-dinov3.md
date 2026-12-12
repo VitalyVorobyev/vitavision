@@ -22,7 +22,7 @@ relevant_atlas_pages: [dinov2, vit, mae, attention-mechanism]
 
 DINOv3 keeps the DINOv2 recipe (image-level `DINO` loss + patch-level `iBOT` masked-modeling loss + `KoLeo` uniformity regularizer, with Sinkhorn-Knopp teacher centering) but changes three things: (1) it scales the teacher network to 7B parameters and the curated training set to ~1.7B images; (2) it removes cosine schedules in favor of constant hyperparameters trained to 1M iterations; (3) it adds a new **Gram anchoring** regularization phase that repairs the dense-feature degradation that scale and long training otherwise cause.
 
-**Phase 1 loss** (§3.2, unchanged in form from DINOv2 apart from a dedicated layer-norm on backbone outputs and Sinkhorn-Knopp replacing DINO's original centering):
+**Phase 1 loss** (§3.2, unchanged in form from DINOv2 apart from a dedicated layer-norm on backbone outputs; Sinkhorn-Knopp replacing DINO's centering is already in DINOv2):
 
 $$\mathcal{L}_{\mathrm{Pre}} = \mathcal{L}_{\mathrm{DINO}} + \mathcal{L}_{\mathrm{iBOT}} + 0.1 \cdot \mathcal{L}_{\mathrm{DKoleo}} \tag{1}$$
 
@@ -32,9 +32,9 @@ $$\mathcal{L}_{\mathrm{Pre}} = \mathcal{L}_{\mathrm{DINO}} + \mathcal{L}_{\mathr
 
 $$\mathcal{L}_{\mathrm{Gram}} = \left\| X_S \cdot X_S^\top - X_G \cdot X_G^\top \right\|_F^2 \tag{2}$$
 
-Because the loss operates on the Gram matrix (pairwise similarity structure) rather than directly matching feature vectors, "local features are free to move, provided the structure of similarities remains the same" — this is why it can be applied late, after global features are already fully formed, without destroying them. It is computed on global crops only.
+Because the loss operates on the Gram matrix (pairwise similarity structure) rather than directly matching feature vectors, "local features are free to move, provided the structure of similarities remains the same" — the paper applies it late, after 1M iterations, for efficiency, and observes that it still repairs badly degraded local features. It is computed on global crops only.
 
-**When it kicks in**: applied only in a second training phase ("refinement step"), starting after the 1M-iteration phase-1 training. The paper notes it "can be applied early on during training" but for efficiency they "start only after 1M iterations", and observe that even this late application "manages to 'repair' very degraded local features." The Gram teacher itself is refreshed every 10k iterations — at each refresh it is reset to be identical to the current main EMA teacher — for a maximum of three updates (App. C: "update the Gram teacher every 10k steps for a maximum of three updates"), i.e. a ~30k-iteration refinement phase total. The refinement objective:
+**When it kicks in**: applied only in a second training phase ("refinement step"), starting after the 1M-iteration phase-1 training. The paper notes it "can be applied early on during training" but for efficiency they "start only after 1M iterations", and observe that even this late application "manages to 'repair' very degraded local features." The Gram teacher itself is refreshed every 10k iterations — at each refresh it is reset to be identical to the current main EMA teacher — for a maximum of three updates (App. C: "update the Gram teacher every 10k steps for a maximum of three updates"), (the refinement-phase length is not stated). The refinement objective:
 
 $$\mathcal{L}_{\mathrm{Ref}} = w_D \mathcal{L}_{\mathrm{DINO}} + \mathcal{L}_{\mathrm{iBOT}} + w_{DK} \mathcal{L}_{\mathrm{DKoleo}} + w_{\mathrm{Gram}} \mathcal{L}_{\mathrm{Gram}} \tag{3}$$
 
@@ -46,7 +46,7 @@ with $w_{\mathrm{Gram}} = 2$ (App. C, §D). The weights $w_D$ and $w_{DK}$ are l
 
 **High-resolution adaptation is a separate, later post-training step** (§5.1) that also uses Gram anchoring (with the 7B teacher itself as Gram teacher this time) — the paper states this component is "essential: without it, the model performance on dense prediction tasks degrades significantly" at the higher resolutions used in this phase.
 
-**Sinkhorn-Knopp / architecture changes carried from DINOv2**: centering replaced with Sinkhorn-Knopp (from SwAV) in both DINO and iBOT heads; dedicated LayerNorm on backbone outputs before loss computation (+0.2 IN1k kNN accuracy late in training, +1 mIoU ADE20k, −0.02 RMSE NYUv2 — §3.2).
+**Sinkhorn-Knopp (carried from DINOv2) and the new layer-norm**: centering replaced with Sinkhorn-Knopp (from SwAV) in both DINO and iBOT heads; dedicated LayerNorm on backbone outputs before loss computation (+0.2 IN1k kNN accuracy late in training, +1 mIoU ADE20k, −0.02 RMSE NYUv2 — §3.2).
 
 **RoPE and RoPE-box jittering** (§3.2): DINOv3 replaces DINOv2's learnable absolute position embeddings with a custom axial RoPE variant — patch coordinates are assigned in a normalized $[-1,1]$ box, and a bias depending on relative patch position is applied inside multi-head attention. To improve robustness to resolution/scale/aspect-ratio changes, the box is randomly rescaled to $[-s, s]$ with $s \in [0.5, 2]$ per training step ("RoPE-box jittering").
 
@@ -78,7 +78,7 @@ with $w_{\mathrm{Gram}} = 2$ (App. C, §D). The weights $w_D$ and $w_{DK}$ are l
 # Numerical sensitivity
 
 - **$w_{\mathrm{Gram}} = 2$** is the only refinement-loss weight given a numeric value in the accessible text (App. C, §D); $w_D$ and $w_{DK}$ in Eq. 3 are left symbolic in the main text with numeric values only in the released config files (`?` — not directly confirmed in the paper text available here).
-- **Gram teacher refresh cadence**: every 10k iterations, for a maximum of 3 updates (≈30k-iteration refinement phase total) — after which "the Gram teacher becomes identical to the main EMA teacher" (§4.2).
+- **Gram teacher refresh cadence**: every 10k iterations, for a maximum of 3 updates (refinement-phase length not stated) — after which "the Gram teacher becomes identical to the main EMA teacher" (§4.2).
 - **Gram loss starts at 1M iterations** (i.e. only after the full phase-1 schedule) purely "for efficiency" — the paper notes the mechanism itself "can be applied early on during the training" and would presumably work similarly, but this was not the production configuration.
 - **High-resolution Gram teacher**: 2× input resolution, then bicubic 2× downsample of the resulting feature map to match the student's spatial size (§4.3) — the paper explicitly checks that patch-level consistency survives this downsampling (Fig. 9a).
 - **Constant optimization schedule** (§3.2, App. C): learning rate 0.0004 (constant, with linear warmup over 100k iterations), weight decay 0.04, per-layer LR decay factor 0.98, stochastic depth 0.4, EMA teacher momentum 0.999 — all held constant rather than annealed, a deliberate departure from DINOv2's cosine schedules "because the interplay between model capacity and training data complexity is hard to assess a priori."
@@ -123,12 +123,12 @@ Primary source: this paper
 - New failure mode fixed: dense-feature (patch-locality) degradation over long training/large models — absent in the small-model DINOv2 regime but explicit and measured at scale here (§4.1, Fig. 5).
 - New mechanism: Gram anchoring (Eq. 2/3) — a second post-training phase that regularizes the student's patch-pairwise-similarity (Gram) matrix toward that of an earlier, dense-consistency-superior "Gram teacher" checkpoint, refreshed every 10k iterations for up to 3 updates, with an optional high-resolution variant ($\mathcal{L}_{\mathrm{HRef}}$) that computes the Gram teacher's features at 2× resolution then downsamples.
 - New post-training stages: resolution-scaling adaptation (10k iterations, mixed 512–768px global crops, Gram anchoring against the frozen 7B teacher — "essential" per the paper); efficient single-teacher multi-student distillation (parallel training of ViT-S/S+/B/L/H+ and ConvNeXt-T/S/B/L against a single fixed 7B teacher, sharing teacher-inference cost across students, §5.2); text alignment via `dino.txt` (Jose et al. 2025 recipe, LiT-style contrastive text encoder on top of a frozen ViT-L, concatenating mean-pooled patch embeddings with the CLS token before text matching).
-- Data: LVD-1689M (1.689B images), curated via 5-level hierarchical k-means clustering (200M→8M→800k→100k→25k clusters) plus retrieval-based curation plus raw ImageNet-1k/22k/Mapillary, from an initial ~17B-image Instagram pool (§3.1).
+- Data: LVD-1689M (1.689B images), the k-means (200M→8M→800k→100k→25k clusters) + balanced-sampling part is named LVD-1689M in §3.1, mixed in training with a retrieval-curated part and raw ImageNet-1k/22k/Mapillary, from an initial ~17B-image Instagram pool (§3.1).
 
 **Family**: ViT-S (21M), ViT-S+ (29M, custom), ViT-B (86M), ViT-L (0.3B), ViT-H+ (0.84B, custom, closes gap to 7B teacher), ViT-7B (6.716B, flagship); ConvNeXt-Tiny (29M), -Small (50M), -Base (89M), -Large (198M) (Fig. 16a). All distilled from the single ViT-7B teacher.
 
 **Key results (frozen backbone, vs DINOv2/weakly-supervised)**:
-- COCO object detection with a fully frozen backbone + lightweight Plain-DETR decoder (100M trainable params): mAP 66.1 (simple) / 66.4 with TTA — new SOTA over EVA-02+Co-DETR (65.4/65.9, 300M trainable) and PEspatial+DETA (65.3/66.0, 2B trainable) (Table 10).
+- COCO object detection with a fully frozen backbone + lightweight Plain-DETR decoder (100M trainable params): mAP 65.6 (simple) / 66.1 with TTA — new SOTA over EVA-02+Co-DETR (65.4/65.9, 300M trainable) and PEspatial+DETA (65.3/66.0, 2B trainable) (Table 10).
 - ADE20k segmentation, frozen backbone + Mask2Former/ViT-Adapter decoder: mIoU 62.6 (simple) / 63.0 (TTA), matching SOTA ONE-PEACE (63.0) and beating BEiT-3 (62.8) and InternImage-H (62.9) (Table 11).
 - Dense linear probing (Table 3, ViT-7B): ADE20k mIoU 55.9 (vs DINOv2 49.5, SigLIP2 42.7, PEspatial 49.3); NYUv2 depth RMSE 0.309 (vs DINOv2 0.372, SigLIP2 0.494).
 - 3D geometric correspondence (Table 4, NAVI dataset): recall 64.4, +4.3 points over DINOv2 (60.1) and clearly ahead of weakly-supervised SigLIP2 (49.4)/PEcore (39.9).

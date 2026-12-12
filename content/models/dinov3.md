@@ -53,7 +53,7 @@ $$
 \mathcal{L}_{\mathrm{Pre}} = \mathcal{L}_{\mathrm{DINO}} + \mathcal{L}_{\mathrm{iBOT}} + 0.1 \cdot \mathcal{L}_{\mathrm{DKoleo}}
 $$
 
-Two changes accompany it. Sinkhorn-Knopp replaces DINO's original centering in both heads. A dedicated layer normalization is applied to backbone outputs before loss computation, worth +0.2 ImageNet-1k kNN accuracy late in training, +1 mIoU on ADE20k, and −0.02 RMSE on NYUv2.
+As in DINOv2, Sinkhorn-Knopp replaces DINO's original centering in both heads. DINOv3 adds a dedicated layer normalization, applied to backbone outputs before loss computation, worth +0.2 ImageNet-1k kNN accuracy late in training, +1 mIoU on ADE20k, and −0.02 RMSE on NYUv2.
 
 **Position encoding.** Patch coordinates are assigned in a normalized $[-1,1]$ box, and a bias depending on relative patch position is applied inside multi-head attention. The box is randomly rescaled to $[-s, s]$ with $s \in [0.5, 2]$ at each training step — RoPE-box jittering — for robustness to changes in resolution, scale, and aspect ratio.
 
@@ -66,7 +66,7 @@ $$
 \mathcal{L}_{\mathrm{Gram}} = \left\| X_S \cdot X_S^\top - X_G \cdot X_G^\top \right\|_F^2
 $$
 
-Local features are free to move provided the structure of similarities remains the same. This is why the term can be applied late, after global features are fully formed, without destroying them. It is computed on global crops only.
+Local features are free to move provided the structure of similarities remains the same. The paper applies it late, after 1M iterations, for efficiency, and observes that it still repairs badly degraded local features. It is computed on global crops only.
 :::
 
 The refinement objective combines it with the phase-1 terms:
@@ -75,7 +75,7 @@ $$
 \mathcal{L}_{\mathrm{Ref}} = w_D \mathcal{L}_{\mathrm{DINO}} + \mathcal{L}_{\mathrm{iBOT}} + w_{DK} \mathcal{L}_{\mathrm{DKoleo}} + w_{\mathrm{Gram}} \mathcal{L}_{\mathrm{Gram}}
 $$
 
-with $w_{\mathrm{Gram}} = 2$. Numeric values for $w_D$ and $w_{DK}$ are not stated in the paper text; they are referenced as living in the released config files. The phase starts only after the 1M-iteration phase-1 schedule, for efficiency — the mechanism can be applied earlier. The Gram teacher is refreshed every 10k steps, at which point it is reset to the current main EMA teacher, for a maximum of three updates, giving a refinement phase of roughly 30k iterations.
+with $w_{\mathrm{Gram}} = 2$. Numeric values for $w_D$ and $w_{DK}$ are not stated in the paper text; they are referenced as living in the released config files. The phase starts only after the 1M-iteration phase-1 schedule, for efficiency — the mechanism can be applied earlier. The Gram teacher is refreshed every 10k steps, at which point it is reset to the current main EMA teacher, for a maximum of three updates.
 
 A high-resolution variant, $\mathcal{L}_{\mathrm{HRef}}$, feeds images to the Gram teacher at 2× the normal resolution and downsamples the resulting feature map 2× with bicubic interpolation before computing $X_G$. Ablation over the Gram-teacher choice, with ImageNet-1k linear accuracy, ADE20k mIoU, and NYU RMSE:
 
@@ -89,7 +89,7 @@ A high-resolution variant, $\mathcal{L}_{\mathrm{HRef}}$, feeds images to the Gr
 
 The high-resolution teacher adds a further +2 mIoU on ADE20k over plain $\mathcal{L}_{\mathrm{Ref}}$. A Gram teacher drawn from 1M iterations is worse than one from 200k because its own patch-level consistency is inferior. Gram anchoring significantly influences the iBOT loss, causing it to decrease more rapidly, while leaving the DINO loss largely unaffected.
 
-**Data.** LVD-1689M holds 1,689 million images, curated from an initial pool of approximately 17 billion images. Curation combines 5-level hierarchical k-means clustering — 200M, 8M, 800k, 100k, and 25k clusters from lowest to highest level — with retrieval-based curation and raw ImageNet-1k, ImageNet-22k, and Mapillary data. 10% of training batches are homogeneous ImageNet-1k-only batches; the rest mix the curated, retrieval, and raw components.
+**Data.** LVD-1689M, the 1,689 million images curated from an initial pool of approximately 17 billion images, is the output of 5-level hierarchical k-means clustering — 200M, 8M, 800k, 100k, and 25k clusters from lowest to highest level — with balanced sampling. During training it is mixed with a retrieval-curated part and raw ImageNet-1k, ImageNet-22k, and Mapillary data. 10% of training batches are homogeneous ImageNet-1k-only batches; the rest mix the curated, retrieval, and raw components.
 
 **Optimization.** Constant hyperparameters replace DINOv2's cosine schedules, motivated by the difficulty of assessing the interplay between model capacity and data complexity a priori: learning rate 0.0004 with a linear warmup over 100k iterations, weight decay 0.04, per-layer learning-rate decay factor 0.98, stochastic depth 0.4, EMA teacher momentum 0.999. Total batch size is 4096 images across 256 GPUs, with 2 global crops at 256px and 8 local crops at 112px per image, for a total sequence length of 3.7M tokens per batch.
 
@@ -127,7 +127,7 @@ Official PyTorch release from Meta AI Research, shipping the distilled ViT and C
 
 **Strengths.**
 
-- COCO object detection with a fully frozen backbone and a Plain-DETR decoder at 100M trainable parameters: mAP 66.1, ahead of EVA-02 + Co-DETR (65.9 with TTA, 300M trainable) and PEspatial + DETA (66.0 with TTA, 2B trainable). The paper describes this as the first competitive detection model to use a frozen backbone.
+- COCO object detection with a fully frozen backbone and a Plain-DETR decoder at 100M trainable parameters: mAP 66.1 with TTA (65.6 single-scale), ahead of EVA-02 + Co-DETR (65.9 with TTA, 300M trainable) and PEspatial + DETA (66.0 with TTA, 2B trainable). The paper describes this as the first competitive detection model to use a frozen backbone.
 - ADE20k segmentation with a frozen backbone and a Mask2Former/ViT-Adapter decoder: mIoU 62.6, or 63.0 with TTA — matching ONE-PEACE at 63.0 and ahead of InternImage-H (62.9) and BEiT-3 (62.8).
 - Dense linear probing, ViT-7B: ADE20k 55.9 mIoU against [dinov2](/atlas/dinov2) at 49.5, PEspatial 49.3, and SigLIP 2 42.7; Cityscapes 81.1 mIoU; VOC 86.6 mIoU; NYUv2 depth RMSE 0.309 against DINOv2 0.372 and SigLIP 2 0.494.
 - 3D geometric correspondence on NAVI: recall 64.4, +4.3 points over DINOv2 at 60.1, and far ahead of the weakly-supervised SigLIP 2 (49.4) and PEcore (39.9). Semantic correspondence on SPair: 58.7 against DINOv2's 56.1.

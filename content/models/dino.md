@@ -18,9 +18,10 @@ sources:
     - chen2020-simclr
     - touvron2020-deit
 relations:
-  - type: extended_by
+  - type: feeds_into
     target: dinov2
     confidence: high
+    caution: "DINOv2 describes its objective as a combination of the DINO and iBOT losses; DINO is one named component, not the whole method."
 implementations:
   - role: official
     repo: https://github.com/facebookresearch/dino
@@ -32,11 +33,11 @@ implementations:
 
 # Motivation
 
-Takes unlabeled images and produces a frozen backbone whose output — the `[CLS]` token for a ViT, global-average-pooled features for a ResNet-50 — is read out by a linear probe or a k-NN classifier without finetuning. Training uses no annotations of any kind; the framework is posed as self-distillation with no labels, a form of [knowledge-distillation](/atlas/knowledge-distillation) in which the teacher is built from past iterations of the student rather than supplied externally.
+Takes unlabeled images and produces a frozen backbone whose output — the `[CLS]` token for a ViT, global-average-pooled features for a ResNet-50 — is read out by a linear probe or a k-NN classifier without finetuning. The k-NN classifier uses the final `[CLS]` token; the reported linear-probe figures use the concatenated `[CLS]` tokens of the last 4 layers for ViT-S, or the final `[CLS]` token concatenated with average-pooled patch tokens for ViT-B (Appendix F). Training uses no annotations of any kind; the framework is posed as self-distillation with no labels, a form of [knowledge-distillation](/atlas/knowledge-distillation) in which the teacher is built from past iterations of the student rather than supplied externally.
 
 Two properties emerge from this recipe that supervised ViT pretraining does not produce at comparable strength. A k-NN classifier on frozen features reaches 78.3% ImageNet top-1 with ViT-S/8, close to the 79.7% linear probe on the same model — no linear layer, no finetuning, no augmentation at evaluation. Thresholding the `[CLS]` self-attention map of the last layer to keep 60% of the mass yields object masks with PASCAL VOC12 Jaccard similarity 45.9 for ViT-S/16, versus 27.3 for the supervised backbone and 22.0 for random weights.
 
-This is version one of the DINO line. Training and evaluation are ImageNet-1k scale; the extension to a large uncurated web corpus is stated as future work and is what [dinov2](/atlas/dinov2) supplies. The page for [self-supervised-learning](/atlas/self-supervised-learning) covers the surrounding method family.
+This is version one of the DINO line. The main results are ImageNet-1k pretraining; pretraining on large uncurated images is stated as future work, and [dinov2](/atlas/dinov2) instead scales to a 142M-image corpus curated by retrieval from uncurated sources. The page for [self-supervised-learning](/atlas/self-supervised-learning) covers the surrounding method family.
 
 # Architecture
 
@@ -86,7 +87,7 @@ A KL of zero signals collapse. Without centering the entropy $h(P_t)$ converges 
 
 **Training.** $\tau_s = 0.1$ fixed; $\tau_t$ linearly warmed up from 0.04 to 0.07 during the first 30 epochs, then held. AdamW, batch size 1024 (16 GPUs for ViT-S/16), $\text{lr} = 0.0005 \times \text{batchsize}/256$ warmed up linearly over 10 epochs then cosine-decayed, weight decay on a cosine schedule 0.04 → 0.4. Augmentations follow BYOL — color jittering, Gaussian blur, solarization — plus multi-crop. Evaluation uses a linear probe or a weighted k-NN vote with $k=20$.
 
-**Variants.** Backbone configurations and ImageNet top-1 under both frozen protocols; throughput measured on V100 at batch size 128, backbone only.
+**Variants.** Backbone configurations and ImageNet top-1 under both frozen protocols (the table's DINO numbers come from 800-epoch training; the ablation numbers quoted elsewhere on this page are ViT-S/16 runs of 300 epochs, or 100 epochs where stated, e.g. the BN, projection-head and batch-size ablations); throughput measured on V100 at batch size 128, backbone only.
 
 | Backbone | Blocks | Dim | Heads | Params | im/s | Linear | k-NN |
 |---|---|---|---|---|---|---|---|
@@ -98,7 +99,7 @@ A KL of zero signals collapse. Without centering the entropy $h(P_t)$ converges 
 
 Reducing patch size from 16 to 8 adds no parameters and raises accuracy, at roughly 5× the inference cost for ViT-S.
 
-**Complexity.** Multi-crop dominates training cost: 2×224² alone reaches 72.5% linear in 45.9h, while 2×224²+10×96² reaches 76.1% in 72.6h at 300 epochs. The 2-crop setting does not catch up with longer training.
+**Complexity.** Multi-crop raises per-epoch cost and memory but improves the accuracy/time trade-off: 2×224²+10×96² reaches 74.6% in 24.2h at 100 epochs, versus 72.5% in 45.9h at 300 epochs for 2×224² alone. At 300 epochs, 2×224²+10×96² reaches 76.1% in 72.6h; the 2-crop setting does not catch up with longer training.
 
 # Implementations
 
@@ -122,15 +123,15 @@ Official PyTorch release from Facebook AI Research under Apache-2.0; ships train
 - ResNet-50 reaches 75.3 linear / 67.5 k-NN, matching the best convnet self-supervised results of the time on linear probing and exceeding them on k-NN.
 - Dense and instance-level transfer without task-specific training: DAVIS-2017 video object segmentation $(J\&F)_m$ up to 71.4 with ViT-B/8 by nearest-neighbour label propagation on frozen patch tokens; Copydays "strong" copy-detection mAP 85.5 with ViT-B/8.
 - Retrieval on revisited Oxford/Paris: ViT-S/16 pretrained on ImageNet gives ROx-M 41.8, RPar-M 63.1, above the supervised backbone; pretraining on Google Landmarks v2 instead gives ROx-M 51.5, RPar-M 75.3.
-- Small-batch tolerance, a consequence of having no negative-pair term: k-NN 57.9/59.1/59.6/59.9 across batch sizes 128/256/512/1024.
+- Small-batch tolerance, which the paper attributes to the EMA-updated center depending only on first-order batch statistics: k-NN 57.9/59.1/59.6/59.9 across batch sizes 128/256/512/1024 (100 epochs, no multi-crop).
 
 **Limitations.**
 
 - **Data scale.** Training and evaluation are ImageNet-1k — curated and class-balanced. Behaviour on a large uncurated web corpus is flagged as future work and not validated here; that is the gap [dinov2](/atlas/dinov2) closes with a 142M-image curated corpus.
-- **Compute.** The accuracy depends on multi-crop, which is the expensive part of the recipe (72.6h versus 45.9h at 300 epochs for ViT-S/16), and the strongest variants use patch size 8, which costs roughly 5× throughput.
+- **Compute.** Multi-crop raises peak memory (15.4G versus 9.3G per GPU) though it improves accuracy per training hour, and the strongest variants use patch size 8, which costs roughly 5× throughput.
 - **Fragile ablation boundaries.** Removing the momentum teacher without substituting Sinkhorn-Knopp collapses the run outright (0.1 k-NN / 0.1 linear). A centering rate of $m = 0.999$ collapses. A fixed $\tau_t \geq 0.08$ collapses when applied from the start, so the 0.04 → 0.07 warmup is itself load-bearing. A head with three or more layers collapses without the $\ell_2$ bottleneck.
 - **Recipe components are not portable.** Multi-crop degrades BYOL's transfer performance while helping DINO most among the compared frameworks; the paper leaves this unresolved.
-- **Naive teacher constructions fail.** Copying student weights collapses, and using the immediately preceding iteration does not converge; only the EMA teacher, or an epoch-lagged copy at 66.6 k-NN, trains at all.
+- **Naive teacher constructions fail.** Copying student weights collapses, and using the immediately preceding iteration does not converge; with centering alone, only the EMA teacher or an epoch-lagged copy (66.6 k-NN) trains; a student-copy teacher needs Sinkhorn-Knopp or batch-softmax normalization (71.8–72.2 linear).
 
 # References
 

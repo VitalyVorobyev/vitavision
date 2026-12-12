@@ -1,0 +1,580 @@
+{
+  "slug": "dino",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "12fec520f0468b8d6710a1faa3e2974f099c4da9bde1b4827ef8c9ddc781b442",
+  "sources": [
+    {
+      "id": "caron2021-dino",
+      "cacheFile": "docs/papers/.cache/caron2021-dino.txt",
+      "cacheHash": "6484904357fe6c331c7af722e0dae0865d03fbd11c2c04a04f0f3ed69736ff82"
+    },
+    {
+      "id": "caron2021-dino",
+      "cacheFile": "docs/papers/.cache/caron2021-dino.html",
+      "cacheHash": "43668ac4ea0b51e103a0cc1c5ef3e86e0169e4898185f6034a0ec0dcda1d0f7d"
+    },
+    {
+      "id": "caron2021-dino",
+      "cacheFile": "docs/papers/.cache/caron2021-dino.pdf",
+      "cacheHash": "aa464cfd59a428890190bea1065823a491a853478b4fb2a25f5eb44d442ce296"
+    },
+    {
+      "id": "grill2020-byol",
+      "cacheFile": "docs/papers/.cache/grill2020-byol.txt",
+      "cacheHash": "b05a36e9938c56b1ce2263aff81bd7e44c271f234b17cc3fd62f83502d1cbe49"
+    },
+    {
+      "id": "grill2020-byol",
+      "cacheFile": "docs/papers/.cache/grill2020-byol.html",
+      "cacheHash": "bc487db00e0792a8332da79738221c461b6729ef95dc582d326a20f07f57ba92"
+    },
+    {
+      "id": "grill2020-byol",
+      "cacheFile": "docs/papers/.cache/grill2020-byol.pdf",
+      "cacheHash": "873e7b74d58e1e17806cf7a3cf6b80ead914559f36ed19313c749672eed0aa94"
+    },
+    {
+      "id": "he2019-moco",
+      "cacheFile": "docs/papers/.cache/he2019-moco.txt",
+      "cacheHash": "98fb85d4ce1134cfea8ce370485a44de923f144434018372428e2a7f07ceaa26"
+    },
+    {
+      "id": "he2019-moco",
+      "cacheFile": "docs/papers/.cache/he2019-moco.html",
+      "cacheHash": "7a22431861e9aaf750638c0541178531d978fde2fd203df994a8fdaa9f495777"
+    },
+    {
+      "id": "he2019-moco",
+      "cacheFile": "docs/papers/.cache/he2019-moco.pdf",
+      "cacheHash": "ad31ea26ed2d9ba3e2f767a2dcb0961a5b70ff505b1c3fb18d07201140e4e1fe"
+    },
+    {
+      "id": "chen2020-simclr",
+      "cacheFile": "docs/papers/.cache/chen2020-simclr.txt",
+      "cacheHash": "568b320cfe898db85b402334f9b308b12022bc20fb698fda4eb315822846f6b9"
+    },
+    {
+      "id": "chen2020-simclr",
+      "cacheFile": "docs/papers/.cache/chen2020-simclr.html",
+      "cacheHash": "013485bea1105fade95b992f805f08e291b5b4e4f87a3fa357b4fdf3249dd0ba"
+    },
+    {
+      "id": "chen2020-simclr",
+      "cacheFile": "docs/papers/.cache/chen2020-simclr.pdf",
+      "cacheHash": "e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105"
+    },
+    {
+      "id": "touvron2020-deit",
+      "cacheFile": "docs/papers/.cache/touvron2020-deit.txt",
+      "cacheHash": "78318eddef8a5422d87cf3709b958673bc7158c8fb4b39a26b78a53be9d87ba0"
+    },
+    {
+      "id": "touvron2020-deit",
+      "cacheFile": "docs/papers/.cache/touvron2020-deit.html",
+      "cacheHash": "f5a851836da4992309fb2da5d55b67e37c7e37cfd8a2fbbb3ea76880735849ad"
+    },
+    {
+      "id": "touvron2020-deit",
+      "cacheFile": "docs/papers/.cache/touvron2020-deit.pdf",
+      "cacheHash": "a0fbdd27c115594326fd75b3a0f569fb94cbf0b5c34c84fdc204d993064188bb"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.txt",
+      "cacheHash": "39492f106201fc1faebe7b4253e1cc733824deb04a00bd630ca88079d7d9db0e"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.html",
+      "cacheHash": "7942eafba1efe8c7ba263eb633da731450a38b8f9de77216392d361c66fa8ce6"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.pdf",
+      "cacheHash": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 53,
+    "derived": 3,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "summary: an EMA teacher, multi-crop training, and centering+sharpening yield ViT features whose frozen k-NN accuracy nearly matches a linear probe and whose attention maps segment objects without supervision",
+      "sourceQuote": "k-NN classifier is almost on par with a linear classifier",
+      "sourceLocator": "Sec. 4.1, Comparing with the same architecture",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "params: \"21M (ViT-S), 85M (ViT-B), 23M (ResNet-50)\"",
+      "sourceQuote": "ViT-B/16 12 768 12 197 85M 312",
+      "sourceLocator": "Table 1",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "implementations[0]: official repo https://github.com/facebookresearch/dino, framework pytorch",
+      "sourceQuote": "Code: https://github.com/facebookresearch/dino",
+      "sourceLocator": "p. 1 footnote",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Frozen backbone output — [CLS] for ViT, GAP features for ResNet-50 — read out by linear probe or k-NN; k-NN uses the final [CLS] token; reported linear-probe figures use the concatenated [CLS] tokens of the last 4 layers (ViT-S) or final [CLS] + average-pooled patch tokens (ViT-B) (Appendix F).",
+      "sourceQuote": "similarly to [18] we find l = 4 to be optimal.",
+      "sourceLocator": "Appendix F.1, F.2",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "self-distillation with no labels, a form of knowledge-distillation in which the teacher is built from past iterations of the student rather than supplied externally",
+      "sourceQuote": "not have a teacher gθt given a priori and hence, we build it",
+      "sourceLocator": "Sec. 3.1, Teacher network",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "A k-NN classifier on frozen features reaches 78.3% ImageNet top-1 with ViT-S/8, close to the 79.7% linear probe on the same model — no linear layer, no finetuning, no augmentation at evaluation.",
+      "sourceQuote": "DINO ViT-S/8 21 180 79.7 78.3",
+      "sourceLocator": "Table 2",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Thresholding the [CLS] self-attention map of the last layer to keep 60% of the mass yields object masks with PASCAL VOC12 Jaccard 45.9 for ViT-S/16, versus 27.3 supervised and 22.0 random weights.",
+      "sourceQuote": "ViT-S/16 22.0 27.3 45.9",
+      "sourceLocator": "Figure 4 table",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Two properties emerge from this recipe that supervised ViT pretraining does not produce at comparable strength.",
+      "sourceQuote": "identified several interesting properties that do not emerge",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "The main results are ImageNet-1k pretraining; pretraining on large uncurated images is stated as future work, and dinov2 instead scales to a 142M-image corpus curated by retrieval from uncurated sources.",
+      "sourceQuote": "We gathered a small but diverse corpus of 142M images to validate our approach.",
+      "sourceLocator": "DINOv2 Sec. 1; DINO Sec. 6",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "A network g = h ∘ f: backbone f (ViT or ResNet-50) plus projection head h; downstream use keeps only f's output.",
+      "sourceQuote": "tion head h: g = h ◦ f . The features used in downstream",
+      "sourceLocator": "Sec. 3.1, Network architecture",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "The ViT-S configuration follows the DeiT-S design, with pre-norm layer normalization, a [CLS] token prepended, and position embeddings bicubic-interpolated across resolutions.",
+      "sourceQuote": "bicubic interpolation to adapt the position embeddings to",
+      "sourceLocator": "Sec. 3.2, Implementation details",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Projection head: 3-layer MLP, hidden dim 2048, GELU (none on the last MLP layer), then ℓ2-normalization and a weight-normalized FC layer with K outputs.",
+      "sourceQuote": "last layer of the MLP is without GELU. Then we apply a",
+      "sourceLocator": "Appendix C",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Defaults K = 65536 and bottleneck dimension d = 256.",
+      "sourceQuote": "to 65536 and d = 256 for the bottleneck.",
+      "sourceLocator": "Appendix C, Output dimension",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "The system is BN-free: ViT has no BN and DINO omits it from the head; ablation gives 69.7 k-NN without BN versus 68.6 with it.",
+      "sourceQuote": "k-NN top-1 69.7 68.6",
+      "sourceLocator": "Appendix C, BN-free system table (ViT-S, 100 epochs)",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Student and teacher of identical architecture, different parameters, each emit a K-dimensional distribution through a temperature softmax; stop-gradient on the teacher.",
+      "sourceQuote": "stop-gradient (sg) operator on the teacher to propagate gradients",
+      "sourceLocator": "Figure 2 caption",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "P_s(x)^{(i)} = exp(g_{θs}(x)^{(i)}/τs) / Σ_{k=1}^K exp(g_{θs}(x)^{(k)}/τs), τs > 0",
+      "sourceQuote": "P_{s}(x)^{(i)}=\\frac{\\exp(g_{\\theta_{s}}(x)^{(i)}/\\tau_{s})}{\\sum_{k=1}^{K}\\exp(g_{\\theta_{s}}(x)^{(k)}/\\tau_{s})}",
+      "sourceLocator": "Eq. (1), ar5iv html",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "min_{θs} H(P_t(x), P_s(x)), H(a,b) = −a log b",
+      "sourceQuote": "H(a,b)=-a\\log b",
+      "sourceLocator": "Eq. (2), ar5iv html",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "θt ← λθt + (1−λ)θs with λ on a cosine schedule from 0.996 to 1",
+      "sourceQuote": "from 0.996 to 1 during training [30]. Originally the momen-",
+      "sourceLocator": "Sec. 3.1, Teacher network",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Multi-crop: 2 global crops at 224² and several local crops at 96²; all crops through the student, only the two global crops through the teacher.",
+      "sourceQuote": "only the global views are passed through the teacher",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "six [local crops] in the ablation configurations",
+      "sourceQuote": "crop [10] training, i.e. two 2242 crops and six 962 crops for",
+      "sourceLocator": "Appendix E, Multi-crop in different self-supervised frameworks",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "min_{θs} Σ_{x∈{x1g,x2g}} Σ_{x'∈V, x'≠x} H(P_t(x), P_s(x')) — sums over all teacher-view/student-view pairs excluding self-pairs",
+      "sourceQuote": "\\min_{\\theta_{s}}\\sum_{x\\in\\{x^{g}_{1},x^{g}_{2}\\}}\\quad\\sum_{\\begin{subarray}{c}x^{\\prime}\\in V\\\\",
+      "sourceLocator": "Eq. (3), ar5iv html",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Collapse avoidance: no contrastive negatives, no online clustering, no predictor network; centering and sharpening do the work.",
+      "sourceQuote": "and sharpening of the teacher output to avoid collapse, while",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Centering adds a bias c updated by EMA: c ← mc + (1−m)(1/B)Σ g_{θt}(x_i)",
+      "sourceQuote": "c\\leftarrow mc+(1-m)\\frac{1}{B}\\sum_{i=1}^{B}g_{\\theta_{t}}(x_{i})",
+      "sourceLocator": "Eq. (4), ar5iv html",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "H(P_t, P_s) = h(P_t) + D_KL(P_t || P_s); a KL of zero signals collapse",
+      "sourceQuote": "H(P_{t},P_{s})=h(P_{t})+D_{KL}(P_{t}|P_{s})",
+      "sourceLocator": "Eq. (5), ar5iv html; Sec. 5.3",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Without centering h(P_t) converges to 0 (dominant-dimension mode); without sharpening to −log(1/K) (uniform mode). Both together are required and sufficient under a momentum teacher.",
+      "sourceQuote": "0 with no centering and − log(1/K) with no sharp",
+      "sourceLocator": "Sec. 5.3",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "τs = 0.1 fixed; τt linearly warmed up from 0.04 to 0.07 during the first 30 epochs",
+      "sourceQuote": "for τt from 0.04 to 0.07 during the first 30 epochs. We",
+      "sourceLocator": "Sec. 3.2, Implementation details",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "AdamW, batch size 1024 (16 GPUs for ViT-S/16), lr = 0.0005 × batchsize/256 warmed up over 10 epochs then cosine-decayed, weight decay cosine 0.04 → 0.4",
+      "sourceQuote": "decay also follows a cosine schedule from 0.04 to 0.4. The",
+      "sourceLocator": "Sec. 3.2, Implementation details",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Augmentations follow BYOL — color jittering, Gaussian blur, solarization — plus multi-crop",
+      "sourceQuote": "Gaussian blur and solarization) and multi-crop [10] with a",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Evaluation uses a linear probe or a weighted k-NN vote with k=20",
+      "sourceQuote": "for k and find that k = 20 is consistently leading to the best",
+      "sourceLocator": "Appendix F.1",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Variants table: blocks/dim/heads/params/im/s per backbone; throughput on V100 at batch 128, backbone only",
+      "sourceQuote": "ViT-S/8 12 384 6 785 21M 180",
+      "sourceLocator": "Table 1",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Variants table Linear / k-NN: RN50 75.3/67.5, ViT-S/16 77.0/74.5, ViT-S/8 79.7/78.3, ViT-B/16 78.2/76.1, ViT-B/8 80.1/77.4",
+      "sourceQuote": "DINO ViT-B/8 85 63 80.1 77.4",
+      "sourceLocator": "Table 2",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "the table's DINO numbers come from 800-epoch training; the ablation numbers quoted elsewhere on this page are ViT-S/16 runs of 300 epochs, or 100 epochs where stated, e.g. the BN, projection-head and batch-size ablations",
+      "sourceQuote": "ViT-S, 100 epochs heads w/o BN heads w/ BN",
+      "sourceLocator": "Appendix C; Appendix D, Longer training; Table 9",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Multi-crop raises per-epoch cost and memory but improves the accuracy/time trade-off: 2×224²+10×96² reaches 74.6% in 24.2h at 100 epochs, versus 72.5% in 45.9h at 300 epochs for 2×224² alone. At 300 epochs, 2×224²+10×96² reaches 76.1% in 72.6h; the 2-crop setting does not catch up with longer training.",
+      "sourceQuote": "2×2242 + 10×962 74.6 24.2h 76.1 72.6h 15.4G",
+      "sourceLocator": "Table 8; Sec. 5.4",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Student and teacher share the exact same architecture; teacher constructed dynamically by EMA rather than a fixed pretrained model. No predictor head, unlike BYOL.",
+      "sourceQuote": "on a pre-trained fixed teacher while our teacher is dynam-",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Cross-entropy replaces BYOL's MSE on ℓ2-normalized outputs; MSE variant 52.6 k-NN / 62.4 linear vs 72.8 / 76.1 for CE",
+      "sourceQuote": "5 X 7 X MSE 7 52.6 62.4",
+      "sourceLocator": "Table 7, rows 1 and 5",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Centering plus sharpening needs no negatives, memory queue or Sinkhorn-Knopp; adding SK on top of the momentum teacher changes little (72.2/76.0 vs 72.8/76.1)",
+      "sourceQuote": "3 X X X CE 7 72.2 76.0",
+      "sourceLocator": "Table 7, row 3",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Emergent segmentation shared across SSL frameworks on ViT — MoCo-v2 46.3, BYOL 47.8, SwAV 46.8 at the 80%-mass threshold — but far weaker under supervision",
+      "sourceQuote": "by thresholding the self-attention maps to keep 80% of",
+      "sourceLocator": "Appendix D, Self-attention maps from supervised versus self-supervised learning",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Frozen features strong enough for k-NN, closing most of the gap to the linear probe on ViT backbones",
+      "sourceQuote": "This property emerges only when us-",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "ViT-S/16 77.0 linear / 74.5 k-NN, outperforming BYOL, MoCo-v2 and SwAV re-run under the same protocol by +3.5% linear and +7.9% k-NN",
+      "sourceQuote": "by +3.5% with linear classification and by +7.9% with k-NN",
+      "sourceLocator": "Sec. 4.1; Table 2",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "ViT-B/8 80.1 linear / 77.4 k-NN with 10× less parameters and 1.4× faster run time than the previous state of the art",
+      "sourceQuote": "classifier with 10× less parameters and 1.4× faster run time",
+      "sourceLocator": "Sec. 4.1, Comparing across architectures",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "DAVIS-2017 (J&F)m up to 71.4 with ViT-B/8 by nearest-neighbour label propagation on frozen patch tokens",
+      "sourceQuote": "DINO INet ViT-B/8 71.4 67.9 74.9",
+      "sourceLocator": "Table 5",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Copydays \"strong\" copy-detection mAP 85.5 with ViT-B/8",
+      "sourceQuote": "DINO ViT-B/8 1536 3202 85.5",
+      "sourceLocator": "Table 4",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Retrieval: ViT-S/16 on ImageNet gives ROx-M 41.8, RPar-M 63.1, above the supervised backbone; GLDv2 pretraining gives ROx-M 51.5, RPar-M 75.3",
+      "sourceQuote": "DINO ViT-S/16 GLDv2 51.5 24.3 75.3 51.6",
+      "sourceLocator": "Table 3",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Small-batch tolerance, which the paper attributes to the EMA-updated center depending only on first-order batch statistics: k-NN 57.9/59.1/59.6/59.9 across batch sizes 128/256/512/1024 (100 epochs, no multi-crop).",
+      "sourceQuote": "nential moving average, which allows the approach to work",
+      "sourceLocator": "Sec. 3.1, Avoiding collapse; Table 9",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Limitation, data scale: training and evaluation are ImageNet-1k — curated and class-balanced; the gap dinov2 closes with a 142M-image curated corpus",
+      "sourceQuote": "We gathered a small but diverse corpus of 142M images to validate our approach.",
+      "sourceLocator": "DINOv2 Sec. 1",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Compute: multi-crop raises peak memory (15.4G versus 9.3G per GPU) though it improves accuracy per training hour; patch-8 variants cost roughly 5× throughput",
+      "sourceQuote": "though the memory usage is higher (15.4G versus 9.3G). We",
+      "sourceLocator": "Sec. 5.4; Table 8",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Removing the momentum teacher without substituting Sinkhorn-Knopp collapses outright (0.1 k-NN / 0.1 linear)",
+      "sourceQuote": "2 7 7 X CE 7 0.1 0.1",
+      "sourceLocator": "Table 7, row 2",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "A centering rate of m = 0.999 collapses",
+      "sourceQuote": "when the update is too slow, i.e., m = 0.999.",
+      "sourceLocator": "Appendix D, Online centering",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "A fixed τt ≥ 0.08 collapses when applied from the start, so the 0.04 → 0.07 warmup is load-bearing",
+      "sourceQuote": "does not collapse if we start the training from a smaller value",
+      "sourceLocator": "Appendix D, Sharpening",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "A head with three or more layers collapses without the ℓ2 bottleneck",
+      "sourceQuote": "w/o l2-norm bottleneck 61.6 62.9 0.1 0.1",
+      "sourceLocator": "Appendix C, L2-normalization bottleneck table",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Multi-crop degrades BYOL's transfer performance while helping DINO most among the compared frameworks; the paper leaves this unresolved",
+      "sourceQuote": "BYOL 66.6 71.4 59.8 64.8",
+      "sourceLocator": "Appendix E table",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Copying student weights collapses, and using the immediately preceding iteration does not converge; with centering alone, only the EMA teacher or an epoch-lagged copy (66.6 k-NN) trains; a student-copy teacher needs Sinkhorn-Knopp or batch-softmax normalization (71.8–72.2 linear).",
+      "sourceQuote": "5 – Softmax(batch) 72.2",
+      "sourceLocator": "Table 15 rows 4-6; Sec. 5.2; Fig. 6 (right)",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "relation feeds_into dinov2 (confidence high), caution: \"DINOv2 describes its objective as a combination of the DINO and iBOT losses; DINO is one named component, not the whole method.\"",
+      "sourceQuote": "DINO and iBOT losses with the centering of SwAV (Caron et al., 2020). We also add a regularizer to spread",
+      "sourceLocator": "DINOv2 Sec. 4",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c033",
+      "claim": "Reducing patch size from 16 to 8 adds no parameters and raises accuracy, at roughly 5× the inference cost for ViT-S.",
+      "sourceQuote": "ViT-S/16 12 384 6 197 21M 1007",
+      "sourceLocator": "Table 1; Sec. 4.1",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true,
+      "note": "1007/180 = 5.6× for ViT-S (312/63 = 4.95× for ViT-B). 'Roughly 5×' is a slight understatement for ViT-S (~5.6×). No-parameter claim: 'While reducing the patch size do not add parameters'."
+    },
+    {
+      "id": "c038",
+      "claim": "Multi-crop local-to-global matching contributes 4.9 k-NN points",
+      "sourceQuote": "4 X 7 7 CE 7 67.9 72.5",
+      "sourceLocator": "Table 7, rows 1 vs 4",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true,
+      "note": "72.8 − 67.9 = 4.9 k-NN (and 76.1 − 72.5 = 3.6 linear). Correct."
+    },
+    {
+      "id": "c043",
+      "claim": "ResNet-50 75.3 linear / 67.5 k-NN, matching the best convnet SSL results of the time on linear and exceeding them on k-NN",
+      "sourceQuote": "DINO RN50 23 1237 75.3 67.5",
+      "sourceLocator": "Table 2, top panel",
+      "sourceId": "caron2021-dino",
+      "quoteVerified": true,
+      "note": "Within Table 2's RN50 rows: best linear SwAV 75.3 (tie), best k-NN DCv2 67.1 < 67.5. Correct relative to Table 2."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c004",
+      "claim": "implementations[0]: license Apache-2.0, weights_license Apache-2.0; ships training/eval code plus pretrained checkpoints for ViT-S and ViT-B at patch sizes 16 and 8",
+      "location": "frontmatter implementations; # Implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "caron2021-dino",
+      "quoteVerified": null,
+      "note": "The paper only says 'The code and models to reproduce our results is publicly available.' License terms and the exact checkpoint set need the repo LICENSE/README at the pinned commit; no cached repo source.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "Batch 7: first pass, two fix rounds, final check"
+}

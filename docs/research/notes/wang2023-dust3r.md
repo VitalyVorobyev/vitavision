@@ -82,7 +82,7 @@ For monocular depth the same image is fed twice: F(I, I), yielding X^{1,1} whose
 # Connections
 
 - **Builds on**: CroCo (croco-v2 pretraining — shared ViT encoder + cross-attention decoder; cross-view completion pretext task); ViT (Dosovitskiy et al. 2021, ref [27]); DPT (regression head architecture, ref [91]).
-- **Enables / extended by**: MASt3R (`leroy2024-mast3r` — adds matching head + local features on top of DUSt3R); VGGT (`wang2025-vggt` — generalises to arbitrary token-level predictions); Depth-Anything-3 (`lin2025-depth-anything-3` — metric depth using DUSt3R point cloud supervision).
+- **Enables / extended by**: MASt3R (`leroy2024-mast3r` — adds matching head + local features on top of DUSt3R); VGGT (`wang2025-vggt` — generalises to one, a few or hundreds of views, jointly predicting cameras, depth maps, point maps and point tracks); Depth-Anything-3 (`lin2025-depth-anything-3` — metric depth using DUSt3R point cloud supervision (DA3 itself rejects point-map targets in favour of a depth-ray target)).
 - **Contrasts with**: classical SfM (`bundle-adjustment` — iterative, reprojection-error minimisation, requires known intrinsics); COLMAP (incremental SfM pipeline); standard MVS (requires poses as input).
 
 # Atlas update plan
@@ -110,7 +110,7 @@ Primary source: this paper (wang2023-dust3r)
 - Build connectivity graph G(V,E) from image pairs; predict pairwise pointmaps for each edge.
 - Optimise world-space pointmaps χ, per-pair poses P_e and scales σ_e by minimising confidence-weighted 3D distance (Eq. 5); constraint Π_e σ_e = 1.
 - Recovers camera poses {P_n}, intrinsics {K_n}, depthmaps {D_n} by substituting pinhole model into χ (§3.4).
-- Fast gradient descent (~seconds); not reprojection-error minimisation — avoids sparse Jacobian complexity of classical BA.
+- Fast gradient descent (~seconds); not reprojection-error minimisation; fast and simple to perform in practice (§3.4).
 
 **Implementations**: `naver-labs-europe/dust3r` (GitHub); license CC-BY-NC-SA-4.0 — non-commercial only.
 

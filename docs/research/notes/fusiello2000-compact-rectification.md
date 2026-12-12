@@ -89,7 +89,7 @@ Sources:
   primary: fusiello2000-compact-rectification
   references: [hartley1999-projective-rectification, loop1999-rectifying-homographies, pollefeys1999-polar-rectification]
 Relations:
-  - { type: compared_with, target: hartley-projective-rectification, confidence: high, caution: "Requires known projection matrices; the 1999 uncalibrated methods need only F." }
+  - { type: compared_with, target: hartley-projective-rectification, confidence: high, caution: "Requires known projection matrices; the 1999 uncalibrated methods need only F or point correspondences." }
 
 **Goal:**
 Given a calibrated stereo rig — two known perspective projection matrices $\tilde P_{o1}$, $\tilde P_{o2}$ obtained by prior calibration — compute a pair of rectifying projection matrices $\tilde P_{n1}$, $\tilde P_{n2}$ describing virtual cameras that share the same optical centers as the originals but a common orientation and common intrinsics, chosen so both new image planes are coplanar, contain the baseline, and have their (shared) $X$-axis parallel to the baseline. The result: epipoles at infinity, conjugate epipolar lines parallel and horizontal, and conjugate points sharing the same row — so dense stereo correspondence search reduces to a 1-D horizontal search. The whole construction is expressible in 22 lines of MATLAB, and reconstructing 3-D points by triangulation directly from the rectified images introduces no appreciable accuracy loss versus reconstructing from the originals.

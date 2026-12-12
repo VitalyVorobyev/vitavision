@@ -29,7 +29,7 @@ relevant_atlas_pages:
 
 **Problem class:** robust model fitting — estimating a geometric model (homography, fundamental matrix, essential matrix, or any parametric structure) from point correspondences contaminated by outliers, without requiring the user to supply the inlier noise scale σ.
 
-**Inputs:** a set P of k-dimensional data points (e.g., k=4 for 2D point correspondences); a minimal solver F that fits model θ from m points; a residual function D : Θ × P → ℝ. The only user-supplied scalar is σ_max — an upper bound on the plausible noise scale — which can be set to a generous value (e.g., 10 pixels in image coordinates) and is not sensitive to precise tuning.
+**Inputs:** a set P of k-dimensional data points (e.g., k=4 for 2D point correspondences); a minimal solver F that fits model θ from m points; a residual function D : Θ × P → ℝ. The only user-supplied scalar is σ_max — an upper bound on the plausible noise scale — which can be set to a generous value (e.g., 10 pixels in image coordinates) and need only be a loose upper bound (rerun with a larger value if the residual density mode is near σ_max, Sec. 4.1).
 
 **Outputs:** a model parameter vector θ* obtained by weighted least-squares (σ-consensus) with no hard inlier/outlier threshold; a model quality score Q*(θ*, P) obtained by marginalizing over σ.
 
@@ -57,7 +57,7 @@ For the log-likelihood quality function — where inlier residuals follow a chi-
 L(p | θ) ≈ (2C(ρ)/σ_max) Σᵢ (σᵢ - σᵢ₋₁) σᵢ^(-ρ) D^(ρ-1)(θ_σᵢ, p) exp(-D²(θ_σᵢ, p) / 2σᵢ²)
 ```
 
-The final model θ*_MAGSAC is the weighted-least-squares fit using these weights (line 14 of Alg. 1). The inlier-outlier threshold τ(σ) is set to the 0.95 or 0.99 quantile of g(r|σ); for χ²(4) this equals τ(σ) = 3.64σ.
+The final model θ*_MAGSAC is the weighted-least-squares fit using these weights (line 14 of Alg. 1). The inlier-outlier threshold τ(σ) is set to the 0.95 or 0.99 quantile of g(r|σ); for χ²(4) 3.64σ is the 0.99 quantile (the 0.95 quantile gives 3.08σ).
 
 **Discretisation:** the σ range [σ₁, σ_max] is divided uniformly into d partitions (experimentally d=10), so only d least-squares fits are performed per σ-consensus call — reducing cost from O(K) to O(d) model re-fits.
 
@@ -69,7 +69,7 @@ The final model θ*_MAGSAC is the weighted-least-squares fit using these weights
 2. (Soft) Inlier residuals follow a chi-squared distribution (equivalently: errors along each of ρ axes are i.i.d. Gaussian with variance σ²). Moderate departure degrades accuracy gracefully; heavy-tailed outlier corruption may reduce benefit.
 3. (Soft) Outliers are uniformly distributed on [0, l], where l is set to the image diagonal. Non-uniform outlier distributions (e.g., structured outliers from repeated textures) may still mislead the sampler, though not the threshold-selection step.
 4. (Soft) The minimal solver F is sound: it returns a valid model from m points whenever a correct minimal sample is drawn. Degeneracy in the underlying solver propagates unchanged into MAGSAC (the paper applies degeneracy testing in the validation step of Alg. 2 line 5).
-5. (Hard) The discretisation step d must be fine enough to approximate the integral faithfully. The paper uses d=10 and reports accurate results; very coarse grids (d < 5 ?) may underweight high-σ components.
+5. (Hard) The discretisation step d must be fine enough to approximate the integral faithfully. The paper uses d=10 and reports accurate results; the paper reports no sensitivity sweep.
 6. (Soft) SPRT early rejection (used for speed) requires a reference threshold τ_ref (set to 1 pixel in experiments); this is not the inlier threshold but a cheap pre-screen. Misspecification slows but does not bias the result.
 
 # Failure regime
@@ -85,7 +85,7 @@ The final model θ*_MAGSAC is the weighted-least-squares fit using these weights
 - **σ_max choice:** must exceed the largest plausible inlier residual. The paper uses σ_max = 10 pixels across all experiments and notes that if the residual density mode is near σ_max the computation should be rerun with a higher value. In practice, 10 px is generous for normalized image coordinates on 640×480 images but may be tight for high-resolution sensors.
 - **Partition count d:** the paper uses d=10 uniformly; no sensitivity sweep is reported beyond the qualitative claim that d << K. The first partition boundary is σ_max/d = 1 pixel when σ_max=10, matching the τ_ref pre-screen threshold (coincidence or design intent? — not stated).
 - **Weight magnitude near σ_max:** points near D(θ, p) ≈ τ(σ_max) receive near-zero weight because g(r|σ_max) is very small; weight clipping is not mentioned but is implicit in the chi-squared likelihood approaching zero.
-- **Precision:** the paper's C++ implementation uses multiple CPU cores for the σ loop. The integral involves exp(-D²/2σ²) which underflows to 0 in float32 for D²/2σ² > ~88; for σ_i = σ_max/10 = 1 px this underflows when D > ~13 px — safely beyond the τ(σ_max) gate, so float32 is workable.
+- **Precision:** the paper's C++ implementation uses multiple CPU cores for the σ loop. The integral involves exp(-D²/2σ²) which underflows to 0 in float32 for D²/2σ² > ~88; for σ_i = σ_max/10 = 1 px this underflows when D > ~13 px, which lies inside the τ(σ_max) = 36.4 px gate (3.64σ_max); the paper does not discuss float32.
 - **IRLS conditioning:** the weighted least-squares fitting (line 14 of Alg. 1) uses the same solver F as the minimal step; the paper does not discuss numerical conditioning of the weighted normal equations. For near-degenerate configurations (e.g., nearly-collinear correspondences for H), conditioning is inherited from the underlying solver.
 
 # Applicability

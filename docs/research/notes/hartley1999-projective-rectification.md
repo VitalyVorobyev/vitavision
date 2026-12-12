@@ -52,8 +52,8 @@ notes explicitly that a general projective A would not admit a linear
 solution (lines 401-404). Separately (Section 5), the paper defines a
 transform H as "quasi-affine" with respect to a convex view window W if
 H(W) does not meet the line at infinity, i.e., no point of W is thrown to
-infinity or behind the camera by the resampling; Theorem 5.7 shows that if
-the epipole p' lies outside the view window W' of the second image, then a
+infinity by the resampling; Theorem 5.7 shows that if
+the epipole p' lies outside the view window W' of the second image and H' is quasi-affine on W', then a
 matching H (from the Theorem 4.5 family) is quasi-affine on some convex
 sub-window W+ of the first image's window W.
 

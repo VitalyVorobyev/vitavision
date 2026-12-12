@@ -13,32 +13,32 @@ sources:
   primary: hartley1997-eight-point
   references: [longuet-higgins1981-eight-point]
   notes: |
-    Two-line fix to the Longuet-Higgins (1981) linear DLT for the
-    fundamental matrix: translate each image's points to zero centroid,
+    Two-line fix to the Longuet-Higgins (1981) linear eight-point
+    algorithm (introduced for the essential matrix, applied unchanged to
+    the fundamental matrix): translate each image's points to zero centroid,
     isotropically scale so the average distance to origin is √2, then
     run the standard DLT, enforce rank 2 by SVD truncation, and
     denormalise. Without normalisation, the design matrix A^T A has
-    condition number κ ~ 10^11–10^13 on typical 200×200 images;
-    normalisation drops κ to ~10^3–10^5 (Graph 1 of paper). Empirical
-    finding: the normalised linear method is "almost indistinguishable"
-    from the optimal iterative gold-standard estimator at n ≥ 10
-    correspondences, while running ~20× faster (§7.3, §8). The same
-    normalisation argument applies to the homography DLT.
+    condition number κ ~ 10^11–10^13 on the paper's 512×512 house images;
+    normalisation drops κ to ~10^3–10^5 (Graph 1). Empirical finding: in
+    reconstruction error against noise, the normalised linear method is
+    "almost indistinguishable" from the optimal iterative algorithm
+    (§7.3, Graph 4), while running about 20× faster (§8).
 ---
 
 # Goal
 
-Estimate the $3 \times 3$ rank-2 fundamental matrix $F$ satisfying $\mathbf{u}'^T F\,\mathbf{u} = 0$ for all inlier correspondences $\mathbf{u}_i \leftrightarrow \mathbf{u}'_i$ across two uncalibrated views. The contribution is **not** the linear DLT itself — that is the [Longuet-Higgins linear eight-point algorithm](/atlas/longuet-higgins-eight-point) (1981) — but a similarity normalisation step that conditions the design matrix and makes the linear solution numerically reliable. The normalised linear method is the standard initialisation for any geometric refinement (Sampson, gold-standard) and the natural non-minimal solver inside RANSAC.
+Estimate the $3 \times 3$ rank-2 fundamental matrix $F$ satisfying $\mathbf{u}'^T F\,\mathbf{u} = 0$ for all inlier correspondences $\mathbf{u}_i \leftrightarrow \mathbf{u}'_i$ across two uncalibrated views. The contribution is **not** the linear DLT itself — that is the [Longuet-Higgins linear eight-point algorithm](/atlas/longuet-higgins-eight-point) (1981) — but a similarity normalisation step that conditions the design matrix and makes the linear solution numerically reliable.
 
 # Algorithm
 
 Let $\mathbf{u}_i = (u_i, v_i, 1)^T$ and $\mathbf{u}'_i = (u'_i, v'_i, 1)^T$ denote $n \geq 8$ pairs of corresponding image points in homogeneous pixel coordinates. The bilinear constraint $\mathbf{u}'^T F\,\mathbf{u} = 0$ stacks into a homogeneous linear system $A\,\mathbf{f} = \mathbf{0}$ where each row of $A$ encodes one correspondence:
 
 $$
-A_i = \bigl[\, u_i u'_i,\; u_i v'_i,\; u_i,\; v_i u'_i,\; v_i v'_i,\; v_i,\; u'_i,\; v'_i,\; 1\,\bigr],
+A_i = \bigl[\, u'_i u_i,\; u'_i v_i,\; u'_i,\; v'_i u_i,\; v'_i v_i,\; v'_i,\; u_i,\; v_i,\; 1\,\bigr],
 $$
 
-and $\mathbf{f}$ is the row-major vectorisation of $F$. The unconditioned system has entries spanning $1$ to $\sim 10^8$ on typical $\sim 1000$-pixel images, so $\kappa(A^T A) \sim 10^{11}$–$10^{13}$ — the linear least-squares solution is dominated by floating-point error.
+and $\mathbf{f}$ is the row-major vectorisation of $F$. On a $200 \times 200$ image (typical point $(100, 100, 1)$) the rows of $A$ span $1$ to $10^4$ and the entries of $A^T A$ span $1$ to $10^8$ (§4); the measured $\kappa(A^T A)$ on the paper's $512 \times 512$ house images is $\sim 10^{11}$–$10^{13}$ (Graph 1) — the linear least-squares solution is dominated by floating-point error.
 
 :::definition[Hartley normalisation]
 A pre-conditioning of each image's point set by a similarity transform: translate the centroid to the origin, then isotropically scale so the average distance from the origin is $\sqrt{2}$.
@@ -62,7 +62,7 @@ Compute $T'$ analogously for the second image. After normalisation, a typical po
 4. **Denormalise.** Recover the fundamental matrix in the original pixel coordinate system: $F = T'^T\,\hat F\,T$.
 :::
 
-The algorithm contains exactly one nonlinear operation — two SVDs — and no iteration. Empirically the result is "almost indistinguishable" from the iterative gold-standard estimator at $n \geq 10$ correspondences and runs ~20× faster (§8 of the paper).
+The algorithm is two SVDs (one for the linear solve, one for rank-2 truncation) and no iteration. Empirically, in reconstruction error against noise, the result is "almost indistinguishable" from the optimal iterative algorithm (§7.3, Graph 4), and it runs about 20× faster (§8). With exactly 8 points the normalised method is unreliable in Hartley's experiments (Graph 3 starts at 9 points, §7.3); only the optimal algorithm performed well there.
 
 # Implementation
 
@@ -98,13 +98,17 @@ fn fundamental_matrix(
     let (t1, n1) = normalise(pts1);
     let (t2, n2) = normalise(pts2);
 
-    // Build the n × 9 design matrix from the normalised correspondences.
-    let mut a = DMatrix::<f64>::zeros(n1.len(), 9);
+    // Build the design matrix from the normalised correspondences, with
+    // u = p (image 1) and u' = q (image 2): row = (u'u, u'v, u', v'u, v'v, v', u, v, 1),
+    // matching a row-major f so that u'^T F u = 0. Zero-padded to at least
+    // 9 rows so the thin SVD below still returns all 9 right singular vectors
+    // at n = 8 (zero rows leave A^T A unchanged).
+    let mut a = DMatrix::<f64>::zeros(n1.len().max(9), 9);
     for (i, (p, q)) in n1.iter().zip(n2.iter()).enumerate() {
         a.row_mut(i).copy_from_slice(&[
-            p.x * q.x, p.x * q.y, p.x,
-            p.y * q.x, p.y * q.y, p.y,
-            q.x,       q.y,       1.0,
+            q.x * p.x, q.x * p.y, q.x,
+            q.y * p.x, q.y * p.y, q.y,
+            p.x,       p.y,       1.0,
         ]);
     }
 
@@ -131,16 +135,13 @@ fn fundamental_matrix(
 }
 ```
 
-The same normalisation transform $T$ is reused for the homography DLT — see [Homography](/atlas/homography) — so the two-line `normalise` helper above lives in a shared module rather than per-algorithm.
-
 # Remarks
 
 - **Isotropic scaling is sufficient.** Hartley's §6.2 tested a non-isotropic alternative (translate to origin, scale to unit principal moments — an affine transformation) and reported that "the results were little different from those obtained using the isotropic scaling method." The isotropic version is simpler to implement and gives equivalently good conditioning.
-- **Rank-2 enforcement is Frobenius-optimal, not geometric-optimal.** Truncating the smallest singular value of $\hat F_0$ gives the closest rank-2 matrix in Frobenius norm but not in the geometric (Sampson or gold-standard) error. For calibration-grade accuracy, follow with Levenberg-Marquardt minimisation of the Sampson error using the normalised linear estimate as the initial guess.
-- **Why normalisation is non-optional.** Without it, errors as large as 10 px on the recovered epipolar lines are typical (Graph 2 of the paper); the prevailing pre-1997 view that the 8-point algorithm is "virtually useless for most purposes" was an artefact of poor numerical practice, not the algorithm. The §5 insight is that the entries of $F$ multiplied by the largest point coordinates correspond to the smallest singular values of $A^T A$ — exactly the entries most corrupted by the rank-2 SVD truncation when $A^T A$ is ill-conditioned.
-- **RANSAC role.** The normalised 8-point is **not** a minimal solver — minimal estimation of $F$ uses 7 points and a cubic polynomial root-finding step, or 5 points for the essential matrix in calibrated cameras (Nistér 2004). Inside RANSAC, use the 7-point or 5-point as the per-hypothesis sampler, and use the normalised 8-point as the non-minimal refinement step on the consensus set.
-- **Planar-scene degeneracy.** When all scene points are coplanar, $A$ has rank $< 8$ and the linear system has no unique solution — the correct model is a homography, not a fundamental matrix. Detect this case via a homography-vs-$F$ inlier ratio test before committing to the fundamental-matrix model.
-- **Same recipe for the homography DLT.** The conditioning argument is identical for the $9$-vector DLT solving for $H$: pre-condition both point sets with $T$ and $T'$, run the linear solve in normalised coordinates, then denormalise via $H = T'^{-1}\,\hat H\,T$. APAP (Zaragoza 2013) reuses this preconditioning before the Moving-DLT weights are applied so every per-cell SVD operates on a numerically well-scaled design matrix.
+- **Rank-2 enforcement is Frobenius-optimal, not geometric-optimal.** Truncating the smallest singular value of $\hat F_0$ gives the closest rank-2 matrix in Frobenius norm but not in the geometric (Sampson or gold-standard) error. Following with a geometric refinement started from the linear estimate is practitioner guidance, not a claim of the paper.
+- **Why normalisation is non-optional.** Without it, errors as large as 10 px on the recovered epipolar lines are typical (Graph 2 of the paper); the prevailing pre-1997 view that the 8-point algorithm is "virtually useless for most purposes" was an artefact of poor numerical practice, not the algorithm. The §5 insight: without normalisation, the entries of $F$ that multiply the largest point coordinates in the epipolar line $F\mathbf{u}$ are the smallest in magnitude, so the rank-2 truncation perturbs them most in relative terms, and they are exactly the entries that matter most.
+- **RANSAC role.** The normalised 8-point is **not** a minimal solver: $F$ has 7 degrees of freedom and the essential matrix needs five points in calibrated cameras (Longuet-Higgins 1981, p.133). As practitioner guidance (not from the paper), a minimal solver can sample hypotheses inside RANSAC and the normalised 8-point can serve as the non-minimal step on the consensus set.
+- **Planar-scene degeneracy.** When all scene points are coplanar, $A$ has rank $< 8$ and the linear system has no unique solution — the correct model is a homography, not a fundamental matrix; checking for this before committing to the fundamental-matrix model is practitioner guidance. Longuet-Higgins (1981, p.134) lists further degenerate configurations, including four or more collinear points.
 
 # References
 
@@ -148,4 +149,3 @@ The same normalisation transform $T$ is reused for the homography DLT — see [H
 2. H. C. Longuet-Higgins. *A Computer Algorithm for Reconstructing a Scene from Two Projections.* Nature 293:133–135, 1981. (Original 8-point algorithm for the calibrated essential matrix.)
 3. R. Y. Tsai, T. S. Huang. *Uniqueness and Estimation of Three-Dimensional Motion Parameters of Rigid Objects with Curved Surfaces.* IEEE TPAMI 6(1):13–27, 1984. (SVD rank-2 enforcement = Frobenius-closest singular matrix.)
 4. R. Hartley, A. Zisserman. *Multiple View Geometry in Computer Vision*, 2nd ed. Cambridge University Press, 2004. Chapters 9 and 11 give the definitive treatment.
-5. D. Nistér. *An Efficient Solution to the Five-Point Relative Pose Problem.* IEEE TPAMI 26(6):756–770, 2004. (Minimal solver for the essential matrix.)

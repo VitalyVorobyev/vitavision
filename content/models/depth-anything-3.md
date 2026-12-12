@@ -1,7 +1,7 @@
 ---
 title: "Depth Anything 3"
 date: 2026-06-27
-summary: "A single plain-transformer model that predicts spatially consistent geometry — depth plus camera rays — from one to many images, with or without known poses, distilled from Depth Anything 2 via a unified depth-ray target."
+summary: "A single plain-transformer model that predicts spatially consistent geometry — depth plus camera rays — from one to many images, with or without known poses, trained with pseudo-depth from a new synthetic-data teacher (DA3-Teacher, built on the Depth Anything 2 framework), via a unified depth-ray target."
 tags: ["deep-learning", "dense-prediction", "pose-estimation"]
 domain: geometry
 author: "Vitaly Vorobyev"
@@ -28,7 +28,7 @@ implementations:
 
 # Motivation
 
-Takes $N \geq 1$ RGB images — with camera parameters $(K_i, R_i, t_i)$ optionally supplied per view — and produces per-image depth maps $D_i \in \mathbb{R}^{H \times W}$ and ray maps $M_i \in \mathbb{R}^{H \times W \times 6}$ in a common world frame; from these a lightweight camera head recovers a 9-DoF pose $\hat{c}_i = (t_i, q_i, f_i)$ per view, and globally consistent point clouds follow from the pixel-level combination $P(u,v) = t + D(u,v) \cdot d$. The defining property is minimal modeling: a single **plain DINOv2 ViT encoder** — architecturally identical to the standard backbone, unmodified — handles any view count from monocular to 4000+ images through an input-adaptive attention rearrangement; and a single **depth-ray prediction target** (depth map plus per-pixel ray map) replaces the separate point-map, pose-head, and depth-head designs of prior unified models, encoding camera geometry implicitly without multi-task loss engineering.
+Takes $N \geq 1$ RGB images — with camera parameters $(K_i, R_i, t_i)$ optionally supplied per view — and produces per-image depth maps $D_i \in \mathbb{R}^{H \times W}$ and ray maps $M_i \in \mathbb{R}^{H \times W \times 6}$ in a common world frame; a lightweight camera head operating on per-view camera tokens predicts a 9-DoF pose $\hat{c}_i = (t_i, q_i, f_i)$ per view, and globally consistent point clouds follow from the pixel-level combination $P(u,v) = t + D(u,v) \cdot d$. The defining property is minimal modeling: a single **plain DINOv2 ViT encoder** — architecturally identical to the standard backbone, unmodified — handles any view count from monocular to 4000+ images through an input-adaptive attention rearrangement; and a single **depth-ray prediction target** (depth map plus per-pixel ray map) is shown sufficient for structure and camera motion (Table 6), in place of the separate point-map and depth-head designs of prior unified models; a lightweight camera head is kept only to avoid the cost of recovering pose from rays at inference. Outputs are scale-normalized (not metric); align to known poses or metric measurements, or use the separate DA3-Metric model, for absolute scale.
 
 # Architecture
 
@@ -42,7 +42,7 @@ $$
 P(u,v) = t + D(u,v) \cdot d,
 $$
 
-a pixel-level element-wise combination of the depth and ray maps. Camera intrinsics and extrinsics are in principle recoverable from the predicted ray map via DLT + QR decomposition; in practice a lightweight camera head $D_C$ (~0.1 % of total FLOPs) directly regresses the 9-DoF pose $\hat{c} = (t, q, f)$ to avoid that computational cost. (§3.1.)
+a pixel-level element-wise combination of the depth and ray maps. Camera intrinsics and extrinsics are in principle recoverable from the predicted ray map via averaging ray origins for the centre and DLT + RQ decomposition of $H = KR$ for $K$ and $R$; in practice a lightweight camera head $D_C$ (~0.1 % of total FLOPs) directly regresses the 9-DoF pose $\hat{c} = (t, q, f)$ to avoid that computational cost. (§3.1.)
 
 *Cross-view attention.* The $L$ transformer blocks are partitioned $L_s{:}L_g = 2{:}1$. The first $L_s$ blocks apply standard within-view self-attention. The subsequent $L_g$ blocks alternate between cross-view and within-view attention by rearranging the token tensor across the view-batch dimension at alternating layers — no new attention kernel is introduced. With $N = 1$ the model collapses to standard monocular ViT inference at no extra cost. (§3.2.)
 
@@ -68,15 +68,15 @@ Supervision transitions from ground-truth labels to teacher pseudo-labels at ste
 
 # Implementations
 
-Official PyTorch release from ByteDance Seed under Apache-2.0 code and weights licenses.
+Official PyTorch release from ByteDance Seed.
 
 # Assessment
 
 **Novelty.**
 
-- **Vanilla-backbone sufficiency** relative to VGGT and DUSt3R: those models use bespoke multi-transformer stacks trained from scratch; DA3 shows that a pretrained DINOv2 ViT with only an input-adaptive token rearrangement surpasses both on the any-view geometry benchmark at comparable or smaller parameter counts.
-- **Singular depth-ray target** replacing multi-task heads: prior feed-forward geometry models (DUSt3R, VGGT) regress explicit point maps or maintain separate depth and pose outputs; DA3's unified depth-ray target encodes camera geometry implicitly in the ray map, eliminating the separate pose-head design.
-- **Distillation transferring and improving DA2 detail**: the teacher-student recipe carries DA2's monocular quality into the multi-view student; the DA3 monocular student surpasses DA2 student across all five standard depth benchmarks (DA3 average rank 2.20 vs DA2 rank 2.60, Table 4).
+- **Vanilla-backbone sufficiency** relative to VGGT and DUSt3R: VGGT stacks a largely untrained alternating-attention transformer on DINOv2 patch features, and DUSt3R uses a CroCo-pretrained encoder-decoder; DA3 shows that a pretrained DINOv2 ViT with only an input-adaptive token rearrangement surpasses both on the any-view geometry benchmark at comparable or smaller parameter counts.
+- **Singular depth-ray target** replacing multi-task heads: prior feed-forward geometry models (DUSt3R, VGGT) regress explicit point maps or maintain separate depth and pose outputs; DA3's depth-ray target is shown sufficient without a separate pose head for accuracy (Table 6); DA3 keeps a lightweight camera head only for cheap pose read-out.
+- **Distillation transferring and improving DA2 detail**: the teacher-student recipe carries DA2's monocular quality into the multi-view student; the separate DA3-Monocular student (ViT-L) beats DA2 on all five benchmarks (Table 10); the any-view DA3 model ranks above DA2 on average (2.20 vs 2.60, Table 4).
 
 **Strengths.**
 
@@ -86,9 +86,8 @@ Official PyTorch release from ByteDance Seed under Apache-2.0 code and weights l
 
 **Limitations.**
 
-- Textureless and reflective surfaces are a known adversary for depth estimation but are not ablated; behavior on those scene types is unreported.
 - Training the Giant variant requires 128 H100 GPUs for approximately 10 days, out of reach for most academic compute budgets.
-- Teacher supervision introduces a precision-vs-sharpness tradeoff: for the metric model, removing teacher pseudo-labels improves NYUv2 $\delta_1$ (0.969 vs 0.966) and KITTI $\delta_1$ (0.965 vs 0.947) while also increasing visual sharpness (§7.4, Table 11).
+- Teacher supervision introduces a precision-vs-sharpness tradeoff: for the metric model, removing teacher pseudo-labels improves NYUv2 $\delta_1$ (0.969 vs 0.966) and KITTI $\delta_1$ (0.965 vs 0.947) at the cost of visibly less sharp depth, since teacher supervision improves sharpness (§7.4, Table 11, Fig. 10).
 - Dynamic scenes violate the single-world-frame depth-ray consistency assumption; this is acknowledged as future work (§8).
 
 # References
@@ -96,5 +95,5 @@ Official PyTorch release from ByteDance Seed under Apache-2.0 code and weights l
 1. H. Lin et al. *Depth Anything 3: Recovering the Visual Space from Any Views.* arXiv 2511.10647, 2025. [arXiv](https://arxiv.org/abs/2511.10647)
 2. L. Yang et al. *Depth Anything V2.* NeurIPS, 2024. [arXiv](https://arxiv.org/abs/2406.09414)
 3. M. Oquab et al. *DINOv2: Learning Robust Visual Features without Supervision.* TMLR, 2024. [arXiv](https://arxiv.org/abs/2304.07193)
-4. S. Wang et al. *VGGT: Visual Geometry Grounded Deep Structure From Motion.* CVPR, 2025. [arXiv](https://arxiv.org/abs/2503.11651)
+4. J. Wang et al. *VGGT: Visual Geometry Grounded Transformer.* CVPR, 2025. [arXiv](https://arxiv.org/abs/2503.11651)
 5. S. Wang et al. *DUSt3R: Geometric 3D Vision Made Easy.* CVPR, 2024. [arXiv](https://arxiv.org/abs/2312.14132)

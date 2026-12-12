@@ -35,13 +35,13 @@ $$
 Equivalently, all epipolar lines in the rectified image pair are parallel to the $u$-axis, and corresponding points have identical $v$-coordinates.
 :::
 
-Each rectifying homography is a product of three special-purpose transforms, applied to the corresponding image in this order:
+Each rectifying homography is a product of three special-purpose transforms, applied to the corresponding image right to left ($H_p$ first, then $H_r$, then $H_s$):
 
 $$
 H = H_s H_r H_p, \qquad H' = H_s' H_r' H_p'.
 $$
 
-$H_p$ (and $H_p'$) is a projective transform sending the epipole to a point at infinity. The map to infinity admits a one-parameter family of solutions, parameterized by a free direction $z$ shared between the two images. The per-image epipolar-line normal induced by $z$ is
+$H_p$ (and $H_p'$) is a projective transform sending the epipole to a point at infinity. The map to infinity admits a one-parameter family of solutions, parameterized by a free direction $z$ shared between the two images. The corresponding epipolar lines $w$, $w'$ (third rows of $H$, $H'$) induced by $z$ are
 
 $$
 w = [\mathbf e]_\times z, \qquad w' = F z.
@@ -57,20 +57,20 @@ $$
 where $A, B$ (and $A', B'$) are built from the pixel-position outer products of $I$ (resp. $I'$) under $w$ and $w'$. Perfect (zero) weight spread is unattainable in general — it requires the epipole to already be at infinity.
 :::
 
-Minimizing this joint criterion is a nonlinear problem: its stationary condition reduces to a degree-7 polynomial in the single free scalar of $z$, solved by iterative root-finding. The seed for the iteration comes from solving the two single-image terms separately in closed form — each single-image ratio is a generalized-eigenvalue problem, $A_{\text{img}} = D^TD$, whose maximizer is the top eigenvector of $D^{-T}BD^{-1}$; the average of the two single-image solutions is reported to lie close to the joint optimum, though without a proven bound.
+Minimizing this joint criterion is a nonlinear problem: its stationary condition reduces to a degree-7 polynomial in the single free scalar of $z$, solved by iterative root-finding. The seed for the iteration comes from solving the two single-image terms separately in closed form — each single-image ratio is a generalized-eigenvalue problem: with $A_{\text{img}} = D^TD$ and $y = Dz$, the minimizer is $z = D^{-1}y$, where $y$ is the top eigenvector of $D^{-T}BD^{-1}$; the average of the two single-image solutions is reported to lie close to the joint optimum, though without a proven bound.
 
-$H_r$ (and $H_r'$) is a similarity transform that rotates the now-infinite image of the epipole into alignment with $\mathbf i$, together with a shared vertical offset that aligns the two images' scanlines exactly. The pair $H_p H_r$, $H_p' H_r'$ already satisfies the rectified epipolar geometry above; the remaining horizontal degrees of freedom are still free at this point.
+$H_r$ (and $H_r'$) is a similarity transform that rotates the now-infinite image of the epipole into alignment with $\mathbf i$, together with a shared vertical offset that aligns the two images' scanlines exactly. The pair $H_r H_p$, $H_r' H_p'$ already satisfies the rectified epipolar geometry above; the remaining horizontal degrees of freedom are still free at this point.
 
-$H_s$ (and $H_s'$) is a shearing transform, affecting only the $u$-coordinate of a point and therefore leaving rectification undisturbed. It spends the remaining freedom to preserve perpendicularity and aspect ratio of the quadrilateral formed by the midpoints of the image's four edges — a system of two simultaneous quadratics in the shear parameters, solved via the curve-intersection method of Manocha and Demmel (1994), with a sign ambiguity resolved by preferring the positive root. In general $H_p$ is projective, so the affine shear cannot fully undo its distortion; it satisfies only these two constraints, not a general distortion minimum.
+$H_s$ (and $H_s'$) is a shearing transform, affecting only the $u$-coordinate of a point and therefore leaving rectification undisturbed. It spends the remaining freedom to preserve perpendicularity and length ratio $w/h$ of the two segments joining opposite edge midpoints of the image — a system of two simultaneous quadratics in the shear parameters, solved via the curve-intersection method of Manocha and Demmel (1994), with a sign ambiguity resolved by preferring the positive root. $H_s$ is composed with a uniform scale and translation; the scale and the $v$-translation must be identical for both images, while the $u$-translation is free (Sec. 7, p.130). In general $H_p$ is projective, so the affine shear cannot fully undo its distortion; it satisfies only these two constraints, not a general distortion minimum.
 
 ## Procedure
 
 :::algorithm[Loop-Zhang rectification]
-::input[Images $I$, $I'$ of a static scene; fundamental matrix $F$ (or essential matrix $E$) relating them, assumed known in advance.]
+::input[Images $I$, $I'$ of a static scene; fundamental matrix $F$ (or essential matrix $E$) relating them, assumed known in advance; image coordinates should have their origin near the image, so that $w_c$, $w_c'$ are nonzero and $w$, $w'$ stay away from the images (Sec. 4, p.127).]
 ::output[Rectifying homography pair $H$, $H'$ satisfying $H\mathbf e = H'\mathbf e' = \mathbf i$ and $F = H'^T[\mathbf i]_\times H$.]
 
 1. Compute the epipoles $\mathbf e$, $\mathbf e'$ from $F\mathbf e = \mathbf 0$ and $F^T\mathbf e' = \mathbf 0$.
-2. Parameterize the projective components by a shared free direction $z$, giving per-image epipolar-line normals $w = [\mathbf e]_\times z$ and $w' = Fz$.
+2. Parameterize the projective components by a shared free direction $z$, giving corresponding epipolar lines $w = [\mathbf e]_\times z$ and $w' = Fz$.
 3. Solve the two single-image projective-distortion terms independently as closed-form generalized-eigenvalue problems, and average the two solutions to seed $z$.
 4. Refine $z$ by an iterative root-find of the degree-7 stationary-point polynomial of the joint two-image criterion.
 5. Build $H_p$, $H_p'$ from the refined $z$ so that each image's epipole maps to a point at infinity.
@@ -83,7 +83,7 @@ $H_s$ (and $H_s'$) is a shearing transform, affecting only the $u$-coordinate of
 
 # Implementation
 
-The epipolar-line-normal parameterization (Eq. 8) and the final per-image homography composition in Rust:
+The epipolar-line parameterization (Eq. 8) and the final per-image homography composition in Rust:
 
 ```rust
 type Vec3 = [f64; 3];
@@ -116,8 +116,8 @@ fn mat_mul(a: Mat3, b: Mat3) -> Mat3 {
     c
 }
 
-/// w = [e]_x z (image I), w' = F z (image I').
-fn epipolar_line_normals(e: Vec3, f: Mat3, z: Vec3) -> (Vec3, Vec3) {
+/// Epipolar lines w = [e]_x z (image I), w' = F z (image I').
+fn epipolar_lines(e: Vec3, f: Mat3, z: Vec3) -> (Vec3, Vec3) {
     (mat_vec(cross_matrix(e), z), mat_vec(f, z))
 }
 
@@ -127,14 +127,14 @@ fn rectifying_homography(h_s: Mat3, h_r: Mat3, h_p: Mat3) -> Mat3 {
 }
 ```
 
-The projective-distortion criterion (Eq. 11), its degree-7 stationary-point solve, and the shear-parameter quadratics are omitted: they require a generalized-eigenvalue routine and a polynomial root-finder not expressible in a self-contained snippet.
+The projective-distortion criterion (Eq. 11) and its degree-7 stationary-point solve are omitted: they require a generalized-eigenvalue routine and a polynomial root-finder not expressible in a self-contained snippet. The shear parameters have a closed form (Sec. 7, p.130) and are not implemented here.
 
 # Remarks
 
 - Works identically for calibrated pairs (fundamental matrix specializes to the essential matrix) and uncalibrated pairs; the method assumes $F$ is already known and does not estimate it.
 - Zero projective distortion is unattainable in general except when the epipole starts at infinity, and the shear stage cannot fully undo the projective component's distortion — it satisfies only the perpendicularity and aspect-ratio constraints, not a general minimum.
 - The joint two-image projective-distortion criterion has no closed form: it requires an iterative degree-7 polynomial root-find, with no proven bound on distance from the optimum.
-- Because the projective component is constructed to send the epipole to a point at infinity, an epipole located inside the image frame drives part of the rectified image toward infinity, forcing cropping in practice; an epipole outside the image frame does not have this problem.
+- Because the projective component is constructed to send the epipole to a point at infinity, an epipole located inside the image frame drives part of the rectified image toward infinity, forcing cropping in practice; an epipole outside but near the image still produces very large, strongly distorted rectified images (Pollefeys et al. 1999, Sec. 1).
 - Comparison with other rectification approaches is on the [stereo rectification decision table](/atlas/stereo-rectification#decision-table).
 
 # References

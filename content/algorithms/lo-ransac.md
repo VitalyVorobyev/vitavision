@@ -86,7 +86,7 @@ Five local-optimization variants are compared for step 3:
 
 1. **Standard** — no local optimization (baseline RANSAC).
 2. **Simple** — collect all points with error below $\theta$ under the minimal-sample model and re-fit by a non-minimal linear algorithm.
-3. **Iterative** — collect points with error below $K\theta$ (a looser threshold), re-fit, then shrink the threshold toward $\theta$ and repeat. Restricting the first re-fit to points already close to a sample-consistent model excludes leverage points that would otherwise corrupt a naive iteratively-reweighted least-squares pass over the whole data set.
+3. **Iterative** — collect points with error below $K\theta$ (a looser threshold), re-fit, then shrink the threshold toward $\theta$ and repeat. Restricting the first re-fit to points already close to a sample-consistent model excludes leverage points that would otherwise corrupt a naive scheme that fits least squares to all the data and iteratively removes the largest-residual points.
 4. **Inner RANSAC** — run a fresh, smaller RANSAC restricted to the $I_k$ inlier points of the current best model, drawing non-minimal inner samples of size $\min(I_k/2, 14)$ for epipolar geometry or $\min(I_k/2, 12)$ for homography, repeated 10 times, and verified against the full data set.
 5. **Inner RANSAC with iteration** — method 4, with each inner-RANSAC sample additionally refined by method 3's threshold-shrinking re-fit.
 
@@ -97,7 +97,9 @@ The outer loop with a pluggable local-optimization hook, implementing method 5 (
 ```rust
 pub trait LocalOptimizer<M, P> {
     /// Draw a non-minimal inner sample from `inliers`, refit, and shrink
-    /// the acceptance threshold toward `theta` across `rounds` passes.
+    /// the acceptance threshold toward `theta`. The starting multiplier K,
+    /// the number of shrink steps and the inner-RANSAC repetition count (10)
+    /// are fields of the implementor.
     fn refine(&self, model: &M, points: &[P], inliers: &[usize], theta: f64) -> Option<M>;
 }
 
@@ -123,10 +125,22 @@ pub fn lo_ransac_step<M, P, L: LocalOptimizer<M, P>>(
     }
 
     // New best: invoke local optimization (bounded to O(log k) calls per run).
-    let refined = optimizer
-        .refine(&sample_model, points, &inliers, theta)
-        .unwrap_or(sample_model);
-    Some((refined, inliers))
+    let refined = match optimizer.refine(&sample_model, points, &inliers, theta) {
+        Some(m) => m,
+        None => return Some((sample_model, inliers)),
+    };
+    let refined_inliers: Vec<usize> = points
+        .iter()
+        .enumerate()
+        .filter(|(_, p)| residual(&refined, p) <= theta)
+        .map(|(i, _)| i)
+        .collect();
+    // Keep the refined model only if it does not lose inliers.
+    if refined_inliers.len() >= inliers.len() {
+        Some((refined, refined_inliers))
+    } else {
+        Some((sample_model, inliers))
+    }
 }
 ```
 
@@ -141,14 +155,14 @@ pub fn lo_ransac_step<M, P, L: LocalOptimizer<M, P>>(
 
 ## When to choose LO-RANSAC over MAGSAC
 
-[MAGSAC](/atlas/barath-magsac) removes the need to tune a fixed inlier threshold $\theta$ by marginalising the RANSAC quality function over an unknown noise scale $\sigma \in [0, \sigma_\mathrm{max}]$, at the cost of $d = 10$ per-hypothesis model re-fits in its $\sigma$-consensus loop. LO-RANSAC keeps a fixed, user-supplied threshold $\theta$ and instead spends its extra cost on at most $O(\log k)$ local-optimization refits per run. MAGSAC's own applicability note names LO-RANSAC directly as the faster alternative "for tight-threshold well-calibrated setups" and reports it is the slowest method of those compared when the noise level is low ($\sigma < 0.3$ px), because $\sigma$-consensus runs on every minimal-sample model rather than only the current best.
+[MAGSAC](/atlas/barath-magsac) removes the need to tune a fixed inlier threshold $\theta$ by marginalising the RANSAC quality function over an unknown noise scale $\sigma \in [0, \sigma_\mathrm{max}]$, at the cost of $d = 10$ per-hypothesis model re-fits in its $\sigma$-consensus loop. LO-RANSAC keeps a fixed, user-supplied threshold $\theta$ and instead spends its extra cost on at most $O(\log k)$ local-optimization refits per run. MAGSAC's synthetic timing (Fig. 3d) reports it as the slowest method of those compared when the noise level is low ($\sigma < 0.3$ px); a plausible cause is that $\sigma$-consensus runs on every minimal-sample model rather than only the current best (an inference from MAGSAC's Alg. 2, not stated by the paper).
 
 | | LO-RANSAC | MAGSAC |
 |---|---|---|
 | Inlier threshold | fixed, user-supplied $\theta$ | marginalised over $\sigma \in [0, \sigma_\mathrm{max}]$, no fixed threshold |
 | Extra per-run cost | $O(\log k)$ local-optimization invocations | $O(d)=O(10)$ model re-fits per sampled hypothesis |
-| Best regime (per MAGSAC's own comparison) | well-calibrated threshold, tight compute budget, easy (low-noise) scenes | unknown or scene-varying noise scale; high outlier ratio |
-| Final refit | least-squares or IRWLS re-fit on a non-minimal sample | weighted least squares (IRLS) on marginal-likelihood weights |
+| Best regime | low-noise scenes (MAGSAC slowest at $\sigma < 0.3$ px) | unknown or scene-varying noise scale; high outlier ratio |
+| Final refit | linear least-squares re-fit on inliers / non-minimal inner samples, with iterative threshold shrinking | single weighted least-squares fit with $\sigma$-marginalised inlier-likelihood weights |
 | Direct empirical comparison | included as a baseline in MAGSAC's own benchmark table | wins average error on most of the compared dataset blocks; third on one block by a 0.03 px margin |
 
 Choose LO-RANSAC when the inlier threshold is well-calibrated for the imagery and stable across the dataset, when the scene noise level is low enough that $\sigma$-consensus's per-hypothesis overhead is not worth paying, or when no extra input beyond a single scalar threshold is available to tune. Choose MAGSAC when the inlier threshold is unknown or varies scene-to-scene, when geometric accuracy on real data is the primary metric, or when the outlier ratio is high enough that $\sigma$-consensus's iteration-count reduction outweighs its per-hypothesis cost.

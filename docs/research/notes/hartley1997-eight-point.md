@@ -20,7 +20,7 @@ relevant_atlas_pages: [epipolar-geometry, homography, apap-image-stitching]
 
 # Core idea
 
-The 8-point algorithm assembles a design matrix $A$ whose rows encode the bilinear constraint $\mathbf{u}'^T F \mathbf{u} = 0$: each correspondence contributes the row $(u u', u v', u, v u', v v', v, u', v', 1)$. The entries of $A$ span from $O(1)$ to $O(10^8)$ when pixel coordinates have typical magnitude ~100–512. The condition number of $A^T A$ is therefore $\kappa \sim 10^8$ or larger, meaning a unit perturbation in the data can move the solution by $10^8$ units — the method is effectively unusable.
+The 8-point algorithm assembles a design matrix $A$ whose rows encode the bilinear constraint $\mathbf{u}'^T F \mathbf{u} = 0$: each correspondence contributes the row $(u u', u v', u, v u', v v', v, u', v', 1)$. For a 200×200 image (typical point $(100,100,1)$) the entries of $A^T A$ span $1$ to $10^8$ (§4); the measured $\kappa(A^T A)$ on the 512×512 house images is $\sim 10^{11}$–$10^{13}$ (Graph 1), so meaning a unit perturbation in the data can move the solution by $10^8$ units — the method is effectively unusable.
 
 Hartley's fix is a similarity normalisation applied to each image independently before constructing $A$:
 
@@ -31,7 +31,7 @@ Let $T$ and $T'$ be the resulting $3 \times 3$ similarity matrices. The normalis
 
 After normalisation, a typical point is of the form $(1, 1, 1)^T$ — the design-matrix entries are $O(1)$ throughout, and $\kappa$ drops by approximately $10^8$ (Graph 1 of the paper). The rank-2 constraint is enforced by SVD: if $F = U \mathrm{diag}(r, s, t) V^T$, the closest rank-2 matrix in Frobenius norm is $F' = U \mathrm{diag}(r, s, 0) V^T$ (Tsai and Huang 1984).
 
-The secondary insight (§5) is that without normalisation, the smallest singular-value direction of $A^T A$ is dominated by the $(u', v')$ entries of the design matrix, which correspond to the top-left $2 \times 2$ block of $F$ — and these are exactly the entries most perturbed when the rank-2 SVD-truncation is applied to an unnormalised $F$. Normalisation makes all entries of $F$ comparable in magnitude, so the rank-2 projection perturbs all of them equally.
+The secondary insight (§5) is that without normalisation, the entries of $F$ multiplied by the largest coordinates of $\mathbf{u}$ when computing the epipolar line $F\mathbf{u}$ are the smallest in magnitude, so they suffer the largest relative perturbation when the singularity constraint is enforced — and they are the most important entries.
 
 # Assumptions
 
@@ -45,7 +45,7 @@ The secondary insight (§5) is that without normalisation, the smallest singular
 
 - **Unnormalised inputs.** The paper's central empirical finding is that the unnormalised 8-point algorithm produces errors as large as 10 pixels on the houses images (Graph 2), making it "virtually useless." Normalisation reduces these errors by an order of magnitude or more.
 - **Planar scenes.** When all scene points are coplanar, $A$ does not have rank 8; the unique least-eigenvector solution does not exist. The paper does not characterise this failure regime but cites Maybank 1990. In practice, structure-from-motion pipelines apply a homography-vs-$F$ inlier test to detect the degenerate case.
-- **Very few correspondences (exactly 8).** The paper notes that with exactly 8 points, the optimal algorithm (minimising point displacement) performed well at ~1.2 px error, whereas the normalised 8-point and epipolar-distance algorithms were "off the graph." The normalised 8-point is a linear least-squares method and does not handle the minimal (8-point) case as reliably as minimum-cost methods. From ~10 points onward, it is competitive.
+- **Very few correspondences (exactly 8).** The paper notes that with exactly 8 points, the optimal algorithm (minimising point displacement) performed well at ~1.2 px error, whereas the normalised 8-point and epipolar-distance algorithms were "off the graph." The normalised 8-point is a linear least-squares method and does not handle the minimal (8-point) case as reliably as minimum-cost methods. Graph 3 starts at 9 points; no threshold at which it becomes competitive is stated.
 - **RANSAC incompatibility without adaptation.** The linear method is not a minimal solver — it requires $n \geq 8$ rather than the minimal 7 points sufficient for a unique $F$ (since $F$ has 7 degrees of freedom). Within RANSAC, the 7-point solver (solving a cubic polynomial) is the standard minimal solver. The normalised 8-point is used as a non-minimal solver in RANSAC when a larger consensus set is available.
 - **Epipole inside the image.** Hartley's method does not explicitly address this. The denormalisation $F = T'^T \hat{F} T$ is algebraically exact regardless of epipole placement; however, the point-to-epipolar-line distance is well-behaved only when the epipole is far from the matched points.
 
@@ -60,7 +60,7 @@ The secondary insight (§5) is that without normalisation, the smallest singular
 
 # Applicability
 
-- Use when: a closed-form (non-iterative), numerically stable estimate of the fundamental matrix is needed from $n \geq 10$ pre-verified (outlier-free or low-outlier) correspondences. The normalised 8-point is the standard linear initialisation before geometric refinement.
+- Use when: a closed-form (non-iterative), numerically stable estimate of the fundamental matrix is needed from $n \geq 8$ (unreliable at exactly 8) pre-verified (outlier-free or low-outlier) correspondences. The normalised 8-point is the standard linear initialisation before geometric refinement.
 - Use when: a fast initialisation for iterative refinement is needed — the normalised 8-point runs ~20× faster than an optimal iterative solver (§8) and provides a good starting point for Levenberg-Marquardt or bundle adjustment.
 - Use when: implementing the homography DLT (the paper's conditioning argument is identical; Hartley's `notes` field in `docs/papers/index.yaml` explicitly records this application — "the resulting similarities T, T' condition the design matrix A to a moderate condition number; the recovered homography is then de-normalised as $H = T'^{-1} \hat{H} T$").
 - Don't use when: robustness to outliers is required without pre-filtering. Use RANSAC with a 7-point minimal solver first; the normalised 8-point can serve as the non-minimal refinement step on the inlier set.
@@ -69,7 +69,7 @@ The secondary insight (§5) is that without normalisation, the smallest singular
 - Compared against:
   - **Unnormalised 8-point algorithm (Longuet-Higgins 1981):** the paper's baseline. Same implementation, no pre-conditioning. Errors 5–10× larger in experiments. The paper's central claim is that this comparison shows normalisation, not the iterative framework, is the key to accuracy.
   - **Epipolar-distance minimisation (Luong, Faugeras; INRIA RR-1894):** iterative, 7-parameter parameterisation (rank constraint built in), minimises sum of squared point-to-epipolar-line distances. Performs slightly worse than the normalised 8-point in Graph 3 on the calibration-jig images; approximately equivalent on others. More complex to implement.
-  - **Optimal algorithm (Hartley's own; minimising point displacement):** iterative. Finds $F$ and corrected point positions $\hat{\mathbf{u}}_i, \hat{\mathbf{u}}'_i$ such that $\hat{\mathbf{u}}'_i{}^T F \hat{\mathbf{u}}_i = 0$ exactly and the sum of squared pixel displacements is minimised. Under Gaussian noise this is the maximum-likelihood estimator. Empirically the best among all tested methods; the normalised 8-point is "almost indistinguishable" from it at $N \geq 10$ (Graph 3, Graph 4).
+  - **Optimal algorithm (Hartley's own; minimising point displacement):** iterative. Finds $F$ and corrected point positions $\hat{\mathbf{u}}_i, \hat{\mathbf{u}}'_i$ such that $\hat{\mathbf{u}}'_i{}^T F \hat{\mathbf{u}}_i = 0$ exactly and the sum of squared pixel displacements is minimised. Under Gaussian noise this is the maximum-likelihood estimator. Empirically the best among all tested methods; the normalised 8-point is "almost indistinguishable" from it in reconstruction error against noise (§7.3, Graph 4); no $N \geq 10$ threshold is stated.
   - **Zisserman-Beardsley normalisation (ECCV 1994):** a different normalisation scheme that also conditions the matrix. Also tested and "found to perform almost as well as our normalised 8-point algorithm" (§8). Not described in detail due to space constraints.
 
 # Connections

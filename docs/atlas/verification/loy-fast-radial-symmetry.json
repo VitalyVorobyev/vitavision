@@ -1,0 +1,367 @@
+{
+  "slug": "loy-fast-radial-symmetry",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-sonnet-5-5",
+  "pageHash": "0a8f4750f776c789134d9b071b7ddb6820582411467bd7c7c3c6005f4f34ae1b",
+  "sources": [
+    {
+      "id": "loy2003-frst",
+      "cacheFile": "docs/papers/.cache/loy2003-frst.txt",
+      "cacheHash": "321f1dfae84a38e5d818c45d66a2b7a3da949112bb194fd1647d0837ab1a1010"
+    },
+    {
+      "id": "loy2003-frst",
+      "cacheFile": "docs/papers/.cache/loy2003-frst.pdf",
+      "cacheHash": "cff858802fb3d2f52e5a798b2c86eaacaf6db8c68c8fb669e7f5647136860b28"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 23,
+    "mismatch": 0,
+    "not-in-source": 9,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "p+/p- = p ± round(g/||g|| · n); round to nearest integer per element",
+      "sourceQuote": "where ’round’ rounds each vector element to the nearest integer.",
+      "sourceLocator": "Sec 2",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "p+ is one radius ahead in the gradient direction, p- one behind",
+      "sourceQuote": "The positively-affected pixel is defined as the pixel that the gradient vector",
+      "sourceLocator": "Sec 2",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "O_n(p+) += 1, M_n(p+) += ||g||; O_n(p-) -= 1, M_n(p-) -= ||g||; images start at zero",
+      "sourceQuote": "Mn (p+ve (p)) = Mn (p+ve (p)) + ||g(p)||",
+      "sourceLocator": "Sec 2 (unnamed equations)",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Normalised projections O~_n = O_n / max_p|O_n|, M~_n = M_n / max_p|M_n|",
+      "sourceQuote": "maxp {||On (p)||}",
+      "sourceLocator": "Sec 2 after Eq. 2",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "F_n(p) = |O~_n(p)|^alpha M~_n(p)",
+      "sourceQuote": "α is the radial strictness parameter, and An is a two-dimensional Gaussian.",
+      "sourceLocator": "Sec 2, Eq. 2",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "S_n = F_n * A_n (convolution)",
+      "sourceQuote": "The radial symmetry contribution at a range n is defined as the convolution",
+      "sourceLocator": "Sec 2, Eq. 1",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "S = sum over n in N of S_n",
+      "sourceQuote": "The full transform is defined as the sum of the symmetry contributions over",
+      "sourceLocator": "Sec 2, Eq. 3",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "A_n is a 2-D Gaussian of size n x n and sigma = 0.5n (Table 1 operative value)",
+      "sourceQuote": "Standard deviation 0.5n 0.5n 0.5n",
+      "sourceLocator": "Table 1",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Figure 3 caption gives sigma = 0.25n (discrepancy with Table 1)",
+      "sourceQuote": "Gaussian of size n × n and standard deviation σ = 0.25n, and n = 10.",
+      "sourceLocator": "Fig. 3 caption",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Positive S = bright radially symmetric regions, negative = dark, if gradient oriented dark to light",
+      "sourceQuote": "If the gradient is calculated so it points from dark to light then the output",
+      "sourceLocator": "Sec 2",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Gaussian spreads each vote's influence over a neighbourhood proportional to detection radius",
+      "sourceQuote": "n, we define an arc of influence that applies to all affected pixels. The width of",
+      "sourceLocator": "Sec 3",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Raising orientation count to alpha suppresses weakly focused votes e.g. from elongated structures (alpha penalises non-radial votes)",
+      "sourceQuote": "around the eyes. Note how a higher α eliminates non-radially symmetric features",
+      "sourceLocator": "Sec 3, Fig 4",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Detection radii set N = {n1, n2, ...}",
+      "sourceQuote": "be defined, namely, the a set of ranges N = {n1 , n2 , ...} at which to calculate Sn ,",
+      "sourceLocator": "Sec 3",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Gradient threshold beta: pixels with ||g|| < beta cast no votes",
+      "sourceQuote": "and when calculating images On and Mn all gradient elements whose magnitudes",
+      "sourceLocator": "Sec 3",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "beta ≈ 20% of the maximum gradient magnitude; 'recommended in Table 1'",
+      "sourceQuote": "Small gradients ignored 0 20% ignored 20% ignored",
+      "sourceLocator": "Table 1; Fig 5 caption",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "alpha = 2 suitable for most applications / recommended",
+      "sourceQuote": "A choice of α = 2 is suitable for most applications. Choosing a",
+      "sourceLocator": "Sec 3",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "alpha = 1 minimises computation and admits more edge false positives",
+      "sourceQuote": "emphasis to non-radially symmetric features, however, choosing α as 1 minimises",
+      "sourceLocator": "Sec 3",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Complexity O(K·|N|) for K-pixel image with |N| radii",
+      "sourceQuote": "very efficient, being of order O(KN ) when considering local radial symmetry in",
+      "sourceLocator": "Sec 1; Table 3",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "No gradient-orientation quantisation; no neighbourhood/pairwise loops",
+      "sourceQuote": "it does not require the gradient to be quantised into angular bins, the contribution",
+      "sourceLocator": "Sec 1",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Sparse radii {1,3,5} closely approximate full {1..5} output",
+      "sourceQuote": "n from 1 to 5 (b) is closely approximated by combining only n = 1, 3 and 5 (c).",
+      "sourceLocator": "Sec 3, Fig 2",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Code: unit gradient scaled by n rounded gives dx,dy; sign loop votes p+ with +1,+mag and p- with -1,-mag; bounds-checked",
+      "sourceQuote": "while those of the negatively-affected pixel are",
+      "sourceLocator": "Sec 2",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Code: normalisation by max|O_n|, max|M_n| and F_n = |O~|^alpha * M~ via powi(alpha)",
+      "sourceQuote": "maxp {||On (p)||}",
+      "sourceLocator": "Sec 2, Eq. 2",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Detects bright/dark: O_n, M_n approach also lets one detect only dark or only bright (not claimed) / kernel 'A_n of size n x n'",
+      "sourceQuote": "Size n n n",
+      "sourceLocator": "Table 1",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "c018",
+      "claim": "alpha = 2 eliminates line responses (Remarks and frontmatter) yet 'alpha >= 2 attenuates but does not eliminate' the elongated-structure bias",
+      "location": "Remarks; frontmatter notes",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": "Sec 3, Fig 4",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": null,
+      "note": "Source: 'a higher α eliminates non-radially symmetric features such as lines' comparing alpha 1,2,3; does not say alpha=2 specifically eliminates lines, nor that alpha>=2 does not eliminate them. The page contradicts itself between these statements.",
+      "proposedFix": "State only that higher alpha suppresses line responses (Fig 4); drop 'does not eliminate' or cite.",
+      "resolution": null
+    },
+    {
+      "id": "c020",
+      "claim": "Each radius needs one gradient pass, one vote pass and one Gaussian convolution, all O(K) with separable filters",
+      "location": "Remarks, Complexity",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": "Sec 3 says Gaussian is separable",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": null,
+      "note": "Source only says the Gaussian is separable ('it is separable so its convolu- tion can be efficiently determined'); does not claim per-radius O(K). Note a separable n x n convolution is O(K·n), not O(K), so the page's per-step claim appears inconsistent with the O(K·N) total unless n is bounded.",
+      "proposedFix": "Cite Sec 1/Table 3 for O(KN) only; drop the per-step O(K) claim or qualify the convolution cost.",
+      "resolution": null
+    },
+    {
+      "id": "c023",
+      "claim": "{1,3,5} costs roughly half of the full range",
+      "location": "Remarks, Multi-radius strategy",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": "Table 2",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": null,
+      "note": "Table 2 gives Full 19.7 Mflop vs Fast 7.93 Mflop, but Full is N={1..6} and Fast also uses 20% beta; no cost is given for {1..5} vs {1,3,5}. 'Roughly half' is not stated.",
+      "proposedFix": "Remove or cite Table 2 as full {1..6} vs fast {1,3,5}+beta 20% (19.7 vs 7.93 Mflop).",
+      "resolution": null
+    },
+    {
+      "id": "c024",
+      "claim": "Gradient computed with, e.g., the Sobel operator",
+      "location": "Algorithm notation, step 1",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "loy2003-frst",
+      "quoteVerified": null,
+      "note": "Source does not name a gradient operator. Flagged 'e.g.' so low severity.",
+      "proposedFix": "Cite or mark as an implementation choice.",
+      "resolution": null
+    },
+    {
+      "id": "c025",
+      "claim": "Local maxima/minima of S are the detected points of interest",
+      "location": "Goal, procedure step 4",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": "Sec 2",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": null,
+      "note": "Source only describes S with positive/negative values; it does not state a maxima-extraction step for the new transform (only mentions it for Sela & Levine's method in Fig 7 caption).",
+      "proposedFix": "Cite or soften.",
+      "resolution": null
+    },
+    {
+      "id": "c026",
+      "claim": "Rounding introduces quantisation error up to ≈0.41 px per vote; intrinsic accuracy limited to ≈0.41 px",
+      "location": "p± definition; Remarks Scope",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "loy2003-frst",
+      "quoteVerified": null,
+      "note": "No accuracy figure in the source. Also, rounding each vector element to nearest integer gives per-axis error up to 0.5 and vector error up to ~0.71 px, so 0.41 as an upper bound looks wrong.",
+      "proposedFix": "Remove or derive/justify the figure.",
+      "resolution": null
+    },
+    {
+      "id": "c027",
+      "claim": "At n <= 2 coarse quantisation; at n = 1 only 4-8 distinct integer offset directions",
+      "location": "Remarks, Failure modes",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "loy2003-frst",
+      "quoteVerified": null,
+      "note": "Not stated in the source; follows arithmetically (8 offsets at n=1) but is page derivation.",
+      "proposedFix": "Mark as derived or cite.",
+      "resolution": null
+    },
+    {
+      "id": "c028",
+      "claim": "Sparse-gradient/low-contrast regions give near-zero S; multi-channel images need channel fusion; original formulation scalar gradient",
+      "location": "Remarks, Failure modes / Scope",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "loy2003-frst",
+      "quoteVerified": null,
+      "note": "Source discusses only the beta effect on speed; no multi-channel discussion.",
+      "proposedFix": "Cite or remove.",
+      "resolution": null
+    },
+    {
+      "id": "c029",
+      "claim": "Relation: extended_by ni-generalized-fast-radial-symmetry, confidence high",
+      "location": "frontmatter relations[0]",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "loy2003-frst",
+      "quoteVerified": null,
+      "note": "The listed source (2002/2003 Loy-Zelinsky) cannot support a later paper extending it; the target's source is not among the page's sources, so the claim is unverified here.",
+      "proposedFix": "Verify against the target page's primary source, or add that source to references.",
+      "resolution": null
+    },
+    {
+      "id": "c030",
+      "claim": "Attribution: Loy & Zelinsky, IEEE TPAMI 25(8):959-973, 2003",
+      "location": "References",
+      "verdict": "unverifiable",
+      "sourceQuote": null,
+      "sourceLocator": "title page",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": null,
+      "note": "Cached text is the LNCS-style conference paper 'A Fast Radial Symmetry Transform for Detecting Points of Interest' (no venue/year in text), not the TPAMI article. Authors Gareth Loy and Alexander Zelinsky confirmed; venue/volume/pages/year need the TPAMI front matter. Note the page body says the 'ECCV 2002 conference version' is the source of Table 1, i.e. page cites the journal but cache is conference.",
+      "proposedFix": "Cache the TPAMI paper, or cite the conference version (ECCV 2002) as the source used.",
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Table 1 specifies the Gaussian kernel 'Volume under kernel n^2' (kernel weights scaled so the sum equals n^2); the page gives only size and sigma, so the relative weighting of radii in S = sum S_n is underspecified.",
+      "location": "Algorithm, A_n definition",
+      "sourceQuote": "Volume under kernel n2 n2 n2",
+      "sourceLocator": "Table 1",
+      "sourceId": "loy2003-frst",
+      "proposedFix": "Add that A_n is normalised to volume n^2.",
+      "resolution": null
+    },
+    {
+      "id": "o002",
+      "description": "Source's full-setting radius set is N={1..6} (Table 1) and the dark-only/bright-only variants (only p-ve or only p+ve votes) are part of the method; page mentions neither the {1..6} setting nor selective dark/bright modes.",
+      "location": "Remarks",
+      "sourceQuote": "Set of ranges N {n : n = 1, 2, ..., 6} {n : n = 1, 3, 5} {n : n = 1, 3, 5}",
+      "sourceLocator": "Table 1; Sec 3",
+      "sourceId": "loy2003-frst",
+      "proposedFix": "Optional: note the Table 1 full/fast/fast-dark settings.",
+      "resolution": null
+    }
+  ],
+  "runNote": "pilot 2026-12-12"
+}

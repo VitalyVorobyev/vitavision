@@ -1,0 +1,410 @@
+{
+  "slug": "vit",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-sonnet-5-5",
+  "pageHash": "a95883ff0d18a66ccfac3c72774db7d8410b21646c05ddc7293844dc9d625f46",
+  "sources": [
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.txt",
+      "cacheHash": "6f00f0fd90f3f3da2945cdbb0b57968da5c14c5800e36c21bd3f836d96f2b632"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.html",
+      "cacheHash": "38433afece65ee3bcf76712d5d867efe3c6afad0e6a41dc495b38a0e4fbcf150"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.pdf",
+      "cacheHash": "8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.txt",
+      "cacheHash": "0f1be1d5737f27511355591fc9e1aca3946715bc647b2e15b12f539d499b0257"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.html",
+      "cacheHash": "f985001547df5c5d0246c0bbf0e6f2a1c1ae9d44acd72fe790a67fb067bef998"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.pdf",
+      "cacheHash": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 21,
+    "mismatch": 3,
+    "not-in-source": 7,
+    "unverifiable": 3
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Patch embedding: N = HW/P^2 non-overlapping P×P patches, flattened to P^2·C, projected by learned E in R^{(P^2 C)×D} (Eq. 1)",
+      "sourceQuote": "N = HW/P 2",
+      "sourceLocator": "§3.1, Eq. 1",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Learnable [CLS] token prepended; final state z_L^0 is the image representation; learned 1D position embedding E_pos in R^{(N+1)×D}",
+      "sourceQuote": "Similar to BERT’s [class] token, we prepend a learnable embedding to the sequence of embed-",
+      "sourceLocator": "§3.1",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Encoder: L blocks, pre-LN MSA then pre-LN MLP with GELU, both with residual connections (Eqs. 2-3); Eq. 4 cited for classification head",
+      "sourceQuote": "Layernorm (LN) is applied before",
+      "sourceLocator": "§3.1, Eqs. 2-3",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Learned 1D positional embedding; 2D-aware and relative give no measurable benefit (Table 8, App. D.4); 1D 0.642 vs 2D 0.640 and relative",
+      "sourceQuote": "1-D Pos. Emb.                                        0.64206",
+      "sourceLocator": "Table 8, App. D.4",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Self-attention scales by 1/sqrt(D_h), D_h = D/H (Appendix A)",
+      "sourceQuote": "To keep compute and number of",
+      "sourceLocator": "Appendix A, Eqs. 5-8",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Pretraining Adam beta1=0.9, beta2=0.999, weight decay 0.1, batch 4096, linear warmup and decay",
+      "sourceQuote": "a batch size of 4096 and apply a high weight decay of 0.1, which",
+      "sourceLocator": "§4.1 Training & Fine-tuning",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Fine-tuning: SGD with momentum, batch 512, cosine decay, typically 384, 512 (L/16), 518 (H/14); positional embeddings 2D-interpolated",
+      "sourceQuote": "resolution: 512 for ViT-L/16 and 518 for ViT-H/14, and also used Polyak & Juditsky (1992)",
+      "sourceLocator": "§4.1; App. B.1.1 Table 4; §3.2",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Polyak averaging factor 0.9999 applied to Table 2 results",
+      "sourceQuote": "averaging with a factor of 0.9999",
+      "sourceLocator": "§4.1",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Pretraining datasets: ImageNet-1k 1.3M, ImageNet-21k 14M, JFT-300M 303M images",
+      "sourceQuote": "21k classes and 14M images (Deng et al., 2009), and JFT (Sun et al., 2017) with 18k classes and",
+      "sourceLocator": "§4.1 Datasets",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "ViT-H/14 JFT top-1 88.55 ± 0.04 %, 2.5k TPUv3-core-days",
+      "sourceQuote": "88.55 ± 0.04",
+      "sourceLocator": "Table 2",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "ViT-L/16 JFT 87.76 % at 0.68k core-days; matches BiT-L at ~14x less compute; ViT-H wins by 1.01 points at 4x lower cost",
+      "sourceQuote": "87.76 ± 0.03",
+      "sourceLocator": "Table 2",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Table 1: B 12/768/3072/12/86M; L 24/1024/4096/16/307M; H 32/1280/5120/16/632M",
+      "sourceQuote": "ViT-Huge       32          1280          5120        16      632M",
+      "sourceLocator": "Table 1 (§4.1)",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Naming ViT-B/16 = base with 16-px patches; patch sizes {14,16,32} used",
+      "sourceQuote": "ViT-L/16 means the “Large” variant with 16 × 16 input patch size.",
+      "sourceLocator": "§4.1 Model Variants",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "N = 196 for P=16 at 224; N = 256 for P=14 at 224; 1024x1024 at P=16 gives 4096 tokens",
+      "sourceQuote": "is the resulting number of patches, which also serves as the effective input sequence length for the",
+      "sourceLocator": "§3.1",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "ImageNet-1k only: ViT-L/16 76.53 %, ViT-B/16 77.91 %, 'far below BiT-L (ResNet-152x4) at 87.54 %' (Table 5, App. C)",
+      "sourceQuote": "ImageNet                        77.91        73.38       76.53          71.16     -",
+      "sourceLocator": "Table 5 (ImageNet pre-training rows)",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Self-supervised masked patch prediction: ViT-B/16 79.9 % ImageNet, +2 % over scratch, 4 % below supervised",
+      "sourceQuote": "self-supervised pre-training, our smaller ViT-B/16 model achieves 79.9% accuracy on ImageNet, a",
+      "sourceLocator": "§4.6",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Scaling: depth gives largest gains (Fig. 8, App. D.2); accuracy improves consistently B to H",
+      "sourceQuote": "depth results in the biggest improvements which are clearly visible up until 64 layers. However,",
+      "sourceLocator": "App. D.2, Fig. 8",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Global self-attention from the first layer enables long-range reasoning",
+      "sourceQuote": "Self-attention allows ViT to integrate information across the entire",
+      "sourceLocator": "§4.5",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Pure transformer is competitive with best CNNs, disproving the assumption that conv bias is necessary; large-scale training beats inductive bias",
+      "sourceQuote": "find that large scale training trumps inductive bias.",
+      "sourceLocator": "§1",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "ViT has minimal image-specific inductive bias; CNNs have locality and translation equivariance built in",
+      "sourceQuote": "In CNNs, locality, two-dimensional neighborhood structure, and translation equivariance are",
+      "sourceLocator": "§3.1 Inductive bias",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Relation compared_with resnet (headline ViT vs ResNet/BiT comparison; ResNet conv bias dominates in small-data regimes, ViT scales better with large pretraining)",
+      "sourceQuote": "This result reinforces the intuition that the convolutional inductive",
+      "sourceLocator": "§4.3",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "c004",
+      "claim": "Classification head: MLP with one tanh-activated hidden layer at pretraining; single zero-initialised linear layer at fine-tuning",
+      "location": "Architecture / Blocks",
+      "verdict": "unverifiable",
+      "sourceQuote": "transformed into a class prediction via a small multi-layer perceptron (MLP) with tanh as non-linearity",
+      "sourceLocator": "Appendix D.3; §3.2",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": false,
+      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Fine-tune: 'we attach a zero-initialized D × K feedforward layer' (§3.2).",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c007",
+      "claim": "Implemented as a single P×P convolution with stride P",
+      "location": "Architecture / patch embedding",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": null,
+      "note": "Paper describes a linear projection of flattened patches; the conv equivalence is not stated in the cached sources (true, but an implementation remark).",
+      "proposedFix": "Cite the code repo or mark as implementation remark.",
+      "resolution": null
+    },
+    {
+      "id": "c012",
+      "claim": "Loss: cross-entropy on labels",
+      "location": "Training",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": null,
+      "note": "No 'cross-entropy' string found in the cached paper text.",
+      "proposedFix": "Remove or cite.",
+      "resolution": null
+    },
+    {
+      "id": "c014",
+      "claim": "BiT-L (ResNet-152x4, ImageNet-21k pretrain): 87.54 ± 0.02 %, 9.9k TPUv3-core-days",
+      "location": "Training headline metric",
+      "verdict": "mismatch",
+      "sourceQuote": "BiT-L (which is pre-trained on the same dataset) on all tasks, while requiring substantially less computa-",
+      "sourceLocator": "§4.2, Table 2",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true,
+      "note": "Numbers 87.54±0.02 and 9.9k match, but BiT-L in Table 2 is pre-trained on JFT-300M (same dataset as ViT-L/16-JFT), not ImageNet-21k.",
+      "proposedFix": "Change to 'BiT-L (ResNet-152x4, JFT-300M pretrain)'.",
+      "resolution": null
+    },
+    {
+      "id": "c018",
+      "claim": "flops: 17.6 GMAC (B/16), 61.6 GMAC (L/16), 167.4 GMAC (H/14) @224 (Table 6)",
+      "location": "frontmatter flops",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": "Table 6",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": null,
+      "note": "Table 6 reports pre-training exaFLOPs (B/16 224, L/16 783, H/14 4262), not per-image GMACs; no GMAC figure appears in the paper.",
+      "proposedFix": "Cite a different source (timm/model card) or remove.",
+      "resolution": null
+    },
+    {
+      "id": "c020",
+      "claim": "Self-attention cost is O(N^2); prohibitive at high resolution without windowed variants (Swin)",
+      "location": "Complexity; Limitations",
+      "verdict": "unverifiable",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": null,
+      "note": "Paper notes quadratic cost in pixels for naive attention (§2) and that sequence length scales inversely with P^2; it does not state O(N^2) over patches or discuss Swin.",
+      "proposedFix": "Soften or cite Swin.",
+      "resolution": null
+    },
+    {
+      "id": "c021",
+      "claim": "ViT underperforms ResNets on ImageNet-1k, breaks roughly even at ImageNet-21k, decisively outperforms at JFT-300M; crossover ~100M images (Fig. 4 / Fig. 3)",
+      "location": "Motivation; Training; Novelty",
+      "verdict": "unverifiable",
+      "sourceQuote": "The BiT CNNs outperform ViT on ImageNet, but",
+      "sourceLocator": "§4.3, Figs. 3-4",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true,
+      "note": "Text: 'BiT CNNs outperform ViT on ImageNet, but with the larger datasets, ViT overtakes' and Fig. 4 'better on 90M+ subsets' support the direction and ~100M. The ImageNet-21k 'break even' is only in Fig. 3 (image); the text 'With ImageNet-21k pre-training, their performances are similar' refers to ViT-Large vs ViT-Base. Page cites Figure 4 in some places and Figure 3 in others for the same claim.",
+      "proposedFix": "Check Fig. 3 image for the 21k claim; make figure refs consistent.",
+      "resolution": null
+    },
+    {
+      "id": "c024",
+      "claim": "Masked autoencoder methods (MAE) subsequently closed the gap",
+      "location": "Limitations",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": null,
+      "note": "Later work, outside the cited sources.",
+      "proposedFix": "Cite He et al. 2021 MAE or remove.",
+      "resolution": null
+    },
+    {
+      "id": "c028",
+      "claim": "Image-as-patches became standard for SAM, MAE, DINO, CLIP image encoder",
+      "location": "Novelty",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": null,
+      "note": "Later works not in cited sources.",
+      "proposedFix": "Cite or soften.",
+      "resolution": null
+    },
+    {
+      "id": "c031",
+      "claim": "Relation extended_by deit: DeiT identical to ViT-B, adds distillation token, ImageNet-1k only",
+      "location": "relations[deit]",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": null,
+      "note": "DeiT postdates and is not cited in the listed sources.",
+      "proposedFix": "Add deit paper to sources.references or rely on the deit page.",
+      "resolution": null
+    },
+    {
+      "id": "c032",
+      "claim": "feeds_into clip, sam, mobilesam, dpt, segformer (confidence high)",
+      "location": "relations[]",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": null,
+      "note": "Five later works not in listed sources; ViT only anticipates detection/segmentation as future work (§5).",
+      "proposedFix": "Support via those pages' own sources.",
+      "resolution": null
+    },
+    {
+      "id": "c033",
+      "claim": "Hybrid (ResNet stem + ViT body) improves small/medium models on small-data regimes (notes)",
+      "location": "sources.notes",
+      "verdict": "mismatch",
+      "sourceQuote": "Figure 5: Performance versus pre-training compute for different architectures: Vision Transformers,",
+      "sourceLocator": "§4.4, Fig. 5",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true,
+      "note": "Source: hybrids slightly outperform ViT at small computational budgets (compute), gap vanishes for larger models; not 'small-data'. Hybrid uses CNN feature maps (stage 3/4), not a 'stem'.",
+      "proposedFix": "Say 'small compute budgets'.",
+      "resolution": null
+    },
+    {
+      "id": "c034",
+      "claim": "Positional embedding ablation is Table 7 (notes)",
+      "location": "sources.notes",
+      "verdict": "mismatch",
+      "sourceQuote": "Table 8: Results of the ablation study on positional embeddings with ViT-B/16 model evaluated on",
+      "sourceLocator": "App. D.4",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true,
+      "note": "Notes say Table 7 (which is ResNet Adam vs SGD); body correctly says Table 8.",
+      "proposedFix": "Table 8.",
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Table 2 headline comparison vs BiT-L is stated with the wrong BiT-L pretraining dataset (ImageNet-21k instead of JFT-300M), making the 'ViT 4x cheaper at same data' framing misleading about like-for-like.",
+      "location": "Architecture / Training headline metric",
+      "sourceQuote": "BiT-L (which is pre-trained on the same dataset) on all tasks, while requiring substantially less computa-",
+      "sourceLocator": "§4.2",
+      "sourceId": "dosovitskiy2020-vit",
+      "proposedFix": "State both pretrained on JFT-300M.",
+      "resolution": null
+    },
+    {
+      "id": "o002",
+      "description": "Paper cautions that pre-training efficiency may depend on schedule, optimizer, weight decay and not only architecture; page presents 4x/14x cost advantage unqualified.",
+      "location": "Strengths",
+      "sourceQuote": "However, we note that pre-training efficiency may be affected not only by the architecture choice, but also other pa-",
+      "sourceLocator": "§4.2",
+      "sourceId": "dosovitskiy2020-vit",
+      "proposedFix": "Add the caveat and point to the controlled 2-4x finding of §4.4.",
+      "resolution": null
+    }
+  ],
+  "runNote": "pilot 2026-12-12"
+}

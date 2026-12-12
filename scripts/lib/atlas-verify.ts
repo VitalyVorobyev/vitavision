@@ -177,12 +177,16 @@ export const verifierItemSchema = z.object({
     source_id: z.string().nullable().default(null),
     source_quote: z.string().nullable().default(null),
     source_locator: z.string().nullable().default(null),
-    note: z.string().default(""),
+    // Verifiers often send `null` for an empty note; treat it as empty.
+    note: z
+        .string()
+        .nullish()
+        .transform((v) => v ?? ""),
     proposed_fix: z.string().nullable().default(null),
 });
 export type VerifierItem = z.infer<typeof verifierItemSchema>;
 
-export const verifierOmissionSchema = z.object({
+const verifierOmissionObjectSchema = z.object({
     id: z.string().min(1),
     description: z.string().min(1),
     location: z.string().nullable().default(null),
@@ -192,10 +196,21 @@ export const verifierOmissionSchema = z.object({
     proposed_fix: z.string().nullable().default(null),
 });
 
+/** A verifier may send an omission as a bare sentence; it gets a positional id. */
+export const verifierOmissionsSchema = z
+    .array(z.union([z.string().min(1), verifierOmissionObjectSchema]))
+    .transform((list) =>
+        list.map((o, i) =>
+            typeof o === "string"
+                ? verifierOmissionObjectSchema.parse({ id: `o${String(i + 1).padStart(3, "0")}`, description: o })
+                : o,
+        ),
+    );
+
 export const verifierOutputSchema = z.object({
     slug: z.string().min(1),
     items: z.array(verifierItemSchema),
-    omissions: z.array(verifierOmissionSchema).default([]),
+    omissions: verifierOmissionsSchema.default([]),
     /** Reason string when the subagent could read no source at all. */
     blocked: z.string().nullable().default(null),
 });

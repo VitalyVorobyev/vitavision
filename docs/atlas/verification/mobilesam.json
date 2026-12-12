@@ -1,0 +1,778 @@
+{
+  "slug": "mobilesam",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "b8a21b3343003ba93ca509bec3b8b2fd75f99678524467eb8026a9fa28ba8025",
+  "sources": [
+    {
+      "id": "zhang2023-mobilesam",
+      "cacheFile": "docs/papers/.cache/zhang2023-mobilesam.txt",
+      "cacheHash": "c21168679f46399705f5153f0e1a9c096caa51ef3462cf2ec840cfd811b572b6"
+    },
+    {
+      "id": "zhang2023-mobilesam",
+      "cacheFile": "docs/papers/.cache/zhang2023-mobilesam.html",
+      "cacheHash": "6d2715c86913453927f1b628b94e27e7d45cebff4b31de2b44bcc13c65d796e3"
+    },
+    {
+      "id": "zhang2023-mobilesam",
+      "cacheFile": "docs/papers/.cache/zhang2023-mobilesam.pdf",
+      "cacheHash": "499874fda6321c8e9171e9bceadc5b26bb0d5584396b56d6376173033e2e2f6d"
+    },
+    {
+      "id": "zhang2023-mobilesamv2",
+      "cacheFile": "docs/papers/.cache/zhang2023-mobilesamv2.txt",
+      "cacheHash": "5a5fc8eb28038995f099dbfdde14ea2a086825f4d20585bc315c5e2fb8880a30"
+    },
+    {
+      "id": "zhang2023-mobilesamv2",
+      "cacheFile": "docs/papers/.cache/zhang2023-mobilesamv2.html",
+      "cacheHash": "416d0f018ba3059cafd8fd30d2bd450b1d1110c654d48bc63b7d803510dca103"
+    },
+    {
+      "id": "zhang2023-mobilesamv2",
+      "cacheFile": "docs/papers/.cache/zhang2023-mobilesamv2.pdf",
+      "cacheHash": "011171834e5af740a7231994de25aeb9c3817d2c97f6d36ff38dd9ca9a99e2f4"
+    },
+    {
+      "id": "kirillov2023-sam",
+      "cacheFile": "docs/papers/.cache/kirillov2023-sam.txt",
+      "cacheHash": "9b25206de5d1dda71e5243324d31705830e2128aed188f0f73235df76a732d58"
+    },
+    {
+      "id": "kirillov2023-sam",
+      "cacheFile": "docs/papers/.cache/kirillov2023-sam.pdf",
+      "cacheHash": "77992e7a518edcaf5200a750299b98f99de051066f7c1dac357e6baf8ce068bb"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 36,
+    "derived": 8,
+    "mismatch": 12,
+    "not-in-source": 9,
+    "unverifiable": 2
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "replaces SAM's heavy ViT-H image encoder (632M params, ~452 ms on a single GPU) with a distilled TinyViT encoder (5.78M params, ~8 ms)",
+      "sourceQuote": "Parameters 632M 5.78M",
+      "sourceLocator": "v1 Table 3, §4.1 (Speed row: 452ms / 8ms, measured on a single GPU)",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "keeping SAM's prompt encoder + mask decoder frozen and unchanged",
+      "sourceQuote": "omit this step in this version of our paper for simplicity",
+      "sourceLocator": "v1 §4.1 Training and evaluation details (mask decoder finetuning omitted)",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "prompt encoder (0.006M) + mask decoder (~4M) kept frozen from SAM",
+      "sourceQuote": "in the original SAM has less than 4M parameters and is thus considered lightweight",
+      "sourceLocator": "v1 §3.1 Project goal; Table 1 (prompt-guided encoder 0.006M); Fig. 1 (mask decoder 3.87M)",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "(Apache-2.0 weights) for SAM's prompt encoder + mask decoder",
+      "sourceQuote": "open license (Apache 2.0) at https://segment-anything.com",
+      "sourceLocator": "SAM §1 Introduction (ICCV version)",
+      "sourceId": "kirillov2023-sam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Trained on 1% of SA-1B with 1 GPU in <1 day ... for 8 epochs",
+      "sourceQuote": "1% of the SA-1B dataset Kirillov et al. [2023] for 8 epochs on a single GPU",
+      "sourceLocator": "v1 §4.1 Training and evaluation details",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "vs FastSAM (68M params, 64 ms)",
+      "sourceQuote": "Size 68M 9.66M ≈7",
+      "sourceLocator": "v1 Table 6 (Speed 64ms 12ms ≈5)",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "FastSAM ... reaches only 0.27–0.41 on the same samples",
+      "sourceQuote": "FastSAM 0.27 0.33 0.37 0.41 0.41",
+      "sourceLocator": "v1 Table 7",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "TinyViT's final downsampling stride set to 1 (instead of 2) to match SAM's decoder interface",
+      "sourceQuote": "downsampling convolution to 1 for making the final resolution match that of the ViT-H image encoder of the original",
+      "sourceLocator": "v1 §4.1 Lightweight Image Encoder",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "a YOLOv8-style detector that proposes up to 320 object-aware bounding-box prompts",
+      "sourceQuote": "it saturates after it approaches 320. Therefore, by default, we set the maximum number of prompts in MobileSAMv2 to 320",
+      "sourceLocator": "v2 §6.2, Table 7; §1 ('we adopt YOLOv8')",
+      "sourceId": "zhang2023-mobilesamv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "SAM's 32×32 grid-prompt pipeline + NMS deduplication (1024 prompts)",
+      "sourceQuote": "SAM(32 × 32 = 1024 points) true (×3) 57.2 42.9 79.2 83.6",
+      "sourceLocator": "v2 Table 3",
+      "sourceId": "zhang2023-mobilesamv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Decoder speedup ≥16× (the load-bearing claim)",
+      "sourceQuote": "reduce the total time on the mask decoder by at least 16 times but also achieves superior performance",
+      "sourceLocator": "v2 Abstract",
+      "sourceId": "zhang2023-mobilesamv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "average AR@K 42.5% vs 38.9% grid baseline (Table 3 / Abstract)",
+      "sourceQuote": "(42.5% v.s. 38.9%) for zero-shot object proposal on the LVIS dataset",
+      "sourceLocator": "v2 Abstract; Table 4 'average' rows",
+      "sourceId": "zhang2023-mobilesamv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Its input and output contract are identical to SAM",
+      "sourceQuote": "pipeline of the original SAM and just replaces the image encoder, it can be plug-and-play for the existing SAM-based",
+      "sourceLocator": "v1 §5 Conclusion",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "up to 3 candidate binary masks with per-mask IoU confidence scores out",
+      "sourceQuote": "dicts a confidence score (i.e., estimated IoU) for each mask",
+      "sourceLocator": "SAM §3, Fig. 4 / Resolving ambiguity ('3 mask outputs is sufficient to address most common cases')",
+      "sourceId": "kirillov2023-sam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Four stages: stage 1 uses inverted-residual convolution blocks (MobileNetV2-style); stages 2–4 use transformer blocks. Total: 5.78 M parameters.",
+      "sourceQuote": "The first stage is constructed by convolution blocks with inverted residuals Sandler et al. [2018],",
+      "sourceLocator": "v1 §4.1 Lightweight Image Encoder",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Trained by decoupled knowledge distillation from the ViT-H teacher; the only component that receives gradient during distillation training",
+      "sourceQuote": "we propose to distill the small image encoder directly",
+      "sourceLocator": "v1 §3.2 From semi-coupled to decoupled distillation",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "NMS de-duplicates overlapping boxes before they enter SAM's prompt encoder",
+      "sourceQuote": "Following the standard practice, we adopt NMS to filter the overlapping boxes",
+      "sourceLocator": "v2 §4.2",
+      "sourceId": "zhang2023-mobilesamv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Surviving boxes are fed directly as box prompts, single-mask mode ... eliminating the 1024-prompt grid enumeration and the post-hoc mask-level NMS",
+      "sourceQuote": "because we can avoid it by prompting the mask decoder with only valid prompts. In other words, we keep all the generated",
+      "sourceLocator": "v2 §4.3",
+      "sourceId": "zhang2023-mobilesamv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "The student image encoder f_s is trained to reproduce the teacher's image embedding ... using an L2 (MSE) loss ... prompt encoder and mask decoder are kept frozen ... only the encoder weights are updated",
+      "sourceQuote": "Another advantage of performing distillation on the image embedding is that we can adopt a simple",
+      "sourceLocator": "v1 §3.2",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "decoupled_distillation_step: teacher forward under no_grad, student forward, mse_loss(z_student, z_teacher), backprop into student only; 'Sec. 3.2 of MobileSAM'",
+      "sourceQuote": "we propose to distill the small image encoder directly",
+      "sourceLocator": "v1 §3.2 and §4.1",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "teacher embeddings are pre-saved so the teacher forward pass runs only once",
+      "sourceQuote": "image embeddings beforehand so that we only need to run the forward process once",
+      "sourceLocator": "v1 §4.1",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "No focal or dice loss is used — the mask decoder is never touched during distillation",
+      "sourceQuote": "MSE loss instead of using a combination of focal loss",
+      "sourceLocator": "v1 §3.2",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Decoupled distillation also outperforms the coupled variant: 0.75 mIoU versus 0.72 for a ViT-B coupled baseline trained with 128 GPUs, 180K iterations, and 11M images (Table 2, §3.2 of v1); decoupled used 2 GPUs, 55K iterations, 11K images",
+      "sourceQuote": "MIoU 0.72 0.75",
+      "sourceLocator": "v1 Table 2 (Training GPUs 128 2; Iterations 180k 55k; Training Data 11M 11K)",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "v2 trains a YOLOv8-style detector with joint bounding-box and mask supervision on a small SA-1B subset, then fine-tunes with bounding-box loss only",
+      "sourceQuote": "box and masks and then finetuned with only the bounding box loss",
+      "sourceLocator": "v2 §4.2",
+      "sourceId": "zhang2023-mobilesamv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Decoder latency ~4 ms (SAM) / ~4 ms (MobileSAM)",
+      "sourceQuote": "SegAny (1 point) ∼ 450ms ∼ 4ms",
+      "sourceLocator": "v2 Figure 1 table; v1 Abstract ('4ms on the mask decoder')",
+      "sourceId": "zhang2023-mobilesamv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Image encoder time (~452 ms for ViT-H, ~20 ms for EfficientViT-L2) is shared across configurations and excluded from the table above",
+      "sourceQuote": "Given that EfficientViT-l2 runs around 20ms which is signif-",
+      "sourceLocator": "v2 §5.2; v1 Table 3 (452 ms)",
+      "sourceId": "zhang2023-mobilesamv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Official PyTorch repository from MobileSAM's first author Chaoning Zhang covers both v1 and v2",
+      "sourceQuote": "is available at the same link as MobileSAM Project https://github.com/ChaoningZhang/MobileSAM",
+      "sourceLocator": "v2 Abstract",
+      "sourceId": "zhang2023-mobilesamv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "This works because SAM's prompt encoder and decoder interact with the encoder solely through the image-embedding interface",
+      "sourceQuote": "to that of the original teacher encoder, which renders finetuning on the combined decoder in the second stage optional",
+      "sourceLocator": "v1 §3.2 On the necessity of mask decoder finetuning",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "v1 demonstrates that a 100× encoder compression (ViT-H, 632 M → TinyViT, 5.78 M) is achievable without end-to-end retraining, using less than one GPU-day on 1% of SA-1B",
+      "sourceQuote": "MobileSAM reduces the encoder parameters by 100 times and total parameters by 60 times yet",
+      "sourceLocator": "v1 §1",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Box prompts also allow single-mask decoding mode, removing the three-mask ambiguity resolution overhead",
+      "sourceQuote": "mitigates the need to predict three masks and is thus more beneficial for efficient SegEvery",
+      "sourceLocator": "v2 §4.2",
+      "sourceId": "zhang2023-mobilesamv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "v2 is encoder-agnostic by construction ... compatible with the original SAM ViT-H, MobileSAM's TinyViT, or EfficientViT-L2 (also Motivation: 'both contributions are encoder-agnostic and can be composed freely')",
+      "sourceQuote": "TinyViT 51.1 38.9 69.9 73.4",
+      "sourceLocator": "v2 Table 5, §5.2",
+      "sourceId": "zhang2023-mobilesamv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Mask quality is measured only against SAM's own outputs as a proxy ground truth",
+      "sourceQuote": "by assuming that the mask generated by ViT-H is ground-truth",
+      "sourceLocator": "v1 §3.2 Preliminary evaluation; §4.1",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Text-prompt segmentation — already exploratory in SAM v1 — is not evaluated for MobileSAM",
+      "sourceQuote": "results with text prompt because the official github project of SAM does not provide pretrained models for text-guided",
+      "sourceLocator": "v1 §4.2",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "MobileSAMv2 adds an object-aware prompt sampler ... orthogonal contribution",
+      "sourceQuote": "MobileSAMv2 solve two orthogonal issues: faster SegAny and faster SegEvery",
+      "sourceLocator": "v2 §5.2",
+      "sourceId": "zhang2023-mobilesamv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "References 1-2: Zhang, Han, Qiao, Kim, Bae, Lee, Hong, arXiv 2306.14289, 2023; Zhang, Han, Zheng, Choi, Kim, Hong, arXiv 2312.09579, 2023",
+      "sourceQuote": "Chaoning Zhang, Dongshen Han, Yu Qiao, Jung Uk Kim, Sung Ho Bae, Seungkyu Lee, and Choong Seon Hong. Faster segment",
+      "sourceLocator": "v2 reference [34]; v2 title page / arXiv:2312.09579v1",
+      "sourceId": "zhang2023-mobilesamv2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Kirillov, A. et al. Segment Anything. ICCV, 2023",
+      "sourceQuote": "This ICCV paper is the Open Access version, provided by the Computer Vision Foundation.",
+      "sourceLocator": "SAM cache header",
+      "sourceId": "kirillov2023-sam",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c008",
+      "claim": "MSE loss on embeddings: L = ||z_s - z_t||_2^2 (also display equation L = ||f_s(I) - f_t(I)||_2^2)",
+      "sourceQuote": "MSE loss instead of using a combination of focal loss",
+      "sourceLocator": "v1 §3.2 From semi-coupled to decoupled distillation",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true,
+      "note": "Paper states only 'a simple MSE loss' on the image embedding, no equation. The squared L2 norm equals MSE times the number of embedding elements, so the objective is the same up to a constant scale; correct as a derivation, but strictly MSE is the mean (as the code's mse_loss computes)."
+    },
+    {
+      "id": "c032",
+      "claim": "v1 trains on a 1% subset of SA-1B (~110K images)",
+      "sourceQuote": "It was trained on SA-1B (11M images) on 128",
+      "sourceLocator": "v1 §3.2 Preliminary evaluation; §4.1 ('1% of the SA-1B dataset')",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true,
+      "note": "1% × 11M = 110K. Correct (consistent with the paper's '0.1% samples of SA-1B dataset (11k)')."
+    },
+    {
+      "id": "c038",
+      "claim": "average AR@K (K ∈ {10, 100, 1000}) 42.5% versus 38.9% — a 3.6% absolute improvement (Table 3, §5.1 of v2)",
+      "sourceQuote": "average MobileSAMv2 false (×1) 42.5 30.2 61.7 64.7",
+      "sourceLocator": "v2 Table 4",
+      "sourceId": "zhang2023-mobilesamv2",
+      "quoteVerified": true,
+      "note": "Check: (59.3+50.6+17.6)/3 = 42.5; (59.2+44.8+12.6)/3 = 38.87 ≈ 38.9; difference 3.6. Correct, but the figures are in Table 4, not Table 3; MobileSAMv2's AR@100/AR@10 rows use max 100/10 boxes."
+    },
+    {
+      "id": "c039",
+      "claim": "Total params ~636 M (SAM ViT-H)",
+      "sourceQuote": "ViT-based encoder 632M 307M 86M",
+      "sourceLocator": "v1 Table 1, Fig. 1 (mask decoder 3.87M, prompt encoder 0.006M)",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true,
+      "note": "632 + 3.87 + 0.006 ≈ 635.9M ≈ 636M. Correct."
+    },
+    {
+      "id": "c042",
+      "claim": "The mask-decoder phase speeds up by at least 16× versus the 32×32 grid and more than 64× versus the 64×64 grid (Abstract and §5.1 of v2)",
+      "sourceQuote": "Object-aware sampling (max 320 prompts) 47ms 50ms 97ms",
+      "sourceLocator": "v2 Table 2",
+      "sourceId": "zhang2023-mobilesamv2",
+      "quoteVerified": true,
+      "note": "1616/97 = 16.7 (≥16×, also stated in the Abstract); 6464/97 = 66.6 (>64×). The 64× figure is not stated in the source but the arithmetic is correct."
+    },
+    {
+      "id": "c051",
+      "claim": "v1 encoder latency ~8 ms vs ~452 ms — approximately 56× faster encoder forward pass; total model 9.66 M vs ~636 M (Table 3 and Table 6)",
+      "sourceQuote": "Parameters 632M 5.78M",
+      "sourceLocator": "v1 Table 3 (Speed 452ms 8ms), Table 6",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true,
+      "note": "452/8 = 56.5 ≈ 56×. Correct."
+    },
+    {
+      "id": "c060",
+      "claim": "images with more than 320 distinct objects will miss the lowest-confidence detections",
+      "sourceQuote": "which is set to the maximum number of detection boxes (See Sec.6.2)",
+      "sourceLocator": "v2 §5.1 Efficiency comparison",
+      "sourceId": "zhang2023-mobilesamv2",
+      "quoteVerified": true,
+      "note": "Follows from the 320-box cap; that the dropped boxes are the lowest-confidence ones is not stated (selection rule not given), so 'lowest-confidence' is an assumption."
+    },
+    {
+      "id": "c063",
+      "claim": "v1 does not ablate the effect of the TinyViT stride modification",
+      "sourceQuote": "batch size epochs Iterations mIoU",
+      "sourceLocator": "v1 Table 4 (the only ablation)",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true,
+      "note": "Checked: v1's only ablation (Table 4) varies batch size/epochs/iterations; no stride ablation appears. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c003",
+      "claim": "MobileSAMv2 ... cutting end-to-end latency from ≈1616 ms to ≈97 ms (>16×) at equivalent mask quality",
+      "location": "frontmatter summary",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Table 2. Efficiency comparison of the (prompt-guided) mask decoder between grid-search sampling and object-aware sampling",
+      "sourceLocator": "v2 Table 2, §5.1",
+      "sourceId": "zhang2023-mobilesamv2",
+      "quoteVerified": true,
+      "note": "Page calls 1616 ms -> 97 ms 'end-to-end latency'. The source's 1616/97 ms are the prompt-guided mask-decoder stage only (prompt encoding incl. pre-sampling + mask decoding incl. post-filtering); the image encoder (~450 ms ViT-H) is excluded. The 'equivalent quality' (59.3 vs 59.2 AR@1000) holds with the ViT-H encoder, so an end-to-end SegEvery pipeline at that quality is ~450+97 ms, not 97 ms.",
+      "proposedFix": "Say 'cutting the prompt-encoding + mask-decoding stage of Segment-Everything from ≈1616 ms to ≈97 ms (≥16×, image encoder excluded) at equivalent mask AR'.",
+      "resolution": null
+    },
+    {
+      "id": "c004",
+      "claim": "params: \"9.66M (MobileSAM total, vs SAM ViT-H 632M)\"",
+      "location": "frontmatter params",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "ViT-based encoder 632M 307M 86M",
+      "sourceLocator": "v1 Table 1",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true,
+      "note": "9.66M total matches Table 6, but 632M is the ViT-H image-encoder count, not SAM's total (~636M incl. 3.87M decoder + 0.006M prompt encoder). The string compares a total with an encoder-only figure.",
+      "proposedFix": "\"9.66M (MobileSAM total, vs ~636M SAM ViT-H total; encoder 5.78M vs 632M)\"",
+      "resolution": null
+    },
+    {
+      "id": "c007",
+      "claim": "Total model 9.66M params, ~5MB checkpoint",
+      "location": "sources.notes",
+      "verdict": "not-in-source",
+      "category": "figure",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": null,
+      "note": "9.66M is in Table 6; no checkpoint size is given in either MobileSAM paper.",
+      "proposedFix": "Drop '~5MB checkpoint' or attribute it to the repository.",
+      "resolution": null
+    },
+    {
+      "id": "c010",
+      "claim": "Encoder latency: SAM ViT-H ~452 ms vs MobileSAM ~8 ms (a single A100 GPU)",
+      "location": "sources.notes",
+      "verdict": "not-in-source",
+      "category": "figure",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": null,
+      "note": "v1 says only 'measured on a single GPU'. The only A100 mention is SAM's training ('68 hours on 256 A100 GPUs'); the latency GPU model is not stated.",
+      "proposedFix": "Replace 'a single A100 GPU' with 'a single GPU'.",
+      "resolution": null
+    },
+    {
+      "id": "c011",
+      "claim": "Mask quality vs SAM (relative mIoU on SA-1B held-out): 0.71–0.74 across point/box prompts",
+      "location": "sources.notes; Training paragraph ('SAM held-out evaluation ... across point and box prompts (Table 7, §4.3 of v1)'); Strengths bullet 2 ('on held-out SA-1B samples, across point and box prompts')",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "for which we choose one for the foreground and",
+      "sourceLocator": "v1 §4.3 mIoU comparison under segment anything mode, Table 7",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true,
+      "note": "Table 7 values (MobileSAM 0.73 0.71 0.74 0.73 0.73) are for a two-point prompt (one foreground, one background point) at five settings 100-500 of the distance between the two points, used to compare with FastSAM. No box-prompt mIoU is reported (boxes appear only qualitatively in Fig. 5), and the evaluation images are not described as an SA-1B held-out set.",
+      "proposedFix": "'0.71–0.74 mIoU against SAM ViT-H masks with a foreground+background two-point prompt at five point distances (Table 7, §4.3 of v1)'; drop 'box prompts' and 'SA-1B held-out'.",
+      "resolution": null
+    },
+    {
+      "id": "c015",
+      "claim": "to preserve / produce a 64×64 token grid that matches SAM's frozen decoder interface (code comment: z_teacher [B, C, 64, 64])",
+      "location": "sources.notes; Architecture; code snippet; Limitations last bullet",
+      "verdict": "not-in-source",
+      "category": "constant",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": null,
+      "note": "v1 says only that the final resolution matches ViT-H's. The 64×64 embedding size is in SAM's supplementary appendix, which the cached SAM text (ICCV open-access main paper) does not contain.",
+      "proposedFix": "Cite the SAM appendix for 64×64 (cache the arXiv version) or say 'matching ViT-H's output resolution'.",
+      "resolution": null
+    },
+    {
+      "id": "c019",
+      "claim": "Total pipeline (encoder + sampler + decoder) latency on V100: SAM-ViT-H grid 1616 ms; MobileSAMv2 with original SAM encoder ~480 ms; MobileSAMv2 with EfficientViT-L2 encoder ~97 ms (Table 1)",
+      "location": "sources.notes (MobileSAMv2 paragraph)",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Object-aware sampling (max 320 prompts) 47ms 50ms 97ms",
+      "sourceLocator": "v2 Table 2, §5.1",
+      "sourceId": "zhang2023-mobilesamv2",
+      "quoteVerified": true,
+      "note": "Source: 1616 ms (32×32 grid) and 97 ms (object-aware) are the mask-decoder stage only (prompt encoding + mask decoding), image encoder excluded, and are in Table 2 (Figure 1 has the per-component ~450 ms encoder figure). No V100 is named anywhere; no ~480 ms figure exists (ViT-H + object-aware would be ~450+97 ≈ 547 ms by the source's numbers); 97 ms is not an EfficientViT-L2 total (EfficientViT-L2 adds ~20 ms).",
+      "proposedFix": "'Prompt-encoding + mask-decoding time (image encoder excluded): grid 32×32 1616 ms vs object-aware ≤320 boxes 97 ms (Table 2); image encoder ~450 ms ViT-H or ~20 ms EfficientViT-L2 on top.' Drop V100 and ~480 ms.",
+      "resolution": null
+    },
+    {
+      "id": "c020",
+      "claim": "Mask quality: AR@1000 59.3% vs SAM-grid 59.2% (Table 2)",
+      "location": "sources.notes",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "MobileSAMv2 (max 320 boxes) false (×1) 59.3 47.9 77.1 79.9",
+      "sourceLocator": "v2 Table 3 (also Table 4)",
+      "sourceId": "zhang2023-mobilesamv2",
+      "quoteVerified": true,
+      "note": "Values correct; table locator wrong — Table 2 is the efficiency table, the AR@1000 comparison is Table 3.",
+      "proposedFix": "(Table 3)",
+      "resolution": null
+    },
+    {
+      "id": "c022",
+      "claim": "any swap-in encoder (EfficientViT-L2 used in headline benchmarks, ~20 ms vs ViT-H >400 ms; §5.2)",
+      "location": "sources.notes",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "Prompt-aware MobileSAMv2 (ViT-H) 59.3 47.9 77.1 79.9",
+      "sourceLocator": "v2 Table 6; §5.2 ('EfficientViT-l2 runs around 20ms ... ViT-H (more than 400ms)')",
+      "sourceId": "zhang2023-mobilesamv2",
+      "quoteVerified": true,
+      "note": "The 20 ms / >400 ms timings match §5.2, but the headline quality results (59.3 AR@1000, 42.5 average AR@K) use the ViT-H encoder; EfficientViT-L2 is an encoder-swap ablation giving 56.3 (Table 5/6).",
+      "proposedFix": "'EfficientViT-L2 evaluated as a swap-in (~20 ms vs >400 ms for ViT-H; AR@1000 56.3 vs 59.3), §5.2 / Table 5'.",
+      "resolution": null
+    },
+    {
+      "id": "c024",
+      "claim": "an RGB image resized to 1024 px on the longest side (Input: H × W × 3 RGB image padded/resized to 1024 px on the longest side)",
+      "location": "Motivation; Architecture Family & shape",
+      "verdict": "not-in-source",
+      "category": "constant",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "kirillov2023-sam",
+      "quoteVerified": null,
+      "note": "Neither MobileSAM paper states the input size; the cached SAM text is the ICCV main paper without the appendix where the 1024 px resize is described.",
+      "proposedFix": "Cite SAM's appendix (cache the arXiv version) or drop the 1024 px detail.",
+      "resolution": null
+    },
+    {
+      "id": "c037",
+      "claim": "zero-shot object-proposal on LVIS: mask AR@1000 59.3% (MobileSAMv2, ≤320 box prompts) versus 59.2% (SAM 32×32 grid)",
+      "location": "Training (v2 headline quality)",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "SAM(64 × 64 = 4096 points) true (×3) 59.2 46.6 78.7 82.4",
+      "sourceLocator": "v2 Table 3",
+      "sourceId": "zhang2023-mobilesamv2",
+      "quoteVerified": true,
+      "note": "59.2% is SAM with the 64×64 (4096-point) grid, multi-mask; SAM's 32×32 grid gives 57.2%. The notes field correctly says 'SAM-grid'; this body sentence mislabels the grid.",
+      "proposedFix": "'versus 59.2% (SAM 64×64 grid, multi-mask)'",
+      "resolution": null
+    },
+    {
+      "id": "c041",
+      "claim": "v2 Segment-Everything table (Table 1, §5.1 of v2): 32×32 16/1600/1616 ms; 64×64 64/6400/6464 ms; object-aware ≤320 boxes 47/50/97 ms",
+      "location": "Complexity v2 table",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Grid-search sampling (64 × 64 prompts) 64ms 6400ms 6464ms",
+      "sourceLocator": "v2 Table 2, §5.1",
+      "sourceId": "zhang2023-mobilesamv2",
+      "quoteVerified": true,
+      "note": "All nine values match, but they are in Table 2, not Table 1 (v2 has no Table 1; Figure 1 contains a per-component timing table).",
+      "proposedFix": "(Table 2, §5.1 of v2)",
+      "resolution": null
+    },
+    {
+      "id": "c045",
+      "claim": "weights for the distilled TinyViT encoder and the YOLOv8-style object-aware detector are bundled in the same release",
+      "location": "Implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "zhang2023-mobilesamv2",
+      "quoteVerified": null,
+      "note": "Repository release contents are not covered by any cached source; needs the repo README at the pinned commit.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c046",
+      "claim": "implementations[]: commit f706ad9c4eb7f219c00d9050e46328518ffb65d2, framework pytorch, license Apache-2.0",
+      "location": "frontmatter implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": null,
+      "note": "Licence, commit and framework are repo facts no cached source covers.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c052",
+      "claim": "substantially higher than FastSAM's 0.27–0.41 at a similar parameter budget",
+      "location": "Assessment, Strengths bullet 2",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Size 68M 9.66M ≈7",
+      "sourceLocator": "v1 Table 6",
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": true,
+      "note": "FastSAM has 68M parameters vs MobileSAM's 9.66M, about 7× larger — not a similar parameter budget (the page itself says 68M elsewhere).",
+      "proposedFix": "'... than FastSAM's 0.27–0.41 despite FastSAM being ~7× larger (68M vs 9.66M)'.",
+      "resolution": null
+    },
+    {
+      "id": "c053",
+      "claim": "v2 Segment-Everything latency: 97 ms end-to-end (with EfficientViT-L2 encoder) versus 1616 ms for SAM ViT-H grid + NMS — a greater-than-16× total pipeline speedup at equivalent or better recall (AR@1000 59.3% vs 59.2%; average AR@K 42.5% vs 38.9%) (Table 1 and Table 3, §5.1 of v2)",
+      "location": "Assessment, Strengths bullet 3",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Table 2. Efficiency comparison of the (prompt-guided) mask decoder between grid-search sampling and object-aware sampling",
+      "sourceLocator": "v2 Table 2; Tables 3-6",
+      "sourceId": "zhang2023-mobilesamv2",
+      "quoteVerified": true,
+      "note": "97 ms and 1616 ms exclude the image encoder (mask-decoder stage only), so neither is end-to-end; with EfficientViT-L2 the encoder adds ~20 ms and quality is 56.3 AR@1000, not 59.3 (59.3/42.5 are with ViT-H). The end-to-end ratio at equal quality (ViT-H both sides) is ~(450+1616)/(450+97) ≈ 3.8×. Table locators also wrong (Table 2; Tables 3/4).",
+      "proposedFix": "'Mask-decoder-stage time 97 ms vs 1616 ms (≥16×, image encoder excluded) at AR@1000 59.3 vs 59.2 with the ViT-H encoder (Tables 2–3); swapping in EfficientViT-L2 (~20 ms) costs ~3 points (56.3).'",
+      "resolution": null
+    },
+    {
+      "id": "c054",
+      "claim": "v2's detector training adds modest overhead. Both are reproducible without large-scale compute infrastructure.",
+      "location": "Assessment, Strengths bullet 4",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "zhang2023-mobilesamv2",
+      "quoteVerified": null,
+      "note": "v2 reports no detector training cost (GPUs, time, subset size); the v1 part is supported.",
+      "proposedFix": "Restrict the claim to v1 or drop the v2 half.",
+      "resolution": null
+    },
+    {
+      "id": "c056",
+      "claim": "Quality on fine-structure boundaries, small objects, and out-of-distribution imagery is presumed lower than SAM's by the same margin, but is not separately characterised",
+      "location": "Assessment, Limitations bullet 1",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": null,
+      "note": "Editorial presumption; no source supports 'lower by the same margin'.",
+      "proposedFix": "Keep only 'not separately characterised' or drop.",
+      "resolution": null
+    },
+    {
+      "id": "c057",
+      "claim": "v2's object-aware sampler inherits the YOLOv8 detector's recall ceiling: objects the detector fails to detect are silently absent from output",
+      "location": "Assessment, Limitations bullet 2",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "zhang2023-mobilesamv2",
+      "quoteVerified": null,
+      "note": "Plausible by construction but v2 does not analyse detector misses; it only notes 'Future work is needed to seek superior image encoder(s) and object discovery models(s)'.",
+      "proposedFix": "Mark as editorial inference or drop.",
+      "resolution": null
+    },
+    {
+      "id": "c058",
+      "claim": "This is especially pronounced for very small objects; mask AR small drops from 47.9% to 38.9% when switching from ViT-H to TinyViT (Table 4, §5.2 of v2)",
+      "location": "Assessment, Limitations bullet 2",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "TinyViT 51.1 38.9 69.9 73.4",
+      "sourceLocator": "v2 Table 5, §5.2",
+      "sourceId": "zhang2023-mobilesamv2",
+      "quoteVerified": true,
+      "note": "Numbers are right but from Table 5 (encoder ablation), not Table 4; and the drop is caused by changing the image encoder with the detector fixed, so it is not evidence of the detector's recall ceiling the bullet argues.",
+      "proposedFix": "Move to a separate point: 'Pairing the v2 sampler with the TinyViT encoder lowers AR@1000 from 59.3 to 51.1 (small: 47.9 → 38.9) (Table 5, §5.2 of v2)'.",
+      "resolution": null
+    },
+    {
+      "id": "c059",
+      "claim": "Prompt count budget is capped at 320 boxes ... Performance degrades substantially below 256 prompts (AR@1000 drops from 59.3% to 58.5% at 256, and further to 44.8% at 64) (Table 6, §6.2 of v2)",
+      "location": "Assessment, Limitations bullet 3",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "64 44.8 29.2 68.3 75.4",
+      "sourceLocator": "v2 Table 7, §6.2",
+      "sourceId": "zhang2023-mobilesamv2",
+      "quoteVerified": true,
+      "note": "Values match (also '256 58.5 46.7 77.1 79.1'), but they are in Table 7; Table 6 is the prompt-free vs prompt-aware comparison.",
+      "proposedFix": "(Table 7, §6.2 of v2)",
+      "resolution": null
+    },
+    {
+      "id": "c061",
+      "claim": "The TinyViT encoder is 100× smaller than ViT-H; subtle encoder-level features (fine texture, partially occluded instances) that ViT-H captures will be coarser",
+      "location": "Assessment, Limitations bullet 4",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "zhang2023-mobilesam",
+      "quoteVerified": null,
+      "note": "100× is supported (c048); the fine-texture/occlusion claim is not tested in any source.",
+      "proposedFix": "Drop the feature-quality speculation or replace with the measured v2 Table 5 drop.",
+      "resolution": null
+    },
+    {
+      "id": "c067",
+      "claim": "relation compared_with focalclick (confidence medium); caution: 'Both target lightweight on-device interactive segmentation: MobileSAM distils SAM's encoder into TinyViT (zero-shot, no mask correction); FocalClick is a small two-stage net with mask refinement.'",
+      "location": "frontmatter relations[0]",
+      "verdict": "not-in-source",
+      "category": "relation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "kirillov2023-sam",
+      "quoteVerified": null,
+      "note": "Neither MobileSAM paper mentions FocalClick or click-based interactive segmentation; FocalClick (2022) predates MobileSAM. The only cached source placing the two families together is SAM itself ('Fig. 7d shows additional baselines, SimpleClick [65] and FocalClick [17]', §7.1), i.e. SAM vs FocalClick, not MobileSAM. The caution's FocalClick description is accurate per chen2022-focalclick ('we decompose the slow prediction on the entire image into two fast inferences on small crops'; Interactive Mask Correction; aimed at low-power devices), so the practitioner-choice framing (both lightweight point/click-prompted segmentation on low-power devices) is plausible but unsupported by any source comparing them.",
+      "proposedFix": "Lower to confidence: low (no source compares them), or move the compared_with edge to the sam page where SAM's own paper benchmarks against FocalClick.",
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "All v2 AR results (Tables 3-7) are computed on 100 images randomly sampled from LVIS, not the full LVIS set; the page presents them as LVIS zero-shot object-proposal results without this qualifier.",
+      "location": "Training (v2 headline quality) / Strengths bullet 3",
+      "sourceQuote": "images randomly sampled from the large vocabulary instance segmentaiton (LVIS) dataset [6]",
+      "sourceLocator": "v2 §5",
+      "sourceId": "zhang2023-mobilesamv2",
+      "proposedFix": "Add '(100 randomly sampled LVIS images)'.",
+      "resolution": null
+    },
+    {
+      "id": "o002",
+      "description": "The v2 headline quality (59.3 AR@1000, 42.5 average AR@K) holds only with the ViT-H encoder; combining the v2 sampler with MobileSAM's TinyViT drops AR@1000 to 51.1, EfficientViT-L2 to 56.3. The page's 'composed freely' and its 97 ms EfficientViT-L2 framing hide this cost of combining v1 and v2.",
+      "location": "Motivation; Novelty bullet 4; Strengths bullet 3",
+      "sourceQuote": "TinyViT 51.1 38.9 69.9 73.4",
+      "sourceLocator": "v2 Table 5, §5.2",
+      "sourceId": "zhang2023-mobilesamv2",
+      "proposedFix": "State the encoder-swap quality cost next to the compatibility claim.",
+      "resolution": null
+    },
+    {
+      "id": "o003",
+      "description": "The 0.75 vs 0.72 decoupled-vs-coupled comparison uses a ViT-B student in both arms (averaged on 200 samples), not the TinyViT MobileSAM; placed among MobileSAM strengths it reads as a TinyViT result.",
+      "location": "Training; Strengths last bullet",
+      "sourceQuote": "Table 2: Comparison of coupled distillation and decoupled distillation fro SAM with ViT-B as the image encoder.",
+      "sourceLocator": "v1 Table 2, §3.2",
+      "sourceId": "zhang2023-mobilesam",
+      "proposedFix": "Add 'both with a ViT-B image encoder'.",
+      "resolution": null
+    }
+  ],
+  "runNote": "batch 6, first pass"
+}

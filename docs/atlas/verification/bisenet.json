@@ -1,0 +1,795 @@
+{
+  "slug": "bisenet",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "b530d29fcbf031846fc9ee34deedf37bad8c20ad68a3a10d08738ddbac3cec82",
+  "sources": [
+    {
+      "id": "yu2018-bisenet",
+      "cacheFile": "docs/papers/.cache/yu2018-bisenet.txt",
+      "cacheHash": "f7abb6ea580f3209b9e261f534dffdc8abb94545eb9672b372a387e537b1d677"
+    },
+    {
+      "id": "yu2018-bisenet",
+      "cacheFile": "docs/papers/.cache/yu2018-bisenet.html",
+      "cacheHash": "663cd378f0ed8bc91128c991f24d8aa39783eb22ee6ff0fb9789e1b032e81e06"
+    },
+    {
+      "id": "yu2018-bisenet",
+      "cacheFile": "docs/papers/.cache/yu2018-bisenet.pdf",
+      "cacheHash": "fd90c8558fecf108be8159aa7eae1234a097153d36973f142d98bf318b4d4cb4"
+    },
+    {
+      "id": "yu2020-bisenet",
+      "cacheFile": "docs/papers/.cache/yu2020-bisenet.txt",
+      "cacheHash": "3376690a58eace301ecab4008303ce2b27960c66271393792b88a2c9be4911bd",
+      "reason": "source_version_mismatch: The cache is arXiv v1 (5 Apr 2020, 'Noname manuscript'), while index.yaml and the page cite IJCV 2021. All claims were judged against the arXiv v1 text; table values may differ in the journal version."
+    },
+    {
+      "id": "yu2020-bisenet",
+      "cacheFile": "docs/papers/.cache/yu2020-bisenet.html",
+      "cacheHash": "f71881c5e9d1df31f4da5e7508db59dba581f54db2e1898d88c5fb925639cef7",
+      "reason": "source_version_mismatch: The cache is arXiv v1 (5 Apr 2020, 'Noname manuscript'), while index.yaml and the page cite IJCV 2021. All claims were judged against the arXiv v1 text; table values may differ in the journal version."
+    },
+    {
+      "id": "yu2020-bisenet",
+      "cacheFile": "docs/papers/.cache/yu2020-bisenet.pdf",
+      "cacheHash": "5e761405e0d6755aa8856300f5f7fe019ece691dc180ac0d60f63bdb98e46927",
+      "reason": "source_version_mismatch: The cache is arXiv v1 (5 Apr 2020, 'Noname manuscript'), while index.yaml and the page cite IJCV 2021. All claims were judged against the arXiv v1 text; table values may differ in the journal version."
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.txt",
+      "cacheHash": "7652680b25a564c02929e53e135f221048e13a2f2a19d147863b62ac1d44f739"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.html",
+      "cacheHash": "52366eaf4615ec1ab098106cc1b37ee82b53d3120ea765752323b00c88d44589"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.pdf",
+      "cacheHash": "c6396bd8405157633a81da8d38bfd15fe8cf804d03fa37d7f0a022451149c372"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.txt",
+      "cacheHash": "0f1be1d5737f27511355591fc9e1aca3946715bc647b2e15b12f539d499b0257"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.html",
+      "cacheHash": "f985001547df5c5d0246c0bbf0e6f2a1c1ae9d44acd72fe790a67fb067bef998"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.pdf",
+      "cacheHash": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+    },
+    {
+      "id": "xie2021-segformer",
+      "cacheFile": "docs/papers/.cache/xie2021-segformer.txt",
+      "cacheHash": "d4ebec9070fe63ab7a53db956ed9c543672fa6e1c38699a51000949ceca42911"
+    },
+    {
+      "id": "xie2021-segformer",
+      "cacheFile": "docs/papers/.cache/xie2021-segformer.html",
+      "cacheHash": "332ba4199f92a76a9a0cd9c8f9134ca5c80a8135b879724a707556919dc84c8d"
+    },
+    {
+      "id": "xie2021-segformer",
+      "cacheFile": "docs/papers/.cache/xie2021-segformer.pdf",
+      "cacheHash": "6f8867c9600277fe39e046ad1ef9050f0c7087a24736284b85710265821c1027"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 56,
+    "derived": 1,
+    "mismatch": 8,
+    "not-in-source": 6,
+    "unverifiable": 2
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "V2 ... 72.6% mIoU at 156 FPS on Cityscapes test (V2, Table 7)",
+      "sourceQuote": "BiSeNetV2 — 0.5 no 73.4 72.6 156",
+      "sourceLocator": "Table 7 (p.12)",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "params: \"5.8M–49.0M (V1 variants)\"",
+      "sourceQuote": "Ours Xception39 2.9 5.8M",
+      "sourceLocator": "Table 4 (p.11)",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "flops: \"2.9–10.8 GFLOPs (V1 @ 640×360)\"; Complexity: Xception39 5.8M / 2.9 GFLOPs; Res18 49.0M / 10.8 GFLOPs (both at 640×360 input, Table 4)",
+      "sourceQuote": "Ours Res18 10.8 49.0M",
+      "sourceLocator": "Table 4 (p.11); caption 'FLOPS are estimated for input of 3 × 640 × 360'",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "The Spatial Path consists of three consecutive Conv→BN→ReLU layers each with stride 2, yielding output at 1/8 the input resolution",
+      "sourceQuote": "Each layer includes a convolution with stride = 2",
+      "sourceLocator": "§3.1",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "The Context Path uses a lightweight backbone (Xception39 in the primary speed variant; ResNet18 or ResNet101 in accuracy variants)",
+      "sourceQuote": "on different base models, such as the standard ResNet18 and ResNet101",
+      "sourceLocator": "§4.3 Accuracy analysis",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "followed by global average pooling to guarantee receptive field equal to the full image",
+      "sourceQuote": "which can provide the maximum receptive field with",
+      "sourceLocator": "§3.2",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "an incomplete U-shape fuses features from the last two backbone stages at 1/8 resolution",
+      "sourceQuote": "two stages, which is an incomplete U-shape style",
+      "sourceLocator": "§3.2; §4.2 Ablation for U-shape (U-shape-8s)",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "ARM: global average pooling → 1×1 conv → BN → sigmoid → channel-wise multiply",
+      "sourceQuote": "global pool   1x1 conv         batch norm                 sigmoid",
+      "sourceLocator": "Fig. 2(b) (p.5)",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "An ARM is applied at each Context Path stage output",
+      "sourceQuote": "can refine the output feature of each stage in the Context Path",
+      "sourceLocator": "§3.2 Attention refinement module",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "In V1, both branches produce feature maps at 1/8 of the input resolution",
+      "sourceQuote": "Path and the final prediction are 1/8 of the original image",
+      "sourceLocator": "§4.1 Network",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "V1 (ECCV 2018) addresses the failure modes of three common speed-up strategies (input downsizing, channel pruning, and stage dropping)",
+      "sourceQuote": "shown that there are mainly three approaches to accelerate the model",
+      "sourceLocator": "§1",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "V1 (ECCV 2018)",
+      "sourceQuote": "BiSeNetV1 ECCV2018 0.75 Xception39 69.0 68.4 105.8",
+      "sourceLocator": "V2 Table 7",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "V2 is trained entirely from scratch with no ImageNet backbone (kaiming-normal initialisation, no ImageNet pretraining)",
+      "sourceQuote": "the “kaiming normal” initialization manner",
+      "sourceLocator": "§5 Training",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "The Detail Branch is wide and shallow, with no residual connections, following VGG-style conv stacking",
+      "sourceQuote": "this branch mainly obeys the philosophy of",
+      "sourceLocator": "§4.1",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Three stages (S1/S2/S3) each begin with a stride-2 convolution; channel widths are 64 / 64 / 128, and total downsampling is 1/8",
+      "sourceQuote": "The first layer of each stage has a stride s = 2,",
+      "sourceLocator": "§4.1; Table 1",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "its channel capacity is a fraction λ = 1/4 of the Detail Branch (chosen by ablation, Table 3a)",
+      "sourceQuote": "choose λ = 1/4.",
+      "sourceLocator": "Table 3a caption",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "It uses a Stem Block at S1 (two parallel downsampling paths — one 3×3 conv stride-2, one max-pool — concatenated) for fast early downsampling",
+      "sourceQuote": "Block as the first stage of the Semantic Branch",
+      "sourceLocator": "§4.2 Stem Block; Fig. 4(a)",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Stages S3–S5 use Gather-and-Expansion (GE) layers",
+      "sourceQuote": "GE         3      128       6       2   1   16×32",
+      "sourceLocator": "Table 1",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "GE: a 3×3 conv to gather and expand channels, a 3×3 depthwise conv over the expanded representation, and a 1×1 projection back to output width",
+      "sourceQuote": "convolution to efficiently aggregate feature responses",
+      "sourceLocator": "§4.2 Gather-and-Expansion Layer",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "with expansion ratio ε = 6 (Table 3c)",
+      "sourceQuote": "6 69.67 21.15",
+      "sourceLocator": "Table 3c (p.9)",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "When stride = 2, two stacked depthwise convolutions form the main path and a 3×3 separable conv acts as the shortcut",
+      "sourceQuote": "ceptive field, and one 3 × 3 separable convolution as the",
+      "sourceLocator": "§4.2; Fig. 5(c)",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "The final S5 stage includes a Context Embedding (CE) block: global average pooling broadcast-added back to the spatial feature map as a residual, embedding scene-level context at negligible cost",
+      "sourceQuote": "This block uses the global average pooling and residual",
+      "sourceLocator": "§4.2 Context Embedding Block; Fig. 4(b)",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "BGA merges the two V2 branches via bidirectional gating ... Each branch modulates the other, then the two are summed",
+      "sourceQuote": "we adopt the bidirectional aggregation method",
+      "sourceLocator": "§3.3",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "The Booster ... all Booster heads are discarded at inference, adding zero inference cost",
+      "sourceQuote": "without any extra inference cost",
+      "sourceLocator": "Abstract; §4.4",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "The Booster attaches auxiliary segmentation heads to intermediate Semantic Branch stages during training only",
+      "sourceQuote": "mentation head to different positions of the Semantic",
+      "sourceLocator": "§4.4; Table 4",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "V1 pre-trains the Context Path backbone on ImageNet",
+      "sourceQuote": "We use the Xception39 network pretrained on ImageNet dataset",
+      "sourceLocator": "§4.2 Baseline",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "The principal loss is softmax cross-entropy applied to the FFM output, plus two auxiliary softmax losses on Context Path stage outputs",
+      "sourceQuote": "auxiliary loss functions to supervise the output of the Context Path",
+      "sourceLocator": "§3.3 Loss function",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "L(X; W) = l_p(X; W) + α Σ_{i=2}^{K} l_i(X_i; W)",
+      "sourceQuote": "L(X; W ) = lp (X; W ) + α",
+      "sourceLocator": "Eq. 2",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "K = 3, α = 1",
+      "sourceQuote": "The α in our paper is equal to 1.",
+      "sourceLocator": "§3.3 (after Eq. 2: 'The K is equal to 3 in our paper')",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "V1 optimizer: SGD, batch 16, momentum 0.9, weight decay 10^-4",
+      "sourceQuote": "batch size 16, momentum 0.9 and weight decay 1e−4 in training",
+      "sourceLocator": "§4.1 Training details",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "poly LR schedule with initial LR 2.5 × 10^-2 and power 0.9",
+      "sourceQuote": "each iteration with power 0.9. The initial",
+      "sourceLocator": "§4.1 Training details (html: 2.5e^{-2})",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Scale augmentation: {0.75, 1.0, 1.5, 1.75, 2.0}",
+      "sourceQuote": "The scales contains { 0.75, 1.0, 1.5, 1.75, 2.0}.",
+      "sourceLocator": "§4.1 Data augmentation",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "BiSeNet-Xception39 achieves 68.4% mIoU at 105.8 FPS (Table 6)",
+      "sourceQuote": "Ours Xception39 69.0 68.4 105.8",
+      "sourceLocator": "Table 6",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "BiSeNet-Res18 achieves 74.7% mIoU at 65.5 FPS (Table 6)",
+      "sourceQuote": "Ours Res18 74.8 74.7 65.5",
+      "sourceLocator": "Table 6",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "V1 headline metrics (Cityscapes test, 1536×768 inference on Titan XP)",
+      "sourceQuote": "of 2048×1024 resolution into the 1536×768 resolution for testing the speed and",
+      "sourceLocator": "§4.3 Speed analysis; Table 6 caption (Titan XP)",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "BiSeNet-Res101 achieves 78.9% mIoU without an FPS constraint (Table 7)",
+      "sourceQuote": "Ours Res101 80.3 78.9",
+      "sourceLocator": "Table 7",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "V2 Optimizer: SGD, batch 16, momentum 0.9",
+      "sourceQuote": "algorithm with 0.9 momentum to train our model",
+      "sourceLocator": "§5 Training",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "V2 weight decay 5 × 10^-4",
+      "sourceQuote": "and CamVid datasets, the weight decay is 0.0005 weight",
+      "sourceLocator": "§5 Training",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "V2 poly LR schedule with initial LR 5 × 10^-2 and power 0.9",
+      "sourceQuote": "The initial rate is set to 5e−2 with a",
+      "sourceLocator": "§5 Training",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "150K iterations on Cityscapes",
+      "sourceQuote": "we train the model for 150K, 10K, 20K",
+      "sourceLocator": "§5 Training",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "V2 headline metrics (Cityscapes test, GTX 1080 Ti, 2048×1024 effective input): BiSeNetV2 achieves 72.6% mIoU at 156 FPS (Table 7)",
+      "sourceQuote": "input size is 2048×1024",
+      "sourceLocator": "§5 Inference; Table 7",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "BiSeNetV2-L (α=2.0, d=3.0) achieves 75.3% mIoU at 47.3 FPS (Table 7)",
+      "sourceQuote": "BiSeNetV2-L — 0.5 no 75.8 75.3 47.3",
+      "sourceLocator": "Table 7",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "BiSeNetV2-L (α=2.0, d=3.0)",
+      "sourceQuote": "experiments, we choose α = 2.0 and d = 3.0 to build",
+      "sourceLocator": "§5.2",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Cityscapes val ablation (Table 2): Detail + Semantic + BGA = 69.67% mIoU; adding Booster raises this to 73.19% mIoU",
+      "sourceQuote": "(69.67% → 73.19%), without sacrificing the inference",
+      "sourceLocator": "§5.1 Booster training strategy; Table 2",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "introduced Bilateral Guided Aggregation ... stronger than summation or concatenation",
+      "sourceQuote": "3         3        3                             68.60   20.77",
+      "sourceLocator": "Table 2",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "V2: 21.15 GFLOPs at λ = 1/4 (Table 3a)",
+      "sourceQuote": "1/4    69.67   21.15",
+      "sourceLocator": "Table 3a; Table 2 caption (GFLOPs at 2048 × 1024)",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "V1 decoupled spatial detail and receptive field into two parallel paths rather than recovering spatial information through decoder skip connections applied to costly high-resolution feature maps (the U-shape encoder-decoder approach)",
+      "sourceQuote": "the introduction of extra computation on high-resolution feature maps",
+      "sourceLocator": "§1",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "ARM and FFM introduce SE-style channel attention for context refinement and branch fusion respectively",
+      "sourceQuote": "compute a weight vector, like SENet",
+      "sourceLocator": "§3.3 Feature fusion module",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Gather-and-Expansion layer — an inverted-bottleneck variant with an added 3×3 gather convolution that provides higher feature expressiveness than a standard MobileNetV2 bottleneck",
+      "sourceQuote": "GE Layer has higher feature expression ability than the",
+      "sourceLocator": "§4.2",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "V2 replaces every component with Detail Branch + Semantic Branch + BGA + Booster",
+      "sourceQuote": "(ii) We re-design the overall architecture with more",
+      "sourceLocator": "§1 (extension list)",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Both variants build on the FCN fully-convolutional dense-prediction paradigm (long2015-fcn)",
+      "sourceQuote": "lots of approaches based on FCN [22]",
+      "sourceLocator": "§2",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "V2 achieves 72.6% mIoU at 156 FPS versus V1 Xception39 at 68.4% mIoU at 105.8 FPS, a gain in both dimensions simultaneously (Table 7, V2; Table 6, V1)",
+      "sourceQuote": "BiSeNetV1 ECCV2018 0.75 Xception39 69.0 68.4 105.8",
+      "sourceLocator": "V2 Table 7",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "V2 removes the ImageNet-pretraining dependency entirely, enabling direct training on target-domain data without a pretrained backbone",
+      "sourceQuote": "Training. Our models are trained from scratch with",
+      "sourceLocator": "§5 Training; Table 6 (Pretrained: no)",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Semantic segmentation assigns a class label to every pixel in an RGB image",
+      "sourceQuote": "which amounts to assign semantic labels",
+      "sourceLocator": "§1",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "relation compared_with deeplab-semantic-segmentation (confidence high)",
+      "sourceQuote": "DeepLab-v2+CRF [5] Res101 71.4 70.4",
+      "sourceLocator": "V1 Table 7; §3.2 (ASPP 'computation demanding')",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "relation compared_with hrnet (confidence medium); caution: Both target spatial-detail loss in dense prediction — HRNet via a maintained high-resolution branch, BiSeNet via the Spatial/Detail Path",
+      "sourceQuote": "(Wang et al., 2019) adopts multi-branches to maintain",
+      "sourceLocator": "V2 §2.1",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c026",
+      "claim": "The Semantic Branch outputs at 1/32",
+      "sourceQuote": "CE         3      128       -       1   1   16×32",
+      "sourceLocator": "Table 1",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true,
+      "note": "Table 1 input is 512x1024 and the CE output 16x32: 512/16 = 1024/32 = 32, so the output is 1/32. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c010",
+      "claim": "FFM: concatenate Spatial Path and Context Path outputs → BN → global average pooling → 1×1 conv → ReLU → 1×1 conv → sigmoid → channel reweight → residual addition",
+      "location": "Architecture > Blocks > V1 components; frontmatter notes",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "concatenate           conv+bn+relu",
+      "sourceLocator": "Fig. 2(c) (p.5, read from PDF)",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true,
+      "note": "Fig. 2(c) puts a conv+bn+relu block after the concatenation (concatenate → conv+bn+relu → global pool → 1x1 conv → relu → 1x1 conv → sigmoid → mul → add). The page has only BN there, dropping the conv and ReLU. The §3.3 text mentions only batch normalization, so the error is small, but the figure is explicit.",
+      "proposedFix": "concatenate → conv+BN+ReLU → global average pooling → 1×1 conv → ReLU → 1×1 conv → sigmoid → channel reweight → residual addition",
+      "resolution": null
+    },
+    {
+      "id": "c014",
+      "claim": "V2 (IJCV 2021)",
+      "location": "Motivation; References 2",
+      "verdict": "unverifiable",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": null,
+      "note": "The cache is the arXiv v1 preprint ('Noname manuscript', 5 Apr 2020), which names no venue. The IJCV 2021 publication needs the journal version to confirm.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c015",
+      "claim": "Both versions target real-time inference (≥30 FPS on a single GPU)",
+      "location": "Motivation",
+      "verdict": "not-in-source",
+      "category": "constant",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": null,
+      "note": "Neither paper gives a numeric real-time threshold. V2 Fig. 1 draws a 'real-time speed' line without stating a value.",
+      "proposedFix": "Drop the '(≥30 FPS on a single GPU)' parenthetical or attribute it as an editorial convention.",
+      "resolution": null
+    },
+    {
+      "id": "c027",
+      "claim": "BGA PyTorch snippet: detail_out = detail * sigmoid(up(BN(pw(dw(semantic))))); sem_out = semantic * avgpool(pw(dw(detail))); return detail_out + up(sem_out)",
+      "location": "Architecture > code block (BilateralGuidedAggregation)",
+      "verdict": "mismatch",
+      "category": "code",
+      "sourceQuote": "Sigmoid is the Sigmoid activation function.",
+      "sourceLocator": "Fig. 6 (p.7, read from PDF)",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true,
+      "note": "Fig. 6 defines four transformed streams. Detail side: (a) 3x3 DWConv → BN → 1x1 Conv at H×W; (b) 3x3 Conv stride 2 → BN → 3x3 APooling stride 2 at H/4. Semantic side: (c) 3x3 Conv → BN → 4x4 Upsample → Sigmoid at H×W; (d) 3x3 DWConv → BN → 1x1 Conv → Sigmoid at H/4. Output = BN(3x3 Conv((a)×(c) + up((b)×(d)))).\nThe snippet differs in five ways: (1) it multiplies the raw detail tensor instead of (a); (2) its semantic-to-detail gate uses DW+PW, which in the paper belongs to the low-resolution path (d), instead of a 3x3 conv; (3) its detail-to-semantic gate is unnormalised DW+PW+adaptive pooling, not a strided 3x3 conv + BN + 3x3 average pool; (4) it applies no sigmoid to the semantic features on the low-resolution path, so semantic is scaled by raw pooled detail activations; (5) it omits the final 3x3 conv + BN after the sum.",
+      "proposedFix": "Rewrite the module to follow Fig. 6: d1 = PW(BN(DW(detail))); d2 = APool3x3s2(BN(Conv3x3s2(detail))); s1 = sigmoid(up4(BN(Conv3x3(semantic)))); s2 = sigmoid(PW(BN(DW(semantic)))); out = BN(Conv3x3(d1*s1 + up(d2*s2))).",
+      "resolution": null
+    },
+    {
+      "id": "c028",
+      "claim": "BGA = bidirectional gating: Detail ⊗ σ(↑Semantic); Semantic ⊗ APool(Detail); summed (§4.3, Fig. 6)",
+      "location": "frontmatter sources.notes",
+      "verdict": "mismatch",
+      "category": "equation",
+      "sourceQuote": "ϕ is the Sigmoid function",
+      "sourceLocator": "Fig. 3 caption; Fig. 6 (p.7)",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true,
+      "note": "In Fig. 3 and Fig. 6 the sigmoid is applied to the Semantic features on both paths. The low-resolution path is σ(conv(Semantic)) ⊗ APool(conv(Detail)), so the notes formula lacks that σ. It also omits the per-stream conv/BN transforms and the final 3x3 conv + BN.",
+      "proposedFix": "Detail' ⊗ σ(↑Semantic') + ↑(σ(Semantic'') ⊗ APool(Detail'')), followed by 3×3 conv + BN (§4.3, Fig. 6).",
+      "resolution": null
+    },
+    {
+      "id": "c033",
+      "claim": "the Spatial Path is trained from scratch",
+      "location": "Training",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": null,
+      "note": "This is implied, since only the backbone is described as pretrained, but the paper never states it.",
+      "proposedFix": "Drop it or phrase it as an inference ('the three-layer Spatial Path has no pretrained weights').",
+      "resolution": null
+    },
+    {
+      "id": "c052",
+      "claim": "BGA +1.07 mIoU over concatenation (Table 2, Cityscapes val)",
+      "location": "Assessment > Novelty bullet 2; frontmatter notes ('BGA +1.07 mIoU over concatenation')",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "3         3              3                       68.93   21.98",
+      "sourceLocator": "Table 2 (p.9, column alignment confirmed on the PDF)",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true,
+      "note": "Table 2 gives Sum 68.60, Concate 68.93, BGA 69.67. BGA's gain is +0.74 over concatenation and +1.07 over summation, so the page attaches the summation gain to concatenation.",
+      "proposedFix": "'BGA +1.07 mIoU over summation, +0.74 over concatenation (Table 2)' in both the frontmatter notes and Assessment.",
+      "resolution": null
+    },
+    {
+      "id": "c061",
+      "claim": "The bilateral design makes the detail-providing path nearly free in wall-clock time, since both branches run concurrently",
+      "location": "Assessment > Strengths bullet 2",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "62.35 15.26",
+      "sourceLocator": "V2 Table 2 (Detail-only row) vs Semantic-only 7.63 GFLOPs",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true,
+      "note": "This holds for V1 only, where §3.3 says the three-layer Spatial Path 'is not computation intensive' and the paths 'compute concurrently'. In V2 the Detail Branch costs 15.26 of the 21.15 GFLOPs (Semantic alone 7.63), so it is the dominant cost, and V2 makes no concurrency claim.",
+      "proposedFix": "Restrict to V1: 'In V1 the three-layer Spatial Path is cheap and runs concurrently with the Context Path (§3.3)'; or drop the bullet.",
+      "resolution": null
+    },
+    {
+      "id": "c063",
+      "claim": "The 1/8 output stride of the Spatial Path (V1) and Detail Branch (V2) smears boundaries finer than 8 pixels and loses small or thin structures (poles, distant signage)",
+      "location": "Assessment > Limitations bullet 1",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": null,
+      "note": "Neither paper discusses this. V1 Fig. 3 claims the Spatial Path recovers more detail, e.g. traffic signs. The limitation is editorial.",
+      "proposedFix": "Mark it as an editorial assessment or support it with a per-class result. V1 CamVid Table 8 shows low Pole/Sign IoU, but that is not cited.",
+      "resolution": null
+    },
+    {
+      "id": "c064",
+      "claim": "A single global average pooling operation encodes scene-level context; this cannot represent multi-scale structured spatial context the way ASPP (DeepLab) or PSP pooling does",
+      "location": "Assessment > Limitations bullet 2",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": null,
+      "note": "No source states this limitation. V2 §4.3 claims the opposite for BGA, which 'inherently encodes the multi-scale information'. V1 cites ASPP/PSP only as computation-demanding alternatives.",
+      "proposedFix": "Mark it as editorial and acknowledge V2's multi-scale claim for BGA, or remove it.",
+      "resolution": null
+    },
+    {
+      "id": "c065",
+      "claim": "BN-heavy architectures ... are numerically unstable at batch size 1 without fused or synchronized BN, complicating single-image mobile deployment",
+      "location": "Assessment > Limitations bullet 3",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": null,
+      "note": "Neither paper discusses this. At inference BN uses running statistics and can be folded into the convs, so batch size 1 is a training concern, not a deployment one. The claim is doubtful as well as uncited.",
+      "proposedFix": "Remove it, or restate it as a training-time small-batch concern with a citation.",
+      "resolution": null
+    },
+    {
+      "id": "c066",
+      "claim": "V2 trained from scratch exhibits significant domain sensitivity: CamVid mIoU improves by more than 6 points when initializing from Cityscapes pre-training rather than training from scratch (V2, §5.3)",
+      "location": "Assessment > Limitations bullet 4",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "BiSeNetV2 — no 72.4 124.5",
+      "sourceLocator": "Table 8; §5.3 CamVid",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true,
+      "note": "The §5.3 text says pre-training on Cityscapes improves mIoU 'over 6%'. The last rows of Table 8 show BiSeNetV2 72.4 → 76.7 (+4.3 points) and BiSeNetV2-L 73.2 → 78.5 (+5.3 points); the 'over 6%' only holds as a relative gain (5.9% and 7.2%). The page's 'more than 6 points' is therefore wrong. The 'domain sensitivity' framing is the page's own reading; the paper presents the result as a pre-training benefit.",
+      "proposedFix": "'Cityscapes pre-training improves CamVid test mIoU by 4.3 (V2) and 5.3 (V2-L) points over training from scratch (Table 8).'",
+      "resolution": null
+    },
+    {
+      "id": "c067",
+      "claim": "The official author release (TorchSeg) covers V1; community PyTorch implementations (CoinCheung/BiSeNet, mmsegmentation) cover both V1 and V2; implementations[] licences MIT/MIT/Apache-2.0 at pinned commits",
+      "location": "Implementations; frontmatter implementations[]",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": null,
+      "note": "No cached source covers the repositories. V1 only says 'Our implementation code will be made publicly available' and gives no URL, so the TorchSeg-as-official claim, the coverage and the licences need the repos themselves.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c068",
+      "claim": "V1 reference authors: C. Yu, J. Wang, C. Peng, C. Gao, G. Yu, S. Nong",
+      "location": "References 1",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "and Nong Sang1",
+      "sourceLocator": "title page",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true,
+      "note": "The last author is Nong Sang (surname Sang), so 'S. Nong' swaps given name and surname. The same error is in docs/papers/index.yaml.",
+      "proposedFix": "'N. Sang' (and fix the index.yaml authors entry).",
+      "resolution": null
+    },
+    {
+      "id": "c069",
+      "claim": "V2 reference authors: C. Yu, C. Gao, J. Wang, G. Yu, C. Shen, S. Nong",
+      "location": "References 2",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "Changqian Yu, Changxin Gao, Nong Sang",
+      "sourceLocator": "title page",
+      "sourceId": "yu2020-bisenet",
+      "quoteVerified": true,
+      "note": "The last author is Nong Sang, not 'S. Nong'. The same error is in docs/papers/index.yaml.",
+      "proposedFix": "'N. Sang' (and fix the index.yaml authors entry).",
+      "resolution": null
+    },
+    {
+      "id": "c071",
+      "claim": "relation compared_with segformer (confidence medium)",
+      "location": "frontmatter relations[0]",
+      "verdict": "not-in-source",
+      "category": "relation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": null,
+      "note": "Neither source positions the other. BiSeNet V1/V2 predate SegFormer, and SegFormer's real-time Cityscapes group (Table 2/3: FCN, ICNet, PSPNet, DeepLabV3+ on MobileNetV2) leaves BiSeNet out and does not cite it. The caution states this honestly. The pairing is editorial (same task and real-time niche), so medium is not earned.",
+      "proposedFix": "Keep compared_with with confidence low, or drop it.",
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "V2's headline speed and accuracy are measured with the network running at 1024×512 (γ=0.5) under TensorRT FP32. V1's are at 1536×768 (γ=0.75) on a Titan XP. The page calls the V2 input '2048×1024 effective' and compares V1 and V2 FPS directly, so a reader could take the speed gain as purely architectural.",
+      "location": "Training (V2 headline) and Assessment > Strengths bullet 1",
+      "sourceQuote": "size it to 1024 × 512 resolution to inference and then",
+      "sourceLocator": "§5 Inference; Setup (TensorRT v5.1.5, FP32)",
+      "sourceId": "yu2020-bisenet",
+      "proposedFix": "State the 1024×512 internal resolution and the hardware/runtime difference where V1 and V2 FPS are compared.",
+      "resolution": null
+    }
+  ],
+  "runNote": "batch 6, first pass"
+}

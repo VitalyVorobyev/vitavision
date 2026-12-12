@@ -1,0 +1,722 @@
+{
+  "slug": "fcn-semantic-segmentation",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "812a06a15eea22e8d430502ad763245eb2289ca9f3203f59df5c139de7163713",
+  "sources": [
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.txt",
+      "cacheHash": "7652680b25a564c02929e53e135f221048e13a2f2a19d147863b62ac1d44f739"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.html",
+      "cacheHash": "52366eaf4615ec1ab098106cc1b37ee82b53d3120ea765752323b00c88d44589"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.pdf",
+      "cacheHash": "c6396bd8405157633a81da8d38bfd15fe8cf804d03fa37d7f0a022451149c372"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.txt",
+      "cacheHash": "0f1be1d5737f27511355591fc9e1aca3946715bc647b2e15b12f539d499b0257"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.html",
+      "cacheHash": "f985001547df5c5d0246c0bbf0e6f2a1c1ae9d44acd72fe790a67fb067bef998"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.pdf",
+      "cacheHash": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+    },
+    {
+      "id": "poudel2019-fast-scnn",
+      "cacheFile": "docs/papers/.cache/poudel2019-fast-scnn.txt",
+      "cacheHash": "28fd43931f6eed595db7993a843d22b62997e06c16e79b213a712e72b95c216b"
+    },
+    {
+      "id": "poudel2019-fast-scnn",
+      "cacheFile": "docs/papers/.cache/poudel2019-fast-scnn.html",
+      "cacheHash": "73401866edda7c05d8af4199fd15c65e964753f62693f4a1c2d80938c73107d6"
+    },
+    {
+      "id": "poudel2019-fast-scnn",
+      "cacheFile": "docs/papers/.cache/poudel2019-fast-scnn.pdf",
+      "cacheHash": "693009951b82a621eb051606fe3780ab547b05dca171a7082021ee3b6ad0f611"
+    },
+    {
+      "id": "chen2018-deeplab",
+      "cacheFile": "docs/papers/.cache/chen2018-deeplab.txt",
+      "cacheHash": "f31bfe51d366222da6fed672464bc6c0b074a8e9c181cfcba5bfc053ce03fd80"
+    },
+    {
+      "id": "chen2018-deeplab",
+      "cacheFile": "docs/papers/.cache/chen2018-deeplab.html",
+      "cacheHash": "94a3c24c5efe5f193ab77b68365eb436ca662d4b2e66f8f475ef7c3a6f74d339"
+    },
+    {
+      "id": "chen2018-deeplab",
+      "cacheFile": "docs/papers/.cache/chen2018-deeplab.pdf",
+      "cacheHash": "b80b304869e8dbd0ce9505b4f874ca4b18dca354967348cd104aff62a6dcd25d"
+    },
+    {
+      "id": "ronneberger2015-unet",
+      "cacheFile": "docs/papers/.cache/ronneberger2015-unet.txt",
+      "cacheHash": "f0d38fda682da51d162fe8f591503674c28a7462de4d5979f0624575ad9d5290"
+    },
+    {
+      "id": "ronneberger2015-unet",
+      "cacheFile": "docs/papers/.cache/ronneberger2015-unet.pdf",
+      "cacheHash": "a3172b2124f38e260dc2c7ed968d87c31bc94dbc19a42a7ab3dcbd7534319c44"
+    },
+    {
+      "id": "he2017-maskrcnn",
+      "cacheFile": "docs/papers/.cache/he2017-maskrcnn.txt",
+      "cacheHash": "7fe2151357084bd595a38d1130ec6104e149ee5d526704aa8247f55577a797dd"
+    },
+    {
+      "id": "he2017-maskrcnn",
+      "cacheFile": "docs/papers/.cache/he2017-maskrcnn.html",
+      "cacheHash": "581b7dcc177891e6246d509733dd88d231404d581f01a351022a04611028f24a"
+    },
+    {
+      "id": "he2017-maskrcnn",
+      "cacheFile": "docs/papers/.cache/he2017-maskrcnn.pdf",
+      "cacheHash": "bce24de6a1084ca80629e940d86a88187537ef18d6fd90df78dffba7b9dc9cc7"
+    },
+    {
+      "id": "yu2018-bisenet",
+      "cacheFile": "docs/papers/.cache/yu2018-bisenet.txt",
+      "cacheHash": "f7abb6ea580f3209b9e261f534dffdc8abb94545eb9672b372a387e537b1d677"
+    },
+    {
+      "id": "yu2018-bisenet",
+      "cacheFile": "docs/papers/.cache/yu2018-bisenet.html",
+      "cacheHash": "663cd378f0ed8bc91128c991f24d8aa39783eb22ee6ff0fb9789e1b032e81e06"
+    },
+    {
+      "id": "yu2018-bisenet",
+      "cacheFile": "docs/papers/.cache/yu2018-bisenet.pdf",
+      "cacheHash": "fd90c8558fecf108be8159aa7eae1234a097153d36973f142d98bf318b4d4cb4"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 40,
+    "derived": 2,
+    "mismatch": 12,
+    "not-in-source": 2,
+    "unverifiable": 3
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Encoder-decoder CNN for dense pixel-wise classification",
+      "sourceQuote": "Specifically, FCN employs VGG [31] as encoder, and bilin-",
+      "sourceLocator": "Fast-SCNN §2 Related Work",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "then upsamples via learnable bilinear-initialised deconvolution with skip connections from earlier pooling stages",
+      "sourceQuote": "Final layer deconvolutional filters are fixed to bilinear interpolation, while intermediate upsampling layers are initialized to bilinear upsampling, and then learned.",
+      "sourceLocator": "§4.3 Dense Prediction (html)",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "params: \"134M (FCN-VGG16, Table 1)\"",
+      "sourceQuote": "parameters 57M 134M 6M",
+      "sourceLocator": "Table 1",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "the 1000-way classifier becomes a 21-channel 1×1 conv (PASCAL VOC)",
+      "sourceQuote": "nel dimension 21 to predict scores for each of the PAS-",
+      "sourceLocator": "§4.1 ('We append a 1 × 1 convolution with chan-' / 'nel dimension 21 ...'; final classifier layer discarded)",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "pool3 + pool4 + conv7 score maps fused via element-wise sum",
+      "sourceQuote": "adding a 2× upsampling layer and summing",
+      "sourceLocator": "§4.2",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "FCN-32s → FCN-16s (+3.0 mean IU) → FCN-8s (+0.3 mean IU)",
+      "sourceQuote": "by 3.0 mean IU to 62.4",
+      "sourceLocator": "§4.2; Table 2 (59.4 → 62.4 → 62.7 on the val subset)",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "~3 days on a single Tesla K40c for FCN-32s, then ~1 day each for FCN-16s and FCN-8s",
+      "sourceQuote": "Fine-tuning takes three days on a single GPU for",
+      "sourceLocator": "§4.3 Fine-tuning (continues 'the coarse FCN-32s version, and about one day each to'); Implementation: 'Caffe [18] on a single NVIDIA Tesla K40c'",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "lr 10^-4 for FCN-VGG16, minibatch 20 images",
+      "sourceQuote": "10−3 , 10−4 , and 5−5 for FCN-AlexNet, FCN-VGG16, and",
+      "sourceLocator": "§4.3 Optimization ('use a minibatch size of 20 images and fixed learning rates of')",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "no class weighting",
+      "sourceQuote": "we find class balancing unnecessary.",
+      "sourceLocator": "§4.3 Class Balancing",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "pool3/pool4 1×1 prediction layers zero-initialised; learning rate decreased 100× when adding each skip",
+      "sourceQuote": "The learning rate is decreased by a factor of 100.",
+      "sourceLocator": "§4.2 ('The new parameters acting on pool4 are zero-' initialized; FCN-8s built 'in this fashion')",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Table 3: FCN-8s 62.7 / 62.2 / ~175 ms on PASCAL VOC 2011 / 2012 test",
+      "sourceQuote": "FCN-8s 62.7 62.2 ∼ 175 ms",
+      "sourceLocator": "Table 3",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "20% relative gain over SDS at 52.6",
+      "sourceQuote": "by a relative margin of 20%",
+      "sourceLocator": "§5 PASCAL VOC; Table 3 (SDS 52.6)",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Table 4: NYUDv2 RGB-HHA late fusion mean IU 34.0 (FCN-16s)",
+      "sourceQuote": "FCN-16s RGB-HHA 65.4 46.1 34.0 49.5",
+      "sourceLocator": "Table 4",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "SIFT Flow geometric pixel accuracy 94.3, mean IU 39.5, pixel accuracy 85.2 (FCN-16s, Table 5)",
+      "sourceQuote": "FCN-16s 85.2 51.7 39.5 76.1 94.3",
+      "sourceLocator": "Table 5",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Table 1: 134 M parameters, receptive field 404 px, ~210 ms forward pass at 500×500 on K40c",
+      "sourceQuote": "forward time 50 ms 210 ms 59 ms",
+      "sourceLocator": "Table 1 ('rf size 355 404 907'; caption: 500 × 500 input on an NVIDIA Tesla K40c)",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "~286× inference speedup over SDS (overall pipeline) and ~114× (convnet only)",
+      "sourceQuote": "refinement) or 286× (overall).",
+      "sourceLocator": "§5 PASCAL VOC ('time is reduced 114× (convnet only, ignoring proposals and')",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Output: per-pixel probability distribution over K semantic classes (K = 21 for PASCAL VOC, 40 for NYUDv2, 33+3 for SIFT Flow)",
+      "sourceQuote": "coalesced into a 40 class",
+      "sourceLocator": "§5 NYUDv2; SIFT Flow 'for 33 semantic categories' + 'three geometric categories'; §4.1 21 classes",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "without region proposals, superpixels, or post-processing",
+      "sourceQuote": "or post-hoc refinement by random fields or local classifiers",
+      "sourceLocator": "§1 ('including superpixels [7, 15], proposals [15, 13],')",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "derived from VGG-16 (16 parameter layers, 134 M parameters)",
+      "sourceQuote": "conv. layers 8 16 22",
+      "sourceLocator": "Table 1 (caption: 'number of parameter layers')",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "accepts inputs of arbitrary spatial size; output H × W × K at input resolution",
+      "sourceQuote": "networks that take input of arbitrary size and produce",
+      "sourceLocator": "Abstract (continues 'correspondingly-sized output')",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Upsampling by factor f is implemented as a backwards strided convolution (\"deconvolution\") with output stride f",
+      "sourceQuote": "(sometimes called deconvolution) with an output stride of",
+      "sourceLocator": "§3.3",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "intermediate pool layers are tapped via 1×1 convolutions that produce class score maps at their native strides (pool4 stride 16, pool3 stride 8)",
+      "sourceQuote": "Third row (FCN-8s): Additional predictions from pool3, at stride 8, provide further precision.",
+      "sourceLocator": "Figure 3 caption; §4.2 'We add a 1 × 1 convolution'",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "FCN-8s forward-pass pseudocode: score_fr(conv7) → 2× deconv + score_pool4(pool4) → 2× deconv + score_pool3(pool3) → 8× deconv; corresponds line-by-line to Figure 3",
+      "sourceQuote": "pool3 with a 2× upsampling of predictions fused from",
+      "sourceLocator": "§4.2 (FCN-8s); Figure 3",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Per-pixel multinomial logistic loss, summed over all unmasked spatial output positions; L = −Σ_{(i,j)∈Ω} log ŷ_{ij, y_ij}",
+      "sourceQuote": "training ignores pixels that are masked out (as ambiguous",
+      "sourceLocator": "§4 ('a per-pixel multinomial logistic loss'); §3 loss as a sum over spatial dimensions",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Whole-image training ... equivalent in expectation to patchwise training but faster in wall clock (Section 3.4, Figure 5)",
+      "sourceQuote": "Training on whole images is just as effective as sampling",
+      "sourceLocator": "Figure 5 caption (continues 'but results in faster (wall time) convergence'); §3.4 'image fully convolutional training is identical to patchwise'",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "PASCAL VOC 2011 segmentation training set — 1112 images native, extended to 8498 training images with Hariharan et al. extra annotations (Section 4.3)",
+      "sourceQuote": "collected labels for a larger set of 8498 PASCAL training",
+      "sourceLocator": "§4.3 More Training Data ('tation training set labels 1112 images.')",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Whole-image training with no patch sampling",
+      "sourceQuote": "We therefore choose unsampled, whole image",
+      "sourceLocator": "§4.3 Patch Sampling",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Inference time approximately 175 ms per image on Tesla K40c (Table 3, abstract)",
+      "sourceQuote": "FCN-8s 62.7 62.2 ∼ 175 ms",
+      "sourceLocator": "Table 3; abstract 'less than one fifth of a second'",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Official Caffe release (role official, framework caffe, repo fcn.berkeleyvision.org)",
+      "sourceQuote": "Caffe [18] on a single NVIDIA Tesla K40c. Our models",
+      "sourceLocator": "§4.3 Implementation ('http://fcn.berkeleyvision.org')",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "framed as a \"deep jet\" by analogy to Koenderink–van Doorn's feature jet (Section 4.2)",
+      "sourceQuote": "By analogy to the jet of Koenderick and van Doorn [19], we",
+      "sourceLocator": "§4.2",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "General recipe: benchmarked on AlexNet (39.8 on VOC 2011 val), VGG-16 (59.4 with extra data, Section 4.1), GoogLeNet (42.5)",
+      "sourceQuote": "mean IU 39.8 56.0 42.5",
+      "sourceLocator": "Table 1; §4.1 extra-data sentence",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "foundational for U-Net, DeepLab ... and the dense-prediction literature broadly",
+      "sourceQuote": "the foundation for most modern segmentation architectures.",
+      "sourceLocator": "Fast-SCNN §2 ('The seminal fully convolution network (FCN) [29] laid')",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "foundational for ... SegNet",
+      "sourceQuote": "Building on FCN, SegNet",
+      "sourceLocator": "Fast-SCNN §2",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Coarse boundary resolution: even FCN-8s upsamples from 1/8-resolution score maps; fine object boundaries are blurred. DeepLab (dilated convolutions + dense CRF) and U-Net were required to recover this detail.",
+      "sourceQuote": "objects but cannot really delineate their borders.",
+      "sourceLocator": "DeepLab §4 (DCNN score maps 'can predict the presence and rough position of'); FCN §4.2 diminishing returns",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Backbone-sensitivity: FCN-AlexNet achieves only 39.8 mean IU on VOC 2011 val vs FCN-VGG16's 56.0 (Table 1)",
+      "sourceQuote": "mean IU 39.8 56.0 42.5",
+      "sourceLocator": "Table 1",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "References: CVPR 2015 arXiv 1411.4038; VGG arXiv 1409.1556; U-Net MICCAI 2015 arXiv 1505.04597; DeepLab ICLR 2015 arXiv 1412.7062; TPAMI 2016 arXiv 1605.06211",
+      "sourceQuote": "nets and fully connected crfs,” in ICLR, 2015.",
+      "sourceLocator": "DeepLab ref [38]; FCN ref [31] 'abs/1409.1556'",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "relation extended_by unet-segmentation (confidence high)",
+      "sourceQuote": "We modify and extend this architecture such that it",
+      "sourceLocator": "U-Net §1 (re [9] FCN)",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "relation extended_by deeplab-semantic-segmentation (confidence high)",
+      "sourceQuote": "builds on these works, and as described in the introduction",
+      "sourceLocator": "DeepLab §2 (re [14] FCN; continues 'extends them by exerting control on the feature resolution')",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "relation feeds_into bisenet (confidence medium)",
+      "sourceQuote": "Here we use FCN-32s as the base structure.",
+      "sourceLocator": "BiSeNet Table 1 caption; Table 7 'FCN-8s [22] VGG16 - 65.3'",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "relation feeds_into fast-scnn (confidence medium)",
+      "sourceQuote": "Proposed Fast-SCNN can be viewed as a special case of",
+      "sourceLocator": "Fast-SCNN §3.3.2 (continues 'an encoder-decoder framework, such as FCN [29] or U-Net'; html: 'only employs a single skip connection')",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c007",
+      "claim": "Total stride 32 (Table 1, five stride-2 max-pools)",
+      "sourceQuote": "max stride 32 32 32",
+      "sourceLocator": "Table 1; Figure 3 (pool1…pool5)",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true,
+      "note": "Five stride-2 pools (pool1–pool5 in Fig. 3) give 2^5 = 32, consistent with Table 1 max stride 32. Correct."
+    },
+    {
+      "id": "c031",
+      "claim": "a 640×480 input yields a 20×15 score map before upsampling",
+      "sourceQuote": "max stride 32 32 32",
+      "sourceLocator": "Table 1",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true,
+      "note": "640/32 = 20, 480/32 = 15. Correct at nominal stride 32 (ignores padding/cropping of a particular implementation)."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c002",
+      "claim": "converts ImageNet classifiers into fully convolutional networks via 1×1-conv reinterpretation",
+      "location": "frontmatter summary",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "connected layers can also be viewed as convolutions with",
+      "sourceLocator": "§3.1 (continues: 'kernels that cover their entire input regions'); §4.2 'our convolutionalized fc6 to have kernel size 14 × 14 to'",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true,
+      "note": "Page says the reinterpretation is a 1×1 conv. Source: each fc layer becomes a convolution whose kernel covers its entire input region; for VGG-16 fc6 is a 7×7 conv over pool5 (the paper notes setting pool5 stride to 1 would require fc6 kernel 14×14 to keep its receptive field, i.e. normally 7×7). Only fc7 and the new score layer are 1×1.",
+      "proposedFix": "…via convolutionalisation of the fully-connected layers (fc6 → 7×7 conv, fc7 → 1×1 conv)…",
+      "resolution": null
+    },
+    {
+      "id": "c005",
+      "claim": "§3.1 fully convolutional reinterpretation: fc6/fc7 of VGG-16 become 1×1 convs of widths 4096/4096",
+      "location": "frontmatter sources.notes",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "our convolutionalized fc6 to have kernel size 14 × 14 to",
+      "sourceLocator": "§4.2 Refinement by other means",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true,
+      "note": "Widths 4096/4096 are consistent with Fig. 1/2, but fc6 is not a 1×1 conv: the paper implies its convolutionalized kernel is 7×7 (14×14 would be needed with pool5 stride 1). fc7 is 1×1.",
+      "proposedFix": "fc6/fc7 become 7×7 and 1×1 convs of width 4096/4096",
+      "resolution": null
+    },
+    {
+      "id": "c008",
+      "claim": "FCN-VGG16 mean IU 56.0 / 59.4 (with extra data) vs FCN-AlexNet 39.8 and FCN-GoogLeNet 42.5 on PASCAL VOC 2011 val (Table 1)",
+      "location": "frontmatter sources.notes",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "FCN-VGG16 to 59.4 mean IU and FCN-AlexNet to 48.0",
+      "sourceLocator": "§4.1 text (continues 'mean IU on a subset of val7'); footnote 7; Table 1",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true,
+      "note": "56.0 / 39.8 / 42.5 are Table 1 val numbers (match). 59.4 is not in Table 1 and is measured on the non-intersecting 736-image subset of val (footnote 7), not on VOC 2011 val.",
+      "proposedFix": "…56.0 on VOC 2011 val (Table 1); 59.4 with extra data on the 736-image val subset (§4.1, footnote 7)…",
+      "resolution": null
+    },
+    {
+      "id": "c010",
+      "claim": "element-wise summed (not concatenated — max fusion was found to impede learning) / (not concatenation; max fusion impedes learning, footnote 6)",
+      "location": "# Architecture block (3); frontmatter sources.notes",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "Max fusion made learning difficult due to gradient switching.",
+      "sourceLocator": "§4.2 footnote 6",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true,
+      "note": "The paper's rejected alternative is max fusion; concatenation is never discussed. The page juxtaposes 'not concatenated' with the max-fusion reason, implying the paper rejected concatenation.",
+      "proposedFix": "element-wise summed (max fusion was tried and made learning difficult due to gradient switching, footnote 6)",
+      "resolution": null
+    },
+    {
+      "id": "c013",
+      "claim": "All deconvolution filters are initialised to bilinear interpolation weights; intermediate deconvolutions are fine-tuned, and the final deconvolution layer may be frozen or learned (Section 4.3, Dense Prediction paragraph).",
+      "location": "# Architecture block (2)",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "Final layer deconvolutional filters are fixed to bilinear interpolation, while intermediate upsampling layers are initialized to bilinear upsampling, and then learned.",
+      "sourceLocator": "§4.3 Dense Prediction (html)",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true,
+      "note": "Page says the final deconvolution 'may be frozen or learned'; the cited paragraph says it is fixed to bilinear interpolation.",
+      "proposedFix": "…intermediate deconvolutions are bilinear-initialised and learned; the final deconvolution is fixed to bilinear interpolation (Section 4.3).",
+      "resolution": null
+    },
+    {
+      "id": "c014",
+      "claim": "SGD momentum 0.9, weight decay 5×10^-4 (or 2×10^-4)",
+      "location": "frontmatter sources.notes; Training paragraph",
+      "verdict": "unverifiable",
+      "category": "constant",
+      "sourceQuote": "use momentum 0.9, weight decay of",
+      "sourceLocator": "§4.3 Optimization (ar5iv: alttext \"5^{-4}\", \"2^{-4}\")",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true,
+      "note": "Momentum 0.9 matches. The source literally prints weight decay 5^{-4} or 2^{-4} (an evident typo, cf. learning rate 5^{-5}); the page's 5×10^-4 / 2×10^-4 is a plausible reading but is not stated. Needs the TPAMI version or the official solver prototxt to confirm.",
+      "proposedFix": "Keep 5×10^-4 but attribute it (e.g., 'printed as 5^-4 in the CVPR paper'), or cite a source that states it.",
+      "resolution": null
+    },
+    {
+      "id": "c026",
+      "claim": "This supersedes patch-CNN sliding-window segmenters (Farabet et al. 2013; Pinheiro & Collobert 2014)",
+      "location": "# Motivation",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "by Pinheiro and Collobert [28], and image restoration by",
+      "sourceLocator": "§2 Fully convolutional networks (continues 'Eigen et al. [4] do fully convolutional inference')",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true,
+      "note": "The paper groups Farabet [7] and Pinheiro [28] under patchwise training, but states that Pinheiro and Collobert already do fully convolutional inference; 'sliding-window' is not how the source characterises them.",
+      "proposedFix": "…supersedes patchwise-trained convnet segmenters (Farabet et al. 2013; Pinheiro & Collobert 2014)…",
+      "resolution": null
+    },
+    {
+      "id": "c028",
+      "claim": "by replacing its three fully-connected layers with 1×1 convolutions",
+      "location": "# Architecture, Family & shape",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "classifier layer, and convert all fully connected layers to",
+      "sourceLocator": "§4.1 ('We decapitate each net by discarding the final'); §4.2 fc6 kernel remark",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true,
+      "note": "Of VGG-16's three fc layers, the final classifier (fc8) is discarded and replaced by a new 21-way 1×1 conv; fc6 becomes a 7×7 conv (not 1×1), fc7 a 1×1 conv.",
+      "proposedFix": "…by discarding the final classifier, convolutionalising fc6 (7×7) and fc7 (1×1), and appending a 1×1 21-way score layer…",
+      "resolution": null
+    },
+    {
+      "id": "c030",
+      "claim": "fc6 and fc7 ... replaced by 1×1 convolutions of output widths 4096 and 4096 ... This substitution is exact: a fully-connected layer over a fixed-size input is mathematically equivalent to a 1×1 convolution covering the full feature map (Section 3.1, Figure 2)",
+      "location": "# Architecture block (1)",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "connected layers can also be viewed as convolutions with",
+      "sourceLocator": "§3.1 (continues 'kernels that cover their entire input regions'); §4.2 'our convolutionalized fc6 to have kernel size 14 × 14 to'",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true,
+      "note": "A fc layer is equivalent to a convolution whose kernel covers its entire input region (7×7 for fc6 over pool5), not a 1×1 convolution; a 1×1 kernel cannot 'cover the full feature map'. Only fc7 (input 1×1×4096) is a 1×1 conv.",
+      "proposedFix": "fc6 becomes a 7×7 convolution and fc7 a 1×1 convolution (width 4096 each) … a fully-connected layer is equivalent to a convolution whose kernel covers its entire input region (Section 3.1, Figure 2).",
+      "resolution": null
+    },
+    {
+      "id": "c035",
+      "claim": "code comments: pool3 H/8×W/8×256, pool4 H/16×W/16×512, conv7 H/32×W/32×4096",
+      "location": "# Architecture code block",
+      "verdict": "not-in-source",
+      "category": "code",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Strides are supported (Fig. 3, Table 1). Channel widths 256/512 are VGG-16 facts not stated in the FCN paper; the VGG paper is not a listed/cached source. 4096 appears only in the (garbled) Figure 1/2 graphics.",
+      "proposedFix": "Cite VGG (Simonyan & Zisserman) as a source for the channel widths, or drop them from the comments.",
+      "resolution": null
+    },
+    {
+      "id": "c042",
+      "claim": "Official repo: no LICENSE file at pinned commit 1305c73; BSD-2-Clause declared in README, inherited from Caffe",
+      "location": "frontmatter implementations[0].license; # Implementations; Limitations bullet 5",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Repo licence facts; no cached source covers the repository.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c043",
+      "claim": "torchvision ships a community FCN-ResNet50/101 port (BSD-3-Clause) that swaps VGG-16 for ResNet, making the paper's accuracy figures non-reproducible from that codebase",
+      "location": "frontmatter implementations[1]; # Implementations; Limitations bullet 4",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Repo facts; no cached source covers torchvision.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c044",
+      "claim": "Fully-convolutional reinterpretation ... enabling transfer of any pretrained ImageNet classifier (AlexNet, VGG-16, GoogLeNet) ... (contrast: Pinheiro & Collobert 2014 and Farabet et al. 2013 operate on fixed-size patches with sliding-window inference)",
+      "location": "Assessment, Novelty bullet 1",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "by Pinheiro and Collobert [28], and image restoration by",
+      "sourceLocator": "§2 (continues 'Eigen et al. [4] do fully convolutional inference'); §2 '• patchwise training [27, 2, 7, 28, 9];'",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true,
+      "note": "AlexNet/VGG/GoogLeNet transfer matches §4.1. But the source says Pinheiro & Collobert do fully convolutional inference; the contrast the paper draws is patchwise training, small models without supervised pre-training, and post-processing — not sliding-window inference.",
+      "proposedFix": "(contrast: Pinheiro & Collobert 2014 and Farabet et al. 2013 use patchwise training of small nets without supervised pre-training)",
+      "resolution": null
+    },
+    {
+      "id": "c046",
+      "claim": "Learnable deconvolution layers initialised to bilinear upsampling rather than fixed bilinear or hand-crafted unpooling",
+      "location": "Assessment, Novelty bullet 4",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "Final layer deconvolutional filters are fixed to bilinear interpolation, while intermediate upsampling layers are initialized to bilinear upsampling, and then learned.",
+      "sourceLocator": "§4.3 Dense Prediction (html); §3.3 'be fixed (e.g., to bilinear upsampling), but can be learned.'",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true,
+      "note": "The paper's final 8×/32× upsampling layer IS fixed bilinear; only intermediate 2× layers are learned. 'Hand-crafted unpooling' is not discussed in the source.",
+      "proposedFix": "In-network deconvolution upsampling: intermediate 2× layers bilinear-initialised and learned, final layer fixed bilinear (§3.3, §4.3).",
+      "resolution": null
+    },
+    {
+      "id": "c051",
+      "claim": "Very thin or small structures whose spatial support falls below the stride-8 effective resolution tend to be classified as background.",
+      "location": "Assessment, Limitations bullet 2",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "No listed source reports this failure mode (the FCN paper's Fig. 6 even highlights recovered fine structures).",
+      "proposedFix": "Remove, or cite a source that reports it.",
+      "resolution": null
+    },
+    {
+      "id": "c052",
+      "claim": "Class confusion in homogeneous regions (sky vs. water, road vs. sidewalk) ... explicitly noted as a failure case in Section 5, Figure 6.",
+      "location": "Assessment, Limitations bullet 3",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "failure case: the net sees lifejackets in a boat as people.",
+      "sourceLocator": "Figure 6 caption",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true,
+      "note": "The only failure case in Figure 6 is lifejackets in a boat labelled as people. Sky/water and road/sidewalk confusion is not mentioned anywhere in the paper.",
+      "proposedFix": "Failure case in Figure 6: the net labels lifejackets in a boat as people (object-part/context confusion).",
+      "resolution": null
+    },
+    {
+      "id": "c057",
+      "claim": "relation feeds_into mask-rcnn (confidence high); caution: \"Mask R-CNN adopts FCN's per-pixel binary prediction for the mask branch ...; mask branch is decoupled from class prediction.\"",
+      "location": "frontmatter relations[2]",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "which typically uses a per-pixel softmax and a multino-",
+      "sourceLocator": "Mask R-CNN §3 ('This is different from common practice when applying FCNs [24]...'; 'with a per-pixel sigmoid and a binary')",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true,
+      "note": "Type/direction/confidence are fine ('The mask branch is a small FCN applied' to each RoI). The caution is wrong: per-pixel binary (sigmoid) prediction is Mask R-CNN's departure FROM FCN, which uses per-pixel softmax multinomial loss; Mask R-CNN shows the FCN-style softmax costs 5.5 mask AP.",
+      "proposedFix": "caution: \"Mask R-CNN's mask branch is a small FCN applied per RoI, but replaces FCN's per-pixel softmax with per-class binary sigmoid masks decoupled from classification.\"",
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Table 1 backbone numbers (39.8 / 56.0 / 42.5) are 'the best performance obtained at a fixed learning rate, not best performance possible', and FCN-GoogLeNet used the authors' own weaker GoogLeNet reimplementation. The page uses these numbers to claim headline numbers are not portable across backbones without this caveat.",
+      "location": "Assessment, Limitations bullet 4 (Backbone-sensitivity)",
+      "sourceQuote": "give the best performance obtained at a fixed learning rate,",
+      "sourceLocator": "Table 1 caption; footnote 4",
+      "sourceId": "long2015-fcn",
+      "proposedFix": "Add: '(Table 1 numbers are at a fixed learning rate, not tuned per backbone; GoogLeNet is the authors' reimplementation.)'",
+      "resolution": null
+    },
+    {
+      "id": "o002",
+      "description": "The validation scores with extra data (59.4 / 62.4 / 62.7, Table 2 and §4.1/4.3) are on a 736-image non-intersecting subset of VOC 2011 val, because the Hariharan extra training images overlap val. The page presents them as VOC 2011 val.",
+      "location": "frontmatter sources.notes; Strengths bullet 4",
+      "sourceQuote": "2011 val set, so we validate on the non-intersecting set of 736 images.",
+      "sourceLocator": "footnote 7",
+      "sourceId": "long2015-fcn",
+      "proposedFix": "Mark 59.4/62.4/62.7 as 'on the 736-image val subset'.",
+      "resolution": null
+    }
+  ],
+  "runNote": "batch 6, first pass"
+}

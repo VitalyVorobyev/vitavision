@@ -1,0 +1,381 @@
+{
+  "slug": "graph-cut-segmentation",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "5534976efe4c3d01a90cb520e652250d6e826bb67707d63f45cba187004e1fba",
+  "sources": [
+    {
+      "id": "boykov2001-graph-cut-segmentation",
+      "cacheFile": "docs/papers/.cache/boykov2001-graph-cut-segmentation.txt",
+      "cacheHash": "5e3ecd02cde29c7c7f2035c0ef51c10f370b1e7e6aa7e81c188d8f2a389a4cf1"
+    },
+    {
+      "id": "boykov2001-graph-cut-segmentation",
+      "cacheFile": "docs/papers/.cache/boykov2001-graph-cut-segmentation.pdf",
+      "cacheHash": "e54ca75e17247dee79a359bb2acbe4b5a6f113e61f818b41c40dc03922d96c1f"
+    },
+    {
+      "id": "rother2004-grabcut",
+      "cacheFile": "docs/papers/.cache/rother2004-grabcut.txt",
+      "cacheHash": "85ad0637b78b97d63819b4e2274c710dbc0ad7300eb39862698a970beb89897a"
+    },
+    {
+      "id": "rother2004-grabcut",
+      "cacheFile": "docs/papers/.cache/rother2004-grabcut.pdf",
+      "cacheHash": "5691dd735c14f2b91ac85d7213c26e2270f39e91f032d2bb646411bc20fc1782"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 32,
+    "derived": 0,
+    "mismatch": 3,
+    "not-in-source": 2,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Compute the global minimum of a binary region-and-boundary MRF energy as a single s-t min-cut on a pixel graph",
+      "sourceQuote": "in a context of MAP-MRF estimation",
+      "sourceLocator": "§1 Introduction, p.105",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "the output is a binary labelling ... with topology-free segments",
+      "sourceQuote": "The topology of our segmentation is unrestricted and both",
+      "sourceLocator": "Abstract, p.105",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "two disjoint user-marked seed sets O ⊂ P (object) and B ⊂ P (background)",
+      "sourceQuote": "that O ∩ B = ∅",
+      "sourceLocator": "§3, p.107",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "hard constraints ∀p ∈ O, A_p = \"obj\" and ∀p ∈ B, A_p = \"bkg\"",
+      "sourceQuote": "∀p ∈ O, Ap = “obj”",
+      "sourceLocator": "§3, Eqs. (4)-(5), p.107",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "both segments may consist of multiple disconnected components",
+      "sourceQuote": "consist of several isolated connected blobs in the image.",
+      "sourceLocator": "§3, p.108",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "N denote the neighbourhood system — 8-connectivity in 2D, 26-connectivity in 3D (frontmatter notes: Neighbourhood is 8-connected in 2D, 26-connected in 3D)",
+      "sourceQuote": "Note that we use an 8-neighborhood system in 2D ex-",
+      "sourceLocator": "§4 preamble, p.110; also §1 'standard 8- (or 26-) neighborhood system'",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "λ ≥ 0 be the scalar weight trading off the region term against the boundary term",
+      "sourceQuote": "The coefficient λ ≥ 0 in (1) specifies a relative impor-",
+      "sourceLocator": "§1, p.106",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "σ > 0 be the boundary contrast scale (frontmatter notes: σ estimated as camera noise)",
+      "sourceQuote": "σ can be estimated as “camera noise”.",
+      "sourceLocator": "§4 preamble, p.110",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "E(A) = λ · R(A) + B(A)  (frontmatter notes: Eq. 1)",
+      "sourceQuote": "E(A) = λ · R(A) + B(A)",
+      "sourceLocator": "Eq. (1), p.106",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "R(A) = Σ_p R_p(A_p)",
+      "sourceQuote": "R(A) = Rp (Ap ) (2)",
+      "sourceLocator": "Eq. (2), p.106",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "R_p(\"obj\") = −ln Pr(I_p | O), R_p(\"bkg\") = −ln Pr(I_p | B), learnt from seed intensity histograms (§4 preamble)",
+      "sourceQuote": "els (voxels) marked as seeds to get histograms for",
+      "sourceLocator": "§4 preamble, p.109",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "B(A) = Σ_{{p,q}∈N} B_{p,q} · δ(A_p, A_q), δ = 1 if A_p ≠ A_q else 0",
+      "sourceQuote": "B{p,q} · δ(Ap , Aq ) (3)",
+      "sourceLocator": "Eq. (3), p.106",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "B_{p,q} ∝ exp(−(I_p − I_q)² / 2σ²) / dist(p, q)",
+      "sourceQuote": "B{p,q} ∝ exp −",
+      "sourceLocator": "§4 preamble, p.109",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "K = 1 + max_{p∈P} Σ_{q:{p,q}∈N} B_{p,q}",
+      "sourceQuote": "K = 1 + max",
+      "sourceLocator": "§3, edge-weight table, p.108",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "K is chosen large enough to guarantee that the minimum cut never severs a seed's assigned t-link",
+      "sourceQuote": "because the constant K is larger than the sum",
+      "sourceLocator": "§3, proof of Lemma 1, p.108",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Add an n-link edge {p, q} with capacity B_{p,q} for every neighbour pair in N",
+      "sourceQuote": "in N is connected by an n-link.",
+      "sourceLocator": "§3 and edge-weight table, p.108",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "For each unlabelled pixel p ∉ O ∪ B, add t-link {p, S} with capacity λ·R_p(\"bkg\") and t-link {p, T} with capacity λ·R_p(\"obj\")",
+      "sourceQuote": "λ · Rp (“bkg”) p ∈ P, p 6∈ O ∪ B",
+      "sourceLocator": "§3, edge-weight table, p.108",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "For each object seed p ∈ O, {p, S} = K and {p, T} = 0; for each background seed p ∈ B, {p, S} = 0 and {p, T} = K",
+      "sourceQuote": "{p, S} K p∈O",
+      "sourceLocator": "§3, edge-weight table, p.108",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Compute the minimum s-t cut C* via max-flow. A_p = \"obj\" if {p, T} ∈ C*, else A_p = \"bkg\"",
+      "sourceQuote": "“obj”, if {p, T } ∈ C",
+      "sourceLocator": "Eq. (6), p.108; max-flow at end of §3, p.109",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Min-cut on this graph equals the global minimum of E(A) under the hard seed constraints (Theorem 1, §3)",
+      "sourceQuote": "as in (6) minimizes (1) among all segmen-",
+      "sourceLocator": "§3, Theorem 1, p.108",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "On a new seed, update only the two t-links at the seeded pixel and re-augment from the existing flow (frontmatter notes: only the affected pixel's t-links change, so the existing flow can be re-augmented)",
+      "sourceQuote": "In fact, we can start from the flow found at",
+      "sourceLocator": "§3 end, p.109",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Globality: a single min-cut yields the global minimum ... failures trace to the energy definition, not to a local minimiser",
+      "sourceQuote": "tions of a globally optimal solution are directly related to",
+      "sourceLocator": "§1, p.105",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "The pairwise boundary term carries a shrinking bias towards short cuts; ... too small [λ] produces small segments",
+      "sourceQuote": "in (c), the segmentation based on boundary properties only",
+      "sourceLocator": "§4.1, Fig. 2(c), p.110",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Scope: the formulation is binary.",
+      "sourceQuote": "divides an image into two segments: “object” and “back-",
+      "sourceLocator": "§1, p.105",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Multi-region segmentation requires repeated binary cuts (sequential foreground/background passes)",
+      "sourceQuote": "done in three steps. First, the kidney was separated from the",
+      "sourceLocator": "§4.3, Fig. 6, p.111",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "GrabCut replaces dense seed strokes with a single bounding-box prior",
+      "sourceQuote": "rectangle around the desired object. In doing so, the user is indi-",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "rother2004-grabcut",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "swaps the fixed seed histograms for full-covariance RGB Gaussian mixture models re-fit at each pass",
+      "sourceQuote": "to be a full-covariance Gaussian mixture with K components (typi-",
+      "sourceLocator": "§3.1, p.3; Fig. 3 step 2 'Learn GMM parameters from data z'; Fig. 4 'The GMM in RGB colour space'",
+      "sourceId": "rother2004-grabcut",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "adds a regularised 1-D α-profile in a ±6-pixel ribbon for sub-pixel boundary transitions",
+      "sourceQuote": "pixels either side of C (we use w = 6).",
+      "sourceLocator": "§4.1 Border Matting, p.4",
+      "sourceId": "rother2004-grabcut",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "relation extended_by grabcut-iterative-segmentation (confidence high)",
+      "sourceQuote": "In this paper we extend the",
+      "sourceLocator": "Abstract, p.1; §2 'the segmentation approach of Boykov and Jolly , the foundation on which GrabCut is built'",
+      "sourceId": "rother2004-grabcut",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Code: n-link capacity cap = exp(-(diff*diff)/(2σ²)) / dist_pq; added symmetrically add_edge(p, q, cap, cap)",
+      "sourceQuote": "B{p,q} ∝ exp −",
+      "sourceLocator": "§4 preamble, p.109",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Code: k = 1 + max over p of n_link_sum[p] (sum of incident n-link capacities)",
+      "sourceQuote": "K = 1 + max",
+      "sourceLocator": "§3, edge-weight table, p.108",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Code: t-link capacities — seeds K/0 and 0/K, unlabelled λ·(−ln Pr(I_p|B)) to S and λ·(−ln Pr(I_p|O)) to T",
+      "sourceQuote": "λ · Rp (“obj”) p ∈ P, p 6∈ O ∪ B",
+      "sourceLocator": "§3, edge-weight table, p.108",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [],
+  "findings": [
+    {
+      "id": "c016",
+      "claim": "Build the directed graph G = (V, E) with V = P ∪ {S, T}",
+      "location": "Procedure step 3",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "The set of edges E consists of two types of undirected edges:",
+      "sourceLocator": "§3, p.108; footnote 1 p.105 'switching from undirected (presented here) to directed graphs'",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true,
+      "note": "Page says 'directed graph'; source constructs an undirected graph (directed only for the ordered-neighbour generalisation in footnote 1). V = P ∪ {S, T} itself matches.",
+      "proposedFix": "Replace 'directed graph' with 'undirected graph' (or 'two-terminal graph').",
+      "resolution": null
+    },
+    {
+      "id": "c025",
+      "claim": "λ requires per-image tuning",
+      "location": "# Remarks bullet 2",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": null,
+      "note": "The source never says λ needs per-image tuning; its only λ evidence is that in the Gestalt example 'the result in (b) corresponds to a wide range of λ' (λ = 7–43), which points the other way.",
+      "proposedFix": "Drop 'requires per-image tuning' or soften to 'λ controls the region/boundary balance (Fig. 2: λ = 0 shrinks, λ = 60 fragments; a wide range 7–43 gave the same result)'.",
+      "resolution": null
+    },
+    {
+      "id": "c026",
+      "claim": "too large [λ] fragments the result through region competition",
+      "location": "# Remarks bullet 2",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "in (d). In this case the method creates isolated segments for",
+      "sourceLocator": "§4.1, Fig. 2(d), p.110",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true,
+      "note": "Fragmentation at large λ is supported, but the source attributes it to the regional term dominating the boundary forces ('the super-strong regional term forces the “object” segment out'). 'Region competition' is the name of a different, local method (Zhu & Yuille [22]) that this same paper contrasts against, so the mechanism as worded is wrong/misleading.",
+      "proposedFix": "Replace 'through region competition' with 'because the regional term dominates the boundary term (isolated per-block segments, Fig. 2d)'.",
+      "resolution": null
+    },
+    {
+      "id": "c029",
+      "claim": "or different formulations such as α-expansion",
+      "location": "# Remarks bullet 3",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Neither the Boykov-Jolly nor the GrabCut cache mentions α-expansion. True in the literature but uncited here.",
+      "proposedFix": "Cite a source for α-expansion (e.g. Boykov-Veksler-Zabih) or drop the example.",
+      "resolution": null
+    },
+    {
+      "id": "c037",
+      "claim": "Code: source t-links added as graph.add_edge(nodes[p], s, cap, 0.0)",
+      "location": "# Implementation, lines 125, 128, 131",
+      "verdict": "mismatch",
+      "category": "code",
+      "sourceQuote": "Each pixel p has two t-links {p, S} and {p, T } connecting",
+      "sourceLocator": "§3, p.108",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true,
+      "note": "With the snippet's own add_edge(from, to, cap_fwd, cap_rev) convention (n-links use (cap, cap)), add_edge(nodes[p], s, k, 0.0) puts capacity k on p→S and 0 on S→p. Flow leaves the source via S→p and a directed s-t cut counts S→p, so every source t-link has effective capacity 0: max flow is 0, the min cut is {S} alone, and every pixel (object seeds included) comes out 'bkg'. The hard constraint (4) is violated and Theorem 1 does not hold for this graph. Sink links add_edge(nodes[p], t, cap, 0.0) are correctly oriented p→T.",
+      "proposedFix": "Orient source links from the source: graph.add_edge(s, nodes[p], k, 0.0) for p ∈ O and graph.add_edge(s, nodes[p], lambda * ln_pr_bkg[p], 0.0) for unlabelled p (or give t-links symmetric capacities as in the undirected formulation).",
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Incremental seed addition must raise, not overwrite, the seeded pixel's t-link capacities: the paper adds K + λRp(“obj”) to {p,S} and λRp(“bkg”) to {p,T} (new costs K + c_p and c_p), because directly resetting them to K/0 reduces capacities and can break the consistency of the existing flow. Step 8 and the notes say only 'update the two t-links and re-augment', which, read with steps 5-6, suggests the unsafe overwrite.",
+      "location": "Procedure step 8; frontmatter notes",
+      "sourceQuote": "increase the t-links weights according to the table",
+      "sourceLocator": "§3 end, p.109",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "proposedFix": "Step 8: 'On a new object seed, add K + λR_p(\"obj\") to {p,S} and λR_p(\"bkg\") to {p,T} (capacities only increase, so the existing flow stays feasible), then re-augment from it; analogous for background seeds and deletions.'",
+      "resolution": null
+    }
+  ],
+  "runNote": "batch 6, first pass"
+}

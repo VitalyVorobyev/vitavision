@@ -38,7 +38,7 @@ $$
 R = \det(M) - k\,\operatorname{tr}(M)^2 = \alpha\beta - k(\alpha + \beta)^2.
 $$
 
-$R > 0$ in corner regions (both eigenvalues large relative to $k$ correction), $R < 0$ on edges (one eigenvalue dominates), and $|R|$ small in flat regions. The paper gives no value for $k$ (0.04–0.06 is downstream convention). Using $\det$ and $\mathrm{tr}$ rather than explicit eigenvalues saves computation and is numerically equivalent for the classification task.
+$R > 0$ in corner regions (both eigenvalues large relative to $k$ correction), $R < 0$ on edges (one eigenvalue dominates), and $|R|$ small in flat regions. The paper gives no value for $k$; later implementations pick one. Using $\det$ and $\mathrm{tr}$ rather than explicit eigenvalues saves computation and is numerically equivalent for the classification task.
 
 Edge pixels are detected where $R < 0$ and is a local minimum in the dominant-gradient direction; hysteresis thresholding then produces connected thin edges. Corner pixels are detected where $R > 0$ and is an 8-connected local maximum. The two classes together produce a connected edge-vertex graph (Figure 7 of the paper).
 

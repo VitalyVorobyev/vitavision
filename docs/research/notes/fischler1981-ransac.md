@@ -54,7 +54,7 @@ k = log(1 - z) / log(1 - w^n)
 
 This is derived in §II.B from (1 − w^n)^k = 1 − z. The geometric-series identity gives the expected number of trials E(k) = w^(−n), so a halving of w with n = 4 drives k from 16 to 256. For z = 0.99 and w = 0.5, n = 4 gives k ≈ 72.
 
-The paper also gives the standard deviation of k: SD(k) = sqrt(1 − w^n) / w^n, which is approximately equal to E(k) for small w^n — meaning the distribution of trials-to-success has a very fat tail. The paper suggests running 2–3× E(k) trials in practice.
+The paper also gives the standard deviation of k: SD(k) = sqrt(1 − w^n) / w^n, which is approximately equal to E(k) for small w^n — meaning the distribution of trials-to-success has high variance. The paper suggests running 2–3× E(k) trials in practice.
 
 The three free parameters are ε (error tolerance), k (number of trials), and t (minimum consensus set size for acceptance).
 
@@ -73,7 +73,7 @@ The three free parameters are ε (error tolerance), k (number of trials), and t 
 - **Degenerate minimal sample.** Fitting a line through two identical points, or a homography from four collinear points, yields a numerically singular or infinite model. The paper notes this for the LDP (P2P gives infinitely many solutions — §III.A) but does not provide a degeneracy rejection step in the core algorithm; practitioners must add this guard.
 - **ε mis-calibration.** The paper illustrates (§II.A) that ε cannot always be derived analytically; for complex models it must be estimated empirically. An ε that is even 2× too large can double the contamination rate of the consensus set.
 - **Structured outliers.** If outliers are not uniformly distributed but cluster in a region consistent with a different parametric model (a "pseudo-consensus" set), RANSAC may converge to the wrong model if that pseudo-consensus set size exceeds t. This is not discussed in the paper but is a known limitation in image-stitching and feature-matching applications.
-- **Fat-tailed convergence distribution.** The paper explicitly warns (§II.B) that SD(k) ≈ E(k) for small w^n, so the actual number of trials to success can be many times the expected value. Setting k = E(k) yields only ≈ 63% success probability; z = 0.99 requires k ≈ 4.6 × E(k) in the worst case.
+- **High-variance convergence distribution.** The paper explicitly warns (§II.B) that SD(k) ≈ E(k) for small w^n, so the actual number of trials to success can be many times the expected value. Setting k = E(k) yields only ≈ 63% success probability; z = 0.99 requires k ≈ 4.6 × E(k) in the worst case.
 
 # Numerical sensitivity
 
@@ -116,7 +116,7 @@ Relations:
 **Algorithm section bullets:**
 - Three phases: (1) random minimal-sample draw → model instantiation; (2) consensus-set scoring; (3) optional least-squares re-fit on the accepted consensus set.
 - Key design parameters: minimal sample size n (determined by the model's degrees of freedom), inlier ratio estimate w, desired success probability z, error tolerance ε, consensus threshold t.
-- Iteration bound: k = log(1 − z) / log(1 − w^n). For z = 0.99, w = 0.5, n = 4: k ≈ 72. Expected value E(k) = w^(−n); SD(k) ≈ E(k) for small w^n — distribution is fat-tailed; the paper recommends 2–3× E(k) trials.
+- Iteration bound: k = log(1 − z) / log(1 − w^n). For z = 0.99, w = 0.5, n = 4: k ≈ 72. Expected value E(k) = w^(−n); SD(k) ≈ E(k) for small w^n — distribution has high variance; the paper recommends 2–3× E(k) trials.
 - Acceptance threshold t: set t − n = 5 with the assumption that the probability of an outlier falling within ε of the wrong model is y < 0.5; this gives > 95% probability of rejecting an incorrect model (§II.C).
 
 **Implementation section bullets:**
@@ -127,7 +127,7 @@ Relations:
 
 **Remarks section bullets:**
 - The paper proves that P3P has at most four physically real solutions; P4P can have two when control points are not in a common plane; P6P always has a unique solution when points are in general position (§III, §V). These geometry results are new at publication.
-- The fat tail of the trial-count distribution (SD(k) ≈ E(k)) means the practical rule of k = E(k) gives only ~63% success probability; the paper suggests 2–3× E(k) (2.3× for z = 0.90, 3.0× for z = 0.95).
+- The high variance of the trial-count distribution (SD(k) ≈ E(k)) means the practical rule of k = E(k) gives only ~63% success probability; the paper suggests 2–3× E(k) (2.3× for z = 0.90, 3.0× for z = 0.95).
 - The consensus-set re-fit with least squares is optional; the paper also mentions averaging parameters from random triples within the consensus set histogram (footnote 1, §IV.A).
 
 ## NEW: ransac

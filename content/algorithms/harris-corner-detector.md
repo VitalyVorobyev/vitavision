@@ -113,7 +113,7 @@ fn harris_response(img: &[f32], w: usize, h: usize, sigma: f32, k: f32) -> Vec<f
 # Remarks
 
 - Complexity: $O(|\Omega|)$ per scale — gradient computation, three convolutions (one per product $I_x^2$, $I_y^2$, $I_x I_y$), and a fixed scalar arithmetic pass per pixel. Separable Gaussian convolutions vectorize over rows.
-- The paper specifies no value for the sensitivity constant $k$; 0.04 is a common choice. The response is a continuous function of $k$; smaller values suppress edge responses less aggressively.
+- The paper specifies no value for the sensitivity constant $k$; Bennett & Lasenby (2013) use $k = 0.04$ for their Harris baseline. The response is a continuous function of $k$; smaller values suppress edge responses less aggressively.
 - The response is rotation-invariant by construction: $\operatorname{tr}(M)$ and $\det(M)$ are both rotation-invariant quantities.
 - Contrast scaling: under intensity scaling $I \to \rho I$, the eigenvalues $\alpha, \beta$ scale as $\rho^2$ and $R$ scales as $\rho^4$. The threshold $\tau$ must be adapted per-image; a fixed $\tau$ across exposures yields inconsistent detection rates.
 - The detector is not scale-invariant. Multi-scale detection requires running the detector on a Gaussian image pyramid.
@@ -130,7 +130,7 @@ fn harris_response(img: &[f32], w: usize, h: usize, sigma: f32, k: f32) -> Vec<f
 | Response form | $\lambda_1\lambda_2 - k(\lambda_1+\lambda_2)^2$ | $\min(\lambda_1, \lambda_2)$ |
 | Eigendecomposition | not required (uses $\det$ and $\mathrm{tr}$) | required at every pixel |
 | Hyperparameter | empirical sensitivity constant $k$ | none beyond the threshold |
-| Threshold meaning | algebraic units of gradient-squared-squared | directly the smaller principal curvature |
+| Threshold meaning | algebraic units of gradient-squared-squared | proportional to the smaller principal curvature |
 
 Choose Harris when (1) you want to skip the per-pixel $\sqrt{\,}$ for eigenvalue extraction — this matters in tight per-pixel budgets, e.g. embedded vision; (2) you are happy tuning $k$ once for your imagery and want a smooth response surface (Shi-Tomasi's $\min$ has a non-differentiable ridge at $\lambda_1 = \lambda_2$); (3) you need exactly the operator from the literature, since most reference implementations and many follow-on detectors (FAST, ChESS) use Harris as a comparison baseline.
 
@@ -162,7 +162,7 @@ Choose FAST when detection time is the bottleneck (Rosten reports about 1.33 ms 
 | Sub-pixel refinement | not built in | not built in (the authors suggest centre-of-mass refinement) |
 | Contrast sensitivity | $R$ scales as $\rho^4$ | $R$ scales linearly with contrast; fixed positive-response threshold plus relative-to-strongest filtering |
 
-Choose Harris when the input is not a chessboard — Harris is the right tool for SfM front-ends, image matching, and tracking where any salient interest point is useful. Choose ChESS when the input is a chessboard calibration target and you need to suppress every false candidate (edge crossings, board borders, background texture) — Harris on a chessboard requires a downstream filter (e.g. Hough-based line constraints, as in de la Escalera, cited by Bennett & Lasenby) to remove the non-X-corner candidates that ChESS rejects at source.
+Choose Harris when the input is not a chessboard — Harris is the right tool for SfM front-ends, image matching, and tracking where any salient interest point is useful. Choose ChESS when the input is a chessboard calibration target and you need to suppress every false candidate (edge crossings, board borders, background texture) — Harris on a chessboard needs a downstream filter (one scheme: Hough-based line constraints, as in de la Escalera, cited by Bennett & Lasenby) to remove the non-X-corner candidates that ChESS rejects at source.
 
 ## When to choose Harris over SIFT
 

@@ -161,7 +161,7 @@ The 16 ring accesses and 5 cross accesses are fixed offsets, with no interpolati
 - Complexity: $O(|\Omega|)$ per scale — 16 ring reads, 5 cross reads, and a fixed number of integer additions per pixel. No trigonometry, no interpolation.
 - Selective for chessboard-like X-junctions; not a general-purpose corner detector.
 - Ring radius is fixed to 5 pixels in the canonical design. For heavy blur or low-resolution targets, the paper also defines a radius-10 ring with the same angular pattern.
-- $R$ is rotation-invariant by construction. Orientation is recovered separately from the same ring samples via $M_n = (I_n + I_{n+8}) - (I_{n+4} + I_{n+12})$: smooth $M$ over adjacent phases, take $i = \arg\max_{n=0..3} |\mathrm{AM}_n|$, and use the sign of $M_i$ to select one of eight $22.5^\circ$ bins.
+- $R$ is approximately rotation-invariant: the ring spacing is $21.8^\circ/23.2^\circ$ rather than $22.5^\circ$, so the response is periodic at about $22.5^\circ$. Orientation is recovered separately from the same ring samples via $M_n = (I_n + I_{n+8}) - (I_{n+4} + I_{n+12})$: smooth $M$ over adjacent phases, take $i = \arg\max_{n=0..3} |\mathrm{AM}_n|$, and use the sign of $M_i$ to select one of eight $22.5^\circ$ bins.
 - ChESS has no smoothing step. An optional $5 \times 5$ Gaussian pre-blur ($\sigma \approx 1.04$) roughly doubles the tolerable noise variance at about 10–15% extra cost, and is recommended for noisy data.
 - Compared with Harris: see [When to choose Harris over ChESS](/atlas/harris-corner-detector#when-to-choose-harris-over-chess) on the Harris page, which hosts the comparison per the older-paper-hosts rule.
 - Sub-pixel refinement is not built into the detector. A parametric-model option fitting an ideal blurred-corner $C_s(u, v;\,\mu, \upsilon, \alpha, \beta, \lambda, \kappa, \sigma)$ to raw image patches with an integrated boxplot fit-quality self-check is described on the [Yang sub-pixel corner fit](/atlas/yang-sub-pixel-corner-fit) page.
@@ -177,7 +177,7 @@ The 16 ring accesses and 5 cross accesses are fixed offsets, with no interpolati
 | Subpixel accuracy | not built in | high (cone-filtered quadratic, exact for piecewise-step) |
 | Extreme-pose regime | degrades | strong (Mesa 91 / 103 vs OpenCV 8 / 103, §3.2, Table 1 of paper) |
 
-Choose ChESS when latency matters more than precision: a single-pass ring detector avoids the graph stage and the fit and is good enough for moderately distorted, well-lit, in-focus chessboards. Choose ROCHADE when accuracy or robustness to extreme pose is the gating requirement — the cone-quadratic refinement and the centreline graph give it a measurable edge on degraded inputs that ChESS cannot recover.
+Choose ChESS when latency matters more than precision: a single-pass ring detector avoids the graph stage and the fit and is good enough for moderately distorted, well-lit, in-focus chessboards. Choose ROCHADE when accuracy or robustness to extreme pose is the gating requirement — ROCHADE reports high detection rates under extreme pose and a sub-pixel cone-quadratic fit that ChESS lacks.
 
 ## When to choose ChESS over Pyramidal
 

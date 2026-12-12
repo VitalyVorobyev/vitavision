@@ -1,7 +1,7 @@
 ---
 title: "Fast Radial Symmetry Transform"
 date: 2026-05-03
-summary: "Gradient-vote operator that highlights pixels of high local radial symmetry — bright/dark blobs and approximately circular features. Each pixel votes along its gradient direction at one or more radii into orientation and magnitude projection maps; the per-radius contribution is the magnitude projection weighted by a power of the orientation count and Gaussian-smoothed; the cumulative response across radii localises feature centres at $O(K \\cdot |N|)$ cost."
+summary: "Gradient-vote operator that highlights pixels of high local radial symmetry — bright/dark blobs and approximately circular features. Each pixel votes along its gradient direction at one or more radii into orientation and magnitude projection maps; the per-radius contribution is the magnitude projection weighted by a power of the orientation count and Gaussian-smoothed; the cumulative response across radii localises feature centres at $O(K \\cdot |N|)$ cost for bounded radii."
 tags: ["blob-detection", "radial-pattern"]
 domain: features
 tasks: [feature-detection]
@@ -31,7 +31,7 @@ sources:
     research note). Cumulative $S = \sum_n S_n$; positive
     maxima localise bright radially-symmetric features, negative
     minima localise dark ones. Recommended parameters from the
-    paper: $\alpha = 2$ (eliminates line responses), $\beta
+    paper: $\alpha = 2$ (suitable for most applications), $\beta
     \approx 20\%$ of $\max\|\mathbf{g}\|$. Sparse-radius
     approximation $\{1,3,5\}$ replaces the full $\{1,\ldots,5\}$
     set with negligible loss.
@@ -39,7 +39,7 @@ sources:
 
 # Goal
 
-Detect pixels of high radial symmetry in a grayscale image $I: \Omega \to \mathbb{R}$ on pixel domain $\Omega \subset \mathbb{Z}^2$. Output: a real-valued symmetry map $S: \Omega \to \mathbb{R}$ where large positive values correspond to bright radially-symmetric regions and large negative values to dark ones; interest points are typically taken as local maxima and minima of $S$. Each pixel casts gradient-direction votes to two affected pixels at distance $n$, accumulating orientation counts and gradient magnitudes into a pair of projection images per radius; the per-radius contribution is formed by combining those projections, raising the orientation count to a power $\alpha$ to penalise non-radial votes, and convolving with a small Gaussian. Summing contributions across all radii yields $S$ at $O(K \cdot |N|)$ cost for a $K$-pixel image with $|N|$ detection radii, with no gradient-orientation quantisation and no neighbourhood convolution loops over pixel pairs.
+Detect pixels of high radial symmetry in a grayscale image $I: \Omega \to \mathbb{R}$ on pixel domain $\Omega \subset \mathbb{Z}^2$. Output: a real-valued symmetry map $S: \Omega \to \mathbb{R}$ where large positive values correspond to bright radially-symmetric regions and large negative values to dark ones; interest points are typically taken as local maxima and minima of $S$. Each pixel casts gradient-direction votes to two affected pixels at distance $n$, accumulating orientation counts and gradient magnitudes into a pair of projection images per radius; the per-radius contribution is formed by combining those projections, raising the orientation count to a power $\alpha$ to penalise non-radial votes, and convolving with a small Gaussian. Summing contributions across all radii yields $S$ at $O(K \cdot |N|)$ cost (bounded radii) for a $K$-pixel image with $|N|$ detection radii, with no gradient-orientation quantisation and no neighbourhood convolution loops over pixel pairs.
 
 # Algorithm
 
@@ -62,7 +62,7 @@ p^{+}(p) = p + \mathrm{round}\!\left(\frac{\mathbf{g}(p)}{\|\mathbf{g}(p)\|}\, n
 p^{-}(p) = p - \mathrm{round}\!\left(\frac{\mathbf{g}(p)}{\|\mathbf{g}(p)\|}\, n\right),
 $$
 
-where $p^{+}$ is one radius ahead in the gradient direction and $p^{-}$ is one radius behind. Rounding the continuous unit-gradient offset to the nearest integer pixel introduces a quantisation error of up to $\approx 0.71$ pixels per vote (half a pixel per coordinate; the page's own bound).
+where $p^{+}$ is one radius ahead in the gradient direction and $p^{-}$ is one radius behind. Rounding the continuous unit-gradient offset to the nearest integer pixel introduces a quantisation error of up to $\approx 0.71$ pixels per vote (half a pixel per coordinate; derived here).
 :::
 
 :::definition[Orientation projection ($O_n$) and magnitude projection ($M_n$)]
@@ -187,10 +187,10 @@ The `dx`/`dy` variables implement $\mathrm{round}(\hat{\mathbf{g}}(p)\cdot n)$ f
 
 # Remarks
 
-- Complexity: $O(K \cdot |N|)$ for a $K$-pixel image with $|N|$ detection radii. One shared gradient pass, then per radius one vote-accumulation pass ($O(K)$) and one separable Gaussian convolution ($O(K \cdot n)$, or $O(K)$ for bounded $n$). No pairwise pixel comparisons are performed.
-- Parameter sensitivity: $\alpha = 2$ eliminates line responses while preserving circular-feature responses; $\alpha = 1$ reduces $F_n$ to the plain product $|\tilde{O}_n|\,\tilde{M}_n$ (no exponentiation), minimises computation, and admits more edge false positives. $\beta \approx 20\%$ of the maximum gradient magnitude is the speed–quality trade-off recommended in Table 1 of the paper.
-- Failure modes: elongated structures (edges, lines) produce diffuse rather than peaked responses because their gradient vectors are approximately collinear rather than radially convergent — a higher $\alpha$ suppresses this bias; the paper reports $\alpha = 2$ eliminates line responses in its examples. Very small radii ($n \leq 2$) suffer coarse gradient quantisation; at $n = 1$ only 4–8 distinct integer offset directions exist. Sparse-gradient regions (low-contrast scenes, uniform patches) likely produce a near-zero $S$ because few votes are cast (the page's own inference).
-- Scope: the transform is defined on the pixel grid, so localisation is to integer pixel precision unless refined (the page's own observation). The paper never discusses multi-channel input; a practical note is that colour images need a channel-fusion step before the vote stage.
+- Complexity: $O(K \cdot |N|)$ for bounded radii, for a $K$-pixel image with $|N|$ detection radii. One shared gradient pass, then per radius one vote-accumulation pass ($O(K)$) and one separable Gaussian convolution ($O(K \cdot n)$, or $O(K)$ for bounded $n$). No pairwise pixel comparisons are performed.
+- Parameter sensitivity: a higher $\alpha$ attenuates line responses ($\alpha = 2$ is suitable for most applications); $\alpha = 1$ reduces $F_n$ to the plain product $|\tilde{O}_n|\,\tilde{M}_n$ (no exponentiation), minimises computation, and admits more edge false positives. $\beta \approx 20\%$ of the maximum gradient magnitude is the speed–quality trade-off recommended in Table 1 of the paper.
+- Failure modes: elongated structures (edges, lines) produce diffuse rather than peaked responses because their gradient vectors are approximately collinear rather than radially convergent — a higher $\alpha$ suppresses this bias; the paper reports that a higher $\alpha$ eliminates non-radially-symmetric features and finds $\alpha = 2$ suitable for most applications. Very small radii ($n \leq 2$) suffer coarse gradient quantisation; at $n = 1$ only 4–8 distinct integer offset directions exist. Sparse-gradient regions (low-contrast scenes, uniform patches) likely produce a near-zero $S$ because few votes are cast (an inference, not stated in the paper).
+- Scope: the transform is defined on the pixel grid, so localisation is to integer pixel precision unless refined (a consequence of the method, not stated in the paper). The paper never discusses multi-channel input; a practical note is that colour images need a channel-fusion step before the vote stage.
 - Variants: to look only for dark (or only bright) regions, only the negatively- (or positively-) affected pixels need be considered, reducing computation (Table 1, 'Fast Dark').
 - Multi-radius strategy: computing $S$ over a representative sparse subset of radii (e.g. $\{1, 3, 5\}$ rather than $\{1, 2, 3, 4, 5\}$) closely approximates the full-range output with 3 of 5 radii.
 

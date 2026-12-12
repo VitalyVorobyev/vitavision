@@ -43,7 +43,7 @@ where **M** is $2n \times 12$. The solution lies in the null space of **M**, exp
 
 $$\mathbf{x} = \sum_{i=1}^{N} \beta_i \mathbf{v}_i. \tag{8}$$
 
-$\mathbf{M}^\top\mathbf{M}$ is $12 \times 12$ ($9 \times 9$ in the planar case) and computed in O(n) time — this is the dominant cost for sufficiently large n (about n = 15 in the paper's implementation). The $\beta_i$ coefficients are recovered by requiring that inter-control-point distances computed from $\mathbf{x}$ equal those measured in the world frame — a small system of quadratic constraints, solved in closed form or via linearisation. Finally, $[\mathbf{R} | \mathbf{t}]$ is extracted from the recovered $\mathbf{c}_j^c$ by absolute orientation.
+$\mathbf{M}^\top\mathbf{M}$ is $12 \times 12$ ($9 \times 9$ in the planar case) and computed in O(n) time — this is the dominant cost for sufficiently large n (about n = 15 in the paper's implementation). The $\beta_i$ coefficients are recovered by requiring that inter-control-point distances computed from $\mathbf{x}$ equal those measured in the world frame — a small system of quadratic constraints, solved in closed form or via linearisation. Finally, $[\mathbf{R} | \mathbf{t}]$ is extracted from the recovered reference points' camera coordinates $\mathbf{p}_i^c$ by absolute orientation.
 
 # Assumptions
 
@@ -119,7 +119,7 @@ optimising over only four $\beta_i$ scalars regardless of n. In practice fewer t
   - Ansar & Daniilidis (2003) — the linearisation trick for quadratic constraints, which EPnP refines and extends to the relinearisation case (§3.3).
   - Kipnis & Shamir (1999) — the relinearisation technique applied for N = 4 and planar N ≥ 3 (§3.3, §3.4).
   - Moreno-Noguer et al. (ICCV 2007) — the conference precursor; this journal version adds the Gauss-Newton refinement (§1 Introduction, §4).
-  - Horn et al. (1988), Arun et al. (1987), Umeyama (1991) — absolute orientation used to recover $[\mathbf{R} | \mathbf{t}]$ from recovered control-point camera coordinates (§3 preamble).
+  - Horn et al. (1988), Arun et al. (1987), Umeyama (1991) — absolute orientation used to recover $[\mathbf{R} | \mathbf{t}]$ from the reference points' camera coordinates (§3 preamble).
   - Schweighofer & Pinz (2006) — the planar pose ambiguity result that EPnP acknowledges and defers to SP + LHM for tilted planar cases (§5.1.2).
 
 - **Enables:**
@@ -158,8 +158,8 @@ Relations:
    - N = 2 and N = 3: linearise $\beta_{ab} = \beta_a\beta_b$ products; solve $L\boldsymbol{\beta} = \boldsymbol{\rho}$ (Eq. 13) by pseudo-inverse or direct inverse.
    - N = 4: relinearisation (Eq. 14) to close the $10 \times 10$ system.
    Keep the N that minimises reprojection error (Eq. 9).
-6. **Recover camera-frame control points:** $\mathbf{c}_j^c$ is the sub-vector of $\mathbf{x} = \sum_i \beta_i \mathbf{v}_i$ corresponding to control point j. Fix signs so all $z_j^c > 0$.
-7. **Recover $[\mathbf{R} | \mathbf{t}]$:** Apply absolute orientation (Horn/Arun) aligning $\{\mathbf{c}_j^c\}$ onto $\{\mathbf{c}_j^w\}$.
+6. **Recover camera-frame control points:** $\mathbf{c}_j^c$ is the sub-vector of $\mathbf{x} = \sum_i \beta_i \mathbf{v}_i$ corresponding to control point j. Fix signs so all reference points $\mathbf{p}_i^c$ have $z > 0$.
+7. **Recover $[\mathbf{R} | \mathbf{t}]$:** Apply absolute orientation (Horn/Arun) aligning $\{\mathbf{p}_i^c\}$ onto $\{\mathbf{p}_i^w\}$, with $\mathbf{p}_i^c = \sum_j \alpha_{ij}\mathbf{c}_j^c$.
 8. **Optional Gauss-Newton:** Minimise Eq. (15) over $\boldsymbol{\beta} = [\beta_1, \beta_2, \beta_3, \beta_4]^\top$ with $\mathbf{c}_i^c$ parameterised by Eq. (16); fewer than 10 iterations in practice.
 
 **Implementation section bullets:**

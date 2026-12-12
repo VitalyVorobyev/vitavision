@@ -133,7 +133,7 @@ fn skew(v: &Vector3<f64>) -> Matrix3<f64> {
     )
 }
 
-// Precondition: 0 < theta < pi; divides by sin(theta), so it is ill-conditioned near pi and fails at theta = pi.
+// Precondition: 0 <= theta < pi; divides by sin(theta), so it is ill-conditioned near pi and fails at theta = pi.
 fn rodrigues_of(r: &Matrix3<f64>) -> Vector3<f64> {
     let cos_t = ((r.trace() - 1.0) * 0.5).clamp(-1.0, 1.0);
     let theta = cos_t.acos();
@@ -184,7 +184,7 @@ fn solve_handeye(pairs: &[(Matrix3<f64>, Vector3<f64>,
 - Minimum three stations (two motion pairs); uniqueness requires the inter-station rotation axes to be non-collinear across pairs. Pairs with rotation angles close to zero contribute almost no information — both $[P_g + P_c]_\times$ and $R_g - I$ vanish in that limit.
 - $P_r$ is defined for $0 \leq \theta \leq \pi$. When the hand-eye rotation angle $\theta_{cg} = \pi$, $P_{cg}' = \tan(\theta_{cg}/2)\,n$ is unbounded and the rotation constraint cannot be used; steps 3–4 are replaced by the explicit branch in step 6.
 - Computational cost is dominated by the two $3M \times 3$ least-squares solves and is $O(M)$ in the number of station pairs.
-- Translation error is dominated by the camera-to-target distance $|T_{c_i}|$ times the rotation error and by the gripper translation between stations; the paper reports that distances between camera stations are not important. To improve accuracy, keep the target close, keep gripper translation between stations small, maximise inter-station rotation angles and the angle between rotation axes, and use redundant stations (error falls as $1/\sqrt{N}$).
+- Translation error is dominated by the camera-to-target distance $|T_{c_i}|$ times the rotation error and by the gripper translation between stations; the paper reports that distances between camera stations are not important. To improve accuracy, keep the target close, keep gripper translation between stations small, maximise inter-station rotation angles and the angle between rotation axes, and use redundant stations (error falls as $1/\sqrt{N}$). The robot's own translational positioning error can also be very large and dominate, so the robot may need precalibration.
 
 ## When to choose Tsai-Lenz over Daniilidis
 

@@ -123,7 +123,7 @@ $$
 \beta_{ab}\beta_{cd} = \beta_a\beta_b\beta_c\beta_d = \beta_{a'b'}\beta_{c'd'},
 $$
 
-where $\{a', b', c', d'\}$ is any permutation of $\{a, b, c, d\}$. The $\beta_{ab}$ lie in the null space of the $6 \times 10$ linearised system; the commutativity equations, linearised again, fix the null-space coefficients. The same relinearisation is required in the planar case for $N \geq 3$, where the six distance constraints drop to three.
+where $\{a', b', c', d'\}$ is any permutation of $\{a, b, c, d\}$. The $\beta_{ab}$ lie in the null space of a first homogeneous linear system built from the distance constraints; the commutativity equations, linearised again, fix the null-space coefficients. The same relinearisation is required in the planar case for $N \geq 3$, where the six distance constraints drop to three.
 
 :::definition[Gauss-Newton objective]
 The optional constant-time refinement minimises pairwise camera-frame distance residuals over only four scalar $\beta_j$ parameters:
@@ -150,7 +150,7 @@ Fewer than 10 Gauss-Newton iterations are required; the overall complexity remai
 1. **Select control points.** Set $\mathbf{c}_1^w$ to the centroid of the $n$ reference points; set $\mathbf{c}_2^w, \mathbf{c}_3^w, \mathbf{c}_4^w$ to the scaled principal directions of the point cloud — analogous to DLT normalisation. For planar input, use three control points; the input is planar when the moment matrix of the reference points has one very small eigenvalue.
 2. **Solve barycentric weights.** For each $i$, compute $\alpha_{ij}$ from $\mathbf{p}_i^w = \sum_j \alpha_{ij} \mathbf{c}_j^w$ with $\sum_j \alpha_{ij} = 1$. The weights transfer unchanged to camera coordinates.
 3. **Build $\mathbf{M}$.** For each reference point, form two rows from the linear constraints above. $\mathbf{M}$ is $2n \times 12$ (or $2n \times 9$ for the planar case).
-4. **Compute $\mathbf{M}^\top\mathbf{M}$.** The product is $12 \times 12$ and costs $O(n)$. Extract the $N$ smallest-eigenvalue eigenvectors $\mathbf{v}_i$.
+4. **Compute $\mathbf{M}^\top\mathbf{M}$.** The product is $12 \times 12$ ($9 \times 9$ in the planar case) and costs $O(n)$. Extract the $N$ smallest-eigenvalue eigenvectors $\mathbf{v}_i$.
 5. **Solve for $\boldsymbol{\beta}$ for each candidate $N \in \{1, 2, 3, 4\}$.** Apply the appropriate closed-form case from the β recovery section. Compute the reprojection residual for each candidate and retain the $N$ that minimises it.
 6. **Reconstruct camera-frame control points.** Form $\mathbf{x} = \sum_i \beta_i \mathbf{v}_i$; partition into $\mathbf{c}_j^c$. Choose signs of $\beta_a$ so that all reference points $\mathbf{p}_i^c = \sum_j \alpha_{ij}\mathbf{c}_j^c$ have positive $z$.
 7. **Recover $[\mathbf{R} \mid \mathbf{t}]$.** Compute $\mathbf{p}_i^c = \sum_j \alpha_{ij}\mathbf{c}_j^c$ and apply absolute orientation (Horn, Arun, Umeyama) aligning $\{\mathbf{p}_i^c\}$ with $\{\mathbf{p}_i^w\}$.
@@ -189,14 +189,14 @@ fn build_m_rows(
 }
 ```
 
-The full $\mathbf{M}$ is the vertical stack of `build_m_rows` over all $n$ correspondences. The next steps form $\mathbf{M}^\top\mathbf{M}$ ($12 \times 12$, $O(n)$), extract its null eigenvectors, solve for $\boldsymbol{\beta}$ in each of the four $N$ cases, and recover $[\mathbf{R}\mid\mathbf{t}]$ by absolute orientation between the camera-frame and world-frame reference points.
+The full $\mathbf{M}$ is the vertical stack of `build_m_rows` over all $n$ correspondences. The next steps form $\mathbf{M}^\top\mathbf{M}$ ($12 \times 12$, or $9 \times 9$ in the planar case; $O(n)$), extract its null eigenvectors, solve for $\boldsymbol{\beta}$ in each of the four $N$ cases, and recover $[\mathbf{R}\mid\mathbf{t}]$ by absolute orientation between the camera-frame and world-frame reference points.
 
 # Remarks
 
-- The $\mathbf{M}^\top\mathbf{M}$ product is $12 \times 12$ and costs $O(n)$; its eigendecomposition is constant-time. For $n \gtrsim 15$ the product dominates the total runtime; below that threshold the constant-time eigendecomposition and $\boldsymbol{\beta}$-solve remain the bottleneck.
+- The $\mathbf{M}^\top\mathbf{M}$ product is $12 \times 12$ ($9 \times 9$ in the planar case) and costs $O(n)$; its eigendecomposition is constant-time. For $n \gtrsim 15$ the product dominates the total runtime; below that threshold the constant-time eigendecomposition and $\boldsymbol{\beta}$-solve remain the bottleneck.
 - The effective null-space dimension $N$ depends on focal length and measurement noise. As focal length grows toward orthographic projection, all four smallest eigenvalues of $\mathbf{M}^\top\mathbf{M}$ approach zero simultaneously. At higher noise, the distribution of $N$ shifts toward $N = 3$ and $N = 4$. All four candidates are always computed; the reprojection selector chooses the best.
 - Planar reference-point configurations require three control points. The $2n \times 9$ system has only three pairwise distance constraints (not six); relinearisation is required for $N \geq 3$.
-- Tilted planar reference points carry an inherent pose ambiguity. The closed-form solution does not arbitrate between the two valid poses, and the Gauss-Newton step on inter-control-point distances cannot break the ambiguity either.
+- Tilted planar reference points carry an inherent pose ambiguity. The closed-form solution does not arbitrate between the ambiguous poses, and the Gauss-Newton step on inter-control-point distances cannot break the ambiguity either.
 - Wrap EPnP in [Fischler–Bolles RANSAC](/atlas/fischler-bolles-ransac) for outlier-robust pose estimation; the original real-image experiment uses sample size 7 and runs EPnP on the resulting inlier set for final pose refinement.
 # References
 

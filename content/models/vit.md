@@ -71,7 +71,7 @@ sources:
     Pretraining-scale crossover (Fig. 3 and Fig. 4, §4.3): on ImageNet alone ViT
     underperforms ResNet/BiT; on ImageNet-21k the large ViTs reach the top of
     the BiT range (Fig. 3); on JFT-300M ViT decisively wins. The JFT-subset
-    crossover (Fig. 4) is around 100M images.
+    crossover (Fig. 4) is by about 90M images (ViT-L/16 vs ResNet152x2; earlier for smaller models).
 
     Positional embedding ablation (Table 8, Appendix D.4): 1D
     learned vs none = 0.642 vs 0.614 ImageNet 5-shot linear (ViT-B/16); 2D learned
@@ -96,7 +96,7 @@ draft: false
 
 # Motivation
 
-Takes an RGB image of shape $H \times W \times C$ at a fixed resolution divisible by patch size $P$ and produces a class probability distribution over $K$ classes via a single linear layer applied to a learnable [CLS] token's final-layer embedding. When used as a backbone, the output is a sequence of $N+1 = HW/P^2 + 1$ tokens of dimension $D$. The defining property is a **pure transformer encoder** with no convolutional layers in the body — the only image-specific operation is an initial $P \times P$ patch projection. This stands in contrast to CNN-based ImageNet backbones (AlexNet, VGG, GoogLeNet, ResNet) that build hierarchical representations through stacked convolutions with explicit locality and translation equivariance. The consequent trade-off is concrete: ViT has minimal image-specific inductive bias, which makes it underperform equivalent-compute ResNet backbones at small pretraining scales (ImageNet-1k, 1.3 M images), reach only the top of the BiT range at medium scale (ImageNet-21k, 14 M images, Figure 3), and decisively outperform them at large scale (JFT-300M, 303 M images) — the JFT-subset crossover occurring around 100 M pretraining images (Figure 4). The baselines are ResNet (BiT) variants (GroupNorm and weight-standardised convolutions in place of BatchNorm), not vanilla He et al. ResNets (§4.1).
+Takes an RGB image of shape $H \times W \times C$ at a fixed resolution divisible by patch size $P$ and produces a class probability distribution over $K$ classes via a single linear layer applied to a learnable [CLS] token's final-layer embedding. When used as a backbone, the output is a sequence of $N+1 = HW/P^2 + 1$ tokens of dimension $D$. The defining property is a **pure transformer encoder** with no convolutional layers in the body — the only image-specific operation is an initial $P \times P$ patch projection. This stands in contrast to CNN-based ImageNet backbones (AlexNet, VGG, GoogLeNet, ResNet) that build hierarchical representations through stacked convolutions with explicit locality and translation equivariance. The consequent trade-off is concrete: ViT has minimal image-specific inductive bias, which makes it underperform equivalent-compute ResNet backbones at small pretraining scales (ImageNet-1k, 1.3 M images), reach only the top of the BiT range at medium scale (ImageNet-21k, 14 M images, Figure 3), and decisively outperform them at large scale (JFT-300M, 303 M images) — the JFT-subset crossover occurring by about 90 M pretraining images (ViT-L/16 vs ResNet152x2; earlier for smaller models) (Figure 4). The baselines are ResNet (BiT) variants (GroupNorm and weight-standardised convolutions in place of BatchNorm), not vanilla He et al. ResNets (§4.1).
 
 # Architecture
 
@@ -155,7 +155,7 @@ class ViTBlock(nn.Module):
 
 Self-attention scales by $1/\sqrt{D_h}$ where $D_h = D/H$ is the per-head dimension, following the standard multi-head formulation (Appendix A).
 
-**Training.** Three pretraining datasets: ImageNet-1k (1.3 M images), ImageNet-21k (14 M images), or JFT-300M (303 M images, private). Loss: supervised classification. Pretraining optimizer: Adam with $\beta_1 = 0.9$, $\beta_2 = 0.999$, weight decay $0.1$ (the JFT-300M setting; ImageNet and ImageNet-21k pretraining used stronger regularisation, Table 3, Appendix B.1), batch size 4096, linear learning-rate warmup and decay. Fine-tuning optimizer: SGD with momentum, batch size 512, cosine decay, at higher resolution than pretraining — typically 384×384 for most variants, 512×512 (ViT-L/16) or 518×518 (ViT-H/14); positional embeddings are 2D-interpolated to the new sequence length. Polyak averaging (factor $0.9999$) is applied to the Table 2 results.
+**Training.** Three pretraining datasets: ImageNet-1k (1.3 M images), ImageNet-21k (14 M images), or JFT-300M (303 M images, private). Loss: supervised classification. Pretraining optimizer: Adam with $\beta_1 = 0.9$, $\beta_2 = 0.999$, weight decay $0.1$ (the JFT-300M setting; ImageNet-21k used weight decay 0.03 with dropout 0.1, and ImageNet used weight decay 0.3, dropout 0.1 and cosine decay, Table 3), batch size 4096, linear learning-rate warmup and decay. Fine-tuning optimizer: SGD with momentum, batch size 512, cosine decay, at higher resolution than pretraining — typically 384×384 for most variants, 512×512 (ViT-L/16) or 518×518 (ViT-H/14); positional embeddings are 2D-interpolated to the new sequence length. Polyak averaging (factor $0.9999$) is applied to the Table 2 results.
 
 Headline metric on ImageNet (fine-tuned, Table 2, §4.2):
 
@@ -183,7 +183,7 @@ Official JAX release by Google Research; the `timm` (`pytorch-image-models`) rep
 **Novelty.**
 
 - Demonstrates that a **pure transformer encoder** — no convolutions, no spatial pooling — is competitive with the best CNN backbones on ImageNet classification, disproving the prevailing assumption (pre-2020) that convolutional inductive bias is necessary for competitive image recognition.
-- Establishes that **scale beats inductive bias**: ViT's lack of translation equivariance and locality is a handicap at small pretraining scales but an advantage at large scales, where the model is not constrained by the wrong inductive bias. The JFT-subset crossover occurs around 100 M pretraining images (Figure 4, §4.3).
+- Establishes that **scale beats inductive bias**: ViT's lack of translation equivariance and locality is a handicap at small pretraining scales but an advantage at large scales, where the model is not constrained by the wrong inductive bias. The JFT-subset crossover occurs by about 90 M pretraining images (ViT-L/16 vs ResNet152x2; earlier for smaller models) (Figure 4, §4.3).
 - Introduces the **image-as-patches** token representation that became the standard input pipeline for subsequent vision foundation models (the CLIP image encoder and the SAM image encoder both use ViT patch tokenisation).
 - Shows that **learned 1D positional encodings are sufficient** — 2D-aware and relative positional encodings provide no measurable benefit at patch level (Table 8, Appendix D.4; 1D learned: 0.642 ImageNet 5-shot linear accuracy (ViT-B/16) vs 0.640 for 2D and relative variants).
 

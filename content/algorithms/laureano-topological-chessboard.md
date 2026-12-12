@@ -163,10 +163,10 @@ The caller further enforces $T_\ell < I(p_c) < T_h$ on the centre pixel before a
 
 - Complexity: the x-corner scan is linear in image area with a fixed $n$-sample ring; Delaunay triangulation is $O(|C|\log|C|)$; topological filtering iterates until no triangle is removed; coordinate propagation visits each triangle once; subpixel refinement is invoked only at surviving vertices, not image-wide.
 - The detection threshold $\mathrm{gate}$ is set empirically to $10$ on a blurred input. The classification is dominated by the alternation count: any remaining false positives are discarded downstream by the topology, so results are weakly sensitive to $\mathrm{gate}$.
-- Binarization is integral-image adaptive (Bradley-Roth) — linear time, window-size independent, and tolerant of slow illumination gradients across the pattern. If binarization fails, noisy points are accepted as corners and true corners are dropped.
+- Binarization is integral-image adaptive (Bradley-Roth) — linear time, window-size independent, and tolerant of slow illumination gradients across the pattern. If binarization fails, noisy points can be accepted as corners and true corners can be dropped.
 - The filter requires only that a sufficient subset of the pattern be visible; it does not demand the full grid. Partial occlusion, missing border tiles, and background clutter all reduce to discarded Delaunay triangles.
 - Scope: the method emits ordered integer-coordinate corner lists; it does not solve for camera intrinsics or extrinsics. Those are the downstream calibration problem (e.g. Zhang's method).
-- Failure modes: steep viewing angles defocus the X-junctions (the paper cites high perspective distortion and lack of focus). Low-contrast images starve $N_\mathrm{alt}$ at the first stage.
+- Failure modes: steep viewing angles defocus the X-junctions (the paper cites high perspective distortion and lack of focus); Delaunay triangulation and corner detection both degrade there [2] (Shu §2.1: corner finding "is not reliable either"). Low-contrast images starve $N_\mathrm{alt}$ at the first stage.
 - Compared with Shu: see [When to choose Shu over Laureano](/atlas/shu-topological-grid#when-to-choose-shu-over-laureano) on the Shu page, which hosts the comparison per the older-paper-hosts rule.
 
 # References

@@ -19,9 +19,9 @@ relevant_atlas_pages:
 
 **Problem class.** End-to-end chessboard-based camera calibration under noise, bad illumination, and radial lens distortion. The three identified bottlenecks are: (1) inexact sub-pixel corner detection, (2) severe radial distortion corrupting the corner detection and collineation assumptions, and (3) unstable parameter estimation from purely algebraic reprojection-error minimization.
 
-**Inputs.** Chessboard images at 480×480 (training) [§IV-A]; arbitrary resolution at inference. Images may contain environmental noise (3×3 Gaussian blur σ=1.5 [§IV-B]), uneven illumination (specular lighting model), and radial distortion.
+**Inputs.** Chessboard images at 480×480 (training) [§IV-A]. Images may contain environmental noise (3×3 Gaussian blur σ=1.5 [§IV-B]), uneven illumination (specular lighting model), and radial distortion.
 
-**Outputs.** Intrinsic camera parameters (focal length, principal point) and classical RPE in pixels. Also intermediate outputs: distortion-corrected image, per-corner sub-pixel coordinates with Gaussian confidence.
+**Outputs.** Intrinsic camera parameters (focal length, principal point) and classical RPE in pixels. Also intermediate outputs: distortion-corrected image, per-corner sub-pixel coordinates with σ used for outlier rejection.
 
 **Guarantees / units.** All error metrics in pixels. Intrinsic errors reported as L1 norm on focal length (E_FL) and principal point (E_PP), combined as E_IP = ½(E_FL + E_PP) [Eq. 9]. RPE is the mean Euclidean re-projection error over N images × M corners [Eq. 10].
 
@@ -43,13 +43,13 @@ The coupling between distortion-first ordering and the collineation post-process
 2. **Radial distortion only** (soft). The distortion/correction models are radially symmetric [§III-A]; tangential or decentering distortion is not modeled.
 3. **Sufficient straight-line features** (hard for distortion stage). The CNN distortion correction relies on chessboard images containing many straight lines to learn the distortion model [§III-A].
 4. **No distortion in corrected image** (hard for collineation). Collineation post-processing assumes distortion-free image; if CNN correction fails, collineation produces wrong corners [§III-B].
-5. **Training distribution coverage** (soft). Network performance degrades when real distortion parameters fall outside the training range (k₀, k₁, k₂ ranges described in §IV-A).
+5. **Training distribution coverage** (soft). Network performance degrades when real distortion parameters fall outside the training range (§IV-A gives no k ranges).
 6. **Standard Gaussian heatmap distribution** (hard for outlier rejection). The distribution-aware outlier rejection threshold is tuned to the σ of training-data Gaussians; anomalous distributions (lost corners, fake corners) are eliminated on this basis [§III-B, Fig. 2].
 7. **Multiple views available** (soft for RANSAC). RANSAC image selection requires enough images to form inlier subsets; single-image calibration is not supported.
 
 # Failure regime
 
-- **Severe distortion beyond training range**: Under distortion level 2 (0.8 ≤ k₀ ≤ 1.2, −0.35 ≤ k₁ ≤ −0.5, −0.3 ≤ k₃ ≤ −0.1 [§IV-B]) the proposed method still outperforms competitors but E_IP rises to 1.12 pixels vs 0.60 at level 1 [Table I].
+- **Severe distortion (level 2)**: Under distortion level 2 (0.8 ≤ k₀ ≤ 1.2, −0.35 ≤ k₁ ≤ −0.5, −0.3 ≤ k₃ ≤ −0.1 [§IV-B]) the proposed method still outperforms competitors but E_IP rises to 1.12 pixels vs 0.60 at level 1 [Table I].
 - **Lost / fake corners**: The heatmap outlier rejection flags these via abnormal σ distributions (Fig. 2) — but relies on the network having seen similar anomalies in training data. Novel anomaly types may escape rejection.
 - **Non-chessboard targets**: The UNet and collineation post-processing are specific to chessboard geometry and will fail on other patterns (ChArUco, ring grids, etc.).
 - **Image interpolation noise from distortion correction**: Applying CNN-estimated correction introduces interpolation artifacts. Table IV shows that Matlab detection combined with the proposed distortion correction gets accuracy improvement but limited gain "because the distortion correction brings into noise caused by image interpolation" [§IV-D]. This is acknowledged as a known limitation.
@@ -58,9 +58,9 @@ The coupling between distortion-first ordering and the collineation post-process
 # Numerical sensitivity
 
 - **Distortion model output parameters**: 5 parameters in practice (k₀', k₁', k₂' + 2 higher-order terms?) [§III-A says "output parameter number is set to 5"]. The exact parameterization is not fully explicit in the text — the correction model shown is $r_c = r_d(k_0' + k_1' r_d + k_2' r_d^2 + \ldots)$ suggesting k₀'…k₄' for 5 parameters.?
-- **Training intrinsic ranges**: focal lengths 100 ≤ fx, fy ≤ 300 pixels; principal points 120 ≤ px, py ≤ 360 pixels; scale 1 ≤ s ≤ 5 [§IV-A]. Calibration results for intrinsics outside this range are unknown.
+- **Training intrinsic ranges**: focal lengths 100 ≤ fx, fy ≤ 300 pixels; principal points 120 ≤ px, py ≤ 360 pixels; scale 1 ≤ s ≤ 5 [§IV-A].
 - **Training image resolution**: 480×480 [§IV-A]. Real-data experiment uses 1440×1080 [§IV-B] — the generalization is demonstrated but the mechanism (e.g., scale normalization) is not described.
-- **Distortion level 1 training range**: k₀=1, −0.2 ≤ k₁ ≤ −0.35, −0.1 ≤ k₃ ≤ 0 [§IV-B, distortion levels]. Distortion level 2: 0.8 ≤ k₀ ≤ 1.2, −0.35 ≤ k₁ ≤ −0.5, −0.3 ≤ k₃ ≤ −0.1 [§IV-B].
+- **Distortion level 1 test configuration**: k₀=1, −0.2 ≤ k₁ ≤ −0.35, −0.1 ≤ k₃ ≤ 0 [§IV-B, distortion levels]. Distortion level 2: 0.8 ≤ k₀ ≤ 1.2, −0.35 ≤ k₁ ≤ −0.5, −0.3 ≤ k₃ ≤ −0.1 [§IV-B].
 - **Corner detection detection accuracy**: on synthetic data, the proposed method achieves 0.78 (noise), 0.51 (bad lighting), 0.71 (distortion) pixels vs Chen et al. [ref 14] at 0.93, 1.21, 0.94 pixels respectively [Table III].
 - **Real-data RPE**: 0.37 pixels (ours) vs 0.45 (Matlab) vs 0.47 (Chen et al.), with STD 0.02 vs 0.10 vs 0.24 respectively [Table II]. The STD reduction (5× smaller than Matlab) is attributed to RANSAC parameter estimation.
 - **SVD-based Gaussian fitting**: the linear system $A = BC^T$ [Eq. 6] where $C^T$ contains μ and σ is solved via SVD. Conditioning depends on number of points around each distribution peak; near-empty neighborhoods (lost corners) produce poorly conditioned systems — caught by σ outlier rejection.
@@ -108,7 +108,7 @@ Section: Remarks or Related work
 
 ## UPDATE: ccdn-checkerboard-detector
 Section: Remarks or Related work
-- Add a Remarks bullet: Zhang et al. [zhang2022-learning-based] (RA-L 2022) cites CCDN [ref 12, donne2016-mate mistakenly? — no: CCDN = chen2023-ccdn] as another pixel-level CNN detector (2018, ref [12]); CCDN itself is not benchmarked in Tables I–III, whose baseline is Chen et al. ICME 2021 [ref 14]. The paper also tests combining Chen et al.'s detection with the proposed distortion correction (Table IV), showing that even Chen et al.'s detector benefits from decoupled distortion correction.
+- Add a Remarks bullet: Zhang et al. [zhang2022-learning-based] (RA-L 2022) cites CCDN [ref 12 = chen2023-ccdn] as another pixel-level CNN detector (2018, ref [12]); CCDN itself is not benchmarked in Tables I–III, whose baseline is Chen et al. ICME 2021 [ref 14]. The paper also tests combining Chen et al.'s (ref [14], not CCDN) detection with the proposed distortion correction (Table IV), showing that even Chen et al.'s detector benefits from decoupled distortion correction.
 
 # Provenance
 
@@ -116,7 +116,7 @@ Section: Remarks or Related work
 - §III-A (Radial Distortion Correction): distortion model $r_d = r_c(k_0 + k_1 r_c^2 + \ldots)$; correction model $r_c = r_d(k_0' + k_1' r_d + k_2' r_d^2 + \ldots)$; "8 layers encoder with 3 regression layers"; "output parameter number is set to 5"; grid sampling loss Eq. 1.
 - §III-B (Chessboard Corner Detection): ground truth heatmap = 2D Gaussian G; UNet training loss Eq. 2; Gaussian surface fitting Eq. 3; SVD linear system Eqs. 4–6; distribution-aware outlier rejection via σ; collineation post-processing (line fit + intersect, Fig. 3 steps 1–3).
 - §III-C (Parameter Estimation): image-level RANSAC 3-step procedure (random subset → estimate → inlier count).
-- §IV-A (Dataset and Metric): image size 480×480; intrinsic training ranges: 100 ≤ fx, fy ≤ 300; 120 ≤ px, py ≤ 360; 1 ≤ s ≤ 5; augmentation: noise (3×3 Gaussian σ=1.5), bad lighting (specular model), distortion (random k₀, k₁, k₂), fake background (TUM dataset); metrics EFL Eq. 7, EPP Eq. 8, EIP Eq. 9, RPE Eq. 10.
+- §IV-A (Dataset and Metric): image size 480×480; intrinsic training ranges: 100 ≤ fx, fy ≤ 300; 120 ≤ px, py ≤ 360; 1 ≤ s ≤ 5; augmentation: noise, bad lighting, distortion, fake background (TUM dataset); test setup (§IV-B): 3×3 Gaussian blur σ=1.5, specular lighting model; metrics EFL Eq. 7, EPP Eq. 8, EIP Eq. 9, RPE Eq. 10.
 - §IV-B (Calibration Performance): distortion level 1 params k₀=1, −0.2 ≤ k₁ ≤ −0.35, −0.1 ≤ k₃ ≤ 0; level 2 params 0.8 ≤ k₀ ≤ 1.2, −0.35 ≤ k₁ ≤ −0.5, −0.3 ≤ k₃ ≤ −0.1; real-data camera HIKROBOT MV-CA016-10GM 1440×1080, 12×8 chessboard, 20 calibration repetitions; Table I (synthetic calibration errors); Table II (real-data intrinsics and RPE/STD).
 - §IV-C (Corner Detection Accuracy): 2K synthetic images per configuration; Table III corner detection accuracy (pixels).
 - §IV-D (Distortion Correction performance): DC params k₀=1, k₁=−0.3, k₂=−0.1; Table IV (calibration with/without distortion correction); quote: "the distortion correction brings into noise caused by image interpolation."

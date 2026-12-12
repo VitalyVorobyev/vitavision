@@ -152,19 +152,19 @@ The flood-fill outer loop enqueues each quad once — every labelled quad pushes
 
 ## When to choose Shu over Laureano
 
-[Laureano](/atlas/laureano-topological-chessboard) (2013) uses the same Delaunay-based topology approach as Shu (2009) but at a different graph granularity. Shu filters at the **quad** level after merging same-colour triangle pairs; Laureano filters at the **triangle** level directly, with a per-triangle uniform-interior + same-colour-neighbour rule. Laureano iterates its filter to a fixed point; Shu applies topological then geometric filters once.
+[Laureano](/atlas/laureano-topological-chessboard) (2013) uses the same Delaunay-based topology approach as Shu (2009) but at a different graph granularity. Shu filters at the **quad** level after merging same-colour triangle pairs; Laureano filters at the **triangle** level directly, with a per-triangle uniform-interior + same-colour-neighbour rule. Laureano iterates its filter to a fixed point; the paper describes no iteration for Shu's topological then geometric filters.
 
 | | Shu (2009) | Laureano (2013) |
 |---|---|---|
 | Graph unit | quad (merged triangle pair) | triangle (directly from Delaunay) |
-| Per-vertex rule | $\deg_Q(n) \leq 4$ + aspect ratio | $\geq 1$ same-colour neighbour, $\leq 2$ same-colour |
+| Validity rule | $\deg_Q(n) \leq 4$ + aspect ratio | $\geq 1$ same-colour neighbour; rule 3: "triangles that have only two neighbors of the same color and different color triangle taken as a reference" removed |
 | Coordinate propagation | flood-fill on quad mesh | reflection across shared edges from a seed triangle pair |
 | Subpixel refinement | upstream detector handles it | explicit Chen-Zhang Hessian solve at surviving vertices |
-| Partial-pattern recovery | local (each connected quad component) | local (orphan-vertex pruning to fixed point) |
+| Partial-pattern recovery | local (each connected quad component) | local (orphan-vertex removal after the iterative filter) |
 
 Choose Shu when (1) you have a clean upstream corner detector that produces well-separated saddle candidates and you want the simpler quad-mesh post-processing — the merge step removes the per-triangle bookkeeping; (2) the refinement is handled separately. Choose Laureano when you want the topology filter and the subpixel refinement to be part of the same pipeline — Laureano explicitly invokes the Chen-Zhang Hessian saddle solve only at vertices that have already passed the topology filter, which avoids wasting refinement compute on false positives.
 
 # References
 
-1. C. Shu, A. Brunton, M. A. Fiala. *A topological approach to finding grids in calibration patterns.* Machine Vision and Applications, 2009. DOI: [10.1007/s00138-009-0202-2](https://doi.org/10.1007/s00138-009-0202-2)
+1. C. Shu, A. Brunton, M. Fiala. *A topological approach to finding grids in calibration patterns.* Machine Vision and Applications, 2009. DOI: [10.1007/s00138-009-0202-2](https://doi.org/10.1007/s00138-009-0202-2)
 2. C. Harris, M. J. Stephens. *A Combined Corner and Edge Detector.* Alvey Vision Conference, 1988. DOI: [10.5244/c.2.23](https://doi.org/10.5244/c.2.23)

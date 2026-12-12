@@ -56,10 +56,10 @@ For a zooming camera where focal length (or focal length plus principal point) v
 ::output[Intrinsic matrix $K$ (or per-view variants for variable intrinsics) and per-view extrinsics $(R_i, t_i)$.]
 
 1. **Build design matrix $A$.** For each $H_i$, extract two rows from Eq. 4 (rewritten as linear in $x$). Stack into $A \in \mathbb{R}^{2n \times 5}$.
-2. **Apply prior knowledge** (§4.1, optional). Eliminate each known unknown by substitution: known $\alpha$ → replace column $a_1$ by $a_1 + \alpha^2 a_2$ and remove $\omega_{22}$; known $u_0$ → $a_1 \leftarrow a_1 - u_0 a_3$, remove $\omega_{13}$; known $v_0$ → fold the $\omega_{23}$ column into the $\omega_{22}$ column ($\omega_{23} = -v_0\,\omega_{22}$).
+2. **Apply prior knowledge** (§4.1, optional). Eliminate each known unknown by substitution: known $u_0$ → $a_1 \leftarrow a_1 - u_0 a_3$, remove $\omega_{13}$; known $v_0$ → fold the $\omega_{23}$ column into the $\omega_{22}$ column ($a_2 \leftarrow a_2 - v_0 a_4$, since $\omega_{23} = -v_0\,\omega_{22}$); known $\alpha$ → replace column $a_1$ by $a_1 + \alpha^2 a_2$ and remove $\omega_{22}$. When $\alpha$ and $v_0$ are both known, fold $v_0$ first, then substitute $\alpha$.
 3. **Column-rescale $A$** so each column has unit norm. This step "proved to be crucial" (§4.3).
 4. **Solve $Ax = 0$ by SVD;** take the right singular vector of smallest singular value, then scale it back by the inverse column scales of step 3 (§4.3) to obtain $x$.
-5. **Extract $K$** from $\omega$ via Eq. 5 (or equivalent Cholesky decomposition). As an implementation safeguard (not stated in the paper), verify $\omega$ is positive-definite — indefinite $\omega$ indicates a degenerate or badly conditioned configuration.
+5. **Extract $K$** from $\omega$ via Eq. 5 (or equivalent Cholesky decomposition). As an implementation safeguard (not stated in the paper), normalise the sign of $x$ so that $\omega_{11} > 0$ (the SVD null vector has arbitrary sign), then verify $\omega$ is positive-definite — indefinite $\omega$ indicates a degenerate or badly conditioned configuration.
 6. **Recover per-view extrinsics** from each $H_i$ as in Zhang's algorithm (Step 5 of [Zhang's procedure](/atlas/zhang-planar-calibration)): $r_1, r_2$ from $K^{-1} h_1, K^{-1} h_2$; $r_3 = r_1 \times r_2$; project to $SO(3)$ if needed.
 :::
 
@@ -84,6 +84,8 @@ fn omega_row(hi: &Vector3<f64>, hj: &Vector3<f64>) -> [f64; 5] {
 
 /// Builds A from Eq. 4 and returns the IAC 5-vector as the smallest
 /// right singular vector, scaled back after column rescaling.
+/// Requires n >= 2 homographies; does not implement the prior-knowledge
+/// columns (step 2). The returned sign is arbitrary.
 fn iac_from_homographies(hs: &[Matrix3<f64>]) -> [f64; 5] {
     // Pad to at least 5 rows so the thin SVD below returns a full 5x5 V^T.
     let mut a = DMatrix::<f64>::zeros((2 * hs.len()).max(5), 5);

@@ -152,7 +152,7 @@ fn theta_from_r(r_target: f64, k: [f64; 5], theta0: f64, iters: usize) -> f64 {
 |---|---|---|
 | Parameterisation | odd-power polynomial in incidence angle $\theta$ (Eq. 6) | Taylor polynomial in image radius $\rho''$: $f(\rho'')=a_0+a_2\rho''^2+\cdots$ |
 | Lens scope | conventional, wide-angle, fish-eye up to and beyond 180° FOV | central catadioptric mirrors and fisheye lenses |
-| Central-projection assumption | central (single projection centre) as well; the pinhole curve is approximated, not exactly contained | central-camera model, intended to hold approximately when the single viewpoint is not exact; $a_1=0$ from $\mathrm{d}f/\mathrm{d}\rho|_0=0$ |
+| Central-projection assumption | central (single projection centre) as well; the pinhole curve is approximated, not exactly contained | central-camera model, intended to hold approximately when the single viewpoint is not exact; $a_1=0$ from $f'(0)=0$ |
 | Asymmetric distortion | optional 14-parameter decentering/tilt model (Eqs. 8-9) | not modelled (only an affine sensor-plane transform) |
 | Model variants | $p_6$ / $p_9$ / $p_{23}$ (parameter-count trade-off) | single Taylor degree $N$, chosen by increment-and-stop ($N=4$ in the paper's simulation) |
 | Calibration | homography-based initialisation with sphere back-projection, LM refinement, circular-marker centroid correction | linear extrinsic/intrinsic estimation, iterative image-center search, LM refinement |

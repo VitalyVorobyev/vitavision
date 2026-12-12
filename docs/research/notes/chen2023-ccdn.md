@@ -58,7 +58,7 @@ Post-processing removes false positives in three successive stages (§2.2):
 3. **k-means++ clustering** with $k = 10$, discarding any cluster with $N_i \leq 2$
    points. Rationale: false positives in complex background scenes scatter randomly away
    from the checkerboard, while true corners cluster tightly; the cluster-size floor prunes
-   singletons that cannot be real corners.
+   clusters of ≤ 2 points that cannot be real corners.
 
 The choice of $k = 10$ is empirical, not derived — the paper does not analyse sensitivity
 to $k$. The implicit assumption is that the checkerboard and any false-positive concentrations
@@ -96,7 +96,7 @@ corner-like locations.
   assumes false positives scatter away from the checkerboard cluster. Structured backgrounds
   (e.g. floor tiles, brick walls) can produce false-positive clusters at locations remote from
   the board that survive both the threshold and NMS stages, then pass the cluster-size
-  floor if enough pixels cluster together. The paper acknowledges this as the motivation
+  floor if ≥ 3 points cluster together. The paper acknowledges this as the motivation
   for the clustering stage but does not characterise the failure boundary.
 - **$k = 10$ insufficient.** If the image contains 10 or more distinct compact regions with
   corner-like responses, the cluster assignment is arbitrary and corners may be pruned with
@@ -105,7 +105,7 @@ corner-like locations.
   at the image boundary produce partially-visible corners that may have only one surviving
   pixel after NMS, dropping below the floor. Effectively, CCDN shares ROCHADE's
   "partial pattern" failure mode by a different mechanism: the cluster pruner discards
-  singleton corner detections at borders.
+  clusters of ≤ 2 points at borders.
 - **Sub-pixel accuracy ceiling.** The 5-pixel acceptance radius used in the evaluation
   metric (§4) means the reported accuracy numbers subsume all sub-pixel error within
   5 px. The reported mean accuracies (0.812 px on uEye, 0.576 px on GoPro) are
@@ -250,8 +250,7 @@ bullets identify gaps, corrections, and extensions relative to the actual paper 
 - The k-means++ rationale is missing. Paper §2.2: "the checkerboard has a very regular
   geometric property, while the false positives are distributed randomly and a little away
   from the checkerboard in the image." The cluster pruning rule ($N_i \leq 2$ removed) drops
-  singletons that by definition cannot be checkerboard corners (a corner always has at
-  least a few response pixels in its vicinity after NMS). Add as a brief note.
+  clusters of ≤ 2 points that cannot be checkerboard corners (after NMS each corner is one point). Add as a brief note.
 - The value $k = 10$ is stated but not motivated on the page. The paper does not provide
   a derivation — it is empirical. Note this explicitly: "k = 10 is empirical; the paper
   provides no sensitivity analysis."
@@ -307,7 +306,7 @@ CCDN (2023 arXiv, ICIRA 2018) vs classical chessboard X-corner detectors:
   `## When to choose ChESS over CCDN` section. Both research notes now exist.
 - rochade (placht2014-rochade, 2014) is older → rochade hosts the comparison section.
   Both research notes now exist.
-- pyramidal-blur-aware-xcorner (abeles2021-pyramidal, 2021) is older → pyramidal
+- pyramidal-blur-aware-xcorner (abeles2021-pyramidal, 2021) is newer than CCDN (2018) → CCDN
   page hosts the comparison section. Both research notes exist (abeles2021-pyramidal.md).
 
 Survey concept-page candidate: "deep-learning vs classical chessboard X-corner detection"

@@ -53,9 +53,9 @@ The pipeline has seven stages (§2–§5):
 
 3. (soft) $\mathrm{gate} = 10$ is appropriate. The paper states "the variable gate has little effect on the final result" because the alternation count $N_\mathrm{alt} = 4$ already provides the primary discrimination; $\mathrm{gate}$ is a secondary contrast gate. On images with very low contrast (Bouguet database images 5 and 18 are mentioned), the gate may eliminate valid corners.
 
-4. (hard) Delaunay triangulation edges follow tile diagonals. This is the same geometric condition as Shu et al. (empty-circumcircle property for moderately projected rectangles). Fails at extreme viewing angles — also the regime where the x-corner detector degrades simultaneously (§6: "high perspective distortion and lack of focus").
+4. (hard) Delaunay triangulation edges follow tile diagonals. This is the same geometric condition as Shu et al. (empty-circumcircle property for moderately projected rectangles). Fails at extreme viewing angles — also the regime where the x-corner detector degrades simultaneously (Shu §2.1: "corner finding is not reliable either"; Laureano §6: "high perspective distortion and lack of focus").
 
-5. (hard) The Bradley-Roth binarization correctly assigns interior colours to every Delaunay triangle. If binarization fails in a region (heavy shadow, saturation), triangles in that region will have incorrect or mixed-colour interiors and be dropped by the uniform-interior condition — causing false negatives, not false positives.
+5. (hard) The Bradley-Roth binarization correctly assigns interior colours to every Delaunay triangle. If binarization fails in a region (heavy shadow, saturation), triangles in that region will have incorrect or mixed-colour interiors and be dropped by the uniform-interior condition — causing both false positives and false negatives.
 
 6. (soft) A sufficient number of valid triangles survive the topological filter to reach the minimum required for Zhang's calibration (at least 4 visible corners for a homography). The paper reports cases with as few as ~33% success (images 5 and 18; 51/156 and 61/156 corners respectively) that are attributed to steep angles; whether these frame-level outputs are usable depends on the downstream calibration pipeline's minimum-correspondence requirement.
 
@@ -65,11 +65,11 @@ The pipeline has seven stages (§2–§5):
 
 # Failure regime
 
-- **Steep viewing angles ($\lesssim 10°$–$15°$ from pattern plane).** Blurring reduces alternation counts below $N_\mathrm{alt} = 4$ and defocuses X-junctions; simultaneously, Delaunay topology breaks. Both failure modes compound. The paper identifies images 5 and 18 in the Bouguet database as exactly this regime: 32.69% and 39.10% detection rate respectively (Table 1). Excluding them, mean accuracy rises from 85.4% to 90.9%.
+- **Steep viewing angles (about 10° from the pattern plane, Shu §2.1).** Blurring reduces alternation counts below $N_\mathrm{alt} = 4$ and defocuses X-junctions; simultaneously, Delaunay topology breaks (Shu §2.1). Both failure modes compound. The paper identifies images 5 and 18 in the Bouguet database as exactly this regime: 32.69% and 39.10% detection rate respectively (Table 1). Excluding them, mean accuracy rises from 85.4% to 90.9%.
 
 - **Low-contrast images.** Ring samples fail to clear both $T_l$ and $T_h$ arcs simultaneously; $N_\mathrm{alt}$ remains 0 or 2 rather than 4. The paper notes the Bouguet database "images have low contrast" as a contributing factor to the two outlier failures.
 
-- **Binarization failure in locally dark or bright regions.** If Bradley-Roth adaptive binarization assigns the wrong label to pixels near edges (which it explicitly handles by interior-only sampling), triangles in that region are incorrectly labelled and rejected by condition (i) of the topological filter. This produces false negatives but no false positives.
+- **Binarization failure in locally dark or bright regions.** If Bradley-Roth adaptive binarization assigns the wrong label to pixels near edges (which it explicitly handles by interior-only sampling), triangles in that region are incorrectly labelled and rejected by condition (i) of the topological filter. This produces both false positives and false negatives.
 
 - **Complex backgrounds with accidental X-like structures.** Corners of non-chessboard origin that satisfy $N_\mathrm{alt} = 4$ enter the candidate set. They are expected to fail the topological filter because background X-corners do not form a regular two-colour tile topology. The paper demonstrates this on §6's "complex backgrounds and partial occlusion" test (Figure 9): no false positives are reported.
 

@@ -96,7 +96,7 @@ where $m_{ij}$ is the observed pixel coordinate and $\hat{m}$ is the reprojectio
 1. For each view $i$, stack the cross-product constraint into $M_i \in \mathbb{R}^{L \times 6}$ and solve $M_i H = 0$ by SVD with a unit-norm constraint to recover $H$. Apply orthonormality $\|r_1\| = \|r_2\|$ and $r_1^T r_2 = 0$ to fix the scale and recover $r_{31}, r_{32}$. Pixel coordinates are taken relative to an assumed centre (initially the image centre, $A = I$); the linear stages are valid only when that centre is the true $O_c$.
 2. Substitute all recovered extrinsics into the global system $\Phi \xi = \beta$ and solve by pseudoinverse to obtain $a_0, a_2, \ldots, a_N$ and per-view depths $t_3^i$. Select $N$ by incrementing from $N = 2$ until the mean reprojection error reaches a local minimum.
 3. Run a two-pass linear refinement: re-estimate extrinsics with the updated intrinsics by solving equations (10.1)–(10.3) jointly, with scale fixed by orthonormality, then re-estimate intrinsics with the updated extrinsics (Step 2).
-4. Conduct a coarse-to-fine grid search over candidate image-center positions $O_c$. At each candidate re-run steps 1–3, then evaluate the sum of squared reprojection errors. Halt when successive candidates differ by $\varepsilon < 0.5$ pixels.
+4. Conduct a coarse-to-fine grid search over candidate image-center positions $O_c$. At each candidate re-run the linear calibration, then evaluate the sum of squared reprojection errors. Halt when successive candidates differ by $\varepsilon < 0.5$ pixels.
 5. Minimise $E$ by Levenberg–Marquardt, initialised from the linear result with $A = I$. Solve in two sequential sub-steps: extrinsics first, then intrinsics.
 :::
 
@@ -145,7 +145,7 @@ The intrinsic stage stacks $2KL$ rows from equations (10.1) and (10.2) into $\Ph
 # Remarks
 
 - The intrinsic step solves $2KL$ linear equations in $N + K$ unknowns ($N$ Taylor coefficients plus $K$ depths). The paper's real-data calibration used three images.
-- The polynomial degree $N$ controls model capacity. The increment-and-stop heuristic (start at $N = 2$, raise until mean reprojection error stops decreasing); the paper's simulation uses $N = 4$.
+- The polynomial degree $N$ controls model capacity. $N$ is chosen by the increment-and-stop rule (start at $N = 2$, raise until mean reprojection error stops decreasing); the paper's simulation uses $N = 4$.
 - The model assumes a single effective viewpoint; the paper chooses the polynomial $f$ to absorb misalignment between the mirror (or lens) focus and the camera optical centre and to hold approximately for near-central sensors. $a_1 = 0$ follows from $df/d\rho|_{\rho=0} = 0$ for standard mirror and fisheye models.
 - The algorithm does not recover pixel skew or non-unit aspect ratio in the linear phase — $A$ is initialised to the identity and refined only by Levenberg–Marquardt. Taking $A = I$ is reasonable because the eccentricity of the external boundary of the image is usually close to 0.
 - Compared with Kannala–Brandt: see [When to choose Kannala–Brandt over Scaramuzza](/atlas/kannala-brandt-model#when-to-choose-kannalabrandt-over-scaramuzza) on the Kannala–Brandt page, which hosts the comparison per the same-year, broader-scope tiebreaker.

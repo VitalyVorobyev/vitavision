@@ -72,7 +72,7 @@ The objective is non-convex and Levenberg-Marquardt converges only to a local mi
 
 # Where it appears
 
-Bundle adjustment — in the restricted form of joint camera-parameter refinement over a fixed 3-D pattern — is, in full or restricted form, the final refinement step of the classical calibration pipelines below.
+Bundle adjustment over a fixed 3-D pattern is, in full or restricted form, the final refinement step of the classical calibration pipelines below.
 
 - [zhang-planar-calibration](/atlas/zhang-planar-calibration) — the nonlinear Levenberg-Marquardt refinement is the bundle-adjustment stage: all intrinsics, both distortion coefficients, and all per-view extrinsics refined jointly by minimising the total reprojection error, seeded by the closed-form IAC solve.
 - [tsai-versatile-calibration](/atlas/tsai-versatile-calibration) — stage 2 is a restricted bundle adjustment: with rotation and the lateral translation fixed from the linear stage, only focal length, depth translation, and one distortion coefficient are refined.

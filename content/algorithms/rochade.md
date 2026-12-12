@@ -160,7 +160,7 @@ The cone filter $c$ is convolved with $I$ before `refine_saddle` runs; `solve_6x
 
 - The quadratic fit alone is $O(r c (2 \kappa + 1)^2)$ per image: it is solved in closed form for each of $r c$ corners, excluding the cone filtering.
 - Detection requires the full pattern to be present. Partial visibility, occlusion, or inner corners falling outside $\Omega$ fail step 8 because the inner-corner count no longer matches $r c$. Outer margin squares may extend past the image border, since dead-end pruning is skipped at the border.
-- Parameter dependence is local: $\tau$ sets the spatial scale of the edge-vs-flat decision; the $60\%$ threshold was set heuristically on the authors' test data; $\alpha$ collapses saddle multiplets produced by centreline imperfections at X-junctions; $\gamma$ must be at least $\kappa$, otherwise the fit window contains constant regions the quadratic cannot represent. The paper uses $\gamma = \kappa$ throughout ($\kappa = 2$ px at $176 \times 144$, $5$ px at $752 \times 480$ and above).
+- Parameter dependence is local: $\tau$ sets the spatial scale of the edge-vs-flat decision; the $60\%$ threshold was set heuristically on the authors' test data; $\alpha$ collapses saddle multiplets produced by centreline imperfections at X-junctions; $\gamma$ must be at least $\kappa$, otherwise the fit window contains constant regions the quadratic cannot represent. In its §3.1 experiments the paper uses $\gamma = \kappa$ ($\kappa = 2$ px at $176 \times 144$; $5$ px at $752 \times 480$ and $1280 \times 1024$).
 - The cone kernel is used instead of a Gaussian because convolution of step-function checkerboards with a sectionally linear kernel produces sectionally defined bivariate quadratics, a surface amenable to quadratic fitting.
 - ROCHADE's accuracy advantage over OpenCV is largest at low resolution and strong distortion; on the high-resolution, low-distortion IDS setup the measurement error is almost identical for ROCHADE and OpenCV.
 - Dead-end pruning plus rethinning in step 6 eliminates degree-$3$ artefacts induced by short centreline spurs; without it, every spur branch contributes a spurious saddle at its root.
@@ -176,7 +176,7 @@ The cone filter $c$ is convolved with $I$ before `refine_saddle` runs; `solve_6x
 | Blur strategy | not evaluated in the paper (centreline + cone-quadratic refinement) | scale-pyramid + blur-aware edge validation |
 | Per-image cost | one pass through the centreline pipeline | $L$ passes through the X-corner detector + edge validation |
 | Subpixel accuracy | high (cone-quadratic) | high (mean-shift in intensity image) |
-| Extreme-pose regime | strong (Mesa 91/103 vs OpenCV 8/103) | not assessed in the sources |
+| Extreme-pose regime | strong (Mesa 91/103 vs OpenCV 8/103) | no pose-specific result reported |
 
 Choose ROCHADE when the pattern dimensions are known and the full pattern is visible in a low-resolution or strongly distorted image, where the paper reports it outperforming OpenCV. Choose Pyramidal when corner sizes vary widely across a single image (close-range plus long-range targets), when the pipeline must work across extreme blur regimes (fast-moving scenes, motion blur), or when per-corner pyramid-level metadata is useful downstream (autofocus diagnostics, per-corner uncertainty estimates).
 

@@ -99,8 +99,9 @@ Levenberg-Marquardt minimization of total squared reprojection error
 $\sum_{j=1}^N\sum_{i=1}^M d(m_j^i, \hat m_j^i)^2$ (Eq. 18).
 
 Because circular control-point centroids are not the projections of the
-true circle centers under a nonlinear lens model, the paper adds a
-**centroid-correction** step (§IV-B): it numerically integrates the modeled
+true circle centers under a nonlinear lens model, the paper applies a
+**centroid correction** (§IV-B), which replaces $\hat m$ inside the Eq. 18
+cost rather than being a separate step: it numerically integrates the modeled
 projection over the interior of each physical circle (parameterized in
 polar form $X(\rho,\alpha)$) to compute the true expected centroid
 $\hat m$ (Eq. 19), rather than projecting the nominal circle center — a
@@ -153,7 +154,7 @@ without it).
 - Without the centroid-correction step (Eq. 19), circular-marker calibration
   is systematically biased: simulated RMS distance between naive (uncorrected)
   and corrected centroids was 0.45px — "significantly larger" than the
-  reported real-data RMS residuals (Table III: 0.089–0.146px), i.e. skipping
+  reported real-data RMS residuals (Table III, Watec camera: 0.089–0.146px), i.e. skipping
   centroid correction would dominate the total error budget (§V-C).
 
 # Numerical sensitivity
@@ -241,7 +242,7 @@ Bullets per public-page section:
   wide-angle, and fish-eye lenses (up to and beyond 180° FOV) from planar
   calibration pattern views (§I, §II).
 - Algorithm: odd-power polynomial radial model $r(\theta)$ (Eq. 6)
-  generalizing pinhole/stereographic/equidistant/equisolid-angle/orthogonal
+  approximating pinhole/stereographic/equidistant/equisolid-angle/orthogonal
   projections (Eqs. 1-5); optional 14-parameter asymmetric distortion
   (Eqs. 8-9); 4-step Zhang-style calibration with circular-marker centroid
   correction (Eqs. 17-19); first-order backward-model approximation

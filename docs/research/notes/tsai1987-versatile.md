@@ -16,7 +16,7 @@ relevant_atlas_pages: [zhang-planar-calibration, tsai-lenz-handeye, kumar-genera
 
 **Outputs.** Extrinsic rotation $R \in SO(3)$ (parametrised as yaw $\theta$, pitch $\phi$, roll $\psi$) and translation $T = (T_x, T_y, T_z)$ from world to camera frame; intrinsic parameters: effective focal length $f$, first-order radial distortion coefficient $\kappa_1$ (and optionally $\kappa_2$), and image-scale uncertainty factor $s_x$.
 
-**Accuracy reported.** Monoview single-plane (Type II measure, radius of ambiguity zone): average 0.7 mil, maximum 1.3 mil (1 mil = 0.001 inch). Monoview multiplane multiview (Type I measure, absolute 3D triangulation): $x$, $y$ average 0.4 mil, depth average 0.6 mil, max 1.8 mil — the paper states about one part in 4000 average 3D accuracy (§II-F i); 1 part in 2000 is the design criterion (§I-A).
+**Accuracy reported.** Monoview single-plane (Type II measure, radius of ambiguity zone): average 0.7 mil, maximum 1.3 mil (1 mil = 0.001 inch). Monoview multiplane multiview (Type I measure, absolute 3D triangulation): $x$ average 0.4 mil, $y$ average 0.3 mil, depth average 0.6 mil, max 1.8 mil — the paper states about one part in 4000 average 3D accuracy (§II-F i); §I-A states the aim as "one part in a few thousand of the working range"; 1 part in 2000 is the figure reported for the NBS/DLT method (§I-B).
 
 # Core idea
 

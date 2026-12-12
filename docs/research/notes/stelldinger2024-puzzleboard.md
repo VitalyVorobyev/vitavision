@@ -18,7 +18,7 @@ relevant_atlas_pages: [puzzleboard]
 
 **Guarantees.**
 - **Uniqueness**: every $3 \times 3$ window of 4-ary codes is unique on the master pattern. Proof: two equal $3 \times 3$ windows force equal $A$- and $B$-windows, hence equal indices modulo $(3, 167)$ and $(167, 3)$, hence equal indices modulo $\mathrm{lcm}(3, 167) = 501$.
-- **Error correction**: bit values repeat every 3 rows and every 3 columns. After majority voting across visible repetitions, **up to ~40% (401 of 1002) of the bits after majority voting can be wrong** and the position still decodes correctly. The minimum Hamming distance between the correct alignment and any wrong alignment is 804 of 1002 bits.
+- **Error correction**: bit values repeat every 3 rows and every 3 columns. After majority voting across visible repetitions, **for a sufficiently large board, up to ~40% (401 of 1002) of the bits after majority voting can be wrong** and the position still decodes correctly. The minimum Hamming distance between the correct alignment and any wrong alignment is 804 of 1002 bits.
 - **Geometric placement**: the bit-encoding circle of diameter $L/3$ at each edge midpoint is sized so that under any pinhole-camera projection where the next checkerboard square is in front of the camera, the projected edge midpoint lies inside the imaged circle (paper §3, Figure 4 proof). This makes bit reading a single grayscale comparison at a known subpixel location.
 
 # Core idea
@@ -39,7 +39,7 @@ Three coordinated design choices:
 
    per axis, one factor map gives the position modulo 167 and the other modulo 3; the bracket term selects which 167-block the position lies in.
 
-The detection pipeline before decoding (§4): Hessian saddle response → centrosymmetric pre-filter → subpixel grayscale-centroid refinement on the 3×3 of non-negative $s$ values → 9-nearest-neighbour graph with Hessian-eigenvector-based direct/diagonal disambiguation → Kruskal MSF on edges weighted by length × endpoint response → bit read at edge midpoints → majority voting → cross-correlation decoding.
+The detection pipeline before decoding (§4): Hessian saddle response → centrosymmetric pre-filter → subpixel grayscale-centroid refinement on the 3×3 of non-negative $s$ values → 9-nearest-neighbour graph with Hessian-eigenvector-based direct/diagonal disambiguation → Kruskal MSF on edges weighted by (length, response) → bit read at edge midpoints → majority voting → cross-correlation decoding.
 
 # Assumptions
 
@@ -67,8 +67,8 @@ The detection pipeline before decoding (§4): Hessian saddle response → centro
 
 - **Hessian-component computation.** First and second-order Gaussian-smoothed derivatives. The smoothing scale is not specified in the paper; presumably implementation-dependent (the BoofCV-like reference uses small Gaussians). Aliasing in the second derivative at low resolution is the dominant noise source — Gaussian smoothing with $\sigma \sim 1$ pixel is a typical compromise.
 - **The $k = 1$ trace penalty.** The paper makes this the default. $k = 1$ means $-\det(H) - (f_{xx}+f_{yy})^2 = -\det(H) - \mathrm{tr}(H)^2$. Since $\mathrm{tr}(H) = \lambda_1 + \lambda_2$ and $\det(H) = \lambda_1 \lambda_2$, the response at a perfect saddle ($\lambda_1 = -\lambda_2 = a$) is $a^2 - 0 = a^2$, which is the maximum possible signal. At a perfect blob ($\lambda_1 = \lambda_2 = a$), the response is $-a^2 - 4a^2 = -5a^2 < 0$ — strongly suppressed. The choice $k = 1$ produces a clean rejection of blob responses; smaller $k$ admits more blob false positives.
-- **Centroid refinement on a $3 \times 3$ neighborhood.** Refines integer pixel locations to sub-pixel using only non-negative response values. The paper notes this is "a good compromise between precision and algorithmic complexity." Higher-precision alternatives (polynomial saddle fit à la ROCHADE, mean-shift à la pyramidal-blur-aware-xcorner) are listed in §4.1 as drop-in replacements; the paper does not benchmark them.
-- **Sorting cost in Kruskal.** Edge weights are sorted before MSF construction; this is the dominant near-linear cost in the corner count.
+- **Centroid refinement on a $3 \times 3$ neighborhood.** Refines integer pixel locations to sub-pixel using only non-negative response values. The paper notes this is "a good compromise between precision and algorithmic complexity." Higher-precision alternatives (mean-shift à la pyramidal-blur-aware-xcorner) are listed in §4.1 as drop-in replacements; the paper does not benchmark them.
+- **Sorting cost in Kruskal.** Edge weights are sorted before MSF construction.
 - **Cross-correlation at sizes $3 \times 167$ and $167 \times 3$.** Eight cross-correlations per detected sub-pattern (each pattern direction × four rotations of each factor map).
 - **Modulo arithmetic for position decoding.** $u = x_A + 167 \cdot [(x_A - x_B) \bmod 3]$ — exact integer arithmetic; no precision concerns. Implementation must use `rem_euclid` (or equivalent) to handle the case $x_A < x_B$ correctly; naive `%` in C semantics produces negative residues.
 - **Bit thresholding at edge midpoint.** The bit value is the sign of $I(\text{midpoint}) - \tfrac{1}{2}(I(c_1) + I(c_2))$ — i.e. compare the midpoint grayscale against the average of the two endpoint grayscales. The threshold is *local* — no global threshold needed. Quantisation of pixel intensities introduces no problem at typical 8-bit depth.

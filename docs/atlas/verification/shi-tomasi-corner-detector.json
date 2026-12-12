@@ -1,0 +1,379 @@
+{
+  "slug": "shi-tomasi-corner-detector",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "8b1fbe2958a36febfabd5d6dc860c8616eb10726e91b1a34d78a6985dc82ba5b",
+  "sources": [
+    {
+      "id": "shi-tomasi1994-features",
+      "cacheFile": "docs/papers/.cache/shi-tomasi1994-features.txt",
+      "cacheHash": "e8bc40e60ed5fe899ee30ac13e981c81ee28fe0a9a3cba8dee5534769d45562f"
+    },
+    {
+      "id": "shi-tomasi1994-features",
+      "cacheFile": "docs/papers/.cache/shi-tomasi1994-features.pdf",
+      "cacheHash": "644976855e1176f73d0b96a6684e80d8260b80cb8119b841b474a8057e368e6b"
+    },
+    {
+      "id": "harris1988-corner",
+      "cacheFile": "docs/papers/.cache/harris1988-corner.txt",
+      "cacheHash": "ef1cdbe8a7203e5ddf0e76c9ef41a632b302b6ca63ef5c0b8ec2fa8baa72b599"
+    },
+    {
+      "id": "harris1988-corner",
+      "cacheFile": "docs/papers/.cache/harris1988-corner.pdf",
+      "cacheHash": "bcb99d041482940429b81fe7fa832670dc94099fb4eb8f9dad481b9b62842b0b"
+    },
+    {
+      "id": "lowe2004-sift",
+      "cacheFile": "docs/papers/.cache/lowe2004-sift.txt",
+      "cacheHash": "3deffd466c5bb52ce8544fc405c1533b95e3a0dcca4f7d7b8a43dc3ff79f64ad"
+    },
+    {
+      "id": "lowe2004-sift",
+      "cacheFile": "docs/papers/.cache/lowe2004-sift.pdf",
+      "cacheHash": "1353e3b23429c20b5245094f3d2132dc48a867c0c90263e12b2aabcf316b5184"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 12,
+    "derived": 9,
+    "mismatch": 5,
+    "not-in-source": 4,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Scores each pixel by the smaller eigenvalue of the gradient structure tensor M; returns integer pixel locations where that eigenvalue exceeds a threshold, derived from a feature-tracking quality criterion.",
+      "sourceQuote": "we accept a window if",
+      "sourceLocator": "§4 Texturedness, eq. (8)",
+      "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "M = Σ w(u,v) [I_x², I_xI_y; I_xI_y, I_y²], with entries A = I_x²⊗w, B = I_y²⊗w, C = (I_xI_y)⊗w",
+      "sourceQuote": "where the 2x2 symmetric matrix M is",
+      "sourceLocator": "Harris 1988, Auto-correlation detector (A = X^2 (x) w, B = Y^2 (x) w, C = (XY) (x) w)",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "tr(M) = A + B = λ₁ + λ₂ and det(M) = AB − C² = λ₁λ₂",
+      "sourceQuote": "Tr(M) = a + P = A+B",
+      "sourceLocator": "Harris 1988, Corner/Edge Response Function",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "R = λ₂ = min(λ₁, λ₂)",
+      "sourceQuote": "we accept a window if",
+      "sourceLocator": "§4, eq. (8): min(lambda1, lambda2) > lambda",
+      "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Discard pixels with R(x,y) ≤ τ.",
+      "sourceQuote": "we accept a window if",
+      "sourceLocator": "§4, eq. (8)",
+      "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "No free sensitivity parameter analogous to Harris's k",
+      "sourceQuote": "R = Det - k Tr 2",
+      "sourceLocator": "Harris 1988, Corner/Edge Response Function",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "the threshold τ has a direct interpretation as a tracking-quality bound derived from the linear displacement system (equation (8) of the paper)",
+      "sourceQuote": "ment implies that both eigenvalues of Z must be large,",
+      "sourceLocator": "§4, eq. (8)",
+      "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "SIFT detects scale-space extrema in a DoG pyramid and bundles a 128-D descriptor; keypoint (x, y, σ, θ); bundled 128-D L2-normalised vector; scale-invariant by construction",
+      "sourceQuote": "4x4x8 = 128 element feature vector for each",
+      "sourceLocator": "Lowe 2004 §6.1; normalisation: 'the vector is normalized to unit length.'; §3 DoG extrema; abstract 'invariant to image scale and rotation'",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "SIFT per-detection cost: full DoG pyramid, sub-pixel refinement, orientation histogram, descriptor; threshold: DoG contrast threshold + Hessian-ratio edge test",
+      "sourceQuote": "use a value of r = 10",
+      "sourceLocator": "Lowe 2004 §4 (|D(x^)| < 0.03 contrast test, Taylor-expansion sub-pixel fit), §4.1 (Tr(H)^2/Det(H) edge test), §5 (orientation histogram)",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Choose Shi-Tomasi when (1) scale is controlled by the application — KLT tracking is the canonical use case (Shi-Tomasi corners are the highest-quality features for the linear displacement model the paper derives)",
+      "sourceQuote": "the selection criterion is optimal by construction.",
+      "sourceLocator": "§4 Texturedness",
+      "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "J. Shi, C. Tomasi. Good Features to Track. IEEE CVPR, 1994.",
+      "sourceQuote": "(CVPR94) Seattle, June 1994",
+      "sourceLocator": "title header",
+      "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "C. Harris, M. J. Stephens. A Combined Corner and Edge Detector. Alvey Vision Conference, 1988.",
+      "sourceQuote": "A COMBINED CORNER AND EDGE DETECTOR",
+      "sourceLocator": "title",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c003",
+      "claim": "Uses the same structure tensor M as Harris, but replaces the Harris response with R = min(λ₁, λ₂).",
+      "sourceQuote": "R = Det - k Tr 2",
+      "sourceLocator": "Harris 1988, Corner/Edge Response Function",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "Harris M = [A C; C B] with A = X^2*w etc.; Shi-Tomasi Z = integral of [gx^2 gxgy; gxgy gy^2] w dx (§3, eq. 6/7) with w = 1 or Gaussian-like. Same matrix when w is Gaussian; response differs (Det - k Tr^2 vs min eigenvalue). Correct. Note that Shi-Tomasi does not cite Harris; the identity is the page's own comparison."
+    },
+    {
+      "id": "c004",
+      "claim": "The response is the smaller eigenvalue of the gradient structure tensor — the quantity that directly bounds the worst-conditioned direction of local intensity variation.",
+      "sourceQuote": "E(x,y) = (x,y)M(x,y) T",
+      "sourceLocator": "Harris 1988, Auto-correlation detector",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "min over unit shifts of (x,y)M(x,y)^T equals lambda_min by the Rayleigh quotient, so the smallest eigenvalue is the minimum windowed intensity change over directions. Correct."
+    },
+    {
+      "id": "c011",
+      "claim": "λ₁,₂ = ½(tr(M) ± √(tr(M)² − 4 det(M))), so R = ½(tr(M) − √(tr(M)² − 4 det(M)))",
+      "sourceQuote": "Tr(M) = a + P = A+B",
+      "sourceLocator": "Harris 1988, Corner/Edge Response Function",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "Roots of lambda^2 - tr*lambda + det = 0; with tr = l1+l2, det = l1*l2, the discriminant is (l1-l2)^2 and the minus root is min(l1,l2). Step 4 expands tr = A+B, det = AB - C^2 consistently. Correct."
+    },
+    {
+      "id": "c015",
+      "claim": "Rust shi_tomasi_response: products Ixx, Iyy, Ixy; Gaussian-blur to a, b, c; trace = a+b, det = a*b − c*c, disc = max(trace² − 4det, 0).sqrt(); returns 0.5*(trace − disc)",
+      "sourceQuote": "Tr(M) = a + P = A+B",
+      "sourceLocator": "Harris 1988, Corner/Edge Response Function",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "Traced: zips compute elementwise Ix^2, Iy^2, IxIy; blurs give A, B, C; per pixel computes 0.5*(tr - sqrt(tr^2 - 4det)) = min eigenvalue, matching step 4 and the R definition. Consistent with page equations (Gaussian window assumed, see c007)."
+    },
+    {
+      "id": "c016",
+      "claim": "the discriminant tr(M)² − 4det(M) = (λ₁ − λ₂)² is non-negative by construction",
+      "sourceQuote": "Tr(M) = a + P = A+B",
+      "sourceLocator": "Harris 1988",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "(l1+l2)^2 - 4 l1 l2 = (l1-l2)^2 >= 0. Equivalently (A-B)^2 + 4C^2 >= 0. Correct."
+    },
+    {
+      "id": "c017",
+      "claim": "Complexity: O(|Ω|) per scale — gradient computation, three convolutions, and a fixed scalar arithmetic pass per pixel. Identical to Harris.",
+      "sourceQuote": "explicit eigenvalue decomposition of M, thus",
+      "sourceLocator": "Harris 1988, Corner/Edge Response Function",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "Neither paper states complexity. With a fixed-size window the three convolutions and per-pixel arithmetic are linear in pixel count; same pipeline as Harris. Correct for fixed sigma (O(|Omega| * kernel size) strictly)."
+    },
+    {
+      "id": "c018",
+      "claim": "The closed form for min(λ₁, λ₂) avoids explicit eigendecomposition; the only extra cost over Harris is one square root per pixel.",
+      "sourceQuote": "explicit eigenvalue decomposition of M, thus",
+      "sourceLocator": "Harris 1988, Corner/Edge Response Function",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "Harris R = Det - k Tr^2 uses tr and det only; the Shi-Tomasi closed form adds one sqrt per pixel. Correct."
+    },
+    {
+      "id": "c019",
+      "claim": "The response is rotation-invariant: R is a function of tr(M) and det(M), both of which are rotation-invariant quantities.",
+      "sourceQuote": "grounds of rotational invariance. It is attractive to use",
+      "sourceLocator": "Harris 1988, Corner/Edge Response Function",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "Harris requires R to depend on eigenvalues alone on grounds of rotational invariance; min eigenvalue is such a function. Holds for an isotropic (circular Gaussian) window; a square uniform window (paper's w = 1 case) is only approximately rotation invariant."
+    },
+    {
+      "id": "c023",
+      "claim": "Compared with Harris: ... on the Harris page, which hosts the comparison per the older-paper-hosts rule.",
+      "sourceQuote": "R = Det - k Tr 2",
+      "sourceLocator": "Harris 1988 (Alvey 1988) vs Shi-Tomasi CVPR 1994",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "1988 < 1994, so Harris is the older paper and hosts under the Atlas tiebreaker. Correct. (Page has no relations[] entry; the compared_with edge, if any, is authored on the Harris page.)"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c002",
+      "claim": "The threshold then encodes a feature-tracking quality criterion derived in §3 of the paper.",
+      "location": "frontmatter sources.notes; also # Goal, Procedure step 5",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "4 Texturedness",
+      "sourceLocator": "§4 Texturedness (eq. 8); §3 is 'Computing Image Motion'",
+      "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": true,
+      "note": "Page cites §3 three times (notes, Goal, step 5). In the cached CVPR paper §3 'Computing Image Motion' derives the linear systems (5)-(7); the min-eigenvalue acceptance criterion, the noise/conditioning argument and the aperture-problem discussion are in §4 'Texturedness'.",
+      "proposedFix": "Replace '§3' with '§4' in the notes, Goal and Procedure step 5 (optionally: 'derived in §4 from system (7) of §3').",
+      "resolution": null
+    },
+    {
+      "id": "c005",
+      "claim": "The acceptance threshold τ is not a heuristic: it is derived in §3 of the paper from the condition that the linear system governing feature displacement must be both above the noise level and well-conditioned for reliable tracking.",
+      "location": "# Goal",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "matrix Z of the system must be both above the image",
+      "sourceLocator": "§4 Texturedness, text before and after eq. (8)",
+      "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": true,
+      "note": "The source derives the *form* of the criterion (min eigenvalue above noise, conditioning then follows because the greater eigenvalue is bounded by maximum pixel value), but the threshold value itself is described as 'a predefined threshold' immediately after eq. (8); the cached CVPR paper gives no derivation or setting rule for its value. 'Not a heuristic' overstates. Section is §4, not §3 (see c002).",
+      "proposedFix": "Say: 'The form of the acceptance test — min eigenvalue above a threshold — is derived in §4 from the requirement that system (7) be above the noise level and well-conditioned; the threshold value itself is user-set ('a predefined threshold').'",
+      "resolution": null
+    },
+    {
+      "id": "c006",
+      "claim": "Let I_x, I_y denote the image derivatives ... approximated by central differences or Sobel operators.",
+      "location": "# Algorithm, first paragraph; Procedure step 1",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": null,
+      "note": "Shi-Tomasi gives no gradient discretisation. Harris (reference) uses the (-1,0,1) central difference; Sobel appears in no listed source.",
+      "proposedFix": "Attribute as implementation convention ('e.g. central differences as in Harris, or Sobel') or drop 'Sobel'.",
+      "resolution": null
+    },
+    {
+      "id": "c007",
+      "claim": "Let w(u, v) denote a Gaussian window with standard deviation σ: w(u,v) = exp(-(u²+v²)/(2σ²)).",
+      "location": "# Algorithm, window definition",
+      "verdict": "mismatch",
+      "category": "equation",
+      "sourceQuote": "Alternatively, w could be a Gaussian-like function to",
+      "sourceLocator": "§3, after eq. (3)",
+      "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": true,
+      "note": "The Gaussian formula itself matches Harris ('window, for example a Gaussian:', exp -(u^2+v^2)/2sigma^2). But the page presents it as the Shi-Tomasi window; the primary source says 'In the simplest case, w(x) = 1' and a Gaussian-like w only as an alternative. The page omits the uniform-window case that the paper names first (its §7 experiments use 25x25 windows).",
+      "proposedFix": "State that w is a weighting over the feature window — uniform (w = 1) in the simplest case or Gaussian-like (as in Harris) — and keep the Gaussian formula as one choice.",
+      "resolution": null
+    },
+    {
+      "id": "c013",
+      "claim": "a small λ₂ implies an aperture problem in at least one direction, preventing reliable displacement estimation (§3 of the paper).",
+      "location": "Procedure step 5",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "tion (the aperture problem): for instance, only the ver-",
+      "sourceLocator": "§4 Texturedness",
+      "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": true,
+      "note": "Content matches (§4: 'A large and a small eigenvalue correspond to a unidirectional texture pattern'), but the aperture-problem discussion is in §4, not §3.",
+      "proposedFix": "Change '(§3 of the paper)' to '(§4 of the paper)'.",
+      "resolution": null
+    },
+    {
+      "id": "c014",
+      "claim": "Apply non-maximum suppression: retain only pixels whose R value is an 8-way local maximum.",
+      "location": "Procedure step 6",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": null,
+      "note": "Shi-Tomasi has no NMS step; its §7 experiment instead imposes that no two feature windows overlap in the first frame ('no two feature windows can overlap in the'). The 8-way local maximum rule is Harris's ('selected as a nominated corner pixel if its response is an 8-'), not the Shi-Tomasi paper's.",
+      "proposedFix": "Label the 8-way NMS as an implementation convention borrowed from Harris, and mention that the paper itself selects non-overlapping windows.",
+      "resolution": null
+    },
+    {
+      "id": "c020",
+      "claim": "The detector is not scale-invariant. Response peaks at the scale of the integration window σ. Multi-scale detection requires running the detector on a Gaussian image pyramid.",
+      "location": "# Remarks bullet 4",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": null,
+      "note": "Lowe states this for Harris and for corner detectors generally ('large gradients in all directions at a predetermined scale'; 'The Harris corner detector is very sensitive to changes in image scale'), not for Shi-Tomasi; Shi-Tomasi never discusses scale. Plausible by the same argument, but 'response peaks at the scale of sigma' and the pyramid remedy are not stated in any listed source.",
+      "proposedFix": "Keep as page reasoning but anchor it ('like Harris, which Lowe 2004 notes is sensitive to scale change') or trim the 'response peaks at sigma' clause.",
+      "resolution": null
+    },
+    {
+      "id": "c026",
+      "claim": "Threshold meaning (Shi-Tomasi): minimum-eigenvalue value, transfers across exposures; Choose Shi-Tomasi when (2) the exposure-portable threshold matters more than scale invariance",
+      "location": "## When to choose Shi-Tomasi over SIFT, table row 5 and decision bullet (2)",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "increase of image contrast by a factor of p will increase a",
+      "sourceLocator": "Harris 1988, Auto-correlation detector (eigenvalues scale by p^2)",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "Page says the min-eigenvalue threshold transfers across exposures. The eigenvalues of M scale with the square of image contrast (Harris states this explicitly for the same matrix), so a fixed tau does not transfer across exposure/contrast changes. No listed source claims exposure portability. By contrast Lowe's contrast threshold assumes pixel values normalised to [0,1] and its descriptor is contrast-normalised, so the comparison is inverted if anything.",
+      "proposedFix": "Replace 'transfers across exposures' with 'absolute minimum-eigenvalue value; scales with contrast squared, so tau must be re-tuned per exposure (or set relative to the image maximum)'; drop decision reason (2).",
+      "resolution": null
+    },
+    {
+      "id": "c028",
+      "claim": "Choose Shi-Tomasi when ... (3) downstream code does its own descriptor ...; Choose SIFT when (1) images differ in scale ... (2) single-step detect-and-describe ... (3) the matching task is wide-baseline rather than frame-to-frame tracking.",
+      "location": "## When to choose Shi-Tomasi over SIFT, decision paragraphs",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": null,
+      "note": "Each reason follows from properties stated in the two papers (Lowe: scale invariance, bundled descriptor; Shi-Tomasi: frame-to-frame tracking), but neither paper compares Shi-Tomasi with SIFT; the decision guidance is the page's synthesis, not a tested comparison.",
+      "proposedFix": "Acceptable as editorial guidance; avoid phrasing that implies an empirical comparison.",
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The paper insists that a window passing the texturedness test can still be a bad feature (depth-discontinuity intersections, occlusions, glossy highlights) and that selection must be paired with affine dissimilarity monitoring during tracking. The page calls Shi-Tomasi corners 'the highest-quality features' for tracking without this caveat.",
+      "location": "# Remarks or the 'When to choose' decision paragraph",
+      "sourceQuote": "A feature with a high texture content, as",
+      "sourceLocator": "§5 Dissimilarity (also §1: 'even a region rich in texture can be poor')",
+      "sourceId": "shi-tomasi1994-features",
+      "proposedFix": "Add a Remarks bullet: the eigenvalue test guarantees trackability under the translation model only; features straddling depth discontinuities or occlusions pass it, and the paper detects them by monitoring affine dissimilarity.",
+      "resolution": null
+    },
+    {
+      "id": "o002",
+      "description": "The criterion is a per-window test for the pure-translation tracker (system (7), Zd = e), evaluated on a fixed feature window W; the paper's selection used non-overlapping windows rather than pixel NMS. The page presents a per-pixel detector pipeline as the paper's algorithm.",
+      "location": "# Algorithm / Procedure",
+      "sourceQuote": "no two feature windows can overlap in the",
+      "sourceLocator": "§7 Monitoring Features",
+      "sourceId": "shi-tomasi1994-features",
+      "proposedFix": "One sentence in # Algorithm: the paper evaluates Z over the tracking window and selects non-overlapping windows; the dense per-pixel response with NMS is the common implementation.",
+      "resolution": null
+    }
+  ],
+  "runNote": "batch 4, first pass"
+}

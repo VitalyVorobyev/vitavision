@@ -1,0 +1,436 @@
+{
+  "slug": "horn-schunck",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "3d7c5dc6a5152c1caa611a3b428c3fe1ea38bf5953bc2155a782e789baead6d4",
+  "sources": [
+    {
+      "id": "horn1981-horn-schunck",
+      "cacheFile": "docs/papers/.cache/horn1981-horn-schunck.txt",
+      "cacheHash": "38509a9d6a3bda1dab3ec8774294c85341c1395f378ed0f9b21b2958ac79a705"
+    },
+    {
+      "id": "horn1981-horn-schunck",
+      "cacheFile": "docs/papers/.cache/horn1981-horn-schunck.pdf",
+      "cacheHash": "57247c3fc5d7c2c64910edda7f3e43be86d9ff4d147a43c1b205e77299024cd5"
+    },
+    {
+      "id": "lucas1981-lucas-kanade",
+      "cacheFile": "docs/papers/.cache/lucas1981-lucas-kanade.txt",
+      "cacheHash": "59f24d06590b1872efb46a3aecf676ba515ca45ec570dac63ba0b0aefec6f153"
+    },
+    {
+      "id": "lucas1981-lucas-kanade",
+      "cacheFile": "docs/papers/.cache/lucas1981-lucas-kanade.pdf",
+      "cacheHash": "70ca6efd798d95ed4387683ea577c3a0aaab692332ffad4ccc87a487d3987fb7"
+    },
+    {
+      "id": "black1996-robust",
+      "cacheFile": "docs/papers/.cache/black1996-robust.txt",
+      "cacheHash": "f58bd59044105f104c90692a9e6ba379044a3e96111afae9d346d2ca24bf7366"
+    },
+    {
+      "id": "black1996-robust",
+      "cacheFile": "docs/papers/.cache/black1996-robust.pdf",
+      "cacheHash": "aa807725358fd1cdf4457fa5ebe0ae46e761b2b5090a55f6422d679a6513bb5a"
+    },
+    {
+      "id": "teed2020-raft",
+      "cacheFile": null,
+      "cacheHash": null,
+      "reason": "no cache file present (expected docs/papers/.cache/teed2020-raft.txt, docs/papers/.cache/teed2020-raft.html, docs/papers/.cache/teed2020-raft.pdf); missing_cache: related source for the RAFT remark; no txt/html/pdf cached"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 24,
+    "derived": 2,
+    "mismatch": 5,
+    "not-in-source": 5,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Dense optical flow ... solved by per-pixel Gauss-Seidel relaxation.",
+      "sourceQuote": "Iterative methods, such as the Gauss-Seidel",
+      "sourceLocator": "§12 Iterative Solution, p.193",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "E_x u + E_y v + E_t = 0",
+      "sourceQuote": "Exu + Eyv + E, = 0,",
+      "sourceLocator": "§4 Constraints, p.187 (confirmed on the PDF page)",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "\\nabla^2 u \\approx K(\\bar u - u), K = 3, where K = 3 corresponds to the weighted 3x3 stencil with unit grid spacing",
+      "sourceQuote": "The proportionality factor K equals 3 if the average is computed as shown",
+      "sourceLocator": "§8, p.190",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "u^{n+1} = \\bar u^n - E_x(E_x \\bar u^n + E_y \\bar v^n + E_t)/(\\alpha^2 + E_x^2 + E_y^2), and likewise for v; obtained by substituting the discrete Laplacian into the Euler-Lagrange equations",
+      "sourceQuote": "Un+l = u -n - Ex[Exiin+ Eybn+ E l ] / ( a 2+ E: + E:)",
+      "sourceLocator": "§12, p.193 (confirmed on the PDF page)",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "The aperture problem — one brightness-constancy equation, two unknowns per pixel",
+      "sourceQuote": "velocity field at each image point has two components while the change in",
+      "sourceLocator": "§1 Introduction, p.186",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "The smoothness prior ... propagating boundary velocity information across uniform regions through iterated local averaging",
+      "sourceQuote": "Velocity information is thus filled in",
+      "sourceLocator": "§13 Filling In Uniform Regions, p.193-194",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Sampled on a square spatial grid with uniform time steps; output in units of picture cells per frame interval",
+      "sourceQuote": "Here the unit of length is the grid spacing interval in each image frame and the",
+      "sourceLocator": "§7, p.190 (square grid: §6, p.189)",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Estimate E_x, E_y, E_t ... as the average of four first differences along the four parallel edges of the 2x2x2 spatiotemporal cube",
+      "sourceQuote": "estimated from the average of first differences along four parallel edges of the cube",
+      "sourceLocator": "§7 and Fig. 2 caption, p.189-190",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Initialise u^0 = v^0 = 0 at every pixel.",
+      "sourceQuote": "Initially the estimates of flow velocity are zero.",
+      "sourceLocator": "§17 Results, p.196",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Weighted 3x3 local average; cardinal neighbours weight 1/6, diagonal neighbours weight 1/12",
+      "sourceQuote": "the values at neighboring points. Shown here are suitable weights by which values can be",
+      "sourceLocator": "§8 equations and Fig. 3, p.190-191 (PDF: ū = 1/6{4 cardinals} + 1/12{4 diagonals})",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Convergence: 32 iterations to ~10% error at 32x32, 1% noise (§17).",
+      "sourceQuote": "Few changes occur after 32 iterations when the velocity vectors have",
+      "sourceLocator": "§17 Results, p.196 (32x32 and ~1% noise: §16, p.195)",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "total iteration count must exceed the diameter of the largest uniform region in pixels",
+      "sourceQuote": "number of picture cells across the largest region that must be filled in.",
+      "sourceLocator": "§13, p.194",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "the paper recommends setting [α²] comparable to the expected noise in E_x² + E_y²",
+      "sourceQuote": "parameter should be roughly equal to the expected noise in the estimate of",
+      "sourceLocator": "§10, p.192",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Low α² preserves gradients but destabilises uniform regions",
+      "sourceQuote": "the brightness gradient is small, preventing haphazard adjustments to the",
+      "sourceLocator": "§10, p.192",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Global smoothness over-regularises flow at occlusion boundaries; the worst errors occur there",
+      "sourceQuote": "values shows that the worst errors occur on the occluding boundary. These",
+      "sourceLocator": "§17, p.197-198 (also §5: smoothness 'likely to have difficulties with occluding edges')",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Brightness constancy fails under illumination changes, specular reflection, and non-Lambertian shading",
+      "sourceQuote": "velocity characteristic of the virtual image, not the surface in which light is",
+      "sourceLocator": "§2-3, p.186",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "coarse-to-fine Gaussian pyramids extend the operating range",
+      "sourceQuote": "suggests that we adopt a coarse-fine strategy",
+      "sourceLocator": "LK 1981 §3, p.676",
+      "sourceId": "lucas1981-lucas-kanade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "The Jacobi update structure is parallel-safe: each pixel's new estimate depends only on the previous iteration's local averages, not on the same pixel's previous value.",
+      "sourceQuote": "the new estimates at a particular point d o not",
+      "sourceLocator": "§12, p.193",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Replacing the quadratic terms with redescending M-estimators (Lorentzian or Geman-McClure) yields a piecewise-smooth robust variant that tolerates motion discontinuities and brightness-constancy outliers",
+      "sourceQuote": "Two examples are the Geman—McClure and",
+      "sourceLocator": "Black & Anandan 1996 §3, p.84 (Figs. 8c-d); eq. (14) robust data and smoothness terms",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "without an explicit line-process layer",
+      "sourceQuote": "of a binary line process to that of an analog outlier process",
+      "sourceLocator": "Black & Anandan 1996 §1, p.76; §4 (robust ρ ↔ analog line processes)",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Robustifying the smoothness term alone is insufficient — the data term must also be robust.",
+      "sourceQuote": "Adding a robust smoothness term (for example by",
+      "sourceLocator": "Black & Anandan 1996 §6.1, Table 1",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Rust hs_iteration / local_avg: one Horn-Schunck iteration; local average with clamped neighbour indices at the border",
+      "sourceQuote": "copy velocities from adjacent points further in.",
+      "sourceLocator": "§12, p.193",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "relation extended_by black-anandan-robust-flow (confidence high); caution: \"Robust M-estimator extension of the quadratic data and smoothness terms; non-convex but more tolerant of outliers and motion discontinuities.\"",
+      "sourceQuote": "squares formulation (Horn and Schunck {27]) results in",
+      "sourceLocator": "Black & Anandan 1996 §2.2.1 (Figs. 5-6), eq. (8) membrane model [27], eq. (14), §4.1 ('tion that is nonconvex')",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "B. K. P. Horn, B. G. Schunck. Determining Optical Flow. Artificial Intelligence 17 (1–3), 1981.",
+      "sourceQuote": "Determining Optical Flow",
+      "sourceLocator": "title page, p.185 (footer: 'Artificial Intelligence 17 (1981) 185-203')",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c006",
+      "claim": "K = 3 for the 1/6 (cardinal), 1/12 (diagonal) stencil",
+      "sourceQuote": "the values at neighboring points. Shown here are suitable weights by which values can be",
+      "sourceLocator": "Fig. 3 caption and weights 1/6, 1/12, p.191",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true,
+      "note": "Check with u = x² at the origin: ū − u = (1+1)/6 + 4·(1/12) = 2/3, and ∇²u = 2, so K = 2/(2/3) = 3. Correct."
+    },
+    {
+      "id": "c017",
+      "claim": "Per-iteration cost is O(NM) on an N x M image",
+      "sourceQuote": "Un+l = u -n - Ex[Exiin+ Eybn+ E l ] / ( a 2+ E: + E:)",
+      "sourceLocator": "§12, p.193",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true,
+      "note": "Each pixel's update uses a fixed 8-neighbour average and a constant number of arithmetic operations, so one sweep is O(NM). Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c003",
+      "claim": "\\mathcal{E}^2 = \\iint (\\alpha^2 \\mathcal{E}_b^2 + \\mathcal{E}_s^2) dx dy",
+      "location": "# Algorithm, definition Variational energy; frontmatter notes (§9)",
+      "verdict": "mismatch",
+      "category": "equation",
+      "sourceQuote": "E:u + EXEyv= a2V2u- ExEl,",
+      "sourceLocator": "§9 Minimization, p.191 (PDF: E^2 = ∬(α^2 E_c^2 + E_b^2) dx dy; Euler-Lagrange E_x^2 u + E_xE_y v = α^2∇^2u − E_xE_t)",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true,
+      "note": "The page puts α² on the brightness (data) term. The paper puts α² on the smoothness term: 𝓔² = ∬(α²𝓔_c² + 𝓔_b²). That is also why α² multiplies the Laplacian in the Euler-Lagrange equations. The page's energy contradicts its own update, whose denominator α² + E_x² + E_y² only follows from α² weighting smoothness. With α² on the data term, the update would come out with 1/α² terms.",
+      "proposedFix": "\\mathcal{E}^2 = \\iint (\\alpha^2 \\mathcal{E}_s^2 + \\mathcal{E}_b^2)\\,dx\\,dy in both the body and the frontmatter notes.",
+      "resolution": null
+    },
+    {
+      "id": "c004",
+      "claim": "\\mathcal{E}_s = \\|\\nabla u\\|^2 + \\|\\nabla v\\|^2 (used squared as \\mathcal{E}_s^2 in the energy)",
+      "location": "# Algorithm, definition Variational energy; frontmatter notes",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "and the measure of the departure from smoothness in the velocity flow,",
+      "sourceLocator": "§9, p.191 (PDF: 𝓔_c² = (∂u/∂x)² + (∂u/∂y)² + (∂v/∂x)² + (∂v/∂y)²)",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true,
+      "note": "The source defines the squared smoothness measure 𝓔_c² as the sum of the squared flow partials. The page defines 𝓔_s as that sum and then squares it in the integrand, which makes the penalty quartic in the gradients.",
+      "proposedFix": "Define \\mathcal{E}_s^2 = \\|\\nabla u\\|^2 + \\|\\nabla v\\|^2 (or drop the square in the integrand).",
+      "resolution": null
+    },
+    {
+      "id": "c014",
+      "claim": "At image boundary pixels, copy velocities from the adjacent interior pixel to enforce zero normal derivative.",
+      "location": "## Procedure step 5; frontmatter notes (\"edge pixels copy from interior (§12)\")",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "copy velocities from adjacent points further in.",
+      "sourceLocator": "§12, p.193",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true,
+      "note": "In the paper, the copy fills in the stencil points that lie outside the image when the local average is computed ('some of the points needed to compute the local average of velocity lie outside the image'). The boundary pixels keep their own updated estimates. The page's step overwrites the boundary pixels' estimates with interior values, which is a different scheme. The Rust local_avg clamp follows the paper's version; step 5 does not.",
+      "proposedFix": "Step 5: 'When computing ū, v̄ at the image edge, stencil points outside the image take the velocity of the adjacent point further in (zero normal derivative).' Update the frontmatter notes to match.",
+      "resolution": null
+    },
+    {
+      "id": "c015",
+      "claim": "Repeat steps 3–5 until the maximum per-pixel change falls below the tolerance or the iteration count reaches N.",
+      "location": "## Procedure step 6 (and input 'convergence tolerance')",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": null,
+      "note": "The paper gives no change-tolerance stopping rule. It only says the iteration count should exceed the number of picture cells across the largest region to be filled in (§13), or one iteration per time step (§15).",
+      "proposedFix": "Present the tolerance test as an implementation convention, or replace it with the paper's iteration-count guidance.",
+      "resolution": null
+    },
+    {
+      "id": "c021",
+      "claim": "high α² over-smooths discontinuities",
+      "location": "# Remarks bullet 2",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": null,
+      "note": "Neither HS nor Black-Anandan ties over-smoothing to large α². Black-Anandan attributes over-smoothing at motion boundaries to the quadratic (least-squares) smoothness term itself.",
+      "proposedFix": "Cite a source or soften to 'larger α² gives smoother fields'.",
+      "resolution": null
+    },
+    {
+      "id": "c023",
+      "claim": "[the worst errors] shrink with image resolution but are never eliminated",
+      "location": "# Remarks bullet 3",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "expect that the relative number of points at which the estimated flow is",
+      "sourceLocator": "§17, p.199",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true,
+      "note": "The source says the fraction of points with seriously wrong flow decreases as resolution gets finer, because the boundaries are one-dimensional. It does not say the errors themselves shrink. 'Never eliminated' is not stated.",
+      "proposedFix": "'...the worst errors occur there; because boundaries are one-dimensional, the fraction of badly estimated pixels decreases as resolution increases.'",
+      "resolution": null
+    },
+    {
+      "id": "c025",
+      "claim": "the failure is silent — incorrect E_t produces systematically wrong flow without any signal of error",
+      "location": "# Remarks bullet 4",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": null,
+      "note": "No listed source makes this claim. Black-Anandan's point is that the robust formulation does detect such violations as outliers, which is consistent but is a different statement.",
+      "proposedFix": "Remove, or cite a source.",
+      "resolution": null
+    },
+    {
+      "id": "c026",
+      "claim": "The linearised brightness constraint is valid only for sub-pixel to approximately 1-pixel inter-frame displacement",
+      "location": "# Remarks bullet 5",
+      "verdict": "not-in-source",
+      "category": "constant",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": null,
+      "note": "HS derives the constraint by Taylor expansion (Appendix A) but states no displacement bound. Its only related remark is that the worst errors in the vortex/sink tests occur 'where velocities are found which are much larger than one picture cell per time step' (§17). LK gives a bound for its own method in terms of half a wavelength, not pixels.",
+      "proposedFix": "Soften to 'small (about a pixel or less) inter-frame displacement', citing the HS §17 observation, or remove the specific range.",
+      "resolution": null
+    },
+    {
+      "id": "c032",
+      "claim": "RAFT is a learned alternative that keeps this algorithm's single-flow-field, iteratively-refined structure but replaces the analytic data term and gradient-descent step with a learned update operator querying an all-pairs correlation volume.",
+      "location": "# Remarks bullet 8",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "teed2020-raft",
+      "quoteVerified": null,
+      "note": "The teed2020-raft cache is MISSING (no txt/html/pdf), so this cannot be checked. Also, HS's update is a Jacobi relaxation of the Euler-Lagrange equations, not 'gradient descent'. Whether RAFT describes it that way needs the RAFT source.",
+      "proposedFix": "Fetch teed2020-raft (bun run papers:fetch teed2020-raft) and re-verify.",
+      "resolution": null
+    },
+    {
+      "id": "c034",
+      "claim": "Python hs_iteration computes the 3x3 weighted average with np.roll",
+      "location": "# Implementation, Python snippet",
+      "verdict": "mismatch",
+      "category": "code",
+      "sourceQuote": "The natural boundary conditions for the variational problem turns out to be",
+      "sourceLocator": "§12, p.193",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true,
+      "note": "np.roll wraps around, so edge pixels average with the opposite edge of the image (periodic boundary). The paper uses a zero normal derivative, copying values from adjacent points further in. This contradicts both procedure step 5 and the Rust snippet. Weights and the update formula are otherwise correct.",
+      "proposedFix": "Compute the averages on np.pad(u, 1, mode='edge') slices (or scipy.ndimage.convolve with mode='nearest') instead of np.roll.",
+      "resolution": null
+    },
+    {
+      "id": "c035",
+      "claim": "relation parallel_foundation_with lucas-kanade (confidence high); caution: \"Dense variational vs sparse local LSQ — co-founded optical flow in 1981; pick by problem (dense flow field vs sparse displacement of features).\"",
+      "location": "frontmatter relations[0]",
+      "verdict": "not-in-source",
+      "category": "relation",
+      "sourceQuote": "Lucas and Kanade [34] 4.10° 9.58° 35.1",
+      "sourceLocator": "Black & Anandan 1996 Table 2 (HS: density 100%; LK: density 35.1%); §2.1 eq. (3)-(4)",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true,
+      "note": "Neither primary source positions the other method: HS does not cite LK, and LK 1981 presents itself as an image registration technique for stereo, mentioning 'motion analysis' only as an application. So 'co-founded optical flow' is not supported by the cited sources. The related source Black-Anandan treats the two as alternative gradient-based flow techniques: the local LK constraint reduces to the HS constraint as the region shrinks to a point, and Table 2 benchmarks them side by side (HS 100% density vs LK 35.1%). That supports a peer practitioner choice (compared_with) and the dense-vs-sparse caution, not a 'founded the field together' lineage. The 'pick by problem' wording of the caution is itself compared_with semantics.",
+      "proposedFix": "Change to compared_with, confidence medium; reword the caution to 'Dense global variational vs local least-squares; pick by need for a dense field vs reliable estimates at textured points'. Or keep parallel_foundation_with at medium with a source that frames both as founding optical-flow methods.",
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The method needs brightness patterns that are differentiable and adequately sampled. The paper restricts itself to smoothly varying reflectance without discontinuities, and warns that brightness fluctuations that are too rapid corrupt the derivative estimates through undersampling and aliasing. It also notes the solution is accurate only where the gradient is not too small and varies in direction. The page's Remarks cover uniform regions and displacement size but not the aliasing/texture condition on which the 2x2x2 derivative estimates depend.",
+      "location": "# Remarks (next to the brightness-constancy / displacement bullets)",
+      "sourceQuote": "violent fluctuations in brightness on the other hand are not desirable since the",
+      "sourceLocator": "§14 Tightness of Constraint, p.194 (also §3, p.186-187)",
+      "sourceId": "horn1981-horn-schunck",
+      "proposedFix": "Add: 'Derivative estimates assume smooth, adequately sampled brightness; high-frequency texture aliases and corrupts E_x, E_y, E_t (§14).'",
+      "resolution": null
+    }
+  ],
+  "runNote": "batch 4, first pass"
+}

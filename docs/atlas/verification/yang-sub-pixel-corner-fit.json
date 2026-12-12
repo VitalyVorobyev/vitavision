@@ -1,0 +1,516 @@
+{
+  "slug": "yang-sub-pixel-corner-fit",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "66801afcbf41015d7c4ce06fa01cae73a9d6340fade7d0599c1adcf1a284469b",
+  "sources": [
+    {
+      "id": "yang2018-sub-pixel",
+      "cacheFile": "docs/papers/.cache/yang2018-sub-pixel.txt",
+      "cacheHash": "1840c810b58f64df2b91a4cde9291ab7677f4fe059723e93a0ab5ccc0dcba21f"
+    },
+    {
+      "id": "yang2018-sub-pixel",
+      "cacheFile": "docs/papers/.cache/yang2018-sub-pixel.pdf",
+      "cacheHash": "9563ec620af99f4d2ece692ba4f53eb44ef434b03b574c64c04dc097be079c49"
+    },
+    {
+      "id": "zhang2000-flexible",
+      "cacheFile": "docs/papers/.cache/zhang2000-flexible.txt",
+      "cacheHash": "35ee089e8ae8ddf1c1fbec3a8a68d1984e58c4ec7e7e683c65b24567a6fc5b2d"
+    },
+    {
+      "id": "zhang2000-flexible",
+      "cacheFile": "docs/papers/.cache/zhang2000-flexible.pdf",
+      "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba"
+    },
+    {
+      "id": "lepetit2009-epnp",
+      "cacheFile": "docs/papers/.cache/lepetit2009-epnp.txt",
+      "cacheHash": "85294a7dc84624268d884a5fe6d2a4bca82865dba92ae43336829cab4570b9e7"
+    },
+    {
+      "id": "lepetit2009-epnp",
+      "cacheFile": "docs/papers/.cache/lepetit2009-epnp.pdf",
+      "cacheHash": "5bdd02357c9a65b9b90566335b7279991ecd23fdd82a2aa37e5ef48638d11d4e"
+    },
+    {
+      "id": "placht2014-rochade",
+      "cacheFile": "docs/papers/.cache/placht2014-rochade.txt",
+      "cacheHash": "a1bf62904951c87cafa8ea60716e1c087ef6c444ab24783f0e966027f83535ae"
+    },
+    {
+      "id": "placht2014-rochade",
+      "cacheFile": "docs/papers/.cache/placht2014-rochade.pdf",
+      "cacheHash": "e728d43008d9cd5b07e0e0e51c623aee72e20151c7a0d4d5d630de981a5c8b56"
+    },
+    {
+      "id": "harris1988-corner",
+      "cacheFile": "docs/papers/.cache/harris1988-corner.txt",
+      "cacheHash": "ef1cdbe8a7203e5ddf0e76c9ef41a632b302b6ca63ef5c0b8ec2fa8baa72b599"
+    },
+    {
+      "id": "harris1988-corner",
+      "cacheFile": "docs/papers/.cache/harris1988-corner.pdf",
+      "cacheHash": "bcb99d041482940429b81fe7fa832670dc94099fb4eb8f9dad481b9b62842b0b"
+    },
+    {
+      "id": "chen2005-xcorner",
+      "cacheFile": "docs/papers/.cache/chen2005-xcorner.txt",
+      "cacheHash": "2e985f84ad6e05f3e34e509627101a74bb38489fa16b1e988e538d9e82d2c425"
+    },
+    {
+      "id": "chen2005-xcorner",
+      "cacheFile": "docs/papers/.cache/chen2005-xcorner.pdf",
+      "cacheHash": "12641c186ea88b528629954a495ef276d2a63fc3c0f11cc86312b6440a96e158"
+    },
+    {
+      "id": "geiger2012-automatic",
+      "cacheFile": "docs/papers/.cache/geiger2012-automatic.txt",
+      "cacheHash": "f8fea160596dcabf8346265d26257be935c4934c7dd4d8711583e06ef4c101e2"
+    },
+    {
+      "id": "geiger2012-automatic",
+      "cacheFile": "docs/papers/.cache/geiger2012-automatic.pdf",
+      "cacheHash": "f7a360e85217c16a9cd2def85298ee61515f87768d47dda590180c7f6212ea0e"
+    },
+    {
+      "id": "abeles2021-pyramidal",
+      "cacheFile": "docs/papers/.cache/abeles2021-pyramidal.txt",
+      "cacheHash": "391e084826cfb212a2c8daebf890138d043597f7fc144404d6ddfac49648813e"
+    },
+    {
+      "id": "abeles2021-pyramidal",
+      "cacheFile": "docs/papers/.cache/abeles2021-pyramidal.html",
+      "cacheHash": "504a447ab88e2e8ef4ce2d0d9f9f53be2cf7ebffebe796ab4e422bf025464e57"
+    },
+    {
+      "id": "abeles2021-pyramidal",
+      "cacheFile": "docs/papers/.cache/abeles2021-pyramidal.pdf",
+      "cacheHash": "828b2333421935e6a65f1396207c13c401a8c38b1ea1c6d5cbc5faf8a05e1b13"
+    },
+    {
+      "id": "duda2018-accurate",
+      "cacheFile": "docs/papers/.cache/duda2018-accurate.txt",
+      "cacheHash": "1940da37e8c90fae58bf891e24afc33852d1918429dbb446a86a1a08b2962546"
+    },
+    {
+      "id": "duda2018-accurate",
+      "cacheFile": "docs/papers/.cache/duda2018-accurate.pdf",
+      "cacheHash": "5fcb0624f67d4ed802433541c006180f81401524e2ee56861de3708ab2d407b7"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 19,
+    "derived": 3,
+    "mismatch": 8,
+    "not-in-source": 6,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Refine pixel-level chessboard corner positions to sub-pixel accuracy by nonlinear least-squares fitting a seven-parameter ideal blurred-corner model directly to the raw image patch, then reject unreliable corners via a boxplot-based fit-quality self-check before passing to PnP.",
+      "sourceQuote": "localization, and by performing a nonlinear fit to input image. A self-checking technique is also",
+      "sourceLocator": "Abstract",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "The method operates on raw image patches without prior filtering",
+      "sourceQuote": "corners; the methodology is based on polynomial fitting and without being dependent on",
+      "sourceLocator": "Sec. 3, opening paragraph (also Sec. 5 Summary)",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "The model encodes Gaussian optical blur and a linear photometric transform (C_s = λ C_f + κ, C_f = G_σ ∗ C_i)",
+      "sourceQuote": "Cs (u, v) = λCf (u, v) + κ,",
+      "sourceLocator": "Sec. 3.1, Eq. 4-5",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "C_i(u,v) = E(α,u,v)·E(β,u,v), which takes values ±1 in the four quadrants of the ROI",
+      "sourceQuote": "An ideally continuous chessboard image, with a gray value +1 in the white and −1 in the black",
+      "sourceLocator": "Sec. 3.1, Eq. 3",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Ideal model blurred by 2-D isotropic Gaussian kernel G_σ with standard deviation σ (σ = width of the Gaussian blur PSF)",
+      "sourceQuote": "approximated by a radio-symmetrical Gaussian kernel [26]. Similarly, Cf is modeled by convolving Ci",
+      "sourceLocator": "Sec. 3.1, Eq. 4",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Residuals ε_{i,j} = I_{i,j} − C_s(u_i, v_j; μ,υ,α,β,λ,κ,σ); objective min over the seven parameters of Σ ε²",
+      "sourceQuote": "argmin                                , with ε i,j = Cs (i + µ, j + υ) − R i + up , j + vp ,",
+      "sourceLocator": "Sec. 3.2, Eq. 7",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "The Gaussian convolution integral is separated by integration by parts; the cross-term remainder Δ(u,v) is estimated explicitly from θ1, θ2 and added back; θ1 = (β−α)/2, θ2 = (β+α)/2",
+      "sourceQuote": "anti-derivatives, it is approximately evaluated by separating the Gaussian kernel and using integration",
+      "sourceLocator": "Sec. 3.2, Eq. 8-9 (PDF p. 4)",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "erf(x) ≈ tanh(ρx) replaces the Gaussian error function",
+      "sourceQuote": "accuracy and efficiency. Alternatively, a low-cost approximation tanh(ρx) is used, and leads to an",
+      "sourceLocator": "Sec. 3.2, Fig. 3",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Initialise μ = υ = 0, σ = 1; α, β from upstream edge extraction; κ and λ from the mean gray levels of the local black and white patch regions",
+      "sourceQuote": "initialized to 0 and σ to 1. α and β are initialized based on edge extraction [28]. κ and λ are initialized",
+      "sourceLocator": "Sec. 3.2, last paragraph (PDF p. 4)",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Fit by Gauss–Newton (form the Gauss–Newton normal system on the seven parameters, iterate to convergence)",
+      "sourceQuote": "e.g., the Gauss–Newton method. Despite the fact that Equation (4) cannot be directly analyzed by",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "ROI radius r ≈ 14–15 px",
+      "sourceQuote": "using the gray values in the black and white areas close to cp . Generally, about 14 pixels are suitable",
+      "sourceLocator": "Sec. 3.2 (r ≈ 14); Sec. 4 (31 × 31 neighbourhood, r = 15)",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Smaller radii reduce fitting support; larger radii capture lens-distortion curvature that violates the locally-straight-edge assumption built into the model",
+      "sourceQuote": "re-defined by two curve functions for a suitable approximation of lens distortions.",
+      "sourceLocator": "Sec. 3.1 after Eq. 3; Sec. 3.2 (choice of r)",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "c_s = c_p − d, d = [μ, υ]^T",
+      "sourceQuote": "where µ and υ form a vector d from the ideal corner position to the center of Cs . It is evident",
+      "sourceLocator": "Sec. 3.2, Eq. 10 (PDF p. 5)",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "w_{m,n} = 1 if Ẽ_{m,n} ∈ [2.5Q1 − 1.5Q3, 2.5Q3 − 1.5Q1], 0 otherwise; quartiles over the full M×N board",
+      "sourceQuote": "2.5Q1 − 1.5Q3 2.5Q3 − 1.5Q",
+      "sourceLocator": "Sec. 3.3, Eq. 12 (PDF p. 6)",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "The downstream PnP cost is weighted by w_{m,n}, so corners failing the self-check do not influence pose estimation; Rodrigues parameters recommended (Eq. 15)",
+      "sourceQuote": "Considering wm,n as the penalty factor in association with the above estimator yields",
+      "sourceLocator": "Sec. 3.3, Eq. 15 and following sentence",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Pass (c_s, w_{m,n}) to the downstream PnP or planar-calibration solver as weighted correspondences",
+      "sourceQuote": "Considering wm,n as the penalty factor in association with the above estimator yields",
+      "sourceLocator": "Sec. 3.3, Eq. 15",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "code: s = σ·√2 and x = χ/s (erf argument χ/(√2σ))",
+      "sourceQuote": "anti-derivatives, it is approximately evaluated by separating the Gaussian kernel and using integration",
+      "sourceLocator": "Sec. 3.2, Eq. 8 (PDF p. 4: erf[χ(α,u,v)/(√2σ)])",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "The method is a refinement step requiring pixel-level corner positions c_p from an upstream coarse detector, and produces no result when c_p is missing or lies outside the ROI of the true corner.",
+      "sourceQuote": "a known corner position cp = [up , vp ] at pixel level, the ideal model, Cs , most similar to R (the highest",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "relation compared_with rochade (confidence high)",
+      "sourceQuote": "method with three references detailed in literatures [16,20,24]. In order to decrease the influence on",
+      "sourceLocator": "Sec. 4 opening; Sec. 2.3; ref. [24] = Placht et al., ROCHADE",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c018",
+      "claim": "Per-corner RMSE Ẽ_{m,n} = sqrt( (1/(2r+1)²) Σ ε²_{i,j} )",
+      "sourceQuote": "the  quality of model   fit. Let ´’E be similar to the root-mean-square error (RMSE), and expressed as",
+      "sourceLocator": "Sec. 3.3, Eq. 11 (PDF p. 5)",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true,
+      "note": "Eq. 11 on PDF p. 5: Ẽ = (1/(2r+1))·sqrt(Σ ε²). Since (1/(2r+1))·sqrt(S) = sqrt(S/(2r+1)²), the page's form is algebraically identical. Correct."
+    },
+    {
+      "id": "c027",
+      "claim": "code: sse sums squared residuals over the (2r+1)² ROI with u = col − r, v = row − r; corner_rmse = sqrt(sse / (2r+1)²) (Eq. 11)",
+      "sourceQuote": "the  quality of model   fit. Let ´’E be similar to the root-mean-square error (RMSE), and expressed as",
+      "sourceLocator": "Sec. 3.3, Eq. 11",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true,
+      "note": "Traced: indices −r..r centred on c_p, n = (2r+1)², sqrt(SSE/n) = Eq. 11. Correct given the model function (whose errors are c007, c024, c025)."
+    },
+    {
+      "id": "c028",
+      "claim": "Per-corner cost is O((2r+1)²·N_iter); each Gauss–Newton step solves a 7×7 normal system, independent of r; total cost linear in the number of corners",
+      "sourceQuote": "Finally, Equation (7) can be achieved using a linear optimization in iterations. µ and υ are",
+      "sourceLocator": "Sec. 3.2, Eq. 7",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true,
+      "note": "Seven unknowns → 7×7 normal matrix; forming JᵀJ costs O(49·(2r+1)²) per iteration and the solve is O(7³), independent of r; corners are fitted independently. Correct. The paper itself reports only wall-clock time (Table 4)."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c004",
+      "claim": "E(φ,u,v) = sgn((u−μ)cos φ + (v−υ) sin φ); α is 'the rotation angle of the first edge', β 'the rotation-plus-shear angle of the second edge'",
+      "location": "# Algorithm, symbol list and :::definition[Ideal corner model]",
+      "verdict": "mismatch",
+      "category": "equation",
+      "sourceQuote": "L : χ(ω, u, v) = u sin ω − v cos ω = 0, with{ω, u, v} ∈ R,",
+      "sourceLocator": "Sec. 3.1, Eq. 1-3 (PDF p. 3)",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true,
+      "note": "Paper: E(ω,u,v) = sgn(u sin ω − v cos ω), ω the inclination angle of the edge line; α, β are the inclination angles of the two edges with 0 ≤ α < π, α < β < π + α (Eq. 3). The page's cos/sin form makes φ the edge NORMAL angle (page E(φ) = paper E(φ+π/2)), so the page's α, β are offset by 90° from the paper's. The paper calls θ2=(β+α)/2 the rotation and θ1=(β−α)/2 the shear; α itself (= θ2 − θ1) is not 'the rotation angle'.",
+      "proposedFix": "Use the paper's form E(ω,u,v) = sgn(u sin ω − v cos ω) with ω the edge inclination; state 0 ≤ α < π, α < β < π+α; describe α, β as the inclination angles of the two edges, with θ2 the rotation and θ1 the shear.",
+      "resolution": null
+    },
+    {
+      "id": "c006",
+      "claim": "μ, υ denote the sub-pixel offset of the true corner from the pixel-level estimate; d = [μ, υ]^T is the displacement from the pixel-level estimate to the fitted corner centre",
+      "location": "# Goal; # Algorithm symbol list",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "where µ and υ form a vector d from the ideal corner position to the center of Cs . It is evident",
+      "sourceLocator": "Sec. 3.2, after Eq. 7",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true,
+      "note": "Paper: d points FROM the corner TO the ROI/model centre (hence c_s = c_p − d). The page states the opposite direction (from the pixel estimate to the corner), which would give c_s = c_p + d, contradicting the page's own c_s = c_p − d.",
+      "proposedFix": "Define d as the vector from the true (sub-pixel) corner to the pixel-level estimate c_p (the ROI centre), so that c_s = c_p − d.",
+      "resolution": null
+    },
+    {
+      "id": "c007",
+      "claim": "Model shift (u − μ), (v − υ) in E (and in the code's x1, x2) together with c_s = c_p − d",
+      "location": ":::definition[Ideal corner model]; :::definition[Sub-pixel corner and self-check]; # Implementation model_intensity",
+      "verdict": "mismatch",
+      "category": "equation",
+      "sourceQuote": "argmin                                , with ε i,j = Cs (i + µ, j + υ) − R i + up , j + vp ,",
+      "sourceLocator": "Sec. 3.2, Eq. 7 and Eq. 10",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true,
+      "note": "Paper evaluates the model at (i + μ, j + υ), placing the model corner at ROI offset (−μ, −υ), so c_s = c_p − d (Eq. 10) is consistent. The page's model uses (u − μ, v − υ), placing the fitted corner at ROI offset (+μ, +υ); with the page's own model the refined corner is c_p + d, so applying c_s = c_p − d gives a corner mirrored about c_p (error 2d). The code inherits this sign.",
+      "proposedFix": "Either evaluate the model at (u + μ, v + υ) as in Eq. 7 and keep c_s = c_p − d, or keep (u − μ) and write c_s = c_p + d; make the code agree.",
+      "resolution": null
+    },
+    {
+      "id": "c012",
+      "claim": "ρ ≈ 1.1 (for 8-bit images); RHO = 1.1 in the code",
+      "location": "# Algorithm symbol list; :::definition[Closed-form surrogate]; frontmatter notes; code const RHO",
+      "verdict": "not-in-source",
+      "category": "constant",
+      "sourceQuote": null,
+      "sourceLocator": "Sec. 3.2, Fig. 3 caption (PDF p. 5)",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": null,
+      "note": "The paper never states which ρ it uses: Fig. 3 only plots ρ = 1.0 (red), 1.1 (purple), 1.2 (green) and the text says 'by selecting a suitable value for the coefficient ρ'. In Fig. 3b the ρ = 1.2 curve has the smallest error; my computation of max|tanh(ρx) − erf(x)|: ρ=1.0 → 0.081, 1.1 → 0.044, 1.2 → 0.020. The 8-bit mention in the paper is motivation for an accuracy/efficiency balance, not a condition tied to a ρ value.",
+      "proposedFix": "Say the paper selects ρ empirically (Fig. 3 compares 1.0/1.1/1.2) without stating the value used; drop 'ρ ≈ 1.1 for 8-bit images', or attribute 1.1 explicitly as an implementation choice.",
+      "resolution": null
+    },
+    {
+      "id": "c020",
+      "claim": "The interval is the adjusted boxplot fence of Hubert and Vandervieren — wider than the standard 1.5·IQR fence — to accommodate skewed residual distributions.",
+      "location": ":::definition[Sub-pixel corner and self-check], last paragraph",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "Q1 - 1.5 × IQR                                                 Q3 + 1.5 × IQR",
+      "sourceLocator": "Sec. 3.3, Fig. 4 and Eq. 12 (PDF p. 6)",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true,
+      "note": "Algebra: 2.5Q1 − 1.5Q3 = Q1 − 1.5(Q3 − Q1) and 2.5Q3 − 1.5Q1 = Q3 + 1.5(Q3 − Q1), i.e. exactly the standard Tukey 1.5·IQR fence, which is what the paper's Fig. 4 draws. It is not wider and contains no skewness (medcouple) adjustment. Hubert & Vandervieren [29] is cited only in the sentence preferring a boxplot to the '3-sigma rule [29]'. The paper's rationale is that the boxplot needs no prior knowledge of the distribution, not skewness.",
+      "proposedFix": "State that the interval equals the standard Tukey fence [Q1 − 1.5·IQR, Q3 + 1.5·IQR], chosen over the 3σ rule because it relies on quantiles rather than an assumed distribution.",
+      "resolution": null
+    },
+    {
+      "id": "c021",
+      "claim": "The boxplot self-check uses the Hubert–Vandervieren adjusted fence, which is wider than the standard 1.5·IQR fence; this accommodates skewed residual distributions arising under non-uniform illumination without rejecting valid corners unnecessarily.",
+      "location": "# Remarks bullet 5",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "for perspective-n-point, boxplot analysis is more appropriate than conventional means, e.g.,",
+      "sourceLocator": "Sec. 3.3 (PDF p. 6)",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true,
+      "note": "Same error as c020. The paper also says the opposite about illumination: the RMSE metric is 'remarkable when there is a great deal of light pollution (or imbalanced illumination)', i.e. imbalanced illumination is what the self-check is meant to flag, not something the fence is widened to tolerate.",
+      "proposedFix": "Replace with: the self-check uses the standard 1.5·IQR boxplot fence on the board's RMSE values; it flags corners whose fit is degraded, e.g. by light pollution or imbalanced illumination.",
+      "resolution": null
+    },
+    {
+      "id": "c024",
+      "claim": "code: model_intensity computes x1, x2 along θ1 = (β−α)/2 and θ2 = (β+α)/2 and returns λ·tanh(ρx1)·tanh(ρx2) + κ",
+      "location": "# Implementation, model_intensity",
+      "verdict": "mismatch",
+      "category": "code",
+      "sourceQuote": "where ∆(u, v) is the integral remainder term, erf(x) denotes the Gaussian error function, and θ 1 and θ 2",
+      "sourceLocator": "Sec. 3.2, Eq. 8-9 (PDF p. 4)",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true,
+      "note": "Eq. 8's product term uses χ(α,u,v) and χ(β,u,v), the two edge angles; θ1 (shear) and θ2 (rotation) appear only inside Δ (Eq. 9). The code puts θ1 and θ2 in place of α and β. Simulated: for an axis-aligned corner (α=0, β=π/2), θ1 = θ2 = π/4, so x1 = x2 and the code model is tanh² ≥ 0 over the whole ROI (range [0, 1]), with no saddle; the paper's main term ranges ±0.998 with alternating quadrant signs. The snippet cannot fit a chessboard corner.",
+      "proposedFix": "Use the edge angles: x1 = χ(α, u+μ, v+υ)/(√2σ), x2 = χ(β, u+μ, v+υ)/(√2σ) with χ(ω,u,v) = u sin ω − v cos ω.",
+      "resolution": null
+    },
+    {
+      "id": "c025",
+      "claim": "Procedure step 3 / Implementation: C_s is evaluated with the tanh surrogate 'with remainder Δ(u,v) compensated via θ1, θ2'; the code is 'the closed-form surrogate model evaluator' and 'the fit's only paper-specific element'",
+      "location": "## Procedure step 3; # Implementation (prose and model_intensity)",
+      "verdict": "mismatch",
+      "category": "code",
+      "sourceQuote": "where ∆(u, v) is the integral remainder term, erf(x) denotes the Gaussian error function, and θ 1 and θ 2",
+      "sourceLocator": "Sec. 3.2, Eq. 8-9",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true,
+      "note": "model_intensity has no Δ(u,v) term at all, so it is not the Eq. 8-9 surrogate the page describes (Fig. 2 shows Δ is non-negligible for θ1 < 45°).",
+      "proposedFix": "Add Δ(u,v) per Eq. 9 (with erf → tanh(ρ·)) to cf, or label the snippet as the product term only, without Δ.",
+      "resolution": null
+    },
+    {
+      "id": "c029",
+      "claim": "The tanh(ρx) approximation introduces a closed-form error that is small for ρ ≈ 1.1 on 8-bit images; the explicit remainder Δ(u,v) tightens the surrogate further. The constant ρ requires re-tuning for inputs with dynamic range other than 8 bits.",
+      "location": "# Remarks bullet 3",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": "Sec. 3.2, Fig. 2-3",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": null,
+      "note": "The paper gives no ρ value tied to 8 bits and no statement that ρ depends on bit depth (ρ scales the erf argument, which is independent of intensity range). Δ compensates the kernel-separation remainder (Eq. 8-9, Fig. 2), not the tanh error. Max |tanh(1.1x) − erf(x)| = 0.044 of the ±1 range, about 5.6 gray levels for λ = 127, not obviously 'small'.",
+      "proposedFix": "Remove the bit-depth claims; say Δ compensates the separation remainder and the tanh substitution adds a separate, ρ-dependent error (Fig. 3b).",
+      "resolution": null
+    },
+    {
+      "id": "c030",
+      "claim": "...eliminating the noise floor introduced by preprocessing steps such as cone or Gaussian filtering used by polynomial-saddle approaches.",
+      "location": "# Remarks bullet 4",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": null,
+      "note": "The paper says polynomial approaches 'require a filtered version of the input image for polynomial fitting, because their corner models are not accurate enough for direct processing' (cone filter for Placht [24], low-pass for Lucchese [21]). It does not claim the filtering introduces a noise floor.",
+      "proposedFix": "Rephrase: polynomial-saddle methods (Lucchese, ROCHADE) need a low-pass/cone-filtered image because their quadratic model is not accurate enough on raw data; Yang's model fits raw intensities.",
+      "resolution": null
+    },
+    {
+      "id": "c032",
+      "claim": "Convergence assumes the upstream initialisation of α, β from edge extraction is accurate enough to be in the basin of the true minimum; quality of the angle initialisation directly affects the final fit.",
+      "location": "# Remarks bullet 7",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": null,
+      "note": "The paper only states that α and β are initialised by edge extraction [28]; it does not analyse convergence basins or sensitivity to angle initialisation. Plausible general LSQ remark, unsupported by the source.",
+      "proposedFix": "Mark as a general property of local nonlinear least squares, or remove.",
+      "resolution": null
+    },
+    {
+      "id": "c034",
+      "claim": "relation compared_with geiger-chessboard-detector (confidence high)",
+      "location": "frontmatter relations[1]",
+      "verdict": "not-in-source",
+      "category": "relation",
+      "sourceQuote": null,
+      "sourceLocator": "Yang 2018 references; Geiger 2012 Sec. III-B",
+      "sourceId": "geiger2012-automatic",
+      "quoteVerified": null,
+      "note": "Yang does not cite or test Geiger; Geiger (2012) predates Yang. Geiger's refinement is gradient-orthogonality (Eq. 2, 11×11 neighbourhood), which belongs to Yang's Sec. 2.1 'image gradient' category (Sroba, Bok), but no cached source compares the two methods. High confidence is not earned.",
+      "proposedFix": "Drop the relation, or downgrade to confidence: low with a caution that no source compares them directly.",
+      "resolution": null
+    },
+    {
+      "id": "c035",
+      "claim": "relation compared_with pyramidal-blur-aware-xcorner (confidence medium), caution: 'Pyramidal builds on ROCHADE; yang2018 fits a parametric saddle model — different mechanism'",
+      "location": "frontmatter relations[2]",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "ing mean-shift in the intensity image. Mean-shift implicitly",
+      "sourceLocator": "Abeles 2021 Sec. II-B; related work",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true,
+      "note": "Abeles does not cite Yang, and Yang predates it, so no source positions the pair. The caution is inaccurate: Abeles cites ROCHADE [20] only as prior work among saddle-point fitters and refines corners by mean-shift, which it contrasts with 'curve fitting approaches, which attempt to exactly fit all values'. It does not build on ROCHADE. Yang's model is a blurred two-edge (erf/tanh) corner model, not a 'saddle model'. The generic mean-shift vs curve-fitting contrast is the only basis for a peer comparison.",
+      "proposedFix": "Drop, or keep at confidence: low with caution 'Mean-shift refinement (Abeles) vs parametric blurred-corner fit (Yang); no source compares them directly'.",
+      "resolution": null
+    },
+    {
+      "id": "c036",
+      "claim": "relation compared_with duda-radon-corners (confidence medium)",
+      "location": "frontmatter relations[3]",
+      "verdict": "not-in-source",
+      "category": "relation",
+      "sourceQuote": null,
+      "sourceLocator": "Duda 2018 Sec. 1, 4; Yang 2018 Sec. 2, 4",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": null,
+      "note": "Neither paper cites the other (both 2018). Duda compares only against OpenCV/Förstner. Both target accurate sub-pixel chessboard corners under blur and noise, so a practitioner comparison is plausible but unsourced.",
+      "proposedFix": "Downgrade to confidence: low with a caution that no source compares them, or drop.",
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Sub-pixel corners from the fit cannot be used directly as PnP image points; they must first be corrected for lens distortion. The page's step 9 passes c_s straight to PnP or calibration.",
+      "location": "## Procedure step 9",
+      "sourceQuote": "3.2 cannot be directly taken as image points, which need to be corrected beforehand, due to lensSection  3.2",
+      "sourceLocator": "Sec. 3.3, after Eq. 15",
+      "sourceId": "yang2018-sub-pixel",
+      "proposedFix": "Add to step 9: 'after correcting c_s for lens distortion (the camera must be calibrated for the PnP step)'.",
+      "resolution": null
+    },
+    {
+      "id": "o002",
+      "description": "The weighted PnP self-check of Eq. 13-15 assumes a calibrated camera (known f_x, f_y, u_0, v_0). The page presents the weights as feeding 'PnP or planar-calibration' without stating this.",
+      "location": ":::definition[Sub-pixel corner and self-check] / Procedure step 9",
+      "sourceQuote": "Perspective-n-point is the problem of estimating a 3-D rotation r and a translation t of a calibrated",
+      "sourceLocator": "Sec. 3.3, Eq. 13",
+      "sourceId": "yang2018-sub-pixel",
+      "proposedFix": "State that Eq. 15 is a pose (PnP) estimator for a calibrated camera.",
+      "resolution": null
+    }
+  ],
+  "runNote": "batch 4, first pass"
+}

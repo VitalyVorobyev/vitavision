@@ -1,0 +1,563 @@
+{
+  "slug": "duda-radon-corners",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "7b82bb2794df51a5ac7b8d5d4c5eacbfee4b809c21dfd68f61f754c5ef700286",
+  "sources": [
+    {
+      "id": "duda2018-accurate",
+      "cacheFile": "docs/papers/.cache/duda2018-accurate.txt",
+      "cacheHash": "1940da37e8c90fae58bf891e24afc33852d1918429dbb446a86a1a08b2962546"
+    },
+    {
+      "id": "duda2018-accurate",
+      "cacheFile": "docs/papers/.cache/duda2018-accurate.pdf",
+      "cacheHash": "5fcb0624f67d4ed802433541c006180f81401524e2ee56861de3708ab2d407b7"
+    },
+    {
+      "id": "harris1988-corner",
+      "cacheFile": "docs/papers/.cache/harris1988-corner.txt",
+      "cacheHash": "ef1cdbe8a7203e5ddf0e76c9ef41a632b302b6ca63ef5c0b8ec2fa8baa72b599"
+    },
+    {
+      "id": "harris1988-corner",
+      "cacheFile": "docs/papers/.cache/harris1988-corner.pdf",
+      "cacheHash": "bcb99d041482940429b81fe7fa832670dc94099fb4eb8f9dad481b9b62842b0b"
+    },
+    {
+      "id": "rufli2008-blurred",
+      "cacheFile": "docs/papers/.cache/rufli2008-blurred.txt",
+      "cacheHash": "76ae0e8a3c18ec877ac4f756c7386994d9c63e27aa9b3819c1e2dd4f54c9b4b6"
+    },
+    {
+      "id": "rufli2008-blurred",
+      "cacheFile": "docs/papers/.cache/rufli2008-blurred.pdf",
+      "cacheHash": "c3bc550e99a53f2b2747fc49179ad5353910b6b5713ef6ffdec68eb2cfb1d1fb"
+    },
+    {
+      "id": "sinzinger2007-model-based",
+      "cacheFile": null,
+      "cacheHash": null,
+      "reason": "no cache file present (expected docs/papers/.cache/sinzinger2007-model-based.txt, docs/papers/.cache/sinzinger2007-model-based.pdf); missing_cache: Neither .txt nor .pdf is cached. The page makes no claim that depends on it beyond the bibliographic entry, which was checked against Duda-Frese ref [15]."
+    },
+    {
+      "id": "bennett2013-chess",
+      "cacheFile": "docs/papers/.cache/bennett2013-chess.txt",
+      "cacheHash": "60cd7f8fee2ef2c139cf857d4062bad209bcf3f43f65cef5700c4606421fe544"
+    },
+    {
+      "id": "bennett2013-chess",
+      "cacheFile": "docs/papers/.cache/bennett2013-chess.html",
+      "cacheHash": "a6c236a751150554c4a97dd2aa4049c6553c98859c990c32a5f405c266b8ad77"
+    },
+    {
+      "id": "bennett2013-chess",
+      "cacheFile": "docs/papers/.cache/bennett2013-chess.pdf",
+      "cacheHash": "5232a8c6d0923cb73a46b5d297307679832cc9a0b8abeffd99da65b0acf9f482"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 33,
+    "derived": 8,
+    "mismatch": 4,
+    "not-in-source": 6,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "the per-pixel response is the squared difference between the maximum and minimum directional line integrals over four discrete angles",
+      "sourceQuote": "Therefore max and min are approximated by considering only α ∈",
+      "sourceLocator": "§3, Eq. 2 and following paragraph (PDF p.4)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "§3 defines the per-angle line integral R_f^local[x,y,α] = Σ_{k=-m..m} f(x+k·cos α, y+k·sin α) and the detector response f_c = (max_α R − min_α R)²",
+      "sourceQuote": "R flocal [x, y, α] = ∑ f x + k cos(α), y + k sin(α)",
+      "sourceLocator": "§3, Eq. 2 (PDF p.4)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "§3.1 approximates each line integral by rotating the image by −α, applying a 1-D box blur of half-width m along the x-axis, and rotating back; with the four-angle approximation this reduces to two image rotations ({0, π/4}) and two blur orientations per rotation",
+      "sourceQuote": "the image is rotated counter wise, convoluted with two 1D kernels and",
+      "sourceLocator": "§3.1, Eq. 3 and procedure list (PDF p.4-5)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Post-processing: box smoothing of the response, thresholding + NMS, Gaussian peak fit for subpixel localisation.",
+      "sourceQuote": "Blur resulting response map with a k × k box filter to account for the discretization errors.",
+      "sourceLocator": "§3.1 procedure list (PDF p.5); Gaussian peak fit in §3 (p.3)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "baseline comparison is Förstner's subpixel operator (Eq. 1) with a 9×9 window and ≥20 iterations",
+      "sourceQuote": "line algorithm to 9x9 pixel using at least 20 iterations",
+      "sourceLocator": "§4.1 (PDF p.5); Eq. 1 in §2",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "superior to Förstner under Gaussian image noise (Fig. 5b, 7a)",
+      "sourceQuote": "holds only for noise free images and the performance under Gaussian noise would degenerate",
+      "sourceLocator": "§4.1, Fig. 5(b), Fig. 7(a) (PDF p.6-7)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "it is robust to image noise, low contrast, and moderate blur",
+      "sourceQuote": "contrast, image, noise and motion blur, because it is based on box filters suppressing noise,",
+      "sourceLocator": "§1 Introduction (PDF p.1); also Abstract",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "The response is built from 1-D line integrals rather than gradients",
+      "sourceQuote": "instead of gradient filters amplifying it.",
+      "sourceLocator": "§1 (PDF p.1)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "accuracy approaches 1/100 pixel on crisp inputs",
+      "sourceQuote": "is close to the theoretical limit of 100 of a pixel [11]",
+      "sourceLocator": "§5 (PDF p.9); §4.1 'achieves its optimum already for crisp input data'",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Let α ∈ [0, π) denote a ray angle.",
+      "sourceQuote": "as before and inflating the angle interval to [0, π[.",
+      "sourceLocator": "§3.1 procedure list (PDF p.5)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "𝒜 = {0, π/4, π/2, 3π/4} denote the discrete angle set",
+      "sourceQuote": "Therefore max and min are approximated by considering only α ∈",
+      "sourceLocator": "§3 (PDF p.4)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "R_f^local[x, y, α] = Σ_{k=-m}^{m} I(x + k cos α, y + k sin α)",
+      "sourceQuote": "R flocal [x, y, α] = ∑ f x + k cos(α), y + k sin(α)",
+      "sourceLocator": "§3, Eq. 2 (PDF p.4)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "f_c[x, y] = [max_{α∈𝒜} R − min_{α∈𝒜} R]^2",
+      "sourceQuote": "terlines around a given image point f [x, y] and returns the square difference of the maximal",
+      "sourceLocator": "§3 Eq. 2 (over [0,π]) and Eq. 3 (over the four angles), PDF p.3-4",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "At a point-symmetric X-junction the integral along a centreline through two bright sectors is maximal and along a centreline through two dark sectors is minimal",
+      "sourceQuote": "centerline through the bright areas is higher than the sum of pixel values along the other",
+      "sourceLocator": "§3 (PDF p.3)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "f_r[x, y, α] ∝ rot_α(f_blur(rot_{−α}(I)))[x, y]",
+      "sourceQuote": "frot fblur ( frot ( f [x, y], −α))",
+      "sourceLocator": "§3.1, Eq. 3 (PDF p.4)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Supersample I by a factor of two ... to reduce aliasing in the rotated copies.",
+      "sourceQuote": "Supersample greyscale image by a factor of two to improve anti-aliasing.",
+      "sourceLocator": "§3.1 procedure list (PDF p.5)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Produce two rotated copies: I_0 = I and I_{π/4} = rot_{−π/4}(I).",
+      "sourceQuote": "Rotate greyscale image around its center using the angles 0 and",
+      "sourceLocator": "§3.1 procedure list (PDF p.5); Eq. 3 uses f_rot(f, −α)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Apply a 1 × (2m+1) box blur to each copy along x and a (2m+1) × 1 box blur along y, producing four directional blurs corresponding to angles {0, π/2, π/4, 3π/4}.",
+      "sourceQuote": "Blur rotated images each with an n × m and m × n box filter resulting in twice as many images",
+      "sourceLocator": "§3.1 procedure list (PDF p.5)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Rotate each blurred copy back to the original frame",
+      "sourceQuote": "Rotate blurred images back.",
+      "sourceLocator": "§3.1 procedure list (PDF p.5)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Compute f_c[x, y] = (max_α f_r − min_α f_r)^2 pixelwise.",
+      "sourceQuote": "Join images which are rotated back to their original orientation using Eq. 3.",
+      "sourceLocator": "§3.1 procedure list and Eq. 3 (PDF p.4-5)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Smooth f_c with a k × k box filter to suppress discretisation noise.",
+      "sourceQuote": "Blur resulting response map with a k × k box filter to account for the discretization errors.",
+      "sourceLocator": "§3.1 procedure list (PDF p.5)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Detect local maxima of the smoothed f_c; discard maxima with f_c < τ and apply non-maximum suppression.",
+      "sourceQuote": "Use thresholding and nonmaximal suppression to filter out weak corners.",
+      "sourceLocator": "§3.1 procedure list (PDF p.5)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Subpixel refinement: fit a Gaussian peak to f_c in a small neighbourhood of each retained maximum",
+      "sourceQuote": "here Gaussian peak fit is used.",
+      "sourceLocator": "§3 (PDF p.3)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "response_map: per pixel, takes max and min of the four f_r planes and stores (hi − lo)^2",
+      "sourceQuote": "Join images which are rotated back to their original orientation using Eq. 3.",
+      "sourceLocator": "§3.1, Eq. 3 (PDF p.4)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "line_integrals: rotate by −π/4, h- and v-blur the unrotated and rotated copies, rotate the rotated copy's blurs back by +π/4; returns [0, π/2, π/4, 3π/4] planes",
+      "sourceQuote": "frot fblur ( frot ( f [x, y], −α))",
+      "sourceLocator": "§3.1, Eq. 3 (PDF p.4)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Complexity: O(|Ω|) per image.",
+      "sourceQuote": "posed method is mostly linear in respect to the input image size",
+      "sourceLocator": "§4.1, Fig. 7(b) (PDF p.7)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "gradient-based detectors amplify the same noise through differentiation",
+      "sourceQuote": "instead of gradient filters amplifying it.",
+      "sourceLocator": "§1 (PDF p.1)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Skipping the 2× supersample roughly doubles the subpixel error",
+      "sourceQuote": "step which has approximately two times worse subpixel accuracy but requires considerable",
+      "sourceLocator": "§4.1 (PDF p.7)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "The response map also yields per-corner orientation: fitting a subpixel peak to f_r[x*, y*, α] over α recovers both centreline angles, which a downstream grid-growing step can use to seed neighbour search.",
+      "sourceQuote": "using the provided angles to search for neighbouring maximums",
+      "sourceLocator": "§4.2 (PDF p.7-8)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "A. Duda, U. Frese. Accurate Detection and Localization of Checkerboard Corners for Calibration. BMVC, 2018.",
+      "sourceQuote": "DUDA, FRESE: ACCURATE DETECTION AND LOCALIZATION OF CORNERS",
+      "sourceLocator": "running header; '© 2018' on p.1",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "E. D. Sinzinger. A model-based approach to junction detection using radial energy. Pattern Recognition, 2008. DOI 10.1016/j.patcog.2007.06.032",
+      "sourceQuote": "Pattern Recognition, 41(2):494–505, feb 2008.",
+      "sourceLocator": "Duda-Frese reference [15] (PDF p.10)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "C. Harris, M. J. Stephens. A Combined Corner and Edge Detector. Alvey Vision Conference, 1988. DOI 10.5244/c.2.23",
+      "sourceQuote": "AVC 1988 doi:10.5244/C.2.23",
+      "sourceLocator": "harris1988-corner cache, page 1 footer",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "M. Rufli, D. Scaramuzza, R. Siegwart. Automatic detection of checkerboards on blurred and distorted images. IEEE/RSJ IROS, 2008.",
+      "sourceQuote": "ference on Intelligent Robots and Systems, IROS, pages 3121–3126, 2008.",
+      "sourceLocator": "Duda-Frese reference [14] (PDF p.10)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c005",
+      "claim": "§4 uses 1×9 box filter (m=4)",
+      "sourceQuote": "blur kernel size of the proposed method is fixed to 1x9 pixel",
+      "sourceLocator": "§4.1 (PDF p.5)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true,
+      "note": "1×9 is stated; m=4 follows from 2m+1 = 9 under the page's half-length convention. Correct."
+    },
+    {
+      "id": "c020",
+      "claim": "f_blur[x, y] = 1/(2m + 1) Σ_{i=-m}^{m} I[x + i, y]",
+      "sourceQuote": "fblur [x, y] = 2k+1 ∑ f [x + i, y]",
+      "sourceLocator": "§3.1, Eq. 3 (PDF p.4)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true,
+      "note": "The paper prints the normaliser as 1/(2k+1) with the sum over i=−m..m, so k is a typo: the sum has 2m+1 terms, and k elsewhere names the response-smoothing size. The page's 1/(2m+1) is the consistent correction."
+    },
+    {
+      "id": "c022",
+      "claim": "Restricting α to 𝒜 halves the number of rotations: the image is rotated once for α = 0 and once for α = π/4; a horizontal box blur on each copy yields the integrals at {0, π/4}, a vertical box blur yields the integrals at {π/2, 3π/4}.",
+      "sourceQuote": "Rotate greyscale image around its center using the angles 0 and",
+      "sourceLocator": "§3.1 procedure list (PDF p.5)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true,
+      "note": "Check: four angles would need four rotations; a vertical blur in the copy rotated by β integrates along β+π/2, so copies at 0 and π/4 with h and v blurs give {0, π/2, π/4, 3π/4}. Two rotations instead of four is a halving. Correct. (Which of π/4 / 3π/4 comes from the horizontal blur depends on the sign convention, but the max/min uses the set, so the response is unaffected.)"
+    },
+    {
+      "id": "c037",
+      "claim": "Supersampling multiplies |Ω| by four.",
+      "sourceQuote": "Supersample greyscale image by a factor of two to improve anti-aliasing.",
+      "sourceLocator": "§3.1 procedure list (PDF p.5)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true,
+      "note": "2x per axis gives 2^2 = 4x pixels. Correct, and consistent with Fig. 7b (about 0.57 s vs 0.13 s at about 4.5 MP)."
+    },
+    {
+      "id": "c038",
+      "claim": "R_f^local[x, y, α] at a true X-junction is a smooth, near-sinusoidal function of α with period π",
+      "sourceQuote": "generating a function",
+      "sourceLocator": "§3 (PDF p.4), Fig. 3(a)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true,
+      "note": "Paper: point symmetry generates 'a function similar to a sine or cosine' (Fig. 3a, one cycle over 0-180°). The symmetric sum k=−m..m makes R(α) = R(α+π), so the period is π. Correct."
+    },
+    {
+      "id": "c039",
+      "claim": "the max/min separation is well approximated by sampling two orthogonal pairs {0, π/2} and {π/4, 3π/4}. The approximation degrades when the junction's centreline angle falls midway between sample angles.",
+      "sourceQuote": "This is possible due to the point symmetry of checkerboard corners generating a function",
+      "sourceLocator": "§3 (PDF p.4); Fig. 6(a) (PDF p.7)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true,
+      "note": "Check: for R ≈ A cos 2(α−θ), the four samples give a gap of 2A·max(|cos 2θ|, |sin 2θ|). The worst case is θ = 22.5°, where the gap is 2A/√2 (−29%, so −50% in squared f_c). That is correct for response magnitude. But the paper's Fig. 6a shows the proposed method's localisation error roughly flat (≈0.01 px) over 0-90° rotation, so the degradation is in detection strength, not in localisation accuracy."
+    },
+    {
+      "id": "c040",
+      "claim": "Typical values are m ∈ {1, …, 4} (i.e. 1 × 3 to 1 × 9 blurs).",
+      "sourceQuote": "is usually in the range between 1 × 3 and 1 × 9",
+      "sourceLocator": "§3.1 (PDF p.4)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true,
+      "note": "2m+1 = 3 gives m = 1 and 2m+1 = 9 gives m = 4. Correct."
+    },
+    {
+      "id": "c047",
+      "claim": "Compared with ChESS: see [When to choose ChESS over Duda-Radon] on the ChESS page, which hosts the comparison per the older-paper-hosts rule.",
+      "sourceQuote": "arXiv:1301.5491v1 [cs.CV] 23 Jan 2013",
+      "sourceLocator": "bennett2013-chess cache, page 1",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true,
+      "note": "Chronology checked: ChESS (arXiv Jan 2013) predates Duda-Frese (2018), so ChESS hosts under the older-paper rule. Neither cached source compares the two methods: Duda-Frese does not cite ChESS, and ChESS predates it. Any comparison prose on the host page has no direct support in these sources (not checked here)."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c006",
+      "claim": "§4 uses ... 2× supersampling before rotation for antialiasing",
+      "location": "frontmatter sources.notes",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "super-samples the response map by a factor of two to decrease rounding errors.",
+      "sourceLocator": "§4.1 (PDF p.5)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true,
+      "note": "§4.1 says the evaluated method super-samples the response map to decrease rounding errors, not the input before rotation for anti-aliasing. The input-image supersampling for anti-aliasing is in the §3.1 procedure list ('Supersample greyscale image by a factor of two to improve anti-aliasing.'). The paper is internally inconsistent; the note attributes the §3.1 version to §4.",
+      "proposedFix": "Cite §3.1 for input supersampling (anti-aliasing) and note that §4.1 describes it as supersampling the response map to decrease rounding errors.",
+      "resolution": null
+    },
+    {
+      "id": "c008",
+      "claim": "Performance: ≈1/100-pixel accuracy on crisp synthetic corners (§4.1, Fig. 4b)",
+      "location": "frontmatter sources.notes",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "is close to the theoretical limit of 100 of a pixel [11]",
+      "sourceLocator": "§5 Conclusion (PDF p.9); cache renders 1/100 as '100'",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true,
+      "note": "The 1/100-pixel statement is in §5, not §4.1/Fig. 4b. Fig. 4b (PDF p.6) shows the proposed method's error ranging roughly 0-0.04 px across subpixel shifts, not ≈0.01; values near 0.01 appear in Fig. 5a (σ=1) and Fig. 6a. Locator error, the claim itself is the paper's.",
+      "proposedFix": "Change the locator to '§5 (close to the theoretical limit of 1/100 px)'; if citing Fig. 4b, say errors stay below ≈0.04 px versus ≈0.175 px for OpenCV.",
+      "resolution": null
+    },
+    {
+      "id": "c015",
+      "claim": "rot_β denote rotation of an image about its centre by angle β with bilinear sampling; Supersample I by a factor of two with bilinear interpolation",
+      "location": "# Algorithm notation; Procedure step 1",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": null,
+      "note": "Rotation about the image centre and 2x supersampling are in the source; the interpolation kernel (bilinear) for rotation and supersampling is never stated.",
+      "proposedFix": "Drop 'bilinear', or label it as an implementation choice rather than the paper's.",
+      "resolution": null
+    },
+    {
+      "id": "c019",
+      "claim": "the gap is squared to keep the response non-negative and to sharpen the local maximum",
+      "location": "# Algorithm, definition Corner response",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": null,
+      "note": "The paper squares the difference without giving a rationale. max−min is already non-negative, so 'to keep the response non-negative' is not a reason for squaring.",
+      "proposedFix": "Remove the rationale or say only that the paper squares the gap.",
+      "resolution": null
+    },
+    {
+      "id": "c023",
+      "claim": "::input[... response-smoothing half-size $k$ ...] vs step 6 'Smooth f_c with a k × k box filter'",
+      "location": "## Procedure, input line and step 6",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "Blur resulting response map with a k × k box filter",
+      "sourceLocator": "§3.1 procedure list (PDF p.5)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true,
+      "note": "The page's input line calls k a half-size; the paper (and the page's own step 6) uses k as the full kernel side, k × k.",
+      "proposedFix": "Change 'response-smoothing half-size k' to 'response-smoothing box size k'.",
+      "resolution": null
+    },
+    {
+      "id": "c032",
+      "claim": "downscale coordinates by two to undo the supersampling",
+      "location": "## Procedure step 8",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": null,
+      "note": "The paper does not describe mapping back from the supersampled grid. Plain division by two is exact only under a corner-at-origin sampling convention; with pixel-centre sampling it is (x+0.5)/2−0.5, a 0.25 px difference. That matters at the 1/100 px accuracy the page claims.",
+      "proposedFix": "Mark as an implementation convention and state the pixel-centre convention, or remove it.",
+      "resolution": null
+    },
+    {
+      "id": "c035",
+      "claim": "`rotate` is an affine resampler with bilinear interpolation about the image centre; `box_blur_h` and `box_blur_v` are separable (2m+1)-tap box filters evaluated with a running-sum to stay O(|Ω|) independently of m.",
+      "location": "# Implementation, paragraph after code",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": null,
+      "note": "Bilinear interpolation and running-sum box filters are implementation choices the paper does not state. Running sums do make a box filter O(1) per pixel, so the statement is correct in itself.",
+      "proposedFix": "Present as an implementation choice, not the paper's.",
+      "resolution": null
+    },
+    {
+      "id": "c041",
+      "claim": "Kernel half-length m encodes the expected radius of the corner support ... A mismatched m either truncates the line integral inside a single sector (small m) or crosses into neighbouring junctions (large m).",
+      "location": "# Remarks, bullet 3",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": null,
+      "note": "The source supports only the first sentence ('m specifying how large the corner is expected to be in the image') and the general statement that the response drops when paths touch neighbouring regions. The small-m/large-m failure description is not stated.",
+      "proposedFix": "Keep the first sentence (cite §3); drop or soften the failure-mode sentence.",
+      "resolution": null
+    },
+    {
+      "id": "c042",
+      "claim": "box-filter sums of intensities attenuate additive image noise by a factor proportional to √(2m+1)",
+      "location": "# Remarks, bullet 4",
+      "verdict": "not-in-source",
+      "category": "derivation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": null,
+      "note": "The paper makes only the qualitative claim (box filters suppress noise, gradients amplify it). The √(2m+1) scaling is the standard i.i.d. averaging result for the normalised mean, which the page states without derivation or citation. It also ignores the bilinear-resampling correlation and the max/min selection over four noisy values.",
+      "proposedFix": "Drop the quantitative factor or qualify it as 'for i.i.d. noise, the per-direction mean's noise std falls as 1/√(2m+1)'.",
+      "resolution": null
+    },
+    {
+      "id": "c045",
+      "claim": "but roughly halves the runtime; the trade-off is linear in pixel count",
+      "location": "# Remarks, bullet 5",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "step which has approximately two times worse subpixel accuracy but requires considerable",
+      "sourceLocator": "§4.1, Fig. 7(b) (PDF p.7)",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true,
+      "note": "The page says skipping supersampling halves the runtime. The text says only 'considerable less computing time'. Fig. 7b reads about 0.57 s with anti-aliasing vs about 0.13 s without at ~4.5 MP, roughly 4x faster, which is consistent with the 4x pixel count (c037). The page's own bullet 1 implies 4x as well.",
+      "proposedFix": "Replace 'roughly halves the runtime' with 'cuts runtime by roughly 4x (Fig. 7b)'.",
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The Goal claims robustness to moderate blur, but the paper's own synthetic evaluation shows the Förstner/OpenCV baseline localising more accurately than the proposed detector under Gaussian blur. The proposed method is best on crisp input, and its error grows with σ_b (Fig. 5a, about 0.045 px vs 0.03 px at σ=5).",
+      "location": "# Goal and # Remarks",
+      "sourceQuote": "Here, the baseline algorithm performs better for blurred images while the proposed method",
+      "sourceLocator": "§4.1, Fig. 5(a) (PDF p.6)",
+      "sourceId": "duda2018-accurate",
+      "proposedFix": "Add to Remarks: 'Under Gaussian blur the Förstner refinement localises more accurately (Fig. 5a); the detector is at its best on crisp input and under noise.' Soften 'moderate blur' in Goal accordingly.",
+      "resolution": null
+    }
+  ],
+  "runNote": "batch 4, first pass"
+}

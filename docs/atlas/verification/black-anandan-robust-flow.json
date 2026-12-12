@@ -1,0 +1,606 @@
+{
+  "slug": "black-anandan-robust-flow",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "d8be840f44383481e55ecac736b53427674199f77e4663318b9721735c1ac8ca",
+  "sources": [
+    {
+      "id": "black1996-robust",
+      "cacheFile": "docs/papers/.cache/black1996-robust.txt",
+      "cacheHash": "f58bd59044105f104c90692a9e6ba379044a3e96111afae9d346d2ca24bf7366"
+    },
+    {
+      "id": "black1996-robust",
+      "cacheFile": "docs/papers/.cache/black1996-robust.pdf",
+      "cacheHash": "aa807725358fd1cdf4457fa5ebe0ae46e761b2b5090a55f6422d679a6513bb5a"
+    },
+    {
+      "id": "horn1981-horn-schunck",
+      "cacheFile": "docs/papers/.cache/horn1981-horn-schunck.txt",
+      "cacheHash": "38509a9d6a3bda1dab3ec8774294c85341c1395f378ed0f9b21b2958ac79a705"
+    },
+    {
+      "id": "horn1981-horn-schunck",
+      "cacheFile": "docs/papers/.cache/horn1981-horn-schunck.pdf",
+      "cacheHash": "57247c3fc5d7c2c64910edda7f3e43be86d9ff4d147a43c1b205e77299024cd5"
+    },
+    {
+      "id": "lucas1981-lucas-kanade",
+      "cacheFile": "docs/papers/.cache/lucas1981-lucas-kanade.txt",
+      "cacheHash": "59f24d06590b1872efb46a3aecf676ba515ca45ec570dac63ba0b0aefec6f153"
+    },
+    {
+      "id": "lucas1981-lucas-kanade",
+      "cacheFile": "docs/papers/.cache/lucas1981-lucas-kanade.pdf",
+      "cacheHash": "70ca6efd798d95ed4387683ea577c3a0aaab692332ffad4ccc87a487d3987fb7"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 35,
+    "derived": 4,
+    "mismatch": 14,
+    "not-in-source": 2,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "summary: replaces the quadratic data and smoothness penalties of variational flow with redescending M-estimators, solved by SOR within a graduated non-convexity continuation",
+      "sourceQuote": "approach differs from previous work in that both the data and spatial terms are made robust.",
+      "sourceLocator": "§7 Conclusion, p. 100; SOR and GNC in §4.1.1, p. 86",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "summary: recovers piecewise-smooth flow without explicit line processes and a robust affine variant for multiple parametric motions",
+      "sourceQuote": "Thus, one can adopt the robust formulation presented here and, if desirable, convert the optimization",
+      "sourceLocator": "§4, p. 86",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "from a two-frame image sequence, in the presence of multiple competing motions",
+      "sourceQuote": "theoretically recover n motions from two frames",
+      "sourceLocator": "§2.1.3, p. 78",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "N(s) denote the 4-connected spatial neighbourhood of s",
+      "sourceQuote": "represents the set of north, south, east, and west",
+      "sourceLocator": "§2.2, eq. 9, p. 80",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "rho_L(x, sigma) = log(1 + (1/2)(x/sigma)^2)",
+      "sourceQuote": "Consider, for example, the Lorentzian p-function:",
+      "sourceLocator": "§4.1.1, p. 86; Fig. 8(d), p. 84 (formula confirmed on PDF render)",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "psi_L(x, sigma) = 2x / (2 sigma^2 + x^2)",
+      "sourceQuote": "For the Lorentzian estimator, we have",
+      "sourceLocator": "Appendix A, p. 101; Fig. 8(d), p. 84 (PDF render)",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "outlier threshold tau_L = sqrt(2) sigma (Lorentzian)",
+      "sourceQuote": "outlier. In the case of the Lorentzian, a residual x is an",
+      "sourceLocator": "§4.1.1, p. 87 ('outlier if |x| >= sqrt(2) sigma' on PDF)",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "rho_GM(x, sigma) = x^2/(sigma + x^2), psi_GM(x, sigma) = 2 sigma x/(sigma + x^2)^2",
+      "sourceQuote": "Two examples are the Geman—McClure and",
+      "sourceLocator": "§3.1, Fig. 8(c), p. 84; §5 after eq. 17, p. 87 (PDF render)",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "The outlier threshold is tau_GM = sigma/sqrt(3)",
+      "sourceQuote": "McClure norm 7 = o/ V3.",
+      "sourceLocator": "§5, p. 88 ('tau = sigma/sqrt(3)' on PDF)",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "E_D(u, v) = sum_s rho_D(I_x u_s + I_y v_s + I_t, sigma_D)",
+      "sourceQuote": "The objective function for the regularization approach, with a gradient-based data term, becomes",
+      "sourceLocator": "§4, eq. 14, p. 85; §6 eq. 20, p. 93",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "E_S(u, v) = sum_s sum_{n in N(s)} [rho_S(u_s - u_n, sigma_S) + rho_S(v_s - v_n, sigma_S)]",
+      "sourceQuote": "where pp and ps may be different p-functions.",
+      "sourceLocator": "§4, eq. 14, p. 85; eq. 20, p. 93",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "E(u, v) = E_D(u, v) + lambda E_S(u, v)",
+      "sourceQuote": "where A controls the relative importance of the data",
+      "sourceLocator": "§2.2, p. 80; eq. 14, p. 85",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "u_s^{n+1} = u_s^n - (omega/T(u_s)) dE/du_s, where omega in (0, 2) is the overrelaxation parameter",
+      "sourceQuote": "When 0 < w < 2 the method can be shown to converge",
+      "sourceLocator": "§4.1.1, eq. 15, p. 86",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "T(u_s) is an upper bound on d^2E/du_s^2",
+      "sourceQuote": "Recall that the terms T(u,) and T(v,) are upper bounds",
+      "sourceLocator": "§4.1.1 eq. 16, p. 86; §6, p. 93",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "dE/du_s = I_x psi_D(I_x u_s + I_y v_s + I_t, sigma_D) + lambda sum_{n in N(s)} psi_S(u_s - u_n, sigma_S)",
+      "sourceQuote": "The iterative update equations for minimizing E at step",
+      "sourceLocator": "§6, eq. 23, p. 93 (PDF render)",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "beta_max = cos(pi/(n+1)) for an n x n image",
+      "sourceQuote": "we can approximate it with the optimal value for Jacobi",
+      "sourceLocator": "§6, eq. 25, p. 93 (mu_max = cos pi h, h = 1/(n+1))",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "sigma is then reduced linearly toward the target scale over 6 continuation stages",
+      "sourceQuote": "three-level pyramid was used with a six stage continuation",
+      "sourceLocator": "§6, p. 94",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "A 3-level Gaussian image pyramid is used; at each level, 20 SOR iterations are performed per continuation stage",
+      "sourceQuote": "Twenty iterations were performed at each level of the pyramid.",
+      "sourceLocator": "§6, p. 94",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Reference parameter ranges from §6: sigma_D from 18/sqrt(2) to 5/sqrt(2); sigma_S from 3/sqrt(2) to 0.03/sqrt(2)",
+      "sourceQuote": "method in which op varied linearly from 18/V2 to",
+      "sourceLocator": "§6, p. 94 (PDF: sigma_D 18/sqrt2 to 5/sqrt2, sigma_S 3/sqrt2 to 0.03/sqrt2)",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "lambda_D = 5, lambda_S = 1",
+      "sourceQuote": "weights for the data and spatial terms were Ap = 5 and",
+      "sourceLocator": "§6, p. 94",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "recompute I_x, I_y, I_t from the warped frame pair",
+      "sourceQuote": "The image derivatives are then computed at this level",
+      "sourceLocator": "§6, p. 94",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Classify site s as outlier if |I_x u_s + I_y v_s + I_t| >= tau (per-pixel outlier indicator o_s)",
+      "sourceQuote": "Outliers are detected where the final values of the data",
+      "sourceLocator": "§6.1, p. 95",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "6-parameter affine flow model u(x; a) = (a0 + a1 x + a2 y, a3 + a4 x + a5 y)",
+      "sourceQuote": "Also, recall that the affine flow in a region is described by",
+      "sourceLocator": "§5, eq. 18, p. 87",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "E_p(a) = sum_{x in R} rho((grad I)^T u(x; a) + I_t, sigma)",
+      "sourceQuote": "cover the affine parameters a that minimize",
+      "sourceLocator": "§5, eq. 17, p. 87; eq. 12, p. 85",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "a_i^{n+1} = a_i^n - (omega/T_{a_i}) dE_p/da_i ... The overrelaxation parameter is fixed at omega = 1.995",
+      "sourceQuote": "for each of the six motion parameters where w = 1.995",
+      "sourceLocator": "§5, eq. 19, p. 87",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "the GNC schedule reduces sigma geometrically: sigma_{i+1} = 0.95 sigma_i (parametric variant)",
+      "sourceQuote": "dating of each level. At each iteration, the control",
+      "sourceLocator": "§5, p. 88 (sigma_{i+1} = 0.95 sigma_i on PDF)",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "SOR iterations M = 30 per level (parametric); Remarks: 'M = 30 per pyramid level for the parametric variant'",
+      "sourceQuote": "old). For all experiments in this section is 30 and the",
+      "sourceLocator": "§5, p. 88",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "pixels where |r_x| >= tau are collected as outliers. The residual set is re-submitted to the same robust regression to recover a second motion; the process repeats until no consistent motion remains",
+      "sourceQuote": "outlying measurements can be determined by checking",
+      "sourceLocator": "§5, p. 88",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Reference values are K = 6, M = 20 for the dense variant",
+      "sourceQuote": "three-level pyramid was used with a six stage continuation",
+      "sourceLocator": "§6, p. 94",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Robustifying the smoothness term alone — the approach taken by classical line-process methods — leaves the data term quadratic and can increase flow error relative to the fully-quadratic baseline",
+      "sourceQuote": "Quadratic data, robust smoothness 0.2208 1.889",
+      "sourceLocator": "§6.1, Table 1, p. 95",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "The Lorentzian outlier threshold tau_L = sqrt(2) sigma, derived from where rho_L'' = 0",
+      "sourceQuote": "the second derivative of the p-function is zero. For the",
+      "sourceLocator": "§4.1.1, pp. 86-87",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "A geometric schedule sigma_{i+1} = 0.95 sigma_i is used for the parametric variant; a linear ramp is preferred for the dense variant",
+      "sourceQuote": "The experiments use a linear",
+      "sourceLocator": "§6, p. 94",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "The Gaussian pyramid handles displacements larger than one pixel per frame",
+      "sourceQuote": "To cope with motions larger than a single pixel",
+      "sourceLocator": "§4.2, p. 87",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "transparency that does not yield a dominant motion in a local region ... [is] not handled by the brightness-constancy data term",
+      "sourceQuote": "proach, however, will not work for general transparent motion.",
+      "sourceLocator": "§5.3, p. 89",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "The redescending M-estimator is equivalent to an analog (continuous-valued) outlier process: an explicit line-process layer on the flow field is therefore unnecessary when a redescending rho is used",
+      "sourceQuote": "For many p-functions it is possible to",
+      "sourceLocator": "§4, p. 86; §1, p. 76",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c012",
+      "claim": "The IRLS weight is w_GM(x, sigma) = 2 sigma/(sigma + x^2)^2",
+      "sourceQuote": "Two examples are the Geman—McClure and",
+      "sourceLocator": "Fig. 8(c), p. 84",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true,
+      "note": "psi_GM/x = [2 x sigma/(sigma + x^2)^2]/x = 2 sigma/(sigma + x^2)^2. Correct (unlike the Lorentzian weight, c008). 'IRLS' label is not the paper's (c003)."
+    },
+    {
+      "id": "c021",
+      "claim": "omega_opt = 2/(1 + sqrt(1 - beta_max^2))",
+      "sourceQuote": "optimal overcorrection is then",
+      "sourceLocator": "§6, eq. 26, p. 93",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true,
+      "note": "Paper: omega_opt = 2(1 - sqrt(1 - mu^2))/mu^2. Multiply numerator and denominator by (1 + sqrt(1 - mu^2)): 2(1 - (1 - mu^2))/(mu^2 (1 + sqrt(1 - mu^2))) = 2/(1 + sqrt(1 - mu^2)). Equivalent; correct. The paper presents it as an approximation (Jacobi optimum applied to a nonlinear problem); the page calls it 'the optimal overrelaxation parameter'."
+    },
+    {
+      "id": "c022",
+      "claim": "For the Lorentzian, convexity holds when rho_L'' > 0 for all x, which requires sigma_init >= r_max/sqrt(2), where r_max is the maximum expected residual magnitude",
+      "sourceQuote": "will result in a convex optimization problem.",
+      "sourceLocator": "§4.1.1, pp. 86-87 (choosing sigma = tau/sqrt(2))",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true,
+      "note": "rho_L'' = 2(2 sigma^2 - x^2)/(2 sigma^2 + x^2)^2 > 0 iff |x| < sqrt(2) sigma; for all |x| <= r_max this needs sigma >= r_max/sqrt(2) (strictly >, boundary immaterial). Paper states sigma = tau/sqrt(2). Correct. The paper says 'locally convex' (rho'' > 0 ensures a positive-definite Hessian); see c023 on 'globally'."
+    },
+    {
+      "id": "c042",
+      "claim": "O(K · M · N) work per pyramid level for the dense variant",
+      "sourceQuote": "where an iteration involves the updating of every site in",
+      "sourceLocator": "§6, p. 93",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true,
+      "note": "Each SOR iteration updates all N sites at constant cost (4 neighbours); M iterations per level per stage, K stages: K·M·N per level. Correct regardless of loop nesting (c028)."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c003",
+      "claim": "Both outputs are obtained by replacing the quadratic (L2) penalty ... solved via Iteratively Reweighted Least Squares (IRLS) within a Graduated Non-Convexity (GNC) continuation schedule (also: 'IRLS weight' in both definitions, 'per-pixel IRLS update' in # Implementation)",
+      "location": "# Goal, last sentence; # Algorithm definitions; # Implementation intro",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "laxation (SOR) belongs to a family of relaxation techniques",
+      "sourceLocator": "§4.1.1, eq. 15, p. 86",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true,
+      "note": "Page says the method is solved by IRLS. The paper never uses IRLS: it minimises with simultaneous over-relaxation (gradient step scaled by omega/T, eqs. 15, 19, 21-22) inside a continuation (GNC) schedule. The page's own summary and Algorithm section say SOR, so the Goal contradicts the rest of the page.",
+      "proposedFix": "Replace 'solved via Iteratively Reweighted Least Squares (IRLS)' with 'solved by simultaneous over-relaxation (SOR)'; rename 'IRLS weight' to 'weight w = psi/x' and 'per-pixel IRLS update' to 'per-pixel SOR update'.",
+      "resolution": null
+    },
+    {
+      "id": "c008",
+      "claim": "The IRLS weight is w_L(x, sigma) = psi_L(x, sigma)/x = 2 sigma^2 / (2 sigma^2 + x^2)",
+      "location": "# Algorithm, Lorentzian definition",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "For the Lorentzian estimator, we have",
+      "sourceLocator": "Appendix A, p. 101 (psi = 2x/(2 sigma^2 + x^2))",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true,
+      "note": "Arithmetic error. psi_L/x = [2x/(2 sigma^2 + x^2)]/x = 2/(2 sigma^2 + x^2). The page's 2 sigma^2/(2 sigma^2 + x^2) equals sigma^2 * psi_L/x, i.e. a weight normalised to 1 at x = 0, not psi/x. The error propagates into both code snippets (c055, c056).",
+      "proposedFix": "w_L(x, sigma) = psi_L(x, sigma)/x = 2/(2 sigma^2 + x^2).",
+      "resolution": null
+    },
+    {
+      "id": "c009",
+      "claim": "The influence function psi_L is redescending: it equals zero when x = ±sqrt(2) sigma, defining the outlier threshold tau_L = sqrt(2) sigma",
+      "location": "# Algorithm, Lorentzian definition",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "the second derivative of the p-function is zero. For the",
+      "sourceLocator": "§4.1.1, pp. 86-87",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true,
+      "note": "psi_L = 2x/(2 sigma^2 + x^2) is zero only at x = 0. The paper places the threshold where rho'' = d psi/dx = 2(2 sigma^2 - x^2)/(2 sigma^2 + x^2)^2 = 0, i.e. at the peak of psi, where influence begins to decrease. The page's Remarks state this correctly ('derived from where rho_L'' = 0'); the definition block contradicts it.",
+      "proposedFix": "'psi_L is redescending: it peaks at x = ±sqrt(2) sigma (where rho_L'' = 0) and decreases beyond, defining the outlier threshold tau_L = sqrt(2) sigma.'",
+      "resolution": null
+    },
+    {
+      "id": "c023",
+      "claim": "To avoid local minima from the non-convex rho, the scale sigma is initialised large enough that the objective is convex / Remarks: 'Local minima in the non-convex energy are avoided via the GNC sigma-schedule ... so the objective is globally convex'",
+      "location": "# Algorithm, GNC paragraph; # Remarks bullet 4",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "approach works well in practice, it is not guaranteed to converge to the global minimum",
+      "sourceLocator": "§4.1.1, p. 87",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true,
+      "note": "Page asserts local minima are avoided. Paper says GNC works well in practice but is not guaranteed to reach the global minimum, because the initial convex approximation's solution may be arbitrarily bad.",
+      "proposedFix": "'GNC reduces sensitivity to local minima by starting from a convex approximation ... it works well in practice but does not guarantee the global minimum.'",
+      "resolution": null
+    },
+    {
+      "id": "c028",
+      "claim": "Step 3: For each pyramid level from coarsest to finest: warp ...; set sigma <- sigma_init; for each of K GNC stages run M SOR iterations ..., then reduce sigma; upsample (u, v) to the next finer level",
+      "location": "# Algorithm, Dense piecewise-smooth flow, step 3",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "lowered according to the annealing schedule and the entire coarse-to-fine strategy is repeated.",
+      "sourceLocator": "§6, p. 94",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true,
+      "note": "Page nests the GNC continuation inside each pyramid level (sigma reset per level). Paper nests the other way: the whole coarse-to-fine pass is run at one (sigma_D, sigma_S), then the scales are lowered and the entire coarse-to-fine pass is repeated; on repeats a flow vector is projected to the finer level only when it differs significantly from the current fine estimate.",
+      "proposedFix": "Rewrite step 3: 'For each of K GNC stages: run a coarse-to-fine pass (at each level warp, recompute derivatives, run M SOR iterations, project the flow to the next level; on later stages project only where it differs significantly from the current fine estimate); then lower sigma_D, sigma_S linearly.'",
+      "resolution": null
+    },
+    {
+      "id": "c029",
+      "claim": "warp I_{t+1} toward I_t using the current flow (backward warp)",
+      "location": "# Algorithm, Dense piecewise-smooth flow, step 3",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "image at that level is warped toward the later image using",
+      "sourceLocator": "§4.2, p. 87; eq. 29, p. 94",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true,
+      "note": "Paper warps the first image toward the second: I_warped(x, y) = I(x - u, y - v) (eq. 29). Page warps the second frame toward the first. Both are workable conventions, but the page presents its choice as the paper's.",
+      "proposedFix": "'warp the first frame toward the second using the current flow, I_warped(x, y) = I_t(x - u, y - v) (eq. 29)'.",
+      "resolution": null
+    },
+    {
+      "id": "c035",
+      "claim": "T_{a_i} = sum_x {x^2, y^2, 1, ...} * max_x rho''(x, sigma) bounds the second derivative",
+      "location": "# Algorithm, Parametric (affine) variant",
+      "verdict": "mismatch",
+      "category": "equation",
+      "sourceQuote": "The scale parameters 7, used in the minimization are just",
+      "sourceLocator": "Appendix A, p. 101 (PDF render)",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true,
+      "note": "Paper: T_a0 = I_x^2 max rho'', T_a1 = I_x^2 x^2 max rho'', T_a2 = I_x^2 y^2 max rho'', T_a3 = I_y^2 max rho'', T_a4 = I_y^2 x^2 max rho'', T_a5 = I_y^2 y^2 max rho''. The page drops the squared-gradient factors I_x^2 / I_y^2 and lists the coordinate factors in a scrambled order ({x^2, y^2, 1, ...} vs 1, x^2, y^2). Paper also gives max rho'' = 1/sigma^2 (Lorentzian) and 2/sigma (Geman-McClure).",
+      "proposedFix": "'T_{a_0} = sum I_x^2 max rho'', T_{a_1} = sum I_x^2 x^2 max rho'', T_{a_2} = sum I_x^2 y^2 max rho'', and likewise with I_y^2 for a_3..a_5 (Appendix A); max rho'' = 2/sigma for Geman-McClure, 1/sigma^2 for the Lorentzian.'",
+      "resolution": null
+    },
+    {
+      "id": "c037",
+      "claim": "convergence threshold epsilon = 10^-5",
+      "location": "# Algorithm, Parametric (affine) motion estimation, input",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "by performing n iterations of the update equations above",
+      "sourceLocator": "§5, p. 88 (PDF render: 'the threshold is 10^-6')",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true,
+      "note": "Page says 10^-5; PDF p. 88 reads 'For all experiments in this section n is 30 and the threshold is 10^-6.' (text layer garbles the exponent as '10~°').",
+      "proposedFix": "epsilon = 10^-6.",
+      "resolution": null
+    },
+    {
+      "id": "c039",
+      "claim": "pyramid levels L = 4 (input); 'Build a 4-level Gaussian image pyramid for each frame'",
+      "location": "# Algorithm, Parametric (affine) motion estimation, input and step 1",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "using an affine flow model and a three-level pyramid.",
+      "sourceLocator": "§5.3, p. 88; §5.2 (four-level), §5.4 (three-level), p. 93",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true,
+      "note": "Page fixes L = 4 as the algorithm's setting. The paper uses a four-level pyramid only in the Skater experiment (§5.2) and three levels in §5.3 and §5.4; pyramid depth is a per-experiment choice.",
+      "proposedFix": "'pyramid levels L (4 in the paper's §5.2 experiment, 3 in §5.3-5.4)'; step 1 'Build an L-level Gaussian pyramid'.",
+      "resolution": null
+    },
+    {
+      "id": "c040",
+      "claim": "Parametric step 3: for each level set sigma <- sigma_init; repeat until converged or M iterations — for each a_i compute dE_p/da_i and apply the SOR update, then reduce sigma; upsample a to the next finer level",
+      "location": "# Algorithm, Parametric (affine) motion estimation, step 3",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "If the image at the current level is larger",
+      "sourceLocator": "§5, pp. 87-88",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true,
+      "note": "Paper's per-level procedure differs: the translational terms a0, a3 are solved first; the linear terms a1, a2, a4, a5 are then solved only if the level is larger than 50 x 50 (smaller levels cannot determine them robustly). Moving to the next level, the estimates are initialised as (2a0, a1, a2, 2a3, a4, a5) and the first image is warped toward the second (Appendix B), and the change in parameters is computed. The page updates all six together, omits the 50 x 50 rule and the warp, and the paper does not state that sigma is reset to sigma_init at each level.",
+      "proposedFix": "Rewrite step 3: 'solve a0, a3 first (up to n = 30 iterations or change < 10^-6), then a1, a2, a4, a5 the same way if the level exceeds 50 x 50; lower sigma by 0.95 each iteration; at the next level initialise (2a0, a1, a2, 2a3, a4, a5), warp the first image toward the second (Appendix B) and solve for the parameter change.'",
+      "resolution": null
+    },
+    {
+      "id": "c046",
+      "claim": "sigma_init >= r_max · sqrt(3) (Geman-McClure) so the objective is globally convex",
+      "location": "# Remarks bullet 4",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "McClure norm 7 = o/ V3.",
+      "sourceLocator": "§5, p. 88; Fig. 8(c), p. 84",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true,
+      "note": "The paper gives no initial-scale rule for Geman-McClure; the page derives sigma = sqrt(3) tau from tau = sigma/sqrt(3). With the page's own rho_GM = x^2/(sigma + x^2), rho'' = 2 sigma(sigma - 3x^2)/(sigma + x^2)^3 > 0 iff x^2 < sigma/3, so convexity over |x| <= r_max needs sigma > 3 r_max^2, not sqrt(3) r_max. The derivation only holds in the sigma^2 parameterisation rho = x^2/(sigma^2 + x^2) (consistent with the paper's experimental values sigma = 25 sqrt(3) etc.). Incorrect as stated against the page's equation.",
+      "proposedFix": "Either state 'sigma_init >= 3 r_max^2 for rho_GM = x^2/(sigma + x^2)' or switch the page's Geman-McClure to the sigma^2 form (rho = x^2/(sigma^2 + x^2), psi = 2x sigma^2/(sigma^2 + x^2)^2), under which tau = sigma/sqrt(3) and sigma_init >= sqrt(3) r_max hold; and say the paper's convexity rule is given for the Lorentzian only.",
+      "resolution": null
+    },
+    {
+      "id": "c049",
+      "claim": "Motions exceeding the coarse-level resolution cause hard failure",
+      "location": "# Remarks bullet 5",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "black1996-robust",
+      "quoteVerified": null,
+      "note": "No listed source states a failure mode for motions beyond the coarsest level's range.",
+      "proposedFix": "Remove, or rephrase as a general coarse-to-fine limitation without attributing it to the paper.",
+      "resolution": null
+    },
+    {
+      "id": "c051",
+      "claim": "global illumination changes are not handled by the brightness-constancy data term",
+      "location": "# Remarks bullet 5",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "black1996-robust",
+      "quoteVerified": null,
+      "note": "The paper does not discuss global illumination change as a failure case (it mentions shadows and specularities as outliers the robust data term absorbs, and Shulman-Herve's brightness-variation model in related work). Plausible but unsourced.",
+      "proposedFix": "Remove or cite a source.",
+      "resolution": null
+    },
+    {
+      "id": "c053",
+      "claim": "frontmatter notes: 'Coarse-to-fine pyramid with backward-warp image warping (§4.2, Appendix B eq. 29-34)'",
+      "location": "frontmatter sources.notes",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "APPENDIX B: AFFINE WARPING",
+      "sourceLocator": "§6 eq. 29, p. 94; Appendix B eqs. 30-34, p. 102",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true,
+      "note": "Locator error: eq. 29 (dense flow warp) is in §6, not Appendix B; Appendix B holds eqs. 30-34 and covers the affine warp only.",
+      "proposedFix": "'(§4.2, §6 eq. 29 for dense flow; Appendix B eqs. 30-34 for affine)'.",
+      "resolution": null
+    },
+    {
+      "id": "c054",
+      "claim": "Rust snippet: w_lorentzian = 2σ²/(2σ²+x²); grad_data = ix * (w_lorentzian(r, sigma_d) * r); grad_smooth = lambda * Σ w_lorentzian(diff, sigma_s) * diff; returns u_s - (omega/t_upper)*(grad_data + grad_smooth), commented as 'ψ_D(r, σ_D) · I_x, with ψ = w · x'",
+      "location": "# Implementation, Rust snippet",
+      "verdict": "mismatch",
+      "category": "code",
+      "sourceQuote": "The iterative update equations for minimizing E at step",
+      "sourceLocator": "§6, eqs. 21, 23, p. 93; Appendix A psi, p. 101",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true,
+      "note": "Traced by hand: w·x = 2σ²x/(2σ²+x²) = σ²·ψ_L(x,σ), so grad_data = σ_D²·I_x·ψ_D and grad_smooth = λ·σ_S²·Σψ_S. The code computes σ_D²·I_x·ψ_D + λσ_S²·Σψ_S, not the page's dE/du_s = I_x ψ_D + λΣψ_S (eq. 23). Because σ_D ≠ σ_S, the relative weight of smoothness changes by σ_S²/σ_D²: with the paper's schedule this is 4.5/162 ≈ 1/36 at the first stage and 0.00045/12.5 ≈ 3.6e-5 at the last, effectively switching the smoothness term off. The SOR step structure (sign, omega/T) is otherwise correct.",
+      "proposedFix": "Make w_lorentzian return 2.0 / (2.0*sigma*sigma + x*x) (true psi/x), and fix the doc comment to 'w(x, σ) = ψ(x, σ)/x = 2/(2σ² + x²)'.",
+      "resolution": null
+    },
+    {
+      "id": "c055",
+      "claim": "Python snippet: w_lorentzian(x, sigma) = 2σ²/(2σ²+x²); grad_data = ix*(w*r); grad_smooth = lam*sum(w(diffs)*diffs); u - (omega/t_upper)*(grad_data + grad_smooth)",
+      "location": "# Implementation, Python snippet",
+      "verdict": "mismatch",
+      "category": "code",
+      "sourceQuote": "The iterative update equations for minimizing E at step",
+      "sourceLocator": "§6, eqs. 21, 23, p. 93",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true,
+      "note": "Same σ² scaling error as c054: data gradient scaled by σ_D², smoothness by σ_S², so it does not compute eq. 23. The vectorised simultaneous update of all sites is consistent with the paper's simultaneous over-relaxation.",
+      "proposedFix": "def w_lorentzian(x, sigma): return 2.0 / (2.0 * sigma**2 + x**2)",
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The multiple-motion regression relies on a dominant motion: the robust estimator recovers the dominant motion only while the competing motion occupies less than roughly 40% of the region; beyond that the dominant estimate breaks down, so the sequential 'fit, collect outliers, refit' loop is not guaranteed to separate motions of comparable support.",
+      "location": "# Algorithm, Parametric (affine) variant, multiple-motion paragraph",
+      "sourceQuote": "tracting motion until approximately 40% of the region is",
+      "sourceLocator": "§5.1, Fig. 11, p. 88",
+      "sourceId": "black1996-robust",
+      "proposedFix": "Add: 'The sequential scheme needs a dominant motion; in the paper's constant-motion test the robust estimate held until about 40% of the region belonged to the distractor.'",
+      "resolution": null
+    }
+  ],
+  "runNote": "batch 4, first pass"
+}

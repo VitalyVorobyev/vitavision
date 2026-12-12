@@ -1,0 +1,370 @@
+{
+  "slug": "ni-generalized-fast-radial-symmetry",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "5c77527cf6bac0b2ec2c1cf593ed4f8aee66283249613b2b905ee1c57d7550a0",
+  "sources": [
+    {
+      "id": "ni2012-gfrs",
+      "cacheFile": "docs/papers/.cache/ni2012-gfrs.txt",
+      "cacheHash": "af3f82aa127c9b0642b32a839412ebe58e2e104d1e8fdb0fcad1b881f55c26f1"
+    },
+    {
+      "id": "ni2012-gfrs",
+      "cacheFile": "docs/papers/.cache/ni2012-gfrs.pdf",
+      "cacheHash": "3e86317fbb7a5aed01f3f80eebecac2e24f4df0593254376c4f77b910cdbc1f9"
+    },
+    {
+      "id": "loy2003-frst",
+      "cacheFile": "docs/papers/.cache/loy2003-frst.txt",
+      "cacheHash": "321f1dfae84a38e5d818c45d66a2b7a3da949112bb194fd1647d0837ab1a1010",
+      "reason": "source_version_mismatch: Cache is the ECCV 2002 paper 'A Fast Radial Symmetry Transform for Detecting Points of Interest' (max-normalised F_n, no k_n); the index and page cite TPAMI 25(8) 2003. Only β (c022) was judged against it."
+    },
+    {
+      "id": "loy2003-frst",
+      "cacheFile": "docs/papers/.cache/loy2003-frst.pdf",
+      "cacheHash": "cff858802fb3d2f52e5a798b2c86eaacaf6db8c68c8fb669e7f5647136860b28",
+      "reason": "source_version_mismatch: Cache is the ECCV 2002 paper 'A Fast Radial Symmetry Transform for Detecting Points of Interest' (max-normalised F_n, no k_n); the index and page cite TPAMI 25(8) 2003. Only β (c022) was judged against it."
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 19,
+    "derived": 5,
+    "mismatch": 2,
+    "not-in-source": 7,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "each pixel votes along a corrected direction $\\hat V = G M G^{-1} M^{-1} \\nabla I$ at radius $n$ (summary; notes Eq. 9; definition 'Corrected voting direction')",
+      "sourceQuote": "V̂q(φ) = G · M · G−1 · M −1 · g(p)",
+      "sourceLocator": "Sec. 2.2, Eq. (9), p.3 (confirmed on rendered PDF)",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "$G = R D \\in A(2)$ encodes rotation $\\theta$ and anisotropic scale $D = \\mathrm{diag}(a,b)$; $R(\\theta)$ is the standard 2-D rotation; the paper uses $S$ for the scale matrix and also for the FRS response",
+      "sourceQuote": "q(φ) = G · (p(φ) − c) + c, G = R · S",
+      "sourceLocator": "Sec. 2.2, Eq. (7), p.3; Sn in Eq. (3)",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "$A(2) = \\{G = R(\\theta) D \\mid R \\in SO(2), D = \\mathrm{diag}(a,b), a,b>0\\}$ — 'the constrained affine group'; each $G$ maps the unit circle $p(\\phi) = c + (\\cos\\phi,\\sin\\phi)^\\top$ to the ellipse $q(\\phi) = G(p(\\phi)-c)+c$ 'with axes of length $a$ and $b$ rotated by $\\theta$'",
+      "sourceQuote": "from the constrained affine group A(2), we transform",
+      "sourceLocator": "Sec. 2.2, text before Eq. (9), p.3; Eqs. (6)-(7)",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "$p^{\\pm}(p) = p \\pm \\mathrm{round}(\\hat V/\\|\\hat V\\| \\cdot n)$ replace the FRS votes $p \\pm \\mathrm{round}(g/\\|g\\| \\cdot n)$",
+      "sourceQuote": "and modify the voting scheme as described by Eqs (1)",
+      "sourceLocator": "Sec. 2.2, Eqs. (10)-(11), p.3-4; Eqs. (1)-(2), p.2",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "$S_{n,G_i} = F_{n,G_i} * A_{n,G_i}$ with $F = \\frac{M}{k_n}(\\frac{|\\tilde O|}{k_n})^\\alpha$, $\\tilde O$ the clipped orientation projection",
+      "sourceQuote": "the radial strictness parameter, and kn is a scaling fac-",
+      "sourceLocator": "Sec. 2.1, Eqs. (3)-(5), p.3 (confirmed on rendered PDF)",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "'while keeping FRS's $O(K)$ per-radius cost per $G_i$' / GFRS retains FRS's linear complexity",
+      "sourceQuote": "ance while retaining linear complexity in image size.",
+      "sourceLocator": "Sec. 4 Conclusions, p.5",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Histopathology nuclei grid: $a \\in \\{6,8,10,12,14,16\\}$ px, $b \\in \\{4,6,8\\}$ px, $\\theta = i\\pi/8,\\ i=0,\\ldots,7$",
+      "sourceQuote": "eter values: a=[6, 8, 10, 12, 14, 16], b=[4, 6, 8], θ",
+      "sourceLocator": "Sec. 3.2, p.4",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "'Smoothing kernel becomes anisotropic and matched to the current $G_i$'; '$A_{n,G_i}$ an anisotropic Gaussian kernel aligned to $G_i$'; the FRS kernel is isotropic",
+      "sourceQuote": "we choose a 2d Gaussian blurring kernel, specified by",
+      "sourceLocator": "Sec. 2.2 'Smoothing', p.4; Sec. 2.1 'An is an isotropic Gaussian smoothing function', p.3",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Anisotropic kernel needed 'because voting-location error magnitude scales with $\\|\\hat V_{q(\\phi)}\\|$, which depends on the ellipse axis lengths'",
+      "sourceQuote": "true center is proportional to the length of Vq(φ) . Thus,",
+      "sourceLocator": "Sec. 2.2 'Smoothing', p.4",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "'normalising factor $k_n$ is recomputed per $(a, b)$ pair to compensate for varying ellipse perimeter length' (also Procedure step 3.2, Remarks bullet 3)",
+      "sourceQuote": "of gradient votes from the perimeter of the ellipse. To",
+      "sourceLocator": "Sec. 2.2 'Normalizing factor kn', p.4",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "$S_\\text{GFRS}(p) = \\max_i S_{G_i}(p)$ — per-pixel maximum over the stack",
+      "sourceQuote": "sponse map is obtained through maximization at each",
+      "sourceLocator": "Sec. 2.2 after Eq. (11), p.4",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Output: response map whose local maxima localise ellipse centres, with five ellipse parameters $(c_x,c_y,\\theta,a,b)$ from the maximising $G_i$",
+      "sourceQuote": "value and an elliptical region which is described by",
+      "sourceLocator": "Sec. 3.2, p.4; Sec. 1.1 '(cx , cy , θ, a, b)'",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Procedure step 4: 'Apply non-maximum suppression on $S_\\text{GFRS}$ to extract candidate ellipse centres'",
+      "sourceQuote": "suppressed locations above a certain threshold value.",
+      "sourceLocator": "Sec. 3.2, p.4",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "'Let $\\alpha \\geq 1$ denote the radial strictness parameter. Let $\\beta \\geq 0$ denote the gradient magnitude threshold'; Procedure votes only for pixels with $\\|g(p)\\| \\geq \\beta$",
+      "sourceQuote": "A gradient threshold parameter β is introduced for this purpose,",
+      "sourceLocator": "Sec. 3, p.5-6 (ECCV 2002 cache)",
+      "sourceId": "loy2003-frst",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "'with camera-geometry priors available (surveillance, fixed-magnification scanners) the grid collapses toward the FRS 1-D scale space and the runtime multiplier approaches 1'",
+      "sourceQuote": "reduces to almost the same sampling set size as FRS",
+      "sourceLocator": "Sec. 3.3, p.4",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Circles seen as ellipses under bounded perspective converge into a single peak (votes of all boundary pixels intersect at the ellipse centre); the method handles 'bounded perspective projection'",
+      "sourceQuote": "directions as they all correctly intersect at the center of",
+      "sourceLocator": "Sec. 2.2, Fig. 1 discussion, p.3",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "GFRS extends FRST (notes: reverse edge `extending: [loy-fast-radial-symmetry]` from FRST's `extended_by`)",
+      "sourceQuote": "We systematically extend the FRS transform to in-",
+      "sourceLocator": "Sec. 1, contributions, p.2",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Reference 1: J. Ni, M. K. Singh, C. Bahlmann, 'Fast radial symmetry detection under affine transformations', Proc. IEEE CVPR, 2012",
+      "sourceQuote": "Maneesh K. Singh and Claus Bahlmann",
+      "sourceLocator": "title block, p.1",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Reference 2: G. Loy, A. Zelinsky, 'Fast radial symmetry for detecting points of interest', IEEE TPAMI 25(8):959–973, 2003",
+      "sourceQuote": "PAMI, vol. 25, pp. 959–973,",
+      "sourceLocator": "References [1], p.5",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c005",
+      "claim": "Closed form $A = G M G^{-1} M^{-1} = \\frac{1}{ab}\\begin{pmatrix} a^2c^2+b^2s^2 & cs(a^2-b^2)\\\\ cs(a^2-b^2) & a^2s^2+b^2c^2\\end{pmatrix}$",
+      "sourceQuote": "V̂q(φ) = G · M · G−1 · M −1 · g(p)",
+      "sourceLocator": "Eq. (9) with Eqs. (7)-(8), p.3",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true,
+      "note": "Checked numerically (θ,a,b) = (0.3,10,4), (1.1,6,8), (0,5,2), (0.7,3,3): the product G·M·G^{-1}·M^{-1} equals the stated matrix to 4 d.p. in every case. Analytically A = G Gᵀ/(ab) = G Gᵀ/det G. Also checked on an ellipse with θ=0.4, a=10, b=4: A applied to the true ellipse normal is exactly parallel to (centre − q) at six φ values (cross product 0). Correct."
+    },
+    {
+      "id": "c006",
+      "claim": "When $a = b$ the matrix reduces to the identity, recovering FRS; 'for circular structures ($a = b$) the two formulations coincide'",
+      "sourceQuote": "V̂q(φ) = G · M · G−1 · M −1 · g(p)",
+      "sourceLocator": "Eq. (9), p.3",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true,
+      "note": "With a = b, G = aR and R commutes with M, so G M G^{-1} M^{-1} = I; the closed form gives (a²(c²+s²))/a² = 1 on the diagonal and 0 off it. Numeric check (0.7,3,3) gives I. Eqs. (10)-(11) then reduce to Eqs. (1)-(2). Correct."
+    },
+    {
+      "id": "c007",
+      "claim": "The determinant of $A$ is $1$ for all $(\\theta, a, b)$",
+      "sourceQuote": "V̂q(φ) = G · M · G−1 · M −1 · g(p)",
+      "sourceLocator": "Eq. (9), p.3",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true,
+      "note": "det(G M G^{-1} M^{-1}) = det G · det M · det G^{-1} · det M^{-1} = 1. From the closed form, ((a²c²+b²s²)(a²s²+b²c²) − c²s²(a²−b²)²)/(a²b²) = 1. The numeric checks give det = 1.000000. Correct."
+    },
+    {
+      "id": "c014",
+      "claim": "'up to $144$ hypotheses' / 'The histopathology nuclei detector uses up to 144 samples'",
+      "sourceQuote": "eter values: a=[6, 8, 10, 12, 14, 16], b=[4, 6, 8], θ",
+      "sourceLocator": "Sec. 3.2, p.4",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true,
+      "note": "6 × 3 × 8 = 144. Correct; the full product is exactly 144, and pairs with a = b (6,6) and (8,8) make θ redundant. Sec. 3.3 separately says 'The number of parameters sampled from 3d affine space for each image varies from 50 to 200', which the page does not mention."
+    },
+    {
+      "id": "c023",
+      "claim": "Code `gfrs_vote_offset`: computes a11,a12,a21=a12,a22 per the closed form, V = A·g, returns round(V/||V||·n); caller votes at p ± offset",
+      "sourceQuote": "V̂q(φ) = G · M · G−1 · M −1 · g(p)",
+      "sourceLocator": "Eqs. (9)-(11), p.3-4",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true,
+      "note": "Traced by hand: the entries match the closed form, which was numerically verified (c005). The symmetric off-diagonal is correct (A = G Gᵀ/ab is symmetric). (vx·n/norm).round() implements round(V̂/||V̂||·n) per Eq. (10), and the p ± offset use matches Eqs. (10)-(11). The norm < 1e-9 guard only triggers for a zero gradient because det A = 1, which is consistent."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c004",
+      "claim": "$M = \\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$ is 'the 90° rotation that relates an ellipse tangent to the inward normal direction'; 'the chain $G M G^{-1}$ maps the circular-symmetry voting direction back through the ellipse parametrisation, and $M^{-1}$ accounts for the fact that the image gradient $g(p)$ already estimates the local normal rather than the tangent'",
+      "location": "# Algorithm symbol list line 53; definition Corrected voting direction line 75; sources.notes",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "second from the fact that M relates the tangent and",
+      "sourceLocator": "Sec. 2.2, proof of Prop. 3 and Eq. (8), p.3",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true,
+      "note": "M's value matches Eq. (8). But in the paper M acts on the CIRCLE tangent T_p (V_q = G·N_p = G·M·T_p = G·M·G^{-1}·T_q), not on the ellipse tangent; on the ellipse the tangent-to-voting-direction map is G M G^{-1}. The M^{-1} explanation (g estimates the normal, M^{-1} turns it into a tangent estimate for Eq. 8) is consistent with Eqs. (8)-(9). Sign: with T_p = ∂φ p = (−sin φ, cos φ), M·T_p = (cos φ, sin φ), which points outward, while Prop. 2 defines N_p = c − p(φ) (inward); the paper's sign convention is internally loose. This is harmless because FRS votes at both p±, but the page's 'inward' is not reproduced by the stated M.",
+      "proposedFix": "Line 53: 'M = [[0,1],[-1,0]] denotes the 90° rotation that relates the tangent and normal spaces of the unit circle (sign immaterial since votes are cast at p ± offset)'; line 75: 'G^{-1} maps the ellipse tangent to the circle tangent, M rotates it to the circle normal, G maps that to the ellipse voting direction; M^{-1} first turns the gradient (a normal estimate) into a tangent estimate.'",
+      "resolution": null
+    },
+    {
+      "id": "c010",
+      "claim": "$S_{G_i} = \\sum_{n \\in N} S_{n,G_i}$: a separate radius set $N$ is looped inside each $G_i$ and summed (also Procedure step 3.4)",
+      "location": "definition Per-G_i FRS response; ## Procedure step 3.4",
+      "verdict": "not-in-source",
+      "category": "equation",
+      "sourceQuote": null,
+      "sourceLocator": "Sec. 2.2 after Eq. (11), p.4; Sec. 3.3",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": null,
+      "note": "The radius sum S = Σ_n S_n is FRST's (loy2003-frst Eq. 3: 'The full transform is defined as the sum of the symmetry contributions over all the ranges considered'), but GFRS never says it sums over a radius set per G. The GFRS paper says 'each value of G provides us with a response map, which captures evidence for ellipses of that particular size, shape, and orientation' and 'it takes around 20ms for each sampled affine transform, Gi, to generate a response map'. G already carries size: a, b are pixel semi-axes, a = 6..16, b = 4..8. A second radius set N on top of the (a,b) grid parametrises scale twice. How n relates to G in Eqs. (10)-(11) is left unstated in the paper.",
+      "proposedFix": "Drop the Σ_n over an independent radius set, or state explicitly that how n is tied to G_i is not specified by the paper (one response map per G_i in the source), and label the nested radius loop as an implementation choice.",
+      "resolution": null
+    },
+    {
+      "id": "c011",
+      "claim": "Cost is $O(K \\cdot |N| \\cdot |\\{G_i\\}|)$; 'The per-$G_i$ accumulation is $O(K\\cdot|N|)$, identical to FRS; the grid is the sole additional multiplier'",
+      "location": "# Goal last sentence; # Remarks bullet 1",
+      "verdict": "not-in-source",
+      "category": "figure",
+      "sourceQuote": null,
+      "sourceLocator": "Sec. 3.3 and Sec. 4, p.4-5",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": null,
+      "note": "The source states linear cost in image size per sampled G: 'it takes around 20ms for each sampled affine transform, Gi , to generate a re-' / 'sponse map for a 375x250 image (~16ms for FRS).' and 'ance while retaining linear complexity in image size.' That gives O(K·|{G_i}|). The |N| factor depends on the nested-radius structure flagged in c010, which the source does not describe. 'Identical to FRS' is fine asymptotically, but the paper measures about 20 ms vs about 16 ms.",
+      "proposedFix": "State the cost as linear in K per sampled G_i (paper: ~20 ms per G_i vs ~16 ms for FRS on 375×250), total O(K·|{G_i}|); drop |N| unless the radius loop is attributed as an implementation choice.",
+      "resolution": null
+    },
+    {
+      "id": "c017",
+      "claim": "'an isotropic kernel over-smooths along the minor axis and under-smooths along the major axis for elongated ellipses'",
+      "location": "definition Per-G_i FRS response, line 112",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": null,
+      "note": "The paper only says the kernel is chosen to match θ, a, b because the voting deviation is proportional to ||V||. The over/under-smoothing statement is the page's own inference.",
+      "proposedFix": "Remove, or mark as an editorial inference.",
+      "resolution": null
+    },
+    {
+      "id": "c025",
+      "claim": "'Degradation as the true $(\\theta,a,b)$ moves away from the nearest sampled $G_i$ is smooth, not catastrophic — … attenuated, possibly displaced peak — but targets whose parameters fall outside the sampled range are missed silently'",
+      "location": "# Remarks bullet 2",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": null,
+      "note": "The paper reports no analysis of off-grid degradation. The nearest relevant statement is 'the range of scales of the sampling points from A(2) is chosen to not target very small objects' (Sec. 3.1).",
+      "proposedFix": "Mark as editorial expectation, or remove the 'smooth, not catastrophic' characterisation.",
+      "resolution": null
+    },
+    {
+      "id": "c026",
+      "claim": "'Fragmented or touching ellipse boundaries (e.g. overlapping nuclei) produce diffuse rather than peaked responses; the method localises ellipse centres but does not segment overlapping structures'",
+      "location": "# Remarks bullet 4",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "various shapes, even in challenging cases of touch-",
+      "sourceLocator": "Sec. 3.2, p.4",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true,
+      "note": "The source says the opposite for overlapping nuclei: 'observe that GFRS can effectively detect nuclei with various shapes, even in challenging cases of touching/overlapping nuclei.' The page presents overlapping nuclei as a failure regime. The 'does not segment' half is fair: the paper presents the ellipse as side information 'to facilitate follow-up processing and analysis for segmentation'.",
+      "proposedFix": "Remove 'overlapping nuclei' as a failure example; say instead 'the paper reports effective detection of touching/overlapping nuclei; GFRS outputs centres plus ellipse parameters, not segmentations'.",
+      "resolution": null
+    },
+    {
+      "id": "c027",
+      "claim": "'Failure regime: severe perspective foreshortening or out-of-plane rotation that places the true ellipse parameters outside the sampled $A(2)$ grid causes the method to miss detections silently'",
+      "location": "# Remarks bullet 4",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": null,
+      "note": "The paper restricts the claim to 'invariant to (bounded) cases of perspective projection' but reports no failure analysis. Reasonable inference, not a source statement.",
+      "proposedFix": "Phrase as an inference from the 'bounded perspective' scope.",
+      "resolution": null
+    },
+    {
+      "id": "c028",
+      "claim": "'GFRS is a hypothesis-search detector over a discrete affine grid, not an invariant detector in the SIFT / Harris-Affine sense … there is no analytic guarantee that an arbitrary affine distortion within the bounded-perspective assumption will be covered'",
+      "location": "# Remarks bullet 5",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": "Sec. 1.1, p.2; Abstract",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": null,
+      "note": "The paper does contrast GFRS with Harris-Affine/Hessian-Affine ('These detectors only use the very local differential properties of the image. GFRS uses the local differential image properties but agglomerates them using an underlying elliptical model'). But it explicitly calls GFRS 'invariant to (bounded) cases of perspective projection', which the page's 'not an invariant detector' framing contradicts in tone. The 'no analytic guarantee' statement is editorial.",
+      "proposedFix": "Phrase as: 'the paper calls GFRS invariant to bounded perspective, but that invariance is achieved by sampling a discrete (θ, a, b) grid rather than by local affine normalisation as in Harris-Affine.'",
+      "resolution": null
+    },
+    {
+      "id": "c029",
+      "claim": "'The per-$G_i$ accumulations are mutually independent and trivially data-parallel; parallelising across the grid reduces wall-clock time proportionally to the number of available cores without any synchronisation overhead'",
+      "location": "# Remarks bullet 6",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": "Sec. 3.3, p.4",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": null,
+      "note": "The source only says 'Since GFRS is highly parallelizable (as is FRS), multicore-CPU/ GPU targeted implementations can make the algorithm practically real-time.' Linear speed-up 'without any synchronisation overhead' is not stated, and the final per-pixel max over the stack is a reduction that does need synchronisation.",
+      "proposedFix": "Replace with the paper's claim: highly parallelizable across G_i; multicore/GPU implementations can be practically real-time.",
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "batch 4, first pass"
+}

@@ -76,7 +76,7 @@ and picks the best candidate. When two N values produce similar reprojection err
 
 **Sign of $\beta$ — positive-z fix.** After solving for $\beta$ (all N cases), all camera-frame reference points $\mathbf{p}_i^c$ must have positive z-coordinates (they lie in front of the camera). The paper uses this sign constraint when solving the pseudoinverse system for N = 2 (§3.3, Case N = 2): "choose the signs for the $\beta_a$ so that all the $\mathbf{p}_i^c$ have positive z coordinates."
 
-**Relinearisation for N = 4 (10 unknowns, 6 + 4 equations).** For N = 4 the six distance constraints alone are insufficient (six equations, ten $\beta_{ab} = \beta_a \beta_b$ products). The relinearisation technique (Kipnis & Shamir 1999) adds commutativity equations:
+**Relinearisation for N = 4 (10 unknowns, only 6 distance constraints).** For N = 4 the six distance constraints alone are insufficient (six equations, ten $\beta_{ab} = \beta_a \beta_b$ products). The relinearisation technique (Kipnis & Shamir 1999) adds commutativity equations:
 
 $$\beta_{ab}\beta_{cd} = \beta_a\beta_b\beta_c\beta_d = \beta_{a'b'}\beta_{c'd'}, \tag{14}$$
 
@@ -156,7 +156,7 @@ Relations:
 5. **Choose N and solve quadratic constraints:** Compute solutions for all four N values:
    - N = 1: closed-form $\beta$ via averaged distance ratios (Eq. 11).
    - N = 2 and N = 3: linearise $\beta_{ab} = \beta_a\beta_b$ products; solve $L\boldsymbol{\beta} = \boldsymbol{\rho}$ (Eq. 13) by pseudo-inverse or direct inverse.
-   - N = 4: relinearisation (Eq. 14) to close the $10 \times 10$ system.
+   - N = 4: relinearisation (Eq. 14): the $\beta_{ab}$ lie in the null space of a first homogeneous linear system; the commutativity equations, linearised again, fix its coefficients.
    Keep the N that minimises reprojection error (Eq. 9).
 6. **Recover camera-frame control points:** $\mathbf{c}_j^c$ is the sub-vector of $\mathbf{x} = \sum_i \beta_i \mathbf{v}_i$ corresponding to control point j. Fix signs so all reference points $\mathbf{p}_i^c$ have $z > 0$.
 7. **Recover $[\mathbf{R} | \mathbf{t}]$:** Apply absolute orientation (Horn/Arun) aligning $\{\mathbf{p}_i^c\}$ onto $\{\mathbf{p}_i^w\}$, with $\mathbf{p}_i^c = \sum_j \alpha_{ij}\mathbf{c}_j^c$.
@@ -170,7 +170,7 @@ Relations:
 - **Planar tilted targets:** Do not use EPnP + GN for tilted planar point sets — the GN step cannot disambiguate the two valid poses. Use SP + LHM instead (§5.1.2).
 - **n ≈ 15 crossover:** Below this point the $\mathbf{M}^\top\mathbf{M}$ product is not the bottleneck; EPnP remains faster than competitors but the O(n) scaling argument applies most cleanly for larger n (§3.2).
 - **RANSAC wrapping:** Sample size 7 correspondences is effective in the keypoint-tracking real-image experiment; once inliers are found, all inliers are used together for final pose refinement (§5.2). The RANSAC iteration count is set externally — EPnP itself is outlier-agnostic.
-- **Absolute orientation back-end:** Any standard algorithm (Horn et al. 1988; Arun et al. 1987; Umeyama 1991) may be used; the choice does not affect the O(n) claim because it operates on only 4 point pairs.
+- **Absolute orientation back-end:** Any standard algorithm (Horn et al. 1988; Arun et al. 1987; Umeyama 1991) may be used; the alignment is over the $n$ reference points $p_i^c \leftrightarrow p_i^w$, not the 4 control points.
 
 **Remarks section bullets:**
 - The "control-point as basis" idea is explicitly generalised in §6 (Conclusion) beyond PnP: the authors identify essential matrix estimation from large n (Stewènius et al. 2006) and deformable-surface shape recovery (Sederberg & Parry 1986; Chang & Rockwood 1994) as natural extensions of the same framework.

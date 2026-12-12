@@ -1,0 +1,517 @@
+{
+  "slug": "feature-descriptors",
+  "kind": "concept",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "c41a79da0710a306829518fff4327c15d90e9a1dbb1897360f19a00ad1a13882",
+  "sources": [
+    {
+      "id": "lowe2004-sift",
+      "cacheFile": "docs/papers/.cache/lowe2004-sift.txt",
+      "cacheHash": "3deffd466c5bb52ce8544fc405c1533b95e3a0dcca4f7d7b8a43dc3ff79f64ad"
+    },
+    {
+      "id": "lowe2004-sift",
+      "cacheFile": "docs/papers/.cache/lowe2004-sift.pdf",
+      "cacheHash": "1353e3b23429c20b5245094f3d2132dc48a867c0c90263e12b2aabcf316b5184"
+    },
+    {
+      "id": "dalal2005-hog",
+      "cacheFile": "docs/papers/.cache/dalal2005-hog.txt",
+      "cacheHash": "95f7b9f82f1052e475b122f61251da7d123a5bd60a0581a89b643da9f548ed69"
+    },
+    {
+      "id": "dalal2005-hog",
+      "cacheFile": "docs/papers/.cache/dalal2005-hog.pdf",
+      "cacheHash": "eb2bad4bc1e30c9a467a135100ba2be4d12fd8736675af0268e98ebd179c46f0"
+    },
+    {
+      "id": "calonder2010-brief",
+      "cacheFile": "docs/papers/.cache/calonder2010-brief.txt",
+      "cacheHash": "ba11a027bb8616954b7fe366081d99735fbe9154c655826b57d0fd65527a615c"
+    },
+    {
+      "id": "calonder2010-brief",
+      "cacheFile": "docs/papers/.cache/calonder2010-brief.pdf",
+      "cacheHash": "f177ff997117d98439f5f65cd3a6606b4068e011696c7eb9b28baa52c937321b"
+    },
+    {
+      "id": "rublee2011-orb",
+      "cacheFile": "docs/papers/.cache/rublee2011-orb.txt",
+      "cacheHash": "bb6941516d6de3ee75dec21b3e9223cd27ed2b8ddc7716e132f253e3a57291e9"
+    },
+    {
+      "id": "rublee2011-orb",
+      "cacheFile": "docs/papers/.cache/rublee2011-orb.pdf",
+      "cacheHash": "1b2018118468edf9f29fea42ad1cf9579ff3cd63a7c4e836bfc18d16cacd95b7"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 51,
+    "derived": 5,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Matching is performed by nearest-neighbour search under the descriptor's native distance — Euclidean ($L_2$) for float vectors, Hamming for binary strings.",
+      "sourceQuote": "with minimum Euclidean distance for the invariant descriptor vector as was described in",
+      "sourceLocator": "Lowe 2004, §7.1 Keypoint matching",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "the invariance goal is that ||phi(I1) - phi(I2)|| is small when I1 and I2 depict the same physical point under viewpoint change, illumination change, or noise",
+      "sourceQuote": "to compute a descriptor for the local image region that is highly distinctive yet is as invariant",
+      "sourceLocator": "Lowe 2004, §6 opening paragraph",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Gradient-orientation-histogram descriptors (SIFT, HOG) accumulate image gradient directions into spatial bins and normalize the histogram vector (SIFT: the whole descriptor; HOG: each overlapping block) to remove contrast variation.",
+      "sourceQuote": "the vector is normalized to unit length",
+      "sourceLocator": "Lowe 2004, §6.1",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "assigning orientation theta by finding the dominant peak in a 36-bin gradient-orientation histogram",
+      "sourceQuote": "The orientation histogram has 36 bins covering the 360 degree",
+      "sourceLocator": "Lowe 2004, §5",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "computed over a Gaussian window with sigma_w = 1.5 x sigma_keypoint",
+      "sourceQuote": "tude and by a Gaussian-weighted circular window with a σ that is 1.5 times that of the scale",
+      "sourceLocator": "Lowe 2004, §5",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "a 16 x 16 neighborhood is sampled in the keypoint's rotated coordinate frame. The neighborhood is divided into a 4 x 4 grid of cells; each cell accumulates an 8-bin orientation histogram",
+      "sourceQuote": "the experiments in this paper use 4x4 descriptors computed from a 16x16 sample array.",
+      "sourceLocator": "Lowe 2004, Figure 7 caption; §6.1",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "d_SIFT = 4 x 4 x 8 = 128 dimensions",
+      "sourceQuote": "Therefore, the experiments in this paper use a 4x4x8 = 128 element feature vector for each",
+      "sourceLocator": "Lowe 2004, §6.1",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Votes are weighted by gradient magnitude and by a Gaussian spatial window; trilinear interpolation distributes each vote across adjacent spatial cells and orientation bins.",
+      "sourceQuote": "Therefore, trilinear interpolation is used to distribute the value of each gradient",
+      "sourceLocator": "Lowe 2004, §6.1",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "phi_hat = phi/||phi||_2, phi_hat_i <- min(phi_hat_i, 0.2), phi_hat <- phi_hat/||phi_hat||_2",
+      "sourceQuote": "magnitudes by thresholding the values in the unit feature vector to each be no larger than",
+      "sourceLocator": "Lowe 2004, §6.1 (continues '0.2, and then renormalizing to unit length')",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "each element clamped to 0.2 to suppress nonlinear illumination effects",
+      "sourceQuote": "However, non-linear illumination changes can also occur due to camera saturation or due to",
+      "sourceLocator": "Lowe 2004, §6.1",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "The 4x4x8 configuration was determined by an experimental sweep over descriptor widths and orientation counts; on hard viewpoint changes, more orientations or a larger grid can hurt matching by making the descriptor more sensitive to distortion (in some simpler cases 5x5 and larger arrays still improved slightly).",
+      "sourceQuote": "(from already high levels) with 5x5 and higher descriptor sizes.",
+      "sourceLocator": "Lowe 2004, §6.2 Descriptor testing, Figure 8",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "For the standard 64 x 128 pedestrian window, cells are 8 x 8 pixels",
+      "sourceQuote": "pixel blocks of four 8×8 pixel cells;",
+      "sourceLocator": "Dalal & Triggs 2005, §6 default detector",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "each pixel casts a gradient-magnitude-weighted vote into one of 9 unsigned orientation bins spanning 0°–180°",
+      "sourceQuote": "gradient voting into 9 orientation bins in 0◦ –180◦",
+      "sourceLocator": "Dalal & Triggs 2005, §6 default detector; §6.3",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "with bilinear interpolation in both orientation and position",
+      "sourceQuote": "To reduce aliasing, votes are interpolated bilinearly between",
+      "sourceLocator": "Dalal & Triggs 2005, §6.3",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Cells are grouped into 2 x 2 cell blocks (16 x 16 pixels) with a stride of 8 pixels (50% overlap)",
+      "sourceQuote": "overlap = 1/2, stride = 8",
+      "sourceLocator": "Dalal & Triggs 2005, Figure 4(d) legend; §6 default detector ('block spacing stride of 8 pixels')",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Each block descriptor is normalized by L2-Hys: L2-normalize the raw block vector, clip each element to 0.2, then renormalize — the same clipping constant used in SIFT.",
+      "sourceQuote": "mum values of v to 0.2) and renormalizing, as in [12]",
+      "sourceLocator": "Dalal & Triggs 2005, §6.4 Block normalization schemes ([12] = Lowe 2004)",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Gradients are computed with the centred filter [-1, 0, 1] without prior smoothing",
+      "sourceQuote": "[−1, 0, 1] gradient filter with no smoothing",
+      "sourceLocator": "Dalal & Triggs 2005, §6 default detector; §6.2",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "moving from sigma = 0 to sigma = 2 Gaussian pre-smoothing reduces recall from 89% to 80% at 10^-4 false positives per window",
+      "sourceQuote": "the recall rate from 89% to 80% at 10−4 FPPW",
+      "sourceLocator": "Dalal & Triggs 2005, §6.2",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Unsigned orientations outperform signed for pedestrian detection because clothing colour variability makes gradient sign uninformative.",
+      "sourceQuote": "the wide range of clothing and background colours presum-",
+      "sourceLocator": "Dalal & Triggs 2005, §6.3",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "HOG's constraint is inverted — any significant Gaussian smoothing before gradient computation damages performance.",
+      "sourceQuote": "any significant degree of smoothing before calculating gra-",
+      "sourceLocator": "Dalal & Triggs 2005, §6.7 Discussion",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Both SIFT and HOG L2-normalize, clip each element at 0.2, then renormalize. The clip threshold was determined experimentally for L2-normalized float descriptors",
+      "sourceQuote": "The value of 0.2 was determined experimentally using images containing differing",
+      "sourceLocator": "Lowe 2004, §6.1",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "it suppresses large gradient magnitudes caused by camera saturation or by illumination that affects differently oriented 3D surfaces unequally, without discarding orientation information",
+      "sourceQuote": "However, non-linear illumination changes can also occur due to camera saturation or due to",
+      "sourceLocator": "Lowe 2004, §6.1",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Omitting normalization entirely costs HOG roughly 27% recall at 10^-4 false positives per window.",
+      "sourceQuote": "and omitting normalization entirely reduces it by 27%, at",
+      "sourceLocator": "Dalal & Triggs 2005, §6.4, Figure 4(c)",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "SIFT uses 8 orientation bins per cell; HOG uses 9 unsigned bins. Performance degrades sharply with fewer bins, and finer quantization yields diminishing returns while increasing dimension.",
+      "sourceQuote": "of orientation bins improves performance significantly up to",
+      "sourceLocator": "Dalal & Triggs 2005, §6.3, Figure 4(b)",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Both interpolate votes across bin boundaries — trilinear for SIFT, bilinear for HOG — to remove discontinuities as the patch rotates.",
+      "sourceQuote": "It is important to avoid all boundary affects in which the descriptor abruptly changes as a",
+      "sourceLocator": "Lowe 2004, §6.1",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "SIFT achieves rotation invariance by rotating the descriptor grid to the dominant orientation and scale invariance by sampling the grid at the keypoint's scale.",
+      "sourceQuote": "invariance, the coordinates of the descriptor and the gradient orientations are rotated relative",
+      "sourceLocator": "Lowe 2004, §6.1 (also 'using the scale of the keypoint to select the level of Gaussian blur')",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "HOG achieves neither — it is a fixed-window, upright descriptor for sliding-window detection.",
+      "sourceQuote": "computed in dense grids at a single scale without dominant",
+      "sourceLocator": "Dalal & Triggs 2005, §6.4 R-HOG",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "BRIEF is rotation-sensitive above 10–15° in-plane rotation",
+      "sourceQuote": "or even a bit worse than that of BRIEF: Up to 10 to 15 degrees, there is little",
+      "sourceLocator": "Calonder 2010, §4 Orientation Sensitivity, Fig. 9-right",
+      "sourceId": "calonder2010-brief",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "ORB recovers rotation invariance through the intensity-centroid orientation discretized to 12° steps.",
+      "sourceQuote": "We discretize the angle to increments of 2π/30 (12 de-",
+      "sourceLocator": "Rublee 2011, §4.1",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "non-matching BRIEF-32 distances are roughly Gaussian about 128 (of a maximum 256), giving clear separation from matching pairs at short to moderate baselines",
+      "sourceQuote": "bution of distances for non-matching points is roughly Gaussian and centered",
+      "sourceLocator": "Calonder 2010, §3.3, Fig. 4",
+      "sourceId": "calonder2010-brief",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Use the descriptor's native metric.",
+      "sourceQuote": "BRIEF for description and the Hamming distance as the metric for matching.",
+      "sourceLocator": "Calonder 2010, §3",
+      "sourceId": "calonder2010-brief",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "BRIEF encodes a Gaussian-smoothed patch of size S x S ... tau(p; x, y) := 1 if p(x) < p(y), 0 otherwise, where p(x) is the smoothed intensity at location x",
+      "sourceQuote": "where p(x) is the pixel intensity in a smoothed version of p",
+      "sourceLocator": "Calonder 2010, §3 Eq. (1)",
+      "sourceId": "calonder2010-brief",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "f_{n_d}(p) = sum_{1 <= i <= n_d} 2^{i-1} tau(p; x_i, y_i)",
+      "sourceQuote": "2i−1 τ (p; xi , yi )",
+      "sourceLocator": "Calonder 2010, §3 Eq. (2)",
+      "sourceId": "calonder2010-brief",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "n_d in {128, 256, 512} bits correspond to BRIEF-16, BRIEF-32, BRIEF-64 (trailing number is storage in bytes)",
+      "sourceQuote": "we denote as BRIEF-16, BRIEF-32, and BRIEF-64. The trailing number stands",
+      "sourceLocator": "Calonder 2010, §4",
+      "sourceId": "calonder2010-brief",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "BRIEF-32 is the standard operating point.",
+      "sourceQuote": "results of Fig. 6 showing that BRIEF-32 (256 tests) yields near optimal results",
+      "sourceLocator": "Calonder 2010, §4, Fig. 8 discussion",
+      "sourceId": "calonder2010-brief",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "The pixel-pair offset table is drawn once from a zero-mean isotropic Gaussian with variance sigma^2 = S^2/25",
+      "sourceQuote": "The tests are sampled from an isotropic",
+      "sourceLocator": "Calonder 2010, §3.2 G II (PDF p.5: Gaussian(0, S²/25), σ² = S²/25)",
+      "sourceId": "calonder2010-brief",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "which holds a small advantage over the other random sampling geometries in most cases and clearly beats a regular polar layout",
+      "sourceQuote": "with G II enjoying a small advantage",
+      "sourceLocator": "Calonder 2010, §3.2, Fig. 3",
+      "sourceId": "calonder2010-brief",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Patch smoothing (Gaussian sigma = 2, 9 x 9 kernel)",
+      "sourceQuote": "in the 1 to 3 range and, in practice, we use a value of 2.",
+      "sourceLocator": "Calonder 2010, §3.1, Fig. 1",
+      "sourceId": "calonder2010-brief",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Patch smoothing ... is mandatory — without it, each test evaluates a single noisy pixel.",
+      "sourceQuote": "account and are therefore very noise-sensitive.",
+      "sourceLocator": "Calonder 2010, §3.1",
+      "sourceId": "calonder2010-brief",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "d_H(b1, b2) = popcount(b1 XOR b2)",
+      "sourceQuote": "very efficiently with a bitwise XOR operation followed by a bit count",
+      "sourceLocator": "Calonder 2010, §2 Related Work",
+      "sourceId": "calonder2010-brief",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "No orientation correction is applied; BRIEF is rotation-sensitive by design.",
+      "sourceQuote": "Orientation Sensitivity BRIEF is not designed to be rotationally invariant.",
+      "sourceLocator": "Calonder 2010, §4",
+      "sourceId": "calonder2010-brief",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "theta = atan2(m01, m10), m_pq = sum_{x,y} x^p y^q I(x, y)",
+      "sourceQuote": "θ = atan2(m01 , m10 ),",
+      "sourceLocator": "Rublee 2011, §3.2 Eqs. (1) and (3)",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Keypoint orientation is estimated by the intensity centroid of a circular patch",
+      "sourceQuote": "maining within a circular region of radius r.",
+      "sourceLocator": "Rublee 2011, §3.2",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "The orientation is discretized to a 12° step, enabling a precomputed lookup table of rotated test patterns.",
+      "sourceQuote": "grees), and construct a lookup table of precomputed BRIEF",
+      "sourceLocator": "Rublee 2011, §4.1",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "The steered descriptor evaluates 256 binary tests on a 31 x 31 patch, each comparing the mean intensity of two 5 x 5 sub-windows.",
+      "sourceQuote": "ing an integral image, where each test point is a 5 × 5 sub-",
+      "sourceLocator": "Rublee 2011, §4.1 ('window of a 31 × 31 pixel patch'; 'vector length n = 256')",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "The test table is selected by greedy search over ~205,590 candidate pairs to maximize per-test variance (mean response near 0.5) and minimize pairwise correlation",
+      "sourceQuote": "with M = 205590 possible tests. The algorithm is:",
+      "sourceLocator": "Rublee 2011, §4.3",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "recovering the variance that naive steering of a Gaussian-random BRIEF table destroys",
+      "sourceQuote": "To recover from the loss of variance in steered BRIEF,",
+      "sourceLocator": "Rublee 2011, §4.3",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "sift — ... rotation invariance via dominant-orientation alignment, scale invariance via DoG keypoint detection.",
+      "sourceQuote": "using scale-space extrema in the difference-of-Gaussian function convolved with the image,",
+      "sourceLocator": "Lowe 2004, §3",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "hog-descriptor — ... designed for sliding-window detection feeding a linear SVM rather than keypoint matching.",
+      "sourceQuote": "The combined vectors are fed to a linear SVM for object/non-object",
+      "sourceLocator": "Dalal & Triggs 2005, Figure 1 caption",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "brief — ... rotation-sensitive; detector-agnostic.",
+      "sourceQuote": "can be seen in Fig. 9-left, BRIEF works even slightly better for CenSurE points",
+      "sourceLocator": "Calonder 2010, §4 Influence of Feature Detector",
+      "sourceId": "calonder2010-brief",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "orb — rotation-invariant binary descriptor (rBRIEF) paired with an oriented FAST detector; 256-bit descriptor",
+      "sourceQuote": "We evaluate the combination of oFAST and rBRIEF,",
+      "sourceLocator": "Rublee 2011, §4.4",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c016",
+      "claim": "d_HOG = 7 x 15 x 4 x 9 = 3780 dimensions, where 7 x 15 counts the block positions across the window",
+      "sourceQuote": "4-fold coverage of each cell); 64×128 detection window;",
+      "sourceLocator": "Dalal & Triggs 2005, §6 default detector",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true,
+      "note": "Check: horizontal block positions (64-16)/8+1 = 7, vertical (128-16)/8+1 = 15; each block 2x2 cells x 9 bins = 36; 7*15*36 = 3780. Correct. The paper itself does not state 3780."
+    },
+    {
+      "id": "c032",
+      "claim": "SIFT is a 128-D float vector (512 bytes)",
+      "sourceQuote": "(assuming 4 bytes/float)",
+      "sourceLocator": "Calonder 2010, Fig. 8 caption",
+      "sourceId": "calonder2010-brief",
+      "quoteVerified": true,
+      "note": "128 elements (Lowe §6.1) x 4 bytes/float (the storage convention Calonder uses) = 512 bytes. Correct under that assumption; Lowe states no storage size."
+    },
+    {
+      "id": "c033",
+      "claim": "BRIEF-32 is 32 bytes — a 16x storage reduction relative to 4-byte-float SIFT.",
+      "sourceQuote": "(assuming 4 bytes/float)",
+      "sourceLocator": "Calonder 2010, Fig. 8 caption; BRIEF-k = k bytes (§3)",
+      "sourceId": "calonder2010-brief",
+      "quoteVerified": true,
+      "note": "Fixed. Check: 128 x 4 bytes = 512; 512 / 32 = 16. Correct."
+    },
+    {
+      "id": "c036",
+      "claim": "Descriptors are comparable only if computed with the same test pattern and the same smoothing kernel (an implementation convention).",
+      "sourceQuote": "Choosing a set of nd (x, y)-location pairs uniquely defines a set of binary tests.",
+      "sourceLocator": "Calonder 2010, §3, Eqs. (1)-(2)",
+      "sourceId": "calonder2010-brief",
+      "quoteVerified": true,
+      "note": "Fixed. It follows from Eqs. (1)-(2): each bit depends on the chosen (x_i, y_i) pair and on the smoothed patch p, so changing the pattern or the kernel changes what each bit means. Correct; the 'implementation convention' label is accurate (no source states it explicitly)."
+    },
+    {
+      "id": "c046",
+      "claim": "computable with XOR and hardware POPCNT instructions (four 64-bit words for BRIEF-32)",
+      "sourceQuote": "driven almost to zero using the POPCNT instruction from SSE4.2 [10]. Because",
+      "sourceLocator": "Calonder 2010, §4 Estimating Speed",
+      "sourceId": "calonder2010-brief",
+      "quoteVerified": true,
+      "note": "Fixed. 256 bits / 64-bit POPCNT width = 4 words; correct. The source names POPCNT (SSE4.2) as able to drive matching time 'almost to zero' in theory; the 64-bit width is not stated in the source but is the instruction's operand size."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "Batch 10: first pass, two fix rounds, final check"
+}

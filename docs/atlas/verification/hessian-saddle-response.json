@@ -1,0 +1,523 @@
+{
+  "slug": "hessian-saddle-response",
+  "kind": "concept",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "cc247f8f1b53879112850bc766489a7192048efc6c24e5d7b7db4c64b76ef162",
+  "sources": [
+    {
+      "id": "chen2005-xcorner",
+      "cacheFile": "docs/papers/.cache/chen2005-xcorner.txt",
+      "cacheHash": "2e985f84ad6e05f3e34e509627101a74bb38489fa16b1e988e538d9e82d2c425"
+    },
+    {
+      "id": "chen2005-xcorner",
+      "cacheFile": "docs/papers/.cache/chen2005-xcorner.pdf",
+      "cacheHash": "12641c186ea88b528629954a495ef276d2a63fc3c0f11cc86312b6440a96e158"
+    },
+    {
+      "id": "stelldinger2024-puzzleboard",
+      "cacheFile": "docs/papers/.cache/stelldinger2024-puzzleboard.txt",
+      "cacheHash": "6ebf221e7a00d83841e9f3b8d4a6e7c6c762e75bd7ffc51bee4ba642b3ce7c25"
+    },
+    {
+      "id": "stelldinger2024-puzzleboard",
+      "cacheFile": "docs/papers/.cache/stelldinger2024-puzzleboard.html",
+      "cacheHash": "ba8245334044872671d9672237109f6ffd53419c7cb8ed41ff3c5f31546d55f2"
+    },
+    {
+      "id": "stelldinger2024-puzzleboard",
+      "cacheFile": "docs/papers/.cache/stelldinger2024-puzzleboard.pdf",
+      "cacheHash": "25082af1e67201bdcf77921093681460fe333dcfcd3ffea660941bc1325a93a9"
+    },
+    {
+      "id": "laureano2013-topological",
+      "cacheFile": "docs/papers/.cache/laureano2013-topological.txt",
+      "cacheHash": "5279f414878d5434acfc23128f02acde7d2b62ab16259b5856e38170fdf5dfa4"
+    },
+    {
+      "id": "laureano2013-topological",
+      "cacheFile": "docs/papers/.cache/laureano2013-topological.pdf",
+      "cacheHash": "1dbbcef4dad9b24eea8828a0ce35eb3924c5acf92d8a52c1b3843ff132961067"
+    },
+    {
+      "id": "placht2014-rochade",
+      "cacheFile": "docs/papers/.cache/placht2014-rochade.txt",
+      "cacheHash": "a1bf62904951c87cafa8ea60716e1c087ef6c444ab24783f0e966027f83535ae"
+    },
+    {
+      "id": "placht2014-rochade",
+      "cacheFile": "docs/papers/.cache/placht2014-rochade.pdf",
+      "cacheHash": "e728d43008d9cd5b07e0e0e51c623aee72e20151c7a0d4d5d630de981a5c8b56"
+    },
+    {
+      "id": "bennett2013-chess",
+      "cacheFile": "docs/papers/.cache/bennett2013-chess.txt",
+      "cacheHash": "60cd7f8fee2ef2c139cf857d4062bad209bcf3f43f65cef5700c4606421fe544"
+    },
+    {
+      "id": "bennett2013-chess",
+      "cacheFile": "docs/papers/.cache/bennett2013-chess.html",
+      "cacheHash": "a6c236a751150554c4a97dd2aa4049c6553c98859c990c32a5f405c266b8ad77"
+    },
+    {
+      "id": "bennett2013-chess",
+      "cacheFile": "docs/papers/.cache/bennett2013-chess.pdf",
+      "cacheHash": "5232a8c6d0923cb73a46b5d297307679832cc9a0b8abeffd99da65b0acf9f482"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 40,
+    "derived": 10,
+    "mismatch": 0,
+    "not-in-source": 2,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "a common X-corner discriminator (Chen-Zhang, PuzzleBoard; Laureano for refinement); The Hessian saddle response appears in the chessboard X-corner cluster as follows",
+      "sourceQuote": "by identifying the largest negative value of S and the",
+      "sourceLocator": "Laureano §5; PuzzleBoard §4.1; Chen §3",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "S(x,y) = det H = r_xx r_yy - r_xy^2 with H = [[r_xx, r_xy],[r_xy, r_yy]]",
+      "sourceQuote": "so we can get a new simple operator to detect the",
+      "sourceLocator": "§3 Operator for X-Corner Detection, S = λ1·λ2 = rxx ryy − rxy²",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "the second derivatives are computed via convolution with differential Gaussian kernels",
+      "sourceQuote": "convolving the original image with corresponding",
+      "sourceLocator": "§3 Detection of X-corners in Discrete Space",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "At a checkerboard X-junction ... the Hessian is indefinite (λ1 > 0, λ2 < 0), so det H < 0",
+      "sourceQuote": "positive and the minimum eigenvalue λ2 is negative,",
+      "sourceLocator": "§3 Operator for X-Corner Detection",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "X-corners are detected as local minima of S — equivalently, local maxima of -S",
+      "sourceQuote": "The corner to be detected is the local negative",
+      "sourceLocator": "§3 Operator for X-Corner Detection",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "The operator was introduced as a per-pixel X-corner detector in [chen2005-xcorner]",
+      "sourceQuote": "We firstly use a new operator based on",
+      "sourceLocator": "§1 Introduction",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "replacing the Harris pixel-level detector with the Hessian determinant and the interpolation / quadratic-fit sub-pixel stage (cf. Lucchese-Mitra) with a closed-form Taylor saddle solve",
+      "sourceQuote": "locations by standard corner detectors (such as Harris",
+      "sourceLocator": "§1 Introduction",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "ideal step-function X-corner f(x,y) = 1[xy > 0]",
+      "sourceQuote": "The model for the intensity of an ideal X-corner (see",
+      "sourceLocator": "§3 Model for X-Corner Intensity Profile",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "r = g * f with g(x,y) = 1/(2πσ^2) exp(-(x^2+y^2)/(2σ^2))",
+      "sourceQuote": "We select a standard Gauss",
+      "sourceLocator": "§3, Eq. 2",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Under this model, r has saddle shape",
+      "sourceQuote": "intensity profile is just like a saddle (see Fig. 2c)",
+      "sourceLocator": "§2",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Harris-penalised form s = f_xy^2 - f_xx f_yy - k(f_xx+f_yy)^2, default k = 1",
+      "sourceQuote": "By default, we use k = 1.",
+      "sourceLocator": "§4.1",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Taylor expansion gives H [s, t]^T = -[r_x, r_y]^T; subpixel position (x0+s, y0+t)",
+      "sourceQuote": "order derivatives of Eq. 3 along s and t to zero:",
+      "sourceLocator": "§3 Sub-Pixel Detection, Eq. 3",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "The 2x2 solve costs Cramer's rule on the Hessian; no window fit, no iteration. This is the Chen-Zhang refinement directly.",
+      "sourceQuote": "interpolation nor quadratic fitting of the intensity surface is necessary",
+      "sourceLocator": "Abstract; §3 s,t formulas",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "ROCHADE replaces it with a cone-filtered window quadratic fit (§2.2)",
+      "sourceQuote": "the original input image. Since a cone is sectionally linear, the convolution with",
+      "sourceLocator": "§2.2, Eqs. 5-6",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "PuzzleBoard uses a 3x3 grayscale centroid",
+      "sourceQuote": "ment by computing the grayscale centroid [44] of non-negative values in the 3×3",
+      "sourceLocator": "§4.1",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "rochade — does not use the Hessian response for detection (it takes degree-≥3 nodes of a thinned edge graph as saddle points, §2.1); refinement is a cone-filtered quadratic fit (§2.2)",
+      "sourceQuote": "respond to saddle points in the edge graph, i. e. nodes with three or more",
+      "sourceLocator": "§2.1 Detection of Checkerboard Pattern",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Hessian saddle response is not the same as the structure tensor Harris response; M entries are window sums of I_x^2, I_x I_y, I_y^2",
+      "sourceQuote": "where w is a Gauss smoothing operator.",
+      "sourceLocator": "§2 (Harris M)",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Harris 'Large at saddles, but equally at blobs and other corners'; a Harris-style detector also peaks at X-junctions (Chen-Zhang §2), but equally at circular blobs and other corners; det H < 0 is specific to saddles",
+      "sourceQuote": "The X-corner is just the local peak point of R",
+      "sourceLocator": "§2 Traditional Algorithm",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "PuzzleBoard (§4.1) argues that the Harris detector cannot distinguish checkerboard corners from circular blobs, which justifies the dedicated operator",
+      "sourceQuote": "able to distinguish between checkerboard corners and circular blobs, as both",
+      "sourceLocator": "§4.1",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "ChESS (Bennett-Lasenby 2013)",
+      "sourceQuote": "Stuart Bennett and Joan Lasenby",
+      "sourceLocator": "title block (arXiv:1301.5491, Jan 2013)",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "ChESS computes a different operator on a 16-sample ring around each pixel — R = sum response − diff response − 16 × mean response (Bennett-Lasenby §4)",
+      "sourceQuote": "R = sum response − diff response − 16 × mean response.",
+      "sourceLocator": "§4 Detection algorithm, Eq. 4; 'sixteen samples' §3",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Algebraically this approximates the second harmonic of the DFT around the ring; chess-corners discriminates via the DFT 2nd-harmonic",
+      "sourceQuote": "a high absolute value for the second co-efficient when the circle",
+      "sourceLocator": "§4.1 DFT based interpretation",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "ChESS is intensity-based; the Hessian is curvature-based and requires Gaussian pre-smoothing",
+      "sourceQuote": "ideal model, so preliminary low pass filter is",
+      "sourceLocator": "Chen §3",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Hessian outputs can also be reused downstream: PuzzleBoard takes the Hessian eigenvectors as the corner orientation when identifying grid neighbours (§4.2).",
+      "sourceQuote": "corner orientation given by the direction of the Hessian Eigenvectors, the direct",
+      "sourceLocator": "§4.2 Neighbor Identification and Grid Reconstruction",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Chen-Zhang note that a preliminary low-pass filter is necessary to reduce noise",
+      "sourceQuote": "ideal model, so preliminary low pass filter is",
+      "sourceLocator": "§3 Model for X-Corner Intensity Profile",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Chen-Zhang uses σ = 3 on 32x32-pixel checker fields",
+      "sourceQuote": "operator is set as 3, and the size of the kernel is",
+      "sourceLocator": "§4 Experimental Results",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Gaussian kernel of size (2N+1)^2 with N = 4⌊σ⌋ spans 25x25 at σ = 3",
+      "sourceQuote": "operator is set as 3, and the size of the kernel is",
+      "sourceLocator": "§3 Discrete Space; §4",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "The closed-form subpixel solve divides by det H",
+      "sourceQuote": "order derivatives of Eq. 3 along s and t to zero:",
+      "sourceLocator": "§3 Sub-Pixel Detection",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Chen-Zhang assume (s,t) ∈ [-0.5,0.5]^2 around the integer candidate; as an implementation convention (not from the paper), candidates with |det H| below a threshold can be rejected",
+      "sourceQuote": "where (s, t ) ∈ [− 0.5,0.5] × [− 0.5,0.5] .",
+      "sourceLocator": "§3 Sub-Pixel Detection",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "laureano-topological-chessboard applies S = I_xx I_yy - I_xy^2 as the subpixel refinement step at vertices that have already passed the topology filter (§5, Eq. 4)",
+      "sourceQuote": "erator is only applied in regions defined by the valid",
+      "sourceLocator": "§5 Location Refinement, Eqs. 3-5",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "chen2005-xcorner — introduces both the operator and the Taylor-expansion subpixel solve in one paper",
+      "sourceQuote": "We firstly use a new operator based on",
+      "sourceLocator": "§1 Introduction",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "D. Chen, G. Zhang. A New Sub-Pixel Detector for X-Corners in Camera Calibration Targets. WSCG Short Paper, 2005",
+      "sourceQuote": "WSCG’2005, January 31-February 4, 2005",
+      "sourceLocator": "title page footer",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "L. Lucchese, S. K. Mitra, Using saddle points for subpixel feature detection in camera calibration targets, IEEE APCCAS 2002 — uses morphological shrinking + intensity interpolation instead of the Hessian determinant",
+      "sourceQuote": "simplified algorithm finding the extremal points by a",
+      "sourceLocator": "§1 Introduction; ref [Luc00a] (Proc. 2002 APCCAS, pp. 191-195)",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "P. Stelldinger, N. Schönherr, J. Biermann. PuzzleBoard: ... arXiv:2409.20127, 2024. (Harris-penalised form.)",
+      "sourceQuote": "arXiv:2409.20127v1 [cs.CV] 30 Sep 2024",
+      "sourceLocator": "title block",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "G. T. Laureano, M. S. V. de Paiva, A. S. da Silva. Topological Detection of Chessboard Pattern for Camera Calibration. 2013.",
+      "sourceQuote": "Gustavo Teodoro Laureano1 , Maria Stela Veludo de Paiva1 and Anderson Soares da Silva2",
+      "sourceLocator": "title block",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "S. Placht et al. ROCHADE: Robust Checkerboard Advanced Detection. ECCV 2014",
+      "sourceQuote": "D. Fleet et al. (Eds.): ECCV 2014, Part IV, LNCS 8692, pp. 766–779, 2014.",
+      "sourceLocator": "first page footer",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "(Edge-graph detection; cone-filtered quadratic saddle fit for refinement.)",
+      "sourceQuote": "respond to saddle points in the edge graph, i. e. nodes with three or more",
+      "sourceLocator": "§2.1",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "In practice the bare determinant gives many false positives (PuzzleBoard §4.1 adds a trace penalty and a centrosymmetry check)",
+      "sourceQuote": "a saddle point in the image [6]. However, as such a detector gives many false",
+      "sourceLocator": "§4.1",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "it is valid when the true corner lies within ±0.5 px of (x0, y0) (Chen-Zhang §3)",
+      "sourceQuote": "where (s, t ) ∈ [− 0.5,0.5] × [− 0.5,0.5] .",
+      "sourceLocator": "§3 Sub-Pixel Detection",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "PuzzleBoard also applies a centrosymmetry check to remove further false detections (§4.1)",
+      "sourceQuote": "the centrosymmetric property [33] removes further false detections.",
+      "sourceLocator": "§4.1",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c005",
+      "claim": "At blobs (both eigenvalues same sign) det H > 0; at edges one eigenvalue vanishes and in flat regions both vanish, so det H ≈ 0",
+      "sourceQuote": "positive and the minimum eigenvalue λ2 is negative,",
+      "sourceLocator": "§3 (eigenvalue analysis of H)",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true,
+      "note": "det H = λ1λ2: same-sign eigenvalues give det>0; ideal smoothed straight edge has zero curvature along the edge (det=0); flat regions both eigenvalues 0. Correct (fixed wording)."
+    },
+    {
+      "id": "c007",
+      "claim": "rotation-invariant by construction (det H and tr H are invariants of H)",
+      "sourceQuote": "where rxx , rxy , ryy are the second order partial",
+      "sourceLocator": "§3 (H built from second partials)",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true,
+      "note": "Under rotation R, H -> R H R^T; det and trace are similarity invariants. Correct for the continuous operator."
+    },
+    {
+      "id": "c008",
+      "claim": "contrast-invariant up to a quadratic scale factor (I -> ρI gives H -> ρH and S -> ρ^2 S)",
+      "sourceQuote": "where rxx , rxy , ryy are the second order partial",
+      "sourceLocator": "§3",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true,
+      "note": "Second derivatives are linear in I, so H scales by ρ and det H by ρ^2. Correct (extremum locations invariant for ρ>0)."
+    },
+    {
+      "id": "c014",
+      "claim": "Under this model (Chen-Zhang Eq. 2: r = Φ(x)Φ(y) + Φ(-x)Φ(-y), Φ(x) = 1/(√(2π)σ) ∫_{-∞}^{x} e^{-t²/(2σ²)} dt), r_xy = 2Φ'(x)Φ'(y) = 2g(x,y) peaks at the junction while r_xx = r_yy = 0 there, so S = -r_xy^2 = -1/(π²σ⁴)",
+      "sourceQuote": "r (x, y ) = g(x, y ) ⊗ f (x, y ) = Φ(x )Φ( y ) + Φ(− x )Φ(− y ) (2)",
+      "sourceLocator": "§3, Eq. 2 and the definition of Φ (PDF p. 2)",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true,
+      "note": "Φ matches Chen PDF p. 2 exactly. r_xy = Φ'(x)Φ'(y) + Φ'(−x)Φ'(−y) = 2Φ'(x)Φ'(y) = 2g(x,y), value 1/(πσ²) at the origin; r_xx = Φ''(x)[Φ(y) − Φ(−y)] = 0 at the origin, likewise r_yy; S(0,0) = −1/(π²σ⁴). Correct."
+    },
+    {
+      "id": "c015",
+      "claim": "Negated form s = r_xy^2 - r_xx r_yy, positive at corners, detect maxima",
+      "sourceQuote": "we look for local positive maxima of",
+      "sourceLocator": "§4.1",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true,
+      "note": "s = -det H; equals PuzzleBoard's s with k = 0. Correct."
+    },
+    {
+      "id": "c017",
+      "claim": "Adds a Harris-like trace penalty so the response is suppressed at edges where tr H is large but det H is small",
+      "sourceQuote": "the squared Laplace trace(H)2 = (fxx + fyy )2 , which is zero at saddle points.",
+      "sourceLocator": "§4.1",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true,
+      "note": "Unchanged. PuzzleBoard motivates the penalty generically ('many false positives') and notes trace² is zero at saddles; the edge case is the page's own reasoning: on a smoothed edge det≈0 and tr²>0, so s<0. Correct."
+    },
+    {
+      "id": "c026",
+      "claim": "Sign of det: structure tensor always >= 0 (PSD); Hessian can be negative (indefinite)",
+      "sourceQuote": "positive and the minimum eigenvalue λ2 is negative,",
+      "sourceLocator": "§3",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true,
+      "note": "M is a weighted sum of outer products gg^T, hence PSD and det M >= 0; H at an X-corner has eigenvalues of opposite sign per Chen. Correct."
+    },
+    {
+      "id": "c044",
+      "claim": "det H ≈ 0 at edges ... the operator's natural edge suppressor",
+      "sourceQuote": "a saddle point in the image [6]. However, as such a detector gives many false",
+      "sourceLocator": "§4.1",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true,
+      "note": "Ideal edge: zero curvature along the edge, det H = 0 — correct in principle; but PuzzleBoard notes the bare det-H detector gives many false positives, so the suppression is imperfect in practice."
+    },
+    {
+      "id": "c045",
+      "claim": "The Harris-penalised form subtracts k tr^2 H to suppress edge-like points where det H is only slightly negative but |tr H| is large",
+      "sourceQuote": "the squared Laplace trace(H)2 = (fxx + fyy )2 , which is zero at saddle points.",
+      "sourceLocator": "§4.1",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true,
+      "note": "Fixed. With λ1 large and λ2 slightly negative, −det H is small positive while k·tr² is large, so s < 0: the penalty removes them; at an ideal symmetric saddle tr H = 0 and s = −det H. Correct."
+    },
+    {
+      "id": "c054",
+      "claim": "negative at saddle points (X-corners), positive at blobs and near zero at edges and flat regions",
+      "sourceQuote": "positive and the minimum eigenvalue λ2 is negative,",
+      "sourceLocator": "§3 Operator for X-Corner Detection",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true,
+      "note": "Fixed. Consistent with det H = λ1λ2 and the Definition: saddle det<0 (Chen), same-sign eigenvalues det>0, edges/flat det≈0."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c042",
+      "claim": "Sign-convention ambiguity: wiring minima-of-S detector to a maxima NMS produces silent zero detections",
+      "location": "# Numerical Concerns",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": null,
+      "note": "Now explicitly labelled 'Implementation advice (not from the sources)'; acceptable as labelled.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c043",
+      "claim": "8-bit vs floating point: computing the Hessian in 32-bit float avoids rounding artefacts (labelled implementation advice)",
+      "location": "# Numerical Concerns",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": null,
+      "note": "Now explicitly labelled 'Implementation advice (not from the sources)'; the wrong 'underflow' wording was removed. Acceptable as labelled.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "Batch 10: first pass, two fix rounds, final check"
+}

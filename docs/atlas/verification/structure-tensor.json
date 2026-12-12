@@ -1,0 +1,478 @@
+{
+  "slug": "structure-tensor",
+  "kind": "concept",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "7fab496613a1bcfe72c52b06f1fd30596e6c046ea3c0b1afb523a3c3b51e0c79",
+  "sources": [
+    {
+      "id": "harris1988-corner",
+      "cacheFile": "docs/papers/.cache/harris1988-corner.txt",
+      "cacheHash": "ef1cdbe8a7203e5ddf0e76c9ef41a632b302b6ca63ef5c0b8ec2fa8baa72b599"
+    },
+    {
+      "id": "harris1988-corner",
+      "cacheFile": "docs/papers/.cache/harris1988-corner.pdf",
+      "cacheHash": "bcb99d041482940429b81fe7fa832670dc94099fb4eb8f9dad481b9b62842b0b"
+    },
+    {
+      "id": "shi-tomasi1994-features",
+      "cacheFile": "docs/papers/.cache/shi-tomasi1994-features.txt",
+      "cacheHash": "e8bc40e60ed5fe899ee30ac13e981c81ee28fe0a9a3cba8dee5534769d45562f"
+    },
+    {
+      "id": "shi-tomasi1994-features",
+      "cacheFile": "docs/papers/.cache/shi-tomasi1994-features.pdf",
+      "cacheHash": "644976855e1176f73d0b96a6684e80d8260b80cb8119b841b474a8057e368e6b"
+    },
+    {
+      "id": "lucas1981-lucas-kanade",
+      "cacheFile": "docs/papers/.cache/lucas1981-lucas-kanade.txt",
+      "cacheHash": "59f24d06590b1872efb46a3aecf676ba515ca45ec570dac63ba0b0aefec6f153"
+    },
+    {
+      "id": "lucas1981-lucas-kanade",
+      "cacheFile": "docs/papers/.cache/lucas1981-lucas-kanade.pdf",
+      "cacheHash": "70ca6efd798d95ed4387683ea577c3a0aaab692332ffad4ccc87a487d3987fb7"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 19,
+    "derived": 13,
+    "mismatch": 0,
+    "not-in-source": 11,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "M(x, y) = sum_{(u,v) in W} w(u, v) grad I(x+u, y+v) grad I(x+u, y+v)^T, where W is a local window, w is a weighting function (typically a Gaussian)",
+      "sourceQuote": "C = (XY)®w",
+      "sourceLocator": "p. 149, Auto-correlation detector, item 1 (A = X^2 (x) w, B = Y^2 (x) w, C = (XY) (x) w)",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "M = [[sum w I_x^2, sum w I_x I_y],[sum w I_x I_y, sum w I_y^2]]",
+      "sourceQuote": "where the 2x2 symmetric matrix M is",
+      "sourceLocator": "p. 149, M = [A C; C B] with A = X^2 (x) w, B = Y^2 (x) w, C = (XY) (x) w (confirmed on PDF page 3)",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "lambda1 ~ lambda2 ~ 0: flat region; lambda1 >> lambda2 ~ 0: edge; lambda1 ~ lambda2 >> 0: corner",
+      "sourceQuote": "B. If one curvature is high and the other low, so that the",
+      "sourceLocator": "p. 150, cases A-C ('A. If both curvatures are small ...', 'C. If both curvatures are high ...')",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "The gradient distribution in the window is characterized by the magnitudes of lambda1 and lambda2 (and their ratio)",
+      "sourceQuote": "corner will be indicated by both a and p being large, and a",
+      "sourceLocator": "p. 150",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "In practice lambda2 is never exactly zero; the boundaries are thresholds set relative to the image noise level (Harris and Stephens 1988, p. 150; Shi and Tomasi 1994, Sec. 4).",
+      "sourceQuote": "matrix Z of the system must be both above the image",
+      "sourceLocator": "Sec. 4 ('... above the image noise level and well-conditioned'); Harris p. 150 'beta will merely be small ... due to noise'",
+      "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Harris response: avoids explicit eigenvalue computation by expressing the determinant and trace in terms of M's entries",
+      "sourceQuote": "Tr(M) and Det(M) in the formulation, as this avoids the",
+      "sourceLocator": "p. 150, Corner/edge response function",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "R_Harris = det(M) - k (tr M)^2 = lambda1 lambda2 - k(lambda1 + lambda2)^2",
+      "sourceQuote": "R = Det - k Tr 2",
+      "sourceLocator": "p. 150 (with Tr(M) = alpha + beta, Det(M) = alpha beta)",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Shi-Tomasi response: R = min(lambda1, lambda2) = lambda2",
+      "sourceQuote": "we accept a window if",
+      "sourceLocator": "Sec. 4, eq. (8): min(lambda1, lambda2) > lambda",
+      "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "M is half the Hessian of the local autocorrelation function E at the origin (the quadratic form of its Taylor expansion) ... The eigenvalues of M are proportional to the principal curvatures of E at zero shift (Harris and Stephens 1988, p. 149).",
+      "sourceQuote": "proportional to the principal curvatures of the local auto-",
+      "sourceLocator": "p. 149 (also '(explicitly, the quadratic terms in the Taylor expansion)')",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "E(dx, dy) = sum_W w(u,v)[I(x+u+dx, y+v+dy) - I(x+u, y+v)]^2 ~ [dx, dy] M [dx, dy]^T",
+      "sourceQuote": "E(x,y) = (x,y)M(x,y) T",
+      "sourceLocator": "p. 149 (E_{x,y} = sum w_{u,v} |I_{x+u,y+v} - I_{u,v}|^2, confirmed on PDF page 3)",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Harris's original motivation was to find pixels where E has large curvature in all directions, justifying the trace and determinant formulation.",
+      "sourceQuote": "C. If both curvatures are high, so that the local auto-",
+      "sourceLocator": "p. 150, case C",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "R_ShiTomasi is gradient-squared and R_Harris is gradient to the fourth (Harris and Stephens, p. 150: scaling contrast by p scales the eigenvalues by p^2).",
+      "sourceQuote": "and p proportionately by p 2",
+      "sourceLocator": "p. 150",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Noise at edges: With noise, lambda2 is small but positive at edges (Harris and Stephens, p. 150); R_Harris is negative there and Shi-Tomasi rejects the pixel unless lambda2 exceeds its noise-level threshold (Shi and Tomasi, Sec. 4).",
+      "sourceQuote": "but in reality P will merely be small in comparison to a,",
+      "sourceLocator": "p. 150 (continues: 'due to noise, pixellation and intensity quantisation')",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "The structure tensor is the shared algebraic core of the Harris, Shi-Tomasi, and Förstner detectors. These three cornerness measures build M from the same windowed gradient products and differ mainly in the scalar function of its eigenvalues used as the response.",
+      "sourceQuote": "C = (XY)®w",
+      "sourceLocator": "p. 149; Shi-Tomasi Sec. 3 eq. (6) Z",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "harris-corner-detector computes M as described above; the Harris response R = det(M) - k tr(M)^2 is the standard cornerness score.",
+      "sourceQuote": "R = Det - k Tr 2",
+      "sourceLocator": "p. 150",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "shi-tomasi-corner-detector: identical structure tensor construction; the response is replaced by min(lambda1, lambda2), motivating the 'Good Features to Track' name.",
+      "sourceQuote": "a good feature is one that can be tracked well, so that",
+      "sourceLocator": "Sec. 4 (Z = integral of [gx^2 gxgy; gxgy gy^2] w dx, eq. 6; acceptance min(lambda1, lambda2) > lambda, eq. 8)",
+      "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "lucas-kanade: the iterative image registration update uses M as the coefficient matrix of the per-iteration normal equation",
+      "sourceQuote": "Calculating our estimate of h in the two-dimensional case requires accumulating",
+      "sourceLocator": "Sec. 4.5, p. 677 (h ~ [sum (dF/dx)^T (G - F)][sum (dF/dx)^T (dF/dx)]^-1, confirmed on PDF page 4)",
+      "sourceId": "lucas1981-lucas-kanade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Harris & Stephens, A Combined Corner and Edge Detector, Alvey Vision Conference, 1988. Original motivation via the autocorrelation surface and the trace-determinant response.",
+      "sourceQuote": "detector based on the local auto-correlation function is",
+      "sourceLocator": "Abstract, p. 147 (AVC 1988 doi:10.5244/C.2.23)",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Shi & Tomasi, Good Features to Track, IEEE CVPR, 1994. Derives min(lambda1, lambda2) as the theoretically correct tracking-quality measure.",
+      "sourceQuote": "the selection criterion is optimal by construction.",
+      "sourceLocator": "Sec. 4; title page '(CVPR94) Seattle, June 1994'",
+      "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c003",
+      "claim": "The structure tensor ... is the 2x2 symmetric positive-semidefinite matrix",
+      "sourceQuote": "where the 2x2 symmetric matrix M is",
+      "sourceLocator": "p. 149",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "Symmetry is stated by Harris. PSD follows from M being a non-negatively weighted sum of outer products g g^T: d^T M d = sum w (g.d)^2 >= 0 for w >= 0. Correct."
+    },
+    {
+      "id": "c004",
+      "claim": "the eigenvectors give the directions of maximum and minimum gradient energy, and the eigenvalues give the corresponding magnitudes",
+      "sourceQuote": "E(x,y) = (x,y)M(x,y) T",
+      "sourceLocator": "p. 149",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "d^T M d = sum w (grad I . d)^2 is the windowed gradient energy along unit direction d; by Rayleigh quotient its extrema are the eigenvalues, attained at the eigenvectors. Correct textbook derivation."
+    },
+    {
+      "id": "c011",
+      "claim": "The minimum eigenvalue; retains the smaller principal curvature as the cornerness score.",
+      "sourceQuote": "proportional to the principal curvatures of the local auto-",
+      "sourceLocator": "p. 149",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "Combines Harris's statement that the eigenvalues are proportional to the principal curvatures of the autocorrelation with Shi-Tomasi's min-eigenvalue criterion. Correct up to the proportionality (see c022)."
+    },
+    {
+      "id": "c012",
+      "claim": "Förstner response: half the harmonic mean of the eigenvalues, equal to det(M)/tr(M); lambda1 lambda2/(lambda1+lambda2) = det(M)/tr(M)",
+      "sourceQuote": "Det(M) = a p = AB - C 2",
+      "sourceLocator": "p. 150 (Tr(M) = a + b, Det(M) = ab)",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "Re-derived: harmonic mean H = 2 l1 l2/(l1+l2); H/2 = l1 l2/(l1+l2) = Det/Tr using Harris's Tr = a+b, Det = ab. Correct. (Attribution to Förstner remains not-in-source, c013.)"
+    },
+    {
+      "id": "c014",
+      "claim": "it has the units of an eigenvalue (gradient squared)",
+      "sourceQuote": "and p proportionately by p 2",
+      "sourceLocator": "p. 150",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "Re-derived: eigenvalues scale with contrast^2 (Harris), det ~ gradient^4, tr ~ gradient^2, so det/tr ~ gradient^2 = units of an eigenvalue. Correct. The earlier 'normalize for brightness' clause is gone."
+    },
+    {
+      "id": "c015",
+      "claim": "All three measures are maximized at true corners (lambda1 ~ lambda2 large) and small at flat regions and edges.",
+      "sourceQuote": "R is positive in the corner region, negative in",
+      "sourceLocator": "p. 150",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "Correct for Shi-Tomasi and Förstner (~lambda2 at edges). For Harris 'small at edges' holds only in the signed sense (R ~ -k lambda1^2 is low/negative); the next sentence and the Ill-conditioning paragraph now say so explicitly, so no contradiction remains."
+    },
+    {
+      "id": "c016",
+      "claim": "Harris is negative at edges; Förstner and Shi-Tomasi are non-negative everywhere.",
+      "sourceQuote": "R is positive in the corner region, negative in",
+      "sourceLocator": "p. 150",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "Fixed. Harris negative at edges: source. Förstner det/tr = l1 l2/(l1+l2) >= 0 and Shi-Tomasi = lambda2 >= 0 since M is PSD. Correct."
+    },
+    {
+      "id": "c018",
+      "claim": "C = 1 at perfect edges; C = 0 at isotropic junctions; in flat regions C is undefined (0/0) and is set to 0 by convention, or a small epsilon is added to the denominator.",
+      "sourceQuote": "corner will be indicated by both a and p being large, and a",
+      "sourceLocator": "p. 150",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "Fixed. Re-derived: l2 = 0 < l1 gives C = 1; l1 = l2 > 0 gives C = 0; l1 = l2 = 0 gives 0/0. The convention/epsilon remark is an uncited implementation practice but correctly framed. (Coherence measure itself remains not-in-source, c017.)"
+    },
+    {
+      "id": "c025",
+      "claim": "The range of I_x^2 for 8-bit images depends on the derivative kernel: an unnormalized central difference gives I_x^2 <= 255^2 per pixel, and window sums grow with the window area, so integer implementations must use wide accumulators.",
+      "sourceQuote": "X = I®(-1,0,1)",
+      "sourceLocator": "p. 149",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "Fixed. Re-derived: with the (-1,0,1) kernel I_x = I(x+1)-I(x-1) in [-255, 255], so I_x^2 <= 65025 (already beyond 16 bits); windowed sums scale with window area, so >= 32-bit accumulators are needed. Correct."
+    },
+    {
+      "id": "c026",
+      "claim": "When lambda1 >> lambda2 ~ 0 (an edge), the Förstner and Shi-Tomasi responses are near zero and the Harris response is strongly negative (R ~ -k lambda1^2); M is (nearly) rank-1.",
+      "sourceQuote": "R is positive in the corner region, negative in",
+      "sourceLocator": "p. 150",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "Fixed. Re-derived: l2 -> 0 gives Shi-Tomasi = l2 ~ 0, Förstner = l1 l2/(l1+l2) ~ l2 ~ 0, Harris = l1 l2 - k(l1+l2)^2 ~ -k l1^2. Consistent with the source's 'negative in the edge regions'."
+    },
+    {
+      "id": "c027",
+      "claim": "det(M) = <I_x^2><I_y^2> - <I_x I_y>^2, where <.> = sum_W w (.); near rank 1 this is a difference of two nearly equal products and loses precision to cancellation. Computing it via eigendecomposition and multiplying is equivalent but adds work.",
+      "sourceQuote": "Det(M) = a p = AB - C 2",
+      "sourceLocator": "p. 150",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "Fixed. Re-derived: matches Harris Det = AB - C^2 with A = X^2 (x) w, B = Y^2 (x) w, C = (XY) (x) w. Near rank 1, AB ~ C^2, so the subtraction cancels: correct. 'Equivalent' holds in exact arithmetic (the eigenvalue route lambda = (tr +- sqrt(tr^2 - 4 det))/2 has the same cancellation in lambda2), so it is not a stability remedy; the sentence does not claim one."
+    },
+    {
+      "id": "c028",
+      "claim": "With an unnormalized Gaussian window, entries of M grow with sigma_i^2 on uniform texture, so eigenvalue-type responses (Shi-Tomasi, Förstner) scale as sigma_i^2 and the Harris response as sigma_i^4; with a unit-sum window there is no such growth. Comparing responses across scales requires a scale normalization.",
+      "sourceQuote": "Det(M) = a p = AB - C 2",
+      "sourceLocator": "p. 150",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "Fixed. Re-derived: an unnormalised 2-D Gaussian sums to 2 pi sigma_i^2, so on stationary texture each entry ~ sigma_i^2; eigenvalues (linear in entries) ~ sigma_i^2; Det and Tr^2 (quadratic) ~ sigma_i^4; unit-sum window removes the factor. Correct; no source discusses scale, so inputs only (Det/Tr in entries) are quoted."
+    },
+    {
+      "id": "c037",
+      "claim": "the invertibility of M is the precondition under which the gradient-based displacement estimate is well-defined",
+      "sourceQuote": "in which case h really is undefined",
+      "sourceLocator": "Sec. 4.2, p. 676",
+      "sourceId": "lucas1981-lucas-kanade",
+      "quoteVerified": true,
+      "note": "Lucas-Kanade state the 1-D version (h undefined only when F' = 0 everywhere); in 2-D the solution contains [sum g g^T]^-1, so invertibility is required. Shi-Tomasi make the same point for Zd = e ('system 7 ... can be solved reliably'). Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c009",
+      "claim": "with empirical constant k (Harris and Stephens give no value; k in [0.04, 0.06] is common practice in later implementations)",
+      "location": "Harris response",
+      "verdict": "not-in-source",
+      "category": "constant",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Fixed. 'Harris and Stephens give no value' is correct: the paper introduces R = Det - k Tr^2 and never states k. The range is now attributed to later implementations, which no cached source documents; acceptable as an attributed convention.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c013",
+      "claim": "R_Forstner = lambda1 lambda2 / (lambda1 + lambda2) = det(M)/tr(M) (attributed to Förstner)",
+      "location": "Förstner response, display eq.",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "The page has no sources: block and Förstner & Gülch 1987 is not registered in docs/papers/index.yaml; no cached source (Harris 1988, Shi-Tomasi 1994, Lucas-Kanade 1981) mentions Förstner's measure. The eigenvalue-to-det/tr identity itself is correct algebra.",
+      "proposedFix": "Register and cache Förstner & Gülch 1987 and add it to sources, or drop the attribution.",
+      "resolution": null
+    },
+    {
+      "id": "c017",
+      "claim": "C = ((lambda1 - lambda2)/(lambda1 + lambda2))^2 in [0, 1]",
+      "location": "Anisotropy and coherence, display eq.",
+      "verdict": "not-in-source",
+      "category": "equation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "No cached source defines coherence. Algebra check: for lambda1 >= lambda2 >= 0 with lambda1 + lambda2 > 0, 0 <= (l1-l2)/(l1+l2) <= 1, so C in [0,1] is correct where defined.",
+      "proposedFix": "Cite a source for the coherence measure (e.g. register Bigun-Granlund or Weickert) or drop it.",
+      "resolution": null
+    },
+    {
+      "id": "c019",
+      "claim": "Anisotropic diffusion algorithms use C to steer smoothing along edges rather than across them.",
+      "location": "Anisotropy and coherence; also 'Where it appears' closing paragraph",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "No cached source discusses anisotropic diffusion.",
+      "proposedFix": "Cite a registered source (e.g. Weickert coherence-enhancing diffusion) or soften to an uncited remark.",
+      "resolution": null
+    },
+    {
+      "id": "c020",
+      "claim": "Two-scale construction: gradient scale sigma_d (derivative-of-Gaussian) and integration scale sigma_i (Gaussian window w)",
+      "location": "Two-scale construction",
+      "verdict": "not-in-source",
+      "category": "definition",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Harris uses a single Gaussian window (integration scale) on gradients from a (-1,0,1) difference kernel, with no derivative scale; Shi-Tomasi uses w = 1 or a Gaussian-like window; Lucas-Kanade recommends pre-smoothing for convergence range but does not frame it as a two-scale tensor. The two-scale framework is attributed in References to Förstner & Gülch 1987, which is not registered/cached.",
+      "proposedFix": "Cite a registered source for the two-scale formulation.",
+      "resolution": null
+    },
+    {
+      "id": "c021",
+      "claim": "The optimal ratio of sigma_i to sigma_d depends on the target feature scale.",
+      "location": "Two-scale construction",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "The unsourced 1.5 ratio was removed. The remaining sentence is a generic, uncited remark; no cached source discusses the ratio. Harmless.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c029",
+      "claim": "As an implementation convention (not from the cited papers), implementations often zero-pad the gradient maps before convolving, which introduces a gradient-free border that suppresses corners near the image edge.",
+      "location": "Numerical Concerns > Window boundary effects",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Now explicitly attributed as an implementation convention, as the earlier fix asked. Still uncited.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c031",
+      "claim": "Normalizing the response by the maximum value in the image is a common implementation practice (not from the cited papers) to make thresholds more portable.",
+      "location": "Numerical Concerns > Non-maximum suppression threshold units",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Now attributed as an implementation practice; the unclear 'squared image gradient energy' alternative was dropped. Uncited but correctly framed.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c038",
+      "claim": "Förstner & Gülch 1987 introduces the det(M)/tr(M) (half-harmonic-mean) cornerness measure and the two-scale framework.",
+      "location": "References, item 1",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Not registered in docs/papers/index.yaml, no cache (kept deliberately). The annotation is now consistent with the body's 'half the harmonic mean' (det/tr = l1 l2/(l1+l2)); the attribution itself remains unverifiable against cached sources.",
+      "proposedFix": "Register/cache Förstner & Gülch 1987 (paper-ingest) to support the attribution; no text change needed.",
+      "resolution": null
+    },
+    {
+      "id": "c041",
+      "claim": "Knutsson 1989, Representing Local Structure Using Tensors — general framework for the structure tensor in signal processing.",
+      "location": "References, item 4",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Not registered in docs/papers/index.yaml, no cache.",
+      "proposedFix": "Register/cache or drop.",
+      "resolution": null
+    },
+    {
+      "id": "c042",
+      "claim": "Bigun & Granlund 1987, Optimal Orientation Detection of Linear Symmetry, ICCV — simultaneous independent derivation of the structure tensor for orientation estimation.",
+      "location": "References, item 5",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Not registered in docs/papers/index.yaml, no cache; 'simultaneous independent derivation' is unsupported by any cached source.",
+      "proposedFix": "Register/cache or drop the priority claim.",
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "Batch 10: first pass, two fix rounds, final check"
+}

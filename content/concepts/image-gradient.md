@@ -17,18 +17,18 @@ $$
 \nabla I(x, y) = \begin{bmatrix} I_x \\ I_y \end{bmatrix} = \begin{bmatrix} \partial I / \partial x \\ \partial I / \partial y \end{bmatrix}.
 $$
 
-It points in the direction of steepest ascent of $I$ and has magnitude equal to the rate of change in that direction. Because $I$ is defined on a discrete pixel grid, $\nabla I$ is computed by convolving $I$ with a discrete derivative kernel rather than by analytic differentiation.
+It points in the direction of steepest ascent of $I$ and has magnitude equal to the rate of change in that direction. Because $I$ is defined on a discrete pixel grid, $\nabla I$ is computed by applying a discrete derivative kernel to $I$ rather than by analytic differentiation.
 
-The gradient is the foundational quantity in image analysis: edges, corners, texture descriptors, optical flow, and calibration target detectors are all built on $I_x$ and $I_y$. It is not itself a feature; it is the raw material from which features are constructed.
+The gradient is the foundational quantity in image analysis: many edge, corner, descriptor, and optical-flow methods are built on $I_x$ and $I_y$. It is not itself a feature; it is the raw material from which features are constructed.
 
 # Mathematical Description
 
 ## Discrete derivative kernels
 
-On a discrete image $I: \mathbb{Z}^2 \to \mathbb{R}$, differentiation in the $x$-direction is approximated by a finite-difference kernel $d_x$ convolved row-wise. The three standard choices trade isotropy against noise sensitivity:
+On a discrete image $I: \mathbb{Z}^2 \to \mathbb{R}$, differentiation in the $x$-direction is approximated by a finite-difference kernel $d_x$ applied row-wise. The kernels below are written for application by correlation, $(I \star d)(x) = \sum_k d(k)\,I(x+k)$, with $y$ pointing down the image; true convolution flips the kernel, which for the antisymmetric central-difference and Sobel kernels negates the result. The three standard choices trade isotropy against noise sensitivity:
 
 :::definition[Forward difference]
-The simplest approximation; one-pixel support.
+The simplest approximation; a two-tap stencil with one-pixel spacing, giving $I(x+1) - I(x)$.
 
 $$
 d_x = \begin{bmatrix} 0 & -1 & 1 \end{bmatrix}, \quad
@@ -37,7 +37,7 @@ $$
 :::
 
 :::definition[Central difference]
-Symmetric; better approximation of the derivative at the sample point. Not separable as a 2-D kernel but used column- or row-wise.
+Symmetric; better approximation of the derivative at the sample point. A 1-D kernel, applied along rows for $I_x$ and along columns for $I_y$.
 
 $$
 d_x = \begin{bmatrix} -\tfrac{1}{2} & 0 & \tfrac{1}{2} \end{bmatrix}.
@@ -45,7 +45,7 @@ $$
 :::
 
 :::definition[Sobel kernel]
-Combines differentiation in one axis with smoothing in the perpendicular axis. Separable: $k_x = k_s \otimes d_x$ where $k_s = [1, 2, 1]^T$ is a binomial smoother.
+Combines differentiation in one axis with smoothing in the perpendicular axis. Separable: $k_x = [1, 2, 1]^T \otimes [-1, 0, 1]$, where $[1, 2, 1]^T$ is a binomial smoother and $[-1, 0, 1]$ is twice the central difference; likewise $k_y = [-1, 0, 1]^T \otimes [1, 2, 1]$.
 
 $$
 k_x = \begin{bmatrix} -1 & 0 & 1 \\ -2 & 0 & 2 \\ -1 & 0 & 1 \end{bmatrix}, \quad
@@ -57,13 +57,13 @@ The Scharr kernel is a 3×3 optimised variant of Sobel with improved rotational 
 
 ## Gradient of a Gaussian
 
-Smoothing before differentiation is the standard practice for noisy images. Let $G_\sigma$ denote the Gaussian with standard deviation $\sigma$. By the commutativity of convolution and differentiation:
+Smoothing before differentiation is the standard practice for noisy images. Let $G_\sigma$ denote the Gaussian with standard deviation $\sigma$. By the associativity of convolution (Canny 1986, §VII), differentiating the smoothed image is the same as convolving with the derivative of the Gaussian:
 
 $$
-I_x^{(\sigma)} = I * \partial_x G_\sigma = I * G_\sigma * d_x,
+I_x^{(\sigma)} = I * \partial_x G_\sigma = \partial_x (G_\sigma * I) \approx (I * G_\sigma) \star d_x,
 $$
 
-so computing the smoothed gradient is equivalent to convolving with the derivative of a Gaussian. The parameter $\sigma$ sets the spatial scale at which structure is detected: small $\sigma$ resolves fine structure but amplifies noise; large $\sigma$ suppresses noise but smears thin edges.
+so the smoothed gradient is obtained by convolving with the derivative of a Gaussian, or approximately by smoothing and then applying the discrete $d_x$. The parameter $\sigma$ sets the spatial scale at which structure is detected: small $\sigma$ resolves fine structure but amplifies noise; large $\sigma$ suppresses noise but smears thin edges.
 
 ## Gradient magnitude and direction
 
@@ -83,7 +83,7 @@ $$
 $$
 :::
 
-For edge detection and oriented descriptor computation the gradient direction is taken modulo $\pi$ (unsigned orientation), since an edge gradient points perpendicular to the edge and the sign depends on which side is brighter. For optical flow and other vector-field applications the full $2\pi$ range is retained.
+An edge gradient points perpendicular to the edge, and its sign depends on which side is brighter, so some methods (e.g. HOG) take the direction modulo $\pi$ (unsigned orientation); others keep the signed direction, e.g. SIFT uses an orientation histogram covering the full 360° (Lowe 2004, §5).
 
 ## Separability and the structure tensor
 
@@ -91,29 +91,29 @@ The outer product $\nabla I \, (\nabla I)^T$ is a $2\times 2$ rank-1 matrix whos
 
 # Numerical Concerns
 
-**Discretization error.** No 3×3 kernel exactly recovers the continuous derivative of the underlying scene radiance. The Sobel kernel has a flat frequency response over low frequencies but rolls off at high frequencies. The Scharr kernel minimises the angular error in the frequency domain. The central-difference kernel has better theoretical accuracy but no built-in smoothing.
+**Discretization error.** No 3×3 kernel exactly recovers the continuous derivative of the underlying scene radiance. Sobel's $[1, 2, 1]$ smoothing factor is flat at low frequency and rolls off at high frequency; its derivative factor approximates $i\omega$ only at low frequency. The Scharr kernel minimises the angular error in the frequency domain. The central difference is more accurate than the forward difference ($O(h^2)$ versus $O(h)$); it is the same derivative stencil as Sobel's but without the perpendicular smoothing.
 
-**Pre-smoothing is mandatory before differentiation.** Differentiating a raw image amplifies high-frequency noise quadratically in the derivative power spectrum. In practice, computing $\nabla(G_\sigma * I)$ with $\sigma \geq 0.5$ pixels is the minimum viable preprocessing. Skipping pre-smoothing produces gradient maps dominated by sensor noise rather than scene structure.
+**Pre-smoothing is recommended before differentiation.** Differentiating a raw image amplifies high-frequency noise quadratically in the derivative power spectrum. For noisy images, computing $\nabla(G_\sigma * I)$ is the usual preprocessing. Skipping pre-smoothing produces gradient maps dominated by sensor noise rather than scene structure.
 
-**Scale selection.** The choice of $\sigma$ is a free parameter. Gradient-based detectors are only consistent across images if the same $\sigma$ is used. Multi-scale detectors (scale-space methods) compute $\nabla I$ at several values of $\sigma$ and select the response scale that maximizes a scale-normalized measure.
+**Scale selection.** The choice of $\sigma$ is a free parameter. Gradient-based detectors are only consistent across images if the same $\sigma$ is used. Multi-scale detectors compute $\nabla I$ at several values of $\sigma$ and combine or select among the responses; the strategies differ between methods.
 
 **Border handling.** Convolution is undefined at pixel locations within $\lfloor k/2 \rfloor$ of the image boundary (for a kernel of width $k$). Common strategies are: replicate the border pixel (constant extrapolation), reflect the image (symmetric extension), or zero-pad. Each choice affects the gradient values in a border strip of width equal to the kernel radius.
 
 **Sub-pixel interpretation.** Even though $I_x$ and $I_y$ are computed at integer pixel positions, they are used in downstream algorithms (e.g., Lucas-Kanade optical flow, subpixel corner refinement) as if they represent the derivative of a continuous function interpolated from the discrete values. The interpolation model is implicit and depends on the kernel used.
 
-**Dynamic range and normalization.** The Sobel kernel output for an 8-bit image spans roughly $[-4 \times 255, +4 \times 255]$ before any normalization. Implementations that accumulate $I_x^2 + I_y^2$ in integer arithmetic must use 32-bit accumulators to avoid overflow when forming the structure tensor.
+**Dynamic range and normalization.** The Sobel kernel output for an 8-bit image spans $[-4 \times 255, +4 \times 255]$ before any normalization. Implementations that accumulate $I_x^2 + I_y^2$ in integer arithmetic must use 32-bit accumulators to avoid overflow when forming the structure tensor.
 
-**Numerical accuracy of `atan2`.** Computing the gradient direction via `atan2(Iy, Ix)` is well-defined except at $(0, 0)$, where the gradient is undefined. Downstream algorithms that bin gradient orientations (e.g., SIFT descriptor histograms) must guard against the zero-magnitude case.
+**Numerical accuracy of `atan2`.** Computing the gradient direction via `atan2(Iy, Ix)` is well-defined except at $(0, 0)$, where the gradient direction is undefined (the gradient is the zero vector). Downstream algorithms that bin gradient orientations (e.g., SIFT descriptor histograms) must guard against the zero-magnitude case.
 
 # Where it appears
 
-The image gradient is the lowest-level quantity on which feature detection and image analysis are built. Nearly every algorithm on this site that operates on raw pixel data computes $\nabla I$ as its first step.
+The image gradient is the lowest-level quantity on which feature detection and image analysis are built. Many algorithms on this site compute $\nabla I$ as their first step; some corner detectors deliberately avoid it.
 
 - **harris-corner-detector** — builds the structure tensor from $I_x^2$, $I_x I_y$, $I_y^2$; the Harris response $R = \det(M) - k\,\mathrm{tr}(M)^2$ is a function of these gradient products.
 - **shi-tomasi-corner-detector** — uses the identical gradient-based structure tensor; replaces the Harris response with the minimum eigenvalue $\min(\lambda_1, \lambda_2)$.
-- **chess-corners** — the ChESS detector samples gradient-derived intensity contrasts on a ring pattern; gradient orientation is used to compute the dominant direction.
+- **chess-corners** — does not use gradients: the ChESS response combines raw intensities sampled on a 16-point ring (sum, difference and mean responses), and orientation is the ring rotation maximising the sum response (Bennett and Lasenby 2013, §6).
 - **fast-corner-detector** — does not use gradients directly; pixel-intensity comparisons on a circle substitute for gradient computation, which is one reason FAST is faster than Harris.
-- **pyramidal-blur-aware-xcorner** — operates on an image pyramid, computing gradients at each pyramid level; scale selection is driven by gradient-based saddle-point measures.
+- **pyramidal-blur-aware-xcorner** — not gradient-based: an x-corner score on blurred intensity samples on a ring at each pyramid level, with the level chosen by maximising $\text{intensity}(c, \text{level})/(\text{level}+1)$ (Abeles 2021, Eq. 2).
 - **loy-fast-radial-symmetry** — votes along the gradient orientation $\hat{\mathbf{g}}(p) = \mathbf{g}(p)/\|\mathbf{g}(p)\|$ at each pixel; positively- and negatively-affected pixels at distance $n$ accumulate magnitude and orientation contributions, yielding a symmetry-contribution map per radius.
 - **sift** — gradient magnitude $m(x,y) = \sqrt{(L_{x+1}-L_{x-1})^2 + (L_{y+1}-L_{y-1})^2}$ and orientation $\theta(x,y) = \arctan\bigl((L_{y+1}-L_{y-1})/(L_{x+1}-L_{x-1})\bigr)$ are the fundamental inputs to both orientation assignment (36-bin histogram, $\sigma_w = 1.5 \times \sigma_\text{keypoint}$) and descriptor construction (4×4 array of 8-bin histograms; 128-D total). One of the most cited downstream consumers of image-gradient computation.
 - **lucas-kanade** — enters the registration update in two roles: as the per-pixel rate of intensity change with respect to displacement (linearising the photometric residual) and as the outer-product sum that forms the $n \times n$ coefficient matrix of the per-iteration normal equation.

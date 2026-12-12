@@ -5016,7 +5016,7 @@ export const modelPages: ModelIndexEntry[] = [
       "summary": "Recurrent all-pairs field transform for dense two-frame optical flow: an all-pairs 4D correlation volume queried by a weight-tied convolutional-GRU update operator, refining a single fixed-resolution flow field instead of a coarse-to-fine cascade.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 6,
+      "readingTimeMinutes": 7,
       "access": "public",
       "prerequisites": [
         "optical-flow",
@@ -5038,13 +5038,13 @@ export const modelPages: ModelIndexEntry[] = [
       ],
       "domain": "features",
       "arch_family": "hybrid",
-      "params": "4.8M total; 2.7M in the tied update operator (Table 2, 'Tying' ablation)",
+      "params": "5.3M total (4.8M without the convex-upsampling module; Table 2, Table 4); 2.7M in the tied update operator (§1)",
       "sources": {
         "primary": "teed2020-raft",
         "references": [
           "horn1981-horn-schunck"
         ],
-        "notes": "§3.1 feature encoder $g_\\theta: \\mathbb{R}^{H\\times W\\times 3} \\to\n\\mathbb{R}^{H/8\\times W/8\\times D}$, $D=256$, plus an identical context\nencoder $h_\\theta$ applied only to $I_1$. §3.2 all-pairs 4D correlation\nvolume $C_{ijkl}=\\sum_h g_\\theta(I_1)_{ijh}g_\\theta(I_2)_{klh}$ (Eq. 1),\ncomputed once as a matrix multiply; 4-level pooled pyramid (kernels\n1,2,4,8); local lookup grid $N(x')_r$ (Eq. 2) indexes every level via\nbilinear sampling. §3.3 ConvGRU update operator (Eqs. 3-6), update\n$f_{k+1}=\\Delta f+f_k$, gradient stopped through the $f_k$ branch;\nlearned convex upsampling via `unfold` to full resolution. §3.4 $L1$\nloss over the unrolled sequence with exponential weight $\\gamma=0.8$\n(Eq. 7). Training: FlyingChairs → FlyingThings3D, optional Sintel /\nKITTI-2015 / HD1K finetuning; AdamW, gradient clip $[-1,1]$; unroll\ndepth 12 at training. Headline results (Abstract, Table 1): KITTI\nF1-all 5.10% (16% reduction from 6.10%); Sintel-final EPE 2.855 px\n(30% reduction from 4.098 px); synthetic-only KITTI EPE 5.04 vs\nVCN's 8.36 (Table 1, C+T row). Ablations (Table 2): lookup radius\n$r=0$ degrades Sintel-clean EPE 3.41 vs 1.63 at $r=4$; untied update\nweights raise parameter count 7x (32.5M vs 4.8M) and hurt accuracy;\ninference-time iteration count 1-200 improves monotonically without\ndivergence (4.04 → 1.40 EPE, Table 2 'Inference Updates').\n"
+        "notes": "§3.1 feature encoder $g_\\theta: \\mathbb{R}^{H\\times W\\times 3} \\to\n\\mathbb{R}^{H/8\\times W/8\\times D}$, $D=256$, plus an identical context\nencoder $h_\\theta$ applied only to $I_1$. §3.2 all-pairs 4D correlation\nvolume $C_{ijkl}=\\sum_h g_\\theta(I_1)_{ijh}g_\\theta(I_2)_{klh}$ (Eq. 1),\ncomputed once as a matrix multiply; 4-level pooled pyramid (kernels\n1,2,4,8); local lookup grid $N(x')_r$ (Eq. 2) indexes every level via\nbilinear sampling. §3.3 ConvGRU update operator (Eqs. 3-6), update\n$f_{k+1}=\\Delta f+f_k$, gradient stopped through the $f_k$ branch;\nlearned convex upsampling via `unfold` to full resolution. §3.4 $L1$\nloss over the unrolled sequence with exponential weight $\\gamma=0.8$\n(Eq. 7). Training: FlyingChairs → FlyingThings3D, optional Sintel /\nKITTI-2015 / HD1K finetuning; AdamW, gradient clip $[-1,1]$; unroll\ndepth 12 at training. Headline results (Abstract, Table 1): KITTI\nF1-all 5.10% (16% reduction from 6.10%); Sintel-final EPE 2.855 px (warm-start; 3.18 two-frame)\n(30% reduction from 4.098 px); synthetic-only KITTI EPE 5.04 vs\nVCN's 8.36 (Table 1, C+T row). Ablations (Table 2): lookup radius\n$r=0$ degrades Sintel-clean EPE 3.41 vs 1.63 at $r=4$; untied update\nweights raise parameter count 7x (32.5M vs 4.8M) and hurt accuracy;\ninference-time iteration count 1-200 improves monotonically without\ndivergence (4.04 → 1.40 EPE, Table 2 'Inference Updates').\n"
       },
       "implementations": [
         {
@@ -6196,7 +6196,7 @@ export const conceptPages: ConceptIndexEntry[] = [
     "slug": "chessboard-x-corner-detection",
     "frontmatter": {
       "title": "Chessboard X-Corner Detection",
-      "summary": "Twenty-five years of methods for finding the inner corners of a planar checkerboard calibration target — from Harris-on-thresholded-images through hand-crafted ring/quadrant/Hessian responses (ChESS, Geiger, Shu, Laureano, ROCHADE) to learned per-pixel CNNs (MATE, CCDN) and learned heatmap pipelines (CCS), grouped by the four design axes that drive the trade-off: per-pixel response operator, multi-scale strategy, structure recovery, and subpixel refinement.",
+      "summary": "Fifteen-plus years of methods for finding the inner corners of a planar checkerboard calibration target — from Harris-on-thresholded-images through hand-crafted ring/quadrant/Hessian responses (ChESS, Geiger, Shu, Laureano, ROCHADE) to learned per-pixel CNNs (MATE, CCDN) and learned heatmap pipelines (CCS), grouped by the four design axes that drive the trade-off: per-pixel response operator, multi-scale strategy, structure recovery, and subpixel refinement.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 11,
@@ -6459,7 +6459,7 @@ export const conceptPages: ConceptIndexEntry[] = [
     "slug": "hessian-saddle-response",
     "frontmatter": {
       "title": "Hessian Saddle Response",
-      "summary": "A scalar response computed from the determinant of the image Hessian, negative at saddle points (X-corners) and zero at flat regions, edges, and blobs — the discriminator at the heart of every modern checkerboard X-corner detector.",
+      "summary": "A scalar response computed from the determinant of the image Hessian, negative at saddle points (X-corners), positive at blobs and near zero at edges and flat regions — a common X-corner discriminator (Chen-Zhang, PuzzleBoard; Laureano for refinement).",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 8,
@@ -6516,7 +6516,7 @@ export const conceptPages: ConceptIndexEntry[] = [
       "summary": "The 2-vector of partial derivatives of image intensity with respect to spatial coordinates, measuring the rate and direction of brightness change at each pixel.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 9,
+      "readingTimeMinutes": 10,
       "access": "public",
       "prerequisites": [
         "convolution"
@@ -6944,7 +6944,7 @@ export const conceptPages: ConceptIndexEntry[] = [
       "summary": "A symmetric 2×2 matrix formed by summing the outer products of the image gradient over a local window, encoding the dominant orientation and anisotropy of local image structure.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 7,
+      "readingTimeMinutes": 9,
       "access": "public",
       "prerequisites": [
         "image-gradient"

@@ -1,0 +1,504 @@
+{
+  "slug": "feature-matching",
+  "kind": "concept",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "4191d09a46ca0a0cea700c0d8789faab1418110050b1bf7805abbbf1ce567408",
+  "sources": [
+    {
+      "id": "lowe2004-sift",
+      "cacheFile": "docs/papers/.cache/lowe2004-sift.txt",
+      "cacheHash": "3deffd466c5bb52ce8544fc405c1533b95e3a0dcca4f7d7b8a43dc3ff79f64ad"
+    },
+    {
+      "id": "lowe2004-sift",
+      "cacheFile": "docs/papers/.cache/lowe2004-sift.pdf",
+      "cacheHash": "1353e3b23429c20b5245094f3d2132dc48a867c0c90263e12b2aabcf316b5184"
+    },
+    {
+      "id": "sarlin2020-superglue",
+      "cacheFile": "docs/papers/.cache/sarlin2020-superglue.txt",
+      "cacheHash": "0efdf9b766727361715c7bc58b73b91915f27ff57d316fd4cfd8e08c467004d5"
+    },
+    {
+      "id": "sarlin2020-superglue",
+      "cacheFile": "docs/papers/.cache/sarlin2020-superglue.html",
+      "cacheHash": "731308d88b71a824ed99e06ea69e9024bd8be29844f3ad2937b75fe4dc93091b"
+    },
+    {
+      "id": "sarlin2020-superglue",
+      "cacheFile": "docs/papers/.cache/sarlin2020-superglue.pdf",
+      "cacheHash": "ecda479b69be527724305cd748869f450fc635b9718d198e4e8c59a5ba8c5543"
+    },
+    {
+      "id": "lindenberger2023-lightglue",
+      "cacheFile": "docs/papers/.cache/lindenberger2023-lightglue.txt",
+      "cacheHash": "0ddde9eab2c3600675cc2477af343e1e29cab5312d116f2dce1206dd2f8cfc0a"
+    },
+    {
+      "id": "lindenberger2023-lightglue",
+      "cacheFile": "docs/papers/.cache/lindenberger2023-lightglue.html",
+      "cacheHash": "f1d4ac0f3d81c6f0d1bc8a1f5990fb66f867b170287bd8fbf71db1ec52f971e3"
+    },
+    {
+      "id": "lindenberger2023-lightglue",
+      "cacheFile": "docs/papers/.cache/lindenberger2023-lightglue.pdf",
+      "cacheHash": "2d77fcdfdc38cc4704bee343092502f819e9c7119ca4fd907ef10f2efa47891f"
+    },
+    {
+      "id": "sun2021-loftr",
+      "cacheFile": "docs/papers/.cache/sun2021-loftr.txt",
+      "cacheHash": "250e0f09e87c58dbe3b92493d3b0bdf2bee050c63278fe88314a81b308f3449e"
+    },
+    {
+      "id": "sun2021-loftr",
+      "cacheFile": "docs/papers/.cache/sun2021-loftr.html",
+      "cacheHash": "fc3f952255db8584f379f8dc7bb3d703a231c09d870a85db82382e4212d3452d"
+    },
+    {
+      "id": "sun2021-loftr",
+      "cacheFile": "docs/papers/.cache/sun2021-loftr.pdf",
+      "cacheHash": "d2f18e76fd92f234362f72d01ecf99d37d144f488360aca809bdeefed7fd2cef"
+    },
+    {
+      "id": "detone2018-superpoint",
+      "cacheFile": "docs/papers/.cache/detone2018-superpoint.txt",
+      "cacheHash": "0733e653f8b37ca11c0a74ae7f0074a38dc3ce88d7498d866250b9fe3668b882"
+    },
+    {
+      "id": "detone2018-superpoint",
+      "cacheFile": "docs/papers/.cache/detone2018-superpoint.html",
+      "cacheHash": "50dbd58d022cbd7f27c8f0fc32f51d84967023bcff22aab045c043dcc52c44b2"
+    },
+    {
+      "id": "detone2018-superpoint",
+      "cacheFile": "docs/papers/.cache/detone2018-superpoint.pdf",
+      "cacheHash": "69ec3dfaab5d6b6a4f6b21379c47d657b8889150811637684a39a487c813be62"
+    },
+    {
+      "id": "potje2024-xfeat",
+      "cacheFile": "docs/papers/.cache/potje2024-xfeat.txt",
+      "cacheHash": "bde7ee8550a16d9d97cc1f54d46090f71339a8a7005a656327369223657bf533"
+    },
+    {
+      "id": "potje2024-xfeat",
+      "cacheFile": "docs/papers/.cache/potje2024-xfeat.html",
+      "cacheHash": "181091c44886cf5ab18c5b0f9a0a11e48377f053199924fa97f8cf5167997bef"
+    },
+    {
+      "id": "potje2024-xfeat",
+      "cacheFile": "docs/papers/.cache/potje2024-xfeat.pdf",
+      "cacheHash": "cbd26c13d29aafdcfc473f6eeba870ccc90325b264e5b974acff7fbc3a56ef43"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 43,
+    "derived": 4,
+    "mismatch": 0,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "the nearest-neighbour correspondence for keypoint i is argmin_j ||d_i - d_j||, where ||.|| is an appropriate distance metric",
+      "sourceQuote": "with minimum Euclidean distance for the invariant descriptor vector as was described in",
+      "sourceLocator": "Sec. 7.1 Keypoint matching, p. 19",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "The partial-assignment constraint — each keypoint matched to at most one counterpart — distinguishes feature matching from dense correspondence, where every pixel participates.",
+      "sourceQuote": "constraints: i) a keypoint can have at most a single corre-",
+      "sourceLocator": "Sec. 3 Motivation, p. 2",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "the match is accepted if ||d_i - d_j1|| / ||d_i - d_j2|| < ρ",
+      "sourceQuote": "distance ratio is greater than 0.8, which eliminates 90% of the false matches while discarding",
+      "sourceLocator": "Sec. 7.1, p. 20",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "with ρ = 0.8 on 128-dimensional L2-normalised SIFT descriptors",
+      "sourceQuote": "the experiments in this paper use a 4x4x8 = 128 element feature vector for each",
+      "sourceLocator": "Sec. 6.1, p. 16; normalisation 'the vector is normalized to unit length' same page; 0.8 in Sec. 7.1",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "At this threshold, in Lowe's object-recognition experiment (40,000-keypoint database), roughly 90% of false matches are eliminated with less than 5% loss of correct matches.",
+      "sourceQuote": "image noise, against a database of 40,000 keypoints.",
+      "sourceLocator": "Sec. 7.1, p. 20",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "a distinctive match has a uniquely close neighbour and a well-separated runner-up; an ambiguous match has two similarly close candidates and a ratio near 1",
+      "sourceQuote": "This measure performs well because correct matches need to have the closest neighbor",
+      "sourceLocator": "Sec. 7.1, p. 20",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "An alternative, parameter-free filter is mutual (cross-check) consistency: (i, j) is retained only when each is the other's nearest neighbour.",
+      "sourceQuote": "with Lowe’s ratio test [31], the mutual check, and heuristics",
+      "sourceLocator": "Sec. 1 Introduction, p. 1",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "SuperGlue reframes matching as a partial optimal-transport problem on an (M+1) × (N+1) cost matrix, whose extra row and column form a 'dustbin' absorbing unmatched keypoints.",
+      "sourceQuote": "by appending a new row and column, the point-to-bin and",
+      "sourceLocator": "Sec. 3.2 Occlusion and Visibility, Eq. 8, p. 4",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "attentional graph neural network with L = 9 alternating self-attention (intra-image) and cross-attention (inter-image) layers",
+      "sourceQuote": "We use L = 9 lay",
+      "sourceLocator": "Sec. 4 Architecture details, p. 5",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "x_i^(ℓ+1) = x_i^(ℓ) + MLP(x_i^(ℓ) || Σ_j α_ij v_j), α_ij = Softmax_j(q_i^T k_j), with per-layer query/key/value projections",
+      "sourceQuote": "query similarities: αij = Softmaxj q> i kj .",
+      "sourceLocator": "Sec. 3.1 Eqs. 3-5, p. 3-4",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Pairwise scores S_ij = <f_i^A, f_j^B> are formed from the final matching descriptors",
+      "sourceQuote": "stead express the pairwise score as the similarity of match-",
+      "sourceLocator": "Sec. 3.2 Score Prediction, Eq. 7, p. 4",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "the augmented score matrix is passed to the Sinkhorn algorithm for T = 100 iterations",
+      "sourceQuote": "4 heads each, and perform T = 100 Sinkhorn iterations.",
+      "sourceLocator": "Sec. 4 Architecture details, p. 5",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "yielding a soft partial assignment P ∈ [0,1]^{M×N}",
+      "sourceQuote": "define a partial soft assignment matrix P ∈ [0, 1]M ×N as:",
+      "sourceLocator": "Sec. 3 Partial Assignment, Eq. 1, p. 3",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "a confidence threshold τ = 0.2 converts it to discrete correspondences",
+      "sourceQuote": "threshold (we choose 0.2) to retain some matches from the",
+      "sourceLocator": "Sec. 4 Implementation details, p. 5",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "LightGlue keeps the graph-attention framework but replaces the Sinkhorn solver with a dual-softmax",
+      "sourceQuote": "Prediction head: SuperGlue predicts an assignment by",
+      "sourceLocator": "Sec. 3.4 comparison with SuperGlue, p. 5; Eq. 8",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "per-point matchability score σ_i = Sigmoid(Linear(x_i))",
+      "sourceQuote": "σi = Sigmoid (Linear(xi )) ∈ [0, 1] .",
+      "sourceLocator": "Sec. 3.3 Eq. 7, p. 4",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "P_ij = σ_i^A · σ_j^B · Softmax_{k∈A}(S_kj)_i · Softmax_{k∈B}(S_ik)_j",
+      "sourceQuote": "Pij = σiA σjB Softmax(Skj )i Softmax(Sik )j .",
+      "sourceLocator": "Sec. 3.3 Eq. 8, p. 4",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "A per-point confidence head drives an early-exit mechanism: when enough points are confident, computation halts before all 9 layers run.",
+      "sourceQuote": "dent if ci > λℓ . We halt the inference if a sufficient ratio α",
+      "sourceLocator": "Sec. 3.4 Exit criterion, Eqs. 9-10, p. 4; L=9 in Implementation details",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "On MegaDepth the average stopping layer is 5.7 of 9",
+      "sourceQuote": "average index of stopping layer ↓       4.7       5.5       6.9     5.7",
+      "sourceLocator": "Table 5 (MegaDepth, average column), p. 7",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "On MegaDepth the average stopping layer is 5.7 of 9; together with pruning of confidently unmatchable points, adaptive depth and width cut run time by about a third.",
+      "sourceQuote": "Overall, adaptive depth- and width- pruning reduces the run time",
+      "sourceLocator": "Table 5 caption, p. 7; Sec. 3.4 Point pruning",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "LoFTR: a shared CNN backbone extracts coarse feature maps at 1/8 resolution and fine maps at 1/2 resolution",
+      "sourceQuote": "the fine-level features at 1/2",
+      "sourceLocator": "Sec. 3.1 Local Feature Extraction, p. 3",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "interleaved self- and cross-attention layers — using a linear-attention approximation to reduce cost from O(N^2) to O(N)",
+      "sourceQuote": "computation complexity of Transformer to O(N ) by sub-",
+      "sourceLocator": "Sec. 3.2 Linear Transformer, p. 4",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "S(i, j) = (1/τ) <F̃^A_tr(i), F̃^B_tr(j)>, with temperature τ",
+      "sourceQuote": "\\cdot\\langle\\tilde{F}_{tr}^{A}(i),\\tilde{F}_{tr}^{B}(j)\\rangle",
+      "sourceLocator": "Sec. 3.3, ar5iv LaTeX (S(i,j) = \\frac{1}{\\tau}...)",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Coarse matches are selected by a confidence threshold plus mutual-nearest-neighbour criterion",
+      "sourceQuote": "θc , and further enforce the mutual nearest neighbor (MNN)",
+      "sourceLocator": "Sec. 3.3 Match Selection, p. 4",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "each is refined by a correlation-based module that crops a local window from the fine maps to produce a sub-pixel correspondence",
+      "sourceQuote": "window to a sub-pixel level as the final match prediction Mf (Section 3.4).",
+      "sourceLocator": "Fig. 2 caption and Sec. 3.4, p. 3-4",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Because no detector fires, matches emerge even in low-texture regions where keypoint repeatability collapses.",
+      "sourceQuote": "low-texture areas, where feature detectors usually strug-",
+      "sourceLocator": "Abstract, p. 1",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Lowe matches SIFT descriptors by Euclidean distance; the distance metric must be appropriate to the descriptor type.",
+      "sourceQuote": "with minimum Euclidean distance for the invariant descriptor vector as was described in",
+      "sourceLocator": "Sec. 7.1, p. 19",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Attention-based matchers partially mitigate this by propagating global scene context, but precision still degrades under severe repetition.",
+      "sourceQuote": "successfully coping with repeated texture, large viewpoint, and illumination changes.",
+      "sourceLocator": "Fig. 6 caption, p. 7",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "The Sinkhorn algorithm operates on the exponential of the score matrix",
+      "sourceQuote": "column Softmax. After T iterations, we drop the dustbins",
+      "sourceLocator": "Sec. 3.2 Sinkhorn Algorithm, p. 5",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "SuperGlue's matching descriptors are deliberately not L2-normalised — their magnitude encodes confidence — so scores are unbounded.",
+      "sourceQuote": "visual descriptors, the matching descriptors are not normal-",
+      "sourceLocator": "Sec. 3.2 Score Prediction, p. 4",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "SuperGlue's dustbin is a single learned scalar filling the augmented row and column",
+      "sourceQuote": "bin-to-bin scores, filled with a single learnable parameter:",
+      "sourceLocator": "Sec. 3.2 Eq. 8, p. 4",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "LightGlue notes that the dustbin entangles the similarity scores of all points and yields suboptimal training dynamics.",
+      "sourceQuote": "dustbin entangles the similarity score of all points and thus",
+      "sourceLocator": "Sec. 3.5 Comparison with SuperGlue, p. 5",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "LightGlue's explicit matchability score decouples unmatchability from similarity",
+      "sourceQuote": "dustbin entangles the similarity score of all points and thus",
+      "sourceLocator": "Sec. 3.5 Comparison with SuperGlue, p. 5",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "[decoupling] which is easier to predict and gives cleaner gradients",
+      "sourceQuote": "to predict. This also yields cleaner gradients.",
+      "sourceLocator": "Sec. 3.5, p. 5",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "In classical pipelines, correspondence accuracy is the detector's keypoint accuracy; SIFT, for example, interpolates each keypoint's location and scale to sub-sample accuracy by fitting a 3D quadratic to the difference-of-Gaussian function.",
+      "sourceQuote": "of its sample point to get the interpolated estimate for the location of the extremum.",
+      "sourceLocator": "Sec. 4 Accurate keypoint localization, p. 10-11, Eqs. 2-3",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Feature matching is the shared middle-end linking keypoint/descriptor front-ends to geometric estimation back-ends such as RANSAC and pose solvers.",
+      "sourceQuote": "In summary, our learnable middle-end replaces hand-",
+      "sourceLocator": "Sec. 6 Conclusion, p. 8; Fig. 1 'learnable middle-end'",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "sift — the reference implementation of nearest-neighbour matching with the ratio test; Lowe's ρ = 0.8 on 128-D descriptors",
+      "sourceQuote": "neighbor is less than 0.8 times the distance to the second-nearest neighbor (as described in",
+      "sourceLocator": "Sec. 7.2, p. 21",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "superglue — replaces the ratio test with an optimal-transport assignment over GNN-enriched descriptors; the Sinkhorn matching layer jointly assigns correspondences and rejects unmatched keypoints via the dustbin",
+      "sourceQuote": "In summary, our learnable middle-end replaces hand-",
+      "sourceLocator": "Sec. 6 Conclusion, p. 8; Sec. 3.2",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "lightglue — an adaptive-depth successor ... reaching comparable accuracy at over twice the speed",
+      "sourceQuote": "the adaptive variant is over 2× faster than SuperGlue and",
+      "sourceLocator": "Sec. 5.2 Results (MegaDepth, Table 2), p. 6",
+      "sourceId": "lindenberger2023-lightglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "loftr — the detector-free paradigm ... making it the reference matcher for low-texture and textureless scenes",
+      "sourceQuote": "low-texture areas, where feature detectors usually strug-",
+      "sourceLocator": "Abstract, p. 1",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "superpoint supplies the repeatable keypoints and descriptors that both SuperGlue and LightGlue consume",
+      "sourceQuote": "Point [18], which produces repeatable and sparse keypoints",
+      "sourceLocator": "Sec. 4 Implementation details, p. 5",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "xfeat pairs standard mutual-nearest-neighbour search with its own lightweight match-refinement module",
+      "sourceQuote": "and matched with Mutual Nearest Neighbor (MNN) search.",
+      "sourceLocator": "Sec. 4 setup, p. 6; Sec. 3 match refinement module",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "References: author lists and titles of Lowe 2004, Sarlin 2020, Lindenberger 2023, Sun 2021, DeTone 2018",
+      "sourceQuote": "LoFTR: Detector-Free Local Feature Matching with Transformers",
+      "sourceLocator": "title pages of each cache",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c002",
+      "claim": "Output: a partial map M ⊆ A × B; it is injective (and |M| ≤ min(M, N)) only when the filter enforces one-to-one matching, e.g. the mutual check or an assignment-based matcher.",
+      "sourceQuote": "The best candidate match for each keypoint is found by identifying its nearest neighbor in the",
+      "sourceLocator": "Sec. 7.1 Keypoint matching, p. 19",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "Correct after the fix. Per-keypoint NN (Lowe) can map two keypoints of A to the same j, so the result is a partial map, not injective in general. Under a mutual check, if i1 and i2 both kept j then NN(j) would equal both, a contradiction, so the map is injective. An assignment (SuperGlue constraint i) is injective by construction. Injective implies |M| ≤ min(M,N)."
+    },
+    {
+      "id": "c028",
+      "claim": "The value ρ = 0.8 was measured for SIFT descriptors and should be re-tuned for other descriptors. Tightening ρ raises precision at the cost of recall; it must be re-swept when the descriptor changes.",
+      "sourceQuote": "Figure 11 shows the value of this measure for real image data. The probability density",
+      "sourceLocator": "Sec. 7.1 and Fig. 11, p. 20",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "Lowe chose 0.8 from the empirical PDFs of the ratio for correct and incorrect SIFT matches (Fig. 11), so the value is empirical and descriptor-specific. Re-tuning for another descriptor follows. The precision/recall trade-off also follows: the threshold rejects 90% of false matches while discarding under 5% of correct ones, so lowering it rejects more of both. The 'should be re-tuned' and 'must be re-swept' clauses say the same thing twice (style only)."
+    },
+    {
+      "id": "c030",
+      "claim": "Periodic textures generate descriptors that are mutually similar across repetition periods; when several competitors are equidistant the ratio approaches 1 and the ratio test rejects most candidates, so few matches survive.",
+      "sourceQuote": "in which many neighbors are at very similar distances.",
+      "sourceLocator": "Sec. 7.2, p. 21 (with the reject rule ratio > 0.8, Sec. 7.1)",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "Correct: Lowe rejects ratio > 0.8, so near-equidistant neighbours (ratio near 1) are discarded. In Sec. 7.2 he says those cases need not be solved because they are rejected. No listed source discusses periodic texture specifically; the consequence follows from the rule. The unsourced RANSAC inlier-fraction claim was removed."
+    },
+    {
+      "id": "c039",
+      "claim": "A detector-free matcher cannot recover a coarse match whose predicted position error exceeds the fine refinement window; errors in the coarse stage are fatal.",
+      "sourceQuote": "window to a sub-pixel level as the final match prediction Mf (Section 3.4).",
+      "sourceLocator": "Fig. 2 caption, Sec. 3.4 (w = 5)",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true,
+      "note": "Correct. The refined position is an expectation over a w×w window centred on the coarse match, so the output cannot leave that window. The generalisation to all detector-free matchers is the page's own; it is checked only for LoFTR."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c033",
+      "claim": "a log-domain implementation is the usual implementation convention for numerical stability (not stated by SuperGlue)",
+      "location": "Numerical Concerns > Cost-matrix conditioning",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "No listed source states log-domain Sinkhorn. The page now labels it explicitly as an implementation convention not stated by SuperGlue, which is the remedy the contract prescribes for implementation-detail items. The unsourced low-precision log-sum-exp claim was removed.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "Batch 10: first pass, two fix rounds, final check"
+}

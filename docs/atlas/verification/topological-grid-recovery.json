@@ -1,0 +1,487 @@
+{
+  "slug": "topological-grid-recovery",
+  "kind": "concept",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "4c032c9eb4839c6952b3e3f8b9b41fb99e8d6a3c48896943d5e511391aed5f83",
+  "sources": [
+    {
+      "id": "shu2009-topological",
+      "cacheFile": "docs/papers/.cache/shu2009-topological.txt",
+      "cacheHash": "c24e05ed714bd767db3dc679205de59921521476289e6dec32554acf15077c0a"
+    },
+    {
+      "id": "shu2009-topological",
+      "cacheFile": "docs/papers/.cache/shu2009-topological.pdf",
+      "cacheHash": "16dc4628f3ca5d1d6360353332e1def0b5816d25b3538b9b1a876f2bd16426b2"
+    },
+    {
+      "id": "laureano2013-topological",
+      "cacheFile": "docs/papers/.cache/laureano2013-topological.txt",
+      "cacheHash": "5279f414878d5434acfc23128f02acde7d2b62ab16259b5856e38170fdf5dfa4"
+    },
+    {
+      "id": "laureano2013-topological",
+      "cacheFile": "docs/papers/.cache/laureano2013-topological.pdf",
+      "cacheHash": "1dbbcef4dad9b24eea8828a0ce35eb3924c5acf92d8a52c1b3843ff132961067"
+    },
+    {
+      "id": "fuersattel2016-ocpad",
+      "cacheFile": "docs/papers/.cache/fuersattel2016-ocpad.txt",
+      "cacheHash": "d2973fa12831e572be8fbdc3f77dba744cae5940f57196a64c339b7bf9764659"
+    },
+    {
+      "id": "fuersattel2016-ocpad",
+      "cacheFile": "docs/papers/.cache/fuersattel2016-ocpad.pdf",
+      "cacheHash": "e4f2bed7baf4c468ce4a9ab26d3c0b36c95bc0051be22269e068e3a52588fd07"
+    },
+    {
+      "id": "stelldinger2024-puzzleboard",
+      "cacheFile": "docs/papers/.cache/stelldinger2024-puzzleboard.txt",
+      "cacheHash": "6ebf221e7a00d83841e9f3b8d4a6e7c6c762e75bd7ffc51bee4ba642b3ce7c25"
+    },
+    {
+      "id": "stelldinger2024-puzzleboard",
+      "cacheFile": "docs/papers/.cache/stelldinger2024-puzzleboard.html",
+      "cacheHash": "ba8245334044872671d9672237109f6ffd53419c7cb8ed41ff3c5f31546d55f2"
+    },
+    {
+      "id": "stelldinger2024-puzzleboard",
+      "cacheFile": "docs/papers/.cache/stelldinger2024-puzzleboard.pdf",
+      "cacheHash": "25082af1e67201bdcf77921093681460fe333dcfcd3ffea660941bc1325a93a9"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 50,
+    "derived": 2,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "The pipeline runs in two phases: a cheap, permissive corner detector first emits candidate locations, then a graph is built over the candidates and only those that participate in a valid chessboard topology survive.",
+      "sourceQuote": "created from all the x-corners by Delaunay triangulation.",
+      "sourceLocator": "§1 Introduction, p.1",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "false positives are pruned by structural rules ... rather than by tightening the per-pixel response threshold",
+      "sourceQuote": "geometric tests, because topological tests are noise free.",
+      "sourceLocator": "§4, p.953",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Let C be the set of candidate corner pixels emitted by a per-pixel detector (Harris, Hessian saddle, a FAST-like Bresenham-circle alternation count, ROCHADE saddle points).",
+      "sourceQuote": "This detector can be seen as a specification of the",
+      "sourceLocator": "§2 X-Corner Detector, p.2",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Delaunay triangulation Del(C) — the unique triangulation in which no triangle's circumcircle contains another candidate. Used by shu2009 and laureano2013.",
+      "sourceQuote": "is the unique triangulation of the point set",
+      "sourceLocator": "§2.1, p.951",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "k-nearest-neighbour graph — each vertex linked to its k closest neighbours. PuzzleBoard uses k = 9.",
+      "sourceQuote": "we first determine the 9 nearest neighbors of each corner in parallel.",
+      "sourceLocator": "§4.2 Neighbor Detection, p.9",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Subgraph search target — a regular r × c chessboard model graph G*; the largest common subgraph of the detected graph G and G* is sought. Used by OCPAD, with VF2 as the exact matcher inside an error-tolerant search.",
+      "sourceQuote": "matching to find the largest common subgraph between the",
+      "sourceLocator": "§1 Introduction, p.1",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "The filter is applied to fixed point: orphan vertices are discarded, and the surviving subgraph carries the integer pattern coordinates.",
+      "sourceQuote": "more invalid triangles. In the end, the vertices that do",
+      "sourceLocator": "§3 Topological Filter, p.3",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Quad-level filter (Shu 2009): neighbouring Delaunay triangles of similar average colour are merged into quads; a node with edge-degree > 4 is illegal (proper nodes have degree 2, 3 or 4) and a quad with two illegal nodes is removed; surviving quads are pruned geometrically (opposite-edge ratio above 10, homography rectification, removal of small isolated groups).",
+      "sourceQuote": "degree of 2, 3, or 4. If a node has edge-degree more than 4, it",
+      "sourceLocator": "§4, p.952",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "(i) its interior has no colour transition in the Bradley-Roth adaptive binarisation (§3 of the paper)",
+      "sourceQuote": "1) those triangles that do not have color transitions",
+      "sourceLocator": "§3 Topological Filter, p.3",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "(ii) it has a neighbouring triangle of the same colour (its partner in the same square)",
+      "sourceQuote": "2) only those triangles that have a neighbor with the",
+      "sourceLocator": "§3, p.3",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "(iii) its other neighbours, at most two, are of the opposite colour.",
+      "sourceQuote": "triangle has no more than two neighboring triangles that",
+      "sourceLocator": "§3, p.3 (PDF page 3)",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Iterate the filter until a fixed point is reached, then drop orphan vertices.",
+      "sourceQuote": "more invalid triangles. In the end, the vertices that do",
+      "sourceLocator": "§3, p.3",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Coordinate propagation from a seed triangle pair via reflection across shared edges (§4) carries the pattern indices.",
+      "sourceQuote": "neighboring triangles of the same color are arbitrarily",
+      "sourceLocator": "§4 Point Correspondences, p.3",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "OCPAD: Build a quad-mesh graph from the candidates.",
+      "sourceQuote": "detected. We remove all nodes that are not a corner of",
+      "sourceLocator": "§4 step 3 (quad graph filter), p.3",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Search for the largest common subgraph of G and G* by a binary search over subgraph size around an anchor vertex plus breadth-first region growing, using VF2 (Cordella 2004) as the exact matcher at each step (VF2 alone finds only exact matches).",
+      "sourceQuote": "algorithm is limited to finding exact matches of a subgraph,",
+      "sourceLocator": "§4.1, p.4",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Tolerates extra edges, extra vertices, and missing vertices simultaneously",
+      "sourceQuote": "graph structure, e.g., missing or additional edges or vertices.",
+      "sourceLocator": "§4.1, p.4",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "the differentiator from ROCHADE, which requires the full board to be visible.",
+      "sourceQuote": "ROCHADE can only detect fully visible checkerboards.",
+      "sourceLocator": "§3.1, p.2",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "PuzzleBoard: Build the 9-NN graph over saddle candidates; disambiguate direct (axis-aligned) edges from diagonal edges using each vertex's Hessian eigenvector directions.",
+      "sourceQuote": "corner orientation given by the direction of the Hessian Eigenvectors, the direct",
+      "sourceLocator": "§4.2, p.9",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Prune diagonals; run Kruskal's MSF with union-find on the remaining direct-edge graph",
+      "sourceQuote": "use Kruskal’s algorithm with a union-find data structure, because it has only",
+      "sourceLocator": "§4.2 Grid Construction, p.9",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "absolute pattern coordinates come from cross-correlation against two cyclic binary sub-perfect (de-Bruijn-type) maps embedded in the pattern (§4.3).",
+      "sourceQuote": "done by measuring the cross-correlation of the observed pattern (after combining",
+      "sourceLocator": "§4.3 Position Decoding, p.10",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "A Bresenham-circle alternation count (FAST-like) in Laureano; Harris in Shu; Hessian saddle in PuzzleBoard; ROCHADE centerline/saddle points in OCPAD.",
+      "sourceQuote": "border of a Breseham’s circle [18], the number of alter",
+      "sourceLocator": "§2 X-Corner Detector, p.2",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "The per-pixel detector is configured permissively — high recall, accepting many false positives.",
+      "sourceQuote": "positives, we reduce the number of false detections by weighted subtraction of",
+      "sourceLocator": "§4.1, p.8",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "The filter's parameters are structural (counts of same-colour neighbours, k in k-NN, OCPAD's minimum inter-node distance and edge-length consistency checks) rather than a per-pixel response threshold.",
+      "sourceQuote": "uated here are: a minimum inter-node distance and",
+      "sourceLocator": "§4 step 2, p.3",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "The sources demonstrate partial-occlusion tolerance (all four) and, for OCPAD and PuzzleBoard, low-resolution inputs.",
+      "sourceQuote": "to find checkerboards, even in a) low",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Comparison table, Shu row: Delaunay | 4-cycle | Yes (locally) | Requires three-circle markers",
+      "sourceQuote": "are used to define a coordinate system on the checkerboard.",
+      "sourceLocator": "§1, p.949",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Comparison table, Laureano row: Delaunay | Triangle | Yes (locally) | No — relative indices from an arbitrary seed triangle pair",
+      "sourceQuote": "neighboring triangles of the same color are arbitrarily",
+      "sourceLocator": "§4, p.3",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Comparison table, OCPAD row: Quad-mesh + reference graph | Subgraph isomorphism | Yes (error-tolerant subgraph search) | No — mapping to G* may be non-unique",
+      "sourceQuote": "coordinates are required. However, this mapping does",
+      "sourceLocator": "§4 step 4, p.3",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Comparison table, PuzzleBoard row: 9-NN | MSF on direct edges | Yes (any window of ≥ 3×3 pieces) | From cross-correlation against the sub-perfect maps A and B",
+      "sourceQuote": "using all 24 edges of 3×3 PuzzleBoard pieces (see Figure 3b), 99, 33% of all",
+      "sourceLocator": "§3, p.7; §6",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Shu demonstrates grid finding for camera orientations of 0–60° from the plane normal (Fig. 10); under very oblique views (about 10° from the pattern plane) Delaunay triangles span several tiles and detection fails (Fig. 4).",
+      "sourceQuote": "60◦ relative to the normal of the pattern plane",
+      "sourceLocator": "§6, Fig. 10, p.955",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Shu leaves the theoretical angle bound open; Stelldinger et al. note that even under orthographic projection checkerboard edges are not guaranteed to be Delaunay edges at projection angles of 66° or more (§4.2).",
+      "sourceQuote": "be part of the Delaunay triangulation if the projection angle is 66◦ or larger).",
+      "sourceLocator": "§4.2, p.9",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Laureano uses a same-colour neighbour predicate that depends on a binarisation of the image (Bradley-Roth); Shu instead compares the average colours of triangles.",
+      "sourceQuote": "In practice, we check for triangles with",
+      "sourceLocator": "§3, p.952",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "At pattern boundaries the colour test can be inconsistent, so both ignore pixels near the triangle edges in the colour test.",
+      "sourceQuote": "with a small distance from the triangle edges",
+      "sourceLocator": "Shu §3, p.952",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "OCPAD picks as anchor the vertex with the highest quad density (counted by depth-3 BFS) and runs a binary search over subgraph size from it, so only a few VF2 calls are needed in practice.",
+      "sourceQuote": "first search down to a depth of 3. The vertex with the highest",
+      "sourceLocator": "§4.1, p.4",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "OCPAD averages roughly 360–480 ms per image on its benchmark sets, most of it in graph matching (§5.4, Table 2).",
+      "sourceQuote": "Mesa SR4000 69 ms 437 ms 367 ms",
+      "sourceLocator": "§5.4, Table 2, p.7",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "The triangle-level (Laureano) filter is applied until no invalid triangle remains, and only then are vertices that form no triangle removed (§3). Shu describes a single degree test followed by geometric pruning, not an iteration.",
+      "sourceQuote": "more invalid triangles. In the end, the vertices that do",
+      "sourceLocator": "§3, p.3",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "OCPAD chooses the anchor by quad density to avoid non-board vertices; if the binary search stops early it grows the match vertex by vertex, breadth-first, around the anchor (§4.1).",
+      "sourceQuote": "add single vertices in a breadth-first manner with respect to",
+      "sourceLocator": "§4.1, p.4",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "PuzzleBoard's absolute-position recovery requires a sub-window of the 501×501 grid",
+      "sourceQuote": "checkerboard of 501×501 pieces",
+      "sourceLocator": "§3, p.5",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "the cross-correlation operates on the 3 × 167 and 167 × 3 binary sub-perfect maps A and B (and their 180° rotations).",
+      "sourceQuote": "size (3, 167; 3, 3)2 with the cyclic repetition of a second sub-perfect map B of",
+      "sourceLocator": "§3, p.5; §4.3, p.10",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Decoding needs at least 3 × 3 pieces (4 × 4 corners); 3 × 3 windows are rotation-unique for 99.33% of positions and 4 × 4 pieces for all (§3).",
+      "sourceQuote": "larger pattern of 4×4 PuzzleBoard pieces (see Figure 3c), all these patterns are",
+      "sourceLocator": "§3, p.7",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "ChESS itself does not include topological recovery: it detects chessboard corners but, as Fürsattel et al. note, does not recover the complete checkerboard structure that calibration requires.",
+      "sourceQuote": "ever, their method does not recover the complete checker",
+      "sourceLocator": "OCPAD §2 Related Work, p.1",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Reference 1: C. Shu, A. Brunton, M. Fiala. A topological approach to finding grids in calibration patterns. Machine Vision and Applications 21 (2010) 949–957.",
+      "sourceQuote": "Machine Vision and Applications (2010) 21:949–957",
+      "sourceLocator": "title, p.949",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Reference 2: G. T. Laureano, M. S. V. de Paiva, A. S. da Silva. Topological Detection of Chessboard Pattern for Camera Calibration (2013).",
+      "sourceQuote": "Gustavo Teodoro Laureano1 , Maria Stela Veludo de Paiva1 and Anderson Soares da Silva2",
+      "sourceLocator": "title block, p.1",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Laureano: Chen-Zhang Hessian subpixel refinement at surviving vertices.",
+      "sourceQuote": "Chen et al. [4] propose a new detector specially de",
+      "sourceLocator": "§5 Location Refinement, p.4",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Reference 3: P. Fürsattel et al. OCPAD – Occluded Checkerboard Pattern Detector (WACV 2016).",
+      "sourceQuote": "Occluded Checkerboard Pattern Detector. IEEE Winter Conference on Appli",
+      "sourceLocator": "PuzzleBoard References [15]",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Reference 4: P. Stelldinger, N. Schönherr, J. Biermann. PuzzleBoard: A New Camera Calibration Pattern with Position Encoding. arXiv:2409.20127 (2024).",
+      "sourceQuote": "Peer Stelldinger, Nils Schönherr, and Justus Biermann",
+      "sourceLocator": "title block, p.1",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Reference 5: L. Cordella et al. A (sub)graph isomorphism algorithm for matching large graphs. IEEE TPAMI 26(10):1367–1372, 2004.",
+      "sourceQuote": "26(10):1367–1372, 2004",
+      "sourceLocator": "References [5], p.8",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Hessian saddle in PuzzleBoard",
+      "sourceQuote": "We use a Hessian-based local filter instead for",
+      "sourceLocator": "§4.1, p.8",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "A candidate graph must contain at least 50% of the model graph's nodes (OCPAD §4 step 1).",
+      "sourceQuote": "the candidate graph must consist of at least 50%",
+      "sourceLocator": "§4 step 1, p.3",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Build the 9-NN graph over saddle candidates (valid when all four direct grid neighbours are among the 9 nearest, guaranteed for a projection angle of at most 71.955°, §4.2)",
+      "sourceQuote": "a projection angle of at most 71.955",
+      "sourceLocator": "§4.2, p.9",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Shu row of the comparison table and the Definition sentence 'counts of same-colour neighbours, alternating-colour cycles, valid quad orderings'",
+      "sourceQuote": "edge-neighbors of a triangle, only one can have the same",
+      "sourceLocator": "§3, p.951",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c029",
+      "claim": "The Delaunay triangulation is unique only when no four candidates are co-circular.",
+      "sourceQuote": "is the unique triangulation of the point set",
+      "sourceLocator": "§2.1, p.951",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true,
+      "note": "Fixed. Textbook: the empty-circumcircle triangulation is unique iff no four points are co-circular (else the cocircular quadrilateral can be split either way). Correct."
+    },
+    {
+      "id": "c039",
+      "claim": "Each non-final pass removes at least one triangle, so it terminates after at most as many passes as there are triangles.",
+      "sourceQuote": "more invalid triangles. In the end, the vertices that do",
+      "sourceLocator": "§3, p.3",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true,
+      "note": "Fixed. Every pass that does not terminate removes ≥1 triangle from a finite set; bound = initial triangle count. Correct."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "Batch 10: first pass, two fix rounds, final check"
+}

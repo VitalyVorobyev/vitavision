@@ -117,7 +117,7 @@ with $\gamma=0.8$ (§3.4, Eq. 7).
 2. Training requires large labeled/synthetic flow datasets (FlyingChairs,
    FlyingThings3D, with optional finetuning on Sintel/KITTI-2015/HD1K) — hard
    dependency for reaching reported accuracy; the paper trains on two 2080Ti
-   GPUs for ~250k total iterations across stages (§4, "Training Schedule").
+   GPUs for 200k pretraining iterations (C+T) plus 100k Sintel and 50k KITTI finetuning (§4, "Training Schedule"; Table 4).
 3. Correlation-volume memory is $O(H\cdot W\cdot H\cdot W)$ per feature
    channel-free dot-product volume, computed once per pair; this is a soft
    assumption — the paper explicitly notes an $O(NM)$ alternative exists for
@@ -147,17 +147,14 @@ delimit where components matter:
   current flow estimate to warp $I_2$ features onto $I_1$, then estimating
   residual displacement) is "still competitive... on Sintel" but degrades
   substantially on KITTI (Table 2, "Features for Refinement": Sintel-clean
-  2.27 vs. 1.63, KITTI F1-all 32.1 vs. 19.8) — i.e., the correlation-volume
-  formulation matters more under KITTI's larger/discontinuous automotive
-  motion than Sintel's smoother synthetic motion (§4.3, "Features for
+  2.27 vs. 1.63, KITTI F1-all 32.1 vs. 19.8) — i.e., correlation lookup
+  rather than warping carries the KITTI accuracy (§4.3, "Features for
   Refinement").
 - Restricting the correlation volume to a local range (32px/64px/128px
   instead of all-pairs) costs accuracy at small ranges (32px: Sintel-clean
   2.91 vs. all-pairs 1.63) and converges to near-parity only at 128px,
-  because "most displacements fall within this range" on Sintel — implying
-  the all-pairs formulation specifically matters for larger, unbounded
-  displacements not covered by a fixed local range (§4.3, "Correlation
-  Range").
+  because "most displacements fall within this range" on Sintel (§4.3,
+  "Correlation Range").
 - Removing weight tying across update iterations increases parameter count
   7x (32.5M vs. 4.8M) and *decreases* accuracy (Sintel-clean 1.96 vs. 1.63),
   i.e. untied per-iteration weights overfit / fail to generalize as well

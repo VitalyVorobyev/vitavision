@@ -1,0 +1,418 @@
+{
+  "slug": "optical-flow",
+  "kind": "concept",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "1f93b5e79f9a8e6e0687190766860b2a7c1c410f7d72efb1660b3aae0bf3cc2d",
+  "sources": [
+    {
+      "id": "horn1981-horn-schunck",
+      "cacheFile": "docs/papers/.cache/horn1981-horn-schunck.txt",
+      "cacheHash": "38509a9d6a3bda1dab3ec8774294c85341c1395f378ed0f9b21b2958ac79a705"
+    },
+    {
+      "id": "horn1981-horn-schunck",
+      "cacheFile": "docs/papers/.cache/horn1981-horn-schunck.pdf",
+      "cacheHash": "57247c3fc5d7c2c64910edda7f3e43be86d9ff4d147a43c1b205e77299024cd5"
+    },
+    {
+      "id": "lucas1981-lucas-kanade",
+      "cacheFile": "docs/papers/.cache/lucas1981-lucas-kanade.txt",
+      "cacheHash": "59f24d06590b1872efb46a3aecf676ba515ca45ec570dac63ba0b0aefec6f153"
+    },
+    {
+      "id": "lucas1981-lucas-kanade",
+      "cacheFile": "docs/papers/.cache/lucas1981-lucas-kanade.pdf",
+      "cacheHash": "70ca6efd798d95ed4387683ea577c3a0aaab692332ffad4ccc87a487d3987fb7"
+    },
+    {
+      "id": "black1996-robust",
+      "cacheFile": "docs/papers/.cache/black1996-robust.txt",
+      "cacheHash": "f58bd59044105f104c90692a9e6ba379044a3e96111afae9d346d2ca24bf7366"
+    },
+    {
+      "id": "black1996-robust",
+      "cacheFile": "docs/papers/.cache/black1996-robust.pdf",
+      "cacheHash": "aa807725358fd1cdf4457fa5ebe0ae46e761b2b5090a55f6422d679a6513bb5a"
+    },
+    {
+      "id": "tomasi1991-detection-tracking",
+      "cacheFile": "docs/papers/.cache/tomasi1991-detection-tracking.txt",
+      "cacheHash": "21b2b351bb46568907859f97417f3411abfdeaef63183f5f0160ac6e0a52c515"
+    },
+    {
+      "id": "tomasi1991-detection-tracking",
+      "cacheFile": "docs/papers/.cache/tomasi1991.pdf",
+      "cacheHash": "fe69b766e89284fe93b4308d311e179852c3f54b7db8fe737dc2cc5464b71e07"
+    },
+    {
+      "id": "teed2020-raft",
+      "cacheFile": "docs/papers/.cache/teed2020-raft.txt",
+      "cacheHash": "ed6f0f2a658a8745f3409f6a8f3267e841a83e5fb8095f7200163f22840427ae"
+    },
+    {
+      "id": "teed2020-raft",
+      "cacheFile": "docs/papers/.cache/teed2020-raft.html",
+      "cacheHash": "e73a5945f553e9147ce592bba5346a546f3775026fd425170cf9dca6bcdc050e"
+    },
+    {
+      "id": "teed2020-raft",
+      "cacheFile": "docs/papers/.cache/teed2020-raft.pdf",
+      "cacheHash": "32526df4111c7521f1b523964594c65e0ccb6885bcb3f5680fb43fe197c4edeb"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 39,
+    "derived": 3,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Optical flow is the apparent 2-D velocity field of image brightness induced by relative motion between a scene and the imaging sensor.",
+      "sourceQuote": "Optical flow is the distribution of apparent velocities of movement of bright-",
+      "sourceLocator": "Sec. 1 Introduction, p.185",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Optical-flow constraint equation I_x u + I_y v + I_t = 0, with I_x, I_y, I_t the spatial and temporal partial derivatives of brightness.",
+      "sourceQuote": "Exu + Eyv + E, = 0,",
+      "sourceLocator": "Sec. 4 Constraints, p.187 (PDF confirms E_x u + E_y v + E_t = 0)",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "A first-order Taylor expansion of I(x+u dt, y+v dt, t+dt) = I(x,y,t), dividing through by dt, gives I_x u + I_y v + I_t = 0.",
+      "sourceQuote": "subtracting E(x, y, t) from both sides and dividing through by 61 we have",
+      "sourceLocator": "Appendix A, p.201",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Input: a sequence of at least two frames. Output: a per-pixel velocity field (u, v) in units of pixels per frame.",
+      "sourceQuote": "Here the unit of length is the grid spacing interval in each image frame and the",
+      "sourceLocator": "Sec. 7, p.190 (continues 'unit of time is the image frame sampling period'); Sec. 17 'based on just two images'",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "The constraint is one linear equation in two unknowns per pixel; additional assumptions are required to obtain a unique flow field.",
+      "sourceQuote": "then it is easy to see that we have a single linear equation in the two unknowns",
+      "sourceLocator": "Sec. 4, p.187",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "The brightness-constancy assumption is violated by illumination changes, specular reflections and non-Lambertian surfaces; the equation then carries an incorrect I_t with no indication of failure.",
+      "sourceQuote": "is violated when a region contains transparency, specular",
+      "sourceLocator": "Sec. 1 Introduction, p.75",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Only the normal flow -I_t / sqrt(I_x^2 + I_y^2) is determined; the component along the iso-brightness contour is undetermined from local gradient information alone.",
+      "sourceQuote": "The distance of this line from the origin equals E, divided by the magnitude of (E,, E,).",
+      "sourceLocator": "Sec. 4 and Fig. 1, pp.187-188 (PDF p.187 shows -E_t / sqrt(E_x^2 + E_y^2))",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Aperture problem: a single edge viewed through any finite aperture determines only the gradient-aligned component of its motion; recovering the full velocity needs pooled pixels whose gradient directions span two dimensions, or a prior over the velocity field.",
+      "sourceQuote": "the motion component orthogonal to the edge.",
+      "sourceLocator": "Ch. 4 Feature Selection, p.12; Ch. 3 p.11 (aperture problem, different patches give different components)",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Variational energy E^2 = iint [(I_x u + I_y v + I_t)^2 + alpha^2 (||grad u||^2 + ||grad v||^2)] dx dy, 'where alpha^2 weights the smoothness penalty against data fidelity'.",
+      "sourceQuote": "E:u + EXEyv= a2V2u- ExEl,",
+      "sourceLocator": "Sec. 9 Minimization, p.191 (PDF: E^2 = iint (alpha^2 E_c^2 + E_b^2) dx dy, E_c^2 = (u_x)^2 + (u_y)^2 + (v_x)^2 + (v_y)^2, E_b the brightness error)",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "The Laplacian is approximated as lap u ~ K (u_bar - u) with proportionality factor K = 3 for the weighted 3x3 stencil.",
+      "sourceQuote": "The proportionality factor K equals 3 if the average is computed as shown and",
+      "sourceLocator": "Sec. 8, p.190; Fig. 3 weights 1/6 (edge) and 1/12 (diagonal), p.191",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Applying the Euler-Lagrange equations with lap u ~ K(u_bar - u), K = 3, and absorbing K into alpha^2 as Horn and Schunck do, yields u^{n+1} = u_bar^n - I_x[I_x u_bar^n + I_y v_bar^n + I_t]/(alpha^2 + I_x^2 + I_y^2), and the same for v with I_y.",
+      "sourceQuote": "previous velocity estimates (un,v n )by",
+      "sourceLocator": "Sec. 12 Iterative Solution, p.193 (PDF equations match the page)",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Information propagates spatially across iterations, filling uniform regions by solving Laplace's equation from the textured boundary inward.",
+      "sourceQuote": "solution of the Laplace equation for the given boundary condition",
+      "sourceLocator": "Sec. 13 Filling In Uniform Regions, pp.193-194",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "The global formulation produces a dense flow field at every pixel but blurs discontinuities at motion boundaries.",
+      "sourceQuote": "algorithm based on a smoothness constraint is likely to have difficulties with",
+      "sourceLocator": "Sec. 5, p.188 ('... occluding edges as a result')",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Local approach: with a single velocity per window W, minimising E = sum_W (I_x u + I_y v + I_t)^2 gives the 2x2 normal equation (sum grad I grad I^T)(u,v)^T = -sum I_t grad I.",
+      "sourceQuote": "This is a system of two scalar equations in two unknowns.",
+      "sourceLocator": "Ch. 3, eq. (3.2), p.7: G d = e, G = int_W g g^T w dA, e = int_W (I - J) g w dA",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "The system is solvable iff M is full-rank, which needs gradient directions spanning two independent dimensions; the local approach yields no estimate in untextured windows but is accurate and efficient at texture-rich locations.",
+      "sourceQuote": "when the intensity pattern I is constant, the matrix G",
+      "sourceLocator": "Ch. 3, p.11 ('... is null, and the displacement d is undefined'); Ch. 2 p.5 (linearisation is the most efficient method for small d)",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "When multiple motions coexist in a neighbourhood, constraints from competing motions act as gross errors that an L2 penalty cannot reject; quadratic penalties average competing constraints.",
+      "sourceQuote": "constraints for the other motion will appear as gross errors",
+      "sourceLocator": "Sec. 1 Introduction, pp.75-76",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Redescending M-estimators rho, whose influence psi(x) = rho'(x) diminishes for residuals beyond a scale sigma, replace the quadratic penalties.",
+      "sourceQuote": "which the influence of outliers tends to zero",
+      "sourceLocator": "Sec. 3.1, p.85 (influence function proportional to the derivative psi of rho)",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "E(u,v) = sum_s rho_D(I_x u_s + I_y v_s + I_t, sigma_D) + lambda sum_s sum_{n in N(s)} [rho_S(u_s - u_n, sigma_S) + rho_S(v_s - v_n, sigma_S)].",
+      "sourceQuote": "where pp and ps may be different p-functions",
+      "sourceLocator": "Eq. (14), p.85 (PDF confirms); Eq. (20), p.93 sums over sites",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "A common choice is the Lorentzian rho(x,sigma) = log(1 + (1/2)(x/sigma)^2), psi(x,sigma) = 2x/(2 sigma^2 + x^2).",
+      "sourceQuote": "Consider, for example, the Lorentzian p-function:",
+      "sourceLocator": "Sec. 4.1.1, p.86 and Fig. 8d, p.84 (PDF confirms both formulas)",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Because rho is non-convex, GNC continuation is applied: sigma starts large enough to make the objective convex, then is reduced progressively so that outliers are identified incrementally.",
+      "sourceQuote": "Outliers can be gradually introduced by lowering",
+      "sourceLocator": "Sec. 4.1.1 Graduated Non-Convexity, p.87",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Robustifying only the smoothness term while keeping a quadratic data term is insufficient; both terms must be robust.",
+      "sourceQuote": "gross errors in the brightness data pull the solution away from the true flow",
+      "sourceLocator": "Sec. 6.1 and Table 1, p.95 (RMS flow error: quadratic data + robust smoothness 0.2208 vs both robust 0.0986)",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Averaging first differences over the corners of a 2x2x2 spatiotemporal voxel co-locates all three partial derivatives at the voxel centre; I_t must refer to the same location as I_x, I_y.",
+      "sourceQuote": "Each of the estimates is the average of four first differences taken over",
+      "sourceLocator": "Sec. 7 and Fig. 2, pp.189-190",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Larger finite-difference stencils are equivalent to pre-smoothing before differencing.",
+      "sourceQuote": "with larger support, since these typically are equivalent to formulae of small",
+      "sourceLocator": "Sec. 7, p.190",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "The first-order linearisation requires inter-frame displacement well below one grid unit.",
+      "sourceQuote": "To cope with motions larger than a single pixel, a coarse-",
+      "sourceLocator": "Sec. 4.2 Large Motions, p.87",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Iterative gradient methods converge only when the initial displacement error is within roughly half a wavelength of the dominant texture frequency; for a pure sinusoid the convergence basin is |h_0| < pi.",
+      "sourceQuote": "initial misregistrations as farge as one-half wavelength",
+      "sourceLocator": "Sec. 4.3 Performance, p.676 (F(x) = sin x, converge for |h| < pi)",
+      "sourceId": "lucas1981-lucas-kanade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Coarse-to-fine Gaussian pyramids extend the range by estimating at a coarse scale, propagating downward, and warping one frame toward the other at each level.",
+      "sourceQuote": "image at that level is warped toward the later image using",
+      "sourceLocator": "Sec. 4.2, p.87; 'Gaussian pyramid' in Sec. 5, p.87",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "The acceptance criterion min(lambda_1, lambda_2) > tau gates which windows are well-conditioned enough to solve; windows failing it are discarded.",
+      "sourceQuote": "A good window is one that can be tracked well.",
+      "sourceLocator": "Ch. 4, eq. (4.1), p.13 (accept a window if min(lambda1, lambda2) > lambda)",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "The alpha^2 + I_x^2 + I_y^2 denominator prevents division by zero in uniform regions; too small an alpha^2 produces haphazard updates in low-gradient regions; too large an alpha^2 blurs flow discontinuities.",
+      "sourceQuote": "the brightness gradient is small, preventing haphazard adjustments to the",
+      "sourceLocator": "Sec. 10, p.192",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "For the Lorentzian, sigma_init = r_max / sqrt(2), where r_max is the maximum expected residual, makes the objective convex.",
+      "sourceQuote": "residual is 7, then choosing o = 7/ ‘V2 will result in a convex",
+      "sourceLocator": "Sec. 4.1.1, p.87 (PDF: 'If the maximum expected residual is tau, then choosing sigma = tau/sqrt(2) will result in a convex optimization problem')",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "An initialisation that is too small loses the convex starting point, and even from a convex start GNC is not guaranteed to converge to the global minimum, because the initial convex solution may be arbitrarily bad.",
+      "sourceQuote": "it is not guaranteed to converge to the global minimum since, as with least squares, the solution to the initial convex approximation may be arbitrarily bad",
+      "sourceLocator": "Sec. 4.1.1, p.87",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Black and Anandan use a geometric schedule sigma_{i+1} = 0.95 sigma_i for parametric regression, where a rapid continuation suffices; for regularised dense flow they lower the scale parameters linearly, which is more gradual.",
+      "sourceQuote": "The experiments use a linear continuation schedule which lowers the control parame-",
+      "sourceLocator": "Sec. 5, p.88 (sigma_{i+1} = 0.95 sigma_i, affine regression); Sec. 6, p.94 (linear schedule; 'a rapid continuation method can be used' for parametric models)",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Tomasi and Kanade resample the images by bilinear interpolation at each iteration to achieve sub-pixel accuracy, and note that the linearisation errs at high-curvature points of the intensity function.",
+      "sourceQuote": "images are resampled by bilinear interpolation to achieve subpixel ac-",
+      "sourceLocator": "Ch. 3, p.11 (also 'd especially at high-curvature points in the image intensity function.')",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "horn-schunck: the Gauss-Seidel update propagates information from textured to untextured regions, producing a dense flow field; the quadratic smoothness prior regularises the underdetermined system.",
+      "sourceQuote": "of picture cells in the image. Iterative methods, such as the Gauss-Seidel",
+      "sourceLocator": "Sec. 12, p.193",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "lucas-kanade: replaces the global smoothness prior with a constant-flow assumption over a finite window; the normal equation has the structure tensor as its coefficient matrix; produces no estimate where M is rank-deficient.",
+      "sourceQuote": "in which case h really is undefined",
+      "sourceLocator": "Sec. 4.2, p.676; Sec. 4.5, p.677 (2D least-squares form with sum (dF/dx)^T (dF/dx))",
+      "sourceId": "lucas1981-lucas-kanade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "black-anandan-robust-flow: the robust M-estimator extension of both formulations (global and local), with robust data and smoothness terms and GNC continuation.",
+      "sourceQuote": "techniques for recovering optical flow: area-based regression,",
+      "sourceLocator": "Abstract, p.75",
+      "sourceId": "black1996-robust",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "RAFT computes an all-pairs 4D correlation volume once between the two frames and repeatedly queries it.",
+      "sourceQuote": "computed once and is constant in the number of iterations",
+      "sourceLocator": "Sec. 3.2, p.7",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "RAFT uses a weight-tied recurrent update operator.",
+      "sourceQuote": "By default, we tied the weights across all instances of the",
+      "sourceLocator": "Sec. 4.3 Ablations, p.11",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "RAFT maintains a single fixed-resolution flow field instead of a coarse-to-fine cascade.",
+      "sourceQuote": "RAFT maintains and updates a single fixed flow field at",
+      "sourceLocator": "Sec. 1, p.3",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "RAFT replaces the Horn-Schunck line's analytic gradient-descent step with a learned update rule while keeping the same single-flow-field, iteratively-refined structure.",
+      "sourceQuote": "our update operator learns to propose the descent direction.",
+      "sourceLocator": "Sec. 2 Related Work, pp.3-4",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c015",
+      "claim": "The coefficient matrix M = sum_W grad I grad I^T is identically the structure tensor, the gradient outer-product sum over the window.",
+      "sourceQuote": "estimating gradients and computing their second order moments",
+      "sourceLocator": "Ch. 3, p.7",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true,
+      "note": "Correct: G = int g g^T w dA is the (windowed) second-moment matrix of the gradient, i.e. the structure tensor by definition."
+    },
+    {
+      "id": "c028",
+      "claim": "When all gradients in the window are parallel, one eigenvalue of M is near zero, and inverting M without regularisation produces arbitrarily large velocities in the uninformed direction.",
+      "sourceQuote": "A large and a small eigenvalue correspond to a unidirectional pat-",
+      "sourceLocator": "Ch. 4, p.13",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true,
+      "note": "Correct: M^-1 b has a component (v2 . b)/lambda2 along the small-eigenvalue eigenvector, which grows without bound as lambda2 -> 0 under noise."
+    },
+    {
+      "id": "c031",
+      "claim": "alpha^2 has units of squared gradient and is not transferable between images of different exposure or resolution without rescaling.",
+      "sourceQuote": "parameter should be roughly equal to the expected noise in the estimate of",
+      "sourceLocator": "Sec. 10, p.192 ('... E_x^2 + E_y^2')",
+      "sourceId": "horn1981-horn-schunck",
+      "quoteVerified": true,
+      "note": "Correct: alpha^2 is added to E_x^2 + E_y^2, so it has units of squared brightness gradient and scales with contrast and with the grid unit."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "Batch 10: first pass, two fix rounds, final check"
+}

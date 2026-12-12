@@ -27,7 +27,7 @@ Given descriptor sets $\{d_i\}_{i=1}^{M}$ and $\{d_j\}_{j=1}^{N}$, the nearest-n
 
 $$\hat{j}(i) = \underset{j \in \mathcal{B}}{\arg\min}\; \|d_i - d_j\|,$$
 
-where $\|\cdot\|$ is an appropriate distance metric. The correspondence $(i, \hat{j}(i))$ is accepted into the match set $\mathcal{M}$ only when it satisfies an additional filtering criterion; otherwise keypoint $i$ is left unmatched. Input: two finite descriptor sets and a distance metric. Output: a partial injective map $\mathcal{M} \subseteq \mathcal{A} \times \mathcal{B}$ with $|\mathcal{M}| \leq \min(M, N)$.
+where $\|\cdot\|$ is an appropriate distance metric. The correspondence $(i, \hat{j}(i))$ is accepted into the match set $\mathcal{M}$ only when it satisfies an additional filtering criterion; otherwise keypoint $i$ is left unmatched. Input: two finite descriptor sets and a distance metric. Output: a partial map $\mathcal{M} \subseteq \mathcal{A} \times \mathcal{B}$; it is injective (and $|\mathcal{M}| \leq \min(M, N)$) only when the filter enforces one-to-one matching, e.g. the mutual check or an assignment-based matcher.
 :::
 
 The partial-assignment constraint — each keypoint matched to at most one counterpart — distinguishes feature matching from dense correspondence, where every pixel participates. Three paradigms govern how the assignment is formed: hand-crafted filtering of nearest-neighbour distances; learned optimal-transport over context-enriched descriptors; and detector-free dense matching, in which keypoint positions are not fixed beforehand.
@@ -40,7 +40,7 @@ The simplest filter is the ratio test. For each keypoint $i \in A$, the two near
 
 $$\frac{\|d_i - d_{j_1}\|}{\|d_i - d_{j_2}\|} < \rho,$$
 
-with $\rho = 0.8$ on 128-dimensional $L_2$-normalised SIFT descriptors. At this threshold roughly 90% of false matches are eliminated with less than 5% loss of correct matches. The ratio test exploits the geometry of descriptor space: a distinctive match has a uniquely close neighbour and a well-separated runner-up; an ambiguous match has two similarly close candidates and a ratio near 1. An alternative, parameter-free filter is mutual (cross-check) consistency: $(i, j)$ is retained only when each is the other's nearest neighbour.
+with $\rho = 0.8$ on 128-dimensional $L_2$-normalised SIFT descriptors. At this threshold, in Lowe's object-recognition experiment (40,000-keypoint database), roughly 90% of false matches are eliminated with less than 5% loss of correct matches. The ratio test exploits the geometry of descriptor space: a distinctive match has a uniquely close neighbour and a well-separated runner-up; an ambiguous match has two similarly close candidates and a ratio near 1. An alternative, parameter-free filter is mutual (cross-check) consistency: $(i, j)$ is retained only when each is the other's nearest neighbour.
 
 ## Assignment as an optimal-transport problem
 
@@ -54,7 +54,7 @@ LightGlue keeps the graph-attention framework but replaces the Sinkhorn solver w
 
 $$P_{ij} = \sigma_i^A \cdot \sigma_j^B \cdot \mathrm{Softmax}_{k \in A}(S_{kj})_i \cdot \mathrm{Softmax}_{k \in B}(S_{ik})_j.$$
 
-A per-point confidence head drives an early-exit mechanism: when enough points are confident, computation halts before all 9 layers run. On MegaDepth the average stopping layer is 5.7 of 9, giving roughly a third less run time.
+A per-point confidence head drives an early-exit mechanism: when enough points are confident, computation halts before all 9 layers run. On MegaDepth the average stopping layer is 5.7 of 9; together with pruning of confidently unmatchable points, adaptive depth and width cut run time by about a third.
 
 ## Detector-free dense matching
 
@@ -66,17 +66,17 @@ with temperature $\tau$. Coarse matches are selected by a confidence threshold p
 
 # Numerical Concerns
 
-**Ratio-threshold selection.** $\rho = 0.8$ is calibrated for $L_2$-normalised 128-D SIFT descriptors. It does not transfer without recalibration to binary descriptors (which require Hamming distance), to higher-dimensional descriptors, or to unnormalised embeddings. Tightening $\rho$ raises precision at the cost of recall; it must be re-swept when the descriptor changes.
+**Ratio-threshold selection.** The value $\rho = 0.8$ was measured for SIFT descriptors and should be re-tuned for other descriptors. Tightening $\rho$ raises precision at the cost of recall; it must be re-swept when the descriptor changes.
 
-**Distance metric choice.** Euclidean distance suits real-valued normalised descriptors; binary descriptors require Hamming distance. Mixing metric and descriptor type silently produces meaningless distances and catastrophic matching failure.
+**Distance metric choice.** Lowe matches SIFT descriptors by Euclidean distance; the distance metric must be appropriate to the descriptor type.
 
-**Descriptor ambiguity in repetitive texture.** Periodic textures generate descriptors that are mutually similar across repetition periods; the ratio test fails when several competitors are equidistant and the ratio approaches 1. The downstream inlier fraction falls well below the level RANSAC needs for reliable convergence. Attention-based matchers partially mitigate this by propagating global scene context, but precision still degrades under severe repetition.
+**Descriptor ambiguity in repetitive texture.** Periodic textures generate descriptors that are mutually similar across repetition periods; when several competitors are equidistant the ratio approaches 1 and the ratio test rejects most candidates, so few matches survive. Attention-based matchers partially mitigate this by propagating global scene context, but precision still degrades under severe repetition.
 
-**Cost-matrix conditioning.** The Sinkhorn algorithm operates on the exponential of the score matrix, which grows rapidly with score magnitude; a numerically stable log-domain implementation is required. SuperGlue's matching descriptors are deliberately not $L_2$-normalised — their magnitude encodes confidence — so scores are unbounded and low-precision inference can accumulate error in the log-sum-exp.
+**Cost-matrix conditioning.** The Sinkhorn algorithm operates on the exponential of the score matrix, which grows rapidly with score magnitude; a log-domain implementation is the usual implementation convention for numerical stability (not stated by SuperGlue). SuperGlue's matching descriptors are deliberately not $L_2$-normalised — their magnitude encodes confidence — so scores are unbounded.
 
-**Unmatched handling.** SuperGlue's dustbin is a single learned scalar filling the augmented row and column; its magnitude relative to the matching scores controls how aggressively unmatched points are absorbed, and a poor initialisation either suppresses all matches or ignores outlier rejection. LightGlue's explicit matchability score decouples unmatchability from similarity, making the behaviour more interpretable.
+**Unmatched handling.** SuperGlue's dustbin is a single learned scalar filling the augmented row and column; LightGlue notes that the dustbin entangles the similarity scores of all points and yields suboptimal training dynamics. LightGlue's explicit matchability score decouples unmatchability from similarity, which is easier to predict and gives cleaner gradients.
 
-**Coarse-to-fine alignment.** A detector-free matcher cannot recover a coarse match whose predicted position error exceeds the fine refinement window; errors in the coarse stage are fatal. Classical pipelines that stop at the nearest-neighbour step are limited to integer keypoint accuracy unless a separate sub-pixel peak-fitting stage is added.
+**Coarse-to-fine alignment.** A detector-free matcher cannot recover a coarse match whose predicted position error exceeds the fine refinement window; errors in the coarse stage are fatal. In classical pipelines, correspondence accuracy is the detector's keypoint accuracy; SIFT, for example, interpolates each keypoint's location and scale to sub-sample accuracy by fitting a 3D quadratic to the difference-of-Gaussian function.
 
 # Where it appears
 
@@ -87,7 +87,7 @@ Feature matching is the shared middle-end linking keypoint/descriptor front-ends
 - [lightglue](/atlas/lightglue) — an adaptive-depth successor that swaps Sinkhorn for dual-softmax with matchability gating and early exit, reaching comparable accuracy at over twice the speed.
 - [loftr](/atlas/loftr) — the detector-free paradigm: correspondences emerge from transformer-enriched dense feature maps, making it the reference matcher for low-texture and textureless scenes.
 
-The learned front-end [superpoint](/atlas/superpoint) supplies the repeatable keypoints and descriptors that both SuperGlue and LightGlue consume, and [xfeat](/atlas/xfeat) ships its own lightweight mutual-nearest-neighbour matcher.
+The learned front-end [superpoint](/atlas/superpoint) supplies the repeatable keypoints and descriptors that both SuperGlue and LightGlue consume, and [xfeat](/atlas/xfeat) pairs standard mutual-nearest-neighbour search with its own lightweight match-refinement module.
 
 # References
 

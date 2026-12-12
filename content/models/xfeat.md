@@ -14,16 +14,8 @@ failureModes: []
 relations:
   - type: learned_alternative_of
     target: sift
-    confidence: high
-    caution: "XFeat targets CPU-grade compute and replaces SIFT's classical hand-crafted pipeline with a featherweight learned model."
-  - type: learned_alternative_of
-    target: surf
-    confidence: high
-    caution: "XFeat replaces SURF's integral-image Hessian detector + Haar-wavelet descriptor with a featherweight learned model targeting CPU inference."
-  - type: learned_alternative_of
-    target: brief
-    confidence: high
-    caution: "XFeat replaces the FAST+BRIEF binary-descriptor pipeline with a featherweight learned model targeting CPU inference."
+    confidence: low
+    caution: "XFeat cites SIFT only as a classic detector and does not evaluate against it; its replacement claim targets lightweight handcrafted features (ORB)."
   - type: learned_alternative_of
     target: orb
     confidence: high

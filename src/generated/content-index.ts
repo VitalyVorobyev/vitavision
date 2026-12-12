@@ -4143,8 +4143,8 @@ export const modelPages: ModelIndexEntry[] = [
         {
           "type": "feeds_into",
           "target": "focalclick",
-          "confidence": "high",
-          "caution": "FocalClick uses HRNet18s+OCR and HRNet32+OCR as Segmentor backbone in three of its six variants (hrnet18s-S1/S2, hrnet32-S2); the small-crop Segmentor input (128×128 or 256×256) suits CPU."
+          "confidence": "medium",
+          "caution": "FocalClick is Segmentor-agnostic; HRNet+OCR (three of six variants) and SegFormer are its two example backbones."
         },
         {
           "type": "compared_with",
@@ -4250,8 +4250,8 @@ export const modelPages: ModelIndexEntry[] = [
         {
           "type": "compared_with",
           "target": "xfeat",
-          "confidence": "high",
-          "caution": "XFeat is later and lighter; LoFTR is the heavyweight reference for the detector-free paradigm."
+          "confidence": "medium",
+          "caution": "XFeat is a lightweight local-feature extractor (CPU-fast); LoFTR is a heavier detector-free matcher, more accurate on hard pairs."
         },
         {
           "type": "compared_with",
@@ -4743,7 +4743,7 @@ export const modelPages: ModelIndexEntry[] = [
         {
           "type": "feeds_into",
           "target": "mnasnet",
-          "confidence": "medium",
+          "confidence": "high",
           "caution": "MnasNet's MBConv search space is built on MobileNetV2's inverted-residual block."
         }
       ],
@@ -4806,13 +4806,13 @@ export const modelPages: ModelIndexEntry[] = [
         {
           "type": "compared_with",
           "target": "fast-scnn",
-          "confidence": "medium",
-          "caution": "Peer comparison is specific to the real-time Cityscapes segmentation regime."
+          "confidence": "low",
+          "caution": "No head-to-head; MobileNetV3 times are Pixel-3 CPU, Fast-SCNN GPU."
         },
         {
           "type": "compared_with",
           "target": "bisenet",
-          "confidence": "medium",
+          "confidence": "low",
           "caution": "No head-to-head; BiSeNet targets desktop-GPU real time, MobileNetV3 LR-ASPP mobile CPU."
         }
       ],
@@ -5120,12 +5120,6 @@ export const modelPages: ModelIndexEntry[] = [
           "target": "loftr",
           "confidence": "medium",
           "caution": "LoFTR's local-feature CNN is a ResNet-like backbone with FPN structure."
-        },
-        {
-          "type": "feeds_into",
-          "target": "efficientad",
-          "confidence": "medium",
-          "caution": "EfficientAD distils its patch description network from a WideResNet-101 teacher; the wide variant is not this page's subject, hence medium confidence."
         },
         {
           "type": "feeds_into",
@@ -5569,14 +5563,8 @@ export const modelPages: ModelIndexEntry[] = [
         {
           "type": "feeds_into",
           "target": "superglue",
-          "confidence": "high",
+          "confidence": "medium",
           "caution": "SuperGlue borrows the dustbin idea and reports flagship results with SuperPoint, but it is detector-agnostic and is also run with SIFT features."
-        },
-        {
-          "type": "feeds_into",
-          "target": "lightglue",
-          "confidence": "high",
-          "caution": "LightGlue is trained and evaluated with SuperPoint (and SIFT) features; it is compatible with any local features."
         },
         {
           "type": "learned_alternative_of",
@@ -5594,18 +5582,6 @@ export const modelPages: ModelIndexEntry[] = [
           "target": "sift",
           "confidence": "high",
           "caution": "SuperPoint replaces SIFT's hand-crafted DoG + 128-D descriptor with a single learned encoder + dual decoder heads."
-        },
-        {
-          "type": "learned_alternative_of",
-          "target": "surf",
-          "confidence": "high",
-          "caution": "SuperPoint replaces SURF's box-filter Hessian detector + 64-D Haar-wavelet descriptor with a learned VGG encoder + dual decoder heads."
-        },
-        {
-          "type": "learned_alternative_of",
-          "target": "brief",
-          "confidence": "high",
-          "caution": "SuperPoint replaces the FAST+BRIEF / SIFT / ORB classical pipeline with a single learned encoder + decoder heads."
         },
         {
           "type": "learned_alternative_of",
@@ -5835,7 +5811,7 @@ export const modelPages: ModelIndexEntry[] = [
         {
           "type": "extended_by",
           "target": "resnet",
-          "confidence": "high",
+          "confidence": "medium",
           "caution": "ResNet's plain baselines follow VGG design rules; identity shortcuts remove the degradation seen in deeper plain nets (ResNet Fig. 1, §4.1)."
         }
       ],
@@ -6042,20 +6018,8 @@ export const modelPages: ModelIndexEntry[] = [
         {
           "type": "learned_alternative_of",
           "target": "sift",
-          "confidence": "high",
-          "caution": "XFeat targets CPU-grade compute and replaces SIFT's classical hand-crafted pipeline with a featherweight learned model."
-        },
-        {
-          "type": "learned_alternative_of",
-          "target": "surf",
-          "confidence": "high",
-          "caution": "XFeat replaces SURF's integral-image Hessian detector + Haar-wavelet descriptor with a featherweight learned model targeting CPU inference."
-        },
-        {
-          "type": "learned_alternative_of",
-          "target": "brief",
-          "confidence": "high",
-          "caution": "XFeat replaces the FAST+BRIEF binary-descriptor pipeline with a featherweight learned model targeting CPU inference."
+          "confidence": "low",
+          "caution": "XFeat cites SIFT only as a classic detector and does not evaluate against it; its replacement claim targets lightweight handcrafted features (ORB)."
         },
         {
           "type": "learned_alternative_of",

@@ -17,12 +17,8 @@ relations:
     confidence: high
   - type: feeds_into
     target: superglue
-    confidence: high
+    confidence: medium
     caution: "SuperGlue borrows the dustbin idea and reports flagship results with SuperPoint, but it is detector-agnostic and is also run with SIFT features."
-  - type: feeds_into
-    target: lightglue
-    confidence: high
-    caution: "LightGlue is trained and evaluated with SuperPoint (and SIFT) features; it is compatible with any local features."
   - type: learned_alternative_of
     target: harris-corner-detector
     confidence: high
@@ -34,14 +30,6 @@ relations:
     target: sift
     confidence: high
     caution: "SuperPoint replaces SIFT's hand-crafted DoG + 128-D descriptor with a single learned encoder + dual decoder heads."
-  - type: learned_alternative_of
-    target: surf
-    confidence: high
-    caution: "SuperPoint replaces SURF's box-filter Hessian detector + 64-D Haar-wavelet descriptor with a learned VGG encoder + dual decoder heads."
-  - type: learned_alternative_of
-    target: brief
-    confidence: high
-    caution: "SuperPoint replaces the FAST+BRIEF / SIFT / ORB classical pipeline with a single learned encoder + decoder heads."
   - type: learned_alternative_of
     target: orb
     confidence: high

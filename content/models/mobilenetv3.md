@@ -13,11 +13,11 @@ failureModes: []
 relations:
   - type: compared_with
     target: fast-scnn
-    confidence: medium
-    caution: "Peer comparison is specific to the real-time Cityscapes segmentation regime."
+    confidence: low
+    caution: "No head-to-head; MobileNetV3 times are Pixel-3 CPU, Fast-SCNN GPU."
   - type: compared_with
     target: bisenet
-    confidence: medium
+    confidence: low
     caution: "No head-to-head; BiSeNet targets desktop-GPU real time, MobileNetV3 LR-ASPP mobile CPU."
 sources:
   primary: howard2019-mobilenetv3

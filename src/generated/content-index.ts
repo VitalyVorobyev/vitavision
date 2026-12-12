@@ -120,7 +120,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Replace a global homography with a spatially varying field of homographies, each fit by a per-cell weighted DLT (Moving DLT) on the same point correspondences, so the warp stays globally projective but adapts locally where the projective model is inadequate.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 8,
+      "readingTimeMinutes": 7,
       "access": "public",
       "prerequisites": [
         "homography",
@@ -145,7 +145,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "gao2011-dual-homography",
           "lin2011-svastitching"
         ],
-        "notes": "§2.1 reviews DLT homography (Eq. 1-4): the design matrix A ∈ R^{2N×9}\nis built from cross-product linearisation 0 = x̃' × H x̃; ĥ is the\nsmallest right singular vector of A. §2.2 introduces Moving DLT\n(Eq. 6-11): per-query weights w_*^i = max(exp(-‖x_* - x_i‖² / σ²), γ)\nform a diagonal W_* (Eq. 10, each weight repeated twice for the two\nrows of a_i), and h_* is the smallest right singular vector of\nW_* A (Eq. 9). γ is a weight floor that bounds the warp away from\ndegeneracy in data-poor regions and forces graceful reduction to\nthe global homography as γ → 1. §3 partitions the source image into\nC₁ × C₂ cells (default 100×100 for 1500×2000 images), one MDLT per\ncell. Hartley pre-conditioning (Eq. T, T') is applied once before\nthe per-cell SVDs. §6 defaults: σ ∈ [8, 12], γ ∈ [0.0025, 0.025],\ngrid 50–100 cells per axis.\n"
+        "notes": "§2.1 reviews DLT homography (Eq. 1-4): the design matrix A ∈ R^{2N×9}\nis built from cross-product linearisation 0 = x̃' × H x̃; ĥ is the\nsmallest right singular vector of A. §2.2 introduces Moving DLT\n(Eq. 6-11): per-query weights w_*^i = max(exp(-‖x_* - x_i‖² / σ²), γ)\nform a diagonal W_* (Eq. 10, each weight repeated twice for the two\nrows of a_i), and h_* is the smallest right singular vector of\nW_* A (Eq. 9). γ is a weight floor that bounds the warp away from\ndegeneracy in data-poor regions and forces graceful reduction to\nthe global homography as γ → 1. §3 partitions the source image into\nC₁ × C₂ cells (e.g. 100×100 for a 1500×2000 pair, Fig. 3), one MDLT per\ncell. Implementation convention (not the paper's): Hartley\npre-conditioning is applied once before the per-cell SVDs, with the\nweights computed from unconditioned pixel coordinates. §4 parameter\nsettings: σ ∈ [8, 12], γ ∈ [0.0025, 0.025], grid 50–100 cells per axis.\n"
       },
       "date": "2026-04-26",
       "year": 2013
@@ -1259,10 +1259,10 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "failureModes": [],
       "relations": [
         {
-          "type": "generalized_by",
+          "type": "compared_with",
           "target": "apap-image-stitching",
-          "confidence": "medium",
-          "caution": "Affine deviation field remains a useful baseline; APAP's projective per-cell grid is more general but not strictly necessary for moderate-parallax planar-scene panoramas."
+          "confidence": "high",
+          "caution": "APAP is more accurate and faster on APAP's benchmark; SVA also estimates correspondences jointly from unmatched features."
         }
       ],
       "tags": [
@@ -1279,7 +1279,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "gao2011-dual-homography",
           "igarashi2005-arap"
         ],
-        "notes": "SVA replaces the global affine with a per-feature deviation field\na_i = a_global + Δa_i, smoothness-regularised via a Gaussian Fourier\nweight (Eq. 4-5), giving Ψ(A) = tr(ΔAᵀ G⁻¹ ΔA) (Appendix A).\nJoint estimation: Coherent Point Drift (Myronenko 2007) likelihood\n-Σⱼ log Σᵢ g(t'ⱼ - bᵢ, σ_t) + λΨ(A) (Eq. 6). EM-style outer loop\nanneals σ_t from 1.0 to 0.1 by factor 0.97 (~75 outer iterations);\nM-step (Eq. 8) closed-form Δa^{k+1} = -CG/(2λ). Stitching field at\nquery point: v(z) = Σᵢ wᵢ g(z - b⁰ᵢ, γ), W = G⁺ ΔA (Eq. 9). §3\ndefaults: λ=10, γ=1, κ=0.5, normalised coords. ~8 min for 1200\nSIFT features in MATLAB; APAP reports ~15 min on temple pair.\nStated limitation (§6): \"violation of affine coherence at depth\nboundaries.\"\n"
+        "notes": "SVA replaces the global affine with a per-feature deviation field\na_i = a_global + Δa_i, smoothness-regularised via a Gaussian Fourier\nweight (Eq. 4-5), giving Ψ(A) = tr(ΔAᵀ G⁻¹ ΔA) (Appendix A).\nJoint estimation: Coherent Point Drift (Myronenko 2007) likelihood\n-Σⱼ log( Σᵢ g(t'ⱼ - bᵢ, σ_t) + 2κπσ_t² ) + λΨ(A) (Eq. 6). Outer loop\nanneals σ_t from 1.0 to 0.1 by factor 0.97 (~75 levels), with an inner\nE/M loop run to convergence at each level (Fig. 4); M-step (Eq. 8):\nCG + 2λ(ΔA^{k+1})ᵀ = 0, linear equations solved for A^{k+1}. Stitching field at\nquery point: v(z) = Σᵢ wᵢ g(z - b⁰ᵢ, γ), W = G⁺ ΔA (Eq. 9). §3\ndefaults: λ=10, γ=1, κ=0.5, normalised coords. ~8 min for 1200\nSIFT features in MATLAB; APAP reports ~15 min on temple pair.\nStated limitation (§6): \"violation of affine coherence at depth\nboundaries.\"\n"
       },
       "date": "2026-05-02",
       "year": 2011
@@ -6167,10 +6167,10 @@ export const conceptPages: ConceptIndexEntry[] = [
     "slug": "camera-distortion-models",
     "frontmatter": {
       "title": "Camera Distortion Models",
-      "summary": "Mathematical models for departures from the ideal pinhole projection — radial barrel/pincushion, tangential decentering, thin-prism — and the historical lineage from Brown's photogrammetric polynomial through Tsai's one-term radial, Weng's full Brown-Conrady, and Zhang's two-term planar formulation.",
+      "summary": "Mathematical models for departures from the ideal pinhole projection — radial barrel/pincushion, tangential decentering, thin-prism — and the historical lineage from Brown's photogrammetric polynomial through Tsai's one-term radial, Weng's radial + decentering + thin-prism model, and Zhang's two-term planar formulation.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 13,
+      "readingTimeMinutes": 14,
       "access": "public",
       "prerequisites": [
         "pinhole-camera-model"
@@ -6287,7 +6287,7 @@ export const conceptPages: ConceptIndexEntry[] = [
     "slug": "dlt-normalisation",
     "frontmatter": {
       "title": "DLT Normalisation",
-      "summary": "A two-line similarity transform — translate the point centroid to the origin, isotropically scale so the average distance is √2 — that conditions the design matrix of any DLT-based estimator (homography, fundamental matrix, projective camera, Moving DLT) by ~10⁸, and is the difference between unusable and reliable linear solutions.",
+      "summary": "A two-line similarity transform — translate the point centroid to the origin, isotropically scale so the average distance is √2 — that conditions the design matrix of any DLT-based estimator (homography, fundamental matrix, Moving DLT) — by ~10⁸ in Hartley's F-matrix experiment — and is the difference between unusable and reliable linear solutions.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 7,
@@ -6338,7 +6338,7 @@ export const conceptPages: ConceptIndexEntry[] = [
     "slug": "epipolar-geometry",
     "frontmatter": {
       "title": "Epipolar Geometry",
-      "summary": "The intrinsic projective geometry of two views of a scene, encoding the constraint that a point visible in one image must lie on a specific line in the other image determined entirely by the camera positions.",
+      "summary": "The intrinsic projective geometry of two views of a scene, encoding the constraint that a point visible in one image must lie on a specific line in the other image determined entirely by the two cameras (intrinsics and relative pose), independent of the scene structure.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 10,
@@ -6726,7 +6726,7 @@ export const conceptPages: ConceptIndexEntry[] = [
       "summary": "The projective map from 3-D scene points to 2-D image pixels through a single centre of projection, parameterised by an intrinsic matrix and an extrinsic pose.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 9,
+      "readingTimeMinutes": 8,
       "access": "public",
       "prerequisites": [],
       "tags": [
@@ -6963,7 +6963,7 @@ export const conceptPages: ConceptIndexEntry[] = [
       "summary": "Estimating a geometric entity defined only up to scale by stacking constraints into a homogeneous linear system and taking the smallest right-singular vector of the design matrix.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 8,
+      "readingTimeMinutes": 9,
       "access": "public",
       "prerequisites": [],
       "tags": [

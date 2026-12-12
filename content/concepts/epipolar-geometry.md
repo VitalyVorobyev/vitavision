@@ -1,7 +1,7 @@
 ---
 title: "Epipolar Geometry"
 date: 2026-04-30
-summary: "The intrinsic projective geometry of two views of a scene, encoding the constraint that a point visible in one image must lie on a specific line in the other image determined entirely by the camera positions."
+summary: "The intrinsic projective geometry of two views of a scene, encoding the constraint that a point visible in one image must lie on a specific line in the other image determined entirely by the two cameras (intrinsics and relative pose), independent of the scene structure."
 tags: ["stereo", "two-view-geometry"]
 author: "Vitaly Vorobyev"
 domain: geometry
@@ -39,7 +39,7 @@ The epipolar line in image 2 corresponding to $\mathbf{x}$ is $\mathbf{l}' = F\,
 **Properties of $F$:**
 - Rank 2 (not full rank; $\det F = 0$).
 - 7 degrees of freedom (9 entries, $-1$ for scale, $-1$ for the rank constraint).
-- Skew-symmetric part is related to the epipole: $F\,\mathbf{e} = \mathbf{0}$ and $F^T\mathbf{e}' = \mathbf{0}$.
+- The epipoles span the null spaces: $F\,\mathbf{e} = \mathbf{0}$ and $F^T\mathbf{e}' = \mathbf{0}$; equivalently $F = [\mathbf{e}']_\times M$ for a non-singular $M$.
 
 ## Essential matrix
 
@@ -85,29 +85,31 @@ where $W = \begin{bmatrix}0&-1&0\\1&0&0\\0&0&1\end{bmatrix}$ and $u_3$ is the th
 
 **8-point algorithm.** Each correspondence $\mathbf{x}_i \leftrightarrow \mathbf{x}'_i$ yields one linear equation in the 9 entries of $F$ (or $E$). Stacking $n \geq 8$ equations gives the design matrix $A$; the solution is the smallest right singular vector of $A$. The rank-2 constraint is enforced by zeroing the smallest singular value of the initial estimate.
 
-**Normalized 8-point algorithm.** Hartley normalization (translate to zero mean, scale to $\sqrt{2}$ RMS distance) is applied to both point sets before forming $A$. This conditions the design matrix and produces numerically accurate results even from hundreds of noisy correspondences.
+**Normalized 8-point algorithm.** Hartley normalization (translate to zero mean, scale isotropically so the average distance from the origin is $\sqrt{2}$) is applied to both point sets before forming $A$, and the rank-2 projection is done on the normalized estimate $\hat F$, which is then denormalized as $F = T'^T \hat F\, T$. This conditions the design matrix and produces numerically accurate results.
 
-**5-point algorithm.** For the essential matrix specifically, 5 correspondences suffice (since $E$ has 5 degrees of freedom). The 5-point solver of Nistér (2004) finds the set of all valid $E$ consistent with 5 correspondences by solving a polynomial system (up to 10 real solutions), selecting the physically valid one via a depth-positivity test. It is the minimal solver used inside RANSAC for calibrated stereo and structure-from-motion.
+**5-point algorithm.** For the essential matrix specifically, 5 correspondences suffice (since $E$ has 5 degrees of freedom). The 5-point solver of Nistér (2004) finds the $E$ consistent with 5 correspondences by solving a polynomial system (up to 10 solutions), disambiguated by cheirality and inlier scoring. It is a minimal solver for use inside RANSAC.
 
 # Numerical Concerns
 
-**Rank-2 enforcement.** DLT minimizes an algebraic error and does not constrain $F$ to rank 2. The rank-2 projection is applied after DLT by setting the smallest singular value of the $3\times 3$ DLT solution to zero. This projection is optimal in the Frobenius norm but not in the geometric (Sampson) error; iterative refinement of the rank-constrained $F$ using the geometric error is preferred for accuracy.
+**Rank-2 enforcement.** DLT minimizes an algebraic error and does not constrain $F$ to rank 2. The rank-2 projection is applied after DLT by setting the smallest singular value of the $3\times 3$ DLT solution to zero. This projection is optimal in the Frobenius norm but not in the geometric (reprojection) error, or its first-order Sampson approximation; iterative refinement of the rank-constrained $F$ using the geometric error is preferred for accuracy.
 
-**Hartley normalization.** Without normalization the design matrix $A$ for the 8-point algorithm has a large condition number (proportional to the image coordinate range squared), producing solutions that are sensitive to noise. Normalization is not optional for the fundamental matrix; it is required for the algorithm to work reliably.
+**Hartley normalization.** Without normalization the design matrix $A$ for the 8-point algorithm has a large condition number (that of $A^TA$ is at least of order the squared coordinate magnitude and in practice far larger; Hartley reports an improvement of about $10^8$ from normalization), producing solutions that are sensitive to noise. Normalization is not optional for the fundamental matrix; it is required for the algorithm to work reliably.
+
+**Baseline.** Longuet-Higgins (1981, p. 134) notes that the algorithm is most accurate when the distance between the centres of projection is not too small compared with their distances from the scene points.
 
 **Gauge ambiguity.** The fundamental matrix is defined only up to scale. Setting $\|F\|_F = 1$ is standard. For the essential matrix, the two equal singular values are conventionally set to 1 after enforcing the rank constraint; this fixes the scale of $E$ relative to the image coordinate system but not the metric scale of $t$.
 
-**Degenerate configurations.** The fundamental matrix is undefined when all scene points are coplanar (the epipolar constraint degenerates to a planar homography). This case is detected when the design matrix $A$ is rank-deficient or has two near-equal small singular values. Structure-from-motion pipelines use a homography-vs-fundamental-matrix test (comparing inlier counts under both models) to detect planar scenes and select the appropriate initialization.
+**Degenerate configurations.** $F$ cannot be estimated from the correspondences when the scene points are coplanar (the linear system admits a family of solutions). This case shows up as a rank-deficient design matrix $A$. Longuet-Higgins already notes degeneracy when as many as seven of the eight points are coplanar or four are collinear, and for hexagon and cube configurations; Hartley refers to such cases as exceptional configurations.
 
-**Epipole near or in the image.** When the second camera is looking at the first camera (forward motion), $\mathbf{e}'$ lies inside or near the image. Algorithms that parameterize $F$ via the epipole (e.g., 7-point solver) become poorly conditioned. The Sampson correction to the algebraic error is well-behaved even in this case. [Pollefeys polar rectification](/atlas/pollefeys-polar-rectification) is the rectification method built for exactly this regime, remaining bounded when a planar rectifying homography would not.
+**Epipole near or in the image.** When the second camera is looking at the first camera (forward motion), $\mathbf{e}'$ lies inside or near the image. Parametrizations of $F$ via the epipole can become poorly conditioned. [Pollefeys polar rectification](/atlas/pollefeys-polar-rectification) is the rectification method built for exactly this regime, remaining bounded when a planar rectifying homography would not.
 
-**Translation-only degeneracy.** Pure translation with no rotation gives $E = [t]_\times$, which is symmetric and has a unique right null vector $t$. The 5-point solver does not degenerate in this case, but the 8-point solver can yield inaccurate rotation estimates because the off-diagonal terms are dominated by the skew-symmetric part.
+**Translation-only case.** Pure translation with no rotation gives $E = [t]_\times$, which is skew-symmetric and has right null vector $t$.
 
 # Where it appears
 
-Epipolar geometry is the foundational constraint for any algorithm that uses two or more camera views. It reduces stereo matching from a 2-D search to a 1-D search along epipolar lines, and it is the core relation recovered in the first step of structure-from-motion.
+Epipolar geometry is the foundational constraint for any algorithm that uses two or more camera views. It reduces stereo matching from a 2-D search to a 1-D search along epipolar lines.
 
-Four algorithm pages now build directly on this constraint via [stereo rectification](/atlas/stereo-rectification), which resamples a stereo pair so that conjugate epipolar lines become collinear image rows — turning the 1-D epipolar-line search into a same-row scanline search: [Hartley projective rectification](/atlas/hartley-projective-rectification), [Loop-Zhang rectifying homographies](/atlas/loop-zhang-rectification), [Pollefeys polar rectification](/atlas/pollefeys-polar-rectification), and [Fusiello compact rectification](/atlas/fusiello-compact-rectification). Triangulation and multi-view structure-from-motion — the other domains where epipolar geometry is used directly — are still not covered by any page on this site. The concept is documented here because it is a prerequisite for those topics and because the homography (documented separately) is the degenerate case of epipolar geometry for planar scenes.
+Four algorithm pages now build directly on this constraint via [stereo rectification](/atlas/stereo-rectification), which resamples a stereo pair so that conjugate epipolar lines become collinear image rows — turning the 1-D epipolar-line search into a same-row scanline search: [Hartley projective rectification](/atlas/hartley-projective-rectification), [Loop-Zhang rectifying homographies](/atlas/loop-zhang-rectification), [Pollefeys polar rectification](/atlas/pollefeys-polar-rectification), and [Fusiello compact rectification](/atlas/fusiello-compact-rectification). For a planar scene, correspondences are related by a homography (documented separately) and $F$ cannot be recovered from them.
 
 # References
 

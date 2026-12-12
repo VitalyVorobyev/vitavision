@@ -2414,7 +2414,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/atlas/camera-distortion-models",
     "type": "concept",
     "title": "Camera Distortion Models",
-    "summary": "Mathematical models for departures from the ideal pinhole projection — radial barrel/pincushion, tangential decentering, thin-prism — and the historical lineage from Brown's photogrammetric polynomial through Tsai's one-term radial, Weng's full Brown-Conrady, and Zhang's two-term planar formulation.",
+    "summary": "Mathematical models for departures from the ideal pinhole projection — radial barrel/pincushion, tangential decentering, thin-prism — and the historical lineage from Brown's photogrammetric polynomial through Tsai's one-term radial, Weng's radial + decentering + thin-prism model, and Zhang's two-term planar formulation.",
     "tags": [
       "camera-model"
     ],
@@ -2422,7 +2422,7 @@ export const searchRecords: SearchRecord[] = [
     "headings": [
       "The Brown polynomial (1966)",
       "Tsai 1987 — one term, radial only",
-      "Weng 1992 — full Brown-Conrady with tangential",
+      "Weng 1992 — radial + decentering + thin prism",
       "Zhang 2000 — two-term radial, no tangential",
       "Kannala-Brandt 2006 — odd-power polynomial in incidence angle",
       "CCS 2022 — learned correction decoupled from intrinsic estimation",
@@ -2499,7 +2499,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/atlas/dlt-normalisation",
     "type": "concept",
     "title": "DLT Normalisation",
-    "summary": "A two-line similarity transform — translate the point centroid to the origin, isotropically scale so the average distance is √2 — that conditions the design matrix of any DLT-based estimator (homography, fundamental matrix, projective camera, Moving DLT) by ~10⁸, and is the difference between unusable and reliable linear solutions.",
+    "summary": "A two-line similarity transform — translate the point centroid to the origin, isotropically scale so the average distance is √2 — that conditions the design matrix of any DLT-based estimator (homography, fundamental matrix, Moving DLT) — by ~10⁸ in Hartley's F-matrix experiment — and is the difference between unusable and reliable linear solutions.",
     "tags": [
       "linear-algebra"
     ],
@@ -2538,7 +2538,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/atlas/epipolar-geometry",
     "type": "concept",
     "title": "Epipolar Geometry",
-    "summary": "The intrinsic projective geometry of two views of a scene, encoding the constraint that a point visible in one image must lie on a specific line in the other image determined entirely by the camera positions.",
+    "summary": "The intrinsic projective geometry of two views of a scene, encoding the constraint that a point visible in one image must lie on a specific line in the other image determined entirely by the two cameras (intrinsics and relative pose), independent of the scene structure.",
     "tags": [
       "stereo",
       "two-view-geometry"

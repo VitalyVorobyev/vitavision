@@ -45,19 +45,19 @@ $K$ has five degrees of freedom in general, four when zero skew is enforced.
 
 ## Extrinsic transform
 
-The extrinsic matrix $[R \mid t]$ concatenates a rotation $R \in SO(3)$ and translation $t \in \mathbb{R}^3$, mapping a world point $M$ to camera coordinates $M_c = RM + t$. Tsai parameterises the rotation by yaw, pitch, and roll; Zhang uses the Rodrigues 3-vector to keep the Jacobian unconstrained during Levenberg-Marquardt refinement. The extrinsic parameters are per-view: each image of a calibration target yields its own $(R_i, t_i)$.
+The extrinsic matrix $[R \mid t]$ concatenates a rotation $R \in SO(3)$ and translation $t \in \mathbb{R}^3$, mapping a world point $M$ to camera coordinates $M_c = RM + t$. Tsai parameterises the rotation by yaw, pitch, and roll; Zhang uses the Rodrigues 3-vector, a minimal, unconstrained parameterisation of the rotation. The extrinsic parameters are per-view: each image of a calibration target yields its own $(R_i, t_i)$.
 
 ## Projection matrix and normalised coordinates
 
 The $3 \times 4$ projection matrix combines intrinsics and extrinsics, $P = K\,[R \mid t]$, giving the expanded pixel projection
 
-$$u = f_x \frac{r_1^T M + t_x}{r_3^T M + t_z} + c_x, \qquad v = f_y \frac{r_2^T M + t_y}{r_3^T M + t_z} + c_y,$$
+$$u = f_x \frac{\rho_1^T M + t_x}{\rho_3^T M + t_z} + \gamma \frac{\rho_2^T M + t_y}{\rho_3^T M + t_z} + c_x, \qquad v = f_y \frac{\rho_2^T M + t_y}{\rho_3^T M + t_z} + c_y,$$
 
-with $r_i^T$ the $i$-th row of $R$. The normalised image coordinates are the camera-frame coordinates before intrinsic scaling,
+with $\rho_i^T$ the $i$-th row of $R$ (distinct from the columns $r_i$ used below). The normalised image coordinates are the camera-frame coordinates before intrinsic scaling,
 
 $$x_n = X_c / Z_c, \qquad y_n = Y_c / Z_c,$$
 
-so that $u = f_x x_n + c_x$ and $v = f_y y_n + c_y$. These normalised coordinates are the input to the distortion model.
+so that $u = f_x x_n + \gamma y_n + c_x$ and $v = f_y y_n + c_y$. These normalised coordinates are the input to the distortion model.
 
 ## Calibration homography and planar targets
 
@@ -69,30 +69,30 @@ with $r_1, r_2$ the first two columns of $R$. Because $r_1$ and $r_2$ are orthon
 
 ## Departure from the ideal model
 
-Real lenses displace the normalised coordinates $(x_n, y_n)$ from their ideal positions by radial, tangential, and thin-prism components. The pinhole model describes the undistorted ideal case; the additive correction is treated separately in [camera-distortion-models](/atlas/camera-distortion-models).
+Real lenses displace the normalised coordinates $(x_n, y_n)$ from their ideal positions by radial, decentering, and thin-prism distortion (the last two have both radial and tangential components). The pinhole model describes the undistorted ideal case; the additive correction is treated separately in [camera-distortion-models](/atlas/camera-distortion-models).
 
 # Numerical Concerns
 
 **Homogeneous-coordinate scale ambiguity.** The third component of $P\tilde{M}$ is the scene depth $Z_c$, the divisor that recovers pixel coordinates. A near-zero $Z_c$ — a point at or behind the camera — makes the projection ill-defined and must be guarded in any implementation.
 
-**Principal-point and focal-length correlation.** The principal point is statistically correlated with the radial distortion coefficients and, to a lesser degree, the focal length. Calibration sets with narrow angular diversity — all views near fronto-parallel — yield a poorly conditioned constraint system; inter-view rotations near $45°$ from the image plane give the best conditioning.
+**Principal-point and focal-length correlation.** The distortion parameters can couple with the intrinsic and extrinsic parameters and give false minima (Weng et al., Sec. III-A). Calibration sets with narrow angular diversity — all views near fronto-parallel — yield a poorly conditioned constraint system; in Zhang's simulation, tilting the target about $45°$ to the image plane gave the best accuracy (the simulation ignores the effect of foreshortening on corner detection).
 
-**Pixel vs metric units.** Focal lengths in pixels are dimensionless ratios, whereas the physical focal length and pixel pitches carry units. Mixing the two conventions in a single Jacobian is a common error source.
+**Pixel vs metric units.** Focal lengths are expressed in pixels, whereas the physical focal length and pixel pitches carry metric units.
 
-**Skew near zero.** For virtually all digital sensors $\gamma \approx 0$, which drives the IAC entry $B_{12} \approx 0$ and makes the extraction of $K$ from $B$ numerically stable. Cameras with genuine skew face a less stable extraction.
+**Skew near zero.** For virtually all digital sensors $\gamma \approx 0$, which drives the IAC entry $B_{12} \approx 0$.
 
 **Planar degeneracy and minimum views.** A single view of a planar target gives only 2 independent constraints on the 5-DOF intrinsic matrix; at least 3 views at non-parallel orientations are required for a fully determined system, or 2 with the zero-skew prior. Parallel planes contribute linearly dependent rows regardless of view count — a provable rank deficiency, not a conditioning issue.
 
-**Normalisation for the linear estimate.** The DLT system for the calibration homography is poorly conditioned when raw pixel and world coordinates are mixed; isotropic normalisation of both point sets is required before assembly and inverted afterwards.
+**Normalisation for the linear estimate.** The DLT system for the calibration homography is poorly conditioned when raw pixel and world coordinates are mixed; a simple data normalisation (Zhang, App. A, following Hartley) markedly improves the estimate.
 
 # Where it appears
 
-The pinhole camera model is the shared projection foundation of every calibration and pose-estimation algorithm in the atlas.
+The pinhole camera model is the shared projection foundation of most calibration and pose-estimation algorithm in the atlas.
 
 - [zhang-planar-calibration](/atlas/zhang-planar-calibration) — recovers $K$ and per-view $(R_i, t_i)$ from multiple planar views via the IAC linear system derived from the $H = K[r_1\;r_2\;t]$ factorisation.
-- [tsai-versatile-calibration](/atlas/tsai-versatile-calibration) — recovers $K$ and $(R, t)$ from a 3-D rig via the radial alignment constraint, parameterising $K$ by effective focal length and scale factor $s_x$.
+- [tsai-versatile-calibration](/atlas/tsai-versatile-calibration) — recovers $K$ and $(R, t)$ from a coplanar or (when $s_x$ is unknown) non-coplanar set of known 3-D points via the radial alignment constraint, parameterising $K$ by effective focal length and scale factor $s_x$.
 - [sturm-plane-based-calibration](/atlas/sturm-plane-based-calibration) — derives the same two IAC constraints per homography independently, with an exhaustive singularity catalogue for degenerate plane configurations.
-- [scaramuzza-omni-calibration](/atlas/scaramuzza-omni-calibration) — replaces the perspective projection with a polynomial omnidirectional model; the standard pinhole projection is its small-field-of-view limit.
+- [scaramuzza-omni-calibration](/atlas/scaramuzza-omni-calibration) — replaces the perspective projection with a polynomial omnidirectional model.
 - [epnp](/atlas/epnp) — solves for the extrinsic pose $[R \mid t]$ given a calibrated camera and $n$ 2D-3D correspondences, assuming the pinhole projection.
 - [camera-distortion-models](/atlas/camera-distortion-models) — the additive correction to the normalised image coordinates that accounts for real-lens departure from the ideal map.
 
@@ -102,4 +102,3 @@ The pinhole camera model is the shared projection foundation of every calibratio
 2. R. Y. Tsai. *A Versatile Camera Calibration Technique for High-Accuracy 3D Machine Vision Metrology Using Off-the-Shelf TV Cameras and Lenses.* IEEE Journal on Robotics and Automation, 3(4):323–344, 1987.
 3. P. F. Sturm, S. J. Maybank. *On Plane-Based Camera Calibration: A General Algorithm, Singularities, Applications.* IEEE CVPR, 1999.
 4. J. Weng, P. Cohen, M. Herniou. *Camera Calibration with Distortion Models and Accuracy Evaluation.* IEEE Transactions on Pattern Analysis and Machine Intelligence, 14(10):965–980, 1992.
-5. R. Hartley, A. Zisserman. *Multiple View Geometry in Computer Vision*, 2nd ed. Cambridge University Press, 2004.

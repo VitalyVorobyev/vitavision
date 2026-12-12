@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "d743c6f5d6598f57e3c544bd66b44a3bcd3f335b78994461144919e55fb3a8b4",
+  "pageHash": "11823102565288c0c3f20087e0d449b4684f610d78d743a93d41888a5cdfd8fd",
   "sources": [
     {
       "id": "hartley1999-projective-rectification",
@@ -50,13 +50,29 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 31,
-    "derived": 7,
-    "mismatch": 6,
-    "not-in-source": 2,
+    "match": 37,
+    "derived": 9,
+    "mismatch": 0,
+    "not-in-source": 1,
     "unverifiable": 1
   },
   "matches": [
+    {
+      "id": "c001",
+      "claim": "Computes a rectifying homography pair from the fundamental matrix and the point correspondences ... the construction depends on F and the matched points (no camera matrices).",
+      "sourceQuote": "these vectors may be computed from the matched points",
+      "sourceLocator": "Sec. 4, p.8 (H' from F via Sec. 3; A fitted on the matched points); Sec. 1 'relies on point correspondences alone'",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "sending the epipole to infinity with a perspectivity that is locally rigid near a chosen point (and quasi-affine on the view window when the epipole is far enough outside it)",
+      "sourceQuote": "far away from the view window, then this mapping will be",
+      "sourceLocator": "Sec. 5, p.9",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
     {
       "id": "c003",
       "claim": "fixing the matching transform by least-squares disparity minimisation",
@@ -126,6 +142,14 @@
       "claim": "M a non-singular 3x3 matrix such that F = [e']_x M",
       "sourceQuote": "for some non-singular matrix M",
       "sourceLocator": "Proposition 2.2(2), p.5",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "this factorisation always exists, a basic property of the fundamental matrix (Hartley, Proposition 2.2)",
+      "sourceQuote": "is a basic property of the fundamental matrix",
+      "sourceLocator": "Sec. 2, p.5 (after Proposition 2.2)",
       "sourceId": "hartley1999-projective-rectification",
       "quoteVerified": true
     },
@@ -234,10 +258,26 @@
       "quoteVerified": true
     },
     {
+      "id": "c028",
+      "claim": "no point of W is sent to infinity by H",
+      "sourceQuote": "with respect to W if H(W ) ∩ L∞ = ∅",
+      "sourceLocator": "Sec. 5, p.9",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
       "id": "c029",
       "claim": "Violating this condition tears the resampled image into disconnected pieces.",
       "sourceQuote": "so that connected regions are no longer connected",
       "sourceLocator": "Sec. 5, p.9; Figure 1",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "If e' does not lie in W' and H' is quasi-affine on W', any matching H from the Theorem 4.5 family is quasi-affine on a convex subwindow W+ ⊆ W that contains every point of W matching a point of W' (Theorem 5.7)",
+      "sourceQuote": "contains all points in W that match a point in W",
+      "sourceLocator": "Theorem 5.7, p.9 (hypotheses read on PDF page 9)",
       "sourceId": "hartley1999-projective-rectification",
       "quoteVerified": true
     },
@@ -290,6 +330,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c042",
+      "claim": "the paper's only stated remedy is to shrink the view window or choose some other projectivity, with no guarantee of a valid full-window solution",
+      "sourceQuote": "shrunk, or some other projectivity chosen.",
+      "sourceLocator": "Sec. 5, p.9",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
       "id": "c045",
       "claim": "H. C. Longuet-Higgins. A Computer Algorithm for Reconstructing a Scene from Two Projections. Nature 293, 1981.",
       "sourceQuote": "Nature Vol. 293 10 September 1981",
@@ -307,6 +355,15 @@
     }
   ],
   "derived": [
+    {
+      "id": "c018",
+      "claim": "After perspective division, (u, v) -> (u, v)/(1 - u/f), which for |u/f| < 1 expands as (u, v)(1 + u/f + (u/f)^2 + ...)",
+      "sourceQuote": "(u(1 + u/f + . . .), v(1 + u/f + . . .), 1)T",
+      "sourceLocator": "Sec. 3, p.7",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true,
+      "note": "Fixed. Check: (u, v, 1 - u/f) / (1 - u/f) = (u/(1-u/f), v/(1-u/f), 1); 1/(1-x) = 1 + x + x^2 + ... for |x| < 1, matching the source's (u(1+u/f+...), v(1+u/f+...), 1). Correct."
+    },
     {
       "id": "c023",
       "claim": "A = [[a,b,c],[0,1,0],[0,0,1]], leaving the y-coordinate of the transformed point unchanged",
@@ -369,107 +426,18 @@
       "sourceId": "hartley1999-projective-rectification",
       "quoteVerified": true,
       "note": "Correct: the series in Sec. 3 converges for |u/f| < 1 and G sends the line u = f to infinity, so u/(1-u/f) diverges as u -> f. ('holds for |u/f| < 1' is the series' radius of convergence, not a bound on first-order accuracy, but the qualitative statement is right.)"
+    },
+    {
+      "id": "c048",
+      "claim": "Even with e' outside W', G sends the whole line u = f to infinity, and the map is quasi-affine only if the epipole is far enough from the view window (Sec. 5); if that line crosses W', shrink W' or choose some other projectivity.",
+      "sourceQuote": "The perspectivity (4) maps the line",
+      "sourceLocator": "Sec. 5, p.9 ('u = f to infinity ... If the epipole lies sufficiently far away from the view window, then this mapping will be quasi-affine'; '... view window should be shrunk, or some other projectivity chosen')",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true,
+      "note": "Correct: GRT is quasi-affine on W' exactly when the line u = f (in the aligned frame) misses W'. The source states 'far enough' as a sufficient condition; the page's 'only if' is true when 'far enough' is read as 'the line u = f misses W'', and the following clause states the precise test. Remedies match the source."
     }
   ],
   "findings": [
-    {
-      "id": "c001",
-      "claim": "Computes a rectifying homography pair from the fundamental matrix alone ... the construction depends on F alone.",
-      "location": "frontmatter summary; # Goal",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "but relies on point correspondences alone",
-      "sourceLocator": "Sec. 1 Introduction, p.2; also Sec. 4 p.8 ('these vectors may be computed from the matched points')",
-      "sourceId": "hartley1999-projective-rectification",
-      "quoteVerified": true,
-      "note": "Page says the pair is computed from F alone. Source: H' depends only on F (and u0), but the matching H is fixed by a least-squares fit over the matched points (eq. 9), so the method needs F plus the correspondences. The page's own algorithm ::input box and step 6 say the correspondences are still required, so summary and Goal contradict the body.",
-      "proposedFix": "Summary: 'Computes a rectifying homography pair from the fundamental matrix and the point correspondences ...'; Goal: replace 'depends on F alone' with 'depends on F and the matched points (no camera matrices)'.",
-      "resolution": null
-    },
-    {
-      "id": "c002",
-      "claim": "sending the epipole to infinity with a quasi-affine perspectivity",
-      "location": "frontmatter summary",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "far away from the view window, then this mapping will be",
-      "sourceLocator": "Sec. 5, p.9",
-      "sourceId": "hartley1999-projective-rectification",
-      "quoteVerified": true,
-      "note": "The page presents the perspectivity as quasi-affine by construction. The source says G maps the line u = f to infinity and is quasi-affine only if the epipole lies sufficiently far from the view window; otherwise the window must be shrunk or another projectivity chosen.",
-      "proposedFix": "'sending the epipole to infinity with a perspectivity that is locally rigid near a chosen point (and quasi-affine on the view window when the epipole is far enough outside it)'.",
-      "resolution": null
-    },
-    {
-      "id": "c012",
-      "claim": "this factorisation always exists, since e'^T[e']_x = 0^T makes any such M compatible with e'^T F = 0^T",
-      "location": "# Algorithm, notation paragraph",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "for some non-singular matrix M",
-      "sourceLocator": "Proposition 2.2(2), p.5",
-      "sourceId": "hartley1999-projective-rectification",
-      "quoteVerified": true,
-      "note": "The existence claim is right (Prop. 2.2), but the stated reason does not prove it: e'^T[e']_x = 0 only shows that any product [e']_x M has e' as left null vector (necessity), not that a non-singular M with [e']_x M = F exists. The source asserts existence as a known property of F.",
-      "proposedFix": "Replace the 'since ...' clause with 'a basic property of the fundamental matrix (Hartley, Proposition 2.2)'.",
-      "resolution": null
-    },
-    {
-      "id": "c018",
-      "claim": "After perspective division, (u, v, 1) -> 1/(1 - u/f) (u, v, 1), which for |u/f| < 1 expands as (u, v, 1)(1 + u/f + (u/f)^2 + ...)",
-      "location": "# Algorithm, after G definition",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "(u(1 + u/f + . . .), v(1 + u/f + . . .), 1)T",
-      "sourceLocator": "Sec. 3, p.7",
-      "sourceId": "hartley1999-projective-rectification",
-      "quoteVerified": true,
-      "note": "Dividing (u, v, 1 - u/f) by 1 - u/f gives (u/(1-u/f), v/(1-u/f), 1): the series factor multiplies only u and v, the third coordinate stays 1. The page scales the whole homogeneous vector (u, v, 1), which is the same projective point as (u, v, 1) itself and so does not express the map; the source writes (u(1+u/f+...), v(1+u/f+...), 1).",
-      "proposedFix": "'After perspective division, (u, v) -> (u, v)/(1 - u/f), which for |u/f| < 1 expands as (u, v)(1 + u/f + (u/f)^2 + ...)'.",
-      "resolution": null
-    },
-    {
-      "id": "c028",
-      "claim": "no point of W is sent to infinity or behind the camera by H",
-      "location": "definition 'Quasi-affine transform'",
-      "verdict": "not-in-source",
-      "category": "definition",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "hartley1999-projective-rectification",
-      "quoteVerified": null,
-      "note": "The source defines quasi-affinity for a 2D projectivity purely as H(W) ∩ L_inf = ∅ (equivalently, by Theorem 5.8, all homogeneous scale factors alpha_i have the same sign). 'Behind the camera' is a cheirality notion for 3D points and cameras; a 2D homography has no camera, so the gloss is not in the source.",
-      "proposedFix": "Drop 'or behind the camera'; optionally add 'equivalently, the homogeneous scale of H(x) keeps one sign over W (Theorem 5.8)'.",
-      "resolution": null
-    },
-    {
-      "id": "c030",
-      "claim": "If the epipole e' does not lie in the view window W' of image 2, a matching H from the Theorem 4.5 family is quasi-affine on some convex subwindow W+ ⊆ W of image 1 (Theorem 5.7)",
-      "location": "# Algorithm, paragraph before ## Procedure; Procedure step 7",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "Then there exists a convex subwindow W+ ⊆ W such that H is quasi-",
-      "sourceLocator": "Theorem 5.7, p.9 (hypotheses read on PDF page 9)",
-      "sourceId": "hartley1999-projective-rectification",
-      "quoteVerified": true,
-      "note": "The page states the theorem with only one hypothesis (epipole outside W'). Theorem 5.7 also requires H' to be quasi-affine with respect to W' and to map p' to infinity; without the quasi-affinity of H' the conclusion is not given. The page also drops the useful part of the conclusion that W+ contains all points of W that match a point in W' (it appears only loosely in Remarks).",
-      "proposedFix": "'If e' does not lie in W' and H' is quasi-affine on W', any matching H is quasi-affine on a convex subwindow W+ ⊆ W that contains every point of W matching a point of W' (Theorem 5.7).'",
-      "resolution": null
-    },
-    {
-      "id": "c042",
-      "claim": "the paper's only stated remedy is to shrink the view window or choose a different reference point, with no guarantee of a valid full-window solution",
-      "location": "# Remarks bullet 3",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "shrunk, or some other projectivity chosen.",
-      "sourceLocator": "Sec. 5, p.9",
-      "sourceId": "hartley1999-projective-rectification",
-      "quoteVerified": true,
-      "note": "The paper's remedy is to shrink the view window or choose some other projectivity; it never proposes a different reference point. The page's own Procedure step 5 says a new u0 cannot help when e' is inside W' (correctly), so the Remark contradicts the body.",
-      "proposedFix": "Replace 'or choose a different reference point' with 'or choose some other projectivity'.",
-      "resolution": null
-    },
     {
       "id": "c044",
       "claim": "R. I. Hartley. Theory and Practice of Projective Rectification. International Journal of Computer Vision, 1999.",
@@ -499,17 +467,6 @@
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The epipole lying outside W' is necessary but not sufficient for H' = GRT to be quasi-affine: G sends the whole line u = f (through the epipole, perpendicular to the u0-to-epipole direction) to infinity, and the paper says the map is quasi-affine only if the epipole is sufficiently far from the view window. The page frames quasi-affinity failure only as 'epipole inside W'', so a reader may assume GRT is safe whenever the epipole is outside the image.",
-      "location": "Procedure step 5 and Remarks bullet 4",
-      "sourceQuote": "far away from the view window, then this mapping will be",
-      "sourceLocator": "Sec. 5, p.9",
-      "sourceId": "hartley1999-projective-rectification",
-      "proposedFix": "In step 5 add: 'Even with e' outside W', GRT maps the line u = f to infinity; if that line crosses W', shrink W' or choose another line through e' not meeting W' as H'^-1(L_inf).'",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 3, first pass"
+  "omissions": [],
+  "runNote": "batch 3, after fixes (targeted re-verification)"
 }

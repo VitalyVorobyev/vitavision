@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "275de5003141788e2a45bea34081f2712dcc8042198b6f4c760f7f3ec93859eb",
+  "pageHash": "46838013273fa08e19a1870b4b54685a4d04cf931633d50f11ff3f32c3fe8827",
   "sources": [
     {
       "id": "pollefeys1999-polar-rectification",
@@ -28,12 +28,12 @@
       "cacheHash": "be313a97e6fc02f73e454c905f20d2acc086a09e840b992c69e94d786c9a5208"
     }
   ],
-  "status": "verified-with-findings",
+  "status": "verified",
   "counts": {
-    "match": 27,
-    "derived": 4,
-    "mismatch": 5,
-    "not-in-source": 3,
+    "match": 34,
+    "derived": 5,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 0
   },
   "matches": [
@@ -42,6 +42,14 @@
       "claim": "Rectify a weakly calibrated stereo image pair — only the fundamental matrix known, no intrinsics, extrinsics, or projection matrices — ... for arbitrary camera motion.",
       "sourceQuote": "The only required information is",
       "sourceLocator": "Abstract, p.1 (continues 'the oriented fundamental matrix'; also 'can deal with all possible camera motions')",
+      "sourceId": "pollefeys1999-polar-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "the oriented fundamental matrix F ... obtained from the usual ≥7 point correspondences, one of which also serves to fix orientation",
+      "sourceQuote": "(note that 7 or more matches were needed anyway to de-",
+      "sourceLocator": "Sec. 2, 'Orienting epipolar lines', p.2",
       "sourceId": "pollefeys1999-polar-rectification",
       "quoteVerified": true
     },
@@ -66,6 +74,14 @@
       "claim": "an epipole lying inside either image, which under a mapping-to-infinity homography would force an unbounded output",
       "sourceQuote": "epipoles are located in the images since this would have to",
       "sourceLocator": "Sec. 1, p.1 (continues 'results in infinitely large images')",
+      "sourceId": "pollefeys1999-polar-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Let w × h denote the pixel dimensions of a source image; both source images are bounded by the same w, h (Procedure input: 'Two images bounded by w × h')",
+      "sourceQuote": "The height is bound by the contour of the im-",
+      "sourceLocator": "Sec. 3, 'Constructing the rectified image', PDF p.4",
       "sourceId": "pollefeys1999-polar-rectification",
       "quoteVerified": true
     },
@@ -106,6 +122,22 @@
       "claim": "f_l(m) = l^T m, m = [x y 1]^T",
       "sourceQuote": "separates the image plane into a positive and a negative",
       "sourceLocator": "Sec. 2, eq. (5), PDF p.2",
+      "sourceId": "pollefeys1999-polar-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "the sign of H (the overall sign of the line transfer l' ~ H^{-T} l) is chosen so that f_l(m_0) and f_{l'}(m_0') agree",
+      "sourceQuote": "lows to determine the sign of",
+      "sourceLocator": "Sec. 2, 'Orienting epipolar lines', below eq. (5), PDF p.2",
+      "sourceId": "pollefeys1999-polar-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Every other epipolar line's residual ambiguity is then a strictly positive scale factor, so each oriented line splits the image plane into a positive and a negative region that correspond consistently across the two images, which reduces matching to half epipolar lines.",
+      "sourceQuote": "separates the image plane into a positive and a negative",
+      "sourceLocator": "Sec. 2, 'Orienting epipolar lines', eq. (5), PDF p.2",
       "sourceId": "pollefeys1999-polar-rectification",
       "quoteVerified": true
     },
@@ -158,6 +190,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c021",
+      "claim": "the length along the epipolar line is preserved (distance from the epipole maps to the column coordinate at unit scale)",
+      "sourceQuote": "tain angular sector. The length along the epipolar line is",
+      "sourceLocator": "Sec. 3, 'Constructing the rectified image', p.4",
+      "sourceId": "pollefeys1999-polar-rectification",
+      "quoteVerified": true
+    },
+    {
       "id": "c022",
       "claim": "Choose the angular step Δθ between consecutive rows from a congruent-triangle construction on the worst-case pixel, always located on the image border opposite the epipole",
       "sourceQuote": "The worst case pixel is always located on the image",
@@ -198,6 +238,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c029",
+      "claim": "candidate_step(a, b, c) = |bc| / |ac|; doc: 'c is the epipole, b the current border point on line l_i, a the reference point of Fig. 5; returns the displacement (in pixels) of b along the border that gives the next epipolar line'",
+      "sourceQuote": "gruence of the triangles",
+      "sourceLocator": "Fig. 5 caption, PDF p.3",
+      "sourceId": "pollefeys1999-polar-rectification",
+      "quoteVerified": true
+    },
+    {
       "id": "c030",
       "claim": "Figure caption: corners a (top-left), b (top-right), c (bottom-right), d (bottom-left); nine numbered regions in a 3×3 grid, region 5 the image itself",
       "sourceQuote": "Figure 3. the extreme epipolar lines can easily",
@@ -218,6 +266,14 @@
       "claim": "The row-by-row polar construction is a nonlinear warp",
       "sourceQuote": "that no pixel compression occurs. This non-linear warping",
       "sourceLocator": "Sec. 3, p.3",
+      "sourceId": "pollefeys1999-polar-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "the rectified images occupy a non-rectangular region in (r,θ) space (Fig. 6)",
+      "sourceQuote": "Figure 6. The image is transformed from (x,y)-",
+      "sourceLocator": "Fig. 6, PDF p.4",
       "sourceId": "pollefeys1999-polar-rectification",
       "quoteVerified": true
     },
@@ -290,122 +346,18 @@
       "sourceId": "pollefeys1999-polar-rectification",
       "quoteVerified": true,
       "note": "Source gives only the region-1 example (lines through b and d, the diagonal not containing the near corner a) — consistent with the corner-region rule. Checked region 6: for e=(X>W, 0<y0<H), the line through b meets x=0 at y = y0 - y0·X/(X-W) < 0, above a, so a lies inside the wedge and b, c are extreme. Edge-region rule correct by symmetry. 'Opposite diagonal' is ambiguous wording but the intended diagonal (b-d for region 1) is right."
-    }
-  ],
-  "findings": [
-    {
-      "id": "c002",
-      "claim": "the oriented fundamental matrix F ... obtained from the usual ≥7 point correspondences plus one additional correspondence used solely to fix orientation",
-      "location": "Goal; repeated in 'Orientation sign function' definition ('one known correspondence (m_0, m_0') beyond the ≥7'), Procedure step 1 ('one additional correspondence'), Remarks bullet 3 ('one extra point correspondence beyond the ≥7')",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "(note that 7 or more matches were needed anyway to de-",
-      "sourceLocator": "Sec. 2, 'Orienting epipolar lines', p.2",
-      "sourceId": "pollefeys1999-polar-rectification",
-      "quoteVerified": true,
-      "note": "Page says the orientation needs a correspondence beyond the >=7 used for F. Source: 'Besides the epipolar geometry one point match is needed (note that 7 or more matches were needed anyway to determine the epipolar geometry)' — the parenthetical says the required match is already available among those used for F, i.e. no additional correspondence is needed. The >=7 count itself matches ('In general 7 or more point matches are sufficient').",
-      "proposedFix": "Say orientation needs one point match, which can be any of the >=7 correspondences already used to estimate F (no extra correspondence); fix in Goal, the sign-function definition, Procedure step 1 and Remarks bullet 3.",
-      "resolution": null
     },
     {
-      "id": "c006",
-      "claim": "each source image is bounded by its own w, h (the two images need not share dimensions)",
-      "location": "Algorithm, first paragraph (contradicted by Procedure ::input 'Two images with dimensions w × h each')",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "pollefeys1999-polar-rectification",
-      "quoteVerified": null,
-      "note": "The source states the bound with a single W, H and never discusses differently sized images. The page is also internally inconsistent: the Algorithm preamble says the images need not share dimensions, the Procedure input says both are w × h.",
-      "proposedFix": "Make the preamble and the Procedure input agree; do not present differing image sizes as something the paper addresses.",
-      "resolution": null
-    },
-    {
-      "id": "c012",
-      "claim": "the sign of a is chosen so that f_l(m_0) and f_{l'}(m_0') agree",
-      "location": "Definition 'Orientation sign function'",
-      "verdict": "mismatch",
-      "category": "equation",
+      "id": "c035",
+      "claim": "Orientation is a discrete sign choice fixed from one point correspondence, which may be any of the ≥7 used for F; a wrong match can invert the sign of H, since that single pair sets it; the paper does not discuss this.",
       "sourceQuote": "lows to determine the sign of",
       "sourceLocator": "Sec. 2, 'Orienting epipolar lines', below eq. (5), PDF p.2",
       "sourceId": "pollefeys1999-polar-rectification",
       "quoteVerified": true,
-      "note": "Page: the sign of the vector a is fixed. Source (PDF): 'Since l' is obtained from l through equation (2), this allows to determine the sign of H.' Flipping the sign of a alone does not flip H = [e']_x F + e'a^T; the quantity whose sign is fixed is H (equivalently the overall sign of the line transfer).",
-      "proposedFix": "Replace 'the sign of a is chosen' with 'the sign of H (the overall sign of the line transfer l' ~ H^{-T} l) is chosen'.",
-      "resolution": null
-    },
-    {
-      "id": "c013",
-      "claim": "Every other epipolar line's residual ambiguity is then a strictly positive scale factor, splitting each line into a positive half and a negative half that consistently correspond across the two images.",
-      "location": "Definition 'Orientation sign function'",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "separates the image plane into a positive and a negative",
-      "sourceLocator": "Sec. 2, 'Orienting epipolar lines', eq. (5), PDF p.2",
-      "sourceId": "pollefeys1999-polar-rectification",
-      "quoteVerified": true,
-      "note": "The strictly-positive-scale part matches ('the ambiguity on l is restricted to a strictly positive scale factor'). But the source says the oriented line separates the image PLANE into a positive and a negative region (sign of f_l(m) = l^T m, which is zero for points on l); it does not split the line into positive/negative halves. The half-epipolar-line reduction is a separate consequence (Sec. 3: 'only positive longitudinal coordinates have to be taken into account'), measured from the epipole.",
-      "proposedFix": "Say the oriented line splits the image plane into a positive and a negative region that correspond consistently across the images, which reduces the matching ambiguity to half epipolar lines (on one side of the epipole).",
-      "resolution": null
-    },
-    {
-      "id": "c021",
-      "claim": "the radial coordinate r along the line is copied unchanged, with no resampling along r",
-      "location": "Procedure step 5",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "tain angular sector. The length along the epipolar line is",
-      "sourceLocator": "Sec. 3, 'Constructing the rectified image', p.4",
-      "sourceId": "pollefeys1999-polar-rectification",
-      "quoteVerified": true,
-      "note": "Source says only that the length along the epipolar line is preserved (unit radial step). It does not say there is no resampling along r; epipolar lines are generally oblique to the pixel grid, so samples along a line must be interpolated, and the paper itself mentions interpolation ('The image values can easily be interpolated for higher accuracy'). 'No resampling along r' overstates what is stated.",
-      "proposedFix": "Replace with 'the length along the epipolar line is preserved (distance from the epipole maps to the column coordinate at unit scale)'.",
-      "resolution": null
-    },
-    {
-      "id": "c029",
-      "claim": "candidate_step(a, b, c) = |bc| / |ac|; 'the worst-case pixel sits at border point b (opposite the epipole), bracketed by a (previous) and c (next)'",
-      "location": "Implementation, candidate_step and its doc comment",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "gruence of the triangles",
-      "sourceLocator": "Fig. 5 caption, PDF p.3",
-      "sourceId": "pollefeys1999-polar-rectification",
-      "quoteVerified": true,
-      "note": "The ratio |bc|/|ac| matches Fig. 5 ('The new point b is easily obtained from the previous by moving |bc|/|ac| pixels'). But the doc comment mislabels the geometry: in Fig. 5 c is the epipole ('e=c'), b is the border point b_i, and a is a point on the previous epipolar line near the image border (not a 'previous' and 'next' pair bracketing b). The returned value is a pixel displacement of b along the border, not an angular step; it is what gives the next epipolar line.",
-      "proposedFix": "Doc comment: 'c is the epipole, b the current border point on line l_i, a the reference point of Fig. 5; returns the displacement (in pixels) of b along the border that gives the next epipolar line.'",
-      "resolution": null
-    },
-    {
-      "id": "c034",
-      "claim": "the rectified images are non-rectangular and visibly distorted compared to a planar-homography-rectified pair",
-      "location": "Remarks bullet 2",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "pollefeys1999-polar-rectification",
-      "quoteVerified": null,
-      "note": "Fig. 6 shows the occupied region in (r,θ) space is non-rectangular, and Fig. 8 shows both rectified pairs, but the text makes no statement that the polar result is visibly more distorted than the homography result.",
-      "proposedFix": "Keep 'non-rectangular (Fig. 6)'; drop or soften the comparative 'visibly distorted' claim.",
-      "resolution": null
-    },
-    {
-      "id": "c035",
-      "claim": "a mismatched seed correspondence flips the positive/negative convention for the whole image",
-      "location": "Remarks bullet 3",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "pollefeys1999-polar-rectification",
-      "quoteVerified": null,
-      "note": "Plausible consequence (a wrong match can give the wrong sign of H), but the paper does not discuss erroneous orientation matches.",
-      "proposedFix": "Phrase as an inference ('a wrong match can give the wrong sign of H, inverting the orientation') or remove.",
-      "resolution": null
+      "note": "Correct deduction: the sign of H is set by requiring f_l(m) and f_l'(m') to share a sign for one pair, so a wrong match that puts m' on the other side of l' inverts it. Labelled as not discussed in the paper."
     }
   ],
+  "findings": [],
   "omissions": [],
-  "runNote": "batch 3, first pass"
+  "runNote": "batch 3, after fixes (targeted re-verification)"
 }

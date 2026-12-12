@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "f0a87275f1b39e2fee4d86173121404aa5a65eda638247c898d6fe1aef687917",
+  "pageHash": "ac202e96deff159a90ca66ebe29e567cacd3727d244a67dc38b9693b634d39e4",
   "sources": [
     {
       "id": "wang2023-dust3r",
@@ -83,10 +83,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 35,
-    "derived": 2,
-    "mismatch": 10,
-    "not-in-source": 3,
+    "match": 45,
+    "derived": 3,
+    "mismatch": 0,
+    "not-in-source": 1,
     "unverifiable": 0
   },
   "matches": [
@@ -127,6 +127,14 @@
       "claim": "by regressing both X^{1,1} and X^{2,1} in the same coordinate frame, the network simultaneously encodes correspondence, relative depth, and relative pose without computing essential matrices, triangulating points, or requiring known intrinsics.",
       "sourceQuote": "they simultaneously encapsulate (a) the scene geometry, (b) the relation between pixels and scene points and (c) the relation between the two viewpoints.",
       "sourceLocator": "Sec. 1 Introduction, p. 2",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "The defining property is the collapse of the classical structure-from-motion pipeline ... into a feed-forward pass per image pair, plus a lightweight 3D global alignment for more than two images, that accepts raw images and recovers dense 3D geometry, camera poses, focal lengths, and pixel correspondences as post-processing on the predicted pointmaps.",
+      "sourceQuote": "can only handle a pair of images.",
+      "sourceLocator": "Sec. 3.4 Global Alignment, p. 5",
       "sourceId": "wang2023-dust3r",
       "quoteVerified": true
     },
@@ -175,6 +183,14 @@
       "claim": "Each block applies self-attention within one view followed by cross-attention to the other view's tokens",
       "sourceQuote": "Each decoder block thus sequentially performs self-attention (each token of a view attends to tokens of the same view), then cross-attention",
       "sourceLocator": "Sec. 3.1, p. 4",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "One Dense Prediction Transformer head per view converts the tokens from the encoder and all decoder blocks (G_0, ..., G_B) to a full-resolution pointmap X^{v,1} and a confidence map",
+      "sourceQuote": "in each branch a separate regression head takes the set of decoder tokens",
+      "sourceLocator": "Sec. 3.1, head equations X^{1,1},C^{1,1} = Head^1(G_0^1,...,G_B^1), p. 4",
       "sourceId": "wang2023-dust3r",
       "quoteVerified": true
     },
@@ -267,8 +283,24 @@
       "quoteVerified": true
     },
     {
+      "id": "c027",
+      "claim": "Critically, it minimises 3D projection errors rather than 2D reprojection errors, and is fast and simple to perform in practice (Sec. 3.4, p. 6); Novelty bullet 3: minimises 3D projection errors rather than 2D reprojection errors, while maintaining pose consistency across N > 2 views.",
+      "sourceQuote": "this global optimization is fast and simple to perform in practice",
+      "sourceLocator": "Sec. 3.4 Discussion, p. 6",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Replacing chi by its pinhole parameterisation makes the camera poses {P_n}, intrinsics {K_n} and depth maps {D_n} the variables of the same optimisation (Sec. 3.4).",
+      "sourceQuote": "we can thus estimate all camera poses",
+      "sourceLocator": "Sec. 3.4 Recovering camera parameters, p. 5",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
       "id": "c032",
-      "claim": "Introduces pointmap regression as a unified output representation encoding correspondence, relative depth, relative pose, and camera intrinsics in a single dense prediction, replacing the classical SfM/MVS pipeline ... with one feed-forward inference pass.",
+      "claim": "Introduces pointmap regression as a unified output representation encoding correspondence, relative depth, relative pose, and camera intrinsics in a single dense prediction, replacing the classical SfM/MVS pipeline ... with a feed-forward pass per image pair plus a lightweight 3D global alignment.",
       "sourceQuote": "we introduce the pointmap representation for MVS applications",
       "sourceLocator": "Sec. 1 contributions, p. 2",
       "sourceId": "wang2023-dust3r",
@@ -276,9 +308,9 @@
     },
     {
       "id": "c033",
-      "claim": "Operates on fully uncalibrated, unposed images: focal length, principal point, and extrinsic poses are not inputs",
-      "sourceQuote": "operating without prior information about camera calibration nor viewpoint poses",
-      "sourceLocator": "Abstract, p. 1",
+      "claim": "Operates on fully uncalibrated, unposed images: focal length, principal point, and extrinsic poses are not inputs (focal length is recovered assuming a centred principal point and square pixels, Sec. 3.3)",
+      "sourceQuote": "we assume that the principal point is approximately centered and pixel are squares",
+      "sourceLocator": "Sec. 3.3 Recovering intrinsics, p. 5",
       "sourceId": "wang2023-dust3r",
       "quoteVerified": true
     },
@@ -287,6 +319,14 @@
       "claim": "Multi-view relative pose on CO3Dv2 (10 frames): RRA@15 = 96.2, RTA@15 = 86.8, mAA@30 = 76.7 versus PoseDiffusion 80.5 / 79.8 / 66.5 (Table 2 / Table 5, Sec. 4.2) - a decisive margin over prior regression-based pose methods.",
       "sourceQuote": "significantly surpasses the state-of-the-art PoseDiffusion",
       "sourceLocator": "Sec. 4.2; Table 2 (right) and Table 5, N=10, DUSt3R 512 w/ GA",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Multi-view relative pose on RealEstate10K (10 frames): mAA@30 = 67.7 versus PoseDiffusion 48.0 (Table 5, Sec. 4.2), on an indoor/outdoor dataset; the 48.0 is PoseDiffusion's CO3Dv2-trained model, and trained on RealEstate10K it reaches ~80 (Table 5, parentheses).",
+      "sourceQuote": "It is worth noting that RealEstate10K results reported for PoseDiffusion are from the model trained on CO3Dv2.",
+      "sourceLocator": "Sec. 4.2 Results, p. 7; Table 5 (N=10: '48.0 (~80)')",
       "sourceId": "wang2023-dust3r",
       "quoteVerified": true
     },
@@ -347,11 +387,43 @@
       "quoteVerified": true
     },
     {
+      "id": "c043",
+      "claim": "VGGT generalises the pointmap paradigm to one, a few or hundreds of input views, jointly predicting cameras, depth maps, point maps and point tracks.",
+      "sourceQuote": "including camera parameters, point maps, depth maps, and 3D point tracks, from one, a few, or hundreds of its views.",
+      "sourceLocator": "VGGT Abstract",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
       "id": "c044",
       "claim": "Reference 1: S. Wang, V. Leroy, Y. Cabon, B. Chidlovskii, J. Revaud. DUSt3R: Geometric 3D Vision Made Easy. CVPR, 2024.",
       "sourceQuote": "Shuzhe Wang∗ , Vincent Leroy† , Yohann Cabon† , Boris Chidlovskii† and Jerome Revaud†",
       "sourceLocator": "Title block, p. 1",
       "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Reference 2: P. Weinzaepfel, V. Leroy, T. Lucas, R. Brégier, Y. Cabon, V. Arora, L. Antsfeld, B. Chidlovskii, G. Csurka, J. Revaud. CroCo: Self-Supervised Pre-Training for 3D Vision Tasks by Cross-View Completion. NeurIPS, 2022.",
+      "sourceQuote": "Arora, Vaibhav and Antsfeld, Leonid and Chidlovskii, Boris",
+      "sourceLocator": "DUSt3R reference list [150] (ar5iv [149]), p. 22",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Reference 3: V. Leroy, Y. Cabon, J. Revaud. Grounding Image Matching in 3D with MASt3R. ECCV, 2024.",
+      "sourceQuote": "Grounding Image Matching in 3D with MASt3R",
+      "sourceLocator": "MASt3R title block, p. 1",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Reference 4: J. Wang, M. Chen, N. Karaev, A. Vedaldi, C. Rupprecht, D. Novotny. VGGT: Visual Geometry Grounded Transformer. CVPR, 2025.",
+      "sourceQuote": "VGGT: Visual Geometry Grounded Transformer",
+      "sourceLocator": "VGGT title block",
+      "sourceId": "wang2025-vggt",
       "quoteVerified": true
     },
     {
@@ -369,6 +441,14 @@
       "sourceLocator": "VGGT Sec. 3.1 (outputs); also depth loss 'follows DUSt3R [129]' (Sec. 3.3)",
       "sourceId": "wang2025-vggt",
       "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "relation feeds_into depth-anything-3 (confidence medium); caution: 'DA3 inherits DUSt3R's pose-free feed-forward paradigm but replaces point maps with a depth-ray target.'",
+      "sourceQuote": "This work laid the",
+      "sourceLocator": "DA3 Sec. 2 Related Work (DUSt3R 'laid the foundation for subsequent transformer-based methods'); point maps 'insufficient', depth-ray target",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -382,100 +462,25 @@
       "note": "Check: X^{2,1} = P_1 P_2^{-1} h(X^2) by Eq. 1 with n=2, m=1, so the pair (X^{2,1}, X^{2,2}) carries P_1 P_2^{-1}. Correct as a consequence of Eq. 1 (the network output contains X^{2,1}; the paper recovers the transform by Procrustes against X^{1,2}/X^{2,2} from a second inference)."
     },
     {
+      "id": "c022",
+      "claim": "a -alpha log C regulariser keeps the network from driving confidence down to its floor of 1 everywhere (Eq. 4, Sec. 3.2)",
+      "sourceQuote": "To ensure a strictly positive confidence, we typically define",
+      "sourceLocator": "Sec. 3.2 Eq. (4) and C = 1 + exp(C~) > 1, p. 4",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true,
+      "note": "Check: with C = 1 + exp(C~) > 1, minimising C*l alone drives C to its floor 1; adding -alpha log C gives per-pixel optimum dL/dC = l - alpha/C = 0 -> C = alpha/l (clamped at 1). The page's purpose statement is a correct consequence of Eq. 4 and the parameterisation; the paper only says alpha 'controls the regularization term'."
+    },
+    {
       "id": "c029",
-      "claim": "ViT-Large encoder (24 layers, D=1024) paired with two ViT-Base decoders (12 layers, D=768) plus DPT heads; encoder alone follows the ViT-L/16 configuration",
+      "claim": "ViT-Large encoder (24 layers, D=1024) paired with two ViT-Base decoders (12 layers, D=768) plus DPT heads; encoder alone follows the ViT-L/16 configuration. No single total count is reported in the paper.",
       "sourceQuote": "ViT-Large, which uses the same embedding procedure and has 24",
       "sourceLocator": "DPT Sec. 3 (ViT variants: ViT-Base 12 layers, ViT-Large 24, D=768/1024, p=16)",
       "sourceId": "ranftl2021-dpt",
       "quoteVerified": true,
-      "note": "DUSt3R names only 'Vit-Large for the encoder' and 'ViT-Base for the decoder'; depth/width/patch values come from the standard ViT-B/L definitions (DPT Sec. 3: ViT-Base 12 layers D=768, ViT-Large 24 layers D=1024, patch 16). Derivation is consistent for the encoder; for the decoders it assumes DUSt3R's cross-attention decoder keeps ViT-Base depth/width, which DUSt3R does not state, and DUSt3R does not state a patch size."
+      "note": "DUSt3R names only 'Vit-Large for the encoder' and 'ViT-Base for the decoder'; depth/width/patch values come from the standard ViT-B/L definitions (DPT Sec. 3: ViT-Base 12 layers D=768, ViT-Large 24 layers D=1024, patch 16). Derivation is consistent for the encoder; for the decoders it assumes DUSt3R's cross-attention decoder keeps ViT-Base depth/width, which DUSt3R does not state, and DUSt3R does not state a patch size. The ~307M parameter figure has been removed; 'no single total count' is consistent with the cache (no parameter count found)."
     }
   ],
   "findings": [
-    {
-      "id": "c006",
-      "claim": "The defining property is the collapse of the classical structure-from-motion pipeline - keypoint detection, descriptor matching, essential-matrix estimation, triangulation, and bundle-adjustment refinement - into a single feed-forward pass that accepts raw unordered images and recovers dense 3D geometry, camera poses, focal lengths, and pixel correspondences as trivial post-processing on the predicted pointmaps.",
-      "location": "Motivation",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "can only handle a pair of images.",
-      "sourceLocator": "Sec. 3.4 Global Alignment, p. 5",
-      "sourceId": "wang2023-dust3r",
-      "quoteVerified": true,
-      "note": "Page: one feed-forward pass over raw unordered images. Source: the network takes exactly one image pair; an image collection needs a pairwise graph, N(N-1)-scale pair inference and an iterative global-alignment optimisation (gradient descent, a few hundred steps, Sec. 3.4) whose result the paper uses for multi-view poses. Only the pairwise outputs are read out by closed-form/cheap post-processing (Sec. 3.3). The page's own Limitations bullet states this correctly.",
-      "proposedFix": "Say 'a feed-forward pass per image pair, plus a lightweight 3D global alignment for more than two images'.",
-      "resolution": null
-    },
-    {
-      "id": "c013",
-      "claim": "One Dense Prediction Transformer head per view converts the final decoder tokens to a full-resolution pointmap X^{v,1} and a confidence map",
-      "location": "Architecture / Blocks 3",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "in each branch a separate regression head takes the set of decoder tokens",
-      "sourceLocator": "Sec. 3.1, head equations X^{1,1},C^{1,1} = Head^1(G_0^1,...,G_B^1), p. 4",
-      "sourceId": "wang2023-dust3r",
-      "quoteVerified": true,
-      "note": "Page: head consumes the final decoder tokens. Source: each head takes the whole set of decoder tokens G_0..G_B (multi-layer, as DPT reassembles features from several layers). One DPT head per view is correct.",
-      "proposedFix": "Replace 'the final decoder tokens' with 'tokens from the encoder and all decoder blocks (G_0 ... G_B)'.",
-      "resolution": null
-    },
-    {
-      "id": "c022",
-      "claim": "a log-regulariser with coefficient alpha prevents confidence from collapsing to zero",
-      "location": "Architecture / Training, definition block",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "To ensure a strictly positive confidence, we typically define",
-      "sourceLocator": "Sec. 3.2, p. 4",
-      "sourceId": "wang2023-dust3r",
-      "quoteVerified": true,
-      "note": "Page: the -alpha log C term prevents confidence collapsing to zero. Source: positivity is guaranteed by the parameterisation C = 1 + exp(C~) > 1, so C can never approach zero; the regulariser counteracts the C*l_regr term pushing C towards its lower bound of 1 (paper only says alpha 'controls the regularization term'). The page's stated purpose is not in the source and is inconsistent with C > 1.",
-      "proposedFix": "Say 'a -alpha log C regulariser keeps the network from driving confidence down to its floor of 1 everywhere'.",
-      "resolution": null
-    },
-    {
-      "id": "c027",
-      "claim": "Critically, it minimises 3D projection errors rather than 2D reprojection errors, avoiding the sparse Jacobian computation of classical bundle adjustment (Sec. 3.4, p. 6).",
-      "location": "Architecture / Global alignment; also Assessment / Novelty bullet 3",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "wang2023-dust3r",
-      "quoteVerified": null,
-      "note": "3D vs 2D error part is supported (Sec. 3.4 Discussion: 'we are not minimizing 2D reprojection errors ... but 3D projection errors'). The 'sparse Jacobian' rationale appears nowhere in the paper; it only says the optimisation is 'fast and simple to perform in practice'.",
-      "proposedFix": "Drop 'avoiding the sparse Jacobian computation' or replace with the paper's 'fast and simple to perform in practice'.",
-      "resolution": null
-    },
-    {
-      "id": "c028",
-      "claim": "Camera poses {P_n}, focal lengths {f_n} via Weiszfeld iterations, and depth maps {D_n} are all read out directly from the fused pointmaps by substituting the pinhole model into chi (Sec. 3.4).",
-      "location": "Architecture / Global alignment",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "we can thus estimate all camera poses",
-      "sourceLocator": "Sec. 3.4 Recovering camera parameters, p. 5",
-      "sourceId": "wang2023-dust3r",
-      "quoteVerified": true,
-      "note": "Page: poses/focals/depths are read out of the fused pointmaps, focals via Weiszfeld. Source: chi is re-parameterised as chi^n = P_n^{-1} h(K_n^{-1}[iD^n; jD^n; D^n]) and the poses P_n, intrinsics K_n and depthmaps D^n are the optimisation variables of the global alignment itself. Weiszfeld is the pairwise focal recovery of Sec. 3.3, not part of Sec. 3.4.",
-      "proposedFix": "Say 'replacing chi by its pinhole parameterisation makes poses P_n, intrinsics K_n and depthmaps D^n the variables of the same optimisation'; drop 'via Weiszfeld iterations' here.",
-      "resolution": null
-    },
-    {
-      "id": "c030",
-      "claim": "encoder ... (~307 M parameters). No single total count is reported in the paper.",
-      "location": "Architecture / Complexity",
-      "verdict": "not-in-source",
-      "category": "figure",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "wang2023-dust3r",
-      "quoteVerified": null,
-      "note": "No parameter count appears in the DUSt3R or DPT caches; ~307M is not supported by any listed source. The 'no total count' statement is consistent with the cache (no parameter count found).",
-      "proposedFix": "Remove '~307 M parameters' or cite a source for it.",
-      "resolution": null
-    },
     {
       "id": "c031",
       "claim": "implementations: official naver/dust3r PyTorch repo at commit 4c24a6e; code and weights CC-BY-NC-SA-4.0 (non-commercial)",
@@ -489,113 +494,8 @@
       "note": "No repository/licence cache is among the listed sources; the paper only gives the project URL dust3r.europe.naverlabs.com. Licence and commit cannot be checked from the caches.",
       "proposedFix": "Verify against the repo LICENSE at the pinned commit (fetch a repo source) before relying on it.",
       "resolution": null
-    },
-    {
-      "id": "c035",
-      "claim": "Multi-view relative pose on RealEstate10K (10 frames): mAA@30 = 67.7 versus PoseDiffusion 48.0 (Table 5, Sec. 4.2), demonstrating broad generalisation to diverse indoor video scenes.",
-      "location": "Assessment / Strengths bullet 2",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "RealEstate10k is an indoor/outdoor dataset",
-      "sourceLocator": "Sec. 4.2 Datasets, p. 7; Table 2 right / Table 5",
-      "sourceId": "wang2023-dust3r",
-      "quoteVerified": true,
-      "note": "Numbers match (67.7 vs 48.0). Page: 'diverse indoor video scenes'; source: RealEstate10K is 'an indoor/outdoor dataset'. Also the 48.0 PoseDiffusion figure is its CO3Dv2-trained model transferred zero-shot; PoseDiffusion trained on RealEstate10K reaches ~80 (Table 5, parentheses), above DUSt3R's 67.7 (see omission o002).",
-      "proposedFix": "Change 'indoor' to 'indoor/outdoor' and state that PoseDiffusion 48.0 is its CO3Dv2-trained model (~80 when trained on RealEstate10K).",
-      "resolution": null
-    },
-    {
-      "id": "c043",
-      "claim": "VGGT generalises the pointmap paradigm to arbitrary numbers of input views and arbitrary token-level predictions.",
-      "location": "Assessment / Limitations bullet 5",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "including camera parameters, point maps, depth maps, and 3D point tracks, from one, a few, or hundreds of its views.",
-      "sourceLocator": "VGGT Abstract",
-      "sourceId": "wang2025-vggt",
-      "quoteVerified": true,
-      "note": "Multi-view part supported (one to hundreds of views). 'Arbitrary token-level predictions' is not what VGGT claims: it predicts a fixed set of outputs - cameras, point maps, depth maps and point tracks.",
-      "proposedFix": "Replace 'arbitrary token-level predictions' with 'jointly predicting cameras, depth maps, point maps and point tracks'.",
-      "resolution": null
-    },
-    {
-      "id": "c045",
-      "claim": "Reference 2: P.-E. Weinzaepfel, V. Leroy, T. Lucas, R. Brégier, Y. Cabon, V. Arora, L. Barroso-Laguna, T. Janulewicz, D. Csurka, J. Revaud. CroCo: Self-Supervised Pre-Training for 3D Vision Tasks by Cross-View Completion. NeurIPS, 2022.",
-      "location": "References 2",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "Arora, Vaibhav and Antsfeld, Leonid and Chidlovskii, Boris",
-      "sourceLocator": "DUSt3R reference list [150] (ar5iv [149]), p. 22",
-      "sourceId": "wang2023-dust3r",
-      "quoteVerified": true,
-      "note": "Page author list is wrong. DUSt3R cites CroCo (NeurIPS 2022) as Weinzaepfel, Leroy, Lucas, Brégier, Cabon, Arora, Antsfeld, Chidlovskii, Csurka (Gabriela), Revaud. 'L. Barroso-Laguna' and 'T. Janulewicz' are not authors; 'D. Csurka' should be 'G. Csurka'; Antsfeld and Chidlovskii are missing; first author is Philippe Weinzaepfel ('P.', not 'P.-E.'). Also the model is initialised from CroCo v2 (ICCV 2023), not this paper.",
-      "proposedFix": "Use the author list from DUSt3R ref [150]; optionally cite CroCo v2 (ICCV 2023) for the initialisation.",
-      "resolution": null
-    },
-    {
-      "id": "c046",
-      "claim": "Reference 3: V. Leroy, Y. Cabon, J. Revaud. MASt3R: Grounding Image Matching in 3D with MASt3R. ECCV, 2024.",
-      "location": "References 3",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "Grounding Image Matching in 3D with MASt3R",
-      "sourceLocator": "MASt3R title block, p. 1",
-      "sourceId": "leroy2024-mast3r",
-      "quoteVerified": true,
-      "note": "Authors match (Vincent Leroy, Yohann Cabon, Jerome Revaud). Title is 'Grounding Image Matching in 3D with MASt3R' - the page prepends a spurious 'MASt3R:'. Venue ECCV 2024 not in the cached arXiv v1.",
-      "proposedFix": "Drop the 'MASt3R:' prefix from the title.",
-      "resolution": null
-    },
-    {
-      "id": "c047",
-      "claim": "Reference 4: S. Wang, H. Hu, Y. Li, Y. Du, H. Liu, J. Revaud, C. Caesar. VGGT: Visual Geometry Grounded Deep Structure From Motion. CVPR, 2025.",
-      "location": "References 4",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "VGGT: Visual Geometry Grounded Transformer",
-      "sourceLocator": "VGGT title block",
-      "sourceId": "wang2025-vggt",
-      "quoteVerified": true,
-      "note": "Authors and title are wrong. VGGT (arXiv 2503.11651) is 'VGGT: Visual Geometry Grounded Transformer' by Jianyuan Wang, Minghao Chen, Nikita Karaev, Andrea Vedaldi, Christian Rupprecht, David Novotny (Oxford VGG / Meta AI). 'Visual Geometry Grounded Deep Structure From Motion' is the title of VGGSfM, a different paper.",
-      "proposedFix": "J. Wang, M. Chen, N. Karaev, A. Vedaldi, C. Rupprecht, D. Novotny. VGGT: Visual Geometry Grounded Transformer. CVPR 2025.",
-      "resolution": null
-    },
-    {
-      "id": "c050",
-      "claim": "relation feeds_into depth-anything-3 (confidence medium); caution: 'DA3 inherits DUSt3R's pose-free feed-forward pointmap paradigm but is a distinct any-view model.'",
-      "location": "frontmatter relations[2]",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "While point maps are insufficient to ensure consistency",
-      "sourceLocator": "DA3 Sec. 2 Related Work",
-      "sourceId": "lin2025-depth-anything-3",
-      "quoteVerified": true,
-      "note": "DA3 credits DUSt3R as the turning point that 'laid the foundation' for feed-forward multi-view geometry, but does not incorporate a DUSt3R component: its backbone is a vanilla DINOv2 transformer with a Dual-DPT head, and it explicitly rejects point-map targets in favour of a depth-ray representation (Sec. 2; Tab. 6/9 ablations). The caution's 'pointmap paradigm' contradicts the source, and the feeds_into criterion (A's idea used as a named building-block component) is at best weakly met (paradigm lineage only).",
-      "proposedFix": "Either drop the edge (let the feed-forward-3d-reconstruction concept carry the lineage) or keep it at low/medium with caution: 'DA3 inherits DUSt3R's pose-free feed-forward paradigm but replaces point maps with a depth-ray target.'",
-      "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "Intrinsics recovery estimates only the focal length and assumes a centred principal point and square pixels; training crops are centred so the principal point is always centred. The page repeatedly says DUSt3R recovers 'intrinsics' / 'principal point ... not inputs' without this assumption.",
-      "location": "summary; Architecture Blocks 4; Assessment Novelty bullet 2",
-      "sourceQuote": "we assume that the principal point is approximately centered and pixel are squares",
-      "sourceLocator": "Sec. 3.3 Recovering intrinsics, p. 5; App. F.1 Data augmentation",
-      "sourceId": "wang2023-dust3r",
-      "proposedFix": "State that focal length is recovered under a centred-principal-point, square-pixel assumption.",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "The RealEstate10K comparison (67.7 vs PoseDiffusion 48.0) omits that 48.0 is PoseDiffusion trained on CO3Dv2 and evaluated zero-shot; trained on RealEstate10K, PoseDiffusion reaches ~80, above DUSt3R. Without this the 'decisive' framing is misleading.",
-      "location": "Assessment / Strengths bullet 2",
-      "sourceQuote": "It is worth noting that RealEstate10K results reported for PoseDiffusion are from the model trained on CO3Dv2.",
-      "sourceLocator": "Sec. 4.2 Results, p. 7; Table 5 (parentheses)",
-      "sourceId": "wang2023-dust3r",
-      "proposedFix": "Add: 'PoseDiffusion's 48.0 is its CO3Dv2-trained model; trained on RealEstate10K it reaches ~80 (Table 5).'",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 3, first pass"
+  "omissions": [],
+  "runNote": "batch 3, after fixes (targeted re-verification)"
 }

@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "56154ee0acdd830278d284d0c94bc2388a1105daffc18981833d4193bbcb66eb",
+  "pageHash": "253943811a5d96ccc6fe99c66d51e1117784f65690bf27a7230c5dde21e31186",
   "sources": [
     {
       "id": "lin2025-depth-anything-3",
@@ -98,10 +98,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 40,
+    "match": 52,
     "derived": 3,
-    "mismatch": 9,
-    "not-in-source": 2,
+    "mismatch": 0,
+    "not-in-source": 1,
     "unverifiable": 0
   },
   "matches": [
@@ -110,6 +110,14 @@
       "claim": "A single plain-transformer model that predicts spatially consistent geometry — depth plus camera rays — from one to many images, with or without known poses",
       "sourceQuote": "with or without known camera poses",
       "sourceLocator": "Abstract",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "A single plain-transformer model ... trained with pseudo-depth from a new synthetic-data teacher (DA3-Teacher, built on the Depth Anything 2 framework), via a unified depth-ray target",
+      "sourceQuote": "We term this model Depth-Anything-3-Teacher, trained on",
+      "sourceLocator": "§3.3 Teacher-student learning paradigm; §4.1",
       "sourceId": "lin2025-depth-anything-3",
       "quoteVerified": true
     },
@@ -126,6 +134,14 @@
       "claim": "Takes N >= 1 RGB images — with camera parameters (K_i, R_i, t_i) optionally supplied per view — and produces per-image depth maps D_i in R^{HxW} and ray maps M_i in R^{HxWx6} in a common world frame",
       "sourceQuote": "the model is trained to output N corresponding depth maps and ray maps",
       "sourceLocator": "§1 Introduction; §3.1 Formulation; §3.2 Camera condition injection",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "a lightweight camera head operating on per-view camera tokens predicts a 9-DoF pose c_i = (t_i, q_i, f_i) per view",
+      "sourceQuote": "This transformer operates on camera",
+      "sourceLocator": "§3.1 Minimal prediction targets",
       "sourceId": "lin2025-depth-anything-3",
       "quoteVerified": true
     },
@@ -154,6 +170,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c009",
+      "claim": "a single depth-ray prediction target (depth map plus per-pixel ray map) is shown sufficient for structure and camera motion (Table 6), outperforming the point-map-only and redundant pose/point-map/depth target sets of prior unified models",
+      "sourceQuote": "outperforming alternatives like point maps or",
+      "sourceLocator": "§3.1 Minimal prediction targets; §7.2.1 Table 6",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
       "id": "c011",
       "claim": "base resolution 504×504",
       "sourceQuote": "The base resolution is 504 × 504",
@@ -174,6 +198,14 @@
       "claim": "the ray r in R^6 is r = (t, d), t in R^3 the camera center (constant across pixels within one view) and d = R K^{-1} p the pixel direction rotated into the world frame; dense ray map M in R^{HxWx6}",
       "sourceQuote": "the world frame: d = RK−1 p",
       "sourceLocator": "§3.1 Depth-ray representation",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Camera intrinsics and extrinsics are in principle recoverable from the predicted ray map via averaging ray origins for the centre and DLT + RQ decomposition of H = KR for K and R",
+      "sourceQuote": "using RQ decomposition to obtain K, R",
+      "sourceLocator": "§3.1 Deriving Camera Parameters from the Ray Map (Eq. 2)",
       "sourceId": "lin2025-depth-anything-3",
       "quoteVerified": true
     },
@@ -330,10 +362,34 @@
       "quoteVerified": true
     },
     {
+      "id": "c036",
+      "claim": "relative to VGGT and DUSt3R: VGGT stacks a largely untrained alternating-attention transformer on DINOv2 patch features, and DUSt3R uses a CroCo-pretrained encoder-decoder",
+      "sourceQuote": "training, we initialize our network with the weights of an off-",
+      "sourceLocator": "DUSt3R §3 (training details)",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
       "id": "c037",
       "claim": "DA3 shows that a pretrained DINOv2 ViT with only an input-adaptive token rearrangement surpasses both on the any-view geometry benchmark at comparable or smaller parameter counts",
       "sourceQuote": "DA3-Giant model attains the best performance on nearly all metrics, with the only exception being Auc30",
       "sourceLocator": "§7.1 Pose estimation; Tables 2-3",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "DA3's depth-ray target is shown sufficient without a separate pose head for accuracy (Table 6); DA3 keeps a lightweight camera head only for cheap pose read-out",
+      "sourceQuote": "We adopt depth + ray + cam as our final representation",
+      "sourceLocator": "§7.2.1",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "the separate DA3-Monocular student (ViT-L) beats DA2 on all five benchmarks (Table 10); the any-view DA3 model ranks above DA2 on average (2.20 vs 2.60, Table 4)",
+      "sourceQuote": "mono-student 97.1 98.0 82.3 98.8 96.5",
+      "sourceLocator": "Table 10; Table 4; §7.3.2",
       "sourceId": "lin2025-depth-anything-3",
       "quoteVerified": true
     },
@@ -386,6 +442,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c048",
+      "claim": "removing teacher pseudo-labels improves NYUv2/KITTI delta1 at the cost of visibly less sharp depth, since teacher supervision improves sharpness (§7.4, Table 11, Fig. 10)",
+      "sourceQuote": "Teacher supervision significantly improves sharpness and fine detail",
+      "sourceLocator": "§7.4; Figure 10",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
       "id": "c049",
       "claim": "Dynamic scenes violate the single-world-frame depth-ray consistency assumption; this is acknowledged as future work (§8)",
       "sourceQuote": "reasoning to dynamic scenes",
@@ -418,10 +482,42 @@
       "quoteVerified": true
     },
     {
+      "id": "c053",
+      "claim": "J. Wang et al. VGGT: Visual Geometry Grounded Transformer. CVPR, 2025",
+      "sourceQuote": "VGGT: Visual Geometry Grounded Transformer",
+      "sourceLocator": "title page",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
       "id": "c054",
       "claim": "S. Wang et al. DUSt3R: Geometric 3D Vision Made Easy. CVPR, 2024",
       "sourceQuote": "vision made easy. In IEEE Conf. Comput. Vis. Pattern Recog., pages 20697–20709, 2024.",
       "sourceLocator": "DA3 reference [96]",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "a lightweight camera head is kept only to avoid the cost of recovering pose from rays at inference",
+      "sourceQuote": "recovering camera pose from the ray map at inference is computationally",
+      "sourceLocator": "§3.1 Minimal prediction targets; §7.2.1",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Outputs are scale-normalized (not metric); align to known poses or metric measurements, or use the separate DA3-Metric model, for absolute scale.",
+      "sourceQuote": "all ground-truth signals are normalized by a common scale factor",
+      "sourceLocator": "§3.3 Training objectives; §4.4; §5.2",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Teacher-student distillation reaching DA2-level detail: the teacher-student recipe (a new synthetic-data DA3-Teacher) gives the multi-view student detail on par with DA2",
+      "sourceQuote": "the model achieves a level of detail and generalization on par with Depth Anything 2",
+      "sourceLocator": "Abstract; §4.1",
       "sourceId": "lin2025-depth-anything-3",
       "quoteVerified": true
     }
@@ -457,64 +553,8 @@
   ],
   "findings": [
     {
-      "id": "c002",
-      "claim": "distilled from Depth Anything 2 via a unified depth-ray target",
-      "location": "frontmatter summary",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "We term this model Depth-Anything-3-Teacher, trained on",
-      "sourceLocator": "§3.3 Teacher-student learning paradigm; §4.1",
-      "sourceId": "lin2025-depth-anything-3",
-      "quoteVerified": true,
-      "note": "Page says DA3 is distilled from Depth Anything 2. Source: the pseudo-labels come from a new teacher (Depth-Anything-3-Teacher) trained solely on an expanded synthetic corpus; it is built on the DA2 framework (DINOv2 + DPT) but predicts exponential depth, not DA2's disparity. DA2 itself is not the teacher. The depth-ray target is the student's prediction target, not the distillation channel (teacher supervises depth only).",
-      "proposedFix": "\"... trained with pseudo-depth from a new synthetic-data teacher (DA3-Teacher, built on the DA2 framework), via a unified depth-ray target.\"",
-      "resolution": null
-    },
-    {
-      "id": "c005",
-      "claim": "from these [depth and ray maps] a lightweight camera head recovers a 9-DoF pose c_i = (t_i, q_i, f_i) per view",
-      "location": "# Motivation",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "This transformer operates on camera",
-      "sourceLocator": "§3.1 Minimal prediction targets",
-      "sourceId": "lin2025-depth-anything-3",
-      "quoteVerified": true,
-      "note": "Page says the camera head works from the predicted depth/ray maps. Source: D_C is a transformer that operates on the camera tokens (one per view) to predict FOV, quaternion and translation; it does not consume the depth or ray maps. The (t, q, f) 9-DoF parameterisation itself matches (§7.2.1).",
-      "proposedFix": "\"... and a lightweight camera head operating on per-view camera tokens predicts a 9-DoF pose (t_i, q_i, f_i)\"",
-      "resolution": null
-    },
-    {
-      "id": "c009",
-      "claim": "a single depth-ray prediction target (depth map plus per-pixel ray map) replaces the separate point-map, pose-head, and depth-head designs of prior unified models, encoding camera geometry implicitly without multi-task loss engineering",
-      "location": "# Motivation",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "We adopt depth + ray + cam as our final representation",
-      "sourceLocator": "§7.2.1; §3.3 Training objectives",
-      "sourceId": "lin2025-depth-anything-3",
-      "quoteVerified": true,
-      "note": "Page says the depth-ray target replaces the pose-head design. Source: the final model keeps a camera head (depth + ray + cam) and trains with five loss terms (L_D + L_M + L_P + beta L_C + alpha L_grad). The ablation shows depth+ray is sufficient, but the released design still has a pose head (added for inference cost, ~0.1% of backbone compute).",
-      "proposedFix": "\"... a depth-ray target is shown sufficient for structure and camera motion (Table 6); a lightweight camera head is kept only to avoid the cost of recovering pose from rays at inference.\"",
-      "resolution": null
-    },
-    {
-      "id": "c014",
-      "claim": "Camera intrinsics and extrinsics are in principle recoverable from the predicted ray map via DLT + QR decomposition",
-      "location": "# Architecture, Depth-ray representation",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "using RQ decomposition to obtain K, R",
-      "sourceLocator": "§3.1 Deriving Camera Parameters from the Ray Map (Eq. 2)",
-      "sourceId": "lin2025-depth-anything-3",
-      "quoteVerified": true,
-      "note": "Page says QR decomposition; source uses RQ decomposition of the DLT homography H = KR (K upper-triangular, R orthonormal). Camera center comes from averaging ray origins (Eq. 1), not the DLT.",
-      "proposedFix": "\"... via averaging ray origins for the centre and DLT + RQ decomposition of H = KR for K and R\"",
-      "resolution": null
-    },
-    {
       "id": "c035",
-      "claim": "Official PyTorch release from ByteDance Seed under Apache-2.0 code and weights licenses (frontmatter: license Apache-2.0, weights_license Apache-2.0)",
+      "claim": "Official PyTorch release from ByteDance Seed under Apache-2.0 code and weights licenses (prose, restored); frontmatter license/weights_license Apache-2.0",
       "location": "# Implementations; frontmatter implementations",
       "verdict": "not-in-source",
       "category": "other",
@@ -522,106 +562,11 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No repo cache is listed among the sources and the paper states neither the repository nor any licence. Code and per-checkpoint weight licences (which may differ across model sizes) need checking against the repo LICENSE and model cards at the pinned commit.",
-      "proposedFix": "Verify licence per checkpoint at commit 41736238 and record it; register the repo as a source if cited.",
-      "resolution": null
-    },
-    {
-      "id": "c036",
-      "claim": "Vanilla-backbone sufficiency relative to VGGT and DUSt3R: those models use bespoke multi-transformer stacks trained from scratch",
-      "location": "# Assessment, Novelty bullet 1",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "training, we initialize our network with the weights of an off-",
-      "sourceLocator": "DUSt3R §3 (training details)",
-      "sourceId": "wang2023-dust3r",
-      "quoteVerified": true,
-      "note": "Page says both are trained from scratch. DUSt3R's own source: it is initialised from an off-the-shelf CroCo pretrained model (ViT-L encoder, ViT-B decoder). VGGT's source: it patchifies with a pretrained DINOv2 (only its alternating-attention stack is new). DA3's introduction does say prior unified models are 'trained via joint optimization over tasks from scratch' [91, 97], and §7.2.2 attributes VGGT's gap to 'two-thirds untrained blocks', so the claim fits VGGT approximately but is wrong for DUSt3R.",
-      "proposedFix": "\"VGGT stacks a largely untrained alternating-attention transformer on DINOv2 patch features; DUSt3R uses a CroCo-pretrained encoder-decoder\"",
-      "resolution": null
-    },
-    {
-      "id": "c038",
-      "claim": "DA3's unified depth-ray target encodes camera geometry implicitly in the ray map, eliminating the separate pose-head design",
-      "location": "# Assessment, Novelty bullet 2",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "We adopt depth + ray + cam as our final representation",
-      "sourceLocator": "§7.2.1",
-      "sourceId": "lin2025-depth-anything-3",
-      "quoteVerified": true,
-      "note": "Page says the separate pose head is eliminated. Source: the final model retains a camera head (D_C) alongside depth and ray outputs; depth+ray alone is shown sufficient, and the camera head is kept for inference efficiency.",
-      "proposedFix": "\"... making a pose head unnecessary for accuracy (Table 6); DA3 keeps a lightweight camera head only for cheap pose read-out\"",
-      "resolution": null
-    },
-    {
-      "id": "c039",
-      "claim": "the DA3 monocular student surpasses DA2 student across all five standard depth benchmarks (DA3 average rank 2.20 vs DA2 rank 2.60, Table 4)",
-      "location": "# Assessment, Novelty bullet 3",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "DA3 95.3 97.4 75.5 98.6 95.4 2.20",
-      "sourceLocator": "Table 4; Table 10; §7.3.2",
-      "sourceId": "lin2025-depth-anything-3",
-      "quoteVerified": true,
-      "note": "Two results are conflated. Table 4 compares the any-view DA3 model with DA2 (rank 2.20 vs 2.60), and there DA3 trails DA2 on NYU (97.4 vs 97.9) and SINTEL (75.5 vs 77.2), so it does not surpass DA2 on all five. The 'monocular student beats DA2 on all five' result is Table 10 (mono-student: KITTI 97.1, NYU 98.0, SINTEL 82.3, ETH3D 98.8, DIODE 96.5 vs DA2 94.6/97.9/77.2/86.5/95.2), a separate ViT-L model trained only on unlabeled images with teacher pseudo-labels.",
-      "proposedFix": "\"the separate DA3-Monocular student (ViT-L) beats DA2 on all five benchmarks (Table 10); the any-view DA3 model ranks above DA2 on average (2.20 vs 2.60, Table 4)\"",
-      "resolution": null
-    },
-    {
-      "id": "c045",
-      "claim": "Textureless and reflective surfaces are a known adversary for depth estimation but are not ablated; behavior on those scene types is unreported",
-      "location": "# Assessment, Limitations bullet 1",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "DA3 mentions low texture/specularities only as weaknesses of classical SfM/MVS pipelines (§2), not as a DA3 limitation. No listed source states this for DA3.",
-      "proposedFix": "Remove, or mark explicitly as an editorial observation that the paper does not evaluate such scenes.",
-      "resolution": null
-    },
-    {
-      "id": "c048",
-      "claim": "removing teacher pseudo-labels ... while also increasing visual sharpness (§7.4, Table 11)",
-      "location": "# Assessment, Limitations bullet 3",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "Teacher supervision significantly improves sharpness and fine detail",
-      "sourceLocator": "§7.4; Figure 10",
-      "sourceId": "lin2025-depth-anything-3",
-      "quoteVerified": true,
-      "note": "Page says removing the teacher increases sharpness. Source says the opposite: teacher supervision improves sharpness, so removing it trades sharpness for slightly better NYUv2/KITTI metrics. The bullet's own framing ('precision-vs-sharpness tradeoff') contradicts its last clause.",
-      "proposedFix": "\"... at the cost of visibly less sharp depth (teacher supervision improves sharpness, Fig. 10)\"",
-      "resolution": null
-    },
-    {
-      "id": "c053",
-      "claim": "S. Wang et al. VGGT: Visual Geometry Grounded Deep Structure From Motion. CVPR, 2025",
-      "location": "# References 4",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "VGGT: Visual Geometry Grounded Transformer",
-      "sourceLocator": "title page",
-      "sourceId": "wang2025-vggt",
-      "quoteVerified": true,
-      "note": "Page gives the wrong title ('... Deep Structure From Motion' is VGGSfM) and the wrong first author initial: VGGT's first author is Jianyuan Wang (J. Wang), not S. Wang. CVPR 2025 is confirmed by DA3 ref [91].",
-      "proposedFix": "\"J. Wang et al. VGGT: Visual Geometry Grounded Transformer. CVPR, 2025.\"",
+      "note": "Restored sentence. No repo cache listed and the paper states no licence; nothing in the caches contradicts it. Still unverified: check the repo LICENSE and per-checkpoint model cards at commit 41736238.",
+      "proposedFix": "Register/cache the repo and confirm per-checkpoint weight licences.",
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The any-view DA3 outputs are scale-normalized (all ground truth is divided by a common scale during training), so predicted depth, ray maps and poses are not metric; reconstructions must be similarity-aligned (the benchmark aligns with evo, and the pose-adaptive 3DGS rescales predictions to given poses). Metric depth comes from a separate DA3-Metric model. The page's 'globally consistent point clouds' framing never says the geometry is up to scale.",
-      "location": "# Motivation or # Architecture, Depth-ray representation",
-      "sourceQuote": "In particular, when poses are available, we scale (via",
-      "sourceLocator": "§5.2 Pose-adaptive formulation; §3.3; §6.1",
-      "sourceId": "lin2025-depth-anything-3",
-      "proposedFix": "Add: \"Outputs are scale-normalized (not metric); align to known poses or metric measurements, or use the separate DA3-Metric model, for absolute scale.\"",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 3, first pass"
+  "omissions": [],
+  "runNote": "batch 3, after fixes (targeted re-verification)"
 }

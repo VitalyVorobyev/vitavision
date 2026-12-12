@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "5df62cf95a2f9711ca607c72c840987ec02dd9f74f931922cf27121aa7ac4b39",
+  "pageHash": "f466502e6e2b11d15d1c27e4116e20da1df90b32c1499be408c5d64036e78886",
   "sources": [
     {
       "id": "schonberger2016-colmap",
@@ -18,10 +18,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 31,
-    "derived": 5,
-    "mismatch": 7,
-    "not-in-source": 1,
+    "match": 38,
+    "derived": 6,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 1
   },
   "matches": [
@@ -61,6 +61,14 @@
       "id": "c007",
       "claim": "For pairs with known calibration, an essential matrix is also estimated; if $N_E / N_F > E_F$ the pair is trusted as correctly calibrated",
       "sourceQuote": "of inliers NE . If NE /NF >",
+      "sourceLocator": "§4.1",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "if $N_E / N_F > E_F$ the pair is trusted as correctly calibrated, in which case, if also $N_H / N_F < H_F$, the essential matrix is decomposed, points triangulated, and $\\alpha_m$ computed to separate panoramic ... from planar-scene pairs (frontmatter notes: 'in which case (with $N_H/N_F < H_F$) the median triangulation angle ...')",
+      "sourceQuote": "bration. In case of correct calibration and NH /NF <",
       "sourceLocator": "§4.1",
       "sourceId": "schonberger2016-colmap",
       "quoteVerified": true
@@ -138,6 +146,22 @@
       "quoteVerified": true
     },
     {
+      "id": "c018",
+      "claim": "accepted if its triangulation angle is sufficient and both views pass a cheirality (positive-depth) test; track elements with positive depth and reprojection error below a threshold $t$ form its consensus set (frontmatter: 'reprojection-error threshold for consensus-set membership (Eq. 5)')",
+      "sourceQuote": "model if it has positive depth dn and if its reprojection error",
+      "sourceLocator": "§4.3, Eqs. 3-5",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Once a consensus set is found, its elements are removed from $T$ and the procedure recurses on the remainder, stopping once the latest consensus set has fewer than 3 elements (frontmatter notes likewise)",
+      "sourceQuote": "est consensus set is smaller than three.",
+      "sourceLocator": "§4.3, last paragraph",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
       "id": "c020",
       "claim": "recovering independently correct points that a non-recursive method would merge into a single corrupted track",
       "sourceQuote": "potentially multiple points of a feature track from a faulty",
@@ -166,6 +190,14 @@
       "claim": "Local BA runs after every registration; global BA runs periodically",
       "sourceQuote": "only after growing the model by a certain percentage, re-",
       "sourceLocator": "§4.4",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "a loop of BA, re-triangulation, and outlier filtering repeats until the numbers of filtered observations and newly re-triangulated points become small",
+      "sourceQuote": "the number of filtered observations and post-BA RT points",
+      "sourceLocator": "§4.4 Iterative Refinement",
       "sourceId": "schonberger2016-colmap",
       "quoteVerified": true
     },
@@ -234,6 +266,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c035",
+      "claim": "camera-position error is 0.85 m (Quad, ground-truth camera positions)",
+      "sourceQuote": "we achieve the best pose accuracy for the Quad",
+      "sourceLocator": "§5 System",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
       "id": "c036",
       "claim": "906,501 vs 894,294 points; 8.795 vs 9.003 average track length (RANSAC recursive vs exhaustive recursive, Dubrovnik)",
       "sourceQuote": "RANSAC, η2 906,501 7.98 M 8.795 7.82 M",
@@ -266,6 +306,22 @@
       "quoteVerified": true
     },
     {
+      "id": "c042",
+      "claim": "Code: `if len(registered) >= last_global_size * (1 + growth_ratio):` triggers global BA and resets `last_global_size`",
+      "sourceQuote": "only after growing the model by a certain percentage, re-",
+      "sourceLocator": "§4.4",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Code: inside the growth trigger, `retriangulate(model)` (pre-BA RT), then `group_redundant_views(model)`, then loop { `global_bundle_adjust`; `n_filtered, n_new = retriangulate_and_filter(model)`; break if `n_filtered + n_new < small_count` }",
+      "sourceQuote": "form BA, RT, and filtering in an iterative optimization until",
+      "sourceLocator": "§4.4 Re-Triangulation and Iterative Refinement; §4.5",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
       "id": "c044",
       "claim": "Code: `group_redundant_views(model)` before `global_bundle_adjust(model)` (Sec. 4.5, Eq. 6-7)",
       "sourceQuote": "Motivated by these observations, we partition the unaffected",
@@ -277,12 +333,21 @@
   "derived": [
     {
       "id": "c003",
-      "claim": "replaces four of its stages with more robust or efficient variants: scene-graph augmentation ..., a next-best-view selection criterion, a recursive RANSAC-based multi-view triangulation, and an iterative bundle-adjustment/re-triangulation loop with a redundant-view-mining parameterization (summary: 'replacing four stages ... scene-graph verification, next-best-view selection, multi-view triangulation, and bundle adjustment')",
+      "claim": "replaces four of its stages ... (summary: 'replacing four stages of the classical incremental pipeline — scene-graph augmentation, next-best-view selection, multi-view triangulation, and bundle adjustment')",
       "sourceQuote": "dense photo collections through redundant view mining.",
       "sourceLocator": "§4 Contributions, intro paragraph",
       "sourceId": "schonberger2016-colmap",
       "quoteVerified": true,
-      "note": "The paper lists five contributions (scene-graph augmentation, next-best-view selection, robust triangulation, iterative BA/RT/filtering, redundant-view mining); grouping the last two under one BA stage gives four. Acceptable grouping. Note the paper describes scene-graph augmentation as augmenting geometric verification ('augments the scene graph'), not replacing it; the summary's 'scene-graph verification' label is loose but the body says 'scene-graph augmentation after geometric verification', which is correct."
+      "note": "The paper lists five contributions (scene-graph augmentation, next-best-view selection, robust triangulation, iterative BA/RT/filtering, redundant-view mining); grouping the last two under one BA stage gives four. Correct grouping; summary label now matches §4.1."
+    },
+    {
+      "id": "c004",
+      "claim": "The pipeline runs in five stages: (five numbered items: correspondence search + four modified stages)",
+      "sourceQuote": "dense photo collections through redundant view mining.",
+      "sourceLocator": "§4 Contributions, intro paragraph",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true,
+      "note": "Now consistent: five list items = unmodified correspondence search + the four modified stages (paper's five contributions with iterative BA and redundant-view mining grouped under BA). Fig. 2 / §4 support the grouping."
     },
     {
       "id": "c026",
@@ -323,118 +388,6 @@
   ],
   "findings": [
     {
-      "id": "c004",
-      "claim": "The pipeline runs in four stages: (followed by five numbered items)",
-      "location": "# Algorithm, list intro",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "dense photo collections through redundant view mining.",
-      "sourceLocator": "§4 Contributions, intro paragraph",
-      "sourceId": "schonberger2016-colmap",
-      "quoteVerified": true,
-      "note": "Internal count error: the sentence says four stages but the list has five items (correspondence search + four modified stages). The source's Fig. 2 has two top-level stages (correspondence search, incremental reconstruction) and §4 lists five contributions.",
-      "proposedFix": "'The pipeline runs in five stages:' or 'Correspondence search is followed by four modified stages:'.",
-      "resolution": null
-    },
-    {
-      "id": "c008",
-      "claim": "if $N_E / N_F > E_F$ the pair is trusted as correctly calibrated, in which case the essential matrix is decomposed, points triangulated, and $\\alpha_m$ computed to separate panoramic (pure-rotation) pairs ... from planar-scene pairs",
-      "location": "# Algorithm step 2; frontmatter notes ('in which case the median triangulation angle')",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "bration. In case of correct calibration and NH /NF <",
-      "sourceLocator": "§4.1",
-      "sourceId": "schonberger2016-colmap",
-      "quoteVerified": true,
-      "note": "Page triggers the E-decomposition / alpha_m test on correct calibration alone. Source requires two conditions: correct calibration AND N_H/N_F < H_F, then 'we decompose the essential matrix, triangulate points from inlier correspondences, and determine the median triangulation angle αm'. The second condition is dropped (both body and frontmatter notes).",
-      "proposedFix": "'... if correct calibration holds and $N_H/N_F < H_F$, the essential matrix is decomposed, ...'",
-      "resolution": null
-    },
-    {
-      "id": "c018",
-      "claim": "accepted if its triangulation angle is sufficient and both views pass a cheirality (positive-depth) test and a reprojection-error threshold (frontmatter: 'triangulation-angle acceptance cos α (Eq. 3), cheirality test (Eq. 4), reprojection-error threshold (Eq. 5)')",
-      "location": "# Algorithm step 4; frontmatter notes",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "two constraints. First, a sufficient triangulation angle α",
-      "sourceLocator": "§4.3, Eqs. 3-5",
-      "sourceId": "schonberger2016-colmap",
-      "quoteVerified": true,
-      "note": "Equation numbers match. But the source's well-conditioned two-view model is defined by two constraints only: sufficient angle (Eq. 3) and positive depths d_a, d_b (Eq. 4). The reprojection threshold t (Eq. 5) is the inlier test for every track measurement T_n against the hypothesis ('A measurement Tn is considered to conform with the model if it has positive depth dn and if its reprojection error ... is smaller than a certain threshold t'), not an acceptance test on the two sampled views.",
-      "proposedFix": "'... accepted if its triangulation angle is sufficient and both sampled views pass the cheirality test; track elements with positive depth and reprojection error below $t$ form its consensus set.'",
-      "resolution": null
-    },
-    {
-      "id": "c019",
-      "claim": "Once a consensus set is found, its elements are removed from $T$ and the procedure recurses on the remainder, stopping once fewer than 3 elements remain (frontmatter: 'stopping once the residual track has fewer than 3 elements')",
-      "location": "# Algorithm step 4; frontmatter notes",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "est consensus set is smaller than three.",
-      "sourceLocator": "§4.3, last paragraph",
-      "sourceId": "schonberger2016-colmap",
-      "quoteVerified": true,
-      "note": "Removal and recursion match ('removing the consensus set from the remaining measurements'). The stopping rule differs: source stops when the size of the latest consensus set is smaller than three, not when the residual track has fewer than three elements.",
-      "proposedFix": "'... stopping once the latest consensus set has fewer than 3 elements.'",
-      "resolution": null
-    },
-    {
-      "id": "c024",
-      "claim": "a loop of BA, re-triangulation, and outlier filtering repeats until both quantities stop shrinking",
-      "location": "# Algorithm step 5",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "the number of filtered observations and post-BA RT points",
-      "sourceLocator": "§4.4 Iterative Refinement",
-      "sourceId": "schonberger2016-colmap",
-      "quoteVerified": true,
-      "note": "Source: iterate BA, RT and filtering 'until the number of filtered observations and post-BA RT points diminishes', i.e. until these counts become small. The page says 'until both quantities stop shrinking', which inverts the criterion (counts that keep falling would never stop the loop) and 'both quantities' has no referent in the page.",
-      "proposedFix": "'... repeats until the numbers of filtered observations and newly re-triangulated points become small.'",
-      "resolution": null
-    },
-    {
-      "id": "c035",
-      "claim": "mean pose error is 0.85 m",
-      "location": "# Remarks bullet 3",
-      "verdict": "not-in-source",
-      "category": "figure",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "schonberger2016-colmap",
-      "quoteVerified": null,
-      "note": "The source reports these Quad numbers only as 'pose accuracy' without naming the statistic; the only error statistic defined for Quad is the median distance to ground-truth camera locations (Fig. 5 experiment). 'Mean' is not supported.",
-      "proposedFix": "Replace 'mean pose error' with 'camera-position error' (or 'pose accuracy').",
-      "resolution": null
-    },
-    {
-      "id": "c042",
-      "claim": "Code: `if len(registered) % global_ba_interval == 0:` triggers global BA",
-      "location": "# Implementation, code line 100",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "only after growing the model by a certain percentage, re-",
-      "sourceLocator": "§4.4",
-      "sourceId": "schonberger2016-colmap",
-      "quoteVerified": true,
-      "note": "Snippet fires global BA every fixed number of images. Source fires it after the model grows by a certain percentage (geometric schedule), 'resulting in an amortized linear run-time of SfM'; a fixed interval does not give that amortized cost.",
-      "proposedFix": "e.g. `if len(registered) >= last_global_size * (1 + growth_ratio):` and update `last_global_size`.",
-      "resolution": null
-    },
-    {
-      "id": "c043",
-      "claim": "Code: after global BA, a single `retriangulate_and_filter(model)` call (comment: 'Stage: iterative BA / re-triangulation / filtering (Sec. 4.4-4.5)')",
-      "location": "# Implementation, code lines 98-103",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "re-triangulation (RT) to account for drift effects prior to",
-      "sourceLocator": "§4.4 Re-Triangulation and Iterative Refinement",
-      "sourceId": "schonberger2016-colmap",
-      "quoteVerified": true,
-      "note": "Source performs pre-BA re-triangulation before global BA, then post-BA RT and filtering, and iterates BA/RT/filtering 'until the number of filtered observations and post-BA RT points diminishes'. The snippet has no pre-BA RT and runs a single pass, although its comment labels the stage 'iterative'.",
-      "proposedFix": "Add `retriangulate(model)` before global BA and wrap global BA + retriangulate_and_filter in a loop that ends when the number of filtered observations and newly triangulated points is small.",
-      "resolution": null
-    },
-    {
       "id": "c045",
       "claim": "the reference C++ implementation is `src/colmap/controllers/incremental_pipeline.{h,cc}` in the pinned repository (https://github.com/colmap/colmap @ be5e291)",
       "location": "# Implementation intro; frontmatter sources.impl",
@@ -450,5 +403,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "batch 3, first pass"
+  "runNote": "batch 3, after fixes (targeted re-verification)"
 }

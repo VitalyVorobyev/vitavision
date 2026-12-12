@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "771749b91f422b6763fbefcd9a5ae34b04b687de74d1ee5ff41198e553a8d32a",
+  "pageHash": "0ba0cfd3737148af5267abd7c32154b6a6755d9bec53d504ff041550119a2b76",
   "sources": [
     {
       "id": "loop1999-rectifying-homographies",
@@ -26,11 +26,11 @@
       "cacheHash": "2df6a455a29e4b119574f5bc283bea5dfce39409a04d4ed05340c32bbee6dfb4"
     }
   ],
-  "status": "verified-with-findings",
+  "status": "verified",
   "counts": {
-    "match": 32,
+    "match": 41,
     "derived": 3,
-    "mismatch": 7,
+    "mismatch": 0,
     "not-in-source": 0,
     "unverifiable": 0
   },
@@ -108,6 +108,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c010",
+      "claim": "Each rectifying homography is a product of three transforms, applied to the image right to left (H_p first, then H_r, then H_s): H = H_s H_r H_p.",
+      "sourceQuote": "similarity transform,followed by a shearing transform.",
+      "sourceLocator": "Abstract, p.125",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true
+    },
+    {
       "id": "c011",
       "claim": "H_p (and H_p') is a projective transform sending the epipole to a point at infinity.",
       "sourceQuote": "the epipoles e and e’to points at CO (points with w-coordinate",
@@ -120,6 +128,14 @@
       "claim": "w = [e]_x z, w' = F z.",
       "sourceQuote": "w = [ e ] , z and w ’ = F z .",
       "sourceLocator": "Eq. (8), p.127",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "w, w' are the corresponding epipolar lines (third rows of H, H') induced by z.",
+      "sourceQuote": "The lines w and w’ are not independent.",
+      "sourceLocator": "Sec. 5, p.127; Sec. 3 (w is the third row of H)",
       "sourceId": "loop1999-rectifying-homographies",
       "quoteVerified": true
     },
@@ -164,6 +180,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c020",
+      "claim": "Each single-image ratio is a generalized-eigenvalue problem: with A_img = D^T D and y = Dz, the minimizer is z = D^{-1}y, where y is the top eigenvector of D^{-T} B D^{-1}.",
+      "sourceQuote": "value. Finally, the solution for z is given by z = D - l y .",
+      "sourceLocator": "Sec. 5.2, p.129",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true
+    },
+    {
       "id": "c021",
       "claim": "The average of the two single-image solutions seeds z and is reported to lie close to the joint optimum, though without a proven bound.",
       "sourceQuote": "used as the initial guess of z. It turns out that this is very",
@@ -188,6 +212,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c024",
+      "claim": "The pair H_r H_p, H_r' H_p' already satisfies the rectified epipolar geometry.",
+      "sourceQuote": "The combined transforms H,H,, and HCHL are suffi-",
+      "sourceLocator": "Sec. 6, p.129 (PDF: 'The combined transforms H_r H_p, and H'_r H'_p are sufficient to rectify')",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true
+    },
+    {
       "id": "c025",
       "claim": "The remaining horizontal degrees of freedom are still free at this point.",
       "sourceQuote": "additional freedom, corresponding to U and U’ of Eq. (4).",
@@ -200,6 +232,14 @@
       "claim": "H_s is a shearing transform affecting only the u-coordinate of a point and therefore leaving rectification undisturbed.",
       "sourceQuote": "Note that H,only effects the u-coordinate of a point, there-",
       "sourceLocator": "Sec. 4, p.127",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "The shear preserves perpendicularity and length ratio w/h of the two segments joining opposite edge midpoints of the image.",
+      "sourceQuote": "ratio of the lines bd and c%. Let",
+      "sourceLocator": "Sec. 7, Eqs. (18)-(19), p.129",
       "sourceId": "loop1999-rectifying-homographies",
       "quoteVerified": true
     },
@@ -253,9 +293,17 @@
     },
     {
       "id": "c034",
-      "claim": "Rust snippet: cross_matrix builds [v]_x; epipolar_line_normals returns ([e]_x z, F z); rectifying_homography returns (H_s H_r) H_p.",
+      "claim": "Rust snippet: cross_matrix builds [v]_x; epipolar_lines returns ([e]_x z, F z); rectifying_homography returns (H_s H_r) H_p.",
       "sourceQuote": "w = [ e ] , z and w ’ = F z .",
       "sourceLocator": "Eq. (8), p.127; Sec. 4 decomposition",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "The projective-distortion criterion (Eq. 11) and its degree-7 solve are omitted (they need a generalized-eigenvalue routine and a polynomial root-finder); the shear parameters have a closed form (Sec. 7, p.130) and are not implemented here.",
+      "sourceQuote": "up to sign; the solution where a is positive is preferred.",
+      "sourceLocator": "Sec. 7, p.130",
       "sourceId": "loop1999-rectifying-homographies",
       "quoteVerified": true
     },
@@ -276,6 +324,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c039",
+      "claim": "An epipole outside but near the image still produces very large rectified images (Pollefeys et al. 1999, Sec. 1).",
+      "sourceQuote": "is close to the image).",
+      "sourceLocator": "Pollefeys et al. 1999, Sec. 1, p.1",
+      "sourceId": "pollefeys1999-polar-rectification",
+      "quoteVerified": true
+    },
+    {
       "id": "c040",
       "claim": "Four-panel figure: H_p makes epipolar lines parallel but tilted; H_r makes them horizontal; H_s partially squares the image back, leaving residual skew.",
       "sourceQuote": "are now parallel to each other in each",
@@ -288,6 +344,22 @@
       "claim": "C. Loop, Z. Zhang. Computing Rectifying Homographies for Stereo Vision. IEEE CVPR, 1999.",
       "sourceQuote": "Charles Loop and Zhengyou Zhang",
       "sourceLocator": "Title block, p.125",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "H_s is composed with a uniform scale and translation; the scale and the v-translation must be identical for both images, while the u-translation is free (Sec. 7, p.130).",
+      "sourceQuote": "tant that the same scale factor, and the same v-translation be",
+      "sourceLocator": "Sec. 7, p.130",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Input: image coordinates should have their origin near the image: since the minimization keeps w, w' away from the images, the entries w_c, w_c' of H, H' are then nonzero (Sec. 4, p.127).",
+      "sourceQuote": "coordinate system origin is near the image and our mini-",
+      "sourceLocator": "Sec. 4, p.127",
       "sourceId": "loop1999-rectifying-homographies",
       "quoteVerified": true
     }
@@ -304,144 +376,24 @@
     },
     {
       "id": "c038",
-      "claim": "Because the projective component sends the epipole to infinity, an epipole located inside the image frame drives part of the rectified image toward infinity, forcing cropping in practice.",
+      "claim": "An epipole located inside the image frame would require an infinitely large rectified image, so planar homography rectification fails (Pollefeys et al. 1999, Sec. 1).",
       "sourceQuote": "epipoles are located in the images since this would have to",
       "sourceLocator": "Pollefeys et al. 1999, Sec. 1, p.1; Loop-Zhang Sec. 3 ('the lines v and w must contain the epipole')",
       "sourceId": "pollefeys1999-polar-rectification",
       "quoteVerified": true,
-      "note": "Check: w is the line mapped to infinity and contains e (Loop-Zhang Sec. 3). If e is inside the image, w crosses it, and those pixels go to infinity. Correct. Pollefeys says homography rectification 'fails ... infinitely large images' and 'can not deliver rectified images'. 'Forcing cropping' understates this: no finite planar rectified image exists."
+      "note": "Fixed. Pollefeys states this for homography-based rectification ('fails when the epipoles are located in the images ... infinitely large images'). It applies to Loop-Zhang because w, the line mapped to infinity, contains e (Sec. 3)."
     },
     {
       "id": "c042",
-      "claim": "relation compared_with pollefeys-polar-rectification (confidence high); caution: The decomposition still sends the epipole to infinity, so an epipole inside the image forces cropping; polar rectification avoids it.",
+      "claim": "relation compared_with pollefeys-polar-rectification (confidence high); caution: Homography rectification fails for an epipole inside the image (infinitely large image) and gives very large images when it is near; polar rectification handles both.",
       "sourceQuote": "This approach fails when the",
       "sourceLocator": "Pollefeys et al. 1999, Sec. 1, p.1; Sec. 4 ('standard homography based method')",
       "sourceId": "pollefeys1999-polar-rectification",
       "quoteVerified": true,
-      "note": "Neither paper names the other. Pollefeys positions polar rectification against the 'traditional' homography-based rectification class: it fails with epipoles in the images and gives very large images when they are near. Loop-Zhang belongs to that class, since its H maps e to infinity (Sec. 3). compared_with fits: two peer planar rectification choices for the same problem, not a supersession. 'High' confidence rests on this class-level inference, not on a direct comparison, so medium is arguably more honest. The caution's 'forces cropping' misstates Pollefeys' claim, which is that planar rectification fails or gives infinitely large images; it also omits the near-epipole blow-up."
+      "note": "Caution replaced (151 chars) and now supported by Pollefeys Sec. 1, plus Sec. 4 ('works properly when the epipole is in the image'). Neither paper names the other. Loop-Zhang is in the homography class Pollefeys contrasts with polar rectification. compared_with is the right type. 'High' confidence rests on this class-level inference; medium remains arguable."
     }
   ],
-  "findings": [
-    {
-      "id": "c010",
-      "claim": "Each rectifying homography is a product of three special-purpose transforms, applied to the corresponding image in this order: H = H_s H_r H_p.",
-      "location": "# Algorithm, sentence before decomposition equation",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "similarity transform,followed by a shearing transform.",
-      "sourceLocator": "Abstract, p.125",
-      "sourceId": "loop1999-rectifying-homographies",
-      "quoteVerified": true,
-      "note": "Read left-to-right, 'applied in this order' implies H_s is applied first. Acting on points, H_p is applied first, then H_r, then H_s (source: projective, similarity, followed by shearing).",
-      "proposedFix": "Say 'applied right to left (H_p first, then H_r, then H_s)'.",
-      "resolution": null
-    },
-    {
-      "id": "c014",
-      "claim": "w and w' are the 'per-image epipolar-line normal' induced by z.",
-      "location": "# Algorithm, H_p paragraph; Procedure step 2; Implementation comment",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "The lines w and w’ are not independent.",
-      "sourceLocator": "Sec. 5, p.127; Sec. 3 (w is the third row of H)",
-      "sourceId": "loop1999-rectifying-homographies",
-      "quoteVerified": true,
-      "note": "Page calls w, w' epipolar-line normals. In the source they are lines (homogeneous line vectors, the third rows of H and H'), and they are corresponding epipolar lines through e and e'. They are not normals.",
-      "proposedFix": "Replace 'epipolar-line normal(s)' with 'corresponding epipolar lines w, w' (third rows of H, H')'.",
-      "resolution": null
-    },
-    {
-      "id": "c020",
-      "claim": "Each single-image ratio is a generalized-eigenvalue problem, A_img = D^T D, whose maximizer is the top eigenvector of D^{-T} B D^{-1}.",
-      "location": "# Algorithm, paragraph after criterion",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "value. Finally, the solution for z is given by z = D - l y .",
-      "sourceLocator": "Sec. 5.2, p.129",
-      "sourceId": "loop1999-rectifying-homographies",
-      "quoteVerified": true,
-      "note": "Source: minimizing z^TAz/z^TBz is the same as maximizing f(z) = z^TBz/z^TAz. With A = D^T D and y = Dz, f is maximized when y is the top eigenvector of D^{-T} B D^{-1}, and the solution is z = D^{-1} y. The page calls the top eigenvector itself the 'maximizer' of a ratio that is being minimized, and leaves out the back-substitution z = D^{-1} y. Taken literally, it uses y in place of z.",
-      "proposedFix": "'...minimizer is z = D^{-1} y, where y is the top eigenvector of D^{-T} B D^{-1} (A = D^T D)'.",
-      "resolution": null
-    },
-    {
-      "id": "c024",
-      "claim": "The pair H_p H_r, H_p' H_r' already satisfies the rectified epipolar geometry.",
-      "location": "# Algorithm, H_r paragraph",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "The combined transforms H,H,, and HCHL are suffi-",
-      "sourceLocator": "Sec. 6, p.129 (PDF: 'The combined transforms H_r H_p, and H'_r H'_p are sufficient to rectify')",
-      "sourceId": "loop1999-rectifying-homographies",
-      "quoteVerified": true,
-      "note": "The claim itself holds, but the product order is reversed. The page writes H_p H_r; the source and the page's own H = H_s H_r H_p give H_r H_p.",
-      "proposedFix": "Write H_r H_p and H_r' H_p'.",
-      "resolution": null
-    },
-    {
-      "id": "c027",
-      "claim": "The shear preserves perpendicularity and aspect ratio of the quadrilateral formed by the midpoints of the image's four edges.",
-      "location": "# Algorithm, H_s paragraph",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "ratio of the lines bd and c%. Let",
-      "sourceLocator": "Sec. 7, Eqs. (18)-(19), p.129",
-      "sourceId": "loop1999-rectifying-homographies",
-      "quoteVerified": true,
-      "note": "In the source the constraints apply to the two segments joining opposite edge midpoints: x = b-hat minus d-hat and y = c-hat minus a-hat (the 'lines b-hat d-hat and c-hat a-hat'). The source requires (Sx)^T(Sy) = 0 and |Sx|^2/|Sy|^2 = w^2/h^2. A 'quadrilateral' has no single perpendicularity or aspect ratio, so the page's wording is imprecise. The segments are the diagonals of the midpoint quadrilateral.",
-      "proposedFix": "'...keeps the two segments joining opposite edge midpoints perpendicular, with length ratio w/h.'",
-      "resolution": null
-    },
-    {
-      "id": "c035",
-      "claim": "The projective-distortion criterion, its degree-7 solve, and the shear-parameter quadratics are omitted: they require a generalized-eigenvalue routine and a polynomial root-finder not expressible in a self-contained snippet.",
-      "location": "# Implementation, closing sentence",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "tion is required. Using the method outlined in [2] we find",
-      "sourceLocator": "Sec. 7, p.130 (closed-form a, b below Eq. (19))",
-      "sourceId": "loop1999-rectifying-homographies",
-      "quoteVerified": true,
-      "note": "The source gives the shear parameters in closed form (PDF p.130): a = (h^2 x_v^2 + w^2 y_v^2)/(h w (x_v y_u - x_u y_v)), b = (h^2 x_u x_v + w^2 y_u y_v)/(h w (x_u y_v - x_v y_u)), up to sign. No root-finder is needed. The single-image seeds need only a 2x2 Cholesky and a symmetric 2x2 eigenproblem, both of which also have closed forms.",
-      "proposedFix": "Say the shear has the closed form above, or implement it. Restrict the 'needs a root-finder' remark to the degree-7 joint refinement.",
-      "resolution": null
-    },
-    {
-      "id": "c039",
-      "claim": "An epipole outside the image frame does not have this problem.",
-      "location": "# Remarks bullet 4 (second half)",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "is close to the image).",
-      "sourceLocator": "Pollefeys et al. 1999, Sec. 1, p.1",
-      "sourceId": "pollefeys1999-polar-rectification",
-      "quoteVerified": true,
-      "note": "Pollefeys: 'Even when this is not the case the image can still become very large (i.e. if the epipole is close to the image).' Loop-Zhang also relies on its minimization keeping lines w, w' 'away from the images' (Sec. 4). An epipole just outside the frame still causes severe enlargement and distortion.",
-      "proposedFix": "'...an epipole outside but near the image still produces very large, strongly distorted rectified images.'",
-      "resolution": null
-    }
-  ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "Final uniform scaling and translation must use the same scale factor and the same v-translation for both images. In the source, H_s is S composed with this scaling and translation. An implementer who rescales or re-centres each image independently breaks rectification. The page never mentions the post-shear scaling and translation step.",
-      "location": "# Algorithm, H_s paragraph / Procedure step 7-8",
-      "sourceQuote": "tant that the same scale factor, and the same v-translation be",
-      "sourceLocator": "Sec. 7, p.130",
-      "sourceId": "loop1999-rectifying-homographies",
-      "proposedFix": "Add: 'H_s = S composed with a uniform scale and translation; the scale and v-translation must be identical for both images (u-translation is free).'",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "The derivation divides out w_c (and w'_c) and assumes the image coordinate origin is near the image, so that w and w' stay away from the images. The page does not state that coordinates should be image-centred or near-origin.",
-      "location": "# Algorithm intro",
-      "sourceQuote": "coordinate system origin is near the image and our mini-",
-      "sourceLocator": "Sec. 4, p.127",
-      "sourceId": "loop1999-rectifying-homographies",
-      "proposedFix": "Note the assumption that w_c, w'_c are nonzero (image origin near the image) when building H_p.",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 3, first pass"
+  "findings": [],
+  "omissions": [],
+  "runNote": "batch 3, after fixes (targeted re-verification)"
 }

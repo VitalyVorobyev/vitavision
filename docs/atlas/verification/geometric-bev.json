@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "3510441cc42d52f486dd060a625eaa2f1e07e1233cbf3fa6558d2b84653a1aa3",
+  "pageHash": "573cfbfdf7dc9edb0e62f3d6a7c8f96fa7123ae8de523242866f6c24d69054ba",
   "sources": [
     {
       "id": "abbas2019-bev",
@@ -41,10 +41,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 31,
-    "derived": 1,
-    "mismatch": 4,
-    "not-in-source": 6,
+    "match": 36,
+    "derived": 5,
+    "mismatch": 0,
+    "not-in-source": 1,
     "unverifiable": 0
   },
   "matches": [
@@ -69,6 +69,14 @@
       "claim": "K recovered from h = omega*v_z, omega = (K K^T)^-1 (eq. 4)",
       "sourceQuote": "ω = (KKT )−1",
       "sourceLocator": "Sec. 3, eq. (4)",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Roll theta_z = atan(-a/b) from horizon a*x + b*y + c = 0",
+      "sourceQuote": "\\theta_{z}=\\tan^{-1}(\\frac{-a}{b})",
+      "sourceLocator": "Sec. 3 Step A (ar5iv alttext)",
       "sourceId": "abbas2019-bev",
       "quoteVerified": true
     },
@@ -217,9 +225,25 @@
       "quoteVerified": true
     },
     {
+      "id": "c024",
+      "claim": "Each of the four scalars is discretised into b = 500 bins spanning the encoded range [-r, r].",
+      "sourceQuote": "b discretization bins. The number of discretization bins",
+      "sourceLocator": "Sec. 6.2",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
       "id": "c025",
       "claim": "The CNN head predicts a softmax distribution over these 500 bins.",
       "sourceQuote": "a multi-way softmax for each scalar over",
+      "sourceLocator": "Sec. 6.2",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "The value c = 11 was chosen on the validation set (Sec. 6.2).",
+      "sourceQuote": "c = 11 gives the best performance on the validation set",
       "sourceLocator": "Sec. 6.2",
       "sourceId": "abbas2019-bev",
       "quoteVerified": true
@@ -245,6 +269,14 @@
       "claim": "parameterises the BEV homography with 4 scalars for uncalibrated cameras, or 2 scalars when f is known, versus 8 degrees of freedom for a general homography",
       "sourceQuote": "mation would be to regress the eight parameters that specify",
       "sourceLocator": "Sec. 1",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "The paper prefers regressing $v_z$ over the field of view mainly because $v_z$ is easier to estimate from the ground-plane geometry, whereas two similar-looking images can have very different fields of view (Sec. 6.3).",
+      "sourceQuote": "different distances to the objects may appear very similar.",
+      "sourceLocator": "Sec. 6.3",
       "sourceId": "abbas2019-bev",
       "quoteVerified": true
     },
@@ -295,9 +327,35 @@
       "sourceLocator": "Sec. 6.3, Table 3",
       "sourceId": "abbas2019-bev",
       "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Warp I by H to produce the bird's-eye-view image.",
+      "sourceQuote": "calculate the ﬁnal homography matrix which is given",
+      "sourceLocator": "Sec. 3 summary list",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
     }
   ],
   "derived": [
+    {
+      "id": "c028",
+      "claim": "let tz = (-a / b).atan(); rz = [[cos tz, sin tz, 0],[-sin tz, cos tz, 0],[0,0,1]] (= Rz(-tz)); r_roll = k * rz * k_inv  // 'Rz(-θ_z) levels the horizon; conjugating by K makes the rotation act about the principal point'; 'sign-stable in (a, b, c)'",
+      "sourceQuote": "rotation about the principal axis to remove any camera roll",
+      "sourceLocator": "Sec. 3 Step A",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true,
+      "note": "Re-simulated the snippet as now on the page (f=800, 1280x720, camera height 5, ground square at Y 10-14, tilt 10/20/35/60 deg x roll 0/+5/-12 deg, all ground points at positive depth, horizon from v_x x v_y with b < 0): the warped square comes out aspect 1.0000, 90.000 deg in all 12 cases. atan(-a/b) is invariant to (a,b,c) -> -(a,b,c). Correct; labelled as an implementation convention."
+    },
+    {
+      "id": "c029",
+      "claim": "let tx = d.atan2(f); r_tilt = Rx(tx) = [[1,0,0],[0,cos,-sin],[0,sin,cos]]  // 'the rotation that looks straight down is π/2 − θ_x = atan(d/f)'",
+      "sourceQuote": "\\theta_{x}=\\frac{\\pi}{2}-\\tan^{-1}(\\frac{\\left\\lVert v_{z}\\right\\rVert}{f})",
+      "sourceLocator": "Sec. 3 Step B (ar5iv alttext)",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true,
+      "note": "pi/2 - theta_x = atan(||v_z||/f) follows from the paper's formula. Sign: +tx is correct for y-down pixels with the camera pitched down (v_z below the principal point): analytically the down ray in camera coords is (0, cos a, sin a) and Rx(pi/2 - a) maps it to (0,0,1); simulated +tx gives aspect 1.0000/90.000 deg, -tx gives 0.018/82 deg (10 deg tilt), 1.001/75.6 deg (20), 2.14/69.4 deg (35). The fixer's '+' is right; my earlier '-1' was an artefact of the old atan2 roll returning -180 deg (b < 0), which flipped the image about the principal point before the tilt."
+    },
     {
       "id": "c031",
       "claim": "The closed-form construction is O(1) per image given the CNN output; the dominant cost is the single CNN forward pass.",
@@ -306,135 +364,27 @@
       "sourceId": "abbas2019-bev",
       "quoteVerified": true,
       "note": "Correct: given the 4 scalars, H is a fixed number of 3x3 products; paper reports ~40 ms/image on a GTX 1050 Ti for the whole method."
-    }
-  ],
-  "findings": [
-    {
-      "id": "c004",
-      "claim": "Roll theta_z = atan2(-a, b) from horizon a*x + b*y + c = 0",
-      "location": "frontmatter sources.notes",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "\\theta_{z}=\\tan^{-1}(\\frac{-a}{b})",
-      "sourceLocator": "Sec. 3 Step A (ar5iv alttext)",
-      "sourceId": "abbas2019-bev",
-      "quoteVerified": true,
-      "note": "Page note (and the Rust code) uses atan2(-a, b); the paper gives tan^-1(-a/b). They differ by pi whenever b < 0, and a line's (a,b,c) is defined only up to sign: e.g. a level horizon computed as v_x x v_y = (0, -751.8, 51738.6) gives atan2 = -180 deg vs tan^-1(-a/b) = 0 deg (checked numerically). The body Step 3 correctly says arctan(-a/b).",
-      "proposedFix": "Write theta_z = atan(-a/b) (or normalise the line so b > 0 before atan2).",
-      "resolution": null
-    },
-    {
-      "id": "c020",
-      "claim": "Warp I by H (bilinear interpolation) to produce the bird's-eye-view image",
-      "location": "Procedure step 8",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The paper never names an interpolation scheme.",
-      "proposedFix": "Drop '(bilinear interpolation)' or mark it as an implementation choice.",
-      "resolution": null
-    },
-    {
-      "id": "c024",
-      "claim": "Each of the four scalars is discretised into b = 500 equal-width bins spanning the encoded range [-r, r].",
-      "location": "## CNN regression target, Regression-by-classification head",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Paper states b = 500 discretisation bins and scalars in [-r, r]; it does not say the bins are equal-width.",
-      "proposedFix": "Drop 'equal-width' or attribute it as an implementation convention.",
-      "resolution": null
-    },
-    {
-      "id": "c026",
-      "claim": "This decoding strategy reduces effective quantisation error relative to hard argmax and smooths the output without requiring a separate regression branch.",
-      "location": "## CNN regression target",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Paper only says c = 11 was best on validation and that direct regression was not pursued; no comparison with argmax or quantisation-error claim.",
-      "proposedFix": "Remove or soften to 'c = 11 was chosen on the validation set'.",
-      "resolution": null
-    },
-    {
-      "id": "c028",
-      "claim": "let tz = (-a).atan2(b); r_roll = [[cos tz, -sin tz, 0],[sin tz, cos tz, 0],[0,0,1]]; applied as ... * r_roll directly to pixel coordinates",
-      "location": "# Implementation, Step A",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "rotation about the principal axis to remove any camera roll",
-      "sourceLocator": "Sec. 3 Step A",
-      "sourceId": "abbas2019-bev",
-      "quoteVerified": true,
-      "note": "Three problems, checked numerically (camera f=800, 1280x720, tilt 20 deg, roll 5 deg): (i) atan2(-a,b) flips by pi with the line's sign (see c004); (ii) rotating by +theta_z turns the horizon direction (b,-a), whose angle is theta_z, to 2*theta_z instead of levelling it; (iii) the matrix acts on raw pixel coordinates, i.e. rotates about the image origin (0,0), not about the principal axis as the paper says, so the subsequent K R_tilt K^-1 is applied about a shifted point. Only R_roll = K Rz(-theta_z) K^-1 (about the principal point) produced a rectified square in the simulation.",
-      "proposedFix": "Use theta_z = atan(-a/b) and r_roll = k * Rz(-tz) * k_inv (rotation about the principal point); state the sign convention.",
-      "resolution": null
-    },
-    {
-      "id": "c029",
-      "claim": "let tx = FRAC_PI_2 - d.atan2(f); r_tilt = Rx(tx); h_rot = k * r_tilt * k_inv * r_roll",
-      "location": "# Implementation, Step B",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "roll of the camera, and then about the x-axis of the camera",
-      "sourceLocator": "Sec. 3 (Preliminaries)",
-      "sourceId": "abbas2019-bev",
-      "quoteVerified": true,
-      "note": "theta_x = pi/2 - atan(||v_z||/f) is the tilt below the horizontal (camera pitched down by alpha gives ||v_z|| = f cot alpha, so theta_x = alpha). Rotating the camera to look straight down requires a rotation of pi/2 - theta_x = atan(||v_z||/f) (sign set by the axis convention), not theta_x. Simulated: the page's snippet maps a ground square to aspect 1.82, corner angle 75 deg (tilt 20 deg, roll 0) and aspect 1.09/55 deg at tilt 35 deg; with angle atan(d/f), sign -1 for the y-down convention, and roll about the principal point the square is recovered exactly (aspect 1.000, 90.00 deg). The snippet as written does not produce a bird's-eye view except by coincidence.",
-      "proposedFix": "Rotate by the angle between optical axis and vertical: let tx = d.atan2(f) (with the sign matching the y-down pixel convention), or keep theta_x and build R_tilt from pi/2 - theta_x; add a test that a synthetic ground square comes out square.",
-      "resolution": null
-    },
-    {
-      "id": "c033",
-      "claim": "Focal-length recovery from h = omega v_z (eq. 4) is ill-conditioned when v_z approaches the horizon, i.e. when the camera tilt theta_x -> 0.",
-      "location": "# Remarks",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No source discusses conditioning of eq. 4. The geometry is also wrong: as theta_x -> 0, ||v_z|| = f cot theta_x -> infinity (v_z recedes to infinity while the horizon passes through the principal point); v_z can never approach the horizon, since with omega = diag(1/f^2,1/f^2,1) in centred coords v_z on h would require (x^2+y^2)/f^2 + 1 = 0. f is also undetermined at the other extreme (camera looking straight down: v_z at the principal point, horizon at infinity).",
-      "proposedFix": "Remove, or restate as: f from eq. 4 degenerates when v_z goes to infinity (theta_x -> 0) or the horizon goes to infinity (nadir view), with a citation.",
-      "resolution": null
-    },
-    {
-      "id": "c034",
-      "claim": "Wide fields of view also amplify focal-length error due to the steep slope of f ∝ 1/tan(gamma/2) near gamma = pi/2.",
-      "location": "# Remarks",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "the focal length of the camera is relatively more sensitive to",
-      "sourceLocator": "Sec. 6.3",
-      "sourceId": "abbas2019-bev",
-      "quoteVerified": true,
-      "note": "The paper makes this point to explain why predicting the field of view directly (the 3-scalar alternative) is worse and predicting v_z is better; the page presents it as a limitation of the method's own eq. 4 recovery. Also, the paper says the slope of tan grows as its argument approaches pi/2, i.e. gamma/2 -> pi/2, not gamma = pi/2.",
-      "proposedFix": "Reword as the paper's argument for the v_z parameterisation over FOV regression, or drop.",
-      "resolution": null
     },
     {
       "id": "c035",
       "claim": "A non-planar ground surface breaks the bird's-eye-view assumption; objects above the ground plane (vehicles, people) are not correctly rectified even when the ground plane is correctly handled.",
-      "location": "# Remarks",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "True of any plane-induced homography, but the paper does not state it.",
-      "proposedFix": "Keep as general background without attributing it to the paper, or cite a homography reference.",
-      "resolution": null
+      "sourceQuote": "allows the scene geometry on the ground plane to be mea-",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true,
+      "note": "Acceptable as unattributed background: the paper's H rectifies only the ground plane ('Measurements on the ground plane'), and a plane-induced homography cannot rectify off-plane points; the page does not attribute the sentence to the paper."
     },
+    {
+      "id": "c043",
+      "claim": "(Implementation convention, not the paper's: in the snippet below, R_tilt is the rotation about the camera x-axis by π/2 − θ_x = arctan(‖v_z‖/f) and R_roll is applied about the principal point as K R_z(−θ_z) K^{-1}; the sign assumes y-down pixel coordinates.)",
+      "sourceQuote": "\\theta_{x}=\\frac{\\pi}{2}-\\tan^{-1}(\\frac{\\left\\lVert v_{z}\\right\\rVert}{f})",
+      "sourceLocator": "Sec. 3 Step B (ar5iv alttext)",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true,
+      "note": "Algebra correct (π/2 − (π/2 − atan(‖v_z‖/f)) = atan(‖v_z‖/f)); conventions verified by simulation (see c028/c029). Paper says roll is a 'rotation about the principal axis', so the K-conjugation is consistent with its text."
+    }
+  ],
+  "findings": [
     {
       "id": "c038",
       "claim": "S. A. Abbas, A. Zisserman. A Geometric Approach to Obtain a Bird's Eye View From an Image. ICCV Workshops, 2019. arXiv 1905.02231",
@@ -451,5 +401,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "batch 3, first pass"
+  "runNote": "batch 3, after fixes (targeted re-verification)"
 }

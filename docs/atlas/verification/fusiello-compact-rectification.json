@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "2c39b17d336111cc7c7a0af99a73c7163c5b8b5bb4307fcd28d2b674afe8b80f",
+  "pageHash": "e12b7fc88617d8509777e3247953a0f3107453e4e77d78a11af8c09bffbd849d",
   "sources": [
     {
       "id": "fusiello2000-compact-rectification",
@@ -50,10 +50,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 27,
+    "match": 31,
     "derived": 7,
-    "mismatch": 2,
-    "not-in-source": 4,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 1
   },
   "matches": [
@@ -78,6 +78,14 @@
       "claim": "together with the per-image 3 x 3 homographies that warp the original images into the rectified ones",
       "sourceQuote": "We will see that the sought transformation is the collinearity",
       "sourceLocator": "Sec. 4",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "the result is a calibrated rectification (the paper's term; \"Euclidean\" is this page's own characterisation)",
+      "sourceQuote": "This paper presents a novel algorithm rectifying a cali-",
+      "sourceLocator": "Sec. 1, right column",
       "sourceId": "fusiello2000-compact-rectification",
       "quoteVerified": true
     },
@@ -234,18 +242,18 @@
       "quoteVerified": true
     },
     {
-      "id": "c034",
-      "claim": "a valid-ROI concern this construction does not address",
-      "sourceQuote": "tified images are not constrained to lie in any special part of",
-      "sourceLocator": "Sec. 6, Correctness",
-      "sourceId": "fusiello2000-compact-rectification",
-      "quoteVerified": true
-    },
-    {
       "id": "c035",
       "claim": "Rectification here is a re-orientation of the cameras about their fixed optical centres — it never translates them, and the warp is a plain 3 x 3 projective resampling",
       "sourceQuote": "old ones around their optical centers until focal planes be-",
       "sourceLocator": "Sec. 3, first paragraph; Sec. 4",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "introduces no appreciable accuracy loss relative to reconstructing from the originals — shown in the paper's plots of average relative 3-D error vs image and calibration noise (Figs. 7-8, 100 trials per point), with no single headline number.",
+      "sourceQuote": "point plotted is an average over 100 independent trials.",
+      "sourceLocator": "Sec. 6 Accuracy, Figs. 7-8; Sec. 7",
       "sourceId": "fusiello2000-compact-rectification",
       "quoteVerified": true
     },
@@ -270,6 +278,30 @@
       "claim": "M. Pollefeys, R. Koch, L. Van Gool. A Simple and Efficient Rectification Method for General Motion. ICCV, 1999, pp. 496–501.",
       "sourceQuote": "rectification method for general motion. In ICCV99, pages 496–",
       "sourceLocator": "Fusiello 2000, reference [12]",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "relation compared_with hartley-projective-rectification (confidence high); caution: \"Requires known projection matrices; the 1999 uncalibrated methods need only F or point correspondences.\"",
+      "sourceQuote": "ces, but relies on point correspondences alone. An additional feature of the algorithm",
+      "sourceLocator": "Hartley 1999, Sec. 1; eq. (9)",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Calibrated Euclidean rectification that builds a new pair of projection matrices sharing a common orientation from the two known PPMs, yielding a per-image rectifying homography.",
+      "sourceQuote": "computes a pair of rectifying projection matrices.",
+      "sourceLocator": "Abstract",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "The rectified image may fall outside the frame; the paper re-centres it by shifting the principal point (A(1,3)+160 for 'Sport') and crops to the input size.",
+      "sourceQuote": "After adding the statement A(1,3) = A(1,3) + 160",
+      "sourceLocator": "Sec. 6, Correctness ('Sport' pair)",
       "sourceId": "fusiello2000-compact-rectification",
       "quoteVerified": true
     }
@@ -341,76 +373,6 @@
   ],
   "findings": [
     {
-      "id": "c004",
-      "claim": "the result is a **Euclidean** rectification",
-      "location": "Goal",
-      "verdict": "not-in-source",
-      "category": "definition",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "fusiello2000-compact-rectification",
-      "quoteVerified": null,
-      "note": "The paper calls this rectification of a calibrated stereo rig (vs a 'weakly calibrated' rig); the term 'Euclidean rectification' does not appear in any listed source. The idea is reasonable (metric PPMs in, metric PPMs out) but the label is the page's.",
-      "proposedFix": "Say 'calibrated rectification' (the paper's term), or keep 'Euclidean' explicitly as the page's own characterisation.",
-      "resolution": null
-    },
-    {
-      "id": "c031",
-      "claim": "A related calibrated variant, used in the widely-adopted Camera Calibration Toolbox / OpenCV rectification routines, splits the rectifying rotation half-and-half between the two cameras",
-      "location": "Remarks bullet 2",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No listed or related source mentions the Camera Calibration Toolbox, OpenCV, or a half-rotation scheme.",
-      "proposedFix": "Cite a source for the Bouguet/OpenCV half-rotation rectification or remove the bullet.",
-      "resolution": null
-    },
-    {
-      "id": "c032",
-      "claim": "which halves the maximum per-camera reprojection distortion relative to rotating only one camera fully onto the other",
-      "location": "Remarks bullet 2",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Unsupported quantitative claim. Also, the baseline it compares against ('rotating only one camera fully onto the other') is not Fusiello's construction: both cameras are rotated onto a new frame built from the baseline and the old left Z.",
-      "proposedFix": "Remove the 'halves the maximum distortion' figure unless a source is added; do not imply Fusiello rotates one camera fully onto the other.",
-      "resolution": null
-    },
-    {
-      "id": "c033",
-      "claim": "That toolbox lineage also exposes a scaling parameter trading off between a cropped rectified field of view and the full original field of view",
-      "location": "Remarks bullet 2",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No listed source describes this parameter.",
-      "proposedFix": "Cite or remove.",
-      "resolution": null
-    },
-    {
-      "id": "c036",
-      "claim": "Reconstructing 3-D points by triangulation directly from the rectified images, using the new PPMs, introduces no appreciable accuracy loss relative to reconstructing from the originals — reported qualitatively in the source paper, without a specific numeric figure.",
-      "location": "Remarks bullet 6",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "ciable errors compared with reconstructing from the original",
-      "sourceLocator": "Sec. 7; Sec. 6 Accuracy, Figs. 7-8",
-      "sourceId": "fusiello2000-compact-rectification",
-      "quoteVerified": true,
-      "note": "The 'no appreciable error' conclusion matches, but the page says it is 'reported qualitatively ... without a specific numeric figure'. The paper reports it quantitatively: Figs. 7-8 plot average relative 3-D position error vs std of relative noise (0-0.05) on image points and on calibration parameters, rectified vs unrectified, each point averaged over 100 trials, for the general and nearly-rectified synthetic rigs (Linear-Eigen triangulation). There is no tabulated single number, but the evidence is not qualitative.",
-      "proposedFix": "Replace the last clause with: 'shown in the paper's plots of average relative 3-D error vs image and calibration noise (Figs. 7-8, 100 trials per point), with no single headline number.'",
-      "resolution": null
-    },
-    {
       "id": "c037",
       "claim": "A. Fusiello, E. Trucco, A. Verri. A Compact Algorithm for Rectification of Stereo Pairs. Machine Vision and Applications 12(1):16–22, 2000. DOI 10.1007/s001380050120",
       "location": "References 1",
@@ -423,22 +385,8 @@
       "note": "Authors and title match the cache, and it is a Machine Vision and Applications manuscript (received 1999, accepted 2 March 2000), but the cache is the author manuscript: volume, issue, pages and DOI are not present. Needs the publisher's version.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c041",
-      "claim": "relation compared_with hartley-projective-rectification (confidence high); caution: \"Requires known projection matrices; the 1999 uncalibrated methods need only F.\"",
-      "location": "frontmatter relations[0]",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "ces, but relies on point correspondences alone. An additional feature of the algorithm",
-      "sourceLocator": "Hartley 1999, Sec. 1; eq. (9)",
-      "sourceId": "hartley1999-projective-rectification",
-      "quoteVerified": true,
-      "note": "Type, symmetry and confidence are supported: both solve stereo rectification, and the choice turns on whether calibration is available (Fusiello: calibration 'is not strictly necessary, but leads to a simpler technique'; Hartley contrasts itself with Ayache's camera-matrix method: 'does not need the camera matrices'). Not a supersession either way. The caution is slightly inaccurate for this target: Hartley's method uses F plus the point matches themselves (the matching transform is fitted to matched points u_i <-> u'_i, eq. 9), so 'need only F' understates its input. Minor.",
-      "proposedFix": "caution: \"Requires known projection matrices; the 1999 uncalibrated methods need only F or point correspondences.\"",
-      "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "batch 3, first pass"
+  "runNote": "batch 3, after fixes (targeted re-verification)"
 }

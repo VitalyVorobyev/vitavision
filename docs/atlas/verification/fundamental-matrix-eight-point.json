@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "09fbfb69c67b675f5074304b410c7bc5c19b1f3733568eb1005d5d38c1151f0f",
+  "pageHash": "4c685d761f8db869b06772efc077a3ac6a4f0953c10dbe637b4ef0324e540f64",
   "sources": [
     {
       "id": "hartley1997-eight-point",
@@ -30,10 +30,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 22,
-    "derived": 3,
-    "mismatch": 9,
-    "not-in-source": 10,
+    "match": 30,
+    "derived": 6,
+    "mismatch": 0,
+    "not-in-source": 3,
     "unverifiable": 1
   },
   "matches": [
@@ -46,10 +46,34 @@
       "quoteVerified": true
     },
     {
+      "id": "c002",
+      "claim": "Two-line fix to the Longuet-Higgins (1981) linear eight-point algorithm (introduced for the essential matrix, applied unchanged to the fundamental matrix)",
+      "sourceQuote": "The 8-point algorithm for computing the essential",
+      "sourceLocator": "§1 Introduction (cache p.1)",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
       "id": "c003",
       "claim": "translate each image's points to zero centroid, isotropically scale so the average distance to origin is √2, then run the standard DLT, enforce rank 2 by SVD truncation, and denormalise",
       "sourceQuote": "The points are then scaled isotropically so that",
       "sourceLocator": "§6.1 Isotropic Scaling and §3 steps 1-3 (cache p.5)",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Without normalisation, the design matrix A^T A has condition number κ ~ 10^11–10^13 on the paper's 512×512 house images; normalisation drops κ to ~10^3–10^5 (Graph 1).",
+      "sourceQuote": "the case of the house images, for varying numbers of",
+      "sourceLocator": "Graph 1 caption (PDF p.7); house image size in §5 (PDF p.5)",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Empirical finding: in reconstruction error against noise, the normalised linear method is \"almost indistinguishable\" from the optimal iterative algorithm (§7.3, Graph 4), while running about 20× faster (§8).",
+      "sourceQuote": "algorithm is almost indistinguishable from the opti-",
+      "sourceLocator": "§7.3 Graph 4 discussion (PDF p.8); §8",
       "sourceId": "hartley1997-eight-point",
       "quoteVerified": true
     },
@@ -70,8 +94,16 @@
       "quoteVerified": true
     },
     {
+      "id": "c011",
+      "claim": "On a 200×200 image (typical point (100, 100, 1)) the rows of A span 1 to 10^4 and the entries of A^T A span 1 to 10^8 (§4)",
+      "sourceQuote": "will contain entries ranging between 108 and 1",
+      "sourceLocator": "§4 Condition Number (PDF p.4)",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
       "id": "c012",
-      "claim": "κ(A^T A) ~ 10^11–10^13 — the linear least-squares solution is dominated by floating-point error",
+      "claim": "the measured κ(A^T A) on the paper's 512×512 house images is ~10^11–10^13 (Graph 1) — the linear least-squares solution is dominated by floating-point error",
       "sourceQuote": "This graph shows a plot of the base-10 logarithm",
       "sourceLocator": "Graph 1 (PDF p.7)",
       "sourceId": "hartley1997-eight-point",
@@ -122,6 +154,22 @@
       "claim": "Denormalise: F = T'^T F̂ T.",
       "sourceQuote": "Set F = T",
       "sourceLocator": "§3 step 3 (PDF p.3)",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "The algorithm is two SVDs (one for the linear solve, one for rank-2 truncation) and no iteration.",
+      "sourceQuote": "Singular Value Decomposition of F",
+      "sourceLocator": "§2 'Linear solution' and 'The singularity constraint' (PDF p.2)",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Empirically, in reconstruction error against noise, the result is \"almost indistinguishable\" from the optimal iterative algorithm (§7.3, Graph 4)",
+      "sourceQuote": "algorithm is almost indistinguishable from the opti-",
+      "sourceLocator": "§7.3, Graph 4 discussion (PDF p.8)",
       "sourceId": "hartley1997-eight-point",
       "quoteVerified": true
     },
@@ -182,8 +230,16 @@
       "quoteVerified": true
     },
     {
+      "id": "c034",
+      "claim": "The §5 insight: without normalisation, the entries of F that multiply the largest point coordinates in the epipolar line Fu are the smallest in magnitude, so the rank-2 truncation perturbs them most in relative terms, and they are exactly the entries that matter most.",
+      "sourceQuote": "that the largest entries in the vector u are multiplied",
+      "sourceLocator": "§5 Effect of Scaling in Stage 2 (PDF p.4-5)",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
       "id": "c036",
-      "claim": "or 5 points for the essential matrix in calibrated cameras",
+      "claim": "F has 7 degrees of freedom and the essential matrix needs five points in calibrated cameras (Longuet-Higgins 1981, p.133)",
       "sourceQuote": "coordinates of just five distinguishable points; but actually",
       "sourceLocator": "Longuet-Higgins 1981, p.133",
       "sourceId": "longuet-higgins1981-eight-point",
@@ -191,8 +247,8 @@
     },
     {
       "id": "c039",
-      "claim": "When all scene points are coplanar, A has rank < 8 and the linear system has no unique solution",
-      "sourceQuote": "seven of them lie in a plane",
+      "claim": "When all scene points are coplanar, A has rank < 8 and the linear system has no unique solution ... Longuet-Higgins (1981, p.134) lists further degenerate configurations, including four or more collinear points.",
+      "sourceQuote": "as many as four of the points lie in a straight line, or if as many as",
       "sourceLocator": "Longuet-Higgins 1981, p.134 (degenerate configurations)",
       "sourceId": "longuet-higgins1981-eight-point",
       "quoteVerified": true
@@ -212,9 +268,26 @@
       "sourceLocator": "Hartley reference [11]; §2",
       "sourceId": "hartley1997-eight-point",
       "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "With exactly 8 points the normalised method is unreliable in Hartley's experiments (Graph 3 starts at 9 points, §7.3); only the optimal algorithm performed well there.",
+      "sourceQuote": "mal algorithm performed well with 8 points (1.2 pixels",
+      "sourceLocator": "§7.3 Graph 3 discussion (PDF p.7)",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
     }
   ],
   "derived": [
+    {
+      "id": "c010",
+      "claim": "A_i = [u'_i u_i, u'_i v_i, u'_i, v'_i u_i, v'_i v_i, v'_i, u_i, v_i, 1], and f is the row-major vectorisation of F.",
+      "sourceQuote": "f21 + uf31 + vu",
+      "sourceLocator": "§2 'Linear solution for the fundamental matrix' (PDF p.2)",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true,
+      "note": "Fixed. Check: u'^T F u = Σ_jk x'_j F_jk x_k, so the row-major coefficient of F_jk is x'_j x_k, giving (u'u, u'v, u', v'u, v'v, v', u, v, 1). This is the row-major reordering of the paper's column-major row (uu'f11 + uv'f21 + uf31 + vu'f12 + ...; PDF p.2). Correct."
+    },
     {
       "id": "c014",
       "claim": "T = [[s, 0, -s ū], [0, s, -s v̄], [0, 0, 1]], s = √2 / d̄ (d̄ = mean distance to centroid)",
@@ -241,166 +314,30 @@
       "sourceId": "hartley1997-eight-point",
       "quoteVerified": true,
       "note": "Traced by hand: the returned points equal T applied to (x, y, 1), dehomogenised. Their mean norm is s·mean_dist = √2. Consistent with T and §6.1."
-    }
-  ],
-  "findings": [
-    {
-      "id": "c002",
-      "claim": "Two-line fix to the Longuet-Higgins (1981) linear DLT for the fundamental matrix",
-      "location": "frontmatter sources.notes",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "The 8-point algorithm for computing the essential",
-      "sourceLocator": "§1 Introduction (cache p.1)",
-      "sourceId": "hartley1997-eight-point",
-      "quoteVerified": true,
-      "note": "Page says Longuet-Higgins' linear DLT was for the fundamental matrix; Hartley (and the LH paper, which defines Q = RS for calibrated views) say LH introduced it for the essential matrix with calibrated cameras, and that the same algorithm can be applied to uncalibrated cameras, where the matrix is called the fundamental matrix.",
-      "proposedFix": "Two-line fix to the Longuet-Higgins (1981) linear eight-point algorithm (introduced for the essential matrix, applied unchanged to the fundamental matrix): ...",
-      "resolution": null
-    },
-    {
-      "id": "c004",
-      "claim": "Without normalisation, the design matrix A^T A has condition number κ ~ 10^11–10^13 on typical 200×200 images; normalisation drops κ to ~10^3–10^5 (Graph 1 of paper).",
-      "location": "frontmatter sources.notes",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "the case of the house images, for varying numbers of",
-      "sourceLocator": "Graph 1 caption (PDF p.7); house image size in §5 (PDF p.5)",
-      "sourceId": "hartley1997-eight-point",
-      "quoteVerified": true,
-      "note": "The κ ranges agree with Graph 1 as read from the PDF (upper curve ~10^12.5 falling to ~10^11; lower curve ~10^5 falling to ~10^3.5). But Graph 1 is for the house images, which §5 says are 512×512 ('the image has dimension 512 × 512'). The 200×200 image in §4 is a hypothetical example used for the order-of-magnitude argument and has no measured κ.",
-      "proposedFix": "... condition number κ ~ 10^11–10^13 on the paper's 512×512 house images; normalisation drops κ to ~10^3–10^5 (Graph 1).",
-      "resolution": null
-    },
-    {
-      "id": "c005",
-      "claim": "Empirical finding: the normalised linear method is \"almost indistinguishable\" from the optimal iterative gold-standard estimator at n ≥ 10 correspondences, while running ~20× faster (§7.3, §8).",
-      "location": "frontmatter sources.notes",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "algorithm is almost indistinguishable from the opti-",
-      "sourceLocator": "§7.3 Graph 4 discussion (PDF p.8); §8",
-      "sourceId": "hartley1997-eight-point",
-      "quoteVerified": true,
-      "note": "'Almost indistinguishable' is the Graph 4 result: reconstruction error against added noise on the calibration-jig images, with 128 points. It is not tied to any n ≥ 10 threshold. Graph 3 (epipolar error against N) starts at 9 points, and the paper says only the optimal algorithm performed well at 8 points. No source states an n ≥ 10 threshold. The ~20× speed-up is from §8 and does match.",
-      "proposedFix": "Empirical finding: in reconstruction error against noise, the normalised linear method is \"almost indistinguishable\" from the optimal iterative algorithm (§7.3, Graph 4), while running about 20× faster (§8).",
-      "resolution": null
-    },
-    {
-      "id": "c006",
-      "claim": "The same normalisation argument applies to the homography DLT.",
-      "location": "frontmatter sources.notes",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Neither cached source discusses homographies. The claim is plausible but no source supports it.",
-      "proposedFix": "Cite a source that covers homography DLT normalisation (e.g. a homography/DLT reference), or remove the sentence.",
-      "resolution": null
-    },
-    {
-      "id": "c009",
-      "claim": "The normalised linear method is the standard initialisation for any geometric refinement (Sampson, gold-standard) and the natural non-minimal solver inside RANSAC.",
-      "location": "# Goal",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Neither cached source mentions Sampson error, a gold-standard refinement initialised from the linear estimate, or RANSAC. Hartley's experiments remove outliers with LMedS techniques, not RANSAC.",
-      "proposedFix": "Cite Hartley-Zisserman (MVG) via sources.references for this practice claim, or soften it to the page's own practitioner guidance.",
-      "resolution": null
-    },
-    {
-      "id": "c010",
-      "claim": "A_i = [u_i u'_i, u_i v'_i, u_i, v_i u'_i, v_i v'_i, v_i, u'_i, v'_i, 1], and f is the row-major vectorisation of F.",
-      "location": "# Algorithm, design-matrix row equation",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "f21 + uf31 + vu",
-      "sourceLocator": "§2 'Linear solution for the fundamental matrix' (PDF p.2)",
-      "sourceId": "hartley1997-eight-point",
-      "quoteVerified": true,
-      "note": "The PDF gives uu'f11 + uv'f21 + uf31 + vu'f12 + vv'f22 + vf32 + u'f13 + v'f23 + f33 = 0. So the row (uu', uv', u, vu', vv', v, u', v', 1) pairs with f in column-major order (f11, f21, f31, f12, ...). Check: u'^T F u = Σ_jk x'_j F_jk x_k, so the coefficient of F_12 is u'v. The page's row paired with a row-major f gives coefficient uv' for F_12, which means it encodes u^T F u' = 0, i.e. it recovers F^T, not F.",
-      "proposedFix": "Either say 'f is the column-major vectorisation of F (f = (F11, F21, F31, F12, ...))', or keep row-major f and use A_i = [u'_i u_i, u'_i v_i, u'_i, v'_i u_i, v'_i v_i, v'_i, u_i, v_i, 1].",
-      "resolution": null
-    },
-    {
-      "id": "c011",
-      "claim": "The unconditioned system has entries spanning 1 to ~10^8 on typical ~1000-pixel images",
-      "location": "# Algorithm, paragraph after the row equation",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "will contain entries ranging between 108 and 1",
-      "sourceLocator": "§4 Condition Number (PDF p.4)",
-      "sourceId": "hartley1997-eight-point",
-      "quoteVerified": true,
-      "note": "The paper's 10^8-to-1 range is for the entries of A^T A, worked out for a 200×200 image with typical point (100,100,1). The rows of A then span 10^4 to 1. For a ~1000-pixel image, with coordinates ~10^2.5–10^3, A^T A entries reach ~10^11–10^12. The page has both the image size and which matrix the range applies to wrong.",
-      "proposedFix": "On a 200×200 image (typical point (100, 100, 1)), rows of A span 1 to 10^4 and A^T A spans 1 to 10^8 (§4); measured κ(A^T A) on the 512×512 house images is ~10^11–10^13 (Graph 1).",
-      "resolution": null
-    },
-    {
-      "id": "c021",
-      "claim": "The algorithm contains exactly one nonlinear operation — two SVDs — and no iteration.",
-      "location": "# Algorithm, paragraph after the algorithm box",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The sentence contradicts itself: one operation, yet two SVDs. The sources support 'linear, no iteration' (§1: 'it is linear, hence fast'), but not the 'exactly one nonlinear operation' count.",
-      "proposedFix": "The algorithm is two SVDs (one for the linear solve, one for rank-2 truncation) and no iteration.",
-      "resolution": null
-    },
-    {
-      "id": "c022",
-      "claim": "Empirically the result is \"almost indistinguishable\" from the iterative gold-standard estimator at n ≥ 10 correspondences (§8 of the paper)",
-      "location": "# Algorithm, paragraph after the algorithm box",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "algorithm is almost indistinguishable from the opti-",
-      "sourceLocator": "§7.3, Graph 4 discussion (PDF p.8)",
-      "sourceId": "hartley1997-eight-point",
-      "quoteVerified": true,
-      "note": "The quote comes from §7.3 (Graph 4, reconstruction error against noise, calibration jig), not §8. No n ≥ 10 threshold appears anywhere. §8 says the method 'performs almost as well as the best iterative algorithms'.",
-      "proposedFix": "Empirically the result is \"almost indistinguishable\" from the optimal iterative algorithm in reconstruction error against noise (§7.3, Graph 4), and it runs about 20× faster (§8).",
-      "resolution": null
     },
     {
       "id": "c025",
-      "claim": "Rust fundamental_matrix(): row [p.x*q.x, p.x*q.y, p.x, p.y*q.x, p.y*q.y, p.y, q.x, q.y, 1] (p from image 1, q from image 2), f0 reshaped row-major via Matrix3::new, then t2.transpose() * f_hat * t1",
-      "location": "# Implementation, fn fundamental_matrix",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "f21 + uf31 + vu",
+      "claim": "Rust fundamental_matrix(): row [q.x*p.x, q.x*p.y, q.x, q.y*p.x, q.y*p.y, q.y, p.x, p.y, 1] (p image 1, q image 2), f0 reshaped row-major via Matrix3::new, then t2.transpose() * f_hat * t1",
+      "sourceQuote": "Set F = T",
       "sourceLocator": "§2 (PDF p.2); §3 step 3 (PDF p.3)",
       "sourceId": "hartley1997-eight-point",
       "quoteVerified": true,
-      "note": "Traced by hand: with this row, the constraint is Σ_jk x_j M_jk x'_k = x^T M x' (x = p, x' = q), where M is the row-major reshape built by Matrix3::new (row-major arguments). So M satisfies û^T M û' = 0, which makes M = F̂^T. The code then returns T'^T F̂^T T. The correct result is F = T'^T F̂ T = T'^T M^T T. These differ except in special cases, so the snippet returns a wrong matrix: neither F nor F^T in general. The same column-major/row-major mix-up as c010.",
-      "proposedFix": "Build the row as [q.x*p.x, q.x*p.y, q.x, q.y*p.x, q.y*p.y, q.y, p.x, p.y, 1.0] (u'u, u'v, u', v'u, v'v, v', u, v, 1) to match the row-major reshape, so that F = t2^T * f_hat * t1 is correct.",
-      "resolution": null
+      "note": "Re-traced by hand. With x = p̂ and x' = q̂, the row entry a_jk = x'_j x_k. With Matrix3::new taking row-major arguments, the constraint Σ M_jk x'_j x_k = x'^T M x = 0, so M = F̂ in normalised coordinates. The code returns t2^T F̂ t1 = T'^T F̂ T, the §3 step 3 denormalisation. Correct."
     },
     {
       "id": "c026",
-      "claim": "let svd_a = a.svd(false, true); let f0 = v_t.row(v_t.nrows() - 1); — 'smallest right singular vector of A' for n ≥ 8 correspondences",
-      "location": "# Implementation, fn fundamental_matrix, linear DLT block",
-      "verdict": "mismatch",
-      "category": "code",
+      "claim": "DMatrix::zeros(n.max(9), 9) zero-padded; a.svd(false, true); f0 = v_t.row(v_t.nrows() - 1)",
       "sourceQuote": "problem is the unit eigenvector of A",
       "sourceLocator": "§2 'Linear solution' (PDF p.2)",
       "sourceId": "hartley1997-eight-point",
       "quoteVerified": true,
-      "note": "nalgebra's svd() is a thin SVD: v_t has min(n, 9) rows. At the page's stated minimum, n = 8, v_t is 8×9 and its last row is the singular vector of the smallest nonzero singular value, not the null vector the paper's least eigenvector of the 9×9 A^T A requires. So the snippet is wrong at exactly n = 8. For n ≥ 9 it is correct, assuming the descending singular-value order that nalgebra's SVD::new (≥ 0.32) gives. This judgement comes from the nalgebra API, not from a cached source.",
-      "proposedFix": "Pad A with zero rows to at least 9×9 before the SVD, or take the least eigenvector of A^T A (9×9 symmetric eigen-decomposition), so that n = 8 works.",
-      "resolution": null
-    },
+      "note": "Re-traced. Zero rows leave A^T A, and therefore the least eigenvector, unchanged. With at least 9 rows, the thin SVD's v_t is 9×9. At n = 8 the 9th singular value is 0 and its vector is the null vector, which is the last row once singular values are sorted descending (nalgebra SVD::new sorts them). Correct."
+    }
+  ],
+  "findings": [
     {
       "id": "c031",
-      "claim": "but not in the geometric (Sampson or gold-standard) error. For calibration-grade accuracy, follow with Levenberg-Marquardt minimisation of the Sampson error using the normalised linear estimate as the initial guess.",
+      "claim": "Truncation gives the closest rank-2 matrix in Frobenius norm but not in the geometric (Sampson or gold-standard) error. Following with a geometric refinement started from the linear estimate is practitioner guidance, not a claim of the paper.",
       "location": "# Remarks, Rank-2 enforcement is Frobenius-optimal",
       "verdict": "not-in-source",
       "category": "other",
@@ -408,55 +345,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Neither cached source mentions Sampson error or Levenberg-Marquardt refinement. Hartley's 'Optimal algorithm' minimises point displacement, and the paper does not say it is initialised from the normalised estimate.",
-      "proposedFix": "Cite Hartley-Zisserman (MVG ch. 11) in sources.references for the refinement recommendation, or remove it.",
-      "resolution": null
-    },
-    {
-      "id": "c034",
-      "claim": "The §5 insight is that the entries of F multiplied by the largest point coordinates correspond to the smallest singular values of A^T A — exactly the entries most corrupted by the rank-2 SVD truncation when A^T A is ill-conditioned.",
-      "location": "# Remarks, Why normalisation is non-optional",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "ject to the largest relative perturbation when",
-      "sourceLocator": "§5 Effect of Scaling in Stage 2 (PDF p.4-5)",
-      "sourceId": "hartley1997-eight-point",
-      "quoteVerified": true,
-      "note": "§5 says that with un-normalised coordinates the entries of F multiplied by the largest coordinates of u (when computing the epipolar line Fu) are the smallest in magnitude, and so suffer the largest relative perturbation when the singularity constraint is enforced. It draws no link to the singular values of A^T A. §5 is about stage 2 (constraint enforcement) and is separate from the §4 conditioning argument. The page mixes the two.",
-      "proposedFix": "The §5 insight: without normalisation, the entries of F that multiply the largest point coordinates in the epipolar line Fu are the smallest in magnitude, so the rank-2 truncation perturbs them most in relative terms, and they are exactly the entries that matter most.",
-      "resolution": null
-    },
-    {
-      "id": "c035",
-      "claim": "minimal estimation of F uses 7 points and a cubic polynomial root-finding step",
-      "location": "# Remarks, RANSAC role",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No cached source describes the 7-point / cubic solver.",
-      "proposedFix": "Add a source for the 7-point algorithm (e.g. Hartley-Zisserman §11.1.2) to sources.references, or drop the detail.",
-      "resolution": null
-    },
-    {
-      "id": "c037",
-      "claim": "5 points for the essential matrix ... (Nistér 2004)",
-      "location": "# Remarks, RANSAC role; # References item 5",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Nistér 2004 is in the body reference list but not in frontmatter sources, and no cached source supports the attribution.",
-      "proposedFix": "Register the Nistér 2004 paper and add it to sources.references, or drop the attribution.",
+      "note": "The refinement advice is now explicitly labelled as practitioner guidance, which is acceptable. 'Sampson' error still appears in no cached source; §5's criticism that Frobenius truncation 'treats all entries of the matrix equally' is the closest support.",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c038",
-      "claim": "Inside RANSAC, use the 7-point or 5-point as the per-hypothesis sampler, and use the normalised 8-point as the non-minimal refinement step on the consensus set.",
+      "claim": "As practitioner guidance (not from the paper), a minimal solver can sample hypotheses inside RANSAC and the normalised 8-point can serve as the non-minimal step on the consensus set.",
       "location": "# Remarks, RANSAC role",
       "verdict": "not-in-source",
       "category": "other",
@@ -464,13 +359,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No cached source discusses RANSAC usage.",
-      "proposedFix": "Present it as practitioner guidance with a citation (e.g. MVG), or remove it.",
+      "note": "Labelled as practitioner guidance; acceptable.",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c040",
-      "claim": "the correct model is a homography, not a fundamental matrix. Detect this case via a homography-vs-F inlier ratio test before committing to the fundamental-matrix model.",
+      "claim": "the scene is better described by a homography (practitioner guidance; not from the cited sources); checking for this before committing to the fundamental-matrix model is practitioner guidance.",
       "location": "# Remarks, Planar-scene degeneracy",
       "verdict": "not-in-source",
       "category": "other",
@@ -478,36 +373,8 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Neither source discusses homographies or model-selection tests.",
-      "proposedFix": "Cite a model-selection source (e.g. Torr's GRIC / MVG), or present it as uncited practice.",
-      "resolution": null
-    },
-    {
-      "id": "c041",
-      "claim": "Same recipe for the homography DLT: pre-condition both point sets with T and T', run the linear solve in normalised coordinates, then denormalise via H = T'^{-1} Ĥ T. (Also: 'The same normalisation transform T is reused for the homography DLT' in # Implementation.)",
-      "location": "# Remarks, Same recipe for the homography DLT; # Implementation closing paragraph",
-      "verdict": "not-in-source",
-      "category": "equation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The algebra is correct: Ĥ T u ~ T' u' gives H = T'^{-1} Ĥ T. But neither cached source covers homographies.",
-      "proposedFix": "Cite a homography-normalisation source (e.g. MVG §4.4) in sources.references, or point to the Homography page without stating it as a result of this paper.",
-      "resolution": null
-    },
-    {
-      "id": "c042",
-      "claim": "APAP (Zaragoza 2013) reuses this preconditioning before the Moving-DLT weights are applied",
-      "location": "# Remarks, Same recipe for the homography DLT",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "APAP is not among this page's sources or related sources.",
-      "proposedFix": "Add the APAP paper to sources.references, or remove the sentence.",
+      "note": "Fixed: the claim is now explicitly labelled as practitioner guidance outside the cited sources, which is acceptable. Style only: 'practitioner guidance' appears twice in one sentence.",
+      "proposedFix": null,
       "resolution": null
     },
     {
@@ -525,27 +392,6 @@
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "At the minimum n = 8, the paper's experiments show the normalised 8-point algorithm performing poorly ('off the graph'); only the optimal iterative algorithm did well with 8 points. The page advertises n ≥ 8 throughout and claims near-optimality without saying that the minimal case is unreliable.",
-      "location": "# Algorithm paragraph after the algorithm box, or # Remarks",
-      "sourceQuote": "mal algorithm performed well with 8 points (1.2 pixels",
-      "sourceLocator": "§7.3 Graph 3 discussion (PDF p.7)",
-      "sourceId": "hartley1997-eight-point",
-      "proposedFix": "Add: 'With exactly 8 points the normalised method is unreliable in Hartley's experiments (Graph 3 starts at 9 points); its accuracy approaches the optimal method as n grows.'",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "The page names only the planar degeneracy. Longuet-Higgins also lists ≥4 collinear points, six points on a regular hexagon, and eight points on the vertices of a cube as degenerate configurations, where the linear equations become non-independent.",
-      "location": "# Remarks, Planar-scene degeneracy",
-      "sourceQuote": "as many as four of the points lie in a straight line, or if as many as",
-      "sourceLocator": "Longuet-Higgins 1981, p.134",
-      "sourceId": "longuet-higgins1981-eight-point",
-      "proposedFix": "Extend the degeneracy remark: the linear system is also degenerate when ≥4 points are collinear or the points form special configurations (Longuet-Higgins 1981).",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 3, first pass"
+  "omissions": [],
+  "runNote": "batch 3, after fixes (targeted re-verification)"
 }

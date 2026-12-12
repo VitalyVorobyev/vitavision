@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "39eb852b1646a379a22dc4e423aa533d2903bb1642bfb040a7de344c5f6a0c82",
+  "pageHash": "f2a50d7045523eb1b2a59b0557b832ba46045848058b37e52811941d8e1b8bd0",
   "sources": [
     {
       "id": "wang2025-vggt",
@@ -113,10 +113,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 55,
+    "match": 68,
     "derived": 1,
-    "mismatch": 12,
-    "not-in-source": 2,
+    "mismatch": 1,
+    "not-in-source": 0,
     "unverifiable": 1
   },
   "matches": [
@@ -166,6 +166,14 @@
       "sourceQuote": "tracks directly but instead features Ti",
       "sourceLocator": "§3.1 Problem definition",
       "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "DUSt3R and MASt3R require a pairwise forward pass over a graph of image pairs (all pairs or retrieved pairs) followed by a global alignment step",
+      "sourceQuote": "off-the-shelf image retrieval methods, or we pass all pairs",
+      "sourceLocator": "DUSt3R §3.4 Global Alignment, Pairwise graph",
+      "sourceId": "wang2023-dust3r",
       "quoteVerified": true
     },
     {
@@ -233,10 +241,26 @@
       "quoteVerified": true
     },
     {
+      "id": "c016",
+      "claim": "the alternating pattern ... was cheaper in runtime than a cross-attention variant at equal parameter count (§4.5)",
+      "sourceQuote": "increasing the runtime, particularly as the number of input",
+      "sourceLocator": "§4.5 Feature Backbone ablation",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
       "id": "c017",
       "claim": "Each image I_i is patchified by ... DINOv2 ... into K patch tokens",
       "sourceQuote": "through DINO [78]",
       "sourceLocator": "§3.2 Feature Backbone; §5 Patchifying",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "patchified by a pretrained DINOv2 encoder into K patch tokens; the AA attention layers follow DINOv2's ViT-L configuration (dim 1024, 16 heads, Appendix B)",
+      "sourceQuote": "dimension of 1024 and employs 16 heads",
+      "sourceLocator": "Appendix B Architecture",
       "sourceId": "wang2025-vggt",
       "quoteVerified": true
     },
@@ -281,6 +305,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c024",
+      "claim": "DPT upsampler (fed intermediate tokens from the 4th, 11th, 17th and 23rd blocks, Appendix B)",
+      "sourceQuote": "we feed the tokens from the 4-th, 11-th, 17-th, and",
+      "sourceLocator": "Appendix B Architecture",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
       "id": "c025",
       "claim": "Tracking head. A CoTracker2 architecture consumes T_i features, producing 2D point tracks and visibility logits",
       "sourceQuote": "we use the CoTracker2 architecture [57], which takes the",
@@ -293,6 +325,14 @@
       "claim": "P_i, D_i, and g_i are mathematically redundant — point maps can be derived from depth plus cameras via unprojection, and cameras are recoverable from point maps via PnP",
       "sourceQuote": "by solving the Perspective-n-Point (PnP) problem [35, 61]",
       "sourceLocator": "§3.1 Over-complete Predictions",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Yet training all heads jointly improves point-map accuracy (Table 6).",
+      "sourceQuote": "yields the highest accuracy in point map estimation on ETH3D",
+      "sourceLocator": "Table 6 caption, §4.5",
       "sourceId": "wang2025-vggt",
       "quoteVerified": true
     },
@@ -345,6 +385,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c034",
+      "claim": "L_track combines a norm of the 2D correspondence error with a BCE loss on visibility logits",
+      "sourceQuote": "\\|\\mathbf{y}_{j,i}-\\hat{\\mathbf{y}}_{j,i}\\|",
+      "sourceLocator": "§3.4 Training Losses (ar5iv LaTeX)",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
       "id": "c035",
       "claim": "with a BCE loss on visibility logits",
       "sourceQuote": "nary cross-entropy) to estimate whether a point is visible in",
@@ -373,6 +421,14 @@
       "claim": "QKNorm per attention layer and LayerScale initialized at 0.01 (Appendix B)",
       "sourceQuote": "erScale is initialized with 0.01",
       "sourceLocator": "Appendix B Architecture",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "removing the camera, depth or track loss raises ETH3D Overall from 0.709 to 0.834, 0.727 and 0.790 respectively; depth supervision contributes only marginally",
+      "sourceQuote": "0.920 0.534 0.727",
+      "sourceLocator": "Table 6, §4.5",
       "sourceId": "wang2025-vggt",
       "quoteVerified": true
     },
@@ -473,6 +529,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c053",
+      "claim": "on the 10-frame pose benchmark VGGT takes ~0.2 s versus ~7 s (DUSt3R) and ~9 s (MASt3R) with global alignment (Table 1); at 32 views DUSt3R takes >200 s (Fig. 3)",
+      "sourceQuote": "> 200s",
+      "sourceLocator": "Fig. 3 (PDF p.4), 32-views row, DUSt3R column; Table 1",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
       "id": "c054",
       "claim": "Adding an optional fast BA pass (VGGT+BA, total 1.8 s) achieves IMC AUC@10° 84.91% versus VGGSfMv2 76.82% (Appendix C, Table 10)",
       "sourceQuote": "VGGT + BA (ours) ✓ 66.37 75.16 84.91 1.8s",
@@ -505,6 +569,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c058",
+      "claim": "the over-parameterization (depth+camera and point maps are both predicted) empirically (Tables 3, 6) gives lower dense geometry error than reading the point-map head directly",
+      "sourceQuote": "Ours (Depth + Cam) 0.873 0.482 0.677",
+      "sourceLocator": "Table 3; Table 6",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
       "id": "c059",
       "claim": "Memory scales with frame count: 200-frame inference requires ~40.6 GB on an H100 (Table 9)",
       "sourceQuote": "Mem. (GB) 1.88 2.07 2.45 3.23 3.63 5.58 11.41 21.15 40.63",
@@ -526,6 +598,22 @@
       "sourceQuote": "the current model does not support fisheye",
       "sourceLocator": "§5 Limitations; §3.1",
       "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Performance drops under extreme input rotations, and the model fails under substantial non-rigid deformation (§5).",
+      "sourceQuote": "mance drops under conditions involving extreme input",
+      "sourceLocator": "§5 Limitations",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Subsequently surpassed ... by Depth Anything 3 (average +35.7% camera-pose accuracy and +23.6% geometric accuracy on DA3's visual-geometry benchmark)",
+      "sourceQuote": "surpassing prior SOTA VGGT by an average of 35.7% in camera pose accuracy and 23.6%",
+      "sourceLocator": "DA3 abstract; §7.1 Geometry estimation",
+      "sourceId": "lin2025-depth-anything-3",
       "quoteVerified": true
     },
     {
@@ -553,11 +641,27 @@
       "quoteVerified": true
     },
     {
+      "id": "c070",
+      "claim": "V. Leroy, Y. Cabon, J. Revaud. Grounding Image Matching in 3D with MASt3R. ECCV, 2024.",
+      "sourceQuote": "Grounding Image Matching in 3D with MASt3R",
+      "sourceLocator": "title page",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
       "id": "c071",
       "claim": "M. Oquab et al. DINOv2: Learning Robust Visual Features without Supervision. TMLR, 2024.",
       "sourceQuote": "Published in Transactions on Machine Learning Research (01/2024)",
       "sourceLocator": "page header",
       "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Predictions are expressed in this normalized, non-metric scale; metric scale must come from external information (§3.4).",
+      "sourceQuote": "we force it to learn the normalization we choose",
+      "sourceLocator": "§3.4 Ground Truth Coordinate Normalization",
+      "sourceId": "wang2025-vggt",
       "quoteVerified": true
     }
   ],
@@ -574,160 +678,6 @@
   ],
   "findings": [
     {
-      "id": "c007",
-      "claim": "DUSt3R and MASt3R require a separate pairwise forward pass for every image pair followed by an expensive global alignment step",
-      "location": "Motivation",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "off-the-shelf image retrieval methods, or we pass all pairs",
-      "sourceLocator": "DUSt3R §3.4 Global Alignment, Pairwise graph",
-      "sourceId": "wang2023-dust3r",
-      "quoteVerified": true,
-      "note": "Page says a forward pass for every image pair; DUSt3R builds a connectivity graph whose edges come either from image retrieval or from all pairs, so not necessarily every pair. Pairwise inference plus global alignment is correct.",
-      "proposedFix": "\"... require a pairwise forward pass over a graph of image pairs (all pairs or retrieved pairs), followed by ...\"",
-      "resolution": null
-    },
-    {
-      "id": "c016",
-      "claim": "[the alternating pattern] scales sub-quadratically with frame count compared to full all-pairs cross-attention",
-      "location": "Architecture > Blocks",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "attention can be highly memory-intensive",
-      "sourceLocator": "Appendix C Runtime and Memory",
-      "sourceId": "wang2025-vggt",
-      "quoteVerified": true,
-      "note": "The source makes no sub-quadratic claim. Global self-attention attends over all N·K tokens, so its cost is quadratic in N. The source warns that global self-attention is memory-intensive with many tokens. It says only that the cross-attention variant increases runtime more as the frame count grows (§4.5). Table 9 runtime grows superlinearly: 1.04 s, 3.12 s and 8.75 s at 50, 100 and 200 frames.",
-      "proposedFix": "Drop 'scales sub-quadratically'; say instead that it was cheaper than the cross-attention variant at equal parameter count (§4.5).",
-      "resolution": null
-    },
-    {
-      "id": "c018",
-      "claim": "a frozen DINOv2 ViT-L encoder (hidden dim 1024, 16 heads)",
-      "location": "Architecture > Blocks",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "dimension of 1024 and employs 16 heads",
-      "sourceLocator": "Appendix B Architecture",
-      "sourceId": "wang2025-vggt",
-      "quoteVerified": true,
-      "note": "The source gives 1024-dim/16-head for VGGT's own AA attention layers ('Following the ViT-L model used in DINOv2, each attention layer is configured with...'), not for the DINOv2 tokenizer. No source says the DINOv2 patchifier is frozen. The source does not name the DINOv2 variant used for tokenization.",
-      "proposedFix": "\"... patchified by a pretrained DINOv2 [78] into K tokens; the AA attention layers follow DINOv2's ViT-L configuration (dim 1024, 16 heads).\" Remove 'frozen'.",
-      "resolution": null
-    },
-    {
-      "id": "c024",
-      "claim": "DPT upsampler (fed intermediate tokens from DINOv2 blocks 4, 11, 17, and 23)",
-      "location": "Architecture > Dense head",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "we feed the tokens from the 4-th, 11-th, 17-th, and",
-      "sourceLocator": "Appendix B Architecture",
-      "sourceId": "wang2025-vggt",
-      "quoteVerified": true,
-      "note": "The block indices match. The paragraph opens with 'VGGT consists of 24 attention blocks', and §3.3 says the DPT consumes the AA transformer's output image tokens. The indexed blocks are therefore most plausibly VGGT's AA blocks, not DINOv2 blocks. The source sentence follows a mention of DINOv2 tokenization, so there is some ambiguity.",
-      "proposedFix": "\"fed intermediate tokens from blocks 4, 11, 17 and 23 of the AA transformer\"",
-      "resolution": null
-    },
-    {
-      "id": "c027",
-      "claim": "Yet training all heads jointly improves each one.",
-      "location": "Architecture, over-parameterization paragraph",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "yields the highest accuracy in point map estimation on ETH3D",
-      "sourceLocator": "Table 6 caption, §4.5",
-      "sourceId": "wang2025-vggt",
-      "quoteVerified": true,
-      "note": "The source's multi-task ablation measures only point-map accuracy and reports that depth estimation 'contributes only marginal improvements'. Nothing shows that joint training improves each head (camera, depth, track).",
-      "proposedFix": "\"Yet training all heads jointly improves point-map accuracy (Table 6).\"",
-      "resolution": null
-    },
-    {
-      "id": "c034",
-      "claim": "L_track combines an ℓ2 loss on 2D correspondences",
-      "location": "Architecture > Training, definition block",
-      "verdict": "not-in-source",
-      "category": "equation",
-      "sourceQuote": null,
-      "sourceLocator": "§3.4 Training Losses",
-      "sourceId": "wang2025-vggt",
-      "quoteVerified": null,
-      "note": "The source writes L_track = Σ_j Σ_i ∥y_{j,i} − ŷ_{j,i}∥, an unsquared norm with no subscript (ar5iv LaTeX \\|\\mathbf{y}_{j,i}-\\hat{\\mathbf{y}}_{j,i}\\|). It does not call it ℓ2. Readers may take 'ℓ2 loss' to mean a squared error.",
-      "proposedFix": "\"a norm of the 2D correspondence error Σ_j Σ_i ∥y_{j,i} − ŷ_{j,i}∥\"",
-      "resolution": null
-    },
-    {
-      "id": "c039",
-      "claim": "The multi-task ablation (Table 6, §4.5) shows that removing any single loss degrades point-map quality by 0.08–0.12 ETH3D Chamfer units.",
-      "location": "Architecture > Training",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "0.920 0.534 0.727",
-      "sourceLocator": "Table 6, §4.5",
-      "sourceId": "wang2025-vggt",
-      "quoteVerified": true,
-      "note": "Table 6 Overall: full 0.709; without L_camera 0.834 (+0.125); without L_depth 0.727 (+0.018); without L_track 0.790 (+0.081). So the range is 0.02–0.125, not 0.08–0.12. Only camera, depth and track losses are ablated, never L_pmap, so the ablation does not cover 'any single loss'.",
-      "proposedFix": "\"removing the camera, depth or track loss raises ETH3D Overall from 0.709 to 0.834, 0.727 and 0.790 respectively; depth supervision contributes only marginally\"",
-      "resolution": null
-    },
-    {
-      "id": "c053",
-      "claim": "— far faster than DUSt3R (~7 s) or MASt3R (~9 s) which still require global alignment after pairwise passes",
-      "location": "Assessment > Strengths",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "CO3Dv2 [88] with 10 random frames",
-      "sourceLocator": "Table 1 caption",
-      "sourceId": "wang2025-vggt",
-      "quoteVerified": true,
-      "note": "The ~7 s and ~9 s timings come from Table 1, measured on 10 frames, where VGGT takes ~0.2 s. The page sets them beside VGGT's 50–200-frame times: at 200 frames VGGT takes 8.75 s, which is not 'far faster' than 7 s. The conditions do not match. The source's many-view comparison is Fig. 3: at 32 views, DUSt3R takes >200 s versus VGGT <0.6 s, and DUSt3R runs out of memory beyond 32 frames.",
-      "proposedFix": "\"— on the 10-frame pose benchmark VGGT takes ~0.2 s versus ~7 s (DUSt3R) and ~9 s (MASt3R) with global alignment; at 32 views DUSt3R takes >200 s (Fig. 3)\"",
-      "resolution": null
-    },
-    {
-      "id": "c058",
-      "claim": "the over-parameterization (depth+camera and point maps are both predicted) provably reduces dense geometry error relative to predicting point maps alone",
-      "location": "Assessment > Novelty",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "during inference, it is observed",
-      "sourceLocator": "§3.1 Over-complete Predictions; Table 3",
-      "sourceId": "wang2025-vggt",
-      "quoteVerified": true,
-      "note": "The source reports an empirical observation, not a proof. Table 3 compares two heads of the same jointly trained model, not that model against a point-map-only model.",
-      "proposedFix": "Replace 'provably' with 'empirically (Table 3, Table 6)' and say 'than reading the point-map head directly'.",
-      "resolution": null
-    },
-    {
-      "id": "c062",
-      "claim": "Performance degrades under extreme viewpoint changes or large non-rigid deformations",
-      "location": "Assessment > Limitations",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "mance drops under conditions involving extreme input",
-      "sourceLocator": "§5 Limitations",
-      "sourceId": "wang2025-vggt",
-      "quoteVerified": true,
-      "note": "The source says 'extreme input rotations', not viewpoint changes, and says the model 'fails' under substantial non-rigid deformation. 'Extreme viewpoint changes' is a different condition.",
-      "proposedFix": "\"Performance drops under extreme input rotations, and the model fails under substantial non-rigid deformation (§5).\"",
-      "resolution": null
-    },
-    {
-      "id": "c063",
-      "claim": "the model was trained on standard perspective images with bounded baseline angles",
-      "location": "Assessment > Limitations",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "wang2025-vggt",
-      "quoteVerified": null,
-      "note": "No source mentions bounded baseline angles. The source gives only the dataset list and the 2–24 frames-per-scene sampling.",
-      "proposedFix": "Remove the clause.",
-      "resolution": null
-    },
-    {
       "id": "c064",
       "claim": "license / weights_license: VGGT License v1 (non-commercial research); all code and weights are distributed under the VGGT License v1 for non-commercial research use only; prohibits commercial deployment",
       "location": "frontmatter implementations; Implementations; Assessment > Limitations",
@@ -742,22 +692,8 @@
       "resolution": null
     },
     {
-      "id": "c065",
-      "claim": "Subsequently surpassed on the any-view 3D geometry benchmark by Depth Anything 3 (approximately +44% pose improvement and +25% geometry improvement per post-publication benchmarking)",
-      "location": "Assessment > Limitations",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "surpassing prior SOTA VGGT by an average of 35.7% in camera pose accuracy and 23.6%",
-      "sourceLocator": "DA3 abstract; §7.1 Geometry estimation",
-      "sourceId": "lin2025-depth-anything-3",
-      "quoteVerified": true,
-      "note": "The DA3 source (arXiv v1) gives 35.7% for pose and 23.6% for geometry in the abstract, and 25.1% for geometry in §7.1. No 44% figure appears. DA3-Giant does not win everywhere: VGGT scores higher on DTU Auc30 (99.8 vs 99.4) and on DTU CD with pose (1.44 vs 1.85).",
-      "proposedFix": "\"(average +35.7% camera-pose accuracy and +23.6% geometric accuracy on DA3's visual-geometry benchmark)\"",
-      "resolution": null
-    },
-    {
       "id": "c067",
-      "claim": "relation generalized_by depth-anything-3 (confidence medium); caution: \"DA3 surpasses VGGT on the any-view benchmark (+44% pose, +25% geometry) and adds pose-conditioned input; VGGT remains a strong, widely-used feed-forward baseline.\"",
+      "claim": "relation generalized_by depth-anything-3 (confidence medium); caution: \"DA3 surpasses VGGT on the any-view benchmark (+35.7% pose, +23.6% geometry) and adds pose-conditioned input; VGGT remains a strong, widely-used feed-forward baseline.\"",
       "location": "frontmatter relations[0]",
       "verdict": "mismatch",
       "category": "relation",
@@ -765,36 +701,11 @@
       "sourceLocator": "DA3 §7.1 Baselines",
       "sourceId": "lin2025-depth-anything-3",
       "quoteVerified": true,
-      "note": "Both papers address the same problem (feed-forward any-view pose and geometry). DA3 adds optional pose-conditioned input (§ 'Camera condition injection': 'handle both posed and unposed inputs'). DA3 calls itself 'similar to VGGT, but adopts a new architecture and a different camera representation'. Under Rule A, generalized_by requires B to recover everything A does plus more. DA3 drops VGGT's point-track output and point-map head (single depth-ray target, no tracking head), and does not beat VGGT on every metric (DTU Auc30, DTU CD w/ pose). The type is therefore at best borderline; compared_with (peer practitioner choice, newer and usually stronger) fits the sources better. The caution's numbers are also wrong: the source gives +35.7% pose and +23.6% geometry (or 25.1% in §7.1), not +44%/+25%.",
-      "proposedFix": "Change type to compared_with (medium) or keep generalized_by/medium with a caution noting DA3 has no tracking output. In either case correct the caution to \"+35.7% pose, +23.6% geometry on DA3's benchmark\".",
-      "resolution": null
-    },
-    {
-      "id": "c070",
-      "claim": "V. Leroy, Y. Cabon, J. Revaud. MASt3R: Grounding Image Matching in 3D with MASt3R. 2024.",
-      "location": "References 3",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "Grounding Image Matching in 3D with MASt3R",
-      "sourceLocator": "title page",
-      "sourceId": "leroy2024-mast3r",
-      "quoteVerified": true,
-      "note": "The title in the source is 'Grounding Image Matching in 3D with MASt3R', without the 'MASt3R:' prefix. The index venue is ECCV 2024, which the reference omits. The authors match. Minor.",
-      "proposedFix": "\"V. Leroy, Y. Cabon, J. Revaud. *Grounding Image Matching in 3D with MASt3R.* ECCV, 2024.\"",
+      "note": "The caution numbers now match the DA3 abstract ('surpassing prior SOTA VGGT by an average of 35.7% in camera pose accuracy and 23.6% in geometric accuracy'). Pose-conditioned input is confirmed by DA3 'Camera condition injection'. The type is still contested. DA3 calls itself 'similar to VGGT, but adopts a new architecture and a different camera representation', has no point-track output, and does not win everywhere: VGGT is ahead on DTU Auc30 (99.8 vs 99.4) and DTU CD w/ pose (1.44 vs 1.85). Rule A's 'recovers everything A recovers' therefore fails; compared_with fits better.",
+      "proposedFix": "Change type to compared_with (confidence medium) and keep the corrected caution; or keep generalized_by/medium and add 'no point-track output' to the caution.",
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "VGGT's outputs are in the normalized frame the network learns from training: first-camera frame, scaled by the mean distance of the 3D points. Cameras, depth and point maps are therefore up to an unknown global scale, not metric. The page describes the GT normalization but never says the predictions are scale-ambiguous.",
-      "location": "Architecture > Training (normalization paragraph) or Limitations",
-      "sourceQuote": "we force it to learn the normalization we choose",
-      "sourceLocator": "§3.4 Ground Truth Coordinate Normalization",
-      "sourceId": "wang2025-vggt",
-      "proposedFix": "Add: \"Predictions are therefore expressed in this normalized, non-metric scale; metric scale must come from external information.\"",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 3, first pass"
+  "omissions": [],
+  "runNote": "batch 3, after fixes (targeted re-verification)"
 }

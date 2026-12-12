@@ -28,11 +28,11 @@ relations:
   - type: compared_with
     target: focalclick
     confidence: medium
-    caution: "Opposite design points — SAM is a heavy promptable foundation model with zero-shot generalisation but no preexisting-mask refinement; FocalClick is a small specialised network with native mask correction but no zero-shot."
+    caution: "Opposite design points: SAM is a heavy promptable foundation model, zero-shot but no preexisting-mask refinement; FocalClick is small and specialised, with native mask correction but no zero-shot."
   - type: extended_by
     target: mobilesam
     confidence: high
-    caution: "MobileSAM is a lightweight derivative — distils SAM v1's ViT-H image encoder into a 5.78M-param TinyViT (~56× faster) while keeping SAM's prompt encoder + decoder frozen; MobileSAMv2 adds an object-aware prompt sampler for Segment-Everything."
+    caution: "MobileSAM is a lightweight derivative: distils SAM v1's ViT-H encoder into a 5.78M-param TinyViT (~56× faster), keeping SAM's prompt encoder + decoder frozen; MobileSAMv2 adds an object-aware sampler."
 sources:
   primary: kirillov2023-sam
   references:

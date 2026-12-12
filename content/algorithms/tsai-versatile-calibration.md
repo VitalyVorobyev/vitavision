@@ -15,7 +15,7 @@ relations:
   - type: feeds_into
     target: tsai-lenz-handeye
     confidence: high
-    caution: "Tsai 1987's per-station extrinsics are the canonical input format for the Tsai-Lenz hand-eye AX = XB solver."
+    caution: "Tsai–Lenz takes each station's camera pose from Tsai's RAC extrinsic calibration, the first method of its calibration trio; the AX = XB solver itself accepts poses from any source."
 prerequisites: [pinhole-camera-model, camera-distortion-models, bundle-adjustment]
 failureModes: []
 sources:

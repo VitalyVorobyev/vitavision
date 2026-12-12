@@ -40,7 +40,6 @@ The RANSAC family is alive in three forms, each a different point in the design-
 | **Degeneracy handling** | not bundled | DEGENSAC for fundamental matrix | inherited from underlying solver |
 | **Best for** | foundational baseline; teaching; problems with clean $\varepsilon$ tune | speed-critical pipelines; fundamental-matrix with planar degeneracy | scenes with unknown or scene-varying noise scale; geometric accuracy on real data |
 
-For the per-pair tradeoff between USAC and MAGSAC, see the [`When to choose USAC over MAGSAC`](/atlas/raguram-usac#when-to-choose-usac-over-magsac) section on the USAC page (hosted there per the older + broader-scope tiebreaker).
 
 # Mathematical Description
 
@@ -115,7 +114,7 @@ The three methods that anchor the design space have dedicated algorithm pages:
 - [`raguram-usac`](/atlas/raguram-usac) — the unifying engineering framework: PROSAC sampler, SPRT verifier, Lo-RANSAC inner loop, DEGENSAC degeneracy module, fixed scalar threshold $\varepsilon$. PAMI, 2013.
 - [`barath-magsac`](/atlas/barath-magsac) — sigma-consensus: marginalises the inlier threshold over a noise-scale prior, IRLS-refits the model on per-point marginal-likelihood weights. CVPR, 2019.
 
-The decision table at the top of this page summarises their per-axis choices; the per-pair tradeoff is captured in [`raguram-usac#when-to-choose-usac-over-magsac`](/atlas/raguram-usac#when-to-choose-usac-over-magsac).
+The decision table at the top of this page summarises their per-axis choices.
 
 # References
 

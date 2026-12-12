@@ -12,7 +12,8 @@ failureModes: []
 relations:
   - type: compared_with
     target: ocpad
-    confidence: high
+    confidence: medium
+    caution: "GP enhancement post-processes another detector's partial board (paper uses Geiger 2012); OCPAD is a full occlusion-tolerant detector. Hillen cites OCPAD but does not benchmark it."
 sources:
   primary: hillen2023-enhanced
   references:

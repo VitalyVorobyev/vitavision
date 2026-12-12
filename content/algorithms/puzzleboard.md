@@ -138,7 +138,6 @@ The response kernel is arithmetic-only per pixel; the decoder is two modular ope
 - Error tolerance: for a sufficiently large visible board, up to about $40\%$ ($401$ of $1002$) of the bits after majority voting may be wrong and the position still decodes; the raw per-edge error rate can be higher. The minimum Hamming distance at a wrong position is $804$ of $1002$ bits.
 - Minimum resolution: decoding succeeds at roughly $5$ pixels per checkerboard edge at full reliability, and recovers under error correction at $3.3$ pixels per edge — well below the $\geq 25$ px per edge typically needed to read the ArUco markers of a ChArUco board.
 - Backward compatibility: checkerboard detectors that are not disturbed by the edge circles still locate the corners on a PuzzleBoard, and the PuzzleBoard detector also works on plain checkerboards (without position decoding).
-- ChESS is a corner detector of the kind §4.1 says can be applied to PuzzleBoards in place of the Hessian step; the decoder's step 5 then needs corner orientation, which ChESS would have to supply. It does no grid recovery or position decoding. See [When to choose ChESS over PuzzleBoard](/atlas/chess-corners#when-to-choose-chess-over-puzzleboard).
 
 # References
 

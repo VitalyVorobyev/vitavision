@@ -16,26 +16,24 @@ relations:
   - type: extended_by
     target: deit
     confidence: high
-    caution: "DeiT is architecturally identical to ViT-B; it extends the training recipe (ImageNet-1k only) and adds the distillation token. ViT + large-scale pretraining still reaches higher absolute accuracy."
+    caution: "DeiT-B is architecturally identical to ViT-B; DeiT changes the training recipe (ImageNet-1k only) and adds a distillation token. JFT-pretrained ViT-H still reaches higher accuracy."
   - type: feeds_into
     target: clip
     confidence: high
   - type: feeds_into
     target: sam
     confidence: high
-  - type: feeds_into
-    target: mobilesam
-    confidence: high
   - type: compared_with
     target: resnet
     confidence: high
-    caution: "ViT vs ResNet (BiT: GroupNorm and weight-standardised convolutions, not vanilla He et al.) is the headline classification comparison in the paper. Both coexist as production backbones — ResNet's conv inductive bias dominates in small-data regimes; ViT scales better with large pretraining (JFT-300M)."
+    caution: "The paper's baseline is ResNet (BiT: GroupNorm + standardised convs). ResNet wins on ImageNet-scale data; ViT wins with 14M-300M-image pretraining."
   - type: feeds_into
     target: dpt
     confidence: high
   - type: feeds_into
     target: segformer
-    confidence: high
+    confidence: medium
+    caution: "SegFormer's MiT encoder is 'partly inspired by ViT' (via PVT). It is hierarchical, has no positional encoding and uses overlapping patches, so it contains no plain ViT component."
 sources:
   primary: dosovitskiy2020-vit
   references:

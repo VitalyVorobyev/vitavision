@@ -19,6 +19,7 @@ relations:
   - type: compared_with
     target: chess-corners
     confidence: high
+    caution: "Peer choice only for chessboard vertex detection; ChESS responds exclusively to X-junctions and is not a general corner detector."
   - type: feeds_into
     target: orb
     confidence: medium
@@ -128,7 +129,7 @@ fn harris_response(img: &[f32], w: usize, h: usize, sigma: f32, k: f32) -> Vec<f
 | | Harris | Shi-Tomasi |
 |---|---|---|
 | Response form | $\lambda_1\lambda_2 - k(\lambda_1+\lambda_2)^2$ | $\min(\lambda_1, \lambda_2)$ |
-| Eigendecomposition | not required (uses $\det$ and $\mathrm{tr}$) | required at every pixel |
+| Eigendecomposition | not required (uses $\det$ and $\mathrm{tr}$) | not required either: the smaller eigenvalue of the $2 \times 2$ matrix has a closed form (no iterative eigendecomposition) |
 | Hyperparameter | empirical sensitivity constant $k$ | none beyond the threshold |
 | Threshold meaning | algebraic units of gradient-squared-squared | proportional to the smaller principal curvature |
 

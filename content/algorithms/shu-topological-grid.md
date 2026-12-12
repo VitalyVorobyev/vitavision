@@ -13,11 +13,12 @@ failureModes: []
 relations:
   - type: compared_with
     target: laureano-topological-chessboard
-    confidence: high
+    confidence: medium
+    caution: "Laureano cites Shu as prior work and drops its Harris corners and marker circles; the Delaunay topology core is shared, but the paper claims no lineage and runs no comparison."
   - type: alternative_formulation_of
     target: geiger-chessboard-detector
     confidence: medium
-    caution: "Different abstraction layer — topological grid recovery from a candidate corner set vs single-shot detection that integrates corner finding and grid linking. Neither paper evaluates the other."
+    caution: "Same subproblem, labelling candidate corners with grid coordinates: Shu walks a Delaunay quad mesh, Geiger grows seeds by energy minimisation (multi-board). Neither paper cites the other."
 sources:
   primary: shu2009-topological
   references: [harris1988-corner]

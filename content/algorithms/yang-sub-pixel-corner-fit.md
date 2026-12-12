@@ -15,14 +15,16 @@ relations:
     confidence: high
   - type: compared_with
     target: geiger-chessboard-detector
-    confidence: high
+    confidence: low
+    caution: "No cited source compares the two methods directly; the pairing is editorial."
   - type: compared_with
     target: pyramidal-blur-aware-xcorner
-    confidence: medium
+    confidence: low
     caution: "Mean-shift refinement (Abeles) vs parametric blurred-corner fit (Yang); no source compares them directly"
   - type: compared_with
     target: duda-radon-corners
-    confidence: medium
+    confidence: low
+    caution: "No cited source compares the two methods directly; the pairing is editorial."
 sources:
   primary: yang2018-sub-pixel
   references: [zhang2000-flexible, lepetit2009-epnp, placht2014-rochade, harris1988-corner, chen2005-xcorner]

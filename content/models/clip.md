@@ -25,7 +25,7 @@ relations:
   - type: compared_with
     target: dinov2
     confidence: high
-    caution: "Opposite supervision sources: text-supervised vs image-only self-distillation. They converge on image-level benchmarks; DINOv2 leads on dense/retrieval tasks, CLIP alone offers text-conditioned inference."
+    caution: "Opposite supervision: text-supervised vs image-only self-distillation. They converge on image-level benchmarks; DINOv2 leads on dense/retrieval tasks, CLIP alone offers text-conditioned inference."
 implementations:
   - role: official
     repo: https://github.com/openai/CLIP

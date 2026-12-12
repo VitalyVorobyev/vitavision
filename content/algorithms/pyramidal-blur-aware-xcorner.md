@@ -167,8 +167,8 @@ The intensity loop is the pixel hot path and is run once per pyramid level. Each
 - The detector returns one or more chessboard graphs and rejects graphs that do not match the requested shape.
 - Output metadata includes the levels at which each corner was observed; the first observed level indicates local blur/noise and can be used for autofocus, corner-accuracy estimates, or fault detection during calibration.
 - The paper describes its graph-formation stage (Sec. III-C to III-E) as simplified and defers specifics to its source code (BoofCV).
-- Compared with ChESS: see [When to choose ChESS over Pyramidal](/atlas/chess-corners#when-to-choose-chess-over-pyramidal) on the ChESS page, which hosts the comparison per the older-paper-hosts rule.
-- Compared with ROCHADE: see [When to choose ROCHADE over Pyramidal](/atlas/rochade#when-to-choose-rochade-over-pyramidal) on the ROCHADE page, which hosts the comparison per the older-paper-hosts rule.
+- Editorial comparison (neither paper evaluates the other): compared with ChESS, see [When to choose ChESS over Pyramidal](/atlas/chess-corners#when-to-choose-chess-over-pyramidal) on the ChESS page, which hosts the comparison per the older-paper-hosts rule.
+- Editorial comparison (neither paper evaluates the other): compared with ROCHADE, see [When to choose ROCHADE over Pyramidal](/atlas/rochade#when-to-choose-rochade-over-pyramidal) on the ROCHADE page, which hosts the comparison per the older-paper-hosts rule.
 
 # References
 

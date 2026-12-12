@@ -10,7 +10,7 @@ difficulty: intermediate
 prerequisites: [image-gradient, feature-descriptors, integral-image]
 failureModes: []
 relations:
-  - type: extended_by
+  - type: feeds_into
     target: orb
     confidence: high
     caution: "rBRIEF steers BRIEF via a 30-bin orientation LUT and replaces the random offset table with 256 learned, low-correlation tests."

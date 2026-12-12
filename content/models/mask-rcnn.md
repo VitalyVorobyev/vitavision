@@ -14,7 +14,7 @@ relations:
   - type: learned_alternative_of
     target: felzenszwalb-deformable-parts
     confidence: medium
-    caution: "Mask R-CNN's CNN backbone, region proposals, and RoIAlign replace DPM's HOG features, root + part filters, and latent-SVM scoring; Mask R-CNN also outputs per-instance masks beyond DPM's bounding boxes."
+    caution: "Mask R-CNN's CNN backbone, region proposals, and RoIAlign replace DPM's HOG features, root + part filters, and latent-SVM scoring; it also outputs per-instance masks beyond DPM's boxes."
   - type: feeds_into
     target: pointrend
     confidence: medium

@@ -18,10 +18,10 @@ sources:
     - darcet2023-registers
     - ranftl2021-dpt
 relations:
-  - type: generalized_by
+  - type: compared_with
     target: depth-anything-3
     confidence: medium
-    caution: "DA3 surpasses VGGT on the any-view benchmark (+35.7% pose, +23.6% geometry) and adds pose-conditioned input; VGGT remains a strong, widely-used feed-forward baseline."
+    caution: "DA3 reports +35.7% pose and +23.6% geometry over VGGT on its any-view benchmark and adds pose-conditioned input; VGGT remains a widely used feed-forward baseline."
 implementations:
   - role: official
     repo: https://github.com/facebookresearch/vggt

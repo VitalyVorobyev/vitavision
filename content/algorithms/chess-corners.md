@@ -15,13 +15,12 @@ editorAlgorithmId: chess-corners
 relations:
   - type: compared_with
     target: rochade
-    confidence: high
+    confidence: medium
+    caution: "ChESS is a corner response only; ROCHADE is a full board detector (centreline graph, saddles, grid check, subpixel fit). Neither paper cites the other."
   - type: compared_with
     target: pyramidal-blur-aware-xcorner
-    confidence: high
-  - type: compared_with
-    target: puzzleboard
-    confidence: high
+    confidence: medium
+    caution: "Abeles does not cite ChESS; its 16-sample x-corner score is a different formula (credited to Geiger 2012). The peer is its x-corner stage; Pyramidal is a full board detector."
   - type: compared_with
     target: duda-radon-corners
     confidence: high
@@ -181,9 +180,9 @@ Choose ChESS when latency matters more than precision: a single-pass ring detect
 
 ## When to choose ChESS over Pyramidal
 
-[Pyramidal blur-aware X-corner](/atlas/pyramidal-blur-aware-xcorner) (Abeles 2021) computes a ChESS-style 16-sample template at **every** level of an image pyramid and selects per corner the level that maximises intensity/(level + 1), trading response against resolution. ChESS is single-scale.
+[Pyramidal blur-aware X-corner](/atlas/pyramidal-blur-aware-xcorner) (Abeles 2021) computes a 16-sample x-corner score at **every** level of an image pyramid and selects per corner the level that maximises intensity/(level + 1), trading response against resolution. Abeles credits the x-corner score to Geiger et al. 2012; it is a different formula from ChESS's response, not a ChESS variant. ChESS is single-scale.
 
-Choose ChESS when the image is in focus and the corners' apparent size is comparable to the canonical ring radius (5 px) — the single-scale detector avoids the per-level overhead of running the operator on a pyramid. Choose Pyramidal when blur is heavy or when the same pipeline must work across a wide range of corner sizes (close-range vs long-range) without per-image scale tuning. Pyramidal also adds a blur-aware edge validation that ChESS lacks.
+Editorial comparison (neither paper evaluates the other): choose ChESS when the image is in focus and the corners' apparent size is comparable to the canonical ring radius (5 px) — the single-scale detector avoids the per-level overhead of running the operator on a pyramid. Choose Pyramidal when blur is heavy or when the same pipeline must work across a wide range of corner sizes (close-range vs long-range) without per-image scale tuning. Pyramidal also adds a blur-aware edge validation that ChESS lacks.
 
 ## When to choose ChESS over Duda-Radon
 
@@ -193,17 +192,10 @@ Choose ChESS when the image is in focus and the corners' apparent size is compar
 |---|---|---|
 | Operator | sum-of-differences over a 16-pixel ring | localised Radon transform along four angles |
 | Sampling | thin ring at radius 5 | thin 1-px rays of half-length $m$ (kernel $1 \times 3$ to $1 \times 9$) |
-| Noise robustness | raw single-pixel ring sampling (mitigated by pre-blur, Bennett §7.1.2) | strong (box-filter integration attenuates noise) |
 | Subpixel accuracy | not built in (paper uses $5 \times 5$ centre of mass) | mean calibration re-projection residual 0.0332 px indoor / 0.0459 px outdoor |
 | Cost | 16 reads | two image rotations + four box filters |
 
-Choose ChESS for low-latency single-pass detection — the per-pixel cost is much lower. Choose Duda-Radon for crisp, noisy images where subpixel accuracy is the primary requirement — the Radon ray's box-filter integration is more noise-tolerant than ChESS's ring difference, and the paper reports it outperforming OpenCV's implementation in the authors' tests.
-
-## When to choose ChESS over PuzzleBoard
-
-[PuzzleBoard](/atlas/puzzleboard) (Stelldinger 2024) detects saddle corners with a Hessian response, then **decodes** each corner's absolute integer position on a $501 \times 501$ pattern grid by cross-correlating against two embedded de-Bruijn binary maps. ChESS detects corners but assigns no absolute identity.
-
-Choose ChESS when the calibration target is a standard chessboard with no encoded position — ChESS is the right tool for the classical Zhang-style calibration where corner-to-grid assignment is done downstream by a topology filter. Choose PuzzleBoard when the calibration scenario requires **partial-pattern** robustness with absolute position recovery: any local window of $\sim 5 \times 5$ corners on the PuzzleBoard pattern decodes to its absolute $(u, v) \in \{0, \dots, 500\}^2$ position, with majority-voting error correction tolerating up to ≈40% bit errors for a sufficiently large visible board. The trade-off: PuzzleBoard augments the checker squares with binary circles at edge midpoints; it still works as a plain checkerboard, but classical boards carry no code.
+Choose ChESS for low-latency single-pass detection — the per-pixel cost is much lower. Choose Duda-Radon where subpixel accuracy is the primary requirement — the paper reports the re-projection residuals in the table above and an advantage over OpenCV's implementation in the authors' tests.
 
 # References
 

@@ -19,6 +19,7 @@ import { sourcesRule } from "./rules/sources.ts";
 import { canonicalRule } from "./rules/canonical.ts";
 import { historicalRule } from "./rules/historical.ts";
 import { chronologyRule } from "./rules/chronology.ts";
+import { relationCautionRule } from "./rules/relation-caution.ts";
 import { implementationsRule } from "./rules/implementations.ts";
 import { domainRule } from "./rules/domain.ts";
 import { tagsRule } from "./rules/tags.ts";
@@ -48,6 +49,7 @@ export async function validateContent(options?: ValidateContentOptions): Promise
     all.push(...(await canonicalRule(ctx))); // Rule 4: canonical quality gates
     all.push(...historicalRule(ctx)); // Rule 4b: typed relations + historical quality gates
     all.push(...chronologyRule(ctx)); // Rule 9: feeds_into / lineage chronology
+    all.push(...relationCautionRule(ctx)); // Rule 4c: relations[].caution length cap
     all.push(...implementationsRule(ctx)); // Rule 5 + 6: model implementations / noPublicImpl
     all.push(...domainRule(ctx)); // Rule 7: domain required
     all.push(...tagsRule(ctx)); // Rule 8: tags.yaml drift

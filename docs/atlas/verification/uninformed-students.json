@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "4061c3084c3e43a5cdecc9d4b9288ae0315e9124b03c9cc7b4243c058a23d9ae",
+  "pageHash": "88dcfe92730b448a34e5b3e8f68a8c0692c38cbe61848aad88f57a7f416a120e",
   "sources": [
     {
       "id": "bergmann2020-uninformed-students",
@@ -44,11 +44,26 @@
       "id": "batzner2023-efficientad",
       "cacheFile": "docs/papers/.cache/batzner2023-efficientad.pdf",
       "cacheHash": "d7658c53a9ccdbcd3a5bc56f1943b42c912f74c4a792c6498985a52b9135b5b6"
+    },
+    {
+      "id": "rudolph2023-ast",
+      "cacheFile": "docs/papers/.cache/rudolph2023-ast.txt",
+      "cacheHash": "05e19da7e24b89df9d5c59d130f01eb06b8eda129f1cedf8f50148e8b3a8a73c"
+    },
+    {
+      "id": "rudolph2023-ast",
+      "cacheFile": "docs/papers/.cache/rudolph2023-ast.html",
+      "cacheHash": "e79dda582d1700e92e69c838c67f36fdc5255e337537ffc21305b906e747a480"
+    },
+    {
+      "id": "rudolph2023-ast",
+      "cacheFile": "docs/papers/.cache/rudolph2023-ast.pdf",
+      "cacheHash": "e5b52f52f4b83fc01fa1ee37c20d11f94de957f92ead91ccfa3dab7c8ad00e25"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 49,
+    "match": 50,
     "derived": 7,
     "mismatch": 0,
     "not-in-source": 0,
@@ -446,6 +461,14 @@
       "sourceLocator": "EfficientAD Sec. 2 and ref. [66]",
       "sourceId": "batzner2023-efficientad",
       "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "relation feeds_into asymmetric-student-teacher (confidence medium); caution: \"AST keeps the student-teacher discrepancy score but replaces the distilled teacher with a normalizing flow and drops the student ensemble.\"",
+      "sourceQuote": "requires only one student and the regression error as the",
+      "sourceLocator": "AST §2.1 Student-Teacher Networks; §1; §4 (comparison with Stud. [7])",
+      "sourceId": "rudolph2023-ast",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -530,5 +553,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "Batch 8: first pass, two fix rounds, final check"
+  "runNote": "relation added or retargeted in wave 1; changed entries re-verified"
 }

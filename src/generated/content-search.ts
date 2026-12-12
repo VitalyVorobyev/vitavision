@@ -567,6 +567,24 @@ export const searchRecords: SearchRecord[] = [
     "venue": "Artificial Intelligence"
   },
   {
+    "slug": "klt-tracker",
+    "path": "/atlas/klt-tracker",
+    "type": "algorithm",
+    "title": "Kanade-Lucas-Tomasi Feature Tracker",
+    "summary": "Selects point-feature windows whose 2x2 gradient matrix has a large minimum eigenvalue, then tracks each window across frames by Newton-Raphson iteration on a pure-translation displacement.",
+    "tags": [
+      "optical-flow",
+      "classical"
+    ],
+    "domain": "features",
+    "headings": [],
+    "authors": [
+      "C. Tomasi",
+      "T. Kanade"
+    ],
+    "venue": "Carnegie Mellon University Technical Report CMU-CS-91-132"
+  },
+  {
     "slug": "kannala-brandt-model",
     "path": "/atlas/kannala-brandt-model",
     "type": "algorithm",
@@ -1152,6 +1170,48 @@ export const searchRecords: SearchRecord[] = [
       "G. E. Hinton"
     ],
     "venue": "NeurIPS"
+  },
+  {
+    "slug": "anomalyclip",
+    "path": "/atlas/anomalyclip",
+    "type": "model",
+    "title": "AnomalyCLIP",
+    "summary": "Zero-shot anomaly detection and segmentation on a frozen CLIP: two learned object-agnostic text prompts (normal, abnormal), trained once on auxiliary data with a global-plus-local loss and V-V attention in the visual encoder, then applied to unseen domains with no target images.",
+    "tags": [
+      "deep-learning",
+      "dense-prediction"
+    ],
+    "domain": "anomaly-detection",
+    "headings": [],
+    "authors": [
+      "Q. Zhou",
+      "G. Pang",
+      "Y. Tian",
+      "S. He",
+      "J. Chen"
+    ],
+    "venue": "ICLR 2024 (arXiv 2023)"
+  },
+  {
+    "slug": "asymmetric-student-teacher",
+    "path": "/atlas/asymmetric-student-teacher",
+    "type": "model",
+    "title": "Asymmetric Student-Teacher (AST)",
+    "summary": "Image-level industrial anomaly detection from defect-free images only, scoring each position by the distance between a conventional CNN student and a bijective normalizing-flow teacher whose outputs it regresses, on RGB and/or depth input.",
+    "tags": [
+      "deep-learning",
+      "dense-prediction",
+      "probabilistic"
+    ],
+    "domain": "anomaly-detection",
+    "headings": [],
+    "authors": [
+      "M. Rudolph",
+      "T. Wehrbein",
+      "B. Rosenhahn",
+      "B. Wandt"
+    ],
+    "venue": "WACV 2023"
   },
   {
     "slug": "bisenet",
@@ -1803,6 +1863,25 @@ export const searchRecords: SearchRecord[] = [
     "venue": "CVPR 2022 (arXiv 2021)"
   },
   {
+    "slug": "maskformer",
+    "path": "/atlas/maskformer",
+    "type": "model",
+    "title": "MaskFormer",
+    "summary": "Mask-classification segmenter — backbone, FPN-style pixel decoder and a DETR-style transformer decoder with $N=100$ queries predict $N$ (binary mask, class) pairs trained by bipartite matching; one model, loss and recipe serve semantic and panoptic segmentation, with 55.6 mIoU on ADE20K and 52.7 PQ on COCO panoptic (Swin-L).",
+    "tags": [
+      "deep-learning",
+      "dense-prediction"
+    ],
+    "domain": "segmentation",
+    "headings": [],
+    "authors": [
+      "B. Cheng",
+      "A. G. Schwing",
+      "A. Kirillov"
+    ],
+    "venue": "NeurIPS 2021"
+  },
+  {
     "slug": "mast3r",
     "path": "/atlas/mast3r",
     "type": "model",
@@ -2044,6 +2123,28 @@ export const searchRecords: SearchRecord[] = [
       "J. Sun"
     ],
     "venue": "CVPR 2016"
+  },
+  {
+    "slug": "retinanet",
+    "path": "/atlas/retinanet",
+    "type": "model",
+    "title": "RetinaNet",
+    "summary": "One-stage anchor-based CNN object detector on a ResNet-FPN backbone, trained on all ~100k anchors per image with the focal loss, which down-weights easy background anchors and lifts one-stage COCO accuracy to two-stage levels (39.1 AP test-dev).",
+    "tags": [
+      "deep-learning",
+      "dense-prediction",
+      "multi-scale"
+    ],
+    "domain": "detection",
+    "headings": [],
+    "authors": [
+      "T. Lin",
+      "P. Goyal",
+      "R. Girshick",
+      "K. He",
+      "P. Dollár"
+    ],
+    "venue": "ICCV 2017"
   },
   {
     "slug": "rf-detr",

@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "1a704a90c330047dceb32473825c59161d8b0523cf26f3229ee4cf35d90a4f83",
+  "pageHash": "e17df5ee85bbe966eaf2173537a854790432dd6fd50986819180782a50211c1d",
   "sources": [
     {
       "id": "lucas1981-lucas-kanade",
@@ -34,11 +34,21 @@
       "id": "black1996-robust",
       "cacheFile": "docs/papers/.cache/black1996-robust.pdf",
       "cacheHash": "aa807725358fd1cdf4457fa5ebe0ae46e761b2b5090a55f6422d679a6513bb5a"
+    },
+    {
+      "id": "tomasi1991-detection-tracking",
+      "cacheFile": "docs/papers/.cache/tomasi1991-detection-tracking.txt",
+      "cacheHash": "21b2b351bb46568907859f97417f3411abfdeaef63183f5f0160ac6e0a52c515"
+    },
+    {
+      "id": "tomasi1991-detection-tracking",
+      "cacheFile": "docs/papers/.cache/tomasi1991.pdf",
+      "cacheHash": "fe69b766e89284fe93b4308d311e179852c3f54b7db8fe737dc2cc5464b71e07"
     }
   ],
   "status": "verified",
   "counts": {
-    "match": 37,
+    "match": 38,
     "derived": 5,
     "mismatch": 0,
     "not-in-source": 0,
@@ -340,6 +350,14 @@
       "sourceLocator": "title page header '(CVPR94) Seattle, June 1994'",
       "sourceId": "shi-tomasi1994-features",
       "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "relation extended_by klt-tracker (confidence high); caution: \"Tomasi-Kanade keep the translational Newton-Raphson step and add the window-selection rule Lucas-Kanade left open.\"",
+      "sourceQuote": "however, was left unanswered in [Lucas",
+      "sourceLocator": "Tomasi-Kanade 1991 Abstract; ch. 1 Introduction; ch. 6 Conclusion",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -391,5 +409,5 @@
   ],
   "findings": [],
   "omissions": [],
-  "runNote": "refresh after the relations review and comparison sections"
+  "runNote": "relation added or retargeted in wave 1; changed entries re-verified"
 }

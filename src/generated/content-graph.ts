@@ -232,6 +232,14 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/horn-schunck",
       "draft": false
     },
+    "klt-tracker": {
+      "slug": "klt-tracker",
+      "type": "algorithm",
+      "title": "Kanade-Lucas-Tomasi Feature Tracker",
+      "summary": "Selects point-feature windows whose 2x2 gradient matrix has a large minimum eigenvalue, then tracks each window across frames by Newton-Raphson iteration on a pure-translation displacement.",
+      "path": "/atlas/klt-tracker",
+      "draft": false
+    },
     "kannala-brandt-model": {
       "slug": "kannala-brandt-model",
       "type": "algorithm",
@@ -464,6 +472,22 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/alexnet",
       "draft": false
     },
+    "anomalyclip": {
+      "slug": "anomalyclip",
+      "type": "model",
+      "title": "AnomalyCLIP",
+      "summary": "Zero-shot anomaly detection and segmentation on a frozen CLIP: two learned object-agnostic text prompts (normal, abnormal), trained once on auxiliary data with a global-plus-local loss and V-V attention in the visual encoder, then applied to unseen domains with no target images.",
+      "path": "/atlas/anomalyclip",
+      "draft": false
+    },
+    "asymmetric-student-teacher": {
+      "slug": "asymmetric-student-teacher",
+      "type": "model",
+      "title": "Asymmetric Student-Teacher (AST)",
+      "summary": "Image-level industrial anomaly detection from defect-free images only, scoring each position by the distance between a conventional CNN student and a bijective normalizing-flow teacher whose outputs it regresses, on RGB and/or depth input.",
+      "path": "/atlas/asymmetric-student-teacher",
+      "draft": false
+    },
     "bisenet": {
       "slug": "bisenet",
       "type": "model",
@@ -688,6 +712,14 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/mask2former",
       "draft": false
     },
+    "maskformer": {
+      "slug": "maskformer",
+      "type": "model",
+      "title": "MaskFormer",
+      "summary": "Mask-classification segmenter — backbone, FPN-style pixel decoder and a DETR-style transformer decoder with $N=100$ queries predict $N$ (binary mask, class) pairs trained by bipartite matching; one model, loss and recipe serve semantic and panoptic segmentation, with 55.6 mIoU on ADE20K and 52.7 PQ on COCO panoptic (Swin-L).",
+      "path": "/atlas/maskformer",
+      "draft": false
+    },
     "mast3r": {
       "slug": "mast3r",
       "type": "model",
@@ -774,6 +806,14 @@ export const contentGraph: ContentGraph = {
       "title": "ResNet",
       "summary": "Family of very deep CNN image classifiers (18 to 152 layers) built from residual blocks $y = \\mathcal{F}(x, \\{W_i\\}) + x$ that reformulate each block as learning a residual mapping rather than a direct one, resolving the depth-degradation problem and enabling 152-layer training. ILSVRC-2015 classification winner (3.57% top-5 test ensemble) and a widely used backbone for downstream detection and segmentation (e.g. Faster R-CNN, FPN, Mask R-CNN, DeepLab).",
       "path": "/atlas/resnet",
+      "draft": false
+    },
+    "retinanet": {
+      "slug": "retinanet",
+      "type": "model",
+      "title": "RetinaNet",
+      "summary": "One-stage anchor-based CNN object detector on a ResNet-FPN backbone, trained on all ~100k anchors per image with the focal loss, which down-weights easy background anchors and lifts one-stage COCO accuracy to two-stage levels (39.1 AP test-dev).",
+      "path": "/atlas/retinanet",
       "draft": false
     },
     "rf-detr": {
@@ -1639,6 +1679,22 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "klt-tracker": {
+      "prerequisites": [
+        "image-gradient",
+        "structure-tensor",
+        "optical-flow"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "extended_by",
+          "target": "shi-tomasi-corner-detector",
+          "confidence": "medium",
+          "caution": "Shi-Tomasi 1994 restates the minimum-eigenvalue criterion and adds affine dissimilarity monitoring; it does not cite the 1991 report."
+        }
+      ]
+    },
     "kannala-brandt-model": {
       "prerequisites": [
         "pinhole-camera-model",
@@ -1769,6 +1825,12 @@ export const contentGraph: ContentGraph = {
           "target": "shi-tomasi-corner-detector",
           "confidence": "high",
           "caution": "Shi-Tomasi derives the feature-selection threshold from the conditioning of the LK normal-equation matrix and adds a 6-DOF affine variant with dissimilarity monitoring."
+        },
+        {
+          "type": "extended_by",
+          "target": "klt-tracker",
+          "confidence": "high",
+          "caution": "Tomasi-Kanade keep the translational Newton-Raphson step and add the window-selection rule Lucas-Kanade left open."
         },
         {
           "type": "extended_by",
@@ -2237,6 +2299,31 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "anomalyclip": {
+      "prerequisites": [
+        "visual-anomaly-detection",
+        "clip",
+        "vit",
+        "attention-mechanism"
+      ],
+      "failureModes": [],
+      "relations": []
+    },
+    "asymmetric-student-teacher": {
+      "prerequisites": [
+        "visual-anomaly-detection",
+        "convolutional-neural-network"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "patchcore",
+          "confidence": "high",
+          "caution": "Peer choice. PatchCore leads on MVTec AD objects and pixel-level AUROC; AST leads on MVTec 3D-AD image-level detection."
+        }
+      ]
+    },
     "bisenet": {
       "prerequisites": [
         "convolutional-neural-network",
@@ -2350,6 +2437,12 @@ export const contentGraph: ContentGraph = {
           "target": "dinov2",
           "confidence": "high",
           "caution": "Opposite supervision: text-supervised vs image-only self-distillation. They converge on image-level benchmarks; DINOv2 leads on dense/retrieval tasks, CLIP alone offers text-conditioned inference."
+        },
+        {
+          "type": "feeds_into",
+          "target": "anomalyclip",
+          "confidence": "high",
+          "caution": "AnomalyCLIP keeps CLIP frozen and learns object-agnostic text prompts on top of it for zero-shot anomaly detection."
         }
       ]
     },
@@ -2480,9 +2573,9 @@ export const contentGraph: ContentGraph = {
         },
         {
           "type": "feeds_into",
-          "target": "mask2former",
+          "target": "maskformer",
           "confidence": "high",
-          "caution": "Mask2Former inherits DETR's set-prediction objective via MaskFormer; it replaces DETR's zero-initialised query features with learnable, supervised ones (§3.2.3)."
+          "caution": "MaskFormer adopts DETR's set-prediction mechanism and Transformer decoder design; its authors call it a box-free version of DETR."
         }
       ]
     },
@@ -2706,6 +2799,13 @@ export const contentGraph: ContentGraph = {
         },
         {
           "type": "compared_with",
+          "target": "retinanet",
+          "confidence": "medium",
+          "caution": "One-stage vs two-stage peers; the paper's headline comparison is Faster R-CNN with FPN (Table 2).",
+          "mirrored": true
+        },
+        {
+          "type": "compared_with",
           "target": "yolo-v1",
           "confidence": "high",
           "caution": "YOLO trades ~10 mAP for ~6× the speed of VGG-16 Faster R-CNN (2.5× vs the ZF variant); same era, different design point.",
@@ -2748,6 +2848,13 @@ export const contentGraph: ContentGraph = {
           "caution": "Fast-SCNN frames itself as a special case of an FCN encoder-decoder with a single skip connection (§3.3.2); its classifier emits dense per-pixel logits upsampled to full resolution as in FCN."
         },
         {
+          "type": "alternative_formulation_of",
+          "target": "maskformer",
+          "confidence": "medium",
+          "caution": "The paper presents mask classification as an alternative paradigm to per-pixel classification; it matches per-pixel models on 19-class Cityscapes and never benchmarks FCN itself.",
+          "mirrored": true
+        },
+        {
           "type": "compared_with",
           "target": "segformer",
           "confidence": "high",
@@ -2767,6 +2874,18 @@ export const contentGraph: ContentGraph = {
           "target": "mask-rcnn",
           "confidence": "high",
           "caution": "Mask R-CNN's headline configuration uses a ResNet-FPN backbone; FPN §5.2.3 points to Mask R-CNN as the follow-up."
+        },
+        {
+          "type": "feeds_into",
+          "target": "retinanet",
+          "confidence": "high",
+          "caution": "RetinaNet attaches its classification and box subnets to an FPN (levels P3-P7) on a ResNet backbone."
+        },
+        {
+          "type": "feeds_into",
+          "target": "maskformer",
+          "confidence": "high",
+          "caution": "MaskFormer's default pixel decoder is a light-weight FPN."
         }
       ]
     },
@@ -2992,6 +3111,28 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "maskformer": {
+      "prerequisites": [
+        "convolutional-neural-network",
+        "attention-mechanism",
+        "transformer"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "extended_by",
+          "target": "mask2former",
+          "confidence": "high",
+          "caution": "Mask2Former keeps the mask-classification meta-architecture and adds masked attention and multi-scale decoding."
+        },
+        {
+          "type": "alternative_formulation_of",
+          "target": "fcn-semantic-segmentation",
+          "confidence": "medium",
+          "caution": "The paper presents mask classification as an alternative paradigm to per-pixel classification; it matches per-pixel models on 19-class Cityscapes and never benchmarks FCN itself."
+        }
+      ]
+    },
     "mast3r": {
       "prerequisites": [
         "feature-matching",
@@ -3150,6 +3291,13 @@ export const contentGraph: ContentGraph = {
           "target": "efficientad",
           "confidence": "high",
           "caution": "Peer choice, not supersession — EfficientAD leads on accuracy and latency, but PatchCore requires no per-scenario training."
+        },
+        {
+          "type": "compared_with",
+          "target": "asymmetric-student-teacher",
+          "confidence": "high",
+          "caution": "Peer choice. PatchCore leads on MVTec AD objects and pixel-level AUROC; AST leads on MVTec 3D-AD image-level detection.",
+          "mirrored": true
         }
       ]
     },
@@ -3254,6 +3402,28 @@ export const contentGraph: ContentGraph = {
           "confidence": "high",
           "caution": "The paper's baseline is ResNet (BiT: GroupNorm + standardised convs). ResNet wins on ImageNet-scale data; ViT wins with 14M-300M-image pretraining.",
           "mirrored": true
+        }
+      ]
+    },
+    "retinanet": {
+      "prerequisites": [
+        "convolutional-neural-network",
+        "image-pyramid",
+        "non-maximum-suppression"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "faster-rcnn",
+          "confidence": "medium",
+          "caution": "One-stage vs two-stage peers; the paper's headline comparison is Faster R-CNN with FPN (Table 2)."
+        },
+        {
+          "type": "compared_with",
+          "target": "yolo-v1",
+          "confidence": "medium",
+          "caution": "Paper positions YOLO and SSD as speed-tuned one-stage detectors trailing in accuracy; its tables report YOLOv2, not YOLOv1."
         }
       ]
     },
@@ -3506,6 +3676,12 @@ export const contentGraph: ContentGraph = {
           "target": "efficientad",
           "confidence": "high",
           "caution": "EfficientAD keeps the student-teacher principle but uses a single lightweight patch description network pair, not an ensemble, with loss-induced asymmetry."
+        },
+        {
+          "type": "feeds_into",
+          "target": "asymmetric-student-teacher",
+          "confidence": "medium",
+          "caution": "AST keeps the student-teacher discrepancy score but replaces the distilled teacher with a normalizing flow and drops the student ensemble."
         }
       ]
     },
@@ -3651,6 +3827,13 @@ export const contentGraph: ContentGraph = {
           "target": "felzenszwalb-deformable-parts",
           "confidence": "high",
           "caution": "Replaces sliding-window deformable templates with single-pass CNN regression; reframes detection as regression rather than classification of sliding windows."
+        },
+        {
+          "type": "compared_with",
+          "target": "retinanet",
+          "confidence": "medium",
+          "caution": "Paper positions YOLO and SSD as speed-tuned one-stage detectors trailing in accuracy; its tables report YOLOv2, not YOLOv1.",
+          "mirrored": true
         }
       ]
     },
@@ -4197,6 +4380,20 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "klt-tracker": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [
+        {
+          "slug": "lucas-kanade",
+          "confidence": "high",
+          "caution": "Tomasi-Kanade keep the translational Newton-Raphson step and add the window-selection rule Lucas-Kanade left open."
+        }
+      ],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "kannala-brandt-model": {
       "usedBy": [],
       "affects": [],
@@ -4385,7 +4582,13 @@ export const contentGraph: ContentGraph = {
       "usedBy": [],
       "affects": [],
       "generalises": [],
-      "extending": [],
+      "extending": [
+        {
+          "slug": "klt-tracker",
+          "confidence": "medium",
+          "caution": "Shi-Tomasi 1994 restates the minimum-eigenvalue criterion and adds affine dissimilarity monitoring; it does not cite the 1991 report."
+        }
+      ],
       "fedBy": [
         {
           "slug": "lucas-kanade",
@@ -4522,6 +4725,34 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "anomalyclip": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "clip",
+          "confidence": "high",
+          "caution": "AnomalyCLIP keeps CLIP frozen and learns object-agnostic text prompts on top of it for zero-shot anomaly detection."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
+    "asymmetric-student-teacher": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "uninformed-students",
+          "confidence": "medium",
+          "caution": "AST keeps the student-teacher discrepancy score but replaces the distilled teacher with a normalizing flow and drops the student ensemble."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
     "bisenet": {
       "usedBy": [],
       "affects": [],
@@ -4553,7 +4784,9 @@ export const contentGraph: ContentGraph = {
       "hasLearnedAlternative": []
     },
     "clip": {
-      "usedBy": [],
+      "usedBy": [
+        "anomalyclip"
+      ],
       "affects": [],
       "generalises": [],
       "extending": [],
@@ -4954,17 +5187,37 @@ export const contentGraph: ContentGraph = {
       "usedBy": [],
       "affects": [],
       "generalises": [],
+      "extending": [
+        {
+          "slug": "maskformer",
+          "confidence": "high",
+          "caution": "Mask2Former keeps the mask-classification meta-architecture and adds masked attention and multi-scale decoding."
+        }
+      ],
+      "fedBy": [
+        {
+          "slug": "pointrend",
+          "confidence": "high",
+          "caution": "Mask2Former adopts PointRend's importance point sampling to compute its mask loss on sampled points, not the point head itself."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
+    "maskformer": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
       "extending": [],
       "fedBy": [
         {
           "slug": "detr",
           "confidence": "high",
-          "caution": "Mask2Former inherits DETR's set-prediction objective via MaskFormer; it replaces DETR's zero-initialised query features with learnable, supervised ones (§3.2.3)."
+          "caution": "MaskFormer adopts DETR's set-prediction mechanism and Transformer decoder design; its authors call it a box-free version of DETR."
         },
         {
-          "slug": "pointrend",
+          "slug": "fpn",
           "confidence": "high",
-          "caution": "Mask2Former adopts PointRend's importance point sampling to compute its mask loss on sampled points, not the point head itself."
+          "caution": "MaskFormer's default pixel decoder is a light-weight FPN."
         }
       ],
       "hasLearnedAlternative": []
@@ -5100,6 +5353,20 @@ export const contentGraph: ContentGraph = {
         }
       ],
       "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "retinanet": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "fpn",
+          "confidence": "high",
+          "caution": "RetinaNet attaches its classification and box subnets to an FPN (levels P3-P7) on a ResNet backbone."
+        }
+      ],
       "hasLearnedAlternative": []
     },
     "rf-detr": {
@@ -5272,6 +5539,7 @@ export const contentGraph: ContentGraph = {
     },
     "vit": {
       "usedBy": [
+        "anomalyclip",
         "deit",
         "depth-anything",
         "depth-anything-v2",
@@ -5304,6 +5572,7 @@ export const contentGraph: ContentGraph = {
     },
     "attention-mechanism": {
       "usedBy": [
+        "anomalyclip",
         "bisenet",
         "clip",
         "detr",
@@ -5315,6 +5584,7 @@ export const contentGraph: ContentGraph = {
         "loftr",
         "mae",
         "mask2former",
+        "maskformer",
         "mobilenetv3",
         "mobilesam",
         "positional-encoding",
@@ -5392,6 +5662,7 @@ export const contentGraph: ContentGraph = {
     "convolutional-neural-network": {
       "usedBy": [
         "alexnet",
+        "asymmetric-student-teacher",
         "bisenet",
         "detr",
         "efficientad",
@@ -5402,6 +5673,7 @@ export const contentGraph: ContentGraph = {
         "hrnet",
         "mae",
         "mask2former",
+        "maskformer",
         "mnasnet",
         "mobilenetv2",
         "mobilenetv3",
@@ -5409,6 +5681,7 @@ export const contentGraph: ContentGraph = {
         "pointrend",
         "raft",
         "resnet",
+        "retinanet",
         "rf-detr",
         "sam",
         "segformer",
@@ -5563,6 +5836,7 @@ export const contentGraph: ContentGraph = {
         "hessian-saddle-response",
         "hog-descriptor",
         "horn-schunck",
+        "klt-tracker",
         "laureano-topological-chessboard",
         "loy-fast-radial-symmetry",
         "lucas-kanade",
@@ -5594,6 +5868,7 @@ export const contentGraph: ContentGraph = {
         "fpn",
         "orb",
         "pyramidal-blur-aware-xcorner",
+        "retinanet",
         "sift",
         "surf"
       ],
@@ -5648,6 +5923,7 @@ export const contentGraph: ContentGraph = {
         "canny-edge-detector",
         "fast-corner-detector",
         "harris-corner-detector",
+        "retinanet",
         "shi-tomasi-corner-detector"
       ],
       "affects": [],
@@ -5671,6 +5947,7 @@ export const contentGraph: ContentGraph = {
       "usedBy": [
         "black-anandan-robust-flow",
         "horn-schunck",
+        "klt-tracker",
         "lucas-kanade",
         "raft"
       ],
@@ -5815,6 +6092,7 @@ export const contentGraph: ContentGraph = {
     "structure-tensor": {
       "usedBy": [
         "harris-corner-detector",
+        "klt-tracker",
         "lucas-kanade",
         "optical-flow",
         "shi-tomasi-corner-detector"
@@ -5857,6 +6135,7 @@ export const contentGraph: ContentGraph = {
       "usedBy": [
         "clip",
         "dpt",
+        "maskformer",
         "swin"
       ],
       "affects": [],
@@ -5867,6 +6146,8 @@ export const contentGraph: ContentGraph = {
     },
     "visual-anomaly-detection": {
       "usedBy": [
+        "anomalyclip",
+        "asymmetric-student-teacher",
         "efficientad",
         "patchcore",
         "uninformed-students"
@@ -5929,6 +6210,7 @@ export const contentGraph: ContentGraph = {
     "hartley-projective-rectification": 4,
     "hog-descriptor": 3,
     "horn-schunck": 4,
+    "klt-tracker": 4,
     "camera-distortion-models": 1,
     "kannala-brandt-model": 2,
     "kumar-generalized-rac": 2,
@@ -5960,17 +6242,20 @@ export const contentGraph: ContentGraph = {
     "yang-sub-pixel-corner-fit": 2,
     "zhang-planar-calibration": 2,
     "alexnet": 2,
-    "bisenet": 2,
-    "ccdn-checkerboard-detector": 2,
-    "chessboard-x-corner-detection": 2,
-    "ccs-camera-calibration": 3,
+    "visual-anomaly-detection": 2,
     "positional-encoding": 1,
     "normalization": 0,
     "transformer": 2,
     "self-supervised-learning": 1,
     "clip": 3,
-    "deeplab-semantic-segmentation": 0,
     "vit": 2,
+    "anomalyclip": 4,
+    "asymmetric-student-teacher": 3,
+    "bisenet": 2,
+    "ccdn-checkerboard-detector": 2,
+    "chessboard-x-corner-detection": 2,
+    "ccs-camera-calibration": 3,
+    "deeplab-semantic-segmentation": 0,
     "knowledge-distillation": 0,
     "deit": 3,
     "monocular-depth-estimation": 1,
@@ -5984,7 +6269,6 @@ export const contentGraph: ContentGraph = {
     "dinov3": 4,
     "dpt": 3,
     "dust3r": 4,
-    "visual-anomaly-detection": 2,
     "efficientad": 3,
     "fast-scnn": 2,
     "faster-rcnn": 0,
@@ -5998,6 +6282,7 @@ export const contentGraph: ContentGraph = {
     "mae": 2,
     "mask-rcnn": 0,
     "mask2former": 2,
+    "maskformer": 3,
     "mast3r": 4,
     "mate-checkerboard-detector": 2,
     "midas": 2,
@@ -6010,6 +6295,7 @@ export const contentGraph: ContentGraph = {
     "pointrend": 2,
     "raft": 4,
     "resnet": 2,
+    "retinanet": 2,
     "rf-detr": 2,
     "ritm-interactive-segmentation": 0,
     "segformer": 2,

@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "ce252ae00d5e6a924363345b3f9464b0f47df5f85fd43ec121f19f43710072a4",
+  "pageHash": "b08614eac0025bb3a83a23a70533025b2dd6949d325303e3acce5c7610e10091",
   "sources": [
     {
       "id": "radford2021-clip",
@@ -76,11 +76,26 @@
       "cacheFile": "docs/papers/.cache/kirillov2023-sam.pdf",
       "cacheHash": "77992e7a518edcaf5200a750299b98f99de051066f7c1dac357e6baf8ce068bb",
       "reason": "partial_cache: The cache has the main paper only (859 lines, ends at references). Appendix §E.5 on the text-prompt implementation is missing, so 'frozen' cannot be checked directly."
+    },
+    {
+      "id": "zhou2023-anomalyclip",
+      "cacheFile": "docs/papers/.cache/zhou2023-anomalyclip.txt",
+      "cacheHash": "62c66f9e529ba045c68629e0507264936d8842ac61ed27c73e66906ec2fa3eb6"
+    },
+    {
+      "id": "zhou2023-anomalyclip",
+      "cacheFile": "docs/papers/.cache/zhou2023-anomalyclip.html",
+      "cacheHash": "996fd05998cbe4f1847e02477cefa04c200a93fb1f3afaf5889736f69841e8bd"
+    },
+    {
+      "id": "zhou2023-anomalyclip",
+      "cacheFile": "docs/papers/.cache/zhou2023-anomalyclip.pdf",
+      "cacheHash": "866380d391bd39c304153aa19ac8520aba412d5615c74a9d542170f7c4c8a7b4"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 88,
+    "match": 89,
     "derived": 2,
     "mismatch": 0,
     "not-in-source": 0,
@@ -790,6 +805,14 @@
       "sourceLocator": "§6",
       "sourceId": "radford2021-clip",
       "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "relation feeds_into anomalyclip (confidence high); caution: AnomalyCLIP keeps CLIP frozen and learns object-agnostic text prompts on top of it for zero-shot anomaly detection.",
+      "sourceQuote": "Model parameters of CLIP are all frozen.",
+      "sourceLocator": "AnomalyCLIP §4.1 Implementation details (also Abstract; §1)",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -843,5 +866,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "Batch 7: first pass, two fix rounds, final check"
+  "runNote": "relation added or retargeted in wave 1; changed entries re-verified"
 }

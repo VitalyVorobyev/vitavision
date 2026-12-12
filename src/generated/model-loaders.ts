@@ -3,6 +3,8 @@ export interface GeneratedHtmlModule { html: string; }
 
 export const modelHtmlLoaders: Record<string, () => Promise<GeneratedHtmlModule>> = {
   "alexnet": () => import("./content/models/alexnet.ts"),
+  "anomalyclip": () => import("./content/models/anomalyclip.ts"),
+  "asymmetric-student-teacher": () => import("./content/models/asymmetric-student-teacher.ts"),
   "bisenet": () => import("./content/models/bisenet.ts"),
   "ccdn-checkerboard-detector": () => import("./content/models/ccdn-checkerboard-detector.ts"),
   "ccs-camera-calibration": () => import("./content/models/ccs-camera-calibration.ts"),
@@ -31,6 +33,7 @@ export const modelHtmlLoaders: Record<string, () => Promise<GeneratedHtmlModule>
   "mae": () => import("./content/models/mae.ts"),
   "mask-rcnn": () => import("./content/models/mask-rcnn.ts"),
   "mask2former": () => import("./content/models/mask2former.ts"),
+  "maskformer": () => import("./content/models/maskformer.ts"),
   "mast3r": () => import("./content/models/mast3r.ts"),
   "mate-checkerboard-detector": () => import("./content/models/mate-checkerboard-detector.ts"),
   "midas": () => import("./content/models/midas.ts"),
@@ -42,6 +45,7 @@ export const modelHtmlLoaders: Record<string, () => Promise<GeneratedHtmlModule>
   "pointrend": () => import("./content/models/pointrend.ts"),
   "raft": () => import("./content/models/raft.ts"),
   "resnet": () => import("./content/models/resnet.ts"),
+  "retinanet": () => import("./content/models/retinanet.ts"),
   "rf-detr": () => import("./content/models/rf-detr.ts"),
   "ritm-interactive-segmentation": () => import("./content/models/ritm-interactive-segmentation.ts"),
   "sam": () => import("./content/models/sam.ts"),

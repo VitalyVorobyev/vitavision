@@ -14,6 +14,14 @@ relations:
     target: mask-rcnn
     confidence: high
     caution: "Mask R-CNN's headline configuration uses a ResNet-FPN backbone; FPN §5.2.3 points to Mask R-CNN as the follow-up."
+  - type: feeds_into
+    target: retinanet
+    confidence: high
+    caution: "RetinaNet attaches its classification and box subnets to an FPN (levels P3-P7) on a ResNet backbone."
+  - type: feeds_into
+    target: maskformer
+    confidence: high
+    caution: "MaskFormer's default pixel decoder is a light-weight FPN."
 sources:
   primary: lin2017-fpn
   references:

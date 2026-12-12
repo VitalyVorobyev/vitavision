@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "643b57f89501eef58dbcec440dfa4b34a932e2725754ee6264a260faec27de36",
+  "pageHash": "3fcdb7bc0d721ac790999963ea6888d5532b824e8c0ca23120511d4eb0abe5bc",
   "sources": [
     {
       "id": "lin2017-fpn",
@@ -64,11 +64,41 @@
       "id": "he2017-maskrcnn",
       "cacheFile": "docs/papers/.cache/he2017-maskrcnn.pdf",
       "cacheHash": "bce24de6a1084ca80629e940d86a88187537ef18d6fd90df78dffba7b9dc9cc7"
+    },
+    {
+      "id": "lin2017-retinanet",
+      "cacheFile": "docs/papers/.cache/lin2017-retinanet.txt",
+      "cacheHash": "9c5def2c76cd1ef0304620aacc7d0dd439f1ed3112856a6249fb51e4d7079363"
+    },
+    {
+      "id": "lin2017-retinanet",
+      "cacheFile": "docs/papers/.cache/lin2017-retinanet.html",
+      "cacheHash": "65c9b2bcdfb34ad8f9c27967dae6f2287ee139a31e869cf9844e3be59b904131"
+    },
+    {
+      "id": "lin2017-retinanet",
+      "cacheFile": "docs/papers/.cache/lin2017-retinanet.pdf",
+      "cacheHash": "957060a5139b26ff4a41af8af84ad6be57495f11e349b805f48a1ecbdfc8cc6f"
+    },
+    {
+      "id": "cheng2021-maskformer",
+      "cacheFile": "docs/papers/.cache/cheng2021-maskformer.txt",
+      "cacheHash": "c61347a5b92de4ff5437ef0c928d7cc84c1e6ed9a7d6410b67d3fd162d705541"
+    },
+    {
+      "id": "cheng2021-maskformer",
+      "cacheFile": "docs/papers/.cache/cheng2021-maskformer.html",
+      "cacheHash": "b8fffbe01989377fc7ce1f98a2f76571bc4b78ecef5f9b448397f7679f18b092"
+    },
+    {
+      "id": "cheng2021-maskformer",
+      "cacheFile": "docs/papers/.cache/cheng2021-maskformer.pdf",
+      "cacheHash": "9f6e06631b70cad77b65dd80699a1ac89e82c4bb4818be6957c657675f615509"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 49,
+    "match": 51,
     "derived": 3,
     "mismatch": 0,
     "not-in-source": 0,
@@ -466,6 +496,22 @@
       "sourceLocator": "title page",
       "sourceId": "lin2017-fpn",
       "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "relation feeds_into retinanet (confidence high); caution: RetinaNet attaches its classification and box subnets to an FPN (levels P3-P7) on a ResNet backbone.",
+      "sourceQuote": "is a small FCN attached to each FPN level; parameters of",
+      "sourceLocator": "RetinaNet §4 RetinaNet Detector (Feature Pyramid Network Backbone; Classification Subnet; Box Regression Subnet); Fig. 3",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "relation feeds_into maskformer (confidence high); caution: MaskFormer's default pixel decoder is a light-weight FPN.",
+      "sourceQuote": "light-weight pixel decoder based on the popular FPN [26] architecture.",
+      "sourceLocator": "MaskFormer §3.4 Pixel decoder ([26] = FPN)",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -542,5 +588,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "Batch 8: first pass, two fix rounds, final check"
+  "runNote": "relation added or retargeted in wave 1; changed entries re-verified"
 }

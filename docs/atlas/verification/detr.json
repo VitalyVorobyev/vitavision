@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "b8cc2a6e60f4e6ff13a8499795836831177fbae5e20b6c80fd70465255eadf98",
+  "pageHash": "e18a2ce597ebf1fbfdd1d6ba2b7c6acba7501e3fdce2fe66ac06790e7208c1c7",
   "sources": [
     {
       "id": "carion2020-detr",
@@ -46,19 +46,19 @@
       "cacheHash": "77992e7a518edcaf5200a750299b98f99de051066f7c1dac357e6baf8ce068bb"
     },
     {
-      "id": "cheng2022-mask2former",
-      "cacheFile": "docs/papers/.cache/cheng2022-mask2former.txt",
-      "cacheHash": "35e1849e2b9d6045eb2c2b304abd688d6ec99938639a76f43df0dbb704316abf"
+      "id": "cheng2021-maskformer",
+      "cacheFile": "docs/papers/.cache/cheng2021-maskformer.txt",
+      "cacheHash": "c61347a5b92de4ff5437ef0c928d7cc84c1e6ed9a7d6410b67d3fd162d705541"
     },
     {
-      "id": "cheng2022-mask2former",
-      "cacheFile": "docs/papers/.cache/cheng2022-mask2former.html",
-      "cacheHash": "2b422e5d97dfde027602917cebff29ca635193c8b6775bc8563f0e237d4e509a"
+      "id": "cheng2021-maskformer",
+      "cacheFile": "docs/papers/.cache/cheng2021-maskformer.html",
+      "cacheHash": "b8fffbe01989377fc7ce1f98a2f76571bc4b78ecef5f9b448397f7679f18b092"
     },
     {
-      "id": "cheng2022-mask2former",
-      "cacheFile": "docs/papers/.cache/cheng2022-mask2former.pdf",
-      "cacheHash": "a360185a7682efb920247c916c448555a5262e3c52e0710192626592ea267d6f"
+      "id": "cheng2021-maskformer",
+      "cacheFile": "docs/papers/.cache/cheng2021-maskformer.pdf",
+      "cacheHash": "9f6e06631b70cad77b65dd80699a1ac89e82c4bb4818be6957c657675f615509"
     },
     {
       "id": "robinson2025-rf-detr",
@@ -78,7 +78,7 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 59,
+    "match": 60,
     "derived": 9,
     "mismatch": 0,
     "not-in-source": 0,
@@ -511,10 +511,10 @@
     },
     {
       "id": "c068",
-      "claim": "Mask2Former inherits DETR's set-prediction objective via MaskFormer; it replaces DETR's zero-initialised query features with learnable, supervised ones (§3.2.3).",
-      "sourceQuote": "query features are directly supervised before being used in",
-      "sourceLocator": "Mask2Former App. (Learnable queries); §3.2.3",
-      "sourceId": "cheng2022-mask2former",
+      "claim": "MaskFormer adopts DETR's set-prediction mechanism and Transformer decoder design",
+      "sourceQuote": "We use the same Transformer decoder design as DETR [4].",
+      "sourceLocator": "MaskFormer §3.4 Transformer decoder (also Abstract; §4.5 'box-free version of DETR')",
+      "sourceId": "cheng2021-maskformer",
       "quoteVerified": true
     },
     {
@@ -543,10 +543,10 @@
     },
     {
       "id": "c072",
-      "claim": "relation feeds_into mask2former (confidence high)",
-      "sourceQuote": "DETR [5], each segment in an image can be represented as",
-      "sourceLocator": "Mask2Former §3",
-      "sourceId": "cheng2022-mask2former",
+      "claim": "relation feeds_into maskformer (confidence high); caution: MaskFormer adopts DETR's set-prediction mechanism and Transformer decoder design; its authors call it a box-free version of DETR.",
+      "sourceQuote": "Using the set prediction mechanism",
+      "sourceLocator": "MaskFormer Abstract; §3.4; §4.5",
+      "sourceId": "cheng2021-maskformer",
       "quoteVerified": true
     },
     {
@@ -555,6 +555,14 @@
       "sourceQuote": "This improves AP by 2 points compared to filtering out empty slots.",
       "sourceLocator": "Sec. 4 Technical details",
       "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "MaskFormer's authors call it a box-free version of DETR",
+      "sourceQuote": "MaskFormer can be viewed as a",
+      "sourceLocator": "MaskFormer §4.5",
+      "sourceId": "cheng2021-maskformer",
       "quoteVerified": true
     }
   ],
@@ -658,5 +666,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "Batch 8: first pass, two fix rounds, final check"
+  "runNote": "relation added or retargeted in wave 1; changed entries re-verified"
 }

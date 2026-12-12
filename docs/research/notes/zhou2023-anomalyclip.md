@@ -38,7 +38,7 @@ Inference: for pixel maps the per-layer $S_n,S_a$ are upsampled, combined as $\s
 # Assumptions
 
 1. Anomaly patterns in the auxiliary data resemble those in target data even when object semantics differ (soft; §1 states the prompts recognise abnormality "that has similar abnormal patterns to those in auxiliary data"). Transfer degrades when this fails: tuning on industrial MVTec AD gives lower medical results than tuning on a medical auxiliary set (Tables 2 vs 3, §4.2).
-2. Auxiliary data with *both* image-level labels and pixel-level masks is available (hard; needed for $L_{global}$ and $L_{local}$). The paper had to construct such a set from ColonDB for the medical study because "there are no available large 2D medical datasets that include both image-level and pixel-level annotations" (§4.2).
+2. Auxiliary data with *both* image-level labels and pixel-level masks is available (hard; needed for $L_{global}$ and $L_{local}$). The paper had to construct such a set from ColonDB for the medical study because "there are no available large 2D medical datasets that include both image-level and pixel-level annotations" (§4.2). The set combines ColonDB anomalies (pixel masks) with normal images from the test split of the Endo classification dataset: 163 normal and 380 anomalous samples (Appendix B).
 3. Frozen CLIP ViT-L/14@336px backbone and the CLIP patch-token / text-embedding space are used as-is (hard; §4.1).
 4. Benchmark protocol caveat: AnomalyCLIP is fine-tuned on the *test* data of MVTec AD to evaluate on the other datasets, and on the test data of VisA to evaluate MVTec AD (§4.1, Appendix A.1). Zero-shot here means zero target-domain data, not "no anomalous labels in training".
 
@@ -46,7 +46,7 @@ Inference: for pixel maps the per-layer $S_n,S_a$ are upsampled, combined as $\s
 
 - Cross-domain gap: image-level COVID-19 AUROC is 80.1 when tuned on MVTec AD (Table 2) but 70.9 when tuned on the ColonDB-derived medical set (Table 3); ISIC (skin) similarly does not benefit because colon polyp appearance "differs significantly from that of diseased skin or chest" (§4.2). Medical performance is "relatively low" compared with industrial (§4.2).
 - Versus training-based one-class methods on the same benchmark, AnomalyCLIP is clearly behind on object datasets with strong normal-data fitting: MVTec AD image-level (AUROC, AP) is (91.5, 96.2) versus PatchCore (99.0, 99.7) and RD4AD (98.7, 99.4); VisA (82.1, 85.4) versus (94.6, 95.9) and (95.3, 95.7) (Appendix D, Table 7). It is competitive or better on DAGM and SDD (Table 7).
-- Over-long or over-deep prompt refinement hurts generalisation: performance declines for $E$ above 12 and when the text-refinement depth reaches 9 ("excessive and impairs the generalization", Appendix D, Fig. 7). ($E=12$ and depth 9 are listed as the chosen defaults in Appendix A.1, which seems at odds with the "drops ... when M equals 9" sentence — unclear; marked ?.)
+- Over-long or over-deep prompt refinement hurts generalisation: performance declines for $E$ above 12 and beyond a text-refinement depth of 9 (Fig. 7b peaks at 9 and drops at 11; the text says "when M equals 9", which contradicts the figure) ("excessive and impairs the generalization", Appendix D, Fig. 7).
 - Pixel-level attention choice matters: Q-Q matches V-V on segmentation but loses image-level accuracy; K-K is good for classification but worse at segmentation (§4.3, Fig. 6).
 - No Limitations section is present in this version (v12); failure cases are not discussed qualitatively beyond the medical-domain remarks above.
 
@@ -54,14 +54,14 @@ Inference: for pixel maps the per-layer $S_n,S_a$ are upsampled, combined as $\s
 
 - Hyper-parameters (Appendix A.1, §4.1): learnable word-embedding length $E=12$; learnable token embeddings attached to the first 9 text-encoder layers, each of length 4; $\lambda=4$; DPAM applied from the 6th visual layer; local features taken from the top layer only (the paper says multiple intermediate layers are supported, footnote 1 of §3.1); input 518, batch size 8, Adam, learning rate 0.001, 15 epochs; Gaussian smoothing $\sigma=4$ at test time; single RTX 3090.
 - The anomaly-word is replaceable: swapping "damaged" for "anomalous", "flawed", "defective" or "blemished" changes MVTec AD image AUROC by at most ~0.2 points; larger swings elsewhere, e.g. BTAD image-level AUROC 88.3 (damaged) to 84.8 (anomalous/defective) and SDD 84.7 to 82.3 (Appendix D, Table 8).
-- CLIP temperature $\tau$ is not stated in the paper text ("a temperature hyperparameter", Eq. 1) ?.
+- CLIP temperature $\tau$ is not stated in the paper text ("a temperature hyperparameter", Eq. 1); no value is given anywhere in the paper.
 - Evaluation numbers throughout are dataset means over sub-categories (§4.1).
 
 # Applicability
 
 - Use when: no normal or anomalous training images exist for the target (privacy-restricted data, new product line), a coarse anomaly map plus image score is acceptable, and an auxiliary dataset with masks is available (§1).
-- Don't use when: a few hundred normal target images are available and best accuracy on MVTec/VisA-style categories matters — the one-class memory-bank and student-teacher methods score markedly higher (Appendix D, Table 7).
-- Compared against: CLIP, CLIP-AC, WinCLIP, VAND, CoOp (Tables 1 and 2: industrial and medical groups); PatchCore and RD4AD as "full-shot" references (Table 7).
+- Don't use when: normal training images of the target are available and best accuracy on MVTec/VisA-style categories matters — the one-class memory-bank and student-teacher methods score markedly higher (Appendix D, Table 7).
+- Compared against: CLIP, CLIP-AC, WinCLIP, VAND, CoOp (Tables 1 and 2: industrial and medical groups); PatchCore and RD4AD as "full-shot" references (Table 7). WinCLIP/VAND results on MVTec AD and VisA are taken from their papers (Table 1, marked †); WinCLIP's MVTec AD image-level (91.8, 96.5) is slightly above AnomalyCLIP's (91.5, 96.2).
 
 # Stated relations
 
@@ -77,7 +77,7 @@ Inference: for pixel maps the per-layer $S_n,S_a$ are upsampled, combined as $\s
 
 # Connections
 
-- Builds on: [radford2021-clip, jeong2023-winclip]. (The index lists `cites: [radford2021-clip, jeong2023-winclip]`.) Also builds on visual-prompt/text-prompt tuning (Jia et al. 2022; Khattak et al. 2023), focal loss (Lin et al. 2017) and dice loss (Li et al. 2019), none registered.
+- Builds on: [radford2021-clip, jeong2023-winclip]. (The index lists `cites: [radford2021-clip, jeong2023-winclip]`.) Also builds on visual-prompt/text-prompt tuning (Jia et al. 2022; Khattak et al. 2023), focal loss (Lin et al. 2017, registered as `lin2017-retinanet`) and dice loss (Li et al. 2019); the others are not registered.
 - Enables: later CLIP-based zero-shot AD work; cited by `mokhtar2025-velm` as one of the LLM/VLM zero-/few-shot detection methods that "predominantly focus on detecting the presence of anomalies rather than characterizing their attributes" (VELM §2.2, ref [27]).
 - Refutes / supersedes: none claimed (claims better ZSAD performance than WinCLIP, VAND, CoOp on the paper's benchmark).
 

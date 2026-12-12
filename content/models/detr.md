@@ -25,9 +25,9 @@ relations:
     confidence: high
     caution: "RF-DETR is a DETR-family set-prediction detector; built on the DETR paradigm via its parents LW-DETR/Deformable-DETR."
   - type: feeds_into
-    target: mask2former
+    target: maskformer
     confidence: high
-    caution: "Mask2Former inherits DETR's set-prediction objective via MaskFormer; it replaces DETR's zero-initialised query features with learnable, supervised ones (§3.2.3)."
+    caution: "MaskFormer adopts DETR's set-prediction mechanism and Transformer decoder design; its authors call it a box-free version of DETR."
 sources:
   primary: carion2020-detr
   references:

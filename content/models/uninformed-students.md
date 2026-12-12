@@ -17,6 +17,10 @@ relations:
     target: efficientad
     confidence: high
     caution: "EfficientAD keeps the student-teacher principle but uses a single lightweight patch description network pair, not an ensemble, with loss-induced asymmetry."
+  - type: feeds_into
+    target: asymmetric-student-teacher
+    confidence: medium
+    caution: "AST keeps the student-teacher discrepancy score but replaces the distilled teacher with a normalizing flow and drops the student ensemble."
 sources:
   primary: bergmann2020-uninformed-students
   references:

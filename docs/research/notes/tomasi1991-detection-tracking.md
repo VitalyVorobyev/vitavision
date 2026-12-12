@@ -5,6 +5,7 @@ authors: ["C. Tomasi", "T. Kanade"]
 year: 1991
 url: https://kilthub.cmu.edu/articles/journal_contribution/Detection_and_tracking_of_point_features/6603148
 created: 2026-05-13
+refreshed: 2026-12-12
 relevant_atlas_pages: [shi-tomasi-corner-detector, lucas-kanade, structure-tensor]
 ---
 
@@ -15,7 +16,7 @@ monocular image stream, as the feature-extraction front end for the factorizatio
 shape-and-motion pipeline of Tomasi and Kanade (CMU-CS-90-166 and CMU-CS-91-105).
 Inputs: a discrete image sequence $I(x, y, t)$ where consecutive frames differ
 by small camera motion — the paper's experiments use a 100-frame translation
-sequence with ≈1 pixel inter-frame displacement (chap. 5, §5.2). Output: a list
+sequence with ≈1 pixel inter-frame displacement (chap. 5 opening; fig. 5.2). Output: a list
 of pixel-coordinate tracks $\{(x_i(t), y_i(t))\}$, one per surviving feature
 window, each maintained at sub-pixel accuracy by Newton-Raphson iteration on the
 brightness residual; the experiments terminate iteration when the displacement
@@ -32,12 +33,22 @@ $h = I-J$, and obtain (eq. 3.2) $G\mathbf{d} = \mathbf{e}$ where
 $G = \int_W \mathbf{g}\mathbf{g}^T w\,dA$ and
 $\mathbf{e} = \int_W (I-J)\mathbf{g}\,w\,dA$. (ii) From the same $G$ it derives
 a feature-selection criterion intrinsic to the tracking algorithm: a window can
-be tracked well iff $G$ is above the noise level and well-conditioned, which is
-implied by $\min(\lambda_1, \lambda_2) > \tau$ (eq. 4.1) where
+be tracked well iff $G$ is above the noise level and well-conditioned, which in practice usually follows from $\min(\lambda_1, \lambda_2) > \tau$ (eq. 4.1) where
 $\lambda_1, \lambda_2$ are the eigenvalues of $G$. The threshold $\tau$ is set
 empirically by histogramming the minor eigenvalues of an image and picking a
 value in the gap between the uniform-region cluster and the
 textured-region cluster — the experiments use $\tau = 10$ (§5.1).
+
+Selection sorts the minor eigenvalues in decreasing order, takes features from the top, and deletes any candidate whose window overlaps an already selected one (relaxable to a minimum centre distance smaller than the window) (§5.1).
+
+# Claimed contributions
+
+*(Technical report with no enumerated contribution list; the claims below are taken from the Abstract and Chapter 6. Quotes restore the "fi"/"ff" ligatures that pdftotext drops in the cache.)*
+
+- C1: A physically intuitive rederivation of the Lucas-Kanade tracker. "after rederiving the method in a physically intuitive way" (Abstract; Chapter 3 "Physical Interpretation")
+- C2: A feature-selection criterion derived from the tracker itself. "we answer the crucial question of how to choose the feature windows that are best suited for tracking. Our selection criterion is based directly on the definition of the tracking algorithm, and expresses how well a feature can be tracked. As a result, the criterion is optimal by construction." (Abstract; Chapter 4)
+- C3: The criterion covers earlier interest operators. "it subsumes previous feature selection criteria, in that it detects corners equally well as regions with high spatial frequency content, or with high second-order derivatives, or high values of intensity variance." (Chapter 6, Conclusion)
+- C4: Experimental adequacy and occlusion detection. "We show by experiment that the performance of both the selection and the tracking algorithm are adequate for our factorization method, and we address the issue of how to detect occlusions." (Abstract; Chapter 5)
 
 # Assumptions
 
@@ -55,7 +66,7 @@ textured-region cluster — the experiments use $\tau = 10$ (§5.1).
    this without changing window appearance.
 4. The smaller eigenvalue $\lambda_2$ alone gates conditioning: when
    $\lambda_2 > \tau$ the matrix $G$ is generally also well-conditioned because
-   pixel-value bounds cap the larger eigenvalue (§4 final paragraph). Soft —
+   pixel-value bounds cap the larger eigenvalue (chap. 4, paragraph before eq. 4.1). Soft —
    relies on bounded dynamic range.
 5. Pure translation is an adequate window-deformation model: the report argues
    that more parameters (affine warp) would require larger windows, increasing
@@ -85,13 +96,13 @@ textured-region cluster — the experiments use $\tau = 10$ (§5.1).
   selected along the straight mug edges because $\lambda_2 \approx 0$ there
   (§5.1, fig. 5.5). The criterion rejects them by construction — this is a
   designed-in pass-through, not a failure of detection.
+- Off-centre corner windows: at corners the selector places the window so the corner sits at its edge. The report conjectures this may lose features in noisy images and leaves it open (§5.1, chap. 6).
 
 # Numerical sensitivity
 
 - The selection threshold $\tau$ is set from the histogram gap between
   noise-level $\lambda_2$ (≈0) and textured-region $\lambda_2$ (the upper
-  cluster). The report notes "the value of $\tau$, chosen halfway in-between,
-  is not critical" — robustness comes from the bimodal distribution of
+  cluster). Chapter 4 calibrates $\tau$ between a lower bound (uniform-brightness images, same camera) and an upper bound (corners/textured features), "chosen halfway in-between"; §5.1 instead thresholds in the histogram gap and notes the value "is not critical" — robustness comes from the bimodal distribution of
   $\lambda_2$ on a textured scene (§4 final paragraph; fig. 5.4 shows a gap
   between near-zero and a cluster reaching ≈300 for the $15\times15$ window
   used).
@@ -104,8 +115,7 @@ textured-region cluster — the experiments use $\tau = 10$ (§5.1).
   demonstrates the failure mode described above (§5.2).
 - Conditioning of $G$ at acceptance threshold: the report's argument that
   $\min(\lambda_1, \lambda_2) > \tau$ implies acceptable conditioning rests on
-  the pixel-value upper bound for $\lambda_{max}$. For 8-bit imagery with
-  $\lambda_2 = 10$ accepted, the conditioning number is bounded but not
+  the pixel-value upper bound for $\lambda_{max}$. With $\lambda_2 = 10$ accepted, the conditioning number is bounded but not
   uniformly small; the report does not quantify the bound explicitly.
 - Cumulative residue $\rho(t)$ — defined as the RMS intensity difference
   between the first and the current window — grows at ≈1 intensity level per
@@ -123,12 +133,23 @@ textured-region cluster — the experiments use $\tau = 10$ (§5.1).
   (requires a coarse-to-fine pyramid not described here, but compatible);
   scenes are dominated by occluding edges or specular reflections; the
   application needs dense flow (use a dense optical-flow method instead).
-- Compared against: the Moravec interest operator ("high standard deviation"),
+- Positioned against (cited in chap. 1, not experimentally compared; chap. 6 lists that comparison as future work): the Moravec and Thorpe interest operator ("high standard deviation"),
   Marr-Poggio-Ullman zero-crossings of the Laplacian, and the
-  Kitchen-Rosenfeld / Dreschler-Nagel corner operators. The report's claim is
-  that the $\min(\lambda_1, \lambda_2)$ criterion subsumes these because it
-  is derived from the conditioning of the same tracking system that consumes
-  the features, rather than from an a-priori "interesting window" notion (§4).
+  Kitchen-Rosenfeld / Dreschler-Nagel corner operators. The report argues (chaps. 1, 4) that the $\min(\lambda_1, \lambda_2)$ criterion, unlike these, is derived from the conditioning of the same tracking system that consumes
+  the features, rather than from an a-priori "interesting window" notion (§4). Chap. 6 asserts it subsumes them because it detects corners as well as high-frequency, high-second-derivative and high-variance regions.
+
+# Stated relations
+
+*(Quotes restore the "fi"/"ff" ligatures that pdftotext drops in the cache.)*
+
+| target (paper-id or slug) | paper's claim (quote + §) | proposed type | confidence | notes |
+|---|---|---|---|---|
+| lucas-kanade (paper id lucas1981-lucas-kanade) | "We base our solution to the tracking problem on a previous result by Lucas and Kanade" (Chapter 1); "The first question posed above, however, was left unanswered in [Lucas and Kanade, 1981]: how to select the windows that are suitable for accurate tracking." (Chapter 1) | extended_by (lucas-kanade -> this report) | high | Same tracker (G d = e) kept and rederived; the report adds the selection criterion min(lambda1, lambda2) > threshold. Not a replacement. |
+| Moravec 1980 / Thorpe 1984 (not registered) | "Moravec and Thorpe propose to use windows with high standard deviations in the spatial intensity profile" (Chapter 1); "In contrast with these selection criteria, which are defined independently of the registration algorithm, we show in this report that a criterion can be derived that explicitly optimizes the tracking performance." (Chapter 1) | none (target not registered) | low | If registered: generalized_by this report would be the paper's claim, but Chapter 6 lists experimental comparison with earlier methods as future work, so the claim is unevidenced. |
+| Marr-Poggio-Ullman 1979; Kitchen-Rosenfeld 1980; Dreschler-Nagel 1981 (not registered) | "Marr, Poggio, and Ullman prefer zero crossings of the Laplacian of the image intensity [Marr et al., 1979], and Kitchen, Rosenfeld, Dreschler, and Nagel define corner features based on first and second derivatives of the image intensity function" (Chapter 1) | none (target not registered) | low | Same positioning as the Moravec row; the "subsumes" claim (C3) is the paper's own. |
+| horn-schunck (paper id horn1981-horn-schunck) | "The fact that the number of unknowns in equation (3.3) exceeds the number of constraints is called the aperture problem in the literature [Hildreth, 1983], [Horn and Schunck, 1981]" (Chapter 3) | none (terminology only) | high | Citation for the term "aperture problem"; no method-level positioning. |
+| Anandan 1989 (not registered) | "Several ways have been proposed in the literature to minimize this residue (see [Anandan, 1989] for a survey). When the displacement d is much smaller than the window size, the linearization method presented in [Lucas and Kanade, 1981] is the most efficient way to proceed." (Chapter 2, The Approach) | none (survey citation) | low | Supports the choice of Lucas-Kanade; not a relation to a page. |
+| Rehg and Witkin 1991 (not registered) | "This approach was proposed already in [Lucas and Kanade, 1981], and was recently explored in a more general setting in [Rehg and Witkin, 1991]. We feel, however, that in cases where the world is known to be rigid the danger of over-parametrizing the system outweighs the advantages of a richer model." (Chapter 2, The Approach) | none (target not registered) | low | The affine-window alternative is declined, not adopted. |
 
 # Connections
 
@@ -174,7 +195,7 @@ Bullets:
 - Threshold-setting recipe (§5.1, fig. 5.4): histogram the minor eigenvalues
   of the image, look for a gap between the noise-cluster and the
   textured-region cluster, and pick $\tau$ in the gap. The 1991 report uses
-  $\tau = 10$ for a $15\times15$ window on 8-bit imagery — concrete and
+  $\tau = 10$ for a $15\times15$ window — concrete and
   reportable. Currently the Atlas page describes $\tau$ as "a feature-tracking
   quality bound" but does not show the empirical histogram-gap recipe; this
   is a one-paragraph addition under Remarks or as a side note under the
@@ -220,7 +241,7 @@ Bullets:
 
 Relations: none. The 1991 report does not introduce a new method that would
 warrant a typed `relations[]` entry; it deepens the existing
-`lucas-kanade` ↔ `shi-tomasi-corner-detector` `extended_by` edge already
+`lucas-kanade` → `shi-tomasi-corner-detector` `feeds_into` edge already
 authored on the LK page.
 
 # Provenance
@@ -234,8 +255,8 @@ authored on the LK page.
   eq. 3.3.
 - Eq. 4.1 ($\min(\lambda_1, \lambda_2) > \tau$ acceptance rule): chap. 4,
   eq. 4.1.
-- Empirical $\tau = 10$ at $15\times15$ window, 8-bit imagery, gap visible in
-  the minor-eigenvalue histogram: §5.1, fig. 5.4 caption.
+- Empirical $\tau = 10$ at $15\times15$ window, gap visible in
+  the minor-eigenvalue histogram: §5.1; figs. 5.4-5.5 captions.
 - Iteration count "fewer than 5" to $1/100$-pixel accuracy: §5.2 opening
   sentence ("Each feature required typically fewer than five iterations of the
   basic tracking step (see equation 3.2) to stabilize the displacement

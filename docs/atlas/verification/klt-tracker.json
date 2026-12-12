@@ -1,0 +1,402 @@
+{
+  "slug": "klt-tracker",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "4899a2d4704419984ee756c33523b6f897a8db35d44ba726a2c143a93de0cf73",
+  "sources": [
+    {
+      "id": "tomasi1991-detection-tracking",
+      "cacheFile": "docs/papers/.cache/tomasi1991-detection-tracking.txt",
+      "cacheHash": "21b2b351bb46568907859f97417f3411abfdeaef63183f5f0160ac6e0a52c515"
+    },
+    {
+      "id": "tomasi1991-detection-tracking",
+      "cacheFile": "docs/papers/.cache/tomasi1991.pdf",
+      "cacheHash": "fe69b766e89284fe93b4308d311e179852c3f54b7db8fe737dc2cc5464b71e07"
+    },
+    {
+      "id": "lucas1981-lucas-kanade",
+      "cacheFile": "docs/papers/.cache/lucas1981-lucas-kanade.txt",
+      "cacheHash": "59f24d06590b1872efb46a3aecf676ba515ca45ec570dac63ba0b0aefec6f153"
+    },
+    {
+      "id": "lucas1981-lucas-kanade",
+      "cacheFile": "docs/papers/.cache/lucas1981-lucas-kanade.pdf",
+      "cacheHash": "70ca6efd798d95ed4387683ea577c3a0aaab692332ffad4ccc87a487d3987fb7"
+    },
+    {
+      "id": "shi-tomasi1994-features",
+      "cacheFile": "docs/papers/.cache/shi-tomasi1994-features.txt",
+      "cacheHash": "e8bc40e60ed5fe899ee30ac13e981c81ee28fe0a9a3cba8dee5534769d45562f"
+    },
+    {
+      "id": "shi-tomasi1994-features",
+      "cacheFile": "docs/papers/.cache/shi-tomasi1994-features.pdf",
+      "cacheHash": "644976855e1176f73d0b96a6684e80d8260b80cb8119b841b474a8057e368e6b"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 39,
+    "derived": 4,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Selects point-feature windows whose 2x2 gradient matrix has a large minimum eigenvalue, then tracks each window across frames by Newton-Raphson iteration on a pure-translation displacement.",
+      "sourceQuote": "a linearization of the image intensities leads to a Newton-Raphson style minimization",
+      "sourceLocator": "Abstract",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Tracking system G d = e (eq. 3.2) with G = int_W g g^T w dA, e = int_W (I-J) g w dA.",
+      "sourceQuote": "Gd = e ;",
+      "sourceLocator": "Ch. 3, eq. (3.2), report p. 7 (PDF p. 13)",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Acceptance rule min(lambda1, lambda2) > tau (eq. 4.1). tau = 10 for a 15x15 window, chosen in the gap of the minor-eigenvalue histogram (sec. 5.1).",
+      "sourceQuote": "between the near-zero and the higher cluster. Because of the size of that gap, the threshold value is not critical. We select a value of 10.",
+      "sourceLocator": "Sec. 5.1; eq. (4.1) on report p. 13 (PDF p. 19)",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Iteration stops when the update is below 1/100 pixel; typically fewer than 5 iterations (sec. 5.2).",
+      "sourceQuote": "stabilize the displacement estimate to within one hundredth of a pixel.",
+      "sourceLocator": "Sec. 5.2, report pp. 17-23",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "A feature window is accepted when the 2x2 matrix of the tracking system has a minimum eigenvalue above tau, so the selection rule is defined by the conditioning of the same linear system that later estimates the displacement",
+      "sourceQuote": "we can track a window from frame to frame if the system (3.2) represents good measurements, and if it can be solved reliably",
+      "sourceLocator": "Ch. 4, report p. 12",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "the displacement of each accepted window is then refined by Newton-Raphson iteration under a pure-translation model",
+      "sourceQuote": "We therefore choose to estimate only two parameters (the displacement vector) for small windows.",
+      "sourceLocator": "Ch. 2, report p. 5",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "The displacement system is the translational case of Lucas-Kanade registration",
+      "sourceQuote": "We base our solution to the tracking problem on a previous result by Lucas and Kanade",
+      "sourceLocator": "Ch. 1, report p. 1",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "the corner score is the one used by the Shi-Tomasi detector, whose 1994 paper adds an affine dissimilarity test on top",
+      "sourceQuote": "a feature monitoring method that can de-",
+      "sourceLocator": "Shi-Tomasi 1994, Sec. 8 Conclusion; criterion is eq. (8), Sec. 4",
+      "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Brightness constancy under translation, linearised as I(x - d) ~ I(x) - g.d, gives one linear constraint g.d = h per pixel. Minimising the weighted squared residual over W gives a 2x2 system.",
+      "sourceQuote": "When the displacement vector is small, the intensity function can be approximated by its Taylor series truncated to the linear term",
+      "sourceLocator": "Ch. 3, eq. (3.1) and (3.3), report pp. 6, 9 (PDF pp. 12, 15)",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "G d = e, G = int_W g g^T w dA, e = int_W (I - J) g w dA.",
+      "sourceQuote": "the right-hand side is the two-dimensional vector",
+      "sourceLocator": "Ch. 3, eq. (3.2), report p. 7 (PDF p. 13)",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "A window is trackable when G is above the noise level and well-conditioned. Because pixel values are bounded, this reduces to a condition on the minor eigenvalue.",
+      "sourceQuote": "intensity variations in a window are bounded by the maximum allowable pixel value",
+      "sourceLocator": "Ch. 4, report p. 13",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "min(lambda1, lambda2) > tau.",
+      "sourceQuote": "we accept a window if",
+      "sourceLocator": "Ch. 4, eq. (4.1), report p. 13 (PDF p. 19)",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "The threshold tau is set from the data: histogram the minor eigenvalues over the image, locate the gap between the near-zero cluster of uniform regions and the cluster of textured regions, and place tau in the gap.",
+      "sourceQuote": "For feature detection, we choose a threshold somewhere in the large gap between the near-zero and the higher cluster.",
+      "sourceLocator": "Sec. 5.1, report p. 14; Future Work p. 29",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "The report's experiments use tau = 10 with 15x15 windows; the value is described as not critical when the histogram is bimodal.",
+      "sourceQuote": "Because of the size of that gap, the threshold value is not critical. We select a value of 10.",
+      "sourceLocator": "Sec. 5.1, report p. 14",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Compute G and lambda_2 = min(lambda_1, lambda_2) for the window centred at every pixel of I_0.",
+      "sourceQuote": "eigenvalues of the tracking matrix G (see equation 3.2) for all the square",
+      "sourceLocator": "Sec. 5.1, report p. 14",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Sort the windows with lambda_2 > tau by decreasing lambda_2. Walk the sorted list; keep a candidate unless its window overlaps an already kept window.",
+      "sourceQuote": "The feature selection algorithm sorts the minor eigenvalues in decreasing order, and picks feature coordinates from the top of the sorted list.",
+      "sourceLocator": "Sec. 5.1, report p. 14",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Resample the window at the current displacement by bilinear interpolation and form e.",
+      "sourceQuote": "At every iteration step, images are resampled by bilinear interpolation",
+      "sourceLocator": "Ch. 3, report p. 11",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Solve G Delta d = e and update d <- d + Delta d. Repeat steps 5-6 until ||Delta d|| < epsilon; the report uses epsilon = 1/100 pixel.",
+      "sourceQuote": "to bring the change in displacement due to a new iteration below one hundredth of a pixel",
+      "sourceLocator": "Sec. 5.2, report p. 23",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "The non-overlap rule of step 3 can be relaxed to a minimum centre distance smaller than the window size.",
+      "sourceQuote": "of zero overlap can be relaxed by enforcing a minimum distance between window centers smaller than the window size.",
+      "sourceLocator": "Sec. 5.1, report p. 17",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Cumulative residue: The RMS intensity difference between the first window of a track and the current window.",
+      "sourceQuote": "During tracking, a cumulative residue is computed for each feature win-",
+      "sourceLocator": "Sec. 5.2, report p. 23",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "A threshold on this signal flags occlusions.",
+      "sourceQuote": "a threshold on the cumulative residue for the detection",
+      "sourceLocator": "Sec. 5.2, Window Size and Occlusion, report p. 26",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Rust select(): retain c.0 > tau, sort by decreasing lambda_2, keep (x, y) if every kept window satisfies |kx - x| >= win || |ky - y| >= win.",
+      "sourceQuote": "all the features in the list that overlap the window centered at the selected pair are deleted",
+      "sourceLocator": "Sec. 5.1, report p. 14",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "track() returns None when det <= f32::EPSILON or when the update has not fallen below eps within max_iter; returns Some(d) on convergence.",
+      "sourceQuote": "is lost because in frame 40 the tracker did not converge within ten iterations",
+      "sourceLocator": "Sec. 5.2, report p. 23",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Selection guarantees lambda_2 > tau only in the first frame; G is recomputed for every frame pair from a window whose appearance changes, so the solver returns None (feature lost) when G becomes singular or the update does not fall below epsilon within the iteration cap, as the report does for weak and non-converging features.",
+      "sourceQuote": "For every pair of adjacent frames, the matrix G can be computed from one frame",
+      "sourceLocator": "Ch. 3, report p. 7; Sec. 5.2 p. 23",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Typical features stabilise to 1/100 pixel in fewer than five iterations on the report's smooth translating sequence; a slanted glossy surface needed 14 iterations and was lost when the cap was 10.",
+      "sourceQuote": "It would have taken 14 iterations for complete convergence",
+      "sourceLocator": "Sec. 5.2, report p. 23; sequence described Ch. 5 p. 14",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Window size trades noise rejection against exposure to depth and occlusion discontinuities. The experiments use 15x15",
+      "sourceQuote": "smaller windows are more sensitive to noise",
+      "sourceLocator": "Sec. 5.2, Window Size and Occlusion, report p. 23",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "a 31x31 window on one feature produced a 3-pixel horizontal and 0.8-pixel vertical error once an occluding boundary entered it.",
+      "sourceQuote": "the discrepancy is of about 3 pixels horizontally, and about 0.8 pixels",
+      "sourceLocator": "Sec. 5.2, report p. 23; figs. 5.10-5.11",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Straight edges are never selected because lambda_2 ~ 0 there (aperture problem)",
+      "sourceQuote": "No features are found along the straight edges on the mug.",
+      "sourceLocator": "Sec. 5.1, report p. 17",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "a window on the intersection of two edges at different depths keeps its local appearance while its position in space slides along both edges, so the tracker follows it with no residue signal.",
+      "sourceQuote": "As the camera moves, the local appearance of that intersection does not change, but its position in space slides along both edges.",
+      "sourceLocator": "Sec. 5.2, False Features, report p. 26",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Such failures are detectable only at a later 3-D stage.",
+      "sourceQuote": "this problem can be detected in three dimensions, after the motion and shape algorithm has been applied",
+      "sourceLocator": "Sec. 5.2, False Features, report p. 26",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "The cumulative residue grows by about one intensity level per pixel per 100 frames for most features",
+      "sourceQuote": "the residue curves grow at the rate of about one intensity level per pixel",
+      "sourceLocator": "Sec. 5.2, report p. 23; fig. 5.9",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "a threshold on it flagged all six occluded features in the experiment, plus three false alarms on a part of the mug where strong reflections changed the pattern.",
+      "sourceQuote": "Features 7, 8, 12, 16, 17, and 97 are occluded during the stream.",
+      "sourceLocator": "Fig. 5.9 caption, report p. 25; Sec. 5.2 p. 26",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "The model is pure translation by design; an affine window is declined because larger windows would be needed to constrain it.",
+      "sourceQuote": "More parameters to estimate require the use of larger windows to",
+      "sourceLocator": "Ch. 2, report p. 5",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "The report asserts that the selection criterion subsumes earlier interest operators (corners, high spatial frequency, high second derivatives, high variance) and lists an experimental comparison as future work.",
+      "sourceQuote": "subsumes previous feature selection criteria, in that it detects corners equally",
+      "sourceLocator": "Ch. 6, report p. 28; Future Work p. 30",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "At corners the selector places the corner at the window edge, which the report conjectures may lose features in noisy images.",
+      "sourceQuote": "We leave the exploration of this conjecture to future work.",
+      "sourceLocator": "Sec. 5.1, report p. 17",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "C. Tomasi, T. Kanade. Detection and Tracking of Point Features. Carnegie Mellon University Technical Report CMU-CS-91-132, 1991.",
+      "sourceQuote": "CMU-CS-91-132",
+      "sourceLocator": "Title page",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "B. D. Lucas, T. Kanade. An Iterative Image Registration Technique with an Application to Stereo Vision. IJCAI, 1981.",
+      "sourceQuote": "B. D. Lucas and T. Kanade. An iterative image registration technique",
+      "sourceLocator": "Bibliography, report p. 31",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "J. Shi, C. Tomasi. Good Features to Track. CVPR, 1994.",
+      "sourceQuote": "Good Features to Track",
+      "sourceLocator": "Title / header (CVPR94, Seattle, June 1994)",
+      "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "relation extended_by shi-tomasi-corner-detector (confidence medium); caution: Shi-Tomasi 1994 restates the minimum-eigenvalue criterion and adds affine dissimilarity monitoring; it does not cite the 1991 report.",
+      "sourceQuote": "we accept a window if",
+      "sourceLocator": "Shi-Tomasi 1994, Sec. 4, eq. (8); References [1]-[18]",
+      "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c017",
+      "claim": "For each frame pair and each kept window, set d = 0.",
+      "sourceQuote": "the images can be approximately registered by using this solution, and the basic step (3.2) can be repeated",
+      "sourceLocator": "Ch. 3, report p. 11",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true,
+      "note": "The first solve of (3.2) uses the unregistered frames, i.e. starts at d = 0; later steps register by the current estimate. Consistent with the report."
+    },
+    {
+      "id": "c022",
+      "claim": "rho(t) = sqrt( sum_W (I_0(x) - I_t(x'))^2 / |W| ), where x' is the pixel corresponding to x under the tracked displacement.",
+      "sourceQuote": "Cumulative root-mean-squared residues between the current and the",
+      "sourceLocator": "Fig. 5.9 caption, report p. 25; Sec. 5.2 p. 23",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true,
+      "note": "The report gives only the verbal definition (RMS difference, first vs current window, units of intensity levels per pixel). The formula is the plain RMS of that difference and is correct; its unweighted form (no w) and the correspondence via the cumulative displacement are the page's formalisation, not stated in the report. x' is generally non-integer, so I_t(x') is interpolated."
+    },
+    {
+      "id": "c025",
+      "claim": "Rust track(): det = gxx*gyy - gxy^2; dd = ((gyy*e0 - gxy*e1)/det, (gxx*e1 - gxy*e0)/det); d += dd; stop when |dd| < eps.",
+      "sourceQuote": "Gd = e ;",
+      "sourceLocator": "Ch. 3, eq. (3.2); iteration on report p. 11",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true,
+      "note": "Traced by hand: G = [[gxx, gxy], [gxy, gyy]], G^{-1} = (1/det) [[gyy, -gxy], [-gxy, gxx]], so dd = G^{-1} e exactly as written; additive update and Euclidean stopping test match steps 6-7 and the report's 1/100-pixel criterion. Correct for a nonsingular G. Recomputing G at each d (via window_system) is a choice; the report computes G 'from one frame' per frame pair, which converges to the same fixed point."
+    },
+    {
+      "id": "c037",
+      "claim": "The report places no pyramid in the method, so motion large relative to the texture scale is outside its scope.",
+      "sourceQuote": "ciently small with respect to the texture",
+      "sourceLocator": "Ch. 3, report p. 6",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true,
+      "note": "Checked: the report never mentions smoothing or coarse-to-fine processing, and requires displacement small relative to texture fluctuations and window size (p. 5). Correct for the report; note that Lucas-Kanade 1981 itself proposed a coarse-fine strategy (lucas1981 cache, 'we adopt a coarse-fine strategy'), which the report does not adopt."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "wave 1 new page, final"
+}

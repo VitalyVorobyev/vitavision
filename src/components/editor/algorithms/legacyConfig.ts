@@ -25,7 +25,7 @@ import type { ConfigDocument } from "./types";
  * A second, smaller migration covers links saved by the editor that already sent whole
  * library documents, but for the previous generation of the libraries (chess-corners 1.x,
  * calib-targets <= 0.15): the ChESS refiner moved out of `strategy.chess.refiner`, and the
- * ChArUco `scan` block and PuzzleBoard `px_per_square` were removed, and ringgrid 0.18 dropped or
+ * ChArUco `scan` block and PuzzleBoard `px_per_square` were removed, and ringgrid 0.18 and 0.20 dropped or
  * renamed some detection-config keys (the editor stores whole documents, so a saved link carries them). chess-corners 2.x
  * REJECTS an unknown key, so such a link would otherwise fail every run; calib-targets drops
  * unknown keys silently, which would lose the setting without a word.
@@ -218,6 +218,23 @@ function fromPuzzleboard(flat: Flat): ConfigDocument {
     });
 }
 
+/**
+ * The `scale` / `self_undistort` pair of a pre-0.20 ringgrid config. Before 0.20 the editor searched for the
+ * marker size (`detect_adaptive`) and the range was only a prior, so the stock 14-66 px range, or none,
+ * is `adaptive`; a range the user changed is kept as a `fixed` one, and so is any range when
+ * self-undistort is on (the library rejects it with `adaptive`). `self_undistort` is `null` when off.
+ */
+function ringgridScale(min: number | undefined, max: number | undefined, undistort: boolean | undefined): Flat {
+    const stock = (min === undefined || min === 14) && (max === undefined || max === 66);
+    const fixed = undistort === true || !stock;
+    return {
+        scale: fixed
+            ? { mode: "fixed", diameter_min_px: min ?? 14, diameter_max_px: max ?? 66 }
+            : { mode: "adaptive", hint_diameter_px: null },
+        self_undistort: undistort === true ? {} : null,
+    };
+}
+
 function fromRinggrid(flat: Flat): ConfigDocument {
     const extended = str(flat, "profile") === "extended";
     const board = ringgridInitial.board as ConfigDocument;
@@ -239,19 +256,19 @@ function fromRinggrid(flat: Flat): ConfigDocument {
                 codebook_profile: extended ? "extended" : "base",
             }),
         }),
-        config: apply(ringgridInitial.config as ConfigDocument, {
-            marker_scale: defined({
-                diameter_min_px: num(flat, "diameterMinPx"),
-                diameter_max_px: num(flat, "diameterMaxPx"),
+        config: {
+            ...apply(ringgridInitial.config as ConfigDocument, {
+                advanced: {
+                    proposal: defined({ grad_threshold: num(flat, "gradThreshold") }),
+                    // `maxDecodeDist` / `minDecodeConfidence` have no counterpart in ringgrid 0.18: the keys
+                    // were removed from the detection config (`config.min_confidence` is a different gate).
+                    completion: defined({ enable: bool(flat, "enableCompletion") }),
+                },
             }),
-            self_undistort: defined({ enable: bool(flat, "enableSelfUndistort") }),
-            advanced: {
-                proposal: defined({ grad_threshold: num(flat, "gradThreshold") }),
-                // `maxDecodeDist` / `minDecodeConfidence` have no counterpart in ringgrid 0.18: the keys
-                // were removed from the detection config (`config.min_confidence` is a different gate).
-                completion: defined({ enable: bool(flat, "enableCompletion") }),
-            },
-        }),
+            // Set after the merge: a scale is one variant, and merging `fixed` into the stored `adaptive`
+            // would keep its `hint_diameter_px`. Self-undistort needs `fixed`, so asking for it pins the range.
+            ...ringgridScale(num(flat, "diameterMinPx"), num(flat, "diameterMaxPx"), bool(flat, "enableSelfUndistort")),
+        },
     };
 }
 
@@ -316,33 +333,73 @@ function migrateChessDocument(chess: unknown): unknown {
 }
 
 /**
- * A ringgrid detection config in the 0.13 shape, in the 0.18 one: keys the library removed are
+ * A ringgrid detection config in the 0.13 / 0.18 / 0.19 shapes, in the 0.20 one: keys the library removed are
  * dropped, `seed_min_decode_confidence` is `seed_min_confidence` now, and the two tuning values
  * whose LIBRARY DEFAULT changed (`decode.samples_per_sector` 5 -> 8, `edge_sample.min_ring_depth`
  * 0.08 -> 0.03) are moved to the new default when the saved document still holds the old one
  * (the editor saved whole documents, so an untouched default would otherwise pin the old value).
+ * ringgrid 0.20 made the JSON strict (an unknown key fails the run) and moved the scale into the config:
+ *
+ * - `marker_scale` is `scale` (see `ringgridScale`: the stock range is `adaptive`, a changed one `fixed`);
+ * - `self_undistort.enable` is gone: the block is `null` when it was off, the block without the flag when on
+ *   (which also forces `scale` to `fixed`);
+ * - `require_complete_board` and `advanced.projective_center.max_center_shift_px` were removed;
+ * - `advanced.photometric.max_center_shift_px` is `max_correction_shift_px`.
+ *
  * Returns the same object when there is nothing to migrate.
  */
 function migrateRinggridDetectConfig(detect: unknown): unknown {
-    if (!isRecord(detect) || !isRecord(detect.advanced)) return detect;
-    const next = structuredClone(detect) as { advanced: Record<string, Record<string, unknown> | undefined> };
-    const drop = (block: string, keys: string[]) => {
-        for (const key of keys) delete next.advanced[block]?.[key];
+    if (!isRecord(detect)) return detect;
+    const next = structuredClone(detect) as Record<string, unknown> & {
+        advanced?: Record<string, Record<string, unknown> | undefined>;
     };
-    drop("completion", ["roi_radius_px"]);
-    drop("decode", ["codebook_profile", "max_decode_dist", "min_decode_confidence", "min_decode_margin"]);
-    drop("id_correction", ["confirm_by_consistency"]);
-    drop("inner_as_outer_recovery", ["min_ring_depth"]);
-    drop("seed_proposals", ["merge_radius_px", "seed_score"]);
-    const idCorrection = next.advanced.id_correction;
-    if (idCorrection !== undefined && "seed_min_decode_confidence" in idCorrection) {
-        idCorrection.seed_min_confidence ??= idCorrection.seed_min_decode_confidence;
-        delete idCorrection.seed_min_decode_confidence;
+    delete next.require_complete_board;
+    if ("marker_scale" in next) {
+        const prior = isRecord(next.marker_scale) ? next.marker_scale : {};
+        const undistort = isRecord(next.self_undistort) && next.self_undistort.enable === true;
+        const { scale, self_undistort } = ringgridScale(
+            num(prior, "diameter_min_px"),
+            num(prior, "diameter_max_px"),
+            undistort,
+        );
+        delete next.marker_scale;
+        next.scale ??= scale;
+        if (undistort) {
+            const { enable: _on, ...rest } = next.self_undistort as Flat;
+            next.self_undistort = rest;
+        } else {
+            next.self_undistort = self_undistort;
+        }
+    } else if (isRecord(next.self_undistort) && "enable" in next.self_undistort) {
+        const { enable, ...rest } = next.self_undistort;
+        next.self_undistort = enable === true ? rest : null;
     }
-    const decode = next.advanced.decode;
-    if (decode?.samples_per_sector === 5) decode.samples_per_sector = 8;
-    const edgeSample = next.advanced.edge_sample;
-    if (edgeSample?.min_ring_depth === 0.08) edgeSample.min_ring_depth = 0.03;
+    const advanced = next.advanced;
+    if (advanced !== undefined) {
+        const drop = (block: string, keys: string[]) => {
+            for (const key of keys) delete advanced[block]?.[key];
+        };
+        drop("completion", ["roi_radius_px"]);
+        drop("decode", ["codebook_profile", "max_decode_dist", "min_decode_confidence", "min_decode_margin"]);
+        drop("id_correction", ["confirm_by_consistency"]);
+        drop("inner_as_outer_recovery", ["min_ring_depth"]);
+        drop("seed_proposals", ["merge_radius_px", "seed_score"]);
+        drop("projective_center", ["max_center_shift_px"]);
+        const idCorrection = advanced.id_correction;
+        if (idCorrection !== undefined && "seed_min_decode_confidence" in idCorrection) {
+            idCorrection.seed_min_confidence ??= idCorrection.seed_min_decode_confidence;
+            delete idCorrection.seed_min_decode_confidence;
+        }
+        const photometric = advanced.photometric;
+        if (photometric !== undefined && "max_center_shift_px" in photometric) {
+            photometric.max_correction_shift_px ??= photometric.max_center_shift_px;
+            delete photometric.max_center_shift_px;
+        }
+        const decode = advanced.decode;
+        if (decode?.samples_per_sector === 5) decode.samples_per_sector = 8;
+        const edgeSample = advanced.edge_sample;
+        if (edgeSample?.min_ring_depth === 0.08) edgeSample.min_ring_depth = 0.03;
+    }
     return JSON.stringify(next) === JSON.stringify(detect) ? detect : next;
 }
 

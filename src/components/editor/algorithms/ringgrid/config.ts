@@ -20,27 +20,15 @@ export const RINGGRID_DEFAULT_BOARD: ConfigDocument = {
     coding: { kind: "coded16", ring_width_mm: 1.152 },
 };
 
-/** `default_config_json(default_board_json())`, minus the `readOnly` fields derived from the board. */
+/** `default_config_json(default_board_json())` with `scale` set to `adaptive`, minus the `readOnly` fields derived from the board. */
 export const RINGGRID_DEFAULT_CONFIG: ConfigDocument = {
-    marker_scale: { diameter_min_px: 14, diameter_max_px: 66 },
+    // The library default is `fixed` 14-66 px; the editor has always searched for the marker size
+    // (the pre-0.20 worker called `detect_adaptive`), so it starts in `adaptive` with no hint.
+    scale: { mode: "adaptive", hint_diameter_px: null },
     circle_refinement: "ProjectiveCenter",
-    self_undistort: {
-        enable: false,
-        lambda_range: [-8e-7, 8e-7],
-        max_evals: 40,
-        min_markers: 6,
-        improvement_threshold: 0.01,
-        min_abs_improvement: 0.0001,
-        trim_fraction: 0.1,
-        min_lambda_abs: 5e-9,
-        reject_range_edge: true,
-        range_edge_margin_frac: 0.02,
-        validation_min_markers: 24,
-        validation_abs_improvement_px: 0.05,
-        validation_rel_improvement: 0.03,
-    },
+    // `null` turns self-undistort off; it needs the `fixed` scale mode.
+    self_undistort: null,
     min_confidence: 0.03,
-    require_complete_board: false,
     advanced: {
         outer_estimation: {
             radial_samples: 64,
@@ -143,7 +131,7 @@ export const RINGGRID_DEFAULT_CONFIG: ConfigDocument = {
         photometric: {
             center_floor_rel: 0.0015,
             estimate_print_radii: true,
-            max_center_shift_px: null,
+            max_correction_shift_px: null,
             max_iterations: 30,
             saturation_level: 250,
         },

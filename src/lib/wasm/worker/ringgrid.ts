@@ -79,7 +79,7 @@ export function adaptRinggridResult(jsonStr: string, width: number, height: numb
  * a `rect` one would keep fields the variant does not have). The detection config is merged
  * over `default_config_json(board)` — a complete snapshot is what `with_config` takes, and
  * the fields the library derives from the board (the schema's `readOnly` ones) come from
- * there too.
+ * there too. The config's `scale` selects the detection strategy; the detector just calls `detect`.
  */
 export async function handleRinggrid(
     pixels: Uint8Array,
@@ -94,12 +94,19 @@ export async function handleRinggrid(
         (JSON.parse(mod.default_board_json()) as Record<string, unknown>);
     const boardJson = JSON.stringify(board);
     const defaults = JSON.parse(mod.default_config_json(boardJson)) as Record<string, unknown>;
-    const detectConfig = mergeConfig(defaults, (config.config as Record<string, unknown> | undefined) ?? {});
+    const overrides = (config.config as Record<string, unknown> | undefined) ?? {};
+    // `scale` is an internally tagged variant (`fixed` / `adaptive` / `tiers`) and the JSON config is
+    // strict: merging an `adaptive` override into the default `fixed` one would keep `diameter_*_px`
+    // and be rejected, so a stored scale replaces the default wholesale.
+    const detectConfig = {
+        ...mergeConfig(defaults, overrides),
+        ...("scale" in overrides ? { scale: overrides.scale } : {}),
+    };
 
     const detector = mod.RinggridDetector.with_config(boardJson, JSON.stringify(detectConfig));
     try {
         const t0 = performance.now();
-        const resultJson = detector.detect_adaptive_rgba(pixels, width, height);
+        const resultJson = detector.detect_rgba(pixels, width, height);
         const runtimeMs = performance.now() - t0;
 
         return adaptRinggridResult(resultJson, width, height, runtimeMs);

@@ -8,11 +8,11 @@
         "@clerk/clerk-react": "^5.61.12",
         "@fontsource-variable/source-serif-4": "^5.3.1",
         "@vitavision/calib-targets": "^0.18.0",
-        "@vitavision/chess-corners": "^2.1.0",
+        "@vitavision/chess-corners": "^2.1.1",
         "@vitavision/forms": "^0.9.2",
         "@vitavision/overlays": "^0.4.0",
-        "@vitavision/radsym": "^0.4.3",
-        "@vitavision/ringgrid": "^0.19.1",
+        "@vitavision/radsym": "^0.5.0",
+        "@vitavision/ringgrid": "^0.20.0",
         "@vitavision/stage2d": "^0.17.0",
         "@vitavision/ui": "^0.14.3",
         "d3-delaunay": "^6.0.6",
@@ -594,7 +594,7 @@
 
     "@vitavision/calib-targets": ["@vitavision/calib-targets@0.18.0", "", {}, "sha512-O2aEfiv7oJHrUb1AQbXDAuoR4r+v3+aLlbUninkJGpLGwzCsQnqIt8T04Q/9ZU7K3Pzu3eE/tFbfRz4/DsLDFg=="],
 
-    "@vitavision/chess-corners": ["@vitavision/chess-corners@2.1.0", "", {}, "sha512-W2FiHqkmY9Q34iHNc5T71mf6RczmbmcEtwRVBWjlvKKn5BSNxZsu7lYqy+fU9j7tEjLVGVmsJAgN2kYgrRaR1w=="],
+    "@vitavision/chess-corners": ["@vitavision/chess-corners@2.1.1", "", {}, "sha512-t2rnZITDjPk/080IQADFJKlEeA+bCnrnvy/bLZsSE7tzbZpxcXc5OY2WmXXyZFI45XiMjJtx22WJPZNZLs2Dew=="],
 
     "@vitavision/config-oxlint": ["@vitavision/config-oxlint@0.1.0", "", { "dependencies": { "@oxlint/plugins": "^1.86.0" }, "peerDependencies": { "oxlint": "^1.86.0", "oxlint-tsgolint": "^7.0.2003", "typescript": "^7.0.2" } }, "sha512-CebvNL5Mt7rUcTl0CAWfXELitGnpmK3wIlwX6UbaboXpeQ4sBLLgLCOrZWcDVVIgCZRJve9cfVh1+74p0BUsPQ=="],
 
@@ -604,9 +604,9 @@
 
     "@vitavision/overlays": ["@vitavision/overlays@0.4.0", "", { "peerDependencies": { "@vitavision/stage2d": ">=0.16.0 <1.0.0-0", "react": "^19.2.0", "react-dom": "^19.2.0" } }, "sha512-ISrISxNKBcMyqYlzoaq73oDU73DgPoP0cPuEUs/VQHCx6BAcMhrUp01zhwDnDyTQE+gwHz0rYgKqpCYeBnjtcQ=="],
 
-    "@vitavision/radsym": ["@vitavision/radsym@0.4.3", "", {}, "sha512-AFmh9aMEcSK/xDkH7c8ykfj6bzirrX2ZZ79AvqyP8PJpRqjBecokYqiz2CiSKIZT2eWV2W4in/j8C0qMJaxI7w=="],
+    "@vitavision/radsym": ["@vitavision/radsym@0.5.0", "", {}, "sha512-iBxsiQb+JWiycUJTZkNGdMwAaf61/2V9W4j14c5+0hfl7DmA1Ewb9rtfiFn+ronZl8tx6eFw/xyYHESjq9Lulg=="],
 
-    "@vitavision/ringgrid": ["@vitavision/ringgrid@0.19.1", "", {}, "sha512-irbHwjxThcwW98qNwBqiKtZw0SKu5o8GmY8v4lyjqwVFtHGJ8RDXV+68iCSQXFQo8lcLba3oQcgNv6mFlwXBtA=="],
+    "@vitavision/ringgrid": ["@vitavision/ringgrid@0.20.0", "", {}, "sha512-ACZ1T1r8woVID6xS0JbcXfpSYh89k2AbaJuyIaoLMKC/PQpRPvLHhsqiH95emAlVvfBMNxU8HH5SlUAhFDaT7A=="],
 
     "@vitavision/stage2d": ["@vitavision/stage2d@0.17.0", "", { "dependencies": { "@vitavision/ui": "^0.14.3", "lucide-react": "^1.48.0" }, "peerDependencies": { "react": "^19.2.0", "react-dom": "^19.2.0" } }, "sha512-yvoABNMFXS0S4qYDrlnbr2OvEHFxHvWH7iTEsPum1lEepH3PvKPDALeV0z02gEEXAdzaWJpWOTGlyAqIxk6aNg=="],
 

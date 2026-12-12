@@ -14,7 +14,7 @@ const groups: UiGroup[] = [
         id: "scale",
         title: "Detection scale",
         collapsible: true,
-        fields: ["config.marker_scale.diameter_min_px", "config.marker_scale.diameter_max_px"],
+        fields: ["config.scale"],
     },
     { id: "proposals", title: "Proposals", collapsible: true, fields: ["config.advanced.proposal.grad_threshold"] },
     {
@@ -23,10 +23,8 @@ const groups: UiGroup[] = [
         collapsible: true,
         fields: [
             "config.advanced.completion.enable",
-            "config.self_undistort.enable",
             "config.self_undistort",
             "config.circle_refinement",
-            "config.require_complete_board",
             "config.advanced",
         ],
     },
@@ -89,13 +87,22 @@ export const ui: UiSchema = {
             widget: "segmented",
             enumLabels: { base: "Baseline (893)", extended: "Extended (2180)" },
         },
-        "config.marker_scale.diameter_min_px": {
-            label: "Min diameter",
-            hint: "Minimum expected marker diameter in pixels.",
+        "config.scale": {
+            label: "Scale mode",
+            hint: "Fixed: one pass for markers within a diameter range. Adaptive: search for an unknown marker size, optionally around a hint.",
+            enumLabels: { fixed: "Fixed", adaptive: "Adaptive" },
         },
-        "config.marker_scale.diameter_max_px": {
+        "config.scale.diameter_min_px": {
+            label: "Min diameter",
+            hint: "Minimum expected marker outer diameter in pixels.",
+        },
+        "config.scale.diameter_max_px": {
             label: "Max diameter",
-            hint: "Maximum expected marker diameter in pixels.",
+            hint: "Maximum expected marker outer diameter in pixels.",
+        },
+        "config.scale.hint_diameter_px": {
+            label: "Diameter hint",
+            hint: "Approximate marker outer diameter in pixels; leave empty to search without a hint.",
         },
         "config.advanced": {
             label: "Detection stages",
@@ -110,10 +117,9 @@ export const ui: UiSchema = {
             hint: "Attempt to recover missing markers using homography reprojection.",
             widget: "checkbox",
         },
-        "config.self_undistort.enable": {
+        "config.self_undistort": {
             label: "Self-undistort",
-            hint: "Estimate and compensate for radial lens distortion during detection.",
-            widget: "checkbox",
+            hint: "Estimate and compensate for radial lens distortion during detection. Requires the Fixed scale mode.",
         },
         ...hidden(...hiddenPaths),
         ...hideContainers(schema, groups),

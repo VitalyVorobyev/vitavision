@@ -306,6 +306,64 @@ describe("a document saved for the previous library generation", () => {
         expect(migrated.config.advanced.edge_sample.min_ring_depth).toBe(0.1);
     });
 
+    it("ringgrid 0.20: marker_scale becomes the scale, self_undistort.enable goes, renamed and removed keys follow", () => {
+        const migrated = migrateLegacyConfig("ringgrid", {
+            config: {
+                marker_scale: { diameter_min_px: 14, diameter_max_px: 66 },
+                self_undistort: { enable: false, max_evals: 40 },
+                require_complete_board: true,
+                circle_refinement: "ProjectiveCenter",
+                advanced: {
+                    projective_center: { max_center_shift_px: 3, use_expected_ratio: true },
+                    photometric: { max_center_shift_px: 2, max_iterations: 30 },
+                },
+            },
+        });
+        expect(migrated).toEqual({
+            config: {
+                scale: { mode: "adaptive", hint_diameter_px: null },
+                self_undistort: null,
+                circle_refinement: "ProjectiveCenter",
+                advanced: {
+                    projective_center: { use_expected_ratio: true },
+                    photometric: { max_correction_shift_px: 2, max_iterations: 30 },
+                },
+            },
+        });
+    });
+
+    it("ringgrid 0.20: a changed diameter range, or self-undistort, keeps a fixed scale", () => {
+        const changed = migrateLegacyConfig("ringgrid", {
+            config: { marker_scale: { diameter_min_px: 20, diameter_max_px: 80 } },
+        });
+        expect(changed).toEqual({
+            config: { scale: { mode: "fixed", diameter_min_px: 20, diameter_max_px: 80 }, self_undistort: null },
+        });
+        const undistort = migrateLegacyConfig("ringgrid", {
+            config: {
+                marker_scale: { diameter_min_px: 14, diameter_max_px: 66 },
+                self_undistort: { enable: true, max_evals: 9 },
+            },
+        });
+        expect(undistort).toEqual({
+            config: {
+                scale: { mode: "fixed", diameter_min_px: 14, diameter_max_px: 66 },
+                self_undistort: { max_evals: 9 },
+            },
+        });
+    });
+
+    it("ringgrid 0.20: a flat link keeps its range, or the adaptive search without one", () => {
+        const old = snapshot.algorithms.ringgrid[0]!.old;
+        const stock = migrateLegacyConfig("ringgrid", old) as { config: Record<string, unknown> };
+        expect(stock.config.scale).toEqual({ mode: "adaptive", hint_diameter_px: null });
+        expect(stock.config.self_undistort).toBeNull();
+        const custom = migrateLegacyConfig("ringgrid", { ...old, diameterMinPx: 30, diameterMaxPx: 90 }) as {
+            config: Record<string, unknown>;
+        };
+        expect(custom.config.scale).toEqual({ mode: "fixed", diameter_min_px: 30, diameter_max_px: 90 });
+    });
+
     it("the current top-level `refiner` is not mistaken for the old flat string", async () => {
         const algo = await loadAlgorithm("chess-corners");
         for (const refiner of [null, { saddle_point: saddle }]) {

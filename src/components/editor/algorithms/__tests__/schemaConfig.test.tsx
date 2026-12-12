@@ -237,6 +237,21 @@ describe("editing", () => {
         }
     });
 
+    it("ringgrid: the scale picker offers Fixed and Adaptive, not the uneditable Tiers", async () => {
+        const algo = await loadAlgorithm("ringgrid");
+        const Form = algo.ConfigComponent;
+        const { container } = render(<Form config={algo.initialConfig} onChange={() => {}} disabled={false} modal />);
+        container.querySelectorAll("details").forEach((d) => d.setAttribute("open", ""));
+        const picker = screen.getByRole("radiogroup", { name: "Scale mode" });
+        expect(
+            within(picker)
+                .getAllByRole("radio")
+                .map((r) => (r as HTMLInputElement).value),
+        ).toEqual(["fixed", "adaptive"]);
+        expect(within(picker).getByRole("radio", { name: "Adaptive" })).toBeChecked();
+        expect(screen.getByRole("spinbutton", { name: "Diameter hint" })).toHaveValue(null);
+    });
+
     it("charuco: dictionaries carry the labels the form always had", async () => {
         const algo = await loadAlgorithm("charuco");
         const Form = algo.ConfigComponent;

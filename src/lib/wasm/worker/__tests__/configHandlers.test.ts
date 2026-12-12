@@ -72,13 +72,14 @@ vi.mock("../modules", () => ({
             default_config_json: (board: string) =>
                 JSON.stringify({
                     derived_from: (JSON.parse(board) as { lattice: unknown }).lattice,
-                    marker_scale: { diameter_min_px: 14, diameter_max_px: 66 },
+                    scale: { mode: "fixed", diameter_min_px: 14, diameter_max_px: 66 },
+                    min_confidence: 0.03,
                 }),
             RinggridDetector: {
                 with_config: (board: string, config: string) => {
                     mocks.ringgrid.withConfig(board, config);
                     return {
-                        detect_adaptive_rgba: () => JSON.stringify({ detected_markers: [] }),
+                        detect_rgba: () => JSON.stringify({ detected_markers: [] }),
                         free: mocks.ringgrid.free,
                     };
                 },
@@ -167,15 +168,26 @@ describe("handleRadsym", () => {
 describe("handleRinggrid", () => {
     it("passes the board whole and merges the config over the defaults derived from that board", async () => {
         const board = { schema: "ringgrid.target.v6", lattice: { kind: "rect", rows: 3, cols: 4, pitch_mm: 9 } };
-        await handleRinggrid(pixels, 1, 1, { board, config: { marker_scale: { diameter_min_px: 20 } } });
+        await handleRinggrid(pixels, 1, 1, { board, config: { min_confidence: 0.2 } });
         const [boardJson, configJson] = mocks.ringgrid.withConfig.mock.calls[0] as [string, string];
         // A default hex lattice merged into this rect one would leave `long_row_cols` behind.
         expect(JSON.parse(boardJson)).toEqual(board);
         expect(JSON.parse(configJson)).toEqual({
             derived_from: board.lattice,
-            marker_scale: { diameter_min_px: 20, diameter_max_px: 66 },
+            scale: { mode: "fixed", diameter_min_px: 14, diameter_max_px: 66 },
+            min_confidence: 0.2,
         });
         expect(mocks.ringgrid.free).toHaveBeenCalledTimes(1);
+    });
+
+    it("replaces the default scale with a stored one instead of merging the variants", async () => {
+        await handleRinggrid(pixels, 1, 1, { config: { scale: { mode: "adaptive", hint_diameter_px: null } } });
+        const [, configJson] = mocks.ringgrid.withConfig.mock.calls[0] as [string, string];
+        // Merged, `adaptive` would keep `diameter_*_px`, which the strict 0.20 JSON config rejects.
+        expect((JSON.parse(configJson) as { scale: unknown }).scale).toEqual({
+            mode: "adaptive",
+            hint_diameter_px: null,
+        });
     });
 
     it("falls back to the library's default board", async () => {

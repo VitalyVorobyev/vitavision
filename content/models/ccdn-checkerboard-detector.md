@@ -109,11 +109,11 @@ CCS and CCDN address related but distinct problems. CCDN is a standalone per-pix
 | Sub-pixel refinement | SVD-based 2D Gaussian surface fit (§III-B) | None built in; requires separate saddle-point or gradient step |
 | Distortion correction | CNN stage corrects radial distortion before detection | None; detector handles distorted inputs via training augmentation |
 | Parameter estimation | Built-in RANSAC + Zhang calibration | Not included |
-| Framework / license | PyTorch / MIT | TensorFlow |
+| Framework / license | PyTorch / MIT (per repo README) | TensorFlow |
 | Published detection accuracy (Table III synthetic) | 0.78 / 0.51 / 0.71 px (noise / lighting / distortion) | Not benchmarked by CCS (the 0.93 / 1.21 / 0.94 px baseline is Chen et al. 2021) |
 | Published $E_{IP}$ (Table I distortion level 1 / 2) | 0.60 px / 1.12 px | Not benchmarked by CCS (Table I baseline is Chen et al. 2021) |
 
-Choose CCS when the goal is end-to-end intrinsic calibration with sub-pixel accuracy — particularly when the lens has significant radial distortion that would otherwise degrade corner localisation and the training distribution of the distortion CNN can be matched to the target camera. CCS does not benchmark CCDN; its Table I and Table III baseline is Chen et al. 2021 (ICME), where CCS reports $E_{IP}$ 0.60 vs 1.16 (level 1) and 1.12 vs 2.69 (level 2). Choose CCDN when only a corner detector is needed — for example, as the detection front-end in a calibration system that provides its own parameter estimation — or when the checkerboard's size is unknown (no prior knowledge of the pattern dimensions is needed), or when an explicit three-stage post-processing pipeline (adaptive threshold + NMS + k-means++) with tunable thresholds is preferred over the Gaussian heatmap formulation.
+Editorial comparison (neither paper evaluates the other): choose CCS when the goal is end-to-end intrinsic calibration with sub-pixel accuracy — particularly when the lens has significant radial distortion that would otherwise degrade corner localisation and the training distribution of the distortion CNN can be matched to the target camera. CCS does not benchmark CCDN; its Table I and Table III baseline is Chen et al. 2021 (ICME), where CCS reports $E_{IP}$ 0.60 vs 1.16 (level 1) and 1.12 vs 2.69 (level 2). Choose CCDN when only a corner detector is needed — for example, as the detection front-end in a calibration system that provides its own parameter estimation — or when the checkerboard's size is unknown (no prior knowledge of the pattern dimensions is needed), or when an explicit three-stage post-processing pipeline (adaptive threshold + NMS + k-means++) with tunable thresholds is preferred over the Gaussian heatmap formulation.
 
 # Remarks
 

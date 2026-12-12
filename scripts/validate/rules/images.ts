@@ -1,5 +1,5 @@
 /**
- * Rule: image references, for every content kind (blog, demos, algorithms,
+ * Rule: image references, for every content kind (blog, demos, labs, algorithms,
  * models, concepts, narratives).
  *
  * Ported from the old scripts/content-validate.ts's `checkImageReferences`
@@ -39,6 +39,11 @@ export function imagesRule(ctx: ValidationContext): Diagnostic[] {
 
     for (const e of ctx.bodyEntries) {
         const content = e.content;
+
+        // A lab's frontmatter `cover` uses the same `images/<subdir>/<file>` form.
+        if (e.kind === "lab" && typeof e.data.cover === "string") {
+            validateImageSrc(diagnostics, ctx, e.file, e.data.cover);
+        }
 
         // Markdown image syntax: ![alt](path)
         const imgRegex = /!\[[^\]]*\]\(([^)]+)\)/g;

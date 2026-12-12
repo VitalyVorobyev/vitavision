@@ -6,6 +6,7 @@ import {
     conceptSlug,
     narrativeSlug,
     demoSlug,
+    labSlug,
     blogSlug,
     HTML_LOADER_KIND_DESCRIPTORS,
 } from "./content-kinds.ts";
@@ -35,12 +36,13 @@ describe("per-kind convenience wrappers", () => {
         expect(conceptSlug("homography.md")).toBe("homography");
         expect(narrativeSlug("some-narrative.md")).toBe("some-narrative");
         expect(demoSlug("some-demo.md")).toBe("some-demo");
+        expect(labSlug("ringgrid.md")).toBe("ringgrid");
         expect(blogSlug("2026-01-15-some-post.md")).toBe("some-post");
     });
 });
 
 describe("HTML_LOADER_KIND_DESCRIPTORS", () => {
-    const kinds = ["blog", "algorithm", "demo", "model", "concept"] as const;
+    const kinds = ["blog", "algorithm", "demo", "lab", "model", "concept"] as const;
 
     it("has exactly one descriptor per non-narrative content kind", () => {
         expect(Object.keys(HTML_LOADER_KIND_DESCRIPTORS).sort()).toEqual([...kinds].sort());

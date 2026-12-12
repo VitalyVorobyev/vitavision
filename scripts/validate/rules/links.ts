@@ -5,12 +5,12 @@
  * Scans `](/...)` markdown links and `href="/..."` HTML links, ignoring
  * fenced code blocks and inline code (a link inside a code sample is
  * illustrative text, not a real reference). Recognizes:
- *   - static routes: /, /blog, /atlas, /authors, /demos, /editor (any query
+ *   - static routes: /, /blog, /atlas, /authors, /demos, /labs, /editor (any query
  *     string), /tools/target-generator, /about
  *   - /atlas/<slug>, /atlas/narratives/<slug> — slug must exist on disk
  *     (draft-inclusive, same namespace as rules/slugs.ts). A `#fragment`
  *     is checked against the target page's heading ids (warning only).
- *   - /blog/<slug>, /demos/<slug> — slug must exist on disk.
+ *   - /blog/<slug>, /demos/<slug>, /labs/<slug> — slug must exist on disk.
  *   - /authors/<id> — id must exist in docs/papers/authors.yaml (merged-away
  *     ids included: `/authors/<old-id>` still redirects, per CLAUDE.md).
  *   - /papers/<id> — id must be a registry paper (`kind: paper`, or absent,
@@ -37,6 +37,7 @@ const STATIC_ROUTES = new Set([
     "/atlas",
     "/authors",
     "/demos",
+    "/labs",
     "/editor",
     "/tools/target-generator",
     "/about",
@@ -185,6 +186,17 @@ export function linksRule(ctx: ValidationContext): Diagnostic[] {
                     diagnostics.push({
                         level: "error",
                         message: `[${e.file}] broken link: ${href} (demo slug not found)`,
+                    });
+                }
+                continue;
+            }
+
+            const labMatch = path.match(/^\/labs\/([^/]+)$/);
+            if (labMatch) {
+                if (!ctx.labSlugs.has(labMatch[1])) {
+                    diagnostics.push({
+                        level: "error",
+                        message: `[${e.file}] broken link: ${href} (lab slug not found)`,
                     });
                 }
                 continue;

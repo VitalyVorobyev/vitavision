@@ -1,14 +1,14 @@
 /**
  * Rule: cross-content relationship fields — `relatedPosts` (→ blog slugs),
- * `relatedDemos` (→ demo slugs), and the legacy `relatedAlgorithms` (→ the
- * global atlas namespace: algorithm/model/concept slugs, draft-inclusive,
- * same as `ctx.knownSlugs`).
+ * `relatedDemos` (→ demo slugs), and the legacy `relatedAlgorithms` and a lab's
+ * `relatedAtlas` (→ the global atlas namespace: algorithm/model/concept slugs,
+ * draft-inclusive, same as `ctx.knownSlugs`).
  *
  * Ported from the old scripts/content-validate.ts's `checkCrossReferences`,
  * generalized to every kind whose zod schema (src/lib/content/schema.ts)
  * declares these fields: blog (relatedAlgorithms, relatedDemos), demo
- * (relatedAlgorithms, relatedPosts), algorithm/model (relatedPosts,
- * relatedDemos). Concepts and narratives declare none of these fields.
+ * (relatedAlgorithms, relatedPosts), lab (relatedAtlas, relatedPosts),
+ * algorithm/model (relatedPosts, relatedDemos). Concepts and narratives declare none of these fields.
  */
 import type { BodyEntry, Diagnostic, ValidationContext } from "../types.ts";
 
@@ -44,6 +44,10 @@ export function crossRefsRule(ctx: ValidationContext): Diagnostic[] {
                 break;
             case "demo":
                 checkField(diagnostics, e, "relatedAlgorithms", ctx.knownSlugs, "atlas");
+                checkField(diagnostics, e, "relatedPosts", ctx.blogSlugs, "blog");
+                break;
+            case "lab":
+                checkField(diagnostics, e, "relatedAtlas", ctx.knownSlugs, "atlas");
                 checkField(diagnostics, e, "relatedPosts", ctx.blogSlugs, "blog");
                 break;
             case "algorithm":

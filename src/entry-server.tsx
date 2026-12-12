@@ -9,7 +9,8 @@ import AtlasPost from "./pages/AtlasPost.tsx";
 import NarrativePage from "./pages/NarrativePage.tsx";
 import AuthorPage from "./pages/AuthorPage.tsx";
 import PaperPage from "./pages/PaperPage.tsx";
-import DemoIndex from "./pages/DemoIndex.tsx";
+import LabsIndex from "./pages/LabsIndex.tsx";
+import LabPage from "./pages/LabPage.tsx";
 import DemoPage from "./pages/DemoPage.tsx";
 import Navbar from "./components/layout/Navbar.tsx";
 import Footer from "./components/layout/Footer.tsx";
@@ -65,7 +66,8 @@ export function render(
                                                 />
                                                 <Route path="/authors/:id" element={<AuthorPage />} />
                                                 <Route path="/papers/:id" element={<PaperPage />} />
-                                                <Route path="/demos" element={<DemoIndex />} />
+                                                <Route path="/labs" element={<LabsIndex />} />
+                                                <Route path="/labs/:slug" element={<LabPage />} />
                                                 <Route path="/demos/:slug" element={<DemoPage />} />
                                                 <Route
                                                     path="/tools/target-generator"

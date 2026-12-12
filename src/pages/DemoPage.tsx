@@ -87,8 +87,8 @@ export default function DemoPage() {
                 <Helmet>
                     <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
                 </Helmet>
-                <Link to="/demos" className="text-sm text-fg-muted hover:text-fg transition-colors">
-                    &larr; Demos
+                <Link to="/labs" className="text-sm text-fg-muted hover:text-fg transition-colors">
+                    &larr; Labs
                 </Link>
                 <h1 className="text-[clamp(1.875rem,4vw,2.625rem)] font-bold tracking-[-0.03em] leading-[1.2]">
                     {frontmatter.title}

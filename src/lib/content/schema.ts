@@ -260,6 +260,92 @@ export interface DemoEntry extends DemoIndexEntry {
     html: string;
 }
 
+/** Hub sections of the Labs index, in display order. */
+export const labGroupValues = [
+    "detection-targets",
+    "calibration",
+    "metrology-matching",
+    "guidance-optics",
+    "cameras",
+    "tooling",
+] as const;
+export type LabGroup = (typeof labGroupValues)[number];
+
+const httpsUrlSchema = z
+    .string()
+    .url()
+    .refine((value) => value.startsWith("https://"), { message: "must be an https URL" });
+
+/**
+ * Zod schema for lab page frontmatter (content/labs/<slug>.md): one page per library
+ * of the owner's open-source ecosystem. `native` labs run in this site's editor
+ * (`algorithms` names the editor algorithm ids); `external` labs link to the library's
+ * own demo or docs. Cross-file checks (algorithm ids, atlas/blog slugs, cover image
+ * existence) live in the validator's rules; `readingTimeMinutes` is injected by
+ * content:build for every kind and is not authored.
+ */
+export const labFrontmatterSchema = z
+    .object({
+        title: z.string().min(1),
+        summary: z.string().min(1).max(160),
+        group: z.enum(labGroupValues),
+        order: z.number(),
+        languages: z.array(z.string().min(1)).min(1),
+        mode: z.enum(["native", "external"]),
+        links: z
+            .object({
+                repo: z
+                    .string()
+                    .url()
+                    .regex(/^https:\/\/github\.com\//, { message: "must be an https://github.com URL" }),
+                demo: httpsUrlSchema.optional(),
+                docs: httpsUrlSchema.optional(),
+                crates: httpsUrlSchema.optional(),
+                pypi: httpsUrlSchema.optional(),
+                npm: httpsUrlSchema.optional(),
+            })
+            .strict(),
+        algorithms: z.array(z.string().min(1)).optional(),
+        relatedAtlas: z.array(z.string().min(1)).optional(),
+        relatedPosts: z.array(z.string().min(1)).optional(),
+        cover: z
+            .string()
+            .regex(/^images\/labs\/[\w.-]+\.(?:webp|png|jpe?g)$/, { message: "must be images/labs/<file>" })
+            .optional(),
+        draft: z.boolean().optional(),
+        readingTimeMinutes: z.number().int().positive().optional(),
+    })
+    .strict()
+    .superRefine((lab, ctx) => {
+        if (lab.mode === "native" && (lab.algorithms === undefined || lab.algorithms.length === 0)) {
+            ctx.addIssue({
+                code: "custom",
+                path: ["algorithms"],
+                message: "native labs must list at least one editor algorithm id",
+            });
+        }
+        if (lab.mode === "external" && lab.links.demo === undefined && lab.links.docs === undefined) {
+            ctx.addIssue({
+                code: "custom",
+                path: ["links"],
+                message: "external labs need links.demo or links.docs",
+            });
+        }
+    });
+
+export type LabFrontmatter = z.infer<typeof labFrontmatterSchema>;
+
+/** Index entry for a lab page (no html). Used by the hub and the lab page. */
+export interface LabIndexEntry {
+    slug: string;
+    frontmatter: LabFrontmatter;
+}
+
+/** Full lab entry including rendered html. */
+export interface LabEntry extends LabIndexEntry {
+    html: string;
+}
+
 /** Zod schema for model page frontmatter. */
 export const modelFrontmatterSchema = publicationFrontmatterBaseObjectSchema.merge(relationshipFieldsSchema).extend({
     tags: z.array(z.enum(tagValues)).min(1),

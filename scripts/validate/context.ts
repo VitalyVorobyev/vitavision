@@ -33,6 +33,7 @@ import {
     narrativeSlug,
     blogSlug,
     demoSlug,
+    labSlug,
 } from "../lib/content-kinds.ts";
 import type { MarkdownDirEntry } from "../lib/content-kinds.ts";
 import { loadAuthorsYaml } from "../lib/authors.ts";
@@ -79,6 +80,8 @@ interface RawContextInput {
     blog: MarkdownDirEntry[];
     /** Raw (unparsed) — see `ValidationContext.demoEntries`. */
     demos: MarkdownDirEntry[];
+    /** Raw (unparsed) — see `ValidationContext.labEntries`. */
+    labs: MarkdownDirEntry[];
     indexEntries: RawIndexEntry[];
     /** Raw content/tags.yaml text, or `null` if the file does not exist. */
     tagsYamlText: string | null;
@@ -251,7 +254,9 @@ function buildContextCore(input: RawContextInput): ValidationContext {
     const blogEntries = input.blog;
     const demoEntries = input.demos;
     const blogSlugs = new Set(blogEntries.map((e) => e.slug));
+    const labEntries = input.labs;
     const demoSlugs = new Set(demoEntries.map((e) => e.slug));
+    const labSlugs = new Set(labEntries.map((e) => e.slug));
     const narrativeSlugs = new Set(narrativeEntries.map((e) => e.slug));
 
     // ── images/links/cross-refs: one normalized body list across all kinds ──
@@ -304,6 +309,14 @@ function buildContextCore(input: RawContextInput): ValidationContext {
             data: e.data,
             isDraft: !!e.data.draft,
         })),
+        ...labEntries.map((e): BodyEntry => ({
+            kind: "lab",
+            file: e.file,
+            slug: e.slug,
+            content: e.content,
+            data: e.data,
+            isDraft: !!e.data.draft,
+        })),
     ];
 
     const imageSet = new Set(input.imagePaths);
@@ -332,8 +345,10 @@ function buildContextCore(input: RawContextInput): ValidationContext {
         tagsYamlSlugs,
         blogEntries,
         demoEntries,
+        labEntries,
         blogSlugs,
         demoSlugs,
+        labSlugs,
         narrativeSlugs,
         bodyEntries,
         imageExists,
@@ -354,6 +369,7 @@ export function buildValidationContext(options: ValidateContentOptions = {}): Va
     const narratives = loadMarkdownDir(join(CONTENT_DIR, "narratives"), narrativeSlug);
     const blog = loadMarkdownDir(join(CONTENT_DIR, "blog"), blogSlug);
     const demos = loadMarkdownDir(join(CONTENT_DIR, "demos"), demoSlug);
+    const labs = loadMarkdownDir(join(CONTENT_DIR, "labs"), labSlug);
 
     const indexEntries = loadIndexEntries(PAPERS_INDEX_PATH, { onMissing: () => [] });
 
@@ -370,6 +386,7 @@ export function buildValidationContext(options: ValidateContentOptions = {}): Va
         narratives,
         blog,
         demos,
+        labs,
         indexEntries,
         tagsYamlText,
         imagePaths,
@@ -393,6 +410,8 @@ export interface CreateContextInput {
     blog?: MarkdownDirEntry[];
     /** Raw (unparsed) demo fixtures — see `ValidationContext.demoEntries`. */
     demos?: MarkdownDirEntry[];
+    /** Raw (unparsed) lab fixtures — see `ValidationContext.labEntries`. */
+    labs?: MarkdownDirEntry[];
     indexEntries?: RawIndexEntry[];
     /** Raw content/tags.yaml text; omit or pass `null` to simulate an absent file. */
     tagsYaml?: string | null;
@@ -415,6 +434,7 @@ export function createTestContext(input: CreateContextInput = {}): ValidationCon
         narratives: input.narratives ?? [],
         blog: input.blog ?? [],
         demos: input.demos ?? [],
+        labs: input.labs ?? [],
         indexEntries: input.indexEntries ?? [],
         tagsYamlText: input.tagsYaml ?? null,
         imagePaths: input.images ?? [],

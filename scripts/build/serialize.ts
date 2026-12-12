@@ -14,12 +14,12 @@ export function serializeDate(value: unknown): string {
     return String(value);
 }
 
-/** Rewrites `frontmatter.date`/`frontmatter.updated` to ISO date strings, preserving all other fields and their order. */
+/** Rewrites `frontmatter.date`/`frontmatter.updated` (when present — lab pages carry no dates) to ISO date strings, preserving all other fields and their order. */
 function serializeFrontmatterDates(frontmatter: Record<string, unknown>): Record<string, unknown> {
     const { date, updated, ...rest } = frontmatter;
     return {
         ...rest,
-        date: serializeDate(date),
+        ...(date !== undefined ? { date: serializeDate(date) } : {}),
         ...(updated !== undefined ? { updated: serializeDate(updated) } : {}),
     };
 }
@@ -54,6 +54,11 @@ export function serializeNarrativeFrontmatter<TOut>(frontmatter: Record<string, 
 /** Ascending by `frontmatter.title` — the sort every content kind but blog posts uses. */
 export function byTitleAsc<T extends { frontmatter: { title: string } }>(a: T, b: T): number {
     return a.frontmatter.title.localeCompare(b.frontmatter.title);
+}
+
+/** Ascending by `frontmatter.order`, ties by title — the lab pages' sort (group order is applied by the hub). */
+export function byOrderAsc<T extends { frontmatter: { order: number; title: string } }>(a: T, b: T): number {
+    return a.frontmatter.order - b.frontmatter.order || byTitleAsc(a, b);
 }
 
 /** Descending by `frontmatter.date` (already an ISO string) — blog posts' sort. */

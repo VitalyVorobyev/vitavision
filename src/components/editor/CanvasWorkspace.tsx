@@ -1,23 +1,31 @@
-import { useCallback, useMemo, useRef, useState } from "react";
-import { HeatmapLayer, ImageLayer, ImageStage, type StageHandle } from "@vitavision/stage2d";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+    HeatmapLayer,
+    ImageLayer,
+    ImageStage,
+    StageLayersMenu,
+    StageReadout,
+    StageToolbar,
+    type StageLayer,
+} from "@vitavision/stage2d";
 import { TargetOverlay, type TargetHit } from "@vitavision/overlays";
 import { Button } from "@vitavision/ui";
 import { useShallow } from "zustand/react/shallow";
 
 import AnnotationLayer from "./annotations/AnnotationLayer";
-import { isDetectionFeature, detectionGroups, toTargetDetection } from "./overlay/targetDetection";
+import { isDetectionFeature, detectionGroups, hasLatticeOverlay, toTargetDetection } from "./overlay/targetDetection";
 import FeatureTooltip, { type DirectedPointTooltipState } from "./canvas/FeatureTooltip";
-import PixelReadout, { type PixelReadoutHandle } from "./canvas/PixelReadout";
+import CanvasControlsPopover from "./canvas/CanvasControlsPopover";
+import { useCursorReadout } from "./hooks/useCursorReadout";
+import { usePixelSampler } from "./hooks/usePixelSampler";
 import { useDrawing } from "./hooks/useDrawing";
 import { useRadsymHeatmap } from "./algorithms/radsym/useRadsymHeatmap";
 import { isFeatureVisible } from "../../store/editor/featureGroups";
-import { useEditorStore, type Feature } from "../../store/editor/useEditorStore";
-import CanvasControlsHint from "../shared/CanvasControlsHint";
-import ZoomControls from "../shared/ZoomControls";
+import { useEditorStore, type Feature, type OverlayVisibilityKey } from "../../store/editor/useEditorStore";
 import useViewportMode from "../../hooks/useViewportMode";
 
-/** How far a zoom button steps the scale. */
-const ZOOM_STEP = 1.2;
+/** The stage toolbar's 28 px buttons grow to finger size on touch (its own buttons, the layers trigger and the zoom menu). */
+const TOUCH_TOOLBAR = "[&>button]:size-10 [&>div>button]:h-10";
 /** Where a tooltip sits from the pointer. */
 const TOOLTIP_OFFSET_PX = 12;
 
@@ -29,7 +37,6 @@ export default function CanvasWorkspace() {
         imageHeight,
         view,
         setView,
-        setImage,
         activeTool,
         toolVersion,
         features,
@@ -40,9 +47,11 @@ export default function CanvasWorkspace() {
         lastAlgorithmResult,
         featureGroupVisibility,
         overlayVisibility,
+        setOverlayVisibility,
         overlayToggles,
         heatmapData,
         heatmapVisible,
+        setHeatmapVisible,
         heatmapOpacity,
     } = useEditorStore(
         useShallow((s) => ({
@@ -52,7 +61,6 @@ export default function CanvasWorkspace() {
             imageHeight: s.imageHeight,
             view: s.view,
             setView: s.setView,
-            setImage: s.setImage,
             activeTool: s.activeTool,
             toolVersion: s.toolVersion,
             features: s.features,
@@ -63,19 +71,22 @@ export default function CanvasWorkspace() {
             lastAlgorithmResult: s.lastAlgorithmResult,
             featureGroupVisibility: s.featureGroupVisibility,
             overlayVisibility: s.overlayVisibility,
+            setOverlayVisibility: s.setOverlayVisibility,
             overlayToggles: s.overlayToggles,
             heatmapData: s.heatmapData,
             heatmapVisible: s.heatmapVisible,
+            setHeatmapVisible: s.setHeatmapVisible,
             heatmapOpacity: s.heatmapOpacity,
         })),
     );
 
     const containerRef = useRef<HTMLDivElement>(null);
-    const stageRef = useRef<StageHandle>(null);
-    const readoutRef = useRef<PixelReadoutHandle>(null);
     const pointerRef = useRef({ x: 0, y: 0 });
     const [tooltip, setTooltip] = useState<DirectedPointTooltipState | null>(null);
-    const { isTouchPrimary, isTouchTablet } = useViewportMode();
+    const { isTouchPrimary } = useViewportMode();
+    const { sampleAt } = usePixelSampler(imageSrc, imageWidth, imageHeight);
+    const setCursorPixel = useCursorReadout((s) => s.setPixel);
+    useEffect(() => () => setCursorPixel(null), [setCursorPixel]);
 
     useRadsymHeatmap();
 
@@ -84,14 +95,18 @@ export default function CanvasWorkspace() {
     /* ── What is drawn ── */
 
     const featureById = useMemo(() => new Map(features.map((feature) => [feature.id, feature])), [features]);
-    const visible = useMemo(
-        () =>
-            overlayVisibility.features
-                ? features.filter((feature) => isFeatureVisible(feature, featureGroupVisibility))
-                : [],
-        [features, featureGroupVisibility, overlayVisibility.features],
+    const visibleGroups = useMemo(
+        () => features.filter((feature) => isFeatureVisible(feature, featureGroupVisibility)),
+        [features, featureGroupVisibility],
     );
-    const annotations = useMemo(() => visible.filter((feature) => !isDetectionFeature(feature)), [visible]);
+    const visible = useMemo(
+        () => (overlayVisibility.features ? visibleGroups.filter(isDetectionFeature) : []),
+        [visibleGroups, overlayVisibility.features],
+    );
+    const annotations = useMemo(
+        () => (overlayVisibility.annotations ? visibleGroups.filter((feature) => !isDetectionFeature(feature)) : []),
+        [visibleGroups, overlayVisibility.annotations],
+    );
     const detections = useMemo(
         () =>
             detectionGroups(visible, lastAlgorithmResult).map((group) => ({
@@ -104,7 +119,32 @@ export default function CanvasWorkspace() {
     const gridOverlay = overlayVisibility.algorithmOverlay;
 
     const image = useMemo(() => ({ width: imageWidth, height: imageHeight }), [imageWidth, imageHeight]);
-    const scale = view?.scale ?? 1;
+    const hasLattice = lastAlgorithmResult ? hasLatticeOverlay(lastAlgorithmResult.algorithmId) : false;
+
+    /* ── The layers menu ── */
+
+    const layers = useMemo<StageLayer[]>(
+        () => [
+            { id: "image", label: "Image", visible: overlayVisibility.image },
+            ...(heatmapData ? [{ id: "heatmap", label: "Heatmap", visible: heatmapVisible }] : []),
+            { id: "features", label: "Detected features", visible: overlayVisibility.features },
+            { id: "annotations", label: "Manual annotations", visible: overlayVisibility.annotations },
+            {
+                id: "algorithmOverlay",
+                label: "Target overlay",
+                visible: overlayVisibility.algorithmOverlay,
+                disabled: !hasLattice,
+            },
+        ],
+        [overlayVisibility, heatmapData, heatmapVisible, hasLattice],
+    );
+    const onLayerVisible = useCallback(
+        (id: string, next: boolean) => {
+            if (id === "heatmap") setHeatmapVisible(next);
+            else setOverlayVisibility(id as OverlayVisibilityKey, next);
+        },
+        [setHeatmapVisible, setOverlayVisibility],
+    );
 
     /* ── Hover and tap affordances ── */
 
@@ -133,33 +173,6 @@ export default function CanvasWorkspace() {
         if (tooltip && event.pointerType !== "touch") tooltipAt(tooltip.feature, pointerRef.current);
     };
 
-    /* ── Drop to load ── */
-
-    // Track the most-recent drag-and-drop blob URL so we can revoke it when a
-    // second file is dropped (the first URL is then orphaned by setImage).
-    const droppedBlobUrlRef = useRef<string | null>(null);
-
-    const handleDrop = (event: React.DragEvent) => {
-        event.preventDefault();
-
-        if (!event.dataTransfer.files || event.dataTransfer.files.length === 0) return;
-
-        const file = event.dataTransfer.files[0];
-        if (!file || !file.type.startsWith("image/")) return;
-
-        // Revoke the previous blob URL (if any) before creating a new one.
-        if (droppedBlobUrlRef.current) {
-            URL.revokeObjectURL(droppedBlobUrlRef.current);
-        }
-
-        const url = URL.createObjectURL(file);
-        droppedBlobUrlRef.current = url;
-        const img = new Image();
-        // `setImage` clears the view; the stage opens the new image fit.
-        img.onload = () => setImage(url, img.width, img.height, file.name);
-        img.src = url;
-    };
-
     /* ── Derived ── */
 
     const drawsShapes = activeTool === "POLYLINE" || activeTool === "POLYGON";
@@ -182,8 +195,6 @@ export default function CanvasWorkspace() {
             ref={containerRef}
             data-testid="editor-canvas"
             className="w-full h-full relative overflow-hidden"
-            onDrop={handleDrop}
-            onDragOver={(event) => event.preventDefault()}
             onContextMenu={(event) => event.preventDefault()}
             onPointerMove={onPointerMove}
         >
@@ -209,30 +220,9 @@ export default function CanvasWorkspace() {
                 </div>
             )}
 
-            <PixelReadout
-                ref={readoutRef}
-                imageSrc={imageSrc}
-                imageWidth={imageWidth}
-                imageHeight={imageHeight}
-                suppressed={tooltip !== null}
-            />
-
             <FeatureTooltip tooltip={tooltip} />
-            <CanvasControlsHint lines={controlHints} className="bottom-4 right-4 max-w-52" />
-
-            <div className="absolute top-3 right-3 z-20">
-                <ZoomControls
-                    onZoomIn={() => stageRef.current?.zoomTo(scale * ZOOM_STEP)}
-                    onZoomOut={() => stageRef.current?.zoomTo(scale / ZOOM_STEP)}
-                    onFit={() => stageRef.current?.fit()}
-                    onActual={() => stageRef.current?.zoomTo(1)}
-                    {...(view && { zoomPercent: Math.round(view.scale * 100) })}
-                    touchFriendly={isTouchTablet}
-                />
-            </div>
-
             {isTouchPrimary && drawsShapes && drawing.hasVertices && (
-                <div className="absolute bottom-4 left-4 z-20">
+                <div className="absolute top-3 left-3 z-20">
                     <Button onClick={() => drawing.finish()} className="shadow-xs">
                         Finish shape
                     </Button>
@@ -241,7 +231,6 @@ export default function CanvasWorkspace() {
 
             {imageSrc && imageWidth > 0 && imageHeight > 0 && (
                 <ImageStage
-                    ref={stageRef}
                     image={image}
                     view={view}
                     onView={setView}
@@ -250,10 +239,19 @@ export default function CanvasWorkspace() {
                     doubleClickFit={false}
                     touchPan={activeTool === "SELECT" ? "one-finger" : "two-finger"}
                     panKeys={false}
-                    onHover={(point) => readoutRef.current?.hover(point)}
+                    onHover={(point) => setCursorPixel(point ? sampleAt(point) : null)}
+                    toolbar={
+                        <StageToolbar {...(isTouchPrimary && { className: TOUCH_TOOLBAR })}>
+                            <StageLayersMenu layers={layers} onVisibleChange={onLayerVisible} />
+                            <CanvasControlsPopover lines={controlHints} />
+                        </StageToolbar>
+                    }
+                    readout={<StageReadout />}
                     className="rounded-none border-0"
                 >
-                    <ImageLayer src={imageSrc} alt={imageName ?? "Image under annotation"} />
+                    {overlayVisibility.image && (
+                        <ImageLayer src={imageSrc} alt={imageName ?? "Image under annotation"} />
+                    )}
 
                     {heatmapData && (
                         <HeatmapLayer

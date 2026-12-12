@@ -14,6 +14,11 @@
    the calibration-target overlays (@vitavision/overlays) add no colours of their own. Both after ui. */
 @import "@vitavision/stage2d/styles.css";
 @import "@vitavision/overlays/styles.css";
+/* The editor's frame (@vitavision/workbench): app shell, split panes, status bar, file drop. After ui.
+   Its stylesheet holds only an `@source "./"`, and that one is not followed here (none of the
+   package's class names were generated), so the package's sources are named from this file too. */
+@import "@vitavision/workbench/styles.css";
+@source "../node_modules/@vitavision/workbench/src";
 /* What ui has no name for: the article reading colours and the editorial category palettes. */
 @import "./styles/editorial-tokens.css";
 @plugin "@tailwindcss/typography";

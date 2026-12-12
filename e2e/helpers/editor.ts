@@ -24,6 +24,9 @@ export const ALGORITHM_SAMPLES: Record<string, { sample: string; title: string }
 
 export const canvas = (page: Page): Locator => page.getByTestId("editor-canvas");
 
+/** The stage toolbar's zoom menu button: "Fit" while the view is fit, otherwise the percentage ("100%"). */
+export const zoomReadout = (page: Page): Locator => page.getByRole("button", { name: /^(Fit|\d+(\.\d)?%)$/ });
+
 /** Open the editor on a sample through the deep link (it loads the image, it does not run). */
 export async function openEditor(page: Page, params: { sample: string; algo?: string }): Promise<void> {
     const query = new URLSearchParams();
@@ -78,8 +81,8 @@ export async function canvasOrigin(page: Page): Promise<{ x: number; y: number; 
  * mapping is live. Returns `at(x, y)`, the page position of image coordinate (x, y).
  */
 export async function viewActualSize(page: Page): Promise<{ at: (x: number, y: number) => { x: number; y: number } }> {
-    await page.getByRole("button", { name: "Zoom to 100%" }).click();
-    await expect(page.getByTestId("zoom-readout")).toHaveText("100%");
+    await page.getByRole("button", { name: "Actual size (100%)" }).click();
+    await expect(zoomReadout(page)).toHaveText("100%");
     const origin = await canvasOrigin(page);
     const probe = { x: origin.x + 400, y: origin.y + 300 };
     let offset = { x: 0, y: 0 };

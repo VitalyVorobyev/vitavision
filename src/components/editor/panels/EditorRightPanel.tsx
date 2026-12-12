@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
 import { useEditorStore, type OverlayToggles, type PanelMode } from "../../../store/editor/useEditorStore";
 import { useShallow } from "zustand/react/shallow";
@@ -14,9 +14,6 @@ const MODES: { key: PanelMode; label: string }[] = [
     { key: "results", label: "Results" },
 ];
 
-const MIN_WIDTH = 280;
-const MAX_WIDTH = 600;
-const DEFAULT_WIDTH = 320;
 type TouchPanelTab = PanelMode | "features";
 
 /** A segmented strip that fills its row, one equal segment per option. */
@@ -77,47 +74,11 @@ export default function EditorRightPanel({ variant = "desktop" }: { variant?: "d
             lastAlgorithmResult: s.lastAlgorithmResult,
         })),
     );
-    const [width, setWidth] = useState(DEFAULT_WIDTH);
-    const isDraggingRef = useRef(false);
     const [touchTabOverride, setTouchTabOverride] = useState<"features" | null>(null);
     const touchTab: TouchPanelTab = touchTabOverride ?? panelMode;
 
     // Boards draw a lattice (edges, index labels); the other algorithms have no overlay to toggle.
     const hasOverlay = lastAlgorithmResult ? hasLatticeOverlay(lastAlgorithmResult.algorithmId) : false;
-
-    // AbortController used to clean up drag listeners if the component unmounts mid-drag.
-    const dragAbortRef = useRef<AbortController | null>(null);
-
-    useEffect(() => {
-        return () => {
-            // Abort any in-progress drag on unmount.
-            dragAbortRef.current?.abort();
-        };
-    }, []);
-
-    const handlePointerDown = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
-        e.preventDefault();
-        isDraggingRef.current = true;
-        const handle = e.currentTarget;
-        handle.setPointerCapture(e.pointerId);
-
-        // Abort any previous drag (shouldn't happen, but be safe).
-        dragAbortRef.current?.abort();
-        const controller = new AbortController();
-        dragAbortRef.current = controller;
-
-        const onMove = (ev: PointerEvent) => {
-            const newWidth = Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, window.innerWidth - ev.clientX));
-            setWidth(newWidth);
-        };
-        const onUp = () => {
-            isDraggingRef.current = false;
-            controller.abort();
-            dragAbortRef.current = null;
-        };
-        handle.addEventListener("pointermove", onMove, { signal: controller.signal });
-        handle.addEventListener("pointerup", onUp, { signal: controller.signal });
-    }, []);
 
     if (variant === "touch") {
         const tabs: { key: TouchPanelTab; label: string }[] = [
@@ -168,37 +129,28 @@ export default function EditorRightPanel({ variant = "desktop" }: { variant?: "d
         );
     }
 
+    // The width is the shell's: `AppShell` puts this panel in a resizable `SplitPane`.
     return (
-        <div className="border-l border-line bg-ground shrink-0 flex h-full overflow-hidden relative" style={{ width }}>
-            {/* resize handle */}
-            <div
-                onPointerDown={handlePointerDown}
-                className="absolute left-0 top-0 bottom-0 w-1 cursor-col-resize z-10 group"
-            >
-                <div className="absolute inset-y-0 left-0 w-1 bg-transparent group-hover:bg-signal/20 group-active:bg-signal/30 transition-colors" />
-            </div>
-
-            <DensityProvider value="compact">
-                <div className="flex flex-col h-full w-full p-4 pl-3">
-                    <div className="mb-4 shrink-0">
-                        <ModeToggle value={panelMode} onChange={setPanelMode} />
-                    </div>
-                    <div className="flex-1 overflow-y-auto space-y-4 pr-0.5">
-                        {panelMode === "configure" && <ConfigurePanel />}
-                        {panelMode === "results" && <ResultsPanel />}
-
-                        {hasOverlay && (
-                            <Panel title="Overlay">
-                                <OverlayTogglePanel />
-                            </Panel>
-                        )}
-
-                        <Panel title="Features">
-                            <FeatureListPanel />
-                        </Panel>
-                    </div>
+        <DensityProvider value="compact">
+            <div className="flex h-full w-full flex-col bg-ground p-4 pl-3">
+                <div className="mb-4 shrink-0">
+                    <ModeToggle value={panelMode} onChange={setPanelMode} />
                 </div>
-            </DensityProvider>
-        </div>
+                <div className="flex-1 overflow-y-auto space-y-4 pr-0.5">
+                    {panelMode === "configure" && <ConfigurePanel />}
+                    {panelMode === "results" && <ResultsPanel />}
+
+                    {hasOverlay && (
+                        <Panel title="Overlay">
+                            <OverlayTogglePanel />
+                        </Panel>
+                    )}
+
+                    <Panel title="Features">
+                        <FeatureListPanel />
+                    </Panel>
+                </div>
+            </div>
+        </DensityProvider>
     );
 }

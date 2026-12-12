@@ -1,7 +1,20 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { Link } from "react-router";
-import { Sparkles, Maximize2, X } from "lucide-react";
-import { Button, Callout, Dialog, DialogClose, Panel, Select, SkeletonRows, toast } from "@vitavision/ui";
+import { Check, ChevronDown, Sparkles, Maximize2, X } from "lucide-react";
+import {
+    Button,
+    Callout,
+    Dialog,
+    DialogClose,
+    DropdownMenu,
+    MenuItem,
+    MenuLabel,
+    MenuSeparator,
+    Panel,
+    Select,
+    SkeletonRows,
+    toast,
+} from "@vitavision/ui";
 
 import { useEditorStore } from "../../../store/editor/useEditorStore";
 import type { SampleId } from "../../../store/editor/useEditorStore";
@@ -10,6 +23,7 @@ import { useShallow } from "zustand/react/shallow";
 import { ALGORITHM_MANIFEST, loadAlgorithm, getLoadedAlgorithm } from "../algorithms/registry";
 import useAlgorithmRunner, { stageLabel } from "../algorithms/useAlgorithmRunner";
 import { useDeepLinkSync } from "../../../hooks/useEditorDeepLink";
+import useEditorLab from "../../../hooks/useEditorLab";
 import { mergeConfig } from "../../../lib/wasm/worker/util";
 
 type ConfigEntry = { value: unknown; sampleId: SampleId };
@@ -39,8 +53,58 @@ const focusOnMount = (node: HTMLElement | null) => node?.focus();
 
 const ALGORITHM_OPTIONS = ALGORITHM_MANIFEST.map((algo) => ({ value: algo.id, label: algo.title }));
 
+function AlgorithmMenuItems({
+    ids,
+    value,
+    onChange,
+}: {
+    ids: readonly string[];
+    value: string;
+    onChange: (id: string) => void;
+}) {
+    return ids.map((id) => (
+        <MenuItem key={id} icon={id === value ? <Check /> : undefined} onSelect={() => onChange(id)}>
+            {ALGORITHM_MANIFEST.find((algo) => algo.id === id)?.title ?? id}
+        </MenuItem>
+    ));
+}
+
+/**
+ * Every registered algorithm in one list. Opened from a lab (`?lab=`), the lab's algorithms lead
+ * under its title and the rest follow as "Other libraries": a `Select` has no group headings, so
+ * that case is a menu, which does.
+ */
 function AlgorithmPicker({ value, onChange }: { value: string; onChange: (id: string) => void }) {
-    return <Select aria-label="Algorithm" value={value} options={ALGORITHM_OPTIONS} onValueChange={onChange} />;
+    const lab = useEditorLab();
+    if (!lab) {
+        return <Select aria-label="Algorithm" value={value} options={ALGORITHM_OPTIONS} onValueChange={onChange} />;
+    }
+    const others = ALGORITHM_MANIFEST.map((algo) => algo.id).filter((id) => !lab.algorithms.includes(id));
+    const current = ALGORITHM_MANIFEST.find((algo) => algo.id === value)?.title ?? value;
+    return (
+        <DropdownMenu
+            trigger={
+                <Button
+                    variant="secondary"
+                    className="w-full justify-between font-normal"
+                    aria-label={`Algorithm: ${current}`}
+                >
+                    <span className="truncate">{current}</span>
+                    <ChevronDown aria-hidden className="size-3.5 shrink-0 text-fg-subtle" />
+                </Button>
+            }
+        >
+            <MenuLabel>{lab.title}</MenuLabel>
+            <AlgorithmMenuItems ids={lab.algorithms} value={value} onChange={onChange} />
+            {others.length > 0 && (
+                <>
+                    <MenuSeparator />
+                    <MenuLabel>Other libraries</MenuLabel>
+                    <AlgorithmMenuItems ids={others} value={value} onChange={onChange} />
+                </>
+            )}
+        </DropdownMenu>
+    );
 }
 
 export default function ConfigurePanel() {

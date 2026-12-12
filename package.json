@@ -42,6 +42,7 @@
     "@vitavision/ringgrid": "^0.20.0",
     "@vitavision/stage2d": "^0.17.0",
     "@vitavision/ui": "^0.14.3",
+    "@vitavision/workbench": "^0.3.4",
     "d3-delaunay": "^6.0.6",
     "jszip": "^3.10.2",
     "katex": "~0.16.47",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildDeepLinkSearch, readDeepLink } from "./useEditorDeepLink";
+import { buildDeepLinkSearch, readDeepLink, readLabSlug } from "./useEditorDeepLink";
 
 describe("readDeepLink", () => {
     it("parses a valid sample id from the query string", () => {
@@ -49,5 +49,18 @@ describe("buildDeepLinkSearch", () => {
         expect(params.get("sample")).toBe("chessboard");
         expect(params.get("algo")).toBe("chess-corners");
         expect(params.has("config")).toBe(false);
+    });
+});
+
+describe("readLabSlug", () => {
+    it("reads the lab and leaves the rest of the deep link alone", () => {
+        const params = new URLSearchParams("algo=charuco&sample=charuco&lab=calib-targets");
+        expect(readLabSlug(params)).toBe("calib-targets");
+        expect(readDeepLink(params).algorithmId).toBe("charuco");
+    });
+
+    it("is null without a lab or with an empty one", () => {
+        expect(readLabSlug(new URLSearchParams("algo=charuco"))).toBeNull();
+        expect(readLabSlug(new URLSearchParams("lab="))).toBeNull();
     });
 });

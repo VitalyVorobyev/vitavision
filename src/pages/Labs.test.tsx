@@ -135,17 +135,17 @@ describe("LabsIndex", () => {
 });
 
 describe("LabPage", () => {
-    it("deep-links a native lab into the editor once per algorithm, with its sample image", async () => {
+    it("deep-links a native lab into the editor once per algorithm, with its sample image and the lab", async () => {
         renderAt("/labs/native-lab");
         expect(await screen.findByText("Native body.")).toBeInTheDocument();
 
         expect(screen.getByRole("link", { name: "Chessboard in the workbench" })).toHaveAttribute(
             "href",
-            "/editor?algo=chessboard&sample=chessboard",
+            "/editor?algo=chessboard&sample=chessboard&lab=native-lab",
         );
         expect(screen.getByRole("link", { name: "ChArUco in the workbench" })).toHaveAttribute(
             "href",
-            "/editor?algo=charuco&sample=charuco",
+            "/editor?algo=charuco&sample=charuco&lab=native-lab",
         );
 
         const repo = screen.getByRole("link", { name: /^Repo/ });

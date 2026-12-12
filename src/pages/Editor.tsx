@@ -1,26 +1,28 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
-import { Button, ButtonLink, ToggleChip, Tooltip } from "@vitavision/ui";
+import { Button, ButtonLink, Tooltip } from "@vitavision/ui";
+import { AppShell, SplitPane } from "@vitavision/workbench";
 
 import CanvasWorkspace from "../components/editor/CanvasWorkspace";
 import ErrorBoundary from "../components/ui/ErrorBoundary";
 import EditorGallery from "../components/editor/EditorGallery";
+import EditorHeader from "../components/editor/EditorHeader";
+import EditorStatusBar from "../components/editor/EditorStatusBar";
 import SeoHead from "../components/seo/SeoHead.tsx";
 import EditorRightPanel from "../components/editor/panels/EditorRightPanel";
 import TouchFeatureNav from "../components/editor/TouchFeatureNav";
-import { useEditorStore, type OverlayVisibilityKey, type ToolType } from "../store/editor/useEditorStore";
+import { useImageFiles } from "../components/editor/hooks/useImageFiles";
+import { useEditorStore, type ToolType } from "../store/editor/useEditorStore";
 import { useShallow } from "zustand/react/shallow";
 import { readDeepLink } from "../hooks/useEditorDeepLink";
+import useEditorLab from "../hooks/useEditorLab";
 import useViewportMode from "../hooks/useViewportMode";
 import {
     ArrowLeft,
     ChevronDown,
     Circle,
     Edit2,
-    Eye,
-    EyeOff,
     Image as ImageIcon,
-    Layers,
     MapPin,
     Minus,
     Monitor,
@@ -28,80 +30,21 @@ import {
     Pentagon,
     Square,
 } from "lucide-react";
-const OVERLAY_LAYERS: { key: OverlayVisibilityKey; label: string }[] = [
-    { key: "features", label: "Features" },
-    { key: "algorithmOverlay", label: "Grid overlay" },
-];
 
 /** Toolbar buttons keep a 44 px target: the editor also runs on touch tablets. */
 const TOOL_BUTTON = "size-11 px-0";
 
-function OverlayVisibilityPopover({ horizontal }: { horizontal: boolean }) {
-    const { overlayVisibility, setOverlayVisibility } = useEditorStore(
-        useShallow((s) => ({
-            overlayVisibility: s.overlayVisibility,
-            setOverlayVisibility: s.setOverlayVisibility,
-        })),
-    );
-    const [open, setOpen] = useState(false);
-    const ref = useRef<HTMLDivElement>(null);
+/** The shell fills the viewport under the site header (64 px); `AppShell` defaults to the whole of it. */
+const SHELL = "h-[calc(100dvh-64px)] animate-in fade-in";
 
-    const allVisible = OVERLAY_LAYERS.every((layer) => overlayVisibility[layer.key]);
+/** Where the shell remembers the right panel's width and the touch layouts' split sizes. */
+const STORAGE_KEY = "vitavision-editor";
 
-    const handleClose = useCallback((event: PointerEvent) => {
-        if (ref.current && !ref.current.contains(event.target as Node)) {
-            setOpen(false);
-        }
-    }, []);
-
-    useEffect(() => {
-        if (!open) {
-            return;
-        }
-
-        document.addEventListener("pointerdown", handleClose);
-        return () => document.removeEventListener("pointerdown", handleClose);
-    }, [open, handleClose]);
-
-    return (
-        <div ref={ref} className="relative">
-            <Tooltip content="Layer visibility">
-                <Button
-                    variant={open ? "secondary" : "ghost"}
-                    className={TOOL_BUTTON}
-                    onClick={() => setOpen((value) => !value)}
-                    aria-label="Layer visibility"
-                    aria-expanded={open}
-                >
-                    {allVisible ? <Layers size={18} /> : <EyeOff size={18} />}
-                </Button>
-            </Tooltip>
-            {open && (
-                <div
-                    className={`absolute z-50 flex w-44 flex-col gap-1 rounded-panel border border-line bg-overlay p-1.5 shadow-lg ${
-                        horizontal ? "bottom-full right-0 mb-2" : "left-full top-0 ml-2"
-                    }`}
-                >
-                    {OVERLAY_LAYERS.map(({ key, label }) => (
-                        <ToggleChip
-                            key={key}
-                            checked={overlayVisibility[key]}
-                            onCheckedChange={(checked) => setOverlayVisibility(key, checked)}
-                            className="w-full"
-                        >
-                            {overlayVisibility[key] ? <Eye size={14} /> : <EyeOff size={14} />}
-                            {label}
-                        </ToggleChip>
-                    ))}
-                </div>
-            )}
-        </div>
-    );
-}
+const SEO_DESCRIPTION = "Interactive image annotation editor with computer vision algorithm runner.";
 
 function EditorPhoneNotice() {
     return (
-        <div className="flex h-[calc(100vh-64px)] items-center justify-center px-4 animate-in fade-in">
+        <div className="flex h-[calc(100dvh-64px)] items-center justify-center px-4 animate-in fade-in">
             <SeoHead
                 title="Editor"
                 description="Interactive image annotation editor with computer vision algorithm runner."
@@ -126,23 +69,35 @@ function EditorPhoneNotice() {
 }
 
 export default function Editor() {
-    const { activeTool, setActiveTool, galleryMode, setGalleryMode, galleryImages, setImage, setFeatures, imageSrc } =
-        useEditorStore(
-            useShallow((s) => ({
-                activeTool: s.activeTool,
-                setActiveTool: s.setActiveTool,
-                galleryMode: s.galleryMode,
-                setGalleryMode: s.setGalleryMode,
-                galleryImages: s.galleryImages,
-                setImage: s.setImage,
-                setFeatures: s.setFeatures,
-                imageSrc: s.imageSrc,
-            })),
-        );
+    const {
+        activeTool,
+        setActiveTool,
+        galleryMode,
+        setGalleryMode,
+        galleryImages,
+        setImage,
+        setFeatures,
+        imageSrc,
+        imageName,
+    } = useEditorStore(
+        useShallow((s) => ({
+            activeTool: s.activeTool,
+            setActiveTool: s.setActiveTool,
+            galleryMode: s.galleryMode,
+            setGalleryMode: s.setGalleryMode,
+            galleryImages: s.galleryImages,
+            setImage: s.setImage,
+            setFeatures: s.setFeatures,
+            imageSrc: s.imageSrc,
+            imageName: s.imageName,
+        })),
+    );
     const [annotationToolsOpen, setAnnotationToolsOpen] = useState(false);
     const [searchParams] = useSearchParams();
     const deepLinkAppliedRef = useRef(false);
     const { isPhone, isTouchTablet, isLandscape } = useViewportMode();
+    const lab = useEditorLab();
+    const { addToGallery, openOnCanvas, onReject } = useImageFiles();
 
     // Revoke blob: URLs and scrub them from the store when the user leaves /editor.
     // Editor stays mounted across galleryMode toggles, so this only fires on route navigation.
@@ -225,15 +180,23 @@ export default function Editor() {
         return <EditorPhoneNotice />;
     }
 
+    const seo = <SeoHead title="Editor" description={SEO_DESCRIPTION} />;
+    const header = (
+        <EditorHeader
+            title={galleryMode ? "Editor" : (imageName ?? "Editor")}
+            lab={lab}
+            multiple={galleryMode}
+            onFiles={galleryMode ? addToGallery : openOnCanvas}
+            onReject={onReject}
+        />
+    );
+
     if (galleryMode) {
         return (
-            <div className="flex h-[calc(100vh-64px)] overflow-hidden animate-in fade-in">
-                <SeoHead
-                    title="Editor"
-                    description="Interactive image annotation editor with computer vision algorithm runner."
-                />
-                <EditorGallery />
-            </div>
+            <>
+                {seo}
+                <AppShell className={SHELL} header={header} main={<EditorGallery />} />
+            </>
         );
     }
 
@@ -264,8 +227,6 @@ export default function Editor() {
                     <MousePointer2 size={18} />
                 </Button>
             </Tooltip>
-
-            <OverlayVisibilityPopover horizontal={horizontalToolbar} />
 
             <div className={horizontalToolbar ? "flex items-center" : "flex-1 overflow-y-auto px-2 py-4"}>
                 <div
@@ -362,7 +323,7 @@ export default function Editor() {
         // Light: white bg / #e5e7eb squares. Dark: #181818 bg / #282828 squares.
         // The previous base64 encoded invalid path data (underscores as spaces +
         // a stray non-printable byte), so the pattern never rendered. Fixed here.
-        <div className="relative flex-1 overflow-hidden bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPjxyZWN0IHdpZHRoPSI4IiBoZWlnaHQ9IjgiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZTVlN2ViIi8+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjQiIGhlaWdodD0iNCIgZmlsbD0iI2U1ZTdlYiIvPjwvc3ZnPg==')] dark:bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPjxyZWN0IHdpZHRoPSI4IiBoZWlnaHQ9IjgiIGZpbGw9IiMxODE4MTgiLz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjMjgyODI4Ii8+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjQiIGhlaWdodD0iNCIgZmlsbD0iIzI4MjgyOCIvPjwvc3ZnPg==')]">
+        <div className="relative h-full overflow-hidden bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPjxyZWN0IHdpZHRoPSI4IiBoZWlnaHQ9IjgiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZTVlN2ViIi8+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjQiIGhlaWdodD0iNCIgZmlsbD0iI2U1ZTdlYiIvPjwvc3ZnPg==')] dark:bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPjxyZWN0IHdpZHRoPSI4IiBoZWlnaHQ9IjgiIGZpbGw9IiMxODE4MTgiLz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjMjgyODI4Ii8+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjQiIGhlaWdodD0iNCIgZmlsbD0iIzI4MjgyOCIvPjwvc3ZnPg==')]">
             <ErrorBoundary>
                 <CanvasWorkspace />
             </ErrorBoundary>
@@ -371,54 +332,68 @@ export default function Editor() {
     );
 
     if (isTouchTablet) {
-        const touchTabletContent = isLandscape ? (
-            <div className="flex h-[calc(100vh-64px)] overflow-hidden animate-in fade-in">
-                <SeoHead
-                    title="Editor"
-                    description="Interactive image annotation editor with computer vision algorithm runner."
-                />
-                <div className="flex min-w-0 flex-1 flex-col">
-                    <div className="min-h-0 flex-1 flex flex-col">{canvasArea}</div>
-                    <div className="flex h-12 items-center gap-1 overflow-x-auto border-t border-line bg-surface px-2">
+        const touchLayout = isLandscape ? (
+            <SplitPane
+                sizedPane="end"
+                defaultSize={320}
+                minSize={260}
+                maxSize="60%"
+                storageKey={`${STORAGE_KEY}:touch-right`}
+                aria-label="Resize algorithm panel"
+            >
+                <div className="flex h-full min-w-0 flex-col">
+                    <div className="min-h-0 flex-1">{canvasArea}</div>
+                    <div className="flex h-12 shrink-0 items-center gap-1 overflow-x-auto border-t border-line bg-surface px-2">
                         {toolbarContent}
                     </div>
                 </div>
-                <div className="w-80 shrink-0 overflow-y-auto border-l border-line bg-ground">
+                <div className="h-full overflow-y-auto bg-ground">
                     <EditorRightPanel variant="touch" />
                 </div>
-            </div>
+            </SplitPane>
         ) : (
-            <div className="flex h-[calc(100vh-64px)] flex-col overflow-hidden animate-in fade-in">
-                <SeoHead
-                    title="Editor"
-                    description="Interactive image annotation editor with computer vision algorithm runner."
-                />
-                <div className="min-h-0 flex-1 flex flex-col">{canvasArea}</div>
-
-                <div className="border-t border-line bg-surface">
-                    <div className="flex h-16 items-center gap-1 overflow-x-auto px-2">{toolbarContent}</div>
-                    <div className="h-[20rem] border-t border-line bg-ground">
+            <SplitPane
+                orientation="vertical"
+                sizedPane="end"
+                defaultSize={384}
+                minSize={240}
+                maxSize="75%"
+                storageKey={`${STORAGE_KEY}:touch-bottom`}
+                aria-label="Resize algorithm panel"
+            >
+                <div className="h-full min-h-0">{canvasArea}</div>
+                <div className="flex h-full flex-col bg-surface">
+                    <div className="flex h-16 shrink-0 items-center gap-1 overflow-x-auto px-2">{toolbarContent}</div>
+                    <div className="min-h-0 flex-1 border-t border-line bg-ground">
                         <EditorRightPanel variant="touch" />
                     </div>
                 </div>
-            </div>
+            </SplitPane>
         );
 
-        return touchTabletContent;
+        return (
+            <>
+                {seo}
+                <AppShell className={SHELL} header={header} main={touchLayout} bottom={<EditorStatusBar />} />
+            </>
+        );
     }
 
     return (
-        <div className="flex h-[calc(100vh-64px)] overflow-hidden animate-in fade-in">
-            <SeoHead
-                title="Editor"
-                description="Interactive image annotation editor with computer vision algorithm runner."
+        <>
+            {seo}
+            <AppShell
+                className={SHELL}
+                header={header}
+                rail={<div className="flex h-full w-16 flex-col items-center gap-3 px-2 pt-4">{toolbarContent}</div>}
+                railLabel="Editor tools"
+                main={canvasArea}
+                right={<EditorRightPanel />}
+                rightLabel="Algorithm panel"
+                rightSize={{ defaultSize: 320, minSize: 280, maxSize: 600 }}
+                storageKey={STORAGE_KEY}
+                bottom={<EditorStatusBar />}
             />
-            <div className="flex h-full w-16 shrink-0 flex-col items-center gap-3 border-r border-line bg-surface px-2 pt-4">
-                {toolbarContent}
-            </div>
-
-            {canvasArea}
-            <EditorRightPanel />
-        </div>
+        </>
     );
 }

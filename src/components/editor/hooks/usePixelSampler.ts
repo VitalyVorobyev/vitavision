@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 export interface PixelInfo {
     x: number;
@@ -10,7 +10,6 @@ export interface PixelInfo {
 
 export function usePixelSampler(imageSrc: string | null, imageWidth: number, imageHeight: number) {
     const hiddenCanvasRef = useRef<HTMLCanvasElement | null>(null);
-    const [hoverPixel, setHoverPixel] = useState<PixelInfo | null>(null);
 
     useEffect(() => {
         if (!imageSrc || !imageWidth || !imageHeight) {
@@ -40,7 +39,7 @@ export function usePixelSampler(imageSrc: string | null, imageWidth: number, ima
      * Sample the pixel under a stage position. Stage coordinates put the centre of pixel `i` at `i`,
      * so the pixel under `x` is the nearest integer, and the image spans `[-0.5, width - 0.5)`.
      */
-    const sampleAt = (pos: { x: number; y: number }) => {
+    const sampleAt = (pos: { x: number; y: number }): PixelInfo | null => {
         if (
             hiddenCanvasRef.current &&
             pos.x >= -0.5 &&
@@ -54,14 +53,11 @@ export function usePixelSampler(imageSrc: string | null, imageWidth: number, ima
                 const py = Math.round(pos.y);
                 const pixel = ctx.getImageData(px, py, 1, 1).data;
                 // A 1x1 ImageData always holds exactly four RGBA bytes.
-                setHoverPixel({ x: pos.x, y: pos.y, r: pixel[0]!, g: pixel[1]!, b: pixel[2]! });
-                return;
+                return { x: pos.x, y: pos.y, r: pixel[0]!, g: pixel[1]!, b: pixel[2]! };
             }
         }
-        setHoverPixel(null);
+        return null;
     };
 
-    const clearPixel = () => setHoverPixel(null);
-
-    return { hoverPixel, sampleAt, clearPixel };
+    return { sampleAt };
 }

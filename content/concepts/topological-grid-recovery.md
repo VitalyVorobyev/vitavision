@@ -71,7 +71,7 @@ The sources demonstrate partial-occlusion tolerance (all four) and, for OCPAD an
 
 # Numerical Concerns
 
-**Delaunay degeneracy at small angles.** The Delaunay triangulation is unique only when no four candidates are co-circular. Under strong perspective (very oblique views) Delaunay triangles can span several tiles (Shu Fig. 4). Shu demonstrates grid finding for camera orientations of 0–60° from the plane normal (Fig. 10); at about 10° from the pattern plane Delaunay triangles span tiles and detection fails (Fig. 4). Shu leaves the theoretical angle bound open; Stelldinger et al. note that even under orthographic projection checkerboard edges are not guaranteed to be Delaunay edges at projection angles of 66° or more (§4.2).
+**Delaunay degeneracy at small angles.** The Delaunay triangulation is unique only when no four candidates are co-circular. Shu demonstrates grid finding for camera orientations of 0–60° from the plane normal (Fig. 10); under very oblique views (about 10° from the pattern plane) Delaunay triangles span several tiles and detection fails (Fig. 4). Shu leaves the theoretical angle bound open; Stelldinger et al. note that even under orthographic projection checkerboard edges are not guaranteed to be Delaunay edges at projection angles of 66° or more (§4.2).
 
 **Same-colour-neighbour boundary.** Laureano uses a "same-colour neighbour" predicate that depends on a binarisation of the image (Bradley-Roth); Shu instead compares the average colours of triangles. At pattern boundaries the colour test can be inconsistent, so both ignore pixels near the triangle edges in the colour test.
 

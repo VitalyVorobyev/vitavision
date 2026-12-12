@@ -76,7 +76,7 @@ A Harris-style structure-tensor detector also peaks at X-junctions (Chen-Zhang �
 
 ## ChESS as an alternative discriminator
 
-[ChESS corners](/atlas/chess-corners) (Bennett-Lasenby 2013) computes a different operator on a 16-sample ring around each pixel — the response $R = \text{sum response} - \text{diff response} - 16 \times \text{mean response}$ (Bennett-Lasenby §4). Algebraically this approximates the second harmonic of the discrete Fourier transform around the ring, which is also large at 4-quadrant alternation patterns. ChESS and the Hessian saddle response thus serve the **same role** (discriminate X-junctions from blobs/edges/flat) via different operators: ChESS is intensity-based; the Hessian is curvature-based and requires Gaussian pre-smoothing. The choice usually follows downstream needs Hessian outputs can be reused downstream (PuzzleBoard §4.1 uses its eigenvectors for grid orientation).
+[ChESS corners](/atlas/chess-corners) (Bennett-Lasenby 2013) computes a different operator on a 16-sample ring around each pixel — the response $R = \text{sum response} - \text{diff response} - 16 \times \text{mean response}$ (Bennett-Lasenby §4). Algebraically this approximates the second harmonic of the discrete Fourier transform around the ring, which is also large at 4-quadrant alternation patterns. ChESS and the Hessian saddle response thus serve the **same role** (discriminate X-junctions from blobs/edges/flat) via different operators: ChESS is intensity-based; the Hessian is curvature-based and requires Gaussian pre-smoothing. Hessian outputs can also be reused downstream: PuzzleBoard takes the Hessian eigenvectors as the corner orientation when identifying grid neighbours (§4.2).
 
 # Numerical Concerns
 

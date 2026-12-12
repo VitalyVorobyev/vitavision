@@ -26,15 +26,16 @@ sources:
     W_* A (Eq. 9). γ is a weight floor that bounds the warp away from
     degeneracy in data-poor regions and forces graceful reduction to
     the global homography as γ → 1. §3 partitions the source image into
-    C₁ × C₂ cells (default 100×100 for 1500×2000 images), one MDLT per
-    cell. Hartley pre-conditioning (Eq. T, T') is applied once before
-    the per-cell SVDs. §6 defaults: σ ∈ [8, 12], γ ∈ [0.0025, 0.025],
-    grid 50–100 cells per axis.
+    C₁ × C₂ cells (e.g. 100×100 for a 1500×2000 pair, Fig. 3), one MDLT per
+    cell. Implementation convention (not the paper's): Hartley
+    pre-conditioning is applied once before the per-cell SVDs, with the
+    weights computed from unconditioned pixel coordinates. §4 parameter
+    settings: σ ∈ [8, 12], γ ∈ [0.0025, 0.025], grid 50–100 cells per axis.
 ---
 
 # Goal
 
-Stitch two overlapping images $I$ and $I'$ given a set of point correspondences $\{(x_i, x'_i)\}_{i=1}^{N}$ across them. Compute, for every pixel $x_*$ in $I$, a $3 \times 3$ projective transformation $H_*$ that maps the local neighbourhood of $x_*$ into $I'$. The field $\{H_*\}_{x_* \in I}$ varies smoothly with $x_*$ and reduces to a single global homography when the data are consistent with the projective model; elsewhere it deviates locally to absorb model inadequacy (parallax, non-rotational camera motion, non-planar scene). Globally projective, locally adjustable.
+Stitch two overlapping images $I$ and $I'$ given a set of point correspondences $\{(x_i, x'_i)\}_{i=1}^{N}$ across them. Compute, for every pixel $x_*$ in $I$, a $3 \times 3$ projective transformation $H_*$ that maps the local neighbourhood of $x_*$ into $I'$. The field $\{H_*\}_{x_* \in I}$ varies smoothly with $x_*$ and reduces to a single global homography when the data are consistent with the projective model; elsewhere it deviates locally to absorb model inadequacy (parallax, non-rotational camera motion, non-planar scene). Globally projective, locally adjustable. APAP is meant for moderate departures from the projective model, not arbitrary camera motion; serious misalignments and moving objects still need deghosting (§1).
 
 # Algorithm
 
@@ -90,7 +91,7 @@ with $W_* = \mathrm{diag}([w_*^1,\, w_*^1,\, w_*^2,\, w_*^2,\, \ldots,\, w_*^N,\
 ::output[A per-cell homography field $\{H_*\}$ and the warped, blended composite of $I$ and $I'$.]
 
 1. Detect and match keypoints between $I$ and $I'$. Run RANSAC with a DLT minimal solver to discard outlier correspondences.
-2. Apply Hartley pre-conditioning: translate each point set to centroid zero and isotropically scale so the mean distance from the origin is $\sqrt{2}$. Build the conditioned design matrix $A$ once.
+2. Apply Hartley pre-conditioning: translate each point set to centroid zero and isotropically scale so the mean distance from the origin is $\sqrt{2}$. Build the conditioned design matrix $A$ once (an implementation convention, not the paper's; compute the weights in step 4 from the unconditioned pixel coordinates).
 3. Partition $I$ into a uniform $C_1 \times C_2$ grid of cells. Take each cell's centre as the query $x_*$.
 4. For every cell, compute the weight vector $\{w_*^i\}_{i=1}^{N}$ from $x_*$ and $\{x_i\}$.
 5. For every cell, take the right singular vector of $W_* A$ with smallest singular value as $h_*$, reshape to $H_*$, and de-normalise via $H_* \leftarrow T'^{-1} H_* T$.
@@ -140,18 +141,17 @@ fn moving_dlt(
 }
 ```
 
-Each branch of the function corresponds to one equation: the weight loop is Eq. (11), the row scaling is Eq. (10), and the SVD line is Eq. (9). Hartley pre-conditioning (and de-normalisation $H_* \leftarrow T'^{-1} H_* T$) live one level up, since they are applied once outside the per-cell loop.
+Each branch of the function corresponds to one equation: the weight loop is Eq. (11), the row scaling is Eq. (10), and the SVD line is Eq. (9). As an implementation convention (not the paper's), Hartley pre-conditioning (and de-normalisation $H_* \leftarrow T'^{-1} H_* T$) live one level up, applied once outside the per-cell loop; the weights must use unconditioned pixel coordinates, since $\sigma$ is in pixels.
 
 # Remarks
 
 - Complexity: each per-cell solve is one SVD of a $2N \times 9$ matrix, $O(N \cdot 9^2 + 9^3) = O(N)$ in $N$; the full warp is $O(C_1 C_2 \cdot N)$ for the field plus $O(|\Omega|)$ for the pixel warp. The paper documents an $O(m^2 \log^2 m)$ rank-one SVD update to exploit the observation that most cells share most weights.
-- The bandwidth $\sigma$ and the floor $\gamma$ trade locality against stability. Small $\sigma$ tightens locality and improves overlap-region alignment; small $\gamma$ frees the warp in data-poor regions and risks degeneracy. The paper's defaults span $\sigma \in [8, 12]$ pixels and $\gamma \in [0.0025, 0.025]$ for $1024 \times 768$ to $1500 \times 2000$ images.
+- The bandwidth $\sigma$ and the floor $\gamma$ trade locality against stability. Small $\sigma$ tightens locality; small $\gamma$ frees the warp in data-poor regions and risks degeneracy. The paper's experiments use $\sigma \in [8, 12]$ pixels and $\gamma \in [0.0025, 0.025]$ for $1024 \times 768$ to $1500 \times 2000$ images.
 - The warp reduces gracefully to a global homography in two limits: as $\gamma \to 1$ all weights equalise and every cell solves the same DLT; as the inter-camera translation tends to zero, the data become projectively consistent and every weighted DLT recovers the same $H$.
-- The estimator is local in the source image only. Two correspondences with similar $x_i$ but very different $x'_i$ — moving objects, occluding edges — receive equal weights and pull the local homography toward an average, producing visible misalignment. The paper relies on RANSAC to remove such matches before MDLT and on downstream blending or seam cutting to absorb residuals.
+- The estimator is local in the source image only. Two correspondences with similar $x_i$ but very different $x'_i$ — moving objects, occluding edges — receive equal weights and pull the local homography toward an average, producing visible misalignment. The paper removes gross mismatches with RANSAC (§3) and leaves moving objects and serious misalignments to deghosting (seam cutting, blending) (§1).
 - Cell partitioning is a computational shortcut, not a regularisation. Within a cell every pixel uses the same $H_*$; the field is piecewise-constant in $H$ but still continuous in the warped pixel position to within cell-boundary precision, since neighbouring cells solve nearly identical weighted SVDs.
-- Common extensions name the limitation they address: the as-natural-as-possible warp (Lin 2015) attaches a global similarity prior to the boundary cells to suppress perspective distortion in extrapolation regions; bundle-adjusted multi-image stitching iterates MDLT and a shared similarity over $> 2$ views.
 - Supersedes the two-plane dual-homography warp (Gao et al., historical): APAP's continuous grid of per-cell homographies subsumes the two-plane parametrisation as a special case.
-- Generalises the as-similar-as-possible warp (Lin SVA): APAP's projective per-cell grid is strictly more general, though the affine deviation field remains a useful baseline for moderate-parallax planar-scene panoramas.
+- Compared with the smoothly varying affine warp ([Lin SVA](/atlas/lin-sva-stitching)): SVA regularises toward a global affinity, which lacks the degrees of freedom of a perspective warp and distorts extrapolation regions; APAP regularises toward a global homography (§1.1, Fig. 1b).
 
 # References
 

@@ -1,0 +1,680 @@
+{
+  "slug": "feed-forward-3d-reconstruction",
+  "kind": "concept",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "5c3978357bf7edde58dc60b20337000769c8060a6661793683ad6b4cbeb65763",
+  "sources": [
+    {
+      "id": "wang2023-dust3r",
+      "cacheFile": "docs/papers/.cache/wang2023-dust3r.txt",
+      "cacheHash": "849b1960b79c497539508011d17de536e30893c2fc66a2e21575bb90900719b4"
+    },
+    {
+      "id": "wang2023-dust3r",
+      "cacheFile": "docs/papers/.cache/wang2023-dust3r.html",
+      "cacheHash": "dbf817ee95a4613d48e502e62a92d23550f2008768022a5a3051e6bfa12cad66"
+    },
+    {
+      "id": "wang2023-dust3r",
+      "cacheFile": "docs/papers/.cache/wang2023-dust3r.pdf",
+      "cacheHash": "400fea3f874aed6a9570a0651a701c2a3c635dcfbc2159348e04e83013a0099a"
+    },
+    {
+      "id": "leroy2024-mast3r",
+      "cacheFile": "docs/papers/.cache/leroy2024-mast3r.txt",
+      "cacheHash": "4256c55cf9c9baea425d30bb9ed50e76ba237a46dfa2c7eb52c736d6d38cb36f"
+    },
+    {
+      "id": "leroy2024-mast3r",
+      "cacheFile": "docs/papers/.cache/leroy2024-mast3r.html",
+      "cacheHash": "06f0c581da18e76e0551b0e4c3d0584b4ddbf521e13e01116c33aee942952666"
+    },
+    {
+      "id": "leroy2024-mast3r",
+      "cacheFile": "docs/papers/.cache/leroy2024-mast3r.pdf",
+      "cacheHash": "5e205c3d67c6eea4085bed045daa4584709d76e7566c3d1f8ec46551095d7fbb"
+    },
+    {
+      "id": "wang2025-vggt",
+      "cacheFile": "docs/papers/.cache/wang2025-vggt.txt",
+      "cacheHash": "8b61646d300af5d1db498fe47273def2d1841b628cb4b5740d527f4a03f74eb5"
+    },
+    {
+      "id": "wang2025-vggt",
+      "cacheFile": "docs/papers/.cache/wang2025-vggt.html",
+      "cacheHash": "596a0b3cc64ce501c55b6ee7a88c2c7a74187daf2152d5889c3a9767f98f361a"
+    },
+    {
+      "id": "wang2025-vggt",
+      "cacheFile": "docs/papers/.cache/wang2025-vggt.pdf",
+      "cacheHash": "5d7ab44d129172f39ef5918feb0014c4d041fd0e92f995d4dbbd7327a6e91d52"
+    },
+    {
+      "id": "lin2025-depth-anything-3",
+      "cacheFile": "docs/papers/.cache/lin2025-depth-anything-3.txt",
+      "cacheHash": "ac6e9fd4c783e24f4563c9e3bef9c3c894ccf94fcb06c9e1c3c309030f4ab9de"
+    },
+    {
+      "id": "lin2025-depth-anything-3",
+      "cacheFile": "docs/papers/.cache/lin2025-depth-anything-3.html",
+      "cacheHash": "2be1e0c4c9f80f2ddcfac4ec33c0ecd4cf224dbf793b693d11ca9843078fc65e"
+    },
+    {
+      "id": "lin2025-depth-anything-3",
+      "cacheFile": "docs/papers/.cache/lin2025-depth-anything-3.pdf",
+      "cacheHash": "afa74735e20b667b91183f604224abbcd61d4f927c23a3c635015d0c9d83d083"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 70,
+    "derived": 4,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "A pointmap X ∈ R^{W×H×3} forms a one-to-one pixel-to-point mapping I_{i,j} ↔ X_{i,j}, assuming each camera ray hits a single 3D point (no translucent surfaces) (DUSt3R §3, p. 3)",
+      "sourceQuote": "camera ray hits a single 3D point, i.e. ignoring the case of",
+      "sourceLocator": "§3 Method, Pointmap, p. 3",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "The classical pipeline: detect and match features, estimate fundamental/essential matrix and triangulate, refine by bundle adjustment",
+      "sourceQuote": "to solving a series of minimal problems: matching points,",
+      "sourceLocator": "§1 Introduction, p. 2",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Feed-forward 3D reconstruction outputs dense geometry in a single forward pass without fundamental matrices or iterative optimisation",
+      "sourceQuote": "only operating in a feed-forward manner",
+      "sourceLocator": "§4.1, p. 7",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Classical SfM outputs a sparse point cloud after seconds or minutes of computation",
+      "sourceQuote": "at reconstructing sparse 3D maps while jointly determin-",
+      "sourceLocator": "§2 Related Work, p. 3",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Decision table — DUSt3R: pair (+ graph for N), global 3D alignment (optional), dense pointmaps, depth, relative pose",
+      "sourceQuote": "effective global alignment strategy that expresses all pair-",
+      "sourceLocator": "Abstract, p. 1",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Decision table — MASt3R: pair (primary), global 3D alignment (optional), pointmaps, dense descriptors, pixel matches",
+      "sourceQuote": "such as Global Alignment for DUSt3R/MASt3R",
+      "sourceLocator": "§4.1, p. 7",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Decision table — VGGT: 1 – hundreds of views, no post-hoc optimisation required (BA optional), pointmaps, depth, cameras, point tracks",
+      "sourceQuote": "up to hundreds of images and predicts cameras, point maps, depth maps, and point tracks for all images at once in less than a second",
+      "sourceLocator": "Abstract, p. 1",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Decision table — Depth Anything 3: 1 – thousands of views, known poses optional, depth maps, ray maps, camera poses",
+      "sourceQuote": "arbitrary number of visual inputs, with or without known camera poses",
+      "sourceLocator": "Abstract",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "DUSt3R introduced the first complete formulation; the first published demonstration that a single network pass jointly solves correspondence, depth and relative pose without calibration",
+      "sourceQuote": "we present the first holistic end-to-end 3D reconstruction",
+      "sourceLocator": "§1 Introduction, p. 2",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "A siamese ViT encoder with cross-attention decoders outputs X^{1,1} and X^{2,1}, both in the coordinate frame of camera 1",
+      "sourceQuote": "pointmaps are expressed in the same coordinate frame of the first image I 1",
+      "sourceLocator": "Fig. 2 caption, p. 4",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Pixels of I^1 and I^2 whose pointmap entries land at the same 3D location correspond; matches are recovered by mutual nearest-neighbour search in 3D (DUSt3R §3.3)",
+      "sourceQuote": "bor (NN) search in the 3D pointmap space.",
+      "sourceLocator": "§3.3 Point matching, p. 5",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Encodes correspondence, depth and pose without computing an essential matrix or known intrinsics",
+      "sourceQuote": "prior information regarding the scene nor the cameras (not",
+      "sourceLocator": "§1 Introduction, p. 2",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "X^{n,m} = P_m P_n^{-1} h(X^n) (DUSt3R Eq. 1)",
+      "sourceQuote": "X n,m = Pm Pn−1 h (X n )",
+      "sourceLocator": "Eq. (1), p. 4",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "P_m, P_n ∈ R^{3×4} are world-to-camera poses and h is the homogeneous embedding",
+      "sourceQuote": "the world-to-camera poses for images",
+      "sourceLocator": "Eq. (1), p. 4",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Predictions are valid up to an unknown scale",
+      "sourceQuote": "gressed up to an unknown scale factor",
+      "sourceLocator": "§3.1 Discussion, p. 4",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "z = norm(X^1, X^2) = 1/(|D^1|+|D^2|) Σ_v Σ_{i∈D^v} ||X_i^v|| — mean point-to-origin distance (DUSt3R Eq. 3)",
+      "sourceQuote": "sent the average distance of all valid points to the origin:",
+      "sourceLocator": "§3.2, Eq. (3), p. 5",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "ℓ_regr(v,i) = ||(1/z) X_i^{v,1} − (1/z̄) X̄_i^{v,1}|| (DUSt3R Eq. 2)",
+      "sourceQuote": "The regression loss for a valid pixel i ∈ Dv in view v ∈",
+      "sourceLocator": "§3.2, Eq. (2), p. 5",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "L_conf = Σ_v Σ_{i∈D^v} [C_i^{v,1} ℓ_regr(v,i) − α log C_i^{v,1}] (DUSt3R Eq. 4)",
+      "sourceQuote": "Ci ℓregr (v, i) − α log Civ,1 , (4)",
+      "sourceLocator": "§3.2, Eq. (4), p. 5",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "C_i^{v,1} = 1 + exp(Ĉ_i^{v,1}) > 1 is enforced strictly positive",
+      "sourceQuote": "To ensure a strictly positive confidence, we typically define",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "This loss jointly trains correspondence, relative pose, and depth from ground-truth 3D pointmap supervision alone",
+      "sourceQuote": "Our model is trained in a fully-supervised manner using",
+      "sourceLocator": "§1 Introduction, p. 2; §3.2 (GT pointmaps from Eq. 1)",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "with no geometric constraints enforced at inference",
+      "sourceQuote": "any geometric constraints at inference",
+      "sourceLocator": "§1 Introduction, p. 2",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Global 3D alignment recovers per-pair rigid poses and scales and per-image world pointmaps; per-image cameras follow by reparametrising the pointmaps with a pinhole model (DUSt3R §3.4, Eq. 5)",
+      "sourceQuote": "frame, we introduce a pairwise pose Pe ∈ R3×4 and scaling",
+      "sourceLocator": "§3.4, Eq. (5), p. 6",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Not bundle adjustment — minimises 3D projection errors rather than 2D reprojection errors and converges in seconds with standard gradient descent (DUSt3R §3.4, p. 6)",
+      "sourceQuote": "hundred steps, requiring mere seconds on a standard GPU.",
+      "sourceLocator": "§3.4 Discussion, p. 6",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Global alignment requires no known intrinsics",
+      "sourceQuote": "that we have no prior knowledge regarding the camera intrin-",
+      "sourceLocator": "§4.5, p. 8",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "VGGT alternating-attention backbone: 24 transformer blocks, each with a frame-wise and a global self-attention layer",
+      "sourceQuote": "consists of 24 attention blocks, each block equipped with",
+      "sourceLocator": "Appendix B, p. 11",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "This alternation is the sole architectural inductive bias for 3D reasoning",
+      "sourceQuote": "ticular 3D or other inductive biases (except for alternating",
+      "sourceLocator": "§1 Introduction, p. 2",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Per-image normalisation is preserved by the frame-wise sublayer; cross-view fusion happens in the global sublayer",
+      "sourceQuote": "izing the activations for the tokens within each image. By",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "One call outputs rotation quaternion q_i, translation t_i, field of view f_i, depth D_i, point map P_i and tracking features T_i",
+      "sourceQuote": "tion of the rotation quaternion q ∈ R4 , the translation vec-",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Approximately 0.2 s for 10 views on an H100 (VGGT §4.1, Table 1)",
+      "sourceQuote": "Runtime were measured using one H100 GPU. Methods marked",
+      "sourceLocator": "§4.1, Table 1 caption, p. 7",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "L = L_camera + L_depth + L_pmap + 0.05 L_track (VGGT Eq. 2)",
+      "sourceQuote": "Ltrack is down-weighted with a factor of λ = 0.05. We de-",
+      "sourceLocator": "§3.4, Eq. (2), p. 6",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Dropping the camera, depth or tracking loss raises ETH3D Overall (Chamfer) from 0.709 to 0.834, 0.727 and 0.790 respectively (VGGT Table 6)",
+      "sourceQuote": "0.920 0.534 0.727",
+      "sourceLocator": "Table 6, PDF p. 9",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "DA3 ray r = (t, d), t the camera centre, d = R K^{-1} p rotated to world frame; ray map M ∈ R^{H×W×6} (DA3 §3.1)",
+      "sourceQuote": "d = RK−1 p. The dense ray map M ∈ RH×W ×6 stores these parameters for all pixels",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "P(u,v) = t + D(u,v) · d",
+      "sourceQuote": "simply P = t + D(u, v) · d.",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Camera intrinsics and extrinsics are recoverable from the ray map alone via DLT + RQ decomposition",
+      "sourceQuote": "H∗ using RQ decomposition to obtain K, R.",
+      "sourceLocator": "§3.1, Eq. (2), p. 6",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Encodes pose implicitly in ray geometry rather than as an explicit regression target",
+      "sourceQuote": "we represent camera pose implicitly with a per-pixel ray map",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "The first L_s layers attend within each view and the remaining L_g layers alternate cross-view and within-view attention, at L_s : L_g = 2:1",
+      "sourceQuote": "Lg layers alternate between cross-view and within-view attention, operating on all tokens jointly through",
+      "sourceLocator": "§3.2, p. 7",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "No architectural changes to the DINOv2 backbone (DA3 §3.2)",
+      "sourceQuote": "Cross-view reasoning is enabled without architectural changes via an",
+      "sourceLocator": "§3.2, p. 7",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "MASt3R descriptor head is a two-layer GELU MLP (Eqs. 8–9)",
+      "sourceQuote": "We implement the head as a simple 2-layers MLP inter-",
+      "sourceLocator": "§3.2, Eqs. (8)–(9), p. 5",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Descriptors are L2-normalised",
+      "sourceQuote": "Lastly, we normalize each local feature to unit norm.",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "D^v ∈ R^{H×W×24}; d = 24",
+      "sourceQuote": "We set the local feature dimension to 𝑑 = 24 and the",
+      "sourceLocator": "§4.1, p. 6",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "InfoNCE matching loss at temperature τ = 0.07 (MASt3R Eq. 10)",
+      "sourceQuote": "the InfoNCE loss to 𝜏 = 0.07.",
+      "sourceLocator": "Supplementary training details; Eq. (10), p. 5",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "L_total = L_conf + β L_match with β = 1 (MASt3R Eq. 12)",
+      "sourceQuote": "matching loss weight to 𝛽 = 1.",
+      "sourceLocator": "Eq. (12), p. 5; §4.1, p. 6",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Training with L_match alone degrades median rotation from 3.0° to 10.8° (MASt3R Table 1)",
+      "sourceQuote": "dian rotation of 10.8◦ for (III) compared to 3.0◦ for",
+      "sourceLocator": "§4.2 Ablations; Table 1 (Map-free validation set), p. 7",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Grounding the matching in 3D is crucial: matching-only training degrades pose accuracy",
+      "sourceQuote": "multaneously, indicating that grounding matching in",
+      "sourceLocator": "§4.2 Ablations, p. 7",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "DUSt3R and VGGT predict geometry up to an unknown per-scene scale; MASt3R's regression head and the DA3 metric-depth variant output metric depth",
+      "sourceQuote": "of the improvement is of course due to MASt3R predict-",
+      "sourceLocator": "§4.2, p. 7",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "DUSt3R normalises by the mean point-to-origin distance (Eq. 3)",
+      "sourceQuote": "sent the average distance of all valid points to the origin:",
+      "sourceLocator": "§3.2, Eq. (3), p. 5",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "The DA3 metric-depth variant applies canonical focal-length rescaling to constrain the scale",
+      "sourceQuote": "f c /f , where f c and f denote the canonical focal length and camera focal length, respectively.",
+      "sourceLocator": "§4.4, p. 10",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "DUSt3R and VGGT anchor the world frame to the first camera (first extrinsics fixed to identity)",
+      "sourceQuote": "the first camera are set to the identity, i.e., the first rotation",
+      "sourceLocator": "§3.3 Coordinate Frame, p. 5",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "VGGT's runtime grows super-linearly with frame count (3.12 s at 100 frames, 8.75 s at 200; VGGT Table 9)",
+      "sourceQuote": "Time (s) 0.04 0.05 0.07 0.11 0.14 0.31 1.04 3.12 8.75",
+      "sourceLocator": "Table 9, PDF p. 10",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "At 200 frames and 336×518 resolution VGGT needs approximately 40.6 GB on an H100 (VGGT Table 9)",
+      "sourceQuote": "Mem. (GB) 1.88 2.07 2.45 3.23 3.63 5.58 11.41 21.15 40.63",
+      "sourceLocator": "Table 9, p. 10",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "The DA3-Small variant processes 4000–4100 images on a single 80 GB A100, and more with CPU offloading of intermediate tokens (DA3 Table 8, §7.2.3)",
+      "sourceQuote": "If we store some intermediate tokens in CPU memory, we could process many more",
+      "sourceLocator": "Table 8 caption, p. 18",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "The global alignment step jointly optimises per-pair scales and poses across all pairs (DUSt3R Eq. 5) as a post-hoc step rather than an end-to-end constraint",
+      "sourceQuote": "We now present a fast and simple post-processing",
+      "sourceLocator": "§3.4, p. 5",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "VGGT and DA3 avoid pairwise alignment by fusing all views in one pass",
+      "sourceQuote": "view triangulation natively, instead of relying on ad hoc",
+      "sourceLocator": "§4.2, p. 8",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Feed-forward methods are competitive with classical SfM without any optimisation",
+      "sourceQuote": "23.58 32.66 44.79",
+      "sourceLocator": "Table 10 (IMC), p. 12",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "On DTU, methods given GT cameras and trained on DTU still lead: 0.295 mm versus 1.74 mm for DUSt3R without GT poses (DUSt3R Table 4)",
+      "sourceQuote": "age GT poses and train specifically on the DTU train set",
+      "sourceLocator": "§4.5 and Table 4, p. 9",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "VGGT with optional BA lifts AUC@10° from 71.26% to 84.91% on IMC (VGGT Table 10)",
+      "sourceQuote": "from 71.26 to 84.91, and raising AUC@3 from 39.23 to",
+      "sourceLocator": "Appendix C, Table 10, p. 12",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "DUSt3R on CO3D v2 (10 frames) mAA@30 = 76.7, substantially outperforming prior regression-based multi-view pose methods (DUSt3R Table 2)",
+      "sourceQuote": "DUSt3R 512 (w/ GA) 96.2 86.8 76.7 67.7",
+      "sourceLocator": "Table 2 (right), p. 8",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "MASt3R map-free relocalization 93.3% VCRE AUC vs 63.4% for LoFTR+KBR",
+      "sourceQuote": "MASt3R (auto) 48.7 px 79.3% 0.933",
+      "sourceLocator": "Table 2 (Map-free test), p. 8",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "MASt3R zero-shot DTU 0.374 mm Chamfer distance, state-of-the-art (MASt3R Tables 2–3)",
+      "sourceQuote": "MASt3R is the only one attaining",
+      "sourceLocator": "Table 3 (right) caption, p. 9",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "MASt3R achieves pixel-accurate correspondences alongside geometric grounding",
+      "sourceQuote": "network to achieve high-precision matching.",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "leroy2024-mast3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "VGGT is a 1.2 B-parameter transformer",
+      "sourceQuote": "model consists of approximately 1.2 billion parameters in",
+      "sourceLocator": "§3.4 Implementation Details, p. 6",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "VGGT processes 1 to hundreds of views in one forward pass (about 0.2 s for 10 views and about 9 s for 200 on an H100)",
+      "sourceQuote": "Time (s) 0.04 0.05 0.07 0.11 0.14 0.31 1.04 3.12 8.75",
+      "sourceLocator": "Table 1 (∼0.2 s, 10 frames); Table 9, PDF p. 10 (8.75 s, 200 frames)",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Feed-forward VGGT AUC@30 85.3% on RealEstate10K and 88.2% on CO3D v2, surpassing all prior methods that do not use BA (VGGT Table 1)",
+      "sourceQuote": "Ours (Feed-Forward) 85.3 88.2 ∼ 0.2s",
+      "sourceLocator": "Table 1, p. 7",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "DA3 Giant variant has 1.1 B parameters (DA3 Tables 2–3)",
+      "sourceQuote": "DA3-Giant 1.10B 80.3 95.9",
+      "sourceLocator": "Table 2, p. 14",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "DA3 surpasses VGGT by an average of 35.7% in camera pose accuracy",
+      "sourceQuote": "surpassing prior SOTA VGGT by an average of 35.7% in camera pose accuracy",
+      "sourceLocator": "Abstract",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "DA3 surpasses VGGT by 25.1% in geometric reconstruction accuracy (F1) on the five-dataset any-view benchmark (DA3 §7.1, Tables 2–3)",
+      "sourceQuote": "improvement of 25.1% over VGGT and 21.5% over Pi3.",
+      "sourceLocator": "§7.1 Geometry estimation, p. 15",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "The depth-ray formulation collapses cleanly to monocular depth estimation when N = 1",
+      "sourceQuote": "with a single image, the model naturally reduces to",
+      "sourceLocator": "§3.2, p. 7",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Bundle adjustment minimises 2D reprojection error (with sparse Jacobians over known correspondences)",
+      "sourceQuote": "reprojection errors, as bundle adjustment normally does, but",
+      "sourceLocator": "§3.4 Discussion, p. 6",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Recovered intrinsics assume a centred principal point and square pixels (DUSt3R §3.3)",
+      "sourceQuote": "the principal point is approximately centered and pixel are",
+      "sourceLocator": "§3.3 Recovering intrinsics, p. 5",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "The regressed pointmap need not correspond to any physically plausible camera model (DUSt3R §3.1)",
+      "sourceQuote": "sarily correspond to any physically plausible camera model.",
+      "sourceLocator": "§3.1 Discussion, p. 4",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c019",
+      "claim": "The −α log C term prevents the network from trivially zeroing all confidences",
+      "sourceQuote": "To ensure a strictly positive confidence, we typically define",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "wang2023-dust3r",
+      "quoteVerified": true,
+      "note": "Correct in spirit: without the regulariser the loss is minimised by driving C to its lower bound. Under the paper's parametrisation C = 1 + exp(Ĉ) > 1, that collapse is to C → 1 (uniform), not to zero. The source only calls α 'a hyper-parameter controlling the regularization term'."
+    },
+    {
+      "id": "c051",
+      "claim": "Input ordering affects the world frame",
+      "sourceQuote": "sequence is arbitrary, except that the first image is chosen as",
+      "sourceLocator": "§3.1 Order of Predictions, p. 3",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true,
+      "note": "Follows from the reference-frame convention: reordering changes which image defines the frame."
+    },
+    {
+      "id": "c055",
+      "claim": "DA3 scales more favourably: its 2:1 partition of within-view and cross-view layers reduces cross-view compute",
+      "sourceQuote": "this configuration provides the optimal trade-off between performance and efficiency",
+      "sourceLocator": "§3.2, p. 7",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true,
+      "note": "Table 8 supports scaling: max images on an 80 GB A100 are 400–500 for VGGT vs 900–1000 for DA3-Giant. Fewer layers attend across views, so cross-view compute drops."
+    },
+    {
+      "id": "c077",
+      "claim": "Independently reconstructed subsets can produce inconsistent combined clouds if merged naively",
+      "sourceQuote": "sequence is arbitrary, except that the first image is chosen as",
+      "sourceLocator": "§3.1 Order of Predictions, p. 3",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true,
+      "note": "Pre-existing sentence that the first pass missed. It follows from per-run reference frames (first image) and per-run scale normalisation: separate runs live in different frames and scales, so they need alignment before merging."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "Batch 9: first pass, two fix rounds, final check"
+}

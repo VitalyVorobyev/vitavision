@@ -1,0 +1,419 @@
+{
+  "slug": "apap-image-stitching",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "4d07d6ecafd17f8ef85460ebcc3dddf136bf3ed167134294fc66904e3b170920",
+  "sources": [
+    {
+      "id": "zaragoza2013-apap",
+      "cacheFile": "docs/papers/.cache/zaragoza2013-apap.txt",
+      "cacheHash": "fb35b289c7a5a19e87f38353ace619dc7dd3cdb3a483aa0dc238afdae7698036"
+    },
+    {
+      "id": "zaragoza2013-apap",
+      "cacheFile": "docs/papers/.cache/zaragoza2013-apap.pdf",
+      "cacheHash": "92b8877c1473e71a84e8bf92d150fb312e5f6445b75a2ea069b8ac5cf27b5de0"
+    },
+    {
+      "id": "hartley1997-eight-point",
+      "cacheFile": "docs/papers/.cache/hartley1997-eight-point.txt",
+      "cacheHash": "aecce1194c3b2f6e868b0618d947b82efb5b2c56fb1230cfcbe61e3c9a36212c",
+      "reason": "source_version_mismatch: Cache is the conference version 'In Defence of the 8-point Algorithm' (GE CRD, ICCV-final PDF); index cites IEEE TPAMI 1997 'In Defense of the Eight-Point Algorithm'. The normalisation procedure (centroid to origin, isotropic scale to mean distance √2) was judged against the cache."
+    },
+    {
+      "id": "hartley1997-eight-point",
+      "cacheFile": "docs/papers/.cache/hartley1997-eight-point.pdf",
+      "cacheHash": "2677b8165066f691b542170dd6c0c85e00b1ea735a729749f101b1739dc64a3d",
+      "reason": "source_version_mismatch: Cache is the conference version 'In Defence of the 8-point Algorithm' (GE CRD, ICCV-final PDF); index cites IEEE TPAMI 1997 'In Defense of the Eight-Point Algorithm'. The normalisation procedure (centroid to origin, isotropic scale to mean distance √2) was judged against the cache."
+    },
+    {
+      "id": "schaefer2006-mls",
+      "cacheFile": "docs/papers/.cache/schaefer2006-mls.txt",
+      "cacheHash": "52e6cc23c302abf287c5995b5203e1ff2dd4016a900d61bcd7f37cf7c841c816"
+    },
+    {
+      "id": "schaefer2006-mls",
+      "cacheFile": "docs/papers/.cache/schaefer2006-mls.pdf",
+      "cacheHash": "d3775d00d11a44458f8b489527ea9bdf94f7de7018b6ca3d8a619a5ceacf17a5"
+    },
+    {
+      "id": "gao2011-dual-homography",
+      "cacheFile": "docs/papers/.cache/gao2011-dual-homography.txt",
+      "cacheHash": "1bbed06cf2417aec1d6ebca04ce555bab0702b16efa7055d2c5f4fb51212f847"
+    },
+    {
+      "id": "gao2011-dual-homography",
+      "cacheFile": "docs/papers/.cache/gao2011-dual-homography.pdf",
+      "cacheHash": "429f472daff6f0369bf277374edfaad6f402c16316907916f4a4bf852c111a94"
+    },
+    {
+      "id": "lin2011-svastitching",
+      "cacheFile": "docs/papers/.cache/lin2011-svastitching.txt",
+      "cacheHash": "c068c243820c1085c80dfc06cd2f2e0d6bce3033205d7f9d5ab9e8d91b85f346"
+    },
+    {
+      "id": "lin2011-svastitching",
+      "cacheFile": "docs/papers/.cache/lin2011-svastitching.pdf",
+      "cacheHash": "e9851f8507baa3fcb7d8bd7536674ac74ed265d84784244628bdab48e38da0fa"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 35,
+    "derived": 7,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Replace a global homography with a spatially varying field of homographies, each fit by a per-cell weighted DLT (Moving DLT) on the same point correspondences, so the warp stays globally projective but adapts locally where the projective model is inadequate.",
+      "sourceQuote": "and 2D. We call this estimation procedure Moving DLT.",
+      "sourceLocator": "§2.2, after Eq. 8",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Compute, for every pixel x_* in I, a 3x3 projective transformation H_* that maps the local neighbourhood of x_* into I'.",
+      "sourceQuote": "alleviate this problem, our idea is to warp each x∗ using a",
+      "sourceLocator": "§2.2, Eq. 6",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "The field {H_*} varies smoothly with x_*.",
+      "sourceQuote": "also varies smoothly. This produces an overall warp that",
+      "sourceLocator": "§2.2, after Eq. 8",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "The field reduces to a single global homography when the data are consistent with the projective model; elsewhere it deviates locally to absorb model inadequacy.",
+      "sourceQuote": "proposed warp reduces gracefully to a global homography",
+      "sourceLocator": "§5 Conclusion; Fig. 6",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Model inadequacy arises from parallax, non-rotational camera motion, non-planar scene.",
+      "sourceQuote": "are justiﬁed if the scene is planar or if the views differ purely",
+      "sourceLocator": "§1 Introduction",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "0_{3x1} = x̃'_i × H x̃_i linearises to three rows, of which two are independent; a_i = [[0, -x̃^T, y' x̃^T], [x̃^T, 0, -x' x̃^T]] ∈ R^{2x9}.",
+      "sourceQuote": "R2×9 be the ﬁrst-two rows of (3) computed for the i-th da-",
+      "sourceLocator": "§2.1 Eq. 3 (signs and primes confirmed on PDF p. 3)",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Stacking a_i for all i yields the DLT design matrix A ∈ R^{2N×9}.",
+      "sourceQuote": "obtained by stacking vertically ai for all i. The solution is",
+      "sourceLocator": "§2.1 after Eq. 4",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "ĥ = argmin_{‖h‖=1} ‖Ah‖², obtained as the right singular vector of A with smallest singular value.",
+      "sourceQuote": "simply the least signiﬁcant right singular vector of A.",
+      "sourceLocator": "§2.1 Eq. 4",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "h_j^T is the j-th row of H and h = vec(H) is the row-stacked vector.",
+      "sourceQuote": "where hTj is the j-th row of H.",
+      "sourceLocator": "§2.1 Eq. 2-3",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "w_*^i = max(exp(-‖x_* - x_i‖²/σ²), γ), bandwidth σ > 0, floor γ ∈ [0, 1]; Gaussian kernel on the source-image distance to each correspondence's source position x_i.",
+      "sourceQuote": "we offset the weights with a small value γ ∈ [0 1]",
+      "sourceLocator": "§2.2 Eq. 8, 11 (PDF p. 3)",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "As γ → 1 the field collapses to the global homography.",
+      "sourceQuote": "reduces the warp complexity; in fact as γ → 1 the warp",
+      "sourceLocator": "§2.2 after Eq. 11",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "As γ → 0 extrapolation regions become numerically singular; γ bounds the warp away from degeneracy in data-poor regions.",
+      "sourceQuote": "lation region. To prevent numerical issues in the estimation,",
+      "sourceLocator": "§2.2 before Eq. 11",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Weight-kernel figure is drawn 'for the paper's parameter ranges' (σ = 10 px, γ = 0.0025 and 0.025).",
+      "sourceQuote": "sen from [0.0025 0.025]. The grid sizes C1 and C2 were",
+      "sourceLocator": "§4 Preprocessing and parameter settings",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "h_* = argmin_{‖h‖=1} ‖W_* A h‖², W_* = diag([w^1, w^1, ..., w^N, w^N]) ∈ R^{2N×2N}; solution is the right singular vector of W_* A with smallest singular value.",
+      "sourceQuote": "simply the least signiﬁcant right singular vector of W∗ A.",
+      "sourceLocator": "§2.2 Eq. 9-10",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Detect and match keypoints; run RANSAC with a DLT minimal solver to discard outlier correspondences.",
+      "sourceQuote": "as the minimal solver for a global homography. One might",
+      "sourceLocator": "§3",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Hartley pre-conditioning: translate each point set to centroid zero and isotropically scale so the mean distance from the origin is √2.",
+      "sourceQuote": "2. The points are then scaled isotropically so that",
+      "sourceLocator": "Hartley §6.1 Isotropic scaling (cache is the ICCV version)",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Partition I into a uniform C1 × C2 grid; take each cell's centre as the query x_*; warp every pixel inside a cell with that cell's H_*.",
+      "sourceQuote": "C1 × C2 cells. For each cell, the centre coordinate is chosen",
+      "sourceLocator": "§3 Partitioning into cells",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "The per-cell kernel is invoked C1 · C2 times.",
+      "sourceQuote": "WSVD to C1 × C2 . Fig. 3(c) illustrates a warp learnt with",
+      "sourceLocator": "§3 Partitioning into cells",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Code weight loop implements Eq. 11: (-(dx²+dy²)/σ²).exp().max(γ).",
+      "sourceQuote": "we offset the weights with a small value γ ∈ [0 1]",
+      "sourceLocator": "§2.2 Eq. 11 (PDF p. 3)",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Code scales rows 2i and 2i+1 of A by w_i so that ‖W_* A h‖² = ∑ w_i² ‖a_i h‖² (Eq. 10).",
+      "sourceQuote": "The problem in (7) can be written in the matrix form",
+      "sourceLocator": "§2.2 Eq. 7, 9, 10 (PDF p. 3)",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Code takes the smallest right singular vector of W_* A as v_t.row(8) (last row of V^T) and reshapes row-major into H.",
+      "sourceQuote": "simply the least signiﬁcant right singular vector of W∗ A.",
+      "sourceLocator": "§2.2 Eq. 9",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "The paper documents an O(m² log² m) rank-one SVD update to exploit the observation that most cells share most weights.",
+      "sourceQuote": "The cost of this rank-one update is O(m2 log2 m).",
+      "sourceLocator": "§3 Updating weighted SVDs, Eq. 12-13",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Small γ frees the warp in data-poor regions and risks degeneracy (high γ regularises).",
+      "sourceQuote": "This also serves to regularise the warp, whereby a high γ",
+      "sourceLocator": "§2.2 after Eq. 11",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "The paper's experiments use σ ∈ [8, 12] pixels for 1024×768 to 1500×2000 images.",
+      "sourceQuote": "varied the scale σ within the range [8 12] for images of sizes",
+      "sourceLocator": "§4 Preprocessing and parameter settings",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "γ ∈ [0.0025, 0.025].",
+      "sourceQuote": "sen from [0.0025 0.025]. The grid sizes C1 and C2 were",
+      "sourceLocator": "§4 Preprocessing and parameter settings",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "As the inter-camera translation tends to zero, the data become projectively consistent and every weighted DLT recovers the same H.",
+      "sourceQuote": "mography as the camera centres coincide, and provides the",
+      "sourceLocator": "§4.2, Fig. 6; §5",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "The paper removes gross mismatches with RANSAC (§3) and leaves moving objects and serious misalignments to deghosting (seam cutting, blending) (§1).",
+      "sourceQuote": "algorithms, which are still useful if there are serious mis-",
+      "sourceLocator": "§1 Introduction; §1.1 (seam cutting, Poisson blending as the post-alignment group); §3 RANSAC",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Cell partitioning is a computational shortcut, not a regularisation; within a cell every pixel uses the same H_*.",
+      "sourceQuote": "computational efﬁciency and not to impose rigidity.",
+      "sourceLocator": "§4.1",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Supersedes the two-plane dual-homography warp (Gao et al., historical): APAP's continuous grid of per-cell homographies subsumes the two-plane parametrisation as a special case.",
+      "sourceQuote": "case of a piece-wise projective warp, which is more ﬂexible",
+      "sourceLocator": "§1.1 Related work; Table 1",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Compared with the smoothly varying affine warp ([Lin SVA](/atlas/lin-sva-stitching)).",
+      "sourceQuote": "per, we introduce a smoothly varying affine stitching field",
+      "sourceLocator": "Lin 2011 abstract",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "SVA regularises toward a global affinity, which lacks the degrees of freedom of a perspective warp and distorts extrapolation regions; APAP regularises toward a global homography (§1.1, Fig. 1b).",
+      "sourceQuote": "optimal, since an afﬁnity does not contain sufﬁcient de-",
+      "sourceLocator": "§1.1 Related work; Fig. 1(b)",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "§2.1 reviews DLT homography (Eq. 1-4); §2.2 introduces Moving DLT (Eq. 6-11).",
+      "sourceQuote": "2.2. Moving DLT",
+      "sourceLocator": "§2.1-§2.2",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "§3 partitions the source image into C1 × C2 cells (e.g. 100×100 for a 1500×2000 pair, Fig. 3).",
+      "sourceQuote": "100 × 100 cells for a 1500 × 2000-pixel image pair.",
+      "sourceLocator": "§3, Fig. 3",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "§4 parameter settings: σ ∈ [8, 12], γ ∈ [0.0025, 0.025], grid 50–100 cells per axis.",
+      "sourceQuote": "both taken from the range [50 100]; on each image pair, the",
+      "sourceLocator": "§4 Preprocessing and parameter settings",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "APAP is meant for moderate departures from the projective model, not arbitrary camera motion; serious misalignments and moving objects still need deghosting (§1).",
+      "sourceQuote": "arbitrary camera motions (e.g., [12]). Rather, our aim is to",
+      "sourceLocator": "§1 Introduction",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c017",
+      "claim": "Implementation convention (not the paper's): Hartley pre-conditioning is applied once before the per-cell SVDs, building the conditioned A once and de-normalising one level up, with the weights computed from unconditioned pixel coordinates.",
+      "sourceQuote": "estimated H then denormalised before executing (5).",
+      "sourceLocator": "§2.1",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true,
+      "note": "Now labelled as an implementation convention, as proposed. The paper only normalises before global DLT (§2.1). The pixel-coordinate requirement for the weights follows from σ ∈ [8,12] being in pixels (§4); conditioning A does not change the weights, so one-shot conditioning is valid. Check passes."
+    },
+    {
+      "id": "c019",
+      "claim": "De-normalise via H_* ← T'^{-1} H_* T.",
+      "sourceQuote": "estimated H then denormalised before executing (5).",
+      "sourceLocator": "§2.1",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true,
+      "note": "Check: x̂ = T x, x̂' = T' x', Ĥ x̂ ∝ x̂' gives T'^{-1} Ĥ T x ∝ x', so H = T'^{-1} Ĥ T. Correct."
+    },
+    {
+      "id": "c024",
+      "claim": "Each per-cell solve is one SVD of a 2N×9 matrix, O(N·9² + 9³) = O(N) in N.",
+      "sourceQuote": "O(4nm2 + 8m3 ) even if we just compute the right singular",
+      "sourceLocator": "§3 Updating weighted SVDs",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true,
+      "note": "With n = 2N, m = 9: 4·2N·81 + 8·729 = 648N + 5832 = O(N·9² + 9³) = O(N). Correct."
+    },
+    {
+      "id": "c025",
+      "claim": "The full warp is O(C1 C2 · N) for the field plus O(|Ω|) for the pixel warp.",
+      "sourceQuote": "WSVD to C1 × C2 . Fig. 3(c) illustrates a warp learnt with",
+      "sourceLocator": "§3",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true,
+      "note": "C1·C2 WSVD instances × O(N) each (without rank-one updating), plus one pass over pixels. Correct."
+    },
+    {
+      "id": "c028",
+      "claim": "Small σ tightens locality.",
+      "sourceQuote": "Intuitively, since (8) assigns higher weights to data closer",
+      "sourceLocator": "§2.2 after Eq. 8",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true,
+      "note": "Unsupported 'improves overlap-region alignment' removed. Smaller σ makes the Eq. 8 Gaussian narrower, so fewer neighbours carry weight: correct."
+    },
+    {
+      "id": "c032",
+      "claim": "The estimator is local in the source image only; two correspondences with similar x_i but very different x'_i receive equal weights and pull the local homography toward an average.",
+      "sourceQuote": "source image I of one-half of the i-th point match",
+      "sourceLocator": "§2.2 Eq. 8",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true,
+      "note": "Weights depend only on ‖x_* - x_i‖ in I (Eq. 8/11), so equal x_i give equal weights regardless of x'_i. Correct deduction."
+    },
+    {
+      "id": "c035",
+      "claim": "The field is piecewise-constant in H but still continuous in the warped pixel position to within cell-boundary precision, since neighbouring cells solve nearly identical weighted SVDs.",
+      "sourceQuote": "positions yield practically the same estimates of H∗ . Fol-",
+      "sourceLocator": "§3 Partitioning into cells",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true,
+      "note": "Strictly, a piecewise-constant H gives small jumps in warped position at cell boundaries; the page's hedge ('to within cell-boundary precision') makes it an approximate-continuity statement, consistent with the source's 'practically the same estimates'."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "Batch 9: first pass, two fix rounds, final check"
+}

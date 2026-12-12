@@ -1,0 +1,348 @@
+{
+  "slug": "gao-dual-homography-stitching",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "9eb49a52dd58e413eca2311c637fc8641f393421e28ba4d590184456c9bc95d0",
+  "sources": [
+    {
+      "id": "gao2011-dual-homography",
+      "cacheFile": "docs/papers/.cache/gao2011-dual-homography.txt",
+      "cacheHash": "1bbed06cf2417aec1d6ebca04ce555bab0702b16efa7055d2c5f4fb51212f847"
+    },
+    {
+      "id": "gao2011-dual-homography",
+      "cacheFile": "docs/papers/.cache/gao2011-dual-homography.pdf",
+      "cacheHash": "429f472daff6f0369bf277374edfaad6f402c16316907916f4a4bf852c111a94"
+    },
+    {
+      "id": "hartley1997-eight-point",
+      "cacheFile": "docs/papers/.cache/hartley1997-eight-point.txt",
+      "cacheHash": "aecce1194c3b2f6e868b0618d947b82efb5b2c56fb1230cfcbe61e3c9a36212c",
+      "reason": "source_version_mismatch: cache is 'In Defence of the 8-point Algorithm' (ICCV 1995 final, GE CRD affiliation); index cites IEEE TPAMI 19(6) 1997. Not used for any verdict here."
+    },
+    {
+      "id": "hartley1997-eight-point",
+      "cacheFile": "docs/papers/.cache/hartley1997-eight-point.pdf",
+      "cacheHash": "2677b8165066f691b542170dd6c0c85e00b1ea735a729749f101b1739dc64a3d",
+      "reason": "source_version_mismatch: cache is 'In Defence of the 8-point Algorithm' (ICCV 1995 final, GE CRD affiliation); index cites IEEE TPAMI 19(6) 1997. Not used for any verdict here."
+    },
+    {
+      "id": "zaragoza2013-apap",
+      "cacheFile": "docs/papers/.cache/zaragoza2013-apap.txt",
+      "cacheHash": "fb35b289c7a5a19e87f38353ace619dc7dd3cdb3a483aa0dc238afdae7698036"
+    },
+    {
+      "id": "zaragoza2013-apap",
+      "cacheFile": "docs/papers/.cache/zaragoza2013-apap.pdf",
+      "cacheHash": "92b8877c1473e71a84e8bf92d150fb312e5f6445b75a2ea069b8ac5cf27b5de0"
+    },
+    {
+      "id": "lin2011-svastitching",
+      "cacheFile": "docs/papers/.cache/lin2011-svastitching.txt",
+      "cacheHash": "c068c243820c1085c80dfc06cd2f2e0d6bce3033205d7f9d5ab9e8d91b85f346"
+    },
+    {
+      "id": "lin2011-svastitching",
+      "cacheFile": "docs/papers/.cache/lin2011-svastitching.pdf",
+      "cacheHash": "e9851f8507baa3fcb7d8bd7536674ac74ed265d84784244628bdab48e38da0fa"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 33,
+    "derived": 2,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "§3.1 Eq. 1: blended dual-homography H_ij = ω_ij H_g + (1-ω_ij) H_d",
+      "sourceQuote": "Hij = ωij Hg + (1 − ωij )Hd",
+      "sourceLocator": "§3.1 Eq. 1 (p. 50)",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "§3.1 Eq. 2: K-means seeds at (x̄, 0) and (x̄, h)",
+      "sourceQuote": "where h is the height of input image. These seed points are",
+      "sourceLocator": "§3.1 Eq. 2 (PDF p. 51)",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "top-vs-bottom spatial bias to separate distant from ground features / K-means with seeds biased to the top and bottom of the image",
+      "sourceQuote": "the top and bottom of the image, since we expect the dis-",
+      "sourceLocator": "§3.1 (p. 51)",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "§3.1 Eq. 3: per-pixel weight ω_ij = d_g / (d_g + d_d) using reciprocal-Euclidean distances to nearest inlier in each cluster",
+      "sourceQuote": "where dg and dd are the || · ||−1 distances to the closest",
+      "sourceLocator": "§3.1 Eq. 3 (PDF p. 51)",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "§3.1 RANSAC: 95% consensus per group",
+      "sourceQuote": "the consensus reaches 95%, the estimated homography Hg",
+      "sourceLocator": "§3.1 (p. 51)",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "§3.2 Eq. 4: multi-image concatenation by boundary-point inverse-distance weighting in non-overlapping regions",
+      "sourceQuote": "To ‘virtually extend’ the reach of H1→0 , we use a weighted",
+      "sourceLocator": "§3.2 Eq. 4 (PDF p. 51)",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "§4.1 MRF seam cut: gradient-magnitude data cost",
+      "sourceQuote": "to be the gradient of a pixel at that location:",
+      "sourceLocator": "§4.1 Eq. 6 (p. 52)",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "smoothness λ=2",
+      "sourceQuote": "We fixed the weight λ as 2.",
+      "sourceLocator": "§4.1 Eq. 5 (p. 52)",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "graph cuts",
+      "sourceQuote": "Graph-cut optimization is used to assign",
+      "sourceLocator": "§4.1 (p. 52)",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "§4.2 content-aware straightening fixes bow-effect from quadratic warp",
+      "sourceQuote": "images warp in a quadratic fashion. This can introduce a",
+      "sourceLocator": "§4.2 (p. 52)",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "vertical-edge bending energy (Eq. 8-12)",
+      "sourceQuote": "give each point pair v1 and v2 in the vertical edge E a bend-",
+      "sourceLocator": "§4.2 Eq. 10 (p. 52)",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "§5 explicit failure: a mid-ground structure violates the two-plane assumption (Figure 7)",
+      "sourceQuote": "Our approach fails when the scene contains a relatively",
+      "sourceLocator": "§5, Fig. 7 (p. 53)",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "clustering SIFT correspondences into a ground group and a distant group via spatial K-means",
+      "sourceQuote": "We use SIFT features [17] to establish",
+      "sourceLocator": "§3.1 (p. 51)",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "scene that fits a two-dominant-plane model — a distant background plane plus a ground plane sweeping out from the camera",
+      "sourceQuote": "inate planes: a distant back plane and a ground plane that",
+      "sourceLocator": "Abstract",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "captured by an arc of camera positions with parallax",
+      "sourceQuote": "camera in an arc fashion to violate the common center of",
+      "sourceLocator": "§5 (p. 53)",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "the single global homography that produces visible tears whenever the scene violates the planar-or-rotational assumption",
+      "sourceQuote": "Example regions with noticeable tears in the single",
+      "sourceLocator": "Fig. 8 caption",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "By 2011, single-homography stitching (Brown & Lowe's AutoStitch and its descendants) had become the practical standard ... under the assumption of pure rotation or a single dominant plane",
+      "sourceQuote": "the input images contains little or no parallax, which im-",
+      "sourceLocator": "§2 (p. 50)",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "a single homography aligned only one of the two planes, and the other tore visibly along seam lines",
+      "sourceQuote": "distant plane region to compute their homographies, result-",
+      "sourceLocator": "§5 (p. 53)",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Gao, Kim and Brown introduced the two-bin parametrisation (CVPR 2011)",
+      "sourceQuote": "J. Gao, S. J. Kim, and M. S. Brown. Constructing im-",
+      "sourceLocator": "APAP ref. [4]",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "decomposed it into a fixed count of homographies (two per image)",
+      "sourceQuote": "two homographies per image to produce a more seamless",
+      "sourceLocator": "Abstract",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "a content-aware straightening post-process was required to suppress the visible 'bow' deformation of straight architectural edges",
+      "sourceQuote": "ing procedure and is applied to reduce curvilinear effects",
+      "sourceLocator": "§4 (p. 51)",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "multi-image concatenation needed a special boundary-extrapolation rule because the dual-homography blend does not compose under matrix multiplication",
+      "sourceQuote": "concatenate multiple homographies into a single matrix, our",
+      "sourceLocator": "§3.2 (p. 51)",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "APAP (Zaragoza, Chin, Brown, Suter — CVPR 2013)",
+      "sourceQuote": "2013 IEEE Conference on Computer Vision and Pattern Recognition",
+      "sourceLocator": "title page",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "APAP fits a homography per cell of a uniform grid via Moving DLT",
+      "sourceQuote": "C1 × C2 cells. For each cell, the centre coordinate is chosen",
+      "sourceLocator": "§3 (p. 2340)",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "every correspondence contributes to every cell's weighted least-squares solve, with a Gaussian kernel that downweights distant correspondences",
+      "sourceQuote": "Intuitively, since (8) assigns higher weights to data closer",
+      "sourceLocator": "§2.2 Eq. 8/11",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "The continuous-grid formulation makes no two-plane assumption and needs no fixed homography count, adapting the warp locally to the data",
+      "sourceQuote": "aim to be globally projective, yet allow local non-projective",
+      "sourceLocator": "Abstract",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "produces a proper projective matrix at every cell by construction",
+      "sourceQuote": "location dependent homography",
+      "sourceLocator": "§2.2 Eq. 6",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "citation root for the explicit 'parallax bin → per-bin homography' decomposition, which APAP cites as a special case of piece-wise projective warps",
+      "sourceQuote": "case of a piece-wise projective warp",
+      "sourceLocator": "§1.1 (p. 2340)",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "W.-Y. Lin, S. Liu, Y. Matsushita, T.-T. Ng, L.-F. Cheong. Smoothly Varying Affine Stitching. IEEE CVPR 2011. Contemporary alternative using affine instead of homography",
+      "sourceQuote": "per, we introduce a smoothly varying affine stitching field",
+      "sourceLocator": "Abstract",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "M. Brown, D. G. Lowe. Automatic Panoramic Image Stitching using Invariant Features. IJCV 74(1):59–73, 2007. AutoStitch — the single-homography baseline",
+      "sourceQuote": "puter Vision, 74(1):59–73, 2007",
+      "sourceLocator": "Gao ref. [7]",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "R. Hartley. In Defense of the Eight-Point Algorithm. IEEE TPAMI 19(6):580–593, 1997 (implementation clause removed)",
+      "sourceQuote": "TPAMI, 19(6):580–593, 1997",
+      "sourceLocator": "APAP ref. [7]",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Superseded for practical use by APAP's continuous per-cell grid",
+      "sourceQuote": "APAP consistently outperformed the others.",
+      "sourceLocator": "§4.2, Table 1",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "relation generalized_by apap-image-stitching (confidence high); caution: APAP's continuous grid of per-cell homographies subsumes the two-plane parametrisation; not peer practitioner choices",
+      "sourceQuote": "case of a piece-wise projective warp",
+      "sourceLocator": "§1.1 (p. 2340)",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c021",
+      "claim": "Two known artefacts followed from the element-wise convex combination of homographies: each per-pixel blend is a homography, but because the blend varies across the image the overall warp is non-linear (quadratic, per §4.2)",
+      "sourceQuote": "images warp in a quadratic fashion. This can introduce a",
+      "sourceLocator": "§4.2 (p. 52)",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true,
+      "note": "Fixed. Source states the linear interpolation of homographies makes the warp quadratic. Per-pixel part checked: ωH_g+(1−ω)H_d of two non-singular 3x3 matrices is singular only at roots of a cubic det in ω, so generically each per-pixel matrix is a homography. Correct."
+    },
+    {
+      "id": "c032",
+      "claim": "J. Gao, S. J. Kim, M. S. Brown. Constructing Image Panoramas Using Dual-Homography Warping. IEEE CVPR 2011, pp. 49–56",
+      "sourceQuote": "Constructing Image Panoramas using Dual-Homography Warping",
+      "sourceLocator": "title; page footers",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true,
+      "note": "Cache page footers run 49..56 — correct. Venue CVPR 2011 per APAP ref [4]."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "Batch 9: first pass, two fix rounds, final check"
+}

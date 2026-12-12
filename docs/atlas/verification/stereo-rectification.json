@@ -1,0 +1,707 @@
+{
+  "slug": "stereo-rectification",
+  "kind": "concept",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "dda896c61d451d50966beb55df716945c9487e5fb1a50790d2d6d96f06083a4d",
+  "sources": [
+    {
+      "id": "hartley1999-projective-rectification",
+      "cacheFile": "docs/papers/.cache/hartley1999-projective-rectification.txt",
+      "cacheHash": "facd5e5ff923ed6c3394605009061b758b2e264581e9300d3209493ab03582d1"
+    },
+    {
+      "id": "hartley1999-projective-rectification",
+      "cacheFile": "docs/papers/.cache/hartley1999-projective-rectification.pdf",
+      "cacheHash": "81b9ca09af5bb28edf35e4ecd1ddd469a5cfa689c53474b0fa829fc8d99ee7d4"
+    },
+    {
+      "id": "loop1999-rectifying-homographies",
+      "cacheFile": "docs/papers/.cache/loop1999-rectifying-homographies.txt",
+      "cacheHash": "bad87191ecc839de151391a71a7564c3590d7b62a0a521761cd5785b7ef72b7c"
+    },
+    {
+      "id": "loop1999-rectifying-homographies",
+      "cacheFile": "docs/papers/.cache/loop1999-rectifying-homographies.pdf",
+      "cacheHash": "f6364e481a01781f4168595033612ae6a00aad5fa309970900f5e835bedf0503"
+    },
+    {
+      "id": "pollefeys1999-polar-rectification",
+      "cacheFile": "docs/papers/.cache/pollefeys1999-polar-rectification.txt",
+      "cacheHash": "750d2a2825014aca14b7b00d42960a70018875a2dd8b865f1b1e4be8c4f67b1f"
+    },
+    {
+      "id": "pollefeys1999-polar-rectification",
+      "cacheFile": "docs/papers/.cache/pollefeys1999-polar-rectification.pdf",
+      "cacheHash": "2df6a455a29e4b119574f5bc283bea5dfce39409a04d4ed05340c32bbee6dfb4"
+    },
+    {
+      "id": "fusiello2000-compact-rectification",
+      "cacheFile": "docs/papers/.cache/fusiello2000-compact-rectification.txt",
+      "cacheHash": "22490f0853ad528112b86241ab5f6bd53f276450805ca5ba848e77c2f99ae27f"
+    },
+    {
+      "id": "fusiello2000-compact-rectification",
+      "cacheFile": "docs/papers/.cache/fusiello2000-compact-rectification.pdf",
+      "cacheHash": "c7338ce3f6c87a5e61362286aa8623fbc5907ef6bdb9685d3f25922722045d1f"
+    },
+    {
+      "id": "hartley1997-eight-point",
+      "cacheFile": "docs/papers/.cache/hartley1997-eight-point.txt",
+      "cacheHash": "aecce1194c3b2f6e868b0618d947b82efb5b2c56fb1230cfcbe61e3c9a36212c",
+      "reason": "source_version_mismatch: Cache is the ICCV 1995 conference paper 'In Defence of the 8-point Algorithm' (URL .../ICCV-final/fundamental.pdf); the index entry and the page cite the TPAMI 19(6) 1997 journal version. The page's condition-number claim (c070) was judged against the ICCV text."
+    },
+    {
+      "id": "hartley1997-eight-point",
+      "cacheFile": "docs/papers/.cache/hartley1997-eight-point.pdf",
+      "cacheHash": "2677b8165066f691b542170dd6c0c85e00b1ea735a729749f101b1739dc64a3d",
+      "reason": "source_version_mismatch: Cache is the ICCV 1995 conference paper 'In Defence of the 8-point Algorithm' (URL .../ICCV-final/fundamental.pdf); the index entry and the page cite the TPAMI 19(6) 1997 journal version. The page's condition-number claim (c070) was judged against the ICCV text."
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 60,
+    "derived": 12,
+    "mismatch": 0,
+    "not-in-source": 1,
+    "unverifiable": 2
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Rectified pair: every pair of conjugate points satisfies y-hat = y-hat', i.e. corresponding points fall on the same image row; every epipolar line maps to a horizontal line v = const.",
+      "sourceQuote": "ii. Corresponding points have identical v-coordinates.",
+      "sourceLocator": "Sec. 3 Rectification, p. 126",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "For three of the four methods below, phi and phi' are 3x3 projective homographies H, H'; for the fourth, phi is a nonlinear per-pixel polar remap.",
+      "sourceQuote": "This non-linear warping",
+      "sourceLocator": "Sec. 3 Generalized Rectification, p. 3",
+      "sourceId": "pollefeys1999-polar-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Four methods, published in 1999-2000.",
+      "sourceQuote": "stero vision. In CVPR99, pages I:125–131, 1999.",
+      "sourceLocator": "Fusiello references [10], [12]; header 'Accepted: 2 March 2000'",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Four methods ... instantiate this requirement under three different assumptions: F only (Hartley, Loop-Zhang); F plus sign orientation (Pollefeys); full calibration (Fusiello).",
+      "sourceQuote": "In this paper, we assume that F is known.",
+      "sourceLocator": "Sec. 2.1, p. 126",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "A homography can represent the rectifying map only when the epipole can be sent to infinity without discarding part of the view window; when the epipole lies inside the window, no homography can do this without an unboundedly large output.",
+      "sourceQuote": "results in infinitely large images",
+      "sourceLocator": "Sec. 1 Introduction, p. 1",
+      "sourceId": "pollefeys1999-polar-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Hartley 1999 calibration required: none - fundamental matrix F only.",
+      "sourceQuote": "ces, but relies on point correspondences alone",
+      "sourceLocator": "Sec. 1 Introduction, p. 2",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Loop-Zhang 1999 calibration required: none - F (or E, if available) only.",
+      "sourceQuote": "Our method of rectification is suitable for",
+      "sourceLocator": "Sec. 2.1, p. 126",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Pollefeys needs oriented F (table: 'one point match, in addition to F, for sign'; body: 'one point match, which any of the >= 7 matches needed to determine F supplies').",
+      "sourceQuote": "(note that 7 or more matches were needed anyway to de-",
+      "sourceLocator": "Sec. 2 'Orienting epipolar lines', p. 2",
+      "sourceId": "pollefeys1999-polar-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Fusiello 2000 calibration required: full - both projection matrices P_o1, P_o2 (intrinsics + pose) known.",
+      "sourceQuote": "We assume that the stereo rig is calibrated, i.e., the PPMs",
+      "sourceLocator": "Sec. 3, p. 3",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Hartley 1999: epipole must lie outside the view window (Theorem 5.7's hypothesis is exactly 'the epipole p' in image J' does not lie in W''); inside-window case has no proved construction.",
+      "sourceQuote": "does not lie in W",
+      "sourceLocator": "Theorem 5.7, Sec. 5, p. 9",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Pollefeys 1999 is designed for either epipole location, including inside the window - the paper's stated target case.",
+      "sourceQuote": "the epipole is in the image an arbitrary epipolar line can be",
+      "sourceLocator": "Sec. 3, p. 3",
+      "sourceId": "pollefeys1999-polar-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Fusiello rectifying map: pair of 3x3 homographies T1 = Qn1 Qo1^-1, T2 = Qn2 Qo2^-1 (leading 3x3 blocks of new and old projection matrices), applied by bilinear-interpolated resampling.",
+      "sourceQuote": "given by the 3 × 3 matrix T1 = Qn1 Q−1",
+      "sourceLocator": "Sec. 4, p. 3",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Loop-Zhang factor each homography as H = Hs Hr Hp: a projective stage, then a similarity stage, then a shearing stage, chosen to minimize distortion explicitly.",
+      "sourceQuote": "each homography into a specialized projective transform, a",
+      "sourceLocator": "Abstract; Sec. 4, p. 127",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Hartley 1999 minimizes horizontal disparity between conjugate points (linear least squares), which shrinks the subsequent correspondence search range.",
+      "sourceQuote": "epipolar lines so as to minimize the range of search for further matched points.",
+      "sourceLocator": "Sec. 1 Introduction, p. 2",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Loop-Zhang minimize projective + affine distortion (closed-form stages + one iterative degree-7 root-find).",
+      "sourceQuote": "such that image distortion due to",
+      "sourceLocator": "Abstract, p. 125",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Pollefeys 1999 minimizes nothing - a geometric guarantee of bounded, pixel-lossless output.",
+      "sourceQuote": "possible camera motions. A minimal image size without any",
+      "sourceLocator": "Abstract, p. 1",
+      "sourceId": "pollefeys1999-polar-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Fusiello 2000 minimizes nothing - orientation is fixed by the baseline and a reference viewing direction, not an optimum.",
+      "sourceQuote": "tion. We do not address this problem, partially because dis-",
+      "sourceLocator": "Sec. 1, p. 1",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Hartley 1999 output shape: rectangular.",
+      "sourceQuote": "should be a rectangular region aligned with",
+      "sourceLocator": "Sec. 6.1, p. 11",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Pollefeys output: non-rectangular; bounded purely by source size: height <= 2(W+H), width <= sqrt(W^2+H^2), independent of where the epipole sits.",
+      "sourceQuote": "The width is bound by the diagonal",
+      "sourceLocator": "Sec. 3 'Constructing the rectified image', p. 4 (PDF render)",
+      "sourceId": "pollefeys1999-polar-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Fusiello 2000 output shape: rectangular.",
+      "sourceQuote": "then the output images were cropped to the size of the input",
+      "sourceLocator": "Sec. 6, p. 4",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Hartley 1999 geometric result: projective - no metric depth.",
+      "sourceQuote": "the scene can be reconstructed up to a 3D projectivity",
+      "sourceLocator": "Sec. 7, p. 11",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Hartley 1999 closed form: yes, once H' is fixed (linear affine least-squares fit).",
+      "sourceQuote": "This is a simple linear least-squares parameter minimization problem",
+      "sourceLocator": "Sec. 4, p. 9",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Loop-Zhang: the joint two-image criterion is not closed-form - its stationary condition is a degree-7 polynomial, solved iteratively from an initial guess given by the two single-image closed-form solutions (each a generalized-eigenvector problem).",
+      "sourceQuote": "root can be found iteratively starting from an initial guess.",
+      "sourceLocator": "Sec. 5.2, p. 128",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Fusiello: the entire construction is 22 lines of MATLAB (closed form).",
+      "sourceQuote": "simple and compact (22 lines), and the comments enclosed",
+      "sourceLocator": "Sec. 5, p. 4",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Hartley: F is estimated linearly from >= 8 correspondences.",
+      "sourceQuote": "equations (3) can be used, requiring eight point matches or more. For best results,",
+      "sourceLocator": "Sec. 8, step 2, p. 12",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "H' = GRT for the second image: T translates a chosen reference point to the origin, R rotates the epipole p' onto the x-axis, G sends the aligned epipole to the point at infinity (f, 0, 0)^T.",
+      "sourceQuote": "a product H = GRT where T is a translation taking the point u0 to the origin, R is a",
+      "sourceLocator": "Sec. 3, eq. (4), p. 7",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "G is chosen because its Jacobian at the origin is the identity to first order, so H' behaves like a rigid transform near the reference point.",
+      "sourceQuote": "then this is the identity map",
+      "sourceLocator": "Sec. 3, p. 7",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "The family of first-image homographies that preserve epipolar-line correspondence with H' is characterized in closed form (Theorem 4.5); once H' sends the epipole to the canonical point at infinity, it collapses (Corollary 4.6) to an affine correction A applied to a fixed base map, with three free parameters fixed by minimizing sum (a u_i + b v_i + c - u_i')^2.",
+      "sourceQuote": "if and only if H is of the form H = AH0 , where",
+      "sourceLocator": "Theorem 4.5 eq. (6), Corollary 4.6, eq. (8)-(9), pp. 7-9",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "The least-squares problem is linear specifically because A is restricted to be affine; the paper notes a general projective A would not admit a linear solution.",
+      "sourceQuote": "If it were simply a projective transformation, this would not be a linear problem.",
+      "sourceLocator": "Sec. 4, p. 9",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Under Theorem 5.7's hypothesis the paper proves the matching transform H is quasi-affine - sends no point of a convex sub-window to the line at infinity - on some sub-window W+ of W.",
+      "sourceQuote": "Then there exists a convex subwindow W+ ⊆ W such that H is",
+      "sourceLocator": "Theorem 5.7, p. 9",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "The paper proves nothing about the epipole-inside-window case; its own text offers only an informal remedy - shrink the view window, or choose a different projectivity - with no numerical bound on the required shrink.",
+      "sourceQuote": "shrunk, or some other projectivity chosen.",
+      "sourceLocator": "Sec. 5, p. 9",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Loop-Zhang: Hp sends the epipole to infinity while staying 'as affine as possible', selected from a one-parameter family of admissible directions by minimizing the variation of a per-pixel projective weight around its value at the image center, summed over both images as two Rayleigh-quotient-like terms.",
+      "sourceQuote": "is measured with respect to the weight associated with the",
+      "sourceLocator": "Sec. 5.1, eqs. (9)-(11), p. 128",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Hr rotates the now-infinite epipole into the canonical direction and finds a shared translation aligning the two images' scanlines.",
+      "sourceQuote": "a translation in the v-direction on one of the images is found",
+      "sourceLocator": "Sec. 6, p. 129",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Hs spends its two shear parameters (a, b) on a shear.",
+      "sourceQuote": "b (the unknown elements of S) whose simultaneous satisfac-",
+      "sourceLocator": "Sec. 7, eqs. (18)-(19), p. 130",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "The shear preserves the perpendicularity and aspect ratio of the quadrilateral formed by the image's edge midpoints.",
+      "sourceQuote": "Instead we attempt to preserve perpendicularity and aspect",
+      "sourceLocator": "Sec. 7, p. 129",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "The shear does not disturb rectification because a shear affects only the u-coordinate.",
+      "sourceQuote": "only effects the u-coordinate of a point",
+      "sourceLocator": "Sec. 4, p. 127",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Loop & Zhang: 'we cannot have identical weights in general (except when the epipole is already at infinity)' - residual projective distortion is unavoidable; cannot reach zero distortion except when the epipole already sits at infinity.",
+      "sourceQuote": "Although we cannot have identical weights in general",
+      "sourceLocator": "Sec. 5.1, p. 128",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Output size of a homography-based rectification grows without a fixed bound as the epipole approaches the view window (Hartley; by the same necessity Loop-Zhang).",
+      "sourceQuote": "case the image can still become very large (i.e. if the epipole",
+      "sourceLocator": "Sec. 1 Introduction, p. 1",
+      "sourceId": "pollefeys1999-polar-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Pollefeys targets the epipole inside the view window (forward or near-forward motion).",
+      "sourceQuote": "In this case forward motion can no longer be ex-",
+      "sourceLocator": "Sec. 1 Introduction, p. 2",
+      "sourceId": "pollefeys1999-polar-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Pollefeys quoted: 'This approach fails when the epipoles are located in the images since this would have to result in infinitely large images. Even when this is not the case the image can still become very large (i.e. if the epipole is close to the image).'",
+      "sourceQuote": "results in infinitely large images",
+      "sourceLocator": "Sec. 1 Introduction, p. 1",
+      "sourceId": "pollefeys1999-polar-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Orientation restricts every epipolar line's ambiguity to a single positive half-line.",
+      "sourceQuote": "guity is reduced to half epipolar lines",
+      "sourceLocator": "Fig. 1 caption, p. 2",
+      "sourceId": "pollefeys1999-polar-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "The rectified image is built row by row, one output row per angular sector, with the radial distance along each half epipolar line preserved unchanged.",
+      "sourceQuote": "tain angular sector. The length along the epipolar line is",
+      "sourceLocator": "Sec. 3 'Constructing the rectified image', p. 4",
+      "sourceId": "pollefeys1999-polar-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "The angular step is chosen independently per line from a similar-triangle construction on the worst-case border pixel; the same computation is repeated in the other image and the smaller step is used, so zero pixel loss holds in both images.",
+      "sourceQuote": "image. The minimum of both displacements is carried out.",
+      "sourceLocator": "Sec. 3 'Determining the distance between epipolar lines', Fig. 5, pp. 3-4",
+      "sourceId": "pollefeys1999-polar-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "When the epipole is inside the image, the angular sweep starts from an arbitrary line and extends past 360 degrees, overlapping by the size of the stereo-matching window.",
+      "sourceQuote": "ing window of the stereo algorithm (i.e. use more than 360",
+      "sourceLocator": "Sec. 3, p. 3",
+      "sourceId": "pollefeys1999-polar-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Pollefeys' cost: a per-row lookup table for the inverse mapping, in place of a single 3x3 matrix.",
+      "sourceQuote": "verse transformation through the constructed look-up table",
+      "sourceLocator": "Sec. 3 'Constructing the rectified image', p. 4",
+      "sourceId": "pollefeys1999-polar-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Fusiello: the new cameras keep the same optical centers; rectification only re-orients each camera about its own center, never translates.",
+      "sourceQuote": "old ones around their optical centers until focal planes be-",
+      "sourceLocator": "Sec. 3, p. 3",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "r1 = (c1 - c2)/||c1 - c2|| (new X-axis along the baseline).",
+      "sourceQuote": "1. The new X axis parallel to the baseline: r1 = (c1 −c2 )/||c1 −",
+      "sourceLocator": "Sec. 3, p. 3",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "r2 = k ∧ r1 with k an arbitrary reference direction; the paper's implementation takes k as the old left camera's viewing direction (anchoring orientation to one camera's original axis).",
+      "sourceQuote": "it equal to the Z unit vector of the old left matrix, thereby",
+      "sourceLocator": "Sec. 3, p. 3",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "r3 = r1 ∧ r2 completes the right-handed frame.",
+      "sourceQuote": "3. The new Z axis orthogonal to XY (mandatory) : r3 =",
+      "sourceLocator": "Sec. 3, p. 3",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Both new cameras share a common intrinsic matrix A (the reference implementation averages the two old intrinsic matrices and zeroes skew), which is what forces conjugate points onto the same row.",
+      "sourceQuote": "that the new cameras have the same intrinsic parameters.",
+      "sourceLocator": "Sec. 3, p. 3; MATLAB code Sec. 5",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "The paper reports that triangulating directly from the rectified images introduces no appreciable loss of 3-D reconstruction accuracy relative to the originals.",
+      "sourceQuote": "structing from the rectified image does not introduce appre-",
+      "sourceLocator": "Sec. 7 Conclusion; Figs. 7-8",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Fusiello is compact (22 lines of MATLAB).",
+      "sourceQuote": "simple and compact (22 lines), and the comments enclosed",
+      "sourceLocator": "Sec. 5, p. 4",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Choose between Hartley and Loop-Zhang by stated design goal: Hartley minimizes horizontal disparity (and also bounds distortion through the choice of H'); Loop-Zhang minimizes an explicit projective-plus-affine distortion criterion at the cost of one iterative polynomial solve. Neither paper compares itself with the other.",
+      "sourceQuote": "projective transformations may distort the image substantially, a method is described",
+      "sourceLocator": "Sec. 1, p. 2; Sec. 3",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Calibrated pipelines: output window. The Fusiello paper does not address choosing a valid output region; its own experiments apply a manual, dataset-specific principal-point shift to keep the output centered in a fixed window.",
+      "sourceQuote": "After adding the statement A(1,3) = A(1,3) + 160",
+      "sourceLocator": "Sec. 6, p. 5",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Loop-Zhang 1999 and Pollefeys 1999 take F as a given input; Hartley 1999's pipeline computes it as its own step 2 (linear, optionally iterated).",
+      "sourceQuote": "the linear solution can be used as a basis for iteration to a least-squares solution.",
+      "sourceLocator": "Sec. 8 Algorithm Outline, step 2, p. 12",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "The normalized eight-point algorithm (Hartley 1997) is one common linear estimator of F; Pollefeys points to robust estimators instead; the eight-point step is a common upstream source of F.",
+      "sourceQuote": "and the 8-point algorithm is a frequently cited method",
+      "sourceLocator": "Abstract (cache = ICCV version)",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "All four methods assume an already-rectilinear pinhole image; a lens-distorted input must be undistorted first.",
+      "sourceQuote": "jection, otherwise known as the pinhole or perspective camera model. Such a camera",
+      "sourceLocator": "Sec. 1.1 Camera Model, p. 4",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Reference metadata: Loop & Zhang, CVPR 1999, pp. I:125-131; Pollefeys, Koch, Van Gool, ICCV 1999, pp. 496-501; Hartley, IJCV 35(2), 1999.",
+      "sourceQuote": "stero vision. In CVPR99, pages I:125–131, 1999.",
+      "sourceLocator": "Fusiello references [8], [10], [12]",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Disparity and distortion are separate design goals: Hartley minimizes disparity (distortion controlled separately through H'); Loop-Zhang minimize distortion but cannot reach zero distortion except when the epipole already sits at infinity. Neither paper compares the two criteria.",
+      "sourceQuote": "Although we cannot have identical weights in general",
+      "sourceLocator": "Sec. 5.1, p. 128",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Pollefeys: rectification itself succeeds, but depth remains ill-determined around the epipole (the paper calls it a singularity for depth estimation).",
+      "sourceQuote": "the epipole. In fact the epipole forms a singularity for the",
+      "sourceLocator": "Sec. 4 Experiments, p. 5",
+      "sourceId": "pollefeys1999-polar-rectification",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c011",
+      "claim": "Loop-Zhang 1999 epipole location: not discussed by the paper; construction implicitly targets the outside-window case, like Hartley's.",
+      "sourceQuote": "procedure will tend to keep the lines w and w",
+      "sourceLocator": "Sec. 4, p. 127",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true,
+      "note": "Check: the paper never discusses an epipole inside the image; its only related remark is that the minimisation keeps the lines w, w' (which are mapped to infinity) away from the images, i.e. it presumes the outside-window case. Reading is correct."
+    },
+    {
+      "id": "c013",
+      "claim": "Fusiello table cell: epipole sent to infinity by a homography; degenerates under pure forward motion (optical axis parallel to baseline), the limit of the planar output-size blow-up.",
+      "sourceQuote": "results in infinitely large images",
+      "sourceLocator": "Sec. 1 Introduction, p. 1",
+      "sourceId": "pollefeys1999-polar-rectification",
+      "quoteVerified": true,
+      "note": "Fixed. T1 = Qn1 Qo1^-1 is a homography (Fusiello Sec. 4); Pollefeys: the planar scheme of [1] (which Fusiello 'improves and extends') yields infinitely large images with in-image epipoles. Pure forward motion puts the epipole at the principal point, so it is the limit of that growth. Correct."
+    },
+    {
+      "id": "c025",
+      "claim": "Loop-Zhang 1999 geometric result: projective.",
+      "sourceQuote": "the scene can be reconstructed up to a 3D projectivity",
+      "sourceLocator": "Sec. 7, p. 11",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true,
+      "note": "Loop-Zhang never discusses reconstruction; with only F as input the structure is recoverable up to a projectivity (stated by Hartley for the uncalibrated case). Correct as a deduction, not a Loop-Zhang statement."
+    },
+    {
+      "id": "c026",
+      "claim": "Pollefeys geometric result: nonlinear remap; disparity has no direct metric meaning (depth needs the camera model).",
+      "sourceQuote": "This non-linear warping",
+      "sourceLocator": "Sec. 3, p. 3",
+      "sourceId": "pollefeys1999-polar-rectification",
+      "quoteVerified": true,
+      "note": "Fixed (was 'projective - topological guarantee only'). The map is a non-linear warping driven by F only; disparity along polar rows carries no metric scale without camera information (the paper obtains depth through its separate SfM pipeline). Correct."
+    },
+    {
+      "id": "c027",
+      "claim": "Fusiello: Euclidean result - metric depth recoverable, Z = fB/d, where f is the shared (rectified) focal length and B the baseline; the only one of the four that yields metric depth directly.",
+      "sourceQuote": "as a single camera translated along the X axis of its reference",
+      "sourceLocator": "Sec. 3, p. 3",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true,
+      "note": "Fusiello never writes Z = fB/d; it states the two new PPMs share A and R and differ only by a translation along X (Pn1 = A[R|-Rc1], Pn2 = A[R|-Rc2]). For such a pair with zero skew, x1 - x2 = alpha_u B / Z, so Z = alpha_u B / d with f = alpha_u in pixels. Derivation correct. Fusiello itself only says triangulation can be done from the rectified images using Pn1, Pn2."
+    },
+    {
+      "id": "c030",
+      "claim": "Pollefeys 1999 closed form: yes - pure geometric construction, no optimization.",
+      "sourceQuote": "distance is easily obtained by using the con-",
+      "sourceLocator": "Fig. 5 caption, p. 3",
+      "sourceId": "pollefeys1999-polar-rectification",
+      "quoteVerified": true,
+      "note": "Every step (extreme epipolar lines, common region, angular step via triangle congruence, row construction) is a direct geometric computation; no objective is optimised. Correct."
+    },
+    {
+      "id": "c046",
+      "claim": "Loop-Zhang's paper neither discusses nor cites the in-image-epipole case, and its five-entry bibliography contains no Hartley citation.",
+      "sourceQuote": "S. Seitz. Image-Based Transformation of Viewpoint and",
+      "sourceLocator": "References, p. 130",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true,
+      "note": "Checked: references are Faugeras 1993, Manocha & Demmel 1994, Robert et al. 1997, Seitz 1997, Zhang 1998 - five, none by Hartley. No passage addresses an epipole inside the image. Correct."
+    },
+    {
+      "id": "c047",
+      "claim": "Fusiello's T is itself a homography sending the epipole to infinity, so the planar output-size growth as the epipole approaches the image applies to it too, with pure forward motion as the limit (Fusiello section para 2; Numerical concerns bullet 2).",
+      "sourceQuote": "results in infinitely large images",
+      "sourceLocator": "Sec. 1 Introduction, p. 1",
+      "sourceId": "pollefeys1999-polar-rectification",
+      "quoteVerified": true,
+      "note": "Fixed (was 'sidesteps it ... only reported failure mode is a hard degeneracy'). Pollefeys states the blow-up for the planar scheme of Ayache [1], which Fusiello 'improves and extends'; T1 is a 3x3 collineation. Correct; 'fails only under pure forward motion' removed from the table and When-to-choose bullet 1."
+    },
+    {
+      "id": "c061",
+      "claim": "Under pure forward motion (optical axis parallel to the baseline) the construction fails outright because the cross product defining the new Y-axis degenerates to zero.",
+      "sourceQuote": "This algorithm fails when the optical axis is parallel to",
+      "sourceLocator": "Sec. 3, p. 3",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true,
+      "note": "Check: k = old left optical axis; if k is parallel to r1 (baseline), k ∧ r1 = 0, so r2 = 0 and the normalisation divides by zero. Correct."
+    },
+    {
+      "id": "c065",
+      "claim": "Pollefeys 1999 is the only one of the four with a proved bounded-output guarantee in the epipole-inside regime.",
+      "sourceQuote": "pixel loss is guaranteed",
+      "sourceLocator": "Abstract, p. 1",
+      "sourceId": "pollefeys1999-polar-rectification",
+      "quoteVerified": true,
+      "note": "The upper bound 2(W+H) x sqrt(W^2+H^2) is stated as 'easily obtained' (not a formal proof); the other three are homographies and cannot bound the output with an in-image epipole. Correct in substance."
+    },
+    {
+      "id": "c070",
+      "claim": "Un-normalized linear estimation of F is severely ill-conditioned (condition number scaling with the square of the pixel-coordinate range).",
+      "sourceQuote": "ratio κ = λ1 (X9 )/λ8 (X9 ) ≥ 108 /(104 + 1)",
+      "sourceLocator": "Sec. 4 Condition Number (cache = ICCV version)",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true,
+      "note": "For coordinates of magnitude s = 100, diag(A^T A) spans s^4 = 10^8 down to 1, giving kappa >= 10^8/(10^4+1) ~ s^2. So a lower bound on the condition number of A^T A scales with s^2; the paper adds that the true value is usually far greater. Correct as a lower-bound statement."
+    },
+    {
+      "id": "c071",
+      "claim": "None of the four rectification papers cites Hartley's 1997 normalization paper directly.",
+      "sourceQuote": "8. R.I. Hartley. Theory and practice of projective rectification. Inter-",
+      "sourceLocator": "References",
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": true,
+      "note": "Checked all four reference lists: Hartley 1999 (20 refs), Loop-Zhang (5), Pollefeys (18), Fusiello (14) - none cites the eight-point normalization paper. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c073",
+      "claim": "Undistort and rectify should be composed into a single remap (labelled 'implementation practice, not from the cited papers').",
+      "location": "Numerical concerns bullet 5",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Now explicitly labelled as implementation practice rather than attributed to the papers; still unsourced, acceptable as labelled.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c075",
+      "claim": "R. I. Hartley. In Defense of the Eight-Point Algorithm. IEEE TPAMI 19(6):580-593, 1997.",
+      "location": "References 5",
+      "verdict": "unverifiable",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": null,
+      "note": "The cache is the ICCV 1995 conference version ('In Defence of the 8-point Algorithm'), not the TPAMI journal article; journal volume/pages need the TPAMI PDF.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c076",
+      "claim": "A. Fusiello, E. Trucco, A. Verri. A Compact Algorithm for Rectification of Stereo Pairs. Machine Vision and Applications 12(1):16-22, 2000.",
+      "location": "References 4",
+      "verdict": "unverifiable",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "fusiello2000-compact-rectification",
+      "quoteVerified": null,
+      "note": "Cache is the accepted author manuscript ('Machine Vision and Applications manuscript No.'); title/authors match, volume and pages are not in it.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "Batch 9: first pass, two fix rounds, final check"
+}

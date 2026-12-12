@@ -1,0 +1,508 @@
+{
+  "slug": "lin-sva-stitching",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "3ef6a27b3b6c0d22b44606505ab9b135b436a8fabc9f1e7e84a2ca97c6e19afd",
+  "sources": [
+    {
+      "id": "lin2011-svastitching",
+      "cacheFile": "docs/papers/.cache/lin2011-svastitching.txt",
+      "cacheHash": "c068c243820c1085c80dfc06cd2f2e0d6bce3033205d7f9d5ab9e8d91b85f346"
+    },
+    {
+      "id": "lin2011-svastitching",
+      "cacheFile": "docs/papers/.cache/lin2011-svastitching.pdf",
+      "cacheHash": "e9851f8507baa3fcb7d8bd7536674ac74ed265d84784244628bdab48e38da0fa"
+    },
+    {
+      "id": "zaragoza2013-apap",
+      "cacheFile": "docs/papers/.cache/zaragoza2013-apap.txt",
+      "cacheHash": "fb35b289c7a5a19e87f38353ace619dc7dd3cdb3a483aa0dc238afdae7698036"
+    },
+    {
+      "id": "zaragoza2013-apap",
+      "cacheFile": "docs/papers/.cache/zaragoza2013-apap.pdf",
+      "cacheHash": "92b8877c1473e71a84e8bf92d150fb312e5f6445b75a2ea069b8ac5cf27b5de0"
+    },
+    {
+      "id": "gao2011-dual-homography",
+      "cacheFile": "docs/papers/.cache/gao2011-dual-homography.txt",
+      "cacheHash": "1bbed06cf2417aec1d6ebca04ce555bab0702b16efa7055d2c5f4fb51212f847"
+    },
+    {
+      "id": "gao2011-dual-homography",
+      "cacheFile": "docs/papers/.cache/gao2011-dual-homography.pdf",
+      "cacheHash": "429f472daff6f0369bf277374edfaad6f402c16316907916f4a4bf852c111a94"
+    },
+    {
+      "id": "igarashi2005-arap",
+      "cacheFile": "docs/papers/.cache/igarashi2005-arap.txt",
+      "cacheHash": "5928e2c0286738b949c4daecfe91cb24e1ae89c8e87636ba27977c7374a3da52"
+    },
+    {
+      "id": "igarashi2005-arap",
+      "cacheFile": "docs/papers/.cache/igarashi2005-arap.pdf",
+      "cacheHash": "a5f98b1d4a8f933e60b92f69d79ed43cd177fc0d0da213838ec14cb742ea37b8"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 51,
+    "derived": 4,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Each base feature i carries its own affine a_i = a_global + Δa_i (also frontmatter notes)",
+      "sourceQuote": "given by ai = aglobal + ∆ai",
+      "sourceLocator": "§2, below Eq. (1), PDF p.4",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "The Gaussian-Fourier weight on the deviation field reduces (Appendix A) to Ψ(A) = tr(ΔA^T G^{-1} ΔA)",
+      "sourceQuote": "has the simplified form Ψ(A) = tr(∆AT G−1 ∆A) where",
+      "sourceLocator": "§2.1 before Eq. (8); Appendix A Eq. (15)",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "G ∈ R^{M×M} is the Gaussian affinity matrix G(i,j) = g(b^0_i − b^0_j, γ) between feature positions",
+      "sourceQuote": "G(i, j) = g(b0i(1:2) − b0j(1:2) , γ)",
+      "sourceLocator": "§2.1, PDF p.5",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Smoothness is enforced via a Gaussian Fourier weight (Eq. 4-5) with spatial scale γ",
+      "sourceQuote": "transform of a gaussian with spatial distribution γ",
+      "sourceLocator": "§2, Eq. (4)-(5), PDF p.4",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "L(A) = −Σ_j log( Σ_i g(t'_j − b_i, σ_t) + 2κπσ_t^2 ); total objective E(A) = L(A) + λΨ(A) (Eq. 6)",
+      "sourceQuote": "We combine the negative log of eqn (3) with the regular-",
+      "sourceLocator": "§2, Eq. (6), PDF p.4 (rendered: E(A) = −Σ_j log((Σ_i g(t0j − bi, σt)) + 2κπσt^2) + λΨ(A))",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "The alignment cost is a Gaussian mixture between warped base features and target features with a uniform component for outlier handling",
+      "sourceQuote": "the strength of a uniform function which thickens the",
+      "sourceLocator": "§2, below Eq. (3)",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Hyperparameters λ = 10, γ = 1, κ = 0.5 (§3 defaults)",
+      "sourceQuote": "κ are assigned values of 10, 0.5 respectively",
+      "sourceLocator": "§3 Implementation, PDF p.5",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "The global affine a_global is RANSAC-initialised from corresponding pairs",
+      "sourceQuote": "is computed from SIFT correspondences using RANSAC",
+      "sourceLocator": "§3 Implementation",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Initialise ΔA ← 0, σ_t ← 1.0",
+      "sourceQuote": "All the ai vectors in A are initially set to",
+      "sourceLocator": "§3 Implementation, PDF p.5",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "σ_t is annealed from 1.0 down to 0.1 by factor 0.97",
+      "sourceQuote": "factor of 0.97, until σt = 0.1",
+      "sourceLocator": "§3 Implementation, PDF p.5",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "E-step: φ_ij = g(t'_j − b_i, σ_t) / ( Σ_k g(t'_j − b_k, σ_t) + 2κπσ_t^2 ) (Eq. 7)",
+      "sourceQuote": "g(t0j − bi , σt ) + 2κπσt2",
+      "sourceLocator": "Eq. (7), PDF p.4 (rendered: φ̄ij = φij / (Σ_l φlj(bl, t0j) + 2κπσt^2)); same grouping in Eq. (10)",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Each σ_t level repeats the E-step and M-step until convergence (Fig. 4), then anneals; each level warm-starts from the previous one",
+      "sourceQuote": "while No convergence do",
+      "sourceLocator": "Fig. 4 (algorithm box); §2.1 'The process is iterated until convergence.'",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "M-step: solve Eq. 8, CG + 2λ(ΔA^{k+1})^T = 0, where C depends linearly on A^{k+1} through b_i^{k+1}; these M×6 linear equations are solved for A^{k+1} (also sources.notes)",
+      "sourceQuote": "Hence, eqn (8) produces M × 6 linear equations which can",
+      "sourceLocator": "§2.1 Eq. (8), PDF p.5",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Stitching field v(z) = Σ_i w_i g(z − b^0_i, γ), W = G^+ ΔA (Eq. 9)",
+      "sourceQuote": "where G+ is the pseudo-inverse of G and the 6 × 1, wi",
+      "sourceLocator": "§2.1 Eq. (9); Appendix A Eq. (13), (16)",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Render via Poisson blending with optimal seam finding",
+      "sourceQuote": "blending with optimal seam finding algorithm of [7].",
+      "sourceLocator": "§3 Implementation",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Output is a smoothly varying affine field v(z): R^2 → R^6, composed with the global affine to give the warp, extrapolating smoothly into non-overlapping regions",
+      "sourceQuote": "which represents the deviation from a",
+      "sourceLocator": "§2, before Eq. (1)",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Inputs: two unmatched sets of SIFT features {b^0_i}_{i=1..M} and {t'_j}_{j=1..N}, plus a global affine estimated by RANSAC from putative matches",
+      "sourceQuote": "of unmatched SIFT feature points. We denote the M fea-",
+      "sourceLocator": "§2, PDF p.4 ('unmatched' is underlined in the paper)",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "b^0_i, t'_j are SIFT feature vectors stacking 2D coordinates with the SIFT descriptor (descriptors normalised to magnitude 10σ_t, §3); only the coordinates enter G and the affine map (Eq. 2)",
+      "sourceQuote": "to have magnitudes of 10σt",
+      "sourceLocator": "§2 (concatenation), §3, Eq. (2)",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Joint estimation by an EM-style loop derived from the Coherent Point Drift framework (Myronenko 2007)",
+      "sourceQuote": "utilize the motion coherence framework of Yuille et al. [27]",
+      "sourceLocator": "§1.1 Related Works",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Mermaid: E-step → M-step (solve Eq. 8 linear system) → converged? (no → E-step) → σ_t < 0.1? (no → σ_t ← 0.97 σ_t → E-step; yes → field v(z) → Poisson blend)",
+      "sourceQuote": "while No convergence do",
+      "sourceLocator": "Fig. 4",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "SVA's affine field interpolates within the overlap but extrapolates as a smoothly varying affine map; APAP argues an affine model lacks the DOF of a perspective warp, so extrapolation should follow a global projective trend",
+      "sourceQuote": "data to guide the local deformation and the warp reverts to",
+      "sourceLocator": "APAP §1.1 Related work",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "APAP argues that an affine model lacks the degrees of freedom of a perspective warp, so extrapolation should follow a global projective trend",
+      "sourceQuote": "extrapolates correctly following a global projective trend",
+      "sourceLocator": "APAP Fig. 1 caption; §1.1",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "APAP Figs. 4-5 (second row) show SVA's distorted extrapolation on real images; APAP Fig. 1(b) is only a 1D analogy with an as-affine-as-possible (MLS) warp",
+      "sourceQuote": "allelism. Indeed, as Figs. 4 and 5 (second row) show, while",
+      "sourceLocator": "APAP §1.1; Fig. 1 caption",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "This is APAP's stated motivation for upgrading the local model from affine to projective",
+      "sourceQuote": "is essential to ensure that the warp extrapolates correctly",
+      "sourceLocator": "APAP §1",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "The smoothness regulariser cannot represent a step change in motion (depth discontinuities)",
+      "sourceQuote": "be incurred by smoothing over depth boundaries and gener-",
+      "sourceLocator": "§4 Analysis",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Fig. 5: 1.92 px vs 4.57 px mean error on 500×500 synthetic scenes",
+      "sourceQuote": "warping has an avergae error of 1.92, 4.57",
+      "sourceLocator": "§4 Analysis, Fig. 5",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Primary limitation: depth boundaries (§6); errors often small enough to be blended over. Fig. 5: 1.92 px at 26.9 px mean flow vs 4.57 px at 70.87 px mean flow",
+      "sourceQuote": "Mean flow: 70.87 pixels Mean error: 4.57 pixels",
+      "sourceLocator": "Fig. 5(b); §4; §6",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "§3 normalises feature positions to zero mean and unit variance before EM, making λ, γ, σ_t, κ approximately image-size-invariant",
+      "sourceQuote": "variance, thus making the remaining parameter settings in-",
+      "sourceLocator": "§3 Implementation",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Scene-to-scene depth variation is not normalised; tuning is still required for novel scenes",
+      "sourceQuote": "For CPW, DHW and SVA, we tuned the re",
+      "sourceLocator": "APAP §4 'Preprocessing and parameter settings'",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Each outer iteration warm-starts from the previous",
+      "sourceQuote": "uses the previously calculated stitching field is as an ini-",
+      "sourceLocator": "§3 Implementation",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "§5.3: the joint EM produces ~40% more correct matches than SIFT nearest-neighbour and beats A-SIFT on hard pairs; useful as a matcher even when the warp is replaced",
+      "sourceQuote": "we can obtain 40% more matches. This is more than using",
+      "sourceLocator": "§5.3 Matching, Fig. 9",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "APAP replaces SVA's affine field with a per-cell projective Moving-DLT homography",
+      "sourceQuote": "lowing [14], we partition the source image I into a grid of",
+      "sourceLocator": "APAP §3 'Partitioning into cells'; §1.1",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "APAP improves on SVA on every test in its (5-pair) benchmark",
+      "sourceQuote": "APAP consistently outperformed the others",
+      "sourceLocator": "APAP §4.2, Table 1",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Table: SVA iterative EM (CPD-style) over the global field vs APAP closed-form weighted DLT per cell",
+      "sourceQuote": "is a weighted SVD (WSVD) problem, and the solution is",
+      "sourceLocator": "APAP §2.2 Eq. (9)",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Table: runtime ~15 min for 1024×768 (MATLAB) vs 'tens of seconds' on the same hardware",
+      "sourceQuote": "in our experiments SVA takes 15 mins for temple",
+      "sourceLocator": "APAP §4.1 'Run time information'",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Table: scaling - SVA scales badly with keypoint count (APAP: 15 min temple, 1 h railtracks) vs APAP O(N) per cell, parallelisable; Remarks: 'APAP reports that SVA scales badly with the number of keypoints (15 min for temple, 1 h for railtracks)'",
+      "sourceQuote": "(1024 × 768) and 1 hour for railtracks (1500 × 2000).",
+      "sourceLocator": "APAP §4.1 'Run time information'",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Table: test RMSE on temple (Table 1; train 12.30 / 1.36): SVA 12.21 px, APAP 2.04 px",
+      "sourceQuote": "(from [4]) -TE 2.90 6.84 12.21 2.54 2.04",
+      "sourceLocator": "APAP Table 1",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "The runtime gap is 15 min vs sub-minute",
+      "sourceQuote": "typically take tens of seconds",
+      "sourceLocator": "APAP §4.1",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Choose SVA when depth variation is genuinely smooth (gentle parallax, no large foreground objects); SVA's residual does not vanish as camera translation goes to 0 (APAP Fig. 6)",
+      "sourceQuote": "scenes do not contain abrupt protrusions.",
+      "sourceLocator": "Abstract",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "(3) the outer algorithm is compact (Fig. 4)",
+      "sourceQuote": "Figure 4. Algorithm to compute stitching field.",
+      "sourceLocator": "Fig. 4",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "The per-cell DLT structure is much cheaper at large feature counts",
+      "sourceQuote": "with image size (since larger images yield more keypoint",
+      "sourceLocator": "APAP §4.1 'Run time information'",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Reference 1: W.-Y. Lin, S. Liu, Y. Matsushita, T.-T. Ng, L.-F. Cheong, Smoothly Varying Affine Stitching, CVPR 2011, pp. 272–279",
+      "sourceQuote": "[9] W.-Y. Lin, S. Liu, Y. Matsushita, T.-T. Ng, and L.-F. Cheong.",
+      "sourceLocator": "APAP references [9]",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Reference 2: Zaragoza, Chin, Brown, Suter, As-Projective-As-Possible Image Stitching with Moving DLT, CVPR 2013",
+      "sourceQuote": "As-Projective-As-Possible Image Stitching with Moving DLT",
+      "sourceLocator": "APAP title page",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Reference 3: Myronenko, Song, Carreira-Perpinan, Non-rigid point set registration: Coherent Point Drift, NIPS 2007",
+      "sourceQuote": "rigid point set registration: Coherent point drift. NIPS, 2007.",
+      "sourceLocator": "Lin references [19]",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Reference 4: Gao, Kim, Brown, Dual-Homography Warping, CVPR 2011, two-cluster RANSAC instead of a smoothly varying field",
+      "sourceQuote": "Candidate points are first clustered into groups from which two homographies",
+      "sourceLocator": "Gao Fig. 2 caption",
+      "sourceId": "gao2011-dual-homography",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Reference 5: Igarashi, Moscovich, Hughes, As-Rigid-As-Possible Shape Manipulation, ACM TOG 2005, a conceptual ancestor for smooth-field warps",
+      "sourceQuote": "as-possible warping [13] and motion coherence [19]",
+      "sourceLocator": "Lin §1",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Notes: likelihood −Σ_j log( Σ_i g(t'_j − b_i, σ_t) + 2κπσ_t^2 ) + λΨ(A) (Eq. 6); inner E/M loop to convergence; M-step CG + 2λ(ΔA^{k+1})^T = 0",
+      "sourceQuote": "g(t0j − bi , σt ) + 2κπσt2",
+      "sourceLocator": "Eq. (6), Eq. (10)",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Notes: ~8 min for 1200 SIFT features in MATLAB",
+      "sourceQuote": "1200 SIFT features in 8 minutes.",
+      "sourceLocator": "§3 Implementation",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Notes: stated limitation (§6) 'violation of affine coherence at depth boundaries'",
+      "sourceQuote": "itation is the violation of affine coherence at depth bound-",
+      "sourceLocator": "§6 Conclusion",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Summary: SVA is the contemporary affine-model competitor to APAP's per-cell projective grid",
+      "sourceQuote": "for image stitching [9]. The basis of their idea is the point-",
+      "sourceLocator": "APAP §1.1",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "relation compared_with apap-image-stitching (confidence high); caution: 'APAP is more accurate and faster on APAP's benchmark; SVA also estimates correspondences jointly from unmatched features.'",
+      "sourceQuote": "APAP consistently outperformed the others",
+      "sourceLocator": "APAP §4 (Table 1, run time); Lin §2 ('two sets of unmatched SIFT feature points')",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c005",
+      "claim": "Tikhonov-style penalty: spatially correlated deviations (high G) are inexpensive; high-frequency deviations are heavily penalised",
+      "sourceQuote": "where v 0 (ω) denotes the fourier transform of the contin-",
+      "sourceLocator": "§2, Eq. (4), PDF p.4",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true,
+      "note": "Eq. (4) integrates |v'(ω)|^2 / g'(ω) with g' the Fourier transform of a Gaussian, which decays at high frequency, so high-frequency content of the deviation field is penalised heavily. The interpretation is correct; the label 'Tikhonov-style' is the page's own."
+    },
+    {
+      "id": "c012",
+      "claim": "The schedule gives ≈ 75 outer iterations",
+      "sourceQuote": "factor of 0.97, until σt = 0.1",
+      "sourceLocator": "§3 Implementation",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true,
+      "note": "ln(0.1)/ln(0.97) = −2.3026/−0.03046 = 75.6, so about 76 annealing levels. '≈ 75' is correct."
+    },
+    {
+      "id": "c033",
+      "claim": "APAP solves a separate 2N×9 SVD per cell, each O(N), closed-form, no iteration",
+      "sourceQuote": "O(4nm2 + 8m3 ) even if we just compute the right singular",
+      "sourceLocator": "APAP §3 'Updating weighted SVDs'",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true,
+      "note": "With n = 2N and m = 9, O(4nm^2 + 8m^3) = O(N) per cell. W*A is 2N×9 (Eq. 9-10) and the solution is the least significant right singular vector, so it is closed-form. Correct."
+    },
+    {
+      "id": "c038",
+      "claim": "Table: local model affine (6 DOF) vs homography (8 DOF, projective)",
+      "sourceQuote": "Parametrised by 3 × 3 homographies, 2D projective warps",
+      "sourceLocator": "APAP §1; Lin Eq. (2) (a_i 6×1)",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true,
+      "note": "A 3×3 homography has 9 entries up to scale, so 8 DOF; Lin's a_i is 6-dimensional. Correct."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "Batch 9: first pass, two fix rounds, final check"
+}

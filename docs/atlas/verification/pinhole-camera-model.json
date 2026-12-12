@@ -1,0 +1,519 @@
+{
+  "slug": "pinhole-camera-model",
+  "kind": "concept",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "de2dd5c68be0da20916343bd228c5955e9d95ca8af85767fc364dc4f1533a5d9",
+  "sources": [
+    {
+      "id": "zhang2000-flexible",
+      "cacheFile": "docs/papers/.cache/zhang2000-flexible.txt",
+      "cacheHash": "35ee089e8ae8ddf1c1fbec3a8a68d1984e58c4ec7e7e683c65b24567a6fc5b2d",
+      "reason": "source_version_mismatch: cache is Microsoft Research technical report MSR-TR-98-71 (last updated 2008); index cites the TPAMI 2000 article. Claims were judged against the TR."
+    },
+    {
+      "id": "zhang2000-flexible",
+      "cacheFile": "docs/papers/.cache/zhang2000-flexible.pdf",
+      "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba",
+      "reason": "source_version_mismatch: cache is Microsoft Research technical report MSR-TR-98-71 (last updated 2008); index cites the TPAMI 2000 article. Claims were judged against the TR."
+    },
+    {
+      "id": "tsai1987-versatile",
+      "cacheFile": "docs/papers/.cache/tsai1987-versatile.txt",
+      "cacheHash": "ddaf6072011c8b22992fd52acc953b742c630bbc4af67f17b989640a3684a515",
+      "reason": "text-empty: scanned PDF with no text layer; Tsai claims were read from PDF pages 5, 6, 8-10 and their quotes cannot be grepped."
+    },
+    {
+      "id": "tsai1987-versatile",
+      "cacheFile": "docs/papers/.cache/tsai1987-versatile.pdf",
+      "cacheHash": "78b0fe6c59cab752dd77b5e61a4d8a57e144243c8fc4b61e1894174deedc55bf",
+      "reason": "text-empty: scanned PDF with no text layer; Tsai claims were read from PDF pages 5, 6, 8-10 and their quotes cannot be grepped."
+    },
+    {
+      "id": "sturm2003-plane-based",
+      "cacheFile": "docs/papers/.cache/sturm2003-plane-based.txt",
+      "cacheHash": "16c3570182c43d12877615e2c000aade1010107688b5d138b94a4d423413f68e"
+    },
+    {
+      "id": "sturm2003-plane-based",
+      "cacheFile": "docs/papers/.cache/sturm2003-plane-based.pdf",
+      "cacheHash": "8438bd5abeab4bce6c6248347af6131979e4eb1a5defb536ea03abb37d0ad548"
+    },
+    {
+      "id": "weng1992-camera",
+      "cacheFile": "docs/papers/.cache/weng1992-camera.txt",
+      "cacheHash": "d486c2b2661ecb353b0a002b0e052fc4ac0e138835be078790a0762c60c7e0ad"
+    },
+    {
+      "id": "weng1992-camera",
+      "cacheFile": "docs/papers/.cache/weng1992-camera.pdf",
+      "cacheHash": "bace8c8824076176b38eddb96d54a9426634585704b2bf1915c2138a50d989e0"
+    },
+    {
+      "id": "scaramuzza2006-omni",
+      "cacheFile": "docs/papers/.cache/scaramuzza2006-omni.txt",
+      "cacheHash": "5e6262f8857c3608499ab91a51fecd440f3b2424c08ee3126185dc822c8cea04"
+    },
+    {
+      "id": "scaramuzza2006-omni",
+      "cacheFile": "docs/papers/.cache/scaramuzza2006-omni.pdf",
+      "cacheHash": "f2b638b14d253934212b5b8b227982427b20098e2d23acda5eb69b97df77e90c"
+    },
+    {
+      "id": "lepetit2009-epnp",
+      "cacheFile": "docs/papers/.cache/lepetit2009-epnp.txt",
+      "cacheHash": "85294a7dc84624268d884a5fe6d2a4bca82865dba92ae43336829cab4570b9e7"
+    },
+    {
+      "id": "lepetit2009-epnp",
+      "cacheFile": "docs/papers/.cache/lepetit2009-epnp.pdf",
+      "cacheHash": "5bdd02357c9a65b9b90566335b7279991ecd23fdd82a2aa37e5ef48638d11d4e"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 36,
+    "derived": 8,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 5
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "The pinhole camera model is the projective map from a 3-D scene point to a 2-D image pixel through a single centre of projection ... No lens optics, aperture, or depth-of-field effects are modelled",
+      "sourceQuote": "The first model is a pinhole camera model that neglects",
+      "sourceLocator": "Sec. II-A, p. 967",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "m~ ∼ K [R | t] M~ (central projection equation), ∼ equality up to a nonzero scale",
+      "sourceQuote": "where s is an arbitrary scale factor, (R, t), called the extrinsic parameters, is the rotation and trans-",
+      "sourceLocator": "Sec. 2.1, eq. (1)",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "K = [[f_x, γ, c_x],[0, f_y, c_y],[0,0,1]]",
+      "sourceQuote": "with (u0 , v0 ) the coordinates of the principal point, α and β the scale factors in image u and v axes,",
+      "sourceLocator": "Sec. 2.1, matrix A",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "f_x = f/d_x and f_y = f/d_y are the focal lengths in pixels ... Weng et al. (f_u, f_v)",
+      "sourceQuote": "called row focal length and column focal length, respectively.",
+      "sourceLocator": "Sec. II-A, after eq. (4), p. 968",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Zhang writes these (α, β)",
+      "sourceQuote": "with (u0 , v0 ) the coordinates of the principal point, α and β the scale factors in image u and v axes,",
+      "sourceLocator": "Sec. 2.1",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "γ is the skew, non-zero only when the pixel axes are not perpendicular",
+      "sourceQuote": "and γ the parameter describing the skewness of the two image axes.",
+      "sourceLocator": "Sec. 2.1",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Modern digital sensors have γ ≈ 0; the parameter is retained for generality",
+      "sourceQuote": "The skew factor is usually",
+      "sourceLocator": "Sec. 2, Camera Model",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "M_c = R M + t, [R|t] the rigid transform from world to camera frame",
+      "sourceQuote": "where s is an arbitrary scale factor, (R, t), called the extrinsic parameters, is the rotation and trans-",
+      "sourceLocator": "Sec. 2.1",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Zhang uses the Rodrigues 3-vector ... during Levenberg-Marquardt refinement",
+      "sourceQuote": "R is parameterized by a vector of 3 parameters, denoted by r, which is parallel to the rotation axis",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "The extrinsic parameters are per-view: each image of a calibration target yields its own (R_i, t_i)",
+      "sourceQuote": "Once A is known, the extrinsic parameters for each image is readily computed.",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "P = K [R | t]",
+      "sourceQuote": "where s is an arbitrary scale factor, (R, t), called the extrinsic parameters, is the rotation and trans-",
+      "sourceLocator": "Sec. 2.1, eq. (1)",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "x_n = X_c/Z_c, y_n = Y_c/Z_c ... These normalised coordinates are the input to the distortion model",
+      "sourceQuote": "real (distorted) normalized image coordinates.",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "When the calibration target is planar — placed at Z = 0 — the third column of R drops out",
+      "sourceQuote": "Without loss of generality, we assume the model plane is on Z = 0 of the world coordinate system.",
+      "sourceLocator": "Sec. 2.2",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "s m~ = H M~_2D, H = K [r_1 r_2 t], with r_1, r_2 the first two columns of R",
+      "sourceQuote": "As is clear, the 3 × 3 matrix H is defined up to a scale factor.",
+      "sourceLocator": "Sec. 2.2, eq. (2)",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "B = K^{-T}K^{-1} — the image of the absolute conic",
+      "sourceQuote": "describes the image of the absolute conic",
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Because r_1 and r_2 are orthonormal, B satisfies two linear constraints per homography, h_1^T B h_2 = 0 and h_1^T B h_1 − h_2^T B h_2 = 0",
+      "sourceQuote": "Using the knowledge that r1 and r2 are orthonormal, we have",
+      "sourceLocator": "Sec. 2.3, eqs. (3)-(4)",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Stacking two rows per view across n ≥ 3 views yields a homogeneous system whose null vector encodes the five intrinsic parameters",
+      "sourceQuote": "If n ≥ 3, we will have in general a unique solution b defined up to a scale",
+      "sourceLocator": "Sec. 3.1, eq. (9)",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Sturm and Maybank derive the same constraints independently in the form h_1^T ω h_1 − h_2^T ω h_2 = 0, h_1^T ω h_2 = 0 with ω = K^{-T}K^{-1}",
+      "sourceQuote": "where hi is the ith column of H. These are our basic calibration equations.",
+      "sourceLocator": "Sec. 3, eq. (4)",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Real lenses displace the normalised coordinates (x_n, y_n) by radial, decentering, and thin-prism distortion (the last two have both radial and tangential components)",
+      "sourceQuote": "camera assembly and generate both radial and tangential errors",
+      "sourceLocator": "Sec. II-B, p. 968",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "the additive correction is treated separately in camera-distortion-models",
+      "sourceQuote": "distortion can be modeled by addition of the corresponding",
+      "sourceLocator": "Sec. II-B.4, eq. (5)/(14)",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "[Distortion coupling and view diversity] The distortion parameters can couple with the intrinsic and extrinsic parameters and give false minima (Weng et al., Sec. III-A)",
+      "sourceQuote": "The distortion parameter vector d can be coupled",
+      "sourceLocator": "Sec. III-A, considerations a)",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Calibration sets with narrow angular diversity — all views near fronto-parallel — yield a poorly conditioned constraint system",
+      "sourceQuote": "40% of the trials failed because the planes are almost",
+      "sourceLocator": "Sec. 5.1, orientation experiment, Fig. 3",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "in Zhang's simulation, tilting the target about 45° to the image plane gave the best accuracy (the simulation ignores the effect of foreshortening on corner detection)",
+      "sourceQuote": "performance seems to be achieved with an angle around 45",
+      "sourceLocator": "Sec. 5.1, Fig. 3",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "A single view of a planar target gives only 2 independent constraints on the 5-DOF intrinsic matrix",
+      "sourceQuote": "translation), we can only obtain 2 constraints on the intrinsic parameters.",
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "at least 3 views at non-parallel orientations are required for a fully determined system, or 2 with the zero-skew prior",
+      "sourceQuote": "If n = 2, we can impose the skewless constraint γ = 0",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Parallel planes contribute linearly dependent rows regardless of view count — a provable rank deficiency",
+      "sourceQuote": "Proposition 1. If the model plane at the second position is parallel to its first position, then the second",
+      "sourceLocator": "Sec. 4, Proposition 1",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "The DLT system for the calibration homography is poorly conditioned when raw pixel and world coordinates are mixed",
+      "sourceQuote": "are multiplication of both. This makes L poorly conditioned numerically.",
+      "sourceLocator": "Appendix A",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "a simple data normalisation (Zhang, App. A, following Hartley) markedly improves the estimate",
+      "sourceQuote": "obtained by performing a simple data normalization, such as the one proposed in [12], prior to running",
+      "sourceLocator": "Appendix A",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "zhang-planar-calibration — recovers K and per-view (R_i, t_i) from multiple planar views via the IAC linear system derived from H = K[r_1 r_2 t]",
+      "sourceQuote": "Once A is known, the extrinsic parameters for each image is readily computed.",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "tsai-versatile-calibration — recovers K and (R, t) from a coplanar or (when s_x is unknown) non-coplanar set of known 3-D points via the radial alignment constraint",
+      "sourceQuote": "For the basic cases of one or two planes, we gave an exhaustive list of singularities.",
+      "sourceLocator": "Sec. 8 Conclusion; Tables 1-2",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "sturm-plane-based-calibration — derives the same two IAC constraints per homography independently, with an exhaustive singularity catalogue for one- and two-plane configurations",
+      "sourceQuote": "For the basic cases of one or two planes, we gave an exhaustive list of singularities.",
+      "sourceLocator": "Sec. 8 Conclusion; Tables 1-2",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "scaramuzza-omni-calibration — replaces the perspective projection with a polynomial omnidirectional model",
+      "sourceQuote": "proposed the following polynomial form for f",
+      "sourceLocator": "Sec. III, eq. (3)",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "epnp — solves for the extrinsic pose [R | t] given a calibrated camera and n 2D-3D correspondences, assuming the pinhole projection",
+      "sourceQuote": "problem—the estimation of the pose of a calibrated camera",
+      "sourceLocator": "Abstract; eq. (4)",
+      "sourceId": "lepetit2009-epnp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "R. Y. Tsai ... IEEE Journal on Robotics and Automation, 3(4):323–344, 1987",
+      "sourceQuote": "IEEE Journal of Robotics and Automation, 3 (4), pp. 323-344, 1987.",
+      "sourceLocator": "Sturm reference [12]",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "P. F. Sturm, S. J. Maybank ... IEEE CVPR, 1999",
+      "sourceQuote": "IEEE Conference on Computer Vision and Pattern Recognition (CVPR ’99), Jun 1999",
+      "sourceLocator": "HAL cover page",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "J. Weng, P. Cohen, M. Herniou ... IEEE TPAMI, 14(10):965–980, 1992",
+      "sourceQuote": "VOL. 14, NO. 10, OCTOBER 1992",
+      "sourceLocator": "running headers pp. 965-980",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c003",
+      "claim": "Recovering the absolute depth Z from m~ alone is impossible; depth is the information irreversibly discarded by the projection",
+      "sourceQuote": "where s is an arbitrary scale factor",
+      "sourceLocator": "Sec. 2.1, eq. (1)",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true,
+      "note": "Correct: every point on the ray through the centre maps to the same m~ because s is arbitrary."
+    },
+    {
+      "id": "c011",
+      "claim": "K has five degrees of freedom in general, four when zero skew is enforced",
+      "sourceQuote": "and γ the parameter describing the skewness of the two image axes.",
+      "sourceLocator": "Sec. 2.1; Sec. 3.4 'five intrinsic parameters'",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true,
+      "note": "α, β, γ, u0, v0 = 5; fixing γ = 0 leaves 4. Correct."
+    },
+    {
+      "id": "c015",
+      "claim": "Zhang uses the Rodrigues 3-vector, a minimal, unconstrained parameterisation of the rotation",
+      "sourceQuote": "R is parameterized by a vector of 3 parameters, denoted by r, which is parallel to the rotation axis",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true,
+      "note": "Rationale replaced. A 3-vector for a 3-DOF SO(3) is minimal, and the axis-angle vector carries no side constraint, so 'minimal, unconstrained' follows from Zhang's description. Correct."
+    },
+    {
+      "id": "c018",
+      "claim": "u = f_x (ρ_1^T M + t_x)/(ρ_3^T M + t_z) + γ (ρ_2^T M + t_y)/(ρ_3^T M + t_z) + c_x, v = f_y (ρ_2^T M + t_y)/(ρ_3^T M + t_z) + c_y, ρ_i^T the i-th row of R (distinct from the columns r_i); u = f_x x_n + γ y_n + c_x, v = f_y y_n + c_y",
+      "sourceQuote": "ŭ = u0 + αx̆ + γ y̆",
+      "sourceLocator": "Sec. 3.3, line before eq. (11)",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true,
+      "note": "Re-derived: [R|t]M~ = (X_c, Y_c, Z_c) with X_c = ρ_1^T M + t_x etc.; K times this = (f_x X_c + γ Y_c + c_x Z_c, f_y Y_c + c_y Z_c, Z_c); dividing by Z_c gives both displayed forms exactly. Matches Zhang's ŭ = u0 + αx̆ + γy̆. Notation now consistent: ρ_i (rows) only in this section; r_1, r_2 (columns) in the homography section and the Zhang bullet, 'third column of R' in line 64."
+    },
+    {
+      "id": "c028",
+      "claim": "The third component of P M~ is the scene depth Z_c ... Z_c → 0 makes the projection undefined; Z_c < 0 (behind the camera) yields a non-physical image point",
+      "sourceQuote": "where s is an arbitrary scale factor",
+      "sourceLocator": "Sec. 2.1, eq. (1)",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true,
+      "note": "Third row of K is [0 0 1], so the third component of K[R|t]M~ is r_3^T M + t_z = Z_c; division by Z_c → 0 is undefined, Z_c < 0 projects but is behind the centre. Correct."
+    },
+    {
+      "id": "c032",
+      "claim": "Focal lengths are expressed in pixels, whereas the physical focal length and pixel pitches carry metric units",
+      "sourceQuote": "called row focal length and column focal length, respectively.",
+      "sourceLocator": "Sec. II-A, p. 968",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true,
+      "note": "f_x = f/d_x is a metric length over metric-per-pixel pitch, i.e. pixels; Weng's f_u = s_u f likewise. Correct; Jacobian remark and 'dimensionless' removed."
+    },
+    {
+      "id": "c033",
+      "claim": "γ ≈ 0 drives the IAC entry B_12 ≈ 0",
+      "sourceQuote": "γ = −B12 α2 β/λ",
+      "sourceLocator": "Appendix B; eq. (5)",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true,
+      "note": "From eq. (5), B12 = −γ/(α²β), so γ ≈ 0 ⇒ B12 ≈ 0. Correct."
+    },
+    {
+      "id": "c040",
+      "claim": "The pinhole camera model is the shared projection foundation of most calibration and pose-estimation algorithms in the atlas",
+      "sourceQuote": "proposed the following polynomial form for f",
+      "sourceLocator": "Sec. III",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true,
+      "note": "'most' is consistent with the Scaramuzza exception (omnidirectional polynomial model)."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c007",
+      "claim": "Tsai fixes [the principal point] at the image centre",
+      "location": "## Intrinsic matrix, bullet 2",
+      "verdict": "unverifiable",
+      "category": "attribution",
+      "sourceQuote": "We simply take the apparent center of the computer image frame buffer to be the center.",
+      "sourceLocator": "Sec. II-F, 'Issues concerning image origin', p. 330 (PDF p. 8)",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": false,
+      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Read from the PDF page (cache text-empty), so the quote cannot be grepped; expect downgrade to unverifiable. Weng also states Tsai [13] treats the principal point as known.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c008",
+      "claim": "[Tsai] instead calibrates a scale factor s_x to absorb CCD scanning uncertainty",
+      "location": "## Intrinsic matrix, bullet 2",
+      "verdict": "unverifiable",
+      "category": "attribution",
+      "sourceQuote": "an additional uncertainty parameter has to be introduced",
+      "sourceLocator": "Sec. II-B Step 4, p. 328 (PDF p. 6)",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": false,
+      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Tsai: s_x accommodates hardware timing mismatch / TV scanning imprecision. PDF-page quote; expect downgrade to unverifiable.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c013",
+      "claim": "Tsai describes the rotation as yaw, pitch and roll but solves for the entries of R directly",
+      "location": "## Extrinsic transform",
+      "verdict": "unverifiable",
+      "category": "attribution",
+      "sourceQuote": "be it defined as three separate rotations—yaw, pitch, and roll—around an axis passing through the origin",
+      "sourceLocator": "Sec. II-B Step 1, p. 327; Sec. II-F eq. (14a), p. 331 (PDF pp. 5, 9)",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": false,
+      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Tsai mentions yaw/pitch/roll when defining R and computes r1..r9 directly (eqs. 10-14). PDF-page quote (text-empty cache); expect downgrade to unverifiable.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c043",
+      "claim": "[Tsai is] parameterising K by effective focal length and scale factor s_x",
+      "location": "# Where it appears, Tsai bullet",
+      "verdict": "unverifiable",
+      "category": "attribution",
+      "sourceQuote": "The parameter to be calibrated is the effective focal length f.",
+      "sourceLocator": "Sec. II-B Step 2, p. 327 (PDF p. 5)",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": false,
+      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Plus s_x (Step 4). PDF-page quote; expect downgrade to unverifiable.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c048",
+      "claim": "Z. Zhang ... IEEE TPAMI, 22(11):1330–1334, 2000",
+      "location": "# References, 1",
+      "verdict": "unverifiable",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": null,
+      "note": "Cache is the MSR-TR-98-71 technical report; the TPAMI volume/pages cannot be checked against it.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "Batch 9: first pass, two fix rounds, final check"
+}

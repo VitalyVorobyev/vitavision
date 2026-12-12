@@ -908,7 +908,7 @@ export const contentGraph: ContentGraph = {
       "slug": "camera-distortion-models",
       "type": "concept",
       "title": "Camera Distortion Models",
-      "summary": "Mathematical models for departures from the ideal pinhole projection — radial barrel/pincushion, tangential decentering, thin-prism — and the historical lineage from Brown's photogrammetric polynomial through Tsai's one-term radial, Weng's full Brown-Conrady, and Zhang's two-term planar formulation.",
+      "summary": "Mathematical models for departures from the ideal pinhole projection — radial barrel/pincushion, tangential decentering, thin-prism — and the historical lineage from Brown's photogrammetric polynomial through Tsai's one-term radial, Weng's radial + decentering + thin-prism model, and Zhang's two-term planar formulation.",
       "path": "/atlas/camera-distortion-models",
       "draft": false
     },
@@ -940,7 +940,7 @@ export const contentGraph: ContentGraph = {
       "slug": "dlt-normalisation",
       "type": "concept",
       "title": "DLT Normalisation",
-      "summary": "A two-line similarity transform — translate the point centroid to the origin, isotropically scale so the average distance is √2 — that conditions the design matrix of any DLT-based estimator (homography, fundamental matrix, projective camera, Moving DLT) by ~10⁸, and is the difference between unusable and reliable linear solutions.",
+      "summary": "A two-line similarity transform — translate the point centroid to the origin, isotropically scale so the average distance is √2 — that conditions the design matrix of any DLT-based estimator (homography, fundamental matrix, Moving DLT) — by ~10⁸ in Hartley's F-matrix experiment — and is the difference between unusable and reliable linear solutions.",
       "path": "/atlas/dlt-normalisation",
       "draft": false
     },
@@ -956,7 +956,7 @@ export const contentGraph: ContentGraph = {
       "slug": "epipolar-geometry",
       "type": "concept",
       "title": "Epipolar Geometry",
-      "summary": "The intrinsic projective geometry of two views of a scene, encoding the constraint that a point visible in one image must lie on a specific line in the other image determined entirely by the camera positions.",
+      "summary": "The intrinsic projective geometry of two views of a scene, encoding the constraint that a point visible in one image must lie on a specific line in the other image determined entirely by the two cameras (intrinsics and relative pose), independent of the scene structure.",
       "path": "/atlas/epipolar-geometry",
       "draft": false
     },
@@ -1178,7 +1178,15 @@ export const contentGraph: ContentGraph = {
         "spatially-varying-image-stitching"
       ],
       "failureModes": [],
-      "relations": []
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "lin-sva-stitching",
+          "confidence": "high",
+          "caution": "APAP is more accurate and faster on APAP's benchmark; SVA also estimates correspondences jointly from unmatched features.",
+          "mirrored": true
+        }
+      ]
     },
     "black-anandan-robust-flow": {
       "prerequisites": [
@@ -1663,10 +1671,10 @@ export const contentGraph: ContentGraph = {
       "failureModes": [],
       "relations": [
         {
-          "type": "generalized_by",
+          "type": "compared_with",
           "target": "apap-image-stitching",
-          "confidence": "medium",
-          "caution": "Affine deviation field remains a useful baseline; APAP's projective per-cell grid is more general but not strictly necessary for moderate-parallax planar-scene panoramas."
+          "confidence": "high",
+          "caution": "APAP is more accurate and faster on APAP's benchmark; SVA also estimates correspondences jointly from unmatched features."
         }
       ]
     },
@@ -3893,11 +3901,6 @@ export const contentGraph: ContentGraph = {
           "slug": "gao-dual-homography-stitching",
           "confidence": "high",
           "caution": "APAP's continuous grid of per-cell homographies subsumes the two-plane parametrisation; the two methods are not peer practitioner choices."
-        },
-        {
-          "slug": "lin-sva-stitching",
-          "confidence": "medium",
-          "caution": "Affine deviation field remains a useful baseline; APAP's projective per-cell grid is more general but not strictly necessary for moderate-parallax planar-scene panoramas."
         }
       ],
       "extending": [],

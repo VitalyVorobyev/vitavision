@@ -1,0 +1,444 @@
+{
+  "slug": "convolution",
+  "kind": "concept",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "00e863dab67ca5b4f30991ec83e3e38c8b4b651b13bd9dbd4878ef5979064c17",
+  "sources": [
+    {
+      "id": "canny1986-edge",
+      "cacheFile": "docs/papers/.cache/canny1986-edge.txt",
+      "cacheHash": "265b7075e92a59967705a22f6b1009ac2939f1b036149bdb124c0e989ffad900"
+    },
+    {
+      "id": "canny1986-edge",
+      "cacheFile": "docs/papers/.cache/canny1986-edge.pdf",
+      "cacheHash": "2464c59390109588c4e505d66be833395290254d6e922e7a926912c88cb21c90"
+    },
+    {
+      "id": "krizhevsky2012-alexnet",
+      "cacheFile": "docs/papers/.cache/krizhevsky2012-alexnet.txt",
+      "cacheHash": "2613bf983213acde6724396d8df9fd60bedbfd8064e2d8a1b54a1f0341ae8bf0"
+    },
+    {
+      "id": "krizhevsky2012-alexnet",
+      "cacheFile": "docs/papers/.cache/krizhevsky2012-alexnet.pdf",
+      "cacheHash": "90137160c57217953d5f61857e64ca58e85f06e1b13b4f475c918b1b582b9771"
+    },
+    {
+      "id": "simonyan2014-vgg",
+      "cacheFile": "docs/papers/.cache/simonyan2014-vgg.txt",
+      "cacheHash": "95308db2a3c2bd52d132f36d5c213c1519555a4f7f8709ee82004e602ddef132"
+    },
+    {
+      "id": "simonyan2014-vgg",
+      "cacheFile": "docs/papers/.cache/simonyan2014-vgg.html",
+      "cacheHash": "07218bf9de78cd51bd9410dcd7de4e4f72a5ed7e0836172e0ac735df81005df1"
+    },
+    {
+      "id": "simonyan2014-vgg",
+      "cacheFile": "docs/papers/.cache/simonyan2014-vgg.pdf",
+      "cacheHash": "83728f9efc21081792902b4c17a4657022d1e4a92ec81655c2427f4ef0755e50"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 21,
+    "derived": 10,
+    "mismatch": 0,
+    "not-in-source": 8,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c006",
+      "claim": "G_sigma(x, y) = exp(-(x^2 + y^2)/(2 sigma^2))",
+      "sourceQuote": "Gaussian G in some direction n, i.e.,",
+      "sourceLocator": "p. 691, equation preceding (45) (confirmed on PDF page 13: G = exp(-(x^2+y^2)/(2 sigma^2)))",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "[The Gaussian] is separable, G_sigma(x, y) = G^(1)(x) G^(1)(y). The Canny edge detector exploits this: its 2-D Gaussian convolution decomposes into two 1-D passes.",
+      "sourceQuote": "n-dimensional Gaussian is highly efficient because the",
+      "sourceLocator": "p. 691, right column",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Convolving an image with G_sigma produces a smoothed image that attenuates high-frequency noise while preserving low-frequency structure; the scale sigma controls the smoothing extent.",
+      "sourceQuote": "has very low bandwidth for a given spatial width",
+      "sourceLocator": "p. 691, right column",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Because convolution commutes with differentiation, the smoothed gradient satisfies I * d_x G_sigma = d_x(I * G_sigma).",
+      "sourceQuote": "Because of the associativity of convolution, we can first",
+      "sourceLocator": "p. 691, eq. (48) |G_n * I| = |grad(G * I)| and following paragraph",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "G'(x) = -(x/sigma^2) exp(-x^2/(2 sigma^2))",
+      "sourceQuote": "The impulse response of the first derivative filter is",
+      "sourceLocator": "Sec. V, eq. (42), p. 687 (confirmed on PDF page 9)",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Canny's variational analysis yields a numerically optimised step-edge operator under three criteria ...; the first derivative of a Gaussian ... approximates it closely (about 20% worse in the detection-localisation product, about 10% in the multiple-response measure)",
+      "sourceQuote": "worse than the optimal operator by about",
+      "sourceLocator": "Sec. V, p. 688, after eq. (44); filter 6 / Fig. 6",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "three criteria (good detection, good localisation, a single response per edge)",
+      "sourceQuote": "Good localization. The points marked as edge points",
+      "sourceLocator": "Sec. II, p. 680 (criteria 1-3: good detection, good localization, only one response to a single edge)",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "In a convolutional neural network the kernel is not fixed analytically but learned from data by gradient descent.",
+      "sourceQuote": "We trained our models using stochastic gradient descent",
+      "sourceLocator": "Sec. 5 (Details of learning)",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Each layer applies a bank of kernels of size k x k x C_in to a C_in-channel input, producing C_out output maps.",
+      "sourceQuote": "The first convolutional layer filters the 224 × 224 × 3 input image with 96 kernels of size 11 × 11 × 3",
+      "sourceLocator": "Sec. 3.5 (Overall architecture)",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "AlexNet uses 11 x 11 first-layer kernels with stride 4, then 5 x 5 and 3 x 3",
+      "sourceQuote": "with a stride of 4 pixels",
+      "sourceLocator": "Sec. 3.5; second layer 5 x 5 x 48, layers 3-5 3 x 3",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "VGG replaced large first-layer kernels with stacks of 3 x 3 convolutions",
+      "sourceQuote": "we use very small 3 × 3 receptive fields throughout the whole net",
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "two stacked 3 x 3 layers cover a 5 x 5 receptive field, three cover 7 x 7",
+      "sourceQuote": "3 × 3 conv. layers (without spatial pooling in between) has an effective receptive field of 5 × 5; three",
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "at parameter cost 27C^2 versus 49C^2 for one 7 x 7 layer",
+      "sourceQuote": "weights; at the same time, a single 7 × 7 conv. layer would require",
+      "sourceLocator": "Sec. 2.3 (27C^2 and 49C^2 confirmed in .html LaTeX)",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "canny-edge-detector — smoothing by G_sigma and gradient computation by d_x G_sigma, d_y G_sigma are both convolutions",
+      "sourceQuote": "where * denotes convolution. This turns out to be a very",
+      "sourceLocator": "p. 691, eq. (46)",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "the first derivative of a Gaussian is a close, cheap approximation to the step-edge operator Canny derives by variational analysis.",
+      "sourceQuote": "approximated this filter using the first derivative of a",
+      "sourceLocator": "Sec. V, pp. 687-688, eq. (44)",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "AlexNet showed that a large, deep learned-convolution network trained on ImageNet outperforms prior approaches",
+      "sourceQuote": "considerably better than the previous state-of-the-art",
+      "sourceLocator": "Abstract",
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "VGG showed that stacked 3 x 3 kernels dominate larger single kernels.",
+      "sourceQuote": "which confirms that a deep net with small filters outperforms a shallow net",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "J. Canny. A Computational Approach to Edge Detection. IEEE TPAMI, 8(6):679–698, 1986.",
+      "sourceQuote": "IEEE TRANSACTIONS ON PATTERN ANALYSIS AND MACHINE INTELLIGENCE, VOL. PAMI-8, NO. 6, NOVEMBER 1986",
+      "sourceLocator": "page headers pp. 679 and 698",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "K. Simonyan, A. Zisserman. Very Deep Convolutional Networks for Large-Scale Image Recognition. ICLR, 2015.",
+      "sourceQuote": "Published as a conference paper at ICLR 2015",
+      "sourceLocator": "page header",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "[the first derivative of a Gaussian] is used in practice because it is much cheaper to compute in two dimensions.",
+      "sourceQuote": "computed with much less effort in two dimensions",
+      "sourceLocator": "Sec. V, p. 688",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Canny (p. 691) notes that an abruptly truncated window gives a non-smooth output",
+      "sourceQuote": "the filtered image will not be smooth because",
+      "sourceLocator": "p. 691, right column",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c001",
+      "claim": "The linear, shift-invariant operation that produces each output pixel as a kernel-weighted sum of input pixels in a local neighbourhood.",
+      "sourceQuote": "form at every point in the output a weighted sum of some",
+      "sourceLocator": "p. 691, right column (two-dimensional operator discussion)",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true,
+      "note": "Canny states that applying a linear operator forms a weighted sum of input values at every output point; the shift-invariant, local-kernel framing is the standard textbook definition and is correct."
+    },
+    {
+      "id": "c002",
+      "claim": "(I * h)(x, y) = \\sum_u \\sum_v I(x - u, y - v) h(u, v)",
+      "sourceQuote": "We convolve this with a filter whose impulse response",
+      "sourceLocator": "p. 680, Sec. II; eq. (1) on p. 681",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true,
+      "note": "Standard discrete 2-D convolution; consistent with the index reversal in Canny's eq. (1), H_G = \\int G(-x) f(x) dx. Correct."
+    },
+    {
+      "id": "c003",
+      "claim": "Every linear, shift-invariant filter is exactly characterised by its kernel via this operation. / Every filter satisfying both properties is representable as convolution with some kernel h — there are no other linear shift-invariant filters.",
+      "sourceQuote": "apply a linear operator to a two-dimensional image, we",
+      "sourceLocator": "p. 691, right column",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true,
+      "note": "Textbook LSI-system theorem (the impulse response characterises the filter). Correct; no cited source states the theorem itself, only that a linear operator forms weighted sums of inputs."
+    },
+    {
+      "id": "c004",
+      "claim": "The index reversal I(x-u, y-v) — rather than I(x+u, y+v) — is the defining difference between convolution and cross-correlation. For a symmetric kernel the two operations coincide.",
+      "sourceQuote": "where the correlation of two real functions is de",
+      "sourceLocator": "p. 689, right column (definition R_ij(tau) = \\int g_i(x) g_j(x+tau) dx)",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true,
+      "note": "Canny defines correlation with the + offset, convolution (eq. 1) with the reversed index. Coincidence holds for point-symmetric kernels h(-u,-v) = h(u,v). Correct."
+    },
+    {
+      "id": "c005",
+      "claim": "The 2-D convolution then decomposes into two successive 1-D passes, reducing the per-pixel cost from O(k^2) multiplications to O(2k) for a k x k kernel.",
+      "sourceQuote": "Gaussian is separable into n one-dimensional filters.",
+      "sourceLocator": "p. 691, right column",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true,
+      "note": "Check: a k x k kernel needs k^2 multiplies per pixel; two 1-D passes need k + k = 2k. Correct."
+    },
+    {
+      "id": "c019",
+      "claim": "Weight sharing — the same kernel at every spatial position — cuts the parameter count to O(k^2 C_in C_out)",
+      "sourceQuote": "the stack is parametrised by",
+      "sourceLocator": "Sec. 2.3 (3 * 3^2 C^2 = 27C^2 for three C-channel 3x3 layers)",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true,
+      "note": "Check: one layer has k*k*C_in weights per output map times C_out maps = k^2 C_in C_out; VGG's 3^2 C^2 per layer is the special case C_in = C_out = C. Correct. AlexNet also states CNNs have 'much fewer connections and parameters'."
+    },
+    {
+      "id": "c026",
+      "claim": "smoothing kernels should sum to 1, derivative kernels to 0 (antisymmetric). A non-zero-sum derivative kernel introduces a DC offset in the gradient map.",
+      "sourceQuote": "is it should have zero output to constant input.",
+      "sourceLocator": "Sec. III, p. 684 (zero dc component constraint); antisymmetry f(-x) = -f(x), p. 686",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true,
+      "note": "Canny requires zero DC response for detection operators and makes the step operator antisymmetric (which implies zero sum). Sum-to-1 for smoothing kernels is textbook and correct (preserves mean brightness)."
+    },
+    {
+      "id": "c028",
+      "claim": "A k x k kernel over an 8-bit image accumulates up to 255 sum|h|, which is k^2 x 255 for unit-magnitude weights; the accumulator must be wide enough for this bound.",
+      "sourceQuote": "form at every point in the output a weighted sum of some",
+      "sourceLocator": "p. 691, right column",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true,
+      "note": "Check: with 0 <= I <= 255, |sum I h| <= sum |I||h| <= 255 sum|h|; for |h| = 1 everywhere this is k^2 x 255. Correct and conservative (tight range is [255*sum(h<0), 255*sum(h>0)], magnitude <= 255*max(sum h+, sum|h-|)). For kernels with negative weights the accumulator must also be signed, which the page does not say; minor."
+    },
+    {
+      "id": "c031",
+      "claim": "Cross-correlation equals convolution with the flipped kernel h(-u,-v).",
+      "sourceQuote": "where the correlation of two real functions is de",
+      "sourceLocator": "p. 689, right column",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true,
+      "note": "Fixed (round 2). Identity correct: sum_{u,v} I(x+u,y+v) h(u,v) = sum_{u,v} I(x-u,y-v) h(-u,-v), i.e. convolution with h(-u,-v); Canny defines correlation with the + offset."
+    },
+    {
+      "id": "c032",
+      "claim": "applying cross-correlation where convolution is intended flips the sign of an antisymmetric kernel such as a derivative-of-Gaussian",
+      "sourceQuote": "f(-x) = -f(x). The four boundary conditions enable us",
+      "sourceLocator": "Sec. IV, p. 686",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true,
+      "note": "Fixed ('antisymmetric'). Check: for h(-u) = -h(u), correlation = convolution with -h. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c013",
+      "claim": "Convolution is undefined within floor(k/2) pixels of the image border for an odd width-k kernel.",
+      "location": "## Boundary handling, line 55",
+      "verdict": "not-in-source",
+      "category": "derivation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Correct arithmetic for an odd width-k kernel; no cited source discusses image borders. Acceptable as uncited textbook material.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c014",
+      "claim": "Common implementation conventions (not from the cited papers) are zero padding, which sets exterior pixels to zero; replicate padding, which repeats border pixels; and reflect padding, which mirrors the image at the boundary.",
+      "location": "## Boundary handling, line 55",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Not in any cited source, but now explicitly labelled as implementation convention and reduced to correct definitions; the overstated reflect-padding claim is gone.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c015",
+      "claim": "By the convolution theorem, spatial-domain convolution equals pointwise multiplication in the frequency domain, F{I * h} = F{I} . F{h}.",
+      "location": "## Convolution theorem and FFT evaluation, line 59",
+      "verdict": "not-in-source",
+      "category": "equation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Textbook-correct, but no cited source states it. The fixer removed the uncached Gonzalez & Woods and Szeliski references; they were never registered sources, so no verified claim lost support, but this theorem (and the LSI characterisation, c003) now rests on no listed reference.",
+      "proposedFix": "Optional: register a textbook (e.g. Szeliski 2022) in docs/papers/index.yaml and cite it for the convolution theorem.",
+      "resolution": null
+    },
+    {
+      "id": "c016",
+      "claim": "Direct spatial convolution costs O(N k^2) for an N-pixel image and a k x k kernel.",
+      "location": "## Convolution theorem and FFT evaluation, line 59",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Correct arithmetic (k^2 multiply-adds per output pixel); not stated in a cited source. The FFT-cost sentence was removed: O(N log N) FFT convolution is true (with zero-padding against circular wrap) but was uncited; removal is acceptable.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c027",
+      "claim": "a common implementation convention (not from the cited papers) retains +/-3 sigma, giving a width of 2 ceil(3 sigma) + 1 ... the truncated kernel must be renormalised.",
+      "location": "# Numerical Concerns, Gaussian truncation, line 69",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Labelled as convention; ceil now correctly retains +/-3 sigma (sigma = 1.5: width 2*5+1 = 11, half-width 5 >= 4.5). Renormalisation is correct textbook practice. The unsupported +/-2 sigma ringing claim was removed.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c029",
+      "claim": "rounding the intermediate to a narrow integer type introduces quantisation error that the second pass inherits.",
+      "location": "# Numerical Concerns, Separable-pass intermediate precision, line 73",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Not in any cited source; plausible and no longer overclaims (old '16-bit ... amplifies; 32-bit float is the safe choice' removed).",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c035",
+      "claim": "image-gradient — every discrete derivative kernel is a convolution kernel",
+      "location": "# Where it appears, image-gradient bullet, line 84",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "True for linear derivative filters; no cited source (image-gradient has no primary source). Kernel names removed.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c036",
+      "claim": "scale-space — the Gaussian scale-space L(x,y;sigma) = I * G_sigma is a family of convolutions with Gaussians of increasing width.",
+      "location": "# Where it appears, scale-space bullet, line 85",
+      "verdict": "not-in-source",
+      "category": "definition",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Correct definition; no cited/related source (scale-space has no primary source). The removed SIFT/SURF clause: the SURF part was wrong (box-filter Hessian, not DoG), but the SIFT part (DoG approximating the scale-normalised Laplacian) was correct and could be restored citing the registered lowe2004-sift.",
+      "proposedFix": "Optional: add 'SIFT approximates the scale-normalised Laplacian by differences of Gaussians' with lowe2004-sift in sources.references.",
+      "resolution": null
+    },
+    {
+      "id": "c041",
+      "claim": "A. Krizhevsky, I. Sutskever, G. E. Hinton. ImageNet Classification with Deep Convolutional Neural Networks. NeurIPS, 2012.",
+      "location": "# References, item 2",
+      "verdict": "unverifiable",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "krizhevsky2012-alexnet",
+      "quoteVerified": null,
+      "note": "Title and authors match the cache; the cached text carries no venue or year. Needs the index entry or proceedings front matter.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "Batch 9: first pass, two fix rounds, final check"
+}

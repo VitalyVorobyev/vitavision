@@ -94,6 +94,10 @@ minimal edits, each traceable to a finding id and its `sourceQuote`:
   same wrong statement, correct the note first (minimal in-place edit of that statement, nothing
   else: see `paper-ingest` Step 0), then the page. A corrected note is re-verified and recorded
   with `bun run atlas:verify write <file> --verifier <opus> --note`; git history keeps the old text.
+- **Then align the whole note.** After the page is fixed, the fixer reads the note end to end and
+  corrects every statement that contradicts a ledger quote or the corrected page (same minimal,
+  in-place rule; statements the ledger does not bear on stay). Notes carried more errors than
+  pages in batches 1-2, and fixing them only where a finding pointed took three rounds.
 - **No new claims.** An edit may only introduce a statement quoted from a source. Never invent
   or paraphrase a citation.
 - `mismatch`: change the page to what `sourceQuote` says. An edit that changes an *explanation*

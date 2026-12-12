@@ -426,6 +426,14 @@ the claim was judged against what the cache actually contains.
 - A claim true in the paper but absent from the page's *listed* sources is
   `not-in-source`, not `match`: never use memory of the paper.
 
+**Relations:** emit exactly one `category: "relation"` item per `relations[]` entry of the page
+(claim text: `relation <type> <target> (confidence <c>)`), judged against this page's sources and
+the target's primary source where cached: does the source position the other method this way
+(peer choice, predecessor, component, generalisation, learned replacement), is the `type` the right
+one under the Atlas rules, is the confidence earned, is the `caution` accurate? Quote the passage
+that settles it; `not-in-source` when no cached source positions the two methods at all. A relation
+is never skipped because it "looks right" (batch 1-2: 22 pages yielded 7 relation items in total).
+
 **Omissions:** list, separately, any assumption, precondition or failure condition
 that a source insists on and whose absence makes the page misleading (e.g. "valid
 only for a planar scene", "requires known principal point"). Not style, not

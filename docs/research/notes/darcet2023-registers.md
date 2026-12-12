@@ -5,6 +5,7 @@ authors: [T. Darcet, M. Oquab, J. Mairal, P. Bojanowski]
 year: 2023
 url: https://arxiv.org/pdf/2309.16588
 created: 2026-08-23
+refreshed: 2026-12-12
 relevant_atlas_pages: [attention-mechanism, vit, dinov2, vggt]
 ---
 
@@ -26,7 +27,7 @@ model families with and without the change (§S2–§S3, ar5iv sections 2–3).
 
 Some patch tokens in large, sufficiently-trained ViTs end up with an output
 norm roughly 10x higher than typical patch tokens (§S1 "Introduction",
-Fig. 3 caption: "average around 2.37% of tokens have norm > 150" for DINOv2
+Fig. 3 caption: "We measure the proportion of tokens with norm larger than 150 at 2.37%." for DINOv2
 ViT-g/14). These "high-norm"/"outlier" tokens are diagnosed, not injected, by
 the following battery of probes: (1) cosine similarity to their 4 spatial
 neighbors right after patch embedding — high, meaning they sit on redundant/
@@ -34,7 +35,7 @@ low-information background patches (§S2.SS1.Px3, Fig. 5a); (2) a linear
 position-prediction probe and a linear pixel-reconstruction probe trained on
 patch embeddings — outlier tokens score far worse than normal tokens on both
 (top-1 position accuracy 22.8 vs 41.7; reconstruction L2 error 25.23 vs
-18.38, Fig. 5b / Table 1 row "normal"/"outlier"), i.e. they have discarded
+18.38, Fig. 5b table, rows "normal"/"outlier"), i.e. they have discarded
 local information; (3) a logistic-regression image-classification probe
 trained on a single randomly-chosen patch token per image — outlier tokens
 score much *higher* than normal tokens (e.g. IN1k top-1 69.0 vs 65.8; still
@@ -55,7 +56,7 @@ mechanism was first proposed as "memory tokens" in Memory Transformers
 contribution is showing the mechanism already emerges spontaneously inside
 plain ViTs, and that giving it an explicit, dedicated outlet removes the
 side effects on patch tokens (§S4.p2, "such tokens allow us not to create but
-to isolate this existing behavior").
+to isolate this existing behavior"). Appendix D confirms the isolation: with registers, the high-norm tokens are entirely contained in the register set (Fig. 15), a register takes over the global-information role (Aircraft probe 71.1 vs 73.3 for the former outlier, Table 4), and normal patches keep their local information (Table 5).
 
 Editorial gloss (not the paper's literal framing, included for the Atlas
 attention-mechanism update): softmax attention normalises to a probability
@@ -63,22 +64,29 @@ distribution over the whole sequence, so every query must place its mass
 *somewhere* even absent a genuinely relevant key; when the image itself
 supplies no natural "nothing to attend to" slot, the model creates one out of
 whichever patches carry the least unique information. Registers make that
-slot explicit and free of side effects on the real patch tokens. `?`
+slot explicit and free of side effects on the real patch tokens.
 (interpretive synthesis — the paper does not discuss softmax normalisation
-explicitly; it frames the mechanism via "recycling redundant tokens", §S2.SS2.p1–p2.)
+anywhere, appendices included (checked); it frames the mechanism via "recycling redundant tokens", §S2.SS2.p1–p2.)
+
+# Claimed contributions
+
+The paper has no numbered contribution list; these are its own claims from the Abstract and §4 (Related Work), quoted from the .html cache.
+
+- C1: "we identify and characterize artifacts in feature maps of both supervised and self-supervised ViT networks" (Abstract)
+- C2: "The artifacts correspond to high-norm tokens appearing during inference primarily in low-informative background areas of images, that are repurposed for internal computations." (Abstract)
+- C3: "We propose a simple yet effective solution based on providing additional tokens to the input sequence of the Vision Transformer to fill that role." (Abstract)
+- C4: "We show that this solution fixes that problem entirely for both supervised and self-supervised models, sets a new state of the art for self-supervised visual models on dense visual prediction tasks, enables object discovery methods with larger models, and most importantly leads to smoother feature maps and attention maps for downstream visual processing." (Abstract; the state-of-the-art claim stays as stated)
+- C5: "our study contributes the following new insight in Sec. 2: the mechanism implemented through memory tokens already appears naturally in Vision Transformers; our study shows that such tokens allow us not to create but to isolate this existing behavior, and thus avoid collateral side-effects." (§4, "Additional tokens in transformers")
 
 # Assumptions
 
 1. The effect is empirically observed in ViTs that are both *large enough*
    and *trained long enough*: for DINOv2 ViT (40-layer, i.e. ViT-g/14),
    outliers only appear in models ViT-Large and larger — Tiny/Small/Base do
-   not exhibit them (Fig. 4c, §S2.SS1.Px2). Hard precondition for the
-   phenomenon to manifest, not for the fix — registers are harmless to add
-   regardless of scale (Table 2).
+   not exhibit them (Fig. 4c, §S2.SS1.Px2). The size threshold is DINOv2-specific: OpenCLIP and DeiT-III already show outliers at ViT-B (§2.2). Registers did not degrade linear-probe results at the ViT-B (DeiT-III, OpenCLIP) and ViT-L (DINOv2) scales tested (Table 2); smaller scales were not tested.
 2. Outliers only appear after roughly one third of DINOv2 pretraining has
    elapsed (Fig. 4b) and differentiate from normal tokens starting around
-   layer 15 of the 40-layer network (Fig. 4a). Soft/gradual onset, not a
-   discrete switch.
+   layer 15 of the 40-layer network (Fig. 4a).
 3. The norm-150 threshold used throughout §S2 to label a token "high-norm" is
    a hand-picked cutoff read off a clearly bimodal norm histogram for the
    specific model studied (DINOv2 ViT-g/14) and "can vary across models"
@@ -93,21 +101,19 @@ explicitly; it frames the mechanism via "recycling redundant tokens", §S2.SS2.p
 5. `N = 4` registers is the setting used in every DeiT-III / OpenCLIP /
    DINOv2 experiment in the paper outside the ablation itself (§S3.SS2.p3,
    final sentence).
+6. All DINOv2 numbers are the authors' re-trained models with antialiased position-embedding interpolation; the official DINOv2 code interpolates 16×16 → 7×7 without antialiasing, which produces a striped outlier-position pattern (Appendix A). Outliers also cluster near the feature-map border, i.e. background in object-centric images (Appendix A).
 
 # Failure regime
 
 - Object discovery (LOST) with registers is *worse*, not better, for
   OpenCLIP specifically (VOC2007 corloc 38.8 → 37.1, VOC2012 44.3 → 42.0,
-  COCO20k 31.0 → 27.9, Table 3) — the paper flags this as an exception
-  requiring separate analysis in an appendix (§S3.SS3.p1, "Appendix C
-  Analysis of LOST performance") which is not itself captured in this note's
-  cached source (out of scope of the cached ar5iv sections read here). `?`
-- Registers remove artifacts entirely (qualitatively, Fig. 7/8) but the paper
+  COCO20k 31.0 → 27.9, Table 3) — the paper calls it "slighty worse" (§3.3) and explains it in Appendix C: LOST on OpenCLIP uses attention values, and the value projection already filters out the outliers even without registers (they appear to live in its null space), so registers have little impact on the LOST score; the null-space phenomenon is left for future work. Note the LOST features differ per backbone (values for DeiT-III/OpenCLIP, keys for DINOv2, with a manual bias added to the gram matrix, §3.3).
+- Registers remove artifacts entirely (qualitatively Fig. 1 and Fig. 8 top; output-norm distributions Fig. 7) but the paper
   explicitly says it could not fully determine *why* different pretraining
   paradigms produce artifacts to different degrees: OpenCLIP and DeiT-III show
   outliers at both B and L sizes (unlike DINOv2's large-model-only onset),
   suggesting the pretraining objective itself, not just scale, plays a role
-  that is not mechanistically explained (§S2.SS2.p3).
+  that is not mechanistically explained (§S2.SS2.p3). Appendix E adds that MAE shows no artifacts, which the authors attribute to its purely local patch loss (no global aggregation objective).
 - DINOv2+reg on LOST/VOC2007 (55.4 corloc) still falls short of the original
   DINO backbone's reported 61.9 corloc (Siméoni et al. 2021) even after the
   fix — registers close most but not all of the gap to DINO-quality
@@ -128,25 +134,19 @@ explicitly; it frames the mechanism via "recycling redundant tokens", §S2.SS2.p
   free win to maximize: the ablation (DINOv2 ViT-L/14, N ∈ {0,1,2,4,8,16},
   Fig. 8) shows qualitative artifact removal saturates at N=1 register, dense
   prediction (ADE20k mIoU, NYUd rmse) has an interior optimum (more registers
-  past that point does not keep helping and can regress), while ImageNet
-  classification accuracy keeps improving monotonically with more registers
-  in the tested range. The paper fixes N=4 as a practical compromise for all
+  past that point does not keep helping and can regress), while ImageNet classification accuracy broadly improves with more registers in the tested range (Fig. 8: roughly flat between 2 and 4). The paper fixes N=4 (no rationale given) for all
   non-ablation experiments (§S3.SS2.p3).
-- No precision/conditioning discussion — this is an architectural, not
-  numerical-method, contribution; no 32/64-bit or scale-normalization
-  concerns are raised in the cached sections.
+- No 32/64-bit precision discussion. Two numerical details are stated: for LOST, "Because the output features may have different conditioning, we manually add a bias to the gram matrix of features" (§3.3); and the official DINOv2 code interpolates position embeddings 16×16 → 7×7 without antialiasing, producing a striped outlier-position pattern, so the paper's DINOv2 results (notably Tables 2a, 3) use antialiased interpolation (Appendix A).
 
 # Applicability
 
-- Use when: training or reviewing large ViT backbones (≥ViT-L scale)
+- Use when: training or reviewing large ViT backbones (≥ViT-L for DINOv2-style training; DeiT-III and OpenCLIP already show artifacts at ViT-B, §2.2)
   intended for dense prediction (segmentation, depth) or for attention-map-
   based interpretability / unsupervised object discovery (LOST-style
-  methods) — registers are a near-zero-cost architectural addition validated
+  methods) — registers are a near-zero-cost architectural addition (Appendix B: negligible parameters, < 2% FLOPs at 4 registers, up to 6% at 16) validated
   across supervised, text-supervised, and self-supervised training regimes
-  (Table 2: no ImageNet/ADE20k/NYUd regression, sometimes a small gain).
-- Don't use when: diagnosing artifacts in small ViT backbones (Tiny/Small/
-  Base) where the paper's own evidence shows the phenomenon does not arise
-  (Fig. 4c) — the fix would be solving a problem that is not present at that
+  (Table 2: small gains or changes within noise; the only drops are OpenCLIP ImageNet 78.2 → 78.1 and DeiT-III NYUd rmse 0.511 → 0.512; the paper reads this as "does not degrade performance").
+- Don't use when: diagnosing artifacts in small DINOv2 backbones (Tiny/Small/ Base), where Fig. 4c shows the phenomenon does not arise (DeiT-III and OpenCLIP do show it at ViT-B, §2.2) — the fix would be solving a problem that is not present at that
   scale; also not validated for grafting registers onto an already-trained
   frozen backbone without joint retraining.
 - Compared against: DINO (Caron et al. 2021) — the one baseline in the
@@ -158,31 +158,34 @@ explicitly; it frames the mechanism via "recycling redundant tokens", §S2.SS2.p
   time and (b) explaining *why* the mechanism is needed in ViTs rather than
   just proposing it as an architectural trick (§S4.p2).
 
+# Stated relations
+
+| target (paper-id or slug) | paper's claim (quote + §) | proposed type | confidence | notes |
+|---|---|---|---|---|
+| dinov2 | "Despite the strong performance on dense tasks, we observed that DINOv2 is surprisingly incompatible with LOST." (§1) | extended_by | medium | Registers are an add-on to the DINOv2 recipe (DINOv2+reg), not a replacement. Authored on the dinov2 page; no registers page exists yet. |
+| vit | "for classification, as [CLS] tokens in BERT and ViT (Dosovitskiy et al. 2021)" (§4); "We add these tokens after the patch embedding layer, with a learnable value, similarly to the [CLS] token." (§2.2) | extended_by | medium | A one-line architectural change to the ViT sequence, applied on top of three training recipes (DeiT-III, OpenCLIP, DINOv2). Add a caution that it is an add-on, not a new architecture. |
+| dino | "This suggests that DINO is, in fact, an exception, while DINOv2 models match the baseline behavior of vision transformers." (§1) | none (diagnostic reference) | high | DINO is the artifact-free baseline used in the figures, not a method relation. |
+| Memory Transformer, Burtsev et al. 2020 (not registered) | "The Memory Transformer (Burtsev et al. 2020), closer to our work, presents a simple approach to improve transformer models using memory tokens added to the token sequence, improving translation performance." (§4); "This mechanism was first proposed in Memory Transformers (Burtsev et al. 2020), improving translation tasks in NLP." (§2.2) | feeds_into | medium | The mechanism is credited to this NLP paper; chronology holds (2020 before 2023). No registered id and no page, so no edge can be authored yet. |
+| Sandler et al. 2022 (not registered) | "Sandler et al. 2022 extend this line to the vision domain for fine-tuning but observe that such tokens do not transfer well across tasks." (§4); "In contrast, we do not perform fine-tuning and employ additional tokens during pretraining to improve the features obtained for all tasks downstream." (§4) | none (contrast, not registered) | medium | Differs in when the tokens are added (pretraining vs fine-tuning), not a build-on. |
+| BERT, ViT [CLS], DETR, Perceiver and similar special tokens | "Different to these works, the tokens we add to the sequence add no information, and their output value is not used for any purpose." (§4) | none (Rule B) | high | Different role for the extra tokens (outputs are discarded); the paper itself separates them from this work. DETR has a page (detr) but no relation is stated. |
+
 # Connections
 
 - Builds on: [dosovitskiy2020-vit, oquab2023-dinov2] — the diagnostic
   analysis in §S2 is performed primarily on DINOv2 ViT-g/14, and the paper's
-  central puzzle is framed as "why does DINOv2 show these artifacts when its
-  predecessor DINO does not" (§S1.p3–p4). `caron2021-dino` (referenced
-  throughout as bib.bib5) is the un-afflicted baseline but is not itself an
-  entry this note's cache confirms is registered in `docs/papers/index.yaml`
-  under that id — verify before citing it as a source id elsewhere. `?`
+  central puzzle is framed as why DINOv2 shows these artifacts when its predecessor DINO does not (paper: "This suggests that DINOv2 behaves differently than DINO.", §1). `caron2021-dino` (referenced
+  throughout as bib.bib5) is the un-afflicted baseline; it is registered in `docs/papers/index.yaml` (ICCV 2021).
 - Enables: downstream — `docs/papers/index.yaml` records this paper's own
   citation edge only as `cites: [dosovitskiy2020-vit, oquab2023-dinov2]`
   (upstream), so no forward "enables" edge is independently verified from the
   index; the Atlas-side consumers identified for this note are the public
   pages `vggt` (uses 4 register tokens per frame, per its own architecture
-  description, and currently cites `oquab2023-dinov2` but not this paper —
-  dangling reference to fix) and `dinov2` (the flagship model exhibiting the
+  description, and cites this paper in `sources.references`) and `dinov2` (the flagship model exhibiting the
   artifact this paper diagnoses).
 - Refutes / supersedes: none. This is an additive architectural fix applied
   on top of existing training recipes (DeiT-III, OpenCLIP, DINOv2), not a
   replacement for any of them.
-- Forward note for future ingestion: DINOv3 is reported (by the vitavision
-  Atlas roadmap, not by this paper — this paper predates DINOv3) to replace
-  or augment register-token handling with "gram anchoring"; that claim is
-  unverified against a DINOv3 source in this note and must be confirmed by a
-  future ingestion pass before being asserted on any public page. `?`
+- Forward note: DINOv3 (`simeoni2025-dinov3`) keeps 4 register tokens (its Table 2; App. A.1: "the best performance is achieved with the incorporation of the register tokens") and adds Gram anchoring for a different defect, the loss of patch-level consistency over long training, which it states "differ[s] from the high-norm patch outliers described in Darcet et al. (2024)" (§4.1). Gram anchoring complements registers; it does not replace them.
 
 # Atlas update plan
 
@@ -191,7 +194,7 @@ Section: attention-in-vision (or equivalent "attention in vision
 transformers" subsection)
 - One paragraph: softmax attention forces every query's attention weights to
   sum to 1 across the sequence, so a query with no genuinely relevant key
-  must still place mass somewhere; Darcet et al. (2023) show that in
+  must still place mass somewhere (editorial gloss, not in the paper); separately, Darcet et al. (2023) show that in
   large, sufficiently-trained ViTs (supervised DeiT-III, text-supervised
   OpenCLIP, self-supervised DINOv2 — but not DINO) this surfaces as a small
   fraction (~2%) of patch tokens developing ~10x-higher output norm on
@@ -201,10 +204,8 @@ transformers" subsection)
   a training-time regularizer: append a handful of extra learnable tokens
   (`[reg]`, 4 is the paper's default) to the input sequence, used exactly
   like `[CLS]` inside the transformer but discarded at output; this removes
-  the artifact entirely, improves dense-prediction linear-probe scores
-  slightly, and substantially improves LOST-style unsupervised
-  object-discovery corloc for DINOv2 and DeiT-III (worse for OpenCLIP,
-  paper flags as an open exception).
+  the artifact entirely, leaves dense-prediction linear-probe scores unchanged or slightly better (Table 2a), and substantially improves LOST-style unsupervised
+  object-discovery corloc for DINOv2 and DeiT-III (slightly worse for OpenCLIP, which Appendix C attributes to LOST using value features in which the outliers are already filtered out).
 - Source id: darcet2023-registers.
 Relations: none — concept-page source; no typed relations (approved plan).
 
@@ -235,10 +236,7 @@ concerns / known limitations, or equivalent)
   object discovery specifically (VOC2007 corloc 35.3 without registers vs
   55.4 with, and still below DINO's reported 61.9) despite DINOv2's strong
   dense-prediction linear-probe numbers being largely unaffected either way.
-- Forward-looking note for the rewrite: DINOv3 is understood (unverified
-  here) to move past register tokens toward "gram anchoring" — flag as `?`
-  and confirm via a dedicated DINOv3 paper ingestion before asserting on the
-  public page.
+- Forward-looking note for the rewrite: DINOv3 (`simeoni2025-dinov3`) keeps 4 register tokens and adds Gram anchoring to fix a different defect (patch-level inconsistency from long training, which it distinguishes from the high-norm outliers, §4.1); do not describe DINOv3 as moving past registers.
 Relations: none — concept-page source; no typed relations (approved plan).
 
 # Provenance
@@ -287,7 +285,7 @@ Relations: none — concept-page source; no typed relations (approved plan).
 - Table 2(a): linear-probe ImageNet/ADE20k mIoU/NYUd rmse with vs without
   registers per model (DeiT-III 84.7/38.9/0.511 → 84.7/39.1/0.512; OpenCLIP
   78.2/26.6/0.702 → 78.1/26.7/0.661; DINOv2 84.3/46.6/0.378 →
-  84.8/47.9/0.366). Table 2(b): OpenCLIP zero-shot IN1k 59.9 → 60.1.
+  84.8/47.9/0.366). Table 2(b): OpenCLIP zero-shot IN1k 59.9 → 60.1. The OpenCLIP rows are the authors' reproduction on Shutterstock data, with lower absolute performance than public OpenCLIP (§3.2).
 - §S3.SS2.p3 ("Number of register tokens"): ablation N ∈ {0,1,2,4,8,16} on
   DINOv2 ViT-L/14 (Fig. 8); "one register is sufficient to remove artefacts,
   using more leads to improved downstream performance" (dense tasks have an
@@ -296,8 +294,7 @@ Relations: none — concept-page source; no typed relations (approved plan).
 - §S3.SS3 ("Object discovery"), Table 3: LOST corloc on VOC2007/VOC2012/
   COCO20k, with vs without registers — DeiT-III 11.7/13.1/10.7 →
   27.1/32.7/25.1; OpenCLIP 38.8/44.3/31.0 → 37.1/42.0/27.9 (regression);
-  DINOv2 35.3/40.2/26.9 → 55.4/60.0/42.0. Text: DINOv2 registers gain "+20.1
-  corloc (55.4 vs 35.3)" on VOC2007, still short of DINO's reported 61.9
+  DINOv2 35.3/40.2/26.9 → 55.4/60.0/42.0. Text: DINOv2 registers gain "an improvement of 20.1 corloc (55.4 versus 35.3)" on VOC2007, still short of DINO's reported 61.9
   (Siméoni et al. 2021).
 - §S3.SS4 ("Qualitative evaluation of registers"), Fig. 9: registers develop
   differentiated, slot-attention-like attention patterns without explicit
@@ -311,11 +308,10 @@ Relations: none — concept-page source; no typed relations (approved plan).
 - §S5 ("Conclusion"): summary restating artifact discovery, norm-outlier
   detection method, redundant-token-recycling interpretation, register fix,
   generality across DeiT-III/OpenCLIP/DINOv2.
-- `docs/papers/index.yaml` entry for `darcet2023-registers` (lines
-  1527–1535): confirms venue ICLR 2024, arXiv 2309.16588,
+- `docs/papers/index.yaml` entry for `darcet2023-registers` (lines 1655–1664): confirms venue ICLR 2024, arXiv 2309.16588,
   `cites: [dosovitskiy2020-vit, oquab2023-dinov2]`.
-- `content/models/vggt.md` line 49: "four register tokens $t^R_i$ ... are
+- `content/models/vggt.md` line 51: "four register tokens $t^R_i$ ... are
   appended (§3.3)" — the dangling-reference site this note's `vggt` update
   plan addresses; frontmatter `sources.references` at time of writing
   (lines 14–17) lists `wang2023-dust3r`, `leroy2024-mast3r`,
-  `oquab2023-dinov2` but not `darcet2023-registers`.
+  `oquab2023-dinov2` but not `darcet2023-registers` (since added).

@@ -1,0 +1,502 @@
+{
+  "slug": "wu-deep-checkerboard-detector",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "076eb933e4112ba036478bbfac06178debd4c1c14bdb614fc982b503ef459dee",
+  "sources": [
+    {
+      "id": "wu2021-highly",
+      "cacheFile": "docs/papers/.cache/wu2021-highly.txt",
+      "cacheHash": "034a949183bab9c107dd8daad856c05f1b43a1e0bda79a7ed17ec9b833aad246"
+    },
+    {
+      "id": "wu2021-highly",
+      "cacheFile": "docs/papers/.cache/wu2021-highly.pdf",
+      "cacheHash": "eb0ca93af0693f8fb3298c36f8bbac07608953c547e8d875c304979fd2c48306"
+    },
+    {
+      "id": "chen2023-ccdn",
+      "cacheFile": "docs/papers/.cache/chen2023-ccdn.txt",
+      "cacheHash": "be67ad776053ec1d9d24eb1a9c3f65491cd028f1cfffc281973970e4f4d5c0bb",
+      "reason": "source_version_mismatch: Index and cache are the arXiv 2302.05097 (2023) posting; Wu-Wan compare against the ICIRA 2018 conference version (LNCS pp. 324-334). The cache does not state that it is identical to the ICIRA paper; CCDN claims (c030, o002) were judged against the arXiv text."
+    },
+    {
+      "id": "chen2023-ccdn",
+      "cacheFile": "docs/papers/.cache/chen2023-ccdn.html",
+      "cacheHash": "840eec2e06a29fe827f9d161da6d986805185942e18bd92d99d6b4948e21126c",
+      "reason": "source_version_mismatch: Index and cache are the arXiv 2302.05097 (2023) posting; Wu-Wan compare against the ICIRA 2018 conference version (LNCS pp. 324-334). The cache does not state that it is identical to the ICIRA paper; CCDN claims (c030, o002) were judged against the arXiv text."
+    },
+    {
+      "id": "chen2023-ccdn",
+      "cacheFile": "docs/papers/.cache/chen2023-ccdn.pdf",
+      "cacheHash": "c8e6ec92afc229cac2f925b2e0b3695f255c92700980964d8eab13a4db20363f",
+      "reason": "source_version_mismatch: Index and cache are the arXiv 2302.05097 (2023) posting; Wu-Wan compare against the ICIRA 2018 conference version (LNCS pp. 324-334). The cache does not state that it is identical to the ICIRA paper; CCDN claims (c030, o002) were judged against the arXiv text."
+    },
+    {
+      "id": "donne2016-mate",
+      "cacheFile": null,
+      "cacheHash": null,
+      "reason": "no cache file present (expected docs/papers/.cache/donne2016-mate.txt, docs/papers/.cache/donne2016-mate.pdf); missing_cache: No .txt/.pdf cached; MATE architecture and training claims cannot be checked against MATE itself."
+    },
+    {
+      "id": "zhang2000-flexible",
+      "cacheFile": "docs/papers/.cache/zhang2000-flexible.txt",
+      "cacheHash": "35ee089e8ae8ddf1c1fbec3a8a68d1984e58c4ec7e7e683c65b24567a6fc5b2d"
+    },
+    {
+      "id": "zhang2000-flexible",
+      "cacheFile": "docs/papers/.cache/zhang2000-flexible.pdf",
+      "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 44,
+    "derived": 5,
+    "mismatch": 0,
+    "not-in-source": 1,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Small CNN that scores every 15×15 grayscale patch for the confidence that its centre is a checkerboard corner",
+      "sourceQuote": "takes 15 × 15 greyscale image as input and output a value which represents",
+      "sourceLocator": "Fig. 3 caption, p. 318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "trained entirely on synthetic images rendered with exact sub-pixel corner ground truth",
+      "sourceQuote": "[8–10] ) that are trained on real datasets with manually annotated corner",
+      "sourceLocator": "Implementation details, p. 318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "converted to detections by a 7×7 non-maximum suppression",
+      "sourceQuote": "we apply a standard 7 × 7 non-",
+      "sourceLocator": "Non-maximum suppression post-processing, p. 318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Imaging model: Eq. (1)-(5) — corner c' = Ph(Rt(c)), c = [m, n, z0], z0 = 6; pixel-centre Eq. (2); Gaussian-weighted resampling Eq. (3)-(4) with sigma = w_p / 6; full pipeline Eq. (5)",
+      "sourceQuote": "point c = [m, n, z0 ], its exact image coordinates are",
+      "sourceLocator": "Eq. (1)-(5), p. 317-318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Network: 64-channel 3x3 conv, 64-channel 3x3 residual block, FC(255), FC(1), sigmoid, leaky ReLU slope 0.1; 15x15 patch; (H-7) x (W-7) confidence map; 7x7 NMS at 0.2.",
+      "sourceQuote": "a 64-channel 3 × 3 residual block, two linear layers which have 255 and",
+      "sourceLocator": "Checkerboard corner detection network, p. 318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Training: 2000 images (1800/100/100), N = 360, batch 16, Adam, L2 loss, cosine annealing 1e-3 to 1e-6. Metrics: CDR and MELE defined on a 3x3 neighbourhood. Benchmarks: Table 1 (MELE 0.024/0.029/0.039/0.057 px at sigma_n 0/2/4/8), Tables 2-4 (synthetic comparisons), Table 6 (MERE) and Table 7 (CDR) on real datasets.",
+      "sourceQuote": "have detected corners located in their 3 × 3 neighbourhoods, then we",
+      "sourceLocator": "Synthetic data results, p. 318; Tables 1-4, 6-7, p. 319",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Input: a 15 × 15 grayscale patch. Output: a scalar confidence that the patch centre is a checkerboard corner.",
+      "sourceQuote": "15 × 15 image patches. The network finally produces a float number",
+      "sourceLocator": "Checkerboard corner detection network, p. 318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Over an H × W image the sliding window yields a confidence map of size (H-7) × (W-7).",
+      "sourceQuote": "over the whole H × W checkerboard image and then get a (H − 7) ×",
+      "sourceLocator": "Checkerboard corner detection network, p. 318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "One 3 × 3 convolution with 64 channels, one 3 × 3 residual block with 64 channels, two linear layers with 255 and 1 nodes, and a sigmoid. Activations are leaky ReLU with slope 0.1.",
+      "sourceQuote": "propose a network consisting of a 64-channel 3 × 3 convolutional layer,",
+      "sourceLocator": "Checkerboard corner detection network, p. 318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Inference applies 7 × 7 non-maximum suppression to the confidence map and sets every surviving pixel above 0.2 to 1.0.",
+      "sourceQuote": "than 0.2, we set it to 1.0. Figure 4 shows the procedure.",
+      "sourceLocator": "Non-maximum suppression post-processing, p. 318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "An ideal analog checkerboard with corners c = [m, n, z_0], m, n ∈ Z, z_0 = 6, is moved by a rigid transform Rt(·) and projected by the pinhole operator Ph(p) = [x/z, y/z, 1]. The exact image corner is c' = Ph(Rt(c)) (Eq. 1).",
+      "sourceQuote": "the z-axis. So Ph(p) = [x/z, y/z, 1]. Thus for any checkerboard corner",
+      "sourceLocator": "Generating synthetic training data, Eq. (1), p. 317",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Pixels are formed by Gaussian-weighted resampling of the analog image with σ = w_p / 6, w_p = 1/N (Eq. 3–4).",
+      "sourceQuote": "a square pixel of size w p × w p in image I3 , where w p = 1/N.",
+      "sourceLocator": "Step v(a), Eq. (3)-(4), p. 317",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "I_2 = Ph(Rt(I_0)), I = Blur(G_i(I_2)) + Noise",
+      "sourceQuote": "I = Blur(Gi(I2 )) + Noise",
+      "sourceLocator": "Eq. (5), p. 318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Black intensities are drawn from [0, 0.3] and white from [0.7, 1].",
+      "sourceQuote": "(black squares) and [0.7, 1] (white squares).",
+      "sourceLocator": "Step i, p. 317",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Blur is a 5 × 5 Gaussian with σ_b ∈ [0, 1.6]; noise is Gaussian with σ_n ∈ [0, 8] (Eq. 5).",
+      "sourceQuote": "ranging from 0 to 1.6 and Gaussian noise with random standard de-",
+      "sourceLocator": "Step vi, p. 318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Dataset: 2,000 synthetic images at N = 360 (about 160 corners each), split 1,800 / 100 / 100 into train, validation and test.",
+      "sourceQuote": "lution N = 360. Among them, 1800 images are used for training, 100",
+      "sourceLocator": "Implementation details, p. 318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Training patches are drawn in four classes of 25% each: centre on a corner, centre adjacent to a corner, centre on a border line, centre in a smooth region.",
+      "sourceQuote": "with each type accounting for 25% of the training dataset.",
+      "sourceLocator": "Implementation details; Fig. 5 caption, p. 318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Objective: L_2 loss. Optimiser: Adam, batch size 16, cosine-annealing learning rate from 10^-3 to 10^-6",
+      "sourceQuote": "During training, we use the batch size of 16, adapt a cosine-annealing",
+      "sourceLocator": "Implementation details, p. 318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "with warm-restart period 10^6 batches, 4 × 10^6 batches in total",
+      "sourceQuote": "warm restart with the period of 1 × 106 batches, we train the network",
+      "sourceLocator": "Implementation details, p. 318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Headline result: mean Euclidean location error (MELE) 0.024 px at σ_n = 0 rising to 0.057 px at σ_n = 8 on the 100-image synthetic test set (16,511 corners)",
+      "sourceQuote": "Ours 0.024 0.029 0.039 0.057",
+      "sourceLocator": "Table 1, p. 319; Synthetic data results, p. 318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "with corner detection rate (CDR) 1.0 at every noise level (Tables 1–4)",
+      "sourceQuote": "cessfully detect all the corners at different noise levels with the lowest",
+      "sourceLocator": "Synthetic data results, p. 318; Tables 2-4, p. 319",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "On the real datasets, mean reprojection error (MERE) is 0.4028 px on Mono (1072×712) and 0.3713 px on GoPro resampled to 400 × 300, with CDR 1.0 on all real datasets (Tables 6–7).",
+      "sourceQuote": "Ours 0.4028 0.3983 0.3806 0.3713",
+      "sourceLocator": "Tables 6-7, p. 319; Real data results, p. 318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "The patch size is fixed at 15×15, chosen for low computational cost.",
+      "sourceQuote": "the slope of 0.1. For low computational cost, we feed the network with",
+      "sourceLocator": "Checkerboard corner detection network, p. 318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "which the paper holds responsible for labelling error in earlier learned detectors (MATE, CCDN and Raza et al.), of which only CCDN is evaluated.",
+      "sourceQuote": "learning-based approach [8–10] typically trains deep networks on real",
+      "sourceLocator": "Introduction, p. 317; Experiments, p. 318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Replaces manually labelled real images, used for training by MATE and CCDN, with a rendered pipeline that yields exact sub-pixel corner positions for every training image.",
+      "sourceQuote": "checkerboard images with manually annotated ground-truth corner lo-",
+      "sourceLocator": "Introduction, p. 317 (refs [8] MATE, [9] CCDN)",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Uses a single 15×15 patch classifier with a residual block, slid with stride 1, where CCDN is a six-layer fully convolutional network that outputs a full-size per-pixel corner-score map.",
+      "sourceQuote": "Fig. 1. An illustration of the architecture of CCDN. It is a fully convolutional network with six",
+      "sourceLocator": "CCDN Fig. 1 caption",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Supplies exact synthetic ground truth so detectors can be compared by location error, using MELE (after CCDN) and CDR (after Ha et al.)",
+      "sourceQuote": "call N1 /N0 corner detection rate (CDR) [5]. Mean Euclidean location er-",
+      "sourceLocator": "Synthetic data results, p. 318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "real data has no ground truth, so only MERE and CDR are available there.",
+      "sourceQuote": "ground truth for real data, we only compute the MERE index, as is done",
+      "sourceLocator": "Real data results, p. 319",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "MELE 0.024 px at σ_n = 0 on the synthetic test set, against 0.044 px for the Matlab calibration toolbox, with competitor outputs rounded to integer pixels for the comparison (Tables 1–2).",
+      "sourceQuote": "Matlab [13] 0.044 0.73 0 0",
+      "sourceLocator": "Table 2, p. 319; Experiments, p. 318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "CDR 1.0 with zero false positives and zero failed detections at σ_n = 8, where the Ha et al. detector falls to CDR 0.7798 with 22 failed detections (Table 4).",
+      "sourceQuote": "Ha et al. [5] 0.068 0.7798 0 22",
+      "sourceLocator": "Table 4, p. 319",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "CDR 1.0 on the Mono and three GoPro datasets, whose resolutions run from 1200×900 down to 400×300 (Tables 6–7).",
+      "sourceQuote": "tion imresize, we resize GoPro to 1200 × 900, 800 × 600 and 400 × 300",
+      "sourceLocator": "Real data results, p. 318; Table 7, p. 319",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "CCDN scores CDR 0 and MERE infinite on every real dataset in the comparison; the paper gives no explanation for this result (Tables 6–7).",
+      "sourceQuote": "CCDN [9] Infinity Infinity Infinity Infinity",
+      "sourceLocator": "Tables 6-7, p. 319",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Its only related remark, that deep detectors trained on real images introduce labelling error, is general and is not tied to this outcome.",
+      "sourceQuote": "learning-based approach [8–10] typically trains deep networks on real",
+      "sourceLocator": "Introduction, p. 317",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Output is integer-pixel; the paper contains no sub-pixel refinement stage, and competitor sub-pixel outputs are rounded before comparison.",
+      "sourceQuote": "tector aims at locating the corners at integer pixel positions. If sub-pixel",
+      "sourceLocator": "Experiments, p. 318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "corners within 7 pixels of the border are excluded from evaluation.",
+      "sourceQuote": "wide do not participate in the experiments. Matlab Camera Toolbox is",
+      "sourceLocator": "Experiments, p. 318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "MATE is cited but not evaluated in any experiment, so no head-to-head result against MATE exists.",
+      "sourceQuote": "Experiments: OpenCV [12], Matlab [13], Ha et al. [5] and CCDN [9]",
+      "sourceLocator": "Experiments, p. 318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "relation compared_with ccdn-checkerboard-detector (confidence medium)",
+      "sourceQuote": "CCDN 0.576 0.907 0.000 0",
+      "sourceLocator": "CCDN Table 2 (GoPro from ROCHADE); Wu-Wan Tables 6-7",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "H. Wu, Y. Wan. A highly accurate and robust deep checkerboard corner detector. Electronics Letters, 2021. DOI 10.1049/ell2.12056",
+      "sourceQuote": "doi: 10.1049/ell2.12056",
+      "sourceLocator": "p. 319",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "arXiv 2302.05097, 2023; first published in Intelligent Robotics and Applications (ICIRA 2018), pp. 324–334, the version Wu and Wan evaluate.",
+      "sourceQuote": "Y., Chen, S. (eds.) Intelligent Robotics and Applications. ICIRA 2018,",
+      "sourceLocator": "Wu-Wan ref [9], p. 320",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "S. Donné, J. De Vylder, B. Goossens, W. Philips. MATE: Machine Learning for Adaptive Calibration Template Detection. Sensors 16(11):1858, 2016.",
+      "sourceQuote": "16(11), 1858 (2016)",
+      "sourceLocator": "CCDN ref [16]",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Z. Zhang. A flexible new technique for camera calibration. IEEE Trans. PAMI 22(11):1330–1334, 2000.",
+      "sourceQuote": "Trans. Pattern Anal. Mach. Intell. 22(11), 1330–1334 (2000)",
+      "sourceLocator": "Wu-Wan ref [14], p. 320",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Fig. 3 of the paper also shows batch normalisation after each convolution.",
+      "sourceQuote": "Fig. 3 Architecture of the proposed corner detection network. The network",
+      "sourceLocator": "Fig. 3, PDF p. 318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "CCDN's own paper reports 0.907% missed corners on the same GoPro dataset at half resolution",
+      "sourceQuote": "CCDN 0.576 0.907 0.000 0",
+      "sourceLocator": "CCDN Table 2; Sec. 3 datasets",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "relation compared_with mate-checkerboard-detector (confidence low)",
+      "sourceQuote": "learning-based approach [8–10] typically trains deep networks on real",
+      "sourceLocator": "Introduction, p. 317; Experiments, p. 318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c011",
+      "claim": "The paper reports no ablation of either constant.",
+      "sourceQuote": "than 0.2, we set it to 1.0. Figure 4 shows the procedure.",
+      "sourceLocator": "Non-maximum suppression post-processing, p. 318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true,
+      "note": "Checked the full paper (4 pages): the 7×7 window and 0.2 threshold are stated once and never varied; Tables 1-7 compare methods only. Correct."
+    },
+    {
+      "id": "c024",
+      "claim": "Parameter count, FLOPs and inference memory are not reported by the paper.",
+      "sourceQuote": "relatively simple and fast. After being trained by the synthetic dataset,",
+      "sourceLocator": "Conclusion, p. 319",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true,
+      "note": "Full paper read: no parameter count, FLOP, memory or timing figure anywhere; only qualitative 'simple and fast'. Correct."
+    },
+    {
+      "id": "c026",
+      "claim": "No implementation is cited. The paper links no code",
+      "sourceQuote": "doi: 10.1049/ell2.12056",
+      "sourceLocator": "full text, p. 317-320",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true,
+      "note": "Full paper and reference list read: no repository, URL or code-availability statement for the detector (the only URL is the Bouguet toolbox, ref 13). Correct."
+    },
+    {
+      "id": "c036",
+      "claim": "The synthetic test set comes from the same generator as the training set, so the synthetic results are in-distribution for this method only.",
+      "sourceQuote": "lution N = 360. Among them, 1800 images are used for training, 100",
+      "sourceLocator": "Implementation details; Synthetic data results, p. 318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true,
+      "note": "The 100 test images are a split of the same 2000 generated images ('The dataset for testing has 100 360 × 360 im-ages'), so the inference is correct."
+    },
+    {
+      "id": "c040",
+      "claim": "The image model is a pinhole projection without lens distortion",
+      "sourceQuote": "I2 = Ph(Rt(I0 ))",
+      "sourceLocator": "Eq. (1), (5), p. 317-318",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true,
+      "note": "The pipeline is Rt, Ph, Gi, Blur, Noise; no distortion operator appears. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c027",
+      "claim": "and no public repository for it was found. / No public implementation of the paper was found by repository search",
+      "location": "Implementations; Limitations bullet 1",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "wu2021-highly",
+      "quoteVerified": null,
+      "note": "A repository-search outcome; the paper does not state that no code exists, and no cached source covers it. Needs an external search record.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "absence of a public implementation: repository searches found none; cannot be proven from the paper",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "c050",
+      "claim": "so the zero is specific to Wu and Wan's run of the 2018 version.",
+      "location": "Assessment > Limitations bullet 3",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": null,
+      "note": "Neither paper supports this conclusion. The runs differ in resolution (CCDN tests GoPro at half resolution, 2000×1500; Wu-Wan at 1200×900 and below) and Wu-Wan also report CCDN at CDR 0 on Mono, which CCDN never tested; the cached CCDN results are the arXiv text, not demonstrably the 2018 version's. The contrast is real; the causal 'specific to' is not stated anywhere.",
+      "proposedFix": "so the zero is specific to Wu and Wan's run of the 2018 version. -> but at a different resolution (Wu and Wan test 1200×900 and below), and neither paper reconciles the two results.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/wu-deep-checkerboard-detector.md",
+        "date": "2026-12-12"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "wave 1b: re-check after fixes; c050 fixed afterwards as dictated, not re-read"
+}

@@ -46,6 +46,7 @@ export const algorithmHtmlLoaders: Record<string, () => Promise<GeneratedHtmlMod
   "pyramidal-blur-aware-xcorner": () => import("./content/algorithms/pyramidal-blur-aware-xcorner.ts"),
   "02-demo-blocks": () => import("./content/algorithms/02-demo-blocks.ts"),
   "rochade": () => import("./content/algorithms/rochade.ts"),
+  "rufli-blurred-checkerboard-detection": () => import("./content/algorithms/rufli-blurred-checkerboard-detection.ts"),
   "scaramuzza-omni-calibration": () => import("./content/algorithms/scaramuzza-omni-calibration.ts"),
   "shi-tomasi-corner-detector": () => import("./content/algorithms/shi-tomasi-corner-detector.ts"),
   "sift": () => import("./content/algorithms/sift.ts"),

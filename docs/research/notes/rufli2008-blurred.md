@@ -5,6 +5,7 @@ authors: ["M. Rufli", "D. Scaramuzza", "R. Siegwart"]
 year: 2008
 url: https://rpg.ifi.uzh.ch/docs/IROS08_scaramuzza_b.pdf
 created: 2026-05-01
+refreshed: 2026-12-12
 relevant_atlas_pages: [rochade, duda-radon-corners, ccdn-checkerboard-detector]
 ---
 
@@ -16,9 +17,9 @@ relevant_atlas_pages: [rochade, duda-radon-corners, ccdn-checkerboard-detector]
 
 **Inputs.** Grayscale image (or colour converted to greyscale); known pattern dimensions $(r, c)$ (number of inner corners). No assumption about perspective vs omnidirectional projection — the detection operates entirely in 2-D image space.
 
-**Outputs.** Set of detected corner positions in pixel coordinates with their adjacency (neighbourhood) structure, sufficient to identify which image point corresponds to which physical board corner. Subpixel refinement is **not included** in the paper's detector; the paper delegates subpixel accuracy to the downstream calibration toolbox's Harris-based refiner (§IV-C: "a Harris corner finder as implemented into most toolboxes is able to negate this error").
+**Outputs.** Set of detected corner positions in pixel coordinates with their adjacency (neighbourhood) structure, sufficient to identify which image point corresponds to which physical board corner. Subpixel refinement is **not included** in the paper's detector; the paper delegates subpixel accuracy to the downstream calibration toolbox's Harris-based refiner (§IV-C: "a Harris corner finder as implemented into most toolboxes is able to negate this error"). The paper makes this conditional: it holds "if not much blur is present in the calibration images" (§IV-C).
 
-**Performance claims.** Consistently ≥80% of corners found on VGA-resolution omnidirectional images with blur (vs OpenCV's ~20%); approaches 100% on higher-resolution images; corner inaccuracy ≤ ~1 pixel prior to Harris refinement (§IV-B, Tables II–VII). On test set 1 (1280×960, no blur, hyperbolic mirror) the two methods tie at ~37 corners; on test set 6 (640×480, blur, spherical mirror) the improvement is dramatic: mean 33.4 vs 8.3 of 42 (§IV-B, Table VII).
+**Performance claims.** Consistently ≥80% of corners found on VGA-resolution omnidirectional images with blur (vs OpenCV's ~20%); approaches 100% on higher-resolution images; corner inaccuracy ≤ ~1 pixel prior to Harris refinement (§IV-B, Tables II–VII). On test set 1 (1280×960, no blur, hyperbolic mirror), which §IV-C calls equal footing, OpenCV still finds a mean 37.2 vs 42 of 42 corners (Table II); on test set 6 (640×480, blur, spherical mirror) the improvement is dramatic: mean 33.4 vs 8.3 of 42 (§IV-B, Table VII).
 
 # Core idea
 
@@ -26,9 +27,9 @@ The paper's strategy is to retain the Vezhnevets erosion–quadrangle–linking 
 
 **1. Erosion kernel alternation (§III-A).** The original OpenCV implementation uses a single 3×3 "rect" erosion kernel. Under blur, small checkers become comparable in size to the kernel: the "rect" kernel erodes corners differently depending on checker orientation, producing non-square, orientation-dependent checker shapes after erosion. The fix: alternate between the "cross" and "rect" 3×3 kernels across successive erosion iterations. This preserves the aspect ratio of small squares independent of orientation — uniform "shrinking" regardless of checker angle. This is identified in §III-F as one of the two most important enhancements.
 
-**2. New quadrangle-linking heuristic (§III-B).** In the original, two quadrangles are linked if the closest pair of corners from each quad is within one edge length of both. Under severe distortion this proximity test fails: the geometrically correct neighbour is not the spatially nearest one. The replacement heuristic: for each candidate pair, draw four lines through the midsections of all four edges of both quads (Fig. 6); accept the pair only if both candidate corners lie on the same side of all four lines (i.e. inside the "yellow area" formed by the four lines). This geometric test holds under arbitrary projective/fisheye distortion and is identified in §III-F as the other of the two most important enhancements.
+**2. New quadrangle-linking heuristic (§III-B).** In the original, two quadrangles are linked if the closest pair of corners from each quad is within one edge length of both. Under severe distortion this proximity test fails: the geometrically correct neighbour is not the spatially nearest one. The replacement heuristic: for each candidate pair, draw four lines through the midsections of all four edges of both quads (Fig. 6); accept the pair only if both candidate corners lie on the same side of all four lines (i.e. inside the "yellow area" formed by the four lines). The paper states this test can be geometrically verified to work even under severe distortions (§III-B) and is identified in §III-F as the other of the two most important enhancements.
 
-**3. Multi-run quadrangle linking (§III-D).** Radially uneven blur across a mirror's image means different checkers separate during different erosion levels: some are too merged at low erosion, others dissolved at high erosion. No single erosion level captures all quads. The fix: select the erosion run where the most quadrangles were found as the "reference pattern", then sweep all other runs and greedily add unmatched quads to the reference if they can be geometrically matched to its current border (§III-D, Fig. 7). This cross-run stitching is at the cost of some localisation accuracy (§III-D: "correct pattern extraction is therefore favored over corner accuracy").
+**3. Multi-run quadrangle linking (§III-D).** Radially uneven blur across a mirror's image means different checkers separate during different erosion levels: some are too merged at low erosion, others dissolved at high erosion. No single erosion level captures all quads. The fix: select the erosion run where the most quadrangles were found as the "reference pattern", then sweep all other runs and greedily add unmatched quads to the reference if they can be geometrically matched to its current border (§III-D, Fig. 7). This cross-run stitching is at the cost of some localisation accuracy (§III-E: "correct pattern extraction is therefore favored over corner accuracy"). Runs are tried in reverse order, most strongly eroded first, because separated checkers are most likely there (§III-E).
 
 **Adaptive linking distance (§III-C).** The original proximity threshold uses the shortest edge length of both quads. Under low resolution, erosion shrinks the quad by several pixels, making this threshold too tight. The fix: `d_limit = shortest edge length + 2 * erosion` (Eq. 1, the factor 2 because erosion acts on both quads).
 
@@ -36,56 +37,77 @@ The paper's strategy is to retain the Vezhnevets erosion–quadrangle–linking 
 
 After detection, subpixel refinement is left to the toolbox's existing Harris corner finder (§IV-C). The Rufli–Scaramuzza paper is a *detection* paper, not a refinement paper.
 
+# Claimed contributions
+
+*(Quotes from the .txt cache: the cache keeps the ﬁ/ﬂ ligature glyphs and soft hyphens, which are normalised here to fi/fl and removed; no dropped ligature was restored.)*
+
+- C1: "The main contribution of this paper is a novel heuristic to detect checkerboards in blurred and highly distorted images." (§I-A)
+- C2: "increases from 20% up to 80%, reaching almost 100% using high quality cameras", the detection rate of the standard algorithm [17] (§I-A).
+- C3: "The adaptation of the erosion kernels and especially the introduction of a new linking heuristic were found to be the most important enhancements." (§III-F)
+- C4: "the code is freely available online, both in its source form" and incorporated into the authors' toolbox (§I-A).
+- C5: "The method can be applied to both perspective and omnidirectional cameras." (Abstract; the experiments in §IV use omnidirectional rigs only.)
+
 # Assumptions
 
-1. (hard) Full pattern must be visible in the image. The paper explicitly states this (§IV-A: "make sure that none of the checkers touch the border or got occluded") and notes (§II-B) that the OpenCV base algorithm "only returns a pattern if the complete checkerboard was successfully detected." The multi-run stitching relaxes this slightly but does not support partial-pattern recovery in the principled sense of OCPAD.
+1. (hard) Full pattern must be visible in the image. The paper explicitly states this (§IV-A: "make sure that none of the checkers touch the border or got occluded") and notes (§II-B) that the OpenCV base algorithm "only returns a pattern if the complete checkerboard was successfully detected." The paper does not discuss partial-pattern recovery.
 2. (hard) Pattern dimensions $(r, c)$ are known a priori. No grid-size auto-discovery.
 3. (hard) Black-and-white two-level checkerboard. The erosion–quadrangle approach depends on binary thresholding to separate black checkers; coloured or greyscale patterns are out of scope.
 4. (soft) White border of at least one checker width around the pattern (§IV-A). Under bright back-lighting, the adaptive threshold misidentifies a narrow white border as black, disrupting the entire pipeline. A wider border mitigates this.
-5. (soft) No checker should be so small relative to the erosion step that it vanishes before separating from its neighbours (§IV-D.2, Fig. 11). This is the fundamental resolution limit: if the checker footprint equals the erosion kernel size, the quad never appears as a separate contour in any erosion run.
+5. (soft) No checker should be so small relative to the erosion step that it vanishes before separating from its neighbours (§IV-D.2, Fig. 11). This is the fundamental resolution limit: a very small checker can be too small for one erosion run and already merged in the next, so it never appears as a separate quadrangle.
 6. (soft) Reasonable blur isotropy per local region. Radially uneven blur is handled by the multi-run stitching, but if blur is so severe that a checker never separates in any erosion run, detection fails.
+7. (soft) Boards of 5x6 and 6x7 inner corners were shown to work well (§IV-A); the low false-positive rate is claimed only when the §IV-A acquisition prerequisites are met (§V).
 
 # Failure regime
 
-- **Checker size near kernel size at lowest erosion.** When the checker's pixel footprint is ~3 px (matching the kernel), the checker either disappears immediately or never separates from its neighbours (§IV-D.2, Fig. 11). The multi-run stitching cannot recover quads that never appear as separate contours. This is the hard resolution floor of the method.
-- **Back-lighting / bright surround.** The adaptive threshold can misclassify the white checkerboard border as a dark region when the surround is very bright (§IV-D.1). The resulting binary image looks like the checkerboard has no white border, causing quad detection to fail at the edges. The fix recommended by the paper is a wider white border and/or avoiding back-lit setups.
-- **Extreme distortion breaking the geometric linking test.** The new heuristic in §III-B assumes that the four mid-edge lines of a quad divide the plane in a way that correctly separates the matched from unmatched corners. Under extreme fisheye distortion (very near the image border of a catadioptric rig), this geometric invariant can break down. The paper tests on hyperbolic and spherical mirrors up to the limits of §IV but does not characterise behaviour beyond those.
-- **Pattern not fully visible.** The base algorithm inherits OpenCV's strict full-pattern requirement. Multi-run stitching only helps when checkers are present but not separated in a single erosion run; it cannot recover physically occluded or clipped checkers.
-- **Localization accuracy degrades with strong erosion.** The multi-run approach trades localisation accuracy for detection rate when forced to use heavily-eroded quads from late erosion runs (§III-D: the most eroded quads produce the worst corner estimates).
+- **Checker size near kernel size at lowest erosion.** When checkers are very small in a low-resolution image, they are too small to be recognised as quadrangles in one erosion run and already grown together with a neighbour in the next (§IV-D.2, Fig. 11). The multi-run stitching cannot recover quads that never appear as separate contours. This is the hard resolution floor of the method.
+- **Back-lighting / bright surround.** The adaptive threshold can misclassify the white checkerboard border as a dark region when the surround is very bright (§IV-D.1). The resulting binary image looks like the checkerboard has no white border, causing quad detection to fail at the edges. The fix recommended by the paper is an even wider white border (§IV-A).
+- **Extreme distortion breaking the geometric linking test.** The new heuristic in §III-B assumes that the four mid-edge lines of a quad divide the plane in a way that correctly separates the matched from unmatched corners. Whether the invariant holds beyond severe distortion is not tested. The paper tests on hyperbolic and spherical mirrors up to the limits of §IV but does not characterise behaviour beyond those.
+- **Pattern not fully visible.** The paper lists full visibility (no checker touching the border or occluded) as an acquisition prerequisite (§IV-A). Multi-run stitching only helps when checkers are present but not separated in a single erosion run; it cannot recover physically occluded or clipped checkers.
+- **Localization accuracy degrades with strong erosion.** The multi-run approach trades localisation accuracy for detection rate when forced to use heavily-eroded quads from late erosion runs (§III-E: adding heavily eroded quadrangles "decreases corner localization").
 
 # Numerical sensitivity
 
-- **Erosion count schedule.** The paper applies a fixed schedule of increasing erosion iterations; the number is implicitly bounded by the point where all quads dissolve. No explicit stopping criterion is stated beyond "no more quads found". The multi-run stitching selects the most populated single-run result as the reference — a greedy max, not a global optimum.
-- **Polygonal approximation threshold.** Two stages: a conservative (low deviation) threshold in pass one to reduce false quads; a looser threshold in pass two to recover merged contours (§III-E). The exact values are not given in the paper — "conserved to a conservative level" is qualitative. This is a tuning decision that affects the precision/recall tradeoff for quad detection.
-- **Linking distance formula.** `d_limit = shortest_edge + 2 * erosion` (Eq. 1). This assumes the erosion count is measured in pixels and that both quads have eroded by the same amount, which holds if the pattern is uniform. Non-uniform checker sizes would violate this.
-- **Adaptive threshold mask.** The original OpenCV method uses "mean" masking (fast). The paper does not change this — the "mean" vs "Gaussian" choice remains as in Vezhnevets, because execution speed matters for video-stream calibration (§II-A.2). Gaussian would be more robust to fine texture but is not adopted.
-- **Corner accuracy.** The paper measures "corner inaccuracy" relative to a manual Harris-based reference (§IV-B). Mean errors are 0.62–1.05 px for the proposed method, 0.68–1.77 px for OpenCV. These are detection-stage errors before Harris subpixel refinement; after refinement, the errors are expected to be smaller but the paper does not report post-refinement accuracy.
+- **Erosion count schedule.** The paper applies a fixed schedule of increasing erosion iterations; the number is implicitly bounded by the point where all quads dissolve. No explicit stopping criterion is stated; erosion "is gradually increased" while no pattern is found (§II-A.3). The multi-run stitching selects the most populated single-run result as the reference — a greedy max, not a global optimum.
+- **Polygonal approximation threshold.** Two stages: a conservative (low deviation) threshold in pass one to reduce false quads; a looser threshold in pass two to recover merged contours (§III-E). The exact values are not given in the paper — "restrict the approximation of contours to a conservative level" is qualitative. This is a tuning decision that affects the precision/recall tradeoff for quad detection.
+- **Linking distance formula.** `d_limit = shortest_edge + 2 * erosion` (Eq. 1). The paper does not state the unit of erosion; the factor two is "due to the erosion acting on both" quadrangles (§III-C).
+- **Adaptive threshold mask.** The original OpenCV method uses "mean" masking (fast). The paper does not change this — the "mean" vs "Gaussian" choice remains as in Vezhnevets, because execution speed matters for video-stream calibration (§II-A.2). §II-B lists the speed-driven "mean" mask among the original's limitations, but §III does not change it.
+- **Corner accuracy.** The paper measures "corner inaccuracy" relative to manual preselection + Harris extraction for sets 1, 2, 4, 5 and to manual selection alone for blurred sets 3 and 6 (§IV-B). Mean errors are 0.62–1.05 px for the proposed method, 1.05–1.77 px for OpenCV. These are detection-stage errors before Harris subpixel refinement; after refinement, the errors are expected to be smaller but the paper does not report post-refinement accuracy. Each test set has 10 images (§IV).
 
 # Applicability
 
 - Use when: omnidirectional or catadioptric camera calibration is the goal and the calibration toolbox uses checkerboard patterns. Scaramuzza's OCamCalib toolbox ([15] in the paper) incorporates this detector directly as its automatic front-end.
-- Use when: images suffer from moderate-to-heavy blur combined with radial distortion, and the detector is a preprocessing step feeding a Harris-based subpixel refiner. The detection gain (5–10× on the hardest test sets) is meaningful.
+- Use when: images suffer from moderate-to-heavy blur combined with radial distortion, and the detector is a preprocessing step feeding a Harris-based subpixel refiner. The detection gain (about 4× on test set 6, 33.4 vs 8.3 of 42; 2.6× on set 3) is meaningful.
 - Use when: the full pattern is reliably visible (no occlusion, no clipping). The detector requires this as a precondition.
 - Don't use when: subpixel accuracy is critical without a downstream refiner. The paper's method is detection-only; ROCHADE provides integrated subpixel refinement via the cone-filter quadratic fit.
-- Don't use when: partial pattern support is needed (e.g. when the pattern is observed at the image boundary or partially behind an object). Use OCPAD instead — it was designed specifically for this failure mode.
-- Don't use when: image resolution is high and distortion is small. The paper acknowledges that on clean, high-resolution images the proposed method ties with vanilla OpenCV (§IV-C, §IV-B Tables II–III).
+- Don't use when: partial pattern support is needed (e.g. when the pattern is observed at the image boundary or partially behind an object). Use OCPAD instead — it was designed specifically for this failure mode. OCPAD (§2, Fig. 4d) does treat the OCamCalib toolbox as a detector of partially occluded patterns (18 of 26 visible corners on its occluded example), so the toolbox degrades rather than fails; OCPAD finds more corners.
+- Gain is small when image resolution is high and distortion is small: §IV-C calls the methods on equal footing on test set 1, though Table II still shows 42 vs 37.2 of 42 corners.
 - Compared against:
   - **Vezhnevets (OpenCV)**: the direct baseline throughout. The proposed method consistently outperforms it on the problematic test sets while matching it on clean high-resolution images.
-  - **Manual selection + Harris refinement**: used as reference for blurred test sets (sets 3, 6) where no automated ground truth exists. The proposed method approaches manual accuracy for non-trivially blurred conditions.
+  - **Manual reference**: manual preselection + Harris for sets 1, 2, 4, 5; manual selection alone for blurred sets 3 and 6 (§IV-B). Mean error vs this reference is 0.62–1.05 px for the proposed method.
+
+# Stated relations
+
+*(Same ligature/soft-hyphen normalisation as above.)*
+
+| target (paper-id or slug) | paper's claim (quote + §) | proposed type | confidence | notes |
+|---|---|---|---|---|
+| Vezhnevets OpenCV checkerboard finder (not registered) | "the checkerboard extraction algorithm by Vezhnevets [17], although developed for planar cameras" "was found to yield a good starting point" (§I); "it builds on top of and enhances the openCV implementation" (§V) | extended_by | high | Authored on the Vezhnevets/OpenCV side; no page and no registered id exists. The paper keeps the erosion-quadrangle pipeline and modifies it (§III), so this is the same method improved. |
+| scaramuzza-omni-calibration | "it was decided to design an automatic checkerboard extractor which could be easily implemented into any and all of the above mentioned toolboxes" (§I) | none (data-flow) | high | The detector is an automatic front-end for the OCamCalib toolbox [15] (its IROS 2006 paper, reference [6], is registered as scaramuzza2006-omni) and the Bouguet and Mei toolboxes. Not a method lineage. |
+| harris-corner-detector | "a Harris corner finder as implemented into most toolboxes is able to negate this error" (§IV-C) | none (data-flow) | high | Harris is the downstream sub-pixel refiner; the paper's detector stops at about one pixel error. |
 
 # Connections
 
 - Builds on:
-  - **Vezhnevets [17]** — the OpenCV `findChessboardCorners` implementation (adaptive threshold + erosion + quadrangle contour finding + linking + clique selection). The Rufli–Scaramuzza paper is an extension of this code, not a replacement of the underlying image-processing paradigm.
-  - **Zhang 2000 [4]** — the calibration pipeline that checkerboard detection feeds into.
+  - **Vezhnevets [17]** — the OpenCV `findChessboardCorners` implementation (adaptive threshold + erosion + quadrangle contour finding + linking + pattern selection by most corners, smallest convex hull as tiebreak). The Rufli–Scaramuzza paper is an extension of this code, not a replacement of the underlying image-processing paradigm.
+  - **Zhang 2000 [4]** — cited only as one example of pattern-based calibration (§I); not a method this paper builds on.
   - **Scaramuzza 2006 OCamCalib [6]** — the toolbox for which this detector was written; Scaramuzza is a co-author of both.
 - Enables (in the atlas):
   - **rochade** — ROCHADE (Placht 2014) explicitly compares against OCamCalib (which uses this detector) in §3.2. ROCHADE outperforms Rufli–Scaramuzza on low-resolution distorted data (Mesa SR4000 stereo: ROCHADE 91/103 vs OCamCalib 50/103) but OCamCalib edges ahead on GoPro Hero 3 (100/100 vs ROCHADE 96/100), reflecting OCamCalib's specific tuning for wide-angle optics.
-  - **duda-radon-corners** — the Duda 2018 paper cites Rufli–Scaramuzza as one of several prior x-corner methods, situating its Radon-transform approach in the broader lineage.
+  - **duda-radon-corners** — the Duda 2018 paper cites Rufli–Scaramuzza as an improvement of OpenCV's quadrilateral checkerboard detector (adapted erosion kernels, new linking heuristic), situating its Radon-transform approach in the broader lineage.
   - **ccdn-checkerboard-detector** — CCDN (Chen 2023) includes OCamCalib/Rufli as one of the classical baselines against which the deep-learning detector is benchmarked.
-  - **ocpad** — indirectly: OCPAD (Fürsattel 2016) chains on ROCHADE's stage-1 graph, which was in part motivated by ROCHADE's comparison against OCamCalib in [placht2014-rochade]. OCPAD's own references do not include rufli2008-blurred directly (only placht2014-rochade), but the lineage runs through it.
+  - **ocpad** — indirectly: OCPAD (Fürsattel 2016) plugs behind ROCHADE's graph construction, cites Rufli et al. directly as its ref [15], and benchmarks against OCamCalib [16].
 - Relationship to OpenCV's detector family:
-  - Rufli–Scaramuzza is the first published extension of `findChessboardCorners` for blurred/distorted images. It occupies the position in the lineage between the vanilla Vezhnevets implementation and the saddle-point graph methods (ROCHADE, OCPAD). It is not a subpixel method; it is a detection robustness method.
+  - The paper states that, to the authors' knowledge, it is the only such implementation readily available (§I-A). It occupies the position in the lineage between the vanilla Vezhnevets implementation and the saddle-point graph methods (ROCHADE, OCPAD). It is not a subpixel method; it is a detection robustness method.
 
 # Atlas update plan
 
@@ -108,7 +130,7 @@ Section: Algorithm (classical baselines)
 
 # Provenance
 
-- Paper full text: `docs/papers/.cache/rufli2008-blurred.txt` (5 pages, IEEE/RSJ IROS 2008).
+- Paper full text: `docs/papers/.cache/rufli2008-blurred.txt` (6 pages, IEEE/RSJ IROS 2008).
 - Abstract: "able to consistently identify 80% of the corners on omnidirectional images of as low as VGA resolution and approaches 100% correct corner extraction at higher resolutions, outperforming the existing implementation significantly."
 - §I (Introduction): motivation for automatic checkerboard detection as a drop-in for OCamCalib, Bouguet, and Mei toolboxes. Prior toolboxes required manual corner clicking. Target conditions: low resolution (≥VGA), high distortion (omnidirectional), blur (catadioptric depth-of-field).
 - §II-A (Vezhnevets algorithm steps): adaptive threshold → erosion (3×3 rect kernel) → quadrangle generation (binary contour finder + polygon approximation) → quadrangle linking (nearest-corner heuristic with edge-length distance limit) → pattern selection (most corners; smallest convex hull as tiebreaker).
@@ -116,12 +138,12 @@ Section: Algorithm (classical baselines)
 - §III-A (Erosion kernels): alternating "cross" and "rect" 3×3 kernels for orientation-invariant checker shrinking. Identified in §III-F as one of the two most important improvements.
 - §III-B (New linking heuristic): four-line geometric test based on quad mid-edge lines (Fig. 6). Identified in §III-F as the other most important improvement. "can be geometrically verified to work even under severe distortions."
 - §III-C (Adaptive linking distance): `d_limit = shortest edge length + 2 · erosion` (Eq. 1).
-- §III-D (Multi-run stitching): reference-pattern selection + greedy border extension from other erosion runs (Fig. 7). Trade-off: "correct pattern extraction is therefore favored over corner accuracy."
-- §III-E (Polygonal approximation): conservative threshold in pass one, liberal in pass two.
+- §III-D (Multi-run stitching): reference-pattern selection + greedy border extension from other erosion runs (Fig. 7).
+- §III-E (Polygonal approximation): conservative threshold in pass one, liberal in pass two. Trade-off: "correct pattern extraction is therefore favored over corner accuracy."
 - §III-F (Relative importance): kernel alternation and linking heuristic are the dominant gains. Others matter only for very low resolution and blurred images.
-- §IV-A (Prerequisites): full-pattern visibility, white border ≥ one checker width, minimum resolution per checker.
+- §IV-A (Prerequisites): full-pattern visibility, white border ≥ one checker width, camera resolution as high as possible and minimal blur.
 - §IV-B (Results, Tables II–VII): six test sets spanning 1280×960 to 640×480, with/without blur, hyperbolic/spherical/Christmas-ball mirrors. Most dramatic result: Table VII (640×480, blur, spherical) — mean 33.4 vs 8.3 of 42 corners detected.
-- §IV-C (Discussion): "our approach consistently outperforms OpenCV, except on high-resolution and nearly planar images where they are on equal footing." Harris corner finder in the downstream toolbox handles subpixel accuracy.
+- §IV-C (Discussion): "our approach consistently outperforms OpenCV, except on high-resolution and nearly planar images (test set no. 1) where they are on equal footage." Harris corner finder in the downstream toolbox handles subpixel accuracy.
 - §V (Conclusion): method works "just as well on nondistorted images as the original approach, but consistently outperforms it in low resolution, highly distorted and/or blurred images."
 - Reference [15] = Scaramuzza OCamCalib toolbox: the paper's code was released as part of OCamCalib, establishing the Rufli–Scaramuzza / OCamCalib association.
 - Reference [17] = Vezhnevets OpenCV calibration object detection: the direct baseline the paper extends.

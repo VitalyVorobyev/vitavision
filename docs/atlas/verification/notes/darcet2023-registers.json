@@ -1,0 +1,689 @@
+{
+  "slug": "darcet2023-registers",
+  "kind": "note",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "a9f6805e8c6f11f6c10ecd5fe1cc64ed3347a298ca5cc5c1adf8a196065f8361",
+  "sources": [
+    {
+      "id": "darcet2023-registers",
+      "cacheFile": "docs/papers/.cache/darcet2023-registers.txt",
+      "cacheHash": "2f32041ec693bcfc207a3f7293875f5cfa7069bb87755ee76c68bb1459703e5f"
+    },
+    {
+      "id": "darcet2023-registers",
+      "cacheFile": "docs/papers/.cache/darcet2023-registers.html",
+      "cacheHash": "5fd89c0c4b8298985e98cb4c5af88a6c5c113778addea9de99b1b0c12b502348"
+    },
+    {
+      "id": "darcet2023-registers",
+      "cacheFile": "docs/papers/.cache/darcet2023-registers.pdf",
+      "cacheHash": "e7b94bffc68d851322d799a8be387fc8b36d53f9e6cc757bac511305acd60776"
+    },
+    {
+      "id": "simeoni2025-dinov3",
+      "cacheFile": "docs/papers/.cache/simeoni2025-dinov3.txt",
+      "cacheHash": "aba4b208349d2519505b48200d73ae8c51e240592401931298374b3a714d9e78"
+    },
+    {
+      "id": "simeoni2025-dinov3",
+      "cacheFile": "docs/papers/.cache/simeoni2025-dinov3.html",
+      "cacheHash": "97b9818e0052e8a5d4eecacd429701b3e9dcf29437a99c2ad70cf10b45b7c126"
+    },
+    {
+      "id": "simeoni2025-dinov3",
+      "cacheFile": "docs/papers/.cache/simeoni2025-dinov3.pdf",
+      "cacheHash": "c68dc50b1f73e1641a592f777984fc360759e84b7fe65ac4f6e1377927f20b2e"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 67,
+    "derived": 3,
+    "mismatch": 2,
+    "not-in-source": 2,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Input: a frozen or trainable ViT backbone (supervised: DeiT-III; text-supervised: OpenCLIP; self-supervised: DINO / DINOv2)",
+      "sourceQuote": "We consider ViTs trained with label supervision (DeiT-III), text-supervision (OpenCLIP)",
+      "sourceLocator": "Fig. 2 caption",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Some patch tokens ... end up with an output norm roughly 10x higher than typical patch tokens",
+      "sourceQuote": "they are tokens with roughly 10x higher norm at the output",
+      "sourceLocator": "§1, para 5",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Fig. 3 caption: \"We measure the proportion of tokens with norm larger than 150 at 2.37%.\" for DINOv2 ViT-g/14",
+      "sourceQuote": "We measure the proportion of tokens with norm larger than 150 at 2.37%.",
+      "sourceLocator": "Fig. 3 caption",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "cosine similarity to their 4 spatial neighbors right after patch embedding — high, meaning they sit on redundant/low-information background patches (§S2.SS1.Px3, Fig. 5a)",
+      "sourceQuote": "We observe that high-norm tokens appear on patches that are very similar to their neighbors.",
+      "sourceLocator": "§2.1; Fig. 5a",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "top-1 position accuracy 22.8 vs 41.7; reconstruction L2 error 25.23 vs 18.38",
+      "sourceQuote": "outlier 22.8 5.09 25.23",
+      "sourceLocator": "Fig. 5b inline table",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Fig. 5b table, rows \"normal\"/\"outlier\"",
+      "sourceQuote": "Local information probing on normal and outlier patch tokens.",
+      "sourceLocator": "Fig. 5 caption (b)",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "a logistic-regression image-classification probe trained on a single randomly-chosen patch token per image",
+      "sourceQuote": "From those, we choose a single token at random, either high-norm or normal.",
+      "sourceLocator": "§2.1, 'Artifacts hold global information'",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "IN1k top-1 69.0 vs 65.8; still below the [CLS] token's 86.0, Table 1",
+      "sourceQuote": "outlier 69.0 55.1 79.1 99.3",
+      "sourceLocator": "Table 1",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "large, sufficiently-trained models learn to recognize redundant/low-information patches and repurpose their tokens as internal scratch space to store, process, and retrieve global information",
+      "sourceQuote": "learn to recognize redundant tokens, and to use them as places to store, process and retrieve",
+      "sourceLocator": "§2.2, para 1",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "harmless as a mechanism but harmful because it happens inside patch tokens ... discarding their local content",
+      "sourceQuote": "while this behavior is not bad in itself, the fact that",
+      "sourceLocator": "§2.2, para 1",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "append N additional learnable tokens to the sequence right after the patch-embedding layer, initialised/treated like the [CLS] token",
+      "sourceQuote": "We add these tokens after the patch embedding layer, with a learnable value, similarly to the [CLS] token.",
+      "sourceLocator": "§2.2, para 2",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "discarded at the model's output — never used as part of the image representation, at training or inference",
+      "sourceQuote": "only the patch tokens and [CLS] tokens are used, both during training and inference.",
+      "sourceLocator": "Fig. 6 caption",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "This mechanism was first proposed as \"memory tokens\" in Memory Transformers (Burtsev et al. 2020, cited §S2.SS2.p2) for NLP translation",
+      "sourceQuote": "This mechanism was first proposed in Memory Transformers",
+      "sourceLocator": "§2.2, para 2",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "(§S4.p2, \"such tokens allow us not to create but to isolate this existing behavior\")",
+      "sourceQuote": "our study shows that such tokens allow us not to create but to isolate this existing behavior",
+      "sourceLocator": "§4",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Appendix D confirms the isolation: high-norm tokens entirely contained in the register set (Fig. 15), a register takes over the global-information role (Aircraft probe 71.1 vs 73.3 for the former outlier, Table 4), normal patches keep their local information (Table 5)",
+      "sourceQuote": "the high-norm tokens are entirely contained in the set of registers",
+      "sourceLocator": "Appendix D.1; Tables 4–5",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "C1: \"we identify and characterize artifacts in feature maps of both supervised and self-supervised ViT networks\"",
+      "sourceQuote": "we identify and characterize artifacts in feature maps",
+      "sourceLocator": "Abstract",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "C2: \"The artifacts correspond to high-norm tokens appearing during inference primarily in low-informative background areas of images, that are repurposed for internal computations.\"",
+      "sourceQuote": "high-norm tokens appearing during inference primarily in low-informative",
+      "sourceLocator": "Abstract",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "C3: \"We propose a simple yet effective solution based on providing additional tokens to the input sequence of the Vision Transformer to fill that role.\"",
+      "sourceQuote": "We propose a simple yet effective solution based on providing additional tokens to the input",
+      "sourceLocator": "Abstract",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "C4: \"We show that this solution fixes that problem entirely for both supervised and self-supervised models, sets a new state of the art ...\"",
+      "sourceQuote": "fixes that problem entirely for both supervised and self-supervised models",
+      "sourceLocator": "Abstract",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "C5: \"our study contributes the following new insight in Sec. 2: the mechanism implemented through memory tokens already appears naturally in Vision Transformers; ...\"",
+      "sourceQuote": "the mechanism implemented through memory tokens already appears naturally in Vision Transformers",
+      "sourceLocator": "§4",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "for DINOv2 ... outliers only appear in models ViT-Large and larger — Tiny/Small/Base do not exhibit them (Fig. 4c, §S2.SS1.Px2)",
+      "sourceQuote": "we see that only the three largest models exhibit outliers",
+      "sourceLocator": "§2.1; Fig. 4c",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "The size threshold is DINOv2-specific: OpenCLIP and DeiT-III already show outliers at ViT-B (§2.2). Registers did not degrade linear-probe results at the ViT-B (DeiT-III, OpenCLIP) and ViT-L (DINOv2) scales tested (Table 2); smaller scales were not tested.",
+      "sourceQuote": "OpenCLIP and DeiT-III exhibit outliers both at size B and L",
+      "sourceLocator": "§2.2, para 3; §3.1; Table 2a",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Outliers only appear after roughly one third of DINOv2 pretraining (Fig. 4b) and differentiate around layer 15 of the 40-layer network (Fig. 4a).",
+      "sourceQuote": "around layer 15 of this 40-layer ViT (Fig. 4a)",
+      "sourceLocator": "§2.1",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "The norm-150 threshold ... hand-picked cutoff read off a clearly bimodal norm histogram ... \"can vary across models\"",
+      "sourceQuote": "This hand-picked cutoff value can vary across models.",
+      "sourceLocator": "§2.1",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "the paper does not validate adding registers to an already-pretrained frozen backbone; registers are added at pretraining, not fine-tuning time",
+      "sourceQuote": "In contrast, we do not perform fine-tuning and employ additional tokens during pretraining to improve the features obtained for all tasks downstream.",
+      "sourceLocator": "§4",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "prior \"memory token\" work, which the paper reports transfer poorly across tasks — Sandler et al. 2022",
+      "sourceQuote": "extend this line to the vision domain for fine-tuning but observe that such tokens do not transfer well across tasks",
+      "sourceLocator": "§4",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "N = 4 registers is the setting used in every DeiT-III / OpenCLIP / DINOv2 experiment in the paper outside the ablation itself",
+      "sourceQuote": "In all our experiments, we kept 4 register tokens.",
+      "sourceLocator": "§3.2",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "All DINOv2 numbers are the authors' re-trained models with antialiased position-embedding interpolation; official DINOv2 code interpolates 16×16 → 7×7 without antialiasing (striped pattern). Outliers also cluster near the feature-map border.",
+      "sourceQuote": "we always apply antialiasing in the interpolation operator, removing the striping pattern",
+      "sourceLocator": "Appendix A",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "OpenCLIP LOST: VOC2007 38.8 → 37.1, VOC2012 44.3 → 42.0, COCO20k 31.0 → 27.9, Table 3",
+      "sourceQuote": "OpenCLIP+reg 37.1 42.0 27.9",
+      "sourceLocator": "Table 3",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "the paper calls it \"slighty worse\" (§3.3) and explains it in Appendix C: LOST on OpenCLIP uses attention values, and the value projection already filters out the outliers even without registers (null space) ...",
+      "sourceQuote": "We qualitatively observe that for the OpenCLIP model, the value projection filters out the outliers even without registers.",
+      "sourceLocator": "Appendix C",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "the LOST features differ per backbone (values for DeiT-III/OpenCLIP, keys for DINOv2, with a manual bias added to the gram matrix, §3.3)",
+      "sourceQuote": "We use values for DeiT and OpenCLIP, and for DINOv2, we use keys.",
+      "sourceLocator": "§3.3",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Registers remove artifacts entirely (qualitatively Fig. 1 and Fig. 8 top; output-norm distributions Fig. 7)",
+      "sourceQuote": "Using register tokens effectively removes the norm outliers that were present previously.",
+      "sourceLocator": "Fig. 7 caption",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "OpenCLIP and DeiT-III show outliers at both B and L sizes ... not mechanistically explained (§S2.SS2.p3)",
+      "sourceQuote": "OpenCLIP and DeiT-III exhibit outliers both at size B and L",
+      "sourceLocator": "§2.2, para 3",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Appendix E adds that MAE shows no artifacts, which the authors attribute to its purely local patch loss",
+      "sourceQuote": "We observe in Fig. 17 that there are no artifacts in the maps produced by MAE",
+      "sourceLocator": "Appendix E",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "DINOv2+reg on LOST/VOC2007 (55.4 corloc) still falls short of DINO's reported 61.9 corloc (Siméoni et al. 2021)",
+      "sourceQuote": "However, the model with registers gets an improvement of 20.1 corloc (55.4 versus 35.3).",
+      "sourceLocator": "§3.3",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "some registers develop slot-attention-like attention patterns ... the paper defers \"regularization of registers\" to future work",
+      "sourceQuote": "We leave the study of the regularization of registers for future work.",
+      "sourceLocator": "§3.4; Fig. 9",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "the ablation (DINOv2 ViT-L/14, N ∈ {0,1,2,4,8,16}, Fig. 8)",
+      "sourceQuote": "We train DINOv2 ViT-L/14 models with 0, 1, 2, 4, 8 or 16 registers.",
+      "sourceLocator": "§3.2",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "qualitative artifact removal saturates at N=1 register",
+      "sourceQuote": "one register is sufficient to remove artefacts, using more leads to improved downstream performance",
+      "sourceLocator": "Fig. 8 caption",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "dense prediction (ADE20k mIoU, NYUd rmse) has an interior optimum",
+      "sourceQuote": "There seems to be an optimal number of registers for dense tasks",
+      "sourceLocator": "§3.2; Fig. 8 bottom (PDF p.7)",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "ImageNet classification accuracy broadly improves with more registers in the tested range (Fig. 8: roughly flat between 2 and 4)",
+      "sourceQuote": "On ImageNet, however, performance improves when using more registers.",
+      "sourceLocator": "§3.2; Fig. 8 bottom-left (PDF p.7)",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "The paper fixes N=4 (no rationale given) for all non-ablation experiments",
+      "sourceQuote": "In all our experiments, we kept 4 register tokens.",
+      "sourceLocator": "§3.2",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "No 32/64-bit precision discussion. For LOST, \"Because the output features may have different conditioning, we manually add a bias to the gram matrix of features\" (§3.3); antialiased interpolation (Appendix A)",
+      "sourceQuote": "Because the output features may have different conditioning, we manually add a bias to the gram matrix of features.",
+      "sourceLocator": "§3.3; Appendix A",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Use when: training or reviewing large ViT backbones (≥ViT-L for DINOv2-style training; DeiT-III and OpenCLIP already show artifacts at ViT-B, §2.2)",
+      "sourceQuote": "OpenCLIP and DeiT-III exhibit outliers both at size B and L",
+      "sourceLocator": "§2.2",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "near-zero-cost architectural addition (Appendix B: negligible parameters, < 2% FLOPs at 4 registers, up to 6% at 16)",
+      "sourceQuote": "Adding registers can increase model FLOP count by up to 6% for 16 registers.",
+      "sourceLocator": "Appendix B; Fig. 12 caption",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "(Table 2: small gains or changes within noise; the only drops are OpenCLIP ImageNet 78.2 → 78.1 and DeiT-III NYUd rmse 0.511 → 0.512; the paper reads this as \"does not degrade performance\")",
+      "sourceQuote": "OpenCLIP+reg 78.1 26.7 0.661",
+      "sourceLocator": "Table 2a; Table 2 caption",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Don't use when: diagnosing artifacts in small DINOv2 backbones (Tiny/Small/ Base), where Fig. 4c shows the phenomenon does not arise (DeiT-III and OpenCLIP do show it at ViT-B, §2.2)",
+      "sourceQuote": "we see that only the three largest models exhibit outliers",
+      "sourceLocator": "§2.1; Fig. 4c; §2.2",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Compared against: DINO (Caron et al. 2021) — the one baseline in the paper's own comparison set that does not exhibit the artifact, used as the 'clean' reference",
+      "sourceQuote": "Interestingly, all models but DINO exhibit peaky outlier values",
+      "sourceLocator": "Fig. 2 caption",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "relation extended_by dinov2 (confidence medium)",
+      "sourceQuote": "We apply our changes to this method as it is the main focus of our study.",
+      "sourceLocator": "§3.1; row quote (§1) verbatim",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "relation extended_by vit (confidence medium)",
+      "sourceQuote": "We add these tokens after the patch embedding layer, with a learnable value, similarly to the [CLS] token.",
+      "sourceLocator": "§2.2; §4",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "relation none dino (diagnostic reference, confidence high)",
+      "sourceQuote": "This suggests that DINO is, in fact, an exception, while DINOv2 models match the baseline behavior of vision transformers.",
+      "sourceLocator": "§1",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "relation feeds_into Memory Transformer, Burtsev et al. 2020 (confidence medium; not registered)",
+      "sourceQuote": "simple approach to improve transformer models using memory tokens added to the token sequence",
+      "sourceLocator": "§4; §2.2",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "relation none Sandler et al. 2022 (contrast, not registered)",
+      "sourceQuote": "In contrast, we do not perform fine-tuning and employ additional tokens during pretraining",
+      "sourceLocator": "§4",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "relation none BERT/ViT [CLS]/DETR/Perceiver special tokens (Rule B, confidence high)",
+      "sourceQuote": "the tokens we add to the sequence add no information, and their output value is not used for any purpose",
+      "sourceLocator": "§4",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "central puzzle is framed as why DINOv2 shows these artifacts when its predecessor DINO does not (paper: \"This suggests that DINOv2 behaves differently than DINO.\", §1)",
+      "sourceQuote": "This suggests that DINOv2 behaves differently than DINO.",
+      "sourceLocator": "§1",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "`caron2021-dino` (referenced throughout as bib.bib5) is the un-afflicted baseline; it is registered in `docs/papers/index.yaml` (ICCV 2021)",
+      "sourceQuote": "Emerging properties in self-supervised vision transformers. In ICCV, 2021.",
+      "sourceLocator": "References; html bib.bib5",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "(editorial gloss, not in the paper); separately, Darcet et al. (2023) show that in large, sufficiently-trained ViTs (supervised DeiT-III, text-supervised OpenCLIP, self-supervised DINOv2 — but not DINO) ...",
+      "sourceQuote": "Interestingly, all models but DINO exhibit peaky outlier values",
+      "sourceLocator": "Fig. 2 caption",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "a small fraction (~2%) of patch tokens developing ~10x-higher output norm on low-information background patches",
+      "sourceQuote": "correspond to a small fraction of the total sequence (around 2%)",
+      "sourceLocator": "§1",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "leaves dense-prediction linear-probe scores unchanged or slightly better (Table 2a)",
+      "sourceQuote": "DINOv2+reg 84.8 47.9 0.366",
+      "sourceLocator": "Table 2a",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "substantially improves LOST corloc for DINOv2 and DeiT-III (slightly worse for OpenCLIP, which Appendix C attributes to LOST using value features in which the outliers are already filtered out)",
+      "sourceQuote": "For OpenCLIP, the performance is slighty worse with registers",
+      "sourceLocator": "§3.3; Appendix C",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "DINOv2 ... ~2.37% of output tokens exceed norm 150, onset around layer 15 of 40, only after roughly one third of pretraining, and only for ViT-Large and larger",
+      "sourceQuote": "these outliers only appear after one third of training",
+      "sourceLocator": "§2.1; Fig. 3, Fig. 4",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Text: DINOv2 registers gain \"an improvement of 20.1 corloc (55.4 versus 35.3)\" on VOC2007",
+      "sourceQuote": "However, the model with registers gets an improvement of 20.1 corloc (55.4 versus 35.3).",
+      "sourceLocator": "§3.3",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Table 2(a) values per model; Table 2(b) OpenCLIP zero-shot 59.9 → 60.1",
+      "sourceQuote": "DeiT-III+reg 84.7 39.1 0.512",
+      "sourceLocator": "Table 2 (PDF p.7)",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "The OpenCLIP rows are the authors' reproduction on Shutterstock data, with lower absolute performance than public OpenCLIP (§3.2)",
+      "sourceQuote": "Please note that the absolute performance of our OpenCLIP reproduction is lower due to the data source we used.",
+      "sourceLocator": "§3.2",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Table 3: DeiT-III 11.7/13.1/10.7 → 27.1/32.7/25.1; DINOv2 35.3/40.2/26.9 → 55.4/60.0/42.0",
+      "sourceQuote": "DINOv2+reg 55.4 60.0 42.0",
+      "sourceLocator": "Table 3",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "§S3.SS1: DeiT-III on ImageNet-22k ViT-B; OpenCLIP ViT-B/16 on a Shutterstock-derived corpus; DINOv2 on ImageNet-22k ViT-L",
+      "sourceQuote": "We run this method on ImageNet-22k with the ViT-L configuration.",
+      "sourceLocator": "§3.1",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "§S4.p2 positioning against BERT, ViT [CLS], DETR, AdaTape, Perceiver, Memory Transformers, Bulatov et al. 2022, Sandler et al. 2022",
+      "sourceQuote": "In follow-up work, Bulatov et al. (2022) address complex copy-repeat-reverse tasks.",
+      "sourceLocator": "§4",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "§S1 para 4: \"around the middle layers\", \"only appear after a sufficiently long training of a sufficiently big transformer\"",
+      "sourceQuote": "they only appear after a sufficiently long training of a sufficiently big transformer",
+      "sourceLocator": "§1",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c034",
+      "claim": "registers close most but not all of the gap to DINO-quality object-discovery features",
+      "sourceQuote": "DINOv2 35.3 40.2 26.9",
+      "sourceLocator": "Table 3; §3.3",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true,
+      "note": "Check: 20.1 of a 26.6 gap closed, about 76%. Correct."
+    },
+    {
+      "id": "c036",
+      "claim": "a reader applying this diagnostic to a different backbone must re-derive the cutoff from that model's own norm histogram",
+      "sourceQuote": "This hand-picked cutoff value can vary across models.",
+      "sourceLocator": "§2.1",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true,
+      "note": "A sound consequence of the caveat."
+    },
+    {
+      "id": "c064",
+      "claim": "VOC2007 corloc 35.3 without registers vs 55.4 with ... dense-prediction linear-probe numbers being largely unaffected either way",
+      "sourceQuote": "DINOv2 84.3 46.6 0.378",
+      "sourceLocator": "Table 2a; Table 3",
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": true,
+      "note": "+1.3 mIoU and -0.012 rmse are small next to +20.1 corloc. Fair as a relative statement."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c015",
+      "claim": "Editorial gloss: softmax attention normalises ... Registers make that slot explicit ... `?` (interpretive synthesis — the paper does not discuss softmax normalisation anywhere, appendices included (checked); ...)",
+      "location": "# Core idea, para 2",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": null,
+      "note": "The gloss is correctly labelled editorial, and the parenthesis now answers the open question: the paper never mentions softmax. Only the leftover `?` marker is stale.",
+      "proposedFix": "'free of side effects on the real patch tokens. `?`' -> 'free of side effects on the real patch tokens.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/darcet2023-registers.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "c059",
+      "claim": "DINOv3 is reported ... to replace or augment register-token handling with \"gram anchoring\"; that claim is unverified ... must be confirmed against `simeoni2025-dinov3` ... `?`",
+      "location": "# Connections, Forward note",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "These patch-level irregularities differ from the high-norm patch outliers described in Darcet et al. (2024).",
+      "sourceLocator": "DINOv3 §4.1; Table 2 (Registers 4 / 4); App. A.1",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true,
+      "note": "Checked against the cached DINOv3 paper. DINOv3 keeps 4 register tokens (Table 2; App. A.1: 'the best performance is achieved with the incorporation of the register tokens'). Gram anchoring targets a different defect: loss of patch-level consistency during long training, which DINOv3 explicitly distinguishes from Darcet's high-norm outliers ('with the integration of register tokens, patch norms remain stable throughout training'). Gram anchoring complements registers; it neither replaces nor augments them.",
+      "proposedFix": "Replace the whole Forward-note bullet ('- Forward note for future ingestion: DINOv3 is reported ... any public page. `?`') with: '- Forward note: DINOv3 (`simeoni2025-dinov3`) keeps 4 register tokens (its Table 2; App. A.1: \"the best performance is achieved with the incorporation of the register tokens\") and adds Gram anchoring for a different defect, the loss of patch-level consistency over long training, which it states \"differ[s] from the high-norm patch outliers described in Darcet et al. (2024)\" (§4.1). Gram anchoring complements registers; it does not replace them.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/darcet2023-registers.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "c071",
+      "claim": "Forward-looking note for the rewrite: DINOv3 is understood (unverified here) to move past register tokens toward \"gram anchoring\" — flag as `?` and confirm via a dedicated DINOv3 paper ingestion",
+      "location": "# Atlas update plan / UPDATE: dinov2, last bullet",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "Specifically, with the integration of register tokens, patch norms remain stable throughout training.",
+      "sourceLocator": "DINOv3 §4.1; Table 2; App. A.1",
+      "sourceId": "simeoni2025-dinov3",
+      "quoteVerified": true,
+      "note": "Same error as c059: DINOv3 does not move past registers. It keeps 4 and adds Gram anchoring for a separate patch-consistency problem.",
+      "proposedFix": "Replace the bullet ('- Forward-looking note for the rewrite: DINOv3 is understood ... public page.') with: '- Forward-looking note for the rewrite: DINOv3 (`simeoni2025-dinov3`) keeps 4 register tokens and adds Gram anchoring to fix a different defect (patch-level inconsistency from long training, which it distinguishes from the high-norm outliers, §4.1); do not describe DINOv3 as moving past registers.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/darcet2023-registers.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "c058",
+      "claim": "`content/models/vggt.md` line 49: \"four register tokens ... are appended (§3.3)\" ... lists `wang2023-dust3r`, `leroy2024-mast3r`, `oquab2023-dinov2` but not `darcet2023-registers`. (since applied: vggt.md now lists `darcet2023-registers`).",
+      "location": "# Provenance, last bullet",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "darcet2023-registers",
+      "quoteVerified": null,
+      "note": "This is a repo-state pointer, not a paper claim. The register-token sentence is now on vggt.md line 51, not 49. The appended clause duplicates the id and has a stray period before the parenthesis. Index lines 1655–1664 and the Enables bullet are now accurate.",
+      "proposedFix": "'line 49:' -> 'line 51:'; and '`oquab2023-dinov2` but not `darcet2023-registers`. (since applied: vggt.md now lists `darcet2023-registers`).' -> '`oquab2023-dinov2` but not `darcet2023-registers` (since added).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/darcet2023-registers.md",
+        "date": "2026-12-12"
+      }
+    }
+  ],
+  "omissions": []
+}

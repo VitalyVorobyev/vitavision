@@ -1,0 +1,674 @@
+{
+  "slug": "chen2005-xcorner",
+  "kind": "note",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "f632a1c54ca601deae9732de62c2e0c0ebfb78f9dc06578ab0b417c971146522",
+  "sources": [
+    {
+      "id": "chen2005-xcorner",
+      "cacheFile": "docs/papers/.cache/chen2005-xcorner.txt",
+      "cacheHash": "2e985f84ad6e05f3e34e509627101a74bb38489fa16b1e988e538d9e82d2c425"
+    },
+    {
+      "id": "chen2005-xcorner",
+      "cacheFile": "docs/papers/.cache/chen2005-xcorner.pdf",
+      "cacheHash": "12641c186ea88b528629954a495ef276d2a63fc3c0f11cc86312b6440a96e158"
+    },
+    {
+      "id": "stelldinger2024-puzzleboard",
+      "cacheFile": "docs/papers/.cache/stelldinger2024-puzzleboard.txt",
+      "cacheHash": "6ebf221e7a00d83841e9f3b8d4a6e7c6c762e75bd7ffc51bee4ba642b3ce7c25"
+    },
+    {
+      "id": "stelldinger2024-puzzleboard",
+      "cacheFile": "docs/papers/.cache/stelldinger2024-puzzleboard.html",
+      "cacheHash": "ba8245334044872671d9672237109f6ffd53419c7cb8ed41ff3c5f31546d55f2"
+    },
+    {
+      "id": "stelldinger2024-puzzleboard",
+      "cacheFile": "docs/papers/.cache/stelldinger2024-puzzleboard.pdf",
+      "cacheHash": "25082af1e67201bdcf77921093681460fe333dcfcd3ffea660941bc1325a93a9"
+    },
+    {
+      "id": "placht2014-rochade",
+      "cacheFile": "docs/papers/.cache/placht2014-rochade.txt",
+      "cacheHash": "a1bf62904951c87cafa8ea60716e1c087ef6c444ab24783f0e966027f83535ae"
+    },
+    {
+      "id": "placht2014-rochade",
+      "cacheFile": "docs/papers/.cache/placht2014-rochade.pdf",
+      "cacheHash": "e728d43008d9cd5b07e0e0e51c623aee72e20151c7a0d4d5d630de981a5c8b56"
+    },
+    {
+      "id": "laureano2013-topological",
+      "cacheFile": "docs/papers/.cache/laureano2013-topological.txt",
+      "cacheHash": "5279f414878d5434acfc23128f02acde7d2b62ab16259b5856e38170fdf5dfa4"
+    },
+    {
+      "id": "laureano2013-topological",
+      "cacheFile": "docs/papers/.cache/laureano2013-topological.pdf",
+      "cacheHash": "1dbbcef4dad9b24eea8828a0ce35eb3924c5acf92d8a52c1b3843ff132961067"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 52,
+    "derived": 9,
+    "mismatch": 6,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "eliminates both the preliminary intensity interpolation and the local quadratic surface-fitting step",
+      "sourceQuote": "of local intensity surface complicate the detection",
+      "sourceLocator": "§1, p.1 right column",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Gaussian-smoothed with a (2N+1)x(2N+1) kernel where N = 4⌊σ⌋",
+      "sourceQuote": "where N is given by 4[ σ ]",
+      "sourceLocator": "§3 Detection of X-corners in Discrete Space, p.3 (PDF shows 4[σ]; integer part, equal to floor for σ>0)",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Pixel-level corner candidates are required as precondition for the subpixel stage; the paper supplies these via the Hessian saddle operator it introduces.",
+      "sourceQuote": "the pixel position of X-corner is firstly detected by a new operator",
+      "sourceLocator": "Abstract",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "(s, t) ∈ [-0.5, 0.5]^2",
+      "sourceQuote": "where (s, t ) ∈ [− 0.5,0.5] × [− 0.5,0.5]",
+      "sourceLocator": "§3 Sub-Pixel Detection, p.3",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Simulation only (§4). No real images",
+      "sourceQuote": "The proposed algorithm has been tested on computer",
+      "sourceLocator": "§4, p.3",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "144-corner 512x512 synthetic target",
+      "sourceQuote": "image is 512 × 512 pixels",
+      "sourceLocator": "§4, p.3",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "a single projective transform serves as the geometric distortion model",
+      "sourceQuote": "derived from this original image through a projective",
+      "sourceLocator": "§4, p.3 (matrix M on PDF p.3)",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Gaussian white noise at six levels (σn ∈ {0, 0.04, 0.08, 0.12, 0.16, 0.20})",
+      "sourceQuote": "Moreover, zero-mean white Gaussian noises are",
+      "sourceLocator": "§4 p.3; Fig. 3 caption and Table 1 rows p.4",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "the Hessian H has eigenvalues λ1 > 0, λ2 < 0 at a checkerboard X-junction",
+      "sourceQuote": "positive and the minimum eigenvalue λ2 is negative",
+      "sourceLocator": "§3 Operator for X-Corner Detection, p.3",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "S = λ1 · λ2 = r_xx r_yy - r_xy^2 = det H",
+      "sourceQuote": "S = λ1 ⋅ λ2 = rxx ryy − rxy2",
+      "sourceLocator": "§3 Operator for X-Corner Detection, p.3 (r_xy^2 confirmed on PDF)",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "the corner is found as the local negative extremum (most-negative local minimum) of S in the pixel image",
+      "sourceQuote": "The corner to be detected is the local negative",
+      "sourceLocator": "§3, p.3 (continues 'extremum point of S')",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "r(x0+s, y0+t) ≈ r + (s t)(r_x r_y)^T + 1/2 (s t) H (s t)^T",
+      "sourceQuote": "corner, we can use a second Taylor polynomial to",
+      "sourceLocator": "§3 Sub-Pixel Detection, Eq. 3, p.3 (equation read on PDF)",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Setting ∂/∂s = ∂/∂t = 0 gives H (s t)^T = -(r_x r_y)^T",
+      "sourceQuote": "order derivatives of Eq. 3 along s and t to zero:",
+      "sourceLocator": "§3 Sub-Pixel Detection, p.3 (system r_xx s + r_xy t + r_x = 0; r_xy s + r_yy t + r_y = 0 on PDF)",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "No surface fitting over a window, no intensity interpolation, no iterative refinement.",
+      "sourceQuote": "fitting or intensity interpolation, which can simplify",
+      "sourceLocator": "§1, p.1 ('Our new algorithm does not need surface fitting or intensity interpolation')",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "The derivatives are computed by convolving the original image with the appropriate differential Gaussian kernels.",
+      "sourceQuote": "convolving the original image with corresponding",
+      "sourceLocator": "§3 Detection of X-corners in Discrete Space, p.3 (continues 'differential Gauss kernels')",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Lucchese ... detected saddle points via a morphological shrinking operation on the locally interpolated intensity surface — requiring sub-pixel intensity interpolation on a 2x2 neighbourhood",
+      "sourceQuote": "preliminary interpolation of intensity over the 2 × 2 -",
+      "sourceLocator": "§1, p.1 right column",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "and a separate fitting stage",
+      "sourceQuote": "intensity and the latter surface fitting aggravate the",
+      "sourceLocator": "§2, p.2 left column",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "a short conference paper (WSCG 2005 short papers) whose stated claims (Abstract, §1) are the new detector, its simplicity (no interpolation or surface fitting) and slightly better accuracy than the traditional algorithm in simulation",
+      "sourceQuote": "slightly more accurate than the traditional algorithm",
+      "sourceLocator": "Abstract; p.1 footer 'WSCG’2005' (garbled line decodes to 'WSCG SHORT papers proceedings')",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "(hard) The image has been Gaussian-smoothed before computing H ... model r(x,y) = g(x,y) ⊗ f(x,y) where g is a Gaussian and f is an ideal step-function X-corner.",
+      "sourceQuote": "ideal model, so preliminary low pass filter is",
+      "sourceLocator": "§3 Model for X-Corner Intensity Profile, Eq. 2, p.2",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "The paper's stated reason is noise: real X-corners do not match the ideal model, so a low-pass filter is necessary (§3). (The Taylor expansion is also undefined at the unsmoothed discontinuity; that is this note's observation.)",
+      "sourceQuote": "Because of the effect of noises, the X-corners in",
+      "sourceLocator": "§3 Model for X-Corner Intensity Profile, p.2",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "The paper uses σ=3 with a 25x25 kernel on 32x32-pixel checker fields",
+      "sourceQuote": "operator is set as 3, and the size of the kernel is",
+      "sourceLocator": "§4, p.3 (continues '25 × 25'); 'square is 32 × 32 pixels'",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "mismatch plausibly degrades both the operator's selectivity and the Taylor approximation's fidelity (note's inference; the paper tests only σ=3).",
+      "sourceQuote": "operator is set as 3, and the size of the kernel is",
+      "sourceLocator": "§4, p.3",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "(Note's analysis; the paper evaluates only σ=3 and reports no detection-rate results.)",
+      "sourceQuote": "operator is set as 3, and the size of the kernel is",
+      "sourceLocator": "§4, p.3; Table 1 reports only σs",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "If the pixel candidate (from the S operator, or Harris/Noble in the traditional pipeline) is off by >0.5 px, the Taylor-derived (s, t) may not reach the true subpixel position (note's analysis; the paper only assumes (s,t)∈[-0.5,0.5]^2).",
+      "sourceQuote": "where (s, t ) ∈ [− 0.5,0.5] × [− 0.5,0.5]",
+      "sourceLocator": "§3 Sub-Pixel Detection, p.3",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Partial X-corners ... will be silently rejected or mislocated. (Note's analysis; not discussed in the paper.)",
+      "sourceQuote": "We built a planar target image with",
+      "sourceLocator": "§4, p.3",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "The paper evaluates only on synthetic images with projective transform and additive white noise. ... The 'slightly more accurate' claim (Table 1) is limited to the synthetic regime.",
+      "sourceQuote": "summarized in Table 1, which indicates that our new",
+      "sourceLocator": "§4, p.4 (continues 'algorithm is slightly more accurate and robust')",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Repetitive textures with saddle-shaped Hessians ... are expected to produce false detections (note's analysis). The paper provides no false-positive analysis.",
+      "sourceQuote": "The proposed algorithm has been tested on computer",
+      "sourceLocator": "§4, p.3",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "subpixel refinement must be simple ... one 2x2 linear solve per corner, no window accumulation; detector is computationally lightweight",
+      "sourceQuote": "for X-corners, which is much simpler than the traditional sub-pixel detection algorithm",
+      "sourceLocator": "Abstract",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "ROCHADE's cone-filter quadratic fit is evaluated on real images (per the ROCHADE paper, not this one).",
+      "sourceQuote": "We evaluate our proposed method with real images captured with",
+      "sourceLocator": "Placht et al. 2014, §1 and §3",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Compared against (Table 1): the traditional algorithm of §2 (Harris pixel detection + quadratic fit of the local intensity profile, Eq. 1). Discussed but not separately evaluated: Lucchese-Mitra 2002 (morphological shrinking + interpolation) and Harris as a pixel detector.",
+      "sourceQuote": "the traditional algorithm and the new algorithm is",
+      "sourceLocator": "§4, p.3; §2, p.2",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "relation alternative_formulation_of lucchese2003-saddle (confidence medium); quotes \"Lucchese proposed a new simplified algorithm finding the extremal points by a morphological shrinking operation on the local intensity profile\" (§1) and \"Our new algorithm does not need surface fitting or intensity interpolation, which can simplify the computation greatly\" (§1)",
+      "sourceQuote": "simplified algorithm finding the extremal points by a",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "relation compared_with harris-corner-detector (confidence low); quote \"Harris detector is a universal operator for detecting all kinds of corners. But for X-corner, we can use a new shape operator deduced by the eigenvalues of Hessian matrix\" (§3)",
+      "sourceQuote": "Harris detector is a universal operator for detecting",
+      "sourceLocator": "§3 Operator for X-Corner Detection, p.2",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "hessian-saddle-response: \"The corner to be detected is the local negative extremum point of S\" (§3); none (concept page covers it)",
+      "sourceQuote": "The corner to be detected is the local negative",
+      "sourceLocator": "§3, p.3",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Noble 1988; Haralick et al. 1983 (not registered): \"standard corner detectors (such as Harris [Har01a] and Noble [Nob00a])\" (§1); \"Haralick has discussed that the eigenvalues of Hessian matrix correspond to the minimum and maximum second directional derivatives\" (§3)",
+      "sourceQuote": "Hessian matrix of the image function. Haralick has",
+      "sourceLocator": "§3 p.2; §1 p.1; References (Noble 1988, Haralick/Watson/Laffey 1983 'The Topographic Primal Sketch')",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "zhang-planar-calibration: \"many patterns have been used in camera calibration, such as squares [Zha00a], circles [Hei00a] and crosses [Dev00a] etc.\" (§1); none (data-flow); Heikkila and Devy not registered",
+      "sourceQuote": "calibration, such as squares [Zha00a], circles [Hei00a]",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Builds on: Lucchese-Mitra 2002 — the foundational saddle-fitting framework for subpixel X-corner detection; Chen-Zhang explicitly positions itself as a simplification of this approach.",
+      "sourceQuote": "for X-corners, which is much simpler than the traditional sub-pixel detection algorithm",
+      "sourceLocator": "Abstract; §1",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Harris-Stephens 1988 (cited as [Har01a]) — motivation for the Hessian-based operator; Chen-Zhang replaces the structure-tensor response with the Hessian determinant.",
+      "sourceQuote": "Corner and Edge Detector, 4th Alvey Vision",
+      "sourceLocator": "References [Har01a]; §3 p.2",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Zhang 1999 (cited as [Zha00a]) — cited only as an example of a square calibration pattern (application context, not a build-on).",
+      "sourceQuote": "calibration, such as squares [Zha00a], circles [Hei00a]",
+      "sourceLocator": "§1, p.1; References [Zha00a] (MSR Technical Report, Mar. 1999)",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "`laureano-topological-chessboard` — applies the Hessian saddle response S = Ixx Iyy - Ixy^2 as its subpixel refinement step (§5 of the Laureano paper, Eq. 4), directly instantiating the Chen-Zhang operator. (per laureano2013-topological; not stated in chen2005-xcorner.)",
+      "sourceQuote": "Chen et al. [4] propose a new detector specially",
+      "sourceLocator": "Laureano et al. 2013, §5 Location Refinement, Eqs. 3-5",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Refutes / supersedes: ... the paper claims a simpler closed-form Taylor solve and slightly better accuracy than the traditional algorithm of §2 in simulation; it claims no supersession (see the alternative_formulation_of row).",
+      "sourceQuote": "the traditional algorithm and the new algorithm is",
+      "sourceLocator": "§4, p.3; Table 1 p.4",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "The paper (`laureano2013-topological`) cites Chen-Zhang for this step (to confirm against the laureano2013-topological cache).",
+      "sourceQuote": "Chen et al. [4] propose a new detector specially",
+      "sourceLocator": "Laureano et al. 2013, §5 Location Refinement, Eqs. 3-5; reference [4] D. Chen and G. Zhang",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Paper full text: 4-page WSCG Short Paper, January 2005",
+      "sourceQuote": "WSCG’2005, January 31-February 4, 2005",
+      "sourceLocator": "p.1 footer; PDF has 4 pages",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Abstract: \"a new sub-pixel detector for X-corners, which is much simpler than the traditional sub-pixel detection algorithm … Neither preliminary intensity interpolation nor quadratic fitting of the intensity surface is necessary.\"",
+      "sourceQuote": "for X-corners, which is much simpler than the traditional sub-pixel detection algorithm",
+      "sourceLocator": "Abstract",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "ideal X-corner model f(x,y) = 0 for xy ≤ 0, 1 for xy > 0; Gaussian smoothing model r(x,y) = g ⊗ f",
+      "sourceQuote": "The model for the intensity of an ideal X-corner (see",
+      "sourceLocator": "§3 Model for X-Corner Intensity Profile, Eq. 2, p.2 (cases read on PDF)",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "the saddle shape of the smoothed profile is stated in §2 (\"3D shape of the intensity profile is just like a saddle,\" Fig. 2c).",
+      "sourceQuote": "intensity profile is just like a saddle (see Fig. 2c)",
+      "sourceLocator": "§2 Traditional Algorithm, p.2 left column",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "eigenvalues λ1 = 1/2(r_xx+r_yy+D), λ2 = 1/2(r_xx+r_yy-D), D = sqrt((r_xx-r_yy)^2+4r_xy^2)",
+      "sourceQuote": "λ1 = (rxx + ryy + D ) , λ2 = (rxx + ryy − D )",
+      "sourceLocator": "§3 Operator for X-Corner Detection, p.2-3 (1/2 factors and D's square root confirmed on PDF)",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Table 1 — σs (RMS position error over the corners, σs = sqrt(1/N Σ_k ||x̂_k − x_k||²), averaged over 100 trials per noise level)",
+      "sourceQuote": "is the true position of X-corner",
+      "sourceLocator": "Table 1 caption, p.4 (σs = sqrt(1/N Σ_k ||x̂_k − x_k||²) on PDF); §4 'For each noise level, we perform 100'",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "noiseless: traditional 0.0088, new 0.0086; σn=0.20: traditional 0.1598, new 0.1585",
+      "sourceQuote": "0.1598 0.1585",
+      "sourceLocator": "Table 1, p.4",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "§5 \"Conclusion\": \"Neither intensity interpolation nor surface fitting is necessary, which simplifies the detection process greatly.\"",
+      "sourceQuote": "this polynomial. Neither intensity interpolation nor",
+      "sourceLocator": "§5, p.4",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Gaussian kernel g(m,n) = 1/(2πσ²) e^{-(m²+n²)/(2σ²)}, size (2N+1)x(2N+1)",
+      "sourceQuote": "as the convolution mask. It is given by",
+      "sourceLocator": "§3 Detection of X-corners in Discrete Space, p.3 (formula read on PDF)",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "the page's source notes say \"Chen-Zhang Hessian subpixel refinement S = Ixx·Iyy − Ixy² at surviving vertices only (§5, Eq. 4)\"",
+      "sourceQuote": "erator is only applied in regions defined by the valid",
+      "sourceLocator": "Laureano et al. 2013, §5, Eq. 4",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "1a. (soft) Ideal-junction model. The sign argument for S is made for the ideal X-corner of Eq. 2 (axis-aligned, orthogonal edges, 0/1 contrast, Gaussian-smoothed); non-orthogonal or skewed junctions are exercised only through the single projective warp of §4.",
+      "sourceQuote": "For an X-corner point as Eq. 2, the maximum",
+      "sourceLocator": "§3 Operator for X-Corner Detection, p.3; Model p.2; §4 p.3",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c012",
+      "claim": "In practice, maxima of -S mark X-corners; blobs and edges produce S≈0 or S > 0 and are suppressed.",
+      "sourceQuote": "S = λ1 ⋅ λ2 = rxx ryy − rxy2",
+      "sourceLocator": "§3, p.3",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true,
+      "note": "Check: a blob has same-sign eigenvalues, so S = λ1λ2 > 0; a straight smoothed step edge has one eigenvalue 0, so S = 0; maxima of -S are minima of S. Correct, but the paper itself does not discuss blobs or edges."
+    },
+    {
+      "id": "c016",
+      "claim": "which is solved in closed form (Cramer's rule on 2x2)",
+      "sourceQuote": "ry rxy − rx ryy",
+      "sourceLocator": "§3, p.3: s = (r_y r_xy - r_x r_yy)/(r_xx r_yy - r_xy^2), t = (r_x r_xy - r_y r_xx)/(r_xx r_yy - r_xy^2)",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true,
+      "note": "Cramer on [r_xx r_xy; r_xy r_yy][s;t] = -[r_x;r_y]: s = (-r_x r_yy + r_y r_xy)/det H, t = (-r_xx r_y + r_xy r_x)/det H. Matches the paper's closed form exactly."
+    },
+    {
+      "id": "c021",
+      "claim": "the tradeoff is that accuracy depends on Gaussian-smoothed derivatives rather than locally interpolated surface values",
+      "sourceQuote": "convolving the original image with corresponding",
+      "sourceLocator": "§3 Discrete Space, p.3",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true,
+      "note": "Follows from the method (derivatives from differential Gauss kernels at the integer site). The paper does not frame it as a tradeoff."
+    },
+    {
+      "id": "c025",
+      "claim": "The closed-form solve is only valid when H is indefinite; the paper does not discuss what happens if the candidate has det H ≥ 0",
+      "sourceQuote": "positive and the minimum eigenvalue λ2 is negative",
+      "sourceLocator": "§3, p.3",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true,
+      "note": "Strictly, the solve exists for any det H ≠ 0; the stationary point is a saddle only when H is indefinite (det H < 0). Correct in that sense. The paper indeed has no discussion of det H ≥ 0."
+    },
+    {
+      "id": "c033",
+      "claim": "The kernel spans 8⌊σ⌋+1 pixels; for σ=3 this is 25x25.",
+      "sourceQuote": "The dimension of the mask is (2 N + 1) × (2 N + 1)",
+      "sourceLocator": "§3 Discrete Space, p.3; §4 '25 × 25'",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true,
+      "note": "2N+1 with N=4[σ] gives 8[σ]+1; σ=3 -> N=12 -> 25. Matches the paper's stated 25x25."
+    },
+    {
+      "id": "c034",
+      "claim": "At noise level σn=0 (noiseless), the estimated position error is 0.0086 (new) vs 0.0088 (traditional) — a ~2% improvement.",
+      "sourceQuote": "0.0088 0.0086",
+      "sourceLocator": "Table 1, p.4",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true,
+      "note": "(0.0088-0.0086)/0.0088 = 2.3%. Correct."
+    },
+    {
+      "id": "c035",
+      "claim": "At σn=0.20, new: 0.1585 vs traditional: 0.1598 — the relative improvement is about 1.2% at σn=0.04 and under 1% for σn ≥ 0.08.",
+      "sourceQuote": "0.0331 0.0327",
+      "sourceLocator": "Table 1, p.4",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true,
+      "note": "Rows: 0.04: 0.0004/0.0331 = 1.21%; 0.08: 0.93%; 0.12: 0.94%; 0.16: 0.86%; 0.20: 0.81%. Correct."
+    },
+    {
+      "id": "c036",
+      "claim": "The denominator is det H = r_xx r_yy - r_xy^2, which must be nonzero (and negative for a valid saddle). ... the paper provides no guard for this case.",
+      "sourceQuote": "ry rxy − rx ryy",
+      "sourceLocator": "§3 Sub-Pixel Detection closed form, p.3 (denominator rxx ryy − rxy2 on PDF)",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true,
+      "note": "Denominator in the paper's s,t formula is r_xx r_yy - r_xy^2; no guard in the paper. Correct."
+    },
+    {
+      "id": "c061",
+      "claim": "The improvement is marginal and monotone in noise level.",
+      "sourceQuote": "0.1279 0.1268",
+      "sourceLocator": "Table 1, p.4",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true,
+      "note": "Absolute differences 0.0002, 0.0004, 0.0006, 0.0009, 0.0011, 0.0013: monotone increasing in absolute terms. Relative improvement is not monotone (0.93% at 0.08, 0.94% at 0.12). Correct if read as absolute."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c013",
+      "claim": "Later detectors (Laureano et al. 2013, PuzzleBoard) use the same Hessian-determinant response; that lineage is stated in their papers, not in this one.",
+      "location": "# Core idea, Detection operator",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "positives, we reduce the number of false detections by weighted subtraction of",
+      "sourceLocator": "Stelldinger et al. 2024, §4.1 (cites Chen-Zhang as [6]); Laureano et al. 2013 §5 Eq. 4 (cites Chen et al. [4])",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true,
+      "note": "Checked against both later papers. Laureano uses S = Ixx Iyy - Ixy^2 unchanged (citing Chen et al. [4]); PuzzleBoard cites Chen-Zhang [6] for det(H) but its score subtracts a Laplacian penalty: s = -det(H) - k trace(H)^2, k = 1 by default. 'the same response' is wrong for PuzzleBoard; the hedge can be replaced by the citations.",
+      "proposedFix": "'Later detectors (Laureano et al. 2013, PuzzleBoard) use the same Hessian-determinant response; that lineage is stated in their papers, not in this one.' -> 'Later detectors cite this operator: Laureano et al. 2013 (§5, Eq. 4) use it unchanged, and PuzzleBoard (Stelldinger et al. 2024, §4.1) uses $-\\det H - k\\,\\mathrm{trace}(H)^2$ with $k=1$.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/chen2005-xcorner.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "c048",
+      "claim": "`rochade` — cites chen2005-xcorner as a reference saddle-fitting variant ... ROCHADE's bivariate quadratic refinement is the successor approach (window fit + cone filter instead of Taylor + Gaussian). (per the ROCHADE paper; not stated in chen2005-xcorner.)",
+      "location": "# Connections, Enables rochade",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "for example Gaussian smoothing [1], is applied before",
+      "sourceLocator": "Placht et al. 2014, §1 p.2 and §2.2 ('a modified version of the corner point estimation strategy introduced by Lucchese and Mitra [6]')",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true,
+      "note": "ROCHADE cites Chen-Zhang ([1]) only as an example of Gaussian prefiltering before a polynomial fit. Its refinement is a modified Lucchese-Mitra window fit with a cone filter instead of a Gaussian; it does not present itself as the successor to Chen-Zhang's Taylor solve.",
+      "proposedFix": "'ROCHADE's bivariate quadratic refinement is the successor approach (window fit + cone filter instead of Taylor + Gaussian). (per the ROCHADE paper; not stated in chen2005-xcorner.)' -> 'ROCHADE's refinement is a modified Lucchese-Mitra bivariate-quadratic window fit with a cone prefilter in place of Gaussian smoothing, for which it cites Chen-Zhang as [1] (Placht et al. 2014, §1, §2.2).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/chen2005-xcorner.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "c050",
+      "claim": "`puzzleboard` — uses the same Hessian saddle response s = f_xy^2 - f_xx f_yy (sign-negated form) as its per-pixel corner score; the conceptual lineage is Chen-Zhang → Laureano → PuzzleBoard. (per the PuzzleBoard paper; not stated in chen2005-xcorner.)",
+      "location": "# Connections, Enables puzzleboard",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "positives, we reduce the number of false detections by weighted subtraction of",
+      "sourceLocator": "Stelldinger et al. 2024, §4.1",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true,
+      "note": "PuzzleBoard's score is s = −det(H) − k·trace(H)^2 = f_xy^2 − f_xx f_yy − k(f_xx+f_yy)^2, k = 1 by default, not the bare negated determinant. It cites Chen-Zhang [6] directly for the det(H) detector; no Chen → Laureano → PuzzleBoard chain is stated (Laureano is cited [28] elsewhere).",
+      "proposedFix": "'uses the same Hessian saddle response $s = f_{xy}^2 - f_{xx}f_{yy}$ (sign-negated form) as its per-pixel corner score; the conceptual lineage is Chen-Zhang → Laureano → PuzzleBoard. (per the PuzzleBoard paper; not stated in chen2005-xcorner.)' -> 'uses the negated Hessian determinant minus a Laplacian penalty, $s = f_{xy}^2 - f_{xx}f_{yy} - k(f_{xx}+f_{yy})^2$ ($k=1$ by default), as its per-pixel corner score, citing Chen-Zhang [6] for the $\\det H$ detector (Stelldinger et al. 2024, §4.1).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/chen2005-xcorner.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "c052",
+      "claim": "ROCHADE's refinement (cone filter + bivariate quadratic) replaces the Gaussian-derivative Taylor approach of Chen-Zhang (claims about ROCHADE to be checked against the ROCHADE paper).",
+      "location": "# Atlas update plan, UPDATE: rochade, Remarks or Algorithm",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "point estimation strategy introduced by Lucchese and Mitra [6]. Our proposed",
+      "sourceLocator": "Placht et al. 2014, §2.2; §1 ('Gaussian smoothing [1]')",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true,
+      "note": "Checked against the ROCHADE cache: ROCHADE modifies the Lucchese-Mitra window fit and replaces its Gaussian lowpass prefilter ('Similar to [6], we apply a lowpass filter ... Instead of using a normalized Gaussian filter ... cone filter'), citing Chen-Zhang [1] as the Gaussian-smoothing example. It does not say it replaces Chen-Zhang's Taylor approach.",
+      "proposedFix": "'ROCHADE's refinement (cone filter + bivariate quadratic) replaces the Gaussian-derivative Taylor approach of Chen-Zhang (claims about ROCHADE to be checked against the ROCHADE paper).' -> 'ROCHADE's refinement is a modified Lucchese-Mitra bivariate-quadratic window fit that replaces the usual Gaussian prefilter (for which it cites Chen-Zhang as [1]) with a cone filter (Placht et al. 2014, §1, §2.2).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/chen2005-xcorner.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "c064",
+      "claim": "Proposed Remarks bullet: \"... a simpler precursor to the cone-filter quadratic fit used here. ROCHADE's Stage 2 replaces both the Gaussian preprocessing and the Taylor approximation with a cone-filtered window fit that is exact for piecewise-step checkerboards.\"",
+      "location": "# Atlas update plan, UPDATE: rochade, Remarks or Algorithm (quoted bullet)",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "the original input image. Since a cone is sectionally linear, the convolution with",
+      "sourceLocator": "Placht et al. 2014, §1 p.2; §2.2",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true,
+      "note": "ROCHADE's fit descends from Lucchese-Mitra, not Chen-Zhang; it replaces the Gaussian prefilter only, not a Taylor approximation. The cone filter makes a step-edge checkerboard sectionally bivariate-quadratic ('yield sectionally defined bivariate quadratic polynomials'), which supports a weaker form of 'exact'.",
+      "proposedFix": "'a simpler precursor to the cone-filter quadratic fit used here. ROCHADE's Stage 2 replaces both the Gaussian preprocessing and the Taylor approximation with a cone-filtered window fit that is exact for piecewise-step checkerboards.' -> 'a closed-form alternative to the window fit used here, which ROCHADE cites as an example of Gaussian prefiltering. ROCHADE's Stage 2 fits a bivariate quadratic over a window (after Lucchese-Mitra) to a cone-filtered image, which is sectionally quadratic around a step-edge X-junction.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/chen2005-xcorner.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "c066",
+      "claim": "Use when: a fast per-pixel Hessian-based saddle response is required for X-corner detection as an upstream step in a larger pipeline (e.g., before graph-based topology verification as in Laureano et al., or before ROCHADE's stage-1 graphing).",
+      "location": "# Applicability, bullet 1",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "erator is only applied in regions defined by the valid",
+      "sourceLocator": "Laureano et al. 2013, §5; Placht et al. 2014 §2.1",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true,
+      "note": "In Laureano the S operator runs after topology filtering, only at valid mesh vertices, as the refinement step; it is not upstream of topology verification. ROCHADE's stage 1 builds an edge/centerline graph and uses no Hessian response.",
+      "proposedFix": "'(e.g., before graph-based topology verification as in Laureano et al., or before ROCHADE's stage-1 graphing)' -> '(e.g., as the refinement step after topology verification, as in Laureano et al., who apply it only at valid mesh vertices)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/chen2005-xcorner.md",
+        "date": "2026-12-12"
+      }
+    }
+  ],
+  "omissions": []
+}

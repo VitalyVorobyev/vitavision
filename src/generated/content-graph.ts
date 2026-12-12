@@ -368,6 +368,14 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/rochade",
       "draft": false
     },
+    "rufli-blurred-checkerboard-detection": {
+      "slug": "rufli-blurred-checkerboard-detection",
+      "type": "algorithm",
+      "title": "Rufli Blurred-Checkerboard Detector",
+      "summary": "Detect a checkerboard of known size in a blurred, radially distorted, low-resolution image by thresholding, eroding and extracting quadrangles at several erosion levels, then linking them with a distortion-tolerant midline test and stitching the levels into one pattern.",
+      "path": "/atlas/rufli-blurred-checkerboard-detection",
+      "draft": false
+    },
     "scaramuzza-omni-calibration": {
       "slug": "scaramuzza-omni-calibration",
       "type": "algorithm",
@@ -910,6 +918,14 @@ export const contentGraph: ContentGraph = {
       "title": "ViT",
       "summary": "Vision Transformer — a pure-transformer image classification backbone that treats an image as a sequence of fixed-size patches: split RGB image into $N = HW/P^2$ patches of $P{\\times}P$ pixels (P=16 for ViT-B/L, P=14 for ViT-H), linearly project to $D$-dim tokens, prepend a learnable [CLS] token, add learned positional embeddings, and feed through a standard transformer encoder; classification head reads the [CLS] token's final-layer output. ViT-B/16 86M params, ViT-L/16 307M, ViT-H/14 632M. With large-scale pretraining (JFT-300M) ViT matches or exceeds ResNet-based BiT-L on ImageNet at lower compute.",
       "path": "/atlas/vit",
+      "draft": false
+    },
+    "wu-deep-checkerboard-detector": {
+      "slug": "wu-deep-checkerboard-detector",
+      "type": "model",
+      "title": "Wu-Wan Deep Checkerboard Corner Detector",
+      "summary": "Small CNN that scores every 15×15 grayscale patch for the confidence that its centre is a checkerboard corner, trained entirely on synthetic images rendered with exact sub-pixel corner ground truth, and converted to detections by a 7×7 non-maximum suppression.",
+      "path": "/atlas/wu-deep-checkerboard-detector",
       "draft": false
     },
     "xfeat": {
@@ -1885,6 +1901,13 @@ export const contentGraph: ContentGraph = {
           "confidence": "medium",
           "caution": "GP enhancement post-processes another detector's partial board (paper uses Geiger 2012); OCPAD is a full occlusion-tolerant detector. Hillen cites OCPAD but does not benchmark it.",
           "mirrored": true
+        },
+        {
+          "type": "compared_with",
+          "target": "rufli-blurred-checkerboard-detection",
+          "confidence": "medium",
+          "caution": "OCPAD benchmarks against the OCamCalib toolbox; it targets partly occluded patterns.",
+          "mirrored": true
         }
       ]
     },
@@ -2001,9 +2024,37 @@ export const contentGraph: ContentGraph = {
         },
         {
           "type": "compared_with",
+          "target": "rufli-blurred-checkerboard-detection",
+          "confidence": "medium",
+          "caution": "ROCHADE benchmarks against the OCamCalib toolbox, which ships this detector.",
+          "mirrored": true
+        },
+        {
+          "type": "compared_with",
           "target": "yang-sub-pixel-corner-fit",
           "confidence": "high",
           "mirrored": true
+        }
+      ]
+    },
+    "rufli-blurred-checkerboard-detection": {
+      "prerequisites": [
+        "chessboard-x-corner-detection",
+        "camera-distortion-models"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "rochade",
+          "confidence": "medium",
+          "caution": "ROCHADE benchmarks against the OCamCalib toolbox, which ships this detector."
+        },
+        {
+          "type": "compared_with",
+          "target": "ocpad",
+          "confidence": "medium",
+          "caution": "OCPAD benchmarks against the OCamCalib toolbox; it targets partly occluded patterns."
         }
       ]
     },
@@ -2385,6 +2436,13 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "mate-checkerboard-detector",
           "confidence": "high",
+          "mirrored": true
+        },
+        {
+          "type": "compared_with",
+          "target": "wu-deep-checkerboard-detector",
+          "confidence": "medium",
+          "caution": "Wu-Wan's only head-to-head reports CCDN at CDR 0 on real data, unexplained; CCDN's own paper reports 0.9% missed corners on the same GoPro set.",
           "mirrored": true
         }
       ]
@@ -3178,6 +3236,13 @@ export const contentGraph: ContentGraph = {
           "type": "learned_alternative_of",
           "target": "chess-corners",
           "confidence": "high"
+        },
+        {
+          "type": "compared_with",
+          "target": "wu-deep-checkerboard-detector",
+          "confidence": "low",
+          "caution": "Cited as prior work only; the paper reports no head-to-head result against MATE.",
+          "mirrored": true
         }
       ]
     },
@@ -3776,6 +3841,27 @@ export const contentGraph: ContentGraph = {
           "target": "segformer",
           "confidence": "medium",
           "caution": "SegFormer's MiT encoder is 'partly inspired by ViT' (via PVT). It is hierarchical, has no positional encoding and uses overlapping patches, so it contains no plain ViT component."
+        }
+      ]
+    },
+    "wu-deep-checkerboard-detector": {
+      "prerequisites": [
+        "chessboard-x-corner-detection",
+        "convolutional-neural-network"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "ccdn-checkerboard-detector",
+          "confidence": "medium",
+          "caution": "Wu-Wan's only head-to-head reports CCDN at CDR 0 on real data, unexplained; CCDN's own paper reports 0.9% missed corners on the same GoPro set."
+        },
+        {
+          "type": "compared_with",
+          "target": "mate-checkerboard-detector",
+          "confidence": "low",
+          "caution": "Cited as prior work only; the paper reports no head-to-head result against MATE."
         }
       ]
     },
@@ -4563,6 +4649,14 @@ export const contentGraph: ContentGraph = {
       "hasLearnedAlternative": []
     },
     "rochade": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "rufli-blurred-checkerboard-detection": {
       "usedBy": [],
       "affects": [],
       "generalises": [],
@@ -5554,6 +5648,14 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "wu-deep-checkerboard-detector": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "xfeat": {
       "usedBy": [],
       "affects": [],
@@ -5624,6 +5726,7 @@ export const contentGraph: ContentGraph = {
         "ccs-camera-calibration",
         "kannala-brandt-model",
         "kumar-generalized-rac",
+        "rufli-blurred-checkerboard-detection",
         "scaramuzza-omni-calibration",
         "tsai-versatile-calibration",
         "zhang-planar-calibration"
@@ -5636,7 +5739,9 @@ export const contentGraph: ContentGraph = {
     },
     "chessboard-x-corner-detection": {
       "usedBy": [
-        "ccs-camera-calibration"
+        "ccs-camera-calibration",
+        "rufli-blurred-checkerboard-detection",
+        "wu-deep-checkerboard-detector"
       ],
       "affects": [],
       "generalises": [],
@@ -5688,7 +5793,8 @@ export const contentGraph: ContentGraph = {
         "uninformed-students",
         "vgg",
         "visual-anomaly-detection",
-        "vit"
+        "vit",
+        "wu-deep-checkerboard-detector"
       ],
       "affects": [],
       "generalises": [],
@@ -6229,6 +6335,8 @@ export const contentGraph: ContentGraph = {
     "puzzleboard": 3,
     "pyramidal-blur-aware-xcorner": 2,
     "rochade": 3,
+    "chessboard-x-corner-detection": 2,
+    "rufli-blurred-checkerboard-detection": 3,
     "scaramuzza-omni-calibration": 2,
     "shi-tomasi-corner-detector": 3,
     "sift": 4,
@@ -6253,7 +6361,6 @@ export const contentGraph: ContentGraph = {
     "asymmetric-student-teacher": 3,
     "bisenet": 2,
     "ccdn-checkerboard-detector": 2,
-    "chessboard-x-corner-detection": 2,
     "ccs-camera-calibration": 3,
     "deeplab-semantic-segmentation": 0,
     "knowledge-distillation": 0,
@@ -6306,6 +6413,7 @@ export const contentGraph: ContentGraph = {
     "uninformed-students": 3,
     "vgg": 2,
     "vggt": 4,
+    "wu-deep-checkerboard-detector": 3,
     "xfeat": 2,
     "yolo-v1": 0
   }

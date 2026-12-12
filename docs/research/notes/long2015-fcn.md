@@ -22,7 +22,7 @@ The network operates on whole images in a single forward pass, producing a score
 
 # Core idea
 
-The core trick is **convolutionalization**: every fully-connected layer in a classification CNN (AlexNet, VGG-16, GoogLeNet) can be reinterpreted as a 1×1 convolution covering the entire preceding feature map. Substituting all fc layers this way turns a fixed-input classifier into a dense-prediction FCN that naturally accepts inputs of any spatial size and produces a coarse spatial score map — the spatial output grows proportionally with the input (Section 3.1, Figure 2).
+The core trick is **convolutionalization**: every fully-connected layer in a classification CNN (AlexNet, VGG-16, GoogLeNet) can be reinterpreted as a convolution whose kernel covers its entire input region (fc6 → 7×7, fc7 → 1×1). Substituting all fc layers this way turns a fixed-input classifier into a dense-prediction FCN that naturally accepts inputs of any spatial size and produces a coarse spatial score map — the spatial output grows proportionally with the input (Section 3.1, Figure 2).
 
 For VGG-16 this yields a total downsampling stride of 32 (five 2× pooling stages), so the score map for a 640×480 input is 20×15 before upsampling.
 
@@ -65,7 +65,7 @@ Training is end-to-end by per-pixel multinomial logistic (softmax cross-entropy)
 
 # Numerical sensitivity
 
-- **Deconvolution initialisation.** Final deconvolution filters are initialised to bilinear interpolation weights and then frozen OR learned; intermediate skip-stream deconvolutions are initialised to bilinear and learned (Section 4.3, "Dense Prediction" paragraph). Random initialisation of the final deconvolution layer does not yield better performance or faster convergence (Section 4.3, "Optimization" paragraph — same note applies to the class scoring layer: zero-initialised, not random).
+- **Deconvolution initialisation.** Final deconvolution filters are fixed to bilinear interpolation; intermediate skip-stream deconvolutions are initialised to bilinear and learned (Section 4.3, "Dense Prediction" paragraph). The class scoring layer is zero-initialised; random initialisation yielded neither better performance nor faster convergence (Section 4.3, "Optimization" paragraph).
 - **Skip-stream pool4 1×1 conv: zero-initialised.** This is critical — it ensures the network begins from the already-converged FCN-32s solution and refines incrementally (Section 4.2, end of FCN-16s paragraph). The learning rate for the skip-stream upgrade is decreased by a factor of 100 relative to the main branch.
 - **Learning rates:** SGD with momentum 0.9.
   - FCN-AlexNet: lr = 10^-3
@@ -112,7 +112,7 @@ Training is end-to-end by per-pixel multinomial logistic (softmax cross-entropy)
   - Redmon et al. (2016) — YOLO (dense prediction with single FCN pass)
 
 - Refutes / supersedes:
-  - Patch-based sliding-window CNN segmenters (Ning et al. 2005; Farabet et al. 2013; Pinheiro & Collobert 2014) — shown slower and equal or worse in accuracy (Section 3.4, Figure 5)
+  - Patchwise-trained CNN segmenters (Ning et al. 2005; Farabet et al. 2013; Pinheiro & Collobert 2014) — Farabet and Pinheiro outperformed on SIFT Flow (Table 5)
   - Post-processing pipelines with superpixel projection, CRF, or region proposals for basic segmentation (FCN achieves better mean IU without these steps)
 
 # Atlas update plan
@@ -124,16 +124,16 @@ Primary source: long2015-fcn
 
 ### Goal
 - Assign a semantic class label to every pixel in an input image in a single forward pass, without post-processing, proposals, or superpixels.
-- Reformulates any pretrained ImageNet classifier (AlexNet, VGG-16, GoogLeNet) as a fully convolutional network by reinterpreting fc layers as 1×1 convolutions, enabling inference on arbitrary-resolution inputs.
+- Reformulates any pretrained ImageNet classifier (AlexNet, VGG-16, GoogLeNet) as a fully convolutional network by reinterpreting fc layers as convolutions covering their entire input regions, enabling inference on arbitrary-resolution inputs.
 - Skip architecture (FCN-8s) fuses deep coarse-semantic features with shallow fine-spatial features to recover boundary detail lost by pooling.
 
 ### Architecture
-- Family: fully-convolutional CNN derived from VGG-16 (16 parameter layers, 134 M parameters — Table 1) by replacing fc6/fc7/fc8 with 1×1 convolutions of channel widths 4096/4096/21.
+- Family: fully-convolutional CNN derived from VGG-16 (16 parameter layers, 134 M parameters — Table 1) by convolutionalising fc6 (7×7) and fc7 (1×1) with widths 4096/4096, discarding fc8 and appending a 1×1 21-channel score layer.
 - Input: arbitrary H×W RGB image. Output: per-pixel softmax over 21 classes (PASCAL VOC) at input resolution.
 - Total stride: 32 (5 max-pooling stages with stride 2, conv layers with stride 1) — Table 1.
 - Final classification conv: 1×1, 21 output channels, zero-initialised (Section 4.3).
-- Upsampling: learnable bilinear deconvolution. FCN-32s: single 32× deconvolution. FCN-16s: 2× deconvolution of conv7 + pool4 1×1 sum → 16× deconvolution. FCN-8s: further fuses pool3 via 1×1 conv + 2× upsampling → 8× deconvolution to full resolution (Figure 3, Section 4.2).
-- Skip connections: element-wise sum of score maps (not concatenation); max fusion was found to impede learning (footnote 6).
+- Upsampling: bilinear deconvolution (intermediate layers learned, final fixed). FCN-32s: single 32× deconvolution. FCN-16s: 2× deconvolution of conv7 + pool4 1×1 sum → 16× deconvolution. FCN-8s: further fuses pool3 via 1×1 conv + 2× upsampling → 8× deconvolution to full resolution (Figure 3, Section 4.2).
+- Skip connections: element-wise sum of score maps; max fusion was tried and made learning difficult due to gradient switching (footnote 6).
 - Receptive field of output units: 404 pixels for FCN-VGG16 (Table 1).
 - Forward pass time: ~210 ms for a 500×500 input on Tesla K40c for VGG-16 variant (Table 1).
 
@@ -143,7 +143,7 @@ Primary source: long2015-fcn
 - Whole-image training — no patch sampling; shown equivalent to patchwise training in expectation and faster in wall clock (Section 3.4, Figure 5).
 - SGD with momentum 0.9, weight decay 5×10^-4 (or 2×10^-4), lr=10^-4 for FCN-VGG16 (Section 4.3).
 - Staged learning: fine-tune FCN-32s first (3 days on single K40c), then upgrade to FCN-16s (~1 day), then FCN-8s (~1 day) (Section 4.3).
-- Deconvolution init: bilinear for all upsampling layers; final deconvolution frozen or learned; intermediate ones learned.
+- Deconvolution init: bilinear for all upsampling layers; final deconvolution fixed to bilinear; intermediate ones learned.
 - Pool4/pool3 1×1 prediction layers: zero-initialised; learning rate decreased 100× when adding each skip (Section 4.2).
 - No class weighting needed for PASCAL VOC class distribution (Section 4.3, Class Balancing paragraph).
 
@@ -152,8 +152,8 @@ Primary source: long2015-fcn
 
 ### Assessment (benchmark numbers, all from cache)
 - PASCAL VOC 2011 test mean IU = 62.7 for FCN-8s (Table 3); 62.2 on VOC 2012 test (Table 3). Represents a 20% relative improvement over prior SDS at 52.6 (Table 3).
-- PASCAL VOC 2011 val FCN-32s = 59.4 mean IU (trained with extra Hariharan data) (Table 2 / Section 4.1).
-- PASCAL VOC 2011 val comparison (no extra data): FCN-32s 45.4 fixed / 59.4 trained / FCN-16s 62.4 / FCN-8s 62.7 (Table 2).
+- FCN-32s = 59.4 mean IU (trained with extra Hariharan data) on the 736-image non-intersecting val subset (Table 2 / Section 4.1, footnote 7).
+- Val-subset comparison (736 images): FCN-32s 45.4 fixed / 59.4 trained / FCN-16s 62.4 / FCN-8s 62.7 (Table 2).
 - NYUDv2: FCN-16s RGB-HHA late fusion = 34.0 mean IU (Table 4).
 - SIFT Flow: FCN-16s mean IU 39.5, pixel acc 85.2, geometric acc 94.3 (Table 5).
 - Inference time: ~175 ms for FCN-8s on a typical image (Table 3, abstract).

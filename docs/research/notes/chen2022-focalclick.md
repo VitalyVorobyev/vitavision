@@ -13,11 +13,11 @@ relevant_atlas_pages: [ritm-interactive-segmentation, sam, mobilesam, hrnet]
 
 **Problem class.** Click-based interactive image segmentation — a user-in-the-loop binary segmentation task where positive and negative clicks define foreground and background. FocalClick specifically addresses two practical gaps that prior work left open: (a) running on low-power devices (CPU laptops, edge hardware, high-volume web services) and (b) refining externally provided, preexisting masks without destroying already-correct regions.
 
-**Inputs.** An RGB image; a history of positive click locations encoded as binary disk maps (radius 2 pixels); a history of negative click locations encoded similarly; and optionally a preexisting binary mask from an upstream model or manual tool. All four are concatenated and passed into the pipeline.
+**Inputs.** An RGB image; a history of positive click locations encoded as binary disk maps (radius 2 pixels); a history of negative click locations encoded similarly; and optionally a preexisting binary mask from an upstream model or manual tool. The click maps and previous mask pass through two conv layers and are fused with image features after the stem layers (RITM Conv1S), not concatenated with the RGB input.
 
 **Outputs.** A refined binary foreground mask for a single target object.
 
-**Key constraints addressed.** Prior full-image inference methods require 400–600 px inputs and use backbones with 30–50 M parameters, making them slow on CPUs (>1 second per click). FocalClick targets two lightweight operating points: S1 (128×128 Segmentor input, for edge devices / browser plugins) and S2 (256×256 Segmentor input, for CPU laptops). It also explicitly models the *Interactive Mask Correction* sub-task — correcting an existing mask while preserving well-segmented regions — for which no prior benchmark or algorithmic solution existed.
+**Key constraints addressed.** Prior full-image inference methods require 400–600 px inputs and use backbones of 4.22–50.37 M parameters, taking 470–6267 ms per click on CPU (Table 3). FocalClick targets two lightweight operating points: S1 (128×128 Segmentor input, for edge devices / browser plugins) and S2 (256×256 Segmentor input, for CPU laptops). It also explicitly models the *Interactive Mask Correction* sub-task — correcting an existing mask while preserving well-segmented regions — for which no prior benchmark existed.
 
 # Core idea
 
@@ -156,7 +156,7 @@ Bullet: Add `{ type: extended_by, target: focalclick, confidence: high, caution:
 
 Section: References / Remarks
 
-Bullet: FocalClick (CVPR 2022, chen2022-focalclick) represents the practical lightweight end of click-based interactive segmentation — specialized small networks (0.43–12.72 G FLOPs, sub-300 ms on CPU) designed for mask correction workflows. SAM (2023) takes the opposite design point: a large promptable foundation model (~635 M params) with zero-shot generalization via point, box, or mask prompts but requiring GPU for real-time use. Readers comparing paradigms should note: FocalClick requires iterative-training fine-tuning per domain and cannot zero-shot generalize, while SAM cannot natively incorporate a prior mask for correction. Neither supersedes the other.
+Bullet: FocalClick (CVPR 2022, chen2022-focalclick) represents the practical lightweight end of click-based interactive segmentation — specialized small networks (0.43–16.92 G Segmentor FLOPs; 264 ms per click on CPU for hrnet18s-S2) designed for mask correction workflows. SAM (2023) takes the opposite design point: a large promptable foundation model (~635 M params) with zero-shot generalization via point, box, or mask prompts but requiring GPU for real-time use. Readers comparing paradigms should note: FocalClick requires iterative-training fine-tuning per domain and cannot zero-shot generalize, while SAM cannot natively incorporate a prior mask for correction. Neither supersedes the other.
 
 ---
 

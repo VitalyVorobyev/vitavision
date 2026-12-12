@@ -71,12 +71,12 @@ $$K = 1 + \max_{p \in P} \sum_{q:\,\{p,q\} \in N} B_{p,q}.$$
 
 1. Compute n-link weights $B_{p,q}$ for every neighbour pair $\{p,q\} \in N$.
 2. Compute $K = 1 + \max_{p \in P} \sum_{q:\{p,q\}\in N} B_{p,q}$.
-3. Build the directed graph $G = (V, E)$ with $V = P \cup \{S, T\}$. Add an n-link edge $\{p, q\}$ with capacity $B_{p,q}$ for every neighbour pair in $N$.
+3. Build the undirected graph $G = (V, E)$ with $V = P \cup \{S, T\}$. Add an n-link edge $\{p, q\}$ with capacity $B_{p,q}$ for every neighbour pair in $N$.
 4. For each unlabelled pixel $p \notin O \cup B$, add t-link $\{p, S\}$ with capacity $\lambda \cdot R_p(\text{"bkg"})$ and t-link $\{p, T\}$ with capacity $\lambda \cdot R_p(\text{"obj"})$.
 5. For each object seed $p \in O$, add t-link $\{p, S\}$ with capacity $K$ and $\{p, T\}$ with capacity $0$.
 6. For each background seed $p \in B$, add t-link $\{p, S\}$ with capacity $0$ and $\{p, T\}$ with capacity $K$.
 7. Compute the minimum s-t cut $C^* \subseteq E$ via max-flow. Recover the segmentation: $A_p = \text{"obj"}$ if $\{p, T\} \in C^*$, else $A_p = \text{"bkg"}$.
-8. On a new seed, update only the two t-links at the seeded pixel and re-augment from the existing flow.
+8. On a new seed, add $K + \lambda R_p(\text{"obj"})$ to $\{p, S\}$ and $\lambda R_p(\text{"bkg"})$ to $\{p, T\}$ for a new object seed (capacities only increase, so the existing flow stays feasible; Boykov-Jolly §3 end), then re-augment from the existing flow; analogous for background seeds.
 :::
 
 # Implementation
@@ -122,13 +122,13 @@ fn build_graph<G: GraphBuilder>(
 
     for p in 0..n {
         if is_obj[p] {
-            graph.add_edge(nodes[p], s, k, 0.0);
+            graph.add_edge(s, nodes[p], k, 0.0);
             graph.add_edge(nodes[p], t, 0.0, 0.0);
         } else if is_bkg[p] {
-            graph.add_edge(nodes[p], s, 0.0, 0.0);
+            graph.add_edge(s, nodes[p], 0.0, 0.0);
             graph.add_edge(nodes[p], t, k, 0.0);
         } else {
-            graph.add_edge(nodes[p], s, lambda * ln_pr_bkg[p], 0.0);
+            graph.add_edge(s, nodes[p], lambda * ln_pr_bkg[p], 0.0);
             graph.add_edge(nodes[p], t, lambda * ln_pr_obj[p], 0.0);
         }
     }
@@ -138,8 +138,8 @@ fn build_graph<G: GraphBuilder>(
 # Remarks
 
 - Globality: a single min-cut yields the global minimum of $E(A)$ subject to the hard seed constraints — failures trace to the energy definition, not to a local minimiser.
-- The pairwise boundary term carries a shrinking bias towards short cuts; $\lambda$ requires per-image tuning: too small produces small segments, too large fragments the result through region competition.
-- Scope: the formulation is binary. Multi-region segmentation requires repeated binary cuts (sequential foreground/background passes) or different formulations such as $\alpha$-expansion.
+- The pairwise boundary term carries a shrinking bias towards short cuts; $\lambda$ balances region against boundary: too small ($\lambda = 0$) produces small segments, too large fragments the result because the regional term dominates the boundary term (Fig. 2).
+- Scope: the formulation is binary. Multi-region segmentation requires repeated binary cuts (sequential foreground/background passes).
 - Common extension: GrabCut replaces dense seed strokes with a single bounding-box prior, swaps the fixed seed histograms for full-covariance RGB Gaussian mixture models re-fit at each pass, and adds a regularised 1-D $\alpha$-profile in a $\pm 6$-pixel ribbon for sub-pixel boundary transitions. See `grabcut-iterative-segmentation`.
 
 # References

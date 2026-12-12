@@ -1,0 +1,536 @@
+{
+  "slug": "unet-segmentation",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "b518d30b13020655909270c7c864ad272e3c0deab201ab12165f46489a0b043d",
+  "sources": [
+    {
+      "id": "ronneberger2015-unet",
+      "cacheFile": "docs/papers/.cache/ronneberger2015-unet.txt",
+      "cacheHash": "f0d38fda682da51d162fe8f591503674c28a7462de4d5979f0624575ad9d5290"
+    },
+    {
+      "id": "ronneberger2015-unet",
+      "cacheFile": "docs/papers/.cache/ronneberger2015-unet.pdf",
+      "cacheHash": "a3172b2124f38e260dc2c7ed968d87c31bc94dbc19a42a7ab3dcbd7534319c44"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.txt",
+      "cacheHash": "7652680b25a564c02929e53e135f221048e13a2f2a19d147863b62ac1d44f739"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.html",
+      "cacheHash": "52366eaf4615ec1ab098106cc1b37ee82b53d3120ea765752323b00c88d44589"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.pdf",
+      "cacheHash": "c6396bd8405157633a81da8d38bfd15fe8cf804d03fa37d7f0a022451149c372"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 47,
+    "derived": 6,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 4
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Symmetric encoder-decoder fully-convolutional network ... contracting path ... expansive path",
+      "sourceQuote": "the expansive path is more or less symmetric to the contracting path, and yields a u-shaped architecture",
+      "sourceLocator": "Section 1 (Introduction), p.3",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "a distance-weighted cross-entropy loss that learns inter-instance separation borders",
+      "sourceQuote": "to force the network to learn the small separation borders that we introduce between touching cells",
+      "sourceLocator": "Section 3, p.5",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Architecture: 23 conv layers (Section 2, Fig. 1)",
+      "sourceQuote": "In total the network has 23 convolutional layers.",
+      "sourceLocator": "Section 2, p.4",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Contracting path = 2×(3×3 unpadded conv + ReLU) + 2×2 max-pool stride 2",
+      "sourceQuote": "It consists of the repeated application of two 3x3 convolutions (unpadded convolutions), each followed by a rectified linear unit (ReLU) and a 2x2 max pooling operation with stride 2 for downsampling.",
+      "sourceLocator": "Section 2, p.4",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "channel-doubling 64→128→256→512→1024 at bottleneck",
+      "sourceQuote": "At each downsampling step we double the number of feature channels.",
+      "sourceLocator": "Section 2, p.4; Fig. 1 channel labels 64/128/256/512/1024",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Expansive path = 2×2 up-conv (halving channels) + concatenation with cropped encoder feature map + 2×(3×3 conv + ReLU)",
+      "sourceQuote": "feature map followed by a 2x2 convolution (“up-convolution”) that halves the number of feature channels, a concatenation with the correspondingly cropped feature map from the contracting path",
+      "sourceLocator": "Section 2, p.4",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "each consisting of an upsampling followed by a 2×2 convolution (\"up-convolution\", halving channels)",
+      "sourceQuote": "feature map followed by a 2x2 convolution (“up-convolution”) that halves the number of feature channels",
+      "sourceLocator": "Section 2, p.4",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Cropping is necessary because the unpadded convolutions ... reduce spatial size before the skip is formed",
+      "sourceQuote": "The cropping is necessary due to the loss of border pixels in every convolution.",
+      "sourceLocator": "Section 2, p.4",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Final 1×1 conv maps 64-channel features to K class scores",
+      "sourceQuote": "At the final layer a 1x1 convolution is used to map each 64-",
+      "sourceLocator": "Section 2, p.4",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Input 572×572 → output 388×388 (Fig. 1)",
+      "sourceQuote": "392 x 392 390 x 390 388 x 388 388 x 388",
+      "sourceLocator": "Fig. 1, p.2 (input tile labelled 572 x 572)",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Input tensor: 572×572×1 (single-channel grayscale tile)",
+      "sourceQuote": "1 64 64",
+      "sourceLocator": "Fig. 1, p.2 (input tile channel count 1)",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Overlap-tile strategy with mirror-padding for arbitrarily large images (Fig. 2) ... without retraining",
+      "sourceQuote": "This strategy allows the seamless segmentation of arbitrarily large images by an overlap-tile strategy (see Figure 2). To predict the pixels in the border region of the image, the missing context is extrapolated by mirroring the input image.",
+      "sourceLocator": "Section 1, p.3; Fig. 2",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "dropout is applied at the end of the contracting path (Section 3.1)",
+      "sourceQuote": "Drop-out layers at the end of the contracting path perform further implicit data augmentation.",
+      "sourceLocator": "Section 3.1, p.6",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "ISBI 2012 EM segmentation challenge (30 fully annotated 512×512 images, augmented by random elastic deformations); ISBI 2015 cell-tracking challenge (PhC-U373, 35 partially annotated images; DIC-HeLa, 20 partially annotated images)",
+      "sourceQuote": "30 images (512x512 pixels) from serial section transmission electron microscopy",
+      "sourceLocator": "Section 4, p.6–7",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "the benchmarks contain only 20–35 training images (30 fully annotated EM images; 35 and 20 partially annotated light-microscopy images)",
+      "sourceQuote": "It contains 20 partially annotated training images.",
+      "sourceLocator": "Section 4, p.6–7",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "far below the thousands of annotated images typical for deep networks; the earlier sliding-window approach (Ciresan et al.) worked around this by training on patches",
+      "sourceQuote": "the training data in terms of patches is much larger than the number of training images",
+      "sourceLocator": "Section 1, p.2",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "in contrast to FCN-8s, which fuses class-score maps by summation",
+      "sourceQuote": "adding a 2× upsampling layer and summing",
+      "sourceLocator": "FCN Section 4.2",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "FCN-8s ... fuses class-score maps by summation with learned 2× upsampling but has no per-stage convolutional decoder block on high-channel features",
+      "sourceQuote": "intermediate upsampling layers are initialized to",
+      "sourceLocator": "FCN Section 4.3; Section 4.2",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "a rich decoder that recovers fine cell-boundary detail through those concatenated feature maps",
+      "sourceQuote": "One important modification in our architecture is that in the upsampling part we have also a large number of feature channels",
+      "sourceLocator": "Section 1, p.3",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Gaussian He-style weight init with stddev √(2/N), example N = 9×64 = 576 for a 3×3 conv on 64 channels",
+      "sourceQuote": "N = 9 · 64 = 576.",
+      "sourceLocator": "Section 3, p.5 (PDF shows standard deviation √(2/N))",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "He weight initialisation √(2/N) used in U-Net training (reference 3: He et al., Delving Deep into Rectifiers, ICCV 2015)",
+      "sourceQuote": "He, K., Zhang, X., Ren, S., Sun, J.: Delving deep into rectifiers: Surpassing human-",
+      "sourceLocator": "References [5]; cited in Section 3",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "SGD momentum 0.99 (high to compensate for effective batch size of 1)",
+      "sourceQuote": "Accordingly we use a high momentum (0.99) such that a large number of the previously seen training samples determine the update in the current optimization step.",
+      "sourceLocator": "Section 3, p.4",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Effective batch size 1: training processes one large tile per update (Section 3)",
+      "sourceQuote": "we favor large input tiles over a large batch size and hence reduce the batch to a single image",
+      "sourceLocator": "Section 3, p.4",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Pixel-wise weighted softmax cross-entropy",
+      "sourceQuote": "The energy function is computed by a pixel-wise soft-max over the final",
+      "sourceLocator": "Section 3, p.4",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "$$E = -\\sum w(\\mathbf{x}) \\log p_{\\ell(\\mathbf{x})}(\\mathbf{x})$$ followed by \"Written with the sign that makes it a loss to minimise; the paper prints Eq. 1 without the minus sign.\"",
+      "sourceQuote": "E= w(x) log(p`(x) (x))",
+      "sourceLocator": "Section 3, Eq. (1), p.4 (PDF confirms no minus sign)",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "w(x) = w_c(x) + w_0 · exp(-(d_1(x)+d_2(x))² / (2σ²)) (Eq. 2)",
+      "sourceQuote": "w(x) = wc (x) + w0 · exp −",
+      "sourceLocator": "Section 3, Eq. (2), p.5 (rendered PDF confirms full form)",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Paper values: w_0 = 10, σ ≈ 5 px",
+      "sourceQuote": "In our experiments we set w0 = 10 and σ ≈ 5 pixels.",
+      "sourceLocator": "Section 3, p.5",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "d_1(x) and d_2(x) are the distances to the borders of the nearest and second-nearest cell",
+      "sourceQuote": "denotes the distance to the border of the nearest cell and d2",
+      "sourceLocator": "Section 3, p.5",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "w_c(x) is the class-frequency balancing term; the loss simultaneously balances class frequencies and penalises mis-labelling of the narrow gaps between touching cell instances",
+      "sourceQuote": "is the weight map to balance the class frequencies",
+      "sourceLocator": "Section 3, p.5",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Random elastic deformations from a 3×3 grid, displacement stddev 10 px, bicubic interpolation",
+      "sourceQuote": "The displacements are sampled from a Gaussian distribution with 10 pixels standard deviation.",
+      "sourceLocator": "Section 3.1, p.6",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Training ~10 hours on NVidia Titan 6 GB (Section 5)",
+      "sourceQuote": "training time of only 10 hours on a NVidia Titan GPU (6 GB)",
+      "sourceLocator": "Section 5, p.8",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "ISBI 2012 EM segmentation: warping error 0.0003529 (rank 1; Table 1 is sorted by warping error), rand error 0.0382 (not best in rand error) (Table 1); averaged over 7 rotated versions of the input (Section 4)",
+      "sourceQuote": "The u-net (averaged over 7 rotated versions of the input data)",
+      "sourceLocator": "Section 4, p.6; Table 1",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Headline numbers — ISBI 2012 EM (Table 1): warping error 0.0003529 (rank 1, Table 1 sorted by warping error), rand error 0.0382 (not best in rand error)",
+      "sourceQuote": "In terms of rand error the only better performing",
+      "sourceLocator": "Section 4, p.6; Table 1",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "a significant margin over the prior sliding-window ConvNet of Ciresan et al. (headline numbers obtained by averaging over 7 rotated versions of the input)",
+      "sourceQuote": "This is significantly better than the sliding-window convolutional network result by Ciresan et al. [1]",
+      "sourceLocator": "Section 4, p.6",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "ISBI 2015 cell-tracking — PhC-U373: IoU 92.03% (second-best method: 83%) (Table 2)",
+      "sourceQuote": "second-best 2015 0.83 0.46",
+      "sourceLocator": "Table 2, p.7 (u-net (2015) 0.9203 0.7756)",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "ISBI 2015 cell-tracking — DIC-HeLa: IoU 77.5% (second-best method: 46%) (Table 2)",
+      "sourceQuote": "achieve an average IOU of 77.5% which is significantly better than the second best algorithm with 46%.",
+      "sourceLocator": "Section 4, p.7; Table 2",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "ISBI 2015 cell-tracking challenge (PhC-U373 and DIC-HeLa subsets)",
+      "sourceQuote": "This segmenation task is part of the ISBI cell tracking challenge 2014 and",
+      "sourceLocator": "Section 4, p.7",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Dense pixel-level semantic segmentation of 2D biomedical images — electron microscopy, phase-contrast, and DIC microscopy",
+      "sourceQuote": "Using the same net- work trained on transmitted light microscopy images (phase contrast and DIC)",
+      "sourceLocator": "Abstract",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Trained from scratch on 20–35 annotated images per task via heavy elastic-deformation augmentation",
+      "sourceQuote": "It contains 20 partially annotated training images.",
+      "sourceLocator": "Section 4, p.6–7",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "effective in extreme data-scarcity regimes, unlike FCN, which fine-tunes ImageNet classifiers",
+      "sourceQuote": "scratch is not feasible considering the time required to",
+      "sourceLocator": "FCN Section 4.3 (Fine-tuning)",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "EM, with the best warping error on EM (Table 1) and the best IoU on PhC-U373 and DIC-HeLa (Table 2)",
+      "sourceQuote": "second-best 2015 0.83 0.46",
+      "sourceLocator": "Tables 1–2",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "a loss regime absent from FCN",
+      "sourceQuote": "a per-pixel multinomial logistic loss",
+      "sourceLocator": "FCN Section 4.1",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "U-Net inherits the fully-convolutional dense-prediction framing and extends it with a symmetric decoder and skip concatenation",
+      "sourceQuote": "We modify and extend this architecture such that it",
+      "sourceLocator": "Section 1, p.2",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Per-tile inference covers a 388×388 output region per forward pass",
+      "sourceQuote": "392 x 392 390 x 390 388 x 388 388 x 388",
+      "sourceLocator": "Fig. 1, p.2",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "A 2D network (Fig. 1 shows a single-channel input); it processes single 2D images.",
+      "sourceQuote": "1 64 64",
+      "sourceLocator": "Fig. 1, p.2",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Official implementation from the authors' lab with a Caffe backend",
+      "sourceQuote": "We provide the full Caffe[6]-based implementation and the trained networks",
+      "sourceLocator": "Section 5, p.8",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "The input tile size must be chosen so that every 2×2 max-pool is applied to an even-sized layer (e.g. 572 px; Section 2).",
+      "sourceQuote": "is important to select the input tile size such that all 2x2 max-pooling operations are applied to a layer with an even x- and y-size.",
+      "sourceLocator": "Section 2, p.4",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c002",
+      "claim": "trained from scratch on tens of images via heavy elastic-deformation augmentation",
+      "sourceQuote": "We show that such a network can be trained end-to-end from very few images",
+      "sourceLocator": "Abstract; Section 4 (30 EM images, 35 PhC-U373, 20 DIC-HeLa)",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true,
+      "note": "Training sets are 30 / 35 / 20 images (Section 4), i.e. tens of images; weights are drawn from a Gaussian (Section 3), so training from scratch is implied. Correct."
+    },
+    {
+      "id": "c014",
+      "claim": "each such convolution reduces each spatial dimension by 2 pixels",
+      "sourceQuote": "572 x 572 570 x 570 568 x 568",
+      "sourceLocator": "Fig. 1, p.2",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true,
+      "note": "Unpadded 3x3 conv: 572→570→568, i.e. −2 per conv per dimension. Correct."
+    },
+    {
+      "id": "c017",
+      "claim": "Forward-pass outline shapes: s1 (64,568,568), s2 (128,280,280), s3 (256,136,136), s4 (512,64,64), bottleneck (1024,28,28), d4 (512,52,52), d3 (256,100,100), d2 (128,196,196), d1 (64,388,388), output (K,388,388)",
+      "sourceQuote": "284² 282² 280²",
+      "sourceLocator": "Fig. 1, p.2",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true,
+      "note": "Traced: 572→570→568; pool 284→282→280; pool 140→138→136; pool 68→66→64; pool 32→30→28 (1024 ch); up 56→54→52 (512); up 104→102→100 (256); up 200→198→196 (128); up 392→390→388 (64); 1x1 → K. All match Fig. 1, and the four max-pools / four up-convs agree with the text. Channel counts after each decoder block match Fig. 1."
+    },
+    {
+      "id": "c023",
+      "claim": "distinct from FCN's element-wise sum of low-channel (K-class) score maps, which carries much less fine-scale feature information into the upsampling path",
+      "sourceQuote": "adding a 2× upsampling layer and summing",
+      "sourceLocator": "FCN Section 4.2",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true,
+      "note": "Fixed. FCN skips are 1x1-conv class predictions (\"produce additional class predictions\") from pool4/pool3, i.e. K channels, versus U-Net's full 64–512-channel feature maps (Fig. 1). \"Much less feature information\" follows from the channel counts; no longer claims \"no additional spatial information\"."
+    },
+    {
+      "id": "c025",
+      "claim": "trained from scratch on the target domain; no ImageNet pretraining is used",
+      "sourceQuote": "N = 9 · 64 = 576.",
+      "sourceLocator": "Section 3, p.5",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true,
+      "note": "The paper initialises all weights from a Gaussian with std √(2/N) and never mentions pretraining, so training from scratch follows. The paper does not say this in so many words. Acceptable inference."
+    },
+    {
+      "id": "c036",
+      "claim": "The exponential term rises sharply in the gap between touching cells",
+      "sourceQuote": "w(x) = wc (x) + w0 · exp −",
+      "sourceLocator": "Section 3, Eq. (2), p.5",
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": true,
+      "note": "In a narrow gap between two cells d1+d2 is small, so the term approaches w0 = 10; it decays with Gaussian width σ≈5 px as d1+d2 grows. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c004",
+      "claim": "params: \"~31M (milesial PyTorch port at v4.0, 1-channel input, 2-class)\"; Complexity: milesial/Pytorch-UNet at v4.0 reports approximately 31M parameters",
+      "location": "frontmatter params; # Architecture > Complexity",
+      "verdict": "unverifiable",
+      "category": "figure",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": null,
+      "note": "The paper gives no parameter count and no cached source covers the milesial repo. Also internally inconsistent: params cites v4.0 while weights_url points at the v3.0 release and the pinned commit is not identified as v4.0. Needs the milesial repo cache.",
+      "proposedFix": "Cache the milesial repo (sources:fetch-repo) and confirm the figure and version, or drop the number.",
+      "resolution": null
+    },
+    {
+      "id": "c056",
+      "claim": "official repo https://github.com/lmb-freiburg/Unet-Segmentation @870e503, license GPL-3.0; 'Official Fiji/ImageJ plugin'",
+      "location": "frontmatter implementations[0]; # Implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "ronneberger2015-unet",
+      "quoteVerified": null,
+      "note": "The paper points to http://lmb.informatik.uni-freiburg.de/people/ronneber/u-net, not this GitHub repo; repo, commit, licence and Fiji/ImageJ plugin are not covered by any cached source.",
+      "proposedFix": "Cache the repo to confirm licence and the Fiji plugin claim.",
+      "resolution": null
+    },
+    {
+      "id": "c057",
+      "claim": "community milesial/Pytorch-UNet @bf69aa7, PyTorch, GPL-3.0; weights v3.0 GPL-3.0; 'widely-used PyTorch port ... de-facto reference for modern training'; Carvana pretrained weights for car silhouettes",
+      "location": "frontmatter implementations[1]; # Implementations; # Assessment > Limitations bullet 4",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "No cached source covers the milesial repo; licence, weights, Carvana dataset and 'de-facto reference' status cannot be checked.",
+      "proposedFix": "Cache the repo (sources:fetch-repo) or soften 'de-facto reference'.",
+      "resolution": null
+    },
+    {
+      "id": "c058",
+      "claim": "Both verified public implementations ... carry GPL-3.0 licenses; integrating either into a proprietary pipeline requires a clean-room reimplementation",
+      "location": "# Assessment > Limitations bullet 3",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Licence facts not covered by any cached source; the paper says nothing about licensing.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "Batch 6: first pass, two fix rounds, final check"
+}

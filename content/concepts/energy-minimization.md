@@ -46,9 +46,9 @@ where $\beta = \bigl(2\langle (z_m - z_n)^2 \rangle\bigr)^{-1}$ is estimated per
 
 ## Graph-cut solution for binary labels
 
-For binary labellings the energy is minimised globally by mapping it to an s-t graph: every pixel is a node, a source $S$ represents the object terminal and a sink $T$ the background terminal. Undirected n-links between neighbours carry the boundary weights $B_{pq}$; directed t-links to $S$ and $T$ carry the region penalties. Seed pixels receive a t-link weight $K = 1 + \max_p \sum_{q} B_{pq}$, large enough that cutting a seed's t-link always costs more than cutting all its n-links, so hard constraints are never violated.
+For binary labellings the energy is minimised globally by mapping it to an s-t graph: every pixel is a node, a source $S$ represents the object terminal and a sink $T$ the background terminal. Undirected n-links between neighbours carry the boundary weights $B_{pq}$; the t-links $\{p,S\}$ and $\{p,T\}$ (also undirected) carry $\lambda R_p(\text{bkg})$ and $\lambda R_p(\text{obj})$ respectively. Seed pixels receive a t-link weight $K = 1 + \max_p \sum_{q} B_{pq}$, large enough that cutting a seed's t-link always costs more than cutting all its n-links, so hard constraints are never violated.
 
-The max-flow / min-cut theorem guarantees that the globally minimum s-t cut is computable in polynomial time and corresponds exactly to the globally optimal labelling subject to the hard constraints. This is the tractability result at the heart of the framework: for **submodular** two-label energies, the global optimum is obtained exactly by the min-cut.
+A minimum s-t cut is computable in low-order polynomial time by max-flow algorithms, and Boykov-Jolly's Theorem 1 shows that, with their edge weights, it corresponds exactly to the global minimum of $E$ among labellings satisfying the hard constraints. This is the tractability result at the heart of the framework, here for the binary energy above with $B_{pq} \geq 0$.
 
 ## GrabCut iterative formulation
 
@@ -56,25 +56,25 @@ GrabCut minimises the joint objective over $(\alpha, k, \theta)$ by coordinate d
 
 ## Greedy region merging as a contrast
 
-Felzenszwalb-Huttenlocher segmentation operates on the same dissimilarity-weighted pixel graph but follows a different principle: it minimises no global energy. It applies a greedy Kruskal-style merge governed by a pairwise boundary predicate,
+Felzenszwalb-Huttenlocher segmentation operates on a pixel-neighbourhood graph like the one above, but with dissimilarity edge weights and no terminals, and follows a different principle: it is not posed as the minimiser of a scalar energy. It applies a greedy Kruskal-style merge governed by a pairwise boundary predicate,
 
 $$D(C_1, C_2) = \bigl[\mathrm{Dif}(C_1, C_2) > \mathrm{MInt}(C_1, C_2)\bigr], \quad \mathrm{MInt}(C_1, C_2) = \min\bigl(\mathrm{Int}(C_1) + \tfrac{k}{|C_1|},\; \mathrm{Int}(C_2) + \tfrac{k}{|C_2|}\bigr),$$
 
-where $\mathrm{Int}(C)$ is the largest edge in a component's minimum spanning tree and $\mathrm{Dif}$ the minimum edge crossing two components. Edges are visited in non-decreasing weight order and two components merge only when no boundary evidence separates them. The output satisfies formal "neither too fine nor too coarse" properties but is not the minimiser of any scalar energy.
+where $\mathrm{Int}(C)$ is the largest edge in a component's minimum spanning tree and $\mathrm{Dif}$ the minimum edge crossing two components. Edges are visited in non-decreasing weight order and two components merge only when no boundary evidence separates them. The output provably satisfies formal 'neither too fine nor too coarse' properties despite the greedy merge decisions.
 
 # Numerical Concerns
 
-**Submodularity as the tractability condition.** The exact graph-cut guarantee holds only for submodular binary energies — $V_{pq}(\ell,\ell) + V_{pq}(\ell',\ell') \le V_{pq}(\ell,\ell') + V_{pq}(\ell',\ell)$. The Potts smoothness term with non-negative weights is automatically submodular; non-submodular terms cannot in general be solved exactly by min-cut.
+**Submodularity as the tractability condition.** As a standard result (not stated in the cited sources), the exact graph-cut guarantee for binary energies requires submodularity — $V_{pq}(\ell,\ell) + V_{pq}(\ell',\ell') \le V_{pq}(\ell,\ell') + V_{pq}(\ell',\ell)$. The Potts smoothness term with non-negative weights is automatically submodular; non-submodular terms cannot in general be solved exactly by min-cut.
 
-**Multi-label NP-hardness.** For $|\mathcal{L}| > 2$ the energy minimisation is NP-hard. Alpha-expansion approximates the solution by a sequence of binary graph cuts — at each step every pixel may switch to a single target label — yielding a strong local minimum with a multiplicative bound for metric smoothness terms.
+**Multi-label NP-hardness.** As a standard result (not stated in the cited sources), for $|\mathcal{L}| > 2$ with Potts or general metric smoothness terms the energy minimisation is NP-hard, so the exact binary construction above does not extend directly.
 
-**The seed constant and edge precision.** The constant $K$ must strictly exceed the largest pixel n-link sum. If floating-point edge weights are rounded to integers for a faster integer max-flow solver, rounding can drop the effective $K$ below the threshold and break the hard-constraint guarantee.
+**The seed constant and edge precision.** The constant $K$ must strictly exceed the largest pixel n-link sum. As an implementation caveat (not part of the source method), if floating-point edge weights are rounded to integers for a faster integer max-flow solver, compute $K$ after rounding so that it still exceeds the largest n-link sum.
 
-**The smoothness weight and its units.** In the Boykov-Jolly energy, $\lambda$ trades log-likelihoods (units of nats) against geometric boundary penalties; the ratio has no natural scale and must be re-tuned when $\sigma$, intensity scale, or neighbourhood size changes. GrabCut sidesteps this for the boundary weight by estimating $\beta$ adaptively from the image, which makes the fixed $\gamma = 50$ robust across images.
+**The smoothness weight and its units.** In the Boykov-Jolly energy, $\lambda$ trades log-likelihoods (nats) against contrast-based boundary penalties that the source defines only up to proportionality, so $\lambda$ has no natural scale. GrabCut normalises the contrast term by an image-adaptive $\beta$; its smoothness weight $\gamma = 50$ was tuned on a 15-image training set and reported to work across a wide variety of images.
 
-**Sensitivity of the data term.** Region penalties depend on histogram resolution or mixture quality; sparse or biased seeds mis-initialise the model. GrabCut's iterative re-estimation partially repairs initial error, but camouflage — foreground and background sharing a colour distribution — drives both models to the same incorrect state.
+**Sensitivity of the data term.** GrabCut reports failure cases: background inside the rectangle not adequately represented in the background region, and camouflage — partially overlapping foreground/background colour distributions — which needs significant extra user interaction.
 
-**Convergence of the GrabCut alternation.** The coordinate-descent loop decreases $E$ monotonically because each sub-step minimises $E$ over one variable group; convergence is to a local minimum that depends on the bounding-box initialisation, with no guarantee on the joint objective.
+**Convergence of the GrabCut alternation.** The coordinate-descent loop decreases $E$ monotonically because each sub-step minimises $E$ over one variable group; convergence is to a local minimum, with no guarantee on the joint objective.
 
 # Where it appears
 
@@ -82,7 +82,7 @@ Energy minimization in the MRF sense organises the three registered segmentation
 
 - [graph-cut-segmentation](/atlas/graph-cut-segmentation) — the direct implementation of binary MRF energy minimisation via s-t graph cut. The user supplies seed pixels; the algorithm returns the globally optimal labelling under $E(\mathbf{A}) = \lambda R(\mathbf{A}) + B(\mathbf{A})$ subject to hard seed constraints. Any labelling error is a consequence of the cost-function design, not of the minimiser.
 - [grabcut-iterative-segmentation](/atlas/grabcut-iterative-segmentation) — extends the binary energy with RGB Gaussian-mixture appearance models and replaces one-shot min-cut with iterative coordinate descent over opacity, component assignment, and model parameters. The user supplies only a bounding rectangle; the alternation decreases energy monotonically to a local minimum.
-- [felzenszwalb-graph-segmentation](/atlas/felzenszwalb-graph-segmentation) — operates on the same dissimilarity-weighted pixel graph but minimises no global energy. Its boundary predicate is a local greedy criterion; the method is unsupervised, produces a variable-count multi-region partition, and belongs to this framework only by shared graph vocabulary, not by optimisation principle.
+- [felzenszwalb-graph-segmentation](/atlas/felzenszwalb-graph-segmentation) — operates on a pixel-neighbourhood graph with dissimilarity weights and no terminals, and is not posed as an energy minimiser. Its boundary predicate is a local greedy criterion; the method is unsupervised, produces a variable-count multi-region partition, and belongs to this framework only by shared graph vocabulary, not by optimisation principle.
 
 # References
 
@@ -90,4 +90,3 @@ Energy minimization in the MRF sense organises the three registered segmentation
 2. C. Rother, V. Kolmogorov, A. Blake. *GrabCut: Interactive Foreground Extraction using Iterated Graph Cuts.* ACM SIGGRAPH, 2004.
 3. P. F. Felzenszwalb, D. P. Huttenlocher. *Efficient Graph-Based Image Segmentation.* International Journal of Computer Vision, 59(2):167–181, 2004.
 4. D. M. Greig, B. T. Porteous, A. H. Seheult. *Exact Maximum A Posteriori Estimation for Binary Images.* Journal of the Royal Statistical Society B, 51(2):271–279, 1989.
-5. Y. Boykov, O. Veksler, R. Zabih. *Fast Approximate Energy Minimization via Graph Cuts.* IEEE TPAMI, 23(11):1222–1239, 2001.

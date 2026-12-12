@@ -1,0 +1,528 @@
+{
+  "slug": "ritm-interactive-segmentation",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "2e79dcd87e2bf8382eb160dcf165c16ce028a1a30d452170c27ac6285ea8d07c",
+  "sources": [
+    {
+      "id": "sofiiuk2021-ritm",
+      "cacheFile": "docs/papers/.cache/sofiiuk2021-ritm.txt",
+      "cacheHash": "b758cd2906de5f4a068d546414a8fc1cbb770da291721fbcaf2127e0629fc799"
+    },
+    {
+      "id": "sofiiuk2021-ritm",
+      "cacheFile": "docs/papers/.cache/sofiiuk2021-ritm.html",
+      "cacheHash": "67dadc1454ce86fb54c30003be4ea69bf20d36e7f05b9fe5930bbac914a3a9b4"
+    },
+    {
+      "id": "sofiiuk2021-ritm",
+      "cacheFile": "docs/papers/.cache/sofiiuk2021-ritm.pdf",
+      "cacheHash": "f5af2f7049fd6c6ccc314cccbe9cc0a5c1b6164fd807fb32473697931ad56cee"
+    },
+    {
+      "id": "chen2018-deeplab",
+      "cacheFile": "docs/papers/.cache/chen2018-deeplab.txt",
+      "cacheHash": "f31bfe51d366222da6fed672464bc6c0b074a8e9c181cfcba5bfc053ce03fd80"
+    },
+    {
+      "id": "chen2018-deeplab",
+      "cacheFile": "docs/papers/.cache/chen2018-deeplab.html",
+      "cacheHash": "94a3c24c5efe5f193ab77b68365eb436ca662d4b2e66f8f475ef7c3a6f74d339"
+    },
+    {
+      "id": "chen2018-deeplab",
+      "cacheFile": "docs/papers/.cache/chen2018-deeplab.pdf",
+      "cacheHash": "b80b304869e8dbd0ce9505b4f874ca4b18dca354967348cd104aff62a6dcd25d"
+    },
+    {
+      "id": "sun2019-hrnet",
+      "cacheFile": "docs/papers/.cache/sun2019-hrnet.txt",
+      "cacheHash": "56efcbb0dfdf381244b0d63c3a1e304e99a8d2441c166633e3207e1ee038d6f5"
+    },
+    {
+      "id": "sun2019-hrnet",
+      "cacheFile": "docs/papers/.cache/sun2019-hrnet.html",
+      "cacheHash": "aafd125a1d61feae2a62457631340300a4308a8e5074425483b1dd1c62e96106"
+    },
+    {
+      "id": "sun2019-hrnet",
+      "cacheFile": "docs/papers/.cache/sun2019-hrnet.pdf",
+      "cacheHash": "a940b9a5799981a9e2210875c9b1c4fc6063f499f31b1ec4bea06407ac95b23d"
+    },
+    {
+      "id": "chen2022-focalclick",
+      "cacheFile": "docs/papers/.cache/chen2022-focalclick.txt",
+      "cacheHash": "89a37ebdf3b045bddb40dce4e6cee74890cbc73fc0d682a2e35faa1d52a306f1"
+    },
+    {
+      "id": "chen2022-focalclick",
+      "cacheFile": "docs/papers/.cache/chen2022-focalclick.html",
+      "cacheHash": "2c119ba12ca3882ea49ec3bc2c0d2c3abe77b4152f0651d81dd7f6138a514cc0"
+    },
+    {
+      "id": "chen2022-focalclick",
+      "cacheFile": "docs/papers/.cache/chen2022-focalclick.pdf",
+      "cacheHash": "3af693f1989c44060730f5abac1c6eccd33c638738eee5d48880959fc12ff72d"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 49,
+    "derived": 1,
+    "mismatch": 1,
+    "not-in-source": 1,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Feedforward click-based interactive segmentation: HRNet+OCR model ... sets a new state of the art without inference-time backward passes.",
+      "sourceQuote": "sets a new state-of-the-art in interactive segmentation on all five benchmarks",
+      "sourceLocator": "Sec. 5.3",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "params: \"10.03M\"; flops: \"30.80 GFLOPs @ 400×400\" (HRNet-18+OCR canonical, Table 4)",
+      "sourceQuote": "HRNet18+OCR 10.03M 1.0x 30.80G 1.0x",
+      "sourceLocator": "Table 4 (all models at 400 × 400 input)",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Clicks are encoded as binary disks of radius 5 pixels (Conv1S scheme; Sec. 3.1, Table 1 ablation)",
+      "sourceQuote": "experiments show that a radius of 5 is better than 3",
+      "sourceLocator": "Sec. 5.2, Table 1 (Disk5)",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "NFL(i,j,M̂) = −(1/P(M̂)) (1 − p_ij)^γ log p_ij  (Eq. 2, Sec. 3.4)",
+      "sourceQuote": "NFL(i,j,\\hat{M})=-\\frac{1}{P(\\hat{M})}(1-p_{i,j})^{\\gamma}\\log p_{i,j}",
+      "sourceLocator": "Sec. 3.4, Eq. 2 (ar5iv HTML)",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "P(M̂) = Σ_ij (1 − p_ij)^γ",
+      "sourceQuote": "P(\\hat{M})=\\sum_{i,j}(1-p_{i,j})^{\\gamma}",
+      "sourceLocator": "Sec. 3.4 (ar5iv HTML)",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Focal loss aggregate weight P(M̂) shrinks as accuracy improves, causing gradient fade",
+      "sourceQuote": "This means that the total gradient of the FL fades over time, slowing the training process.",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "NFL renormalizes by this total weight so that the aggregate gradient magnitude remains comparable to BCE",
+      "sourceQuote": "The gradient of NFL does not fade over time due to normalization and remains equal to the total gradient of",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Adopts Normalized Focal Loss (introduced in AdaptIS, Sofiiuk et al. 2019) and shows it beats BCE, FL and Soft-IoU for interactive segmentation training (Sec. 3.4, Table 2)",
+      "sourceQuote": "[38] proposed normalized focal loss (NFL) that is formulated as follows:",
+      "sourceLocator": "Sec. 3.4; ref. [38] = AdaptIS (Sofiiuk, Barinova, Konushin, ICCV 2019)",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "COCO+LVIS — 104k images with 1.6M instance masks after deduplication",
+      "sourceQuote": "As a result of the described procedure, we obtained a dataset with 104k images and 1.6M instance-level masks.",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "COCO masks whose IoU with an overlapping LVIS mask exceeds 80% are replaced by the higher-quality LVIS annotation",
+      "sourceQuote": "COCO that have a corresponding mask from LVIS with an intersection over union (IoU) score between them larger than",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Adam (β1 = 0.9, β2 = 0.999)",
+      "sourceQuote": "\\beta_{1}=0.9,\\beta_{2}=0.999",
+      "sourceLocator": "Sec. 5, Implementation details (ar5iv HTML)",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "initial learning rate 5×10⁻⁴ (backbone at 1/10 head rate), decayed ×0.1 at epochs 50 and 53, 55 total epochs",
+      "sourceQuote": "on 50th and 53rd epochs). The learning rate for backbone networks is set 10 times lower than the learning rate for the",
+      "sourceLocator": "Sec. 5, Implementation details",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "batch size 32",
+      "sourceQuote": "The batch size is set to 32.",
+      "sourceLocator": "Sec. 5, Implementation details",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Augmentation: random crop 320×480, random scale 0.75–1.40",
+      "sourceQuote": "We use image crops with a size of 320 × 480 and randomly resize images with a scale factor from",
+      "sourceLocator": "Sec. 5, Implementation details",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "after the initial random-click set, between 0 and N_iters=3 (Table 6) iterative clicks are added, the count drawn uniformly per batch",
+      "sourceQuote": "and each batch can uniformly get from 0 to 𝑁𝑖𝑡𝑒𝑟𝑠 iterations",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "each placed via morphological erosion ... (erosion reduces the candidate area to roughly 1/4 of the raw mislabelled region to avoid exact-centre overfitting)",
+      "sourceQuote": "morphological erosion operation to the mislabelled region, so that the eroded region has 4 times less area.",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "each sampled from the morphologically eroded mislabelled region — RITM's change to the Mahadevan et al. 2018 procedure, which samples region centres",
+      "sourceQuote": "We adopt the iterative sampling procedure proposed by Mahadevan et al. [14] with the following changes.",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "a zero mask is used for the first interaction step (Sec. 3.3)",
+      "sourceQuote": "skipped iterative sampling, we feed an empty mask to our model.",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Headline results, HRNet-18 ITER-M (C+L): NoC@90 GrabCut 1.54, SBD 6.06 (Table 7)",
+      "sourceQuote": "C+L H18 IT-M 1.42 1.54 2.26 3.80 6.06 4.36 5.74 2.28",
+      "sourceLocator": "Table 7 (columns: GrabCut NoC@85, NoC@90, Berkeley NoC@90, SBD NoC@85, NoC@90, DAVIS NoC@85, NoC@90, Pascal VOC NoC@85)",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Headline NoC@90 with HRNet-18 ITER-M (C+L): GrabCut 1.54, SBD 6.06 (Table 7); contrast f-BRS-B GrabCut 2.98, SBD 8.08.",
+      "sourceQuote": "f-BRS-B [4] 2.50 2.98 4.34 5.06 8.08 5.39 7.81",
+      "sourceLocator": "Table 7",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Top NoC@90 ... GrabCut 1.54 vs f-BRS-B 2.98, SBD 6.06 vs f-BRS-B 8.08 (Table 7, NoC@90; RITM HRNet-18 ITER-M C+L, f-BRS-B SBD-trained)",
+      "sourceQuote": "f-BRS-B [4] 2.50 2.98 4.34 5.06 8.08 5.39 7.81",
+      "sourceLocator": "Table 7",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "the paper's iterative models set a new state of the art on all five benchmarks",
+      "sourceQuote": "sets a new state-of-the-art in interactive segmentation on all five benchmarks",
+      "sourceLocator": "Sec. 5.3",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "NFL-vs-BCE ablation NoC@90 on HRNet-18+OCR/COCO+LVIS baseline (Table 2): GrabCut 1.70/1.82, Berkeley 2.48/3.13, SBD 6.72/7.58, DAVIS 5.90/6.31",
+      "sourceQuote": "NFL 1.70 2.48 6.72 5.90",
+      "sourceLocator": "Table 2",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "HRNet-W18-small: 4.22M parameters, 17.84 GFLOPs",
+      "sourceQuote": "HRNet18s+OCR 4.22M 0.4x 17.84G 0.6x",
+      "sourceLocator": "Table 4",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "DeepLabV3+-ResNet-34 baseline: 19.17M parameters, 122.28 GFLOPs",
+      "sourceQuote": "DeepLab-ResNet-34 19.17M 1.9x 122.28G 4.0x",
+      "sourceLocator": "Table 4",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Input: 3-channel RGB image plus a 3-channel auxiliary tensor (positive-click disk map, negative-click disk map, previous mask) fed through the Conv1S branch (Sec. 3.1, 3.3)",
+      "sourceQuote": "Our model takes this mask as the third channel together with two",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "a small convolutional branch processes the 3-channel auxiliary input and its output is summed element-wise with the output of the backbone's first convolutional layer (Sec. 3.1)",
+      "sourceQuote": "This tensor is then summed element-wise with the output of the first backbone convolutional layer, which usually has",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "This additive fusion allows the click-encoding weights to be initialised and trained independently from the ImageNet-pretrained backbone weights.",
+      "sourceQuote": "to choose a different learning rate for new weights without affecting the weights of a pre-trained backbone.",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "a local encoding that changes only in the neighbourhood of a new click, unlike distance-transform encodings, which can change drastically when a click is added, especially with few clicks (Sec. 3.1, Table 1 ablation)",
+      "sourceQuote": "a distance transform map can change drastically when a new point is",
+      "sourceLocator": "Sec. 3.1; Table 1",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Introduces Conv1S additive fusion of the auxiliary channels into the first backbone conv layer, and adopts disk click encoding (Benenson et al.) with radius 5, which beats distance-transform encoding (Sec. 3.1, Table 1)",
+      "sourceQuote": "perform a detailed ablation study on clicks encoding and find that disks with a small radius surpass the other encodings",
+      "sourceLocator": "Sec. 3.1 (Benenson et al. [10])",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "At inference, ZoomIn ... and averages predictions from the original and horizontally-flipped crop, adopted from f-BRS (Sec. 5)",
+      "sourceQuote": "We adopt test time augmentations from f-BRS method [4], using Zoom-In technique",
+      "sourceLocator": "Sec. 5, Implementation details",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "ZoomIn crops the image around the predicted bounding box after the first click",
+      "sourceQuote": "last predicted target for the following step inference",
+      "sourceLocator": "FocalClick Sec. 2 ('previous methods [5, 35, 36] also crop the region around the last predicted target')",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Conv1S code: branch output summed into the first backbone conv output (image_feat + self.branch(aux))",
+      "sourceQuote": "lutional block that outputs the tensor of exactly the same shape as the first convolutional block in the backbone does.",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Docstring: 'Illustrative implementation of the Conv1S scheme of Sec. 3.1; the layer configuration (kernels, 16 hidden channels, BatchNorm, bilinear resize of the auxiliary maps) is not specified in the paper.'",
+      "sourceQuote": "lutional block that outputs the tensor of exactly the same shape as the first convolutional block in the backbone does.",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Channel count (64) is backbone-dependent; matches a typical HRNet-W18 stem",
+      "sourceQuote": "64 channels. We denote this modification of network architecture by Conv1S.",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "HRNet-W18 with OCR head as the canonical backbone; HRNet-W32 and HRNet-W18-small variants also reported",
+      "sourceQuote": "work we employ HRNet-W18-C-Small-v2, HRNet-W18-C, HRNet-W32-C, referring to them as HRNet-18s, HRNet-",
+      "sourceLocator": "Sec. 5, Segmentation backbones",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "feedforward ... a single forward pass per user interaction — in contrast to inference-time-optimisation methods (BRS, f-BRS) that run backward passes at test time",
+      "sourceQuote": "backward passes through a network during inference and are hard to deploy on mobile frame-",
+      "sourceLocator": "Abstract",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Revives iterative training with mask guidance, proposed as an optional extension in ITIS (Mahadevan et al. 2018) and little used since",
+      "sourceQuote": "Along with the iterative sampling, Mahadevan et al. [14] propose passing an output",
+      "sourceLocator": "Sec. 3.3; ref. [14] BMVC 2018",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "eliminating the train/test click-distribution mismatch present in DIOS-style (Xu et al. 2016) random-click training",
+      "sourceQuote": "by a network using the set of previous clicks. This fact is completely ignored in the random sampling strategy.",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "surpasses inference-time-optimisation methods (BRS, f-BRS) on the four benchmarks they report, and sets a new state of the art on all five (Table 7)",
+      "sourceQuote": "BRS [2] 2.60 3.60 5.08 6.59 9.78 5.58 8.24 –",
+      "sourceLocator": "Table 7",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Compact HRNet-W18-small ... performs near parity with the full HRNet-W18 ... without an accuracy sacrifice (Table 4, Table 7)",
+      "sourceQuote": "is that the smallest among the proposed models with HRNet18s+OCR backbone performs on par with heavier ones,",
+      "sourceLocator": "Sec. 5.3; Table 7",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "COCO+LVIS training gives the best overall results — better than SBD, Pascal VOC+SBD or LVIS alone except on the SBD benchmark itself, and close to COCO alone, with better generalisation (Sec. 5.2, Table 3)",
+      "sourceQuote": "Pascal VOC+SBD show the best performance on the SBD dataset in terms of NoC@90, which is most likely caused",
+      "sourceLocator": "Sec. 5.2; Table 3",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Mask-guidance pathway accepts an external mask (from an instance or semantic segmentation model) as the previous-mask input, enabling click-based correction of pre-existing predictions at no architectural change.",
+      "sourceQuote": "We discover that the trained model can be successfully initialized with an external inaccurate",
+      "sourceLocator": "Sec. 5.2; Fig. 1",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "N_iters ≥ 5 causes training collapse after 10–20 epochs (Sec. 5.2, Table 6); not stable beyond N_iters=4",
+      "sourceQuote": "as they collapsed after 10-20 epochs",
+      "sourceLocator": "Sec. 5.2, Iterative training ablations",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Sofiiuk, K., Petrov, I. A., & Konushin, A. Reviving Iterative Training with Mask Guidance for Interactive Segmentation. arXiv 2102.06583, 2021.",
+      "sourceQuote": "arXiv:2102.06583v1 [cs.CV] 12 Feb 2021",
+      "sourceLocator": "p. 1",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "relation learned_alternative_of grabcut-iterative-segmentation (confidence medium); caution: RITM names GrabCut only as the classic energy-minimisation approach (§2); its benchmarked classical baseline is Graph Cut.",
+      "sourceQuote": "GrabCut proposed in [18] is a classic approach based on iterative",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "relation learned_alternative_of graph-cut-segmentation (confidence high); caution: RITM replaces interactive (click-seeded) graph-cut workflows; not all energy-min segmentation.",
+      "sourceQuote": "GC [15] 7.98 10.00 14.22 13.60 15.96 15.13 17.41 –",
+      "sourceLocator": "Table 7; ref. [15] = Boykov & Jolly, Interactive graph cuts, ICCV 2001 (= target's primary source)",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "In FocalClick's DAVIS-585 mask-correction benchmark, however, RITM gains much less from an initial mask than FocalClick (NoC@90 5.96 from an initial mask vs 7.57 from scratch for HRNet-18s, against 3.34 vs 6.87 for FocalClick-hrnet18s-S2) (FocalClick Sec. 4.3, Table 4)",
+      "sourceQuote": "RITM-hrnet18s [36] 3.71 5.96 11.83 49 80 235 5.34 7.57 12.94 52 91 257",
+      "sourceLocator": "FocalClick Table 4 (DAVIS-585)",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "[RITM] can alter regions away from the click (FocalClick)",
+      "sourceQuote": "pected changes that are far away from the user clicks.",
+      "sourceLocator": "FocalClick Sec. 1, Fig. 2",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c027",
+      "claim": "RITM HRNet-W18 matches or exceeds DeepLabV3+-ResNet-34 accuracy at approximately 4× lower FLOPs (Table 4)",
+      "sourceQuote": "DeepLab-ResNet-34 19.17M 1.9x 122.28G 4.0x",
+      "sourceLocator": "Table 4; accuracy: Sec. 5.2, Table 1",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true,
+      "note": "122.28 / 30.80 = 3.97 ≈ 4× (Table 4 ratio 4.0x) — correct. The accuracy half comes from Sec. 5.2/Table 1 ('superiority of HRNet-18 over DeepLabV3+ with ResNet-34'), not Table 4; in Table 3 (COCO+LVIS) ResNet-34 is slightly better on SBD (6.53 vs 6.86), so 'matches or exceeds' holds for Table 1, not uniformly."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c040",
+      "claim": "arch_family: encoder-decoder",
+      "location": "frontmatter arch_family (body and summary no longer say encoder-decoder)",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": null,
+      "note": "Remaining in frontmatter only. RITM never calls HRNet+OCR encoder-decoder; it describes HRNet as 'specially designed to produce high-resolution output'. Taxonomy field; low severity.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c049",
+      "claim": "The original Samsung AI Center Moscow release (saic-vul/ritm_interactive_segmentation) has been withdrawn; the maintained MIT-licensed Supervisely fork preserves the original Samsung copyright / original repository and weights 404",
+      "location": "Implementations; Limitations bullet 3; frontmatter implementations[]",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": null,
+      "note": "The paper only gives the original URL (github.com/saic-vul/ritm_interactive_segmentation). Repo status, licence, commit and fork provenance are not covered by any cached source; needs a repo check.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c054",
+      "claim": "relation extended_by focalclick (confidence high); caution: FocalClick adds Focus Crop + Progressive Merge for CPU-feasible mask correction; RITM remains the foundational feedforward click-based reference.",
+      "location": "frontmatter relations[2]",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "As demonstrated in Fig. 3, we follow RITM [36]",
+      "sourceLocator": "FocalClick Sec. 3.1 (also: iterative training, NFL and hyper-parameters 'following RITM [36]')",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true,
+      "note": "Caution fixed ('Focus Crop' is FocalClick's term). Type unchanged and still wrong: FocalClick is a distinct pipeline (Target Crop -> coarse Segmentor -> Focus Crop -> Refiner -> Progressive Merge, 'a universal pipeline that could be adapted to various Segmentors') that reuses RITM's click fusion, iterative training, NFL and recipe as components. That is feeds_into (2021 <= 2022), not extended_by (the same method improved).",
+      "proposedFix": "type: feeds_into, confidence: high (caution can stay)",
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "Batch 6: first pass, two fix rounds, final check"
+}

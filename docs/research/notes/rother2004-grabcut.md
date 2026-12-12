@@ -40,7 +40,7 @@ directions:
 
 1. **GMM colour model instead of grey histograms.** Each side (foreground /
    background) is modelled as a full-covariance $K$-component Gaussian Mixture
-   Model (GMM) in RGB. The paper fixes $K = 5$ (Fig. 4 caption).
+   Model (GMM) in RGB. The paper typically uses $K = 5$ (§3.1; Fig. 4 caption).
 
 2. **Iterative rather than one-shot minimisation.** A coordinate-descent loop
    alternates: (a) assign each pixel in $T_U$ to its nearest GMM component
@@ -121,16 +121,15 @@ is suggested as a supplement.
 # Numerical sensitivity
 
 - **$\beta$ (smoothness contrast weight):** Set adaptively per image as
-  $\beta = (2\langle(z_m - z_n)^2\rangle)^{-1}$, Eq. (5). Averaging is over
-  all neighbouring pixel pairs in the image. This self-normalisation makes
+  $\beta = (2\langle(z_m - z_n)^2\rangle)^{-1}$, Eq. (5). Averaging is an
+  expectation over an image sample (the all-pairs choice is an implementation convention). This self-normalisation makes
   $\gamma = 50$ robust across a wide range of images.
 - **$\gamma = 50$:** Fixed constant calibrated on 15 training images. Not
   tuned per image; described as "a versatile setting for a wide variety of
   images."
-- **$K = 5$ GMM components:** Fixed for both foreground and background. Fig. 4
-  caption explicitly states "K = 5 mixture components were used for both
-  background (red) and foreground (blue)." Too few components → underfitting of
-  complex distributions; too many → data starvation per component.
+- **$K = 5$ GMM components:** Typically $K = 5$ (§3.1) for both foreground and
+  background. Fig. 4 caption states "K = 5 mixture components were used for both
+  background (red) and foreground (blue)." 
 - **Border matting DP parameters:** $\lambda_1 = 50$, $\lambda_2 = 10^3$
   (Eq. 13). $\Delta_t$ discretised to 30 levels, $\sigma_t$ to 10 levels.
   Neighbourhood patch for Gaussian parameter estimation: $L = 41$ pixels
@@ -191,8 +190,8 @@ Primary source: rother2004-grabcut
   coordinate-descent loop.
 
 **Algorithm:**
-- Initialise: pixels outside the rectangle are hard background ($T_B$);
-  pixels inside are unknown ($T_U$); $\alpha_n = 0$ for $T_B$, $\alpha_n = 1$
+- Initialise: a strip of pixels around the outside of the rectangle is hard
+  background ($T_B$, §3.3); $T_U$ is its complement; $\alpha_n = 0$ for $T_B$, $\alpha_n = 1$
   for $T_U$. Background and foreground GMMs ($K = 5$ full-covariance Gaussians
   each) are initialised from the two initial label sets.
 - Iterative minimisation (Fig. 3):
@@ -223,7 +222,7 @@ Primary source: rother2004-grabcut
 - $K = 5$ Gaussian components per side; each component tracks mean (3-D),
   full $3\times3$ covariance, and mixture weight. Storage per side: $K$
   covariances + means + weights = 5 × (9 + 3 + 1) = 65 floats.
-- $\beta$ must be computed per image from all neighbouring pixel pairs before
+- $\beta$ must be computed per image from an image sample of neighbouring pixel pairs before
   constructing the graph.
 - Graph construction: $N$-link (pixel–pixel, 8-connected) weights from $V$;
   $T$-link (pixel–source/sink) weights from $U$. Firm labels are implemented

@@ -11,7 +11,7 @@ relevant_atlas_pages: [fcn-semantic-segmentation, unet-segmentation]
 
 # Setting
 
-**Problem class:** Supervised pixel-level (dense) semantic segmentation of 2D biomedical images. The defining constraint is extreme data scarcity: fewer than 35 partially annotated training images in the paper's primary benchmarks, far below the thousands required by standard deep network training.
+**Problem class:** Supervised pixel-level (dense) semantic segmentation of 2D biomedical images. The defining constraint is extreme data scarcity: 20–35 training images per benchmark in the paper (30 fully annotated EM images; 35 and 20 partially annotated light-microscopy images; Section 4), far below the thousands of annotated images typical for deep networks.
 
 **Inputs:** Raw 2D grayscale microscopy images (electron microscopy, phase-contrast, or DIC). No special preprocessing is required beyond tiling. Input tiles of 572×572 pixels are the concrete size used in the paper; the tile size must be chosen so that all 2×2 max-pooling operations are applied to layers with even spatial dimensions.
 
@@ -82,7 +82,7 @@ where $w_c$ balances class frequencies, $d_1$ and $d_2$ are distances to the bor
 
 # Applicability
 
-- **Use when:** (a) biomedical or scientific pixel-level segmentation with limited annotated data (tens of images rather than thousands); (b) touching-object instance separation is important and the weight-map regime can be applied; (c) the target domain is 2D (or 3D data can be processed slice-by-slice with acceptable z-consistency); (d) inference speed matters — 512×512 images segment in under 1 second on a recent GPU (Section 5).
+- **Use when:** (a) biomedical or scientific pixel-level segmentation with limited annotated data (tens of images rather than thousands); (b) touching-object instance separation is important and the weight-map regime can be applied; (c) the target domain is 2D (or 3D data can be processed slice-by-slice with acceptable z-consistency); (d) inference speed matters — 512×512 images segment in under 1 second on a recent GPU (Abstract).
 - **Don't use when:** (a) natural-image semantic segmentation with large labelled datasets (DeepLab, SegFormer, or similar scale better); (b) volumetric data requiring full 3D context (use V-Net, nnU-Net, or 3D U-Net variants); (c) instance segmentation requiring bounding-box-level reasoning (Mask R-CNN family is more appropriate); (d) extreme resolution requirements beyond GPU memory — the single-image batch and large tile approach will OOM before other methods.
 - **Compare against:** FCN (`long2015-fcn`) — the upstream architecture; SegNet — similar encoder-decoder without skip concatenation (more compressed memory footprint, less boundary detail); sliding-window ConvNet (Ciresan et al. [1]) — the prior ISBI 2012 winner, slower and less accurate; DeepLab series — for natural-image semantic segmentation on large datasets.
 
@@ -131,7 +131,7 @@ Primary source: `ronneberger2015-unet`
 - Original Caffe implementation + trained networks: http://lmb.informatik.uni-freiburg.de/people/ronneber/u-net (Section 1 / footnote 4).
 
 **Assessment:**
-- ISBI 2012 EM segmentation challenge: rank 1, warping error 0.0003529, rand error 0.0382 (Table 1).
+- ISBI 2012 EM segmentation challenge: warping error 0.0003529 (rank 1; Table 1 is sorted by warping error), rand error 0.0382 (not best in rand error) (Table 1).
 - ISBI 2015 cell tracking — PhC-U373: IoU 92.03% (second best: 83%) (Table 2).
 - ISBI 2015 cell tracking — DIC-HeLa: IoU 77.5% (second best: 46%) (Table 2).
 
@@ -162,7 +162,7 @@ Section: `Relations`
 | SGD momentum = 0.99, batch size = 1 | Section 3: "we use a high momentum (0.99)… reduce the batch to a single image." |
 | Elastic deformations on 3×3 grid, displacement stddev = 10 pixels, bicubic interpolation | Section 3.1 |
 | Dropout at end of contracting path | Section 3.1: "Drop-out layers at the end of the contracting path" |
-| ISBI 2012 rank 1: warping error 0.0003529, rand error 0.0382 | Section 4 and Table 1 |
+| ISBI 2012 warping error 0.0003529 (rank 1 by warping error), rand error 0.0382 (not best in rand error) | Section 4 and Table 1 |
 | ISBI 2015 PhC-U373 IoU 92.03% (reported as "92%" in text), second best 83% | Section 4 and Table 2 |
 | ISBI 2015 DIC-HeLa IoU 77.5%, second best 46% | Section 4 and Table 2 |
 | Training time ~10 hours on NVidia Titan GPU (6 GB) | Section 5 (Conclusion) |

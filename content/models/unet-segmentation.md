@@ -37,8 +37,8 @@ sources:
     Random elastic deformations from a 3×3 grid, displacement stddev
     10 px. Training ~10 hours on NVidia Titan 6 GB (Section 5).
 
-    Headline numbers — ISBI 2012 EM (Table 1): warping error 0.0003529,
-    rand error 0.0382 (rank 1). ISBI 2015 cell-tracking (Table 2): IoU
+    Headline numbers — ISBI 2012 EM (Table 1): warping error 0.0003529 (rank 1, Table 1 sorted by warping error),
+    rand error 0.0382 (not best in rand error). ISBI 2015 cell-tracking (Table 2): IoU
     92.03% on PhC-U373 (second-best 83%), IoU 77.5% on DIC-HeLa (second-
     best 46%).
 implementations:
@@ -59,7 +59,7 @@ draft: false
 
 # Motivation
 
-Dense pixel-level semantic segmentation of 2D biomedical images — electron microscopy, phase-contrast, and DIC microscopy — assigns a class label to every pixel of an input tile of 572×572 pixels and produces a segmentation probability map at 388×388 pixels per forward pass; the spatial reduction arises directly from unpadded 3×3 convolutions applied throughout the network. The defining constraint at design time was extreme training-data scarcity: the primary benchmark contains fewer than 35 partially annotated images, far below the thousands required by earlier sliding-window convolutional approaches. The central architectural contribution is a symmetric contracting–expansive U-shape in which skip connections carry the full (cropped) encoder feature maps into the decoder by concatenation — in contrast to FCN-8s, which fuses shallow score maps via element-wise summation at coarse resolutions and provides no learned per-stage decoder. The design produces both a rich decoder that recovers fine cell-boundary detail through those concatenated feature maps and a pixel-distance-weighted cross-entropy loss that forces the network to learn separation between touching cell instances.
+Dense pixel-level semantic segmentation of 2D biomedical images — electron microscopy, phase-contrast, and DIC microscopy — assigns a class label to every pixel of an input tile of 572×572 pixels and produces a segmentation probability map at 388×388 pixels per forward pass; the spatial reduction arises directly from unpadded 3×3 convolutions applied throughout the network. The defining constraint at design time was extreme training-data scarcity: the benchmarks contain only 20–35 training images (30 fully annotated EM images; 35 and 20 partially annotated light-microscopy images), far below the thousands of annotated images typical for deep networks; the earlier sliding-window approach (Ciresan et al.) worked around this by training on patches. The central architectural contribution is a symmetric contracting–expansive U-shape in which skip connections carry the full (cropped) encoder feature maps into the decoder by concatenation — in contrast to FCN-8s, which fuses class-score maps by summation with learned 2× upsampling but has no per-stage convolutional decoder block on high-channel features. The design produces both a rich decoder that recovers fine cell-boundary detail through those concatenated feature maps and a pixel-distance-weighted cross-entropy loss that forces the network to learn separation between touching cell instances.
 
 # Architecture
 
@@ -69,11 +69,11 @@ Dense pixel-level semantic segmentation of 2D biomedical images — electron mic
 
 *Contracting path.* Four symmetric resolution levels, each consisting of 2× (3×3 unpadded conv + ReLU) followed by 2×2 max-pool with stride 2. At each downsampling step the channel count doubles: 64 → 128 → 256 → 512 → 1024 at the bottleneck. The contracting path ends at the 1024-channel bottleneck; dropout is applied at the end of the contracting path (Section 3.1).
 
-*Expansive path.* Four symmetric levels, each consisting of a 2×2 up-convolution (transposed conv, halving channels) followed by concatenation with the correspondingly cropped feature map from the contracting path, then 2× (3×3 unpadded conv + ReLU). Cropping is necessary because the unpadded convolutions in the contracting path reduce spatial size before the skip is formed; the decoder crop aligns the tensors for concatenation.
+*Expansive path.* Four symmetric levels, each consisting of an upsampling followed by a 2×2 convolution ("up-convolution", halving channels) followed by concatenation with the correspondingly cropped feature map from the contracting path, then 2× (3×3 unpadded conv + ReLU). Cropping is necessary because the unpadded convolutions in the contracting path reduce spatial size before the skip is formed; the decoder crop aligns the tensors for concatenation.
 
 *Final layer.* A 1×1 convolution maps the 64-channel feature vector at the output resolution to $K$ class scores.
 
-**Overlap-tile strategy** (Section 2, Figure 2): for images larger than a single tile, prediction proceeds in overlapping input tiles; missing border context is filled by mirroring the input at the boundary, making the network applicable to arbitrarily large images without retraining.
+**Overlap-tile strategy** (Section 2, Figure 2): for images larger than a single tile, prediction proceeds in overlapping input tiles; missing border context is filled by mirroring the input at the boundary, making the network applicable to arbitrarily large images without retraining. The input tile size must be chosen so that every 2×2 max-pool is applied to an even-sized layer (e.g. 572 px; Section 2).
 
 The U-Net topology as a PyTorch forward-pass outline (shapes given for the canonical 572×572 input, K=2):
 
@@ -117,11 +117,11 @@ flowchart LR
     D1 --> OUT["388x388xK"]
 ```
 
-**Training.** Datasets: ISBI 2012 EM segmentation challenge (35 partially annotated images, augmented by random elastic deformations); ISBI 2015 cell-tracking challenge (PhC-U373 and DIC-HeLa subsets). Loss: pixel-wise weighted cross-entropy (Section 3, Eq. 1–2); see the definition block below. Optimizer: SGD with momentum 0.99 (Section 3); the high momentum value means each weight update is dominated by the accumulated gradient history rather than the single-image gradient — this compensates for the effective batch size of 1. Effective batch size 1: training processes one large tile per update (Section 3). Weight initialisation: Gaussian with standard deviation $\sqrt{2/N}$, where for a 3×3 convolution on 64 input channels $N = 9 \times 64 = 576$ (Section 3). Data augmentation: random elastic deformations sampled from a 3×3 grid with displacements drawn from a Gaussian (standard deviation 10 px), bicubic interpolation; dropout at the end of the contracting path (Section 3.1). Training time approximately 10 hours on an NVidia Titan GPU with 6 GB memory (Section 5).
+**Training.** Datasets: ISBI 2012 EM segmentation challenge (30 fully annotated 512×512 images, augmented by random elastic deformations); ISBI 2015 cell-tracking challenge (PhC-U373, 35 partially annotated images; DIC-HeLa, 20 partially annotated images). Loss: pixel-wise weighted cross-entropy (Section 3, Eq. 1–2); see the definition block below. Optimizer: SGD with momentum 0.99 (Section 3); the high momentum value means each weight update is dominated by the accumulated gradient history rather than the single-image gradient — this compensates for the effective batch size of 1. Effective batch size 1: training processes one large tile per update (Section 3). Weight initialisation: Gaussian with standard deviation $\sqrt{2/N}$, where for a 3×3 convolution on 64 input channels $N = 9 \times 64 = 576$ (Section 3). Data augmentation: random elastic deformations sampled from a 3×3 grid with displacements drawn from a Gaussian (standard deviation 10 px), bicubic interpolation; dropout at the end of the contracting path (Section 3.1). Training time approximately 10 hours on an NVidia Titan GPU with 6 GB memory (Section 5).
 
 Headline metrics (paper tables):
 
-- ISBI 2012 EM segmentation: warping error **0.0003529**, rand error **0.0382** (Table 1) — rank 1 at the time of submission.
+- ISBI 2012 EM segmentation: warping error **0.0003529** (rank 1; Table 1 is sorted by warping error), rand error **0.0382** (not best in rand error) (Table 1); averaged over 7 rotated versions of the input (Section 4).
 - ISBI 2015 cell-tracking — PhC-U373: IoU **92.03%** (second-best method: 83%) (Table 2).
 - ISBI 2015 cell-tracking — DIC-HeLa: IoU **77.5%** (second-best method: 46%) (Table 2).
 
@@ -129,6 +129,8 @@ Headline metrics (paper tables):
 Pixel-wise weighted softmax cross-entropy that simultaneously balances class frequencies and penalises mis-labelling of the narrow gaps between touching cell instances (Section 3, Eq. 1–2):
 
 $$E = -\sum_{\mathbf{x} \in \Omega} w(\mathbf{x}) \log p_{\ell(\mathbf{x})}(\mathbf{x})$$
+
+Written with the sign that makes it a loss to minimise; the paper prints Eq. 1 without the minus sign.
 
 $$
 w(\mathbf{x}) = w_c(\mathbf{x}) + w_0 \cdot \exp\!\left(-\frac{(d_1(\mathbf{x}) + d_2(\mathbf{x}))^2}{2\sigma^2}\right)
@@ -147,22 +149,22 @@ Official Fiji/ImageJ plugin with Caffe backend from the authors' lab; a widely-u
 
 **Novelty.**
 
-- Symmetric encoder-decoder with channel-doubling contracting path and channel-halving expansive path, in contrast to FCN-8s's asymmetric design that fuses coarse score maps at the decoder without a per-stage learned upsampling block.
-- Skip connections carry the full (cropped) encoder feature tensors into the decoder by concatenation, propagating fine-grained spatial detail (cell boundaries, membrane locations) across all resolutions — distinct from FCN's element-wise sum of low-channel class-score maps that carries no additional spatial information.
+- Symmetric encoder-decoder with channel-doubling contracting path and channel-halving expansive path, in contrast to FCN-8s's asymmetric design that fuses class-score maps by summation with learned 2× upsampling but has no per-stage convolutional decoder block on high-channel features.
+- Skip connections carry the full (cropped) encoder feature tensors into the decoder by concatenation, propagating fine-grained spatial detail (cell boundaries, membrane locations) across all resolutions — distinct from FCN's element-wise sum of low-channel ($K$-class) score maps, which carries much less fine-scale feature information into the upsampling path.
 - Pixel-distance-weighted cross-entropy with $w_0 = 10$, $\sigma \approx 5\text{ px}$ (Eq. 2) to force the network to learn the narrow separation background between touching cell instances — a loss regime absent from FCN.
 - Overlap-tile inference with mirror-padding allowing application to arbitrarily large images without retraining or architectural change.
 
 **Strengths.**
 
-- State-of-the-art on ISBI 2012 EM segmentation at publication: warping error 0.0003529, rand error 0.0382 (Table 1), a significant margin over the prior sliding-window ConvNet of Ciresan et al.
-- Trained from scratch on approximately 35 images via heavy elastic-deformation augmentation — demonstrates the design is effective in extreme data-scarcity regimes where FCN-style ImageNet pretraining is unavailable or inappropriate.
+- State-of-the-art on ISBI 2012 EM segmentation at publication: warping error 0.0003529, rand error 0.0382 (Table 1), a significant margin over the prior sliding-window ConvNet of Ciresan et al. (headline numbers obtained by averaging over 7 rotated versions of the input).
+- Trained from scratch on 20–35 annotated images per task via heavy elastic-deformation augmentation — demonstrates the design is effective in extreme data-scarcity regimes, unlike FCN, which fine-tunes ImageNet classifiers.
 - Per-tile inference covers a 388×388 output region per forward pass; tiles compose seamlessly to any image size via the overlap-tile scheme.
-- Architecture transfers across imaging modalities: PhC-U373 (phase contrast), DIC-HeLa (differential interference contrast), and EM, with leading results on each (Table 2).
+- Architecture transfers across imaging modalities: PhC-U373 (phase contrast), DIC-HeLa (differential interference contrast), and EM, with the best warping error on EM (Table 1) and the best IoU on PhC-U373 and DIC-HeLa (Table 2).
 
 **Limitations.**
 
-- Unpadded convolutions force an input/output size mismatch (572 → 388) and require the overlap-tile strategy at inference; most subsequent reimplementations switch to same-padding, deviating from the paper's exact specification.
-- Designed for grayscale 2D input; volumetric or multi-channel data requires adapted variants (3D U-Net, V-Net, nnU-Net).
+- Unpadded convolutions force an input/output size mismatch (572 → 388) and require the overlap-tile strategy at inference.
+- A 2D network (Fig. 1 shows a single-channel input); it processes single 2D images.
 - Both verified public implementations — the official Fiji/ImageJ Caffe plugin (`lmb-freiburg/Unet-Segmentation`) and the milesial PyTorch port — carry **GPL-3.0** licenses; integrating either into a proprietary pipeline requires a clean-room reimplementation.
 - The Carvana pretrained weights distributed with `milesial/Pytorch-UNet` v3.0 are for natural-image car silhouettes and are not transferable to biomedical targets without retraining.
 
@@ -171,5 +173,3 @@ Official Fiji/ImageJ plugin with Caffe backend from the authors' lab; a widely-u
 1. O. Ronneberger, P. Fischer, T. Brox. *U-Net: Convolutional Networks for Biomedical Image Segmentation.* MICCAI, 2015. [arXiv 1505.04597](https://arxiv.org/abs/1505.04597)
 2. J. Long, E. Shelhamer, T. Darrell. *Fully Convolutional Networks for Semantic Segmentation.* IEEE CVPR, 2015. [arXiv 1411.4038](https://arxiv.org/abs/1411.4038) (Immediate antecedent: U-Net inherits the fully-convolutional dense-prediction framing and extends it with a symmetric decoder and skip concatenation.)
 3. K. He, X. Zhang, S. Ren, J. Sun. *Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification.* ICCV, 2015. [arXiv 1502.01852](https://arxiv.org/abs/1502.01852) (He weight initialisation $\sqrt{2/N}$ used in U-Net training.)
-4. Ö. Çiçek, A. Abdulkadir, S. S. Lienkamp, T. Brox, O. Ronneberger. *3D U-Net: Learning Dense Volumetric Segmentation from Sparse Annotation.* MICCAI, 2016. [arXiv 1606.06650](https://arxiv.org/abs/1606.06650) (Direct 3D extension by the same authors.)
-5. F. Isensee, P. F. Jaeger, S. A. A. Kohl, J. Petersen, K. H. Maier-Hein. *nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation.* Nature Methods, 2021. [doi:10.1038/s41592-020-01008-z](https://doi.org/10.1038/s41592-020-01008-z) (Modern standardisation of the U-Net training recipe.)

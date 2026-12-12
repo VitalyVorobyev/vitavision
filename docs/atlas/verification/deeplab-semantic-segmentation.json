@@ -1,0 +1,512 @@
+{
+  "slug": "deeplab-semantic-segmentation",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "d2162244c60b1cdad3e1c0216a107a98fe8f2f225aa41947e51e81cdc996190b",
+  "sources": [
+    {
+      "id": "chen2018-deeplab",
+      "cacheFile": "docs/papers/.cache/chen2018-deeplab.txt",
+      "cacheHash": "f31bfe51d366222da6fed672464bc6c0b074a8e9c181cfcba5bfc053ce03fd80"
+    },
+    {
+      "id": "chen2018-deeplab",
+      "cacheFile": "docs/papers/.cache/chen2018-deeplab.html",
+      "cacheHash": "94a3c24c5efe5f193ab77b68365eb436ca662d4b2e66f8f475ef7c3a6f74d339"
+    },
+    {
+      "id": "chen2018-deeplab",
+      "cacheFile": "docs/papers/.cache/chen2018-deeplab.pdf",
+      "cacheHash": "b80b304869e8dbd0ce9505b4f874ca4b18dca354967348cd104aff62a6dcd25d"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.txt",
+      "cacheHash": "7652680b25a564c02929e53e135f221048e13a2f2a19d147863b62ac1d44f739"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.html",
+      "cacheHash": "52366eaf4615ec1ab098106cc1b37ee82b53d3120ea765752323b00c88d44589"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.pdf",
+      "cacheHash": "c6396bd8405157633a81da8d38bfd15fe8cf804d03fa37d7f0a022451149c372"
+    },
+    {
+      "id": "ronneberger2015-unet",
+      "cacheFile": "docs/papers/.cache/ronneberger2015-unet.txt",
+      "cacheHash": "f0d38fda682da51d162fe8f591503674c28a7462de4d5979f0624575ad9d5290"
+    },
+    {
+      "id": "ronneberger2015-unet",
+      "cacheFile": "docs/papers/.cache/ronneberger2015-unet.pdf",
+      "cacheHash": "a3172b2124f38e260dc2c7ed968d87c31bc94dbc19a42a7ab3dcbd7534319c44"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.txt",
+      "cacheHash": "0f1be1d5737f27511355591fc9e1aca3946715bc647b2e15b12f539d499b0257"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.html",
+      "cacheHash": "f985001547df5c5d0246c0bbf0e6f2a1c1ae9d44acd72fe790a67fb067bef998"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.pdf",
+      "cacheHash": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+    },
+    {
+      "id": "howard2019-mobilenetv3",
+      "cacheFile": "docs/papers/.cache/howard2019-mobilenetv3.txt",
+      "cacheHash": "c2ea55cda1749eec214e8d283b8243b45cea759549de24ca9f58faa87e888655"
+    },
+    {
+      "id": "howard2019-mobilenetv3",
+      "cacheFile": "docs/papers/.cache/howard2019-mobilenetv3.html",
+      "cacheHash": "45d7663455519bd5509bb945b7b91ba150a16f193d37470ca7e69d564e63392f"
+    },
+    {
+      "id": "howard2019-mobilenetv3",
+      "cacheFile": "docs/papers/.cache/howard2019-mobilenetv3.pdf",
+      "cacheHash": "12bd89cf0d8309bf130b77bda626c495e4bceea0acfcc4f571d0828e6f62c78f"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 44,
+    "derived": 1,
+    "mismatch": 1,
+    "not-in-source": 1,
+    "unverifiable": 2
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Dense semantic segmentation by repurposing an ImageNet classifier with atrous (dilated) convolution to preserve spatial resolution, an Atrous Spatial Pyramid Pooling head for multi-scale context, and a fully-connected CRF post-processor for boundary refinement",
+      "sourceQuote": "trained on image classification to the task of semantic seg-",
+      "sourceLocator": "§5 Conclusion",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "state of the art on PASCAL VOC 2012 at publication (79.7% test mIoU); Strengths: 'top of the PASCAL VOC 2012 leaderboard at publication (§4.1)'",
+      "sourceQuote": "top performing method on the PASCAL VOC 2012 segmen-",
+      "sourceLocator": "§4.1 Test set results",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Three structural problems: repeated strided pooling destroys spatial resolution; objects appear at multiple scales; CNN spatial invariance over-smooths segment boundaries",
+      "sourceQuote": "feature resolution, (2) existence of objects at multiple scales,",
+      "sourceLocator": "§1 Introduction",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "atrous (dilated) convolution ... enlarging the receptive field without discarding spatial resolution or adding parameters",
+      "sourceQuote": "convolution allows us to effectively enlarge the field of view",
+      "sourceLocator": "§1 Introduction",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "fully-connected dense CRF post-processor refines boundary placement using pairwise Gaussian potentials over all pixel pairs",
+      "sourceQuote": "connecting all pairs of image pixels, i, j . In particular, as",
+      "sourceLocator": "§3.3",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Backbone: VGG-16 (DeepLab v1) or ResNet-101 (DeepLab v2 headline).",
+      "sourceQuote": "of DeepLab by adapting the state-of-art ResNet [11] image",
+      "sourceLocator": "§1 Introduction",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "y[i] = Σ_{k=1}^{K} x[i + r·k] w[k] (Eq. 1, §3.1)",
+      "sourceQuote": "y[i]=\\sum_{k=1}^{K}x[i+r\\cdot k]w[k].",
+      "sourceLocator": "§3.1 Eq. (1), ar5iv alttext",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "A k×k filter dilated at rate r has effective receptive size k_e = k + (k-1)(r-1) with no additional parameters.",
+      "sourceQuote": "k_{e}=k+(k-1)(r-1)",
+      "sourceLocator": "§3.1, ar5iv alttext",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "This chain reduces the output stride from 32 to 8 — an 8× bilinear upsampling then restores the input resolution (§3.1, Figure 1).",
+      "sourceQuote": "feature responses every 8 pixels instead of every 32 pixels in",
+      "sourceLocator": "§1 Introduction; Fig. 1 caption ('from 32x down 8x')",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Four parallel 3×3 atrous convolutions operate on the same output-stride-8 feature map at rates r ∈ {6, 12, 18, 24} ... the four branch outputs are summed. This is the ASPP-L variant; ASPP-S uses r ∈ {2, 4, 8, 12} (§4.1.2).",
+      "sourceQuote": "ASPP-L: four branches, r = {6, 12, 18, 24}.",
+      "sourceLocator": "Table 3 caption, §4.1.2; Fig. 7 (Sum-Fusion)",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "In the VGG-16 variant each branch is fc6 (3×3 atrous) → fc7 (1×1) → fc8 (1×1, K class logits), and the four branch outputs are summed (§4.1.2, Fig. 7(b)); the paper does not give the ResNet-101 branch structure.",
+      "sourceQuote": "ASPP for VGG-16 employs several parallel fc6-fc7-fc8 branches.",
+      "sourceLocator": "§4.1.2; Fig. 7(b)",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "A simplified PyTorch sketch of the ASPP module (one 3×3 atrous layer per branch, without the per-branch fc7/fc8 1×1 layers of the paper's VGG-16 branches): four nn.Conv2d(in_channels, num_classes, 3, padding=r, dilation=r) for r in [6,12,18,24], summed",
+      "sourceQuote": "ASPP for VGG-16 employs several parallel fc6-fc7-fc8 branches.",
+      "sourceLocator": "§4.1.2; Fig. 7(b)",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Dataset: PASCAL VOC 2012 segmentation benchmark, trainaug split of 10,582 images (§4.1).",
+      "sourceQuote": "resulting in 10, 582 (trainaug) training images. The perfor-",
+      "sourceLocator": "§4.1 Dataset",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Loss: per-pixel cross-entropy on the stride-8 score map against ground truth subsampled by 8 (§4).",
+      "sourceQuote": "labels (subsampled by 8). We optimize the objective function",
+      "sourceLocator": "§4 Experimental Results",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "SGD with momentum 0.9, weight decay 5×10^-4",
+      "sourceQuote": "We use momentum of 0.9 and weight decay of 0.0005.",
+      "sourceLocator": "§4.1.1",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "\"poly\" learning rate LR × (1 − iter/max_iter)^0.9 ... (§4.1.2)",
+      "sourceQuote": "employing “poly” (with power = 0.9) and using the same",
+      "sourceLocator": "§4.1.2 Learning rate policy",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "starting at 0.001 (0.01 for the final classifier layer) ... (§4.1.1)",
+      "sourceQuote": "learning rate of 0.001 (0.01 for the final classifier layer),",
+      "sourceLocator": "§4.1.1",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "batch size 10, 20,000 iterations (§4.1.2)",
+      "sourceQuote": "end, we employ batch size = 10 and 20K iterations in order",
+      "sourceLocator": "§4.1.2 Learning rate policy",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Multi-scale inputs: scales {0.5, 0.75, 1} with per-position maximum fusion of the score maps (§4.1.2).",
+      "sourceQuote": "We separately feed to the DCNN images at scale = {0.5, 0.75,",
+      "sourceLocator": "§4.1.2 Deeper Networks and Multiscale Processing; Table 4",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Augmentation: random rescaling of the input images from 0.5 to 1.5 during training.",
+      "sourceQuote": "randomly scaling the input images (from 0.5 to 1.5) during",
+      "sourceLocator": "§4.1.2 Deeper Networks and Multiscale Processing; Table 4 'Aug'",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "MS-COCO pre-training adds approximately 2 mIoU points on top of PASCAL VOC training.",
+      "sourceQuote": "the model on MS-COCO gives another 2.01% gain. Data",
+      "sourceLocator": "§4.1.2; Table 4 (val)",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "PASCAL VOC 2012 test mIoU: 79.7% — DeepLab-ASPP, ResNet-101, MS-COCO pre-training, multi-scale input, dense CRF (Table V, §4.1).",
+      "sourceQuote": "DeepLab-CRF (ResNet-101)                79.7",
+      "sourceLocator": "Table 5",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "PASCAL VOC 2012 val mIoU: 77.69% — best val model with dense CRF (Table IV, §4.1.2).",
+      "sourceQuote": "performance of 77.69%.",
+      "sourceLocator": "§4.1.2; Table 4",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "PASCAL-Context mIoU: 45.7% (59 classes + background; the paper does not name the evaluation split) (Table VI, §4.2).",
+      "sourceQuote": "dense CRF as post processing, our final model yields 45.7%,",
+      "sourceLocator": "§4.2; Table 6",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "PASCAL-Person-Part 64.94% — ResNet-101, multi-scale input, MS-COCO pre-training, augmentation, dense CRF (Table VII, §4.3).",
+      "sourceQuote": "outperforms the concurrent work [97] by 4.78%.",
+      "sourceLocator": "§4.3; Table 7 (ar5iv row S4.T7.1.6.6: MSC ✓ COCO ✓ Aug ✓ CRF ✓ → 64.94)",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Cityscapes test mIoU: 70.4% — ResNet-101 DeepLab-CRF, official test set, train set only (Table VIII, §4.4).",
+      "sourceQuote": "the evaluation server, obtaining performance of 70.4%. Note",
+      "sourceLocator": "§4.4 Current test result; Table 8 (official version: DeepLab-CRF (ResNet-101) 70.4)",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Dense CRF pairwise potential θ_ij(x_i,x_j) = μ(x_i,x_j)[w1 exp(−||p_i−p_j||²/2σ_α² − ||I_i−I_j||²/2σ_β²) + w2 exp(−||p_i−p_j||²/2σ_γ²)] (Eqs. 2–3, §3.3)",
+      "sourceQuote": "+w_{2}\\exp\\Big{(}-\\frac{||p_{i}-p_{j}||^{2}}{2\\sigma_{\\gamma}^{2}}\\Big{)}\\right]",
+      "sourceLocator": "§3.3 Eq. (3), ar5iv alttext",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "The bilateral appearance kernel (σ_α position, σ_β RGB colour) penalises label disagreement between nearby pixels of similar colour; the spatial smoothness kernel (σ_γ) penalises disagreement between spatially close pixels regardless of colour.",
+      "sourceQuote": "kernel forces pixels with similar color and position to have",
+      "sourceLocator": "§3.3",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Mean-field inference runs for 10 iterations",
+      "sourceQuote": "We employ 10 mean field iterations.",
+      "sourceLocator": "§4.1.1",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "via the permutohedral lattice",
+      "sourceQuote": "filtering using the permutohedral lattice",
+      "sourceLocator": "§3.3 ('High-dimensional filtering algorithms [84]'); reference [84]",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Fixed defaults: w2 = 3, σγ = 3; the remaining three parameters (w1, σα, σβ) are cross-validated on 100 VOC val images (§4.1.1).",
+      "sourceQuote": "the best values of w1 , σα , and σβ by cross-validation on 100",
+      "sourceLocator": "§4.1.1",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Per filter, atrous convolution adds no parameters and no operations per output position. Computing features at output stride 8 instead of 32 raises total computation in the later layers (the paper calls full-resolution atrous computation too costly and adopts a hybrid); parameters depend on the fc6/ASPP head (DeepLab-LargeFOV: 20.5M vs 134.3M for the direct VGG-16 adaptation, Table 1).",
+      "sourceQuote": "fewer parameters (20.5M instead of 134.3M).",
+      "sourceLocator": "§4.1.1; Table 1; §3.1",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Inference: 8 FPS on NVIDIA Titan X for the DCNN alone; dense CRF post-processing adds approximately 0.5 s on CPU per VOC image (§1).",
+      "sourceQuote": "fully-connected CRF requires 0.5 secs on a CPU. (2) Accu-",
+      "sourceLocator": "§1 Introduction",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Caffe-only official build: the paper authors' release is a Caffe fork",
+      "sourceQuote": "Caffe framework [41]. We share our code and models at",
+      "sourceLocator": "§1 Introduction",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "atrous convolution that enlarges the receptive field without subsampling — in contrast to FCN, which retains strided downsampling and relies on learned deconvolution with skip-fusion to recover spatial detail",
+      "sourceQuote": "be fixed (e.g., to bilinear upsampling), but can be learned.",
+      "sourceLocator": "FCN §3.3; DeepLab §3.1 ('Unlike the deconvolutional approach adopted by [14]')",
+      "sourceId": "long2015-fcn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "ASPP captures multi-scale context with a single feed-forward pass through four parallel atrous branches — in contrast to image-pyramid approaches that re-run the full network on rescaled inputs at multiple scales",
+      "sourceQuote": "cost of computing feature responses at all DCNN layers for",
+      "sourceLocator": "§3.2",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Fully-connected dense CRF as a decoupled post-processor with Krähenbühl–Koltun mean-field inference — in contrast to short-range grid CRF approaches (4- or 8-connected) that cannot model long-range pairwise interactions",
+      "sourceQuote": "[56], but these older models were typically limited to short-",
+      "sourceLocator": "§2 Related Work",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "45.7% PASCAL-Context mIoU on a 60-class labelling — Table VI; outperforms FCN and other contemporary methods at publication.",
+      "sourceQuote": "outperforming the current state-of-art method [40] by 2.4%",
+      "sourceLocator": "§4.2; Table 6 (FCN-8s 37.8)",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Atrous convolution adds no parameters and no per-position operations relative to the standard convolution it replaces — a direct consequence of the Eq. 1 reformulation.",
+      "sourceQuote": "filter values, hence both the number of filter parameters and",
+      "sourceLocator": "§3.1",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Dense CRF post-processing tightens object boundaries that the CNN over-smooths — applied on top of the DCNN unary potentials at inference time and cross-validated against a fixed network on 100 VOC val images (§4.1.1).",
+      "sourceQuote": "are fixed when setting the CRF parameters.",
+      "sourceLocator": "§4 ('We decouple the DCNN and CRF training stages, assuming the DCNN unary terms are fixed'); §4.1.1",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Delicate structures (e.g. bicycle and chair parts; §4.5): the DCNN unary term is not confident enough there, and the dense CRF cannot recover them. The authors suggest an encoder-decoder structure as a possible remedy.",
+      "sourceQuote": "processing since the unary term is not confident enough.",
+      "sourceLocator": "§4.5 Failure Modes; Fig. 14",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Decoupled CRF and DCNN training: CRF parameters cross-validated against a fixed DCNN; end-to-end joint training of unary and pairwise terms is left to contemporaneous work (CRF-as-RNN).",
+      "sourceQuote": "mean-field inference steps to convert the whole system into",
+      "sourceLocator": "§2 Related Work ('[59], [65] unroll the CRF mean-field inference steps'; [59] = CRF-RNN per Table 5)",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "References: Krähenbühl & Koltun, Efficient Inference in Fully Connected CRFs with Gaussian Edge Potentials, NeurIPS 2011; Simonyan & Zisserman ICLR 2015; Long, Shelhamer, Darrell CVPR 2015",
+      "sourceQuote": "nected crfs with gaussian edge potentials,” in NIPS, 2011.",
+      "sourceLocator": "Reference list [22], [4], [14]",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "relation feeds_into mobilenetv3 (confidence medium); caution: \"LR-ASPP is a lite, reduced reuse of DeepLab's ASPP as MobileNetV3's segmentation head.\"",
+      "sourceQuote": "sign of the Atrous Spatial Pyramid Pooling module [7, 8, 9],",
+      "sourceLocator": "MobileNetV3 §6.4 Semantic Segmentation ([7] = Chen et al., DeepLab TPAMI)",
+      "sourceId": "howard2019-mobilenetv3",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c009",
+      "claim": "The last two strided max-pooling layers are set to stride 1; downstream convolutions are replaced with atrous convolutions at rates r=2 (pool5 region) and r=4 (subsequent convolutions).",
+      "sourceQuote": "no stride for the last two max-pooling layers",
+      "sourceLocator": "§4.1.1 (VGG-16 'r = 4 (since we use no stride for the last two max-pooling layers)'); §3.1 ('layers having rate r = 2')",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true,
+      "note": "Roughly correct for VGG-16 only. §3.1 gives the general rule: set the stride of the last decimating layer ('pool5' or 'conv5_1') to 1 and use r = 2 in all later layers. §4.1.1 confirms r = 4 at fc6 once the last two pools have no stride. So in VGG-16, removing pool4's stride gives r = 2 in conv5, and removing pool5's stride as well gives r = 4 at fc6. Calling the r = 2 layers the 'pool5 region' is loose: they are the conv5 block. The scheme does not carry over to ResNet-101, which has no 'last two max-pooling layers' and uses conv5_1. In LargeFOV and ASPP, fc6 uses r = 12 or the ASPP rates, not r = 4."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c034",
+      "claim": "Official Caffe v2 release on Bitbucket (aquariusjay/deeplab-public-ver2, commit 071ef5a, BSD-2-Clause)",
+      "location": "frontmatter implementations[0]; Implementations; Limitations bullet 4",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": "§1 ('We share our code and models at a companion web site')",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": null,
+      "note": "The paper confirms a Caffe implementation and public code ('extending the Caffe framework [41]') but points to liangchiehchen.com/projects/DeepLab.html. The Bitbucket URL, commit and licence are not in any cached source. Note: §3.1 also mentions a TensorFlow implementation of atrous convolution.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c035",
+      "claim": "kazuto1011/deeplab-pytorch (MIT, commit 4219467) — the most widely used PyTorch reimplementation, reproduces the v2 results with VOC/COCO/Cityscapes pre-trained weights",
+      "location": "frontmatter implementations[1]; Implementations; Limitations bullet 4",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": null,
+      "note": "No cached source covers the community repo, its licence, its popularity or what it reproduces.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c044",
+      "claim": "Instance-level distinctions impossible: semantic segmentation only — two adjacent same-class instances cannot be separated.",
+      "location": "Assessment > Limitations bullet 2",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": null,
+      "note": "The Mask R-CNN / Panoptic FPN recommendation was removed. What remains is a definitional task-scope remark that no source states; the paper treats instance segmentation as a separate line of work ([49], [73]). Acceptable as editorial.",
+      "proposedFix": "None required (definitional). Optionally add: 'the paper treats instance segmentation as a separate line of work (§2)'.",
+      "resolution": null
+    },
+    {
+      "id": "c047",
+      "claim": "relation compared_with unet-segmentation (confidence high); caution: \"Same task, different mechanism — atrous backbone + multi-scale head + dense CRF vs symmetric encoder-decoder with skip concatenation.\"",
+      "location": "frontmatter relations[0]",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "We hypothesize the encoder-decoder structure of [100], [102]",
+      "sourceLocator": "§4.5 Failure Modes ([102] = Ronneberger et al., U-Net)",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true,
+      "note": "Neither source evaluates one method against the other. The U-Net cache never mentions DeepLab, atrous convolution or CRFs. DeepLab cites U-Net once, as an untested hypothesis that its encoder-decoder 'may alleviate' DeepLab's boundary failures, and leaves it to future work. That makes them plausible alternative mechanisms for the same task, so compared_with is defensible, but high confidence is not earned. The caution's mechanism contrast is accurate. 'Same task' glosses over domains: U-Net targets biomedical images with few training samples, DeepLab natural-scene benchmarks.",
+      "proposedFix": "Keep compared_with, set confidence: medium. Caution: 'DeepLab's authors suggest an encoder-decoder like U-Net may fix its boundary failures; never tested head-to-head.'",
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "Batch 6: first pass, two fix rounds, final check"
+}

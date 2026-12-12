@@ -1,0 +1,459 @@
+{
+  "slug": "fast-scnn",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "d5e28cb26dcf180b856ed460700cefd1e13568920253b7f4499f4cebc6322ba0",
+  "sources": [
+    {
+      "id": "poudel2019-fast-scnn",
+      "cacheFile": "docs/papers/.cache/poudel2019-fast-scnn.txt",
+      "cacheHash": "28fd43931f6eed595db7993a843d22b62997e06c16e79b213a712e72b95c216b"
+    },
+    {
+      "id": "poudel2019-fast-scnn",
+      "cacheFile": "docs/papers/.cache/poudel2019-fast-scnn.html",
+      "cacheHash": "73401866edda7c05d8af4199fd15c65e964753f62693f4a1c2d80938c73107d6"
+    },
+    {
+      "id": "poudel2019-fast-scnn",
+      "cacheFile": "docs/papers/.cache/poudel2019-fast-scnn.pdf",
+      "cacheHash": "693009951b82a621eb051606fe3780ab547b05dca171a7082021ee3b6ad0f611"
+    },
+    {
+      "id": "yu2018-bisenet",
+      "cacheFile": "docs/papers/.cache/yu2018-bisenet.txt",
+      "cacheHash": "f7abb6ea580f3209b9e261f534dffdc8abb94545eb9672b372a387e537b1d677"
+    },
+    {
+      "id": "yu2018-bisenet",
+      "cacheFile": "docs/papers/.cache/yu2018-bisenet.html",
+      "cacheHash": "663cd378f0ed8bc91128c991f24d8aa39783eb22ee6ff0fb9789e1b032e81e06"
+    },
+    {
+      "id": "yu2018-bisenet",
+      "cacheFile": "docs/papers/.cache/yu2018-bisenet.pdf",
+      "cacheHash": "fd90c8558fecf108be8159aa7eae1234a097153d36973f142d98bf318b4d4cb4"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.txt",
+      "cacheHash": "7652680b25a564c02929e53e135f221048e13a2f2a19d147863b62ac1d44f739"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.html",
+      "cacheHash": "52366eaf4615ec1ab098106cc1b37ee82b53d3120ea765752323b00c88d44589"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.pdf",
+      "cacheHash": "c6396bd8405157633a81da8d38bfd15fe8cf804d03fa37d7f0a022451149c372"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 36,
+    "derived": 5,
+    "mismatch": 0,
+    "not-in-source": 2,
+    "unverifiable": 2
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "68.0% mIoU at 123.5 FPS (argmax output; 106.2 FPS with softmax, Table 5) on Cityscapes test at 1024×2048, Titan Xp",
+      "sourceQuote": "Our prob*             106.2          266.3          432.9",
+      "sourceLocator": "Table 5 (Titan Xp rows marked *); Table 4 68.0",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "~1.11M parameters / 1.11M parameters (§1, Table 4)",
+      "sourceQuote": "Fast-SCNN uses 1.11 million parameters",
+      "sourceLocator": "§4.2; Table 4 '01.11'",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "68.0% test mIoU / 84.7% category (Table 4)",
+      "sourceQuote": "Fast-SCNN (Ours)      68.0      84.7        01.11",
+      "sourceLocator": "Table 4",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Shared LtD prefix feeds both deep low-resolution global branch and high-resolution detail skip, eliminating duplicate early downsampling that two-branch segmenters pay",
+      "sourceQuote": "the initial convolutions at different resolutions are not shared in the two-branch approach",
+      "sourceLocator": "§1",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Primary experiments at Cityscapes 1024×2048 px; dense 19-class label map",
+      "sourceQuote": "Cityscapes provides 30 class labels, while only 19 classes are used for evaluation",
+      "sourceLocator": "§4.2",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "LtD: Conv2d 3×3 s2 (32 ch) → DSConv 3×3 s2 (48) → DSConv 3×3 s2 (64); output 1/8 (128×256 for 1024×2048), 64 ch",
+      "sourceQuote": "The spatial kernel size of the convolutional and depthwise layers is",
+      "sourceLocator": "§3.2.1; Table 1 rows Conv2D 32/DSConv 48/DSConv 64, s=2; output 128 × 256 × 64",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Regular convolution for the first layer because with only 3 input channels DSConv offers negligible savings",
+      "sourceQuote": "making DSConv’s computational benefit insignificant at this stage",
+      "sourceLocator": "§3.2.1",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "All three LtD layers apply stride 2, BN, ReLU; nonlinearity between depthwise and pointwise omitted following MobileNetV2 convention",
+      "sourceQuote": "use stride 2, followed by batch normalization",
+      "sourceLocator": "§3.2.1",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "LtD output shared unchanged as both detail skip and GFE input",
+      "sourceQuote": "our module directly takes the output of the learning to downsample module",
+      "sourceLocator": "§3.2.2",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "GFE: nine MobileNetV2 inverted-residual bottlenecks, t=6 - 3×(64, s2) → 1/16, 3×(96, s2) → 1/32, 3×(128, s1); then PPM",
+      "sourceQuote": "128 × 256 × 64         bottleneck     6    64      3    2",
+      "sourceLocator": "Table 1; §3.2.2",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Bottleneck (Table 2): 1×1 expand to tc → 3×3/s DWConv → 1×1 project to c' (no nonlinearity)",
+      "sourceQuote": "Note, the last pointwise convolution does not use non-linearity",
+      "sourceLocator": "Table 2 caption",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Pyramid Pooling Module appended to aggregate multi-scale context",
+      "sourceQuote": "is added at the end to aggregate the different-region-based context information",
+      "sourceLocator": "§3.2.2",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "FFM upsample ×4: 'Table 3 gives no interpolation mode; the snippet below uses bilinear as an implementation convention'",
+      "sourceQuote": "Upsample × X",
+      "sourceLocator": "Table 3",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Fused map is 128 channels at 1/8 input resolution",
+      "sourceQuote": "128 × 256 × 128        DSConv         -    128     2    1",
+      "sourceLocator": "Table 1 (FFM output / classifier input)",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "FFM PyTorch snippet: FeatureFusionModule(high_channels=64, channels=128); pw_high = Conv2d(high_channels, channels, 1); dw_conv 3×3 dilation 4 padding 4 depthwise; ReLU after DW; linear pointwise; add then ReLU",
+      "sourceQuote": "the pointwise convolutions are of desired output",
+      "sourceLocator": "Table 3 caption; Table 1 (LtD 128×256×64, GFE 32×64×128, FFM 128×256×128)",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Classifier: two DSConvs (128) → 1×1 Conv2d to 19 classes",
+      "sourceQuote": "128 × 256 × 128        Conv2D         -    19      1    1",
+      "sourceLocator": "Table 1; §3.2.4",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Softmax at training; argmax may be substituted at inference (cls mode) without accuracy penalty",
+      "sourceQuote": "since both functions are monotonically increasing",
+      "sourceLocator": "§3.2.4",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Auxiliary CE heads at the outputs of LtD and GFE, each weighted 0.4",
+      "sourceQuote": "the global feature extraction modules with 0.4 weights are beneficial",
+      "sourceLocator": "§4.1",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "SGD momentum 0.9, batch 12, poly LR base 0.045 power 0.9",
+      "sourceQuote": "learning rate with the base one as 0.045 and power as 0.9",
+      "sourceLocator": "§4.1",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "ℓ2 weight decay 0.00004 only on non-depthwise layers",
+      "sourceQuote": "regularization is not necessary on depthwise convolutions",
+      "sourceLocator": "§4.1",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "~1000 epochs from scratch on Cityscapes fine annotations",
+      "sourceQuote": "train our model for 1,000 epochs unless otherwise stated",
+      "sourceLocator": "§4.1",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Augmentation: random resize 0.5–2, random crop, horizontal flip, colour/brightness jitter",
+      "sourceQuote": "horizontal flip, color channels noise and brightness",
+      "sourceLocator": "§4.1",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "ImageNet pre-training raises val mIoU 68.62% → 69.15% (+0.53 pp, Table 6)",
+      "sourceQuote": "only 0.53% improvement over Fast-SCNN without pre-training",
+      "sourceLocator": "§4.3; Table 6",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "ImageNet pre-training unnecessary for this capacity regime given long training; trains competitively from scratch provided training runs long (≈1000 epochs); pre-trained models lead for the first ~400 epochs (§4.3, Figure 4)",
+      "sourceQuote": "versions perform better for early epochs (upto 400 epochs",
+      "sourceLocator": "§4.3, Figure 4",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "123.5 FPS at 1024×2048, 285.8 at 512×1024, 485.4 at 256×512 (Table 7)",
+      "sourceQuote": "512 × 1024      62.8      285.8",
+      "sourceLocator": "Table 7",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Notes: BiSeNet baseline as quoted by Fast-SCNN: 71.4% test, 5.8M, 57.3 FPS; BiSeNet's own 2048×1024 real-time result is 68.4% at 105.8 FPS",
+      "sourceQuote": "Ours                  Xception39            69.0   68.4    105.8",
+      "sourceLocator": "BiSeNet Table 6 (2048×1024, Titan XP); Fast-SCNN Tables 4, 5",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Strengths: BiSeNet's 71.4% at 57.3 FPS as quoted by the Fast-SCNN paper — approximately 2× the throughput; BiSeNet's own real-time 2048×1024 result is 68.4% at 105.8 FPS (BiSeNet Table 6)",
+      "sourceQuote": "Ours                  Xception39            69.0   68.4    105.8",
+      "sourceLocator": "BiSeNet Table 6",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Very compact: 1.11M vs BiSeNet 5.8M - roughly 5× fewer parameters",
+      "sourceQuote": "Fast-SCNN uses 1.11 million parameters, that is five times",
+      "sourceLocator": "§4.2",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Resolution-adaptive without network modification: 62.8% at 285.8 FPS (512×1024), 51.9% at 485.4 FPS (256×512)",
+      "sourceQuote": "We emphasize, without modification, Fast-SCNN is directly",
+      "sourceLocator": "§4.4; Table 7",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Skip ablation: zeroing the skip drops val mIoU 69.22% → 64.30% (~5 pp); small objects and fine structures particularly sensitive",
+      "sourceQuote": "duced from 69.22% to 64.30% on the validation set",
+      "sourceLocator": "§4.2; Figure 3",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Accuracy ceiling ~3.4 pp below BiSeNet (68.0% vs 71.4%, Table 4); the 71.4% is BiSeNet's accuracy-oriented entry, while its real-time 105.8 FPS setting scores 68.4% (BiSeNet Table 6)",
+      "sourceQuote": "Ours                  Xception39            69.0   68.4    105.8",
+      "sourceLocator": "BiSeNet Table 6 and Table 7 ('Accuracy comparison ...', Xception39 71.4 test)",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Explicitly framed as a special case of the FCN-style encoder-decoder with a single skip connection (§3.3.2)",
+      "sourceQuote": "Proposed Fast-SCNN can be viewed as a special case of",
+      "sourceLocator": "§3.3.2",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "In contrast to BiSeNet's two independent branch prefixes that each pay full downsampling costs",
+      "sourceQuote": "Spatial Path and Xception39 model for",
+      "sourceLocator": "BiSeNet §4.1 Network",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Trained/benchmarked on a single Nvidia Titan Xp; above-real-time on a single GPU",
+      "sourceQuote": "frames for burn-in and report average of 100 frames",
+      "sourceLocator": "§4.1",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "relation compared_with bisenet (confidence high)",
+      "sourceQuote": "which is twice as fast as prior art i.e. BiSeNet",
+      "sourceLocator": "§1",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "relation compared_with deeplab-semantic-segmentation (confidence high)",
+      "sourceQuote": "and offline methods (PSPNet",
+      "sourceLocator": "§4.2",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c013",
+      "claim": "FFM low-res branch: upsample ×4 → dilated DWConv 3×3 dilation 4 with ReLU → 1×1 conv no nonlinearity; skip branch 1×1 conv no nonlinearity; add → ReLU",
+      "sourceQuote": "Non-linearity f is employed after adding the features",
+      "sourceLocator": "Table 3 and caption",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true,
+      "note": "Table 3: 'Upsample × X', 'DWConv (dilation X) 3/1, f', 'Conv2D 1/1, −' on both branches, 'add, f'. X = 4 derived from GFE 1/32 vs LtD 1/8 (Table 1 32×64 → 128×256): correct."
+    },
+    {
+      "id": "c018",
+      "claim": "Classifier: 1×1 Conv2d to 19 classes, then upsample ×8 back to full input resolution (Figure 1); logits (19,H,W)",
+      "sourceQuote": "Upsample     Softmax",
+      "sourceLocator": "Figure 1 legend (Upsample block after classifier); Table 1",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true,
+      "note": "Figure 1 shows an Upsample block after the classifier; Table 1 ends at Conv2D 19 at 128×256. ×8 = 1/8 → full resolution: correct. Locator fixed to Figure 1."
+    },
+    {
+      "id": "c027",
+      "claim": "FPS rises sub-linearly as the input shrinks: 4× fewer pixels gives a ×2.3 then ×1.7 speed-up on Titan Xp",
+      "sourceQuote": "Our cls*              123.5          285.8          485.4",
+      "sourceLocator": "Table 5",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true,
+      "note": "Check: 285.8/123.5 = 2.314; 485.4/285.8 = 1.698; each step is 4× fewer pixels, so speed-up is sub-linear in pixel count. Correct."
+    },
+    {
+      "id": "c029",
+      "claim": "The paper does not report a FLOPs figure",
+      "sourceQuote": "Number of parameters is listed in mil-",
+      "sourceLocator": "Table 4 caption",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true,
+      "note": "Full-text search: no FLOP count reported anywhere (only qualitative 'floating point operations'); claim correct."
+    },
+    {
+      "id": "c034",
+      "claim": "all on Titan Xp cls mode (Table 7)",
+      "sourceQuote": "Our cls*              123.5          285.8          485.4",
+      "sourceLocator": "Table 5",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true,
+      "note": "Table 7 states neither GPU nor output mode; its FPS values equal Table 5's 'Our cls*' (Titan Xp) row, so the inference holds. Locator should cite Table 5."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c037",
+      "claim": "No official code was released, so the paper's results cannot be reproduced from author code; community reimplementations exist",
+      "location": "Limitations bullet 3",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Fixed the false 'rest on community reproductions' claim. Whether author code was released is not covered by any cached source (the paper gives no code link).",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c041",
+      "claim": "Implementations: no official author repository; Tramac/Fast-SCNN-pytorch and mmsegmentation fast_scnn, both Apache-2.0",
+      "location": "Implementations; frontmatter implementations[]",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Repo existence, commit SHAs and licences are not covered by any cached source.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c044",
+      "claim": "relation compared_with segformer (confidence medium)",
+      "location": "frontmatter relations[2]",
+      "verdict": "not-in-source",
+      "category": "relation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Fast-SCNN (2019) predates SegFormer; the SegFormer cache never mentions Fast-SCNN or BiSeNet (its real-time comparison is against ICNet, FCN/PSPNet/DeepLabV3+ with MobileNetV2). No cached source positions the two.",
+      "proposedFix": "Lower to confidence low with a caution (both real-time Cityscapes options, never benchmarked together), or remove.",
+      "resolution": null
+    },
+    {
+      "id": "c045",
+      "claim": "relation compared_with hrnet (confidence medium)",
+      "location": "frontmatter relations[3]",
+      "verdict": "not-in-source",
+      "category": "relation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "The hrnet page's cached primary (sun2019-hrnet) is 'Deep High-Resolution Representation Learning for Human Pose Estimation'; it has no segmentation or Cityscapes experiments and never mentions Fast-SCNN, and Fast-SCNN does not mention HRNet. Under Rule B (different problem class for the cited primary) and with no source comparing them, the edge is unsupported.",
+      "proposedFix": "Remove the relation.",
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "Batch 6: first pass, two fix rounds, final check"
+}

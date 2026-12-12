@@ -1,0 +1,547 @@
+{
+  "slug": "focalclick",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "7ae036861bdc8cebd8ce6dbfaf45bf3ba10f31c2e9145f08a31fcef741936e0c",
+  "sources": [
+    {
+      "id": "chen2022-focalclick",
+      "cacheFile": "docs/papers/.cache/chen2022-focalclick.txt",
+      "cacheHash": "89a37ebdf3b045bddb40dce4e6cee74890cbc73fc0d682a2e35faa1d52a306f1"
+    },
+    {
+      "id": "chen2022-focalclick",
+      "cacheFile": "docs/papers/.cache/chen2022-focalclick.html",
+      "cacheHash": "2c119ba12ca3882ea49ec3bc2c0d2c3abe77b4152f0651d81dd7f6138a514cc0"
+    },
+    {
+      "id": "chen2022-focalclick",
+      "cacheFile": "docs/papers/.cache/chen2022-focalclick.pdf",
+      "cacheHash": "3af693f1989c44060730f5abac1c6eccd33c638738eee5d48880959fc12ff72d"
+    },
+    {
+      "id": "sofiiuk2021-ritm",
+      "cacheFile": "docs/papers/.cache/sofiiuk2021-ritm.txt",
+      "cacheHash": "b758cd2906de5f4a068d546414a8fc1cbb770da291721fbcaf2127e0629fc799"
+    },
+    {
+      "id": "sofiiuk2021-ritm",
+      "cacheFile": "docs/papers/.cache/sofiiuk2021-ritm.html",
+      "cacheHash": "67dadc1454ce86fb54c30003be4ea69bf20d36e7f05b9fe5930bbac914a3a9b4"
+    },
+    {
+      "id": "sofiiuk2021-ritm",
+      "cacheFile": "docs/papers/.cache/sofiiuk2021-ritm.pdf",
+      "cacheHash": "f5af2f7049fd6c6ccc314cccbe9cc0a5c1b6164fd807fb32473697931ad56cee"
+    },
+    {
+      "id": "sun2019-hrnet",
+      "cacheFile": "docs/papers/.cache/sun2019-hrnet.txt",
+      "cacheHash": "56efcbb0dfdf381244b0d63c3a1e304e99a8d2441c166633e3207e1ee038d6f5"
+    },
+    {
+      "id": "sun2019-hrnet",
+      "cacheFile": "docs/papers/.cache/sun2019-hrnet.html",
+      "cacheHash": "aafd125a1d61feae2a62457631340300a4308a8e5074425483b1dd1c62e96106"
+    },
+    {
+      "id": "sun2019-hrnet",
+      "cacheFile": "docs/papers/.cache/sun2019-hrnet.pdf",
+      "cacheHash": "a940b9a5799981a9e2210875c9b1c4fc6063f499f31b1ec4bea06407ac95b23d"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 50,
+    "derived": 7,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c002",
+      "claim": "first-class support for refining preexisting masks",
+      "sourceQuote": "enabling users to refine any preexisting mask",
+      "sourceLocator": "Abstract",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "params: \"4.22M Segmentor + 0.011M Refiner (hrnet18s-S2)\"",
+      "sourceQuote": "Ours-hrnet18s-S2            4.22    0.011    3.66    0.16           213    51",
+      "sourceLocator": "Table 3",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "flops: \"3.66 + 0.16 G FLOPs @ 256×256 (hrnet18s-S2)\"",
+      "sourceQuote": "FocalClick-S2      256 × 256          256 × 256",
+      "sourceLocator": "Table 1 (inputs); Table 3 row Ours-hrnet18s-S2 (3.66 / 0.16 G)",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Target Crop (TC) at r_TC=1.4 ... bounding box around the union of the previous mask and the new click, expanded by r_TC = 1.4. The crop is downsampled to the Segmentor resolution (128×128 or 256×256)",
+      "sourceQuote": "mask and the newly added click, and expand it with a ratio",
+      "sourceLocator": "Sec. 3.1 Target crop ('rTC = 1.4 following [35, 36]'); Table 1",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Focus Crop (FC) at r_FC=1.4 around the largest connected component of the prediction-vs-prior XOR [that contains the new click]",
+      "sourceQuote": "connected region of Mxor that contains the new click,",
+      "sourceLocator": "Sec. 3.1 Focus crop ('with ratio rF C = 1.4')",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Progressive Merge: binarised new prediction (threshold 0.5) XOR-ed against the prior mask; the largest connected component containing the new click is written to the global mask; all other pixels inherit the prior mask (also the Progressive Merge definition block)",
+      "sourceQuote": "pick the max connected region that contains the",
+      "sourceLocator": "Sec. 3.1 Progressive merge ('binarize the newly pre-dicted mask with a threshold of 0.5'; 'we keep the previous mask untouched')",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "M_r = σ(M_b) M_d + (1 − σ(M_b)) M_l (Eq. 1)",
+      "sourceQuote": "M_r = Sigmoid(M_b) * M_d + (1 - Sigmoid(M_b)) * M_l",
+      "sourceLocator": "Eq. 1, Sec. 3.1",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "L = L_bce + L_nfl + L_bnfl — BCE on the boundary head, NFL (from RITM) on the coarse head, boundary-weighted NFL with weight 1.5 on the refined head",
+      "sourceQuote": "L = L_{bce} + L_{nfl} + L_{bnfl}",
+      "sourceLocator": "Eq. 2, Sec. 3.1 Training supervision ('we add boundary weight (1.5) on the NFL loss')",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Backbone variants (Table 3): HRNet18s+OCR, HRNet32+OCR, SegFormer-B0, SegFormer-B3",
+      "sourceQuote": "HRNet+OCR [38, 46] and SegFormer [42] as representa-",
+      "sourceLocator": "Sec. 3.1 Coarse segmentation; Table 3 rows",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "input resolutions S1 = 128×128 and S2 = 256×256",
+      "sourceQuote": "FocalClick-S1      128 × 128          256 × 256",
+      "sourceLocator": "Table 1",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Click encoding: binary disk radius 2 px (Fig. 3 caption)",
+      "sourceQuote": "We use binary disks with radius 2 to represent the click.",
+      "sourceLocator": "Fig. 3 caption",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "DAVIS-585 from initial mask (Table 4): hrnet18s-S1 NoC85=2.72, NoC90=3.82; B3-S2 NoC85=2.00, NoC90=2.76; RITM-hrnet18s NoC85=3.71, NoC90=5.96",
+      "sourceQuote": "Ours-hrnet18s-S1           2.72         3.82      5.86",
+      "sourceLocator": "Table 4 (rows Ours-segformerB3-S2 2.00/2.76, RITM-hrnet18s 3.71/5.96)",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Standard DAVIS from scratch (Table 2, COCO+LVIS): hrnet18s-S2 NoC85=3.90, NoC90=5.25; segformerB3-S2 NoC85=3.61, NoC90=4.90",
+      "sourceQuote": "4.43       6.79    3.90      5.25",
+      "sourceLocator": "Table 2, row Ours-hrnet18s-S2 COCO+LVIS (and Ours-segformerB3-S2: 3.61 / 4.90)",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Efficiency (Table 3, 2.4 GHz 4×Intel Core i5)",
+      "sourceQuote": "on a CPU laptop with 2.4 GHz, 4×Intel Core i5",
+      "sourceLocator": "Table 3 caption",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "B0-S1 total 0.43 + 0.17 G FLOPs (15× lower than the lightest RITM variant at 8.96 G)",
+      "sourceQuote": "is 15 times smaller than the lightest RITM [36], 360 times",
+      "sourceLocator": "Sec. 4.2 Computation analysis; Table 3 rows Ours-B0-S1 (0.43/0.17) and hrnet18s-400 (8.96)",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "hrnet18s-S2: 4.22M + 0.011M params, 3.66 G + 0.16 G FLOPs, 213 ms Segmentor + 51 ms Refiner",
+      "sourceQuote": "Ours-hrnet18s-S2            4.22    0.011    3.66    0.16           213    51",
+      "sourceLocator": "Table 3",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "B3-S2 634 ms Segmentor + 72 ms Refiner; 12.72 G + 0.20 G FLOPs",
+      "sourceQuote": "Ours-B3-S2                  45.6    0.025    12.72   0.20           634    72",
+      "sourceLocator": "Table 3",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "hrnet32-S2 is the heaviest in FLOPs at 16.92 G + 0.20 G (650 ms + 51 ms); B3-S2 has the most parameters (45.6M) and 12.72 G + 0.20 G FLOPs (634 ms + 72 ms).",
+      "sourceQuote": "Ours-hrnet32-S2            30.95 0.025       16.92   0.20           650    51",
+      "sourceLocator": "Table 3",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "spanning a 6-point accuracy–latency design space from 0.43 + 0.17 G FLOPs to 16.92 + 0.20 G FLOPs (hrnet32-S2; Table 3)",
+      "sourceQuote": "Ours-hrnet32-S2            30.95 0.025       16.92   0.20           650    51",
+      "sourceLocator": "Table 3",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "The Refiner contributes 0.011–0.025M parameters and 0.15–0.20 G FLOPs regardless of Segmentor size.",
+      "sourceQuote": "Ours-hrnet18s-S1            4.22    0.011    0.91    0.15           80     50",
+      "sourceLocator": "Table 3 (Ref columns: 0.011–0.025; 0.15–0.20)",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Progressive Merge activates after click 10 when annotating from scratch / is inactive for the first 10 clicks",
+      "sourceQuote": "we active the progressive mode after 10 clicks.",
+      "sourceLocator": "Sec. 3.1 Progressive merge",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Adam β1=0.9, β2=0.999, lr 5×10^-4, decay ×0.1 at epochs 190 and 220, 230 epochs total (1 epoch = 30 000 images), batch 32, 2×V100 ~24 h",
+      "sourceQuote": "on two V100 GPUs with batch size 32. The training takes",
+      "sourceLocator": "Sec. 4.1 Training protocol ('We denote 30000 images as an epoch and train our models with 230 epochs'; 'at the epoch of 190 and 220'; 'around 24 hours')",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "iterative click simulation following RITM ... up to 24 positive and 24 negative clicks per sample, probability decay 0.8",
+      "sourceQuote": "probability decay of 0.8.",
+      "sourceLocator": "Sec. 4.1 Training protocol ('The maxi-mum number of positive /negative clicks is set as 24')",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Segmentor input 256×256 crops, Focus Crop simulated as 0.2–0.5 object-length local crops with random 1.1–2.0 expansion",
+      "sourceQuote": "making random local crops centered on boundaries with the",
+      "sourceLocator": "Sec. 4.1 Training protocol ('length of 0.2 to 0.5 of the object length'; 'random expansion from 1.1 to 2.0')",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Primary dataset: COCO+LVIS; secondary: SBD.",
+      "sourceQuote": "train our models on a combination dataset of COCO [26]",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "DAVIS-585: 10 frames from each of 30 DAVIS validation videos = 300 images, each object annotated separately; masks < 300 px removed, leaving 585 samples, each with a simulated defective initial mask (notes; Novelty bullet 3)",
+      "sourceQuote": "We uniformly sample 10 images per video for 30",
+      "sourceLocator": "Sec. 3.2 New benchmark: DAVIS-585 ('as independent samples. Then we filter out the masks under 300 pixels and finally get 585 test samples')",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "initial-mask IoU ∈ [75%, 85%]",
+      "sourceQuote": "between 75% and 85%.",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "error-type probabilities boundary 0.65, external false-positive 0.25, internal true-negative 0.10",
+      "sourceQuote": "[0.65, 0.25, 0.1]",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "filling a gap left by prior from-scratch-only evaluation protocols (Sec. 3.2)",
+      "sourceQuote": "none of them provides initial masks to mea-",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Input: RGB image plus positive-click, negative-click and prior-mask maps; the auxiliary maps pass through two conv layers and are fused with image features after the stem (RITM Conv1S; Sec. 3.1) / 'fused after the stem layers rather than concatenated'",
+      "sourceQuote": "to use two conv layers to adjust the channel and scale of",
+      "sourceLocator": "Sec. 3.1 Coarse segmentation; Fig. 3",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "the Segmentor ... fuses click maps after its stem layers via two convolutional layers following the RITM Conv1S scheme",
+      "sourceQuote": "This tensor is then summed element-wise with the output of the first backbone convolutional layer",
+      "sourceLocator": "RITM Sec. 3.1 (Conv1S); FocalClick Sec. 3.1 'make feature fusion after the stem layers'",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Refiner (Xception depthwise convolutions, 0.011–0.025 MB parameters)",
+      "sourceQuote": "from the cropped tensor using Xception convs [6]. At the",
+      "sourceLocator": "Sec. 3.1 Local refinement; Table 3 Ref Params",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "also receives Segmentor features RoiAligned into the Focus Crop coordinate frame (the coarse logit M_l)",
+      "sourceQuote": "the feature and the output logits predicted by the Segmentor.",
+      "sourceLocator": "Sec. 3.1 Focus crop",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "The Refiner ... operates on a smaller Focus Crop",
+      "sourceQuote": "Focus Crop       54.15%     31.17%       10.15%    11.6%     8.76%",
+      "sourceLocator": "Table 6",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Code snippet FocalClickRefinerFuser: gate = sigmoid(m_b); return gate * m_d + (1 - gate) * m_l",
+      "sourceQuote": "M_r = Sigmoid(M_b) * M_d + (1 - Sigmoid(M_b)) * M_l",
+      "sourceLocator": "Eq. 1",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Six variants span a wide compute range (Table 3) ... pretrained weights for all six variants (HRNet18s-S1/S2, HRNet32-S2, B0-S1/S2, B3-S2)",
+      "sourceQuote": "Ours-B0-S2                  3.72    0.016    1.77    0.17           140    60",
+      "sourceLocator": "Table 3 (six 'Ours' rows)",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "implementations[0]: official repo https://github.com/XavierCHEN34/ClickSEG",
+      "sourceQuote": "github.com/XavierCHEN34/ClickSEG",
+      "sourceLocator": "Abstract",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "unlike RITM, f-BRS, and CDNet, which also crop around the target but must keep that crop at full resolution because they predict the final mask on it, [FocalClick] downsizes the Target Crop and recovers detail only in a small Focus Crop",
+      "sourceQuote": "on this crop, they require to keep the resolution.",
+      "sourceLocator": "Sec. 2 Local inference for interactive segmentation ('vious methods [5, 35, 36] also crop the region around the')",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "enabling CPU-feasible per-click latency at competitive accuracy (some light variants trail RITM from scratch)",
+      "sourceQuote": "versions of FocalClick all demonstrate competitive or superior",
+      "sourceLocator": "Sec. 4.2; Table 2; Table 4",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Introduces the Interactive Mask Correction sub-task (with the DAVIS-585 benchmark) and Progressive Merge as its solution",
+      "sourceQuote": "task termed Interactive Mask Correction and construct",
+      "sourceLocator": "Sec. 1 contributions ('We also propose Progressive Merge as the solution')",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "15× lower FLOPs than the lightest RITM variant at competitive NoC numbers: B0-S1 uses 0.43 + 0.17 G FLOPs vs RITM-hrnet18s-400's 8.96 G (Table 3)",
+      "sourceQuote": "is 15 times smaller than the lightest RITM [36], 360 times",
+      "sourceLocator": "Sec. 4.2; Table 3",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "on DAVIS-585 (Table 4), hrnet18s-S1 NoC90 drops from 8.08 (from scratch) to 3.82 (from initial mask), while RITM-hrnet18s only goes from 7.57 to 5.96.",
+      "sourceQuote": "Ours-hrnet18s-S1           2.72         3.82      5.86       37       57      97            5.62        8.08",
+      "sourceLocator": "Table 4 (RITM-hrnet18s row: 3.71 5.96 ... 5.34 7.57)",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Tiny and filamentary structures (parachute ropes, hair, cables): B3-S2 reaches only 23.7% IoU at 20 clicks on a thin-structure example (Fig. 5, row 5)",
+      "sourceQuote": "20-Click IOU : 23.7%",
+      "sourceLocator": "Fig. 5 row 5 ('The results are predicted by FocalClick-B3-S2'); Sec. 4.5",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Uses RITM's iterative training, in which N_iters ≥ 5 caused training collapse (RITM Sec. 5.2)",
+      "sourceQuote": "as they collapsed after 10-20 epochs",
+      "sourceLocator": "RITM Sec. 5.2 Iterative training ablations",
+      "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "FocalClick does not report its own value [of N_iters].",
+      "sourceQuote": "training [29] following RITM [36]. Besides the iteratively",
+      "sourceLocator": "Sec. 4.1 Training protocol",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Reference 3 Sun et al. 2019 (pose HRNet) annotated: 'Origin of the HRNet backbone; FocalClick itself cites the segmentation HRNet of Wang et al. (TPAMI 2020) plus OCR.'",
+      "sourceQuote": "[38] Jingdong Wang, Ke Sun, Tianheng Cheng, Borui Jiang,",
+      "sourceLocator": "FocalClick Sec. 3.1 ('HRNet+OCR [38, 46]') and reference [38]",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Reference 1: Chen, X., Zhao, Z., Zhang, Y., Duan, M., Qi, D., & Zhao, H. FocalClick: Towards Practical Interactive Image Segmentation. CVPR, 2022.",
+      "sourceQuote": "FocalClick: Towards Practical Interactive Image Segmentation",
+      "sourceLocator": "title page",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Reference 2: Sofiiuk, Petrov, Konushin. Reviving Iterative Training with Mask Guidance for Interactive Segmentation. arXiv 2102.06583, 2021.",
+      "sourceQuote": "segmentation. arXiv:2102.06583, 2021.",
+      "sourceLocator": "FocalClick reference [36]",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "relation learned_alternative_of grabcut-iterative-segmentation (confidence medium); caution: \"FocalClick replaces interactive click-based annotation workflows; not a drop-in for energy-min/graph-cut on seeded segmentation generally.\"",
+      "sourceQuote": "deep learning, researchers [11, 12, 19, 34] take interactive",
+      "sourceLocator": "Sec. 2 Interactive segmentation methods ('Before the era of deep learning ... as an optimization procedure'); [34] = GrabCut",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Timings are model inference only; for 4K images, image loading, panning, zoom and visualisation become the bottleneck (Sec. 5).",
+      "sourceQuote": "for the 4K image, they would be the",
+      "sourceLocator": "Sec. 5 Limitation (2) ('time of image loading, moving, zoom-in, and visualization')",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c001",
+      "claim": "sub-300 ms per click on CPU (hrnet18s-S2)",
+      "sourceQuote": "Ours-hrnet18s-S2            4.22    0.011    3.66    0.16           213    51",
+      "sourceLocator": "Table 3",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true,
+      "note": "Fixed: now qualified to hrnet18s-S2. 213 + 51 = 264 ms < 300 ms (Table 3)."
+    },
+    {
+      "id": "c008",
+      "claim": "This is a parameter-free morphological compositing step.",
+      "sourceQuote": "distinguishes the user intention using morphology analysis.",
+      "sourceLocator": "Sec. 3.1 Progressive merge",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true,
+      "note": "Correct: PM has no learned weights; it uses only a fixed 0.5 binarisation threshold and connected-component selection."
+    },
+    {
+      "id": "c010",
+      "claim": "M_b acts as a spatial gate: at boundary pixels the Refiner detail head M_d dominates; at interior pixels the RoiAligned coarse logit M_l dominates.",
+      "sourceQuote": "refined prediction Mr by updating the boundary region of",
+      "sourceLocator": "Sec. 3.1 Local refinement",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true,
+      "note": "Correct reading of Eq. 1: σ(M_b)→1 selects M_d, σ(M_b)→0 selects M_l; the boundary head is supervised on the boundary region (Training supervision), so M_d dominates there."
+    },
+    {
+      "id": "c025",
+      "claim": "during that phase, predictions are applied globally and can overwrite well-segmented detail",
+      "sourceQuote": "ter each click. Otherwise, the well-annotated details would",
+      "sourceLocator": "Sec. 3.1 Progressive merge",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true,
+      "note": "Reasonable inference from the paper's motivation for PM; the paper does not explicitly describe how predictions are written before PM activates, nor list this as a limitation."
+    },
+    {
+      "id": "c049",
+      "claim": "Sub-300 ms per click on a 2.4 GHz 4-core i5 CPU for hrnet18s-S2 — 213 ms Segmentor + 51 ms Refiner (Table 3) — practical for desktop annotation tools without GPU",
+      "sourceQuote": "Ours-hrnet18s-S2            4.22    0.011    3.66    0.16           213    51",
+      "sourceLocator": "Table 3; Sec. 4.1 ('The S2 version would be suitable for CPU laptops')",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true,
+      "note": "213 + 51 = 264 ms < 300 ms. Correct; the page now states that timings are model inference only (c058)."
+    },
+    {
+      "id": "c050",
+      "claim": "Single-component assumption: Focus Crop selection and Progressive Merge both isolate the largest connected XOR-region containing the new click; multi-region edits per click are silently truncated to the dominant component.",
+      "sourceQuote": "connected region of Mxor that contains the new click,",
+      "sourceLocator": "Sec. 3.1 Focus crop / Progressive merge",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true,
+      "note": "Correct consequence of the stated rule (only the connected region containing the click is updated). The paper does not list it as a limitation; minor wording: it is the component containing the click, not necessarily the 'dominant' one."
+    },
+    {
+      "id": "c059",
+      "claim": "This page uses hrnet18s-S2 as the reference configuration.",
+      "sourceQuote": "Ours-hrnet18s-S2            4.22    0.011    3.66    0.16           213    51",
+      "sourceLocator": "Table 3",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true,
+      "note": "Replaces the former 'canonical configuration' claim (old c039). Now an explicit editorial choice, consistent with the frontmatter params/flops, which use the Table 3 hrnet18s-S2 row. No source claim remains."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c043",
+      "claim": "commit 0c801cfa..., framework pytorch, license Apache-2.0; 'bundles training, evaluation, and pretrained weights'",
+      "location": "frontmatter implementations; Implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": null,
+      "note": "Repo licence, commit, framework and contents are not covered by any cached source; needs the repo at the pinned commit.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "Batch 6: first pass, two fix rounds, final check"
+}

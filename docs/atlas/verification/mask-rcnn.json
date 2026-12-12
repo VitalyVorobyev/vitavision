@@ -1,0 +1,471 @@
+{
+  "slug": "mask-rcnn",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "d933890045c3fc02cf0c107d887d39e1449c94046a878afed6dfdb827ccfafe3",
+  "sources": [
+    {
+      "id": "he2017-maskrcnn",
+      "cacheFile": "docs/papers/.cache/he2017-maskrcnn.txt",
+      "cacheHash": "7fe2151357084bd595a38d1130ec6104e149ee5d526704aa8247f55577a797dd"
+    },
+    {
+      "id": "he2017-maskrcnn",
+      "cacheFile": "docs/papers/.cache/he2017-maskrcnn.html",
+      "cacheHash": "581b7dcc177891e6246d509733dd88d231404d581f01a351022a04611028f24a"
+    },
+    {
+      "id": "he2017-maskrcnn",
+      "cacheFile": "docs/papers/.cache/he2017-maskrcnn.pdf",
+      "cacheHash": "bce24de6a1084ca80629e940d86a88187537ef18d6fd90df78dffba7b9dc9cc7"
+    },
+    {
+      "id": "ren2015-faster",
+      "cacheFile": "docs/papers/.cache/ren2015-faster.txt",
+      "cacheHash": "848e1f42b51a0e983dcd3f67ff6835f7f914bae0f1412af20a69e5495de34e97"
+    },
+    {
+      "id": "ren2015-faster",
+      "cacheFile": "docs/papers/.cache/ren2015-faster.html",
+      "cacheHash": "04e222eba934273d838cb506d3de27aa3a8a9660dcb86fcaa6f086835ccc5aa2"
+    },
+    {
+      "id": "ren2015-faster",
+      "cacheFile": "docs/papers/.cache/ren2015-faster.pdf",
+      "cacheHash": "f2630182ccfabd6fc89ac20270b4daf15a0ca849298a7db1e5d124ca443051f1"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.txt",
+      "cacheHash": "7652680b25a564c02929e53e135f221048e13a2f2a19d147863b62ac1d44f739"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.html",
+      "cacheHash": "52366eaf4615ec1ab098106cc1b37ee82b53d3120ea765752323b00c88d44589"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.pdf",
+      "cacheHash": "c6396bd8405157633a81da8d38bfd15fe8cf804d03fa37d7f0a022451149c372"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.txt",
+      "cacheHash": "0f1be1d5737f27511355591fc9e1aca3946715bc647b2e15b12f539d499b0257"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.html",
+      "cacheHash": "f985001547df5c5d0246c0bbf0e6f2a1c1ae9d44acd72fe790a67fb067bef998"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.pdf",
+      "cacheHash": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+    },
+    {
+      "id": "lin2017-fpn",
+      "cacheFile": "docs/papers/.cache/lin2017-fpn.txt",
+      "cacheHash": "db90f2e11e518d134aac90d063d62f885006a47218842a8eb570b975020ea8bd"
+    },
+    {
+      "id": "lin2017-fpn",
+      "cacheFile": "docs/papers/.cache/lin2017-fpn.html",
+      "cacheHash": "79b638dda6368e4de4c639656c61fb1b11455e94559d18e86a97991542065280"
+    },
+    {
+      "id": "lin2017-fpn",
+      "cacheFile": "docs/papers/.cache/lin2017-fpn.pdf",
+      "cacheHash": "3a33e7ad38c17037624defde57f380f49dee918c1c14abd5dbcad032bae91428"
+    },
+    {
+      "id": "kirillov2020-pointrend",
+      "cacheFile": "docs/papers/.cache/kirillov2020-pointrend.txt",
+      "cacheHash": "8844fb4bbe3785df9a96c62ecaf25894dc1fda1c2f5f2214c7169e0eabe02b82"
+    },
+    {
+      "id": "kirillov2020-pointrend",
+      "cacheFile": "docs/papers/.cache/kirillov2020-pointrend.html",
+      "cacheHash": "0b82ba60f5bf296ce22c7ed1ba9349c7941799c7efa6b96ca8c669e0b037a27f"
+    },
+    {
+      "id": "kirillov2020-pointrend",
+      "cacheFile": "docs/papers/.cache/kirillov2020-pointrend.pdf",
+      "cacheHash": "dc544aba7f76d1c395154d638c52e6196095eb9468700828b3b35d1fa250244c"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 37,
+    "derived": 2,
+    "mismatch": 0,
+    "not-in-source": 1,
+    "unverifiable": 2
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Two-stage instance segmentation by adding a parallel FCN mask branch to Faster R-CNN — per-class binary masks ... decoupled per-pixel sigmoid loss, with RoIAlign's bilinear-sampling replacement for RoIPool's quantization",
+      "sourceQuote": "The mask branch is a small FCN applied",
+      "sourceLocator": "§1 Introduction",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Input: RGB image, shorter edge resized to 800 px (§3.1)",
+      "sourceQuote": "such that their scale (shorter edge) is 800 pixels",
+      "sourceLocator": "§3.1 Training",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "mask at m × m RoI resolution (m = 14 for the ResNet-C4 head, m = 28 for the FPN head) (Figure 4)",
+      "sourceQuote": "Figure 3. Head Architecture: We extend two existing Faster R-",
+      "sourceLocator": "Figure 4 (arXiv v3 html) / Figure 3 (ICCV txt)",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "binary mask ... resized to the box extent at inference",
+      "sourceQuote": "the RoI size, and binarized at a threshold of 0.5.",
+      "sourceLocator": "§3.1 Inference",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "extension of Faster R-CNN's two-stage pipeline (RPN + classification/box-regression RoI head) with a third parallel mask branch",
+      "sourceQuote": "bounding-box offset; to this we add a third branch that out",
+      "sourceLocator": "§3",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "RoIAlign replaces RoIPool's coordinate quantization [x/16] with continuous bilinear sampling at x/16 (no rounding)",
+      "sourceQuote": "or bins (i.e., we use x/16 instead of [x/16]). We use bilinear",
+      "sourceLocator": "§3 RoIAlign",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "quantization misalignment 'may not impact classification, which is robust to small translations, but has a large negative effect on pixel-accurate masks'; alignment 'that classification (robust to small translations) does not require'; Novelty: 'misalignment that classification tolerates but pixel-accurate mask prediction does not'",
+      "sourceQuote": "classification, which is robust to small translations, it has a",
+      "sourceLocator": "§3 RoIAlign",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Backbone: ResNet-50, ResNet-101, or ResNeXt-101, paired with FPN (the recommended default)",
+      "sourceQuote": "we do not recommend using the C4 variant in practice.",
+      "sourceLocator": "§4.4 Timing",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "RPN inherited from Faster R-CNN; Mask R-CNN 'adopts the same two-stage procedure' (§3)",
+      "sourceQuote": "Mask R-CNN: Mask R-CNN adopts the same two-stage",
+      "sourceLocator": "§3 Mask R-CNN",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "RoIPool quantizes a second time when partitioning the RoI into spatial bins",
+      "sourceQuote": "tization is performed when dividing into bins (e.g., 7×7).",
+      "sourceLocator": "§3 RoIAlign",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "RoIAlign ... computes the feature value by bilinear interpolation at four regularly spaced sampling points per bin (§3, RoIAlign; Figure 3)",
+      "sourceQuote": "features at four regularly sampled locations in each RoI bin,",
+      "sourceLocator": "§3 RoIAlign; Figure 3 (arXiv v3)",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "during training each RoI is routed in parallel to cls, box and mask heads; mask branch has Km^2-dim output of K m×m masks with per-pixel sigmoid",
+      "sourceQuote": "masks of resolution m × m, one for each of the K classes.",
+      "sourceLocator": "§3 Mask R-CNN",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "L_mask is the average binary cross-entropy computed only on the k-th mask channel ... remaining K-1 classes contribute nothing",
+      "sourceQuote": "mask (other mask outputs do not contribute to the loss).",
+      "sourceLocator": "§3 Mask R-CNN",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "The classification head selects which of the K masks to use at inference",
+      "sourceQuote": "where k is the predicted class by the classification branch.",
+      "sourceLocator": "§3.1 Inference",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "decoupling ... is the paper's key departure from FCN-style per-pixel softmax prediction",
+      "sourceQuote": "tion, which typically uses a per-pixel softmax and a multino-",
+      "sourceLocator": "§3 Mask R-CNN",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "N is the count of matched foreground RoIs (positive RoIs only)",
+      "sourceQuote": "negative otherwise. The mask loss Lmask is defined only on",
+      "sourceLocator": "§3.1 Training",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Dataset: COCO trainval35k (80k train + 35k val images; 80 classes) (§4)",
+      "sourceQuote": "set of val images (trainval35k), and report ablations on",
+      "sourceLocator": "§4 Experiments",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "L = L_cls + L_box + L_mask per RoI, where L_cls and L_box are identical to Faster R-CNN",
+      "sourceQuote": "each sampled RoI as L = Lcls + Lbox + Lmask . The clas-",
+      "sourceLocator": "§3 Mask R-CNN",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "SGD momentum 0.9, weight decay 1e-4, initial LR 0.02 reduced 10× at 120k of 160k iterations, 8 GPUs at 2 images/GPU (effective mini-batch 16)",
+      "sourceQuote": "0.02 which is decreased by 10 at the 120k iteration. We use",
+      "sourceLocator": "§3.1 Training",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "ResNeXt variants use 1 image/GPU and starting LR 0.01 (§3.1)",
+      "sourceQuote": "we train with 1 image per GPU and the same number of iterations",
+      "sourceLocator": "§3.1 Training (arXiv v3 html only)",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "ResNet-101-FPN mask AP 35.7 (Table 1, COCO test-dev)",
+      "sourceQuote": "running at 5 fps, with 35.7 mask AP (Table 1).",
+      "sourceLocator": "Figure 4 caption (ICCV) / Table 1",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "ResNeXt-101-FPN mask AP 37.1 (Table 1, COCO test-dev)",
+      "sourceQuote": "between its mask and box AP: e.g., 2.7 points between 37.1",
+      "sourceLocator": "§4.3",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "both surpass FCIS+++ (AP 33.6), the official COCO 2016 instance-segmentation winner, without test-time augmentation",
+      "sourceQuote": "multi-scale train/test, horizontal flip test, and OHEM [30]. All entries are single-model results.",
+      "sourceLocator": "Table 1 caption",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "The mask branch adds approximately 20% inference overhead over the Faster R-CNN counterpart (§3.1, Inference)",
+      "sourceQuote": "Faster R-CNN counterpart (e.g., ∼20% on typical models).",
+      "sourceLocator": "§3.1 Inference",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "~5 fps on a Tesla M40 GPU at approximately 195 ms per image (plus 15 ms CPU output resizing) for ResNet-101-FPN, a model sharing features between RPN and Mask R-CNN (§4.4)",
+      "sourceQuote": "runs at 195ms per image on an Nvidia Tesla M40 GPU (plus",
+      "sourceLocator": "§4.4 Timing",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "ResNet-101-C4 variant runs at approximately 400 ms per image because the C4 box head incorporates the heavy res5 stage (§4.4)",
+      "sourceQuote": "ant takes ∼400ms as it has a heavier box head (Figure 3), so",
+      "sourceLocator": "§4.4 Timing; §3 Network Architecture",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Contrast: FCIS couples detection and segmentation in a single position-sensitive output, and MNC uses a multi-stage cascade",
+      "sourceQuote": "channels simultaneously address object classes, boxes, and",
+      "sourceLocator": "§2 Related Work",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Same framework extends to person keypoint detection by treating each joint type as a one-hot binary mask (§5)",
+      "sourceQuote": "estimation. We model a keypoint’s location as a one-hot",
+      "sourceLocator": "§5",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "RoIAlign alone contributes approximately +3 AP and +5 AP_75 over RoIPool on ResNet-50-C4 (Table 2c)",
+      "sourceQuote": "AP by about 3 points over RoIPool, with much of the gain",
+      "sourceLocator": "§4.2 / Table 2c",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Per-class sigmoid vs per-pixel softmax: +5.5 AP at ResNet-50-C4 (Table 2b, 30.3 vs 24.8)",
+      "sourceQuote": "in mask AP (5.5 points). This suggests that once the in-",
+      "sourceLocator": "§4.2 / Table 2b",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Framework generality demonstrated across instance segmentation, bounding-box object detection, and person keypoint detection with minimal modification (§5)",
+      "sourceQuote": "binary mask, with minimal modification Mask R-CNN can",
+      "sourceLocator": "§1; §5 Implementation Details",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Two-stage pipeline (RPN → RoI head) is approximately 5 fps on a Tesla M40 GPU (Abstract, §4.4); the paper notes its design is not optimized for speed",
+      "sourceQuote": "Although Mask R-CNN is fast, we note that our design",
+      "sourceLocator": "§4.4 Timing; Abstract",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Fixed mask resolution per RoI (14×14 C4, 28×28 FPN; Figure 4) — the fixed 28×28 grid is sufficient for small objects but over-smooths boundary detail for large objects ('blobby' output; PointRend §1)",
+      "sourceQuote": "ject size. This is sufficient for small objects, but for large",
+      "sourceLocator": "PointRend §1 Introduction",
+      "sourceId": "kirillov2020-pointrend",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Instance segmentation is distinct from semantic segmentation (per-pixel class labels, no instance identity) and from detection-only pipelines (bounding boxes, no masks)",
+      "sourceQuote": "denote per-pixel classification without differentiating instances. Yet we",
+      "sourceLocator": "§1 footnote 1",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "relation feeds_into pointrend (confidence medium); caution: PointRend is a generic refinement module; Mask R-CNN is its primary instance-segmentation base, not its only one",
+      "sourceQuote": "When used to replace Mask R-CNN’s default",
+      "sourceLocator": "PointRend Figure 1 caption; §4 Architecture",
+      "sourceId": "kirillov2020-pointrend",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "At test time the mask branch is applied only to the top 100 detections after NMS, not in parallel with the box branch (§3.1, Inference)",
+      "sourceQuote": "Note that since we only compute masks on the top 100",
+      "sourceLocator": "§3.1 Inference",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Novelty: RoIAlign is a direct response to the misalignment that classification tolerates but pixel-accurate mask prediction does not (§3, RoIAlign)",
+      "sourceQuote": "RoI and the extracted features. While this may not impact",
+      "sourceLocator": "§3 RoIAlign",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c016",
+      "claim": "mask_head_loss code: gather the ground-truth-class channel and apply binary_cross_entropy_with_logits",
+      "sourceQuote": "the average binary cross-entropy loss. For an RoI associated",
+      "sourceLocator": "§3 Mask R-CNN",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true,
+      "note": "Traced: idx (N,1,m,m) filled with gt_classes[i]; gather on dim 1 selects channel k per RoI -> (N,m,m) after squeeze; BCE-with-logits (sigmoid inside) with default 'mean' reduction averages over N*m*m pixels = average per-pixel sigmoid BCE on the k-th mask only. Consistent with the paper and the page's equation. Correct."
+    },
+    {
+      "id": "c041",
+      "claim": "Closed-vocabulary mask head: K output channels for the K training classes; novel classes require retraining or adaptation",
+      "sourceQuote": "masks of resolution m × m, one for each of the K classes.",
+      "sourceLocator": "§3 Mask R-CNN",
+      "sourceId": "he2017-maskrcnn",
+      "quoteVerified": true,
+      "note": "K mask channels are tied to the K training classes, so a new class has no output channel; the retraining consequence follows directly. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c029",
+      "claim": "Official PyTorch implementation in facebookresearch/detectron2 (FAIR's successor to the original Caffe2 Detectron release); Apache-2.0 at the pinned commit",
+      "location": "Implementations; implementations[0]",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "The paper only says 'Code will be made available'; repo identity, 'official' status, licence and Detectron lineage are not covered by any cached source.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c030",
+      "claim": "matterport/Mask_RCNN is the most widely used third-party Keras/TensorFlow port; MIT licence",
+      "location": "Implementations; implementations[1]",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "No cached source covers the repo, its licence or its popularity.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c043",
+      "claim": "relation learned_alternative_of felzenszwalb-deformable-parts (confidence medium)",
+      "location": "frontmatter relations[0]",
+      "verdict": "not-in-source",
+      "category": "relation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "No cached source positions Mask R-CNN against DPM: Mask R-CNN does not cite Felzenszwalb 2010; the DPM paper (2010) has no CNN content; FPN and Faster R-CNN mention DPM only as an image-pyramid example. Mask R-CNN is an instance-segmentation extension of Faster R-CNN; any 'learned replacement of DPM' edge belongs on the detector lineage (R-CNN / Faster R-CNN), not on this page. The caution's 'latent-SVM scoring' and 'HOG features' replacement framing is likewise unsourced here.",
+      "proposedFix": "Remove the relation (or move it to the Faster R-CNN page if a source there supports it).",
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "Batch 6: first pass, two fix rounds, final check"
+}

@@ -13,7 +13,7 @@ relevant_atlas_pages: [fcn-semantic-segmentation, mask-rcnn]
 
 Problem class: **instance segmentation** — simultaneous per-instance pixel masks, bounding boxes, and class labels for every object in an image. This is distinct from semantic segmentation (per-pixel class labels, no instance distinction) and from object detection (boxes only, no pixel masks).
 
-Inputs: RGB image, typically resized so the shorter edge is 800 px (Section 3.1). Outputs: for each detected instance, a class label + confidence score + bounding box + binary mask in the bounding box. The binary mask is predicted at $m \times m$ resolution — $m = 14$ for the ResNet-C4 head, $m = 28$ for the FPN head (Figure 4) — then resized to the box size at inference (Section 3.1 Inference). Headline benchmark: COCO (80 object classes, train/val/test-dev splits). The paper also demonstrates person keypoint detection as a parallel secondary task using the same framework.
+Inputs: RGB image, typically resized so the shorter edge is 800 px (Section 3.1). Outputs: for each detected instance, a class label + confidence score + bounding box + binary mask in the bounding box. The binary mask is predicted at $m \times m$ resolution — $m = 14$ for the ResNet-C4 head, $m = 28$ for the FPN head (Figure 4) — then resized to the box size at inference (Section 3.1 Inference). Headline benchmark: COCO (80 object classes; trained on trainval35k, ablations on minival, results on test-dev). The paper also demonstrates person keypoint detection as a parallel secondary task using the same framework.
 
 # Core idea
 
@@ -48,11 +48,10 @@ The framework also extends naturally to **person keypoint detection**: model eac
 
 # Failure regime
 
-- **Small and thin instances**: the mask branch predicts at fixed $28 \times 28$ per RoI (FPN head; $14 \times 14$ for C4), then upsamples to the box size. For very small boxes, the effective mask resolution is low; thin elongated objects (wire, rope, antenna) can be poorly segmented.
-- **Heavily overlapping same-class instances**: NMS during inference removes near-duplicate detections. If two instances of the same class heavily overlap, one detection is suppressed and its mask is never predicted — the framework can silently drop one of two closely overlapping objects of the same class.
+- **Large-object boundary detail**: the mask branch predicts at fixed $28 \times 28$ per RoI (FPN head; $14 \times 14$ for C4), then upsamples to the box size. PointRend §1 states the fixed grid is sufficient for small objects but over-smooths ("blobby") boundaries of large objects; the paper itself states no small/thin-object limitation.
 - **Crowded, densely packed scenes**: per-RoI mask computation at FPN feature levels is fixed-scale; instances assigned to higher pyramid levels may be under-resolved. FCIS+++ exhibited systematic boundary artefacts on overlapping instances (Figure 6); Mask R-CNN avoids this but still struggles at high density.
 - **Open-vocabulary / zero-shot classes**: the mask branch has $K$ output channels for the $K$ training classes. It cannot produce masks for unseen classes without retraining or adaptation.
-- **Real-time or resource-constrained inference**: the model runs at approximately 5 fps on a Tesla M40 GPU (Abstract, Figure 5 caption); this is not suitable for mobile or edge deployment.
+- **Real-time or resource-constrained inference**: the model runs at approximately 5 fps on a Tesla M40 GPU (Abstract, Figure 5 caption; M40 per §4.4); the paper calls the system fast but notes its design is not optimized for speed (§4.4); no mobile or real-time claim is made.
 
 # Numerical sensitivity
 

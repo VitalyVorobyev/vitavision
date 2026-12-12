@@ -19,9 +19,9 @@ The paper presents DeepLab v1 (conference version, VGG-16 backbone, single-rate 
 
 DeepLab addresses three problems that arise when applying ImageNet-pretrained classifiers to dense prediction: (1) spatial resolution is destroyed by repeated strided pooling, (2) objects appear at multiple scales, (3) CNN invariance blurs segment boundaries. It makes three main contributions in response.
 
-**Atrous (dilated) convolution** repurposes a pre-trained classification network for dense prediction by removing the stride from the last two max-pooling layers and replacing downstream convolutions with atrous convolutions at rates $r=2$ and $r=4$, yielding output stride 8 instead of the original 32. The 1-D atrous convolution formula is $y[i] = \sum_{k=1}^{K} x[i + r \cdot k]\, w[k]$ (Eq. 1). A $k \times k$ filter dilated at rate $r$ has effective receptive size $k_e = k + (k-1)(r-1)$ without adding parameters or FLOPs.
+**Atrous (dilated) convolution** repurposes a pre-trained classification network for dense prediction by removing the stride from the last two max-pooling layers and replacing downstream convolutions with atrous convolutions at rates $r=2$ and $r=4$, yielding output stride 8 instead of the original 32. The 1-D atrous convolution formula is $y[i] = \sum_{k=1}^{K} x[i + r \cdot k]\, w[k]$ (Eq. 1). A $k \times k$ filter dilated at rate $r$ has effective receptive size $k_e = k + (k-1)(r-1)$ without adding parameters or per-position operations.
 
-**Atrous Spatial Pyramid Pooling (ASPP)** runs four parallel atrous convolution branches on the same feature map at rates $r \in \{6, 12, 18, 24\}$ (ASPP-L variant; there is also ASPP-S with $r \in \{2, 4, 8, 12\}$). Each branch applies a $3 \times 3$ atrous conv followed by $1 \times 1$ projection to the number of classes; the four branch outputs are summed. This captures multi-scale context without rescaling the image.
+**Atrous Spatial Pyramid Pooling (ASPP)** runs four parallel atrous convolution branches on the same feature map at rates $r \in \{6, 12, 18, 24\}$ (ASPP-L variant; there is also ASPP-S with $r \in \{2, 4, 8, 12\}$). In the VGG-16 variant each branch is fc6 ($3 \times 3$ atrous) → fc7 ($1 \times 1$) → fc8 ($1 \times 1$, number of classes); the four branch outputs are summed (§4.1.2, Fig. 7(b)). This captures multi-scale context without rescaling the image.
 
 **Fully-connected CRF post-processing** refines the coarse CNN predictions using dense pairwise Gaussian potentials over all pixel pairs. The energy contains an appearance kernel weighted by $w_1$ (bilateral: position + RGB colour) and a smoothness kernel weighted by $w_2$ (spatial-only). Mean-field inference via the permutohedral lattice runs for 10 iterations and takes under 0.5 s on a CPU for a VOC image. This step is decoupled from DCNN training.
 
@@ -69,7 +69,7 @@ DeepLab addresses three problems that arise when applying ImageNet-pretrained cl
 
 # Failure regime
 
-- **Thin elongated structures** (poles, bicycle spokes, plant stems): the CNN over-smooths these even at output stride 8; the CRF's short effective range for small bilateral bandwidths cannot fully recover them.
+- **Delicate structures** (e.g. bicycle and chair parts; §4.5): the DCNN unary term is not confident enough, and the CRF cannot recover them; the authors suggest an encoder-decoder structure.
 - **Instance-level distinctions**: two adjacent instances of the same class (two adjacent dogs, touching persons) cannot be separated — this is semantic segmentation, not instance segmentation; the CRF unary terms are class-level and offer no instance signal.
 - **Very large dilation rates in ASPP**: at $r=24$ the $3 \times 3$ kernel samples a $49 \times 49$ spatial support but touches only 9 positions; very small objects can fall entirely in the gaps, causing misses not compensated by the other ASPP branches.
 - **Domain shift**: CRF colour kernel assumes natural-image RGB statistics; results on medical, infrared, or depth images are unreliable, and the backbone features are also out-of-domain.
@@ -86,9 +86,9 @@ Fixed defaults: $w_2 = 3$, $\sigma_\gamma = 3$. Cross-validated search ranges: $
 
 **Training (VGG-16 / DeepLab v1 baseline)**: mini-batch of 20, initial LR 0.001 (0.01 for final classifier layer), LR multiplied by 0.1 every 2000 iterations, momentum 0.9, weight decay 0.0005.
 
-**Training (v2 improvements)**: "poly" learning rate policy — LR × $(1 - \text{iter}/\text{max\_iter})^{0.9}$ — outperforms step decay. Best configuration: batch size 10, 20K iterations. Using batch size 10 with 10K iterations yields 64.71% val mIoU; 20K iterations improves to 64.90%.
+**Training (v2 improvements)**: "poly" learning rate policy — LR × $(1 - \text{iter}/\text{max\_iter})^{0.9}$ — outperforms step decay. Best configuration: batch size 10, 20K iterations. Results: batch 10/10K → 64.71%; batch 10/20K → 65.88% (batch 30/10K: 64.90%).
 
-**Multi-scale input fusion**: score maps from three scales $\{0.5, 0.75, 1\}$ are bilinearly interpolated to original resolution and fused by taking the maximum response per position.
+**Multi-scale input fusion** (separate from the random 0.5-1.5 rescaling augmentation): score maps from three scales $\{0.5, 0.75, 1\}$ are bilinearly interpolated to original resolution and fused by taking the maximum response per position.
 
 **ASPP rates**: ASPP-S uses $r \in \{2, 4, 8, 12\}$ (four branches); ASPP-L uses $r \in \{6, 12, 18, 24\}$ (four branches). ASPP-L is the variant reported in the headline results.
 
@@ -117,7 +117,7 @@ Fixed defaults: $w_2 = 3$, $\sigma_\gamma = 3$. Cross-validated search ranges: $
 
 - Builds on: `long2015-fcn` (fully-convolutional reinterpretation of ImageNet classifiers for dense prediction), VGG-16 (Simonyan & Zisserman 2014), ResNet-101 (He et al. 2015/2016, DeepLab v2 addition), Krähenbühl & Koltun 2011 densecrf (fully-connected CRF with fast permutohedral-lattice mean-field inference).
 - Enables: DeepLabv3 (Chen et al. 2017, removes CRF, improves ASPP with image-level pooling), DeepLabv3+ (adds decoder for sharper boundaries), many subsequent segmentation models that adopt atrous convolution.
-- Refutes / supersedes: not a clean supersession of FCN or U-Net — DeepLab, FCN, and U-Net are peer approaches in the 2015–2016 era, each with distinct mechanisms and use-cases. Records the multi-year SOTA recipe on PASCAL VOC 2012.
+- Refutes / supersedes: not a clean supersession of FCN or U-Net — DeepLab, FCN, and U-Net are peer approaches in the 2015–2016 era, each with distinct mechanisms and use-cases. Records the top-performing recipe on PASCAL VOC 2012 at publication.
 
 # Atlas update plan
 
@@ -137,7 +137,7 @@ Dense pixel-wise classification at near-input resolution without discarding Imag
 
 **Implementation considerations:**
 - Training (v2 final): batch size 10, 20K iterations, "poly" LR policy starting at 0.001 (0.01 for classifier), momentum 0.9, weight decay 0.0005.
-- Multi-scale input fusion at $\{0.5, 0.75, 1\}$ scales, fused by max-pooling across scale maps.
+- Multi-scale input fusion at $\{0.5, 0.75, 1\}$ scales, fused by per-position maximum across scale maps; separately, random input rescaling 0.5-1.5 as augmentation.
 - MS-COCO pre-training adds ~2% mIoU on top of PASCAL VOC training.
 - Atrous convolution implemented as sparse sampling via the im2col extension (Caffe) or subsampling+reinterlacing (TensorFlow); modern frameworks have native `dilation_rate` parameter in conv layers.
 - CRF runs as a post-processing step (densecrf library, Krähenbühl–Koltun); not end-to-end trained in v1/v2.
@@ -145,9 +145,9 @@ Dense pixel-wise classification at near-input resolution without discarding Imag
 **Assessment (confirmed from paper):**
 - PASCAL VOC 2012 test mIoU: 79.7% (DeepLab-ASPP, ResNet-101, MS-COCO pre-training, multi-scale + CRF) — Table V, Section 4.1.
 - PASCAL VOC 2012 val mIoU: 77.69% (ResNet-101, best val model, +CRF) — Section 4.1.2.
-- PASCAL-Context test mIoU: 45.7% — Table VI, Section 4.2.
-- PASCAL-Person-Part: 63.1% (best model, multi-scale + CRF, without COCO pre-training) — Table VII, Section 4.3.
-- Cityscapes test mIoU: 63.1% — Table VIII, Section 4.4.
+- PASCAL-Context mIoU: 45.7% (split not named in the paper) — Table VI, Section 4.2.
+- PASCAL-Person-Part: 64.94% (ResNet-101, multi-scale, COCO pre-training, augmentation, CRF) — Table VII, Section 4.3.
+- Cityscapes test mIoU: 70.4% (ResNet-101 DeepLab-CRF, train set only) — Table VIII, Section 4.4.
 - Inference speed: 8 FPS on NVIDIA Titan X GPU (DCNN only); CRF 0.5 s on CPU per image.
 
 **Relations (typed):**
@@ -187,7 +187,7 @@ Section: Relations (frontmatter)
 - **PASCAL VOC 2012 test 79.7% mIoU** — Abstract line 91; also Section 4.1.2 ("test set performance of 79.7%") line 1182; Table V line 1284.
 - **PASCAL VOC 2012 val 77.69%** — Section 4.1.2 ("Post-processing our best model by dense CRF yields performance of 77.69%.") line 1171; also Table IV line 1139.
 - **PASCAL-Context 45.7%** — Table VI column header line 1485; Section 4.2 text line 1607.
-- **PASCAL-Person-Part 63.1%** — Table VII line 1674; Section 4.3 line 1783.
-- **Cityscapes test 63.1%** — Table VIII line 1841; Section 4.4 line 2002.
+- **PASCAL-Person-Part 64.94%** — Table VII line 1694; Section 4.3 line 1787.
+- **Cityscapes test 70.4%** — Table VIII line 1888; Section 4.4 line 2026.
 - **Inference speed 8 FPS / 0.5 s CRF** — Section 1, line 219–220 of HTML.
 - **Trainaug split 10,582 images** — Section 4.1, line 767 of HTML.

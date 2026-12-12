@@ -1,0 +1,562 @@
+{
+  "slug": "segformer",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "d01a13ad68ce6107441bb47b7f4d320d430ea52ead2ef48ddd5ffce55de6bf83",
+  "sources": [
+    {
+      "id": "xie2021-segformer",
+      "cacheFile": "docs/papers/.cache/xie2021-segformer.txt",
+      "cacheHash": "d4ebec9070fe63ab7a53db956ed9c543672fa6e1c38699a51000949ceca42911"
+    },
+    {
+      "id": "xie2021-segformer",
+      "cacheFile": "docs/papers/.cache/xie2021-segformer.html",
+      "cacheHash": "332ba4199f92a76a9a0cd9c8f9134ca5c80a8135b879724a707556919dc84c8d"
+    },
+    {
+      "id": "xie2021-segformer",
+      "cacheFile": "docs/papers/.cache/xie2021-segformer.pdf",
+      "cacheHash": "6f8867c9600277fe39e046ad1ef9050f0c7087a24736284b85710265821c1027"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.txt",
+      "cacheHash": "6f00f0fd90f3f3da2945cdbb0b57968da5c14c5800e36c21bd3f836d96f2b632"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.html",
+      "cacheHash": "38433afece65ee3bcf76712d5d867efe3c6afad0e6a41dc495b38a0e4fbcf150"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.pdf",
+      "cacheHash": "8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.txt",
+      "cacheHash": "7652680b25a564c02929e53e135f221048e13a2f2a19d147863b62ac1d44f739"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.html",
+      "cacheHash": "52366eaf4615ec1ab098106cc1b37ee82b53d3120ea765752323b00c88d44589"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.pdf",
+      "cacheHash": "c6396bd8405157633a81da8d38bfd15fe8cf804d03fa37d7f0a022451149c372"
+    },
+    {
+      "id": "chen2018-deeplab",
+      "cacheFile": "docs/papers/.cache/chen2018-deeplab.txt",
+      "cacheHash": "f31bfe51d366222da6fed672464bc6c0b074a8e9c181cfcba5bfc053ce03fd80"
+    },
+    {
+      "id": "chen2018-deeplab",
+      "cacheFile": "docs/papers/.cache/chen2018-deeplab.html",
+      "cacheHash": "94a3c24c5efe5f193ab77b68365eb436ca662d4b2e66f8f475ef7c3a6f74d339"
+    },
+    {
+      "id": "chen2018-deeplab",
+      "cacheFile": "docs/papers/.cache/chen2018-deeplab.pdf",
+      "cacheHash": "b80b304869e8dbd0ce9505b4f874ca4b18dca354967348cd104aff62a6dcd25d"
+    },
+    {
+      "id": "chen2022-focalclick",
+      "cacheFile": "docs/papers/.cache/chen2022-focalclick.txt",
+      "cacheHash": "89a37ebdf3b045bddb40dce4e6cee74890cbc73fc0d682a2e35faa1d52a306f1"
+    },
+    {
+      "id": "chen2022-focalclick",
+      "cacheFile": "docs/papers/.cache/chen2022-focalclick.html",
+      "cacheHash": "2c119ba12ca3882ea49ec3bc2c0d2c3abe77b4152f0651d81dd7f6138a514cc0"
+    },
+    {
+      "id": "chen2022-focalclick",
+      "cacheFile": "docs/papers/.cache/chen2022-focalclick.pdf",
+      "cacheHash": "3af693f1989c44060730f5abac1c6eccd33c638738eee5d48880959fc12ff72d"
+    },
+    {
+      "id": "liu2021-swin",
+      "cacheFile": "docs/papers/.cache/liu2021-swin.txt",
+      "cacheHash": "a0ca5fd014e05bbe8ba9e93b7ffe2dea5abd3de32907b51e5fd18e20eaf3059e"
+    },
+    {
+      "id": "liu2021-swin",
+      "cacheFile": "docs/papers/.cache/liu2021-swin.html",
+      "cacheHash": "de1dd4d1fe28c41acaa799340f0add0706c70b78461bb734bc5f9bc1de9260e6"
+    },
+    {
+      "id": "liu2021-swin",
+      "cacheFile": "docs/papers/.cache/liu2021-swin.pdf",
+      "cacheHash": "dfdc7631fe2a35bb5892080b9c0eeadc4432d55cf1856f84bc88802efa877a7c"
+    },
+    {
+      "id": "cheng2022-mask2former",
+      "cacheFile": "docs/papers/.cache/cheng2022-mask2former.txt",
+      "cacheHash": "35e1849e2b9d6045eb2c2b304abd688d6ec99938639a76f43df0dbb704316abf"
+    },
+    {
+      "id": "cheng2022-mask2former",
+      "cacheFile": "docs/papers/.cache/cheng2022-mask2former.html",
+      "cacheHash": "2b422e5d97dfde027602917cebff29ca635193c8b6775bc8563f0e237d4e509a"
+    },
+    {
+      "id": "cheng2022-mask2former",
+      "cacheFile": "docs/papers/.cache/cheng2022-mask2former.pdf",
+      "cacheHash": "a360185a7682efb920247c916c448555a5262e3c52e0710192626592ea267d6f"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 43,
+    "derived": 2,
+    "mismatch": 2,
+    "not-in-source": 1,
+    "unverifiable": 2
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "MiT encoder produces multi-scale features at 1/4, 1/8, 1/16, 1/32 without positional encodings",
+      "sourceQuote": "{1/4, 1/8, 1/16, 1/32} of the original image resolution",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "B5 reaches 51.8 mIoU on ADE20K and 84.0 mIoU on Cityscapes (Tables 1 and 2)",
+      "sourceQuote": "SegFormer (Ours) MiT-B5 84.7 183.3 9.8 51.8 1447.6 2.5 84.0",
+      "sourceLocator": "Table 2",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "params: 3.8M (B0) -- 84.7M (B5)",
+      "sourceQuote": "SegFormer-B0 yields 37.4% mIoU using only 3.8M parameters and 8.4G",
+      "sourceLocator": "Sec. 4.3 / Table 2",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Overlapping patch merging K=7,3,3,3; S=4,2,2,2; P=3,1,1,1 (stage 1: K=7,S=4,P=3; stages 2-4: K=3,S=2,P=1)",
+      "sourceQuote": "experiments, we set K = 7, S = 4, P = 3 ,and K = 3, S = 2, P = 1 to perform overlapping patch",
+      "sourceLocator": "Sec. 3.1; Table 6",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Overlap preserves local continuity that ViT's non-overlapping patchification discards",
+      "sourceQuote": "Therefore, it fails to preserve the local continuity around those patches.",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Eq. 2: K_hat = Reshape(N/R, C*R)(K), K = Linear(C*R, C)(K_hat); key sequence reduced from N x C to N/R x C",
+      "sourceQuote": "K = Linear(C · R, C)(K̂),",
+      "sourceLocator": "Eq. 2",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Efficient self-attention cuts complexity from O(N^2) to O(N^2/R)",
+      "sourceQuote": "O(\\frac{N^{2}}{R})",
+      "sourceLocator": "Sec. 3.1 (ar5iv alttext)",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Per-stage reduction ratios R = [64, 16, 4, 1]",
+      "sourceQuote": "we set R to [64, 16, 4, 1] from stage-1 to stage-4",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Eq. 3 Mix-FFN: x_out = MLP(GELU(Conv3x3(MLP(x_in)))) + x_in",
+      "sourceQuote": "xout = MLP(GELU(Conv3×3 (MLP(xin )))) + xin",
+      "sourceLocator": "Eq. 3",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "The 3x3 conv in Mix-FFN is depthwise",
+      "sourceQuote": "we use depth-wise convolutions for",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "The convolution's zero-padding supplies positional information implicitly (replaces positional encoding)",
+      "sourceQuote": "Mix-FFN which considers the effect of zero padding to leak location information",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "MixFFN PyTorch snippet: fc1 -> reshape to (B,hidden,H,W) -> depthwise 3x3 conv (groups=hidden, padding=1) -> flatten -> GELU -> fc2 -> residual x + h",
+      "sourceQuote": "xout = MLP(GELU(Conv3×3 (MLP(xin )))) + xin",
+      "sourceLocator": "Eq. 3",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Decoder channel C = 256 (B0, B1) or C = 768 (B2-B5)",
+      "sourceQuote": "models SegFormer-B0, B1 and C = 768 for the rest.",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Decoder channel C = 256 for B0 and B1, and C = 768 for B2-B5",
+      "sourceQuote": "models SegFormer-B0, B1 and C = 768 for the rest.",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Variants: B0 (C1..C4 = 32,64,160,256, Table 6; 3.8M full-model params, Table 1a), B1 13.7M, B2 27.5M, B3 47.3M, B4 64.1M, B5 84.7M -- full-model (encoder + decoder) totals from Table 1a",
+      "sourceQuote": "MiT-B0 3.4 0.4 8.4 37.4 / 38.0",
+      "sourceLocator": "Table 1a; Table 6",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "ADE20K val mIoU (Table 1): B0 37.4, B5 51.8 (best published at submission)",
+      "sourceQuote": "establishes a new state-of-the-art of 51.8%",
+      "sourceLocator": "Table 1a; Sec. 4.3",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Cityscapes val mIoU (Table 2): B0 76.2, B5 84.0",
+      "sourceQuote": "and 76.2% mIoU (the shorter side of input im-",
+      "sourceLocator": "Sec. 4.3 / Table 2",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "COCO-Stuff mIoU (Table 4): B5 46.7",
+      "sourceQuote": "SegFormer MiT-B5 84.7 46.7",
+      "sourceLocator": "Table 4 (and Table 1a)",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Cityscapes-C robustness (Table 5): up to 588% relative improvement over previous methods on Gaussian noise (Sec. 4.4)",
+      "sourceQuote": "yielding a relative improvement of up to 588% on Gaussian Noise",
+      "sourceLocator": "Sec. 4.4",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Training: AdamW, lr 6e-5, poly decay (power 1.0)",
+      "sourceQuote": "The learning rate was set to an initial value of 0.00006 and then used",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "160k iterations on ADE20K (and Cityscapes), batch size 16 (ADE20K, COCO-Stuff) or 8 (Cityscapes)",
+      "sourceQuote": "We used a batch size of 16 for ADE20K and COCO-Stuff, and",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Augmentation: random resize ratio 0.5-2.0, horizontal flip, random crop 512x512 (ADE20K, COCO-Stuff) or 1024x1024 (Cityscapes); 640x640 for B5 on ADE20K",
+      "sourceQuote": "During training, we applied data augmentation through random resize with ratio 0.5-2.0, random",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "MiT encoder pretrained on ImageNet-1K",
+      "sourceQuote": "We pre-train the encoder on the Imagenet-1K dataset and randomly initialize the decoder.",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Stage-4 attention of MiT is highly non-local (Fig. 3) and the decoder fuses it with the local lower-stage features; stage 4 alone underperforms (Table 1d)",
+      "sourceQuote": "Taking the non-local attention from Stage-4 alone is",
+      "sourceLocator": "Sec. 3.2; Table 1d",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "SETR used a plain ViT backbone, yielding only single-scale low-resolution features and requiring ImageNet-22K pretraining",
+      "sourceQuote": "ViT in SETR is pre-trained on larger ImageNet-22K.",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "SETR required a correspondingly heavy decoder",
+      "sourceQuote": "SETR requires heavy decoders with",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Evaluated on ADE20K, Cityscapes, COCO-Stuff; ADE20K 150 categories, Cityscapes 19, COCO-Stuff 172 labels",
+      "sourceQuote": "ADE20K is a scene parsing dataset covering 150 fine-grained semantic concepts consisting",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "All-MLP decoder Eq. 4: F_i_hat = Linear(C_i, C)(F_i); upsample to H/4 x W/4; F = Linear(4C, C)(Concat); M = Linear(C, N_cls)(F)",
+      "sourceQuote": "F = Linear(4C, C)(Concat(F̂i )), ∀i",
+      "sourceLocator": "Eq. 4",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "The decoder relies on the MiT encoder: paired with a CNN encoder it gives lower accuracy because of the limited receptive field (Sec. 3.2, Table 1d)",
+      "sourceQuote": "same decoder design, however, does not work well on CNN backbones since the overall receptive",
+      "sourceLocator": "Sec. 3.2; Table 1d",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Headline: ADE20K val mIoU 51.8% (B5, multi-scale) -- Table 2; Cityscapes val mIoU 84.0% (B5, multi-scale) -- Table 2",
+      "sourceQuote": "SegFormer (Ours) MiT-B5 84.7 183.3 9.8 51.8 1447.6 2.5 84.0",
+      "sourceLocator": "Table 2; Table 1a",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "On Cityscapes-C, B5 shows up to 588% relative improvement over previous methods on Gaussian noise (Table 5)",
+      "sourceQuote": "yielding a relative improvement of up to 588% on Gaussian Noise",
+      "sourceLocator": "Sec. 4.4; Table 5",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "With PE, switching 768x768 -> 1024x2048 on Cityscapes drops mIoU 3.3 points (Table 1c); Mix-FFN reduces this to 0.7",
+      "sourceQuote": "the accuracy drops 3.3% when using a positional encoding with a",
+      "sourceLocator": "Sec. 4.2; Table 1c",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Accepts arbitrary input resolutions at inference without accuracy degradation / without reinterpolation or accuracy penalty",
+      "sourceQuote": "arbitrary test resolutions without impacting the performance",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "All-MLP decoder avoids heavy context modules such as ASPP, fusing the highly non-local stage-4 attention with local lower-stage features / requires no heavy context modules such as ASPP",
+      "sourceQuote": "The limited receptive field in CNN requires one to resort to context modules such as ASPP [18]",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "B0 reaches 37.4% mIoU on ADE20K with 3.8M parameters (Table 2); B5 reaches 51.8% (Table 2)",
+      "sourceQuote": "SegFormer-B0 yields 37.4% mIoU using only 3.8M parameters and 8.4G",
+      "sourceLocator": "Sec. 4.3; Table 2",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "SegFormer-B0 and B3 are explicit Segmentor backbone variants in FocalClick (2022)",
+      "sourceQuote": "is short for SegFormer-B0/3",
+      "sourceLocator": "FocalClick Table 3 caption",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Trade-off against Swin: segmentation-only vs general backbone (link to swin page)",
+      "sourceQuote": "able as a general-purpose backbone for various vision tasks,",
+      "sourceLocator": "Swin Sec. 1",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Per-pixel classification (vs. mask classification of MaskFormer/Mask2Former) limits the architecture to semantic segmentation",
+      "sourceQuote": "Per-pixel classification architectures based on Fully",
+      "sourceLocator": "Mask2Former Sec. 1",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Official implementation at github.com/NVlabs/SegFormer",
+      "sourceQuote": "Code will be released at: github.com/NVlabs/SegFormer.",
+      "sourceLocator": "Abstract",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Reference 4: Chen, Papandreou, Kokkinos, Murphy, Yuille. DeepLab: Semantic Image Segmentation with Deep Convolutional Nets, Atrous Convolution, and Fully Connected CRFs. IEEE TPAMI, 2018 (arXiv 1606.00915)",
+      "sourceQuote": "DeepLab: Semantic Image Segmentation with",
+      "sourceLocator": "chen2018-deeplab title",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "relation compared_with fcn-semantic-segmentation (confidence high)",
+      "sourceQuote": "FCN [1] is the fundamental work of semantic segmentation",
+      "sourceLocator": "Sec. 2; Table 2",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "relation compared_with deeplab-semantic-segmentation (confidence high)",
+      "sourceQuote": "Compared to DeepLabV3+, SegFormer",
+      "sourceLocator": "Appendix B; Tables 2, 4, 5; Fig. 3",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "relation compared_with mask2former (confidence medium)",
+      "sourceQuote": "the state-of-the-art SegFormer [59].",
+      "sourceLocator": "Mask2Former Cityscapes results (Table VII text)",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c004",
+      "claim": "flops: 8.4 GFLOPs (B0 @ 512x512) -- 183.3 GFLOPs (B5 @ 640x640)",
+      "sourceQuote": "Following [9] we set crop size to 640 × 640 on ADE20K",
+      "sourceLocator": "Sec. 4.1; Table 1a/Table 2 ADE20K Flops",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true,
+      "note": "The FLOP values 8.4 and 183.3 are the ADE20K Flops column. The paper never states the FLOP input resolution; 512 for B0 and 640 for B5 follow from the ADE20K training crops (Sec. 4.1) and evaluation at training crop size. Consistent (COCO-Stuff B5 at 512 crop is 111.6G). Correct as an inference."
+    },
+    {
+      "id": "c045",
+      "claim": "Efficient self-attention with R=64 at stage 1 collapses 64 tokens into one for keys and values -- a lossy approximation",
+      "sourceQuote": "we set R to [64, 16, 4, 1] from stage-1 to stage-4",
+      "sourceLocator": "Sec. 3.1, Eq. 2",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true,
+      "note": "Eq. 2 reshapes N x C to N/R x (C·R), so R=64 consecutive tokens are concatenated and linearly projected into one key/value token. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c044",
+      "claim": "Official NVlabs code and weights are under the NVIDIA Source Code License, research/evaluation only; commercial use requires reimplementing and retraining",
+      "location": "Limitations; frontmatter implementations license fields",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "No cached repo/licence source; the paper only gives the repo URL.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c049",
+      "claim": "Community ports: HuggingFace Transformers and MMSegmentation (Apache-2.0)",
+      "location": "frontmatter implementations[1,2]; Implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": null,
+      "note": "The paper says it was built on the mmsegmentation codebase (Sec. 4.1); HF port, commits and licences are not in any cached source.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c051",
+      "claim": "relation feeds_into focalclick (confidence high)",
+      "location": "frontmatter relations[0]",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "could be any segmentation network [4, 28, 32, 41, 47] for",
+      "sourceLocator": "FocalClick Sec. 3 (Coarse segmentation)",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true,
+      "note": "FocalClick uses SegFormer (B0/B3) as one of two interchangeable Segmentors ('We select the current SOTA methods HRNet+OCR [38, 46] and SegFormer [42] as representatives'); its Refiner takes the Segmentor's RoiAligned feature and logits. Chronology OK (2021 <= 2022) and SegFormer is a named component of the model variants, but the paper says the Segmentor is pluggable, so 'high' overstates the build-on lineage. The caution's 'reused intact' is not stated by FocalClick; the feature+logits feeding the Refiner is.",
+      "proposedFix": "confidence: medium; caution: 'FocalClick's Segmentor is pluggable; SegFormer-B0/B3 and HRNet+OCR are its two instantiations (Table 3), and the Segmentor's feature and logits feed the Refiner.'",
+      "resolution": null
+    },
+    {
+      "id": "c054",
+      "claim": "relation compared_with unet-segmentation (confidence medium)",
+      "location": "frontmatter relations[3]",
+      "verdict": "not-in-source",
+      "category": "relation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Neither SegFormer nor the cached U-Net paper mentions the other; SegFormer never cites U-Net. The caution's 'drops skip connections' is also misleading: the all-MLP decoder takes features from all four encoder stages (Eq. 4), which is functionally a multi-level skip fusion.",
+      "proposedFix": "Remove the relation (no source positions the two), or at least rewrite the caution.",
+      "resolution": null
+    },
+    {
+      "id": "c055",
+      "claim": "relation compared_with hrnet (confidence high)",
+      "location": "frontmatter relations[4]",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "OCRNet [23] HRNet-W48 70.5 164.8 17.0 45.6 1296.8 4.2 81.1",
+      "sourceLocator": "Table 2; Fig. 1; Table 4",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true,
+      "note": "SegFormer compares against HRNet only as the HRNet-W48 encoder of OCRNet. The target's primary (sun2019-hrnet) is the human-pose paper and never discusses segmentation. A peer backbone comparison exists but only indirectly, so 'high' is not earned.",
+      "proposedFix": "confidence: medium; caution: 'Compared via HRNet-W48 + OCR in SegFormer Table 2 and Fig. 1.'",
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "Batch 6: first pass, two fix rounds, final check"
+}

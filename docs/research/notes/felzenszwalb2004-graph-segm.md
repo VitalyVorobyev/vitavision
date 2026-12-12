@@ -105,10 +105,9 @@ when the boundary evidence is strong.
    neighbourhoods are valid but increase $m$ and thus runtime.
 
 3. **Dif uses the minimum cross-boundary edge** (design choice with hardness
-   consequence). The paper shows that replacing the minimum with any quantile $K >
-   0$ of inter-component edges makes finding an optimal segmentation NP-hard (Theorem
-   4, Appendix). This hardness result is exact: the min-edge variant is the unique
-   tractable case in this predicate family.
+   consequence). The paper shows that replacing the minimum with a $K$-th quantile
+   of inter-component edges makes finding a segmentation that is neither too coarse
+   nor too fine NP-hard (Theorem 4, Appendix; $K$ is set by the reduction).
 
 4. **Image is smoothed with $\sigma = 0.8$ before computing weights** (soft). This
    suppresses digitisation noise without visibly altering the image (Section 5). For
@@ -143,16 +142,16 @@ There is no automatic scale normalisation: the same $k$ on a 4 MP image and a
 $128 \times 128$ thumbnail will behave very differently.
 
 **Spatially disconnected regions in grid-graph mode.** The grid graph can only form
-spatially connected components. Texturally coherent but spatially disjoint regions
+spatially connected components. Colour-similar but spatially disjoint regions
 (e.g., a field of red flowers) cannot be captured with the grid graph (Section 6). The
 nearest-neighbour graph variant addresses this but introduces spatial non-locality that
 can merge visually unrelated regions of similar colour.
 
 **Quantile Dif is NP-hard.** If one tries to make the boundary predicate more robust
-by using the $K$-th quantile of cross-boundary edge weights (Eq. 6), finding an
-optimal segmentation becomes NP-hard (reduction from min-ratio-cut with uniform
-capacities and demands, Appendix, Lemma 2 and Theorem 4). This forecloses the
-obvious robustness improvement.
+by using the $K$-th quantile of cross-boundary edge weights (Eq. 6), finding a
+segmentation that is neither too coarse nor too fine becomes NP-hard (reduction from
+min-ratio-cut with uniform capacities and demands, Appendix, Lemma 2 and Theorem 4;
+$K$ is set by the reduction).
 
 **High-variability regions adjacent to smooth regions can pull the smooth region in.**
 The baseball player example (Figure 3) shows the grassy region merging with part of
@@ -196,11 +195,11 @@ uses floating-point intermediate values.
   as a preprocessing step for higher-level tasks (stereo support regions, object
   proposals, superpixels). The paper cites use in large-scale image database
   retrieval [13].
-- **Use nearest-neighbour graph mode when:** spatially disjoint but texturally
-  coherent regions (e.g., repeated objects of the same colour) must be co-segmented.
+- **Use nearest-neighbour graph mode when:** spatially disjoint but colour-similar
+  regions (e.g., repeated objects of the same colour) must be co-segmented.
 - **Don't use when:** precise boundary localisation is required (the min-edge Dif can
   cause chaining); when the region count must be fixed; when robustness to a single
-  outlier edge is critical (quantile Dif is NP-hard); when $k$ cannot be tuned to
+  outlier edge is critical (quantile Dif makes finding a not-too-coarse, not-too-fine segmentation NP-hard); when $k$ cannot be tuned to
   image resolution.
 - **Compared against:** Zahn 1971 MST-break [19] (no adaptive threshold — fails on
   high-variability regions); Urquhart 1982 [15] (normalises by smallest incident edge
@@ -243,16 +242,16 @@ Primary source: this paper (`felzenszwalb2004-graph-segm`)
 
 ### Goal
 - Partition an image into perceptually coherent regions in $O(n \log n)$ time, without fixing the region count, by greedily merging components when the inter-component dissimilarity is small relative to each component's internal variability.
-- Inputs: image (grayscale or RGB); a graph $G=(V,E)$ over pixels with non-negative dissimilarity weights; parameters $\sigma$ (Gaussian smoothing), $k$ (scale-of-observation prior), $m_\text{min}$ (optional post-filter min component size).
+- Inputs: image (grayscale or RGB); a graph $G=(V,E)$ over pixels with non-negative dissimilarity weights; parameters $\sigma$ (Gaussian smoothing), $k$ (scale-of-observation prior), $m_\text{min}$ (optional post-filter min component size; implementation convention, not in the paper).
 - Outputs: a segmentation $S$ — a partition of $V$ into connected components — that satisfies the formal "neither too fine nor too coarse" properties (Theorems 1–2 of the paper).
 
 ### Algorithm
 - Define $\text{Int}(C) = \max_{e \in \mathrm{MST}(C,E)} w(e)$, $\text{Dif}(C_1,C_2) = \min_{(v_i,v_j)\in E,\,v_i\in C_1,v_j\in C_2} w(v_i,v_j)$, and the size-adaptive threshold $\tau(C) = k/|C|$.
 - Boundary predicate: $D(C_1,C_2) = [\text{Dif}(C_1,C_2) > \min(\text{Int}(C_1)+\tau(C_1),\,\text{Int}(C_2)+\tau(C_2))]$.
 - Algorithm 1: sort all $m$ edges in non-decreasing order; initialise each pixel to its own component; for each edge $(v_i,v_j)$ in order, merge the two components if and only if the edge weight does not exceed $\text{MInt}$ at that moment. Maintain components with union-find (path compression + union by rank). Because edges are visited in order, $\text{Int}$ updates in $O(1)$ per merge — it is just the weight of the most recent merge edge.
-- Two graph constructions: (a) **grid graph** with 8-connected neighbours, weight $w(v_i,v_j) = |I(p_i) - I(p_j)|$, $m = O(n)$ edges, runtime $O(n \log n)$; (b) **feature-space (NN) graph** embedding each pixel as $(x,y,r,g,b)$ with L2 distance, top-10 nearest neighbours per pixel, captures spatially disjoint texturally-coherent regions.
-- Pre-process: smooth image with Gaussian $\sigma = 0.8$ (no visible change but suppresses digitisation noise). Post-process: optionally merge any component below a min-size threshold $m_\text{min}$ into its closest neighbour.
-- Color: run three independent monochrome segmentations on R, G, B and intersect (better than a single combined-channel weight, per the paper).
+- Two graph constructions: (a) **grid graph** with 8-connected neighbours, weight $w(v_i,v_j) = |I(p_i) - I(p_j)|$, $m = O(n)$ edges, runtime $O(n \log n)$; (b) **feature-space (NN) graph** embedding each pixel as $(x,y,r,g,b)$ with L2 distance, top-10 nearest neighbours per pixel, captures spatially disjoint colour-similar regions.
+- Pre-process: smooth image with Gaussian $\sigma = 0.8$ (no visible change but suppresses digitisation noise). Post-process (implementation convention of common code, not in the paper's Algorithm 1): optionally merge any component below a min-size threshold $m_\text{min}$ into its closest neighbour.
+- Color (grid-graph mode): run three independent monochrome segmentations on R, G, B and intersect (better than a single combined-channel weight, per the paper).
 
 ### Implementation
 - Reference C++ implementation by Felzenszwalb is the canonical baseline; widely re-implemented (Python skimage `felzenszwalb`, OpenCV `ximgproc::createGraphSegmentation`, etc.).
@@ -260,8 +259,8 @@ Primary source: this paper (`felzenszwalb2004-graph-segm`)
 - Note `quality:` field: omit (default published page).
 
 ### Remarks
-- **Sensitivity to $k$ relative to image size.** Because $\tau(C) = k/|C|$, the same $k$ behaves differently on a thumbnail vs a full-resolution image. The paper uses $k = 150$ for $128\times128$ and $k = 300$ for $320\times240$+; rescale $k$ proportionally to pixel count for new image sizes.
-- **The min-edge $\text{Dif}$ is fragile.** A single low-weight edge between two distinct regions chains them together. Any quantile-based variant ($K$-th smallest cross-boundary weight) makes optimal segmentation NP-hard (Theorem 4) — there is no easy robust replacement.
+- **Sensitivity to $k$ relative to image size.** Because $\tau(C) = k/|C|$, the same $k$ behaves differently on a thumbnail vs a full-resolution image. The paper uses $k = 150$ for $128\times128$ and $k = 300$ for $320\times240$+; the same $k$ gives a relatively finer segmentation on larger images, so $k$ is increased with resolution.
+- **The min-edge $\text{Dif}$ is fragile.** A single low-weight edge between two distinct regions chains them together. A $K$-th quantile variant of Dif makes finding a segmentation that is neither too coarse nor too fine NP-hard (Theorem 4; $K$ set by the reduction).
 - **Order-independence (Theorem 3).** Tie-breaking on equal-weight edges does not affect the final segmentation. Useful for reproducibility on integer weights.
 - **Grid mode produces only spatially-connected components**, which suits most natural-image use cases but blocks "all the red flowers" type segmentation. Use NN-graph mode for that.
 - **Use cases beyond direct segmentation:** selective-search-style object proposals, superpixel preprocessing for detection/recognition, stereo support regions.

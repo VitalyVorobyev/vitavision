@@ -28,12 +28,12 @@ sources:
     Theorems: (1) not too fine — every adjacent component pair has a boundary
     edge satisfying D; (2) not too coarse — no proper refinement preserves
     (1); (3) order-independent on equal-weight ties. Theorem 4: replacing
-    min in Dif with any K-th quantile makes optimal segmentation NP-hard.
+    min in Dif with a K-th quantile makes finding a segmentation that is neither too coarse nor too fine NP-hard (K set by the reduction).
 ---
 
 # Goal
 
-Partition an image $I: \Omega \to \mathbb{R}$ (or $I: \Omega \to \mathbb{R}^3$ for colour) into perceptually coherent regions without fixing the number of regions. Input: an image $I$; a non-negative dissimilarity weight graph $G = (V, E)$ over pixels (8-connected grid or $k$-nearest-neighbour in feature space); a Gaussian smoothing scale $\sigma$; a scale-of-observation parameter $k$; and an optional minimum component size $m_\text{min}$. Output: a segmentation $S = \{C_1, \ldots, C_r\}$ — a partition of $V$ into connected components — satisfying the formal properties of being *neither too fine nor too coarse*: no neighbouring pair of output components lacks evidence of a boundary (Theorem 1), and no proper refinement of $S$ also satisfies that condition (Theorem 2). The boundary predicate is
+Partition an image $I: \Omega \to \mathbb{R}$ (or $I: \Omega \to \mathbb{R}^3$ for colour) into perceptually coherent regions without fixing the number of regions. Input: an image $I$; a non-negative dissimilarity weight graph $G = (V, E)$ over pixels (8-connected grid or $k$-nearest-neighbour in feature space); a Gaussian smoothing scale $\sigma$; a scale-of-observation parameter $k$; and, as an implementation convention (not part of the published algorithm), an optional minimum component size $m_\text{min}$. Output: a segmentation $S = \{C_1, \ldots, C_r\}$ — a partition of $V$ into connected components — satisfying the formal properties of being *neither too fine nor too coarse*: no neighbouring pair of output components lacks evidence of a boundary (Theorem 1), and no proper refinement of $S$ also satisfies that condition (Theorem 2). The boundary predicate is
 
 $$
 D(C_1, C_2) = \bigl[\,\text{Dif}(C_1, C_2) > \text{MInt}(C_1, C_2)\,\bigr],
@@ -46,7 +46,7 @@ with the size-adaptive threshold $\tau(C) = k/|C|$ controlling the scale at whic
 Let $G = (V, E)$ denote the graph of pixels and their connections. Let $w(v_i, v_j)$ denote the non-negative dissimilarity weight on edge $(v_i, v_j) \in E$. Let $C \subseteq V$ denote a component (segment). Let $|C|$ denote the number of vertices in $C$. Let $\mathrm{MST}(C, E)$ denote the minimum spanning tree of $C$ using edges in $E$. Let $k > 0$ denote the scale-of-observation parameter. Let $\sigma \geq 0$ denote the Gaussian smoothing scale. Let $m_\text{min}$ denote the optional minimum component size.
 
 :::definition[Internal variation]
-The maximum edge weight in the minimum spanning tree of component $C$ — the heaviest link that must be cut to split the component:
+The maximum edge weight in the minimum spanning tree of component $C$ — the component stays connected only when edges of weight at least $\text{Int}(C)$ are admitted:
 
 $$
 \text{Int}(C) = \max_{e \in \mathrm{MST}(C, E)} w(e). \tag{Eq. 1}
@@ -87,7 +87,7 @@ $$
 
 **Grid graph.** Each pixel $p_i$ is a vertex; edges connect each pixel to its 8 spatial neighbours with weight $w(v_i, v_j) = |I(p_i) - I(p_j)|$. The edge count is $m = O(n)$, giving $O(n \log n)$ total runtime. Components formed by this construction are spatially connected.
 
-**Feature-space (nearest-neighbour) graph.** Each pixel is embedded as the five-dimensional point $(x, y, r, g, b)$ with L2 distance as edge weight. Edges connect each pixel to its 10 nearest neighbours; an approximate nearest-neighbour structure builds the graph in sub-quadratic time. This construction permits spatially disjoint but texturally coherent regions to be co-segmented.
+**Feature-space (nearest-neighbour) graph.** Each pixel is embedded as the five-dimensional point $(x, y, r, g, b)$ with L2 distance as edge weight. Edges connect each pixel to its 10 nearest neighbours; an approximate nearest-neighbour structure builds the graph in sub-quadratic time. This construction permits spatially disjoint but colour-similar regions to be co-segmented.
 
 ## Procedure
 
@@ -99,7 +99,7 @@ $$
 2. **Sort edges.** Produce the ordered sequence $\pi = (o_1, o_2, \ldots, o_m)$ of all edges in non-decreasing order of weight. For 8-bit integer weights, counting sort achieves this in $O(m)$.
 3. **Initialise.** Assign each vertex $v_i \in V$ to its own singleton component; set $\text{Int}(C_i^0) = 0$ for all $i$. Use a union-find structure with path compression and union by rank.
 4. **Greedy merge.** For $q = 1, \ldots, m$ in order: let $o_q = (v_i, v_j)$. If $v_i$ and $v_j$ belong to distinct components $C_i^{q-1}$ and $C_j^{q-1}$, and $w(o_q) \leq \text{MInt}(C_i^{q-1}, C_j^{q-1})$, then merge $C_i^{q-1}$ and $C_j^{q-1}$ into a single component; update $\text{Int}$ of the merged component to $w(o_q)$ in $O(1)$ (Lemma 1 — the merge edge is the maximum-weight MST edge of the merged component). Otherwise leave the partition unchanged.
-5. **Post-filter (optional).** For each edge $(v_i, v_j)$ whose endpoints lie in different components: if $\min(|C_i|, |C_j|) < m_\text{min}$, merge those two components unconditionally.
+5. **Post-filter (optional; implementation convention of common code, not part of the paper's Algorithm 1).** For each edge $(v_i, v_j)$ whose endpoints lie in different components: if $\min(|C_i|, |C_j|) < m_\text{min}$, merge those two components unconditionally.
 6. **Return** the final partition $S^m$.
 :::
 
@@ -210,10 +210,10 @@ def felzenszwalb(n, edges_sorted, k, min_size=0):
 # Remarks
 
 - **Complexity.** The overall runtime is $O(m \log m)$ dominated by the edge sort. For grid graphs ($m = O(n)$) this reduces to $O(n \log n)$; for 8-bit integer weights, counting sort lowers the sort to $O(m)$. Union-find operations (steps 3–4) cost $O(m\,\alpha(m, n))$ where $\alpha$ is the inverse Ackermann function, effectively $O(m)$.
-- **$k$ scales with image resolution.** Because $\tau(C) = k/|C|$, the same numeric value of $k$ produces coarser segmentation on larger images. The paper uses $k = 150$ for $128 \times 128$ images and $k = 300$ for $320 \times 240$ or larger; rescale $k$ proportionally to pixel count when applying to new image sizes.
-- **Single cheap bridge causes chaining.** $\text{Dif}(C_1, C_2)$ uses only the minimum cross-boundary edge. A single low-weight edge between two otherwise distinct regions suppresses boundary detection for the entire pair. No simple robustness fix is available: replacing the minimum with any quantile $K > 0$ of inter-component edge weights makes finding an optimal segmentation NP-hard (Theorem 4 — reduction from min-ratio-cut with uniform capacities and demands).
-- **Grid mode produces only spatially connected components.** Texturally coherent but spatially disjoint regions (e.g., repeated objects of the same colour) cannot be captured with the 8-connected grid graph. The feature-space nearest-neighbour graph mode addresses this, embedding each pixel as $(x, y, r, g, b)$ with L2 distance and 10 nearest neighbours per pixel.
-- **Colour images run three independent monochrome segmentations and intersect.** The R, G, and B channel segmentations are intersected: two pixels are co-segmented only if they co-segment in all three planes. This yields better results than a single segmentation on a combined-channel weight.
+- **$k$ scales with image resolution.** Because $\tau(C) = k/|C|$, $\tau$ depends on the absolute pixel count $|C|$, so the same numeric value of $k$ produces a relatively finer segmentation on larger images, and $k$ is increased with resolution. The paper uses $k = 150$ for $128 \times 128$ images and $k = 300$ for $320 \times 240$ or larger (Sec. 5).
+- **Single cheap bridge causes chaining.** $\text{Dif}(C_1, C_2)$ uses only the minimum cross-boundary edge. A single low-weight edge between two otherwise distinct regions suppresses boundary detection for the entire pair. Replacing the minimum with a $K$-th quantile of inter-component edge weights makes finding a segmentation that is neither too coarse nor too fine NP-hard (Theorem 4, with $K$ set by the reduction from min-ratio-cut with uniform capacities and demands).
+- **Grid mode produces only spatially connected components.** Colour-similar but spatially disjoint regions (e.g., repeated objects of the same colour) cannot be captured with the 8-connected grid graph. The feature-space nearest-neighbour graph mode addresses this, embedding each pixel as $(x, y, r, g, b)$ with L2 distance and 10 nearest neighbours per pixel.
+- **Colour images run three independent monochrome segmentations and intersect (grid-graph mode, Sec. 5; the nearest-neighbour graph uses $(r,g,b)$ jointly as features).** The R, G, and B channel segmentations are intersected: two pixels are co-segmented only if they co-segment in all three planes. This yields better results than a single segmentation on a combined-channel weight.
 - **Order-independence.** Tie-breaking on equal-weight edges does not affect the final segmentation (Theorem 3), which aids reproducibility on integer-weight graphs.
 
 # References

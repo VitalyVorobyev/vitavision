@@ -1,0 +1,669 @@
+{
+  "slug": "mask2former",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "491f45423a5b6286205e4ff93afb2a032e099b45c9d3a283cddf9af79636ca2b",
+  "sources": [
+    {
+      "id": "cheng2022-mask2former",
+      "cacheFile": "docs/papers/.cache/cheng2022-mask2former.txt",
+      "cacheHash": "35e1849e2b9d6045eb2c2b304abd688d6ec99938639a76f43df0dbb704316abf"
+    },
+    {
+      "id": "cheng2022-mask2former",
+      "cacheFile": "docs/papers/.cache/cheng2022-mask2former.html",
+      "cacheHash": "2b422e5d97dfde027602917cebff29ca635193c8b6775bc8563f0e237d4e509a"
+    },
+    {
+      "id": "cheng2022-mask2former",
+      "cacheFile": "docs/papers/.cache/cheng2022-mask2former.pdf",
+      "cacheHash": "a360185a7682efb920247c916c448555a5262e3c52e0710192626592ea267d6f"
+    },
+    {
+      "id": "cheng2021-maskformer",
+      "cacheFile": "docs/papers/.cache/cheng2021-maskformer.txt",
+      "cacheHash": "c61347a5b92de4ff5437ef0c928d7cc84c1e6ed9a7d6410b67d3fd162d705541"
+    },
+    {
+      "id": "cheng2021-maskformer",
+      "cacheFile": "docs/papers/.cache/cheng2021-maskformer.html",
+      "cacheHash": "b8fffbe01989377fc7ce1f98a2f76571bc4b78ecef5f9b448397f7679f18b092"
+    },
+    {
+      "id": "cheng2021-maskformer",
+      "cacheFile": "docs/papers/.cache/cheng2021-maskformer.pdf",
+      "cacheHash": "9f6e06631b70cad77b65dd80699a1ac89e82c4bb4818be6957c657675f615509"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.txt",
+      "cacheHash": "419157a1a3add8a8250698c7e9bdb24d99664b8eadcdf085021eca29622d0d67"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.html",
+      "cacheHash": "e52115fc50525e7271b509028806dac66155a5dd593b7a2990bf7c0bef4db4ca"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.pdf",
+      "cacheHash": "d4b846bd44896e1d21527f48eddc422c263c9a4f8a3fa4be249750956882698d"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.txt",
+      "cacheHash": "0f1be1d5737f27511355591fc9e1aca3946715bc647b2e15b12f539d499b0257"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.html",
+      "cacheHash": "f985001547df5c5d0246c0bbf0e6f2a1c1ae9d44acd72fe790a67fb067bef998"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.pdf",
+      "cacheHash": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+    },
+    {
+      "id": "kirillov2020-pointrend",
+      "cacheFile": "docs/papers/.cache/kirillov2020-pointrend.txt",
+      "cacheHash": "8844fb4bbe3785df9a96c62ecaf25894dc1fda1c2f5f2214c7169e0eabe02b82"
+    },
+    {
+      "id": "kirillov2020-pointrend",
+      "cacheFile": "docs/papers/.cache/kirillov2020-pointrend.html",
+      "cacheHash": "0b82ba60f5bf296ce22c7ed1ba9349c7941799c7efa6b96ca8c669e0b037a27f"
+    },
+    {
+      "id": "kirillov2020-pointrend",
+      "cacheFile": "docs/papers/.cache/kirillov2020-pointrend.pdf",
+      "cacheHash": "dc544aba7f76d1c395154d638c52e6196095eb9468700828b3b35d1fa250244c"
+    },
+    {
+      "id": "kirillov2023-sam",
+      "cacheFile": "docs/papers/.cache/kirillov2023-sam.txt",
+      "cacheHash": "9b25206de5d1dda71e5243324d31705830e2128aed188f0f73235df76a732d58"
+    },
+    {
+      "id": "kirillov2023-sam",
+      "cacheFile": "docs/papers/.cache/kirillov2023-sam.pdf",
+      "cacheHash": "77992e7a518edcaf5200a750299b98f99de051066f7c1dac357e6baf8ce068bb"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 63,
+    "derived": 3,
+    "mismatch": 1,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Mask2Former ... with Swin-L ... beats specialised models on COCO panoptic (PQ 57.8), COCO instance (AP 50.1), and ADE20K semantic (mIoU 57.7)",
+      "sourceQuote": "Mask2Former sets the new state-of-the-art of 57.8 PQ on",
+      "sourceLocator": "§1 Introduction (also Abstract, Tables 1-3)",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "COCO panoptic val PQ 57.8 (+5.1 over MaskFormer v1's 52.7 at Swin-L)",
+      "sourceQuote": "Our best model outperforms prior state-of-the-art MaskFormer by",
+      "sourceLocator": "Table 1 caption (continues '5.1 PQ'); Table 1 rows MaskFormer Swin-L† 52.7, Mask2Former Swin-L† 57.8",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "ADE20K semantic val mIoU 57.7 multi-scale (Swin-L + FaPN pixel decoder)",
+      "sourceQuote": "semantic segmentation (57.7 mIoU, multi-scale inference)",
+      "sourceLocator": "Appendix D; Table 3 row Swin-L-FaPN† 56.4 / 57.7",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "COCO instance val mask AP 50.1 — Mask2Former is the first single architecture to surpass specialised SOTA on all three of semantic, instance, and panoptic simultaneously",
+      "sourceQuote": "which, for the first time, outperforms the best specialized architec-",
+      "sourceLocator": "Figure 1 caption; Table 2 row Swin-L† 200 queries 100 epochs AP 50.1",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Headline metrics (Swin-L backbone, Mask2Former v2, Tables 1–3)",
+      "sourceQuote": "Table 3. Semantic segmentation on ADE20K val with",
+      "sourceLocator": "Tables 1-3 captions",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "MaskFormer v1 ... reframes semantic segmentation as mask classification: predict a set of N binary masks plus per-mask class labels via a DETR-style transformer decoder ..., supervised by bipartite matching",
+      "sourceQuote": "experiments, we found that a bipartite matching-based assignment demonstrates better results than",
+      "sourceLocator": "MaskFormer §3.2",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "MaskFormer v1 ... demonstrated it outperforms per-pixel classifiers, particularly at large vocabulary sizes",
+      "sourceQuote": "per-pixel classification baselines when the number of classes is large.",
+      "sourceLocator": "MaskFormer Abstract",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "At inference, semantic segmentation is recovered by taking the argmax over masks weighted by class probability; instance and panoptic outputs are formed by retaining top-confidence masks with their class labels",
+      "sourceQuote": "Specifically, we filter out low-confidence predictions prior to inference and remove predicted segments",
+      "sourceLocator": "MaskFormer §3.4 (semantic inference: arg max_c sum_i p_i(c) m_i[h,w])",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Mask2Former v2 extends it with two decoder changes — masked attention, multi-scale round-robin feature aggregation — plus optimisation tweaks (self/cross-attention order switch, learnable supervised query features, no dropout; Table 4b) and a point-sampled mask loss",
+      "sourceQuote": "we propose optimization improvements such as switching",
+      "sourceLocator": "§1 Introduction; §3.2.3; Table 4b",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "point-sampled mask loss (adapted from PointRend's importance-sampling strategy; mask supervision computed on K = 12544 importance-sampled points instead of all H × W pixels)",
+      "sourceQuote": "set K = 12544, i.e., 112 × 112 points. This new training",
+      "sourceLocator": "§3.3",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Point-sampled loss motivated by / adapted from PointRend",
+      "sourceQuote": "tion and ground truth using importance sampling [30]. We",
+      "sourceLocator": "§3.3 ([30] = PointRend); PointRend §3.1 '(ii) Importance sampling: we focus on points with'",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "reducing per-image training memory from 18 GB to 6 GB (3× saving), without measurable accuracy loss (Mask2Former §3.3)",
+      "sourceQuote": "18GB to 6GB per image, making Mask2Former more ac-",
+      "sourceLocator": "§3.3; Table 5",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "frontmatter notes: ... reducing per-image memory ~3× (18 GB → 6 GB), making training accessible with limited GPU memory",
+      "sourceQuote": "18GB to 6GB per image, making Mask2Former more ac-",
+      "sourceLocator": "§3.3",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Mask2Former v2: multi-scale round-robin features (queries cross-attend to stride-32, -16, -8 maps in rotation across 9 decoder layers)",
+      "sourceQuote": "the pixel decoder with resolution 1/32, 1/16 and 1/8 of",
+      "sourceLocator": "§3.2.2; §4.1 'proposed in Section 3.2 with L = 3 (i.e., 9 layers total) and'",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "with sinusoidal positional and learnable scale-level embeddings added at each resolution",
+      "sourceQuote": "a learnable scale-level embedding",
+      "sourceLocator": "§3.2.2",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "MaskFormer v1: transformer decoder of 6 layers, cross-attending to the single coarsest backbone feature map (stride 32); pixel decoder is FPN-style upsampling to stride 4",
+      "sourceQuote": "We use 6 Transformer decoder layers with 100 queries by default, and, following DETR,",
+      "sourceLocator": "MaskFormer §4.1; §3.3 'we use S = 32 in this'; FPN pixel decoder 'obtain a final feature map of stride 4.'",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Pixel decoder: v1 uses a light FPN-style pixel decoder; v2 is pixel-decoder-agnostic, defaults to a 6-layer MSDeformAttn pixel decoder (FaPN for the best ADE20K model; FPN is an ablation option, Table 4e), and also retains intermediate stride-32/-16/-8 feature maps",
+      "sourceQuote": "formable attention Transformer (MSDeformAttn) [66] as",
+      "sourceLocator": "§4.1 Pixel decoder; Table 4e",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "per-pixel embeddings E_pixel ∈ R^{C × H/4 × W/4} with C = 256",
+      "sourceQuote": "All feature maps in the pixel decoder have a dimension of 256 channels.",
+      "sourceLocator": "MaskFormer §4.1 Pixel decoder ('obtain a final feature map of stride 4.')",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "N learnable query embeddings cross-attend ... over 6 decoder layers (v1) or 9 layers ... (v2), with self-attention between queries at each layer",
+      "sourceQuote": "proposed in Section 3.2 with L = 3 (i.e., 9 layers total) and",
+      "sourceLocator": "§4.1; Table XIb (# of layers 6 vs 9; SA-CA-FFN vs MA-SA-FFN)",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Class probability via a linear classifier; binary mask via dot product of a 2-hidden-layer MLP mask-embedding with the pixel-decoder features: m_i(h,w) = σ(E_mask[:,i]^T · E_pixel[:,h,w])",
+      "sourceQuote": "mi [h, w] = sigmoid(Emask [:, i]T · Epixel [:, h, w]).",
+      "sourceLocator": "MaskFormer §3.3 Segmentation module",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Sigmoid (not softmax) — masks are permitted to overlap (MaskFormer §3.3)",
+      "sourceQuote": "Note, we empirically find it is beneficial to not enforce mask predictions to be mutually exclusive to",
+      "sourceLocator": "MaskFormer §3.3",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Threshold 0.5 at inference",
+      "sourceQuote": "that have large parts of their binary masks (mi > 0.5) occluded by other predictions.",
+      "sourceLocator": "MaskFormer §3.4 General inference",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Output: a set of N tuples — each a binary mask plus a class probability vector over K + 1 classes (including 'no object' ∅)",
+      "sourceQuote": "for mask classification the probability distribution pi ∈ ∆K+1 contains an auxiliary “no object” label",
+      "sourceLocator": "MaskFormer §3.2",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Hybrid encoder-decoder (CNN or ViT backbone with transformer decoder); backbones ResNet-50/101 or Swin-T/S/B/L",
+      "sourceQuote": "ResNet [25] with 50 and 101 layers, as well as Swin [36]",
+      "sourceLocator": "Appendix A",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Standard cross-attention is X_l = softmax(Q_l K_l^T) V_l + X_{l−1}",
+      "sourceQuote": "Xl = softmax(Ql KTl )Vl + Xl−1",
+      "sourceLocator": "§3.2.1 Eq. (1)",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "X_l = softmax(M_{l−1} + Q_l K_l^T) V_l + X_{l−1}",
+      "sourceQuote": "Xl = softmax(Ml−1 + Ql KTl )Vl + Xl−1",
+      "sourceLocator": "§3.2.1 Eq. (2)",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "M_{l−1}(x,y) = 0 if m_{l−1}(x,y) > 0.5, −∞ otherwise; derived from the previous-layer prediction, binarised at 0.5 and resized to the resolution of K_l (Eq. 2 and Eq. 3)",
+      "sourceQuote": "Here, Ml−1 ∈ {0, 1}N ×Hl Wl is the binarized output",
+      "sourceLocator": "§3.2.1 Eq. (3)",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "masked_attention(queries, keys, values, prev_masks, prev_x): 'Implements Mask2Former Eq. 2 (Cheng 2022); Q/K/V projections assumed applied.' returns softmax(QK^T + bias) @ V + prev_x, bias 0 where prev_masks > 0.5 else −inf, with an all-background guard labelled 'Implementation guard (not in the paper)'",
+      "sourceQuote": "Xl = softmax(Ml−1 + Ql KTl )Vl + Xl−1",
+      "sourceLocator": "§3.2.1 Eq. (2)",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Masked attention ... Replaces DETR-style global cross-attention; speeds convergence (§1, §3.2.1; Appendix C.1 credits the new decoder as a whole) and improves quality on all three tasks (Table 4a); the full Mask2Former recipe trains in 50 epochs vs MaskFormer's 300 on COCO",
+      "sourceQuote": "tion leads to faster convergence and improved performance.",
+      "sourceLocator": "§1; §3.2.1; Appendix C.1; Table 4a",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Multi-scale round-robin decoder features ... improves overall accuracy (Table 4a/4d) and is aimed at small objects (§3.2.2), though APS still lags specialised models (§4.3, §4.6)",
+      "sourceQuote": "High-resolution features improve model performance, espe-",
+      "sourceLocator": "§3.2.2; Table 4a/4d; §4.3",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Datasets: COCO panoptic (panoptic), COCO instance (instance), ADE20K (semantic), Cityscapes (semantic + panoptic), Mapillary Vistas (panoptic)",
+      "sourceQuote": "panoptic and semantic segmentation results for this dataset.",
+      "sourceLocator": "Appendix B.3 (Mapillary); B.1-B.2, Tables VII-VIII",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Loss: bipartite Hungarian matching over N predictions, with per-pair cross-entropy on class plus binary cross-entropy and dice loss on mask",
+      "sourceQuote": "Loss weights. We use the binary cross-entropy loss (instead",
+      "sourceLocator": "§4.1 Loss weights",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "MaskFormer v1 loss weights (Eq. 1): λ_focal = 20.0, λ_dice = 1.0, 'no object' class weight = 0.1",
+      "sourceQuote": "set the hyper-parameters to λfocal = 20.0 and λdice =",
+      "sourceLocator": "MaskFormer §4.1 Loss weights (values); Eq. (1) is L_mask-cls without weights",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "frontmatter notes, MaskFormer v1: per-pair = cross-entropy on class + focal + dice on mask; λ_focal=20.0",
+      "sourceQuote": "Loss weights. We use focal loss [27] and dice loss [33] for our mask loss",
+      "sourceLocator": "MaskFormer §4.1",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Auxiliary loss applied after every decoder layer",
+      "sourceQuote": "100 queries by default. An auxiliary loss is added to every",
+      "sourceLocator": "§4.1 Transformer decoder",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Optimiser: AdamW, learning rate 10^−4, weight decay 0.05, backbone LR multiplier 0.1 (Mask2Former §4.2)",
+      "sourceQuote": "ule. We use an initial learning rate of 0.0001 and a weight",
+      "sourceLocator": "§4.2 Training settings",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Schedule: 50 epochs on COCO with large-scale jitter augmentation at 1024 × 1024 crop",
+      "sourceQuote": "models for 50 epochs with a batch size of 16. For data aug-",
+      "sourceLocator": "§4.2 ('2.0 followed by a fixed size crop to 1024×1024. We use the')",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "160k iterations on ADE20K",
+      "sourceQuote": "we use a crop size of 512 × 512, a batch size of 16 and train all models for 160k iterations.",
+      "sourceLocator": "MaskFormer §4.2 (Mask2Former §4.2 semantic: 'We follow the same settings as [14]')",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "90k iterations on Cityscapes",
+      "sourceQuote": "all models for 90k iterations.",
+      "sourceLocator": "Appendix B.1",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "MaskFormer v1 required 300 epochs on COCO",
+      "sourceQuote": "Former [14] takes 300 epochs to reach 40.1 AP and it can",
+      "sourceLocator": "§1 Introduction",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "params: 216M (Swin-L backbone, total); Complexity: Swin-L backbone: 216 M parameters",
+      "sourceQuote": "Swin-L† 200 queries 100 57.8 64.2 48.1 48.6 67.4 216M 868G 4.0",
+      "sourceLocator": "Table 1 (COCO panoptic)",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Number of queries: N = 100 (semantic, panoptic with smaller backbones) or N = 200 (Swin-L, panoptic and instance)",
+      "sourceQuote": "other backbones or semantic segmentation models use 100",
+      "sourceLocator": "Appendix B.1/B.2 ('instance segmentation models with Swin-L backbone. All')",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "frontmatter notes: Queries: 100 by default; 200 for Swin-L panoptic and instance models",
+      "sourceQuote": "other backbones or semantic segmentation models use 100",
+      "sourceLocator": "Appendix B.1/B.2; Table 2 (R50 instance: 100 queries)",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Mask2Former converges in 50 epochs on COCO versus MaskFormer v1's 300 epochs — approximately 6× faster training convergence at better quality (Mask2Former §4.3)",
+      "sourceQuote": "across different backbones while converging 6× faster.",
+      "sourceLocator": "§4.3 Panoptic segmentation; Table 1",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Mask2Former outperforms MaskFormer v1 by more than 5 PQ on COCO panoptic across all tested backbones while converging 6× faster (50 vs 300 epochs, Mask2Former §4.3, Table 1)",
+      "sourceQuote": "consistently outperforms MaskFormer by more than 5 PQ",
+      "sourceLocator": "§4.3; Table 1 (COCO panoptic)",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Cityscapes panoptic val PQ 66.6 single-scale with Swin-L (Mask2Former Table 6 / §4.5)",
+      "sourceQuote": "single-scale inference by default, multi-scale numbers are marked",
+      "sourceLocator": "Table 6 caption and row Swin-L† 66.6; §4.5",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "frontmatter notes: Headline (Swin-L): COCO panoptic val PQ 57.8 (+5.1 over v1), COCO instance mask AP 50.1, Cityscapes panoptic PQ 66.6 (all single-scale); ADE20K semantic mIoU 57.7 (+2.1 over v1; multi-scale, Swin-L-FaPN)",
+      "sourceQuote": "inference and models trained using only COCO train2017 set data. Backbones pre-trained on ImageNet-22K are marked with † .",
+      "sourceLocator": "Table 2 caption ('we only consider single-scale'); Table 6 caption",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "MaskFormer v1 achieves ADE20K semantic mIoU 55.6 (Swin-L†, multi-scale, Table 1), with 10% fewer parameters and 40% fewer FLOPs than the prior Swin-UperNet SOTA at comparable quality (MaskFormer v1 §1)",
+      "sourceQuote": "while being more efficient (10% reduction in parameters and 40% reduction in FLOPs).",
+      "sourceLocator": "MaskFormer §1; Table 1 row Swin-L† 54.1 / 55.6, 212M, 375G",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "frontmatter notes: MaskFormer Headline (Swin-L†): ADE20K val mIoU 55.6, COCO panoptic val PQ 52.7 (Tables 1 and 3)",
+      "sourceQuote": "Table 3: Panoptic segmentation on COCO panoptic val with 133 categories.",
+      "sourceLocator": "MaskFormer Table 1 (ADE20K), Table 3 (COCO panoptic)",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "The same architecture trains on semantic, instance, or panoptic supervision without structural modification (MaskFormer v1, §3.2 and §6)",
+      "sourceQuote": "making it applicable to both semantic- and instance-level segmentation tasks.",
+      "sourceLocator": "MaskFormer §3.2",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "A single architecture, trained per-dataset",
+      "sourceQuote": "separately for different tasks and datasets, albeit having the",
+      "sourceLocator": "§1 Introduction",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Mask2Former v2 ... same pixel-decoder + transformer-decoder + mask-head topology (direct architectural extension of v1)",
+      "sourceQuote": "Mask2Former builds upon the same meta architecture",
+      "sourceLocator": "Appendix C.4",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Training cost: Mask2Former trains in 50 epochs (converges in ~25 with standard augmentation, Appendix C.1), fewer than the LSJ Mask R-CNN baselines (400 epochs, Table 2)",
+      "sourceQuote": "Mask2Former converges in 25 epochs using standard aug-",
+      "sourceLocator": "Appendix C.1; Table 2 (Mask R-CNN R50 LSJ 400 epochs)",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Small objects: Mask2Former struggles with small objects and does not fully exploit multi-scale features; APS lags other state-of-the-art models (Mask2Former §4.3, §4.6)",
+      "sourceQuote": "improves over baselines, Mask2Former struggles with seg-",
+      "sourceLocator": "§4.6 Limitations; §4.3",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Specialised single-task SOTA may exceed Mask2Former on individual benchmarks: ... Task-specialised models may exceed it on individual benchmarks.",
+      "sourceQuote": "Swin-HTC++ [6, 36] (multi-scale) Swin-L 51.1",
+      "sourceLocator": "Table IV (COCO test-dev instance); Table 6 (Cityscapes)",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Masked attention ... Forces queries to focus locally instead of globally (DETR-style), accelerating convergence and improving quality",
+      "sourceQuote": "tion leads to faster convergence and improved performance.",
+      "sourceLocator": "§1 Introduction",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "relation compared_with mask-rcnn (confidence high) — caution: 'Mask R-CNN predicts masks from detected boxes; Mask2Former predicts them from learned queries with set-prediction loss, one architecture for semantic, instance and panoptic.'",
+      "sourceQuote": "The pioneering work, Mask R-CNN [24], generates masks",
+      "sourceLocator": "§2 Related Work; Table 2 caption 'Mask2Former outperforms strong Mask R-CNN [24] baselines'",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Mask2Former: λ_ce = 5.0, λ_dice = 5.0, λ_cls = 2.0, no-object weight 0.1 (§4.1)",
+      "sourceQuote": "loss: Lmask = λce Lce + λdice Ldice . We set λce = 5.0 and",
+      "sourceLocator": "§4.1 Loss weights",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Inference cost at equal backbone is higher than MaskFormer v1: R50 226G FLOPs / 8.6 fps vs 181G / 17.6 fps; Swin-L 868G / 4.0 fps vs 792G / 5.2 fps (Table 1)",
+      "sourceQuote": "Mask2Former (ours)   R50        100 queries      50    51.9       57.7    43.0    41.7    61.7       44M       226G    8.6",
+      "sourceLocator": "Table 1",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "(Training cost) ... fewer than the LSJ Mask R-CNN baselines (400 epochs, Table 2); its R50 inference FLOPs (226G) exceed the 36-epoch Mask R-CNN's (201G) but are below the LSJ baseline's (358G, Table 2)",
+      "sourceQuote": "Mask R-CNN [18, 23, 24]   R50        dense anchors    400     42.5       23.8      45.0   60.0      28.0         46M        358G          10.3",
+      "sourceLocator": "Table 2; §4.2 ('FLOPs are averaged over 100 validation images')",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Per-task training: one architecture, but trained separately per task and dataset; panoptic-trained models trail task-specific training (§4.6, Table 7)",
+      "sourceQuote": "still needs to be trained for those specific tasks.",
+      "sourceLocator": "§4.6; Table 7",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "COCO panoptic PQ and COCO instance AP are single-scale",
+      "sourceQuote": "inference and models trained using only COCO train2017 set data. Backbones pre-trained on ImageNet-22K are marked with † .",
+      "sourceLocator": "Table 2 caption; §4.2 'standard Mask R-CNN inference setting where we resize an'",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "approximately 3× memory reduction (18 GB → 6 GB per image), making training accessible on GPUs with less memory (§3.3)",
+      "sourceQuote": "18GB to 6GB per image, making Mask2Former more ac-",
+      "sourceLocator": "§3.3",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c015",
+      "claim": "Mask2Former's 9 decoder layers iterate over three feature scales (1/32 → 1/16 → 1/8) so each scale is visited 3 times",
+      "sourceQuote": "proposed in Section 3.2 with L = 3 (i.e., 9 layers total) and",
+      "sourceLocator": "§4.1; §3.2.2 'coder hence has 3L layers.'",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true,
+      "note": "3L = 9 layers, 3-layer block over {1/32,1/16,1/8} repeated L=3 times, so each scale visited 3 times. Correct; Table XIb '{1/32, 1/16, 1/8} × 3'."
+    },
+    {
+      "id": "c029",
+      "claim": "The −∞ entries zero out attention weights after softmax — each query attends only to spatial locations its previous-layer mask claims as foreground",
+      "sourceQuote": "attention that only attends within the foreground region of",
+      "sourceLocator": "§3.2.1",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true,
+      "note": "exp(−∞)=0, so masked logits get zero weight. Correct, except when a query's mask has no foreground pixel, where every logit is −∞ and the softmax is undefined (the paper does not discuss this case)."
+    },
+    {
+      "id": "c048",
+      "claim": "better accuracy at fewer training epochs and lower training memory; at the same backbone, inference costs more FLOPs and runs 1.3–2× slower (Table 1)",
+      "sourceQuote": "Mask2Former (ours)   R50        100 queries      50    51.9       57.7    43.0    41.7    61.7       44M       226G    8.6",
+      "sourceLocator": "Table 1",
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": true,
+      "note": "Fixed. fps ratios: R50 17.6/8.6 = 2.05, R101 14.0/7.2 = 1.94, Swin-L 5.2/4.0 = 1.30, so 1.3–2× is correct. FLOPs are higher for all three backbones."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c056",
+      "claim": "MaskFormer v1 ships under CC-BY-NC-4.0 ...; Mask2Former (v2) ships under MIT; repos facebookresearch/Mask2Former @9b0651c, facebookresearch/MaskFormer @da3e60d",
+      "location": "frontmatter implementations; Implementations; Limitations bullet 1",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "cheng2022-mask2former",
+      "quoteVerified": null,
+      "note": "Neither paper states a repository URL (only project pages) or a licence; licence, repo and commit facts need the repo LICENSE files, which no cached source covers.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c061",
+      "claim": "relation feeds_into sam (confidence high) — caution: 'SAM's mask decoder is inspired by MaskFormer (v1 of this family) and DETR; Mask2Former itself is not named as a component.'",
+      "location": "frontmatter relations[0]",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "This design, inspired by [13, 19], employs a",
+      "sourceLocator": "SAM §3 Mask decoder ([13] = DETR, [19] = MaskFormer)",
+      "sourceId": "kirillov2023-sam",
+      "quoteVerified": true,
+      "note": "The caution is now accurate, matching SAM §3 ('inspired by [13, 19]', [19] = MaskFormer), and the SAM 3 clause is gone. Confidence is still high. The caution itself says the link runs through v1 and an 'inspired by' design citation, which does not earn high confidence.",
+      "proposedFix": "Change confidence: high → medium; keep the type and the new caution.",
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "Batch 6: first pass, two fix rounds, final check"
+}

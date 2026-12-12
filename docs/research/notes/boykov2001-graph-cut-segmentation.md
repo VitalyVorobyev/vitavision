@@ -38,7 +38,7 @@ R(A) = Σ_{p∈P} Rp(Ap) sums per-pixel "region" penalties — how well each pix
 
 This energy is then mapped to an s-t graph G = ⟨V, E⟩ where every pixel p is a node, the "object" terminal is the source S, and the "background" terminal is the sink T (§3). Two types of undirected edges are added: **n-links** {p, q} ∈ N carrying weights B_{p,q} (boundary penalties), and **t-links** connecting each pixel to each terminal with weights that encode both the region penalties Rp(·) and the hard constraints (Tab. 1 in §3). Seed pixels receive t-links of weight K (a very large constant, defined below) to their assigned terminal and weight 0 to the opposite terminal — enforcing the hard constraints. The globally minimal s-t cut on this graph corresponds exactly to the globally optimal segmentation under E(A) subject to the hard constraints; this equivalence is proved in Theorem 1 (§3).
 
-When a user adds a new seed, only the two t-links at the seeded pixel change, and the max-flow can be warm-started from the prior solution, enabling near-interactive incremental updates (§3, incremental update table).
+When a user adds a new seed, the two t-links at the seeded pixel are increased (not overwritten), and the max-flow can be warm-started from the prior solution, enabling near-interactive incremental updates (§3, incremental update table).
 
 # Assumptions
 
@@ -130,7 +130,7 @@ Primary source: boykov2001-graph-cut-segmentation
 - Graph G = ⟨V, E⟩: one node per pixel plus source S ("object") and sink T ("background"). N-links carry B_{p,q} weights. T-links carry region penalties for unlabelled pixels; seed pixels receive weight K to their assigned terminal and 0 to the other.
 - K = 1 + max_p Σ_{q:{p,q}∈N} B_{p,q} guarantees seeds are never violated by the minimum cut (§3, edge table).
 - Min-cut on G (computed via max-flow) is provably equivalent to the global minimum of E(A) under the hard seed constraints (Theorem 1, §3).
-- Incremental update: when a new seed is added, only two t-link weights change; the existing max-flow solution can be augmented from its current state without recomputing from scratch (§3, incremental tables).
+- Incremental update: when a new seed is added, two t-link weights are increased; the existing max-flow solution can be augmented from its current state without recomputing from scratch (§3, incremental tables).
 
 **Implementation hints:**
 - Use the Boykov-Kolmogorov max-flow algorithm for typical vision graph sizes; it outperforms standard Ford-Fulkerson and push-relabel on these dense grids (cited as [2] in the paper).
@@ -142,7 +142,7 @@ Primary source: boykov2001-graph-cut-segmentation
 
 **Remarks:**
 - The method provides a global optimum — imperfections in the result are directly traceable to the cost function, not to the minimiser. This is a key advantage over local methods (snakes, region growing).
-- The shrinking bias of pairwise boundary terms means λ must be tuned: too small → over-smooth, small objects; too large → fragmented by region competition.
+- The shrinking bias of pairwise boundary terms means λ balances region against boundary: too small (λ = 0) → the object shrinks; too large → fragmented because the regional term dominates the boundary term (§4.1, Fig. 2).
 - Fully unsupervised graph segmentation (Felzenszwalb 2004) solves a different problem: no seeds, no MRF energy, produces multi-region over-segmentation. The two methods are complementary.
 - GrabCut (2004) is the natural next step: replaces fixed histograms with iterative Gaussian mixture models, removing the need for careful seed placement.
 

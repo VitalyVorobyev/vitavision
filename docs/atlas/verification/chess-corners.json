@@ -1,0 +1,624 @@
+{
+  "slug": "chess-corners",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "a98d0e685eaac72304bb089d74a54c5d0f194e7f384806250ab6d86a49e414c2",
+  "sources": [
+    {
+      "id": "bennett2013-chess",
+      "cacheFile": "docs/papers/.cache/bennett2013-chess.txt",
+      "cacheHash": "60cd7f8fee2ef2c139cf857d4062bad209bcf3f43f65cef5700c4606421fe544"
+    },
+    {
+      "id": "bennett2013-chess",
+      "cacheFile": "docs/papers/.cache/bennett2013-chess.html",
+      "cacheHash": "a6c236a751150554c4a97dd2aa4049c6553c98859c990c32a5f405c266b8ad77"
+    },
+    {
+      "id": "bennett2013-chess",
+      "cacheFile": "docs/papers/.cache/bennett2013-chess.pdf",
+      "cacheHash": "5232a8c6d0923cb73a46b5d297307679832cc9a0b8abeffd99da65b0acf9f482"
+    },
+    {
+      "id": "rosten2006-fast",
+      "cacheFile": "docs/papers/.cache/rosten2006-fast.txt",
+      "cacheHash": "1ea1d4ea513eb986208db2131d120287595e6ab3d78b95b5780278381ee801dc"
+    },
+    {
+      "id": "rosten2006-fast",
+      "cacheFile": "docs/papers/.cache/rosten2006-fast.pdf",
+      "cacheHash": "40886d4bd0993a48d46ee2e72312b9b79e8e1507ba6120cbe7fcb8d6d00a871c"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 26,
+    "mismatch": 3,
+    "not-in-source": 22,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Output: a set of integer pixel locations {(x_i, y_i)} at which the local neighborhood matches an alternating bright-dark quadrant pattern.",
+      "sourceQuote": "integer pixel co-ordinates for a set of candidate features.",
+      "sourceLocator": "Section 5 (Feature selection), non maximum suppression bullet, p.6",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "The detector is specific to X-junctions and rejects ... straight edges, and narrow stripes.",
+      "sourceQuote": "to exclusively respond to chess-board vertices, is presented.",
+      "sourceLocator": "Abstract, p.1 (edge and stripe rejection: Section 4, Eqs. 2-4)",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "16 ring samples I_0..I_15 ... arranged cyclically around the ring so that consecutive indices are adjacent on the ring and index n+8 is opposite n.",
+      "sourceQuote": "the summation of opposite samples, is then given by",
+      "sourceLocator": "Section 4, before Eq. (1), p.4 (also: 'ing In as the nth sampling point proceeding around the sam')",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Ring of 16 samples at radius 5 px (summary: '16 fixed integer offsets on a radius-5 ring')",
+      "sourceQuote": "els (px) with sixteen samples gives a good response",
+      "sourceLocator": "Section 3 (Sampling strategy), p.3",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "The angular spacing alternates between 21.8 deg and 23.2 deg, close to the ideal 22.5 deg.",
+      "sourceQuote": "sampling points spaced by either 21.8° or 23.2°",
+      "sourceLocator": "Section 3, p.3 (ideal: 'the 22.5 degree optimal spacing of a sixteen segment circle')",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "mu_n = 1/16 sum_{k=0}^{15} I_k (neighbour mean averages the 16 ring samples).",
+      "sourceQuote": "the ring (neighbour mean), an absolute difference of means, mean",
+      "sourceLocator": "Section 4, before Eq. (3), p.5 ('a larger spatial mean of all samples in the ring')",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "SR = sum_{n=0}^{3} |(I_n + I_{n+8}) - (I_{n+4} + I_{n+12})|",
+      "sourceQuote": "\\mathrm{SR}=\\sum_{n=0}^{3}\\lvert(I_{n}+I_{n+8})-(I_{n+4}+I_{n+12})\\rvert",
+      "sourceLocator": "Eq. (1), Section 4 (html S4.E1)",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "SR is large when the ring shows the two-cycle alternation of a true X-junction.",
+      "sourceQuote": "two cycle cosine-like match to find grid intersections",
+      "sourceLocator": "Section 4.1, p.5",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "DR = sum_{n=0}^{7} |I_n - I_{n+8}|",
+      "sourceQuote": "\\mathrm{DR}=\\sum_{n=0}^{7}\\lvert I_{n}-I_{n+8}\\rvert",
+      "sourceLocator": "Eq. (2), Section 4 (html S4.E2)",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "DR is large on straight edges, where opposite samples disagree.",
+      "sourceQuote": "should be large along edges.",
+      "sourceLocator": "Section 4, after Eq. (2), p.4",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "MR = |mu_n - mu_l|; separates X-junctions from narrow stripes by comparing the two means.",
+      "sourceQuote": "\\mathit{mean\\,response}=\\lvert\\mathit{neighbour\\,mean}-\\mathit{local\\,mean}\\rvert",
+      "sourceLocator": "Eq. (3), Section 4 (html S4.E3); stripe case: 'where the sample circle covers a solid stripe, as in Figure 6b.'",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "R = SR - DR - 16 * MR",
+      "sourceQuote": "\\mathrm{R}=\\mathit{sum\\,response}-\\mathit{diff\\,response}-16\\times\\mathit{mean\\,response}",
+      "sourceLocator": "Eq. (4), Section 4 (html S4.E4)",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "The factor 16 zeros out the degenerate case where only I_n and I_{n+8} are bright - a narrow stripe - making R <= 0 there.",
+      "sourceQuote": "The factor of sixteen ensures a zero overall response in the",
+      "sourceLocator": "Section 4, after Eq. (4), p.5",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Border margin m = 5 (pixels at distance >= 5 from the border).",
+      "sourceQuote": "a ring of radius 5 pix",
+      "sourceLocator": "Section 3, p.3",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Positive threshold. Discard pixels with R(x, y) <= 0.",
+      "sourceQuote": "zero or negative intensity (since the response quantity is de",
+      "sourceLocator": "Section 5, Positive response threshold bullet, p.6",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Response connectivity. Discard isolated positive-response pixels; a true X-junction produces a connected cluster.",
+      "sourceQuote": "typically span a number of pixels; any totally isolated posi",
+      "sourceLocator": "Section 5, Response connectivity bullet, p.6",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Neighbourhood comparison. Suppress maxima whose magnitude is small relative to nearby maxima, using an application-specific threshold.",
+      "sourceQuote": "of maximal responses over a large area, those less than some",
+      "sourceLocator": "Section 5, Neighbourhood comparison bullet, p.6",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Subpixel localization, orientation recovery ... are standard extensions, not part of the base detector.",
+      "sourceQuote": "labelling are explained below, separately to the main detector, as",
+      "sourceLocator": "Section 6, p.6",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Rust chess_response: SR loop k in 0..4 over (s[k]+s[k+8])-(s[k+4]+s[k+12]); DR loop k in 0..8 over s[k]-s[k+8]; mu_n = sum/16; mu_l = 5-pixel cross /5; returns (sr - dr) - 16*|mu_n - mu_l|.",
+      "sourceQuote": "\\mathrm{R}=\\mathit{sum\\,response}-\\mathit{diff\\,response}-16\\times\\mathit{mean\\,response}",
+      "sourceLocator": "Eqs. (1)-(4), Section 4",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "on wide images the outer loop vectorizes cleanly over rows",
+      "sourceQuote": "well suited to further optimization using the Single Instruction,",
+      "sourceLocator": "Section 7.3, p.13",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Selective for chessboard-like X-junctions; not a general-purpose corner detector.",
+      "sourceQuote": "to exclusively respond to chess-board vertices, is presented.",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Ring radius is fixed to 5 pixels in the canonical design. For heavy blur ... the paper also defines a radius-10 ring with the same angular pattern.",
+      "sourceQuote": "The same angular spacing may be achieved with a radius 10 px",
+      "sourceLocator": "Section 3, p.3 (continues 'highly blurred images.')",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "M_n = (I_n + I_{n+8}) - (I_{n+4} + I_{n+12})",
+      "sourceQuote": "M_{n}=(I_{n}+I_{n+8})-(I_{n+4}+I_{n+12})",
+      "sourceLocator": "Section 6 (html S6.p2)",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "eight discrete directions",
+      "sourceQuote": "feature can be assigned one of eight orientations",
+      "sourceLocator": "Section 6, p.6",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "S. Bennett, J. Lasenby. ChESS - Quick and Robust Detection of Chess-board Features. arXiv 1301.5491, 2013.",
+      "sourceQuote": "arXiv:1301.5491v1 [cs.CV] 23 Jan 2013",
+      "sourceLocator": "p.1 header (title: 'Quick and Robust Detection of Chess-board Features')",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "E. Rosten, T. Drummond. Machine Learning for High-Speed Corner Detection. ECCV, 2006.",
+      "sourceQuote": "Computer Vision, volume 1 of ECCV 2006, pages 430–443, May",
+      "sourceLocator": "Bennett reference list, p.15",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "c003",
+      "claim": "The detector ... rejects generic corners",
+      "location": "# Goal",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": null,
+      "note": "The paper discusses rejection of edges (DR) and stripes (MR) but never analyses the response to a generic (L-type) corner.",
+      "proposedFix": "Drop 'generic corners' or restrict to 'straight edges and narrow stripes'.",
+      "resolution": null
+    },
+    {
+      "id": "c004",
+      "claim": "Sampling is done at fixed integer offsets - no interpolation; offset table Delta = [(0,-5),(2,-5),(3,-3),(5,-2),(5,0),(5,2),(3,3),(2,5),(0,5),(-2,5),(-3,3),(-5,2),(-5,0),(-5,-2),(-3,-3),(-2,-5)]",
+      "location": "# Algorithm, first display equation (also RING5 in # Implementation)",
+      "verdict": "unverifiable",
+      "sourceQuote": null,
+      "sourceLocator": "Figure 3, p.4",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": null,
+      "note": "The text never lists the offsets; the ring appears only graphically in Figure 3 (hatched pixels on an r=5 grid). The stated 21.8/23.2 degree spacings are consistent with these offsets, but the exact pixel set needs a high-resolution crop of Figure 3 to confirm.",
+      "proposedFix": "Confirm against a high-resolution render of Figure 3 or cite the reference implementation for the table.",
+      "resolution": null
+    },
+    {
+      "id": "c007",
+      "claim": "The offsets are the FAST-16 pattern scaled to radius 5.",
+      "location": "# Algorithm (also frontmatter sources.notes)",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": null,
+      "note": "Bennett only says PTAM uses the FAST sampling ring and that the ChESS r=5 circle 'is quite similar to that used in the PTAM code' (Section 3). Neither source states that the ChESS ring is the FAST-16 pattern scaled to radius 5; FAST 2006 does not give the radius-3 offsets in text.",
+      "proposedFix": "Say the ring is 'similar to the FAST/PTAM 16-sample circle' per Bennett Section 3, or drop the scaling claim.",
+      "resolution": null
+    },
+    {
+      "id": "c009",
+      "claim": "mu_l = 1/5 (I(x,y) + I(x-1,y) + I(x+1,y) + I(x,y-1) + I(x,y+1)) - the local mean averages the 5-pixel cross at the candidate.",
+      "location": "# Algorithm, local mean equation",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": "Section 4, p.5",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": null,
+      "note": "The paper says the local mean 'considers a few (say, for a radius 5 px circle, 5) pixels at the centre of the sampling circle'. The count of 5 is supported; the cross shape is not stated.",
+      "proposedFix": "State that the paper specifies 5 central pixels and that the plus-shaped cross is an implementation choice.",
+      "resolution": null
+    },
+    {
+      "id": "c020",
+      "claim": "Non-maximum suppression in a small neighborhood (typically 3x3 or 5x5), keep only local maxima of R.",
+      "location": "## Procedure step 3",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": "Section 5, p.6",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": null,
+      "note": "NMS itself is in the paper ('card non-maximal responses in a small area around each'), but the window sizes 3x3 / 5x5 are not stated.",
+      "proposedFix": "Drop 'typically 3x3 or 5x5' or mark it as an implementation choice.",
+      "resolution": null
+    },
+    {
+      "id": "c024",
+      "claim": "multiscale detection via a Gaussian pyramid [is a] standard extension",
+      "location": "## Procedure, closing paragraph",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": null,
+      "note": "No pyramid/multiscale extension is discussed; the paper mentions only a radius-10 ring and pre-blur.",
+      "proposedFix": "Remove or cite a source for the pyramid extension.",
+      "resolution": null
+    },
+    {
+      "id": "c027",
+      "claim": "Complexity: O(|Omega|) per scale - 16 ring reads, 5 cross reads, and a fixed number of integer additions per pixel. No trigonometry, no interpolation.",
+      "location": "# Remarks bullet 1",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": null,
+      "note": "Trivially true of a fixed per-pixel kernel, but no complexity statement in the sources (the paper gives only wall-clock timings, Table 1).",
+      "proposedFix": "Keep as derived, or cite Table 1 timings instead.",
+      "resolution": null
+    },
+    {
+      "id": "c030",
+      "claim": "[radius-10 ring] For ... low-resolution targets",
+      "location": "# Remarks bullet 3",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": "Section 3, p.3",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": null,
+      "note": "Paper motivates r=10 only for highly blurred images; it ties ring size to not 'constraining the minimum chess-board square size unduly', which argues against a larger ring on small (low-resolution) squares.",
+      "proposedFix": "Drop 'or low-resolution targets'.",
+      "resolution": null
+    },
+    {
+      "id": "c031",
+      "claim": "Orientation is ambiguous from ring samples alone",
+      "location": "# Remarks bullet 4",
+      "verdict": "mismatch",
+      "sourceQuote": "The sum response has a further use: by finding the rotation around",
+      "sourceLocator": "Section 6 (Orientation labelling), p.6",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true,
+      "note": "Page says orientation cannot be had from ring samples alone; the paper derives an orientation label (one of eight) from the same ring samples via M_n. Likely meant 'from R alone'.",
+      "proposedFix": "Say 'Orientation is not encoded in the scalar response R'.",
+      "resolution": null
+    },
+    {
+      "id": "c032",
+      "claim": "the response is symmetric under rotation by 90 deg",
+      "location": "# Remarks bullet 4",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": null,
+      "note": "Not stated. The paper says the intersection has 'rotational symmetry of order two'; 90-degree invariance of R follows algebraically from Eqs. (1)-(4) for a 90-degree-symmetric ring but is not claimed.",
+      "proposedFix": "Remove or present as a derivation.",
+      "resolution": null
+    },
+    {
+      "id": "c034",
+      "claim": "Orientation is recovered post-detection by maximizing the signed measure M_n over the eight discrete directions.",
+      "location": "# Remarks bullet 4",
+      "verdict": "mismatch",
+      "sourceQuote": "i=\\operatorname{arg\\,max}_{n}\\lvert AM_{n}\\rvert",
+      "sourceLocator": "Section 6, p.6 (with '3AM_{n}=M_{n-1}+M_{n}+M_{n+1},\\quad n\\in\\{0,1,2,3\\}')",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true,
+      "note": "Page: argmax of signed M_n over 8 directions. Paper: smooth M over neighbours (3AM_n = M_{n-1}+M_n+M_{n+1}, n in {0..3}, with sign flip on wrap), take argmax of |AM_n| over 4 indices, then use the sign of M_i to pick one of eight 22.5-degree bins. Post-detection placement matches.",
+      "proposedFix": "Describe: average adjacent M, take i = argmax_n |AM_n| over n in {0..3}, sign of M_i selects among 8 bins of 22.5 deg.",
+      "resolution": null
+    },
+    {
+      "id": "c036",
+      "claim": "Yang sub-pixel corner fit: fits an ideal blurred-corner C_s(u,v; mu, upsilon, alpha, beta, lambda, kappa, sigma) to raw patches with an integrated boxplot fit-quality self-check.",
+      "location": "# Remarks bullet 6",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": null,
+      "note": "Describes another method; nothing in the listed sources. The adjacent claim 'Sub-pixel refinement is not built into the detector' is consistent with the paper but see omission o002.",
+      "proposedFix": "Cite the Yang source or keep only the link.",
+      "resolution": null
+    },
+    {
+      "id": "c037",
+      "claim": "ROCHADE (Placht 2014) is a two-stage pipeline: centreline graph, saddle points, cone-filtered bivariate quadratic fit; subpixel 'high (exact for piecewise-step)'; heavy blur 'strong'.",
+      "location": "## When to choose ChESS over ROCHADE",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": null,
+      "note": "ROCHADE is not among the listed sources (later than both).",
+      "proposedFix": "Add ROCHADE's paper as a reference for this section.",
+      "resolution": null
+    },
+    {
+      "id": "c038",
+      "claim": "Extreme-pose regime: Mesa 91 / 103 vs OpenCV 8 / 103, section IV of paper",
+      "location": "## When to choose ChESS over ROCHADE, table",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": null,
+      "note": "Figures from the ROCHADE paper, not a listed source; neither figure concerns ChESS.",
+      "proposedFix": "Cite the ROCHADE paper as a source.",
+      "resolution": null
+    },
+    {
+      "id": "c039",
+      "claim": "a single-pass ring detector at video rates is ~10x faster than the ROCHADE pipeline",
+      "location": "## When to choose ChESS over ROCHADE",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": null,
+      "note": "No ChESS-vs-ROCHADE timing in any listed source.",
+      "proposedFix": "Remove the factor or cite a measured comparison.",
+      "resolution": null
+    },
+    {
+      "id": "c040",
+      "claim": "ChESS heavy-blur regime: degrades quickly; extreme-pose regime: degrades",
+      "location": "## When to choose ChESS over ROCHADE, table",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": null,
+      "note": "The paper says a distorted intersection is 'assigned a strength, albeit one lower than that if the candidate' were face-on (weak support for pose), and recommends an r=10 ring and pre-blur for blurred/noisy images; it does not claim rapid degradation under blur.",
+      "proposedFix": "Soften or cite a comparative evaluation.",
+      "resolution": null
+    },
+    {
+      "id": "c041",
+      "claim": "Pyramidal blur-aware X-corner (Abeles 2021) ... F1 = 0.97 vs ChESS's ~0.84 on the most blurred subset (Table III of paper)",
+      "location": "## When to choose ChESS over Pyramidal",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": null,
+      "note": "Abeles 2021 is not a listed source.",
+      "proposedFix": "Cite the Abeles paper as a source.",
+      "resolution": null
+    },
+    {
+      "id": "c042",
+      "claim": "the single-scale detector is ~log L times cheaper than running the same operator at L pyramid levels",
+      "location": "## When to choose ChESS over Pyramidal",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": null,
+      "note": "Unsourced, and doubtful as stated: with downsampled levels the total pyramid cost is bounded by a constant factor (about 4/3 for factor-2 levels), not log L.",
+      "proposedFix": "Remove or replace with a correct cost statement.",
+      "resolution": null
+    },
+    {
+      "id": "c043",
+      "claim": "Duda-Radon (Duda 2018): localised Radon transform along four angles via box filters on rotated images; rays of half-width m (typically 3-5 px); 0.0332 px indoor / 0.0459 px outdoor; sigma_b > 2 regime.",
+      "location": "## When to choose ChESS over Duda-Radon",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": null,
+      "note": "Duda 2018 is not a listed source.",
+      "proposedFix": "Cite the Duda paper as a source.",
+      "resolution": null
+    },
+    {
+      "id": "c044",
+      "claim": "ChESS: Noise robustness 'gradient-magnitude limited'; Subpixel 'not built in (paired with Hessian saddle)'",
+      "location": "## When to choose ChESS over Duda-Radon, table",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": null,
+      "note": "ChESS uses raw intensity sums, no gradient; the paper pairs it with 5x5 centre-of-mass refinement ('calization a centre of mass technique will give reasonable results,'), not a Hessian saddle.",
+      "proposedFix": "Replace with 'intensity differences, no smoothing (pre-blur recommended)' and 'not built in (paper uses 5x5 centre of mass)'.",
+      "resolution": null
+    },
+    {
+      "id": "c045",
+      "claim": "PuzzleBoard (Stelldinger 2024): Hessian saddle response; 501x501 grid; two de-Bruijn binary maps; ~5x5 corner window decodes absolute (u,v); majority voting tolerates up to 40% corrupted bits; binary circles at edge midpoints.",
+      "location": "## When to choose ChESS over PuzzleBoard",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": null,
+      "note": "Stelldinger 2024 is not a listed source.",
+      "proposedFix": "Cite the PuzzleBoard paper as a source.",
+      "resolution": null
+    },
+    {
+      "id": "c046",
+      "claim": "relations: compared_with rochade (confidence high)",
+      "location": "frontmatter relations[0]",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": null,
+      "note": "Neither listed source mentions ROCHADE (it is later). Peer relationship is plausible but rests only on the unsourced section.",
+      "proposedFix": "Support via ROCHADE paper as a reference.",
+      "resolution": null
+    },
+    {
+      "id": "c047",
+      "claim": "relations: compared_with pyramidal-blur-aware-xcorner (confidence high)",
+      "location": "frontmatter relations[1]",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": null,
+      "note": "Not in listed sources. The page itself describes Pyramidal as a ChESS-style operator applied over a pyramid, which may be extended_by rather than a peer compared_with; cannot be settled from these sources.",
+      "proposedFix": "Check the Abeles paper; consider extended_by.",
+      "resolution": null
+    },
+    {
+      "id": "c048",
+      "claim": "relations: compared_with puzzleboard (confidence high)",
+      "location": "frontmatter relations[2]",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": null,
+      "note": "Not in listed sources. The page frames PuzzleBoard as a target + absolute-position decoding system, a different problem from corner detection, so a peer compared_with at high confidence is questionable.",
+      "proposedFix": "Lower confidence with a caution, or drop if the problems are judged distinct.",
+      "resolution": null
+    },
+    {
+      "id": "c049",
+      "claim": "relations: compared_with duda-radon-corners (confidence high)",
+      "location": "frontmatter relations[3]",
+      "verdict": "not-in-source",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": null,
+      "note": "Neither listed source mentions Duda-Radon (later work).",
+      "proposedFix": "Support via the Duda paper as a reference.",
+      "resolution": null
+    },
+    {
+      "id": "c052",
+      "claim": "[Rosten 2006] - origin of the FAST-16 sampling pattern adopted for the ring.",
+      "location": "# References 2",
+      "verdict": "mismatch",
+      "sourceQuote": "The original detector [2,3] classifies p as a corner",
+      "sourceLocator": "Section 2.1, p.4-5",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true,
+      "note": "FAST 2006 uses 'a circle of sixteen pixels' but credits the original segment-test detector to earlier work [2,3]; Bennett cites both Rosten & Drummond 2005 and 2006 for the PTAM/FAST ring. 2006 is not the origin. 'Adopted for the ring' is also unsupported (see c007).",
+      "proposedFix": "Say 'describes the FAST 16-pixel sampling circle (introduced in Rosten & Drummond 2005)'.",
+      "resolution": null
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Pre-blur. The paper shows a 5x5 Gaussian pre-blur significantly improves noise resilience (about twice the noise variance tolerated) and improves real-data reconstructions. The page presents the raw detector only and calls ChESS weak under blur/noise in its comparison tables.",
+      "location": "# Algorithm / ## Procedure (optional pre-blur step) and the comparison tables",
+      "sourceQuote": "Blurring the input data significantly improves the new de",
+      "sourceLocator": "Section 7.1.2, p.8; also Section 7.3.1",
+      "sourceId": "bennett2013-chess",
+      "proposedFix": "Add an optional 5x5 Gaussian pre-blur step with the paper's finding.",
+      "resolution": null
+    },
+    {
+      "id": "o002",
+      "description": "The paper's own subpixel step: 5x5 centre of mass around the maximum, used in all accuracy experiments. The page says only 'not built in' and pairs ChESS with a Hessian saddle.",
+      "location": "# Remarks (sub-pixel bullet) and Duda-Radon table",
+      "sourceQuote": "calization a centre of mass technique will give reasonable results,",
+      "sourceLocator": "Section 5, p.6",
+      "sourceId": "bennett2013-chess",
+      "proposedFix": "Mention the 5x5 centre-of-mass refinement proposed in the paper.",
+      "resolution": null
+    },
+    {
+      "id": "o003",
+      "description": "The response has no contrast normalisation, so its magnitude scales with local contrast. The paper relies on the neighbourhood-comparison step to compensate, which makes absolute thresholds scene-dependent.",
+      "location": "## Procedure step 5",
+      "sourceQuote": "intensity/contrast normalization in the detector.",
+      "sourceLocator": "Section 5, Neighbourhood comparison bullet, p.6",
+      "sourceId": "bennett2013-chess",
+      "proposedFix": "Note that R is not contrast-normalised; thresholds are relative to the strongest responses.",
+      "resolution": null
+    }
+  ],
+  "runNote": "pilot 2026-12-12"
+}

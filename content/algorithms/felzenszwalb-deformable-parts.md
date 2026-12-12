@@ -138,7 +138,7 @@ fn root_score(root_resp: f32, dt_values: &[f32], bias: f32) -> f32 {
 /// Fills out[x] = max_dx [ resp[x + dx] − (lin · dx + quad · dx²) ] for each x,
 /// over all dx with x + dx inside the array.
 /// Apply twice (x then y) to realise the full 2-D maximisation in Eq. 8.
-/// Clarity only: the paper uses the linear-time generalised distance transform of Felzenszwalb–Huttenlocher [14], which gives the O(|R_{i,l}|) and O(nk) bounds above.
+/// Clarity only: the paper uses the linear-time generalised distance transform of Felzenszwalb and Huttenlocher (ref. [14] in the paper), which gives the O(|R_{i,l}|) and O(nk) bounds stated on this page.
 fn dt_1d(resp: &[f32], lin: f32, quad: f32, out: &mut [f32]) {
     let n = resp.len() as i32;
     for x in 0..n {

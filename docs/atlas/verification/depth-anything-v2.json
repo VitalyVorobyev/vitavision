@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "0a3d8cc584b5986ae4ac095ddf9de64f17715f7ab378c3b92a7e4ad9774385d3",
+  "pageHash": "34ff8b73a423677cc0fdbf354a8fd567626db38b1eb97c8fa08bb9e714bff748",
   "sources": [
     {
       "id": "yang2024-depth-anything-v2",
@@ -98,10 +98,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 36,
-    "derived": 2,
-    "mismatch": 10,
-    "not-in-source": 2,
+    "match": 49,
+    "derived": 3,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 1
   },
   "matches": [
@@ -110,6 +110,14 @@
       "claim": "summary: trains its teacher purely on synthetic images ... then distills to a student over 62M pseudo-labeled real images, sharpening detail over V1 while staying far faster than diffusion-based depth",
       "sourceQuote": "our models are significantly more efficient (more than 10× faster)",
       "sourceLocator": "Abstract; also §5.1 bullets and Table 7",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "params: \"ViT-S 25M / ViT-L 335M / ViT-G 1.3B (teacher; also a student)\"; Architecture: \"ViT-G (1.3B, the teacher; a ViT-G student is also released)\"; mermaid: \"ViT-S/B/L/G students\"",
+      "sourceQuote": "We will release four student models, based on DINOv2 small, base, large, and giant, respectively.",
+      "sourceLocator": "§5.1; Table 3 lists V2 ViT-G 97.4",
       "sourceId": "yang2024-depth-anything-v2",
       "quoteVerified": true
     },
@@ -130,6 +138,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c005",
+      "claim": "the base model's output is defined only up to an unknown per-image scale and shift in disparity",
+      "sourceQuote": "our models produce affine-invariant inverse depth",
+      "sourceLocator": "§5.2",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
       "id": "c007",
       "claim": "annotations carry systematic noise on transparent objects, repetitive textures, and dynamic regions, producing over-smoothed and imprecise predictions",
       "sourceQuote": "of depth sensors to accurately capture the depth of transparent objects (Figure 3a), the vulnerability",
@@ -142,6 +158,14 @@
       "claim": "training the teacher exclusively on 595K synthetic images where every thin structure, reflective mirror, and transparent vase is annotated precisely from the graphics renderer",
       "sourceQuote": "the actual depth of challenging transparent objects and reflective surfaces, e.g., the vase on the table",
       "sourceLocator": "§2 'Advantages of synthetic images'; §5.2 (595K)",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "pseudo-labels that are more fine-grained and complete than the manual labels of existing real datasets (Table 6, DIML)",
+      "sourceQuote": "Compared with manually annotated images, our auto-generated pseudo labels are much",
+      "sourceLocator": "§4; Table 6",
       "sourceId": "yang2024-depth-anything-v2",
       "quoteVerified": true
     },
@@ -183,6 +207,14 @@
       "sourceQuote": "Fusion modules (purple) progressively fuse and upsample the representations to generate a fine-grained",
       "sourceLocator": "DPT Figure 1 caption; V2 §7.1",
       "sourceId": "ranftl2021-dpt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "The decoder and encoder family are unchanged from V1; the gains come from the data recipe plus scaling the teacher to ViT-G.",
+      "sourceQuote": "replacing all labeled real images with synthetic images, 2) scaling up the capacity",
+      "sourceLocator": "Abstract; §8 ('we adopt both data-driven ... and model-driven (scaling up the teacher model) strategies')",
+      "sourceId": "yang2024-depth-anything-v2",
       "quoteVerified": true
     },
     {
@@ -282,6 +314,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c029",
+      "claim": "DA-2K: 1K high-resolution images (~1500×2000), 2K sparse relative-depth pixel-pair annotations",
+      "sourceQuote": "Finally, we annotate 1K images with 2K pixel pairs in total.",
+      "sourceLocator": "§6.2; §C.2 ('provide mostly 1500×2000 high-resolution images')",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
       "id": "c030",
       "claim": "eight scenario categories (Indoor, Outdoor, Non-real, Transparent/Reflective, Adverse style, Aerial, Underwater, Object)",
       "sourceQuote": "we first summarize eight important application scenarios of MDE (Figure 9b)",
@@ -322,6 +362,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c036",
+      "claim": "Identifies labeled real-image noise as the root cause of V1's over-smoothed predictions, not the discriminative architecture — and resolves it structurally by substituting synthetic labels for all real labels in the teacher stage.",
+      "sourceQuote": "modification is replacing all labeled real images with precise synthetic images.",
+      "sourceLocator": "§1 A1; Abstract (three practices incl. scaling up the teacher)",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
       "id": "c037",
       "claim": "Depth Anything V1 and MiDaS both train on real labeled images and inherit their systematic annotation failures.",
       "sourceQuote": "make similar mistakes (Figure 3d). For example, MiDaS and Depth Anything V1 obtain poor scores",
@@ -334,6 +382,14 @@
       "claim": "Table 6 shows pseudo-labels beat DIML manual annotations on every metric.",
       "sourceQuote": "Our produced pseudo labels are of much higher quality than the manual labels provided by DIML.",
       "sourceLocator": "§7.4, Table 6",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "BEiT-L, SAM-L, SynCLR-L, DINOv2-S/B/L all fail when trained purely on synthetic depth data; only DINOv2-G achieves satisfying transfer — Figure 5, §3",
+      "sourceQuote": "DINOv2-G achieves satisfying results. All other model serials, as well as smaller DINOv2 models,",
+      "sourceLocator": "§3, Figure 5",
       "sourceId": "yang2024-depth-anything-v2",
       "quoteVerified": true
     },
@@ -359,6 +415,38 @@
       "sourceQuote": "Depth Anything V2 Large 85.6",
       "sourceLocator": "§B.1, Table 8a",
       "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "absolute metric depth requires a separate fine-tuning step on domain-specific data (Hypersim / VKITTI2)",
+      "sourceQuote": "our powerful encoder on Hypersim [58] and Virtual KITTI [9] synthetic datasets, for indoor and",
+      "sourceLocator": "§7.3",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Sky and human-head depth are failure cases of the synthetic-only DINOv2-G teacher; pseudo-labeled real images are the paper's fix (Figure 6, §4). §D lists other limitations: training on 62M images is computationally heavy, and the synthetic sets are not diverse enough.",
+      "sourceQuote": "Figure 6: Failure cases of the most capable DINOv2-G model when purely trained on synthetic",
+      "sourceLocator": "§3 Figure 6; §4; §D",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Later generalised by Depth Anything 3, which follows DA2's teacher–student recipe with a new, larger synthetic-trained teacher and surpasses it on monocular depth benchmarks while extending to any-view geometry.",
+      "sourceQuote": "The synthetic datasets used in DA2 are relatively limited.",
+      "sourceLocator": "DA3 §4.1; Abstract; §3.3",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "relation generalized_by depth-anything-3 (confidence medium); caution: \"DA3 extends DA2's recipe to any-view geometry with a new larger synthetic teacher and surpasses it on monocular depth; DA2 remains a practical monocular baseline.\"",
+      "sourceQuote": "Moreover, it outperforms DA2 in monocular depth estimation.",
+      "sourceLocator": "DA3 Abstract; footnote 1 ('expanding from monocular to any-view inputs'); §4.1",
+      "sourceId": "lin2025-depth-anything-3",
       "quoteVerified": true
     },
     {
@@ -392,9 +480,34 @@
       "sourceLocator": "title page header",
       "sourceId": "oquab2023-dinov2",
       "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "On the conventional zero-shot benchmarks (KITTI, NYU-D, Sintel, ETH3D, DIODE) V2 is only comparable to V1, slightly worse on two datasets (§7.2, Table 2); its advantage shows on DA-2K and in qualitative detail.",
+      "sourceQuote": "We are slightly inferior to V1 in metrics on two of the datasets.",
+      "sourceLocator": "§7.2, Table 2",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "DA-2K figures are relative-order accuracy on 2K pixel pairs, selected partly by disagreement among four models, and do not replace dense benchmarks (§6.2).",
+      "sourceQuote": "Despite the advantages, we do not expect DA-2K to replace current benchmarks.",
+      "sourceLocator": "§6.2 'Position of DA-2K'; Figure 9a",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
     }
   ],
   "derived": [
+    {
+      "id": "c006",
+      "claim": "V1 trained on about 1.5M labeled images (about 1.07M of them real: DIML, HRWSI, MegaDepth) whose sensor, stereo, and SfM annotations carry noise",
+      "sourceQuote": "collect 1.5M labeled images from 6 public datasets. Details",
+      "sourceLocator": "V1 §3.1 and Table 1; V2 §2",
+      "sourceId": "yang2024-depth-anything",
+      "quoteVerified": true,
+      "note": "Fixed. V1 Table 1 gives DIML 927K + HRWSI 20K + MegaDepth 128K = 1,075K ≈ 1.07M real images. The other three sets (BlendedMVS, IRS, TartanAir) are the ones V2 Table 7 lists as precise synthetic."
+    },
     {
       "id": "c013",
       "claim": "518 = 37 × 14 patches, matching DINOv2's patch size",
@@ -416,90 +529,6 @@
   ],
   "findings": [
     {
-      "id": "c002",
-      "claim": "params: \"ViT-S 25M / ViT-L 335M / ViT-G 1.3B (teacher)\"; Architecture: \"ViT-G (1.3B, teacher only)\"; mermaid: \"ViT-S/B/L students\"",
-      "location": "frontmatter params; # Architecture, Family & shape; mermaid",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "We will release four student models, based on DINOv2 small, base, large, and giant, respectively.",
-      "sourceLocator": "§5.1; Table 3 lists V2 ViT-G 97.4",
-      "sourceId": "yang2024-depth-anything-v2",
-      "quoteVerified": true,
-      "note": "Parameter counts 25M / 335M / 1.3B match (Figure 1, §3), but ViT-G is not teacher-only: the paper trains and releases a ViT-G student as well (Table 3 reports ViT-G as a V2 model). The page's own Training step 3 says students are ViT-S/B/L/G, contradicting the Architecture line and the mermaid.",
-      "proposedFix": "Write \"ViT-G 1.3B (teacher; also a student)\" in params, drop \"teacher only\" in Architecture, and change the mermaid node to \"ViT-S/B/L/G students\".",
-      "resolution": null
-    },
-    {
-      "id": "c005",
-      "claim": "the base model guarantees only relative ordinal correctness per image",
-      "location": "# Motivation",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "our models produce affine-invariant inverse depth",
-      "sourceLocator": "§5.2",
-      "sourceId": "yang2024-depth-anything-v2",
-      "quoteVerified": true,
-      "note": "The paper's output is affine-invariant inverse depth (correct up to an unknown scale and shift), which is a stronger statement than ordinal correctness. The paper also claims no guarantee of any kind.",
-      "proposedFix": "Write \"the base model's output is defined only up to an unknown per-image scale and shift in disparity\".",
-      "resolution": null
-    },
-    {
-      "id": "c006",
-      "claim": "V1 trained on approximately 1.5M labeled real images whose sensor, stereo, and SfM annotations carry systematic noise",
-      "location": "# Motivation",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "collect 1.5M labeled images from 6 public datasets. Details",
-      "sourceLocator": "V1 §3.1 and Table 1; V2 §2",
-      "sourceId": "yang2024-depth-anything",
-      "quoteVerified": true,
-      "note": "1.5M is V1's total labeled set, and it includes BlendedMVS (115K), IRS (103K) and TartanAir (306K), about 524K images that V2 itself counts as precise synthetic data (V2 Table 7). The real labeled part of V1 (DIML 927K, HRWSI 20K, MegaDepth 128K) is about 1.07M. V2 §2 says only that V1 'amassed 1.5M ... labeled images'. The noise sources (sensor, stereo, SfM) match V2 §2 / Figure 3.",
-      "proposedFix": "Write \"V1 trained on about 1.5M labeled images (about 1.07M of them real: DIML, HRWSI, MegaDepth) whose sensor, stereo and SfM annotations carry noise\".",
-      "resolution": null
-    },
-    {
-      "id": "c009",
-      "claim": "pseudo-labels that are simultaneously more diverse and more accurate than any real-world annotation",
-      "location": "# Motivation, last sentence",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "yang2024-depth-anything-v2",
-      "quoteVerified": null,
-      "note": "The paper says its pseudo-labels are 'much more fine-grained and complete' than manually annotated images (§4, Figure 17) and beats manual labels on one dataset, DIML (Table 6). It does not claim superiority over any real-world annotation.",
-      "proposedFix": "Write \"pseudo-labels that are more fine-grained and complete than the manual labels of existing real datasets (Table 6, DIML)\".",
-      "resolution": null
-    },
-    {
-      "id": "c016",
-      "claim": "Architecture is identical to V1; all improvement over V1 comes from the data recipe.",
-      "location": "# Architecture, Blocks",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "replacing all labeled real images with synthetic images, 2) scaling up the capacity",
-      "sourceLocator": "Abstract; §8 ('we adopt both data-driven ... and model-driven (scaling up the teacher model) strategies')",
-      "sourceId": "yang2024-depth-anything-v2",
-      "quoteVerified": true,
-      "note": "The paper names three key practices, and one of them is scaling up the teacher to DINOv2-G. §8 calls this a model-driven strategy, distinct from the data-driven one, and §3 shows that only DINOv2-G achieves synthetic-to-real transfer. So the gain is not purely from data.",
-      "proposedFix": "Write \"The decoder and encoder family are unchanged from V1; the gains come from the data recipe plus scaling the teacher to ViT-G.\"",
-      "resolution": null
-    },
-    {
-      "id": "c029",
-      "claim": "DA-2K: 2K high-resolution images (~1500×2000), 2K sparse relative-depth pixel-pair annotations",
-      "location": "# Architecture, Evaluation — DA-2K benchmark",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "Finally, we annotate 1K images with 2K pixel pairs in total.",
-      "sourceLocator": "§6.2; §C.2 ('provide mostly 1500×2000 high-resolution images')",
-      "sourceId": "yang2024-depth-anything-v2",
-      "quoteVerified": true,
-      "note": "The page says 2K images. The paper says 1K images with 2K pixel pairs. The resolution (~1500×2000) and the 2K pairs match.",
-      "proposedFix": "Change \"2K high-resolution images\" to \"1K high-resolution images\".",
-      "resolution": null
-    },
-    {
       "id": "c035",
       "claim": "Official PyTorch release under Apache-2.0 code; ViT-S weights Apache-2.0, ViT-B/L/G weights CC-BY-NC-4.0 (implementations[] repo, commit a561b849, framework pytorch, license, weights_license)",
       "location": "frontmatter implementations[]; # Implementations; # Assessment, Limitations bullet 2",
@@ -512,113 +541,8 @@
       "note": "The paper gives only the project page URL and states no licence, framework or repository commit. No repo README is cached. The page itself says this split comes from the README.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c036",
-      "claim": "Identifies labeled real-image noise as the root cause of V1's over-smoothed predictions, not the architecture or model scale — and resolves it structurally by substituting synthetic labels for all real labels in the teacher stage.",
-      "location": "# Assessment, Novelty bullet 1",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "modification is replacing all labeled real images with precise synthetic images.",
-      "sourceLocator": "§1 A1; Abstract (three practices incl. scaling up the teacher)",
-      "sourceId": "yang2024-depth-anything-v2",
-      "quoteVerified": true,
-      "note": "The paper does treat label noise as the main cause of coarse depth, and it rules out discriminative modelling as the cause (Q1/A1). It does not rule out model scale. Scaling the teacher is one of its three key practices, and §3 shows that synthetic-only training works only with DINOv2-G.",
-      "proposedFix": "Drop \"or model scale\": write \"not the discriminative architecture\".",
-      "resolution": null
-    },
-    {
-      "id": "c039",
-      "claim": "BEiT-L, SAM-L, SynCLR-L, DINOv2-S/B/L all fail when trained purely on synthetic depth data; only DINOv2-G achieves satisfying transfer — Table 13",
-      "location": "# Assessment, Novelty bullet 3",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "at the ViT-large scale, we find DINOv2 serial [50, 16] is remarkably superior to all other",
-      "sourceLocator": "§B.6, Table 13; §3, Figure 5",
-      "sourceId": "yang2024-depth-anything-v2",
-      "quoteVerified": true,
-      "note": "The 'only DINOv2-G is satisfying' verdict is qualitative and comes from Figure 5 (§3). Table 13 contains no DINOv2-S/B rows. It shows DINOv2-L as strong (e.g. NYU δ1 0.976 vs G 0.979) rather than failing, and it shows DINOv2-G Reg as inferior.",
-      "proposedFix": "Cite Figure 5 (§3) for the qualitative 'only DINOv2-G' result. If Table 13 is kept, say it shows DINOv2-L/G clearly ahead of BEiT-L, SAM-L and SynCLR-L.",
-      "resolution": null
-    },
-    {
-      "id": "c044",
-      "claim": "absolute metric depth requires a separate fine-tuning step on domain-specific data (Hypersim / VKITTI2), inheriting synthetic biases",
-      "location": "# Assessment, Limitations bullet 1",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "yang2024-depth-anything-v2",
-      "quoteVerified": null,
-      "note": "The fine-tuning on Hypersim / Virtual KITTI matches §7.3. The paper never says these metric models inherit synthetic biases. It also fine-tunes in-domain on NYU-D and KITTI (Table 4).",
-      "proposedFix": "Drop \"inheriting synthetic biases\", or cite a source.",
-      "resolution": null
-    },
-    {
-      "id": "c045",
-      "claim": "Sky and human-head depth remain occasional failure cases even after pseudo-labeling; these scene patterns are absent from the synthetic training distribution and not fully covered by the 62M real images (§D).",
-      "location": "# Assessment, Limitations bullet 3",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "Figure 6: Failure cases of the most capable DINOv2-G model when purely trained on synthetic",
-      "sourceLocator": "§3, Figure 6; §4; §D",
-      "sourceId": "yang2024-depth-anything-v2",
-      "quoteVerified": true,
-      "note": "In the paper, the sky and head failures belong to the synthetic-only DINOv2-G (Figure 6). Figure 6's '+ unlabeled real images' panel and §4 present pseudo-labeled real images as the fix. §D lists different limitations: the heavy compute of the 62M images and insufficiently diverse synthetic sets. The paper never says these failures persist after pseudo-labeling.",
-      "proposedFix": "Replace with the §D limitations: training on 62M images is computationally heavy, and the synthetic teacher sets are not diverse enough. Alternatively, attribute the sky/head failures to the synthetic-only teacher, which pseudo-labeled real data mitigates.",
-      "resolution": null
-    },
-    {
-      "id": "c046",
-      "claim": "Later generalised by Depth Anything 3, which uses DA2 as its distillation teacher and surpasses it on monocular depth benchmarks while extending to any-view geometry.",
-      "location": "# Assessment, Limitations bullet 4",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "We term this model Depth-Anything-3-Teacher, trained on",
-      "sourceLocator": "DA3 §3.3, §4.1",
-      "sourceId": "lin2025-depth-anything-3",
-      "quoteVerified": true,
-      "note": "DA3 trains its own new teacher on a much larger synthetic corpus ('Building upon Depth Anything 2 ... we extend'; 'The synthetic datasets used in DA2 are relatively limited'). DA2 is not DA3's distillation teacher. The other parts match: DA3 outperforms DA2 on monocular depth (Abstract, Tab. 4) and expands from monocular to any-view inputs.",
-      "proposedFix": "Write \"which follows DA2's teacher–student recipe with a new, larger synthetic-trained teacher\" in place of \"uses DA2 as its distillation teacher\".",
-      "resolution": null
-    },
-    {
-      "id": "c047",
-      "claim": "relation generalized_by depth-anything-3 (confidence high); caution: \"DA3 generalizes DA2 to any-view geometry and surpasses it on monocular depth; DA2 is also DA3's distillation teacher.\"",
-      "location": "frontmatter relations[0]",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "Moreover, it outperforms DA2 in monocular depth estimation.",
-      "sourceLocator": "DA3 Abstract; footnote 1 ('expanding from monocular to any-view inputs'); §4.1",
-      "sourceId": "lin2025-depth-anything-3",
-      "quoteVerified": true,
-      "note": "Direction and type are supported: DA3 extends the series from monocular to any-view input and outperforms DA2 on monocular depth. Two problems remain. (1) The caution's 'DA2 is also DA3's distillation teacher' is false: DA3 trains a new Depth-Anything-3-Teacher. (2) Under Atlas Rule A, confidence high is the strong form and requires DA2 to carry quality: historical. DA2 is not historical and keeps practical relevance (smaller models, disparity output), so the weaker form, confidence medium, applies.",
-      "proposedFix": "Keep type generalized_by and set confidence: medium. Use the caution: \"DA3 extends DA2's recipe to any-view geometry with a new larger synthetic teacher and surpasses it on monocular depth; DA2 remains a practical monocular baseline.\"",
-      "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "On the standard zero-shot benchmarks (KITTI, NYU-D, Sintel, ETH3D, DIODE), V2 is only comparable to V1 and slightly worse on two datasets. All of the page's quantitative strengths come from DA-2K, the authors' own benchmark, so a reader may assume V2 beats V1 across the board.",
-      "location": "# Assessment, Strengths",
-      "sourceQuote": "We are slightly inferior to V1 in metrics on two of the datasets.",
-      "sourceLocator": "§7.2, Table 2",
-      "sourceId": "yang2024-depth-anything-v2",
-      "proposedFix": "Add a Limitations bullet: on conventional benchmarks V2 is comparable to V1, not better (Table 2); its advantage shows on DA-2K and in qualitative detail.",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "DA-2K accuracy is sparse pairwise ordering accuracy, not dense depth accuracy. V2 itself is one of the four models whose disagreement selects the pairs. The authors state that DA-2K does not replace dense benchmarks.",
-      "location": "# Architecture, Evaluation — DA-2K benchmark; # Assessment, Strengths bullet 1",
-      "sourceQuote": "Accurate sparse depth is still far from the precise dense depth required for scene reconstruction.",
-      "sourceLocator": "§6.2 'Position of DA-2K'",
-      "sourceId": "yang2024-depth-anything-v2",
-      "proposedFix": "State that the DA-2K figures are relative-order accuracy on 2K point pairs, selected partly by disagreement among four models that include V2.",
-      "resolution": null
-    }
-  ],
-  "runNote": "Batch 8 first pass"
+  "omissions": [],
+  "runNote": "Batch 8: first pass, two fix rounds, final check"
 }

@@ -51,7 +51,7 @@ $$L(\{p_i\}, \{t_i\}) = \frac{1}{N_\text{cls}} \sum_i L_\text{cls}(p_i, p_i^*) +
 # Failure regime
 
 - **Small objects**: the backbone stride of 16 pixels for both ZF and VGG-16 is noted by the paper (accuracy may improve with a smaller stride, §3.3). The COCO experiment adds a $64^2$ anchor scale specifically to address this (§4.2).
-- **Extreme aspect ratios**: the three aspect ratios $\{2{:}1, 1{:}1, 1{:}2\}$ are the default; mAP drops 3–4% with a single anchor per position (1 scale, 1 ratio; ~0.1% for 1 ratio with 3 scales, Table VIII).
+- **Anchor configuration**: the three aspect ratios $\{2{:}1, 1{:}1, 1{:}2\}$ are the default; mAP drops 3–4% with a single anchor per position (1 scale, 1 ratio; ~0.1% for 1 ratio with 3 scales, Table VIII).
 - **Crowded instances**: NMS at IoU 0.7 fuses overlapping proposals; the Fast R-CNN head further applies detection NMS. Dense scenes with heavily overlapping same-class objects (typical in pedestrian datasets) generate systematically suppressed detections.
 - **Domain shift**: the backbone conv features are tuned for natural ImageNet textures. Aerial, medical, or infrared imagery with different texture statistics degrades proposal recall substantially without domain-specific fine-tuning.
 - **Slow convergence and sensitivity to training schedule**: alternating 4-step training is empirically stable but slow (RPN training: 60k + 20k mini-batches on PASCAL VOC, §3.1.3). Approximate joint training reduces time by 25–50% but the solver ignores gradients w.r.t. proposal box coordinates yet produces close results (§3.2).

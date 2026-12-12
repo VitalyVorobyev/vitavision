@@ -116,7 +116,7 @@ Official PyTorch release under Apache-2.0 code and Apache-2.0 model weights.
 **Limitations.**
 
 - The base model produces relative depth only — no absolute scale without metric fine-tuning; zero-shot metric errors on SUN RGB-D (AbsRel 0.500) and DIODE Outdoor (AbsRel 0.794) are large (Table 5).
-- Extended by [Depth Anything V2](/atlas/depth-anything-v2) (same authors), which keeps the teacher-to-student pseudo-labeling engine but trains a larger DINOv2-G teacher on synthetic labels only and trains the students solely on pseudo-labeled real images; V2 reports finer and more robust predictions than V1.
+- Extended by [Depth Anything V2](/atlas/depth-anything-v2) (same core authors), which keeps the teacher-to-student pseudo-labeling engine but trains a larger DINOv2-G teacher on synthetic labels only and trains the students solely on pseudo-labeled real images; V2 reports finer and more robust predictions than V1.
 - ViT-S at 24.8M parameters is the smallest model (Table 2 caption).
 
 # References

@@ -45,7 +45,7 @@ The combined system can process a 384 × 288 image in approximately 0.067 second
 
 - **Variance normalisation.** The paper normalises pixel values in each sub-window by the standard deviation: $\sigma = \sqrt{\mu_2 - \mu^2}$, where $\mu_2$ is the mean of squared pixel values and $\mu$ is the mean. Both $\mu$ and $\mu_2$ are computed with integral images (requiring a second integral image over squared pixels). Division by $\sigma$ is unstable when $\sigma \approx 0$; the paper does not discuss this case; skipping such sub-windows is an implementation convention.
 - **Integral image overflow.** The prefix sum accumulates over all pixels above-left. For a 384 × 288 8-bit image the maximum pixel sum is $384 \times 288 \times 255 \approx 28 \times 10^6$, comfortably within a 32-bit integer. For large high-bit-depth images, 64-bit accumulators may be needed.
-- **Scale-step choice.** Results in the paper use a scale factor of 1.25 between successive detector sizes. A step of 1.5 is also tested and described as yielding "significant speedup with only a slight decrease in accuracy" (Section 5, "Scanning the Detector").
+- **Scale-step choice.** Results in the paper use a scale factor of 1.25 between successive detector sizes. A location step Δ = 1.5 (not a scale step) is also tested and described as yielding "significant speedup with only a slight decrease in accuracy" (Section 5, "Scanning the Detector").
 - **Location-shift step.** The sub-window is shifted by $\mathrm{round}(s \cdot p)$ pixels at scale $s$, where $p$ is a step parameter. The paper evaluates at $p = 1.0$; larger $p$ trades recall for speed.
 
 # Applicability

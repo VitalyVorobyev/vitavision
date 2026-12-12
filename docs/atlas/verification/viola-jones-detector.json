@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "a6df804bb02a09003cab7729a49ca25e07a41f4d1c8e8fe3f3528fc131c472fd",
+  "pageHash": "2c52f2ec9cb5f0ecced450e60af1effa34db57b3d8fd6ad700e5cdec2d0c5ebf",
   "sources": [
     {
       "id": "viola2001-detector",
@@ -43,10 +43,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 25,
-    "derived": 4,
-    "mismatch": 11,
-    "not-in-source": 5,
+    "match": 37,
+    "derived": 7,
+    "mismatch": 0,
+    "not-in-source": 2,
     "unverifiable": 0
   },
   "matches": [
@@ -67,10 +67,34 @@
       "quoteVerified": true
     },
     {
+      "id": "c003",
+      "claim": "Let $s(x, y)$ denote the cumulative sum of column $x$ up to row $y$ (the paper's \"cumulative row sum\").",
+      "sourceQuote": "is the cumulative row sum,",
+      "sourceLocator": "Section 2.1, p. 3",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Procedure step 1: 'using the single-pass recurrence over s and ii'; Implementation: 'The single-pass integral-image build'",
+      "sourceQuote": "one pass over the original image.",
+      "sourceLocator": "Section 2.1, p. 3",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true
+    },
+    {
       "id": "c007",
       "claim": "Two-rectangle: difference of pixel sums in two horizontally or vertically adjacent same-size rectangles.",
       "sourceQuote": "have the same size and shape and are horizontally or",
       "sourceLocator": "Section 2, p. 2",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Three-rectangle: sum within the centre rectangle minus the sum within the two outer rectangles, arranged horizontally or vertically.",
+      "sourceQuote": "computes the sum within two outside rectangles subtracted",
+      "sourceLocator": "Section 2, p. 2 ('...subtracted from the sum in a center rectangle')",
       "sourceId": "viola2001-detector",
       "quoteVerified": true
     },
@@ -131,6 +155,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c016",
+      "claim": "H(x) = 1 if sum_t alpha_t h_t(x) >= 1/2 sum_t alpha_t, 0 otherwise; positive when H(x) = 1",
+      "sourceQuote": "The final strong classifier is:",
+      "sourceLocator": "Table 1, p. 4 (PDF p. 4)",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true
+    },
+    {
       "id": "c017",
       "claim": "The cascade is a sequence of K strong classifiers, each trained to meet a per-stage minimum detection rate d_i and maximum false-positive rate f_i; stages built greedily by adding weak classifiers until the targets are met",
       "sourceQuote": "Each stage is trained by adding features until the",
@@ -171,6 +203,22 @@
       "quoteVerified": true
     },
     {
+      "id": "c023",
+      "claim": "As an illustration, a two-feature strong classifier with a lowered threshold detects 100% of faces at a 40% false-positive rate on a validation set (Section 4); the trained cascade's first layer uses a single feature.",
+      "sourceQuote": "tect 100% of the faces with a false positive rate of 40%.",
+      "sourceLocator": "Section 4, p. 5 (illustration); Section 5, p. 6 (first layer: 1 feature)",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "the vast majority of sub-windows are discarded by the first one or two stages, for an average of about 10 feature evaluations per sub-window",
+      "sourceQuote": "are rejected by the first or second layer in the cascade. On",
+      "sourceLocator": "Section 5, p. 6",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true
+    },
+    {
       "id": "c025",
       "claim": "Summary: rejects most background regions after evaluating ~10 features per sub-window; Remarks: on the MIT+CMU test set (507 labelled faces, 75,081,800 sub-windows), an average of 10 features out of 6,061 are evaluated per sub-window",
       "sourceQuote": "features out of a total of 6061 are evaluated per sub-window.",
@@ -187,10 +235,26 @@
       "quoteVerified": true
     },
     {
+      "id": "c027",
+      "claim": "Positive training set is 4,916 hand-labelled faces plus their vertical mirror images (9,832 positives)",
+      "sourceQuote": "training faces (plus their vertical mirror images for a total",
+      "sourceLocator": "Section 5, p. 6",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true
+    },
+    {
       "id": "c028",
       "claim": "Detect a trained single object class, demonstrated on frontal, roughly upright faces, in a grayscale image",
       "sourceQuote": "A 38 layer cascaded classifier was trained to detect frontal",
       "sourceLocator": "Section 5, p. 6 ('frontal upright faces'); grey scale: Section 1, p. 1",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "The paper does not address profile or rotated faces.",
+      "sourceQuote": "A 38 layer cascaded classifier was trained to detect frontal",
+      "sourceLocator": "Section 5, p. 6",
       "sourceId": "viola2001-detector",
       "quoteVerified": true
     },
@@ -211,8 +275,16 @@
       "quoteVerified": true
     },
     {
+      "id": "c032",
+      "claim": "For each sub-window position (x, y) with stride round(s * p)",
+      "sourceQuote": "is the rounding operation.",
+      "sourceLocator": "Section 5, Scanning the Detector, p. 7 (PDF: 'shifted by [s Delta], where [] is the rounding operation')",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true
+    },
+    {
       "id": "c035",
-      "claim": "Evaluate H_1 on the normalised sub-window (normalisation by sigma before feature evaluation)",
+      "claim": "Evaluate H_1 on the normalised sub-window; reject and advance to the next position if H_1(x) = 0",
       "sourceQuote": "achieved by post-multiplying the feature values rather than",
       "sourceLocator": "Section 5, Image Processing, p. 6",
       "sourceId": "viola2001-detector",
@@ -228,7 +300,7 @@
     },
     {
       "id": "c040",
-      "claim": "Python eval_weak_classifier: h = 1 if p*f < p*theta else 0; returns alpha*h",
+      "claim": "Python eval_weak_classifier(ii, x_off, y_off, feature, alpha, sigma): h = 1 if p*f < p*theta else 0; returns alpha*h",
       "sourceQuote": "a parity indicating the direction of the inequality sign:",
       "sourceLocator": "Section 3, p. 3",
       "sourceId": "viola2001-detector",
@@ -243,11 +315,35 @@
       "quoteVerified": true
     },
     {
+      "id": "c043",
+      "claim": "HOG + linear SVM (Dalal & Triggs, CVPR 2005) outperforms Haar-wavelet SVM detectors (an extended version of the MIT wavelet set) by at least an order of magnitude in FPPW on INRIA; Dalal & Triggs do not test a Viola-Jones cascade.",
+      "sourceQuote": "set and at least an order of magnitude reduction in FPPW",
+      "sourceLocator": "dalal2005-hog Section 5, p. 2",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
       "id": "c044",
       "claim": "Faster R-CNN detects 20-80 general categories at 5-17 fps on GPU",
       "sourceQuote": "a frame rate of 5fps (including all steps) on a GPU,",
       "sourceLocator": "ren2015-faster Section 1 and Table 5 (17 fps with ZF); VOC 20 categories, COCO 80 categories (Section 4.2)",
       "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "The later learned paradigm for general-purpose detection is Faster R-CNN ... Viola-Jones is single-class real-time CPU detection on grayscale images; Faster R-CNN is multi-class GPU detection, so it is not a drop-in substitute.",
+      "sourceQuote": "a frame rate of 5fps (including all steps) on a GPU,",
+      "sourceLocator": "ren2015-faster Section 1",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Each stage H_i uses a stage-specific threshold, lowered from (1/2) sum_t alpha_t so that the stage detects almost all positives (Section 4).",
+      "sourceQuote": "sifiers using AdaBoost and then adjusting the threshold to",
+      "sourceLocator": "Section 4, p. 4",
+      "sourceId": "viola2001-detector",
       "quoteVerified": true
     }
   ],
@@ -271,6 +367,15 @@
       "note": "Source (PDF p. 6) prints sigma^2 = m^2 - (1/N) sum x^2, which is sign-reversed (would be <= 0); the page's sigma = sqrt(mu_2 - mu^2) is the correct variance identity. Two integral images (pixels and squared pixels) match the source. Derivation correct."
     },
     {
+      "id": "c019",
+      "claim": "D = prod_i d_i, F = prod_i f_i, labelled 'a consequence of the cascade structure, not a formula stated in the paper' (page) / 'as a consequence of the cascade structure' (notes)",
+      "sourceQuote": "A negative outcome at any point leads to the immediate",
+      "sourceLocator": "Section 4, p. 4",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true,
+      "note": "A sub-window is accepted only if every stage accepts it, so with d_i and f_i defined as the rates on sub-windows that reach stage i, the overall rates are the products. Correct. The '(Section 4)' attribution has been removed from notes."
+    },
+    {
       "id": "c037",
       "claim": "The integral image is built in a single pass; each entry requires two additions.",
       "sourceQuote": "one pass over the original image.",
@@ -287,152 +392,30 @@
       "sourceId": "viola2001-detector",
       "quoteVerified": true,
       "note": "Simulated (rustc): a 4x3 image 1..12 gives [1,3,6,10,6,14,24,36,15,33,54,78], the correct inclusive integral image. But the code uses the transposed recurrence ii(x,y) = ii(x,y-1) + rowprefix(x,y), not the page's Eq. s(x,y)=s(x,y-1)+i, ii(x,y)=ii(x-1,y)+s; the variable named col_sum is a running row sum. Output correct, recurrence differs from the displayed equations."
+    },
+    {
+      "id": "c039",
+      "claim": "Rust rect_sum returns (a + d) - (b + c) on u64",
+      "sourceQuote": "computed in four array references (see Figure 2)",
+      "sourceLocator": "Section 2.1, Figure 2, p. 3",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true,
+      "note": "Fixed. a + d - b - c is the inclusive rectangle sum (>= 0), so (a + d) >= (b + c) and the subtraction cannot underflow; it matches Figure 2's 4 + 1 - (2 + 3). Re-simulated with rustc: the former panic case (2x2 [10,0;0,0], rect (1,1)-(1,1)) returns 0, and all 420 rectangles of a random 7x5 image match brute-force sums."
+    },
+    {
+      "id": "c041",
+      "claim": "Python snippet: f_val = (rsum(rect_A) - rsum(rect_B)) / sigma, commented 'post-multiply by 1/sigma: variance normalisation (Section 5)'",
+      "sourceQuote": "Normalization is therefore necessary during",
+      "sourceLocator": "Section 5, Image Processing, p. 6",
+      "sourceId": "viola2001-detector",
+      "quoteVerified": true,
+      "note": "Fixed. Simulated on a random 30x30 image at offsets (0,0) and (3,4): f_val equals the feature computed on the explicitly normalised window (x - mu)/sigma, and h flips exactly at theta = that value. Exact because the two rectangles have equal area (source: same size and shape), so the mean term cancels. A three-rectangle feature with unequal centre/outer areas would also need a mean correction. Section 5 attribution correct."
     }
   ],
   "findings": [
     {
-      "id": "c003",
-      "claim": "Let $s(x, y)$ denote the column prefix sum at $(x, y)$.",
-      "location": "Algorithm, notation list",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "is the cumulative row sum,",
-      "sourceLocator": "Section 2.1, p. 3",
-      "sourceId": "viola2001-detector",
-      "quoteVerified": true,
-      "note": "Page calls s the 'column prefix sum'; the paper calls it the 'cumulative row sum'. Mathematically s(x,y)=s(x,y-1)+i(x,y) accumulates down column x, so the page's wording describes the recurrence correctly, but it contradicts the source's term. Terminology only.",
-      "proposedFix": "Write 'cumulative sum of column x up to row y (the paper's \"cumulative row sum\")'.",
-      "resolution": null
-    },
-    {
-      "id": "c005",
-      "claim": "Compute the integral image $ii$ from $I$ using the two-pass recurrence over $s$ and $ii$ / 'The two-pass integral-image build'",
-      "location": "Procedure step 1; Implementation intro sentence",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "one pass over the original image.",
-      "sourceLocator": "Section 2.1, p. 3",
-      "sourceId": "viola2001-detector",
-      "quoteVerified": true,
-      "note": "Page calls the build 'two-pass' in the Procedure and Implementation, while the paper (and the page's own definition and Remarks) say it is a single pass; the Rust code is also a single raster pass.",
-      "proposedFix": "Replace 'two-pass' with 'single-pass' (a pair of recurrences evaluated in one pass).",
-      "resolution": null
-    },
-    {
-      "id": "c008",
-      "claim": "Three-rectangle: sum of the two outer rectangles minus the centre rectangle",
-      "location": "Algorithm > Rectangle features",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "computes the sum within two outside rectangles subtracted",
-      "sourceLocator": "Section 2, p. 2 ('...subtracted from the sum in a center rectangle')",
-      "sourceId": "viola2001-detector",
-      "quoteVerified": true,
-      "note": "Source: centre minus the two outer rectangles; page: outer minus centre. Sign is reversed (absorbed by the polarity p_j in practice, but the definition contradicts the source).",
-      "proposedFix": "Three-rectangle: sum in the centre rectangle minus the sum within the two outer rectangles.",
-      "resolution": null
-    },
-    {
-      "id": "c016",
-      "claim": "H(x) = sign( sum_t alpha_t h_t(x) - 1/2 sum_t alpha_t ); positive when H(x) = +1",
-      "location": "Algorithm > AdaBoost strong classifier definition",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "The final strong classifier is:",
-      "sourceLocator": "Table 1, p. 4 (PDF p. 4)",
-      "sourceId": "viola2001-detector",
-      "quoteVerified": true,
-      "note": "Source: h(x) = 1 if sum alpha_t h_t(x) >= 1/2 sum alpha_t, 0 otherwise (output {0,1}, ties positive). Page uses sign(.) with output {-1,+1}; at equality sign(0) = 0, which is neither class, whereas the source accepts. Equivalent except for the tie and output coding.",
-      "proposedFix": "Write H(x) = 1 if sum_t alpha_t h_t(x) >= (1/2) sum_t alpha_t, else 0 (Table 1), and use H = 1 / H = 0 in the Procedure.",
-      "resolution": null
-    },
-    {
-      "id": "c019",
-      "claim": "D = prod_i d_i, F = prod_i f_i (attributed to Section 4 in frontmatter notes)",
-      "location": "Algorithm > Attentional cascade definition; frontmatter notes",
-      "verdict": "not-in-source",
-      "category": "equation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "viola2001-detector",
-      "quoteVerified": null,
-      "note": "The cached CVPR 2001 paper has no D/F product formulas or d_i/f_i notation (Section 4.1 only says stage targets are set and stages added until an overall target is met). The products are true for a cascade (and appear in the later IJCV version), but no listed source states them; the notes' '(Section 4)' attribution is unsupported.",
-      "proposedFix": "Present D = prod d_i, F = prod f_i as a consequence of the cascade structure (derived), and drop the '(Section 4)' attribution in notes, or cite the IJCV 2004 paper if it is registered.",
-      "resolution": null
-    },
-    {
-      "id": "c023",
-      "claim": "The first stage (a single two-feature strong classifier) achieves approximately 100% detection rate at approximately 40% false-positive rate.",
-      "location": "Algorithm > Attentional cascade, last sentence",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "tector is 1, 10, 25, 25 and 50 features respectively. The",
-      "sourceLocator": "Section 4, p. 5 vs Section 5, p. 6",
-      "sourceId": "viola2001-detector",
-      "quoteVerified": true,
-      "note": "The 100%/40% two-feature classifier is an illustrative example in Section 4 ('an excellent first stage classifier can be constructed from a two-feature strong classifier ... detect 100% of the faces with a false positive rate of 40%'). The trained 38-layer cascade's first layer has 1 feature (Section 5), so calling it 'The first stage' of the trained cascade contradicts the source and the page's own '1, 10, 25, ...' list in the preceding sentence.",
-      "proposedFix": "Rephrase: 'As an illustration, a two-feature strong classifier with a lowered threshold detects 100% of faces at a 40% false-positive rate on a validation set (Section 4); the trained cascade's first layer uses a single feature.'",
-      "resolution": null
-    },
-    {
-      "id": "c024",
-      "claim": "the vast majority of sub-windows are discarded after examining fewer than ten features",
-      "location": "Goal, last sentence",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "detected using an average of 10 feature evaluations per sub-",
-      "sourceLocator": "Section 4.2, p. 5; Section 5, p. 6",
-      "sourceId": "viola2001-detector",
-      "quoteVerified": true,
-      "note": "Source states an average of 10 feature evaluations per sub-window and that a large majority are rejected by the first or second layer (1 + 10 = 11 features). 'Fewer than ten' is not what the source says.",
-      "proposedFix": "'... discarded by the first one or two stages, for an average of about 10 feature evaluations per sub-window.'",
-      "resolution": null
-    },
-    {
-      "id": "c027",
-      "claim": "Trained on 4,916 hand-labelled faces / 'The training set consists of 4,916 labelled positive examples'",
-      "location": "frontmatter notes; Remarks bullet 5",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "training faces (plus their vertical mirror images for a total",
-      "sourceLocator": "Section 5, p. 6",
-      "sourceId": "viola2001-detector",
-      "quoteVerified": true,
-      "note": "4,916 hand-labelled faces is correct, but each stage was trained on those plus their mirror images, 9,832 positive examples; 'the training set consists of 4,916 positive examples' understates it.",
-      "proposedFix": "'4,916 hand-labelled faces plus their vertical mirror images (9,832 positives)'.",
-      "resolution": null
-    },
-    {
-      "id": "c029",
-      "claim": "Profile or strongly rotated instances are not detected.",
-      "location": "Remarks bullet 4",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "viola2001-detector",
-      "quoteVerified": null,
-      "note": "The paper trains on frontal upright faces but never tests or states performance on profile/rotated faces (its Conclusions even describe the test set as covering a wide range of pose). A plausible inference, not a sourced claim.",
-      "proposedFix": "Soften to 'trained only on frontal upright faces; the paper does not address profile or rotated faces.'",
-      "resolution": null
-    },
-    {
-      "id": "c032",
-      "claim": "For each sub-window position (x, y) with stride floor(s * p)",
-      "location": "Procedure step 3.1",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "is the rounding operation.",
-      "sourceLocator": "Section 5, Scanning the Detector, p. 7 (PDF: 'shifted by [s Delta], where [] is the rounding operation')",
-      "sourceId": "viola2001-detector",
-      "quoteVerified": true,
-      "note": "Source shifts by round(s*Delta); page uses floor. E.g. s = 1.25^3 = 1.95, Delta = 1: source stride 2, page stride 1.",
-      "proposedFix": "stride [s * p] (rounded to the nearest integer).",
-      "resolution": null
-    },
-    {
       "id": "c033",
-      "claim": "until the scaled sub-window exceeds the image dimensions",
+      "claim": "until the scaled sub-window exceeds the image dimensions (implementation convention)",
       "location": "Procedure step 3",
       "verdict": "not-in-source",
       "category": "implementation-detail",
@@ -440,92 +423,25 @@
       "sourceLocator": null,
       "sourceId": "viola2001-detector",
       "quoteVerified": null,
-      "note": "The stopping rule for the scale loop is not stated in the source; it is a natural implementation convention.",
-      "proposedFix": "Attribute as an implementation convention or drop the clause.",
+      "note": "Now explicitly labelled an implementation convention, not presented as the paper's. Resolved.",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c034",
-      "claim": "Compute sigma from ii and ii^2; skip the sub-window if sigma ~ 0 / 'Sub-windows with sigma ~ 0 (near-uniform regions) are safe to reject without evaluation.'",
-      "location": "Procedure step 3.1.1; Remarks bullet 3",
+      "claim": "Procedure step 3.1.1: 'Compute sigma from ii and ii^2; (implementation convention: skip the sub-window if sigma ~ 0 to guard division by zero)'",
+      "location": "Procedure step 3.1.1",
       "verdict": "not-in-source",
       "category": "implementation-detail",
       "sourceQuote": null,
       "sourceLocator": null,
       "sourceId": "viola2001-detector",
       "quoteVerified": null,
-      "note": "Source computes sigma from two integral images and normalises by post-multiplying feature values; it never mentions skipping or rejecting near-uniform sub-windows.",
-      "proposedFix": "Mark the sigma ~ 0 rejection as an implementation convention (guarding division by zero) or remove it.",
-      "resolution": null
-    },
-    {
-      "id": "c039",
-      "claim": "Rust rect_sum returns the rectangle sum as a - b - c + d on u64",
-      "location": "Implementation, Rust snippet",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "computed in four array references (see Figure 2)",
-      "sourceLocator": "Section 2.1, Figure 2, p. 3",
-      "sourceId": "viola2001-detector",
-      "quoteVerified": true,
-      "note": "Evaluation order a - b - c underflows u64 whenever c > a - b. Simulated: 2x2 image [10,0;0,0], rect (1,1)-(1,1): a=10, b=10, c=10 -> 'attempt to subtract with overflow' panic in debug builds (release wraps and happens to return the right value). Figure 2's 4 + 1 - (2 + 3) ordering avoids it.",
-      "proposedFix": "Return (a + d) - (b + c).",
-      "resolution": null
-    },
-    {
-      "id": "c041",
-      "claim": "Python eval_weak_classifier compares the raw feature value f_val against theta",
-      "location": "Implementation, Python snippet",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "Normalization is therefore necessary during",
-      "sourceLocator": "Section 5, Image Processing, p. 6",
-      "sourceId": "viola2001-detector",
-      "quoteVerified": true,
-      "note": "Thresholds are learned on variance-normalised sub-windows, and the source (and the page's Procedure step 3.1.2) normalise at detection by post-multiplying feature values by 1/sigma. The snippet applies no normalisation, so it compares unnormalised values against normalised thresholds.",
-      "proposedFix": "Pass sigma and use f_val / sigma (post-multiplication), or state that ii is built on a variance-normalised window.",
-      "resolution": null
-    },
-    {
-      "id": "c043",
-      "claim": "For full-body pedestrian detection the peer classical sliding-window detector is HOG + linear SVM (Dalal & Triggs, CVPR 2005), which outperforms Haar-wavelet-based detectors, including an extended version of this feature set, by more than an order of magnitude in false-positives-per-window on INRIA.",
-      "location": "Remarks bullet 7",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "ented Haar-like wavelets similar to (but better than) that used",
-      "sourceLocator": "dalal2005-hog Section 5, p. 2",
-      "sourceId": "dalal2005-hog",
-      "quoteVerified": true,
-      "note": "Dalal & Triggs report 'at least an order of magnitude reduction in FPPW on the INRIA one' against their own Generalized Haar Wavelets, which extend the wavelets of [17] (MIT / Papageorgiou-Mohan), not the Viola-Jones rectangle-feature set, and are scored with an SVM, not a boosted cascade. The paper never runs a Viola-Jones detector; 'an extended version of this feature set' misattributes the comparison. 'At least' also became 'more than'.",
-      "proposedFix": "'... outperforms Haar-wavelet SVM detectors (an extended version of the MIT wavelet set) by at least an order of magnitude in FPPW on INRIA; Dalal & Triggs do not test a Viola-Jones cascade.'",
-      "resolution": null
-    },
-    {
-      "id": "c045",
-      "claim": "Faster R-CNN is the deep-learning paradigm-level replacement; multi-class GPU detection on RGB",
-      "location": "Remarks bullet 8",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "ren2015-faster",
-      "quoteVerified": null,
-      "note": "Neither the Viola-Jones nor the Faster R-CNN cache positions one method against the other (Ren et al. do not cite Viola-Jones; no 'RGB' statement). The 'replacement' framing is editorial; the caveat about regime change is reasonable but unsourced.",
-      "proposedFix": "Keep as editorial context but drop 'replacement' or phrase it as 'the later learned paradigm for general-purpose detection'.",
+      "note": "Now labelled an implementation convention; the unsourced Remarks sentence ('safe to reject without evaluation') was removed. Resolved. (Stray ';' before the parenthesis is cosmetic.)",
+      "proposedFix": null,
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "Cascade stage thresholds are not the default AdaBoost threshold: each stage's threshold is lowered to minimise false negatives (trading higher false positives). The page defines H with the fixed (1/2) sum alpha_t threshold and then uses H_1..H_K in the cascade, implying the default threshold.",
-      "location": "Algorithm > Attentional cascade (definition) and Procedure step 3.1",
-      "sourceQuote": "sifiers using AdaBoost and then adjusting the threshold to",
-      "sourceLocator": "Section 4, p. 4 ('...adjusting the threshold to minimize false negatives')",
-      "sourceId": "viola2001-detector",
-      "proposedFix": "Add: each stage H_i uses a stage-specific threshold, lowered from (1/2) sum alpha_t so the stage detects almost all positives on a validation set.",
-      "resolution": null
-    }
-  ],
-  "runNote": "Batch 8 first pass"
+  "omissions": [],
+  "runNote": "Batch 8: first pass, two fix rounds, final check"
 }

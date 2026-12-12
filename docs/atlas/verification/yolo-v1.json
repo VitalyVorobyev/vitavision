@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "acc2ab4ee63a6d9b1246385dd13ed957d407f2aecc703de2a6f81519f71421c7",
+  "pageHash": "456028c6ebe2bf8899e36c519a3a269746c1edd11af4c42ef0d24cf20c6c5935",
   "sources": [
     {
       "id": "redmon2016-yolo",
@@ -91,10 +91,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 33,
+    "match": 44,
     "derived": 2,
-    "mismatch": 7,
-    "not-in-source": 2,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 2
   },
   "matches": [
@@ -131,6 +131,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c005",
+      "claim": "class-specific confidence scores per box are computed as Pr(Class_i) × IOU = Pr(Class_i | Object) × Pr(Object) × IOU (§2, eq. 1)",
+      "sourceQuote": "which gives us class-specific confidence scores for each",
+      "sourceLocator": "§2, eq. 1 ('... for each box')",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
       "id": "c006",
       "claim": "Backbone is GoogLeNet-inspired (§2.1, Figure 3); it does not use Inception modules",
       "sourceQuote": "Our network architecture is inspired by the GoogLeNet",
@@ -155,6 +163,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c009",
+      "claim": "after a 7×7 stem, 1×1 reduction layers alternate with 3×3 conv layers (§2.1, Figure 3)",
+      "sourceQuote": "7x7x64-s-2",
+      "sourceLocator": "Figure 3",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
       "id": "c010",
       "claim": "All layers except the final output use leaky ReLU: φ(x)=x if x>0, 0.1x otherwise (eq. 2); final layer linear",
       "sourceQuote": "We use a linear activation function for the final layer and",
@@ -163,10 +179,42 @@
       "quoteVerified": true
     },
     {
+      "id": "c011",
+      "claim": "Fast YOLO uses 9 conv layers (instead of 24) with fewer filters",
+      "sourceQuote": "fewer convolutional layers (9 instead",
+      "sourceLocator": "§2.1",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "raw: (S, S, B*5 + C) — raw network output (linear final layer, not clamped).",
+      "sourceQuote": "We use a linear activation function for the final layer and",
+      "sourceLocator": "§2.2",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "The channel ordering below is an illustrative convention, not the paper's. (boxes at raw[..., b*5:b*5+5], classes at raw[..., B*5:])",
+      "sourceQuote": "S × S × (B ∗ 5 + C) tensor.",
+      "sourceLocator": "Figure 2 caption",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
       "id": "c014",
       "claim": "x_img = (cell_col + tx) / S; y_img = (cell_row + ty) / S — (x, y) are offsets from cell top-left",
       "sourceQuote": "of the box relative to the bounds of the grid cell. The width",
       "sourceLocator": "§2; §2.2 ('offsets of a particular grid cell location')",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "w_img = tw ** 2; h_img = th ** 2  # the network predicts sqrt(w), sqrt(h) (§2.2), so square to decode",
+      "sourceQuote": "To partially address this we predict the square root",
+      "sourceLocator": "§2.2",
       "sourceId": "redmon2016-yolo",
       "quoteVerified": true
     },
@@ -220,8 +268,8 @@
     },
     {
       "id": "c022",
-      "claim": "Width and height are parametrized as (√w, √h) to reduce gradient imbalance between large and small boxes",
-      "sourceQuote": "small deviations in large boxes matter less than in small",
+      "claim": "Width and height are parametrized as (√w, √h) to partially address the equal weighting of errors in large and small boxes (§2.2, eq. 3); the sum-squared error still treats small-box and large-box errors alike (§2.4).",
+      "sourceQuote": "To partially address this we predict the square root",
       "sourceLocator": "§2.2",
       "sourceId": "redmon2016-yolo",
       "quoteVerified": true
@@ -291,6 +339,22 @@
       "quoteVerified": true
     },
     {
+      "id": "c032",
+      "claim": "Replaces the DPM sliding-window pipeline — learned deformable templates over hand-crafted HOG features, scored independently at each location — with a single CNN regression over the full image",
+      "sourceQuote": "Our system relies on new methods for discriminative training with partially labeled data.",
+      "sourceLocator": "Felzenszwalb et al. abstract",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Replaces the R-CNN multi-stage pipeline — external proposal generator, per-region feature extraction, SVM classifier — and Fast R-CNN's dependence on an external proposal stage (Selective Search) with one forward pass (§3)",
+      "sourceQuote": "tional network extracts features, an SVM scores the boxes, a",
+      "sourceLocator": "§3 R-CNN; §4.1 ('it still relies on selective search')",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
       "id": "c034",
       "claim": "Global image reasoning ... reducing background false positives relative to Fast R-CNN (§4.2)",
       "sourceQuote": "of background errors compared to Fast R-CNN.",
@@ -355,10 +419,34 @@
       "quoteVerified": true
     },
     {
+      "id": "c045",
+      "claim": "relation compared_with faster-rcnn (confidence high); caution: 'YOLO trades ~10 mAP for ~6× the speed of VGG-16 Faster R-CNN (2.5× vs the ZF variant); same era, different design point.'",
+      "sourceQuote": "higher but is also 6 times slower than YOLO. The Zeiler-",
+      "sourceLocator": "§4.1, Table 1",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
       "id": "c046",
-      "claim": "relation learned_alternative_of felzenszwalb-deformable-parts (confidence high); caution: 'Replaces sliding-window deformable templates with single-pass CNN regression; reframes detection as regression rather than classification of proposals.'",
+      "claim": "relation learned_alternative_of felzenszwalb-deformable-parts (confidence high); caution: 'Replaces sliding-window deformable templates with single-pass CNN regression; reframes detection as regression rather than classification of sliding windows.'",
       "sourceQuote": "Our system replaces all of these disparate parts",
       "sourceLocator": "§3 'Deformable parts models'",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "eliminating its disjoint feature-extraction, region-classification and box-prediction stages (§3) [DPM bullet]",
+      "sourceQuote": "[10]. DPM uses a disjoint pipeline to extract static features,",
+      "sourceLocator": "§3 'Deformable parts models'",
+      "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Box shapes are learned from data, so objects with new or unusual aspect ratios or configurations generalize poorly (§2.4).",
+      "sourceQuote": "data, it struggles to generalize to objects in new or unusual",
+      "sourceLocator": "§2.4",
       "sourceId": "redmon2016-yolo",
       "quoteVerified": true
     }
@@ -384,118 +472,6 @@
     }
   ],
   "findings": [
-    {
-      "id": "c005",
-      "claim": "class-specific confidence scores per cell are computed as Pr(Class_i) × IOU = Pr(Class_i | Object) × Pr(Object) × IOU (§2, eq. 1)",
-      "location": "Architecture, Blocks",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "which gives us class-specific confidence scores for each",
-      "sourceLocator": "§2, eq. 1 ('... for each box')",
-      "sourceId": "redmon2016-yolo",
-      "quoteVerified": true,
-      "note": "Equation matches eq. 1, but the paper says the scores are per box (each of the B box confidences times the cell's class probabilities), not per cell. The page's own code computes them per box.",
-      "proposedFix": "Replace 'per cell' with 'per box'.",
-      "resolution": null
-    },
-    {
-      "id": "c009",
-      "claim": "alternating 1×1 reduction layers precede 3×3 conv layers throughout the backbone (§2.1)",
-      "location": "Architecture, Blocks",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "7x7x64-s-2",
-      "sourceLocator": "Figure 3",
-      "sourceId": "redmon2016-yolo",
-      "quoteVerified": true,
-      "note": "§2.1 says 'we simply use 1 × 1 reduction layers followed by 3 × 3 convolutional layers', but Figure 3 shows a 7×7×64-s-2 stem and a 3×3×192 layer before the first 1×1, and four consecutive 3×3×1024 layers at the end with no 1×1. 'Throughout the backbone' overstates.",
-      "proposedFix": "Drop 'throughout the backbone' or say 'after a 7×7 stem, 1×1 reduction layers alternate with 3×3 layers (Figure 3)'.",
-      "resolution": null
-    },
-    {
-      "id": "c011",
-      "claim": "Fast YOLO is 9 conv + 2 FC",
-      "location": "frontmatter notes",
-      "verdict": "not-in-source",
-      "category": "constant",
-      "sourceQuote": null,
-      "sourceLocator": "§2.1",
-      "sourceId": "redmon2016-yolo",
-      "quoteVerified": null,
-      "note": "The paper states 'fewer convolutional layers (9 instead of 24) and fewer filters in those layers'; it never states Fast YOLO's FC-layer count. The 9 conv part matches; '+ 2 FC' is unsupported.",
-      "proposedFix": "Write 'Fast YOLO uses 9 conv layers (instead of 24) with fewer filters'.",
-      "resolution": null
-    },
-    {
-      "id": "c012",
-      "claim": "raw: (S, S, B*5 + C) — raw network output, values in [0,1].",
-      "location": "Architecture, code docstring",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "We use a linear activation function for the final layer and",
-      "sourceLocator": "§2.2",
-      "sourceId": "redmon2016-yolo",
-      "quoteVerified": true,
-      "note": "The final layer is linear, so raw outputs are unbounded; the paper only normalises the training targets ('so that they fall between 0 and 1').",
-      "proposedFix": "Say the targets are normalised to [0,1]; the linear outputs are not clamped.",
-      "resolution": null
-    },
-    {
-      "id": "c013",
-      "claim": "Per-cell memory layout in code: boxes at raw[..., b*5:b*5+5] as (tx, ty, tw, th, conf), classes at raw[..., B*5:]",
-      "location": "Architecture, code",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "redmon2016-yolo",
-      "quoteVerified": null,
-      "note": "The paper gives only the tensor size S×S×(B∗5+C), not the channel ordering. The page presents an ordering without attributing it.",
-      "proposedFix": "Mark the channel ordering as an illustrative convention (not the paper's or Darknet's layout).",
-      "resolution": null
-    },
-    {
-      "id": "c015",
-      "claim": "w_img = tw; h_img = th  # (w, h) are relative to the full image",
-      "location": "Architecture, code",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "To partially address this we predict the square root",
-      "sourceLocator": "§2.2",
-      "sourceId": "redmon2016-yolo",
-      "quoteVerified": true,
-      "note": "The network predicts √w and √h (the loss compares √w_i to √ŵ_i, eq. 3, and the page itself says '(√w, √h) parametrization'). Decoding must square the outputs; the code uses them directly as width/height, so its boxes are wrong and it contradicts the page's own loss.",
-      "proposedFix": "w_img = tw ** 2; h_img = th ** 2 (comment: the network predicts sqrt of image-relative w, h).",
-      "resolution": null
-    },
-    {
-      "id": "c032",
-      "claim": "Replaces the DPM sliding-window pipeline — hand-crafted deformable templates scored independently at each location — with a single CNN regression (§3)",
-      "location": "Assessment, Novelty bullet 1",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "Our system relies on new methods for discriminative training with partially labeled data.",
-      "sourceLocator": "Felzenszwalb et al. abstract",
-      "sourceId": "felzenszwalb2010-detection",
-      "quoteVerified": true,
-      "note": "DPM templates are discriminatively learned (latent SVM), not hand-crafted; what is hand-crafted is the HOG feature. YOLO §3 says DPM 'uses a disjoint pipeline to extract static features, classify regions, predict bounding boxes'. The replacement claim itself matches YOLO §3 ('Our system replaces all of these disparate parts').",
-      "proposedFix": "Replace 'hand-crafted deformable templates' with 'learned deformable templates over hand-crafted HOG features'.",
-      "resolution": null
-    },
-    {
-      "id": "c033",
-      "claim": "Replaces the R-CNN / Fast R-CNN multi-stage pipeline — external proposal generator, per-region warped feature extraction, SVM classifier — with one forward pass (§3)",
-      "location": "Assessment, Novelty bullet 2",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "system [2] abandons the SVM step, so the negative",
-      "sourceLocator": "Ren et al. §4 (Fast R-CNN [2])",
-      "sourceId": "ren2015-faster",
-      "quoteVerified": true,
-      "note": "YOLO §3 describes the Selective Search + CNN features + SVM + box regression pipeline for R-CNN ('tional network extracts features, an SVM scores the boxes, a'). Fast R-CNN has no SVM step and no per-region warping (RoI pooling on a shared feature map); YOLO says only that Fast R-CNN 'speeds up the classification stage of R-CNN but it still relies on selective search'. Lumping Fast R-CNN into the SVM/warp pipeline is wrong.",
-      "proposedFix": "Attribute the SVM/warped-region pipeline to R-CNN only; say Fast R-CNN still depends on an external proposal stage (Selective Search).",
-      "resolution": null
-    },
     {
       "id": "c043",
       "claim": "Official Darknet (C/CUDA) release by the paper authors (implementations[0]: pjreddie/darknet, commit, Public Domain licence, weights URL)",
@@ -523,43 +499,8 @@
       "note": "No cached source covers this repo or its licence.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c045",
-      "claim": "relation compared_with faster-rcnn (confidence high); caution: 'YOLO trades localization accuracy and small-object recall for ~3× throughput; same era, different design point.'",
-      "location": "frontmatter relations[0]",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "higher but is also 6 times slower than YOLO. The Zeiler-",
-      "sourceLocator": "§4.1, Table 1",
-      "sourceId": "redmon2016-yolo",
-      "quoteVerified": true,
-      "note": "Type and confidence are right: the paper sets YOLO against Faster R-CNN as a speed/accuracy peer choice in Table 1 and §4.1 (VGG-16: 73.2 mAP, 7 fps; ZF: 62.1, 18 fps). The caution's '~3×' is wrong: the paper says the VGG-16 Faster R-CNN is 6× slower than YOLO and the ZF version 2.5× slower. YOLO's localisation comparison in §4.2 is against Fast R-CNN, not Faster R-CNN.",
-      "proposedFix": "Keep compared_with / high; caution: 'YOLO trades ~10 mAP and small-object accuracy for ~6× the speed of VGG-16 Faster R-CNN (2.5× vs the ZF variant); same era, different design point.'",
-      "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The paper lists as a limitation that YOLO struggles to generalise to objects in new or unusual aspect ratios or configurations, because it learns box shapes from data. The page lists 'Generalizes across domains' as a strength and does not mention this limitation.",
-      "location": "Assessment, Limitations",
-      "sourceQuote": "data, it struggles to generalize to objects in new or unusual",
-      "sourceLocator": "§2.4",
-      "sourceId": "redmon2016-yolo",
-      "proposedFix": "Add a Limitations bullet: box shapes are learned from data, so new or unusual aspect ratios and configurations generalise poorly (§2.4).",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "The paper says the √w/√h parametrisation only partially fixes the equal weighting of small-box and large-box errors, and lists that weighting as a remaining limitation. The page presents the square-root parametrisation as the fix and does not say the issue remains.",
-      "location": "Architecture, Training (definition block) or Limitations",
-      "sourceQuote": "the same in small bounding boxes versus large bounding",
-      "sourceLocator": "§2.2 ('To partially address this'); §2.4",
-      "sourceId": "redmon2016-yolo",
-      "proposedFix": "Say 'partially' and add the §2.4 note that the loss still treats small-box and large-box errors alike.",
-      "resolution": null
-    }
-  ],
-  "runNote": "Batch 8 first pass"
+  "omissions": [],
+  "runNote": "Batch 8: first pass, two fix rounds, final check"
 }

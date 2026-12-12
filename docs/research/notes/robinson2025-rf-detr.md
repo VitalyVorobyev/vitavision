@@ -27,7 +27,7 @@ RF-DETR modernises LW-DETR (Chen et al., 2024a) by replacing its CAEv2 ViT backb
 1. **Pre-trained ViT backbone available.** RF-DETR uses a DINOv2 ViT checkpoint (ViT-S or ViT-B) as initialisation; the paper reports it beats CAEv2 by ~2 AP and helps on small datasets, but no from-scratch run is reported.
 2. **Target dataset is labeled (closed-vocabulary).** The NAS search is supervised by standard detection loss on the target validation set; open-vocabulary generalization is not the goal.
 3. **GPU with TensorRT support at inference.** Latency figures and Pareto curves are measured on NVIDIA T4 with TensorRT 10.4 (200 ms buffering); the paper reports no CPU or mobile latency, and the Pareto search must be re-run on other hardware.
-4. **CUDA graphs applicable.** RF-DETR, like RT-DETR and LW-DETR, benefits from TensorRT CUDA-graph pre-queuing of kernels, which benefits transformer-style models (RT-DETR, LW-DETR, RF-DETR) while D-FINE does not.
+4. **CUDA graphs applicable.** RF-DETR, like RT-DETR and LW-DETR, benefits from TensorRT CUDA-graph pre-queuing of kernels; D-FINE does not.
 5. **Soft:** Dataset characteristics loosely correlate with optimal tunable knobs (e.g. objects-per-image with query count) but the relationship is noisy; NAS grid search finds the optimal configuration without requiring strong priors.
 6. **Hard:** Positional embeddings are pre-allocated for the largest resolution divided by the smallest patch size; extremely large resolutions or extremely small patch sizes outside the training range may produce degraded positional encoding interpolation.
 

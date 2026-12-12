@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "f443090f9b750efb728c2831b849c77282647fa97cdd3e07e8486fabdf9ffc54",
+  "pageHash": "643b57f89501eef58dbcec440dfa4b34a932e2725754ee6264a260faec27de36",
   "sources": [
     {
       "id": "lin2017-fpn",
@@ -68,11 +68,11 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 40,
-    "derived": 2,
-    "mismatch": 10,
-    "not-in-source": 1,
-    "unverifiable": 2
+    "match": 49,
+    "derived": 3,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 3
   },
   "matches": [
     {
@@ -112,6 +112,14 @@
       "claim": "RPN AR 48.3 → 56.3 (Table 1)",
       "sourceQuote": "Placing FPN in RPN improves AR1k to 56.3 (Table 1",
       "sourceLocator": "§5.1.1; Table 1 (a) 48.3, (c) 56.3",
+      "sourceId": "lin2017-fpn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Faster R-CNN AP 31.6 → 33.9 (Table 3)",
+      "sourceQuote": "strong baseline by 2.3 points AP and 3.8 points AP@0.5.",
+      "sourceLocator": "§5.2.2; Table 3 (a) 31.6, (c) 33.9",
       "sourceId": "lin2017-fpn",
       "quoteVerified": true
     },
@@ -236,6 +244,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c023",
+      "claim": "def forward(self, top_down, bottom_up) -> tuple[torch.Tensor, torch.Tensor]: # top_down: coarser merged top-down map (before 3×3 smoothing) ... return merged, self.smooth(merged)",
+      "sourceQuote": "nally, we append a 3×3 convolution on each merged map to",
+      "sourceLocator": "§3 Top-down pathway and lateral connections",
+      "sourceId": "lin2017-fpn",
+      "quoteVerified": true
+    },
+    {
       "id": "c024",
       "claim": "The single-scale region-proposal head (3×3 conv plus two sibling 1×1 convs) is attached, with shared weights, to every pyramid level",
       "sourceQuote": "conv and two sibling 1×1 convs) to each level on our feature",
@@ -308,6 +324,30 @@
       "quoteVerified": true
     },
     {
+      "id": "c033",
+      "claim": "learning rate 0.02 for the first 30k mini-batches then 0.002 for the next 10k for the region-proposal network, and 0.02 for 60k then 0.002 for 20k for the Fast R-CNN detector",
+      "sourceQuote": "learning rate is 0.02 for the first 60k mini-batches and 0.002",
+      "sourceLocator": "§5.2 Implementation details (vs §5.1)",
+      "sourceId": "lin2017-fpn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Unlike the original Faster R-CNN, where anchor boxes outside the image are ignored, all region-proposal training here (FPN and baselines alike) includes them.",
+      "sourceQuote": "all RPN experiments (including baselines), we include the",
+      "sourceLocator": "§5.1 Implementation details",
+      "sourceId": "lin2017-fpn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Headline result: COCO test-dev single-model AP 36.2 inside an otherwise basic Faster R-CNN system, versus the best prior results, AP 35.7 (AttractioNet) and AP@0.5 55.7 (Faster R-CNN +++), with AP@0.5 59.1 (Table 4).",
+      "sourceQuote": "isting best results by 0.5 points of AP (36.2 vs. 35.7) and",
+      "sourceLocator": "§5.2.3; Table 4",
+      "sourceId": "lin2017-fpn",
+      "quoteVerified": true
+    },
+    {
       "id": "c036",
       "claim": "The extra pyramid layers add \"marginal extra cost\" over the backbone (Abstract)",
       "sourceQuote": "struct feature pyramids with marginal extra cost. A top-",
@@ -324,10 +364,26 @@
       "quoteVerified": true
     },
     {
+      "id": "c039",
+      "claim": "implementations[0]: role official, repo facebookresearch/Detectron, framework: other",
+      "sourceQuote": "py-faster-rcnn3 using Caffe2.4",
+      "sourceLocator": "§5",
+      "sourceId": "lin2017-fpn",
+      "quoteVerified": true
+    },
+    {
       "id": "c041",
       "claim": "Builds a pyramid entirely from a ConvNet's own feedforward hierarchy, via a top-down pathway and lateral connections, removing the need for a true featurized image pyramid at train or test time.",
       "sourceQuote": "that can be used to replace featurized image pyramids with-",
       "sourceLocator": "§1",
+      "sourceId": "lin2017-fpn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Adapts the Faster R-CNN region-proposal and Fast R-CNN detection heads with minimal modification — shared weights across levels, a single anchor scale per level for the region-proposal head, and a lighter 2-fc detection head in place of the conv5 head — rather than proposing a new detection architecture.",
+      "sourceQuote": "we make minimal modifications to the original systems of",
+      "sourceLocator": "§4; §4.2",
       "sourceId": "lin2017-fpn",
       "quoteVerified": true
     },
@@ -356,10 +412,26 @@
       "quoteVerified": true
     },
     {
+      "id": "c046",
+      "claim": "COCO test-dev single-model AP 36.2 versus the best prior results, AP 35.7 (AttractioNet) and AP@0.5 55.7 (Faster R-CNN +++), with AP@0.5 59.1 (Table 4), inside an otherwise basic Faster R-CNN system.",
+      "sourceQuote": "isting best results by 0.5 points of AP (36.2 vs. 35.7) and",
+      "sourceLocator": "§5.2.3; Table 4",
+      "sourceId": "lin2017-fpn",
+      "quoteVerified": true
+    },
+    {
       "id": "c047",
       "claim": "Mask-proposal average recall 48.1 versus SharpMask 39.8 and DeepMask 37.1 (Table 6)",
       "sourceQuote": "nally, doubling the training iterations increases AR to 48.1.",
       "sourceLocator": "§6.1; Table 6",
+      "sourceId": "lin2017-fpn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "removing the top-down pathway drops region-proposal AR^1k from 56.3 to 49.5, and removing only the lateral connections drops it to 46.1 (Table 1(d), (e)).",
+      "sourceQuote": "FPN has an AR1k score 10 points higher than Table 1(e).",
+      "sourceLocator": "§5.1.1; Table 1 (d), (e)",
       "sourceId": "lin2017-fpn",
       "quoteVerified": true
     },
@@ -408,85 +480,24 @@
     },
     {
       "id": "c048",
-      "claim": "at several times the inference speed since no image pyramid is needed",
+      "claim": "at 2–3× the inference speed of DeepMask/SharpMask (Table 6) since no image pyramid is needed",
       "sourceQuote": "DeepMask [27]              X      37.1 15.8 50.1 54.9 0.49",
       "sourceLocator": "Table 6 time column",
       "sourceId": "lin2017-fpn",
       "quoteVerified": true,
-      "note": "Check: FPN best 0.25 s vs DeepMask 0.49 s (≈2.0×) and SharpMask 0.77 s (≈3.1×); InstanceFCN 1.50 s on a slower K40. '2–3×' would be more precise than 'several times'. Paper: 'substantially faster'."
+      "note": "Check: FPN best 0.25 s vs DeepMask 0.49 s (≈2.0×) and SharpMask 0.77 s (≈3.1×); 2–3× is correct."
+    },
+    {
+      "id": "c049",
+      "claim": "The bottom-up pathway is defined as a feedforward hierarchy with a scaling step of 2 (§3), so a backbone without such a hierarchy would not directly supply it (inference from §3).",
+      "sourceQuote": "eral scales with a scaling step of 2. There are often many",
+      "sourceLocator": "§3 Bottom-up pathway",
+      "sourceId": "lin2017-fpn",
+      "quoteVerified": true,
+      "note": "The §3 definition is quoted correctly and the consequence is now explicitly labelled as the page's inference; sound."
     }
   ],
   "findings": [
-    {
-      "id": "c006",
-      "claim": "Fast R-CNN AP 31.6 → 33.9 (Table 3)",
-      "location": "frontmatter sources.notes",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "Table 3. Object detection results using Faster R-CNN [29] evaluated on the COCO minival set.",
-      "sourceLocator": "Table 3 caption; Table 2",
-      "sourceId": "lin2017-fpn",
-      "quoteVerified": true,
-      "note": "Page labels the 31.6 → 33.9 gain as Fast R-CNN; Table 3 is the Faster R-CNN (consistent proposals) comparison. The Fast R-CNN (fixed proposals) comparison is Table 2: 31.9 → 33.9.",
-      "proposedFix": "Faster R-CNN AP 31.6 → 33.9 (Table 3)",
-      "resolution": null
-    },
-    {
-      "id": "c023",
-      "claim": "# top_down: coarser pyramid map P_{k+1}, already at out_channels ... return self.smooth(merged)",
-      "location": "# Architecture, code snippet (forward)",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "nally, we append a 3×3 convolution on each merged map to",
-      "sourceLocator": "§3 Top-down pathway and lateral connections",
-      "sourceId": "lin2017-fpn",
-      "quoteVerified": true,
-      "note": "In the paper the top-down iteration runs over the merged (upsample + lateral) maps until the finest level is reached, and 'Finally' a 3×3 conv is appended on each merged map to produce P_k. The snippet takes the smoothed P_{k+1} as its top-down input and returns only the smoothed map, so chaining it as written upsamples P_{k+1} (post-3×3) rather than the merged map — not the paper's data flow.",
-      "proposedFix": "Return both the merged map (fed to the next, finer step) and smooth(merged) as P_k, and rename the input comment to 'coarser merged top-down map (before 3×3 smoothing)'.",
-      "resolution": null
-    },
-    {
-      "id": "c033",
-      "claim": "learning rate 0.02 for the first 30k mini-batches then 0.002 for the next 10k",
-      "location": "# Architecture, Training",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "learning rate is 0.02 for the first 60k mini-batches and 0.002",
-      "sourceLocator": "§5.2 Implementation details (vs §5.1)",
-      "sourceId": "lin2017-fpn",
-      "quoteVerified": true,
-      "note": "Page presents 30k/10k as the training schedule; that is the RPN schedule (§5.1). The Fast/Faster R-CNN detector is trained 0.02 for 60k then 0.002 for 20k (§5.2), with 512 RoIs/image, and the test-dev ResNet-101 entry doubles the Fast R-CNN step (§5.2.3).",
-      "proposedFix": "learning rate 0.02 for the first 30k mini-batches then 0.002 for the next 10k for RPN, and 0.02 for 60k then 0.002 for 20k for the Fast R-CNN detector.",
-      "resolution": null
-    },
-    {
-      "id": "c034",
-      "claim": "Unlike the Faster R-CNN baseline, where anchor boxes outside the image are ignored, FPN training includes them in the region-proposal loss.",
-      "location": "# Architecture, Training",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "all RPN experiments (including baselines), we include the",
-      "sourceLocator": "§5.1 Implementation details",
-      "sourceId": "lin2017-fpn",
-      "quoteVerified": true,
-      "note": "The paper includes out-of-image anchors in all RPN experiments, its own single-scale baselines included; the contrast is with the original Faster R-CNN paper [29], not with the baseline, so it is not an FPN-specific difference.",
-      "proposedFix": "Unlike the original Faster R-CNN, where anchor boxes outside the image are ignored, all RPN training here (FPN and baselines alike) includes them.",
-      "resolution": null
-    },
-    {
-      "id": "c035",
-      "claim": "Headline result: COCO test-dev single-model AP 36.2 inside an otherwise basic Faster R-CNN system, versus the prior best entry's AP 35.7 and AP@0.5 59.1 versus 55.7 (Table 4).",
-      "location": "# Architecture, Training",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "isting best results by 0.5 points of AP (36.2 vs. 35.7) and",
-      "sourceLocator": "§5.2.3; Table 4",
-      "sourceId": "lin2017-fpn",
-      "quoteVerified": true,
-      "note": "Numbers match, but they are the best existing results from two different entries: AP 35.7 is AttractioNet (footnoted as 'not strictly a single-model result'), AP@0.5 55.7 is Faster R-CNN +++. 'The prior best entry's' attributes both to one entry.",
-      "proposedFix": "versus the best prior results, AP 35.7 (AttractioNet) and AP@0.5 55.7 (Faster R-CNN +++) (Table 4).",
-      "resolution": null
-    },
     {
       "id": "c038",
       "claim": "Official Caffe2 release inside Facebook AI Research's Detectron; the PyTorch implementation lives in its successor, Detectron2.",
@@ -499,20 +510,6 @@
       "quoteVerified": null,
       "note": "The paper confirms the authors' code is Caffe2 but names no Detectron/Detectron2 repository; the repo facts need the repos themselves.",
       "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c039",
-      "claim": "implementations[0]: role official, repo facebookresearch/Detectron, framework: caffe",
-      "location": "frontmatter implementations[0].framework",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "py-faster-rcnn3 using Caffe2.4",
-      "sourceLocator": "§5",
-      "sourceId": "lin2017-fpn",
-      "quoteVerified": true,
-      "note": "The paper's own code is Caffe2, a distinct framework from Caffe; the page's Implementations prose also says Caffe2. Repo identity, commit and Apache-2.0 licence are not covered by any cached source (unverifiable).",
-      "proposedFix": "framework: caffe2 (if the schema vocabulary allows it); otherwise keep the prose saying Caffe2.",
       "resolution": null
     },
     {
@@ -530,76 +527,20 @@
       "resolution": null
     },
     {
-      "id": "c042",
-      "claim": "Reuses the Faster R-CNN region-proposal and Fast R-CNN detection heads unmodified, re-attaching each with shared weights per pyramid level and a single anchor scale per level, rather than proposing a new detection head.",
-      "location": "# Assessment, Novelty bullet 2",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "we make minimal modifications to the original systems of",
-      "sourceLocator": "§4; §4.2",
-      "sourceId": "lin2017-fpn",
-      "quoteVerified": true,
-      "note": "The Fast R-CNN head is not reused unmodified: the ResNet conv5 head of [16] is replaced by a randomly initialised 2-fc (1024-d) MLP head (§4.2, as the page itself states under Architecture). The single-anchor-scale-per-level change applies to the RPN head only.",
-      "proposedFix": "Adapts the Faster R-CNN region-proposal and Fast R-CNN detection heads with minimal modification — shared weights across levels, a single anchor scale per level for RPN, and a lighter 2-fc detection head in place of the conv5 head — rather than proposing a new detection architecture.",
-      "resolution": null
-    },
-    {
-      "id": "c046",
-      "claim": "COCO test-dev single-model AP 36.2 versus the prior best entry's AP 35.7, AP@0.5 59.1 versus 55.7 (Table 4), inside an otherwise basic Faster R-CNN system.",
-      "location": "# Assessment, Strengths bullet 3",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "isting best results by 0.5 points of AP (36.2 vs. 35.7) and",
-      "sourceLocator": "§5.2.3; Table 4",
-      "sourceId": "lin2017-fpn",
-      "quoteVerified": true,
-      "note": "Same as c035: 35.7 (AttractioNet, not strictly single-model) and 55.7 (Faster R-CNN +++) come from two different entries; 'the prior best entry's' conflates them.",
-      "proposedFix": "versus the best prior results, AP 35.7 (AttractioNet) and AP@0.5 55.7 (Faster R-CNN +++) (Table 4)",
-      "resolution": null
-    },
-    {
-      "id": "c049",
-      "claim": "Requires a backbone with a clean, factor-2, multi-stage feedforward hierarchy; a non-hierarchical or single-resolution feature extractor cannot supply the bottom-up pathway.",
-      "location": "# Assessment, Limitations bullet 1",
-      "verdict": "not-in-source",
+      "id": "c053",
+      "claim": "The original release ships as a component of the Caffe2-based Detectron repository; a PyTorch port exists in Detectron2.",
+      "location": "# Assessment, Limitations bullet 4",
+      "verdict": "unverifiable",
       "category": "other",
       "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
+      "sourceLocator": "§5 ('Our code is a reimplementation of py-faster-rcnn using Caffe2')",
+      "sourceId": "lin2017-fpn",
       "quoteVerified": null,
-      "note": "The paper defines the bottom-up pathway as a hierarchy 'with a scaling step of 2' (§3) and states the construction is backbone-independent, but never states this as a limitation; it is the page's own inference.",
-      "proposedFix": "Phrase as an inference from §3's definition of the bottom-up pathway, or remove.",
-      "resolution": null
-    },
-    {
-      "id": "c050",
-      "claim": "removing the top-down pathway drops region-proposal AR^1k from 56.3 to 49.5, and removing the lateral connections drops it further to 46.1 (Table 1).",
-      "location": "# Assessment, Limitations bullet 2",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "FPN has an AR1k score 10 points higher than Table 1(e).",
-      "sourceLocator": "§5.1.1; Table 1 (d), (e)",
-      "sourceId": "lin2017-fpn",
-      "quoteVerified": true,
-      "note": "Numbers match (d) 49.5 and (e) 46.1, but (e) is a separate ablation that keeps the top-down pathway and removes only the laterals; 'drops it further' reads as a cumulative removal of both, which the paper does not test.",
-      "proposedFix": "removing the top-down pathway drops AR^1k from 56.3 to 49.5, and removing only the lateral connections drops it to 46.1 (Table 1(d), (e)).",
-      "resolution": null
-    },
-    {
-      "id": "c053",
-      "claim": "The original release ships as a component of the now-archived, Caffe-based Detectron repository; current use goes through the community-maintained Detectron2 port.",
-      "location": "# Assessment, Limitations bullet 4",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "py-faster-rcnn3 using Caffe2.4",
-      "sourceLocator": "§5",
-      "sourceId": "lin2017-fpn",
-      "quoteVerified": true,
-      "note": "The paper's code is Caffe2, not Caffe (the page's own Implementations section says Caffe2). 'Now-archived' and 'community-maintained' are repo-status facts no cached source covers (unverifiable); Detectron2 is published by facebookresearch.",
-      "proposedFix": "Replace 'Caffe-based' with 'Caffe2-based'; drop or source the archive/maintenance status.",
+      "note": "Caffe2 now agrees with the paper's own code statement; that this code ships in Detectron, and the Detectron2 port, are repo facts no cached source covers.",
+      "proposedFix": null,
       "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "Batch 8 first pass"
+  "runNote": "Batch 8: first pass, two fix rounds, final check"
 }

@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "27d0cfcb5e2582ff09a44ece6d56e8b6471d3745527774072f7e0f2ddf381bce",
+  "pageHash": "3582020ac19f116fb17a7a9bcced68cc1a64e934c8d0965a7ded1dfa5e260631",
   "sources": [
     {
       "id": "dalal2005-hog",
@@ -51,12 +51,12 @@
       "cacheHash": "f2630182ccfabd6fc89ac20270b4daf15a0ca849298a7db1e5d124ca443051f1"
     }
   ],
-  "status": "verified-with-findings",
+  "status": "verified",
   "counts": {
-    "match": 29,
-    "derived": 5,
-    "mismatch": 6,
-    "not-in-source": 2,
+    "match": 36,
+    "derived": 6,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 0
   },
   "matches": [
@@ -74,6 +74,14 @@
       "sourceQuote": "By default we use a soft (C=0.01) linear SVM trained",
       "sourceLocator": "§6.6",
       "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "— the Dalal–Triggs pedestrian detector, which won the 2006 PASCAL object detection challenge.",
+      "sourceQuote": "The Dalal-Triggs detector [10], which won the 2006",
+      "sourceLocator": "Felzenszwalb 2010 §1",
+      "sourceId": "felzenszwalb2010-detection",
       "quoteVerified": true
     },
     {
@@ -113,6 +121,14 @@
       "claim": "magnitude-weighted vote",
       "sourceQuote": "magnitude itself gives the best results.",
       "sourceLocator": "§6.3",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "h_{c,b}[k] = Σ_{p∈b} ‖g(p)‖ · w_orient(p,k) · w_cell(p,c) · w_spatial(p), with w_cell the bilinear positional weight (zero outside neighbouring cells) and w_spatial the block-centred Gaussian",
+      "sourceQuote": "the neighbouring bin centres in both orientation and posi-",
+      "sourceLocator": "§6.3; §6.4 (Gaussian block window)",
       "sourceId": "dalal2005-hog",
       "quoteVerified": true
     },
@@ -221,6 +237,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c025",
+      "claim": "non-overlapping blocks (about −5%, Fig. 4(d))",
+      "sourceQuote": "formance. Fig. 4(d) shows that performance increases by 4%",
+      "sourceLocator": "Fig. 4(d) caption; §6.7",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
       "id": "c026",
       "claim": "shrinking the 16-px window border to 8 px (−6%)",
       "sourceQuote": "(48×112 detection window) decreases performance by 6%",
@@ -233,6 +257,22 @@
       "claim": "(§4, §6, Fig. 4–5)",
       "sourceQuote": "Fig. 4 summarizes the effects of the various HOG param-",
       "sourceLocator": "§6",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "The defining property is the combination of ... 8×8 px cells, 2×2 blocks, L2-Hys, no smoothing — the paper's default detector; its ablations show that fine-scale (unsmoothed) gradients, fine orientation binning, coarse spatial binning and strong overlapping-block normalisation are each important ... The 8×8 cells, 2×2 blocks and L2-Hys are defaults, not the unique optimum (3×3 blocks of 6×6 px cells score slightly better in Fig. 5, §6.4).",
+      "sourceQuote": "3×3 blocks of 6×6 pixel cells perform best, with 10.4% miss rate.",
+      "sourceLocator": "Abstract; Fig. 5 caption; §6.4",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Smoothing is costly but not the costliest choice: omitting block normalisation (−27%, §6.4) or orientation information (−33%, §5) costs more, as does coarse orientation binning (Fig. 4(b)).",
+      "sourceQuote": "and omitting normalization entirely reduces it by 27%, at",
+      "sourceLocator": "§6.4; §5; Fig. 4(b) (PDF p.5)",
       "sourceId": "dalal2005-hog",
       "quoteVerified": true
     },
@@ -269,6 +309,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c038",
+      "claim": "Modern CNN detectors such as Faster R-CNN replace handcrafted gradient histograms with shared convolutional features and a learned Region Proposal Network.",
+      "sourceQuote": "multiple scales, and feature maps (HOG [8] or deep",
+      "sourceLocator": "Ren et al. 2015 §3.1.2 (multi-scale anchors)",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
       "id": "c039",
       "claim": "N. Dalal, B. Triggs. Histograms of Oriented Gradients for Human Detection. CVPR, 2005.",
       "sourceQuote": "Pattern Recognition, 2005.",
@@ -289,6 +337,14 @@
       "claim": "relation compared_with viola-jones-detector (confidence medium); caution: 'Both classical sliding-window detectors. Viola-Jones: Haar + AdaBoost cascade on faces. HOG: gradient histograms + linear SVM on pedestrians.'",
       "sourceQuote": "methods, such as the Viola-Jones [41] and Dalal-Triggs",
       "sourceLocator": "Felzenszwalb 2010 §2",
+      "sourceId": "felzenszwalb2010-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "relation feeds_into felzenszwalb-deformable-parts (confidence high); caution: 'DPM uses HOG cells (k=8 px, α=0.2) with an analytic 31-dim projection of a 108-dim contrast-sensitive + insensitive HOG vector as its feature pyramid.'",
+      "sourceQuote": "In practice we use an analytic projection of these 108-",
+      "sourceLocator": "Felzenszwalb 2010 §6.2",
       "sourceId": "felzenszwalb2010-detection",
       "quoteVerified": true
     }
@@ -331,6 +387,15 @@
       "note": "Traced: θ∈[0,π) gives bin_f∈[0,9); the wrap 8→0 is correct for unsigned orientation; the weights sum to the magnitude. It implicitly puts bin centres at k·20° (0°, 20°, …, 160°) rather than (k+½)·20°. That is a valid evenly-spaced convention, and the paper does not fix it. The snippet does orientation interpolation only: no spatial bilinear or Gaussian weight, although the lead-in calls it 'per-cell histogram accumulation'."
     },
     {
+      "id": "c031",
+      "claim": "Rust snippet l2_hys: norm = sqrt(Σx² + EPS²); clip x.min(0.2); renormalise with sqrt(Σx² + EPS²)",
+      "sourceQuote": "The schemes are: (a) L2-norm,",
+      "sourceLocator": "§6.4 (a), (b)",
+      "sourceId": "dalal2005-hog",
+      "quoteVerified": true,
+      "note": "Re-traced after fix: both passes compute (Σx² + ε²)^½, exactly the page's v/sqrt(‖v‖² + ε²). Clip then renormalise is in the right order. Inputs are non-negative, so min(0.2) is the paper's 'limiting the maximum values of v to 0.2'. For an all-zero block the norm is ε and the output is 0 with no NaN. Correct."
+    },
+    {
       "id": "c032",
       "claim": "Descriptor extraction is O(W·H) per window in image area; a full sliding-window scale pyramid adds a factor of O(N_pyr) pyramid levels.",
       "sourceQuote": "scriptor. Each pixel calculates a weighted vote for an edge",
@@ -340,131 +405,7 @@
       "note": "Each pixel casts a constant number of votes and each block is normalised in constant time, so cost is linear in window area. Correct, but the paper states no complexity. (A dense detector reuses cell histograms across windows; the per-window bound is an upper bound.)"
     }
   ],
-  "findings": [
-    {
-      "id": "c004",
-      "claim": "the canonical pre-CNN pedestrian detector",
-      "location": "frontmatter summary",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Editorial characterisation; Felzenszwalb 2010 says the Dalal-Triggs detector won PASCAL 2006, but no listed source calls it the canonical pre-CNN pedestrian detector. Low stakes.",
-      "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c011",
-      "claim": "h_{c,b}[k] = Σ_{p∈c} ‖g(p)‖ · w_orient(p,k) · w_spatial(p), with w_spatial the Gaussian exp(−‖p − p_c‖²/(2σ_w²))",
-      "location": "Algorithm, Cell histogram definition",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "the neighbouring bin centres in both orientation and posi-",
-      "sourceLocator": "§6.3",
-      "sourceId": "dalal2005-hog",
-      "quoteVerified": true,
-      "note": "The page's own sentence above the equation (and the paper) says votes are bilinearly interpolated in position across neighbouring cells, but the equation sums only over p ∈ c and has no spatial-bilinear weight: the Gaussian block window is the only spatial factor. As written, each pixel votes only into its own cell, contradicting the stated interpolation.",
-      "proposedFix": "Sum over pixels in the cell's neighbourhood and add a spatial bilinear weight w_bilin(p, c) to the product, or state that the equation shows the hard-binned case and spatial interpolation is omitted.",
-      "resolution": null
-    },
-    {
-      "id": "c025",
-      "claim": "non-overlapping blocks (−4%)",
-      "location": "sources.notes",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "16) to 16-fold area / 4-fold linear coverage (stride 4).",
-      "sourceLocator": "§6.4, Fig. 4(d)",
-      "sourceId": "dalal2005-hog",
-      "quoteVerified": true,
-      "note": "The paper's 4% is the gain from no overlap (stride 16) to stride 4, not the loss from the default stride 8 to no overlap. Fig. 4(d) caption says 'around 5%', and §6.7 gives 84% → 89% recall for the default's 4-fold redundant normalisation versus none.",
-      "proposedFix": "Write 'non-overlapping blocks (−5% recall vs the default stride-8 overlap: 89% → 84%, §6.7)' or attribute the 4% to stride 16 → stride 4.",
-      "resolution": null
-    },
-    {
-      "id": "c028",
-      "claim": "The defining property is the combination of magnitude-weighted unsigned-orientation histograms over 8×8 px cells, grouped into overlapping 2×2 cell blocks with L2-Hys normalisation, without any prior image smoothing — a design shown by ablation to be jointly necessary for high detection accuracy at 1e-4 FPPW",
-      "location": "Goal",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "3×3 blocks of 6×6 pixel cells perform best, with 10.4% miss rate.",
-      "sourceLocator": "Fig. 5 caption; §6.4",
-      "sourceId": "dalal2005-hog",
-      "quoteVerified": true,
-      "note": "The ablations vary one factor at a time and do not show this exact combination is necessary. 3×3 blocks of 6×6 cells beat the 2×2 / 8×8 default (Fig. 5), and L2-norm and L1-sqrt match L2-Hys ('shows that L2-Hys, L2-norm and L1-sqrt all perform equally'). The paper's claim is that fine gradients, fine orientation binning, coarse spatial binning and overlapping-block normalisation are each important.",
-      "proposedFix": "Replace 'jointly necessary' with: 'the ablations show fine-scale (unsmoothed) gradients, fine orientation binning, coarse spatial binning and strong overlapping-block normalisation are each important; 8×8 cells, 2×2 blocks and L2-Hys are the paper's default, not the unique optimum.'",
-      "resolution": null
-    },
-    {
-      "id": "c031",
-      "claim": "Rust snippet l2_hys: norm = sqrt(Σx²) + EPS; clip x.min(0.2); renormalise with sqrt(Σx²) + EPS",
-      "location": "Implementation, l2_hys",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "The schemes are: (a) L2-norm,",
-      "sourceLocator": "§6.4 (a)",
-      "sourceId": "dalal2005-hog",
-      "quoteVerified": true,
-      "note": "The page equation and the paper use v/sqrt(‖v‖² + ε²); the code uses v/(‖v‖ + ε). Numerically negligible for EPS = 1e-5 and the clip/renormalise order is right, but the code does not implement the displayed equation.",
-      "proposedFix": "Use `(v.iter().map(|x| x * x).sum::<f32>() + EPS * EPS).sqrt()` in both passes, or note the ε placement differs.",
-      "resolution": null
-    },
-    {
-      "id": "c033",
-      "claim": "The no-smoothing rule is the single most damaging parameter to violate.",
-      "location": "Remarks bullet 2",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "and omitting normalization entirely reduces it by 27%, at",
-      "sourceLocator": "§6.4; §5",
-      "sourceId": "dalal2005-hog",
-      "quoteVerified": true,
-      "note": "σ = 2 smoothing costs 9 points of recall (89 → 80%), while omitting block normalisation costs 27% and omitting orientation information costs 33% ('even if additional spatial or radial bins are added (by 33% at'). Smoothing is not the most damaging violation.",
-      "proposedFix": "Drop the sentence, or say 'Smoothing is among the most damaging choices; only omitting normalisation (−27%) or orientation information (−33%) costs more.'",
-      "resolution": null
-    },
-    {
-      "id": "c038",
-      "claim": "The HOG + linear-SVM and HOG + DPM sliding-window pipelines were superseded for general object detection by Faster R-CNN, which replaces handcrafted gradient histograms with shared convolutional features and a learned Region Proposal Network.",
-      "location": "Remarks bullet 7",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "ren2015-faster",
-      "quoteVerified": null,
-      "note": "Ren et al. mention HOG/DPM only as an example of image/feature-pyramid multi-scale handling ('feature maps (HOG [8] or deep convolutional features ...)'). They benchmark against Selective Search + Fast R-CNN, not against HOG or DPM, and make no supersession claim. The RPN and shared-feature description of Faster R-CNN is accurate, but the claim that it superseded HOG + DPM is not supported by any listed source.",
-      "proposedFix": "Soften to 'Modern CNN detectors such as Faster R-CNN replace handcrafted gradient histograms with learned convolutional features and a learned RPN', or cite a source that compares against DPM.",
-      "resolution": null
-    },
-    {
-      "id": "c042",
-      "claim": "relation feeds_into felzenszwalb-deformable-parts (confidence high); caution: 'DPM uses HOG cells (k=8 px, α=0.2) with an analytic 31-dim projection of the 36-dim HOG vector as its base feature pyramid.'",
-      "location": "frontmatter relations[1]",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "In practice we use an analytic projection of these 108-",
-      "sourceLocator": "Felzenszwalb 2010 §6.2",
-      "sourceId": "felzenszwalb2010-detection",
-      "quoteVerified": true,
-      "note": "Type, direction and confidence are right ('we use histogram of gradient (HOG) features from [10] as a starting point'; the root filter is analogous to the Dalal-Triggs filter; 2005 ≤ 2010). The caution is wrong. The 31-dim feature is an analytic projection of a 108-dim vector: 4 normalisations × (9 contrast-insensitive + 18 contrast-sensitive orientations), giving 27 orientation sums plus 4 energy sums. It is not a projection of the 36-dim HOG vector; the 36-dim vector projects to the 13-dim feature. k = 8 and α = 0.2 are correct.",
-      "proposedFix": "Caution: 'DPM uses HOG cells (k = 8 px, truncation α = 0.2), with an analytic 31-dim projection of a 108-dim contrast-sensitive + insensitive HOG vector as its feature pyramid.'",
-      "resolution": null
-    }
-  ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The paper's best cell/block geometry is 3×3 blocks of 6×6 px cells (10.4% miss rate at 1e-4 FPPW); 8×8 cells and 2×2 blocks are the default detector, not the optimum. The page presents the default as the defining, necessary configuration.",
-      "location": "Goal",
-      "sourceQuote": "3×3 blocks of 6×6 pixel cells perform best, with 10.4% miss rate.",
-      "sourceLocator": "Fig. 5 caption; §6.4",
-      "sourceId": "dalal2005-hog",
-      "proposedFix": "Add one clause: '(the default; 3×3 blocks of 6×6 px cells score slightly better in Fig. 5)'.",
-      "resolution": null
-    }
-  ],
-  "runNote": "Batch 8 first pass"
+  "findings": [],
+  "omissions": [],
+  "runNote": "Batch 8: first pass, two fix rounds, final check"
 }

@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "3e1000470a23d78568db5879fb911a708e18d130e9ab105578bae1f95abf0ece",
+  "pageHash": "d7f9242e5c3dbf34f032cb1b8231ef00af9853aa9d163492f4d1e59a152762b9",
   "sources": [
     {
       "id": "robinson2025-rf-detr",
@@ -53,10 +53,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 34,
+    "match": 45,
     "derived": 1,
-    "mismatch": 6,
-    "not-in-source": 4,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 3
   },
   "matches": [
@@ -117,6 +117,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c008",
+      "claim": "At each training step a random sub-network configuration (image resolution, patch size and window count) is sampled uniformly and updated; decoder depth and query count are varied only at inference",
+      "sourceQuote": "Importantly, we only drop decoder layers and queries during inference.",
+      "sourceLocator": "Appendix A, Parameter Sampling Grid (training config: 6 decoder layers, 300 queries)",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
       "id": "c009",
       "claim": "inspired by OFA (Cai et al., 2019)",
       "sourceQuote": "inspired by OFA (Cai et al., 2019)",
@@ -157,6 +165,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c014",
+      "claim": "FlexiViT-style interpolation of patch embeddings during training; unseen patch sizes generalise at inference",
+      "sourceQuote": "adopt a FlexiVIT-style (Beyer et al., 2023) transformation to interpolate between patch",
+      "sourceLocator": "Sec. 3, Patch Size bullet; Appendix F/L (unseen patch sizes 27, 18)",
+      "sourceId": null,
+      "quoteVerified": true
+    },
+    {
       "id": "c015",
       "claim": "Number of decoder layers — up to 6; each layer is independently supervised during training, so the decoder can be truncated at inference",
       "sourceQuote": "layers can be pruned at test time, since each layer is supervised independently during training.",
@@ -169,6 +185,14 @@
       "claim": "Number of query tokens — {50, 100, 200, 300}; lowest-confidence queries are dropped without retraining (Q selected at inference)",
       "sourceQuote": "time without retraining by discarding the lowest-confidence queries ordered by the confidence of",
       "sourceLocator": "Appendix B; Appendix A Inference Configurations ('Number of Queries: 50, 100, 200, 300')",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Number of windows per windowed-attention block — {1, 2, 4}",
+      "sourceQuote": "Number of Windows per Windowed Attention Block",
+      "sourceLocator": "Sec. 3; Appendix A ('Number of Windows: 1, 2, 4')",
       "sourceId": "robinson2025-rf-detr",
       "quoteVerified": true
     },
@@ -194,6 +218,14 @@
       "sourceQuote": "direct set prediction problem. Our approach streamlines the detection",
       "sourceLocator": "DETR Abstract",
       "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "DINOv2 ViT backbone (the encoder, interleaving windowed and global attention) feeding a layer-norm multi-scale projector and a LW-DETR-style deformable-attention decoder with two-stage query selection",
+      "sourceQuote": "We interleave windowed and non-windowed attention blocks to",
+      "sourceLocator": "Fig. 2 caption; Appendix B ('initial query proposals from the two-stage DETR pipeline')",
+      "sourceId": "robinson2025-rf-detr",
       "quoteVerified": true
     },
     {
@@ -270,18 +302,50 @@
     },
     {
       "id": "c033",
-      "claim": "RF-DETR (2XL, fine-tuned) 63.5 AP on RF100-VL, +1.2 AP over GroundingDINO (tiny) at ~20x lower latency (15.6 ms vs 309.9 ms)",
+      "claim": "RF-DETR (2XL, fine-tuned) 63.5 AP on RF100-VL, +1.2 AP over GroundingDINO (tiny) at ~20x lower latency (15.6 ms TensorRT vs. 309.9 ms PyTorch)",
       "sourceQuote": "outperforms GroundingDINO (tiny) by 1.2 AP on Roboflow100-VL while run",
       "sourceLocator": "Abstract; Table 4 (2XL w/ FT 63.5 AP 15.6 ms; GroundingDINO T 62.3 AP 309.9* ms)",
       "sourceId": "robinson2025-rf-detr",
       "quoteVerified": true
     },
     {
+      "id": "c034",
+      "claim": "RF-DETR (M) loses 0.1 AP from FP-32 to FP-16 (Table 1)",
+      "sourceQuote": "RF-DETR (M) - - 54.8 20.5 54.7 4.4",
+      "sourceLocator": "Table 1",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "RF-DETR-XL and RF-DETR-2XL weights (2XL is the first to exceed 60 AP; XL reaches 58.6 AP) are released under PML 1.0",
+      "sourceQuote": "RF-DETR (Ours) XL 126.4M 299.3 11.5 58.6",
+      "sourceLocator": "Table 12",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Latency figures are T4 / TensorRT 10.4 measurements (200 ms buffering); the Pareto search must be re-run for other hardware",
+      "sourceQuote": "significantly reducing the computational cost of optimizing for new hardware",
+      "sourceLocator": "Sec. 1; Sec. 4 ('NVIDIA T4 GPU with Tensor-RT 10.4'); Table 1 caption ('buffering for 200ms')",
+      "sourceId": null,
+      "quoteVerified": true
+    },
+    {
       "id": "c041",
-      "claim": "Closed-vocabulary specialist detector; open-vocabulary detection requires GroundingDINO or comparable VLMs at roughly 20x higher latency",
+      "claim": "Closed-vocabulary specialist detector: open-vocabulary detection requires GroundingDINO or comparable VLMs at roughly 20x higher latency (GroundingDINO's 309.9 ms is a PyTorch measurement, RF-DETR's a TensorRT one)",
       "sourceQuote": "In contrast, specialist (i.e., closed-vocabulary) object detectors like D-FINE (Peng et al., 2024) and",
       "sourceLocator": "Sec. 1",
       "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "DINOv2 initialisation is what makes it work on small datasets: it beats a CAEv2 backbone by about 2 AP (Table 6)",
+      "sourceQuote": "improves detection accuracy on small datasets",
+      "sourceLocator": "Sec. 3; Table 6 (CAEv2 52.3 vs DINOv2 54.3 AP)",
+      "sourceId": null,
       "quoteVerified": true
     },
     {
@@ -331,6 +395,30 @@
       "sourceLocator": "Header",
       "sourceId": "dosovitskiy2020-vit",
       "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Training takes about 2-4x a non-NAS baseline and the full grid search costs about 10,000 T4 GPU-hours",
+      "sourceQuote": "We estimate that this search takes approximately 10,000 GPU Hours (200 T4 GPUs * 48 hours).",
+      "sourceLocator": "Appendix A",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "COCO numbers are validation-set results with configurations chosen on the same validation set",
+      "sourceQuote": "Following prior work, we report all COCO results on the validation set.",
+      "sourceLocator": "Sec. 4, Rethinking Standard Accuracy Benchmarking Practices",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "The COCO models are pre-trained on Objects-365 (SAM2 pseudo-masks for the segmentation head) before target-dataset training",
+      "sourceQuote": "we pseudo-label Objects-365 (Shao et al., 2019) with SAM2 (Ravi et al., 2024) to allow us to pre-train the segmenta",
+      "sourceLocator": "Appendix A",
+      "sourceId": "robinson2025-rf-detr",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -345,104 +433,6 @@
     }
   ],
   "findings": [
-    {
-      "id": "c008",
-      "claim": "a random sub-network configuration is sampled uniformly from the search space [the 6,468-config space incl. decoder depth and query count] at each training step",
-      "location": "Architecture (Blocks); mermaid 'random sub-net per step'",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "Importantly, we only drop decoder layers and queries during inference.",
-      "sourceLocator": "Appendix A, Parameter Sampling Grid",
-      "sourceId": "robinson2025-rf-detr",
-      "quoteVerified": true,
-      "note": "Page implies all five knobs are sampled during training. Source: training samples resolution, patch size and windows only (training config: 6 decoder layers, 300 queries); decoder layers and queries are varied only at inference.",
-      "proposedFix": "State that training samples resolution, patch size and window count; decoder depth and query count are varied only at inference (decoder via per-layer supervision, queries via confidence-ordered dropping).",
-      "resolution": null
-    },
-    {
-      "id": "c014",
-      "claim": "FlexiVIT-style bilinear interpolation of patch embeddings handles unseen sizes at inference",
-      "location": "Architecture knob 2",
-      "verdict": "not-in-source",
-      "category": "definition",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Source: 'adopt a FlexiVIT-style (Beyer et al., 2023) transformation to interpolate between patch sizes during training'; unseen patch sizes generalise (App. F, L). 'Bilinear' is used in the paper only for upsampling the projector output (Fig. 2), never for patch-embedding interpolation.",
-      "proposedFix": "Drop 'bilinear': 'FlexiViT-style interpolation of patch embeddings during training; unseen patch sizes generalise at inference.'",
-      "resolution": null
-    },
-    {
-      "id": "c017",
-      "claim": "Number of windowed attention blocks per encoder layer — {1, 2, 4}",
-      "location": "Architecture knob 5; frontmatter notes",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "Number of Windows per Windowed Attention Block",
-      "sourceLocator": "Sec. 3, knob bullets; Appendix A ('Number of Windows: 1, 2, 4')",
-      "sourceId": "robinson2025-rf-detr",
-      "quoteVerified": true,
-      "note": "Page inverts the knob: it is the number of windows per windowed attention block (how many windows the attention is split into), not the number of windowed blocks per encoder layer. The placement of windowed blocks is fixed (between layers {0,1,3,4,6,7,9,10}, App. A).",
-      "proposedFix": "'Number of windows per windowed-attention block — {1, 2, 4}'.",
-      "resolution": null
-    },
-    {
-      "id": "c018",
-      "claim": "[number of windows] correlates with the spatial density of the target dataset",
-      "location": "Architecture knob 5",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "Number of Spatial Locations vs Number of Windows   1.722   32.984    0.492    0.000    0.177",
-      "sourceLocator": "Appendix H, Table 17; Appendix L",
-      "sourceId": "robinson2025-rf-detr",
-      "quoteVerified": true,
-      "note": "The strong correlation is between windows and the model's number of spatial locations (resolution / patch size, App. L), not a dataset property; the dataset-property regression 'Average Object Size vs Number of Windows' is not significant (R^2 0.019, p 0.170), and Fig. 6 says dataset properties have 'only modest influence' on knobs.",
-      "proposedFix": "Remove, or say: 'the Pareto-optimal window count tracks the number of spatial tokens (resolution / patch size); 2 windows is typically optimal.'",
-      "resolution": null
-    },
-    {
-      "id": "c022",
-      "claim": "Hybrid: a DINOv2 ViT backbone feeding a LW-DETR-derived transformer encoder-decoder with learned object queries",
-      "location": "Architecture, Family & shape",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "RF-DETR uses a pre-trained ViT backbone to extract multi",
-      "sourceLocator": "Fig. 2 caption",
-      "sourceId": "robinson2025-rf-detr",
-      "quoteVerified": true,
-      "note": "The source architecture is ViT backbone (which is the encoder, with interleaved windowed/non-windowed blocks) -> multi-scale projector -> query selection -> deformable-cross-attention decoder. There is no separate transformer encoder after the backbone; 'output of the encoder' in the paper refers to the backbone.",
-      "proposedFix": "'a DINOv2 ViT backbone (the encoder, interleaving windowed and global attention) -> layer-norm multi-scale projector -> LW-DETR-style deformable-attention decoder with two-stage query selection'.",
-      "resolution": null
-    },
-    {
-      "id": "c034",
-      "claim": "Robust to FP-16 quantisation ... where D-FINE degrades from 55.1 AP to 0.5 AP under naive FP-16 conversion",
-      "location": "Strengths bullet 4; frontmatter notes ('D-FINE collapses 55.1 -> 0.5 AP')",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "We fix this issue by changing the authors’ export code to use ONNX opset 17 (Appendix A).",
-      "sourceLocator": "Table 1 caption",
-      "sourceId": "robinson2025-rf-detr",
-      "quoteVerified": true,
-      "note": "Numbers are D-FINE (M) in Table 1 (reported 55.1; naive FP16 0.5*). But the paper attributes the collapse to D-FINE's export code and fixes it: D-FINE (M) FP-16 = 55.0 AP. Presenting it as an RF-DETR strength over D-FINE misrepresents the source, which uses it to argue for reporting accuracy and latency from the same artifact; the page also omits that this is the medium model.",
-      "proposedFix": "Drop from Strengths, or rephrase: 'The paper shows naive FP-16 export of D-FINE (M) drops it to 0.5 AP (fixed to 55.0 with ONNX opset 17) and argues accuracy and latency should be reported from the same artifact.'",
-      "resolution": null
-    },
-    {
-      "id": "c035",
-      "claim": "Robust to FP-16 quantisation across model sizes",
-      "location": "Strengths bullet 4; frontmatter notes ('FP-16-robust')",
-      "verdict": "not-in-source",
-      "category": "figure",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Only RF-DETR (M) is shown in FP-32 vs FP-16 (Table 1: 54.8 -> 54.7 AP). No source evidence for 'across model sizes'.",
-      "proposedFix": "'RF-DETR (M) loses 0.1 AP from FP-32 to FP-16 (Table 1).'",
-      "resolution": null
-    },
     {
       "id": "c036",
       "claim": "Official Roboflow repo https://github.com/roboflow/rf-detr at commit 6e1620e",
@@ -484,91 +474,8 @@
       "note": "No licence information in the cached paper; no repo cache.",
       "proposedFix": "Needs repo LICENSE / README cache.",
       "resolution": null
-    },
-    {
-      "id": "c039",
-      "claim": "RF-DETR-XL and RF-DETR-2XL weights (the models exceeding 60 AP)",
-      "location": "Limitations bullet 1",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "RF-DETR (Ours) XL 126.4M 299.3 11.5 58.6",
-      "sourceLocator": "Table 12",
-      "sourceId": "robinson2025-rf-detr",
-      "quoteVerified": true,
-      "note": "RF-DETR (XL) scores 58.6 AP on COCO, below 60; only 2XL (60.1) and Max (61.8) exceed 60 AP.",
-      "proposedFix": "'(2XL, the first to exceed 60 AP; XL reaches 58.6 AP)'.",
-      "resolution": null
-    },
-    {
-      "id": "c040",
-      "claim": "Latency and Pareto results are measured on NVIDIA T4 with TensorRT FP-16; figures are not transferable to CPU or mobile targets",
-      "location": "Limitations bullet 2",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "T4 + TensorRT 10.4 is stated (Sec. 4). The non-transferability claim is not in the source; the paper instead argues the grid search can be re-run per hardware platform without retraining ('significantly reducing the computational cost of optimizing for new hardware'). The specific numbers are T4-specific, but the source makes no CPU/mobile statement.",
-      "proposedFix": "'Latency figures are T4 / TensorRT 10.4 measurements (200 ms buffering); the Pareto search must be re-run for other hardware.'",
-      "resolution": null
-    },
-    {
-      "id": "c042",
-      "claim": "Requires a pre-trained DINOv2 checkpoint (ViT-S or ViT-B) as initialisation; performance degrades substantially when trained from scratch on small datasets",
-      "location": "Limitations bullet 4",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Source compares DINOv2 initialisation with CAEv2 (and SigLIPv2, SAM2 Hiera) backbones ('initializing our backbone with DINOv2’s pre-trained weights significantly improves detection accuracy on small datasets'); no from-scratch training is reported.",
-      "proposedFix": "'DINOv2 initialisation is what makes it work on small datasets: it beats a CAEv2 backbone by ~2 AP (Table 6).'",
-      "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "'Single training run, no retraining' omits the cost: NAS training is 2-4x a non-NAS baseline, and the 6,468-config grid search is estimated at ~10,000 T4 GPU-hours.",
-      "location": "Architecture (Blocks) or Complexity",
-      "sourceQuote": "We estimate that this search takes approximately 10,000 GPU Hours (200 T4 GPUs * 48 hours).",
-      "sourceLocator": "Appendix A",
-      "sourceId": "robinson2025-rf-detr",
-      "proposedFix": "Add: 'training takes ~2-4x a non-NAS baseline; the full grid search costs ~10,000 T4 GPU-hours.'",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "Training recipe omits Objects-365 pre-training (SAM2 pseudo-labelled for the segmentation head), which the headline COCO numbers rely on (+0.7 AP in Table 5).",
-      "location": "Architecture, Training",
-      "sourceQuote": "+ Additional O365 Pre-Training",
-      "sourceLocator": "Table 5; Appendix A",
-      "sourceId": "robinson2025-rf-detr",
-      "proposedFix": "Add 'pre-trained on Objects-365 (SAM2 pseudo-masks) before target-dataset training'.",
-      "resolution": null
-    },
-    {
-      "id": "o003",
-      "description": "The ~20x latency advantage over GroundingDINO compares TensorRT latency for RF-DETR against PyTorch latency for GroundingDINO (no TensorRT support).",
-      "location": "Strengths bullet 3; Limitations bullet 3",
-      "sourceQuote": "We denote models that do not support TensorRT execution with a star, and instead report PyTorch",
-      "sourceLocator": "Table 4 caption",
-      "sourceId": "robinson2025-rf-detr",
-      "proposedFix": "Note that GroundingDINO's 309.9 ms is a PyTorch measurement.",
-      "resolution": null
-    },
-    {
-      "id": "o004",
-      "description": "COCO configurations are selected by grid search on the COCO validation set and COCO results are also reported on that validation set; the paper itself warns this can overfit.",
-      "location": "Architecture (Blocks) / Strengths",
-      "sourceQuote": "Following prior work, we report all COCO results on the validation set.",
-      "sourceLocator": "Sec. 4, Rethinking Standard Accuracy Benchmarking Practices",
-      "sourceId": "robinson2025-rf-detr",
-      "proposedFix": "Add: 'COCO numbers are val-set results with configurations chosen on the same val set.'",
-      "resolution": null
-    }
-  ],
-  "runNote": "Batch 8 first pass"
+  "omissions": [],
+  "runNote": "Batch 8: first pass, two fix rounds, final check"
 }

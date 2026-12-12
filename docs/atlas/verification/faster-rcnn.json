@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "973f4002a4752d0dea97abffda5c8fd4f7fa11aa78496f9503f58a7017527698",
+  "pageHash": "055afe4ad49ce5e208f2cacc1ecf94b72ae69a3c98e7939cc61fd35b10e7bbfc",
   "sources": [
     {
       "id": "ren2015-faster",
@@ -96,10 +96,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 31,
+    "match": 43,
     "derived": 2,
-    "mismatch": 6,
-    "not-in-source": 8,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 1
   },
   "matches": [
@@ -121,7 +121,7 @@
     },
     {
       "id": "c004",
-      "claim": "RPN head adds ≈2.4M atop VGG-16; 3×3×512×512 + 1×1×512×(2×9+4×9) ≈ 2.4M parameters",
+      "claim": "params: RPN head adds ≈2.4M atop VGG-16; 3×3×512×512 + 1×1×512×(2×9+4×9) ≈ 2.4M parameters",
       "sourceQuote": "parameter count is 3 × 3 × 512 × 512 + 512 × 6 × 9 = 2.4 × 106 ;",
       "sourceLocator": "§3.1.1, footnote 6",
       "sourceId": "ren2015-faster",
@@ -168,6 +168,22 @@
       "quoteVerified": true
     },
     {
+      "id": "c010",
+      "claim": "Centre offsets normalised by anchor size and width/height offsets in log space, relative to anchor centre (x_a, y_a), width w_a, and height h_a; parameterisation adopted from R-CNN (§3.1.2, Eq. 2)",
+      "sourceQuote": "eterizations of the 4 coordinates following [5]:",
+      "sourceLocator": "§3.1.2 (ref [5] = Girshick et al., R-CNN)",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "positive label if IoU > 0.7 with any ground-truth box or if the anchor has the highest IoU for a ground-truth box, negative if IoU < 0.3 for all ground-truth boxes (also sources.notes)",
+      "sourceQuote": "anchor that has an IoU overlap higher than 0.7 with",
+      "sourceLocator": "§3.1.2",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
       "id": "c012",
       "claim": "Four-step alternating optimisation (§3.2): (1) train RPN from ImageNet initialisation; (2) train Fast R-CNN detector on step-1 proposals; (3) fine-tune RPN with shared conv layers frozen; (4) fine-tune Fast R-CNN unique layers only",
       "sourceQuote": "detector network to initialize RPN training, but we",
@@ -200,6 +216,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c016",
+      "claim": "RPN training uses 60k + 20k mini-batches on PASCAL VOC (§3.1.3)",
+      "sourceQuote": "for 60k mini-batches, and 0.0001 for the next 20k",
+      "sourceLocator": "§3.1.3 Training RPNs",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
       "id": "c018",
       "claim": "VGG-16 + 07+12 trainval → 73.2% mAP PASCAL VOC 2007 test at 300 proposals (Table III)",
       "sourceQuote": "RPN+VGG, shared 300 07+12 73.2",
@@ -212,6 +236,30 @@
       "claim": "ZF backbone: 59 ms/image (17 fps) (Table V)",
       "sourceQuote": "ZF RPN + Fast R-CNN 31 3 25 59 17 fps",
       "sourceLocator": "Table 5",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "VGG-16 trained on COCO train achieves 42.1% mAP@0.5 and 21.5% mAP@[.5,.95] on COCO test-dev (42.7% / 21.9% when trained on trainval; Table XI) (also sources.notes)",
+      "sourceQuote": "Faster R-CNN RPN, 300 COCO train 41.5 21.2 42.1 21.5",
+      "sourceLocator": "Table 11; §4.2",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "ResNet-101 backbone raises COCO val mAP to 48.4% / 27.2%; with further orthogonal improvements, ResNet-101 Faster R-CNN was the basis of the 1st-place ILSVRC and COCO 2015 detection entries (§4.2) (also sources.notes)",
+      "sourceQuote": "set. With other improvements orthogonal to Faster R-",
+      "sourceLocator": "§4.2, 'Faster R-CNN in ILSVRC & COCO 2015 competitions'",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Backbone-agnostic: substituting ResNet-101 raises COCO val mAP@0.5 from 41.5% to 48.4% and mAP@[.5,.95] from 21.2% to 27.2% without architectural change (§4.2)",
+      "sourceQuote": "system increases the mAP from 41.5%/21.2% (VGG-",
+      "sourceLocator": "§4.2; Table 11; he2016-resnet Table 8",
       "sourceId": "ren2015-faster",
       "quoteVerified": true
     },
@@ -296,10 +344,18 @@
       "quoteVerified": true
     },
     {
+      "id": "c036",
+      "claim": "Anchor templates are fixed at design time — using a single anchor per position (1 scale, 1 ratio) costs 3–4% mAP (Table VIII); a single ratio with 3 scales costs ~0.1%",
+      "sourceQuote": "drops by a considerable margin of 3-4%.",
+      "sourceLocator": "§4.1, Table 8",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
       "id": "c038",
-      "claim": "the COCO benchmark requires adding a 64² anchor scale specifically to address this (§4.2)",
-      "sourceQuote": "(adding 642 ), mainly motivated by handling small",
-      "sourceLocator": "§4.2",
+      "claim": "Total stride on the last shared conv layer is 16 px for ZF/VGG-16; the paper notes accuracy may improve with a smaller stride (§3.3). The COCO experiments add a 64² anchor scale (§4.2).",
+      "sourceQuote": "and VGG nets on the last convolutional layer is 16",
+      "sourceLocator": "§3.3; §4.2",
       "sourceId": "ren2015-faster",
       "quoteVerified": true
     },
@@ -316,6 +372,14 @@
       "claim": "Long, Shelhamer, Darrell — The FCN formulation the RPN adopts.",
       "sourceQuote": "model this process with a fully convolutional network",
       "sourceLocator": "§3.1 (ref [7] = Long et al.)",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Krizhevsky, Sutskever, Hinton — (Source of the SGD momentum / weight-decay settings.)",
+      "sourceQuote": "momentum of 0.9 and a weight decay of 0.0005 [37].",
+      "sourceLocator": "§3.1.3 (ref [37] = Krizhevsky et al.)",
       "sourceId": "ren2015-faster",
       "quoteVerified": true
     },
@@ -350,6 +414,38 @@
       "sourceLocator": "lin2017-fpn §4.1 (and §4: 'we make minimal modifications to the original systems of')",
       "sourceId": "lin2017-fpn",
       "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Cross-boundary anchors are ignored during training (~6000 remain per image); including them prevents convergence. At test time cross-boundary proposals are clipped (§3.3).",
+      "sourceQuote": "the objective, and training does not converge.",
+      "sourceLocator": "§3.3",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "73.2% mAP ... at 5 fps (Tables III, V) — faster and more accurate than Selective Search + Fast R-CNN (Tables III, V)",
+      "sourceQuote": "VGG SS + Fast R-CNN 146 1510 174 1830 0.5 fps",
+      "sourceLocator": "Tables 3, 5",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Real-time figures (5–17 fps) are measured on a K40 GPU (Table V).",
+      "sourceQuote": "Table 5: Timing (ms) on a K40 GPU, except SS proposal is evaluated in a CPU.",
+      "sourceLocator": "Table 5",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "approximate joint training reduces wall-clock by 25–50% but ignores gradients w.r.t. proposal box coordinates, yet produces close results (§3.2)",
+      "sourceQuote": "this solution ignores the derivative w.r.t. the proposal",
+      "sourceLocator": "§3.2 (ii)",
+      "sourceId": "ren2015-faster",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -374,174 +470,6 @@
   ],
   "findings": [
     {
-      "id": "c003",
-      "claim": "params: ≈138M (VGG-16 backbone) or ≈62M (ZF backbone)",
-      "location": "frontmatter params; Architecture > Complexity ('VGG-16 ≈ 138M; ZF ≈ 62M')",
-      "verdict": "not-in-source",
-      "category": "constant",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "ren2015-faster",
-      "quoteVerified": null,
-      "note": "No listed source gives backbone parameter counts for VGG-16 or ZF (the VGG and ZF papers are not among the sources). The 138M figure is the full VGG-16 classifier incl. its 1000-way fc8, not the detector.",
-      "proposedFix": "Cite the VGG/ZF papers for the counts, or drop them and keep only the RPN-head figure the paper gives.",
-      "resolution": null
-    },
-    {
-      "id": "c010",
-      "claim": "Log-space offsets relative to anchor centre ...; log-space for scale ensures a well-conditioned regression loss across large scale variation (§3.1.2, Eq. 2)",
-      "location": "Architecture > definition 'Anchor bounding-box parameterisation', lead sentence",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "ren2015-faster",
-      "quoteVerified": null,
-      "note": "The paper only says it adopts the parameterisation of [5] ('eterizations of the 4 coordinates following [5]:'); it gives no conditioning rationale. Also 'Log-space offsets relative to anchor centre' is inaccurate: centre offsets are linear, normalised by anchor size; only w,h are log-space.",
-      "proposedFix": "Say 'Centre offsets normalised by anchor size, width/height in log space; parameterisation adopted from R-CNN [5]' and drop the conditioning rationale or cite a source.",
-      "resolution": null
-    },
-    {
-      "id": "c011",
-      "claim": "Positive IoU ≥0.7, negative IoU <0.3 (§3.1.2); 'positive label if IoU ≥ 0.7 with any ground-truth box, negative if IoU < 0.3'",
-      "location": "sources.notes; Architecture > Training",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "anchor that has an IoU overlap higher than 0.7 with",
-      "sourceLocator": "§3.1.2",
-      "sourceId": "ren2015-faster",
-      "quoteVerified": true,
-      "note": "Source: positive if IoU strictly higher than 0.7 OR the anchor(s) with the highest IoU for a ground-truth box ('anchor/anchors with the highest Intersection-over-'), adopted because the 0.7 rule alone can yield no positive. Page uses ≥ and omits rule (i). Negative <0.3 and 'neither-positive-nor-negative anchors ignored' are correct.",
-      "proposedFix": "'positive if IoU > 0.7 with any ground-truth box, or the highest-IoU anchor for a ground-truth box; negative if IoU < 0.3 for all ground-truth boxes; others ignored.'",
-      "resolution": null
-    },
-    {
-      "id": "c016",
-      "claim": "Alternating 4-step training runs ~60k + 20k iterations on PASCAL VOC (§3.1.3)",
-      "location": "Assessment > Limitations, bullet 4",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "for 60k mini-batches, and 0.0001 for the next 20k",
-      "sourceLocator": "§3.1.3 Training RPNs",
-      "sourceId": "ren2015-faster",
-      "quoteVerified": true,
-      "note": "The 60k+20k schedule is stated for training the RPN (one training run, §3.1.3), not as the length of the whole 4-step alternation, which consists of four such training runs.",
-      "proposedFix": "'each training step uses 60k + 20k mini-batches on PASCAL VOC (§3.1.3)'.",
-      "resolution": null
-    },
-    {
-      "id": "c017",
-      "claim": "approximate joint training ... introduces a gradient approximation that can subtly degrade very deep backbones (§3.2)",
-      "location": "Assessment > Limitations, bullet 4",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "ren2015-faster",
-      "quoteVerified": null,
-      "note": "§3.2 says the solver ignores the derivative w.r.t. proposal box coordinates ('this solution ignores the derivative w.r.t. the proposal') and 'produces close results'; nothing about degrading very deep backbones.",
-      "proposedFix": "Keep 'ignores gradients w.r.t. proposal box coordinates, yet produces close results (§3.2)'; drop the deep-backbone claim.",
-      "resolution": null
-    },
-    {
-      "id": "c021",
-      "claim": "VGG-16 trained on COCO trainval achieves 42.1% mAP@0.5 and 21.5% mAP@[.5,.95] on COCO test-dev (Table XI)",
-      "location": "Architecture > Training (also sources.notes, without the training-set qualifier)",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "Faster R-CNN RPN, 300 COCO trainval - - 42.7 21.9",
-      "sourceLocator": "Table 11; §4.2",
-      "sourceId": "ren2015-faster",
-      "quoteVerified": true,
-      "note": "42.1/21.5 test-dev is the COCO *train* model ('Faster R-CNN RPN, 300 COCO train 41.5 21.2 42.1 21.5'); the COCO trainval model scores 42.7/21.9.",
-      "proposedFix": "'VGG-16 trained on COCO train achieves 42.1% / 21.5% on test-dev (42.7% / 21.9% when trained on trainval)'.",
-      "resolution": null
-    },
-    {
-      "id": "c022",
-      "claim": "ResNet-101 backbone raises COCO val mAP to 48.4% mAP@0.5 / 27.2% mAP@[.5,.95], placing 1st at ILSVRC and COCO 2015 detection challenges (§4)",
-      "location": "Architecture > Training; sources.notes ('ResNet-101 → 48.4%/27.2% COCO val, 1st place ILSVRC & COCO 2015 detection')",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "set. With other improvements orthogonal to Faster R-",
-      "sourceLocator": "§4.2, 'Faster R-CNN in ILSVRC & COCO 2015 competitions'",
-      "sourceId": "ren2015-faster",
-      "quoteVerified": true,
-      "note": "48.4/27.2 on COCO val is correct ('16) to 48.4%/27.2% (ResNet-101) on the COCO val'; also he2016-resnet Table 8). But the 1st-place entries were He et al.'s system with further orthogonal improvements (single model 55.7/34.9, ensemble 59.0/37.4 test-dev), not the 48.4/27.2 model; the paper says Faster R-CNN/RPN are the 'basis' of those entries.",
-      "proposedFix": "'... 48.4% / 27.2% on COCO val; with further orthogonal improvements, ResNet-101 Faster R-CNN was the basis of the 1st-place ILSVRC and COCO 2015 detection entries (§4.2).'",
-      "resolution": null
-    },
-    {
-      "id": "c023",
-      "claim": "Backbone-agnostic: substituting ResNet-101 raises COCO mAP@0.5 from 42.1% to 48.4% and mAP@[.5,.95] from 21.5% to 27.2% without architectural change (§4)",
-      "location": "Assessment > Strengths, bullet 3",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "system increases the mAP from 41.5%/21.2% (VGG-",
-      "sourceLocator": "§4.2; Table 11; he2016-resnet Table 8",
-      "sourceId": "ren2015-faster",
-      "quoteVerified": true,
-      "note": "Mixes splits: 42.1/21.5 are VGG-16 test-dev numbers, 48.4/27.2 are ResNet-101 val numbers. On the same (val) split the VGG-16 baseline is 41.5/21.2.",
-      "proposedFix": "'raises COCO val mAP@0.5 from 41.5% to 48.4% and mAP@[.5,.95] from 21.2% to 27.2%'.",
-      "resolution": null
-    },
-    {
-      "id": "c033",
-      "claim": "pareto-dominant on speed–accuracy for 2015-era detectors",
-      "location": "Assessment > Strengths, bullet 1",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "ren2015-faster",
-      "quoteVerified": null,
-      "note": "The paper compares only against SS/EB + Fast R-CNN (Tables 2, 3, 5); no speed–accuracy frontier over 2015-era detectors is shown.",
-      "proposedFix": "'faster and more accurate than SS + Fast R-CNN (Tables 3, 5)'.",
-      "resolution": null
-    },
-    {
-      "id": "c036",
-      "claim": "the regressor degrades gracefully (3–4% mAP loss at single aspect ratio, Table VIII)",
-      "location": "Assessment > Limitations, bullet 2",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "drops by a considerable margin of 3-4%.",
-      "sourceLocator": "§4.1, Table 8",
-      "sourceId": "ren2015-faster",
-      "quoteVerified": true,
-      "note": "The 3–4% drop is for one anchor per position (1 scale AND 1 ratio: 65.8/66.7 vs 69.9; 'If using just one anchor at each position, the mAP'). With a single aspect ratio but 3 scales the loss is 0.1% (69.8 vs 69.9), as the page's own Strengths bullet says. The bullet's claim that out-of-template aspect ratios are 'systematically under-covered' is not tested in the paper (Table 1 shows learned proposals deviating from anchor shapes).",
-      "proposedFix": "'using a single anchor per position (1 scale, 1 ratio) costs 3–4% mAP (Table 8); a single ratio with 3 scales costs ~0.1%'; drop or source the under-coverage claim.",
-      "resolution": null
-    },
-    {
-      "id": "c037",
-      "claim": "Small objects below backbone stride (16 px for ZF/VGG-16) produce weak RPN activations",
-      "location": "Assessment > Limitations, bullet 1",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "ren2015-faster",
-      "quoteVerified": null,
-      "note": "Stride 16 is in the source ('and VGG nets on the last convolutional layer is 16', §3.3, which adds 'accuracy may be further improved with a smaller stride'), but no source states that objects below the stride produce weak RPN activations.",
-      "proposedFix": "'Total stride is 16 px; the paper notes accuracy may improve with a smaller stride (§3.3).'",
-      "resolution": null
-    },
-    {
-      "id": "c039",
-      "claim": "Real-time figures (5–17 fps) require GPU; ... One-stage detectors (SSD, YOLO, RetinaNet) are preferable when latency budget is below ~30 ms or GPU is unavailable (Table V; research-note §Applicability)",
-      "location": "Assessment > Limitations, bullet 3",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "ren2015-faster",
-      "quoteVerified": null,
-      "note": "5–17 fps on a K40 GPU is in Table 5, but no listed source discusses CPU inference, SSD/YOLO/RetinaNet or a 30 ms threshold; the paper's only one-stage comparison says the one-stage system is slower ('stage system is slower as it has considerably more'). The page also cites a research note, which is not a published source.",
-      "proposedFix": "Remove the one-stage recommendation and the research-note citation, or cite the SSD/YOLO/RetinaNet papers.",
-      "resolution": null
-    },
-    {
       "id": "c041",
       "claim": "implementations[] commits, licences (MIT, MIT, Apache-2.0), Detectron2 as the modern PyTorch reference, py-faster-rcnn 'dominant reference for years'",
       "location": "frontmatter implementations; Implementations",
@@ -554,47 +482,8 @@
       "note": "No cached source covers repo licences, commit SHAs, Detectron2, or adoption history; needs the repos themselves.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c043",
-      "claim": "Krizhevsky, Sutskever, Hinton — (Backbone pre-training paradigm.)",
-      "location": "References, item 3",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "ren2015-faster",
-      "quoteVerified": null,
-      "note": "Faster R-CNN cites Krizhevsky [37] only for the momentum/weight-decay settings ('momentum of 0.9 and a weight decay of 0.0005 [37].'); ImageNet pre-training is attributed to [36] (Russakovsky) and 'standard practice [5]'.",
-      "proposedFix": "'(Source of the SGD momentum / weight-decay settings.)' or drop the reference.",
-      "resolution": null
-    },
-    {
-      "id": "c046",
-      "claim": "relation learned_alternative_of viola-jones-detector (confidence medium)",
-      "location": "frontmatter relations[1]",
-      "verdict": "not-in-source",
-      "category": "relation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "ren2015-faster",
-      "quoteVerified": null,
-      "note": "Neither the Faster R-CNN paper nor viola2001-detector mentions the other method; no cached source positions Faster R-CNN as a replacement for Viola-Jones. The caution's framing is reasonable editorial judgement, but medium confidence is unearned by the sources.",
-      "proposedFix": "Lower to confidence: low (keeping the caution), or remove the relation.",
-      "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "Cross-boundary anchors must be ignored during training; the paper states that otherwise training does not converge (of ~20000 anchors only ~6000 are used per image). The page quotes the 20000 figure without this precondition.",
-      "location": "Architecture > Blocks (after the ~20000 anchors sentence) or Training",
-      "sourceQuote": "the objective, and training does not converge.",
-      "sourceLocator": "§3.3",
-      "sourceId": "ren2015-faster",
-      "proposedFix": "Add: 'Cross-boundary anchors are ignored during training (~6000 remain per image); including them prevents convergence. At test time cross-boundary proposals are clipped (§3.3).'",
-      "resolution": null
-    }
-  ],
-  "runNote": "Batch 8 first pass"
+  "omissions": [],
+  "runNote": "Batch 8: first pass, two fix rounds, final check"
 }

@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "10b44372846636819a4e0357ae2f5d28a450c902edb6e3e89332367dc62fc050",
+  "pageHash": "c7b4fe123dbdda178c0aff86c81681ff9744ac5fcaf5bef86097e8361fb803a2",
   "sources": [
     {
       "id": "roth2022-patchcore",
@@ -63,9 +63,9 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 43,
+    "match": 52,
     "derived": 7,
-    "mismatch": 7,
+    "mismatch": 0,
     "not-in-source": 0,
     "unverifiable": 2
   },
@@ -327,6 +327,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c040",
+      "claim": "The nearest-neighbour anomaly score is reweighted by how isolated the matched memory-bank feature is among its own neighbours, a match to a nominal feature that is itself rare increases the anomaly score.",
+      "sourceQuote": "nominal occurrence, we increase the anomaly score",
+      "sourceLocator": "§3.3",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
       "id": "c042",
       "claim": "§4.2 prose labels the comparison figure 'PaDiM' while Table 1 attributes the same number to the backbone-selected 'PaDiM*' variant (also frontmatter notes)",
       "sourceQuote": "PaDiM∗ denotes a result from [14] with problem-specific",
@@ -359,11 +367,43 @@
       "quoteVerified": true
     },
     {
+      "id": "c046",
+      "claim": "Image AUROC 97.9% on MTD and pixelwise AUROC 91.8% on mSTC (Table 6; mSTC with hierarchy levels 3+4).",
+      "sourceQuote": "of deeper network feature maps at hierarchy levels 3 and",
+      "sourceLocator": "§4.6; Table 6",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
       "id": "c047",
       "claim": "Accuracy is bounded by how well the frozen ImageNet-pretrained backbone transfers to the inspected domain ... The paper states this directly as its own core limitation.",
       "sourceQuote": "is generally limited by the transferability of the pretrained",
       "sourceLocator": "§5 Limitations",
       "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "The image-level score is the reweighted maximum patch distance (Eqs. 6-7). Of the 23 false negatives at the F1-optimal threshold, a large part are anomalies localised in the score map but with too little weight to cross the image-level threshold (Supp. C.4).",
+      "sourceQuote": "regions, and could potentially be addressed by some means of postprocessing",
+      "sourceLocator": "Supp. C.4",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Per-image inference time is 0.17–0.6 s on the authors' GPU (Table 5); on an RTX A6000, EfficientAD measures PatchCore at 32 ms vs 2.2–4.5 ms for EfficientAD (Batzner et al., Table 1).",
+      "sourceQuote": "PatchCore 91.1 80.9 32 76",
+      "sourceLocator": "EfficientAD Table 1; Roth Table 5",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "On MVTec AD, the two methods are close. Under EfficientAD's uncropped evaluation (Batzner et al., Table 2), MVTec AD AU-ROC is 98.7% for PatchCore, 99.3% for the PatchCore ensemble, 98.8% for EfficientAD-S and 99.1% for EfficientAD-M.",
+      "sourceQuote": "PatchCore 98.7 80.3 94.3 91.1 75.8 84.8",
+      "sourceLocator": "EfficientAD Table 2; §4 (cropping disabled)",
+      "sourceId": "batzner2023-efficientad",
       "quoteVerified": true
     },
     {
@@ -391,6 +431,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c054",
+      "claim": "against 32 ms for PatchCore and 148 ms for the PatchCore ensemble on the same GPU and batch size (Table 1 of Batzner et al.)",
+      "sourceQuote": "PatchCoreEns 92.1 80.7 148 13",
+      "sourceLocator": "EfficientAD Table 1; §4 latency batch size 1",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
       "id": "c055",
       "claim": "EfficientAD requires roughly twenty minutes of training per new scenario, chiefly so its autoencoder can learn that scenario's logical constraints.",
       "sourceQuote": "twenty minutes in our experimental setup.",
@@ -407,11 +455,35 @@
       "quoteVerified": true
     },
     {
+      "id": "c057",
+      "claim": "\"Nvidia Tesla V4\" (Appendix A) is the paper's own text and names no real GPU model; the page does not repeat it as fact.",
+      "sourceQuote": "Tesla V4 GPUs.",
+      "sourceLocator": "Supp. A (ar5iv html and pdftotext)",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
       "id": "c059",
       "claim": "relation compared_with efficientad (confidence high); caution: \"Peer choice, not supersession — EfficientAD leads on accuracy and latency, but PatchCore requires no per-scenario training.\"",
       "sourceQuote": "Flow [69], GCAD [8], PatchCore [51], SimpleNet [36], and",
       "sourceLocator": "EfficientAD §4",
       "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "PatchCore's own 99.1% (Roth et al., Table 1) uses a 224-px centre crop of 256-px images; its 99.6% (Table 4) is a three-backbone ensemble at 320-px input.",
+      "sourceQuote": "DenseN-201 & RNext-101 & WRN-101 (2+3), Imagesize 320",
+      "sourceLocator": "Table 4; §4.1",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "The 256→224 centre crop discards image borders: PatchCore's error analysis lists one miss caused by cropping out the anomalous region (Supp. C.4), and EfficientAD disables custom cropping as it \"implies knowledge about the anomalies in the test set\" (Batzner et al., §4).",
+      "sourceQuote": "in one case caused by image preprocessing cropping out the actual anomalous region.",
+      "sourceLocator": "Supp. C.4; EfficientAD §4",
+      "sourceId": "roth2022-patchcore",
       "quoteVerified": true
     }
   ],
@@ -508,117 +580,8 @@
       "note": "EfficientAD cites 'the Intel anomalib [1]' but no cached source states that Anomalib contains a PatchCore implementation, its repo location or licence.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c040",
-      "claim": "The nearest-neighbour anomaly score is reweighted by how isolated the matched memory-bank feature is among its own neighbours, rewarding matches to nominal regions that are themselves rare or borderline.",
-      "location": "# Assessment Novelty bullet 4",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "nominal occurrence, we increase the anomaly score",
-      "sourceLocator": "§3.3",
-      "sourceId": "roth2022-patchcore",
-      "quoteVerified": true,
-      "note": "Page says the reweighting 'rewards' matches to rare or borderline nominal regions, which reads as lowering their anomaly score. Source: if the matched memory-bank features are themselves far from neighbouring samples and thereby an already rare nominal occurrence, the anomaly score is increased. 'Borderline' is not in the source.",
-      "proposedFix": "...reweighted by how isolated the matched memory-bank feature is among its own neighbours: a match to a nominal feature that is itself rare increases the anomaly score.",
-      "resolution": null
-    },
-    {
-      "id": "c046",
-      "claim": "Cross-dataset AUROC 97.9% on MTD and pixelwise AUROC 91.8% on mSTC (Table 6).",
-      "location": "# Assessment Strengths bullet 4",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "20% of defect-free images are evaluated against at",
-      "sourceLocator": "§4.1; Table 6",
-      "sourceId": "roth2022-patchcore",
-      "quoteVerified": true,
-      "note": "Numbers match Table 6 (MTD 97.9, mSTC 91.8). But these are not cross-dataset results: each dataset is fitted on its own nominal images (MTD: 80% of defect-free images for cold-start training). The mSTC result also uses hierarchy levels 3 and 4, not the default 2+3 (§4.6).",
-      "proposedFix": "Drop 'Cross-dataset': 'Image AUROC 97.9% on MTD and pixelwise AUROC 91.8% on mSTC (Table 6; mSTC with hierarchy levels 3+4).'",
-      "resolution": null
-    },
-    {
-      "id": "c048",
-      "claim": "The image-level score is a max over per-patch distances (Eq. 6). Most of the paper's own false negatives are anomalies that are visible in the per-patch score map but whose aggregate contribution does not cross the image-level threshold.",
-      "location": "# Assessment Limitations bullet 2",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "regions, and could potentially be addressed by some means of postprocessing",
-      "sourceLocator": "Supp. C.4",
-      "sourceId": "roth2022-patchcore",
-      "quoteVerified": true,
-      "note": "Source says 'a large part of anomalies are localized well, however with insufficient weight placed on the anomalous regions', and lists other causes (nominal variance, fine-grained anomalies, one crop miss). It does not say 'most', and does not attribute the misses to the max aggregation. The final image score is the reweighted Eq. 7, not Eq. 6.",
-      "proposedFix": "'The image-level score is the reweighted maximum patch distance (Eqs. 6-7). Of the 23 false negatives at the F1-optimal threshold, a large part are anomalies localised in the score map but with too little weight to cross the image-level threshold (Supp. C.4).'",
-      "resolution": null
-    },
-    {
-      "id": "c049",
-      "claim": "Inference time is 0.17–0.6 s per image depending on coreset percentage (Table 5) — far from real-time relative to detectors with a fixed-cost forward pass.",
-      "location": "# Assessment Limitations bullet 5",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "PatchCore 91.1 80.9 32 76",
-      "sourceLocator": "EfficientAD Table 1",
-      "sourceId": "batzner2023-efficientad",
-      "quoteVerified": true,
-      "note": "The PatchCore paper presents its inference times as fast ('competitive inference times'). EfficientAD re-measures single-model PatchCore at 32 ms latency (batch 1) and 76 img/s throughput on an RTX A6000, which contradicts 'far from real-time'. The 0.6 s figure is the unsubsampled PatchCore-100%.",
-      "proposedFix": "'Per-image inference time is 0.17–0.6 s on the authors' GPU (Table 5); on an RTX A6000, EfficientAD measures PatchCore at 32 ms vs 2.2–4.5 ms for EfficientAD (Batzner et al., Table 1).'",
-      "resolution": null
-    },
-    {
-      "id": "c050",
-      "claim": "On MVTec AD, the two methods are close under each paper's own clean-protocol evaluation. PatchCore reaches 99.1% ... and 99.6% with a three-backbone ensemble (Table 4 of Roth et al.).",
-      "location": "## When to choose PatchCore over EfficientAD, para 1",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "We disable custom cropping, as it implies knowledge about",
-      "sourceLocator": "EfficientAD §4",
-      "sourceId": "batzner2023-efficientad",
-      "quoteVerified": true,
-      "note": "PatchCore's own numbers come from a protocol that crops the centre 76.6% of each image (256→224); EfficientAD says this implies knowledge about the anomalies in the test set and disables it for a fair comparison. Under that common protocol EfficientAD's Table 2 reports MVTec AD AU-ROC PatchCore 98.7, PatchCoreEns 99.3, EfficientAD-S 98.8, EfficientAD-M 99.1. Calling PatchCore's own evaluation 'clean-protocol' is contradicted, and the page compares numbers from two different protocols when a same-protocol head-to-head exists. (Also: the 99.1% figure is Table 1, not Table 4; Table 4 gives the 99.6%.)",
-      "proposedFix": "Use the same-protocol figures: 'Under EfficientAD's uncropped evaluation (Batzner et al., Table 2), MVTec AD AU-ROC is 98.7% for PatchCore, 99.3% for the PatchCore ensemble, 98.8% for EfficientAD-S and 99.1% for EfficientAD-M. PatchCore's own 99.1% / 99.6% (Roth et al., Tables 1 and 4) use a 224-px centre crop.'",
-      "resolution": null
-    },
-    {
-      "id": "c054",
-      "claim": "the source paper does not reliably state the GPU used, so the two latency figures are not measured on a common, confirmed hardware basis",
-      "location": "## When to choose, para 2",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "PatchCore 91.1 80.9 32 76",
-      "sourceLocator": "EfficientAD Table 1",
-      "sourceId": "batzner2023-efficientad",
-      "quoteVerified": true,
-      "note": "EfficientAD measures PatchCore on the same RTX A6000 at batch size 1: 32 ms (single model) and 148 ms (PatchCoreEns), against 2.2 / 4.5 ms for EfficientAD. A common-hardware comparison is in a cited source; the page sets EfficientAD's A6000 figures against PatchCore's 0.17–0.6 s from different hardware instead.",
-      "proposedFix": "'On a common RTX A6000 at batch size 1, EfficientAD measures 2.2 ms (S) and 4.5 ms (M) against 32 ms for PatchCore and 148 ms for the PatchCore ensemble (Table 1 of Batzner et al.).'",
-      "resolution": null
-    },
-    {
-      "id": "c057",
-      "claim": "\"Nvidia Tesla V4\" in Appendix A is an OCR artifact of the cached PDF and is not repeated as fact anywhere on the page.",
-      "location": "frontmatter sources.notes",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "Tesla V4 GPUs.",
-      "sourceLocator": "Supp. A (ar5iv html)",
-      "sourceId": "roth2022-patchcore",
-      "quoteVerified": true,
-      "note": "The ar5iv HTML, built from the LaTeX source, also reads 'Nvidia Tesla V4 GPUs', so this is the paper's own text (no such GPU model exists; probably a typo), not an OCR artifact of the PDF.",
-      "proposedFix": "'\"Nvidia Tesla V4\" (Appendix A) is the paper's own text and names no real GPU model; the page does not repeat it as fact.'",
-      "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "PatchCore's MVTec AD numbers (and the 224-px centre-crop 'standard configuration') depend on cropping the centre of each image, which discards anomalies outside the crop; EfficientAD disables this crop as using test-set knowledge, and PatchCore's own error analysis lists a miss caused by it. The page presents the crop as neutral preprocessing.",
-      "location": "# Motivation / # Architecture (input) and ## When to choose PatchCore over EfficientAD",
-      "sourceQuote": "in one case caused by image preprocessing cropping out the actual anomalous region.",
-      "sourceLocator": "Supp. C.4; EfficientAD §4 ('We disable custom cropping, as it implies knowledge about the anomalies in the test set')",
-      "sourceId": "roth2022-patchcore",
-      "proposedFix": "Add: 'The 256→224 centre crop follows prior MVTec AD protocol; it removes image borders, so anomalies there are missed, and EfficientAD's uncropped re-evaluation gives PatchCore 98.7% image AUROC.'",
-      "resolution": null
-    }
-  ],
-  "runNote": "Batch 8 first pass"
+  "omissions": [],
+  "runNote": "Batch 8: first pass, two fix rounds, final check"
 }

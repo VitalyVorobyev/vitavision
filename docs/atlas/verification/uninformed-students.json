@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "89c207d76f19cc48617fae2beb2d7314f80d8b196b8d4627b2e0034c927ade68",
+  "pageHash": "4061c3084c3e43a5cdecc9d4b9288ae0315e9124b03c9cc7b4243c058a23d9ae",
   "sources": [
     {
       "id": "bergmann2020-uninformed-students",
@@ -48,10 +48,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 41,
-    "derived": 6,
-    "mismatch": 8,
-    "not-in-source": 2,
+    "match": 49,
+    "derived": 7,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 1
   },
   "matches": [
@@ -68,6 +68,14 @@
       "claim": "at test time, a single image J in R^{w x h x C}. Output: a dense per-pixel anomaly score map of the same spatial size as the input, thresholded downstream into a binary anomaly segmentation.",
       "sourceQuote": "At each scale, an anomaly map with the same",
       "sourceLocator": "Sec. 3.3",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "The teacher is pretrained entirely off-domain and does not observe the evaluated dataset's images during its own training, to avoid an unfair bias in the evaluation.",
+      "sourceQuote": "avoid an unfair bias",
+      "sourceLocator": "Sec. 4, end of first paragraph",
       "sourceId": "bergmann2020-uninformed-students",
       "quoteVerified": true
     },
@@ -100,6 +108,14 @@
       "claim": "Three receptive-field sizes are trained as separate (T, S_1..M) pairs ... and combined at inference for multi-scale anomaly segmentation.",
       "sourceQuote": "multiple student–teacher ensemble pairs with varying",
       "sourceLocator": "Sec. 3.3",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "The teacher T is built from a patch-descriptor (embedding) network T-hat: R^{p x p x C} -> R^d by a deterministic dense-evaluation transform that converts patch-by-patch descriptor extraction into a single fully-convolutional forward pass.",
+      "sourceQuote": "to embed patch-sized images",
+      "sourceLocator": "Sec. 3.1",
       "sourceId": "bergmann2020-uninformed-students",
       "quoteVerified": true
     },
@@ -152,10 +168,26 @@
       "quoteVerified": true
     },
     {
+      "id": "c015",
+      "claim": "delta^+ = || T-hat(p) - T-hat(p^+) ||^2",
+      "sourceQuote": "\\displaystyle=||\\hat{T}(\\textbf{p})-\\hat{T}(\\textbf{p}^{+})||^{2}",
+      "sourceLocator": "Eq. 3 (ar5iv; confirmed on PDF p. 4)",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
       "id": "c016",
       "claim": "delta^- = min{ ||T-hat(p) - T-hat(p^-)||^2, ||T-hat(p^+) - T-hat(p^-)||^2 }",
       "sourceQuote": "\\displaystyle=\\min\\{||\\hat{T}(\\textbf{p})-\\hat{T}(\\textbf{p}^{-})||^{2},||\\hat{T}(\\textbf{p}^{+})-\\hat{T}(\\textbf{p}^{-})||^{2}\\}",
       "sourceLocator": "Eq. 4 (ar5iv)",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Triplet loss over a patch p, a positive p^+ (p randomly translated, luminance-changed, noised), and a negative p^- cropped from a different image.",
+      "sourceQuote": "are obtained by small random translations",
+      "sourceLocator": "Sec. 3.1, Metric Learning",
       "sourceId": "bergmann2020-uninformed-students",
       "quoteVerified": true
     },
@@ -188,6 +220,14 @@
       "claim": "Each student S_i is then trained with a squared-l2 regression loss against the teacher's per-pixel descriptor, normalized by the training-set descriptor mean mu and standard deviation sigma computed once over all training descriptors.",
       "sourceQuote": "\\mathcal{L}(S_{i})=\\frac{1}{wh}\\sum_{(r,c)}||\\bm{\\mu}_{(r,c)}^{S_{i}}-(\\textbf{y}_{(r,c)}^{T}-\\bm{\\mu})\\mathrm{diag}(\\bm{\\sigma})^{-1}||_{2}^{2}",
       "sourceLocator": "Eq. 7 (ar5iv); Sec. 3.2",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Each student's output at a pixel is treated as the mean of a Gaussian component with constant scalar covariance s; equally weighting the M students' Gaussians gives a Gaussian mixture, whose mean is the average of the students' means.",
+      "sourceQuote": "can be obtained at each image pixel by equally",
+      "sourceLocator": "Sec. 3.2, Scoring Functions",
       "sourceId": "bergmann2020-uninformed-students",
       "quoteVerified": true
     },
@@ -368,6 +408,30 @@
       "quoteVerified": true
     },
     {
+      "id": "c051",
+      "claim": "On MNIST/CIFAR-10, a 1-NN baseline that stores every training vector comes close (CIFAR-10 mean 0.8189 vs 0.8196) and wins on some individual classes; the ensemble's margin over nearest-neighbour lookup is small on these small datasets (Tables 2, 7).",
+      "sourceQuote": "1-NN 0.9753 0.8189",
+      "sourceLocator": "Table 2; per-class Table 7; Sec. 4.1",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "EfficientAD builds on this student-teacher framework with a single lightweight student-teacher pair (distilled patch description network teacher, no ensemble) and loss-induced asymmetry, plus an autoencoder for logical anomalies.",
+      "sourceQuote": "given by our distilled PDN. Since we can execute the PDN",
+      "sourceLocator": "EfficientAD Sec. 3.2; Sec. 1; Sec. 3.3",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "relation feeds_into efficientad (confidence high); caution: \"EfficientAD keeps the student-teacher principle but uses a single lightweight patch description network pair, not an ensemble, with loss-induced asymmetry.\"",
+      "sourceQuote": "ensembling multiple teachers and stu",
+      "sourceLocator": "EfficientAD Sec. 3.2 (also Sec. 1: 'we use a student–teacher approach [10, 54, 66]')",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
       "id": "c056",
       "claim": "This paper never uses the term \"AU-PRO\". It reports \"normalized area under the PRO-curve\" up to a 30% per-pixel false-positive rate.",
       "sourceQuote": "the normalized area under the PRO-curve",
@@ -385,6 +449,15 @@
     }
   ],
   "derived": [
+    {
+      "id": "c024",
+      "claim": "[Regression error is] High when the ensemble's mean prediction misses the teacher's descriptor, regardless of the students' agreement.",
+      "sourceQuote": "\\frac{1}{M}\\sum_{i=1}^{M}\\bm{\\mu}^{S_{i}}_{(r,c)}-(\\textbf{y}_{(r,c)}^{T}-\\bm{\\mu})\\mathrm{diag}(\\bm{\\sigma})^{-1}",
+      "sourceLocator": "Eq. 9 (ar5iv)",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true,
+      "note": "Correct: Eq. 9 depends only on the mixture mean and the normalized teacher target; student agreement does not enter."
+    },
     {
       "id": "c026",
       "claim": "[Predictive variance is] High when students diverge from each other, independent of whether their mean is close to the teacher's target.",
@@ -442,146 +515,6 @@
   ],
   "findings": [
     {
-      "id": "c003",
-      "claim": "The teacher is pretrained entirely off-domain and does not observe the evaluated dataset's images during its own training, to avoid biasing the anomaly signal toward any specific target domain.",
-      "location": "Motivation, last sentence",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "avoid an unfair bias",
-      "sourceLocator": "Sec. 4, end of first paragraph",
-      "sourceId": "bergmann2020-uninformed-students",
-      "quoteVerified": true,
-      "note": "Fact (teacher never sees evaluated datasets) matches. Stated purpose differs: the paper says this is to avoid an unfair bias (an evaluation-fairness argument), not to avoid biasing the anomaly signal toward a target domain. The Novelty bullet states it correctly.",
-      "proposedFix": "Replace the purpose clause with 'to avoid an unfair bias in the evaluation'.",
-      "resolution": null
-    },
-    {
-      "id": "c008",
-      "claim": "The teacher T is built from a patch-classification network T-hat: R^{p x p x C} -> R^d by a deterministic dense-evaluation transform that converts patch-by-patch classification into a single fully-convolutional forward pass.",
-      "location": "Architecture, Blocks",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "to embed patch-sized images",
-      "sourceLocator": "Sec. 3.1",
-      "sourceId": "bergmann2020-uninformed-students",
-      "quoteVerified": true,
-      "note": "Page calls T-hat a 'patch-classification network' and the transform a conversion of 'patch-by-patch classification'. The paper trains T-hat to embed patches into a d-dimensional metric space (descriptor network, losses: distillation/triplet/decorrelation); it is not a classifier.",
-      "proposedFix": "Replace 'patch-classification network' with 'patch-descriptor (embedding) network' and 'patch-by-patch classification' with 'patch-by-patch descriptor extraction'.",
-      "resolution": null
-    },
-    {
-      "id": "c015",
-      "claim": "delta^+ = || T-hat(p) - T-hat(p^+) ||_2",
-      "location": "Metric-learning loss, delta^+ definition",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "\\displaystyle=||\\hat{T}(\\textbf{p})-\\hat{T}(\\textbf{p}^{+})||^{2}",
-      "sourceLocator": "Eq. 3 (ar5iv; confirmed on PDF p. 4)",
-      "sourceId": "bergmann2020-uninformed-students",
-      "quoteVerified": true,
-      "note": "Page writes delta^+ as the unsquared l2 norm. The paper's Eq. 3 is the squared norm ||.||^2, consistent with delta^- (Eq. 4) which the page writes squared. The page's triplet loss therefore mixes a norm with a squared norm.",
-      "proposedFix": "delta^+ = || T-hat(p) - T-hat(p^+) ||^2",
-      "resolution": null
-    },
-    {
-      "id": "c017",
-      "claim": "Triplet loss over a patch p, a same-class patch p^+, and a different-class patch p^-.",
-      "location": "Metric-learning loss definition",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "are obtained by small random translations",
-      "sourceLocator": "Sec. 3.1, Metric Learning",
-      "sourceId": "bergmann2020-uninformed-students",
-      "quoteVerified": true,
-      "note": "The triplet is self-supervised, there are no classes: p^+ is p with a small random translation, luminance change and Gaussian noise; p^- is a random crop from a different image.",
-      "proposedFix": "'a patch p, a positive p^+ (p randomly translated, luminance-changed, noised), and a negative p^- cropped from a different image'.",
-      "resolution": null
-    },
-    {
-      "id": "c022",
-      "claim": "Each student's output at a pixel is treated as the mean of a Gaussian component with constant scalar covariance s; averaging the M students' means gives a Gaussian-mixture prediction.",
-      "location": "Architecture, after definitions",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "can be obtained at each image pixel by equally",
-      "sourceLocator": "Sec. 3.2, Scoring Functions",
-      "sourceId": "bergmann2020-uninformed-students",
-      "quoteVerified": true,
-      "note": "First half matches (N(y|mu^{S_i}, s), s in R). Second half: the mixture is obtained by equally weighting the students' predictive distributions; averaging the means gives the mixture's mean, not the mixture.",
-      "proposedFix": "'equally weighting the M students' Gaussians gives a Gaussian mixture, whose mean is the average of the students' means'.",
-      "resolution": null
-    },
-    {
-      "id": "c024",
-      "claim": "[Regression error is] High when all students agree but agree wrongly.",
-      "location": "Regression error definition",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Gloss not in the paper. e depends only on the mixture mean (Eq. 9) and is high whenever that mean misses the teacher target, whether or not the students agree; the paper notes e is non-constant even for M = 1. The phrasing implies agreement is part of the signal.",
-      "proposedFix": "'High when the ensemble's mean prediction misses the teacher's descriptor (students fail to regress it), regardless of their agreement.'",
-      "resolution": null
-    },
-    {
-      "id": "c051",
-      "claim": "On small, low-diversity one-class datasets (MNIST, CIFAR-10), a 1-NN baseline that stores every training vector outperforms the ensemble-regression approach",
-      "location": "Assessment, Limitations",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "On average, however, our method still outperforms all",
-      "sourceLocator": "Sec. 4.1; Table 2",
-      "sourceId": "bergmann2020-uninformed-students",
-      "quoteVerified": true,
-      "note": "The paper says 1-NN 'performs exceptionally well on these small datasets' but that the proposed method still outperforms it on average: Table 2 means 0.9935 vs 0.9753 (MNIST), 0.8196 vs 0.8189 (CIFAR-10). 1-NN wins only on some individual classes (e.g. CIFAR automobile, truck; Table 7). The bullet also contradicts the page's own Strengths bullet.",
-      "proposedFix": "Rewrite: '1-NN, which stores every training vector, comes close on MNIST/CIFAR-10 (CIFAR-10 mean 0.8189 vs 0.8196) and wins on some classes; the margin of the ensemble over nearest-neighbour lookup is small on these small datasets.' Or drop the bullet.",
-      "resolution": null
-    },
-    {
-      "id": "c052",
-      "claim": "the method's generalization advantage matters only once training-set variability exceeds what nearest-neighbor lookup can store.",
-      "location": "Assessment, Limitations",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No source states this. The paper's MVTec AD argument is that shallow models (incl. 1-NN, fitted on a 5000-vector dictionary) lack capacity for the large number of training samples, which is a different claim.",
-      "proposedFix": "Remove, or replace with the paper's statement that shallow models cannot model the large number of available training samples (Sec. 4.2).",
-      "resolution": null
-    },
-    {
-      "id": "c054",
-      "claim": "EfficientAD later extends this student-teacher framework, replacing the pretrained-backbone ensemble with a single distilled patch description network and loss-induced, rather than architectural, asymmetry.",
-      "location": "Assessment, Limitations (last bullet)",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "using architectural asymmetry between the student and the",
-      "sourceLocator": "EfficientAD Sec. 3.2; Sec. 1",
-      "sourceId": "batzner2023-efficientad",
-      "quoteVerified": true,
-      "note": "EfficientAD lists the techniques its lightweight S-T pair lacks as 'ensembling multiple teachers and students [10]' (Uninformed Students) and 'architectural asymmetry ... [54]' (AST, Rudolph et al.), and contrasts its loss-induced asymmetry with AST, not with Uninformed Students, whose student and teacher are architecturally identical. Also, Uninformed Students' ensemble is of randomly initialised students and its teacher is itself a distilled descriptor network (from ResNet-18), so 'pretrained-backbone ensemble' is inaccurate.",
-      "proposedFix": "'EfficientAD builds on this student-teacher framework with a single lightweight student-teacher pair (distilled PDN teacher, no ensemble), a hard-feature loss and ImageNet penalty that induce asymmetry in the loss, plus an autoencoder for logical anomalies.'",
-      "resolution": null
-    },
-    {
-      "id": "c055",
-      "claim": "relation extended_by efficientad (confidence high); caution: \"EfficientAD keeps the student-teacher principle but replaces the pretrained-backbone ensemble with a single distilled patch description network and loss-induced asymmetry.\"",
-      "location": "frontmatter relations[0]",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "ensembling multiple teachers and stu",
-      "sourceLocator": "EfficientAD Sec. 3.2 (also Sec. 1: 'we use a student–teacher approach [10, 54, 66]')",
-      "sourceId": "batzner2023-efficientad",
-      "quoteVerified": true,
-      "note": "Lineage is real and direct: EfficientAD cites Uninformed Students [10] as the original S-T framework and drops its ensembling. But EfficientAD is a different method that uses a (modified, lightweight) S-T pair as one component alongside an autoencoder for logical anomalies and map normalisation, which fits feeds_into (B is a different method incorporating A as a named component; 2020 <= 2023) better than extended_by (same method improved). Caution is inaccurate: the replaced thing is an ensemble of randomly initialised students with a distilled ResNet-18 teacher, not a 'pretrained-backbone ensemble'; the loss-induced asymmetry is contrasted in EfficientAD with AST's architectural asymmetry.",
-      "proposedFix": "Change to { type: feeds_into, target: efficientad, confidence: high, caution: 'EfficientAD's student-teacher component is a single lightweight PDN pair (no ensemble) trained with a hard-feature loss, combined with an autoencoder for logical anomalies.' } Keeping extended_by is defensible only with the caution corrected.",
-      "resolution": null
-    },
-    {
       "id": "c057",
       "claim": "MVTec released no official code. The most-used third-party reimplementation carries no LICENSE file ...; the only permissively licensed alternative is unmaintained and low-traction.",
       "location": "frontmatter notes; Implementations",
@@ -597,5 +530,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "Batch 8 first pass"
+  "runNote": "Batch 8: first pass, two fix rounds, final check"
 }

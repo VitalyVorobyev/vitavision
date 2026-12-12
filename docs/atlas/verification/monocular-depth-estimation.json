@@ -3,7 +3,7 @@
   "kind": "concept",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "fd4d80084406e0a6b0a4fb0ebe8017bf0d7df91383ba38268b2280e9c9395689",
+  "pageHash": "29e8ee06f7308cee3067bceac977e791ae3c0b0281286d301a12a91dd1167c34",
   "sources": [
     {
       "id": "ranftl2019-midas",
@@ -76,12 +76,12 @@
       "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba"
     }
   ],
-  "status": "verified-with-findings",
+  "status": "verified",
   "counts": {
-    "match": 46,
-    "derived": 2,
-    "mismatch": 11,
-    "not-in-source": 3,
+    "match": 58,
+    "derived": 4,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 0
   },
   "matches": [
@@ -110,6 +110,22 @@
       "quoteVerified": true
     },
     {
+      "id": "c006",
+      "claim": "Depth Anything 3 extends the framework to jointly predict depth and per-pixel ray maps, enabling spatially consistent reconstruction (up to a global scale) from any number of views",
+      "sourceQuote": "a model that predicts spatially consistent geometry from an",
+      "sourceLocator": "DA3 Abstract; §3.3 ('all ground-truth signals are normalized by a common scale factor')",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Decision table: MiDaS — Relative affine-invariant disparity; Pareto-mixed datasets (stereo, SfM, RGB-D)",
+      "sourceQuote": "Datasets used in our work. Top: Our training sets. Bottom: Our test sets.",
+      "sourceLocator": "MiDaS Table 1",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
       "id": "c008",
       "claim": "Decision table: Depth Anything — Relative affine-invariant disparity; 1.5 M labeled + 62 M pseudo-labeled unlabeled images",
       "sourceQuote": "In total, our Depth Anything is trained on 1.5M labeled",
@@ -135,10 +151,18 @@
     },
     {
       "id": "c011",
-      "claim": "Depth Anything V2: Best open-world relative depth, especially on transparent/reflective surfaces; >10× faster than diffusion-based alternatives",
-      "sourceQuote": "more than 10× faster",
-      "sourceLocator": "DA-V2 Abstract",
+      "claim": "Depth Anything V2: Best on DA-2K and fine detail (comparable to V1 on standard benchmarks), especially on transparent/reflective surfaces; >10× faster than diffusion-based alternatives",
+      "sourceQuote": "We are slightly inferior to V1 in metrics on two of the datasets.",
+      "sourceLocator": "DA-V2 §7.2, Tables 2-3; Abstract ('more than 10× faster')",
       "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Decision table: Depth Anything 3 — Depth (up to a global scale) + per-pixel ray map (spatially consistent multi-view geometry)",
+      "sourceQuote": "all ground-truth signals are normalized by a common scale factor",
+      "sourceLocator": "DA3 §3.3",
+      "sourceId": "lin2025-depth-anything-3",
       "quoteVerified": true
     },
     {
@@ -231,7 +255,7 @@
     },
     {
       "id": "c024",
-      "claim": "Depth Anything inherits this affine-invariant formulation unchanged, normalising predictions by the same median shift t(d) = median(d) and MAD-like scale s(d) = (1/HW) Σ|d_i − t(d)| (DA Eq. 3).",
+      "claim": "Depth Anything inherits the median/MAD alignment with a plain (untrimmed) affine-invariant MAE, normalising predictions by the same median shift t(d) = median(d) and MAD-like scale s(d) = (1/HW) Σ|d_i − t(d)| (DA Eq. 3).",
       "sourceQuote": "s(d) = \\frac {1}{HW}\\sum _{i=1}^{HW}|d_i - t(d)|",
       "sourceLocator": "DA §3.1, Eq. 3",
       "sourceId": "yang2024-depth-anything",
@@ -270,6 +294,22 @@
       "quoteVerified": true
     },
     {
+      "id": "c029",
+      "claim": "A per-view camera token c_i = E_c(f_i, q_i, t_i) encoding field-of-view parameters f_i ∈ R², rotation quaternion, and translation is prepended to patch tokens and participates in all attention layers.",
+      "sourceQuote": "and FOV parameters fi ∈ R2",
+      "sourceLocator": "DA3 §3.1 and §3.2 (Camera condition injection)",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Depth Anything 3 introduces camera conditioning for posed multi-view input (pose conditioning; it does not by itself give metric scale).",
+      "sourceQuote": "these camera tokens participate in all attention operations, providing either explicit geometric context or a",
+      "sourceLocator": "DA3 §3.2; §4.4",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
       "id": "c031",
       "claim": "When camera parameters are unavailable, a shared learnable token provides a consistent but geometry-free placeholder.",
       "sourceQuote": "Otherwise, a shared learnable token cl is used.",
@@ -286,11 +326,27 @@
       "quoteVerified": true
     },
     {
+      "id": "c033",
+      "claim": "intrinsics and extrinsics can be recovered from M via DLT fitting followed by RQ decomposition (camera centre from averaged ray origins)",
+      "sourceQuote": "H∗ using RQ decomposition to obtain K, R.",
+      "sourceLocator": "DA3 §3.1, Eq. 2",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
       "id": "c034",
       "claim": "an auxiliary lightweight camera head adds only ~0.1 % of total FLOPs and is used in practice",
       "sourceQuote": "overhead, amounting to approximately 0.1% of the computation cost of the main backbone.",
       "sourceLocator": "DA3 §7.2.1",
       "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Depth Anything V1 trains a teacher on 1.5 M labeled images (six public datasets: BlendedMVS, DIML, HRWSI, IRS and TartanAir, listed as stereo, plus MegaDepth SfM)",
+      "sourceQuote": "DIML [13]                                   ✓                    ✓              Stereo           927K",
+      "sourceLocator": "DA Table 1",
+      "sourceId": "yang2024-depth-anything",
       "quoteVerified": true
     },
     {
@@ -390,11 +446,27 @@
       "quoteVerified": true
     },
     {
+      "id": "c048",
+      "claim": "Standard depth metrics — AbsRel, δ1, RMSE — require aligning predicted and ground-truth maps by a per-image least-squares scale-and-shift in inverse-depth space (MiDaS §6) before computing any residuals.",
+      "sourceQuote": "We perform the alignment in inverse-depth space based",
+      "sourceLocator": "MiDaS §6, Test datasets and metrics",
+      "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
       "id": "c051",
       "claim": "Evaluation datasets impose per-dataset depth caps before computing metrics (ETH3D: 72 m, KITTI: 80 m, NYU and TUM: 10 m); results are not comparable across different cap choices.",
       "sourceQuote": "maximum ground-truth depth value (72, 80, 10, and 10 meters,",
       "sourceLocator": "MiDaS §6",
       "sourceId": "ranftl2019-midas",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Increasing the gradient-matching weight L_gm monotonically improves boundary sharpness in V2 (ablation weight range 0.5 to 4.0, 2.0 chosen as a trade-off between sharpness and metric accuracy).",
+      "sourceQuote": "We finally set the weight as 2.0 to trade off between the metric results and sharpness.",
+      "sourceLocator": "DA-V2 §B.7, Fig. 10",
+      "sourceId": "yang2024-depth-anything-v2",
       "quoteVerified": true
     },
     {
@@ -430,6 +502,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c057",
+      "claim": "[MiDaS] introduced the scale-and-shift-invariant loss family that all subsequent models inherit, and Pareto multi-dataset mixing.",
+      "sourceQuote": "These two objective functions are not new, as they are proposed by",
+      "sourceLocator": "DA-V2 §5.2; DA §3.1; MiDaS Eq. 13",
+      "sourceId": "yang2024-depth-anything-v2",
+      "quoteVerified": true
+    },
+    {
       "id": "c058",
       "claim": "[Depth Anything] extended MiDaS with 62 M pseudo-labeled unlabeled images and a DINOv2 ViT encoder",
       "sourceQuote": "We adopt the DINOv2 encoder [43] for feature extraction.",
@@ -452,6 +532,22 @@
       "sourceLocator": "DA3 Table 4",
       "sourceId": "lin2025-depth-anything-3",
       "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "The same plain DINOv2 transformer — split 2:1 into within-view-only layers and a final group alternating cross-view and within-view attention — handles both the N = 1 monocular case and the any-view reconstruction case with identical weights",
+      "sourceQuote": "In practice, we set Ls : Lg = 2 : 1",
+      "sourceLocator": "DA3 §3.2",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "metric output comes from a separate DA3-metric model that uses canonical camera-space focal-length rescaling (lin2025-depth-anything-3, §4.4)",
+      "sourceQuote": "we apply canonical camera space transformation to address",
+      "sourceLocator": "DA3 §4.4",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -472,227 +568,27 @@
       "sourceId": "ranftl2019-midas",
       "quoteVerified": true,
       "note": "Stereo disparity is fB/z plus a principal-point shift, i.e. an affine function of inverse depth, so working in d = 1/z makes stereo labels an affine transform of the prediction. MiDaS's own stated rationale is different ('numerically stable and compatible with common representations of relative depth'), but the page's reason is correct."
-    }
-  ],
-  "findings": [
-    {
-      "id": "c006",
-      "claim": "Depth Anything 3 extends the framework to jointly predict depth and per-pixel ray maps, enabling metrically consistent reconstruction from any number of views.",
-      "location": "Definition (line 29); also decision table 'metric-consistent geometry' and Where it appears 'metrically consistent 3D geometry'",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "all ground-truth signals are normalized by a common scale factor",
-      "sourceLocator": "DA3 §3.3 Training objectives; Abstract",
-      "sourceId": "lin2025-depth-anything-3",
-      "quoteVerified": true,
-      "note": "Page says the any-view DA3 output is metrically consistent. Source says DA3 predicts 'spatially consistent geometry' and normalises all GT by a common scale factor, so the output is consistent up to one global scale, not metric. Metric depth comes from a separate DA3-metric model (§4.4).",
-      "proposedFix": "Replace 'metrically consistent' / 'metric-consistent' with 'spatially consistent (up to a global scale)'; mention the separate DA3-metric model for metric output.",
-      "resolution": null
-    },
-    {
-      "id": "c007",
-      "claim": "Decision table: MiDaS — Relative affine-invariant disparity; Pareto-mixed datasets (stereo, SfM, LiDAR, RGB-D)",
-      "location": "Definition, decision table, MiDaS row",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "Datasets used in our work. Top: Our training sets. Bottom: Our test sets.",
-      "sourceLocator": "MiDaS Table 1",
-      "sourceId": "ranftl2019-midas",
-      "quoteVerified": true,
-      "note": "MiDaS's five training sets are ReDWeb, WSVD and 3D Movies (stereo), MegaDepth (SfM) and DIML Indoor (RGB-D). No LiDAR/laser dataset is used in training; laser data (ETH3D, KITTI) appears only in the test sets.",
-      "proposedFix": "Change to '(stereo, SfM, RGB-D)'.",
-      "resolution": null
-    },
-    {
-      "id": "c012",
-      "claim": "Decision table: Depth Anything 3 — Affine-invariant depth + per-pixel ray map (metric-consistent geometry)",
-      "location": "Definition, decision table, DA3 row",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "all ground-truth signals are normalized by a common scale factor",
-      "sourceLocator": "DA3 §3.3",
-      "sourceId": "lin2025-depth-anything-3",
-      "quoteVerified": true,
-      "note": "Page says DA3 outputs affine-invariant depth with metric-consistent geometry. Source: only the DA3 teacher outputs 'scale–shift-invariant depth' (§4.1). The any-view model's targets are normalised by one common scale factor (no shift; a shift would break P = t + D·d), and the result is 'spatially consistent', not metric.",
-      "proposedFix": "Change the DA3 output to 'Depth (up to a global scale) + per-pixel ray map (spatially consistent multi-view geometry)'.",
-      "resolution": null
-    },
-    {
-      "id": "c029",
-      "claim": "A per-view camera token c_i = E_c(f_i, q_i, t_i) encoding focal length, rotation quaternion, and translation is prepended to patch tokens and participates in all attention layers.",
-      "location": "Mathematical Description, Relative vs metric depth (DA3)",
-      "verdict": "mismatch",
-      "category": "equation",
-      "sourceQuote": "and FOV parameters fi ∈ R2",
-      "sourceLocator": "DA3 §3.1 and §3.2 (Camera condition injection)",
-      "sourceId": "lin2025-depth-anything-3",
-      "quoteVerified": true,
-      "note": "The token equation, prepending and 'participate in all attention operations' match. But f_i is the 2-D field-of-view parameter, not focal length.",
-      "proposedFix": "Replace 'focal length' with 'field of view (FOV parameters f_i ∈ R²)'.",
-      "resolution": null
-    },
-    {
-      "id": "c030",
-      "claim": "Depth Anything 3 introduces explicit camera conditioning (placed in the 'Relative vs metric depth' section as the route to metric output)",
-      "location": "Mathematical Description, Relative vs metric depth",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "these camera tokens participate in all attention operations, providing either explicit geometric context or a",
-      "sourceLocator": "DA3 §3.2; §4.4",
-      "sourceId": "lin2025-depth-anything-3",
-      "quoteVerified": true,
-      "note": "DA3 does have camera conditioning, but it is pose conditioning for posed multi-view input; it gives no metric scale. DA3's metric output comes from a separate DA3-metric model that uses canonical-camera focal rescaling (§4.4), following Metric3Dv2. Placing the camera token in the metric section implies a mechanism the source does not describe.",
-      "proposedFix": "State that DA3 camera tokens are pose conditioning, and that metric depth comes from the separate DA3-metric model with canonical focal-length rescaling (f_c/f).",
-      "resolution": null
-    },
-    {
-      "id": "c033",
-      "claim": "intrinsics and extrinsics can be recovered from M via DLT fitting followed by QR decomposition",
-      "location": "Mathematical Description, DA3",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "H∗ using RQ decomposition to obtain K, R.",
-      "sourceLocator": "DA3 §3.1, Eq. 2",
-      "sourceId": "lin2025-depth-anything-3",
-      "quoteVerified": true,
-      "note": "Page says QR decomposition; source says RQ decomposition (H = KR with K upper-triangular). The camera centre comes from averaging ray origins (Eq. 1).",
-      "proposedFix": "Replace 'QR decomposition' with 'RQ decomposition (camera centre from averaged ray origins)'.",
-      "resolution": null
-    },
-    {
-      "id": "c035",
-      "claim": "Depth Anything V1 trains a teacher on 1.5 M labeled images (six complementary datasets spanning indoor RGB-D, outdoor SfM, and large-scale video)",
-      "location": "Scaling with pseudo-labels, para 2",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "DIML [13]                                   ✓                    ✓              Stereo           927K",
-      "sourceLocator": "DA Table 1",
-      "sourceId": "yang2024-depth-anything",
-      "quoteVerified": true,
-      "note": "Page says the six datasets span indoor RGB-D, outdoor SfM and large-scale video. DA Table 1 lists BlendedMVS, DIML, HRWSI, IRS and TartanAir, all labelled 'Stereo', plus MegaDepth (SfM). No RGB-D or video dataset is listed. Count (6) and 1.5M match.",
-      "proposedFix": "Change to 'six public datasets (five stereo/synthetic-stereo sources — BlendedMVS, DIML, HRWSI, IRS, TartanAir — plus MegaDepth SfM)'.",
-      "resolution": null
-    },
-    {
-      "id": "c048",
-      "claim": "Standard depth metrics — AbsRel, δ1, RMSE — require aligning predicted and ground-truth maps by the same median-based scale-and-shift before computing any residuals.",
-      "location": "Numerical Concerns, Alignment before evaluation",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "We perform the alignment in inverse-depth space based",
-      "sourceLocator": "MiDaS §6, Test datasets and metrics",
-      "sourceId": "ranftl2019-midas",
-      "quoteVerified": true,
-      "note": "Page says evaluation alignment is median-based. MiDaS evaluates after per-image least-squares scale-and-shift alignment in inverse-depth space ('based on the least-squares criterion'). The median/MAD estimator is used only inside the training loss.",
-      "proposedFix": "Replace 'median-based' with 'per-image least-squares scale-and-shift (in inverse-depth space)'.",
-      "resolution": null
-    },
-    {
-      "id": "c049",
-      "claim": "Evaluation without explicit alignment inflates all error figures and is not comparable between relative-depth and metric-depth models.",
-      "location": "Numerical Concerns, Alignment before evaluation",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Plausible, but no cited source states it.",
-      "proposedFix": "Drop or soften to a statement attributed to MiDaS's protocol.",
-      "resolution": null
     },
     {
       "id": "c050",
-      "claim": "Working in disparity space d = 1/z concentrates the dynamic range near the camera, where stereo training data is most dense, but compresses value differences for distant objects.",
-      "location": "Numerical Concerns, Disparity compression",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The compression of distant values in 1/z is textbook. 'where stereo training data is most dense' has no support in the sources. MiDaS only notes blur in background regions from 'imperfect ground truth in the far range'.",
-      "proposedFix": "Drop the stereo-density clause or cite a source.",
-      "resolution": null
-    },
-    {
-      "id": "c052",
-      "claim": "Increasing the gradient-matching weight L_gm monotonically improves boundary sharpness in V2 (ablation weight range 0.5 to 4.0, optimal 2.0).",
-      "location": "Numerical Concerns, Edge sharpness versus metric accuracy",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "We finally set the weight as 2.0 to trade off between the metric results and sharpness.",
-      "sourceLocator": "DA-V2 §B.7, Fig. 10",
-      "sourceId": "yang2024-depth-anything-v2",
+      "claim": "Working in disparity space d = 1/z concentrates the dynamic range near the camera, but compresses value differences for distant objects.",
+      "sourceQuote": "in disparity space (inverse depth up to scale and shift)",
+      "sourceLocator": "MiDaS §5",
+      "sourceId": "ranftl2019-midas",
       "quoteVerified": true,
-      "note": "The range 0.5 to 4.0 and the 'steadily improved' sharpness match. But 2.0 is not an optimum: sharpness keeps improving up to 4.0, and 2.0 is chosen as a trade-off against metric results.",
-      "proposedFix": "Replace 'optimal 2.0' with '2.0 chosen as a trade-off between sharpness and metric accuracy'.",
-      "resolution": null
-    },
-    {
-      "id": "c057",
-      "claim": "[MiDaS] introduced the scale-and-shift-invariant loss family and Pareto multi-dataset mixing that all subsequent models inherit.",
-      "location": "Where it appears, MiDaS bullet",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "we do not balance the training datasets, but simply concatenate them.",
-      "sourceLocator": "DA-V2 §7.1; DA §4.1",
-      "sourceId": "yang2024-depth-anything-v2",
-      "quoteVerified": true,
-      "note": "Page says all subsequent models inherit Pareto mixing. They inherit the SSI loss, but neither DA V1 ('All labeled datasets are simply combined together without re-sampling') nor V2 uses Pareto multi-objective mixing. DA3 does not either.",
-      "proposedFix": "Change to 'introduced the scale-and-shift-invariant loss family that all subsequent models inherit, and Pareto multi-dataset mixing'.",
-      "resolution": null
+      "note": "Check: |∂(1/z)/∂z| = 1/z², so a fixed depth difference gives a disparity difference that shrinks quadratically with distance. Correct. The unsupported stereo-density clause was removed."
     },
     {
       "id": "c060",
-      "claim": "[DA3] jointly predicts depth and per-pixel ray maps to recover ... 3D geometry and camera pose without bundle adjustment",
-      "location": "Where it appears, DA3 bullet",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "DA3 is feed-forward, but the paper never states 'without bundle adjustment' for itself; it mentions BA only in related work. The 'metrically consistent' part is covered by c006.",
-      "proposedFix": "Use 'in a single feed-forward pass' instead.",
-      "resolution": null
-    },
-    {
-      "id": "c062",
-      "claim": "The same plain DINOv2 transformer — partitioned into within-view and cross-view attention blocks at a 2:1 ratio — handles both the N = 1 monocular case and the any-view reconstruction case with identical weights",
-      "location": "Where it appears, closing paragraph",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "Lg layers alternate between cross-view and within-view attention",
-      "sourceLocator": "DA3 §3.2",
+      "claim": "[DA3] jointly predicts depth and per-pixel ray maps to recover spatially consistent 3D geometry and camera pose in a single feed-forward pass",
+      "sourceQuote": "Depth Anything 3 formulates the above geometric reconstruction target as a dense prediction task.",
+      "sourceLocator": "DA3 §1, §3.1",
       "sourceId": "lin2025-depth-anything-3",
       "quoteVerified": true,
-      "note": "Page says the blocks split 2:1 into within-view and cross-view attention. The source's 2:1 is Ls:Lg: the first Ls layers are within-view only, and the remaining Lg layers alternate cross-view and within-view, so the within:cross ratio is not 2:1. The plain-transformer and single-image claims match ('with a single image, the model naturally reduces to monocular depth estimation').",
-      "proposedFix": "Change to 'split 2:1 into within-view-only layers and a final group alternating cross-view and within-view attention'.",
-      "resolution": null
+      "note": "DA3 is a dense-prediction network that outputs depth, ray maps and an optional camera token in one pass. Pose comes from the camera head or a closed-form DLT/RQ step, with no iterative optimisation. The source never says 'single feed-forward pass' of DA3 itself, but this follows from its design."
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "DA3's any-view output is up to a global scale. Metric depth needs the separate DA3-metric model, trained with canonical focal-length rescaling (f_c/f) on metric data. The page never says this, and its framing implies the any-view model or its camera tokens give metric geometry.",
-      "location": "Relative vs metric depth (DA3 paragraph) and decision table",
-      "sourceQuote": "we apply canonical camera space transformation to address",
-      "sourceLocator": "DA3 §4.4",
-      "sourceId": "lin2025-depth-anything-3",
-      "proposedFix": "Add one sentence: DA3's metric variant is a separate model using canonical camera-space focal rescaling; the any-view model is scale-normalised.",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "Depth Anything V2's advantage over V1 shows on the authors' own DA-2K benchmark. On standard zero-shot benchmarks V2 is only comparable to V1 and slightly worse on two datasets. The page calls it the 'best open-world relative depth' without this qualifier.",
-      "location": "Decision table, DA V2 row",
-      "sourceQuote": "We are slightly inferior to V1 in metrics on two of the datasets.",
-      "sourceLocator": "DA-V2 §7.2, Table 2",
-      "sourceId": "yang2024-depth-anything-v2",
-      "proposedFix": "Qualify: 'best on DA-2K / fine detail; comparable to V1 on standard benchmarks'.",
-      "resolution": null
-    }
-  ],
-  "runNote": "Batch 8 first pass"
+  "findings": [],
+  "omissions": [],
+  "runNote": "Batch 8: first pass, two fix rounds, final check"
 }

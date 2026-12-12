@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "af9ec381af22eb623a5b867dec69bcba7ec6772c691be8cc53ef9bb35f904ffe",
+  "pageHash": "881c6ec4e430a15aec31bf821df0f15b3555affba151e9da24e64681671f8d47",
   "sources": [
     {
       "id": "sun2021-loftr",
@@ -113,9 +113,9 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 44,
+    "match": 45,
     "derived": 6,
-    "mismatch": 1,
+    "mismatch": 0,
     "not-in-source": 0,
     "unverifiable": 2
   },
@@ -449,6 +449,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c050",
+      "claim": "relation compared_with xfeat (confidence medium); caution: 'XFeat is a lightweight local-feature extractor (CPU-fast); LoFTR is a heavier detector-free matcher, more accurate on hard pairs.'",
+      "sourceQuote": "offers limited robustness to aggressive viewpoint changes and highly ambiguous image pairs compared to transformer-based feature matchers",
+      "sourceLocator": "XFeat Appendix F; Table 6",
+      "sourceId": "potje2024-xfeat",
+      "quoteVerified": true
+    },
+    {
       "id": "c051",
       "claim": "relation compared_with lightglue (confidence high); caution: 'Different paradigm: LoFTR is detector-free dense; LightGlue is detector-based sparse with adaptive depth. LoFTR wins in textureless regions; LightGlue on speed (~8× faster, Lindenberger Fig. 1).'",
       "sourceQuote": "LightGlue is competitive with dense matchers like LoFTR.",
@@ -557,22 +565,8 @@
       "note": "The paper says only 'Code is available at our project page: https://zju3dv.github.io/loftr/'. Repo URL, commit, framework, licences and weights URL are not covered by any cached source.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c050",
-      "claim": "relation compared_with xfeat (confidence high); caution: 'XFeat is later and lighter; LoFTR is the heavyweight reference for the detector-free paradigm.'",
-      "location": "frontmatter relations[0]",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "it fundamentally differs in its methodology from learned matchers, being only comparable to Patch2Pix",
-      "sourceLocator": "XFeat Appendix F",
-      "sourceId": "potje2024-xfeat",
-      "quoteVerified": true,
-      "note": "XFeat does benchmark against LoFTR (App. F Table 6: LoFTR 80.0 vs XFeat* 65.4 AUC@10°, 0.06 vs 1.33 pairs/s on CPU) and names dense matchers like LoFTR as the better choice 'for relative camera pose estimation in poorly textured scenes', so a practitioner-choice link is defensible. But the XFeat authors explicitly say XFeat* is comparable only to coarse-to-fine methods and is 'complementary to learned matchers'; XFeat is a local feature extractor, LoFTR a detector-free matcher. High confidence is not earned. Caution facts (later, lighter) are right.",
-      "proposedFix": "Keep compared_with but set confidence: medium; caution e.g. 'XFeat is a lightweight local-feature extractor (CPU-fast); LoFTR is a heavier detector-free matcher, more accurate on hard pairs.'",
-      "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "batch 5, after two fix rounds"
+  "runNote": "batch 5, after the relations decisions"
 }

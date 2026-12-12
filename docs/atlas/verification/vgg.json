@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "ff5b3641167b36ec52904d989c13e1e76710b9fbee22f6a48162cf41452d40ef",
+  "pageHash": "dff2332c1aaea4ee236f58d1dd8d96454d7b380a510b634faa096229d907d5fb",
   "sources": [
     {
       "id": "simonyan2014-vgg",
@@ -93,9 +93,9 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 55,
+    "match": 56,
     "derived": 5,
-    "mismatch": 1,
+    "mismatch": 0,
     "not-in-source": 0,
     "unverifiable": 3
   },
@@ -533,6 +533,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c065",
+      "claim": "relation extended_by resnet (confidence medium); caution: ResNet's plain baselines follow VGG design rules; identity shortcuts remove the degradation seen in deeper plain nets (ResNet Fig. 1, §4.1).",
+      "sourceQuote": "mainly inspired by the philosophy of VGG nets [40] (Fig. 3,",
+      "sourceLocator": "he2016 Sect. 3.3; Fig. 1; Sect. 4.1",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
       "id": "c066",
       "claim": "separate D-based localisation ConvNets (two-net fusion) won the localisation track at 25.3% (Appendix A, Table 10)",
       "sourceQuote": "fusion: 256/256 and 384/352,384 26.9 25.3",
@@ -630,22 +638,8 @@
       "note": "Repo/commit/licence/weights facts are not covered by any cached source.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c065",
-      "claim": "relation extended_by resnet (confidence high); caution: ResNet's plain baselines follow VGG design rules; identity shortcuts remove the degradation seen in deeper plain nets (ResNet Fig. 1, §4.1).",
-      "location": "frontmatter relations[2]",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "mainly inspired by the philosophy of VGG nets [40] (Fig. 3,",
-      "sourceLocator": "he2016 Sect. 3.3; Fig. 1; Sect. 4.1",
-      "sourceId": "he2016-resnet",
-      "quoteVerified": true,
-      "note": "Caution now accurate (Fig. 1: 20- vs 56-layer plain degradation; §4.1: 34-layer ResNet removes it). Remaining issue: confidence high is not earned — ResNet only draws on VGG's design philosophy and is a different architecture that largely replaces it, not the same method improved.",
-      "proposedFix": "Set confidence: medium.",
-      "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "batch 5, after two fix rounds"
+  "runNote": "batch 5, after the relations decisions"
 }

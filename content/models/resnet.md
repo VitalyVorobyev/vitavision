@@ -34,10 +34,6 @@ relations:
     confidence: medium
     caution: "LoFTR's local-feature CNN is a ResNet-like backbone with FPN structure."
   - type: feeds_into
-    target: efficientad
-    confidence: medium
-    caution: "EfficientAD distils its patch description network from a WideResNet-101 teacher; the wide variant is not this page's subject, hence medium confidence."
-  - type: feeds_into
     target: fpn
     confidence: high
   - type: feeds_into

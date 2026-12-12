@@ -13,8 +13,8 @@ failureModes: []
 relations:
   - type: compared_with
     target: xfeat
-    confidence: high
-    caution: "XFeat is later and lighter; LoFTR is the heavyweight reference for the detector-free paradigm."
+    confidence: medium
+    caution: "XFeat is a lightweight local-feature extractor (CPU-fast); LoFTR is a heavier detector-free matcher, more accurate on hard pairs."
   - type: compared_with
     target: lightglue
     confidence: high

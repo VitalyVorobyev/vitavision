@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "27155ea84f36d005c51d53049bcd67eb2bff5c33fa63d93e2b2a314a2a9ce256",
+  "pageHash": "97f23b16d34e87c90d02f617c573d0a3171439993193b8c6aeb1853758066436",
   "sources": [
     {
       "id": "detone2018-superpoint",
@@ -99,29 +99,14 @@
       "id": "sarlin2020-superglue",
       "cacheFile": "docs/papers/.cache/sarlin2020-superglue.pdf",
       "cacheHash": "ecda479b69be527724305cd748869f450fc635b9718d198e4e8c59a5ba8c5543"
-    },
-    {
-      "id": "lindenberger2023-lightglue",
-      "cacheFile": "docs/papers/.cache/lindenberger2023-lightglue.txt",
-      "cacheHash": "0ddde9eab2c3600675cc2477af343e1e29cab5312d116f2dce1206dd2f8cfc0a"
-    },
-    {
-      "id": "lindenberger2023-lightglue",
-      "cacheFile": "docs/papers/.cache/lindenberger2023-lightglue.html",
-      "cacheHash": "f1d4ac0f3d81c6f0d1bc8a1f5990fb66f867b170287bd8fbf71db1ec52f971e3"
-    },
-    {
-      "id": "lindenberger2023-lightglue",
-      "cacheFile": "docs/papers/.cache/lindenberger2023-lightglue.pdf",
-      "cacheHash": "2d77fcdfdc38cc4704bee343092502f819e9c7119ca4fd907ef10f2efa47891f"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 65,
+    "match": 66,
     "derived": 9,
-    "mismatch": 2,
-    "not-in-source": 2,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 3
   },
   "matches": [
@@ -614,6 +599,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c075",
+      "claim": "relation feeds_into superglue (confidence medium); caution: \"SuperGlue borrows the dustbin idea and reports flagship results with SuperPoint, but it is detector-agnostic and is also run with SIFT features.\"",
+      "sourceQuote": "works with SIFT or SuperPoint local features",
+      "sourceLocator": "SuperGlue Fig. 5 caption",
+      "sourceId": "sarlin2020-superglue",
+      "quoteVerified": true
+    },
+    {
       "id": "c077",
       "claim": "relation learned_alternative_of harris-corner-detector (confidence high)",
       "sourceQuote": "as well as FAST [21], Harris [8]",
@@ -771,64 +764,8 @@
       "note": "Cache is arXiv:1712.07629v4. Authors match; the CVPRW venue is not stated in the cache.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c075",
-      "claim": "relation feeds_into superglue (confidence high); caution: \"SuperGlue borrows the dustbin idea and reports flagship results with SuperPoint, but it is detector-agnostic and is also run with SIFT features.\"",
-      "location": "frontmatter relations[1]",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "works with SIFT or SuperPoint local features",
-      "sourceLocator": "SuperGlue Fig. 5 caption",
-      "sourceId": "sarlin2020-superglue",
-      "quoteVerified": true,
-      "note": "The caution is now accurate (dustbin borrowing; SuperGlue is run with SIFT and SuperPoint). But by its own caution the link is lineage through one borrowed idea plus a detector-agnostic pairing, so confidence: high is not earned (Rule C).",
-      "proposedFix": "Set confidence: medium (caution as is).",
-      "resolution": null
-    },
-    {
-      "id": "c076",
-      "claim": "relation feeds_into lightglue (confidence high); caution: \"LightGlue is trained and evaluated with SuperPoint (and SIFT) features; it is compatible with any local features.\"",
-      "location": "frontmatter relations[2]",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "SIFT [41] local features but it is compatible with any other",
-      "sourceLocator": "LightGlue §3 / training",
-      "sourceId": "lindenberger2023-lightglue",
-      "quoteVerified": true,
-      "note": "The caution is now accurate, but it describes exactly the Rule C data-flow case: LightGlue builds on SuperGlue, not SuperPoint, and takes any features. SuperPoint is an input, not a component, so feeds_into/high is not supported.",
-      "proposedFix": "Remove the edge (or set confidence: low).",
-      "resolution": null
-    },
-    {
-      "id": "c080",
-      "claim": "relation learned_alternative_of surf (confidence high); caution: replaces SURF's box-filter Hessian detector + 64-D Haar-wavelet descriptor",
-      "location": "frontmatter relations[6]",
-      "verdict": "not-in-source",
-      "category": "relation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "detone2018-superpoint",
-      "quoteVerified": null,
-      "note": "SuperPoint never discusses or evaluates SURF (it appears only in the ORB reference title), and SURF (2006) cannot position SuperPoint. The caution's SURF facts are correct per bay2006-surf (box filters, Hessian, 64 dims), but no source supports the learned-alternative relation at high confidence.",
-      "proposedFix": "Remove the edge, or lower to confidence: low.",
-      "resolution": null
-    },
-    {
-      "id": "c081",
-      "claim": "relation learned_alternative_of brief (confidence high); caution: \"SuperPoint replaces the FAST+BRIEF / SIFT / ORB classical pipeline ...\"",
-      "location": "frontmatter relations[7]",
-      "verdict": "not-in-source",
-      "category": "relation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "detone2018-superpoint",
-      "quoteVerified": null,
-      "note": "SuperPoint never mentions BRIEF. BRIEF is a descriptor only, and its paper pairs it with SURF/CenSurE keypoints, not FAST. The ORB edge already covers the FAST+BRIEF lineage.",
-      "proposedFix": "Remove the edge (covered by the orb relation), or lower to low and fix the caution.",
-      "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "batch 5, after two fix rounds"
+  "runNote": "batch 5, after the relations decisions"
 }

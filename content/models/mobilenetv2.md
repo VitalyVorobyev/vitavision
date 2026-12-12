@@ -23,7 +23,7 @@ relations:
     caution: "Fast-SCNN's Global Feature Extractor is built from MobileNetV2 inverted-residual bottlenecks."
   - type: feeds_into
     target: mnasnet
-    confidence: medium
+    confidence: high
     caution: "MnasNet's MBConv search space is built on MobileNetV2's inverted-residual block."
 sources:
   primary: sandler2018-mobilenetv2

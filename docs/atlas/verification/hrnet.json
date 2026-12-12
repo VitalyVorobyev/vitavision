@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "7e709fdecd7b6fcd5d51ce8088094a0ca5628eee41e6f1997d518f86fa0a9747",
+  "pageHash": "a7439ce72710b30b5c943ab81f6a842994632d8710ca7b2642354591dd2b71ba",
   "sources": [
     {
       "id": "sun2019-hrnet",
@@ -98,9 +98,9 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 63,
+    "match": 64,
     "derived": 2,
-    "mismatch": 1,
+    "mismatch": 0,
     "not-in-source": 0,
     "unverifiable": 2
   },
@@ -586,6 +586,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c065",
+      "claim": "relation feeds_into focalclick (confidence medium); caution: 'FocalClick is Segmentor-agnostic; HRNet+OCR (three of six variants) and SegFormer are its two example backbones.'",
+      "sourceQuote": "HRNet+OCR [38, 46] and SegFormer [42] as representa-",
+      "sourceLocator": "§3 Coarse segmentation; Tables 2-3",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
       "id": "c066",
       "claim": "relation compared_with resnet (confidence medium); caution: 'Peer backbone choice; HRNet keeps a 1/4-resolution stream for dense prediction at similar or lower memory than ResNet baselines (journal Tables 17-18).'",
       "sourceQuote": "(1) The HRNet consumes smaller memory for both training and inference for",
@@ -658,22 +666,8 @@
       "note": "No cached source gives the commit, licence, repo ownership, ports or organisation name. The journal mentions only github.com/HRNet and MMDetection. Needs the repo itself.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c065",
-      "claim": "relation feeds_into focalclick (confidence high); caution unchanged",
-      "location": "frontmatter relations[1]",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "could be any segmentation network [4, 28, 32, 41, 47] for",
-      "sourceLocator": "§3 Coarse segmentation",
-      "sourceId": "chen2022-focalclick",
-      "quoteVerified": true,
-      "note": "The caution is accurate: three HRNet variants (hrnet18s-S1/S2, hrnet32-S2) of six; S1 128x128 and S2 256x256 inputs; S2 'suitable for CPU laptops'. But FocalClick treats the Segmentor as interchangeable ('could be any segmentation network') and picks HRNet+OCR and SegFormer as examples 'to show the universality of our pipeline'. So HRNet is a plug-in choice, not a building block the method was conceived around, and 'high' confidence is not earned under the feeds_into rule. Unchanged in the fix round.",
-      "proposedFix": "Lower confidence to low/medium and add a caution that FocalClick is Segmentor-agnostic (HRNet is one of two example backbones), or drop the edge.",
-      "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "batch 5, after two fix rounds"
+  "runNote": "batch 5, after the relations decisions"
 }

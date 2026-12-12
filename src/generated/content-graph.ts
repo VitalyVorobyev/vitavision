@@ -2264,7 +2264,7 @@ export const contentGraph: ContentGraph = {
         {
           "type": "compared_with",
           "target": "mobilenetv3",
-          "confidence": "medium",
+          "confidence": "low",
           "caution": "No head-to-head; BiSeNet targets desktop-GPU real time, MobileNetV3 LR-ASPP mobile CPU.",
           "mirrored": true
         }
@@ -2666,8 +2666,8 @@ export const contentGraph: ContentGraph = {
         {
           "type": "compared_with",
           "target": "mobilenetv3",
-          "confidence": "medium",
-          "caution": "Peer comparison is specific to the real-time Cityscapes segmentation regime.",
+          "confidence": "low",
+          "caution": "No head-to-head; MobileNetV3 times are Pixel-3 CPU, Fast-SCNN GPU.",
           "mirrored": true
         }
       ]
@@ -2844,8 +2844,8 @@ export const contentGraph: ContentGraph = {
         {
           "type": "feeds_into",
           "target": "focalclick",
-          "confidence": "high",
-          "caution": "FocalClick uses HRNet18s+OCR and HRNet32+OCR as Segmentor backbone in three of its six variants (hrnet18s-S1/S2, hrnet32-S2); the small-crop Segmentor input (128×128 or 256×256) suits CPU."
+          "confidence": "medium",
+          "caution": "FocalClick is Segmentor-agnostic; HRNet+OCR (three of six variants) and SegFormer are its two example backbones."
         },
         {
           "type": "compared_with",
@@ -2907,8 +2907,8 @@ export const contentGraph: ContentGraph = {
         {
           "type": "compared_with",
           "target": "xfeat",
-          "confidence": "high",
-          "caution": "XFeat is later and lighter; LoFTR is the heavyweight reference for the detector-free paradigm."
+          "confidence": "medium",
+          "caution": "XFeat is a lightweight local-feature extractor (CPU-fast); LoFTR is a heavier detector-free matcher, more accurate on hard pairs."
         },
         {
           "type": "compared_with",
@@ -3109,7 +3109,7 @@ export const contentGraph: ContentGraph = {
         {
           "type": "feeds_into",
           "target": "mnasnet",
-          "confidence": "medium",
+          "confidence": "high",
           "caution": "MnasNet's MBConv search space is built on MobileNetV2's inverted-residual block."
         }
       ]
@@ -3125,13 +3125,13 @@ export const contentGraph: ContentGraph = {
         {
           "type": "compared_with",
           "target": "fast-scnn",
-          "confidence": "medium",
-          "caution": "Peer comparison is specific to the real-time Cityscapes segmentation regime."
+          "confidence": "low",
+          "caution": "No head-to-head; MobileNetV3 times are Pixel-3 CPU, Fast-SCNN GPU."
         },
         {
           "type": "compared_with",
           "target": "bisenet",
-          "confidence": "medium",
+          "confidence": "low",
           "caution": "No head-to-head; BiSeNet targets desktop-GPU real time, MobileNetV3 LR-ASPP mobile CPU."
         }
       ]
@@ -3229,12 +3229,6 @@ export const contentGraph: ContentGraph = {
           "target": "loftr",
           "confidence": "medium",
           "caution": "LoFTR's local-feature CNN is a ResNet-like backbone with FPN structure."
-        },
-        {
-          "type": "feeds_into",
-          "target": "efficientad",
-          "confidence": "medium",
-          "caution": "EfficientAD distils its patch description network from a WideResNet-101 teacher; the wide variant is not this page's subject, hence medium confidence."
         },
         {
           "type": "feeds_into",
@@ -3453,14 +3447,8 @@ export const contentGraph: ContentGraph = {
         {
           "type": "feeds_into",
           "target": "superglue",
-          "confidence": "high",
+          "confidence": "medium",
           "caution": "SuperGlue borrows the dustbin idea and reports flagship results with SuperPoint, but it is detector-agnostic and is also run with SIFT features."
-        },
-        {
-          "type": "feeds_into",
-          "target": "lightglue",
-          "confidence": "high",
-          "caution": "LightGlue is trained and evaluated with SuperPoint (and SIFT) features; it is compatible with any local features."
         },
         {
           "type": "learned_alternative_of",
@@ -3478,18 +3466,6 @@ export const contentGraph: ContentGraph = {
           "target": "sift",
           "confidence": "high",
           "caution": "SuperPoint replaces SIFT's hand-crafted DoG + 128-D descriptor with a single learned encoder + dual decoder heads."
-        },
-        {
-          "type": "learned_alternative_of",
-          "target": "surf",
-          "confidence": "high",
-          "caution": "SuperPoint replaces SURF's box-filter Hessian detector + 64-D Haar-wavelet descriptor with a learned VGG encoder + dual decoder heads."
-        },
-        {
-          "type": "learned_alternative_of",
-          "target": "brief",
-          "confidence": "high",
-          "caution": "SuperPoint replaces the FAST+BRIEF / SIFT / ORB classical pipeline with a single learned encoder + decoder heads."
         },
         {
           "type": "learned_alternative_of",
@@ -3584,7 +3560,7 @@ export const contentGraph: ContentGraph = {
         {
           "type": "extended_by",
           "target": "resnet",
-          "confidence": "high",
+          "confidence": "medium",
           "caution": "ResNet's plain baselines follow VGG design rules; identity shortcuts remove the degradation seen in deeper plain nets (ResNet Fig. 1, §4.1)."
         },
         {
@@ -3666,20 +3642,8 @@ export const contentGraph: ContentGraph = {
         {
           "type": "learned_alternative_of",
           "target": "sift",
-          "confidence": "high",
-          "caution": "XFeat targets CPU-grade compute and replaces SIFT's classical hand-crafted pipeline with a featherweight learned model."
-        },
-        {
-          "type": "learned_alternative_of",
-          "target": "surf",
-          "confidence": "high",
-          "caution": "XFeat replaces SURF's integral-image Hessian detector + Haar-wavelet descriptor with a featherweight learned model targeting CPU inference."
-        },
-        {
-          "type": "learned_alternative_of",
-          "target": "brief",
-          "confidence": "high",
-          "caution": "XFeat replaces the FAST+BRIEF binary-descriptor pipeline with a featherweight learned model targeting CPU inference."
+          "confidence": "low",
+          "caution": "XFeat cites SIFT only as a classic detector and does not evaluate against it; its replacement claim targets lightweight handcrafted features (ORB)."
         },
         {
           "type": "learned_alternative_of",
@@ -3690,8 +3654,8 @@ export const contentGraph: ContentGraph = {
         {
           "type": "compared_with",
           "target": "loftr",
-          "confidence": "high",
-          "caution": "XFeat is later and lighter; LoFTR is the heavyweight reference for the detector-free paradigm.",
+          "confidence": "medium",
+          "caution": "XFeat is a lightweight local-feature extractor (CPU-fast); LoFTR is a heavier detector-free matcher, more accurate on hard pairs.",
           "mirrored": true
         },
         {
@@ -4003,18 +3967,7 @@ export const contentGraph: ContentGraph = {
       "generalises": [],
       "extending": [],
       "fedBy": [],
-      "hasLearnedAlternative": [
-        {
-          "slug": "superpoint",
-          "confidence": "high",
-          "caution": "SuperPoint replaces the FAST+BRIEF / SIFT / ORB classical pipeline with a single learned encoder + decoder heads."
-        },
-        {
-          "slug": "xfeat",
-          "confidence": "high",
-          "caution": "XFeat replaces the FAST+BRIEF binary-descriptor pipeline with a featherweight learned model targeting CPU inference."
-        }
-      ]
+      "hasLearnedAlternative": []
     },
     "canny-edge-detector": {
       "usedBy": [],
@@ -4506,8 +4459,8 @@ export const contentGraph: ContentGraph = {
         },
         {
           "slug": "xfeat",
-          "confidence": "high",
-          "caution": "XFeat targets CPU-grade compute and replaces SIFT's classical hand-crafted pipeline with a featherweight learned model."
+          "confidence": "low",
+          "caution": "XFeat cites SIFT only as a classic detector and does not evaluate against it; its replacement claim targets lightweight handcrafted features (ORB)."
         }
       ]
     },
@@ -4525,18 +4478,7 @@ export const contentGraph: ContentGraph = {
       "generalises": [],
       "extending": [],
       "fedBy": [],
-      "hasLearnedAlternative": [
-        {
-          "slug": "superpoint",
-          "confidence": "high",
-          "caution": "SuperPoint replaces SURF's box-filter Hessian detector + 64-D Haar-wavelet descriptor with a learned VGG encoder + dual decoder heads."
-        },
-        {
-          "slug": "xfeat",
-          "confidence": "high",
-          "caution": "XFeat replaces SURF's integral-image Hessian detector + Haar-wavelet descriptor with a featherweight learned model targeting CPU inference."
-        }
-      ]
+      "hasLearnedAlternative": []
     },
     "shu-topological-grid": {
       "usedBy": [],
@@ -4881,13 +4823,7 @@ export const contentGraph: ContentGraph = {
           "caution": "EfficientAD keeps the student-teacher principle but replaces the pretrained-backbone ensemble with a single distilled patch description network and loss-induced asymmetry."
         }
       ],
-      "fedBy": [
-        {
-          "slug": "resnet",
-          "confidence": "medium",
-          "caution": "EfficientAD distils its patch description network from a WideResNet-101 teacher; the wide variant is not this page's subject, hence medium confidence."
-        }
-      ],
+      "fedBy": [],
       "hasLearnedAlternative": []
     },
     "fast-scnn": {
@@ -4967,8 +4903,8 @@ export const contentGraph: ContentGraph = {
       "fedBy": [
         {
           "slug": "hrnet",
-          "confidence": "high",
-          "caution": "FocalClick uses HRNet18s+OCR and HRNet32+OCR as Segmentor backbone in three of its six variants (hrnet18s-S1/S2, hrnet32-S2); the small-crop Segmentor input (128×128 or 256×256) suits CPU."
+          "confidence": "medium",
+          "caution": "FocalClick is Segmentor-agnostic; HRNet+OCR (three of six variants) and SegFormer are its two example backbones."
         },
         {
           "slug": "segformer",
@@ -5011,13 +4947,7 @@ export const contentGraph: ContentGraph = {
           "caution": "LightGlue keeps SuperGlue's graph-attention matcher, adding adaptive depth, token pruning and a dual-softmax head for >2× speedup at comparable or better accuracy. SuperGlue is the reference baseline."
         }
       ],
-      "fedBy": [
-        {
-          "slug": "superpoint",
-          "confidence": "high",
-          "caution": "LightGlue is trained and evaluated with SuperPoint (and SIFT) features; it is compatible with any local features."
-        }
-      ],
+      "fedBy": [],
       "hasLearnedAlternative": []
     },
     "loftr": {
@@ -5127,7 +5057,7 @@ export const contentGraph: ContentGraph = {
       "fedBy": [
         {
           "slug": "mobilenetv2",
-          "confidence": "medium",
+          "confidence": "high",
           "caution": "MnasNet's MBConv search space is built on MobileNetV2's inverted-residual block."
         }
       ],
@@ -5216,7 +5146,7 @@ export const contentGraph: ContentGraph = {
       "extending": [
         {
           "slug": "vgg",
-          "confidence": "high",
+          "confidence": "medium",
           "caution": "ResNet's plain baselines follow VGG design rules; identity shortcuts remove the degradation seen in deeper plain nets (ResNet Fig. 1, §4.1)."
         }
       ],
@@ -5311,7 +5241,7 @@ export const contentGraph: ContentGraph = {
       "fedBy": [
         {
           "slug": "superpoint",
-          "confidence": "high",
+          "confidence": "medium",
           "caution": "SuperGlue borrows the dustbin idea and reports flagship results with SuperPoint, but it is detector-agnostic and is also run with SIFT features."
         }
       ],

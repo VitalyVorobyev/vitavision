@@ -17,8 +17,8 @@ relations:
     confidence: high
   - type: feeds_into
     target: focalclick
-    confidence: high
-    caution: "FocalClick uses HRNet18s+OCR and HRNet32+OCR as Segmentor backbone in three of its six variants (hrnet18s-S1/S2, hrnet32-S2); the small-crop Segmentor input (128×128 or 256×256) suits CPU."
+    confidence: medium
+    caution: "FocalClick is Segmentor-agnostic; HRNet+OCR (three of six variants) and SegFormer are its two example backbones."
   - type: compared_with
     target: resnet
     confidence: medium

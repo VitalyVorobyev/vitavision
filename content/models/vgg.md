@@ -23,7 +23,7 @@ relations:
     caution: "DeepLab v1 uses VGG-16 backbone; DeepLab v2 adds ResNet-101."
   - type: extended_by
     target: resnet
-    confidence: high
+    confidence: medium
     caution: "ResNet's plain baselines follow VGG design rules; identity shortcuts remove the degradation seen in deeper plain nets (ResNet Fig. 1, §4.1)."
 sources:
   primary: simonyan2014-vgg

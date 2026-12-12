@@ -24,7 +24,7 @@ relevant_atlas_pages:
 - Positive and negative click maps: two channels encoding accumulated click locations as binary disks of radius 5 pixels (Conv1S scheme; Sec. 3.1, Table 1 ablations).
 - Previous mask channel: empty (zero) for the first step, otherwise the mask from the prior inference step, as the third auxiliary input channel (Sec. 3.3).
 
-**Output:** per-pixel foreground probability map to yield the segmentation mask.
+**Output:** per-pixel foreground probability map, from which the segmentation mask is obtained.
 
 **Evaluation:** Number of Clicks (NoC@k) — the average number of clicks needed to reach IoU ≥ k% (k ∈ {85, 90}) capped at 20 clicks; also reported as NoC@90 with cap at 100 (Sec. 5, eval. metric paragraph). Benchmarks: GrabCut (50 images), Berkeley (100 masks / 96 images), SBD (6671 masks / 2820 images), DAVIS (345 frames), Pascal VOC val (3417 instances).
 
@@ -34,7 +34,7 @@ RITM makes three concrete changes relative to f-BRS (the 2020 SOTA):
 
 **(a) Iterative training with mask guidance.** At training time, a random initial click set is simulated following Xu et al.'s random-sampling strategy, then up to N_iters additional clicks are generated iteratively (each new click sampled from the morphologically eroded mislabelled region of the current prediction to avoid exact-center overfitting — the eroded region is ~4× smaller than the raw mislabeled region; Sec. 3.2). The model receives the mask produced after the previous forward pass as the third input channel; a zero mask is used for the first interaction. This match between training and test dynamics resolves the training/inference mismatch in prior random-click methods. Best results at N_iters = 3 (Table 6 ablation).
 
-**(b) Disk click encoding (Conv1S input scheme).** Clicks are encoded as circular disks of radius 5 in a separate channel, summed element-wise with the output of the first backbone convolutional layer (Conv1S), rather than distance-transform encoding (Table 1 also pairs DT with Conv1S). Disk encoding changes only locally when a click is added or moved, whereas a distance transform can shift globally when even one new point appears; this stability improves learning (Sec. 3.1). HRNet-18+OCR with Conv1S+Disk5 beats DeepLabV3+-ResNet-34 at ~4× fewer FLOPs (Table 4: 30.80G vs 122.28G; Table 1).
+**(b) Disk click encoding (Conv1S input scheme).** Clicks are encoded as circular disks of radius 5 in a separate channel, summed element-wise with the output of the first backbone convolutional layer (Conv1S), rather than distance-transform encoding (Table 1 also pairs DT with Conv1S). Disk encoding changes only locally when a click is added or moved, whereas a distance transform map can change drastically when a new point is added, especially with few points; this stability improves learning (Sec. 3.1). HRNet-18+OCR with Conv1S+Disk5 beats DeepLabV3+-ResNet-34 at ~4× fewer FLOPs (Table 4: 30.80G vs 122.28G; Table 1).
 
 **(c) Normalized Focal Loss (NFL).** Focal loss (FL; Eq. 1):
 
@@ -73,7 +73,7 @@ This keeps the aggregate gradient constant, matching the total gradient of BCE. 
 - **Domain shift**: the model is trained on COCO+LVIS natural images. Medical, satellite, or microscopy imagery will cause distribution mismatch.
 - **Overfitting to erroneous regions on SBD**: models trained only on SBD show good SBD NoC@90 but are weaker on GrabCut and Berkeley (Table 3), consistent with training/test distribution overlap.
 - **Collapse at N_iters ≥ 5**: the paper reports training instability (collapses after 10–20 epochs) for N_iters ∈ {5, 6}, requiring multiple restarts (Sec. 5.2). The iterative training loop is not stable at high unroll depths.
-- **Non-DL deployment**: the model requires a GPU or accelerator for real-time use; being feedforward, it runs on frameworks that support only forward passes (unlike the classical GrabCut it targets as a replacement).
+- **Non-DL deployment**: the model needs a deep-learning inference runtime, unlike the classical GrabCut it targets as a replacement; being feedforward, it runs on frameworks that support only forward passes (Abstract).
 
 # Numerical sensitivity
 

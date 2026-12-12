@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "1e2539859601a335b93798e2030518d9a00efa11483159926a4287948fe54a61",
+  "pageHash": "d5e28cb26dcf180b856ed460700cefd1e13568920253b7f4499f4cebc6322ba0",
   "sources": [
     {
       "id": "poudel2019-fast-scnn",
@@ -53,17 +53,17 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 30,
-    "derived": 4,
-    "mismatch": 6,
-    "not-in-source": 4,
-    "unverifiable": 1
+    "match": 36,
+    "derived": 5,
+    "mismatch": 0,
+    "not-in-source": 2,
+    "unverifiable": 2
   },
   "matches": [
     {
       "id": "c001",
-      "claim": "68.0% mIoU at 123.5 FPS on Cityscapes test (1024×2048, Titan Xp, Table 5)",
-      "sourceQuote": "Our cls*              123.5          285.8          485.4",
+      "claim": "68.0% mIoU at 123.5 FPS (argmax output; 106.2 FPS with softmax, Table 5) on Cityscapes test at 1024×2048, Titan Xp",
+      "sourceQuote": "Our prob*             106.2          266.3          432.9",
       "sourceLocator": "Table 5 (Titan Xp rows marked *); Table 4 68.0",
       "sourceId": "poudel2019-fast-scnn",
       "quoteVerified": true
@@ -157,10 +157,26 @@
       "quoteVerified": true
     },
     {
+      "id": "c014",
+      "claim": "FFM upsample ×4: 'Table 3 gives no interpolation mode; the snippet below uses bilinear as an implementation convention'",
+      "sourceQuote": "Upsample × X",
+      "sourceLocator": "Table 3",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
       "id": "c015",
       "claim": "Fused map is 128 channels at 1/8 input resolution",
       "sourceQuote": "128 × 256 × 128        DSConv         -    128     2    1",
       "sourceLocator": "Table 1 (FFM output / classifier input)",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "FFM PyTorch snippet: FeatureFusionModule(high_channels=64, channels=128); pw_high = Conv2d(high_channels, channels, 1); dw_conv 3×3 dilation 4 padding 4 depthwise; ReLU after DW; linear pointwise; add then ReLU",
+      "sourceQuote": "the pointwise convolutions are of desired output",
+      "sourceLocator": "Table 3 caption; Table 1 (LtD 128×256×64, GFE 32×64×128, FFM 128×256×128)",
       "sourceId": "poudel2019-fast-scnn",
       "quoteVerified": true
     },
@@ -230,9 +246,9 @@
     },
     {
       "id": "c026",
-      "claim": "Pre-training unnecessary for this capacity regime ... disproving the assumption that pre-training is required",
-      "sourceQuote": "small networks do not get significant benefit from pre-training",
-      "sourceLocator": "§2.3",
+      "claim": "ImageNet pre-training unnecessary for this capacity regime given long training; trains competitively from scratch provided training runs long (≈1000 epochs); pre-trained models lead for the first ~400 epochs (§4.3, Figure 4)",
+      "sourceQuote": "versions perform better for early epochs (upto 400 epochs",
+      "sourceLocator": "§4.3, Figure 4",
       "sourceId": "poudel2019-fast-scnn",
       "quoteVerified": true
     },
@@ -245,10 +261,34 @@
       "quoteVerified": true
     },
     {
+      "id": "c030",
+      "claim": "Notes: BiSeNet baseline as quoted by Fast-SCNN: 71.4% test, 5.8M, 57.3 FPS; BiSeNet's own 2048×1024 real-time result is 68.4% at 105.8 FPS",
+      "sourceQuote": "Ours                  Xception39            69.0   68.4    105.8",
+      "sourceLocator": "BiSeNet Table 6 (2048×1024, Titan XP); Fast-SCNN Tables 4, 5",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Strengths: BiSeNet's 71.4% at 57.3 FPS as quoted by the Fast-SCNN paper — approximately 2× the throughput; BiSeNet's own real-time 2048×1024 result is 68.4% at 105.8 FPS (BiSeNet Table 6)",
+      "sourceQuote": "Ours                  Xception39            69.0   68.4    105.8",
+      "sourceLocator": "BiSeNet Table 6",
+      "sourceId": "yu2018-bisenet",
+      "quoteVerified": true
+    },
+    {
       "id": "c032",
       "claim": "Very compact: 1.11M vs BiSeNet 5.8M - roughly 5× fewer parameters",
       "sourceQuote": "Fast-SCNN uses 1.11 million parameters, that is five times",
       "sourceLocator": "§4.2",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Resolution-adaptive without network modification: 62.8% at 285.8 FPS (512×1024), 51.9% at 485.4 FPS (256×512)",
+      "sourceQuote": "We emphasize, without modification, Fast-SCNN is directly",
+      "sourceLocator": "§4.4; Table 7",
       "sourceId": "poudel2019-fast-scnn",
       "quoteVerified": true
     },
@@ -258,6 +298,14 @@
       "sourceQuote": "duced from 69.22% to 64.30% on the validation set",
       "sourceLocator": "§4.2; Figure 3",
       "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Accuracy ceiling ~3.4 pp below BiSeNet (68.0% vs 71.4%, Table 4); the 71.4% is BiSeNet's accuracy-oriented entry, while its real-time 105.8 FPS setting scores 68.4% (BiSeNet Table 6)",
+      "sourceQuote": "Ours                  Xception39            69.0   68.4    105.8",
+      "sourceLocator": "BiSeNet Table 6 and Table 7 ('Accuracy comparison ...', Xception39 71.4 test)",
+      "sourceId": "yu2018-bisenet",
       "quoteVerified": true
     },
     {
@@ -313,12 +361,21 @@
     },
     {
       "id": "c018",
-      "claim": "Classifier output upsampled ×8 back to full input resolution (Table 1); logits (19,H,W)",
+      "claim": "Classifier: 1×1 Conv2d to 19 classes, then upsample ×8 back to full input resolution (Figure 1); logits (19,H,W)",
       "sourceQuote": "Upsample     Softmax",
       "sourceLocator": "Figure 1 legend (Upsample block after classifier); Table 1",
       "sourceId": "poudel2019-fast-scnn",
       "quoteVerified": true,
-      "note": "Table 1 ends at Conv2D 19 at 128×256 and has no upsample row; Figure 1 shows an Upsample block after the classifier. ×8 follows from 1/8 → full resolution: correct. The locator '(Table 1)' should be 'Figure 1'."
+      "note": "Figure 1 shows an Upsample block after the classifier; Table 1 ends at Conv2D 19 at 128×256. ×8 = 1/8 → full resolution: correct. Locator fixed to Figure 1."
+    },
+    {
+      "id": "c027",
+      "claim": "FPS rises sub-linearly as the input shrinks: 4× fewer pixels gives a ×2.3 then ×1.7 speed-up on Titan Xp",
+      "sourceQuote": "Our cls*              123.5          285.8          485.4",
+      "sourceLocator": "Table 5",
+      "sourceId": "poudel2019-fast-scnn",
+      "quoteVerified": true,
+      "note": "Check: 285.8/123.5 = 2.314; 485.4/285.8 = 1.698; each step is 4× fewer pixels, so speed-up is sub-linear in pixel count. Correct."
     },
     {
       "id": "c029",
@@ -341,115 +398,17 @@
   ],
   "findings": [
     {
-      "id": "c014",
-      "claim": "Bilinear upsampling (FFM upsample ×4 and final classifier upsample ×8)",
-      "location": "Architecture/FFM; Architecture/Classifier; code F.interpolate(mode='bilinear')",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Table 3 and Figure 1 specify 'Upsample' with no interpolation mode; 'bilinear' appears in the paper only in describing FCN.",
-      "proposedFix": "Drop 'bilinear' or attribute it as an implementation convention.",
-      "resolution": null
-    },
-    {
-      "id": "c016",
-      "claim": "FFM PyTorch snippet: pw_high = Conv2d(channels, channels) with channels=128 applied to the high-resolution (LtD) input",
-      "location": "Architecture/FFM code",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "128 × 256 × 64         bottleneck     6    64      3    2",
-      "sourceLocator": "Table 1 (LtD output is 128×256×64)",
-      "sourceId": "poudel2019-fast-scnn",
-      "quoteVerified": true,
-      "note": "The LtD skip has 64 channels (Table 1), so the skip-branch 1×1 conv must map 64→128 ('the pointwise convolutions are of desired output', Table 3). With the default channels=128 the snippet raises a channel-mismatch error on the real LtD tensor. The snippet also has no BN although §4.1 says 'Batch normalization is used before every non-linear function'. The rest traces correctly: padding 4 with dilation 4 preserves 128×256, ReLU after DW conv, linear pointwise convs, add then ReLU.",
-      "proposedFix": "Give the module separate in-channel arguments, e.g. pw_high = Conv2d(high_channels=64, out_channels=128, 1); optionally add BatchNorm2d before each nonlinearity and after the pointwise convs.",
-      "resolution": null
-    },
-    {
-      "id": "c027",
-      "claim": "FPS scales super-linearly with resolution because GFE operates at 1/32 and halving the input shrinks its costliest convolutions by 4×",
-      "location": "Complexity",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "Our cls*              123.5          285.8          485.4",
-      "sourceLocator": "Table 5",
-      "sourceId": "poudel2019-fast-scnn",
-      "quoteVerified": true,
-      "note": "Check: 1024×2048 → 512×1024 is 4× fewer pixels but FPS rises only 123.5 → 285.8 (×2.31); 512×1024 → 256×512 gives 285.8 → 485.4 (×1.70). Scaling is sub-linear in pixel count, and the second step is sub-linear even in side length. The paper gives no causal explanation; a 4× pixel reduction shrinks every conv layer's cost by 4×, not specifically the GFE's.",
-      "proposedFix": "Replace with: 'FPS rises sub-linearly as the input shrinks: 4× fewer pixels gives ×2.3 then ×1.7 speed-up (Table 7)', and drop the GFE explanation.",
-      "resolution": null
-    },
-    {
-      "id": "c030",
-      "claim": "BiSeNet baseline: 71.4% test, 5.8M params, 57.3 FPS (Tables 4, 5)",
-      "location": "frontmatter notes",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "Ours                  Xception39            69.0   68.4    105.8",
-      "sourceLocator": "BiSeNet Table 6 (2048×1024, Titan XP); Table 5 (57.3 fps at 1920×1080); Table 7 (71.4 test)",
-      "sourceId": "yu2018-bisenet",
-      "quoteVerified": true,
-      "note": "Faithful to Fast-SCNN Tables 4/5, but BiSeNet's own source shows the pairing mixes configurations: 71.4% test is its Table 7 accuracy entry (no speed), 57.3 fps is Xception39 at 1920×1080 (Table 5), and at 2048×1024 BiSeNet-Xception39 reports 68.4% test at 105.8 FPS (Table 6). 5.8M params matches BiSeNet Table 4.",
-      "proposedFix": "State that 71.4%/57.3 FPS are the figures as quoted by the Fast-SCNN paper, and note BiSeNet's own real-time 2048×1024 result is 68.4% at 105.8 FPS.",
-      "resolution": null
-    },
-    {
-      "id": "c031",
-      "claim": "Speed–accuracy: 68.0% at 123.5 FPS versus BiSeNet 71.4% at 57.3 FPS — approximately 2× the throughput",
-      "location": "Strengths bullet 1",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "Ours                  Xception39            69.0   68.4    105.8",
-      "sourceLocator": "BiSeNet Table 6",
-      "sourceId": "yu2018-bisenet",
-      "quoteVerified": true,
-      "note": "Fast-SCNN §1 says 'twice as fast as prior art i.e. BiSeNet (71.4% mIoU)' and 123.5/57.3 = 2.16, so the page copies its primary correctly. Against BiSeNet's own source (2048×1024, Titan XP) the real-time model runs at 105.8 FPS with 68.4% test mIoU, i.e. Fast-SCNN is ~1.17× faster at ~equal accuracy; the 2× figure compares to a 1920×1080 timing.",
-      "proposedFix": "Attribute the 2× figure to the Fast-SCNN paper's comparison and add BiSeNet's self-reported 68.4% / 105.8 FPS at 2048×1024.",
-      "resolution": null
-    },
-    {
-      "id": "c033",
-      "claim": "Resolution-adaptive without retraining: 62.8% at 285.8 FPS (512×1024) and 51.9% at 485.4 FPS (256×512)",
-      "location": "Strengths bullet 3",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Numbers match Table 7. The paper says 'without modification' / 'without any network modifications'; it does not say whether the weights were retrained or fine-tuned at the lower resolution.",
-      "proposedFix": "Replace 'without retraining' with 'without network modification'.",
-      "resolution": null
-    },
-    {
-      "id": "c036",
-      "claim": "Accuracy ceiling ~3.4 pp below BiSeNet on Cityscapes test (68.0% vs 71.4%, Tables 4 and 5)",
-      "location": "Limitations bullet 2",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "Ours                  Xception39            69.0   68.4    105.8",
-      "sourceLocator": "BiSeNet Table 6",
-      "sourceId": "yu2018-bisenet",
-      "quoteVerified": true,
-      "note": "71.4−68.0 = 3.4 matches Fast-SCNN Table 4 (Table 5 has no mIoU). But BiSeNet's own speed-matched real-time result at 2048×1024 is 68.4% test, only 0.4 pp above Fast-SCNN; 71.4% is BiSeNet's Table 7 accuracy entry without speed.",
-      "proposedFix": "Cite Table 4 only and qualify: the 3.4 pp gap is against BiSeNet's accuracy-oriented 71.4%; its real-time 105.8 FPS setting scores 68.4%.",
-      "resolution": null
-    },
-    {
       "id": "c037",
-      "claim": "No official implementation; reported benchmark numbers rest on community reproductions",
+      "claim": "No official code was released, so the paper's results cannot be reproduced from author code; community reimplementations exist",
       "location": "Limitations bullet 3",
-      "verdict": "mismatch",
+      "verdict": "unverifiable",
       "category": "other",
-      "sourceQuote": "We conduct experiments on the TensorFlow machine learning platform using Python",
-      "sourceLocator": "§4.1",
-      "sourceId": "poudel2019-fast-scnn",
-      "quoteVerified": true,
-      "note": "The paper's numbers come from the authors' own TensorFlow experiments and the Cityscapes test server, not from community reproductions. Absence of an official repo is not checkable from the paper.",
-      "proposedFix": "Reword: 'No official code was released, so the paper's results cannot be reproduced from author code; community reimplementations exist.'",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Fixed the false 'rest on community reproductions' claim. Whether author code was released is not covered by any cached source (the paper gives no code link).",
+      "proposedFix": null,
       "resolution": null
     },
     {
@@ -495,27 +454,6 @@
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The 'pre-training is unnecessary' result holds only with long training: ImageNet-pretrained models are better for up to 400 epochs, and the paper's conclusion is explicitly conditioned on training long enough (1000 epochs).",
-      "location": "Assessment > Novelty bullet 3; Training",
-      "sourceQuote": "versions perform better for early epochs (upto 400 epochs",
-      "sourceLocator": "§4.3, Figure 4; §5 'if trained for long enough'",
-      "sourceId": "poudel2019-fast-scnn",
-      "proposedFix": "Add: 'provided training runs long (≈1000 epochs); pre-trained models lead for the first ~400 epochs.'",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "The headline 123.5 FPS (and the Table 7 FPS figures) are the argmax 'cls' output variant; with softmax probabilities ('prob') the same Titan Xp gives 106.2 FPS at 1024×2048.",
-      "location": "summary; Training headline",
-      "sourceQuote": "Our prob*             106.2          266.3          432.9",
-      "sourceLocator": "Table 5",
-      "sourceId": "poudel2019-fast-scnn",
-      "proposedFix": "Note '(argmax output; 106.2 FPS with softmax)' at the headline.",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 6, first pass"
+  "omissions": [],
+  "runNote": "Batch 6: first pass, two fix rounds, final check"
 }

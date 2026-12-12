@@ -3,7 +3,7 @@
   "kind": "concept",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "403fe194db31628dc7777f9fb5fc149d77ff47ae0b3ebd100cc363511b762ae7",
+  "pageHash": "e461b616ac82431b453b0cd5ddd94e39b0109de4b0254a0bc6512e0e843b7e89",
   "sources": [
     {
       "id": "boykov2001-graph-cut-segmentation",
@@ -38,10 +38,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 29,
-    "derived": 2,
-    "mismatch": 4,
-    "not-in-source": 12,
+    "match": 36,
+    "derived": 3,
+    "mismatch": 0,
+    "not-in-source": 4,
     "unverifiable": 0
   },
   "matches": [
@@ -158,6 +158,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c016",
+      "claim": "Undirected n-links between neighbours carry the boundary weights B_pq; the t-links {p,S} and {p,T} (also undirected) carry λR_p(bkg) and λR_p(obj) respectively",
+      "sourceQuote": "The set of edges E consists of two types of undirected edges",
+      "sourceLocator": "Sec. 3, p.108, edge-weight table",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
       "id": "c017",
       "claim": "Seed pixels receive a t-link weight K = 1 + max_p sum_q B_pq",
       "sourceQuote": "K = 1 + max",
@@ -174,6 +182,22 @@
       "quoteVerified": true
     },
     {
+      "id": "c019",
+      "claim": "A minimum s-t cut is computable in low-order polynomial time by max-flow algorithms, and Boykov-Jolly's Theorem 1 shows that, with their edge weights, it corresponds exactly to the global minimum of E among labellings satisfying the hard constraints",
+      "sourceQuote": "with two terminals can be computed efficiently in low-order",
+      "sourceLocator": "Sec. 2, p.107; Theorem 1, p.108",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "This is the tractability result at the heart of the framework, here for the binary energy above with B_pq >= 0",
+      "sourceQuote": "our technique does require that the penalties B",
+      "sourceLocator": "Footnote 2, p.108",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
       "id": "c021",
       "claim": "GrabCut coordinate descent: (1) assign each unknown pixel to the mixture component minimising its data term; (2) re-estimate each component's mean, covariance, and weight; (3) minimise over α by a global graph min-cut; (4) repeat until E stops decreasing",
       "sourceQuote": "Assign GMM components to pixels: for each n in TU",
@@ -183,7 +207,7 @@
     },
     {
       "id": "c022",
-      "claim": "Each sub-step minimises E over one group of variables, so E decreases monotonically — convergence to a local minimum is guaranteed, global optimality of the joint objective is not",
+      "claim": "Each sub-step minimises E over one group of variables, so E decreases monotonically; convergence to a local minimum, with no guarantee on the joint objective",
       "sourceQuote": "Thus the algorithm is guaranteed to converge at least to a local",
       "sourceLocator": "Sec. 3.2",
       "sourceId": "rother2004-grabcut",
@@ -195,6 +219,22 @@
       "sourceQuote": "whose interaction consists simply of dragging a",
       "sourceLocator": "Sec. 1.2; Sec. 2.2 ('the one-shot minimum cut estimation algorithm is replaced')",
       "sourceId": "rother2004-grabcut",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "FH operates on a pixel-neighbourhood graph like the one above, but with dissimilarity edge weights and no terminals",
+      "sourceQuote": "which is a non-negative measure of the dissimilar",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "felzenszwalb2004-graph-segm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "FH is not posed as the minimiser of a scalar energy; the output provably satisfies formal 'neither too fine nor too coarse' properties despite the greedy merge decisions",
+      "sourceQuote": "although this algorithm makes greedy",
+      "sourceLocator": "Abstract; Sec. 4 Theorems 1-2",
+      "sourceId": "felzenszwalb2004-graph-segm",
       "quoteVerified": true
     },
     {
@@ -246,10 +286,26 @@
       "quoteVerified": true
     },
     {
-      "id": "c041",
-      "claim": "GrabCut's iterative re-estimation partially repairs initial error",
-      "sourceQuote": "Initially (b) both GMMs overlap considerably, but are bet",
-      "sourceLocator": "Fig. 4 caption",
+      "id": "c039",
+      "claim": "GrabCut normalises the contrast term by an image-adaptive β; its smoothness weight γ = 50 was tuned on a 15-image training set and reported to work across a wide variety of images",
+      "sourceQuote": "by optimizing performance against ground truth over a training set",
+      "sourceLocator": "Sec. 2.2, after eq. (5)",
+      "sourceId": "rother2004-grabcut",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "GrabCut reports failure cases: background inside the rectangle not adequately represented in the background region",
+      "sourceQuote": "the user rectangle happens not to be adequately represented in the",
+      "sourceLocator": "Sec. 5, failure case (iii)",
+      "sourceId": "rother2004-grabcut",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "camouflage — partially overlapping foreground/background colour distributions — which needs significant extra user interaction",
+      "sourceQuote": "foreground and background distributions overlap partially in colour",
+      "sourceLocator": "Sec. 5, failure case (ii)",
       "sourceId": "rother2004-grabcut",
       "quoteVerified": true
     },
@@ -296,82 +352,21 @@
       "sourceId": "boykov2001-graph-cut-segmentation",
       "quoteVerified": true,
       "note": "Check: V(l,l) = V(l',l') = 0 and V(l,l') = V(l',l) = B_pq >= 0, so 0 <= 2 B_pq holds. Correct."
+    },
+    {
+      "id": "c038",
+      "claim": "λ trades log-likelihoods (nats) against contrast-based boundary penalties that the source defines only up to proportionality, so λ has no natural scale",
+      "sourceQuote": "B{p,q} ∝ exp −",
+      "sourceLocator": "Sec. 4, p.109",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true,
+      "note": "Check: R_p = −ln Pr(I_p|O) is in nats; B{p,q} is given only up to proportionality (∝), so any rescaling of B is absorbed by λ, which therefore has no intrinsic scale. Correct."
     }
   ],
   "findings": [
     {
-      "id": "c016",
-      "claim": "Undirected n-links between neighbours carry the boundary weights B_pq; directed t-links to S and T carry the region penalties",
-      "location": "Graph-cut solution for binary labels",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "The set of edges E consists of two types of undirected edges",
-      "sourceLocator": "Sec. 3, p.108",
-      "sourceId": "boykov2001-graph-cut-segmentation",
-      "quoteVerified": true,
-      "note": "Page calls the t-links directed; the source defines both n-links and t-links as undirected edges. Also the t-link weights are λ·Rp (with {p,S} carrying λRp(“bkg”) and {p,T} carrying λRp(“obj”)), not the bare region penalties.",
-      "proposedFix": "“Undirected n-links carry B_pq; t-links {p,S} and {p,T} (also undirected) carry λR_p(bkg) and λR_p(obj) respectively.”",
-      "resolution": null
-    },
-    {
-      "id": "c019",
-      "claim": "The max-flow / min-cut theorem guarantees that the globally minimum s-t cut is computable in polynomial time and corresponds exactly to the globally optimal labelling subject to the hard constraints",
-      "location": "Graph-cut solution for binary labels",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "optimization fact that a globally minimum cut of a graph",
-      "sourceLocator": "Sec. 2, p.107; Theorem 1, p.108",
-      "sourceId": "boykov2001-graph-cut-segmentation",
-      "quoteVerified": true,
-      "note": "Polynomial-time computability is attributed to the 'well-known combinatorial optimization fact' and max-flow/push-relabel algorithms [7,8,2]; the correspondence of the min cut to the constrained global minimum of (1) is the paper's own Theorem 1 (via Lemma 1 and the edge-weight construction), not a consequence of the max-flow/min-cut theorem.",
-      "proposedFix": "“A minimum s-t cut is computable in low-order polynomial time by max-flow algorithms, and Boykov-Jolly's Theorem 1 shows that, with their edge weights, it corresponds exactly to the global minimum of E among labellings satisfying the hard constraints.”",
-      "resolution": null
-    },
-    {
-      "id": "c020",
-      "claim": "for submodular two-label energies, the global optimum is obtained exactly by the min-cut",
-      "location": "Graph-cut solution for binary labels",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No listed source states the submodularity characterisation (Kolmogorov-Zabih). Boykov-Jolly only requires non-negative B{p,q}. True result but uncited.",
-      "proposedFix": "Cite Kolmogorov & Zabih (2004) as a registered source, or restrict to 'for this energy with B_pq >= 0'.",
-      "resolution": null
-    },
-    {
-      "id": "c024",
-      "claim": "Felzenszwalb-Huttenlocher segmentation operates on the same dissimilarity-weighted pixel graph (also: 'operates on the same dissimilarity-weighted pixel graph but minimises no global energy')",
-      "location": "Greedy region merging as a contrast; Where it appears, felzenszwalb bullet",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "B{p,q} is large when pixels p and q are similar",
-      "sourceLocator": "Sec. 1, p.106; FH Sec. 3 ('a non-negative measure of the dissimilar-ity')",
-      "sourceId": "boykov2001-graph-cut-segmentation",
-      "quoteVerified": true,
-      "note": "FH edge weights are dissimilarities (felzenszwalb2004-graph-segm Sec. 3), but the Boykov-Jolly/GrabCut n-link weights are similarity-based discontinuity penalties (large for similar pixels), and their graph also has terminal nodes and t-links. The graphs share pixel nodes and neighbour edges only; they are not 'the same dissimilarity-weighted' graph.",
-      "proposedFix": "“operates on a pixel-neighbourhood graph like the one above, but with dissimilarity edge weights and no terminals”.",
-      "resolution": null
-    },
-    {
-      "id": "c025",
-      "claim": "FH minimises no global energy ... is not the minimiser of any scalar energy",
-      "location": "Greedy region merging as a contrast; Where it appears",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "FH describes its method as greedy decisions that nonetheless satisfy global properties ('neither too fine nor too coarse', which need not be unique). It never states that the result is not the minimiser of any scalar energy; the strong universal negative is unsupported.",
-      "proposedFix": "“is not posed as the minimiser of a scalar energy; it makes greedy merge decisions that provably satisfy global 'neither too fine nor too coarse' properties.”",
-      "resolution": null
-    },
-    {
       "id": "c033",
-      "claim": "Submodularity condition V_pq(l,l) + V_pq(l',l') <= V_pq(l,l') + V_pq(l',l) is the condition for the exact graph-cut guarantee",
+      "claim": "As a standard result (not stated in the cited sources), the exact graph-cut guarantee for binary energies requires submodularity — V(l,l) + V(l',l') <= V(l,l') + V(l',l)",
       "location": "Numerical Concerns (submodularity)",
       "verdict": "not-in-source",
       "category": "equation",
@@ -379,8 +374,8 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Inequality is correct (Kolmogorov-Zabih regularity) but no listed source states it.",
-      "proposedFix": "Cite a registered Kolmogorov-Zabih source or mark as standard result.",
+      "note": "Still in no listed source, but now explicitly labelled. Mathematics correct: Kolmogorov-Zabih regularity condition for graph-representable binary pairwise energies; non-submodular binary energies are NP-hard in general.",
+      "proposedFix": null,
       "resolution": null
     },
     {
@@ -393,13 +388,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Not stated in any listed source.",
-      "proposedFix": "Cite or remove.",
+      "note": "Now covered by the 'standard result' label of the paragraph. Correct: non-submodular binary pairwise energies include max-cut-type problems, NP-hard in general (solvable exactly only in special cases).",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c035",
-      "claim": "For |L| > 2 the energy minimisation is NP-hard",
+      "claim": "As a standard result (not stated in the cited sources), for |L| > 2 with Potts or general metric smoothness terms the energy minimisation is NP-hard, so the exact binary construction does not extend directly",
       "location": "Numerical Concerns (multi-label NP-hardness)",
       "verdict": "not-in-source",
       "category": "other",
@@ -407,27 +402,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Not in any listed source. Also overbroad as stated: NP-hard for Potts/general metric pairwise terms, but multi-label energies with convex pairwise terms on ordered labels are exactly solvable.",
-      "proposedFix": "“For |L| > 2 with Potts or general metric smoothness, the minimisation is NP-hard” and cite Boykov-Veksler-Zabih as a registered source.",
-      "resolution": null
-    },
-    {
-      "id": "c036",
-      "claim": "Alpha-expansion approximates the solution by a sequence of binary graph cuts — every pixel may switch to a single target label — yielding a strong local minimum with a multiplicative bound for metric smoothness terms",
-      "location": "Numerical Concerns (multi-label NP-hardness)",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Boykov-Veksler-Zabih TPAMI 2001 is listed in the References section but is not a registered/cached source of this page; no cached source describes alpha-expansion or its bound.",
-      "proposedFix": "Register and cite the Boykov-Veksler-Zabih paper in sources.references, or remove.",
+      "note": "Labelled and narrowed as proposed. Correct: Potts with >= 3 labels contains multiway cut (NP-hard), hence metric too; convex-prior exception no longer contradicted.",
+      "proposedFix": null,
       "resolution": null
     },
     {
       "id": "c037",
-      "claim": "If floating-point edge weights are rounded to integers for a faster integer max-flow solver, rounding can drop the effective K below the threshold and break the hard-constraint guarantee",
+      "claim": "As an implementation caveat (not part of the source method), if floating-point edge weights are rounded to integers for an integer max-flow solver, compute K after rounding so that it still exceeds the largest n-link sum",
       "location": "Numerical Concerns (seed constant and edge precision)",
       "verdict": "not-in-source",
       "category": "implementation-detail",
@@ -435,95 +416,11 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No source discusses integer rounding. The scenario is plausible (per-link rounding can raise a pixel's n-link sum by up to deg/2 while K = 1 + max has margin only 1), but it is an implementation concern.",
-      "proposedFix": "Present as an implementation caveat (compute K after rounding), not as part of the source method.",
-      "resolution": null
-    },
-    {
-      "id": "c038",
-      "claim": "λ trades log-likelihoods (nats) against geometric boundary penalties; the ratio has no natural scale and must be re-tuned when σ, intensity scale, or neighbourhood size changes",
-      "location": "Numerical Concerns (smoothness weight and its units)",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Boykov-Jolly gives no such statement; it only shows results for several λ and notes the Fig. 2(b) result 'corresponds to a wide range of λ'. The re-tuning requirement is the page's own reasoning.",
-      "proposedFix": "Soften to the page's own remark, or remove the 'must be re-tuned' claim.",
-      "resolution": null
-    },
-    {
-      "id": "c039",
-      "claim": "GrabCut sidesteps this for the boundary weight by estimating β adaptively from the image, which makes the fixed γ = 50 robust across images",
-      "location": "Numerical Concerns (smoothness weight and its units)",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "GrabCut says β makes the exponential 'switch appropriately between high and low contrast' and that γ = 50 was obtained by training-set optimisation over 15 images and 'proved to be a versatile setting'. It does not attribute γ's robustness to β. Moreover γ is GrabCut's analogue of the data-vs-smoothness balance (λ) and was tuned, so the balance is not 'sidestepped'.",
-      "proposedFix": "“GrabCut normalises the contrast term by an image-adaptive β; its smoothness weight γ = 50 was tuned on a 15-image training set and reported to work across a wide variety of images.”",
-      "resolution": null
-    },
-    {
-      "id": "c040",
-      "claim": "Region penalties depend on histogram resolution or mixture quality; sparse or biased seeds mis-initialise the model",
-      "location": "Numerical Concerns (sensitivity of the data term)",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Not stated in the listed sources. Closest is GrabCut failure case (iii): background inside the rectangle not adequately represented in the background region. Boykov-Jolly states results are stable regardless of seed positioning within an object.",
-      "proposedFix": "Tie to GrabCut failure case (iii) or remove.",
-      "resolution": null
-    },
-    {
-      "id": "c042",
-      "claim": "camouflage — foreground and background sharing a colour distribution — drives both models to the same incorrect state",
-      "location": "Numerical Concerns (sensitivity of the data term)",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "foreground and background distributions overlap partially in colour",
-      "sourceLocator": "Sec. 5, failure case (ii)",
-      "sourceId": "rother2004-grabcut",
-      "quoteVerified": true,
-      "note": "Source defines camouflage as partial overlap of the colour distributions and reports it as a case needing significant user interaction; it says nothing about both models converging to the same incorrect state.",
-      "proposedFix": "“camouflage — partially overlapping foreground/background colour distributions — is a reported failure case that needs significant extra user interaction.”",
-      "resolution": null
-    },
-    {
-      "id": "c043",
-      "claim": "convergence is to a local minimum that depends on the bounding-box initialisation",
-      "location": "Numerical Concerns (convergence of the GrabCut alternation)",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "GrabCut states only local-minimum convergence; initialisation dependence is stated in the source for level sets, not for GrabCut. Plausible but unsupported.",
-      "proposedFix": "Mark as the page's own inference or drop 'depends on the bounding-box initialisation'.",
-      "resolution": null
-    },
-    {
-      "id": "c047",
-      "claim": "Reference: Y. Boykov, O. Veksler, R. Zabih. Fast Approximate Energy Minimization via Graph Cuts. IEEE TPAMI, 23(11):1222–1239, 2001",
-      "location": "References, item 5",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Not a registered source of the page and not cited in the cached sources (Boykov-Jolly cites the CVPR 1998 'Markov random fields with efficient approximations' instead). Bibliographic details unverifiable here.",
-      "proposedFix": "Register the paper in docs/papers/index.yaml and add to sources.references.",
+      "note": "Now explicitly labelled as an implementation caveat. Reasoning correct: Lemma 1 needs K larger than each pixel's (rounded) n-link sum.",
+      "proposedFix": null,
       "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "batch 6, first pass"
+  "runNote": "Batch 6: first pass, two fix rounds, final check"
 }

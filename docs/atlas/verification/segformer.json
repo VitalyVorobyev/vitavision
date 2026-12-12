@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "f3fd92876e31c9e6eca0a8c1f2a9422b0e06e27f6d6953e1e1c3b9970b006b21",
+  "pageHash": "d01a13ad68ce6107441bb47b7f4d320d430ea52ead2ef48ddd5ffce55de6bf83",
   "sources": [
     {
       "id": "xie2021-segformer",
@@ -113,10 +113,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 34,
+    "match": 43,
     "derived": 2,
-    "mismatch": 9,
-    "not-in-source": 9,
+    "mismatch": 2,
+    "not-in-source": 1,
     "unverifiable": 2
   },
   "matches": [
@@ -217,10 +217,26 @@
       "quoteVerified": true
     },
     {
+      "id": "c014",
+      "claim": "Decoder channel C = 256 (B0, B1) or C = 768 (B2-B5)",
+      "sourceQuote": "models SegFormer-B0, B1 and C = 768 for the rest.",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
       "id": "c015",
       "claim": "Decoder channel C = 256 for B0 and B1, and C = 768 for B2-B5",
       "sourceQuote": "models SegFormer-B0, B1 and C = 768 for the rest.",
       "sourceLocator": "Sec. 4.2",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Variants: B0 (C1..C4 = 32,64,160,256, Table 6; 3.8M full-model params, Table 1a), B1 13.7M, B2 27.5M, B3 47.3M, B4 64.1M, B5 84.7M -- full-model (encoder + decoder) totals from Table 1a",
+      "sourceQuote": "MiT-B0 3.4 0.4 8.4 37.4 / 38.0",
+      "sourceLocator": "Table 1a; Table 6",
       "sourceId": "xie2021-segformer",
       "quoteVerified": true
     },
@@ -237,6 +253,22 @@
       "claim": "Cityscapes val mIoU (Table 2): B0 76.2, B5 84.0",
       "sourceQuote": "and 76.2% mIoU (the shorter side of input im-",
       "sourceLocator": "Sec. 4.3 / Table 2",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "COCO-Stuff mIoU (Table 4): B5 46.7",
+      "sourceQuote": "SegFormer MiT-B5 84.7 46.7",
+      "sourceLocator": "Table 4 (and Table 1a)",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Cityscapes-C robustness (Table 5): up to 588% relative improvement over previous methods on Gaussian noise (Sec. 4.4)",
+      "sourceQuote": "yielding a relative improvement of up to 588% on Gaussian Noise",
+      "sourceLocator": "Sec. 4.4",
       "sourceId": "xie2021-segformer",
       "quoteVerified": true
     },
@@ -258,7 +290,7 @@
     },
     {
       "id": "c025",
-      "claim": "Augmentation: random resize ratio 0.5-2.0, horizontal flip, random crop 512x512 (ADE20K, COCO-Stuff) or 1024x1024 (Cityscapes)",
+      "claim": "Augmentation: random resize ratio 0.5-2.0, horizontal flip, random crop 512x512 (ADE20K, COCO-Stuff) or 1024x1024 (Cityscapes); 640x640 for B5 on ADE20K",
       "sourceQuote": "During training, we applied data augmentation through random resize with ratio 0.5-2.0, random",
       "sourceLocator": "Sec. 4.1",
       "sourceId": "xie2021-segformer",
@@ -269,6 +301,14 @@
       "claim": "MiT encoder pretrained on ImageNet-1K",
       "sourceQuote": "We pre-train the encoder on the Imagenet-1K dataset and randomly initialize the decoder.",
       "sourceLocator": "Sec. 4.1",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Stage-4 attention of MiT is highly non-local (Fig. 3) and the decoder fuses it with the local lower-stage features; stage 4 alone underperforms (Table 1d)",
+      "sourceQuote": "Taking the non-local attention from Stage-4 alone is",
+      "sourceLocator": "Sec. 3.2; Table 1d",
       "sourceId": "xie2021-segformer",
       "quoteVerified": true
     },
@@ -305,10 +345,26 @@
       "quoteVerified": true
     },
     {
+      "id": "c057",
+      "claim": "The decoder relies on the MiT encoder: paired with a CNN encoder it gives lower accuracy because of the limited receptive field (Sec. 3.2, Table 1d)",
+      "sourceQuote": "same decoder design, however, does not work well on CNN backbones since the overall receptive",
+      "sourceLocator": "Sec. 3.2; Table 1d",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
       "id": "c035",
       "claim": "Headline: ADE20K val mIoU 51.8% (B5, multi-scale) -- Table 2; Cityscapes val mIoU 84.0% (B5, multi-scale) -- Table 2",
       "sourceQuote": "SegFormer (Ours) MiT-B5 84.7 183.3 9.8 51.8 1447.6 2.5 84.0",
       "sourceLocator": "Table 2; Table 1a",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "On Cityscapes-C, B5 shows up to 588% relative improvement over previous methods on Gaussian noise (Table 5)",
+      "sourceQuote": "yielding a relative improvement of up to 588% on Gaussian Noise",
+      "sourceLocator": "Sec. 4.4; Table 5",
       "sourceId": "xie2021-segformer",
       "quoteVerified": true
     },
@@ -325,6 +381,14 @@
       "claim": "Accepts arbitrary input resolutions at inference without accuracy degradation / without reinterpolation or accuracy penalty",
       "sourceQuote": "arbitrary test resolutions without impacting the performance",
       "sourceLocator": "Sec. 1",
+      "sourceId": "xie2021-segformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "All-MLP decoder avoids heavy context modules such as ASPP, fusing the highly non-local stage-4 attention with local lower-stage features / requires no heavy context modules such as ASPP",
+      "sourceQuote": "The limited receptive field in CNN requires one to resort to context modules such as ASPP [18]",
+      "sourceLocator": "Sec. 3.2",
       "sourceId": "xie2021-segformer",
       "quoteVerified": true
     },
@@ -369,6 +433,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c050",
+      "claim": "Reference 4: Chen, Papandreou, Kokkinos, Murphy, Yuille. DeepLab: Semantic Image Segmentation with Deep Convolutional Nets, Atrous Convolution, and Fully Connected CRFs. IEEE TPAMI, 2018 (arXiv 1606.00915)",
+      "sourceQuote": "DeepLab: Semantic Image Segmentation with",
+      "sourceLocator": "chen2018-deeplab title",
+      "sourceId": "chen2018-deeplab",
+      "quoteVerified": true
+    },
+    {
       "id": "c052",
       "claim": "relation compared_with fcn-semantic-segmentation (confidence high)",
       "sourceQuote": "FCN [1] is the fundamental work of semantic segmentation",
@@ -405,7 +477,7 @@
     },
     {
       "id": "c045",
-      "claim": "Efficient self-attention with R=64 at stage 1 collapses 64 tokens into one for keys and values",
+      "claim": "Efficient self-attention with R=64 at stage 1 collapses 64 tokens into one for keys and values -- a lossy approximation",
       "sourceQuote": "we set R to [64, 16, 4, 1] from stage-1 to stage-4",
       "sourceLocator": "Sec. 3.1, Eq. 2",
       "sourceId": "xie2021-segformer",
@@ -414,188 +486,6 @@
     }
   ],
   "findings": [
-    {
-      "id": "c014",
-      "claim": "Decoder channel C = 256 (B0-B2) or C = 768 (B3-B5)",
-      "location": "frontmatter notes, All-MLP decoder paragraph",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "models SegFormer-B0, B1 and C = 768 for the rest.",
-      "sourceLocator": "Sec. 4.2",
-      "sourceId": "xie2021-segformer",
-      "quoteVerified": true,
-      "note": "Notes say C=256 for B0-B2 and 768 for B3-B5; the paper uses C=256 only for B0 and B1 and 768 for B2-B5 (Table 1a decoder params 3.3M from B2 on). The body states this correctly; the notes contradict the body.",
-      "proposedFix": "Decoder channel $C = 256$ (B0, B1) or $C = 768$ (B2–B5).",
-      "resolution": null
-    },
-    {
-      "id": "c016",
-      "claim": "Variants (Table 7): B0 (C1..C4 = 32,64,160,256, 3.8M params), B1 (13.7M), B2 (27.5M), B3 (47.3M), B4 (64.1M), B5 (84.7M)",
-      "location": "frontmatter notes",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "MiT-B0 0.6 3.7 70.5",
-      "sourceLocator": "Table 7; Table 6; Table 1a",
-      "sourceId": "xie2021-segformer",
-      "quoteVerified": true,
-      "note": "Table 7 lists encoder-only ImageNet params 3.7/14.0/25.4/45.2/62.6/82.0M. The quoted 3.8..84.7M are full-model (encoder+decoder) totals from Table 1a (e.g. 13.1+0.6=13.7, 44.0+3.3=47.3), and channel widths C1..C4 are from Table 6. Values are correct, the table attribution is wrong.",
-      "proposedFix": "Attribute channels to Table 6 and the full-model parameter counts to Table 1a (encoder + decoder).",
-      "resolution": null
-    },
-    {
-      "id": "c019",
-      "claim": "COCO-Stuff test mIoU (Table 3): B5 46.7",
-      "location": "frontmatter notes",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "SegFormer MiT-B5 84.7 46.7",
-      "sourceLocator": "Table 4 (and Table 1a)",
-      "sourceId": "xie2021-segformer",
-      "quoteVerified": true,
-      "note": "46.7 is correct but is in Table 4 ('full COCO-Stuff dataset', no test split named) and Table 1a; Table 3 is the Cityscapes test-set comparison.",
-      "proposedFix": "COCO-Stuff mIoU (Table 4): B5 46.7.",
-      "resolution": null
-    },
-    {
-      "id": "c020",
-      "claim": "Cityscapes-C robustness (Table 5, mIoU averaged over 16 corruptions x 5 severities): B5 47.9 vs DeepLabV3+ R101 27.5 -- zero-shot gain of 20.4 mIoU",
-      "location": "frontmatter notes",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "and 5 severities for the rest 12 kinds of",
-      "sourceLocator": "Appendix D; Table 5",
-      "sourceId": "xie2021-segformer",
-      "quoteVerified": true,
-      "note": "Table 5 has no averaged column and the numbers 47.9 / 27.5 / 20.4 appear nowhere in the source. Averaging the 16 corruption columns of Table 5 gives 65.8 (SegFormer-B5) vs 39.4 (DLv3+ R101), a 26.4-point gap. The protocol is also wrong: noise corruptions use 3 severities, the other 12 use 5.",
-      "proposedFix": "Replace with figures the paper states, e.g. clean 82.4 and per-corruption Table 5 values, or 'relative improvement up to 588% on Gaussian noise and 295% on snow over previous methods'; drop the averaged numbers and the 16x5 protocol.",
-      "resolution": null
-    },
-    {
-      "id": "c022",
-      "claim": "Weight decay 0.01",
-      "location": "frontmatter notes; Training",
-      "verdict": "not-in-source",
-      "category": "constant",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Neither the txt nor the ar5iv html mentions weight decay.",
-      "proposedFix": "Remove, or attribute to the official config as an implementation convention.",
-      "resolution": null
-    },
-    {
-      "id": "c023",
-      "claim": "Augmentation includes random photometric distortion",
-      "location": "frontmatter notes (Training)",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Sec. 4.1 lists only random resize 0.5-2.0, horizontal flip and random crop.",
-      "proposedFix": "Remove 'random photometric distortion' or attribute it to the mmsegmentation config.",
-      "resolution": null
-    },
-    {
-      "id": "c027",
-      "claim": "Stage-4 ERF of MiT already covers the whole image, so the lightweight all-MLP decoder suffices / The MLP decoder suffices because stage-4 blocks already produce non-local attention covering the full image (Fig. 3)",
-      "location": "frontmatter notes (ERF); Architecture decoder paragraph",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "Taking the non-local attention from Stage-4 alone is",
-      "sourceLocator": "Sec. 3.2; Table 1d",
-      "sourceId": "xie2021-segformer",
-      "quoteVerified": true,
-      "note": "The paper says stage-4 attention is 'highly non-local', never that it covers the whole image, and stresses that stage-4 alone is not enough: the decoder works because it fuses local (low-stage) and non-local (stage-4) features (Table 1d: MiT-B2 S4 43.1 vs S1-4 45.4).",
-      "proposedFix": "Say stage-4 attention is highly non-local (Fig. 3), and the decoder works by fusing these features with the local lower-stage ones; stage-4 alone underperforms (Table 1d).",
-      "resolution": null
-    },
-    {
-      "id": "c031",
-      "claim": "Output: per-pixel logits at H/4 x W/4 x N_cls, upsampled to full resolution",
-      "location": "Architecture, Family & shape",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The paper defines the mask at H/4 x W/4 x Ncls; the final upsampling to full resolution is not stated.",
-      "proposedFix": "Drop 'upsampled to full resolution' or mark it as an implementation convention.",
-      "resolution": null
-    },
-    {
-      "id": "c033",
-      "claim": "All maps are bilinearly upsampled",
-      "location": "Architecture decoder paragraph",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The paper says only 'Upsample' / 'up-sampled to 1/4th'; no interpolation mode.",
-      "proposedFix": "Drop 'bilinearly' or attribute it to the implementation.",
-      "resolution": null
-    },
-    {
-      "id": "c034",
-      "claim": "Loss: standard cross-entropy on per-pixel logits",
-      "location": "Training",
-      "verdict": "not-in-source",
-      "category": "constant",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The paper never names the loss; it says only that OHEM, auxiliary losses and class-balance loss were not used.",
-      "proposedFix": "Remove or mark as the implementation default.",
-      "resolution": null
-    },
-    {
-      "id": "c036",
-      "claim": "On Cityscapes-C, B5 outperforms DeepLabV3+ variants by up to 588% relative improvement on Gaussian noise (Table 5)",
-      "location": "Training (headline results); Strengths",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "yielding a relative improvement of up to 588% on Gaussian Noise",
-      "sourceLocator": "Sec. 4.4; Table 5",
-      "sourceId": "xie2021-segformer",
-      "quoteVerified": true,
-      "note": "The paper attributes 588% to 'previous methods' (DeepLabV3+ variants and others from [77]). From Table 5 Gaussian noise, B5 57.8 vs ICNet 8.4 gives exactly 588%; vs the DeepLabV3+ variants the relative gains are 240% (X41) to 803% (MBv2). So '588% over DeepLabV3+ variants' is not what the table supports.",
-      "proposedFix": "Say 'up to 588% relative improvement over previous methods on Gaussian noise (Table 5)' without naming DeepLabV3+.",
-      "resolution": null
-    },
-    {
-      "id": "c037",
-      "claim": "Robustness is attributable to the encoder's attention-pooled features smoothing over local corruption patterns",
-      "location": "Strengths",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The paper offers no mechanism for the robustness gain.",
-      "proposedFix": "Remove the causal explanation.",
-      "resolution": null
-    },
-    {
-      "id": "c040",
-      "claim": "All-MLP decoder replaces ASPP, OCR, and UPerNet-style context modules",
-      "location": "Novelty; Motivation ('no ASPP, OCR')",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The paper names ASPP as the context module the decoder avoids ('context modules such as ASPP'); OCR appears only as the OCRNet baseline and UPerNet is never mentioned.",
-      "proposedFix": "Say the decoder avoids heavy context modules such as ASPP; drop UPerNet.",
-      "resolution": null
-    },
     {
       "id": "c044",
       "claim": "Official NVlabs code and weights are under the NVIDIA Source Code License, research/evaluation only; commercial use requires reimplementing and retraining",
@@ -611,20 +501,6 @@
       "resolution": null
     },
     {
-      "id": "c046",
-      "claim": "This approximation can hurt very fine-grained boundary prediction at high input resolution",
-      "location": "Limitations",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No source measures this; the paper reports finer boundary detail than SETR (Fig. 4).",
-      "proposedFix": "Remove or present as a hypothesis without attribution to the paper.",
-      "resolution": null
-    },
-    {
       "id": "c049",
       "claim": "Community ports: HuggingFace Transformers and MMSegmentation (Apache-2.0)",
       "location": "frontmatter implementations[1,2]; Implementations",
@@ -636,20 +512,6 @@
       "quoteVerified": null,
       "note": "The paper says it was built on the mmsegmentation codebase (Sec. 4.1); HF port, commits and licences are not in any cached source.",
       "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c050",
-      "claim": "Reference 4: Chen, Papandreou, Schroff, Adam. Rethinking Atrous Convolution for Semantic Image Segmentation. arXiv 2017 (1706.05587)",
-      "location": "References; frontmatter sources.references chen2018-deeplab",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "DeepLab: Semantic Image Segmentation with",
-      "sourceLocator": "chen2018-deeplab title",
-      "sourceId": "chen2018-deeplab",
-      "quoteVerified": true,
-      "note": "The cited source id chen2018-deeplab is DeepLab v2 (TPAMI 2018, arXiv 1606.00915; Chen, Papandreou, Kokkinos, Murphy, Yuille), not DeepLabv3 'Rethinking Atrous Convolution'. SegFormer itself compares against DeepLabV3+ (its ref [20]) and cites DeepLab v2 as ref [4].",
-      "proposedFix": "Make reference 4 the TPAMI DeepLab paper (arXiv 1606.00915) to match chen2018-deeplab.",
       "resolution": null
     },
     {
@@ -695,27 +557,6 @@
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The B5 ADE20K results (51.8 mIoU, 183.3 GFLOPs) use a 640x640 training crop, not 512x512; the Training paragraph lists 512x512 for ADE20K without the B5 exception.",
-      "location": "Architecture > Training (augmentation sentence)",
-      "sourceQuote": "Following [9] we set crop size to 640 × 640 on ADE20K",
-      "sourceLocator": "Sec. 4.1",
-      "sourceId": "xie2021-segformer",
-      "proposedFix": "Add '(640×640 for B5 on ADE20K)' to the crop sentence.",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "The MLP decoder only works with the Transformer encoder: with CNN encoders (ResNet/ResNeXt) it gives much lower accuracy because their receptive field is limited. The page presents the decoder as generally sufficient.",
-      "location": "Architecture decoder paragraph",
-      "sourceQuote": "same decoder design, however, does not work well on CNN backbones since the overall receptive",
-      "sourceLocator": "Sec. 3.2; Table 1d",
-      "sourceId": "xie2021-segformer",
-      "proposedFix": "Add one sentence: the decoder relies on the MiT encoder; paired with a CNN encoder it underperforms (Table 1d).",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 6, first pass"
+  "omissions": [],
+  "runNote": "Batch 6: first pass, two fix rounds, final check"
 }

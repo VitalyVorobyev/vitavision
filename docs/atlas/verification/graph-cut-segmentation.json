@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "5534976efe4c3d01a90cb520e652250d6e826bb67707d63f45cba187004e1fba",
+  "pageHash": "e5a64b9f336f6435f0147ae1af401c478d87d543f4f98ee287e0c729e6e6c428",
   "sources": [
     {
       "id": "boykov2001-graph-cut-segmentation",
@@ -26,12 +26,12 @@
       "cacheHash": "5691dd735c14f2b91ac85d7213c26e2270f39e91f032d2bb646411bc20fc1782"
     }
   ],
-  "status": "verified-with-findings",
+  "status": "verified",
   "counts": {
-    "match": 32,
+    "match": 37,
     "derived": 0,
-    "mismatch": 3,
-    "not-in-source": 2,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 0
   },
   "matches": [
@@ -156,6 +156,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c016",
+      "claim": "Build the undirected graph G = (V, E) with V = P ∪ {S, T}",
+      "sourceQuote": "The set of edges E consists of two types of undirected edges:",
+      "sourceLocator": "§3, p.108; footnote 1 p.105 'switching from undirected (presented here) to directed graphs'",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
       "id": "c017",
       "claim": "Add an n-link edge {p, q} with capacity B_{p,q} for every neighbour pair in N",
       "sourceQuote": "in N is connected by an n-link.",
@@ -197,7 +205,7 @@
     },
     {
       "id": "c022",
-      "claim": "On a new seed, update only the two t-links at the seeded pixel and re-augment from the existing flow (frontmatter notes: only the affected pixel's t-links change, so the existing flow can be re-augmented)",
+      "claim": "On a new seed only the affected pixel's t-links change, so the existing flow can be re-augmented",
       "sourceQuote": "In fact, we can start from the flow found at",
       "sourceLocator": "§3 end, p.109",
       "sourceId": "boykov2001-graph-cut-segmentation",
@@ -213,9 +221,25 @@
     },
     {
       "id": "c024",
-      "claim": "The pairwise boundary term carries a shrinking bias towards short cuts; ... too small [λ] produces small segments",
+      "claim": "The pairwise boundary term carries a shrinking bias towards short cuts; ... too small (λ = 0) produces small segments",
       "sourceQuote": "in (c), the segmentation based on boundary properties only",
       "sourceLocator": "§4.1, Fig. 2(c), p.110",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "λ balances region against boundary",
+      "sourceQuote": "The coefficient λ ≥ 0 in (1) specifies a relative impor-",
+      "sourceLocator": "§1, p.106",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "too large fragments the result because the regional term dominates the boundary term (Fig. 2)",
+      "sourceQuote": "properties strongly dominate the boundary forces is shown",
+      "sourceLocator": "§4.1, Fig. 2(d), p.110",
       "sourceId": "boykov2001-graph-cut-segmentation",
       "quoteVerified": true
     },
@@ -229,7 +253,7 @@
     },
     {
       "id": "c028",
-      "claim": "Multi-region segmentation requires repeated binary cuts (sequential foreground/background passes)",
+      "claim": "Scope: ... Multi-region segmentation requires repeated binary cuts (sequential foreground/background passes).",
       "sourceQuote": "done in three steps. First, the kidney was separated from the",
       "sourceLocator": "§4.3, Fig. 6, p.111",
       "sourceId": "boykov2001-graph-cut-segmentation",
@@ -290,92 +314,26 @@
       "sourceLocator": "§3, edge-weight table, p.108",
       "sourceId": "boykov2001-graph-cut-segmentation",
       "quoteVerified": true
-    }
-  ],
-  "derived": [],
-  "findings": [
-    {
-      "id": "c016",
-      "claim": "Build the directed graph G = (V, E) with V = P ∪ {S, T}",
-      "location": "Procedure step 3",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "The set of edges E consists of two types of undirected edges:",
-      "sourceLocator": "§3, p.108; footnote 1 p.105 'switching from undirected (presented here) to directed graphs'",
-      "sourceId": "boykov2001-graph-cut-segmentation",
-      "quoteVerified": true,
-      "note": "Page says 'directed graph'; source constructs an undirected graph (directed only for the ordered-neighbour generalisation in footnote 1). V = P ∪ {S, T} itself matches.",
-      "proposedFix": "Replace 'directed graph' with 'undirected graph' (or 'two-terminal graph').",
-      "resolution": null
-    },
-    {
-      "id": "c025",
-      "claim": "λ requires per-image tuning",
-      "location": "# Remarks bullet 2",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "boykov2001-graph-cut-segmentation",
-      "quoteVerified": null,
-      "note": "The source never says λ needs per-image tuning; its only λ evidence is that in the Gestalt example 'the result in (b) corresponds to a wide range of λ' (λ = 7–43), which points the other way.",
-      "proposedFix": "Drop 'requires per-image tuning' or soften to 'λ controls the region/boundary balance (Fig. 2: λ = 0 shrinks, λ = 60 fragments; a wide range 7–43 gave the same result)'.",
-      "resolution": null
-    },
-    {
-      "id": "c026",
-      "claim": "too large [λ] fragments the result through region competition",
-      "location": "# Remarks bullet 2",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "in (d). In this case the method creates isolated segments for",
-      "sourceLocator": "§4.1, Fig. 2(d), p.110",
-      "sourceId": "boykov2001-graph-cut-segmentation",
-      "quoteVerified": true,
-      "note": "Fragmentation at large λ is supported, but the source attributes it to the regional term dominating the boundary forces ('the super-strong regional term forces the “object” segment out'). 'Region competition' is the name of a different, local method (Zhu & Yuille [22]) that this same paper contrasts against, so the mechanism as worded is wrong/misleading.",
-      "proposedFix": "Replace 'through region competition' with 'because the regional term dominates the boundary term (isolated per-block segments, Fig. 2d)'.",
-      "resolution": null
-    },
-    {
-      "id": "c029",
-      "claim": "or different formulations such as α-expansion",
-      "location": "# Remarks bullet 3",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Neither the Boykov-Jolly nor the GrabCut cache mentions α-expansion. True in the literature but uncited here.",
-      "proposedFix": "Cite a source for α-expansion (e.g. Boykov-Veksler-Zabih) or drop the example.",
-      "resolution": null
     },
     {
       "id": "c037",
-      "claim": "Code: source t-links added as graph.add_edge(nodes[p], s, cap, 0.0)",
-      "location": "# Implementation, lines 125, 128, 131",
-      "verdict": "mismatch",
-      "category": "code",
+      "claim": "Code: source t-links added as graph.add_edge(s, nodes[p], cap, 0.0); sink t-links as graph.add_edge(nodes[p], t, cap, 0.0)",
       "sourceQuote": "Each pixel p has two t-links {p, S} and {p, T } connecting",
       "sourceLocator": "§3, p.108",
       "sourceId": "boykov2001-graph-cut-segmentation",
-      "quoteVerified": true,
-      "note": "With the snippet's own add_edge(from, to, cap_fwd, cap_rev) convention (n-links use (cap, cap)), add_edge(nodes[p], s, k, 0.0) puts capacity k on p→S and 0 on S→p. Flow leaves the source via S→p and a directed s-t cut counts S→p, so every source t-link has effective capacity 0: max flow is 0, the min cut is {S} alone, and every pixel (object seeds included) comes out 'bkg'. The hard constraint (4) is violated and Theorem 1 does not hold for this graph. Sink links add_edge(nodes[p], t, cap, 0.0) are correctly oriented p→T.",
-      "proposedFix": "Orient source links from the source: graph.add_edge(s, nodes[p], k, 0.0) for p ∈ O and graph.add_edge(s, nodes[p], lambda * ln_pr_bkg[p], 0.0) for unlabelled p (or give t-links symmetric capacities as in the undirected formulation).",
-      "resolution": null
-    }
-  ],
-  "omissions": [
+      "quoteVerified": true
+    },
     {
-      "id": "o001",
-      "description": "Incremental seed addition must raise, not overwrite, the seeded pixel's t-link capacities: the paper adds K + λRp(“obj”) to {p,S} and λRp(“bkg”) to {p,T} (new costs K + c_p and c_p), because directly resetting them to K/0 reduces capacities and can break the consistency of the existing flow. Step 8 and the notes say only 'update the two t-links and re-augment', which, read with steps 5-6, suggests the unsafe overwrite.",
-      "location": "Procedure step 8; frontmatter notes",
-      "sourceQuote": "increase the t-links weights according to the table",
-      "sourceLocator": "§3 end, p.109",
+      "id": "c038",
+      "claim": "Step 8: add K + λR_p(\"obj\") to {p,S} and λR_p(\"bkg\") to {p,T} for a new object seed (capacities only increase, so the existing flow stays feasible; Boykov-Jolly §3 end), then re-augment from the existing flow; analogous for background seeds",
+      "sourceQuote": "{p, S} λRp (“bkg”) K + λRp (“obj”) K + cp",
+      "sourceLocator": "§3 end, incremental-update table, p.109",
       "sourceId": "boykov2001-graph-cut-segmentation",
-      "proposedFix": "Step 8: 'On a new object seed, add K + λR_p(\"obj\") to {p,S} and λR_p(\"bkg\") to {p,T} (capacities only increase, so the existing flow stays feasible), then re-augment from it; analogous for background seeds and deletions.'",
-      "resolution": null
+      "quoteVerified": true
     }
   ],
-  "runNote": "batch 6, first pass"
+  "derived": [],
+  "findings": [],
+  "omissions": [],
+  "runNote": "Batch 6: first pass, two fix rounds, final check"
 }

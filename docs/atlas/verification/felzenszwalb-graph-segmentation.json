@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "a9716dcd8b984234505d5cae635ae7df111dc0552b1a48a3d4ca56dea7104f63",
+  "pageHash": "846f02e7278bc4f3ca01baa304b50c84cd017d09790293c819a3aaeab75c530c",
   "sources": [
     {
       "id": "felzenszwalb2004-graph-segm",
@@ -18,10 +18,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 28,
-    "derived": 1,
-    "mismatch": 4,
-    "not-in-source": 3,
+    "match": 32,
+    "derived": 2,
+    "mismatch": 0,
+    "not-in-source": 1,
     "unverifiable": 1
   },
   "matches": [
@@ -30,6 +30,14 @@
       "claim": "Int(C) = max_{e in MST(C,E)} w(e) (Eq. 1)",
       "sourceQuote": "We define the internal difference of a component C ⊆ V to be the largest weight",
       "sourceLocator": "Sec. 3.1, Eq. (1)",
+      "sourceId": "felzenszwalb2004-graph-segm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Internal variation gloss: 'the component stays connected only when edges of weight at least Int(C) are admitted'",
+      "sourceQuote": "One intuition underlying this measure is that a given component C only remains",
+      "sourceLocator": "Sec. 3.1, after Eq. (1)",
       "sourceId": "felzenszwalb2004-graph-segm",
       "quoteVerified": true
     },
@@ -114,6 +122,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c014",
+      "claim": "Feature-space graph permits spatially disjoint but colour-similar regions to be co-segmented (Remarks: 'Colour-similar but spatially disjoint regions')",
+      "sourceQuote": "and still be among a handful of nearest neighbors (if their color is highly similar",
+      "sourceLocator": "Sec. 6",
+      "sourceId": "felzenszwalb2004-graph-segm",
+      "quoteVerified": true
+    },
+    {
       "id": "c015",
       "claim": "Smooth with Gaussian sigma = 0.8 to suppress digitisation noise",
       "sourceQuote": "We always use a Gaussian with σ = 0.8, which does not",
@@ -162,6 +178,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c021",
+      "claim": "Post-filter (step 5) and m_min are labelled an implementation convention, not part of the paper's Algorithm 1",
+      "sourceQuote": "There is one runtime parameter for the algorithm, which is the value of k",
+      "sourceLocator": "Sec. 5",
+      "sourceId": "felzenszwalb2004-graph-segm",
+      "quoteVerified": true
+    },
+    {
       "id": "c022",
       "claim": "Overall runtime O(m log m), dominated by the edge sort; O(n log n) for grid graphs",
       "sourceQuote": "implemented to run in O(m log m) time, where m is the number of edges in the graph.",
@@ -194,8 +218,16 @@
       "quoteVerified": true
     },
     {
+      "id": "c028",
+      "claim": "Replacing the minimum with a K-th quantile makes finding a segmentation that is neither too coarse nor too fine NP-hard (Theorem 4, K set by the reduction from min-ratio-cut with uniform capacities and demands)",
+      "sourceQuote": "Theorem 4 The problem of finding a segmentation that is neither too coarse nor too",
+      "sourceLocator": "Appendix, Lemma 2 / Theorem 4",
+      "sourceId": "felzenszwalb2004-graph-segm",
+      "quoteVerified": true
+    },
+    {
       "id": "c029",
-      "claim": "Colour: run three monochrome (R,G,B) segmentations and intersect — pixels co-segmented only if co-segmented in all three planes; better than a single segmentation on a combined colour-distance weight",
+      "claim": "Colour (grid-graph mode, Sec. 5; NN graph uses (r,g,b) jointly): run three monochrome segmentations and intersect; better than a single combined-channel weight",
       "sourceQuote": "between pixels in some color space, however experimentally we obtained better results",
       "sourceLocator": "Sec. 5",
       "sourceId": "felzenszwalb2004-graph-segm",
@@ -259,93 +291,18 @@
       "sourceId": "felzenszwalb2004-graph-segm",
       "quoteVerified": true,
       "note": "k/|C| -> 0 as |C| -> infinity, so MInt -> min(Int(C1),Int(C2)). Correct."
-    }
-  ],
-  "findings": [
-    {
-      "id": "c002",
-      "claim": "Internal variation is 'the heaviest link that must be cut to split the component'",
-      "location": "Algorithm / Internal variation gloss",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "One intuition underlying this measure is that a given component C only remains",
-      "sourceLocator": "Sec. 3.1, after Eq. (1)",
-      "sourceId": "felzenszwalb2004-graph-segm",
-      "quoteVerified": true,
-      "note": "Page glosses Int(C) as the heaviest link that must be cut to split C. The paper's intuition is that C only remains connected when edges of weight at least Int(C) are considered. A split need not cut the max-MST edge (removing a leaf attached by a light MST edge splits C), so the page's gloss is inaccurate.",
-      "proposedFix": "Replace the gloss with the paper's: 'C stays connected only when edges of weight at least Int(C) are admitted'.",
-      "resolution": null
-    },
-    {
-      "id": "c014",
-      "claim": "Feature-space graph permits spatially disjoint but texturally coherent regions to be co-segmented (Remarks: 'Texturally coherent but spatially disjoint regions')",
-      "location": "Graph constructions / Feature-space; Remarks bullet 4",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "and still be among a handful of nearest neighbors (if their color is highly similar",
-      "sourceLocator": "Sec. 6",
-      "sourceId": "felzenszwalb2004-graph-segm",
-      "quoteVerified": true,
-      "note": "Page says 'texturally coherent'; the feature vector is (x,y,r,g,b) and the paper attributes the non-local grouping to similar colour, not texture.",
-      "proposedFix": "Replace 'texturally coherent' with 'colour-similar' in both places.",
-      "resolution": null
-    },
-    {
-      "id": "c021",
-      "claim": "Post-filter (optional): for each edge with endpoints in different components, merge unconditionally if min(|C_i|,|C_j|) < m_min; m_min listed as an algorithm input",
-      "location": "Goal inputs; Procedure step 5; both code snippets (min_size)",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "felzenszwalb2004-graph-segm",
-      "quoteVerified": null,
-      "note": "The paper's Algorithm 1 has no minimum-size post-merge and no m_min parameter; it states 'There is one runtime parameter for the algorithm, which is the value of k'. The only post-processing it mentions is optionally removing long thin boundary regions whose colour is close to the neighbours' average (Sec. 5). The min-size merge is a convention of the authors' public code, not the paper.",
-      "proposedFix": "Label step 5 and m_min explicitly as an implementation convention (not part of the published algorithm), or remove it from Goal/Procedure.",
-      "resolution": null
     },
     {
       "id": "c025",
-      "claim": "Because tau = k/|C|, the same numeric value of k produces coarser segmentation on larger images",
-      "location": "Remarks bullet 2",
-      "verdict": "mismatch",
-      "category": "derivation",
+      "claim": "tau depends on absolute |C|, so the same k produces a relatively finer segmentation on larger images, and k is increased with resolution (k = 150 for 128x128, 300 for 320x240+, Sec. 5)",
       "sourceQuote": "observation, in that a larger k causes a preference for larger components. We use",
       "sourceLocator": "Sec. 5",
       "sourceId": "felzenszwalb2004-graph-segm",
       "quoteVerified": true,
-      "note": "Direction reversed. tau depends on absolute pixel count |C|; at fixed k a region covering the same image fraction has more pixels on a larger image, so tau is smaller and merges are harder — the result is relatively finer, not coarser. This is consistent with the paper raising k (150 -> 300) for larger images.",
-      "proposedFix": "Say 'the same k produces a relatively finer segmentation on larger images, so k is increased with resolution'.",
-      "resolution": null
-    },
-    {
-      "id": "c026",
-      "claim": "Rescale k proportionally to pixel count when applying to new image sizes",
-      "location": "Remarks bullet 2",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "felzenszwalb2004-graph-segm",
-      "quoteVerified": null,
-      "note": "No source gives a rescaling rule. The paper's own settings contradict proportional scaling: 128x128 = 16,384 px vs 320x240 = 76,800 px is ~4.7x pixels, but k only doubles (150 -> 300); the paper also says k depends on 'the degree to which fine detail is important in the scene'.",
-      "proposedFix": "Remove the proportional rule or present it as a heuristic not from the paper.",
-      "resolution": null
-    },
-    {
-      "id": "c028",
-      "claim": "No simple robustness fix: replacing the minimum with any quantile K > 0 makes finding an optimal segmentation NP-hard (Theorem 4 — reduction from min-ratio-cut with uniform capacities and demands); notes: 'any K-th quantile makes optimal segmentation NP-hard'",
-      "location": "Remarks bullet 3; notes",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "G0 is not one single component, where Dif is defined in Equation 6, K = 1−1/(v +1)",
-      "sourceLocator": "Appendix, Lemma 2 / Theorem 4",
-      "sourceId": "felzenszwalb2004-graph-segm",
-      "quoteVerified": true,
-      "note": "Reduction source (min ratio cut, uniform capacities and demands) and Theorem 4 match. But (a) the reduction sets K = 1 - 1/(v+1) from the instance, so it shows hardness of the quantile-Dif problem with K part of the input, not for every fixed K > 0; (b) the hard problem is 'finding a segmentation that is neither too coarse nor too fine', not an 'optimal' segmentation; (c) 'no simple robustness fix is available' goes beyond the paper, which only says the quantile route is NP-hard.",
-      "proposedFix": "Say: 'replacing the minimum with a K-th quantile (e.g. the median) makes finding a segmentation that is neither too coarse nor too fine NP-hard (Theorem 4, with K set by the reduction)'; drop 'no simple robustness fix'.",
-      "resolution": null
-    },
+      "note": "Fixed. Check: for a region of fixed image fraction, |C| grows with resolution so k/|C| shrinks and merges get harder -> relatively finer; paper raises k 150 -> 300 for larger images. Correct."
+    }
+  ],
+  "findings": [
     {
       "id": "c035",
       "claim": "Paper: Felzenszwalb & Huttenlocher, Efficient Graph-Based Image Segmentation, IJCV 59(2):167-181, 2004",
@@ -375,17 +332,6 @@
       "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The three-plane colour intersection is the paper's colour scheme for the grid graph (Sec. 5); with the nearest-neighbour graph colour enters jointly via (r,g,b) features. The page presents per-channel intersection as the general colour treatment.",
-      "location": "Remarks bullet 5; notes",
-      "sourceQuote": "First we consider the case of monochrome (intensity) images. Color images are han-",
-      "sourceLocator": "Sec. 5",
-      "sourceId": "felzenszwalb2004-graph-segm",
-      "proposedFix": "State that per-channel intersection applies to the grid-graph mode.",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 6, first pass"
+  "omissions": [],
+  "runNote": "Batch 6: first pass, two fix rounds, final check"
 }

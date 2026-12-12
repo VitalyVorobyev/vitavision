@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "b3f301700de55bc4adcf20a7b2f044e26023e2270bd00967195270903c631025",
+  "pageHash": "236de464d8ce6902afc92edbadd334a0bd96210a6793d26f936161e147198f46",
   "sources": [
     {
       "id": "kirillov2020-pointrend",
@@ -34,21 +34,6 @@
       "id": "he2017-maskrcnn",
       "cacheFile": "docs/papers/.cache/he2017-maskrcnn.pdf",
       "cacheHash": "bce24de6a1084ca80629e940d86a88187537ef18d6fd90df78dffba7b9dc9cc7"
-    },
-    {
-      "id": "chen2018-deeplab",
-      "cacheFile": "docs/papers/.cache/chen2018-deeplab.txt",
-      "cacheHash": "f31bfe51d366222da6fed672464bc6c0b074a8e9c181cfcba5bfc053ce03fd80"
-    },
-    {
-      "id": "chen2018-deeplab",
-      "cacheFile": "docs/papers/.cache/chen2018-deeplab.html",
-      "cacheHash": "94a3c24c5efe5f193ab77b68365eb436ca662d4b2e66f8f475ef7c3a6f74d339"
-    },
-    {
-      "id": "chen2018-deeplab",
-      "cacheFile": "docs/papers/.cache/chen2018-deeplab.pdf",
-      "cacheHash": "b80b304869e8dbd0ce9505b4f874ca4b18dca354967348cd104aff62a6dcd25d"
     },
     {
       "id": "lin2017-fpn",
@@ -83,10 +68,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 33,
+    "match": 44,
     "derived": 1,
-    "mismatch": 11,
-    "not-in-source": 1,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 1
   },
   "matches": [
@@ -123,10 +108,26 @@
       "quoteVerified": true
     },
     {
+      "id": "c005",
+      "claim": "sources.notes: point head = 3 hidden layers × 256 channels MLP (§4)",
+      "sourceQuote": "points using an MLP with 3 hidden layers with 256 chan-",
+      "sourceLocator": "§4 Architecture, 'PointRend.' paragraph, p.6",
+      "sourceId": "kirillov2020-pointrend",
+      "quoteVerified": true
+    },
+    {
       "id": "c006",
       "claim": "Input: one or more backbone feature maps on a grid typically 4× to 16× coarser than the image",
       "sourceQuote": "is typically 4× to 16× coarser than the image grid), and",
       "sourceLocator": "§3, p.3",
+      "sourceId": "kirillov2020-pointrend",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "plus a coarse prediction — for instance segmentation a 7×7 mask from a lightweight coarse head that replaces Mask R-CNN's 4×conv mask head, or a stride-16 prediction for semantic segmentation",
+      "sourceQuote": "the coarse prediction, we replace the 4× conv mask head",
+      "sourceLocator": "§4 Architecture, 'Lightweight, coarse mask prediction head', p.5",
       "sourceId": "kirillov2020-pointrend",
       "quoteVerified": true
     },
@@ -155,6 +156,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c011",
+      "claim": "A generic module built into an existing base segmentation architecture and trained jointly with it (for Mask R-CNN it replaces the default mask head), not a standalone network family",
+      "sourceQuote": "conv head. We sum all losses without any re-weighting.",
+      "sourceLocator": "§4 Training, p.6",
+      "sourceId": "kirillov2020-pointrend",
+      "quoteVerified": true
+    },
+    {
       "id": "c012",
       "claim": "Mask R-CNN for instance segmentation; DeepLabV3 or SemanticFPN for semantic segmentation",
       "sourceQuote": "segmentation models: DeeplabV3 [5], which uses dilated",
@@ -175,6 +184,14 @@
       "claim": "Inference steps: start from coarse M0×M0; bilinearly upsample 2×; select most uncertain points; re-predict with point head; repeat until M×M",
       "sourceQuote": "tion, PointRend upsamples its previously predicted segmen-",
       "sourceLocator": "§3.1 Inference, p.4; Fig. 4 caption",
+      "sourceId": "kirillov2020-pointrend",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Select (at most) the N most uncertain points on the denser grid (N=28² for instance masks, N=8096 for Cityscapes semantic segmentation)",
+      "sourceQuote": "strategy. During inference, subdivision uses N =8096 (i.e.,",
+      "sourceLocator": "§5 Implementation details, p.8",
       "sourceId": "kirillov2020-pointrend",
       "quoteVerified": true
     },
@@ -228,7 +245,7 @@
     },
     {
       "id": "c022",
-      "claim": "A weight-shared MLP — three hidden layers of 256 channels for the Mask R-CNN instantiation — predicts the K-class label from the concatenated vector independently per point",
+      "claim": "A weight-shared MLP — three hidden layers of 256 channels for the Mask R-CNN instantiation — predicts the K-class label …; in each layer the K coarse prediction features are concatenated to the 256 output channels to form the next layer's input (§4)",
       "sourceQuote": "points using an MLP with 3 hidden layers with 256 chan-",
       "sourceLocator": "§4 Architecture, p.6; weight sharing §3.2",
       "sourceId": "kirillov2020-pointrend",
@@ -239,6 +256,14 @@
       "claim": "with ReLU on hidden layers and sigmoid output",
       "sourceQuote": "MLP and apply sigmoid to its output.",
       "sourceLocator": "§4 Architecture, p.6",
+      "sourceId": "kirillov2020-pointrend",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "PointHead code: cat(fine, coarse) -> Conv1d(C+K,256)+ReLU, then for each of 3 hidden layers re-cat coarse (256+K); layers 2,3 Conv1d(256+K,256); output Conv1d(256+K,K); sigmoid",
+      "sourceQuote": "nels. In each layer of the MLP, we supplement the 256 out-",
+      "sourceLocator": "§4 Architecture, 'PointRend.' paragraph, p.6 (continues 'put channels with the K coarse prediction features to make the input vector for the next layer')",
       "sourceId": "kirillov2020-pointrend",
       "quoteVerified": true
     },
@@ -267,6 +292,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c028",
+      "claim": "Loss: … the standard semantic-segmentation loss at the sampled points for semantic segmentation",
+      "sourceQuote": "bel for each point, it can be trained by standard task-specific",
+      "sourceLocator": "§3.2 Point head, p.5",
+      "sourceId": "kirillov2020-pointrend",
+      "quoteVerified": true
+    },
+    {
       "id": "c029",
       "claim": "evaluated only at the sampled training points rather than every pixel",
       "sourceQuote": "computed on the N sampled points (in addition to the coarse",
@@ -279,6 +312,14 @@
       "claim": "robust over a broad range — 2<k<5 and 0.75<β<1.0 deliver similar results",
       "sourceQuote": "eters 2<k<5 and 0.75<β<1.0 delivers similar results.",
       "sourceLocator": "§4.2, p.7",
+      "sourceId": "kirillov2020-pointrend",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "but sampling biased too heavily toward uncertain points (k=10, β=1.0) gives COCO AP 34.4 … (Training); Sampling biased too heavily toward uncertain points hurts (Limitations bullet 2)",
+      "sourceQuote": "boundaries of the coarse prediction (k>10 and β close to",
+      "sourceLocator": "§4.2, p.7; Table 4",
       "sourceId": "kirillov2020-pointrend",
       "quoteVerified": true
     },
@@ -331,10 +372,42 @@
       "quoteVerified": true
     },
     {
+      "id": "c040",
+      "claim": "contrast: dense per-pixel heads such as Mask R-CNN's 4×conv mask head and DeepLabV3's dilated-convolution output",
+      "sourceQuote": "segmentation models: DeeplabV3 [5], which uses dilated",
+      "sourceLocator": "§5, p.8",
+      "sourceId": "kirillov2020-pointrend",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Generic module: for Mask R-CNN it replaces the 4×conv mask head with a lightweight coarse head plus point head; for DeepLabV3 and SemanticFPN it refines their existing coarse output",
+      "sourceQuote": "the coarse prediction, we replace the 4× conv mask head",
+      "sourceLocator": "§4 Architecture, p.5",
+      "sourceId": "kirillov2020-pointrend",
+      "quoteVerified": true
+    },
+    {
       "id": "c042",
       "claim": "Sharper object-boundary detail than dense-upsampling baselines even after mask AP saturates with point count, since IoU-based metrics under-weight boundary pixels relative to object interiors",
       "sourceQuote": "for these tasks (mask AP and mIoU) are biased towards",
       "sourceLocator": "§1, p.2; §4.1 / Table 3 caption on AP saturation",
+      "sourceId": "kirillov2020-pointrend",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Requires a base segmentation architecture supplying backbone feature maps and a coarse prediction, trained jointly with the point head — PointRend is a refinement module, not a standalone segmenter",
+      "sourceQuote": "conv head. We sum all losses without any re-weighting.",
+      "sourceLocator": "§4 Training, p.6",
+      "sourceId": "kirillov2020-pointrend",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "References item 3: Chen, Papandreou, Schroff, Adam. Rethinking Atrous Convolution for Semantic Image Segmentation. arXiv 1706.05587, 2017 — the DeepLabV3 reference (chen2018-deeplab removed from sources.references)",
+      "sourceQuote": "Hartwig Adam. Rethinking atrous convolution for semantic",
+      "sourceLocator": "References [5], p.9",
       "sourceId": "kirillov2020-pointrend",
       "quoteVerified": true
     },
@@ -368,104 +441,6 @@
   ],
   "findings": [
     {
-      "id": "c005",
-      "claim": "sources.notes: point head = 3 hidden layers × 256 channels MLP (§3.2)",
-      "location": "frontmatter sources.notes",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "points using an MLP with 3 hidden layers with 256 chan-",
-      "sourceLocator": "§4 Architecture, 'PointRend.' paragraph, p.6",
-      "sourceId": "kirillov2020-pointrend",
-      "quoteVerified": true,
-      "note": "Page cites §3.2; §3.2 only describes a generic 'simple multi-layer perceptron'. The 3×256 configuration is given in §4 (instance-segmentation architecture).",
-      "proposedFix": "Change locator to (§4).",
-      "resolution": null
-    },
-    {
-      "id": "c007",
-      "claim": "plus the base network's existing coarse prediction — a 7×7 mask from Mask R-CNN's RoI head for instance segmentation",
-      "location": "# Motivation",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "the coarse prediction, we replace the 4× conv mask head",
-      "sourceLocator": "§4 Architecture, 'Lightweight, coarse mask prediction head', p.5",
-      "sourceId": "kirillov2020-pointrend",
-      "quoteVerified": true,
-      "note": "Page says the 7×7 coarse mask is Mask R-CNN's existing RoI-head output. Mask R-CNN's default mask head is the 28×28 4×conv head; PointRend replaces it with a new lightweight head (14×14 P2 features, stride-2 2×2 conv, two 1024-wide FC layers) that produces the 7×7 coarse mask.",
-      "proposedFix": "'…plus a coarse prediction — for instance segmentation a 7×7 mask from a lightweight coarse head that replaces Mask R-CNN's 4×conv mask head…'",
-      "resolution": null
-    },
-    {
-      "id": "c011",
-      "claim": "A generic refinement module, not a standalone network family — attaches to an existing trained base segmentation network",
-      "location": "# Architecture, Family & shape",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "conv head. We sum all losses without any re-weighting.",
-      "sourceLocator": "§4 Training, p.6",
-      "sourceId": "kirillov2020-pointrend",
-      "quoteVerified": true,
-      "note": "Page implies PointRend is bolted onto an already-trained base network. In the paper the PointRend head (and, for instance segmentation, a new coarse head) is trained jointly with the base network, all losses summed; for Mask R-CNN the default mask head is replaced, not kept.",
-      "proposedFix": "'…a generic module built into an existing base segmentation architecture and trained jointly with it (for Mask R-CNN it replaces the default mask head)…'",
-      "resolution": null
-    },
-    {
-      "id": "c015",
-      "claim": "Select the N=28² most uncertain points on the denser grid",
-      "location": "algorithm block, Inference step 3",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "strategy. During inference, subdivision uses N =8096 (i.e.,",
-      "sourceLocator": "§5 Implementation details, p.8",
-      "sourceId": "kirillov2020-pointrend",
-      "quoteVerified": true,
-      "note": "The block covers both tasks (uncertainty defined for instance and semantic in the same step), but N=28² is the instance-segmentation setting only (§4 Inference); semantic segmentation uses N=8096 points per step. Paper also says 'at most' N points.",
-      "proposedFix": "'Select (at most) the N most uncertain points — N=28² for instance masks, N=8096 for Cityscapes semantic segmentation.'",
-      "resolution": null
-    },
-    {
-      "id": "c024",
-      "claim": "PointHead code: three Conv1d(c, 256, 1)+ReLU layers with c = in_channels then 256, final Conv1d(256, num_classes, 1), sigmoid",
-      "location": "# Architecture, PointHead code snippet",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "nels. In each layer of the MLP, we supplement the 256 out-",
-      "sourceLocator": "§4 Architecture, 'PointRend.' paragraph, p.6 (continues 'put channels with the K coarse prediction features to make the input vector for the next layer')",
-      "sourceId": "kirillov2020-pointrend",
-      "quoteVerified": true,
-      "note": "Traced by hand: after the first layer the snippet feeds only the 256 hidden channels forward (c = hidden). The paper concatenates the K coarse prediction features to each layer's 256 outputs, so layers 2, 3 and the output layer take 256+K inputs. The snippet's docstring claims to be the Mask R-CNN instantiation, so it does not do what the paper's point head does.",
-      "proposedFix": "Pass the coarse features separately and concatenate them at each layer: layers take (in_channels) then (hidden + num_classes) inputs; in forward, x = relu(conv(x)); x = cat([x, coarse], dim=1) per layer, final conv on (hidden + num_classes).",
-      "resolution": null
-    },
-    {
-      "id": "c028",
-      "claim": "per-pixel cross-entropy for semantic segmentation",
-      "location": "# Architecture, Training",
-      "verdict": "not-in-source",
-      "category": "definition",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "kirillov2020-pointrend",
-      "quoteVerified": null,
-      "note": "The paper only says the point head 'can be trained by standard task-specific segmentation losses (described in §4 and §5)'; §5 does not name the semantic loss.",
-      "proposedFix": "Say 'the standard semantic-segmentation loss at the sampled points' or remove the loss name.",
-      "resolution": null
-    },
-    {
-      "id": "c031",
-      "claim": "but degrade sharply outside it (Training paragraph); Training-time point sampling degrades sharply outside a stable hyperparameter range (Limitations bullet 2)",
-      "location": "# Architecture, Training; # Assessment Limitations bullet 2",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "boundaries of the coarse prediction (k>10 and β close to",
-      "sourceLocator": "§4.2, p.7; Table 4",
-      "sourceId": "kirillov2020-pointrend",
-      "quoteVerified": true,
-      "note": "The paper reports a drop only for sampling biased too heavily (k>10, β near 1). Other settings outside the stated range lose little: uniform k=1, β=0 gives 35.9 vs 36.3 AP and regular grid 35.7 (Table 4). 'Degrades sharply outside the range' overgeneralises one heavily-biased setting.",
-      "proposedFix": "'…but sampling biased too heavily toward uncertain points (k=10, β=1.0) drops COCO AP to 34.4, below regular-grid (35.7) and uniform (35.9) sampling.'",
-      "resolution": null
-    },
-    {
       "id": "c039",
       "claim": "implementations[]: commit d1e04565…, framework pytorch, license Apache-2.0; 'sharing detectron2's Mask R-CNN and SemanticFPN base architectures'",
       "location": "frontmatter implementations; # Implementations",
@@ -478,89 +453,8 @@
       "note": "Licence, commit and repo layout are not covered by any cached source (no repo cache).",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c040",
-      "claim": "contrast: dense per-pixel heads such as Mask R-CNN's 4×conv mask head and DeepLabV3's dilated-convolution decoder; 'DeepLabV3's dilated-convolution decoder' (Novelty bullet 2)",
-      "location": "# Assessment, Novelty bullets 1-2",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "segmentation models: DeeplabV3 [5], which uses dilated",
-      "sourceLocator": "§5, p.8",
-      "sourceId": "kirillov2020-pointrend",
-      "quoteVerified": true,
-      "note": "The 4×conv mask head is confirmed (footnote 2). The paper describes DeepLabV3 as using dilated convolutions to predict on a denser grid, and lists encoder-decoder designs separately (§2); DeepLabV3 is not described as having a decoder.",
-      "proposedFix": "Replace 'DeepLabV3's dilated-convolution decoder' with 'DeepLabV3's dilated-convolution output'.",
-      "resolution": null
-    },
-    {
-      "id": "c041",
-      "claim": "Generic refinement module applied unmodified on top of Mask R-CNN's instance-segmentation mask head, DeepLabV3's … and SemanticFPN's segmentation head",
-      "location": "# Assessment, Novelty bullet 2",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "the coarse prediction, we replace the 4× conv mask head",
-      "sourceLocator": "§4 Architecture, p.5",
-      "sourceId": "kirillov2020-pointrend",
-      "quoteVerified": true,
-      "note": "For Mask R-CNN, PointRend replaces the default 4×conv mask head with a lightweight 7×7 coarse head; it is not applied unmodified on top of it. For the semantic models, 'We use the same PointRend architecture as for instance segmentation' on the models' coarse outputs, which does fit the claim.",
-      "proposedFix": "'Generic module: for Mask R-CNN it replaces the 4×conv mask head with a lightweight coarse head plus point head; for DeepLabV3 and SemanticFPN it refines their existing coarse output.'",
-      "resolution": null
-    },
-    {
-      "id": "c043",
-      "claim": "Requires an existing trained base network supplying both backbone feature maps and a coarse prediction",
-      "location": "# Assessment, Limitations bullet 1",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "conv head. We sum all losses without any re-weighting.",
-      "sourceLocator": "§4 Training, p.6",
-      "sourceId": "kirillov2020-pointrend",
-      "quoteVerified": true,
-      "note": "It does need a base architecture that supplies features and a coarse prediction, but it is trained jointly with that network (all losses summed), not attached to an already-trained one. For instance segmentation the coarse head is new.",
-      "proposedFix": "Drop 'trained': 'Requires a base segmentation architecture supplying backbone features and a coarse prediction, trained jointly with the point head…'",
-      "resolution": null
-    },
-    {
-      "id": "c044",
-      "claim": "The two uncertainty measures … are not on a shared scale, so hyperparameters tuned for one task do not transfer directly to the other",
-      "location": "# Assessment, Limitations bullet 3",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "manticFPN). We use the same k=3, β=0.75 point selection",
-      "sourceLocator": "§5 Implementation details, p.8",
-      "sourceId": "kirillov2020-pointrend",
-      "quoteVerified": true,
-      "note": "The paper transfers the instance-segmentation point-selection hyperparameters (k=3, β=0.75) and the same point-head architecture to semantic segmentation unchanged. Only N changes, because of image size. No source reports a transfer problem.",
-      "proposedFix": "Remove the bullet.",
-      "resolution": null
-    },
-    {
-      "id": "c045",
-      "claim": "Reference 3 (chen2018-deeplab, DeepLab TPAMI 2018) cited as the source for 'DeepLabV3' used throughout the page",
-      "location": "frontmatter sources.references; # References item 3; DeepLabV3 mentions",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "Hartwig Adam. Rethinking atrous convolution for semantic",
-      "sourceLocator": "References [5], p.9",
-      "sourceId": "kirillov2020-pointrend",
-      "quoteVerified": true,
-      "note": "chen2018-deeplab cache is 'DeepLab: … Atrous Convolution, and Fully Connected CRFs' (DeepLab v2, PointRend ref [4]). PointRend's DeepLabV3 experiments cite [5] 'Rethinking atrous convolution…' (arXiv 1706.05587), a different paper. The page attributes DeepLabV3 to the wrong reference.",
-      "proposedFix": "Cite DeepLabV3 (Chen et al. 2017, arXiv 1706.05587) for DeepLabV3, registering it if needed, or reword to refer to the DeepLab family.",
-      "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "For instance segmentation PointRend is not a drop-on refinement of a trained Mask R-CNN: it replaces the 4×conv mask head with a new lightweight 7×7 coarse head and is trained jointly with the whole network (all losses summed, optionally as a cascade). The page repeatedly frames it as attaching to an existing trained network, which misleads anyone planning to retrofit a frozen model.",
-      "location": "# Architecture, Family & shape; # Assessment Limitations bullet 1",
-      "sourceQuote": "the coarse prediction, we replace the 4× conv mask head",
-      "sourceLocator": "§4 Architecture and Training, pp.5-6",
-      "sourceId": "kirillov2020-pointrend",
-      "proposedFix": "State that the coarse head replaces Mask R-CNN's mask head and that the point head is trained jointly with the base network.",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 6, first pass"
+  "omissions": [],
+  "runNote": "Batch 6: first pass, two fix rounds, final check"
 }

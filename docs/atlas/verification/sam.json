@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "7044b082c653bf26b22334af80af76a52a4c2eebde445bc414d04d31a1b7822a",
+  "pageHash": "44ba4fe251ece33a1d8e0b22ec3379e6b2820112624d180586cc7729bdaa7de0",
   "sources": [
     {
       "id": "kirillov2023-sam",
@@ -65,10 +65,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 54,
-    "derived": 2,
-    "mismatch": 13,
-    "not-in-source": 6,
+    "match": 66,
+    "derived": 4,
+    "mismatch": 0,
+    "not-in-source": 3,
     "unverifiable": 4
   },
   "matches": [
@@ -113,6 +113,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c007",
+      "claim": "decoupling a heavy amortised image encoder from a cheap prompt-conditioned decoder to enable ~50 ms in-browser interaction",
+      "sourceQuote": "prompt encoder and mask decoder run in a web browser, on",
+      "sourceLocator": "Sec. 3 Efficiency",
+      "sourceId": "kirillov2023-sam",
+      "quoteVerified": true
+    },
+    {
       "id": "c008",
       "claim": "Training: focal + dice loss on minimum-loss mask of 3 predictions",
       "sourceQuote": "subpart). During training, we backprop only the minimum",
@@ -145,10 +153,26 @@
       "quoteVerified": true
     },
     {
+      "id": "c013",
+      "claim": "Stage 2 (semi-automatic, an additional 5.9 M masks from 180k images; 10.2 M cumulative)",
+      "sourceQuote": "additional 5.9M masks in 180k images (for a total of 10.2M",
+      "sourceLocator": "Sec. 4 Semi-automatic stage",
+      "sourceId": "kirillov2023-sam",
+      "quoteVerified": true
+    },
+    {
       "id": "c014",
       "claim": "Stage 3 (fully automatic, 32×32 grid of point prompts per image",
       "sourceQuote": "32⇥32 regular grid of points and for each point predicted",
       "sourceLocator": "Sec. 4 Fully automatic stage",
+      "sourceId": "kirillov2023-sam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "stability filter (thresholding the probability map at 0.5-δ and 0.5+δ must give similar masks)",
+      "sourceQuote": "only stable masks (we consider a mask stable if threshold-",
+      "sourceLocator": "Sec. 4 Fully automatic stage (PDF p. 6)",
       "sourceId": "kirillov2023-sam",
       "quoteVerified": true
     },
@@ -177,6 +201,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c019",
+      "claim": "In SAM v1 and v2 the prompt specifies a single object — clicks, a bounding box, a rough mask, or (in SAM v1 only, exploratory) free-form text",
+      "sourceQuote": "Approach. This experiment is a proof-of-concept of",
+      "sourceLocator": "SAM v1 Sec. 6.2; SAM 2 Sec. 4 prompt encoder",
+      "sourceId": "kirillov2023-sam",
+      "quoteVerified": true
+    },
+    {
       "id": "c020",
       "claim": "the model returns up to three candidate masks with associated IoU confidence scores",
       "sourceQuote": "3 mask outputs is sufficient to address most common cases",
@@ -189,6 +221,14 @@
       "claim": "SAM v2 extends v1 to video: given prompts on any frame it tracks the object forward and backward through the clip",
       "sourceQuote": "designed the ability to prompt SAM 2 in any frame",
       "sourceLocator": "SAM 2 App. C; App. D.2.2 ('bi-directional propagation')",
+      "sourceId": "ravi2024-sam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Streaming: frames are processed one at a time; the memory holds past frames plus any prompted frames, which may lie in the future.",
+      "sourceQuote": "It is possible for prompted frames to also",
+      "sourceLocator": "SAM 2 Sec. 4",
       "sourceId": "ravi2024-sam2",
       "quoteVerified": true
     },
@@ -329,10 +369,34 @@
       "quoteVerified": true
     },
     {
+      "id": "c041",
+      "claim": "SAM 2 places the memory attention stack before this block: L blocks condition the frame embedding on the memory bank (spatial frame memories and object pointer vectors), and the conditioned embedding then enters the two-way mask decoder together with the prompt tokens.",
+      "sourceQuote": "attention operation takes the per-frame embedding from the image encoder and conditions it on the memory",
+      "sourceLocator": "SAM 2 Sec. 4",
+      "sourceId": "ravi2024-sam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "SAM 3 adds the presence token to its separate DETR-style detector decoder, alongside the object queries; the two-way block remains the tracker's mask decoder.",
+      "sourceQuote": "we use a presence token, which is added to our decoder",
+      "sourceLocator": "SAM 3 §C Presence Head",
+      "sourceId": "carion2025-sam3",
+      "quoteVerified": true
+    },
+    {
       "id": "c043",
       "claim": "v2: SA-V — 50.9K videos, 642.6K masklets, 35.5 M masks total (53× more masks than any prior video object segmentation dataset)",
       "sourceQuote": "consists of 35.5M masks across 50.9K videos, 53× more",
       "sourceLocator": "SAM 2 Sec. 1; Sec. 5.2",
+      "sourceId": "ravi2024-sam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "v2: Focal + dice for masks, an ℓ1 (MAE) loss for IoU prediction, and cross-entropy for the object-presence head (weights 20:1:1:1).",
+      "sourceQuote": "losses for the mask prediction, mean-absolute-error (MAE) loss for the IoU prediction, and cross-entropy loss",
+      "sourceLocator": "SAM 2 App. D.2.2 Losses and optimization",
       "sourceId": "ravi2024-sam2",
       "quoteVerified": true
     },
@@ -450,7 +514,7 @@
     },
     {
       "id": "c064",
-      "claim": "v1: Text prompting is exploratory and ... failures require a fallback point click to recover.",
+      "claim": "v1: Text prompting is exploratory and not entirely robust; failures require a fallback point click to recover.",
       "sourceQuote": "is exploratory and not entirely robust, although we believe",
       "sourceLocator": "Sec. 7 Limitations; Sec. 6.2",
       "sourceId": "kirillov2023-sam",
@@ -458,7 +522,7 @@
     },
     {
       "id": "c066",
-      "claim": "Fine-structure boundaries ... are a known limitation acknowledged in the paper.",
+      "claim": "Fine structures and boundary crispness are a known limitation acknowledged in the paper (§7)",
       "sourceQuote": "It can miss fine structures",
       "sourceLocator": "Sec. 7 Limitations",
       "sourceId": "kirillov2023-sam",
@@ -466,8 +530,8 @@
     },
     {
       "id": "c068",
-      "claim": "v2: after a long occlusion or shot change ... re-prompting is required. Multiple objects are processed independently without inter-object communication, limiting consistency and efficiency in crowded scenes.",
-      "sourceQuote": "utilizing only shared per-frame embeddings without inter-object communication.",
+      "claim": "v2: May fail across shot changes and can lose or confuse objects after long occlusions, in crowded scenes or in long videos; refinement clicks on other frames usually recover. Multiple objects are processed independently without inter-object communication, limiting consistency and efficiency in crowded scenes.",
+      "sourceQuote": "The model may fail to segment objects across shot changes and can lose track of or",
       "sourceLocator": "SAM 2 App. C Limitations",
       "sourceId": "ravi2024-sam2",
       "quoteVerified": true
@@ -477,6 +541,14 @@
       "claim": "v3: License restriction — SAM 3 is released under a custom \"SAM License\" ..., not Apache-2.0",
       "sourceQuote": "SAM license (detailed in the SAM 3 repository)",
       "sourceLocator": "SAM 3 model card",
+      "sourceId": "carion2025-sam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Foundation-model compute cost: the ViT-H (v1), Hiera (v2) and PE L+ (v3) encoders are impractical for mobile or edge deployments",
+      "sourceQuote": "The vision and text encoders are transformers with 450M and 300M parameters",
+      "sourceLocator": "SAM 3 §C.4.1 Stage 1",
       "sourceId": "carion2025-sam3",
       "quoteVerified": true
     },
@@ -497,15 +569,48 @@
       "quoteVerified": true
     },
     {
+      "id": "c078",
+      "claim": "relation compared_with focalclick (confidence medium), caution: \"SAM is a general promptable model; FocalClick is a dedicated click-based segmenter with local zoom-in refinement that yields crisper boundaries and explicit mask correction.\"",
+      "sourceQuote": "methods that “zoom-in”, e.g. [17]",
+      "sourceLocator": "Sec. 7 Limitations; Fig. 7d",
+      "sourceId": "kirillov2023-sam",
+      "quoteVerified": true
+    },
+    {
       "id": "c079",
       "claim": "relation extended_by mobilesam (confidence high), caution: \"MobileSAM is a lightweight derivative: distils SAM v1's ViT-H encoder into a 5.78M-param TinyViT (~56× faster), keeping SAM's prompt encoder + decoder frozen; MobileSAMv2 adds an object-aware sampler.\"",
       "sourceQuote": "the heavy image encoder (ViT-H in the original SAM) to a lightweight image encoder, which can be",
       "sourceLocator": "MobileSAM Abstract; Table 3",
       "sourceId": "zhang2023-mobilesam",
       "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "dedicated interactive segmenters are expected to outperform SAM when many points are provided, and SAM is not real-time end-to-end with the ViT-H encoder",
+      "sourceQuote": "SAM when many points are provided",
+      "sourceLocator": "Sec. 7 Limitations",
+      "sourceId": "kirillov2023-sam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "v3: Restricted to simple noun phrases; long referring expressions or reasoning queries need an MLLM wrapper (SAM 3 Agent).",
+      "sourceQuote": "to simple noun phrases (NPs) such as “red apple” or “striped cat”. While SAM 3 is not designed for long",
+      "sourceLocator": "SAM 3 Sec. 1; Sec. 6 SAM 3 Agent",
+      "sourceId": "carion2025-sam3",
+      "quoteVerified": true
     }
   ],
   "derived": [
+    {
+      "id": "c048",
+      "claim": "SAM v2 Hiera-L reaches 61.4 FPS (approximately 2.8× faster than ViT-H, 61.4 vs 21.7 FPS, Table 15)",
+      "sourceQuote": "SAM 2 (Hiera-L) SA-1B 60.0 (81.8) 62.0 (82.2) 57.4 (81.2) 58.5 (83.8) 61.4",
+      "sourceLocator": "SAM 2 App. F.3, Table 15",
+      "sourceId": "ravi2024-sam2",
+      "quoteVerified": true,
+      "note": "Fixed: 61.4/21.7 = 2.83, so ~2.8× is correct. (The paper's prose says 3.4x, which is inconsistent with its own Table 15.)"
+    },
     {
       "id": "c060",
       "claim": "Concept segmentation: SAM v3 SA-Co/Gold cgF1 54.1 — approximately 2.2× stronger than the best baseline (OWLv2 24.6) and 74% of human-level performance (human 72.8).",
@@ -523,6 +628,15 @@
       "sourceId": "carion2025-sam3",
       "quoteVerified": true,
       "note": "Table 3 COCO AP+ (I): SAM 3 76.8, T-Rex2 58.5; 76.8 − 58.5 = 18.3, correct. These are image-only exemplar prompts."
+    },
+    {
+      "id": "c062",
+      "claim": "ODinW AP+ 82.2 versus 61.8 (+20.4)",
+      "sourceQuote": "Table 3 Prompting with 1 exemplar on COCO, LVIS and ODinW13.",
+      "sourceLocator": "SAM 3 Table 3 (ODinW13 AP+ I)",
+      "sourceId": "carion2025-sam3",
+      "quoteVerified": true,
+      "note": "Fixed: 82.2 − 61.8 = 20.4."
     }
   ],
   "findings": [
@@ -541,20 +655,6 @@
       "resolution": null
     },
     {
-      "id": "c007",
-      "claim": "v1 ... decoupling a heavy amortised image encoder from a cheap prompt-conditioned decoder to enable sub-50 ms in-browser interaction",
-      "location": "Assessment, Novelty v1",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "prompt encoder and mask decoder run in a web browser, on",
-      "sourceLocator": "Sec. 3 Efficiency",
-      "sourceId": "kirillov2023-sam",
-      "quoteVerified": true,
-      "note": "Page says 'sub-50 ms'; source says '~50ms' (approximately 50 ms), not below 50 ms.",
-      "proposedFix": "Replace 'sub-50 ms' with '~50 ms'.",
-      "resolution": null
-    },
-    {
       "id": "c009",
       "claim": "IoU head trained with MSE between predicted and true IoU",
       "location": "Training v1; frontmatter notes",
@@ -569,62 +669,6 @@
       "resolution": null
     },
     {
-      "id": "c013",
-      "claim": "Stage 2 (semi-automatic, 10.2 M masks from 300k images)",
-      "location": "Training v1",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "additional 5.9M masks in 180k images (for a total of 10.2M",
-      "sourceLocator": "Sec. 4 Semi-automatic stage",
-      "sourceId": "kirillov2023-sam",
-      "quoteVerified": true,
-      "note": "Stage 2 itself collected 5.9M masks in 180k images; 10.2M masks (and 300k = 120k + 180k images) are cumulative totals over Stages 1+2. The page presents the cumulative totals as the Stage 2 yield.",
-      "proposedFix": "Stage 2 (semi-automatic, an additional 5.9 M masks from 180k images; 10.2 M cumulative).",
-      "resolution": null
-    },
-    {
-      "id": "c015",
-      "claim": "with stability filter at δ = 0.5",
-      "location": "Training v1, Stage 3",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "only stable masks (we consider a mask stable if threshold-",
-      "sourceLocator": "Sec. 4 Fully automatic stage (PDF p. 6)",
-      "sourceId": "kirillov2023-sam",
-      "quoteVerified": true,
-      "note": "PDF p. 6: a mask is stable 'if thresholding the probability map at 0.5 − δ and 0.5 + δ results in similar masks'. 0.5 is the centre threshold; δ is a perturbation whose value is not given in the main paper. 'δ = 0.5' is wrong (it would make the thresholds 0 and 1).",
-      "proposedFix": "stability filter: thresholding the probability map at 0.5 − δ and 0.5 + δ must give similar masks.",
-      "resolution": null
-    },
-    {
-      "id": "c019",
-      "claim": "In SAM v1 and v2 the prompt specifies a single object — as one or more foreground/background clicks, an axis-aligned bounding box, a rough mask, or free-form text",
-      "location": "Motivation, para 1",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "(positive or negative), boxes, or masks to define the extent of the object in a given frame.",
-      "sourceLocator": "SAM 2 Sec. 4 Prompt encoder and mask decoder",
-      "sourceId": "ravi2024-sam2",
-      "quoteVerified": true,
-      "note": "SAM v1 accepts text (exploratory). SAM 2's prompt encoder takes clicks, boxes or masks only; free-form text is not a SAM 2 prompt type. The page attributes text prompting to both.",
-      "proposedFix": "State that free-form text is an exploratory SAM v1 prompt only; SAM 2 accepts clicks, boxes and masks.",
-      "resolution": null
-    },
-    {
-      "id": "c022",
-      "claim": "Streaming/causal: frame t uses only frames ≤ t.",
-      "location": "frontmatter notes (SAM 2)",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "It is possible for prompted frames to also",
-      "sourceLocator": "SAM 2 Sec. 4",
-      "sourceId": "ravi2024-sam2",
-      "quoteVerified": true,
-      "note": "Source: 'It is possible for prompted frames to also come \"from the future\" relative to the current frame.' Frames are streamed, but the memory bank can contain future prompted frames, so 'frame t uses only frames ≤ t' is wrong as stated.",
-      "proposedFix": "Streaming: frames are processed one at a time; the memory holds past frames plus any prompted frames, which may lie in the future.",
-      "resolution": null
-    },
-    {
       "id": "c040",
       "claim": "num_heads: int = 8, mlp_dim: int = 2048 (defaults in the code snippet)",
       "location": "Architecture, Blocks (code snippet)",
@@ -636,146 +680,6 @@
       "quoteVerified": null,
       "note": "The decoder hyperparameters are in appendix §B of the arXiv version, which is not in the cached ICCV main paper; no other cached source states them.",
       "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c041",
-      "claim": "SAM v2 wraps this block inside the memory attention stack: each of the L memory attention blocks first runs self-attention on current-frame tokens, then cross-attends to the memory bank ..., before passing tokens to the prompt encoder and the two-way decoder.",
-      "location": "Architecture, Blocks (after code)",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "attention operation takes the per-frame embedding from the image encoder and conditions it on the memory",
-      "sourceLocator": "SAM 2 Sec. 4",
-      "sourceId": "ravi2024-sam2",
-      "quoteVerified": true,
-      "note": "In SAM 2 the memory attention is a separate stack placed before the mask decoder. It conditions the image-encoder frame embedding, which the mask decoder then ingests ('before the mask decoder ingests it to form a prediction'). It does not wrap the two-way block, and nothing passes from memory attention to the prompt encoder, which encodes only the user prompts.",
-      "proposedFix": "SAM 2 places the memory attention stack before this block: L blocks condition the frame embedding on the memory bank, and the conditioned embedding then enters the two-way mask decoder together with the prompt tokens.",
-      "resolution": null
-    },
-    {
-      "id": "c042",
-      "claim": "SAM v3 extends this further with the presence token, which adds a global concept-recognition query that cross-attends to the concept encoder's fused text-and-exemplar tokens before the two-way decoder computes per-instance proposals.",
-      "location": "Architecture, Blocks (after code)",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "we use a presence token, which is added to our decoder",
-      "sourceLocator": "SAM 3 §C Presence Head",
-      "sourceId": "carion2025-sam3",
-      "quoteVerified": true,
-      "note": "The presence token sits in the DETR-style detector decoder and is concatenated with the object queries ('token is concatenated with the object queries in all operations'). The per-instance proposals come from that DETR decoder (object queries cross-attend to prompt tokens and fusion-conditioned frame embeddings), not from the two-way mask decoder. The two-way decoder belongs to the SAM 2-style tracker.",
-      "proposedFix": "SAM 3 adds the presence token to its separate DETR-style detector decoder, alongside the object queries. The two-way block remains the tracker's mask decoder.",
-      "resolution": null
-    },
-    {
-      "id": "c044",
-      "claim": "v2: Same focal + dice + MSE recipe extended to video.",
-      "location": "Training v2",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "Unlike SAM, we found it beneficial to use an",
-      "sourceLocator": "SAM 2 App. D.2.1 / D.2.2 Losses and optimization",
-      "sourceId": "ravi2024-sam2",
-      "quoteVerified": true,
-      "note": "SAM 2 explicitly departs from SAM's IoU loss. It uses an ℓ1 / mean-absolute-error loss for IoU prediction plus a cross-entropy object-presence loss, with focal:dice:IoU:object weights 20:1:1:1. It is not an MSE recipe.",
-      "proposedFix": "v2: focal + dice for masks, an ℓ1 (MAE) loss for IoU prediction, and cross-entropy for the object-presence head (weights 20:1:1:1).",
-      "resolution": null
-    },
-    {
-      "id": "c048",
-      "claim": "SAM v2 Hiera-L reaches 61.4 FPS (approximately 3.4× faster than ViT-H)",
-      "location": "Complexity",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "SAM 2 (Hiera-L) SA-1B 60.0 (81.8) 62.0 (82.2) 57.4 (81.2) 58.5 (83.8) 61.4",
-      "sourceLocator": "SAM 2 App. F.3, Table 15",
-      "sourceId": "ravi2024-sam2",
-      "quoteVerified": true,
-      "note": "61.4 FPS is correct (Table 15). The page juxtaposes it with ViT-H's 21.7 FPS, but 61.4/21.7 = 2.83×, not 3.4×. The paper's own prose says 'it is still 3.4x faster than SAM (ViT-H)', which is inconsistent with its Table 15. The page inherits that inconsistency.",
-      "proposedFix": "approximately 2.8× faster than ViT-H (61.4 vs 21.7 FPS, Table 15).",
-      "resolution": null
-    },
-    {
-      "id": "c049",
-      "claim": "MOSE J&F 60.3 vs 47.9 baseline (+12.4)",
-      "location": "frontmatter notes (SAM 2 paragraph)",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "SAM 3 78.4 92.2 88.5 83.5 84.4 89.7 60.3",
-      "sourceLocator": "SAM 3 Table 6 (MOSEv2 val)",
-      "sourceId": "carion2025-sam3",
-      "quoteVerified": true,
-      "note": "These numbers are SAM 3 (60.3) vs SAM 2.1-L (47.9) on MOSEv2 from the SAM 3 paper. The SAM 2 paragraph attributes them to SAM 2. The SAM 2 paper reports no 60.3/47.9 MOSE pair.",
-      "proposedFix": "Remove the MOSE sentence from the SAM 2 paragraph (it is already stated correctly in the SAM 3 paragraph).",
-      "resolution": null
-    },
-    {
-      "id": "c062",
-      "claim": "ODinW AP+ 82.2 versus 61.8 (+20.5)",
-      "location": "Strengths",
-      "verdict": "mismatch",
-      "category": "derivation",
-      "sourceQuote": "Table 3 Prompting with 1 exemplar on COCO, LVIS and ODinW13.",
-      "sourceLocator": "SAM 3 Table 3 (ODinW13 AP+ I)",
-      "sourceId": "carion2025-sam3",
-      "quoteVerified": true,
-      "note": "Table 3: SAM 3 82.2, T-Rex2 61.8. 82.2 − 61.8 = 20.4, not 20.5.",
-      "proposedFix": "(+20.4)",
-      "resolution": null
-    },
-    {
-      "id": "c065",
-      "claim": "Text prompting is ... substantially weaker than geometric prompts",
-      "location": "Limitations v1",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The cached SAM paper gives only qualitative text-to-mask results and no quantitative comparison of text against geometric prompts.",
-      "proposedFix": "Drop 'substantially weaker than geometric prompts', or say 'exploratory and not entirely robust'.",
-      "resolution": null
-    },
-    {
-      "id": "c067",
-      "claim": "(cables, hair, tendrils at ViT-H's 16 px patch scale)",
-      "location": "Limitations v1",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The paper does not attribute the fine-structure failure to patch size or give these examples. This is the page's own causal explanation.",
-      "proposedFix": "Remove the patch-scale attribution or present it as an interpretation.",
-      "resolution": null
-    },
-    {
-      "id": "c069",
-      "claim": "Causal streaming inference means the model cannot look ahead; ... the FIFO memory window no longer holds useful frames",
-      "location": "Limitations v2",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "The causal mechanism is not stated in the SAM 2 limitations. It also conflicts with Sec. 4, where prompted frames may come 'from the future' and propagation is bi-directional.",
-      "proposedFix": "Drop 'cannot look ahead' and the FIFO-window explanation; keep the source's stated failure cases.",
-      "resolution": null
-    },
-    {
-      "id": "c071",
-      "claim": "Foundation-model compute cost: the ViT-H (v1) and Hiera-L (v2/v3) encoders are impractical for mobile or edge deployments",
-      "location": "Limitations (last bullet)",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "The vision and text encoders are transformers with 450M and 300M parameters",
-      "sourceLocator": "SAM 3 §C.4.1 Stage 1",
-      "sourceId": "carion2025-sam3",
-      "quoteVerified": true,
-      "note": "SAM 3 does not use Hiera-L. Its backbone is the Perception Encoder ('L+' size, 450M-parameter vision encoder). The mobile-impracticality point is supported for v1 by MobileSAM ('make SAM mobile-friendly by replacing the heavyweight image encoder').",
-      "proposedFix": "the ViT-H (v1), Hiera (v2) and PE L+ (v3) encoders",
       "resolution": null
     },
     {
@@ -833,43 +737,8 @@
       "note": "Felzenszwalb-Huttenlocher is unprompted region over-segmentation ('This paper addresses the problem of segmenting an image into regions'). SAM is a promptable single-object segmenter whose automatic grid-prompt mode yields object proposals. The cached SAM main text never mentions it; reference [34] is cited only on appendix p. 19, which is not cached. The problem classes differ (Rule B risk), and nothing supports 'high'.",
       "proposedFix": "Remove, or downgrade to low with a caution that the link applies only to SAM's automatic 'segment everything' mode vs unsupervised region segmentation.",
       "resolution": null
-    },
-    {
-      "id": "c078",
-      "claim": "relation compared_with focalclick (confidence medium), caution: \"Opposite design points: SAM is a heavy promptable foundation model, zero-shot but no preexisting-mask refinement; FocalClick is small and specialised, with native mask correction but no zero-shot.\"",
-      "location": "frontmatter relations[4]",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "methods that “zoom-in”, e.g. [17]",
-      "sourceLocator": "Sec. 7 Limitations; Fig. 7d",
-      "sourceId": "kirillov2023-sam",
-      "quoteVerified": true,
-      "note": "The type is supported: SAM compares against FocalClick in Fig. 7d ('Fig. 7d shows additional baselines, SimpleClick [65] and FocalClick [17]'). The caution conflicts with the sources in two places. (1) SAM accepts dense mask prompts ('Dense prompts (i.e., masks) are embedded using convolutions'), so 'no preexisting-mask refinement' overstates; FocalClick's preexisting-mask claim was aimed at earlier methods. (2) SAM's Limitations call FocalClick-style zoom-in methods 'more computationally intensive' and crisper on boundaries, which complicates 'SAM heavy / FocalClick small'. 'No zero-shot' for FocalClick is also unsupported: it is trained on COCO+LVIS and evaluated on other datasets.",
-      "proposedFix": "Keep compared_with/medium. Rewrite the caution, e.g.: 'SAM is a general promptable model; FocalClick is a dedicated click-based segmenter with local zoom-in refinement that yields crisper boundaries and explicit mask correction.'",
-      "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "SAM v1 is not optimised for the high-IoU, many-click regime. The paper expects dedicated interactive segmenters to outperform it when many points are given, and it is not real-time end-to-end with the heavy encoder. The page presents SAM as a peer of RITM/FocalClick without this.",
-      "location": "Limitations v1",
-      "sourceQuote": "SAM when many points are provided",
-      "sourceLocator": "Sec. 7 Limitations",
-      "sourceId": "kirillov2023-sam",
-      "proposedFix": "Add: dedicated interactive segmenters are expected to outperform SAM with many clicks, and SAM is not real-time end-to-end with the ViT-H encoder.",
-      "resolution": null
-    },
-    {
-      "id": "o002",
-      "description": "SAM 3 accepts only simple noun phrases. It is not designed for long referring expressions or reasoning queries, which need an MLLM wrapper (SAM 3 Agent). The page's 'free-form noun phrase' framing omits this restriction.",
-      "location": "Limitations v3 / Motivation",
-      "sourceQuote": "to simple noun phrases (NPs) such as “red apple” or “striped cat”. While SAM 3 is not designed for long",
-      "sourceLocator": "SAM 3 Sec. 1; model card 'Out-of-scope use cases'",
-      "sourceId": "carion2025-sam3",
-      "proposedFix": "Add to v3 limitations: restricted to simple noun phrases; complex or referring queries need an MLLM agent.",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 6, first pass"
+  "omissions": [],
+  "runNote": "Batch 6: first pass, two fix rounds, final check"
 }

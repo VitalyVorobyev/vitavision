@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "0e882ea6e48e94e7bd23a0b8b2351dd41b5e425652df9b1fbd7b26c664a7f218",
+  "pageHash": "7ae036861bdc8cebd8ce6dbfaf45bf3ba10f31c2e9145f08a31fcef741936e0c",
   "sources": [
     {
       "id": "chen2022-focalclick",
@@ -53,10 +53,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 39,
-    "derived": 6,
-    "mismatch": 8,
-    "not-in-source": 3,
+    "match": 50,
+    "derived": 7,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 1
   },
   "matches": [
@@ -197,6 +197,22 @@
       "quoteVerified": true
     },
     {
+      "id": "c021",
+      "claim": "hrnet32-S2 is the heaviest in FLOPs at 16.92 G + 0.20 G (650 ms + 51 ms); B3-S2 has the most parameters (45.6M) and 12.72 G + 0.20 G FLOPs (634 ms + 72 ms).",
+      "sourceQuote": "Ours-hrnet32-S2            30.95 0.025       16.92   0.20           650    51",
+      "sourceLocator": "Table 3",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "spanning a 6-point accuracy–latency design space from 0.43 + 0.17 G FLOPs to 16.92 + 0.20 G FLOPs (hrnet32-S2; Table 3)",
+      "sourceQuote": "Ours-hrnet32-S2            30.95 0.025       16.92   0.20           650    51",
+      "sourceLocator": "Table 3",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
       "id": "c023",
       "claim": "The Refiner contributes 0.011–0.025M parameters and 0.15–0.20 G FLOPs regardless of Segmentor size.",
       "sourceQuote": "Ours-hrnet18s-S1            4.22    0.011    0.91    0.15           80     50",
@@ -245,6 +261,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c030",
+      "claim": "DAVIS-585: 10 frames from each of 30 DAVIS validation videos = 300 images, each object annotated separately; masks < 300 px removed, leaving 585 samples, each with a simulated defective initial mask (notes; Novelty bullet 3)",
+      "sourceQuote": "We uniformly sample 10 images per video for 30",
+      "sourceLocator": "Sec. 3.2 New benchmark: DAVIS-585 ('as independent samples. Then we filter out the masks under 300 pixels and finally get 585 test samples')",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
       "id": "c031",
       "claim": "initial-mask IoU ∈ [75%, 85%]",
       "sourceQuote": "between 75% and 85%.",
@@ -265,6 +289,14 @@
       "claim": "filling a gap left by prior from-scratch-only evaluation protocols (Sec. 3.2)",
       "sourceQuote": "none of them provides initial masks to mea-",
       "sourceLocator": "Sec. 3.2",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Input: RGB image plus positive-click, negative-click and prior-mask maps; the auxiliary maps pass through two conv layers and are fused with image features after the stem (RITM Conv1S; Sec. 3.1) / 'fused after the stem layers rather than concatenated'",
+      "sourceQuote": "to use two conv layers to adjust the channel and scale of",
+      "sourceLocator": "Sec. 3.1 Coarse segmentation; Fig. 3",
       "sourceId": "chen2022-focalclick",
       "quoteVerified": true
     },
@@ -325,10 +357,42 @@
       "quoteVerified": true
     },
     {
+      "id": "c044",
+      "claim": "unlike RITM, f-BRS, and CDNet, which also crop around the target but must keep that crop at full resolution because they predict the final mask on it, [FocalClick] downsizes the Target Crop and recovers detail only in a small Focus Crop",
+      "sourceQuote": "on this crop, they require to keep the resolution.",
+      "sourceLocator": "Sec. 2 Local inference for interactive segmentation ('vious methods [5, 35, 36] also crop the region around the')",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "enabling CPU-feasible per-click latency at competitive accuracy (some light variants trail RITM from scratch)",
+      "sourceQuote": "versions of FocalClick all demonstrate competitive or superior",
+      "sourceLocator": "Sec. 4.2; Table 2; Table 4",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Introduces the Interactive Mask Correction sub-task (with the DAVIS-585 benchmark) and Progressive Merge as its solution",
+      "sourceQuote": "task termed Interactive Mask Correction and construct",
+      "sourceLocator": "Sec. 1 contributions ('We also propose Progressive Merge as the solution')",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
       "id": "c047",
       "claim": "15× lower FLOPs than the lightest RITM variant at competitive NoC numbers: B0-S1 uses 0.43 + 0.17 G FLOPs vs RITM-hrnet18s-400's 8.96 G (Table 3)",
       "sourceQuote": "is 15 times smaller than the lightest RITM [36], 360 times",
       "sourceLocator": "Sec. 4.2; Table 3",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "on DAVIS-585 (Table 4), hrnet18s-S1 NoC90 drops from 8.08 (from scratch) to 3.82 (from initial mask), while RITM-hrnet18s only goes from 7.57 to 5.96.",
+      "sourceQuote": "Ours-hrnet18s-S1           2.72         3.82      5.86       37       57      97            5.62        8.08",
+      "sourceLocator": "Table 4 (RITM-hrnet18s row: 3.71 5.96 ... 5.34 7.57)",
       "sourceId": "chen2022-focalclick",
       "quoteVerified": true
     },
@@ -342,10 +406,26 @@
     },
     {
       "id": "c052",
-      "claim": "Iterative training carries RITM's instability: N_iters ≥ 5 causes training collapse",
+      "claim": "Uses RITM's iterative training, in which N_iters ≥ 5 caused training collapse (RITM Sec. 5.2)",
       "sourceQuote": "as they collapsed after 10-20 epochs",
       "sourceLocator": "RITM Sec. 5.2 Iterative training ablations",
       "sourceId": "sofiiuk2021-ritm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "FocalClick does not report its own value [of N_iters].",
+      "sourceQuote": "training [29] following RITM [36]. Besides the iteratively",
+      "sourceLocator": "Sec. 4.1 Training protocol",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Reference 3 Sun et al. 2019 (pose HRNet) annotated: 'Origin of the HRNet backbone; FocalClick itself cites the segmentation HRNet of Wang et al. (TPAMI 2020) plus OCR.'",
+      "sourceQuote": "[38] Jingdong Wang, Ke Sun, Tianheng Cheng, Borui Jiang,",
+      "sourceLocator": "FocalClick Sec. 3.1 ('HRNet+OCR [38, 46]') and reference [38]",
+      "sourceId": "chen2022-focalclick",
       "quoteVerified": true
     },
     {
@@ -371,17 +451,25 @@
       "sourceLocator": "Sec. 2 Interactive segmentation methods ('Before the era of deep learning ... as an optimization procedure'); [34] = GrabCut",
       "sourceId": "chen2022-focalclick",
       "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Timings are model inference only; for 4K images, image loading, panning, zoom and visualisation become the bottleneck (Sec. 5).",
+      "sourceQuote": "for the 4K image, they would be the",
+      "sourceLocator": "Sec. 5 Limitation (2) ('time of image loading, moving, zoom-in, and visualization')",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true
     }
   ],
   "derived": [
     {
       "id": "c001",
-      "claim": "sub-300 ms per click on CPU",
+      "claim": "sub-300 ms per click on CPU (hrnet18s-S2)",
       "sourceQuote": "Ours-hrnet18s-S2            4.22    0.011    3.66    0.16           213    51",
       "sourceLocator": "Table 3",
       "sourceId": "chen2022-focalclick",
       "quoteVerified": true,
-      "note": "213 + 51 = 264 ms < 300 ms holds for hrnet18s-S2 (and the B0 and hrnet18s-S1 variants), but not for B3-S2 (634 + 72 = 706 ms) or hrnet32-S2 (650 + 51 = 701 ms). The summary states it for FocalClick unqualified."
+      "note": "Fixed: now qualified to hrnet18s-S2. 213 + 51 = 264 ms < 300 ms (Table 3)."
     },
     {
       "id": "c008",
@@ -417,7 +505,7 @@
       "sourceLocator": "Table 3; Sec. 4.1 ('The S2 version would be suitable for CPU laptops')",
       "sourceId": "chen2022-focalclick",
       "quoteVerified": true,
-      "note": "213 + 51 = 264 ms < 300 ms. Correct; times cover model inference only (see omission o001)."
+      "note": "213 + 51 = 264 ms < 300 ms. Correct; the page now states that timings are model inference only (c058)."
     },
     {
       "id": "c050",
@@ -427,79 +515,18 @@
       "sourceId": "chen2022-focalclick",
       "quoteVerified": true,
       "note": "Correct consequence of the stated rule (only the connected region containing the click is updated). The paper does not list it as a limitation; minor wording: it is the component containing the click, not necessarily the 'dominant' one."
+    },
+    {
+      "id": "c059",
+      "claim": "This page uses hrnet18s-S2 as the reference configuration.",
+      "sourceQuote": "Ours-hrnet18s-S2            4.22    0.011    3.66    0.16           213    51",
+      "sourceLocator": "Table 3",
+      "sourceId": "chen2022-focalclick",
+      "quoteVerified": true,
+      "note": "Replaces the former 'canonical configuration' claim (old c039). Now an explicit editorial choice, consistent with the frontmatter params/flops, which use the Table 3 hrnet18s-S2 row. No source claim remains."
     }
   ],
   "findings": [
-    {
-      "id": "c021",
-      "claim": "B3-S2 is the heaviest at 12.72 G + 0.20 G FLOPs (634 ms + 72 ms).",
-      "location": "Complexity",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "Ours-hrnet32-S2            30.95 0.025       16.92   0.20           650    51",
-      "sourceLocator": "Table 3",
-      "sourceId": "chen2022-focalclick",
-      "quoteVerified": true,
-      "note": "Page says B3-S2 is the heaviest variant by FLOPs; Table 3 shows hrnet32-S2 at 16.92 + 0.20 G FLOPs, more than B3-S2's 12.72 + 0.20 G. B3-S2 has the most parameters (45.6) and only marginally the highest total latency (706 vs 701 ms).",
-      "proposedFix": "'hrnet32-S2 is the heaviest in FLOPs at 16.92 + 0.20 G (650 + 51 ms); B3-S2 has the most parameters (45.6M) and 12.72 + 0.20 G FLOPs (634 + 72 ms).'",
-      "resolution": null
-    },
-    {
-      "id": "c022",
-      "claim": "spanning a 6-point accuracy–latency design space from 0.43 + 0.17 G FLOPs to 12.72 + 0.20 G FLOPs (Table 3)",
-      "location": "Assessment > Strengths, bullet 4",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "Ours-hrnet32-S2            30.95 0.025       16.92   0.20           650    51",
-      "sourceLocator": "Table 3",
-      "sourceId": "chen2022-focalclick",
-      "quoteVerified": true,
-      "note": "Upper end of the FocalClick FLOPs range is hrnet32-S2 at 16.92 + 0.20 G, not B3-S2's 12.72 + 0.20 G.",
-      "proposedFix": "Change the upper bound to '16.92 + 0.20 G FLOPs (hrnet32-S2)'.",
-      "resolution": null
-    },
-    {
-      "id": "c030",
-      "claim": "DAVIS-585 benchmark construction: 30 videos × 10 frames = 300 base masks → 585 corrupted samples after filtering masks < 300 px (notes); '300 base masks expanded to 585 corrupted samples' (Novelty)",
-      "location": "frontmatter notes; Assessment > Novelty bullet 3",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "as independent samples. Then we filter out the masks under",
-      "sourceLocator": "Sec. 3.2 New benchmark: DAVIS-585",
-      "sourceId": "chen2022-focalclick",
-      "quoteVerified": true,
-      "note": "Source: 10 images per video for 30 videos = 300 images; each object annotation in those images is taken as an independent sample (DAVIS2017 per-object annotation), and masks under 300 px are filtered out, leaving 585 samples. So 300 is the image count, not a base-mask count, and 585 is not an 'expansion' of 300 masks by corruption: each of the 585 per-object masks gets one simulated defective initial mask.",
-      "proposedFix": "'300 frames (10 per video from 30 DAVIS validation videos), each object annotated separately; per-object masks under 300 px removed, giving 585 samples, each with a super-pixel-simulated defective initial mask.'",
-      "resolution": null
-    },
-    {
-      "id": "c034",
-      "claim": "Input: ... RGB image together with positive-click binary-disk maps, negative-click binary-disk maps, and an optional prior binary mask — concatenated into a 6-channel tensor (Sec. 3.1); Architecture: 'Input: 6-channel tensor (3-channel RGB + positive-click disk map + negative-click disk map + previous-mask channel)'",
-      "location": "Motivation; Architecture Family & shape",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "to use two conv layers to adjust the channel and scale of",
-      "sourceLocator": "Sec. 3.1 Coarse segmentation; RITM Sec. 3.1 Conv1S",
-      "sourceId": "chen2022-focalclick",
-      "quoteVerified": true,
-      "note": "Sec. 3.1 does not concatenate a 6-channel tensor: following RITM, the click maps (and previous mask) pass through two conv layers and are fused with the image features after the stem layers. RITM's Conv1S: 'This tensor is then summed element-wise with the output of the first backbone convolutional layer'. The page's own block (a) describes this correctly, contradicting the 6-channel-concatenation wording.",
-      "proposedFix": "'Input: the RGB image plus three auxiliary maps (positive clicks, negative clicks, previous mask); the auxiliary maps pass through two conv layers and are fused with image features after the stem (RITM Conv1S).'",
-      "resolution": null
-    },
-    {
-      "id": "c039",
-      "claim": "The canonical configuration is hrnet18s-S2.",
-      "location": "Architecture Family & shape",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "chen2022-focalclick",
-      "quoteVerified": null,
-      "note": "The paper designates no canonical variant; it presents S1 for edge devices / browser plug-ins and S2 for CPU laptops across four Segmentors.",
-      "proposedFix": "Attribute as the page's choice ('this page uses hrnet18s-S2 as the reference configuration') or drop.",
-      "resolution": null
-    },
     {
       "id": "c043",
       "claim": "commit 0c801cfa..., framework pytorch, license Apache-2.0; 'bundles training, evaluation, and pretrained weights'",
@@ -513,103 +540,8 @@
       "note": "Repo licence, commit, framework and contents are not covered by any cached source; needs the repo at the pinned commit.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c044",
-      "claim": "Two-stage local inference ... replaces the whole-image forward pass used on every click by RITM, f-BRS, and CDNet",
-      "location": "Assessment > Novelty bullet 1",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "vious methods [5, 35, 36] also crop the region around the",
-      "sourceLocator": "Sec. 2 Local inference for interactive segmentation",
-      "sourceId": "chen2022-focalclick",
-      "quoteVerified": true,
-      "note": "The paper states that CDNet [5], f-BRS [35] and RITM [36] already crop around the last predicted target (similar to the Target Crop); their limitation is that they predict the final mask on that crop and so must keep its resolution. They do not run a whole-image pass on every click.",
-      "proposedFix": "'...unlike RITM, f-BRS and CDNet, which also crop around the target but must keep that crop at full resolution because they predict the final mask on it, FocalClick downsizes the Target Crop and recovers detail only in a small Focus Crop.'",
-      "resolution": null
-    },
-    {
-      "id": "c045",
-      "claim": "enabling CPU-feasible per-click latency without accuracy regression",
-      "location": "Assessment > Novelty bullet 1",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "versions of FocalClick all demonstrate competitive or superior",
-      "sourceLocator": "Sec. 4.2; Table 2; Table 4",
-      "sourceId": "chen2022-focalclick",
-      "quoteVerified": true,
-      "note": "The paper claims competitive (not regression-free) accuracy. Some variants trail RITM-hrnet18s: Table 2 DAVIS NoC90 hrnet18s-S1 6.56 and B0-S1 7.42 vs RITM-hrnet18s 5.98; Table 4 from scratch NoC90 hrnet18s-S1 8.08 vs RITM-hrnet18s 7.57.",
-      "proposedFix": "Replace 'without accuracy regression' with 'at competitive accuracy (some light variants trail RITM from scratch)'.",
-      "resolution": null
-    },
-    {
-      "id": "c046",
-      "claim": "Progressive Merge is the first algorithmic treatment of preexisting-mask preservation in click-based interactive segmentation",
-      "location": "Assessment > Novelty bullet 2",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "chen2022-focalclick",
-      "quoteVerified": null,
-      "note": "The paper claims 'the first benchmark and sub-task to evaluate the ability to correct preexisting masks' and proposes PM as its solution; it does not claim PM is the first algorithmic treatment. RITM already accepts an external mask for correction ('successfully initialized with an external inaccurate mask'), though without a preservation mechanism.",
-      "proposedFix": "'Introduces the Interactive Mask Correction sub-task (with the DAVIS-585 benchmark) and Progressive Merge as its solution: a morphological rule that ...'",
-      "resolution": null
-    },
-    {
-      "id": "c048",
-      "claim": "hrnet18s-S1 NoC90 drops from 5.25 (from scratch, Table 2) to 3.82 (from initial mask, Table 4), while RITM-hrnet18s NoC90 stays at 5.96 from-initial-mask (Table 4)",
-      "location": "Assessment > Strengths bullet 2",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "Ours-hrnet18s-S1           2.72         3.82      5.86       37       57      97            5.62        8.08",
-      "sourceLocator": "Table 4; Table 2",
-      "sourceId": "chen2022-focalclick",
-      "quoteVerified": true,
-      "note": "5.25 is hrnet18s-S2 on standard DAVIS (Table 2); hrnet18s-S1 there is 6.56. Comparing Table 2 (DAVIS) with Table 4 (DAVIS-585) mixes benchmarks. The like-for-like figures are Table 4: hrnet18s-S1 NoC90 8.08 from scratch → 3.82 from initial mask; RITM-hrnet18s 7.57 → 5.96 (it does not 'stay' at 5.96; the paper says RITM shows not much difference).",
-      "proposedFix": "'On DAVIS-585 (Table 4), hrnet18s-S1 NoC90 drops from 8.08 (from scratch) to 3.82 (from initial mask), while RITM-hrnet18s only goes from 7.57 to 5.96.'",
-      "resolution": null
-    },
-    {
-      "id": "c053",
-      "claim": "FocalClick inherits the N_iters = 3 ceiling without an explicit mitigation strategy.",
-      "location": "Assessment > Limitations bullet 4",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "chen2022-focalclick",
-      "quoteVerified": null,
-      "note": "FocalClick says only that it uses iterative training following RITM; it states no N_iters value and reports no instability. The 'inherits' claim is page inference.",
-      "proposedFix": "Drop the bullet, or reword as 'uses RITM's iterative training, whose N_iters is limited to ≈3 by instability in RITM (FocalClick does not report its value)'.",
-      "resolution": null
-    },
-    {
-      "id": "c054",
-      "claim": "Segmentor (HRNet-W18s+OCR, HRNet-W32+OCR ...) with reference 3 to Sun et al. 2019 'Deep High-Resolution Representation Learning for Human Pose Estimation (HRNet)'",
-      "location": "Architecture Family & shape; References 3; sources.references sun2019-hrnet",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "[38] Jingdong Wang, Ke Sun, Tianheng Cheng, Borui Jiang,",
-      "sourceLocator": "FocalClick Sec. 3.1 ('HRNet+OCR [38, 46]') and reference [38]",
-      "sourceId": "chen2022-focalclick",
-      "quoteVerified": true,
-      "note": "FocalClick cites HRNet as Wang et al., TPAMI 2020 ('Deep high-resolution representation learning for visual recognition') plus OCR [46]; the cited sun2019-hrnet cache is the pose-estimation paper, which contains neither the W18-small variant nor OCR. RITM is the cached source for 'HRNet18s+OCR 4.22M'.",
-      "proposedFix": "Cite the segmentation HRNet (index has sun2019-hrnetv2) or the TPAMI 2020 paper, and RITM for HRNet18s+OCR; or keep sun2019-hrnet only as the origin of HRNet.",
-      "resolution": null
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "Reported per-click speeds cover Segmentor + Refiner inference only; the paper states that for 4K images, image loading, moving, zoom-in and visualisation become the new speed bottleneck, so 'sub-300 ms per click' does not hold end-to-end for high-resolution images.",
-      "location": "summary; Assessment > Strengths bullet 3 or Limitations",
-      "sourceQuote": "for the 4K image, they would be the",
-      "sourceLocator": "Sec. 5 Limitation (2)",
-      "sourceId": "chen2022-focalclick",
-      "proposedFix": "Add a Limitations bullet: 'Timings are model inference only; for 4K images, image loading, panning, zoom and visualisation become the bottleneck (Sec. 5).'",
-      "resolution": null
-    }
-  ],
-  "runNote": "batch 6, first pass"
+  "omissions": [],
+  "runNote": "Batch 6: first pass, two fix rounds, final check"
 }

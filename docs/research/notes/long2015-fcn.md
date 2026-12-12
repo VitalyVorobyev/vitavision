@@ -65,7 +65,7 @@ Training is end-to-end by per-pixel multinomial logistic (softmax cross-entropy)
 
 # Numerical sensitivity
 
-- **Deconvolution initialisation.** Final deconvolution filters are fixed to bilinear interpolation; intermediate skip-stream deconvolutions are initialised to bilinear and learned (Section 4.3, "Dense Prediction" paragraph). The class scoring layer is zero-initialised; random initialisation yielded neither better performance nor faster convergence (Section 4.3, "Optimization" paragraph — same note applies to the class scoring layer: zero-initialised, not random).
+- **Deconvolution initialisation.** Final deconvolution filters are fixed to bilinear interpolation; intermediate skip-stream deconvolutions are initialised to bilinear and learned (Section 4.3, "Dense Prediction" paragraph). The class scoring layer is zero-initialised; random initialisation yielded neither better performance nor faster convergence (Section 4.3, "Optimization" paragraph).
 - **Skip-stream pool4 1×1 conv: zero-initialised.** This is critical — it ensures the network begins from the already-converged FCN-32s solution and refines incrementally (Section 4.2, end of FCN-16s paragraph). The learning rate for the skip-stream upgrade is decreased by a factor of 100 relative to the main branch.
 - **Learning rates:** SGD with momentum 0.9.
   - FCN-AlexNet: lr = 10^-3
@@ -112,7 +112,7 @@ Training is end-to-end by per-pixel multinomial logistic (softmax cross-entropy)
   - Redmon et al. (2016) — YOLO (dense prediction with single FCN pass)
 
 - Refutes / supersedes:
-  - Patchwise-trained CNN segmenters (Ning et al. 2005; Farabet et al. 2013; Pinheiro & Collobert 2014) — outperformed on SIFT Flow (Table 5)
+  - Patchwise-trained CNN segmenters (Ning et al. 2005; Farabet et al. 2013; Pinheiro & Collobert 2014) — Farabet and Pinheiro outperformed on SIFT Flow (Table 5)
   - Post-processing pipelines with superpixel projection, CRF, or region proposals for basic segmentation (FCN achieves better mean IU without these steps)
 
 # Atlas update plan

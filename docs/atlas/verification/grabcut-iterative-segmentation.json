@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "cc6107f5e14f90149e3d6aa1aaa8f8f9f0853ea39716b0b15063f7886184ee74",
+  "pageHash": "0668405f97f9e71800a74b8f68f79c6bd28315e75ae66d5c0ea5942655d679ff",
   "sources": [
     {
       "id": "rother2004-grabcut",
@@ -26,12 +26,12 @@
       "cacheHash": "e54ca75e17247dee79a359bb2acbe4b5a6f113e61f818b41c40dc03922d96c1f"
     }
   ],
-  "status": "verified-with-findings",
+  "status": "verified",
   "counts": {
-    "match": 29,
+    "match": 40,
     "derived": 2,
-    "mismatch": 10,
-    "not-in-source": 1,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 0
   },
   "matches": [
@@ -124,6 +124,22 @@
       "quoteVerified": true
     },
     {
+      "id": "c012",
+      "claim": "E is minimised in turn over k (assignment), theta (learning, which minimises U) and alpha (min-cut on U + V)",
+      "sourceQuote": "with respect to the three sets of variables k, θ , α in turn. Hence",
+      "sourceLocator": "§3.2; Fig. 3 steps 1–3",
+      "sourceId": "rother2004-grabcut",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "V penalises label discontinuities between similar-coloured neighbours, and the penalty decays across high-contrast edges, so the cut prefers to follow them",
+      "sourceQuote": "this relaxes the tendency to smoothness in regions of high contrast.",
+      "sourceLocator": "§2.2 (after Eq. 4); Eq. 5 discussion",
+      "sourceId": "rother2004-grabcut",
+      "quoteVerified": true
+    },
+    {
       "id": "c014",
       "claim": "U = sum_n D(alpha_n, k_n, theta, z_n)",
       "sourceQuote": "U(α , k, θ , z) = ∑ D(αn , kn , θ , zn ),",
@@ -156,6 +172,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c018",
+      "claim": "beta is an expectation over an image sample (here taken over all neighbouring pixel pairs, an implementation convention)",
+      "sourceQuote": "where h·i denotes expectation over an image sample. This choice",
+      "sourceLocator": "§2.2, Eq. 5",
+      "sourceId": "rother2004-grabcut",
+      "quoteVerified": true
+    },
+    {
       "id": "c019",
       "claim": "gamma = 50, obtained on a 15-image training set",
       "sourceQuote": "of 15 images. It proved to be a versatile setting for a wide variety",
@@ -180,6 +204,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c023",
+      "claim": "L = 41 is the side of the square L×L window centred on contour point t from which the foreground and background Gaussians (sample mean and covariance) of the border-matting data term are estimated",
+      "sourceQuote": "the segmentation boundary C at t (and we take L = 41).",
+      "sourceLocator": "§4.1, after Eq. 15 ('estimated as the sample mean and covariance from each of the regions Ft and Bt ... St is a square region of size L × L pixels')",
+      "sourceId": "rother2004-grabcut",
+      "quoteVerified": true
+    },
+    {
       "id": "c024",
       "claim": "Delta_t and sigma_t parameterise the alpha-profile step function (position/centre and width); r_n is the signed distance of pixel n from the boundary",
       "sourceQuote": "distance from pixel n to contour C. Parameters ∆, σ determine the",
@@ -196,10 +228,26 @@
       "quoteVerified": true
     },
     {
+      "id": "c026",
+      "claim": "Delta_t, sigma_t optimised by DP along contour index t with the lambda regulariser over ribbon pixels (w = 6); the L = 41 window supplies the per-t foreground/background Gaussians of the data term",
+      "sourceQuote": "the following energy function using DP over t:",
+      "sourceLocator": "§4.1, Eqs. 12–15",
+      "sourceId": "rother2004-grabcut",
+      "quoteVerified": true
+    },
+    {
       "id": "c027",
       "claim": "Delta_t discretised to 30 levels, sigma_t to 10",
       "sourceQuote": "computation, values of ∆t are discretised into 30 levels and σt into",
       "sourceLocator": "§4.1",
+      "sourceId": "rother2004-grabcut",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Step 1: T_B set from R (the paper uses a strip of pixels around the outside of R); T_U = complement of T_B; T_F = empty; alpha_n = 0 on T_B, 1 on T_U",
+      "sourceQuote": "the user as a strip of pixels around the outside of the marked rect-",
+      "sourceLocator": "§3.3; Fig. 3 Initialisation ('TU = T̄B, complement of the background')",
       "sourceId": "rother2004-grabcut",
       "quoteVerified": true
     },
@@ -260,10 +308,50 @@
       "quoteVerified": true
     },
     {
+      "id": "c036",
+      "claim": "The llama example in the paper converges in about 12 iterations (Fig. 4a)",
+      "sourceQuote": "fig. 2f. (a) The energy E for the llama example converges over",
+      "sourceLocator": "Fig. 4(a) caption",
+      "sourceId": "rother2004-grabcut",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "K = 5 GMM components per side is the paper's typical setting",
+      "sourceQuote": "to be a full-covariance Gaussian mixture with K components (typi-",
+      "sourceLocator": "§3.1 ('typically K = 5'); Fig. 4 caption",
+      "sourceId": "rother2004-grabcut",
+      "quoteVerified": true
+    },
+    {
       "id": "c039",
-      "claim": "Three failure modes: (i) low-contrast boundaries; (ii) foreground-background camouflage where the GMM unary term provides no gradient; (iii) background material inside the rectangle absent from the exterior, biasing the background GMM",
+      "claim": "Three failure modes: (i) low-contrast boundaries; (ii) foreground–background camouflage where foreground and background colour distributions partially overlap, so the unary term discriminates weakly; (iii) background material inside the rectangle absent from the exterior, biasing the background GMM",
       "sourceQuote": "of user interactions, can occur in three cases: (i) regions of low",
       "sourceLocator": "§5",
+      "sourceId": "rother2004-grabcut",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Code: Gmm::cost = -ln(weights[k]) + 0.5*log_det(k) + 0.5*mahal(z,k); assign = argmin_k cost",
+      "sourceQuote": "D(αn , kn , θ , zn ) = − log π (αn , kn ) + log det Σ(αn , kn )",
+      "sourceLocator": "Eq. 9 (PDF p.3: 1/2 log det Σ + 1/2 Mahalanobis); Fig. 3 step 1",
+      "sourceId": "rother2004-grabcut",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Code: fit(z, comp, alpha, 1, K) for fg and fit(z, comp, alpha, 0, K) for bg — each GMM fitted from pixels with alpha[i] == label, grouped by component",
+      "sourceQuote": "F(k) = {zn : kn = k and αn = 1} is defined. The mean µ (α , k) and",
+      "sourceLocator": "§3.2",
+      "sourceId": "rother2004-grabcut",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "One pass of the coordinate-descent loop (the min-cut graph build and the E test are left to the caller; solve(&[], &[]) is a placeholder)",
+      "sourceQuote": "1. Assign GMM components to pixels: for each n in TU ,",
+      "sourceLocator": "Fig. 3 steps 1–3",
       "sourceId": "rother2004-grabcut",
       "quoteVerified": true
     }
@@ -288,162 +376,7 @@
       "note": "Check: N pixel nodes + 2 terminals; 8-connectivity gives ~4N undirected n-links plus 2N t-links, so Theta(N) nodes and edges — correct. 'Dominated by max-flow' is not stated in either source (assignment is O(NK), learning O(N); max-flow is superlinear in general, so plausible but unsourced)."
     }
   ],
-  "findings": [
-    {
-      "id": "c012",
-      "claim": "U is minimised over alpha and k by the min-cut and GMM-assignment steps",
-      "location": ":::definition[Gibbs energy]",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "with respect to the three sets of variables k, θ , α in turn. Hence",
-      "sourceLocator": "§3.2 and Fig. 3 (step 2: θ := arg min U; step 3: min-cut on E)",
-      "sourceId": "rother2004-grabcut",
-      "quoteVerified": true,
-      "note": "Page: U is minimised over alpha and k. Source: the three steps minimise the total energy E over k, theta, alpha in turn; the min-cut minimises E = U + V over alpha (not U alone), and the 'learn' step minimises U over theta, which the sentence omits.",
-      "proposedFix": "E is minimised in turn over k (assignment), theta (learning, which minimises U) and alpha (min-cut on U + V).",
-      "resolution": null
-    },
-    {
-      "id": "c013",
-      "claim": "V penalises label discontinuities across high-contrast edges",
-      "location": ":::definition[Gibbs energy]",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "this relaxes the tendency to smoothness in regions of high contrast.",
-      "sourceLocator": "§2.2 (after Eq. 4)",
-      "sourceId": "rother2004-grabcut",
-      "quoteVerified": true,
-      "note": "Page says V penalises discontinuities across high-contrast edges. With exp(-beta ||z_m - z_n||^2), the penalty is largest between similar colours and nearly vanishes across high-contrast edges; the source states beta > 0 relaxes smoothness in high-contrast regions. The page's statement inverts the role.",
-      "proposedFix": "V penalises label discontinuities between similar-coloured neighbours; the penalty decays across high-contrast edges, so the cut prefers to follow them.",
-      "resolution": null
-    },
-    {
-      "id": "c018",
-      "claim": "beta is computed from all neighbouring (8-connected) pixel pairs in the image",
-      "location": ":::definition[Smoothness term]; Procedure step 1",
-      "verdict": "not-in-source",
-      "category": "implementation-detail",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "rother2004-grabcut",
-      "quoteVerified": null,
-      "note": "Source says only that <.> 'denotes expectation over an image sample'; it does not specify all 8-connected pairs.",
-      "proposedFix": "Say 'expectation over an image sample (e.g. all neighbouring pairs)', marking the all-pairs choice as an implementation convention.",
-      "resolution": null
-    },
-    {
-      "id": "c023",
-      "claim": "L = 41 is the neighbourhood patch size for GMM parameter estimation in border matting",
-      "location": "# Algorithm notation",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "and background are estimated as the sample mean and covariance",
-      "sourceLocator": "§4.1, after Eq. 15 ('The Gaussian parameters µt(α), Σt(α), α = 0, 1 ... from each of the regions Ft and Bt ... St is a square region of size L × L pixels ... (and we take L = 41)')",
-      "sourceId": "rother2004-grabcut",
-      "quoteVerified": true,
-      "note": "L = 41 is correct, but border matting estimates a single Gaussian (sample mean and covariance) per side from F_t = S_t ∩ T_F and B_t = S_t ∩ T_B, not a GMM.",
-      "proposedFix": "L = 41 is the side of the square L×L window S_t centred on contour point t, from which the foreground and background Gaussian (mean, covariance) of the border-matting data term are estimated.",
-      "resolution": null
-    },
-    {
-      "id": "c026",
-      "claim": "Delta and sigma are optimised by a DP over an L = 41 pixel neighbourhood patch centred on each contour point",
-      "location": ":::definition[Border-matting alpha-profile]; Procedure step 7",
-      "verdict": "mismatch",
-      "category": "definition",
-      "sourceQuote": "the segmentation boundary C at t (and we take L = 41).",
-      "sourceLocator": "§4.1, after Eq. 15",
-      "sourceId": "rother2004-grabcut",
-      "quoteVerified": true,
-      "note": "Page ties the DP fit to the L×L patch. Source: the DP runs over contour index t minimising Eq. 12 over pixels in T_U; the L×L window S_t is used only to estimate the Gaussian mean/covariance (Eq. 15) for the data term D~_n.",
-      "proposedFix": "State that the L = 41 window supplies the per-t foreground/background Gaussians of the data term, and the DP runs along t over the ribbon pixels.",
-      "resolution": null
-    },
-    {
-      "id": "c028",
-      "claim": "Step 1: T_B = all pixels outside R; T_U = all pixels inside R; T_F = empty; alpha_n = 0 on T_B and 1 on T_U",
-      "location": "Procedure step 1",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "the user as a strip of pixels around the outside of the marked rect-",
-      "sourceLocator": "§3.3; Fig. 3 Initialisation ('TU = T̄B, complement of the background'; 'Initialise αn = 0 for n ∈ TB and αn = 1 for n ∈ TU')",
-      "sourceId": "rother2004-grabcut",
-      "quoteVerified": true,
-      "note": "The alpha initialisation and T_F = empty match Fig. 3. But the paper's implementation sets T_B to a strip of pixels around the outside of the rectangle, not all pixels outside R; T_U is the complement of T_B.",
-      "proposedFix": "Set T_B from the rectangle (the paper uses a strip of pixels around the outside of R), T_U = complement of T_B, T_F = empty.",
-      "resolution": null
-    },
-    {
-      "id": "c036",
-      "claim": "Representative images converge in approximately 12 iterations",
-      "location": "Remarks bullet 1",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "fig. 2f. (a) The energy E for the llama example converges over",
-      "sourceLocator": "Fig. 4(a) caption",
-      "sourceId": "rother2004-grabcut",
-      "quoteVerified": true,
-      "note": "Source reports 12 iterations for a single example (the llama); the page generalises it to 'representative images'. The frontmatter notes state it correctly.",
-      "proposedFix": "The llama example in the paper converges in about 12 iterations (Fig. 4a).",
-      "resolution": null
-    },
-    {
-      "id": "c038",
-      "claim": "K = 5 is a fixed design choice: too few components underfit multi-modal colour; too many starve components of training pixels",
-      "location": "Remarks bullet 4",
-      "verdict": "mismatch",
-      "category": "constant",
-      "sourceQuote": "to be a full-covariance Gaussian mixture with K components (typi-",
-      "sourceLocator": "§3.1 ('... K components (typically K = 5)')",
-      "sourceId": "rother2004-grabcut",
-      "quoteVerified": true,
-      "note": "Source says K is 'typically' 5, not a fixed choice; the underfit/starvation rationale appears in no listed source.",
-      "proposedFix": "K = 5 is the paper's typical setting; drop 'fixed' and either drop the trade-off rationale or present it as general GMM reasoning.",
-      "resolution": null
-    },
-    {
-      "id": "c040",
-      "claim": "Code: Gmm::assign picks the component minimising mahal(z, k) = (z-mu)^T Sigma^-1 (z-mu)",
-      "location": "# Implementation, impl Gmm::assign",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "D(αn , kn , θ , zn ) = − log π (αn , kn ) + log det Σ(αn , kn )",
-      "sourceLocator": "Eq. 9; Fig. 3 step 1",
-      "sourceId": "rother2004-grabcut",
-      "quoteVerified": true,
-      "note": "The assignment is argmin_k D, which includes -log pi + 1/2 log det Sigma as well as 1/2 Mahalanobis. The code drops the weight and log-det terms, so it can pick a different component than the page's own step 2 and Eq. 9.",
-      "proposedFix": "Make assign minimise -ln(w_k) + 0.5*ln det(Sigma_k) + 0.5*mahal(z,k).",
-      "resolution": null
-    },
-    {
-      "id": "c041",
-      "claim": "Code: *fg_gmm = Gmm::fit(z, &comp, ...); *bg_gmm = Gmm::fit(z, &comp, ...) re-estimates both GMMs",
-      "location": "# Implementation, grabcut_iterate",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "F(k) = {zn : kn = k and αn = 1} is defined. The mean µ (α , k) and",
-      "sourceLocator": "§3.2",
-      "sourceId": "rother2004-grabcut",
-      "quoteVerified": true,
-      "note": "Both GMMs are fitted from the same (z, comp) with no alpha filter, so foreground and background models receive identical data. Source: each component's pixel set is restricted to alpha_n = 1 (foreground) or 0 (background). Also comp is only set for T_U pixels; T_B pixels stay at component 0.",
-      "proposedFix": "Pass alpha (or pre-split pixel lists) to fit so that fg uses pixels with alpha=1 and bg pixels with alpha=0.",
-      "resolution": null
-    },
-    {
-      "id": "c042",
-      "claim": "Code: 'The iterative coordinate-descent loop in Rust' — solver.solve(&[], &[]) then break",
-      "location": "# Implementation, grabcut_iterate",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "decrease significantly, and to terminate iteration automatically.",
-      "sourceLocator": "§3.2; Fig. 3 steps 3–4",
-      "sourceId": "rother2004-grabcut",
-      "quoteVerified": true,
-      "note": "The min-cut is called with empty data and smoothness slices, so it cannot minimise E (no U or V terms passed), and the loop always breaks after one pass, so the snippet does not iterate or test E as the prose and Procedure step 5 say (the comment defers both to the caller).",
-      "proposedFix": "Build the t-link costs from D under both GMMs and n-link costs from V, pass them to solve, compute E and loop until it stops decreasing (or label the snippet as one pass).",
-      "resolution": null
-    }
-  ],
+  "findings": [],
   "omissions": [],
-  "runNote": "batch 6, first pass"
+  "runNote": "Batch 6: first pass, two fix rounds, final check"
 }

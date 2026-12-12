@@ -105,7 +105,7 @@ class ASPP(nn.Module):
         return out
 ```
 
-**Training.** Dataset: PASCAL VOC 2012 segmentation benchmark, trainaug split of 10,582 images (§4.1). Loss: per-pixel cross-entropy on the stride-8 score map against ground truth subsampled by 8 (§4). Schedule: SGD with momentum 0.9, weight decay $5 \times 10^{-4}$, "poly" learning rate $\text{LR} \times (1 - \text{iter}/\text{max\_iter})^{0.9}$ starting at 0.001 (0.01 for the final classifier layer), batch size 10, 20,000 iterations (§4.1.1). Multi-scale inputs: scales $\{0.5, 0.75, 1\}$ with per-position maximum fusion of the score maps (§4.1.2). Augmentation: random rescaling of the input images from 0.5 to 1.5 during training. MS-COCO pre-training adds approximately 2 mIoU points on top of PASCAL VOC training.
+**Training.** Dataset: PASCAL VOC 2012 segmentation benchmark, trainaug split of 10,582 images (§4.1). Loss: per-pixel cross-entropy on the stride-8 score map against ground truth subsampled by 8 (§4). Schedule: SGD with momentum 0.9, weight decay $5 \times 10^{-4}$, initial learning rate 0.001 (0.01 for the final classifier layer) (§4.1.1); "poly" learning rate $\text{LR} \times (1 - \text{iter}/\text{max\_iter})^{0.9}$, batch size 10, 20,000 iterations (§4.1.2). Multi-scale inputs: scales $\{0.5, 0.75, 1\}$ with per-position maximum fusion of the score maps (§4.1.2). Augmentation: random rescaling of the input images from 0.5 to 1.5 during training. MS-COCO pre-training adds approximately 2 mIoU points on top of PASCAL VOC training.
 
 Headline metrics (all figures from paper tables):
 

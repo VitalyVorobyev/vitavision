@@ -10,7 +10,7 @@ relevant_atlas_pages: [scaramuzza-omni-calibration, zhang-planar-calibration, ts
 
 # Setting
 
-**Problem class.** Central omnidirectional camera calibration — covering both catadioptric systems (mirror + conventional camera) and dioptric fisheye lenses. The single-effective-viewpoint (central) constraint is the governing assumption: all world rays must pass through one geometric point $O$.
+**Problem class.** Central omnidirectional camera calibration — covering both catadioptric systems (mirror + conventional camera) and dioptric fisheye lenses. The paper assumes a (approximately) central camera whose imaging function is rotationally symmetric and expressible as a polynomial in $\rho''$ with $a_1 = 0$; fisheye lenses are only approximately central.
 
 **Inputs.**
 - Multiple views (the paper demonstrates as few as 3) of a planar checkerboard pattern at different, unknown poses.
@@ -38,7 +38,7 @@ Calibration proceeds in four linear least-squares steps followed by one nonlinea
 
 1. **Extrinsic estimation (linear):** For each checkerboard pose, the cross-product condition $p_{ij} \wedge [r_1\ r_2\ t] \cdot [X_{ij},Y_{ij},1]^T = 0$ (Eq. 9) yields the planar equation (10.3) — linear in $r_{11}, r_{12}, r_{21}, r_{22}, t_1, t_2$. Stacking $L$ points gives $M \cdot H = 0$ (Eq. 11–12), solved via SVD with unit-norm constraint. Orthonormality of $r_1, r_2$ then fixes the scale and recovers $r_{31}, r_{32}$.
 
-2. **Intrinsic estimation (linear):** Substituting the recovered extrinsics into equations (10.1) and (10.2) and stacking all $K$ views gives the overdetermined system (Eq. 13) for $[a_0, a_2, \ldots, a_N, t_3^1, \ldots, t_3^K]^T$, solved by pseudoinverse. The polynomial degree $N$ is chosen by incrementing from $N=2$ until reprojection error stops decreasing. The paper's simulations and real experiments use $N=4$.
+2. **Intrinsic estimation (linear):** Substituting the recovered extrinsics into equations (10.1) and (10.2) and stacking all $K$ views gives the overdetermined system (Eq. 13) for $[a_0, a_2, \ldots, a_N, t_3^1, \ldots, t_3^K]^T$, solved by pseudoinverse. The polynomial degree $N$ is chosen by incrementing from $N=2$ until reprojection error stops decreasing. The paper's simulation uses $N=4$; the $N$ used on real data is not stated.
 
 3. **Linear refinement (iterative, two-pass):** A two-step cycle re-estimates extrinsics (using updated intrinsics, via Eqs. 10.1–10.3 jointly) then re-estimates intrinsics (pseudoinverse again). This tightens the linear solution before the nonlinear phase.
 
@@ -50,11 +50,11 @@ using Levenberg–Marquardt (`lsqnonlin` in MATLAB), split into two sub-steps (e
 
 # Assumptions
 
-1. **Central single viewpoint (hard).** Every 3D ray passes through a single effective viewpoint $O$. Violated by non-central catadioptric systems (mirror mis-aligned with optical axis) — the model will then accumulate systematic error.
+1. **Central single viewpoint.** Every 3D ray passes through a single effective viewpoint $O$. The paper chooses the polynomial $f$ to compensate for misalignment between the mirror (or lens) focus and the camera optical centre, so the property need only hold approximately.
 
-2. **Planar calibration target with known geometry (hard).** The method relies on $Z_{ij} = 0$ for all checkerboard points (Eq. 8), reducing the projection equation to a two-column homography-like form. A 3D target would require rederiving the linear system.
+2. **Planar calibration target with known geometry.** The method relies on $Z_{ij} = 0$ for all checkerboard points (Eq. 8), reducing the projection equation to a two-column homography-like form. A 3D target would require rederiving the linear system.
 
-3. **$a_1 = 0$ (central projection closure, hard).** Follows from the universal property $df/d\rho|_{\rho=0}=0$ satisfied by all standard mirror and fisheye models (Eq. 5). For sensors that do not satisfy this (highly asymmetric or decentred optics), the model is mis-specified.
+3. **$a_1 = 0$ (from eq. 5).** Follows from the universal property $df/d\rho|_{\rho=0}=0$ satisfied by all standard mirror and fisheye models (Eq. 5). For sensors that do not satisfy this (highly asymmetric or decentred optics), the model is mis-specified.
 
 4. **Rotational symmetry of $f$ (soft).** $f$ depends on $(u'', v'')$ only through $\rho'' = \sqrt{u''^2+v''^2}$. Minor radial asymmetry from manufacturing imperfections is absorbed by the affine matrix $A$; severe asymmetry (e.g., strongly tilted mirror) will degrade accuracy.
 
@@ -62,13 +62,11 @@ using Levenberg–Marquardt (`lsqnonlin` in MATLAB), split into two sub-steps (e
 
 6. **Automatic corner extraction succeeds (soft).** The toolbox relies on a Harris corner detector for sub-pixel accuracy. Very blurred or low-contrast checkerboard images may require re-clicking corners manually.
 
-7. **Sufficient number and diversity of views (soft).** The paper demonstrates 3 views suffice for a real camera (§V.B), but diverse orientations are required. Nearly coplanar or nearly identical views produce a rank-deficient system in Step 1.
+7. **Sufficient number and diversity of views (soft).** The paper demonstrates 3 views suffice for a real camera (§V.B), but diverse orientations are required.
 
 # Failure regime
 
-- **Non-central catadioptric sensor.** If the mirror focus and camera optical centre are significantly mis-aligned, the single-viewpoint assumption is violated. The model still converges but intrinsic parameters carry systematic bias; reprojection error cannot be driven below the baseline structural error.
-
-- **Too few views or near-coplanar views.** The linear system $M \cdot H = 0$ (Eq. 11) becomes ill-conditioned when corner configurations from different views span a low-dimensional subspace. In the limit (all views coplanar), $r_1, r_2, t_1, t_2$ cannot be disentangled from the Taylor coefficients.
+- **Non-central catadioptric sensor.** The paper states the polynomial $f$ is chosen to compensate for misalignment between the focus point of the mirror (or fisheye lens) and the camera optical centre; no residual-error analysis is given.
 
 - **Very-high-distortion fisheyes where $N=4$ underfits.** The paper recommends stopping at the minimum-error $N$, beginning from $N=2$. If the true $f(\rho)$ has significant higher-order structure beyond degree 4, the polynomial is a poor approximation near the periphery. There is no automatic upper-bound on $N$ mentioned in the paper — the user must monitor the error curve.
 
@@ -78,11 +76,11 @@ using Levenberg–Marquardt (`lsqnonlin` in MATLAB), split into two sub-steps (e
 
 # Numerical sensitivity
 
-- **Taylor degree $N$.** The paper starts from $N=2$ and increments by 1, stopping at the first local minimum of mean reprojection error across all calibration points (§IV.B). The simulated and real experiments both use $N=4$. Choosing $N$ too high can overfit sparse data; the increment-and-stop heuristic provides modest protection.
+- **Taylor degree $N$.** The paper starts from $N=2$ and increments by 1, stopping at the first local minimum of mean reprojection error across all calibration points (§IV.B). The paper's simulation uses $N=4$; the $N$ used on real data is not stated. Choosing $N$ too high can overfit sparse data.
 
 - **SVD step for extrinsic estimation.** The system $M \cdot H = 0$ (Eq. 11–12) is solved as the right null-vector of $M$. The matrix $M$ has $L$ rows and 6 columns ($L$ = number of corner points per view). With $L \geq 4$ the system is overdetermined; small $L$ or near-degenerate point configurations (collinear corners) weaken the smallest singular value.
 
-- **Pseudoinverse for intrinsic estimation.** System (Eq. 13) is overdetermined with $2KL$ equations and $N + K$ unknowns ($N$ Taylor coefficients + $K$ depths $t_3^i$). Good conditioning requires many views ($K \geq 3$) and many corners per view, spreading the influence of each unknown across independent observations.
+- **Pseudoinverse for intrinsic estimation.** System (Eq. 13) is overdetermined with $2KL$ equations and $N + K$ unknowns ($N$ Taylor coefficients + $K$ depths $t_3^i$). Good conditioning requires many views and many corners per view, spreading the influence of each unknown across independent observations.
 
 - **Levenberg–Marquardt convergence.** The paper splits the nonlinear minimisation into two sequential sub-problems (extrinsics then intrinsics) rather than a joint optimisation (§IV.E). This reduces the Jacobian dimension at each step and speeds convergence but does not guarantee the globally optimal joint solution.
 
@@ -124,7 +122,7 @@ Primary source: scaramuzza2006-omni
 - Represent the imaging function as $f(\rho'') = a_0 + a_2\rho''^2 + \cdots + a_N\rho''^N$ (the $a_1=0$ constraint follows from $df/d\rho|_{\rho=0}=0$ for all standard omnidirectional models).
 - Four-step linear pipeline: (1) per-view extrinsic estimation via SVD of the cross-product linear system; (2) global intrinsic estimation ($a_0, a_2, \ldots, a_N$) via pseudoinverse over all views; (3) two-pass linear refinement of both; (4) iterative coarse-to-fine image-center search minimising Sum of Squared Reprojection Errors.
 - Final nonlinear refinement using Levenberg–Marquardt (maximum likelihood criterion, split into extrinsics-then-intrinsics sub-steps).
-- Polynomial degree $N$ selected automatically by incrementing from $N=2$ until reprojection error ceases to decrease; $N=4$ typical.
+- Polynomial degree $N$ selected automatically by incrementing from $N=2$ until reprojection error ceases to decrease.
 
 **Implementation:**
 - Reference implementation: OcamCalib MATLAB Toolbox (reference [14] in the paper = "Google for OCAMCALIB"; now hosted at ETH RPG lab).
@@ -134,9 +132,9 @@ Primary source: scaramuzza2006-omni
 
 **Remarks:**
 - The model-free Taylor polynomial approach means the same toolbox works for hyperbolic, parabolic, elliptical, and most fisheye sensors without changing code.
-- Eliminating the $a_1$ term reduces the parameter count by 1 with no accuracy loss (all standard models satisfy $df/d\rho|_{\rho=0}=0$).
+- Eliminating the $a_1$ term reduces the parameter count by 1 (all standard models satisfy $df/d\rho|_{\rho=0}=0$).
 - Simulation results: reprojection error < 0.4 pixels at $\sigma=1.0$ pixel noise; extrinsic translation error < 2 mm; orientation error < 2°.
-- The method assumes central projection; non-central catadioptric systems (mis-aligned mirror) will show irreducible systematic residuals.
+- The method assumes a single effective viewpoint; the paper chooses the polynomial $f$ to compensate for misalignment between the mirror (or lens) focus and the camera optical centre, and to hold approximately for sensors where the single-viewpoint property is not exactly verified.
 - `prerequisites` candidate: `camera-distortion-models` (polynomial distortion parameterisation background).
 
 **References:**

@@ -1,0 +1,511 @@
+{
+  "slug": "shu-topological-grid",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "4dd918ac0cda1825b689f3f7ac54e388fdf36e04dd7d60816e6e508c2c24184a",
+  "sources": [
+    {
+      "id": "shu2009-topological",
+      "cacheFile": "docs/papers/.cache/shu2009-topological.txt",
+      "cacheHash": "c24e05ed714bd767db3dc679205de59921521476289e6dec32554acf15077c0a"
+    },
+    {
+      "id": "shu2009-topological",
+      "cacheFile": "docs/papers/.cache/shu2009-topological.pdf",
+      "cacheHash": "16dc4628f3ca5d1d6360353332e1def0b5816d25b3538b9b1a876f2bd16426b2"
+    },
+    {
+      "id": "harris1988-corner",
+      "cacheFile": "docs/papers/.cache/harris1988-corner.txt",
+      "cacheHash": "ef1cdbe8a7203e5ddf0e76c9ef41a632b302b6ca63ef5c0b8ec2fa8baa72b599"
+    },
+    {
+      "id": "harris1988-corner",
+      "cacheFile": "docs/papers/.cache/harris1988-corner.pdf",
+      "cacheHash": "bcb99d041482940429b81fe7fa832670dc94099fb4eb8f9dad481b9b62842b0b"
+    },
+    {
+      "id": "laureano2013-topological",
+      "cacheFile": "docs/papers/.cache/laureano2013-topological.txt",
+      "cacheHash": "5279f414878d5434acfc23128f02acde7d2b62ab16259b5856e38170fdf5dfa4"
+    },
+    {
+      "id": "laureano2013-topological",
+      "cacheFile": "docs/papers/.cache/laureano2013-topological.pdf",
+      "cacheHash": "1dbbcef4dad9b24eea8828a0ce35eb3924c5acf92d8a52c1b3843ff132961067"
+    },
+    {
+      "id": "geiger2012-automatic",
+      "cacheFile": "docs/papers/.cache/geiger2012-automatic.txt",
+      "cacheHash": "f8fea160596dcabf8346265d26257be935c4934c7dd4d8711583e06ef4c101e2"
+    },
+    {
+      "id": "geiger2012-automatic",
+      "cacheFile": "docs/papers/.cache/geiger2012-automatic.pdf",
+      "cacheHash": "f7a360e85217c16a9cd2def85298ee61515f87768d47dda590180c7f6212ea0e"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 45,
+    "derived": 8,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Recover the integer (i, j) grid coordinate of every corner ... by Delaunay-triangulating the corners, merging same-colour triangle pairs into quads, topologically and geometrically filtering illegal quads, and flood-filling coordinates through the resulting mesh.",
+      "sourceQuote": "of neighboring triangles are combined into quadrilaterals,",
+      "sourceLocator": "Abstract, p.949",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "(1) Harris corners with subpixel refinement (§2)",
+      "sourceQuote": "Harris’ corner detector [10], which is based on thresholding",
+      "sourceLocator": "Sect. 2, p.951",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "(2) Delaunay triangulation of the corner set, Watson's algorithm, O(n²) worst case and near-linear in practice (§2.1)",
+      "sourceQuote": "is O(n 2 ), in practice it runs close to linear time. We choose",
+      "sourceLocator": "Sect. 2.1, p.951",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "(3) merge each triangle with its unique same-colour edge neighbour into a quadrilateral (§3)",
+      "sourceQuote": "has only one edge-neighbor that has the same color",
+      "sourceLocator": "Fig. 5 caption, p.952",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "(4) topological filtering — drop quads with two nodes of edge-degree > 4 (§4)",
+      "sourceQuote": "is an illegal node. A quadrilateral that has two illegal nodes",
+      "sourceLocator": "Sect. 4, p.952",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "(5) geometric filtering — drop quads whose opposite-edge length ratio > 10 (§4)",
+      "sourceQuote": "longer edge and the shorter edge is greater than 10, we prune",
+      "sourceLocator": "Sect. 4, p.953",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "(6) flood-fill integer grid coordinates from an arbitrary seed (§5)",
+      "sourceQuote": "cess is repeated in a flood-fill fashion. When all the nodes of",
+      "sourceLocator": "Sect. 5, p.953",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Complexity linear in the number of corners in practice.",
+      "sourceQuote": "the algorithm is linear to the number of corners. Experiments",
+      "sourceLocator": "Abstract, p.949",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Pattern uses three marker circles to fix origin and x-axis.",
+      "sourceQuote": "horizontally centered white circle. The x axis points toward",
+      "sourceLocator": "Sect. 5, p.953",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "The grid labeling uses only the topology of the quad mesh built from a Delaunay triangulation of C; colour and geometric tests are used to build and filter that mesh.",
+      "sourceQuote": "Note that the coordinate labeling is done using pure topo-",
+      "sourceLocator": "Sect. 5, p.953",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "it does not fit lines to pattern edges, tolerates curved edges from radial distortion, and handles partial occlusion of the pattern",
+      "sourceQuote": "radial distortions and partial pattern occlusions. Implemented",
+      "sourceLocator": "Abstract, p.949",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "T = Del(C) — the unique triangulation in which every triangle's circumcircle contains no point of C",
+      "sourceQuote": "is the unique triangulation of the point set in which the cir",
+      "sourceLocator": "Sect. 2.1, p.951",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "each triangle t carries an interior colour c̄(t) = mean over int(t) of I(q), averaged over pixels at a small distance from the triangle edges",
+      "sourceQuote": "with a small distance from the triangle edges.",
+      "sourceLocator": "Sect. 3, p.952",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Two Delaunay triangles sharing an edge are merged when |c̄(t1) − c̄(t2)| ≤ τ (fixed tolerance τ)",
+      "sourceQuote": "color (see Fig. 5). In practice, we check for triangles with",
+      "sourceLocator": "Sect. 3, p.952",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Under the checkerboard pattern, every interior triangle has exactly one same-colour edge-neighbour; pairs that pass the test correspond to a black or white tile.",
+      "sourceQuote": "edge-neighbors of a triangle, only one can have the same",
+      "sourceLocator": "Sect. 3, p.951",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "|{n ∈ q : deg_Q(n) > 4}| < 2 (topological legality)",
+      "sourceQuote": "degree of 2, 3, or 4. If a node has edge-degree more than 4, it",
+      "sourceLocator": "Sect. 4, p.952",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "any node of degree ≥ 5 marks an inconsistency, as when a spurious corner from the background or noise is connected into the mesh; the high-degree node itself may be a genuine corner adjacent to the spurious one.",
+      "sourceQuote": "because they both have degree five vertices",
+      "sourceLocator": "Fig. 7 caption and figure, p.952",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Geometric legality: max(|e1|,|e3|)/min(|e1|,|e3|) ≤ 10 and max(|e2|,|e4|)/min(|e2|,|e4|) ≤ 10",
+      "sourceQuote": "the lengths of the opposing edges. If the ratio between the",
+      "sourceLocator": "Sect. 4, p.953",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "The constant 10 is deliberately conservative — an imaged tile stays within it until the camera points at the pattern at a grazing angle, at which point the upstream corner detection is already unreliable.",
+      "sourceQuote": "away the quad. Our experimental experiences show this is a",
+      "sourceLocator": "Sect. 4, p.953",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "N_i = (ns.x, ns.y); N_(i+1) mod 4 = (ns.x+1, ns.y); N_(i+2) mod 4 = (ns.x+1, ns.y+1); N_(i+3) mod 4 = (ns.x, ns.y+1), with i the slot of n_s in the neighbour",
+      "sourceQuote": "N [(i + 2) mod 4].x = ns.x + 1",
+      "sourceLocator": "Sect. 5, p.953",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "the four node coordinates of the neighbour are fixed, in the paper's left-to-right example (entering through the predecessor's second edge), by finding the slot i of n_s in the neighbour and assigning [the four formulas]",
+      "sourceQuote": "element E k+1 through E k ’s second edge e = (ns, ne).",
+      "sourceLocator": "Sect. 5, p.953",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "The assignment is purely topological — it uses only the shared-edge indices, not pixel geometry — so it survives radial distortion and perspective foreshortening.",
+      "sourceQuote": "edges are curved due to radial distortions.",
+      "sourceLocator": "Sect. 5, p.953",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Drop connected components of Q with a small number of quads.",
+      "sourceQuote": "groups of small number of quads are also removed because",
+      "sourceLocator": "Sect. 4, p.953",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Each quad is visited exactly once.",
+      "sourceQuote": "Since every quad is visited exactly once, the algorithm is",
+      "sourceLocator": "Sect. 5, p.953",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Locate the three marker circles on the pattern, read off the origin and x-axis direction, and transform the labelled coordinates into the reference frame.",
+      "sourceQuote": "the quads are labeled, we can find the reference quads and",
+      "sourceLocator": "Sect. 5, p.953",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "is_topologically_legal / is_geometrically_legal / propagate code",
+      "sourceQuote": "N [(i + 3) mod 4].y = ns.y + 1",
+      "sourceLocator": "Sect. 5 and Sect. 4, pp.952-953",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "the queue is drained in O(|Q|) time, and |Q| is linear in the corner count",
+      "sourceQuote": "O(n), where n is the number of the quads which is linear to",
+      "sourceLocator": "Sect. 5, p.953",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "The Delaunay step uses Watson's algorithm, O(n^2) worst case and near-linear in practice (O(n log n) algorithms exist); the flood-fill visits each quad exactly once.",
+      "sourceQuote": "rithm by Watson [12]. Although its worst case performance",
+      "sourceLocator": "Sect. 2.1, p.951",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Topological tests are threshold-free and run before geometric tests.",
+      "sourceQuote": "geometric tests, because topological tests are noise free.",
+      "sourceLocator": "Sect. 4, p.953",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "The detector fails at extreme viewing angles (roughly ≤ 10° from the pattern plane) where Delaunay triangulation crosses tile boundaries instead of diagonalizing them. At such angles the upstream corner detector is also unreliable.",
+      "sourceQuote": "ple of this case where the viewing angle is about 10◦ from",
+      "sourceLocator": "Sect. 2.1, Fig. 4, p.951",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Delaunay triangulation is not projective-invariant in general; the algorithm's practical robustness is empirical rather than a theorem.",
+      "sourceQuote": "Although Delaunay triangulation is not projective invari-",
+      "sourceLocator": "Sect. 7, p.955",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Extreme projective transforms can flip a diagonal and produce misaligned quads even when every corner is detected.",
+      "sourceQuote": "formed by diagonalizing does not have an empty circum circle",
+      "sourceLocator": "Fig. 4 caption, p.951",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "relations: compared_with laureano-topological-chessboard (confidence high)",
+      "sourceQuote": "The system named CAMcal [16] uses the Harris corner",
+      "sourceLocator": "Sect. 1, p.1",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "relations: alternative_formulation_of geiger-chessboard-detector (confidence medium)",
+      "sourceQuote": "by optimizing an energy function subject to structural con-",
+      "sourceLocator": "Sect. III, p.2",
+      "sourceId": "geiger2012-automatic",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "caution: topological grid recovery from a candidate corner set vs single-shot detection that integrates corner finding and grid linking",
+      "sourceQuote": "as follows: First, we robustly locate checkerboard corners",
+      "sourceLocator": "Sect. III, p.2",
+      "sourceId": "geiger2012-automatic",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Laureano (2013) uses the same Delaunay-based topology approach as Shu (2009)",
+      "sourceQuote": "to retrieve the interesting points. A geometric mesh is",
+      "sourceLocator": "Sect. 1, p.2",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Shu (2009)",
+      "sourceQuote": "Published online: 27 October 2009",
+      "sourceLocator": "Header, p.949",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Laureano filters at the triangle level directly, with a per-triangle uniform-interior + same-colour-neighbour rule.",
+      "sourceQuote": "considered valid:",
+      "sourceLocator": "Sect. 3, p.2",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Table row 'Validity rule': Laureano '≥ 1 same-colour neighbour; rule 3 (kept as valid): \"triangles that have only two neighbors of the same color and different color triangle taken as a reference\"'",
+      "sourceQuote": "considered valid:",
+      "sourceLocator": "Laureano Sect. 3, rules 1-3, p.2",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Laureano coordinate propagation: reflection across shared edges from a seed triangle pair",
+      "sourceQuote": "neighboring triangles of the same color are arbitrarily",
+      "sourceLocator": "Sect. 4, p.2",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Subpixel refinement: Shu — upstream detector handles it; Laureano — explicit Chen-Zhang Hessian solve at surviving vertices",
+      "sourceQuote": "erator is only applied in regions defined by the valid",
+      "sourceLocator": "Sect. 5, p.3",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Partial-pattern recovery: Shu local (each connected quad component); Laureano local (orphan-vertex removal after the iterative filter)",
+      "sourceQuote": "more invalid triangles. In the end, the vertices that do",
+      "sourceLocator": "Sect. 3, p.2",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "C. Shu, A. Brunton, M. Fiala. A topological approach to finding grids in calibration patterns. Machine Vision and Applications, 2009. DOI 10.1007/s00138-009-0202-2",
+      "sourceQuote": "DOI 10.1007/s00138-009-0202-2",
+      "sourceLocator": "Header, p.949",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "C. Harris, M. J. Stephens. A Combined Corner and Edge Detector. Alvey Vision Conference, 1988.",
+      "sourceQuote": "Alvey Vision Conference, pp. 147–151 (1988)",
+      "sourceLocator": "References [10], p.957",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Rectify the surviving quads by homography and drop those far from squares.",
+      "sourceQuote": "tified by using homography. Those quads that are far from",
+      "sourceLocator": "Sect. 4, p.953",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c017",
+      "claim": "The grid has every interior node at degree 4 and every boundary node at degree 2 or 3",
+      "sourceQuote": "degree of 2, 3, or 4. If a node has edge-degree more than 4, it",
+      "sourceLocator": "Sect. 4, p.952",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true,
+      "note": "Source states proper nodes have degree 2, 3 or 4. In a regular quad grid, outer corners have degree 2, other boundary nodes 3, interior nodes 4. Correct."
+    },
+    {
+      "id": "c024",
+      "claim": "Emit a quadrilateral. Handling of triangles with no same-colour neighbour (here: discard) is not stated in the paper.",
+      "sourceQuote": "color (see Fig. 5). In practice, we check for triangles with",
+      "sourceLocator": "Sect. 3, p.952",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true,
+      "note": "Fixed: the implementation choice is now labelled as such. Checked Sect. 3: it gives only the similar-average-colour test and says nothing about unmatched triangles. Statement correct."
+    },
+    {
+      "id": "c026",
+      "claim": "Pick any surviving quad as seed; assign its four nodes coordinates (0, 0), (1, 0), (1, 1), (0, 1).",
+      "sourceQuote": "dinates of its nodes. Without loss of generality, we assume",
+      "sourceLocator": "Sect. 5, p.953",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true,
+      "note": "Source fixes integer coordinates of an arbitrary first quad without giving values. Applying the source's assignment rule with ns = (0,0) gives exactly (0,0),(1,0),(1,1),(0,1). Consistent."
+    },
+    {
+      "id": "c030",
+      "claim": "every labelled quad pushes its unlabelled edge-neighbours (the queue is not described in the paper)",
+      "sourceQuote": "cess is repeated in a flood-fill fashion. When all the nodes of",
+      "sourceLocator": "Sect. 5, p.953",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true,
+      "note": "Fixed. Source describes only a flood fill with each quad visited once, and no queue. The page now says this, and its push rule fits a flood fill."
+    },
+    {
+      "id": "c038",
+      "claim": "The paper uses Harris and does not discuss other corner detectors; whether another upstream detector can feed the Delaunay stage is not stated in the paper.",
+      "sourceQuote": "Harris’ corner detector [10], which is based on thresholding",
+      "sourceLocator": "Sect. 2, p.951",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true,
+      "note": "Fixed. Checked whole paper: only Harris is used and no detector substitution is discussed. Statement correct."
+    },
+    {
+      "id": "c042",
+      "claim": "caution: Neither paper evaluates the other.",
+      "sourceQuote": "significantly outperforms current state-of-the art [4], [9], as",
+      "sourceLocator": "Geiger Sect. II-A / V-A",
+      "sourceId": "geiger2012-automatic",
+      "quoteVerified": true,
+      "note": "Fixed. Shu (online 2009) predates Geiger (2012). Geiger's related work and experiments compare against Kassir et al. [4] and [9], OpenCV and Rufli, and never against Shu. Statement correct."
+    },
+    {
+      "id": "c047",
+      "claim": "Laureano iterates its filter to a fixed point; the paper describes no iteration for Shu's topological then geometric filters.",
+      "sourceQuote": "This filter is applied to the grid until there are no",
+      "sourceLocator": "Laureano Sect. 3, p.2; Shu Sect. 4, pp.952-953",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true,
+      "note": "Fixed. Laureano: filter applied until no invalid triangles remain. Shu Sect. 4 describes sequential filters and no iteration. Statement correct."
+    },
+    {
+      "id": "c056",
+      "claim": "The paper's pattern is a checkerboard variant with three marker circles; absolute coordinates require them, and without them the labelling is relative.",
+      "sourceQuote": "erboard pattern, as shown in Fig. 1. The three circles",
+      "sourceLocator": "Sect. 1, p.949; Sect. 5, p.953",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true,
+      "note": "Added by fixer (was omission o002). The circles define the coordinate system (Sect. 1). Labels start from an arbitrary seed and are then transformed by the reference quads (Sect. 5), so without the circles they are relative. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c045",
+      "claim": "Laureano (2013)",
+      "location": "## When to choose Shu over Laureano",
+      "verdict": "unverifiable",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": null,
+      "note": "The cached text carries no venue or publication year (latest reference is 2013, consistent but not conclusive). Needs the venue/front matter.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "batch 2, after fixes (targeted re-verification)"
+}

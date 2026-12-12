@@ -34,8 +34,8 @@ VF2 (Cordella 2004) is the inner exact-match engine. It is *not* error-tolerant 
 The five-stage cascade (§4):
 
 1. **Size pre-filter:** reject if $|V_d| < 0.5\,|V_m|$. Below 50%, calibration becomes unreliable regardless.
-2. **Spatial consistency:** every edge length $\geq w$, and $\sigma(|E_d|) < \mu(|E_d|)$. Cheap rejection of garbage before the costly matcher.
-3. **Quad filter:** retain only vertices on some 4-cycle. Removes triangles (background clutter that pretends to be checkerboard structure but lacks the four-quadrant alternation) and isolated edges.
+2. **Spatial consistency:** minimum inter-node distance $\geq w$, and $\sigma(|E_d|) < \mu(|E_d|)$. Cheap rejection of garbage before the costly matcher.
+3. **Quad filter:** retain only vertices on some 4-cycle. Removes isolated lines and stand-alone triangles (vertices on no 4-cycle); triangle structures touching valid quads survive (Fig. 4a).
 4. **Largest component:** keep only the largest connected component of the quad-filtered graph. Removes ambiguous secondary components.
 5. **Subgraph match:** the binary-search driver of Algorithm 1, followed by BFS region-growing.
 
@@ -45,7 +45,7 @@ The five-stage cascade (§4):
 
 $$N_i = \operatorname{round}\!\left(N_{i-1} \pm 2^{-i}\,N\right),$$
 
-with sign $+$ on previous-iteration success, $-$ on failure. Termination: $N_i \geq N_{i-1}$ (search has converged) or step size = 0.
+with sign $+$ on previous-iteration success, $-$ on failure. Termination: stop when $N_i$ converges ($2^{-i}N<0.5$); Algorithm 1's printed `N_i >= N_i-1` is a typo.
 
 **BFS region growing** runs after binary-search convergence: for each unassigned neighbour of a matched vertex, add it to the candidate, re-run VF2, commit only on success. This handles cases where the binary search prematurely converged short of the maximum recoverable subgraph.
 
@@ -75,8 +75,8 @@ with sign $+$ on previous-iteration success, $-$ on failure. Termination: $N_i \
 - **VF2 worst-case cost.** Subgraph isomorphism is NP-hard in general. VF2 is heuristic but on planar graphs of moderate size (say $r c \leq 200$) it runs in practice in milliseconds per call. The binary search invokes VF2 $O(\log N)$ times when checkerboard graphs are strongly connected (typical case); fragmented inputs degrade to linear region-growing.
 - **Anchor BFS depth = 3.** Empirical choice. Smaller depths concentrate the anchor on highly local quad density (susceptible to single-quad noise); larger depths smear the score and fail to discriminate between centre and edge of the pattern. The paper does not justify the value of 3 beyond "works best in practice."
 - **Binary search step size $2^{-i} N$.** The factor $N$ in the step size makes the schedule scale-aware; for a $10 \times 10$ pattern the first step is $\pm 50$ vertices, for a $5 \times 5$ pattern $\pm 12$. The schedule converges in $\log_2 N + O(1)$ iterations once the search basin is hit.
-- **Round-to-nearest in the update.** Subtle: the `round()` ensures integer subgraph sizes but introduces a small bias that can stall the search at $N_i = N_{i-1}$ for non-power-of-2 $N$. The termination condition $N_i \geq N_{i-1}$ on success catches this.
-- **Spatial-consistency thresholds.** The minimum edge length is set to $w$ (the upstream subpixel-window size, typically 5 px) — coupling between the upstream detector and OCPAD's pre-filter. The $\sigma < \mu$ check is dimensionless and self-calibrating to the pattern's apparent size. No tuning required.
+- **Round-to-nearest in the update.** Subtle: the `round()` ensures integer subgraph sizes; once $2^{-i}N<0.5$ rounding leaves $N_i$ fixed — that is convergence.
+- **Spatial-consistency thresholds.** The minimum inter-node distance is set to $w$ (the upstream subpixel-window size) — coupling between the upstream detector and OCPAD's pre-filter. The $\sigma < \mu$ check is dimensionless and self-calibrating to the pattern's apparent size. No tuning required.
 - **Largest-component arbitrariness.** Ties in component size are broken implicitly; the paper does not specify. With the quad-filter pre-stage, ties are rare in practice.
 - **VF2 implementation choice.** OCPAD is **VF2-agnostic at the algorithmic level**. Any exact subgraph-isomorphism routine satisfying the same interface can replace VF2; the binary-search driver and region-growing layer are independent. This is useful because newer subgraph matchers (e.g. RI, LAD) may be faster on specific graph classes — but the paper does not benchmark alternatives.
 
@@ -151,9 +151,9 @@ Section: References
 - Abstract: motivation framed as "low-resolution images, images with high lens distortion, and partial occlusion." Headline result: ROCHADE reprojection error reduced by up to 50% in outer image regions.
 - §3 ROCHADE summary (recap, p. 2-3): "The detector searches for a connected component with the same number of nodes as the checkerboard ... ROCHADE can only detect fully visible checkerboards."
 - §4 Pipeline (p. 3): five stages — 50% size pre-filter, spatial consistency, quad filter, largest component, subgraph matching. Direct quote on the size pre-filter: "Hence, we require that the candidate graph must consist of at least 50% of the nodes of the model graph." Spatial consistency: "minimum inter-node distance" set to "the same value as the window size in Sec. 3.2" (the upstream subpixel window) and "the standard deviation of the length of the edges is smaller than the average length."
-- §4.1 Subgraph matching (p. 3-4): VF2 [Cordella 2004] as the exact-match engine. Explicit acknowledgment: "the VF2 algorithm is limited to finding exact matches of a subgraph, instead of finding the largest common subgraph." Two-stage matching strategy: binary search + region growing. Algorithm 1 specifies the binary-search update $N_i = \mathrm{round}(N_{i-1} \pm 2^{-i}\,N)$ with sign + on success, − on failure, termination $N_i \geq N_{i-1}$.
+- §4.1 Subgraph matching (p. 3-4): VF2 [Cordella 2004] as the exact-match engine. Explicit acknowledgment: "the VF2 algorithm is limited to finding exact matches of a subgraph, instead of finding the largest common subgraph." Two-stage matching strategy: binary search + region growing. Algorithm 1 specifies the binary-search update $N_i = \mathrm{round}(N_{i-1} \pm 2^{-i}\,N)$ with sign + on success, − on failure, stop when $N_i$ converges ($2^{-i}N<0.5$); Algorithm 1's printed `N_i >= N_i-1` is a typo.
 - §4.1 anchor selection (p. 4): "We examined multiple ways to find the anchor vertex, for example the vertex which is closest to the center of mass of the detected graph (in image domain) or the vertex where the sum of all shortest distance to all other vertices is minimal. In practice we found that a different approach based on the quad density works best. We obtain this density for every vertex by counting the number of adjacent vertices which are part of a quad cycle via breadth-first search down to a depth of 3."
-- §4.1 region growing (p. 4): "if `Ni` is found to converge to a value smaller than the maximum reachable, ... we continue to add single vertices in a breadth-first manner with respect to the anchor point, and iteratively match the obtained graph to the model."
+- §4.1 region growing (p. 4): "the binary search may fail before the full number of nodes is found"; single vertices are then added breadth-first with respect to the anchor point and the obtained graph is iteratively matched to the model.
 - §5.2 detection rates (Table 1): Mesa SR4000 (206 images) — OCPAD 200/206 vs ROCHADE 195 vs OCamCalib 131 vs PTAM 0 at 100% threshold. Full Boards (162) — OCPAD 162 vs ROCHADE 153 vs OCamCalib 155 vs PTAM 3. Full + Partial Boards (162) — OCPAD 44/162 at 100% (very tough), 128/162 at 75%.
 - §5.3 calibration accuracy (Figure 6): Brown's lens model and Kannala-Brandt generic lens model both show "considerably lower" radial reprojection error when partial boards are included. Up-to-50% improvement quoted in the abstract.
 - §5.4 runtime (Table 2): OCPAD 367–477 ms across all datasets, OCamCalib 69 ms (low-res Mesa) to 12.4 s (high-res GoPro), PTAM 437 ms to 7.3 s.

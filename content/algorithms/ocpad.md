@@ -47,10 +47,10 @@ where $\mathrm{quad}(G_d) = \{u : \exists\; \text{4-cycle in } G_d \text{ throug
 :::
 
 :::definition[Spatial consistency]
-A candidate $G_d$ passes the consistency check iff every edge length is at least $w$ and the sample standard deviation of edge lengths is smaller than the sample mean:
+A candidate $G_d$ passes the consistency check iff the minimum distance between any two nodes (corners) is at least $w$ and the sample standard deviation of edge lengths is smaller than the sample mean:
 
 $$
-\min_{e \in E_d} |e| \geq w \quad\wedge\quad \sigma(|E_d|) < \mu(|E_d|).
+\min_{u \neq v \in V_d} \lVert u - v \rVert \geq w \quad\wedge\quad \sigma(|E_d|) < \mu(|E_d|).
 $$
 :::
 
@@ -71,7 +71,7 @@ $$
 G_i \;=\; G_d[\,\{\,v \in V_d : \mathrm{rank}(D_a(v)) \leq N_i\,\}\,].
 $$
 
-Ties in $D_a$ are broken arbitrarily but deterministically.
+Tie-breaking in $D_a$ is not stated in the paper.
 :::
 
 :::definition[Binary-search update]
@@ -117,24 +117,22 @@ fn ocpad_match(
     vf2: &dyn Fn(&Graph, &Graph) -> Option<Mapping>,
 ) -> Option<Mapping> {
     let n = order.len();
-    let mut n_prev = n;
     let mut n_i = n;
     let mut best: Option<Mapping> = None;
 
     for i in 1.. {
         let g_i = g_d.induce(&order[..n_i]);
-        let step = ((n as f64) * 2f64.powi(-(i as i32))).round() as isize;
+        let delta = (n as f64) * 2f64.powi(-(i as i32));
+        let step = delta.round() as isize;
         match vf2(&g_i, g_m) {
             Some(m) => {
                 best = Some(m);
-                n_prev = n_i;
-                n_i = (n_i as isize + step).clamp(0, n as isize) as usize;
+                n_i = ((n_i as f64) + delta).round().clamp(0.0, n as f64) as usize;
             }
             None => {
-                n_i = (n_i as isize - step).clamp(0, n as isize) as usize;
+                n_i = ((n_i as f64) - delta).round().clamp(0.0, n as f64) as usize;
             }
         }
-        if n_i >= n_prev && best.is_some() { break; }
         if step == 0 { break; }
     }
     best
@@ -147,9 +145,9 @@ Region growing runs after this converges: for each unassigned neighbour of a mat
 
 - The algorithm consumes a corner graph and produces only a mapping; it does not detect corners, refine subpixel locations, or estimate intrinsics. Those stages live in the upstream detector and the downstream calibration solver.
 - Runtime is dominated by the inner VF2 calls. Because the checkerboard graph is strongly connected, the binary search usually converges in a number of iterations logarithmic in $N$; on fragmented inputs it degenerates to linear region-growing.
-- The $50\%$ vertex threshold and the spatial-consistency check are pre-filters that reject garbage before VF2 runs. They do not help a valid partial pattern — they cheapen the rejection of wrong candidates.
-- The quad filter excises every triangle and isolated edge, which removes most background clutter before matching. A spurious diagonal inside an otherwise valid quad is tolerated downstream by the error-tolerant driver.
-- Failure modes: candidates with fewer than half the model vertices are dropped at step 1; genuine patterns with ambiguous anchor placement (no clear quad-density maximum, e.g. a uniform fragment) yield slower, less reliable matches; multiple disconnected components of the candidate graph are resolved by keeping only the largest, which drops real corners on the smaller side.
+- The spatial-consistency check is a pre-filter that rejects bad candidates before the costly VF2 runs. The $50\%$ vertex threshold instead guards calibration accuracy (pose becomes unreliable with few points), so it also discards genuine partial views with fewer than half the corners.
+- The quad filter removes vertices on no 4-cycle (isolated lines and stand-alone triangles); triangle structures touching valid quads survive. A spurious diagonal inside an otherwise valid quad is tolerated downstream by the error-tolerant driver.
+- Failure modes: candidates with fewer than half the model vertices are dropped at step 1; multiple disconnected components of the candidate graph are resolved by keeping only the largest, which drops real corners on the smaller side. Matching the largest component to the model may give non-unique solutions, which is acceptable because intrinsic calibration needs a mapping that preserves the board structure, not a unique one.
 - VF2 can be swapped for any exact subgraph-isomorphism routine; the binary-search driver and the region-growing step are independent of the matcher.
 - Compared with [GP enhancement](/atlas/gp-checkerboard-enhancement) (Hillen 2023): OCPAD is combinatorial — it matches the detected corner graph against the model graph by exact subgraph isomorphism and requires no training. The GP method is regression — it learns the board-to-pixel map from a partial allocated set and predicts missing corners by interpolation/extrapolation, requiring at least a partial board fragment as training data but extending naturally beyond the image border. The two are complementary: OCPAD recovers a partial visible subgraph; GP enhancement fills in occluded or out-of-frame corners with smooth refinement.
 

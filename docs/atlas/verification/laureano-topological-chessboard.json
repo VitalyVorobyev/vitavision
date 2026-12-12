@@ -1,0 +1,481 @@
+{
+  "slug": "laureano-topological-chessboard",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "7d25eed27de9386ff0385861b1c385ea8e7a83413e1db287e2fd58b8425f52f4",
+  "sources": [
+    {
+      "id": "laureano2013-topological",
+      "cacheFile": "docs/papers/.cache/laureano2013-topological.txt",
+      "cacheHash": "5279f414878d5434acfc23128f02acde7d2b62ab16259b5856e38170fdf5dfa4",
+      "reason": "equation_typo: Eq. 5 prints t = (Ix Ixy − Ix Ixx)/(Ixx Iyy − Ixy²); solving Chen's stationarity system gives t = (Ix Ixy − Iy Ixx)/D. The page uses the correct linear-system form, so no page change is needed.; garbled_rule: §3 topological rule 3 ('those triangles that have only two neighbors of the same color and different color triangle taken as a reference') is ambiguous in the PDF itself; see c015."
+    },
+    {
+      "id": "laureano2013-topological",
+      "cacheFile": "docs/papers/.cache/laureano2013-topological.pdf",
+      "cacheHash": "1dbbcef4dad9b24eea8828a0ce35eb3924c5acf92d8a52c1b3843ff132961067",
+      "reason": "equation_typo: Eq. 5 prints t = (Ix Ixy − Ix Ixx)/(Ixx Iyy − Ixy²); solving Chen's stationarity system gives t = (Ix Ixy − Iy Ixx)/D. The page uses the correct linear-system form, so no page change is needed.; garbled_rule: §3 topological rule 3 ('those triangles that have only two neighbors of the same color and different color triangle taken as a reference') is ambiguous in the PDF itself; see c015."
+    },
+    {
+      "id": "shu2009-topological",
+      "cacheFile": "docs/papers/.cache/shu2009-topological.txt",
+      "cacheHash": "c24e05ed714bd767db3dc679205de59921521476289e6dec32554acf15077c0a"
+    },
+    {
+      "id": "shu2009-topological",
+      "cacheFile": "docs/papers/.cache/shu2009-topological.pdf",
+      "cacheHash": "16dc4628f3ca5d1d6360353332e1def0b5816d25b3538b9b1a876f2bd16426b2"
+    },
+    {
+      "id": "rosten2006-fast",
+      "cacheFile": "docs/papers/.cache/rosten2006-fast.txt",
+      "cacheHash": "1ea1d4ea513eb986208db2131d120287595e6ab3d78b95b5780278381ee801dc"
+    },
+    {
+      "id": "rosten2006-fast",
+      "cacheFile": "docs/papers/.cache/rosten2006-fast.pdf",
+      "cacheHash": "40886d4bd0993a48d46ee2e72312b9b79e8e1507ba6120cbe7fcb8d6d00a871c"
+    },
+    {
+      "id": "chen2005-xcorner",
+      "cacheFile": "docs/papers/.cache/chen2005-xcorner.txt",
+      "cacheHash": "2e985f84ad6e05f3e34e509627101a74bb38489fa16b1e988e538d9e82d2c425"
+    },
+    {
+      "id": "chen2005-xcorner",
+      "cacheFile": "docs/papers/.cache/chen2005-xcorner.pdf",
+      "cacheHash": "12641c186ea88b528629954a495ef276d2a63fc3c0f11cc86312b6440a96e158"
+    },
+    {
+      "id": "geiger2012-automatic",
+      "cacheFile": "docs/papers/.cache/geiger2012-automatic.txt",
+      "cacheHash": "f8fea160596dcabf8346265d26257be935c4934c7dd4d8711583e06ef4c101e2"
+    },
+    {
+      "id": "geiger2012-automatic",
+      "cacheFile": "docs/papers/.cache/geiger2012-automatic.pdf",
+      "cacheHash": "f7a360e85217c16a9cd2def85298ee61515f87768d47dda590180c7f6212ea0e"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 45,
+    "derived": 5,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Detect every corner of a chessboard calibration pattern and assign it an integer grid coordinate by counting ring-alternations to locate X-junctions, Delaunay-triangulating the corner set, and keeping only triangles that respect the two-colour neighbourhood regularity of the pattern.",
+      "sourceQuote": "created from all the x-corners by Delaunay triangulation.",
+      "sourceLocator": "§1 Introduction (also §2 alternations, §3 filter, §4 correspondences)",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "without requiring the full pattern to be present",
+      "sourceQuote": "pattern can not be fully detected",
+      "sourceLocator": "Abstract",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Corner legality is decided topologically on a Delaunay mesh over the candidate set rather than by a response threshold.",
+      "sourceQuote": "of valid x-corners is made considering the regularity",
+      "sourceLocator": "§3 Topological Filter, para 1",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "V = {p_1, ..., p_n} its n-pixel Bresenham circle neighbourhood ... with circular indexing p_0 ≡ p_n",
+      "sourceQuote": "border of a Breseham’s circle [18], the number of alter-",
+      "sourceLocator": "§2, para 2 and text after Eq. 1 ('if i = 0, i − 1 = n is assumed')",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "m = (1/n) Σ I(p_i); T_ℓ = m − gate, T_h = m + gate",
+      "sourceQuote": "Tl = m−gate and Th = m+gate",
+      "sourceLocator": "§2, text after Eq. 1 (PDF p. 2)",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "N_alt(p_c) = Σ_{i=1}^n 1[(I(p_i) > T_h ∧ I(p_{i-1}) < T_ℓ) ∨ (I(p_i) < T_ℓ ∧ I(p_{i-1}) > T_h)]",
+      "sourceQuote": "1, I(pi ) > Th & I(pi−1 ) < Tl",
+      "sourceLocator": "Eq. 1 (PDF p. 2)",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "p_c is declared an x-corner when N_alt(p_c) = 4 ∧ T_ℓ < I(p_c) < T_h",
+      "sourceQuote": "The pixel pc is classified as a x-corner if Nalt = 4 and",
+      "sourceLocator": "§2, after Eq. 1 (continues 'Tl < I(pc ) < Th')",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "R(p_c) = max(Σ_{dark}|I(p_i) − m|, Σ_{light}|I(p_i) − m|); the kept corner is the one that maximises R",
+      "sourceQuote": "The right corner is the one with the",
+      "sourceLocator": "Eq. 2 and following sentence ('highest associated cost'), §2",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "where dark and light are the dark and light ring pixels. Defining them as {p_i : I(p_i) < T_ℓ} and {p_i : I(p_i) > T_h} is an implementation convention, not stated in the paper; samples between the thresholds then belong to neither class.",
+      "sourceQuote": "The classes dark and light contains the dark and light",
+      "sourceLocator": "§2, after Eq. 2",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "T = Del(C) — the unique triangulation in which every triangle's circumcircle contains no other point of C",
+      "sourceQuote": "is the unique triangulation of the point set in which the cir-",
+      "sourceLocator": "Shu §2.1 Delaunay triangulation; Laureano §3 ('the only valid triangulation is one where the circumcircle of each triangle contains no other vertex')",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Each triangle t ∈ T inherits a single binary colour c(t) from B, read over the shrunk interior of t so that edge ambiguity from binarization does not corrupt the label.",
+      "sourceQuote": "color transition is made in a region of the innermost",
+      "sourceLocator": "§3, last paragraph ('triangle, ignoring the edges')",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Topological legality (i): B is uniform on the shrunk interior of t",
+      "sourceQuote": "Valid triangles have its interior filled with a single color.",
+      "sourceLocator": "§3, rule 1",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Topological legality (ii): t has at least one edge-neighbour with the same colour",
+      "sourceQuote": "2) only those triangles that have a neighbor with the",
+      "sourceLocator": "§3, rule 2",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "(iii) t has at most two edge-neighbours with the same colour (a reading of the paper's rule 3, which is ambiguously worded)",
+      "sourceQuote": "3) those triangles that have only two neighbors of the",
+      "sourceLocator": "§3, rule 3 (PDF p. 3)",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Under the chessboard pattern, each tile splits into exactly two legal triangles that share an interior edge.",
+      "sourceQuote": "is represented by two triangles of the same color",
+      "sourceLocator": "§3, para after Fig. 3",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "At a valid x-corner, H = [[Ixx, Ixy],[Ixy, Iyy]] has determinant S = det H = Ixx Iyy − Ixy²",
+      "sourceQuote": "S = λ1 · λ2 = Ixx Iyy − Ixy",
+      "sourceLocator": "Eqs. 3-4, §5 (squared exponent confirmed on PDF p. 4)",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "S is negative at saddle-shaped X-junctions",
+      "sourceQuote": "positive and the minimum eigenvalue λ2 is negative,",
+      "sourceLocator": "Chen & Zhang §3, 'Detection of X-corners'",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "the subpixel offset (s, t) ... is the solution of H [s, t]^T = −[I_x, I_y]^T",
+      "sourceQuote": "rxx s + rxy t + rx = 0",
+      "sourceLocator": "Chen & Zhang §3 'Sub-Pixel Detection' (stationarity of Eq. 3)",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "(x_k, y_k) = (x_0 + s, y_0 + t)",
+      "sourceQuote": "refined coordinates (x0 + s, t + y0 ) is given by:",
+      "sourceLocator": "§5, before Eq. 5",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "In a small region around each surviving vertex, compute S = Ixx Iyy − Ixy² and take (x0, y0) as the pixel with the most negative S. Then solve H[s,t]^T = −[Ix,Iy]^T at (x0, y0)",
+      "sourceQuote": "by identifying the largest negative value of S and the",
+      "sourceLocator": "§5, before Eq. 5 (also 'erator is only applied in regions defined by the valid')",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "gate constant gate = 10 ... set empirically to 10 on a blurred input",
+      "sourceQuote": "with 10 empirically.",
+      "sourceLocator": "§2, para after Fig. 1 ('Considering a previously blurred image ... In this work gate is defined with 10 empirically')",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "The classification is dominated by the alternation count: any remaining false positives are discarded downstream by the topology, so results are weakly sensitive to gate.",
+      "sourceQuote": "alternations imposes large part of the restriction required",
+      "sourceLocator": "§2, para after Fig. 1 ('Thus the variable gate has little effect on the final result')",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Assign each candidate the NMS cost R(p_c). Suppress non-maxima in a local window; keep the argmax.",
+      "sourceQuote": "non-maximum suppression is performed [21].",
+      "sourceLocator": "§2, before Eq. 2",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Binarization is integral-image adaptive (Bradley-Roth) — linear time, window-size independent, and tolerant of slow illumination gradients across the pattern.",
+      "sourceQuote": "large variations in illumination and runs in linear time",
+      "sourceLocator": "§3 ('adaptive binarization described in the work of Bradley and Roth [25]' ... 'for any window size'); ref [25] 'Adaptive thresholding using the integral image'",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Iterate: remove every t that fails topological legality ... repeat until no removals occur. Discard vertices that no longer belong to any surviving triangle.",
+      "sourceQuote": "This filter is applied to the grid until there are no",
+      "sourceLocator": "§3, after rule 3 ('In the end, the vertices that do not form any triangle are also removed.')",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Pick a seed legal triangle T1 adjacent through a same-colour edge to a second legal triangle T2. Fix the origin at the vertex of T1 opposite to T2; assign the two remaining vertices coordinates (1, 0) and (0, 1) along the pattern axes.",
+      "sourceQuote": "the vertex that has T2 as its opposite triangle. For the",
+      "sourceLocator": "§4, para 1 and Fig. 5",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Delaunay triangulation is O(|C| log |C|)",
+      "sourceQuote": "time O(n log(n)).",
+      "sourceLocator": "§3 (Guibas et al. [24] incremental triangulation)",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "topological filtering iterates until no triangle is removed",
+      "sourceQuote": "This filter is applied to the grid until there are no",
+      "sourceLocator": "§3, after rule 3",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "coordinate propagation visits each triangle once (sources.notes: '§4, O(n)')",
+      "sourceQuote": "where n is the number of triangles in the mesh.",
+      "sourceLocator": "§4, last paragraph (PDF p. 3 renders 'O(n/2)')",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "subpixel refinement is invoked only at surviving vertices, not image-wide",
+      "sourceQuote": "erator is only applied in regions defined by the valid",
+      "sourceLocator": "§5, after Eq. 4",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "The filter requires only that a sufficient subset of the pattern be visible ... Partial occlusion, missing border tiles, and background clutter all reduce to discarded Delaunay triangles.",
+      "sourceQuote": "of the algorithm using complex backgrounds and partial",
+      "sourceLocator": "§6, Fig. 9 discussion ('The occluded corners do not interfere in the propagation of correct coordinates')",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Scope: the method emits ordered integer-coordinate corner lists; it does not solve for camera intrinsics or extrinsics ... downstream calibration problem (e.g. Zhang's method).",
+      "sourceQuote": "executed, in this case the Zhang",
+      "sourceLocator": "§1, last paragraph",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Failure modes: steep viewing angles defocus the X-junctions (the paper cites high perspective distortion and lack of focus).",
+      "sourceQuote": "terized by high perspective distortion and lack of focus",
+      "sourceLocator": "§6, discussion of Images 5 and 18 ('the calibration plane is very inclined to the camera')",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Low-contrast images starve N_alt at the first stage.",
+      "sourceQuote": "complicates the identification of alternations of high",
+      "sourceLocator": "§6, Bouguet database discussion",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Positioned by the authors as a specification of FAST.",
+      "sourceQuote": "This detector can be seen as a specification of the",
+      "sourceLocator": "§2, para after Fig. 1 (ref [19] Rosten & Drummond)",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Chen-Zhang Hessian subpixel refinement S = Ixx·Iyy − Ixy² at surviving vertices only (§5, Eq. 4)",
+      "sourceQuote": "D. Chen and G. Zhang",
+      "sourceLocator": "Laureano ref [4] (WSCG 2005); §5 'Chen et al. [4] propose a new detector specially designed to fit corners of X-shape'",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Rust x_corner_response: alternation test cur > t_hi && prev < t_lo / cur < t_lo && prev > t_hi with prev = ring[(i+n-1)%n]; returns max(dark_energy, light_energy) iff alt == 4; centre-pixel threshold check left to caller",
+      "sourceQuote": "1, I(pi ) > Th & I(pi−1 ) < Tl",
+      "sourceLocator": "Eqs. 1-2, §2",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Compared with Shu: ... the Shu page, which hosts the comparison per the older-paper-hosts rule.",
+      "sourceQuote": "Published online: 27 October 2009",
+      "sourceLocator": "Shu, title page",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "C. Shu, A. Brunton, M. A. Fiala. A topological approach to finding grids in calibration patterns. Machine Vision and Applications, 2009.",
+      "sourceQuote": "Machine Vision and Applications (2010) 21:949–957",
+      "sourceLocator": "Shu, title page",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "G. T. Laureano, M. S. V. de Paiva, A. S. da Silva. Topological Detection of Chessboard Pattern for Camera Calibration. IPCV (WorldComp), 2013.",
+      "sourceQuote": "Gustavo Teodoro Laureano1 , Maria Stela Veludo de Paiva1 and Anderson Soares da Silva2",
+      "sourceLocator": "Title block",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "E. Rosten, T. Drummond. Machine Learning for High-Speed Corner Detection. ECCV, 2006.",
+      "sourceQuote": "pean conference on Computer Vision - Volume Part I, ser.",
+      "sourceLocator": "Laureano ref [19]",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Take I blurred beforehand (the paper's gate = 10 is defined for a previously blurred image).",
+      "sourceQuote": "Considering a previously blurred image, the number of",
+      "sourceLocator": "§2, para after Fig. 1",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "restricting to pixels at distance ≥ r from the border is an implementation convention, not stated in the paper",
+      "sourceQuote": "Considering V = {p1 , p2 , · · · , pn } the neighborhood",
+      "sourceLocator": "§2, para 2",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "If binarization fails, noisy points can be accepted as corners and true corners can be dropped.",
+      "sourceQuote": "rization fails, noisy points can be identified and actual",
+      "sourceLocator": "§3, binarization paragraph",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Delaunay triangulation and corner detection both degrade there [2] (Shu §2.1: corner finding \"is not reliable either\").",
+      "sourceQuote": "ner finding is not reliable either, and therefore these images",
+      "sourceLocator": "Shu §2.1, para after Fig. 3 ('pointed to the calibration pattern at a very small angle')",
+      "sourceId": "shu2009-topological",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c007",
+      "claim": "A true X-junction produces exactly four transitions — two from dark to light and two from light to dark — around a circle centred on it.",
+      "sourceQuote": "The pixel pc is classified as a x-corner if Nalt = 4 and",
+      "sourceLocator": "§2, after Eq. 1",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true,
+      "note": "Correct: on a closed ring, counted transitions must alternate up/down, so N_alt = 4 implies 2 up + 2 down; four sectors of an X-junction produce exactly this."
+    },
+    {
+      "id": "c022",
+      "claim": "Bresenham ring with n = 16 samples at radius r (also sources.notes '16-pixel Bresenham ring (§2, Eq. 1)')",
+      "sourceQuote": "is assumed. The Figure 1 shows the considered area by",
+      "sourceLocator": "§2, Fig. 1 (PDF p. 2)",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true,
+      "note": "The text never states n. Counting the unrolled ring V in Fig. 1 (rendered at 300 dpi) gives 16 cells, consistent with a radius-3 circle and with FAST's 'circle of sixteen pixels' (rosten2006-fast §2.1). Correct, but the sources.notes locator '§2, Eq. 1' is imprecise — the value comes from Fig. 1."
+    },
+    {
+      "id": "c030",
+      "claim": "the coordinate of the unlabelled opposite vertex of a neighbour triangle is the reflection of the already-labelled opposite vertex through the shared edge. Each triangle is visited once.",
+      "sourceQuote": "If vx ∈ e, then vv = [vt",
+      "sourceLocator": "§4, bullet rules (PDF p. 3)",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true,
+      "note": "Check: with T = {(0,0),(1,0),(0,1)} and e = {(0,0),(1,0)} (contains v_x), the rule v_v = [v_t^(x), 2v_t^(y) − v_y^(y)] gives (0,−1), the reflection of v_y = (0,1) across the edge line in grid coordinates; the v_y ∈ e case is symmetric. The paper restricts T_v to a different-colour neighbour and also propagates T_op (pair-wise), which yields O(n/2) per PDF ('where n is the number of triangles in the mesh'); 'visited once' is consistent. Correct as a grid-coordinate reflection."
+    },
+    {
+      "id": "c032",
+      "claim": "the x-corner scan is linear in image area with a fixed n-sample ring",
+      "sourceQuote": "tion of the neighborhood of the pixel is analyzed, the",
+      "sourceLocator": "§2, para on Rosten-Drummond",
+      "sourceId": "laureano2013-topological",
+      "quoteVerified": true,
+      "note": "Per-pixel constant work (n ring samples) over all pixels -> linear in area. Correct."
+    },
+    {
+      "id": "c044",
+      "claim": "relations: alternative_formulation_of geiger-chessboard-detector (medium); caution: 'the X-corner detector is a ring-alternation count rather than a quadrant template, and the topology filter operates on Delaunay triangles directly.'",
+      "sourceQuote": "four filter kernels {A, B, C, D}, which are convolved with",
+      "sourceLocator": "Geiger §III (corner prototypes, Eq. 1; energy-based structure recovery, Fig. 3)",
+      "sourceId": "geiger2012-automatic",
+      "quoteVerified": true,
+      "note": "Both sources address the same problem (chessboard corner detection plus grid-structure recovery) with different formulations: Geiger uses two n×n corner prototypes of four kernels and seed expansion with an energy; Laureano uses ring alternation + Delaunay topology. 'Quadrant template' is a fair paraphrase of the 4-kernel prototypes. Neither paper states the relation (Laureano does not cite Geiger); the 'Less influential in practice than Geiger' clause is editorial and not in any source."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "batch 2, after fixes (targeted re-verification)"
+}

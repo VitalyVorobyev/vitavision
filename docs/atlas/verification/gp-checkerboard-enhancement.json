@@ -1,0 +1,466 @@
+{
+  "slug": "gp-checkerboard-enhancement",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "e90916c12d6a86074169603a3b3d9b83943b1b756dfe6878d9e77c69f011f779",
+  "sources": [
+    {
+      "id": "hillen2023-enhanced",
+      "cacheFile": "docs/papers/.cache/hillen2023-enhanced.txt",
+      "cacheHash": "4fb013c5fdb17739e5bfdeb91e5fa8456c8eb84ac7380efda13d7ba1ab6d153c",
+      "reason": "equation_typo: Eq. (7) as printed (PDF p. 4) omits the inverse: −½[yᵀ[K_{X,X}+σ_ε²I] y + log|K_{X,X}+σ_ε²I|]. It should be (K+σ_ε²I)^{-1} (cf. Rasmussen eq. 2.30). Eq. (4) multiplies by f, not the observations y. The page does not reproduce either typo.; internal_inconsistency: §4.2 text says 'Surprisingly, the Geiger method outperforms the others' on MSI large, but Table 3 (PDF p. 10) shows OpenCV SB 24.21 > Geiger 22.54 for MSI Large CB. Only Geiger + GP (77.64) leads."
+    },
+    {
+      "id": "hillen2023-enhanced",
+      "cacheFile": "docs/papers/.cache/hillen2023-enhanced.pdf",
+      "cacheHash": "e8ed6850497a7654e81ca43904838786c8346f362718a481f19e1678569bd9e7",
+      "reason": "equation_typo: Eq. (7) as printed (PDF p. 4) omits the inverse: −½[yᵀ[K_{X,X}+σ_ε²I] y + log|K_{X,X}+σ_ε²I|]. It should be (K+σ_ε²I)^{-1} (cf. Rasmussen eq. 2.30). Eq. (4) multiplies by f, not the observations y. The page does not reproduce either typo.; internal_inconsistency: §4.2 text says 'Surprisingly, the Geiger method outperforms the others' on MSI large, but Table 3 (PDF p. 10) shows OpenCV SB 24.21 > Geiger 22.54 for MSI Large CB. Only Geiger + GP (77.64) leads."
+    },
+    {
+      "id": "rasmussen2006-gpml",
+      "cacheFile": "docs/papers/.cache/rasmussen2006-gpml.txt",
+      "cacheHash": "f1e2d073dda77dc96412534d726225fa2bc9c1af57a1edbd1ba643469eece5ae"
+    },
+    {
+      "id": "rasmussen2006-gpml",
+      "cacheFile": "docs/papers/.cache/rasmussen2006-gpml.pdf",
+      "cacheHash": "20355ed64b3df27c4477850dd5fcff8bfc25f56dcde043dbd08d1e5d5582db25"
+    },
+    {
+      "id": "geiger2012-automatic",
+      "cacheFile": "docs/papers/.cache/geiger2012-automatic.txt",
+      "cacheHash": "f8fea160596dcabf8346265d26257be935c4934c7dd4d8711583e06ef4c101e2"
+    },
+    {
+      "id": "geiger2012-automatic",
+      "cacheFile": "docs/papers/.cache/geiger2012-automatic.pdf",
+      "cacheHash": "f7a360e85217c16a9cd2def85298ee61515f87768d47dda590180c7f6212ea0e"
+    },
+    {
+      "id": "rufli2008-blurred",
+      "cacheFile": "docs/papers/.cache/rufli2008-blurred.txt",
+      "cacheHash": "76ae0e8a3c18ec877ac4f756c7386994d9c63e27aa9b3819c1e2dd4f54c9b4b6"
+    },
+    {
+      "id": "rufli2008-blurred",
+      "cacheFile": "docs/papers/.cache/rufli2008-blurred.pdf",
+      "cacheHash": "c3bc550e99a53f2b2747fc49179ad5353910b6b5713ef6ffdec68eb2cfb1d1fb"
+    },
+    {
+      "id": "duda2018-accurate",
+      "cacheFile": "docs/papers/.cache/duda2018-accurate.txt",
+      "cacheHash": "1940da37e8c90fae58bf891e24afc33852d1918429dbb446a86a1a08b2962546"
+    },
+    {
+      "id": "duda2018-accurate",
+      "cacheFile": "docs/papers/.cache/duda2018-accurate.pdf",
+      "cacheHash": "5fcb0624f67d4ed802433541c006180f81401524e2ee56861de3708ab2d407b7"
+    },
+    {
+      "id": "fuersattel2016-ocpad",
+      "cacheFile": "docs/papers/.cache/fuersattel2016-ocpad.txt",
+      "cacheHash": "d2973fa12831e572be8fbdc3f77dba744cae5940f57196a64c339b7bf9764659"
+    },
+    {
+      "id": "fuersattel2016-ocpad",
+      "cacheFile": "docs/papers/.cache/fuersattel2016-ocpad.pdf",
+      "cacheHash": "e4f2bed7baf4c468ce4a9ab26d3c0b36c95bc0051be22269e068e3a52588fd07"
+    },
+    {
+      "id": "placht2014-rochade",
+      "cacheFile": "docs/papers/.cache/placht2014-rochade.txt",
+      "cacheHash": "a1bf62904951c87cafa8ea60716e1c087ef6c444ab24783f0e966027f83535ae"
+    },
+    {
+      "id": "placht2014-rochade",
+      "cacheFile": "docs/papers/.cache/placht2014-rochade.pdf",
+      "cacheHash": "e728d43008d9cd5b07e0e0e51c623aee72e20151c7a0d4d5d630de981a5c8b56"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 44,
+    "derived": 2,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "training two Gaussian processes (one per pixel coordinate) on the allocated (boardXY, boardUV) pairs to allocate unassigned detections to grid positions, predict UV for occluded or out-of-frame corners, and apply a global-consistency refinement to every allocated corner",
+      "sourceQuote": "learning a mapping from local board coordinates to image pixel coordinates via a Gaussian process, we can fill in occluded corners, expand the board beyond the image borders, allocate detected corners that do not fit an initial grid, and remove noise on the detected corner locations.",
+      "sourceLocator": "Abstract",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Two independent Gaussian processes — one for u coordinates, one for v coordinates — are trained on the same set of allocated pairs",
+      "sourceQuote": "We implemented two distinct GPs in parallel to perform regression from xy-coordinates to both the u-coordinates and the v-coordinates of detected corners.",
+      "sourceLocator": "§2.2",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "The method does not perform corner detection itself. It wraps any upstream detector that returns a partial grid",
+      "sourceQuote": "which can be performed after standard checkerboard detection.",
+      "sourceLocator": "§1 Introduction",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "the paper benchmarks against Geiger 2012 `libcbdetect` (References: `libcbdetect` — the upstream detector benchmarked in §4)",
+      "sourceQuote": "The Geiger detector we used is a lightly modified version of the implementation in the libcbdetect library",
+      "sourceLocator": "§4 Results",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "k_SE(X, X') = σ_f^2 exp(−||X − X'||^2 / (2 l^2)) (Hillen Eq. 6)",
+      "sourceQuote": "k S E ( x , x ′ ) = σ f 2 exp − x − x ′ 2 2 l 2 , (6)",
+      "sourceLocator": "Eq. (6), §2.1, PDF p. 3",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "The SE kernel implies an infinitely differentiable mapping from board space to pixel space — the prior assumption that the board-to-image transformation is smooth.",
+      "sourceQuote": "It is infinitely differentiable and thus yields smooth functions.",
+      "sourceLocator": "§2.1",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Hyperparameters are selected by maximising the log marginal likelihood of the training data (Hillen Eq. 7) via L-BFGS, which incorporates an automatic complexity penalty that prevents overfitting.",
+      "sourceQuote": "In our experiments, we use L-BFGS, a quasi-Newton method.",
+      "sourceLocator": "§2.1, after Eq. (7), PDF p. 4",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Hyperparameters (σ_f^2, l, σ_ε^2) are selected by maximising the log marginal likelihood",
+      "sourceQuote": "where θ = ({M }, σf2 , σn2 )> is a vector containing all the hyperparameters",
+      "sourceLocator": "Rasmussen §5.1, eq. (5.1)",
+      "sourceId": "rasmussen2006-gpml",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "K_ij = k_SE(X_b,i, X_b,j) (noise-free; the noise term enters below as σ_ε^2 I); posterior mean ū(X_*) = k_*^T (K + σ_ε^2 I)^{-1} u_b",
+      "sourceQuote": "f̄∗ , E[f∗ |X, y, X∗ ] = K(X∗ , X)[K(X, X) + σn2 I]−1 y,",
+      "sourceLocator": "Rasmussen eq. (2.23); Hillen Eq. (4)",
+      "sourceId": "rasmussen2006-gpml",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Posterior covariance cov(u_*) = k(X_*, X_*) − k_*^T (K + σ_ε^2 I)^{-1} k_*, with noise-free K",
+      "sourceQuote": "V ( f * ) = K X * , X * − K X * , X K X , X + σ ϵ 2 I − 1 K X , X * . (5)",
+      "sourceLocator": "Hillen Eq. (5), PDF p. 3; Rasmussen eq. (2.24)",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "The posterior covariance provides a per-corner confidence measure at little additional cost (one extra triangular solve per query, reusing the Cholesky factor); Remarks: 'at little additional cost'",
+      "sourceQuote": "n2 /2 for solving triangular systems in line 3 and (for each test case) in line 5.",
+      "sourceLocator": "Rasmussen Algorithm 2.1 and complexity note",
+      "sourceId": "rasmussen2006-gpml",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Inference requires solving the linear system (K + σ_ε^2 I)^{-1} u_b via Cholesky factorisation — O(n^3) in the number of training points.",
+      "sourceQuote": "The computational complexity is n3 /6 for the Cholesky decomposition in line 2, and",
+      "sourceLocator": "Rasmussen Algorithm 2.1",
+      "sourceId": "rasmussen2006-gpml",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "1. Train two GPs on the current (X_b, u_b) using k_SE and L-BFGS hyperparameter optimisation. 2. For each grid position in the next outward ring `newXY`, predict pixel coordinates from the GP posterior mean.",
+      "sourceQuote": "Expand local grid of corners with n e w X Y Predict n e w U V for given n e w X Y Match n e w U V with existing c o r n e r U V Augment b o a r d X Y , b o a r d U V",
+      "sourceLocator": "Algorithm 1, PDF p. 5",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "3. Match each prediction to the nearest unallocated detected corner within a distance threshold (a fraction of the mean inter-corner spacing).",
+      "sourceQuote": "If no corner can be found within a reasonable distance, which is a fraction of the distance between the checkerboard corners, then this prediction is dropped.",
+      "sourceLocator": "§2.2, PDF p. 5",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "4. Augment (X_b, u_b) with matched pairs (detected UV, not predicted); drop unmatched predictions.",
+      "sourceQuote": "Its xy-coordinates are the input of the GP and its uv-coordinates are the detected values (not the predicted ones).",
+      "sourceLocator": "§2.2, PDF p. 5",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "5. Repeat steps 1–4 until every detected corner is allocated, no predicted UV falls inside the image, or maxNrOfIterations (default 10) is reached. If an iteration allocates no corner, expand by two rows or columns instead of one to bridge large gaps. Detections still unallocated when the loop ends are classified as false positives.",
+      "sourceQuote": "We keep iterating these steps until a maximum number of steps have been reached, no new points are within the image, or no more corners are without corresponding xy-coordinates (all corners are accounted for).",
+      "sourceLocator": "§2.2 and Algorithm 1, PDF p. 5",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "maxNrOfIterations default 10",
+      "sourceQuote": "maxNrOfIterations = 10",
+      "sourceLocator": "Algorithm 1, PDF p. 5",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "6. Retrain both GPs on the full allocated set. 7. For every grid position with no detected corner (occluded or outside the image), predict UV from the retrained GP posterior mean.",
+      "sourceQuote": "This enables us to fill in occluded corners and even corners that are outside the borders of the image.",
+      "sourceLocator": "§2.3",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "8. For every allocated corner, replace its position with the GP posterior mean evaluated at its board coordinate.",
+      "sourceQuote": "Second, we re-predict the uv-coordinates for all detected corners.",
+      "sourceLocator": "§2.3",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Section references: Stage 1 = §2.2, Algorithm 1; Stage 2 = §2.3; Stage 3 unwarping = §5",
+      "sourceQuote": "This allows us to unwarp and frontalise the image.",
+      "sourceLocator": "§5 Discussion",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Detections that no prediction claims by the end of iteration are classified as false positives",
+      "sourceQuote": "Corners not close to a predicted corner are deemed false positives or outliers.",
+      "sourceLocator": "§2.2",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "every corner's refined position is influenced by every other corner via the SE kernel, because the posterior mean is a function of all training observations jointly; differs from per-corner local refinement (Hessian saddle, cone-quadratic)",
+      "sourceQuote": "a GP will adjust the coordinates for a single corner based on the coordinates of all other corners.",
+      "sourceLocator": "§5 Discussion",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Querying the retrained GP on a dense regular newXY grid produces an unwarped frontal view of the board at no additional training cost ... available from any trained PyCBD model",
+      "sourceQuote": "We simply predict the corresponding pixel uv-coordinate for a dense grid of xy-coordinates.",
+      "sourceLocator": "§5 Discussion; Figure 6",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "The PyCBD library (`pip install pycbd`, github.com/InViLabUAntwerp/PyCBD) provides the modular post-processor",
+      "sourceQuote": "distributed through a PyPi package under the name PyCBD",
+      "sourceLocator": "Data Availability Statement",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "the GP enhancement step accepts any partial grid `(boardXY, boardUV)` plus an unallocated-corners list `cornersUV`",
+      "sourceQuote": "Our algorithm takes as input a partially detected checkerboard, which has two sets of coordinates for each corner: a set of image coordinates (boardUV) and a set of local grid coordinates (boardXY), and the image coordinates of the unassigned detected corners (cornersUV)",
+      "sourceLocator": "§2.2, PDF p. 4",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Code: kernel = ConstantKernel() * RBF() + WhiteKernel(); GaussianProcessRegressor(kernel=kernel, normalize_y=True); comment '# u_pred: posterior mean (Hillen Eq. 4)'",
+      "sourceQuote": "k S E ( x , x ′ ) = σ f 2 exp − x − x ′ 2 2 l 2 , (6)",
+      "sourceLocator": "Eq. (6)",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Key tunable: the distance-threshold fraction for the matching step (lower → fewer false matches; higher → more recovered corners)",
+      "sourceQuote": "If the value is too large, this might result in more false positives being accepted or corners being attributed to the wrong position in the grid.",
+      "sourceLocator": "§2.2, PDF p. 5",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Key tunables: a lower bound on the RBF length scale and an upper bound on the noise variance (on very small boards, e.g. a slightly warped 3×3, the fit can explain the corners as pure noise); Remarks Small-board: 'On very small boards (the paper's example is a slightly warped 3×3), the fit can explain the corners as pure noise. Mitigate with a lower limit on the length scales and an upper limit on the noise variance.'",
+      "sourceQuote": "the corners could be explained by considering their coordinates as pure noise",
+      "sourceLocator": "§5 Discussion",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "for very large boards, sparse GP approximations reduce cost to O(nm^2) where m is the number of inducing points (Rasmussen 2006 Ch. 8); frontmatter notes: 'sparse-GP extension (Rasmussen Ch. 8) is a possible reduction.'",
+      "sourceQuote": "complexity of O(m2 n) when using a subset of size m.",
+      "sourceLocator": "Rasmussen Ch. 8 (§8.3; table of SR/PP O(m2 n))",
+      "sourceId": "rasmussen2006-gpml",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Strong fisheye or heavy warping produces high local curvature in this mapping; the SE posterior mean over-smooths corner positions in those regimes",
+      "sourceQuote": "one could overly smooth out the corners in cases of heavily warped checkerboards or images from fisheye lenses.",
+      "sourceLocator": "§5 Discussion",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Non-stationary kernels or deep GPs are deferred as future work in the paper.",
+      "sourceQuote": "This could be addressed with more complex kernels or even deep Gaussian processes that will be investigated in future work.",
+      "sourceLocator": "§5 Discussion",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "The enhancement requires at least a minimal connected board fragment as training data. If the upstream detector finds nothing, the enhancement cannot run.",
+      "sourceQuote": "Our algorithm takes as input a partially detected checkerboard, which has two sets of coordinates for each corner: a set of image coordinates (boardUV) and a set of local grid coordinates (boardXY), and the image coordinates of the unassigned detected corners (cornersUV)",
+      "sourceLocator": "§2.2",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Geiger breaks down at lower levels of blur and shot noise than OpenCV on synthetic images",
+      "sourceQuote": "fails to detect corners under a lower degree of blurring and shot noise compared to the OpenCV detectors",
+      "sourceLocator": "§4.1, Figure 4a,b",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "OCPAD (Fürsattel 2016) recovers partial boards by subgraph isomorphism on the detected corner graph — a combinatorial approach that requires no training.",
+      "sourceQuote": "matching to find the largest common subgraph between the",
+      "sourceLocator": "OCPAD §1 Introduction",
+      "sourceId": "fuersattel2016-ocpad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "GP enhancement ... extends naturally beyond the image border and provides global smoothing",
+      "sourceQuote": "expand the board beyond the image borders",
+      "sourceLocator": "Abstract",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "relations: compared_with ocpad, confidence high; notes 'Complementary to OCPAD (subgraph isomorphism)'; Remarks: 'The two approaches address complementary failure modes.'",
+      "sourceQuote": "While some detectors are able to handle partially occluded checkerboards, they fail when a large occlusion completely divides the checkerboard.",
+      "sourceLocator": "§1 Introduction (preceding the paragraph that names OCPAD as an occlusion-capable detector)",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Confidence by construction. The GP posterior variance provides a per-corner confidence estimate at little additional cost. Not exploited downstream in the paper's pipeline.",
+      "sourceQuote": "we are working with the mean of the posterior distribution of the Gaussian processes",
+      "sourceLocator": "§5 Discussion",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Reference 1: M. Hillen, I. De Boi, T. De Kerf, S. Sels, E. Cardenas De La Hoz, J. Gladines, G. Steenackers, R. Penne, S. Vanlanduit. Enhanced Checkerboard Detection Using Gaussian Processes. MDPI Mathematics 11(22):4568, 2023. doi:10.3390/math11224568",
+      "sourceQuote": "Hillen, M.; De Boi, I.; De Kerf, T.; Sels, S.; Cardenas De La Hoz, E.; Gladines, J.; Steenackers, G.; Penne, R.; Vanlanduit, S. Enhanced Checkerboard Detection Using Gaussian Processes. Mathematics 2023 , 11 , 4568. https://doi.org/10.3390/math11224568",
+      "sourceLocator": "Share and Cite block",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Reference 2: Rasmussen & Williams, GPML, MIT Press 2006 (Ch. 2 — GP regression posterior; Ch. 5 — log marginal likelihood for hyperparameter selection)",
+      "sourceQuote": "5 Model Selection and Adaptation of Hyperparameters",
+      "sourceLocator": "Rasmussen table of contents",
+      "sourceId": "rasmussen2006-gpml",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Reference 3: A. Geiger, F. Moosmann, Ö. Car, B. Schuster. Automatic Camera and Range Sensor Calibration Using a Single Shot. IEEE ICRA, 2012.",
+      "sourceQuote": "Geiger, A.; Moosmann, F.; Car, O.; Schuster, B. Automatic camera and range sensor calibration using a single shot. In Proceedings of the 2012 IEEE International Conference on Robotics and Automation",
+      "sourceLocator": "Hillen reference [13]",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Reference 4: P. Fürsattel, S. Dotenco, S. Placht, M. Balda, A. Maier, C. Riess. OCPAD — Occluded Checkerboard Pattern Detector. WACV 2016.",
+      "sourceQuote": "Fuersattel, P.; Dotenco, S.; Placht, S.; Balda, M.; Maier, A.; Riess, C. OCPAD—Occluded checkerboard pattern detector. In Proceedings of the 2016 IEEE Winter Conference on Applications of Computer Vision (WACV)",
+      "sourceLocator": "Hillen reference [18]",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "the data are normalised to zero mean first, so the prior-mean term is dropped",
+      "sourceQuote": "We can always normalise the data to zero mean",
+      "sourceLocator": "§2.1",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "On distorted synthetic images this smoothing only slightly reduces Geiger's corner error and does not make it better than OpenCV's sub-pixel corners.",
+      "sourceQuote": "The GP corner refinement is able to slightly improve this result, but not enough for it to be better than the OpenCV methods",
+      "sourceLocator": "§4.1, Table 1",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Board direction is ambiguous out of frame. Extrapolating rows and columns outside the image does not determine which direction the board extends; the paper says fiducials are needed to decide this and leaves it to future work.",
+      "sourceQuote": "the addition of fiducials becomes necessary to decide to expand the board in the image to the left, right, up, or downward directions.",
+      "sourceLocator": "§5 Discussion",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c030",
+      "claim": "For boards ≤ 15×10 (n ≤ 150), this is fast",
+      "sourceQuote": "(e.g. n > 10, 000) both storing the Gram matrix and solving the associated",
+      "sourceLocator": "Rasmussen Ch. 8 intro",
+      "sourceId": "rasmussen2006-gpml",
+      "quoteVerified": true,
+      "note": "15×10 = 150 is correct. n = 150 is two orders of magnitude below the n > 10,000 regime that Rasmussen calls prohibitive, so 'fast' is a reasonable inference. Hillen gives no timings."
+    },
+    {
+      "id": "c038",
+      "claim": "On raw thermal IR and large multispectral boards Geiger detects more than OpenCV, and across all IR and multispectral sets Geiger + GP detects the most, tied with OpenCV on inverted IR (Table 3).",
+      "sourceQuote": "Geiger 67.25 84.61 22.54 13.43 Geiger + GP 95.77 96.15 77.64 88.8",
+      "sourceLocator": "Table 3, PDF p. 10",
+      "sourceId": "hillen2023-enhanced",
+      "quoteVerified": true,
+      "note": "Check against Table 3 (OpenCV row: 12.65, 96.15, 14.23, 58.4). Geiger > OpenCV on IR (67.25 > 12.65) and MSI large (22.54 > 14.23): correct against plain OpenCV. Geiger + GP is highest on IR (95.77), MSI large (77.64) and MSI small (88.8), and ties OpenCV on inverted IR (96.15 = 96.15). All correct, tie now stated."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "batch 2, after fixes (targeted re-verification)"
+}

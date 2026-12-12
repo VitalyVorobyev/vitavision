@@ -1,0 +1,488 @@
+{
+  "slug": "sturm-plane-based-calibration",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "afcf7db6bcb7f953b25b980fc98f64ddb9b9f254e7c58b7c6de0655161e7aa07",
+  "sources": [
+    {
+      "id": "sturm2003-plane-based",
+      "cacheFile": "docs/papers/.cache/sturm2003-plane-based.txt",
+      "cacheHash": "16c3570182c43d12877615e2c000aade1010107688b5d138b94a4d423413f68e"
+    },
+    {
+      "id": "sturm2003-plane-based",
+      "cacheFile": "docs/papers/.cache/sturm2003-plane-based.pdf",
+      "cacheHash": "8438bd5abeab4bce6c6248347af6131979e4eb1a5defb536ea03abb37d0ad548"
+    },
+    {
+      "id": "zhang2000-flexible",
+      "cacheFile": "docs/papers/.cache/zhang2000-flexible.txt",
+      "cacheHash": "35ee089e8ae8ddf1c1fbec3a8a68d1984e58c4ec7e7e683c65b24567a6fc5b2d",
+      "reason": "source_version_mismatch: Cache is Microsoft Research Technical Report MSR-TR-98-71 (December 2, 1998; updated Dec 14 1998, Mar 25 1999, Aug 10 2002, Aug 13 2008); index cites IEEE TPAMI 2000 (doi 10.1109/34.888718). No ICCV 1999 or TPAMI text/metadata in cache."
+    },
+    {
+      "id": "zhang2000-flexible",
+      "cacheFile": "docs/papers/.cache/zhang2000-flexible.pdf",
+      "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba",
+      "reason": "source_version_mismatch: Cache is Microsoft Research Technical Report MSR-TR-98-71 (December 2, 1998; updated Dec 14 1998, Mar 25 1999, Aug 10 2002, Aug 13 2008); index cites IEEE TPAMI 2000 (doi 10.1109/34.888718). No ICCV 1999 or TPAMI text/metadata in cache."
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 41,
+    "derived": 11,
+    "mismatch": 0,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Recover camera intrinsics from one or more views of one or more planar targets",
+      "sourceQuote": "can deal with arbitrary numbers of views and calibra",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "the concurrent CVPR 1999 derivation of plane-based calibration",
+      "sourceQuote": "Jun 1999, Fort Collins",
+      "sourceLocator": "HAL cover page (CVPR '99, Jun 1999, Fort Collins, pp.432-437)",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Concurrent with Zhang (technical report dated December 2, 1998; Sturm-Maybank: CVPR, June 1999).",
+      "sourceQuote": "December 2, 1998",
+      "sourceLocator": "Zhang cache title page (MSR-TR-98-71); Sturm-Maybank HAL cover 'Jun 1999, Fort Collins'",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Same two IAC linear constraints per homography (Eq. 4 in Sturm-Maybank, Eqs. 3-4 in Zhang).",
+      "sourceQuote": "These are the two basic constraints on the intrinsic parameters, given one homography.",
+      "sourceLocator": "Zhang §2.3, Eqs. (3)-(4); Sturm-Maybank §3 Eq. (4)",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "exhaustive singularity catalogue for one- and two-plane setups (Tables 1 and 2)",
+      "sourceQuote": "For the basic cases of one or two planes, we gave an exhaustive list of singularities.",
+      "sourceLocator": "§8 Conclusion; Tables 1-2",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "variable-intrinsics extension for zooming cameras (§4.2 — additional columns in the design matrix per zoom position)",
+      "sourceQuote": "The corresponding coefficients of the calibration equations have to be placed in additional columns of A.",
+      "sourceLocator": "§4.2",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "prior-knowledge incorporation as linear constraints (§4.1)",
+      "sourceQuote": "allows us via equation (5) to eliminate one of the unknowns",
+      "sourceLocator": "§4.1",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "column rescaling of A \"proved to be crucial\" for reliable IAC recovery",
+      "sourceQuote": "this rescaling proved to be crucial to obtain reliable results",
+      "sourceLocator": "§4.3 Conditioning",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "row rescaling explicitly avoided (§4.3) because near-zero rows magnify noise",
+      "sourceQuote": "Rescaling these rows will hugely magnify noise and lead to unreliable results.",
+      "sourceLocator": "§4.3 Conditioning",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "paper_id \"2003\" is an index artefact — paper is CVPR 1999; References 1: IEEE CVPR 1999, pp. 432–437, DOI 10.1109/CVPR.1999.786974",
+      "sourceQuote": "pp.432-437",
+      "sourceLocator": "HAL cover page",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Given n >= 2 plane-to-image homographies (n = 1 only with the principal point known) ... from views of one or more planar calibration targets whose metric structure is known (up to scale), recover K",
+      "sourceQuote": "With two views of a single plane, or one",
+      "sourceLocator": "§4.3 Minimal Cases; §2 (metric structure)",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "skew s = 0",
+      "sourceQuote": "we ignore it in the following",
+      "sourceLocator": "§2 Camera Model",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "both papers derive the same two linear IAC constraints per homography from the orthonormality of the rotation columns",
+      "sourceQuote": "Using the knowledge that r1 and r2 are orthonormal, we have",
+      "sourceLocator": "Zhang §2.3",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "H ~ K R [e1 e2 | -t] (Eq. 2 of the paper: Eq. 1, P ~ K R (I3 | -t), with the third column of I3 dropped), i.e. H ~ K [r1 r2 -Rt]",
+      "sourceQuote": "the homography can be derived from the projection matrix P by dropping the third",
+      "sourceLocator": "§2 Eq. (2), PDF p.2",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "image of the absolute conic omega = K^-T K^-1",
+      "sourceQuote": "Calibration will be performed via the determination of the image of the Absolute Conic (IAC)",
+      "sourceLocator": "§3, PDF p.2",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "h1^T omega h1 - h2^T omega h2 = 0, h1^T omega h2 = 0 (Eq. 4), where h_i is the i-th column of H",
+      "sourceQuote": "where hi is the ith column of H. These are our basic calibration equations.",
+      "sourceLocator": "§3 Eq. (4), PDF p.2-3",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "encoded as the 5-vector x = [omega11, omega22, omega13, omega23, omega33]^T",
+      "sourceQuote": "!11 ; !22 ; !13 ; !23 ; !33",
+      "sourceLocator": "§3, after Eq. (4), PDF p.3",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "alpha^2 = omega22/omega11, u0 = -omega13/omega11, v0 = -omega23/omega22, f^2 = (omega11 omega22 omega33 - omega22 omega13^2 - omega11 omega23^2)/(omega11 omega22^2) (Eq. 5)",
+      "sourceQuote": "f2   =   !11 !22 !33     !22 !13",
+      "sourceLocator": "§3 Eq. (5), PDF p.3",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "each new view introduces additional unknowns (omega33, or omega33, omega13, omega23) that are added as new columns to the design matrix A (§4.2)",
+      "sourceQuote": "If only the focal length is assumed to have changed, a new unknown !33 is needed.",
+      "sourceLocator": "§4.2",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "The aspect ratio alpha is assumed constant across views (the paper explicitly excludes independently varying aspect ratios)",
+      "sourceQuote": "the aspect ratio to be constant for a given camera",
+      "sourceLocator": "§4.2",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Column-rescale A so each column has unit norm. This step \"proved to be crucial\" (§4.3).",
+      "sourceQuote": "Columns are rescaled such as to have equal norms.",
+      "sourceLocator": "§4.3 Conditioning",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Extract K from omega via Eq. 5 (or equivalent Cholesky decomposition).",
+      "sourceQuote": "using Cholesky decomposition [5]",
+      "sourceLocator": "§2 Calibration and Absolute Conic",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Recover per-view extrinsics from each H_i as in Zhang's algorithm: r1, r2 from K^-1 h1, K^-1 h2; r3 = r1 x r2; project to SO(3) if needed.",
+      "sourceQuote": "does not in general satisfy the properties of a rotation matrix",
+      "sourceLocator": "Zhang §3.1 and Appendix C",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Plane parallel to the image plane — only alpha estimable (Table 1).",
+      "sourceQuote": "A general observation is that a plane parallel to the image plane, allows to estimate the aspect ratio, but no other",
+      "sourceLocator": "§5; Table 1 (PDF p.5)",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Plane perpendicular to the image plane (u0, v0 known) — alpha never estimable; only alpha f (plane parallel to the u axis) or f (parallel to the v axis), otherwise nothing.",
+      "sourceQuote": "Perpend. to image pl.",
+      "sourceLocator": "Table 1, prior u0, v0 block (PDF p.5)",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Two planes related by reflection (vanishing lines mutually reflected across both image axes) — full singularity. No intrinsic parameter is estimable.",
+      "sourceQuote": "General case of planes satisfying reflection constraint (see caption)",
+      "sourceLocator": "Table 2, no-prior block (PDF p.5); caption",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Vanishing lines intersecting at (u0, v) or (u, v0) — only u0 (resp. v0) estimable; alpha, f and the other coordinate are not (Table 2).",
+      "sourceQuote": "the principal pt. i.e. at a point (u0 ; v; 1)",
+      "sourceLocator": "Table 2, no-prior block (PDF p.5)",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Tables 1 and 2 of the paper enumerate every plane-orientation configuration that renders one or more intrinsic parameters unrecoverable.",
+      "sourceQuote": "All singularities for one- and two-plane calibration and for different levels of prior knowledge are described in tables",
+      "sourceLocator": "§5",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Each plane has circular points I = [1, i, 0]^T, J = [1, -i, 0]^T; H maps these to h1 +/- i h2 in the image.",
+      "sourceQuote": "A(r1 ± ir2 ) = h1 ± ih2",
+      "sourceLocator": "Zhang §2.4",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "The IAC omega is the locus of all such circular-point images ... each non-parallel new plane adds a new pair of circular-point images and two independent constraints.",
+      "sourceQuote": "contains the projections of the circular points of the calibration planes",
+      "sourceLocator": "§5",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Singularities arise when a degenerate conic (the pair of vanishing lines) also satisfies the constraints — e.g. parallel planes, or vanishing lines satisfying the reflection constraint (§5).",
+      "sourceQuote": "Since the calibration equations are linear, singularities imply the existence of a linear family of solutions for the IAC",
+      "sourceLocator": "§5",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "No distortion model. The linear algorithm is pinhole-only; §4.3 recommends including distortion parameters in the subsequent non-linear optimisation for higher accuracy.",
+      "sourceQuote": "For higher accuracy, estimation of optical distortion parameters should be in-",
+      "sourceLocator": "§4.3 Comments",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "follow with Zhang's full-pipeline LM refinement using two-term radial (k1, k2) — Sturm-Maybank's IAC vector serves as the linear initialisation",
+      "sourceQuote": "is solved with the Levenberg-Marquardt Algorithm as implemented in Minpack [18].",
+      "sourceLocator": "Zhang §3.3 (first two terms of radial distortion; Eq. 14)",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Column rescaling is described in the paper as crucial for reliable results (§4.3); the paper gives no further reason. Row rescaling, by contrast, would hugely magnify noise in rows with coefficients close to zero — the paper explicitly warns against it (§4.3).",
+      "sourceQuote": "Rescaling these rows will hugely magnify noise and lead to unreliable results.",
+      "sourceLocator": "§4.3 Conditioning",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Variable intrinsics is the main generalisation.",
+      "sourceQuote": "Second, and more importantly, we show how the scheme can be applied for",
+      "sourceLocator": "§4 intro",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Sturm-Maybank §4.2 accommodates a zooming camera by treating f (or f, u0, v0) as per-view unknowns.",
+      "sourceQuote": "we consider two modes of variation: only f varies or f; u0 and v0 vary together",
+      "sourceLocator": "§4.2",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Table 4 of the paper reports focal lengths within 1% of a standard 3D-grid calibration across 5 zoom positions with 3 planes per position.",
+      "sourceQuote": "The deviation increases with the focal length but stays below  1%",
+      "sourceLocator": "§6.2, Table 4 (PDF p.7)",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "[Zhang page] hosts the comparison (older-paper rule: Zhang's technical report is dated December 2, 1998; Sturm-Maybank appeared at CVPR, June 1999)",
+      "sourceQuote": "December 2, 1998",
+      "sourceLocator": "Zhang cache title page; Sturm-Maybank HAL cover 'Jun 1999'",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Zhang covers the end-to-end calibration pipeline with distortion and LM refinement; Sturm-Maybank focuses on the linear IAC step plus singularity analysis and variable intrinsics",
+      "sourceQuote": "The proposed procedure consists of a closed-form solution, followed by a",
+      "sourceLocator": "Zhang Abstract",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "O. D. Faugeras. Stratification of three-dimensional vision ... JOSA A 12(3):465–484, 1995. (IAC as the link between projective and metric reconstruction.)",
+      "sourceQuote": "Society of America A, 12, pp. 465-484, 1995.",
+      "sourceLocator": "Sturm-Maybank reference [2]; §2",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "R. K. Lenz, R. Y. Tsai ... IEEE TPAMI 10(5):713–720, 1988. (Earlier planar calibration work cited as antecedent.)",
+      "sourceQuote": "PAMI, 10 (5), pp. 713-720, 1988",
+      "sourceLocator": "Sturm-Maybank reference [7]; §1",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c017",
+      "claim": "With skew fixed to zero, omega has 5 unknown entries (4 degrees of freedom, since it is defined up to scale)",
+      "sourceQuote": "we consider pixels to be rectangular, and thus the IAC has the following form",
+      "sourceLocator": "§3 Eq. (3)",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true,
+      "note": "Fixed. Eq. (3) has 5 nonzero distinct entries with omega11 normalised to 1 'after appropriate scaling'; 5 homogeneous unknowns = 4 DOF (tau, f, u0, v0). Correct."
+    },
+    {
+      "id": "c019",
+      "claim": "Stacking n homographies yields a 2n x 5 design matrix A; the IAC vector is the smallest right singular vector of A.",
+      "sourceQuote": "Each view of a calibration object provides two calibration equations.",
+      "sourceLocator": "§4.3 Minimal Cases; §4.3 step 4",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true,
+      "note": "2 rows per homography and 5 columns gives 2n x 5: correct. The source only says 'Solve the equation system to least squares by any standard method'; the smallest right singular vector is the standard unit-norm least-squares solution of Ax = 0, so the statement is a correct specialisation (see c033 for the code's thin-SVD defect when 2n < 5)."
+    },
+    {
+      "id": "c023",
+      "claim": "With n zoom positions, p planes per position and 3 new unknowns per position, A is 2pn x (2 + 3n); by counting, p >= 2 non-singular planes per position suffice (the paper's experiment used p = 3).",
+      "sourceQuote": "For the second experiment, we took images at 5 different zoom positions.",
+      "sourceLocator": "§6.2 (5 x 3 planes, PDF p.7); §4.2",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true,
+      "note": "Fixed. Rows 2 per homography -> 2pn; columns: shared omega11, omega22 plus omega13, omega23, omega33 per position -> 2 + 3n. Homogeneous solve needs rank 1 + 3n, so 2pn >= 3n + 1, satisfied by p = 2 for every n >= 1 (n = 1: 4 x 5). Experiment: '5 x 3 planes' (PDF p.6-7), per-position focal length and principal point. Correct."
+    },
+    {
+      "id": "c024",
+      "claim": "Eliminate each known unknown by substitution: known u0 -> a1 <- a1 - u0 a3, remove omega13; known v0 -> a2 <- a2 - v0 a4 (omega23 = -v0 omega22); known alpha -> a1 <- a1 + alpha^2 a2, remove omega22. When alpha and v0 are both known, fold v0 first, then substitute alpha.",
+      "sourceQuote": "leading to the reduced linear equation system:",
+      "sourceLocator": "§4.1, PDF p.3; Eq. (5)",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true,
+      "note": "Fixed (round 2). Known tau reproduces the source reduced system omega11(a1 + tau^2 a2); u0, v0 follow from Eq. (5) (omega13 = -u0 omega11, omega23 = -v0 omega22; source: dealt with similarly). Listed order u0, v0, alpha composes correctly: with all priors, omega22 = alpha^2 omega11 and omega23 = -v0 alpha^2 omega11 give a1 - u0 a3 + alpha^2 (a2 - v0 a4)."
+    },
+    {
+      "id": "c028",
+      "claim": "As an implementation safeguard (not stated in the paper), normalise the sign of x so that omega11 > 0 (the SVD null vector has arbitrary sign), then verify omega is positive-definite — indefinite omega indicates a degenerate or badly conditioned configuration.",
+      "sourceQuote": "Calibration will be performed via the determination of the image of the Absolute Conic (IAC)",
+      "sourceLocator": "§3 (omega ~ K^-T K^-1, PDF p.2)",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true,
+      "note": "Fixed (round 2). Correctly labelled as not in the paper. omega ~ K^-T K^-1 = M^T M with M invertible is positive-definite up to the scale sign; after fixing omega11 > 0 a valid IAC must be positive-definite. Correct."
+    },
+    {
+      "id": "c030",
+      "claim": "omega_row returns [hi0 hj0, hi1 hj1, hi0 hj2 + hi2 hj0, hi1 hj2 + hi2 hj1, hi2 hj2] as h_i^T omega h_j linear in x",
+      "sourceQuote": "hT1 ! h2 = 0",
+      "sourceLocator": "§3 Eq. (4) and unknown vector x",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true,
+      "note": "Expanding h_i^T omega h_j for symmetric omega with omega12 = 0: omega11 hi0 hj0 + omega22 hi1 hj1 + omega13 (hi0 hj2 + hi2 hj0) + omega23 (hi1 hj2 + hi2 hj1) + omega33 hi2 hj2. Coefficients match the code."
+    },
+    {
+      "id": "c031",
+      "claim": "a[(2i,k)] = r11[k] - r22[k]; a[(2i+1,k)] = r12[k]; 'Even rows of A are the first constraint of Eq. 4, odd rows the second.'",
+      "sourceQuote": "hT1 ! h2 = 0",
+      "sourceLocator": "§3 Eq. (4)",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true,
+      "note": "Row 2i = h1^T w h1 - h2^T w h2, row 2i+1 = h1^T w h2, matching Eq. (4) order with 0-based indexing. Correct."
+    },
+    {
+      "id": "c032",
+      "claim": "Column rescaling stores per-column scales; returns [x[0]/scales[0], ..., x[4]/scales[4]] 'scaled back by the inverse column scales (§4.3)'; Algorithm step 4: 'then scale it back by the inverse column scales of step 3 (§4.3) to obtain x'.",
+      "sourceQuote": "coefficients of the solution vector of the modified equation system have to be scaled accordingly to obtain the solution of",
+      "sourceLocator": "§4.3 Conditioning",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true,
+      "note": "Fixed and correct. Rescaled matrix A' = A D^-1 (D = diag(s_k)); A' y = 0 implies A (D^-1 y) = 0, so x = D^-1 y, x_k = y_k / s_k — division, as coded. Matches §4.3's requirement that the solution of the modified system be scaled accordingly. Zero-norm columns keep scale 1 (harmless). Sign of y is arbitrary; Eq. 5 is sign-invariant (each ratio is homogeneous of degree 0)."
+    },
+    {
+      "id": "c033",
+      "claim": "Pad to at least 5 rows so the thin SVD below returns a full 5x5 V^T: DMatrix::zeros((2 * hs.len()).max(5), 5); x = vt.row(vt.nrows() - 1); doc comment: Requires n >= 2 homographies; does not implement the prior-knowledge columns (step 2). The returned sign is arbitrary.",
+      "sourceQuote": "With two views of a single plane, or one",
+      "sourceLocator": "§4.3 Minimal Cases",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true,
+      "note": "Padding with zero rows leaves the null space and A^T A unchanged; V^T is 5x5 and its last row (descending-sorted nalgebra SVD) is the null vector for n >= 2 non-singular homographies. Doc comment now states the n >= 2 / no-priors / arbitrary-sign limits correctly (n = 1 would give a 3-D null space). Correct."
+    },
+    {
+      "id": "c035",
+      "claim": "The homography degenerates to an affinity; no focal-length information.",
+      "sourceQuote": "the homography can be derived from the projection matrix P by dropping the third",
+      "sourceLocator": "§2 Eq. (2)",
+      "sourceId": "sturm2003-plane-based",
+      "quoteVerified": true,
+      "note": "Fixed. Fronto-parallel plane: R is a rotation about the optical axis, so H ~ K[r1 r2 -Rt] has last row (0, 0, *) — an affinity. 'No focal-length information' agrees with Table 1 (tau f, f '-')."
+    },
+    {
+      "id": "c048",
+      "claim": "Zhang assumes constant intrinsics across views",
+      "sourceQuote": "If n images of the model plane are observed, by stacking n such equations as (8) we have",
+      "sourceLocator": "Zhang §3.1 Eq. (9)",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true,
+      "note": "Zhang stacks all images into one Vb = 0 with a single b = A^-T A^-1, which implies constant intrinsics. Correct inference."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c054",
+      "claim": "Z. Zhang. A Flexible New Technique for Camera Calibration. IEEE TPAMI 22(11):1330–1334, 2000.",
+      "location": "References 2",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "The cached zhang2000-flexible is MSR-TR-98-71 (Dec 1998, last updated 2008); the TPAMI volume/issue/pages are not in the cache. Judged against what the cache contains.",
+      "proposedFix": "None needed if the index metadata is trusted; otherwise register/cache the TPAMI version.",
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "batch 2, after fixes (targeted re-verification)"
+}

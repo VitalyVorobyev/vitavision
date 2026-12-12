@@ -1,0 +1,621 @@
+{
+  "slug": "ccs-camera-calibration",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "79fe9a99afcf2f69813902a364c812c00345ae7de5521eca6be7d30257a961b7",
+  "sources": [
+    {
+      "id": "zhang2022-learning-based",
+      "cacheFile": "docs/papers/.cache/zhang2022-learning-based.txt",
+      "cacheHash": "f4fe39841ebd4d4441629c4f011be8e6b032a821c98995d062668825e1263d04",
+      "reason": "source_version_mismatch: Cache (.txt and .html) is arXiv 2202.00158v3 (29 Apr 2023) titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'; the index cites the RA-L 2022 version with a different title. All claims judged against the arXiv v3 content."
+    },
+    {
+      "id": "zhang2022-learning-based",
+      "cacheFile": "docs/papers/.cache/zhang2022-learning-based.html",
+      "cacheHash": "02ade306cb75cb3cbe9268e448fccacedbaa147a45089affc0edf38c313588db",
+      "reason": "source_version_mismatch: Cache (.txt and .html) is arXiv 2202.00158v3 (29 Apr 2023) titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'; the index cites the RA-L 2022 version with a different title. All claims judged against the arXiv v3 content."
+    },
+    {
+      "id": "zhang2022-learning-based",
+      "cacheFile": "docs/papers/.cache/zhang2022-learning-based.pdf",
+      "cacheHash": "8c65cd0aae1005e34500d0bfaa8ebf0031214357ccac6f6c959217bcf44ef0a5",
+      "reason": "source_version_mismatch: Cache (.txt and .html) is arXiv 2202.00158v3 (29 Apr 2023) titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'; the index cites the RA-L 2022 version with a different title. All claims judged against the arXiv v3 content."
+    },
+    {
+      "id": "zhang2000-flexible",
+      "cacheFile": "docs/papers/.cache/zhang2000-flexible.txt",
+      "cacheHash": "35ee089e8ae8ddf1c1fbec3a8a68d1984e58c4ec7e7e683c65b24567a6fc5b2d"
+    },
+    {
+      "id": "zhang2000-flexible",
+      "cacheFile": "docs/papers/.cache/zhang2000-flexible.pdf",
+      "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba"
+    },
+    {
+      "id": "donne2016-mate",
+      "cacheFile": null,
+      "cacheHash": null,
+      "reason": "no cache file present (expected docs/papers/.cache/donne2016-mate.txt, docs/papers/.cache/donne2016-mate.pdf); cache_missing: No .txt/.pdf cached; MATE claims checked via chen2023-ccdn and the primary's §II."
+    },
+    {
+      "id": "chen2023-ccdn",
+      "cacheFile": "docs/papers/.cache/chen2023-ccdn.txt",
+      "cacheHash": "be67ad776053ec1d9d24eb1a9c3f65491cd028f1cfffc281973970e4f4d5c0bb"
+    },
+    {
+      "id": "chen2023-ccdn",
+      "cacheFile": "docs/papers/.cache/chen2023-ccdn.html",
+      "cacheHash": "840eec2e06a29fe827f9d161da6d986805185942e18bd92d99d6b4948e21126c"
+    },
+    {
+      "id": "chen2023-ccdn",
+      "cacheFile": "docs/papers/.cache/chen2023-ccdn.pdf",
+      "cacheHash": "c8e6ec92afc229cac2f925b2e0b3695f255c92700980964d8eab13a4db20363f"
+    },
+    {
+      "id": "geiger2012-automatic",
+      "cacheFile": "docs/papers/.cache/geiger2012-automatic.txt",
+      "cacheHash": "f8fea160596dcabf8346265d26257be935c4934c7dd4d8711583e06ef4c101e2"
+    },
+    {
+      "id": "geiger2012-automatic",
+      "cacheFile": "docs/papers/.cache/geiger2012-automatic.pdf",
+      "cacheHash": "f7a360e85217c16a9cd2def85298ee61515f87768d47dda590180c7f6212ea0e"
+    },
+    {
+      "id": "tsai1987-versatile",
+      "cacheFile": "docs/papers/.cache/tsai1987-versatile.txt",
+      "cacheHash": "ddaf6072011c8b22992fd52acc953b742c630bbc4af67f17b989640a3684a515",
+      "reason": "text_empty: Scanned PDF without text layer; no page claim depends on it."
+    },
+    {
+      "id": "tsai1987-versatile",
+      "cacheFile": "docs/papers/.cache/tsai1987-versatile.pdf",
+      "cacheHash": "78b0fe6c59cab752dd77b5e61a4d8a57e144243c8fc4b61e1894174deedc55bf",
+      "reason": "text_empty: Scanned PDF without text layer; no page claim depends on it."
+    },
+    {
+      "id": "bennett2013-chess",
+      "cacheFile": "docs/papers/.cache/bennett2013-chess.txt",
+      "cacheHash": "60cd7f8fee2ef2c139cf857d4062bad209bcf3f43f65cef5700c4606421fe544"
+    },
+    {
+      "id": "bennett2013-chess",
+      "cacheFile": "docs/papers/.cache/bennett2013-chess.html",
+      "cacheHash": "a6c236a751150554c4a97dd2aa4049c6553c98859c990c32a5f405c266b8ad77"
+    },
+    {
+      "id": "bennett2013-chess",
+      "cacheFile": "docs/papers/.cache/bennett2013-chess.pdf",
+      "cacheHash": "5232a8c6d0923cb73a46b5d297307679832cc9a0b8abeffd99da65b0acf9f482"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 58,
+    "derived": 2,
+    "mismatch": 0,
+    "not-in-source": 1,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Three-stage learning-based camera calibration pipeline: a CNN regresses radial-distortion-correction parameters, a UNet predicts per-corner Gaussian heatmaps refined by surface-fit subpixel localisation, and an image-level RANSAC accepts inlier views before Zhang-style intrinsic estimation.",
+      "sourceQuote": "First, radial distortion is removed by correction model inferred from distorted",
+      "sourceLocator": "Fig. 1 caption",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "arch_family: hybrid; 'Hybrid: a CNN encoder ... a UNet ... and a classical RANSAC loop feeds Zhang's planar calibration'",
+      "sourceQuote": "learning-based approaches with traditional methods",
+      "sourceLocator": "Abstract",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "An 8-layer encoder followed by 3 regression layers regresses the parameters of a radial correction model.",
+      "sourceQuote": "8 layers encoder with 3 regression layers to regress",
+      "sourceLocator": "§III-A",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "$r_d = r_c(k_0 + k_1 r_c^2 + \\cdots)$ (forward distortion model)",
+      "sourceQuote": "r_{d}=r_{c}(k_{0}+k_{1}r_{c}^{2}+\\dots)",
+      "sourceLocator": "§III-A (html alttext)",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "$r_c = r_d(k_0' + k_1' r_d + k_2' r_d^2 + \\cdots)$ (correction model regressed by the CNN)",
+      "sourceQuote": "r_{c}=r_{d}(k_{0}^{{}^{\\prime}}+k_{1}^{{}^{\\prime}}r_{d}+k_{2}^{{}^{\\prime}}r_{d}^{2}+\\dots)",
+      "sourceLocator": "§III-A (html alttext)",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "with 5 output parameters in practice (§III-A)",
+      "sourceQuote": "output parameter number is set to 5",
+      "sourceLocator": "§III-A",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "$L_\\text{grid} = \\frac{1}{N}\\sum_{i=1}^{N} \\| p^i_\\text{dst} - p^i_\\text{cor} \\|_1$",
+      "sourceQuote": "L_{grid}=\\frac{1}{N}\\sum_{i}^{N}||p_{dst}^{i}-p_{cor}^{i}||_{1}",
+      "sourceLocator": "Eq. 1 (html alttext)",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Sampling-grid L1 loss: 'L1 distance between the distorted grid points p_dst and the corrected grid points p_cor, averaged over N grid points (loss from the paper's ref [20]).'",
+      "sourceQuote": "where pdst represent the location of distorted grid",
+      "sourceLocator": "§III-A, Eq. 1",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "$L_\\text{detect} = \\iint \\| \\hat{Y}(x, y) - Y(x, y) \\|^2 \\, dx \\, dy$ ('Heatmap MSE loss'; frontmatter 'MSE training loss Eq. 2')",
+      "sourceQuote": "L_{detect}=\\iint_{R^{2}}\\|\\hat{Y}(x,y)-Y(x,y)\\|^{2}dxdy",
+      "sourceLocator": "Eq. 2 (html alttext)",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "A UNet [ref 30] is trained to output a per-pixel 2D heatmap whose ground-truth target is a 2D Gaussian distribution G centred at each labeled sub-pixel corner coordinate.",
+      "sourceQuote": "these heatmaps to train the classical UNet [30] with",
+      "sourceLocator": "§III-B",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "$\\arg\\min_{\\mu,\\sigma} \\| G(\\mu,\\sigma) - \\hat{G} \\|_2^2$ ('constrained least-squares problem')",
+      "sourceQuote": "\\arg\\min_{\\bm{\\mu},\\bm{\\sigma}}\\left\\|\\mathcal{G}(\\bm{\\mu},\\bm{\\sigma})-\\hat{\\mathcal{G}}\\right\\|^{2}_{2}",
+      "sourceLocator": "Eq. 3 (html alttext)",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "which reduces to a linear system (Eq. 5): $a_i = b_i \\cdot c_i^T$",
+      "sourceQuote": "ai = bi · cTi",
+      "sourceLocator": "§III-B, Eq. 5",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "solved via the SVD decomposition $A = BC^T$ (Eq. 5–6), where $C^T$ encodes $\\mu$ and $\\sigma$",
+      "sourceQuote": "tains µ and σ by the SVD decomposition.",
+      "sourceLocator": "§III-B, Eq. 6",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Corners whose recovered σ deviates from the training-data distribution are rejected as lost or fake corners (§III-B, Fig. 2).",
+      "sourceQuote": "wrong detection according to σ compared with the",
+      "sourceLocator": "§III-B; Fig. 2",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "The collineation post-processing then fits lines through sorted inlier corners, intersects them to recover any lost corners, and refines final sub-pixel coordinates (§III-B); the corners are first sorted (steps 1–3, Fig. 3).",
+      "sourceQuote": "sorted inlier corners to fit lines and then calculate",
+      "sourceLocator": "§III-B; Fig. 3 caption (sorting)",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "The distortion stage must precede corner detection because the collineation post-processing in Stage 2 requires undistorted straight-line features (§III-B, last paragraph).",
+      "sourceQuote": "post-processing assumes no distortion, so the dis-",
+      "sourceLocator": "§I (also §III-B)",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Image-level RANSAC: randomly select a subset of views, estimate intrinsics via Zhang's planar calibration, compute reprojection error on all views, retain views below the inlier threshold, repeat until inlier count is sufficient.",
+      "sourceQuote": "Choose some of the images randomly to esti-",
+      "sourceLocator": "§III-C, steps 1–3",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Operating at the image level is possible because corner-level outliers are already removed by the σ threshold upstream.",
+      "sourceQuote": "because our detection part already eliminates outlier",
+      "sourceLocator": "§III-C",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Training resolution is 480×480 (synthetic chessboard images generated at 480×480 pixels, §IV-A)",
+      "sourceQuote": "chessboard images (480 × 480) with ground truth",
+      "sourceLocator": "§IV-A",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "per-corner sub-pixel coordinates (with a per-corner σ used for outlier rejection) [Motivation]; 'per-corner σ used for outlier rejection' [When-to-choose table, Remarks]; calibration stage outputs intrinsics and per-corner sub-pixel coordinates [Family & shape]",
+      "sourceQuote": "wrong detection according to σ compared with the",
+      "sourceLocator": "§III-B",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "the intrinsic parameters of the camera (focal length, principal point)",
+      "sourceQuote": "length, principal points and scale) in pixel (100 ≤",
+      "sourceLocator": "§IV-A",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Training intrinsic ranges: $100 \\leq f_x, f_y \\leq 300$ px, $120 \\leq p_x, p_y \\leq 360$ px, $1 \\leq s \\leq 5$ (§IV-A)",
+      "sourceQuote": "fx , fy ≤ 300; 120 ≤ px , py ≤ 360; 1 ≤ s ≤ 5).",
+      "sourceLocator": "§IV-A",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Training uses noise, bad lighting, distortion, and TUM fake backgrounds (§IV-A)",
+      "sourceQuote": "background using TUM dataset [31] are applied as",
+      "sourceLocator": "§IV-A",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "The following are the test configurations of the §IV-B calibration experiments (Table I): 3×3 Gaussian blur (σ = 1.5) and two distortion levels; frontmatter: 'test-configuration noise σ=1.5 with 3×3 kernel (§IV-B, Table I experiments)'",
+      "sourceQuote": "illumination. We apply 3 × 3 Gaussian kernel with",
+      "sourceLocator": "§IV-B 'Calibration under noise and bad lighting' / 'Calibration under distortion'",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Distortion level 1: $k_0 = 1$, $-0.35 \\leq k_1 \\leq -0.2$, $-0.1 \\leq k_3 \\leq 0$ (frontmatter notes: '−0.2 ≤ k₁ ≤ −0.35')",
+      "sourceQuote": "k_{0}=1,-0.2\\leq k_{1}\\leq-0.35,-0.1\\leq k_{3}\\leq 0",
+      "sourceLocator": "§IV-B (html alttext)",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Distortion level 2: $0.8 \\leq k_0 \\leq 1.2$, $-0.5 \\leq k_1 \\leq -0.35$, $-0.3 \\leq k_3 \\leq -0.1$",
+      "sourceQuote": "0.8\\leq k_{0}\\leq 1.2,-0.35\\leq k_{1}\\leq-0.5,-0.3\\leq k_{3}\\leq-0.1",
+      "sourceLocator": "§IV-B (html alttext)",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Table III corner-detection error 0.78 / 0.51 / 0.71 px under noise / bad lighting / distortion",
+      "sourceQuote": "Ours         0.78       0.51          0.71",
+      "sourceLocator": "Table III",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "0.93 / 1.21 / 0.94 for Chen et al. 2021 (ICME, the paper's ref [14]; not CCDN); Table II 'Chen et al. 2021's 0.47 px (STD 0.24)'; Strengths 1 'beating Chen et al. 2021 (retrained by the CCS authors; not CCDN)'",
+      "sourceQuote": "ternational Conference on Multimedia and Expo (ICME).",
+      "sourceLocator": "ref [14]; Table III; Table II",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "corner-detection accuracy (Table III); frontmatter 'corner detection accuracy (pixels)'",
+      "sourceQuote": "Corner Detection Accuracy (pixels)",
+      "sourceLocator": "Table III",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Intrinsic parameter error $E_{IP}$ (Table I) is 0.60 px at distortion level 1 and 1.12 px at distortion level 2",
+      "sourceQuote": "distortion level 1 0.78 0.41   0.60 0.55 0.34",
+      "sourceLocator": "Table I",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "CCS does not benchmark CCDN; its Table I and Table III baseline is Chen et al. 2021 (ICME), where CCS reports E_IP 0.60 vs 1.16 (level 1) and 1.12 vs 2.69 (level 2); table rows 'Not benchmarked by CCS (the 0.93 / 1.21 / 0.94 px baseline is Chen et al. 2021)' and 'Not benchmarked by CCS (Table I baseline is Chen et al. 2021)'",
+      "sourceQuote": "distortion level 2 0.98 1.26   1.12 0.53 0.42    4.35 6.33 5.35 0.57 0.87        2.13 3.25 2.69 0.97 0.83",
+      "sourceLocator": "Table I",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "On real camera data (Table II), mean reprojection error is 0.37 px (STD 0.02) versus MATLAB's 0.45 px (STD 0.10) and 0.47 px (STD 0.24)",
+      "sourceQuote": "RPE       0.37        0.45         0.47",
+      "sourceLocator": "Table II",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "attributed to image-level RANSAC / indicating the RANSAC image selection substantially improves calibration stability",
+      "sourceQuote": "owing to the robust parameter estimation.",
+      "sourceLocator": "§IV-B (Table I discussion)",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Real-data camera HIKROBOT MV-CA016-10GM 1440×1080, 12×8 chessboard",
+      "sourceQuote": "10GM camera with resolution of 1440 × 1080 by a",
+      "sourceLocator": "§IV-B 'Calibration on real data'",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "simultaneous nonlinear optimisation of distortion and intrinsic parameters is numerically unstable under strong distortion; Novelty 1: in contrast to Zhang's planar calibration (§I; Table I)",
+      "sourceQuote": "are tangled together leading to failure under severe",
+      "sourceLocator": "§I",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "the checkerboard's corner detector assumes a locally undistorted image",
+      "sourceQuote": "distortion model. As the corner detection accuracy",
+      "sourceLocator": "§I",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "combining MATLAB corner detection with the proposed distortion correction shows limited improvement because 'the distortion correction brings into noise caused by image interpolation' (§IV-D, Table IV)",
+      "sourceQuote": "because the distortion correction brings into noise",
+      "sourceLocator": "§IV-D",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "E_IP rises from 0.60 px at distortion level 1 to 1.12 px at level 2 (Table I), though the paper reports that the method maintains high precision across distortion levels, with level 2 E_IP 1.12 versus 2.69 and 5.35 for the baselines; the paper does not state the training distortion range.",
+      "sourceQuote": "high precision under different distortion levels, but",
+      "sourceLocator": "§IV-B 'Calibration under distortion'",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Restricted to planar chessboard targets; ... collineation post-processing assumes colinear corners arranged in a regular grid (§III-B, §IV-A)",
+      "sourceQuote": "sorted inlier corners to fit lines and then calculate",
+      "sourceLocator": "§III-B",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Replaces pixel-level CNN regression heads used by MATE and CCDN-era detectors with a UNet 2D-Gaussian heatmap formulation fitted by SVD-based Gaussian surface fitting",
+      "sourceQuote": "[11], [12], [13]. They are robust against noise but",
+      "sourceLocator": "§II",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Distribution-aware outlier rejection on σ catches lost and fake corners before they enter the Zhang fit (§III-B, Fig. 2)",
+      "sourceQuote": "of them can be rejected according to abnormal distribution and",
+      "sourceLocator": "Fig. 2 caption",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Official repo https://github.com/Easonyesheng/CCS",
+      "sourceQuote": "the code at https://github.com/Easonyesheng/CCS.",
+      "sourceLocator": "Abstract",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "CCDN ... produces a corner response map, post-processed with adaptive thresholding + NMS + k-means++",
+      "sourceQuote": "means++ method is a widely used clustering technique that classes all points into cer-",
+      "sourceLocator": "§2 post-processing (Clustering)",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "CCDN: integer-grid accuracy; no sub-pixel refinement built in",
+      "sourceQuote": "be better by using sub-pixel precision approaches [13, 25]. By adopting threshold re-",
+      "sourceLocator": "§4 results",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "CCDN: detector handles distorted inputs via training augmentation",
+      "sourceQuote": "tions without much noise, so we artificially added both radial and tangential distortion",
+      "sourceLocator": "§3 datasets",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "CCDN framework: TensorFlow",
+      "sourceQuote": "TensorFlow [23].",
+      "sourceLocator": "§2 training",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Choose CCDN ... when the checkerboard's size is unknown (no prior knowledge of the pattern dimensions is needed)",
+      "sourceQuote": "mentioned algorithms need to know the number of squares of the calibration pattern in",
+      "sourceLocator": "§1 Introduction (and abstract: 'without any prior knowledge of the checkerboard pattern')",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "CCS's UNet 2D-Gaussian heatmap ... delivers sub-pixel coordinates with a per-corner σ used for outlier rejection, where MATE's three-convolutional-layer CNN produces only a per-pixel response map at integer-grid accuracy without built-in refinement",
+      "sourceQuote": "[16], which consists of three convolutional layers to extract the intrinsic feature effec-",
+      "sourceLocator": "§1 Introduction",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "MATE 2016 < CCS 2022 (older-paper-hosts rule)",
+      "sourceQuote": "Nov. 2016.",
+      "sourceLocator": "ref [11]",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "relations: compared_with ccdn-checkerboard-detector (high), caution 'Peer at the corner-detection level only; CCS adds distortion correction and RANSAC parameter estimation on top.'",
+      "sourceQuote": "neural network (CNN) is introduced [11], [12], [13]",
+      "sourceLocator": "§I",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "relations: learned_alternative_of chess-corners (high)",
+      "sourceQuote": "Keywords: Chess-board corner detection; Feature extraction; camera calibration",
+      "sourceLocator": "ChESS abstract / keywords",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Z. Zhang. A Flexible New Technique for Camera Calibration. IEEE TPAMI 22(11):1330–1334, 2000.",
+      "sourceQuote": "Transactions on, vol. 22, pp. 1330 – 1334, 12 2000.",
+      "sourceLocator": "ref [7]",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "S. Donné, J. De Vylder, B. Goossens, W. Philips. MATE ... MDPI Sensors 16(11):1858, 2016.",
+      "sourceQuote": "plate Detection,” Sensors, vol. 16, no. 11, pp. 1858–17,",
+      "sourceLocator": "ref [11]",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "B. Chen, C. Xiong, Q. Zhang. CCDN ... Intelligent Robotics and Applications (ICIRA), Springer, Cham, Aug. 2018, pp. 324–334; arXiv 2302.05097 (2023 posting).",
+      "sourceQuote": "Springer, Cham, Aug. 2018, pp. 324–334.",
+      "sourceLocator": "ref [12]",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "A. Geiger, F. Moosmann, Ö. Car, B. Schuster. Automatic Camera and Range Sensor Calibration using a Single Shot. ICRA 2012.",
+      "sourceQuote": "Automatic Camera and Range Sensor Calibration using a single Shot",
+      "sourceLocator": "title block",
+      "sourceId": "geiger2012-automatic",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "the paper gives no numeric training-augmentation parameters",
+      "sourceQuote": "tion level is decided by parameters k0 , k1 and k2 .",
+      "sourceLocator": "§IV-A",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "The Chen et al. baseline was retrained by the CCS authors on CCS's synthetic data and paired with OpenCV for distortion correction and parameter estimation (§IV-B).",
+      "sourceQuote": "with OpenCV [5] to perform distortion correction",
+      "sourceLocator": "§IV-B",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Intrinsic parameter error E_IP (Table I; the mean of focal-length and principal-point L1 errors, Eq. 7–9)",
+      "sourceQuote": "\\small E_{IP}=\\frac{1}{2}(E_{FL}+E_{PP})",
+      "sourceLocator": "Eq. 7–9 (html alttext)",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c034",
+      "claim": "the STD is five times smaller than MATLAB's / a five-fold reduction in run-to-run standard deviation",
+      "sourceQuote": "STD       0.02        0.10         0.24",
+      "sourceLocator": "Table II",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true,
+      "note": "0.10 / 0.02 = 5. Correct. Run-to-run: 20 calibrations with different pose combinations."
+    },
+    {
+      "id": "c042",
+      "claim": "The real camera's Table II intrinsics (f_x ≈ 780, f_y ≈ 1043, p_x ≈ 745, p_y ≈ 538 px) lie outside the stated training ranges (f_x, f_y ∈ [100, 300] px, p_x, p_y ∈ [120, 360] px), and the paper does not explain how the 1440×1080 real images relate to the 480×480 training images (§IV-A, Table II)",
+      "sourceQuote": "fx      780.26      782.21       780.45",
+      "sourceLocator": "Table II",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true,
+      "note": "Correct: 780.26, 1042.61 > 300 and 745.43, 538.24 > 360 (Table II 'Ours' column); rounding is correct. No rescaling is described in §IV."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c046",
+      "claim": "Official PyTorch release, MIT-licensed; detection weights in-tree trained on the basic dataset ... per the repo README (not stated in the paper); table 'PyTorch / MIT'",
+      "location": "implementations[0]; Implementations section; When-to-choose table 'PyTorch / MIT'",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Still not covered by any cached source (no repo cache); the page now flags it as README-sourced.",
+      "proposedFix": "Register the repo as a source (repo:…@sha) or leave as unverified implementation metadata.",
+      "resolution": null
+    },
+    {
+      "id": "c057",
+      "claim": "Y. Zhang, X. Zhao, D. Qian. Learning-Based Distortion Correction and Feature Detection for High Precision and Robust Camera Calibration. IEEE Robotics and Automation Letters 7(4):10470–10477, 2022.",
+      "location": "References 1",
+      "verdict": "unverifiable",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": null,
+      "note": "Authors match the cache (Yesheng Zhang, Xu Zhao, Dahong Qian), but the cache is arXiv v3 (29 Apr 2023) titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'; the RA-L title, volume, issue and pages are not in any cached source. Needs the RA-L published version.",
+      "proposedFix": "Cache the RA-L version or cite the arXiv title alongside.",
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "batch 2, after fixes (targeted re-verification)"
+}

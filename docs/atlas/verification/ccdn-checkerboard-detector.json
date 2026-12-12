@@ -1,0 +1,644 @@
+{
+  "slug": "ccdn-checkerboard-detector",
+  "kind": "model",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "915b1da735d624f6477e070645f73295cc31376f5bd5f190f1b7c57d999c6597",
+  "sources": [
+    {
+      "id": "chen2023-ccdn",
+      "cacheFile": "docs/papers/.cache/chen2023-ccdn.txt",
+      "cacheHash": "be67ad776053ec1d9d24eb1a9c3f65491cd028f1cfffc281973970e4f4d5c0bb",
+      "reason": "index_metadata: index year 2023 / venue arXiv reflect the 2023 arXiv posting; the arXiv comments say 'ICIRA 2018 oral' and CCS cites it as Intelligent Robotics and Applications, Aug. 2018, pp. 324-334. Affects the older-paper-hosts decision (c051)."
+    },
+    {
+      "id": "chen2023-ccdn",
+      "cacheFile": "docs/papers/.cache/chen2023-ccdn.html",
+      "cacheHash": "840eec2e06a29fe827f9d161da6d986805185942e18bd92d99d6b4948e21126c",
+      "reason": "index_metadata: index year 2023 / venue arXiv reflect the 2023 arXiv posting; the arXiv comments say 'ICIRA 2018 oral' and CCS cites it as Intelligent Robotics and Applications, Aug. 2018, pp. 324-334. Affects the older-paper-hosts decision (c051)."
+    },
+    {
+      "id": "chen2023-ccdn",
+      "cacheFile": "docs/papers/.cache/chen2023-ccdn.pdf",
+      "cacheHash": "c8e6ec92afc229cac2f925b2e0b3695f255c92700980964d8eab13a4db20363f",
+      "reason": "index_metadata: index year 2023 / venue arXiv reflect the 2023 arXiv posting; the arXiv comments say 'ICIRA 2018 oral' and CCS cites it as Intelligent Robotics and Applications, Aug. 2018, pp. 324-334. Affects the older-paper-hosts decision (c051)."
+    },
+    {
+      "id": "donne2016-mate",
+      "cacheFile": null,
+      "cacheHash": null,
+      "reason": "no cache file present (expected docs/papers/.cache/donne2016-mate.txt, docs/papers/.cache/donne2016-mate.pdf); cache_missing: no .txt/.pdf cached; MATE-internal claims (e.g. 'subsampled-grid output') could only be checked via CCDN's and CCS's statements about MATE."
+    },
+    {
+      "id": "zhang2022-learning-based",
+      "cacheFile": "docs/papers/.cache/zhang2022-learning-based.txt",
+      "cacheHash": "f4fe39841ebd4d4441629c4f011be8e6b032a821c98995d062668825e1263d04",
+      "reason": "source_version_mismatch: cache is arXiv 2202.00158v3 (29 Apr 2023) titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'; index cites the RA-L 2022 title. CCS claims were judged against the arXiv v3 content."
+    },
+    {
+      "id": "zhang2022-learning-based",
+      "cacheFile": "docs/papers/.cache/zhang2022-learning-based.html",
+      "cacheHash": "02ade306cb75cb3cbe9268e448fccacedbaa147a45089affc0edf38c313588db",
+      "reason": "source_version_mismatch: cache is arXiv 2202.00158v3 (29 Apr 2023) titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'; index cites the RA-L 2022 title. CCS claims were judged against the arXiv v3 content."
+    },
+    {
+      "id": "zhang2022-learning-based",
+      "cacheFile": "docs/papers/.cache/zhang2022-learning-based.pdf",
+      "cacheHash": "8c65cd0aae1005e34500d0bfaa8ebf0031214357ccac6f6c959217bcf44ef0a5",
+      "reason": "source_version_mismatch: cache is arXiv 2202.00158v3 (29 Apr 2023) titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'; index cites the RA-L 2022 title. CCS claims were judged against the arXiv v3 content."
+    },
+    {
+      "id": "bennett2013-chess",
+      "cacheFile": "docs/papers/.cache/bennett2013-chess.txt",
+      "cacheHash": "60cd7f8fee2ef2c139cf857d4062bad209bcf3f43f65cef5700c4606421fe544"
+    },
+    {
+      "id": "bennett2013-chess",
+      "cacheFile": "docs/papers/.cache/bennett2013-chess.html",
+      "cacheHash": "a6c236a751150554c4a97dd2aa4049c6553c98859c990c32a5f405c266b8ad77"
+    },
+    {
+      "id": "bennett2013-chess",
+      "cacheFile": "docs/papers/.cache/bennett2013-chess.pdf",
+      "cacheHash": "5232a8c6d0923cb73a46b5d297307679832cc9a0b8abeffd99da65b0acf9f482"
+    },
+    {
+      "id": "placht2014-rochade",
+      "cacheFile": "docs/papers/.cache/placht2014-rochade.txt",
+      "cacheHash": "a1bf62904951c87cafa8ea60716e1c087ef6c444ab24783f0e966027f83535ae"
+    },
+    {
+      "id": "placht2014-rochade",
+      "cacheFile": "docs/papers/.cache/placht2014-rochade.pdf",
+      "cacheHash": "e728d43008d9cd5b07e0e0e51c623aee72e20151c7a0d4d5d630de981a5c8b56"
+    },
+    {
+      "id": "rufli2008-blurred",
+      "cacheFile": "docs/papers/.cache/rufli2008-blurred.txt",
+      "cacheHash": "76ae0e8a3c18ec877ac4f756c7386994d9c63e27aa9b3819c1e2dd4f54c9b4b6"
+    },
+    {
+      "id": "rufli2008-blurred",
+      "cacheFile": "docs/papers/.cache/rufli2008-blurred.pdf",
+      "cacheHash": "c3bc550e99a53f2b2747fc49179ad5353910b6b5713ef6ffdec68eb2cfb1d1fb"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 50,
+    "derived": 8,
+    "mismatch": 0,
+    "not-in-source": 3,
+    "unverifiable": 2
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Fully convolutional network that regresses a per-pixel checkerboard-corner response map",
+      "sourceQuote": "as input and output the response map of corresponding spatial dimensions with a corner",
+      "sourceLocator": "§1 Introduction, p.2",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "paired with threshold + NMS + k-means post-processing / three-stage false-positive filter",
+      "sourceQuote": "score on each pixel. Aided by three post-processing techniques, threshold related to",
+      "sourceLocator": "§1 Introduction, p.2",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "params: \"16,301\" / 16,301 trainable parameters; MATE antecedent has 2,939 parameters",
+      "sourceQuote": "our net has 16301 parameters to train, which are a little more than MATE (only 2939",
+      "sourceLocator": "§2.1 Architecture, p.4",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Six convolutional layers, 20 channels each except the final single-channel head",
+      "sourceQuote": "combines the 20 channels resulting from the fifth layer into a single response map, with",
+      "sourceLocator": "§2.1 Architecture, p.3 (Eqs. 1-3)",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Six convolutional layers with ReLU after each",
+      "sourceQuote": "The ReLU non-linearity [17, 18] is applied to the output of each",
+      "sourceLocator": "§2.1 Architecture, p.3",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Conv1 uses a 9×9×1 kernel; conv2–conv6 use 3×3 kernels",
+      "sourceQuote": "Considering the gray-scale input and the spatial support of 9",
+      "sourceLocator": "§2.1, Eq. (1) and following text, pp.3-4 (PDF p.3: 'kernels W1,i of size 9×9×1'; conv2-6 '3×3×20')",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Max-pooling of size 2×2 follows conv1 and conv4",
+      "sourceQuote": "six convolutional layers, of which the first and the fourth are followed by max-pooling",
+      "sourceLocator": "§2.1 Architecture, p.3",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "stride 1 on every convolution and max-pool with zero-padding, so the response map retains the input's spatial resolution (§2.1)",
+      "sourceQuote": "Note that the stride of kernels in both convolutional layers and max-pooling layers",
+      "sourceLocator": "§2.1, p.4",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Weights are initialised from N(0, 0.1^2); biases constant 0.1",
+      "sourceQuote": "standard deviation 0.1, and the neuron biases with the constant 0.1.",
+      "sourceLocator": "§2.1, p.4",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "L(p) = λ/2 ||p||^2 − (1/N_p) Σ_{G=1} log a(x,y) − (1/N_N) Σ_{G=0} log(1 − a(x,y))",
+      "sourceQuote": "that the negative samples are dominate, we normalize the loss by the number of ground-",
+      "sourceLocator": "§2.1 Loss Function, Eq. (4), p.4 (rendered PDF)",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "L2 regularisation coefficient λ = 0.01",
+      "sourceQuote": "=0.01 .",
+      "sourceLocator": "§2.1 Loss Function, p.5 (rendered PDF: 'here we set λ=0.01')",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "a(x,y) the output L6(X)(x,y) clipped to [10^-6, 1] on positives and [0, 1 − 10^-6] on negatives (Eq. 5)",
+      "sourceQuote": "min(max(10 , L6 ( X )( x, y )), 1),",
+      "sourceLocator": "§2.1, Eq. (5), p.4 (rendered PDF: min(max(10^-6, L6), 1) for G=1; min(max(0, L6), 1−10^-6) for G=0)",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "(i) drop pixels whose response is below 0.5 · max L6(X)(x,y)",
+      "sourceQuote": "imately linear with the maximum of responses. Here we set half of the maximum as the",
+      "sourceLocator": "§2.2 Threshold Related to Maximum Response, p.5",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "(ii) non-maximum suppression on 4×4-pixel bounding boxes with IoU threshold 0.5",
+      "sourceQuote": "old at 0.5. In the result section we will show that NMS can eliminate the double detec-",
+      "sourceLocator": "§2.2 Non-maximum Suppression, p.6",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "(iii) k-means++ with k = 10 on the survivors",
+      "sourceQuote": "Here we apply this method to the remaining responses with k",
+      "sourceLocator": "§2.2 Clustering, p.6 (rendered PDF: 'with k = 10')",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "(iii) k-means++ with k = 10 on the survivors, discarding clusters containing two or fewer points (N_i ≤ 2); notes: 'clusters with N_i ≤ 2 removed'",
+      "sourceQuote": "in each cluster and eliminate points in the",
+      "sourceLocator": "§2.2 Clustering, p.6 (rendered PDF: 'eliminate points in the cluster with N_i <= 2')",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "The cluster-pruning rule (drop clusters with N_i ≤ 2) and the fixed k = 10 in k-means++ are fixed constants in the paper",
+      "sourceQuote": "in each cluster and eliminate points in the",
+      "sourceLocator": "§2.2 Clustering, p.6 (rendered PDF: 'N_i <= 2')",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Dataset: 8,900 grayscale VGA (640 × 480) images",
+      "sourceQuote": "all (a total of 8900 images) were converted to gray-scale images and resized into VGA",
+      "sourceLocator": "§3 The datasets, pp.6-7",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "captured with 7×7 / 6×9 / 7×11 / 9×9 / 12×13 inner-corner checkerboards",
+      "sourceQuote": "For generating abundant training images, we used four types of checkerboards with",
+      "sourceLocator": "§3, p.6 (rendered PDF lists 7×7, 6×9, 7×11, 9×9, 12×13 inner corners)",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "synthetically augmented with 90/180/270° rotations, intensity inversion",
+      "sourceQuote": "original images by 90,180,270 degrees and reversed the intensities of half of those pic-",
+      "sourceLocator": "§3, p.6",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Gaussian noise, and radial + tangential distortion (§3)",
+      "sourceQuote": "tions without much noise, so we artificially added both radial and tangential distortion",
+      "sourceLocator": "§3, p.6",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "SGD with momentum 0.9, batch size 20, initial learning rate v0 = 0.01",
+      "sourceQuote": "a momentum of 0.9 [18]. The learning rate is initially set to 0.01, and then decreases",
+      "sourceLocator": "§2.1 Training, p.5",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "staircase exponential schedule v_i = v0 γ^{⌊i/τ⌋} (Eq. 6)",
+      "sourceQuote": "noting floor operation, guarantees the decayed learning rate follows a staircase function",
+      "sourceLocator": "§2.1 Training, Eq. (6), p.5 (rendered: v_i = v_0 σ^{⌊i/τ⌋})",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Reported benchmarks on ROCHADE's external sets ... uEye (1280×1024)",
+      "sourceQuote": "parts: the uEye and GoPro from ROCHADE [13]. The uEye dataset (with a resolution",
+      "sourceLocator": "§3, p.7 (rendered: 1280×1024 pixels)",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "mean corner-location error 0.812 px / missed rate 1.169 % on uEye (Table 1); 0 % double; 93 FP",
+      "sourceQuote": "CCDN            0.812            1.169                0.000                93",
+      "sourceLocator": "§4, Table 1, p.9",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "0.576 px / 0.907 % on GoPro (Table 2); zero double detections on both and zero false positives on GoPro",
+      "sourceQuote": "CCDN            0.576            0.907                0.000                 0",
+      "sourceLocator": "§4, Table 2, p.9",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Extends MATE's three-convolution corner network to six convolutions; CCDN doubles MATE's depth (six vs three convolutions)",
+      "sourceQuote": "[16], which consists of three convolutional layers to extract the intrinsic feature effec-",
+      "sourceLocator": "§1 Introduction, p.2",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Replaces MATE's mean-squared-error objective with a positive-negative-normalised cross-entropy",
+      "sourceQuote": "instead of mean square error as the loss function, for it is more suitable for discrete",
+      "sourceLocator": "§2.1 Loss Function, p.4 ('Unlike MATE, we use cross entropy')",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Swaps MATE's fixed 0.5 decision threshold for an adaptive 0.5 × per-image maximum",
+      "sourceQuote": "threshold of 0.5) is insensitive to the false positives even for pictures with little lens",
+      "sourceLocator": "§2.2 Threshold Related to Maximum Response, p.5",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Accepts arbitrary input size and does not require the checkerboard's square count as a prior",
+      "sourceQuote": "boards under multiply scenarios efficiently. This model can take an image of any size",
+      "sourceLocator": "§1 Introduction, p.2; Abstract ('without any prior knowledge of the checkerboard pattern')",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "unlike OCamCalib ... which consume pattern dimensions",
+      "sourceQuote": "checkerboard of a given size. If",
+      "sourceLocator": "§III.A.1 Algorithm Input",
+      "sourceId": "rufli2008-blurred",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "unlike ... ROCHADE which consume pattern dimensions",
+      "sourceQuote": "where the number of saddle points matches the number of inner corners of the",
+      "sourceLocator": "§3 (pipeline overview), p.3",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "in contrast to ... hand-crafted local corner responses (ChESS, Harris)",
+      "sourceQuote": "for most cases. However, this method will produce a lot of false detections and heavily",
+      "sourceLocator": "§1 Introduction, p.2 (ChESS '... depends on the hand-crafted threshold'; Harris/SUSAN 'adopt distinct corner features')",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "On the ROCHADE uEye set reduces mean corner-location error from 1.009 px (MATE) and 0.946 px (ChESS) to 0.812 px, and cuts the false-positive count from 492 (MATE) to 93 (Table 1)",
+      "sourceQuote": "MATE           1.009            3.065                0.809                492",
+      "sourceLocator": "§4, Table 1, p.9 (ChESS row: 0.946 3.398 0.000 11)",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "On the ROCHADE GoPro set achieves 0 double detections and 0 false positives under strong lens distortion, with 0.576 px mean accuracy against MATE's 0.835 px (Table 2)",
+      "sourceQuote": "MATE           0.835            4.566                4.556                389",
+      "sourceLocator": "§4, Table 2, p.9; GoPro set 'used to illustrate the robustness against lens distortion' §3 p.7",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "The 5-pixel radius in the accuracy metric is the gate for counting a detection as a true corner, not a precision limit",
+      "sourceQuote": "than five pixels, the detected point is regarded as a true corner. The accuracy denotes",
+      "sourceLocator": "§4, p.9",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "sub-pixel refinement is not part of the model and must be bolted on from a separate saddle-point or gradient method (§4)",
+      "sourceQuote": "be better by using sub-pixel precision approaches [13, 25]. By adopting threshold re-",
+      "sourceLocator": "§4, p.9 ([25] = Lucchese & Mitra saddle points)",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "OCamCalib reaches 0.319 px / 0 % missed on the same uEye set by exploiting known pattern dimensions (Table 1)",
+      "sourceQuote": "OCamCalib        0.319            0.000                0.000                 0",
+      "sourceLocator": "§4, Table 1, p.9; 'it requires the number of squares in checkerboard pattern in advance' p.9",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "relations: learned_alternative_of chess-corners (confidence high)",
+      "sourceQuote": "for most cases. However, this method will produce a lot of false detections and heavily",
+      "sourceLocator": "§1 p.2 (ChESS as hand-crafted detector); §4 Tables 1-2 (head-to-head with ChESS)",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "[MATE] hosts the comparison per the older-paper-hosts rule ... adds adaptive-threshold + NMS + k-means++ post-processing",
+      "sourceQuote": "Springer, Cham, Aug. 2018, pp. 324–334.",
+      "sourceLocator": "CCS reference [12] (CCDN, Intelligent Robotics and Applications, 2018) vs [11] MATE Sensors 2016",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "CCDN was published at ICIRA 2018 (arXiv 2302.05097 is a 2023 posting), earlier than CCS (2022)",
+      "sourceQuote": "ICIRA 2018 oral. 11 pages, 4 figures, 2 tables",
+      "sourceLocator": "chen2023-ccdn.html, arXiv abstract page 'Comments' field; 'Submitted on 10 Feb 2023' on the same page",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "CCS embeds a UNet detector with sub-pixel Gaussian surface fitting inside a calibration pipeline that also performs CNN distortion correction and image-level RANSAC",
+      "sourceQuote": "these heatmaps to train the classical UNet [30] with",
+      "sourceLocator": "§III.B Chessboard Corner Detection; Abstract ('leverages CNN to perform efficient distortion correction', 'image-level RANSAC-based calibration'); 'we apply Gaussian surface fitting'",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "B. Chen, C. Xiong, Q. Zhang. CCDN ... arXiv 2302.05097, 2023",
+      "sourceQuote": "Ben Chen, Caihua Xiong*, Qi Zhang",
+      "sourceLocator": "title page; arXiv abstract page 'Submitted on 10 Feb 2023'",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "S. Donné, J. De Vylder, B. Goossens, W. Philips. MATE ... Sensors 16(11):1858, 2016",
+      "sourceQuote": "J. De Vylder, B. Goossens, and W. Philips,",
+      "sourceLocator": "CCS reference [11]; also CCDN ref 16 'sors, 16(11), 1858 (2016).'",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "S. Bennett, J. Lasenby. ChESS ... Computer Vision and Image Understanding 118:197–210, 2014",
+      "sourceQuote": "puter Vision and Image Understanding, 118, 197-210 (2014).",
+      "sourceLocator": "CCDN reference 10",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "S. Placht, P. Fürsattel, E. Mengue, H. Hofmann, C. Schaller, M. Balda, E. Angelopoulou. ROCHADE ... ECCV 2014, 766–779",
+      "sourceQuote": "6–12 September, Proceedings, Part IV, pp. 766–779 (2014).",
+      "sourceLocator": "CCDN reference 13; authors from placht2014-rochade title page",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "M. Rufli, D. Scaramuzza, R. Siegwart ... IROS 2008, 3121–3126",
+      "sourceQuote": "ternational Conference on. pp. 3121–3126. IEEE (2008).",
+      "sourceLocator": "CCDN reference 12",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "One public community TensorFlow implementation (the paper states only that its own implementation uses TensorFlow, §2.1). Its licence status is not from the paper",
+      "sourceQuote": "later stage, so as to get closer to the local optimal solution. Our implementation uses",
+      "sourceLocator": "§2.1 Training, p.5 ('Our implementation uses TensorFlow [23]')",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "arXiv 2302.05097 is a 2023 posting",
+      "sourceQuote": "[Submitted on 10 Feb 2023]",
+      "sourceLocator": "chen2023-ccdn.html arXiv abstract page",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "MATE figures in both tables are MATE's own best published results, not a re-run (§4)",
+      "sourceQuote": "not available, we used the best published results shown in [16]. The results of these",
+      "sourceLocator": "§4, p.9",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c004",
+      "claim": "Parameter count: 16,301 (conv1 1,640 + conv2–5 each 3,620 + conv6 181)",
+      "sourceQuote": "our net has 16301 parameters to train, which are a little more than MATE (only 2939",
+      "sourceLocator": "§2.1, Eqs. (1)-(3), pp.3-4",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true,
+      "note": "Check: conv1 9*9*1*20+20 = 1640; conv2..conv5 3*3*20*20+20 = 3620 each, x4 = 14480; conv6 3*3*20*1+1 = 181; total 1640+14480+181 = 16301, equal to the paper's stated total. Kernel sizes from Eqs. (1)-(3): 9x9x1 (conv1), 3x3x20 (conv2-6), 20 output channels except the single-channel conv6. Correct."
+    },
+    {
+      "id": "c013",
+      "claim": "to compensate for the ~10^-4 positive-label fraction",
+      "sourceQuote": "are only few true positives (49, 54, 81, and 156 for our training set) of all effective input",
+      "sourceLocator": "§2.1 Loss Function, p.4; effective samples 296100 on 640×480, §2.1 Architecture p.4",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true,
+      "note": "Check: 49/296100 = 1.7e-4; 156/296100 = 5.3e-4. Order 10^-4 is correct. The paper does not state the fraction itself."
+    },
+    {
+      "id": "c024",
+      "claim": "Split: 8,000 train / 900 validation",
+      "sourceQuote": "lustrated in Fig. 2. Among them 8000 images were selected randomly as the training",
+      "sourceLocator": "§3, p.7",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true,
+      "note": "8900 total − 8000 training = 900 'the rest ... taken as the validation dataset'. Correct."
+    },
+    {
+      "id": "c028",
+      "claim": "Table 2 (GoPro, 2000×1500 down-sampled ...)",
+      "sourceQuote": "is down-sampled to half-resolution and used to illustrate the ro-",
+      "sourceLocator": "§3, p.7 (GoPro 4000×3000)",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true,
+      "note": "4000×3000 at half resolution = 2000×1500. Correct."
+    },
+    {
+      "id": "c031",
+      "claim": "16,301 trainable parameters on a 640 × 480 input — ~5.5× the 2,939 parameters of the MATE antecedent",
+      "sourceQuote": "our net has 16301 parameters to train, which are a little more than MATE (only 2939",
+      "sourceLocator": "§2.1, p.4",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true,
+      "note": "16301/2939 = 5.55, so ~5.5× is correct. Minor: the parameter count does not depend on input size; the paper's '640×480' refers to the count of effective input samples (296100), not to the parameter count."
+    },
+    {
+      "id": "c032",
+      "claim": "FLOPs and inference memory not reported by the paper",
+      "sourceQuote": "which can extract more features adapted to various scenarios, with no significant in-",
+      "sourceLocator": "§2.1, p.4",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true,
+      "note": "Full text checked: no FLOP, memory or timing figure; only the qualitative 'no significant increase in time consumption'. Correct."
+    },
+    {
+      "id": "c060",
+      "claim": "Corners are localised at pixel resolution (per-pixel response map + NMS)",
+      "sourceQuote": "The output of this network is a response map with a corner score on each pixel location,",
+      "sourceLocator": "§2.2, p.5; §4 p.9 ('the accuracy can be better by using sub-pixel precision approaches')",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true,
+      "note": "The pipeline (per-pixel score map → threshold → 4×4 NMS → clustering) has no sub-pixel step, and §4 says sub-pixel methods would improve accuracy. So pixel-resolution localisation follows. Correct."
+    },
+    {
+      "id": "c062",
+      "claim": "[CCDN 2018] earlier than CCS (2022)",
+      "sourceQuote": "Springer, Cham, Aug. 2018, pp. 324–334.",
+      "sourceLocator": "CCS reference [12] (CCDN); CCS cache header 'arXiv:2202.00158v3'",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true,
+      "note": "CCS cites CCDN as an Aug. 2018 publication. CCS's own arXiv id 2202.00158 dates its first posting to Feb 2022. 2018 < 2022: correct. CCS's RA-L 2022 venue is not in the cache (see c058)."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c033",
+      "claim": "implementations: AnkaChan/new_chessboards_test @2674d87, framework tensorflow, license unlicensed; 'The repository carries no LICENSE file'",
+      "location": "frontmatter implementations; # Implementations",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": null,
+      "note": "Frontmatter repo/commit/licence unchanged; the repo is not a registered/cached source. The paper says only 'Our implementation uses TensorFlow [23]' (§2.1, p.5).",
+      "proposedFix": "Keep as implementation metadata verified by the page skill's licence check; not checkable from cached sources.",
+      "resolution": null
+    },
+    {
+      "id": "c034",
+      "claim": "The public community TensorFlow implementation is listed as unlicensed (not from the paper) — downstream use requires resolving the licensing question",
+      "location": "# Assessment, Limitations bullet 3",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": null,
+      "note": "Now explicitly attributed as not from the paper; the 'unmaintained since 2018 / no weights / no provenance' claims were removed. The licence status itself still has no cached source.",
+      "proposedFix": "Acceptable as attributed; register the repo as a repo: source if the licence claim should be verifiable.",
+      "resolution": null
+    },
+    {
+      "id": "c036",
+      "claim": "preserves input resolution via stride-1 max-pools, contrasting with MATE's subsampled-grid output",
+      "location": "# Assessment, Novelty bullet 1",
+      "verdict": "unverifiable",
+      "category": "definition",
+      "sourceQuote": "smaller spatial support can get more effective input samples (291716 for MATE,",
+      "sourceLocator": "§2.1, p.4",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true,
+      "note": "MATE's own cache (donne2016-mate) is MISSING. CCDN never says MATE's output is subsampled; it credits MATE with 291,716 effective samples on a 640×480 image (≈626×466, i.e. a near-dense map), which is in tension with 'subsampled-grid output'. Needs the MATE paper.",
+      "proposedFix": "Fetch donne2016-mate and check; if MATE's output is dense-valid-region, drop the 'subsampled-grid' contrast.",
+      "resolution": null
+    },
+    {
+      "id": "c048",
+      "claim": "sparse partial checkerboards with only a few visible corners at the image border may be pruned as outliers (an inference from the clustering rule, not discussed in the paper)",
+      "location": "# Assessment, Limitations bullet 4",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": null,
+      "note": "Now explicitly labelled as an editorial inference not discussed in the paper; the inference follows from the N_i ≤ 2 rule. Still no source statement.",
+      "proposedFix": null,
+      "resolution": null
+    },
+    {
+      "id": "c058",
+      "claim": "Y. Zhang, X. Zhao, D. Qian. Learning-Based Distortion Correction and Feature Detection for High Precision and Robust Camera Calibration. IEEE Robotics and Automation Letters 7(4):10470–10477, 2022",
+      "location": "# References 6",
+      "verdict": "unverifiable",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": null,
+      "note": "Authors match the cache, but the cache is arXiv 2202.00158v3 titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection' with no RA-L venue, volume or page data. Needs the RA-L version.",
+      "proposedFix": null,
+      "resolution": null
+    }
+  ],
+  "omissions": [],
+  "runNote": "batch 2, after fixes (targeted re-verification)"
+}

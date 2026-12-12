@@ -29,14 +29,14 @@ sources:
     from sign(L); t_y from Eq. 26. Sign disambiguation (§V-B): assume no
     distortion, solve Eq. 35 for (λ, t_z), reject λ < 0, pick between
     remaining two by symmetric radial-distortion fit error. CoD estimate
-    (§V-C) by iterative image-plane sampling minimising residual RAC on
-    frontal-projected coordinates — extends Lenz-Tsai's CoD search to
+    (§V-C) by iterative image-plane sampling scored by self-consistency
+    E = |I₀ − I₀*| + |J₀ − J₀*| against a residual-RAC minimisation — extends Lenz-Tsai's CoD search to
     the non-frontal case.
 ---
 
 # Goal
 
-Given $N \geq 4$ correspondences between known 3D world points $P_w^{(i)} \in \mathbb{R}^3$ and observed image points $(I^{(i)}, J^{(i)})$ in pixels, recover the intrinsic and extrinsic camera parameters of a perspective camera in which the image sensor is **not** perpendicular to the optic axis. The parameter set is $U = \{I_0, J_0, s_x, s_y, \rho, \sigma, \theta, \phi, \psi, t_x, t_y, t_z, \lambda\}$: pixel coordinates $(I_0, J_0)$ of the centre of radial distortion, pixel sizes $(s_x, s_y)$, Euler angles $(\rho, \sigma)$ specifying the lens–sensor tilt rotation $R$, Euler angles $(\theta, \phi, \psi)$ specifying the world-to-lens rotation $S$, translation $(t_x, t_y, t_z)$, and camera constant $\lambda$. Tsai's radial alignment constraint (RAC) assumes $R = I$; the generalized form relaxes that assumption and solves for $R$ as part of the calibration.
+Given $N \geq 7$ non-coplanar correspondences between known 3D world points $P_w^{(i)} \in \mathbb{R}^3$ and observed image points $(I^{(i)}, J^{(i)})$ in pixels, recover the intrinsic and extrinsic camera parameters of a perspective camera in which the image sensor is **not** perpendicular to the optic axis. The parameter set is $U = \{I_0, J_0, s_x, s_y, \rho, \sigma, \theta, \phi, \psi, t_x, t_y, t_z, \lambda\}$: pixel coordinates $(I_0, J_0)$ of the centre of radial distortion, pixel sizes $(s_x, s_y)$, Euler angles $(\rho, \sigma)$ specifying the lens–sensor tilt rotation $R$, Euler angles $(\theta, \phi, \psi)$ specifying the world-to-lens rotation $S$, translation $(t_x, t_y, t_z)$, and camera constant $\lambda$. Distortion is assumed purely radial about the intersection of the optic axis with the sensor (the CoD). Tsai's radial alignment constraint (RAC) assumes $R = I$; the generalized form relaxes that assumption and solves for $R$ as part of the calibration.
 
 # Algorithm
 
@@ -73,7 +73,7 @@ $$
 where $r_{ij}$ is the $(i, j)$ entry of $R$.
 :::
 
-Let $O_p = (0, 0, \lambda)$ be the centre of the frontal sensor on the optic axis, and $P_{oz} = (0, 0, z_l)$ the foot of the perpendicular from $P_l$ onto the optic axis. The vectors $\overrightarrow{O_p P_f}$ and $\overrightarrow{P_{oz} P_l}$ are perpendicular to the same line (the optic axis) and lie in a common plane. Radial alignment requires them to be parallel.
+Let $O_p = (0, 0, -\lambda)$ be the centre of the frontal sensor on the optic axis, and $P_{oz} = (0, 0, z_l)$ the foot of the perpendicular from $P_l$ onto the optic axis. The vectors $\overrightarrow{O_p P_f}$ and $\overrightarrow{P_{oz} P_l}$ are perpendicular to the same line (the optic axis) and lie in a common plane. Radial alignment requires them to be parallel.
 
 :::definition[gRAC]
 Cross-product form of the parallelism condition $\overrightarrow{O_p P_f} \parallel \overrightarrow{P_{oz} P_l}$, expressed in lens-frame $(x, y)$ coordinates.
@@ -111,7 +111,7 @@ q_7 = -\tfrac{s_{13}}{t_x}.
 $$
 :::
 
-The system has rank seven, so four or more correspondences determine $q$ by linear least squares. Recovery of $(S, R, t_x, t_y)$ from $q$ proceeds algebraically but with a four-way sign ambiguity:
+Each correspondence contributes one row and there are seven unknowns, so at least seven non-coplanar correspondences are needed (the paper's "four or more observations" is inconsistent with its own rank-seven statement); $q$ follows by linear least squares. Recovery of $(S, R, t_x, t_y)$ from $q$ proceeds algebraically but with a four-way sign ambiguity:
 
 $$
 |t_x| = \frac{1}{\sqrt{q_5^2 + q_6^2 + q_7^2}},
@@ -123,6 +123,8 @@ $$
 L = \frac{r_{12}}{r_{22}} = \tan\rho \sin\sigma = t_x^2 M, \qquad
 P = \frac{r_{11}}{r_{22}} = \frac{\cos\sigma}{\cos\rho} = \sqrt{N t_x^2 - M^2 t_x^4}.
 $$
+
+The recovery of $P$ and of the relative sign of $(\rho, \sigma)$ uses $r_{11} = \cos\sigma > 0$ and $r_{22} = \cos\rho > 0$.
 
 The first row of $S$ is $s_{1j} = -q_{4+j}\,t_x$ (for $j = 1, 2, 3$). The second row and $t_y$ follow from
 
@@ -153,7 +155,7 @@ Stacking this equation over correspondences yields $(\lambda, t_z)$ for each of 
 ![Geometry of the generalized radial alignment constraint: the non-frontal sensor carries $P_{\mathrm{nf}}$; a ray through the lens centre $O_l$ projects it onto the hypothesized frontal sensor at $P_f$; gRAC enforces $\overrightarrow{O_p P_f} \parallel \overrightarrow{P_{oz} P_l}$.](./images/kumar-generalized-rac/frontal-projection.svg)
 
 :::algorithm[Kumar-Ahuja generalized RAC calibration]
-::input[Correspondences $\{(P_w^{(i)}, I^{(i)}, J^{(i)})\}_{i=1}^{N}$ with $N \geq 4$; pixel sizes $(s_x, s_y)$; initial guess for the centre of radial distortion $(I_0, J_0)$.]
+::input[Correspondences $\{(P_w^{(i)}, I^{(i)}, J^{(i)})\}_{i=1}^{N}$ with $N \geq 7$; pixel sizes $(s_x, s_y)$; an image region to sample for the centre of radial distortion $(I_0, J_0)$.]
 ::output[Full parameter set $U = \{I_0, J_0, s_x, s_y, \rho, \sigma, \theta, \phi, \psi, t_x, t_y, t_z, \lambda, k_1, k_2\}$.]
 
 1. Convert pixel observations to sensor-frame metric points via $x_{d_{\mathrm{nf}}} = (I + I_0) s_x$, $y_{d_{\mathrm{nf}}} = (J + J_0) s_y$.
@@ -161,7 +163,7 @@ Stacking this equation over correspondences yields $(\lambda, t_z)$ for each of 
 3. From $q$ compute $|t_x|$, $M$, $N$, $L$, $P$ and reconstruct $S$, $(\rho, \sigma)$, and $t_y$ up to the four-way sign ambiguity.
 4. For each of the four candidates $\{(\pm t_x, R_{1,2})\}$, stack Eq. 35 over correspondences and solve for $(\lambda, t_z)$ by linear least squares. Reject candidates with $\lambda < 0$.
 5. Fit a symmetric radial-distortion model to the frontal-projected points for each remaining candidate and pick the one with the smaller residual.
-6. Refine $(I_0, J_0)$ by iterative image-plane sampling: for each sampled location, re-run steps 1–5 and evaluate the residual RAC error on the resulting frontal coordinates; move the sampling window around the minimiser until convergence.
+6. Refine $(I_0, J_0)$ by iterative image-plane sampling: for each sampled location, solve gRAC, project to frontal coordinates, minimise the residual RAC to obtain $(I_0^*, J_0^*)$, and score the sample by $E = |I_0 - I_0^*| + |J_0 - J_0^*|$; keep the minimum-$E$ sample, stop when $E$ is below a threshold, otherwise refine the sampling around it.
 7. Use $U$ from step 6 to initialise a nonlinear refinement that minimises reprojection error including radial distortion $(k_1, k_2)$.
 :::
 
@@ -209,11 +211,11 @@ fn tilt_angles(l: f64, p: f64) -> (f64, f64) {
 
 # Remarks
 
-- Rank of $A$ is seven, so the minimum sample size is four correspondences; in practice ten to twenty well-distributed points are used to damp the four-way sign disambiguation and the subsequent CoD search.
-- The 2-DoF tilt parametrisation $R(\rho, \sigma)$ is identifiable only when at least two correspondences have distinct world-depth $z_w$; coplanar targets leave $\lambda$ and $t_z$ coupled in Eq. 35 and force the algorithm into multi-plane acquisition (the paper's 2.5D dataset moves the calibration board along its surface normal).
-- The four-way ambiguity is inherent to the constraint, not an artifact of the solver: the projection from non-frontal sensor to frontal sensor is many-to-one in the tilt angles, and RAC fixes only the relative sign of $(\rho, \sigma)$ through $\mathrm{sign}(L)$. Disambiguation via radial-distortion-model fit degrades when the true distortion is small.
-- The CoD search is an outer loop around the linear solver: each candidate $(I_0, J_0)$ re-runs steps 1–5 and evaluates residual RAC error on the frontal-projected points. Cost is $O(K \cdot N)$ per iteration for $K$ sampled CoD locations and $N$ correspondences; convergence depends on the seed accuracy.
-- Reduces to Tsai's RAC when $R = I$: the tilt-induced rows of the $7 \times 1$ unknown collapse ($q_1, q_2, q_3, q_4$ depend only on $S$ and $(t_x, t_y)$; $q_5, q_6, q_7$ are the unchanged Tsai quantities), and Eq. 35 becomes Tsai's linear system for $(\lambda, t_z)$.
+- Rank of $A$ is seven, with seven unknowns and one row per correspondence, so at least seven non-coplanar correspondences are required.
+- The gRAC linear system (Eq. 7) requires non-coplanar points: a single coplanar target zeroes the $z_w$ columns of Eq. 7 (rank $\leq 5$), so the seven-unknown system cannot be solved, which forces multi-plane acquisition (the paper's 2.5D dataset moves the calibration board along its surface normal).
+- The $(\rho, \sigma)$ half of the four-way ambiguity is inherent to gRAC (the projection from non-frontal sensor to frontal sensor is many-to-one in the tilt angles), and gRAC fixes only the relative sign of $(\rho, \sigma)$ through $\mathrm{sign}(L)$; the $t_x$ sign is the usual RAC sign ambiguity from Eq. 17.
+- The CoD search is an outer loop around the linear solver: each sampled $(I_0, J_0)$ solves gRAC, minimises the residual RAC nonlinearly, and is scored by the self-consistency error $E$ of step 6.
+- Reduces to Tsai's RAC when $R = I$: the tilt-induced rows of the $7 \times 1$ unknown collapse ($q_1, q_2, q_3, q_4$ depend only on $S$ and $(t_x, t_y)$; $q_5, q_6, q_7$ do not depend on $R$ and play the role of Tsai's $T_y^{-1} r_{4..6}$ with the $x/y$ roles swapped, normalised by $t_x$ instead of $T_y$), and Eq. 35 becomes Tsai's linear system for $(\lambda, t_z)$.
 - Tsai's 1987 RAC targets frontal-sensor calibration; Kumar gRAC targets tilted-optics calibration. The two address different problem classes and are not directly comparable.
 
 # References

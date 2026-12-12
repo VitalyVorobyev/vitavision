@@ -18,7 +18,7 @@ relevant_atlas_pages: [puzzleboard]
 
 **Guarantees.**
 - **Uniqueness**: every $3 \times 3$ window of 4-ary codes is unique on the master pattern. Proof: two equal $3 \times 3$ windows force equal $A$- and $B$-windows, hence equal indices modulo $(3, 167)$ and $(167, 3)$, hence equal indices modulo $\mathrm{lcm}(3, 167) = 501$.
-- **Error correction**: bit values repeat every 3 rows and every 3 columns. After majority voting across visible repetitions, **up to ~40% of raw bits can be corrupted** and the position still decodes correctly. The minimum Hamming distance between the correct alignment and any wrong alignment is 804 of 1002 bits.
+- **Error correction**: bit values repeat every 3 rows and every 3 columns. After majority voting across visible repetitions, **for a sufficiently large board, up to ~40% (401 of 1002) of the bits after majority voting can be wrong** and the position still decodes correctly. The minimum Hamming distance between the correct alignment and any wrong alignment is 804 of 1002 bits.
 - **Geometric placement**: the bit-encoding circle of diameter $L/3$ at each edge midpoint is sized so that under any pinhole-camera projection where the next checkerboard square is in front of the camera, the projected edge midpoint lies inside the imaged circle (paper §3, Figure 4 proof). This makes bit reading a single grayscale comparison at a known subpixel location.
 
 # Core idea
@@ -37,9 +37,9 @@ Three coordinated design choices:
 
    $$u = x_A + 167\,[(x_A - x_B) \bmod 3],\quad v = y_B + 167\,[(y_B - y_A) \bmod 3],$$
 
-   reconstructing the full 9-bit-resolved $(u, v)$ from the coarse $\bmod\ 167$ from each map and the fine $\bmod\ 3$ from their disagreement.
+   per axis, one factor map gives the position modulo 167 and the other modulo 3; the bracket term selects which 167-block the position lies in.
 
-The detection pipeline before decoding (§4): Hessian saddle response → centrosymmetric pre-filter → subpixel grayscale-centroid refinement on the 3×3 of non-negative $s$ values → 9-nearest-neighbour graph with Hessian-eigenvector-based direct/diagonal disambiguation → Kruskal MSF on edges weighted by length × endpoint response → bit read at edge midpoints → majority voting → cross-correlation decoding.
+The detection pipeline before decoding (§4): Hessian saddle response → centrosymmetric pre-filter → subpixel grayscale-centroid refinement on the 3×3 of non-negative $s$ values → 9-nearest-neighbour graph with Hessian-eigenvector-based direct/diagonal disambiguation → Kruskal MSF on edges weighted by (length, response) → bit read at edge midpoints → majority voting → cross-correlation decoding.
 
 # Assumptions
 
@@ -67,9 +67,9 @@ The detection pipeline before decoding (§4): Hessian saddle response → centro
 
 - **Hessian-component computation.** First and second-order Gaussian-smoothed derivatives. The smoothing scale is not specified in the paper; presumably implementation-dependent (the BoofCV-like reference uses small Gaussians). Aliasing in the second derivative at low resolution is the dominant noise source — Gaussian smoothing with $\sigma \sim 1$ pixel is a typical compromise.
 - **The $k = 1$ trace penalty.** The paper makes this the default. $k = 1$ means $-\det(H) - (f_{xx}+f_{yy})^2 = -\det(H) - \mathrm{tr}(H)^2$. Since $\mathrm{tr}(H) = \lambda_1 + \lambda_2$ and $\det(H) = \lambda_1 \lambda_2$, the response at a perfect saddle ($\lambda_1 = -\lambda_2 = a$) is $a^2 - 0 = a^2$, which is the maximum possible signal. At a perfect blob ($\lambda_1 = \lambda_2 = a$), the response is $-a^2 - 4a^2 = -5a^2 < 0$ — strongly suppressed. The choice $k = 1$ produces a clean rejection of blob responses; smaller $k$ admits more blob false positives.
-- **Centroid refinement on a $3 \times 3$ neighborhood.** Refines integer pixel locations to sub-pixel using only non-negative response values. The paper notes this is "a good compromise between precision and algorithmic complexity." Higher-precision alternatives (polynomial saddle fit à la ROCHADE, mean-shift à la pyramidal-blur-aware-xcorner) are listed in §4.1 as drop-in replacements; the paper does not benchmark them.
-- **Sorting cost in Kruskal.** Edge weights are sorted before MSF construction; this is the dominant near-linear cost in the corner count.
-- **Cross-correlation at sizes $3 \times 167$ and $167 \times 3$.** Eight cross-correlations per detected sub-pattern (each pattern direction × four rotations of each factor map). The paper notes "the dominant cost of the full pipeline is the cross-correlation in step 9"; large detected grids amplify this.
+- **Centroid refinement on a $3 \times 3$ neighborhood.** Refines integer pixel locations to sub-pixel using only non-negative response values. The paper calls its Hessian-based local filter "a good compromise between precision and algorithmic complexity"; §4.1 names pattern [23,28], Fourier [57], Radon [13], pyramid [1] and NN-based detectors as alternative corner detectors; the paper does not benchmark them.
+- **Sorting cost in Kruskal.** Edge weights are sorted before MSF construction.
+- **Cross-correlation at sizes $3 \times 167$ and $167 \times 3$.** Eight cross-correlations per detected sub-pattern (each pattern direction × four rotations of each factor map).
 - **Modulo arithmetic for position decoding.** $u = x_A + 167 \cdot [(x_A - x_B) \bmod 3]$ — exact integer arithmetic; no precision concerns. Implementation must use `rem_euclid` (or equivalent) to handle the case $x_A < x_B$ correctly; naive `%` in C semantics produces negative residues.
 - **Bit thresholding at edge midpoint.** The bit value is the sign of $I(\text{midpoint}) - \tfrac{1}{2}(I(c_1) + I(c_2))$ — i.e. compare the midpoint grayscale against the average of the two endpoint grayscales. The threshold is *local* — no global threshold needed. Quantisation of pixel intensities introduces no problem at typical 8-bit depth.
 - **Hill-climbing-derived factor-map collision rate**. The paper achieves 99.33% rotation uniqueness for $3 \times 3$ windows on the chosen $A, B$ pair. The remaining 0.67% rotation collisions are intrinsic to the chosen factor-map pair; switching to a different pair changes the collision set but not the fundamental impossibility (4-orientable de Bruijn tori at this size are not known to be tractably constructible).
@@ -97,9 +97,9 @@ The detection pipeline before decoding (§4): Hessian saddle response → centro
 
 - Builds on:
   - **harris1988-corner** (already ingested) — explicitly contrasted in §4.1. Harris uses the structure tensor M (gradient covariance) which gives same-sign positive eigenvalues at both corners and blobs. PuzzleBoard uses the Hessian H (second derivatives) which gives opposite-sign eigenvalues at saddles, distinguishable from blobs. Different mathematical object, different problem-class fit.
-  - **lucchese2003-saddle** (in `docs/papers/index.yaml`, not yet ingested) — saddle-point detection for subpixel checkerboard corners; PuzzleBoard's Hessian saddle response is in the same family but uses a specific weighted-trace formulation.
-  - **bennett2013-chess** (already ingested) — listed in §4.1 as an alternative pattern-based subpixel corner detector that "can be applied to PuzzleBoards as well."
-  - **placht2014-rochade** (already ingested) — listed as a Fourier/saddle-fitting alternative ("[57]" in the paper's references is Wu-Zhang 2018 saddle-fit; ROCHADE is [38]). Same applicability note: ROCHADE's subpixel refinement can substitute for the grayscale-centroid step.
+  - **lucchese2003-saddle** (in `docs/papers/index.yaml`, not yet ingested) — saddle-point detection for subpixel checkerboard corners (the paper does not cite it); PuzzleBoard's Hessian saddle response is in the same family but uses a specific weighted-trace formulation.
+  - **bennett2013-chess** (already ingested) — the paper does not cite it (possible corner-detection component, not a competitor).
+  - **placht2014-rochade** (already ingested) — cited only in §2 ([38]) for extreme-pose corner detection; not a §4.1 alternative.
   - **abeles2021-pyramidal** (already ingested) — listed as a "pyramid based [1]" alternative subpixel detector substitutable for the corner-detection step.
   - **OpenCV ChArUco** (Garrido 2015, not in atlas as a paper) — direct conceptual competitor; PuzzleBoard is positioned as a low-resolution drop-in replacement.
   - **De Bruijn torus / sub-perfect map literature** — the paper builds on Hurlbert-Isaak (1995, [10]), Mitchell (1995, [24]), Reichardt (1953, [36]), and follow-ups for 2D-perfect-map theory. None of these are in the atlas as papers; their content is at a level of abstraction that does not map directly to a public algorithm page.
@@ -138,9 +138,9 @@ The page's frontmatter currently has no `relations:` field (the `relatedAlgorith
 
 Translated to `relations[]`, with each item re-checked against CLAUDE.md Rule B (cross-domain / different-problem-class pairs get no edge) rather than the old soft `relatedAlgorithms` bucket that no longer exists as an escape hatch:
 
-1. **Status: resolved.** `chess-corners` and puzzleboard are direct competitors in the chessboard X-corner detection problem space. Per `docs/README.md` §4 tiebreaker, chess-corners (2013) hosts the comparison; puzzleboard (2024) carries a Remarks pointer. `content/algorithms/chess-corners.md` now carries `{ type: compared_with, target: puzzleboard, confidence: high }`, and `## When to choose ChESS over PuzzleBoard` is live with the pointer bullet on the puzzleboard page.
+1. **Status: resolved.** `chess-corners` and puzzleboard are possible corner-detection components, not competitors, in the chessboard X-corner detection problem space. Per `docs/README.md` §4 tiebreaker, chess-corners (2013) hosts the comparison; puzzleboard (2024) carries a Remarks pointer. `content/algorithms/chess-corners.md` now carries `{ type: compared_with, target: puzzleboard, confidence: high }`, and `## When to choose ChESS over PuzzleBoard` is live with the pointer bullet on the puzzleboard page.
 
-2. **`rochade` gets no `relations[]` entry.** ROCHADE (2014) is the immediate predecessor in the chessboard X-corner family with subpixel saddle fitting that the PuzzleBoard paper explicitly mentions as a substitutable alternative for step 4.1 — but this note's own analysis already called out "different problems: full-pattern detection vs self-identifying pattern," which is Rule B. Omit; not a pending task.
+2. **`rochade` gets no `relations[]` entry.** ROCHADE (2014) is the immediate predecessor in the chessboard X-corner family with subpixel saddle fitting. ROCHADE is cited only in §2 ([38]); it is not named as a corner-detector substitute. This note's own analysis already called out "different problems: full-pattern detection vs self-identifying pattern," which is Rule B. Omit; not a pending task.
 
 3. **`pyramidal-blur-aware-xcorner` gets no `relations[]` entry.** Same reasoning as (2): the PuzzleBoard paper §4.1 lists "pyramid based [1]" subpixel detectors as a substitutable corner-detection step, but this is a shared-component mention, not a same-problem peer relationship — "same family, different sub-problem" is Rule B. Omit.
 

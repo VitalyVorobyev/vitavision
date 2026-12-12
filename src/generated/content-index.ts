@@ -344,7 +344,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Detect every corner of a chessboard calibration pattern and assign it an integer grid coordinate by counting ring-alternations to locate X-junctions, Delaunay-triangulating the corner set, and keeping only triangles that respect the two-colour neighbourhood regularity of the pattern.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 6,
+      "readingTimeMinutes": 7,
       "access": "public",
       "prerequisites": [
         "image-gradient",
@@ -904,7 +904,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "fuersattel2016-ocpad",
           "placht2014-rochade"
         ],
-        "notes": "Algorithm page authored from the Hillen 2023 research note (private\nreasoning substrate, not bundled). PyCBD library wraps\nany upstream checkerboard detector (paper benchmarks Geiger 2012);\ntwo GPs predict U and V from `boardXY` via SE kernel (Hillen Eq. 6);\nhyperparameters fit by L-BFGS on log marginal likelihood (Hillen\nEq. 7, Rasmussen 2006 Ch. 5). Iterative outward expansion\n(Algorithm 1, `maxNrOfIterations` default 10) allocates unassigned\ndetections; retrained GPs fill in occluded grid positions and\nsmooth all allocated corners via posterior mean. Cost dominated\nby O(n^3) Cholesky factorisation; sparse-GP extension (Rasmussen\nCh. 8) not implemented in PyCBD. Library:\n`pip install pycbd` / github.com/InViLabUAntwerp/PyCBD.\nComplementary to OCPAD (subgraph isomorphism) — covered in the\nRemarks comparison.\n"
+        "notes": "Algorithm page authored from the Hillen 2023 research note (private\nreasoning substrate, not bundled). PyCBD library wraps\nany upstream checkerboard detector (paper benchmarks Geiger 2012);\ntwo GPs predict U and V from `boardXY` via SE kernel (Hillen Eq. 6);\nhyperparameters fit by L-BFGS on log marginal likelihood (Hillen\nEq. 7, Rasmussen 2006 Ch. 5). Iterative outward expansion\n(Algorithm 1, `maxNrOfIterations` default 10) allocates unassigned\ndetections; retrained GPs fill in occluded grid positions and\nsmooth all allocated corners via posterior mean. Cost dominated\nby O(n^3) Cholesky factorisation; sparse-GP extension (Rasmussen\nCh. 8) is a possible reduction. Library:\n`pip install pycbd` / github.com/InViLabUAntwerp/PyCBD.\nComplementary to OCPAD (subgraph isomorphism) — covered in the\nRemarks comparison.\n"
       },
       "date": "2026-05-02",
       "year": 2023
@@ -1207,7 +1207,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "zhang2000-flexible",
           "scaramuzza2006-omni"
         ],
-        "notes": "§II-A pinhole model $r=f\\tan\\theta$ (Eq. 1) diverges as $\\theta\\to\\pi/2$;\nclassical fish-eye projections stereographic $r=2f\\tan(\\theta/2)$\n(Eq. 2), equidistant $r=f\\theta$ (Eq. 3), equisolid-angle\n$r=2f\\sin(\\theta/2)$ (Eq. 4), orthogonal $r=f\\sin\\theta$ (Eq. 5) are all\ngeneralised by the odd-power polynomial $r(\\theta)=k_1\\theta+k_2\\theta^3\n+\\dots+k_5\\theta^9$ (Eq. 6), truncated to 5 terms. §II-B full model\n$P_c$ (Eq. 12): radially symmetric mapping $F$ (Eq. 7) plus asymmetric\nradial/tangential distortion $\\Delta_r,\\Delta_t$ (Eqs. 8-9, 7 free\nparams each) plus affine pixel map $A$ (Eq. 11) — 23 parameters total\n($p_{23}$); reduced variants $p_9$ (radial+affine, 9 params) and $p_6$\n(2-term radial+affine, 6 params). §II-C backward model $D^{-1}$ via\nfirst-order Taylor approximation (Eqs. 14-16). §IV-A 4-step Zhang-style\ncalibration: (1) initialise $k_1,k_2$ and affine params; (2) per-view\nhomography from sphere back-projection; (3) SVD-orthogonalised\nextrinsics; (4) Levenberg-Marquardt joint refinement (Eq. 18). §IV-B\ncentroid-correction integral (Eq. 19) for circular control points.\nTable I: Mičušík $M1$/$M2$ two-parameter fish-eye models reach 69-90px\nand 9.7px approximation error vs 0.1px/0.0px for the 9-parameter\npolynomial. Table II/III RMS residuals across Cosmicar/Sony/Watec/\nORIFL190-3 lenses for $p_6$/$p_9$/$p_{23}$ vs Heikkilä's $\\delta_8$.\n§V-C centroid-correction bias 0.45px without correction; backward-model\nerror $10^{-3}$-$10^{-5}$ px, several orders below the forward residual.\n"
+        "notes": "§II-A pinhole model $r=f\\tan\\theta$ (Eq. 1) diverges as $\\theta\\to\\pi/2$;\nclassical fish-eye projections stereographic $r=2f\\tan(\\theta/2)$\n(Eq. 2), equidistant $r=f\\theta$ (Eq. 3), equisolid-angle\n$r=2f\\sin(\\theta/2)$ (Eq. 4), orthogonal $r=f\\sin\\theta$ (Eq. 5) are all\napproximated to sub-pixel accuracy over their working range by the odd-power polynomial $r(\\theta)=k_1\\theta+k_2\\theta^3\n+\\dots+k_5\\theta^9$ (Eq. 6), truncated to 5 terms. §II-B full model\n$P_c$ (Eq. 12): radially symmetric mapping $F$ (Eq. 7) plus asymmetric\nradial/tangential distortion $\\Delta_r,\\Delta_t$ (Eqs. 8-9, 7 free\nparams each) plus affine pixel map $A$ (Eq. 11) — 23 parameters total\n($p_{23}$); reduced variants $p_9$ (radial+affine, 9 params) and $p_6$\n(2-term radial+affine, 6 params). §II-C backward model $D^{-1}$ via\nfirst-order Taylor approximation (Eqs. 14-16). §IV-A 4-step Zhang-style\ncalibration: (1) initialise $k_1,k_2$ and affine params; (2) per-view\nhomography from sphere back-projection; (3) SVD-orthogonalised\nextrinsics; (4) Levenberg-Marquardt joint refinement (Eq. 18). §IV-B\ncentroid-correction integral (Eq. 19) for circular control points.\nTable I: Mičušík $M1$/$M2$ two-parameter fish-eye models reach up to\n69-90px (M1) and 13px (M2; 9.7px on orthogonal) approximation error vs\n0.1px/0.0px for the five-term polynomial $P_9$. Table II/III RMS residuals across Cosmicar/Sony/Watec/\nORIFL190-3 lenses for $p_6$/$p_9$/$p_{23}$ vs Heikkilä's $\\delta_8$.\n§V-C centroid-correction bias 0.45px without correction; backward-model\nerror $10^{-3}$-$10^{-5}$ px, several orders below the forward residual.\n"
       },
       "date": "2026-09-15",
       "year": 2006
@@ -1220,7 +1220,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Extend Tsai's radial alignment constraint to a non-frontal sensor by modelling lens–sensor tilt as a 2-DoF rotation, projecting observations onto a hypothesized frontal sensor, and solving a seven-parameter linear system for the extrinsic rotation and tilt.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 10,
+      "readingTimeMinutes": 11,
       "access": "public",
       "prerequisites": [
         "camera-distortion-models"
@@ -1239,7 +1239,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "tsai1987-versatile",
           "weng1992-camera"
         ],
-        "notes": "Page tracks Kumar & Ahuja 2014 §II–§V. Lens–sensor tilt parametrised\nby R(ρ, σ, 0) with Euler angles (ρ, σ) about the lens x and y axes\n(Eq. 1); z-rotation is redundant because the lens is rotationally\nsymmetric about the optic axis. gRAC (Eq. 5) applies Tsai's RAC to\nthe frontal-projected point P_f = (x_df, y_df) obtained by casting\nP_nf through the lens centre (Eq. 4). Linear form A q = b (Eq. 7)\nwith q = (q_1,…,q_7) encoding (R, S, t_x, t_y) via Eqs. 9–15.\nDecomposition (§V-A): |t_x| from row orthonormality of S (Eq. 17);\nfirst row s_{1j} = −q_{4+j} t_x (Eq. 18); L = t_x² M, P = √(N t_x² −\nM² t_x⁴) via Eqs. 19–22; second row from Eqs. 23–25; third row by\nright-hand cross product; (ρ, σ) from Eqs. 29–30 with relative sign\nfrom sign(L); t_y from Eq. 26. Sign disambiguation (§V-B): assume no\ndistortion, solve Eq. 35 for (λ, t_z), reject λ < 0, pick between\nremaining two by symmetric radial-distortion fit error. CoD estimate\n(§V-C) by iterative image-plane sampling minimising residual RAC on\nfrontal-projected coordinates — extends Lenz-Tsai's CoD search to\nthe non-frontal case.\n"
+        "notes": "Page tracks Kumar & Ahuja 2014 §II–§V. Lens–sensor tilt parametrised\nby R(ρ, σ, 0) with Euler angles (ρ, σ) about the lens x and y axes\n(Eq. 1); z-rotation is redundant because the lens is rotationally\nsymmetric about the optic axis. gRAC (Eq. 5) applies Tsai's RAC to\nthe frontal-projected point P_f = (x_df, y_df) obtained by casting\nP_nf through the lens centre (Eq. 4). Linear form A q = b (Eq. 7)\nwith q = (q_1,…,q_7) encoding (R, S, t_x, t_y) via Eqs. 9–15.\nDecomposition (§V-A): |t_x| from row orthonormality of S (Eq. 17);\nfirst row s_{1j} = −q_{4+j} t_x (Eq. 18); L = t_x² M, P = √(N t_x² −\nM² t_x⁴) via Eqs. 19–22; second row from Eqs. 23–25; third row by\nright-hand cross product; (ρ, σ) from Eqs. 29–30 with relative sign\nfrom sign(L); t_y from Eq. 26. Sign disambiguation (§V-B): assume no\ndistortion, solve Eq. 35 for (λ, t_z), reject λ < 0, pick between\nremaining two by symmetric radial-distortion fit error. CoD estimate\n(§V-C) by iterative image-plane sampling scored by self-consistency\nE = |I₀ − I₀*| + |J₀ − J₀*| against a residual-RAC minimisation — extends Lenz-Tsai's CoD search to\nthe non-frontal case.\n"
       },
       "date": "2026-04-23",
       "year": 2014
@@ -1660,7 +1660,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     "slug": "puzzleboard",
     "frontmatter": {
       "title": "PuzzleBoard",
-      "summary": "Detect and decode a self-identifying checkerboard calibration pattern: saddle-point corners from a Hessian response, grid reconstruction via Kruskal minimum spanning forest on the 9-nearest-neighbour graph, absolute corner position on a $501 \\times 501$ grid from cross-correlation against two binary de Bruijn factor maps.",
+      "summary": "Detect and decode a self-identifying checkerboard calibration pattern: saddle-point corners from a Hessian response, grid reconstruction via Kruskal minimum spanning forest over the direct-neighbour edges selected from each corner's 9 nearest neighbours, absolute corner position on a $501 \\times 501$ grid from cross-correlation against two binary de Bruijn factor maps.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 7,
@@ -1686,7 +1686,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "harris1988-corner",
           "chen2005-xcorner"
         ],
-        "notes": "Pattern: checkerboard overlaid with binary circles at every edge midpoint.\nThe circles encode a sub-perfect map of type (501, 501; 3, 3)_4 — every\n3×3 window of 2-bit codes is unique. The map is the superposition of two\nbinary (3, 3; 3, 3)_2 de Bruijn rings A (shape 3×167) and B (shape 167×3).\nDetection pipeline (§4): Hessian-based saddle response s = f_xy² − f_xx·f_yy\n− k(f_xx + f_yy)² with default k = 1 (§4.1); subpixel refinement by\ngrayscale centroid in 3×3 (§4.1); 9-nearest-neighbour graph with direct\nvs diagonal disambiguation via Hessian eigenvector directions (§4.2);\nminimum spanning forest by Kruskal with union-find (§4.2); bit read at\nthe middle third of each edge (§3 motivates the 1/3 circle diameter);\ncross-correlation decoding against A, A', B, B' at sizes 167×333 and\n333×167; absolute position (x_A + 167·[(x_A − x_B) mod 3], y_B + 167·[(y_B\n− y_A) mod 3]) on {0,…,500}^2 (§4.3). Bit repetition every three rows and\ncolumns gives majority-voting error correction tolerating up to 40 %\ncorrupted bits (§4.3).\n"
+        "notes": "Pattern: checkerboard overlaid with binary circles at every edge midpoint.\nThe circles encode a sub-perfect map of type (501, 501; 3, 3)_4 — every\n3×3 window of 2-bit codes is unique. The map is the superposition of two\nbinary sub-perfect maps A of type (3, 167; 3, 3)_2 and B of type (167, 3; 3, 3)_2,\nbuilt from (3, 3)_2 de Bruijn rings.\nDetection pipeline (§4): Hessian-based saddle response s = f_xy² − f_xx·f_yy\n− k(f_xx + f_yy)² with default k = 1 (§4.1); subpixel refinement by\ngrayscale centroid in 3×3 (§4.1); 9-nearest-neighbour graph with direct\nvs diagonal disambiguation via Hessian eigenvector directions (§4.2);\nminimum spanning forest by Kruskal with union-find (§4.2); bit read at\nthe middle third of each edge (§3 motivates the 1/3 circle diameter);\ncross-correlation decoding against A, A', B, B' (8 cross-correlations of\npatterns of at most 3×167 and 167×3); absolute position (x_A + 167·[(x_A − x_B) mod 3], y_B + 167·[(y_B\n− y_A) mod 3]) on {0,…,500}^2 (§4.3). Bit repetition every three rows and\ncolumns gives majority-voting error correction tolerating up to 40 % wrong bits\nafter voting (§4.3).\n"
       },
       "date": "2026-04-16",
       "year": 2024
@@ -1766,7 +1766,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "rufli2008-blurred",
           "chen2005-xcorner"
         ],
-        "notes": "Two-stage detector. Stage 1 (§2.1, steps 0–7): optional downsampling;\nScharr 3×3 gradient magnitude; local thresholding in (2τ+1)×(2τ+1)\nwindows with τ = 4 and a 60% upper-intensity rule; conditional\ndilation requiring ≥ 6 of 8 \"true\" neighbours; centreline extraction\nby Niblack 1992 distance-transform thinning; graph interpretation\nG = (V, E) with 8-connectivity (dist ≤ √2); saddle set S = {v : deg(v) ≥ 3};\nacyclic-path pruning + rethinning; clustering of nearby saddles with\ncombination distance α starting at 2 and growing to ≤ 5; grid\nverification by counting cluster-adjacent saddles in G. Stage 2\n(§2.2): cone-filter preprocessing with kernel c_{i,j} = max(0, γ + 1 −\n√((γ−i)² + (γ−j)²)); fit bivariate quadratic p(x,y) = a₁x² + a₂xy +\na₃y² + a₄x + a₅y + a₆ over a (2κ+1)×(2κ+1) window; refined corner is\nthe stationary point (∂p/∂x = ∂p/∂y = 0). The saddle condition is\n4a₁a₃ − a₂² < 0.\n"
+        "notes": "Two-stage detector. Stage 1 (§2.1, steps 0–7): optional downsampling;\nScharr 3×3 gradient magnitude; local thresholding in (2τ+1)×(2τ+1)\nwindows with τ = 4 and a 60% upper-intensity rule; conditional\ndilation requiring ≥ 6 of 8 \"true\" neighbours; centreline extraction\nby Niblack 1992 distance-transform thinning; graph interpretation\nG = (V, E) with 8-connectivity (dist ≤ √2);\nacyclic-path pruning + rethinning;\nsaddle set S = {v : deg(v) ≥ 3} on the rethinned graph; clustering of nearby saddles with\ncombination distance α increased iteratively from 2 up to 5; grid\nverification by counting cluster-adjacent saddles in G. Stage 2\n(§2.2): cone-filter preprocessing with kernel c_{i,j} = max(0, γ + 1 −\n√((γ−i)² + (γ−j)²)); fit bivariate quadratic p(x,y) = a₁x² + a₂xy +\na₃y² + a₄x + a₅y + a₆ over a (2κ+1)×(2κ+1) window; refined corner is\nthe stationary point (∂p/∂x = ∂p/∂y = 0). A saddle test\n4a₁a₃ − a₂² < 0 is an implementation safeguard, not stated in the paper.\n"
       },
       "date": "2026-04-17",
       "year": 2014
@@ -1779,7 +1779,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Calibrate any central catadioptric or fisheye camera from a few planar checkerboard views by fitting a radially-symmetric Taylor-polynomial imaging function with a linear estimate followed by maximum-likelihood refinement.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 6,
+      "readingTimeMinutes": 7,
       "access": "public",
       "prerequisites": [
         "pinhole-camera-model",
@@ -1800,7 +1800,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "zhang2000-flexible",
           "rufli2008-blurred"
         ],
-        "notes": "Page follows the IROS 2006 paper §III–V: §III defines the imaging\nfunction as the Taylor polynomial f(ρ) = a₀ + a₂ρ² + … + a_N ρ^N\nwith the closure a₁ = 0; §IV factors the calibration into a linear\nleast-squares stage that recovers per-view extrinsics together with\nthe Taylor coefficients followed by Levenberg–Marquardt refinement\nof the maximum-likelihood reprojection cost; §V adds an iterative\ncoarse-to-fine search for the image center O_c that minimises the\nsum of squared reprojection errors.\n"
+        "notes": "Page follows the IROS 2006 paper §III–IV: §III defines the imaging\nfunction as the Taylor polynomial f(ρ) = a₀ + a₂ρ² + … + a_N ρ^N\nwith the closure a₁ = 0; §IV factors the calibration into a linear\nleast-squares stage that recovers per-view extrinsics together with\nthe Taylor coefficients followed by Levenberg–Marquardt refinement\nof the maximum-likelihood reprojection cost; §IV.D adds an iterative\ncoarse-to-fine search for the image center O_c that minimises the\nsum of squared reprojection errors.\n"
       },
       "date": "2026-05-05",
       "year": 2006
@@ -1905,7 +1905,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Recover camera intrinsics from one or more views of one or more planar targets via the same two IAC-on-homography constraints as Zhang's method, with an exhaustive singularity catalogue and a generalisation to variable intrinsics (zooming cameras) — the concurrent CVPR 1999 derivation of plane-based calibration.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 7,
+      "readingTimeMinutes": 8,
       "access": "public",
       "prerequisites": [
         "pinhole-camera-model",
@@ -1924,7 +1924,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         "references": [
           "zhang2000-flexible"
         ],
-        "notes": "Concurrent with Zhang 1999 (ICCV; published as TPAMI 2000). Same two\nIAC linear constraints per homography (Eq. 4 in Sturm-Maybank, Eqs. 3-4\nin Zhang). Primary distinguishing contributions: (a) exhaustive\nsingularity catalogue for one- and two-plane setups (Tables 1 and 2);\n(b) variable-intrinsics extension for zooming cameras (§4.2 — additional\ncolumns in the design matrix per zoom position); (c) prior-knowledge\nincorporation as linear constraints (§4.1). Numerical: column rescaling\nof A \"proved to be crucial\" for reliable IAC recovery; row rescaling\nexplicitly avoided (§4.3) because near-zero rows magnify noise. Note\npaper_id \"2003\" is an index artefact — paper is CVPR 1999.\n"
+        "notes": "Concurrent with Zhang (technical report dated December 2, 1998; Sturm-Maybank: CVPR, June 1999). Same two\nIAC linear constraints per homography (Eq. 4 in Sturm-Maybank, Eqs. 3-4\nin Zhang). Primary distinguishing contributions: (a) exhaustive\nsingularity catalogue for one- and two-plane setups (Tables 1 and 2);\n(b) variable-intrinsics extension for zooming cameras (§4.2 — additional\ncolumns in the design matrix per zoom position); (c) prior-knowledge\nincorporation as linear constraints (§4.1). Numerical: column rescaling\nof A \"proved to be crucial\" for reliable IAC recovery; row rescaling\nexplicitly avoided (§4.3) because near-zero rows magnify noise. Note\npaper_id \"2003\" is an index artefact — paper is CVPR 1999.\n"
       },
       "date": "2026-05-02",
       "year": 1999
@@ -2021,7 +2021,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "type": "alternative_formulation_of",
           "target": "geiger-chessboard-detector",
           "confidence": "medium",
-          "caution": "Different abstraction layer — topological grid recovery from a candidate corner set vs single-shot detection that integrates corner finding and grid linking. Not superseded by Geiger; both remain in practitioner use."
+          "caution": "Different abstraction layer — topological grid recovery from a candidate corner set vs single-shot detection that integrates corner finding and grid linking. Neither paper evaluates the other."
         }
       ],
       "tags": [
@@ -2036,7 +2036,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         "references": [
           "harris1988-corner"
         ],
-        "notes": "Pipeline: (1) Harris corners with subpixel refinement (§2); (2) Delaunay\ntriangulation of the corner set, Watson's O(n log n) implementation (§2.1);\n(3) merge each triangle with its unique same-colour edge neighbour into a\nquadrilateral (§3); (4) topological filtering — drop quads with two nodes\nof edge-degree > 4 (§4); (5) geometric filtering — drop quads whose\nopposite-edge length ratio > 10 (§4); (6) flood-fill integer grid\ncoordinates from an arbitrary seed (§5). Complexity O(n) in the number of\ncorners. Pattern uses three marker circles to fix origin and x-axis.\n"
+        "notes": "Pipeline: (1) Harris corners with subpixel refinement (§2); (2) Delaunay\ntriangulation of the corner set, Watson's algorithm, O(n²) worst case and near-linear in practice (§2.1);\n(3) merge each triangle with its unique same-colour edge neighbour into a\nquadrilateral (§3); (4) topological filtering — drop quads with two nodes\nof edge-degree > 4 (§4); (5) geometric filtering — drop quads whose\nopposite-edge length ratio > 10 (§4); (6) flood-fill integer grid\ncoordinates from an arbitrary seed (§5). Complexity linear in the number of\ncorners in practice. Pattern uses three marker circles to fix origin and x-axis.\n"
       },
       "date": "2026-04-16",
       "year": 2009
@@ -2123,7 +2123,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "weng1992-camera",
           "daniilidis1999-hand-eye"
         ],
-        "notes": "Two-stage technique on a precision 3D target. Stage 1 — the radial\nalignment constraint (RAC) eliminates $f$, $\\kappa_1$, $\\kappa_2$, $T_z$\nfrom the projection equation, yielding a linear system in five\n(coplanar) or seven (non-coplanar) unknowns encoding $(R, T_x, T_y)$\nplus the image-scale factor $s_x$. Stage 2 — fixes Stage 1 outputs and\nrecovers $(f, T_z, \\kappa_1)$ by a short nonlinear solve seeded by an\nignoring-distortion linear approximation. One-term radial distortion\nonly; tangential excluded \"to avoid numerical instability\". The\ncoplanar variant requires $s_x$ known a priori (Lenz–Tsai 1987); the\nnon-coplanar variant recovers $s_x$ as part of the calibration.\n"
+        "notes": "Two-stage technique on a precision 3D target. Stage 1 — the radial\nalignment constraint (RAC) eliminates $f$, $\\kappa_1$, $\\kappa_2$, $T_z$\nfrom the projection equation, yielding a linear system in five\n(coplanar) or seven (non-coplanar) unknowns encoding $(R, T_x, T_y)$\nplus the image-scale factor $s_x$. Stage 2 — fixes Stage 1 outputs and\nrecovers $(f, T_z, \\kappa_1)$ by a short nonlinear solve seeded by an\nignoring-distortion linear approximation. One-term radial distortion\nonly; tangential excluded because more elaborate modelling \"would not help but also would cause numerical instability\". The\ncoplanar variant requires $s_x$ known a priori (Lenz–Tsai 1987); the\nnon-coplanar variant recovers $s_x$ as part of the calibration.\n"
       },
       "date": "2026-05-02",
       "year": 1987
@@ -2866,7 +2866,7 @@ export const modelPages: ModelIndexEntry[] = [
           "placht2014-rochade",
           "rufli2008-blurred"
         ],
-        "notes": "Architecture: §2.1, Fig. 1 — six convolutions (9×9 first, 3×3 thereafter)\nwith 2×2 max-pools after conv1 and conv4. Stride 1 on every conv and pool;\nzero-padding preserves input spatial size (§2.1). Equations (1)–(3) define\nper-layer activations; Eq. (4)–(5) the weighted cross-entropy + L2 loss\nwith output clipping; Eq. (6) the staircase exponential learning-rate\nschedule. Post-processing §2.2: adaptive threshold at 0.5·max, 4×4 NMS\nwith IoU 0.5, k-means++ with k=10 and cluster-size floor N_i ≥ 2.\nBenchmarks: Table 1 (uEye, 1280×1024: 0.812 px / 1.169 % / 0 % / 93 FP);\nTable 2 (GoPro, 2000×1500 down-sampled: 0.576 px / 0.907 % / 0 % / 0 FP).\n"
+        "notes": "Architecture: §2.1, Fig. 1 — six convolutions (9×9 first, 3×3 thereafter)\nwith 2×2 max-pools after conv1 and conv4. Stride 1 on every conv and pool;\nzero-padding preserves input spatial size (§2.1). Equations (1)–(3) define\nper-layer activations; Eq. (4)–(5) the weighted cross-entropy + L2 loss\nwith output clipping; Eq. (6) the staircase exponential learning-rate\nschedule. Post-processing §2.2: adaptive threshold at 0.5·max, 4×4 NMS\nwith IoU 0.5, k-means++ with k=10, clusters with N_i ≤ 2 removed.\nBenchmarks: Table 1 (uEye, 1280×1024: 0.812 px / 1.169 % / 0 % / 93 FP);\nTable 2 (GoPro, 2000×1500 down-sampled: 0.576 px / 0.907 % / 0 % / 0 FP).\n"
       },
       "implementations": [
         {
@@ -2888,7 +2888,7 @@ export const modelPages: ModelIndexEntry[] = [
       "summary": "Three-stage learning-based camera calibration pipeline: a CNN regresses radial-distortion-correction parameters, a UNet predicts per-corner Gaussian heatmaps refined by surface-fit subpixel localisation, and an image-level RANSAC accepts inlier views before Zhang-style intrinsic estimation.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 11,
+      "readingTimeMinutes": 12,
       "access": "public",
       "prerequisites": [
         "chessboard-x-corner-detection",
@@ -2928,7 +2928,7 @@ export const modelPages: ModelIndexEntry[] = [
           "geiger2012-automatic",
           "tsai1987-versatile"
         ],
-        "notes": "Three-stage pipeline (paper Fig. 1). Stage 1 — CNN distortion correction:\n8-layer encoder + 3 regression layers; correction model\n$r_c = r_d(k_0' + k_1' r_d + k_2' r_d^2 + \\ldots)$, 5 output parameters\n(§III-A); grid-sampling L1 loss Eq. 1. Stage 2 — UNet heatmap detection\n[ref 30]: per-corner ground-truth = 2D Gaussian; MSE training loss Eq. 2;\nGaussian surface fit Eq. 3 reduced to a linear system Eq. 5 solved by SVD\n(§III-B); distribution-aware outlier rejection by σ; collineation\nline-fit + intersect post-processing. Stage 3 — image-level RANSAC over\nZhang's planar method (§III-C). Training intrinsics 100 ≤ fx, fy ≤ 300 px;\n120 ≤ px, py ≤ 360 px; 1 ≤ s ≤ 5 (§IV-A); image size 480 × 480; noise\nσ=1.5 with 3×3 kernel (§IV-B); distortion level 1: k₀=1,\n−0.2 ≤ k₁ ≤ −0.35; distortion level 2: 0.8 ≤ k₀ ≤ 1.2,\n−0.35 ≤ k₁ ≤ −0.5 (§IV-B). Real-data camera HIKROBOT MV-CA016-10GM\n1440×1080, 12×8 chessboard. Headline numbers: corner detection L2\nerror 0.78 / 0.51 / 0.71 px under noise / bad lighting / distortion\n(Table III) vs Chen et al. 0.93 / 1.21 / 0.94 px; real-data RPE 0.37 px\n(STD 0.02) vs Matlab 0.45 px (STD 0.10) and Chen et al. 0.47 px\n(STD 0.24) (Table II); E_IP rises from 0.60 px at distortion level 1\nto 1.12 px at distortion level 2 (Table I). Acknowledged limitation:\ndistortion correction introduces image-interpolation noise (§IV-D\nquote, Table IV).\n"
+        "notes": "Three-stage pipeline (paper Fig. 1). Stage 1 — CNN distortion correction:\n8-layer encoder + 3 regression layers; correction model\n$r_c = r_d(k_0' + k_1' r_d + k_2' r_d^2 + \\ldots)$, 5 output parameters\n(§III-A); grid-sampling L1 loss Eq. 1. Stage 2 — UNet heatmap detection\n[ref 30]: per-corner ground-truth = 2D Gaussian; MSE training loss Eq. 2;\nGaussian surface fit Eq. 3 reduced to a linear system Eq. 5 solved by SVD\n(§III-B); distribution-aware outlier rejection by σ; collineation\nline-fit + intersect post-processing. Stage 3 — image-level RANSAC over\nZhang's planar method (§III-C). Training intrinsics 100 ≤ fx, fy ≤ 300 px;\n120 ≤ px, py ≤ 360 px; 1 ≤ s ≤ 5 (§IV-A); image size 480 × 480; test-configuration noise\nσ=1.5 with 3×3 kernel (§IV-B, Table I experiments); distortion level 1: k₀=1,\n−0.2 ≤ k₁ ≤ −0.35; distortion level 2: 0.8 ≤ k₀ ≤ 1.2,\n−0.35 ≤ k₁ ≤ −0.5 (§IV-B). Real-data camera HIKROBOT MV-CA016-10GM\n1440×1080, 12×8 chessboard. Headline numbers: corner detection\naccuracy (pixels) 0.78 / 0.51 / 0.71 px under noise / bad lighting / distortion\n(Table III) vs Chen et al. 0.93 / 1.21 / 0.94 px; real-data RPE 0.37 px\n(STD 0.02) vs Matlab 0.45 px (STD 0.10) and Chen et al. 0.47 px\n(STD 0.24) (Table II); E_IP rises from 0.60 px at distortion level 1\nto 1.12 px at distortion level 2 (Table I). Acknowledged limitation:\ndistortion correction introduces image-interpolation noise (§IV-D\nquote, Table IV).\n"
       },
       "implementations": [
         {
@@ -6224,7 +6224,7 @@ export const conceptPages: ConceptIndexEntry[] = [
       "summary": "Joint nonlinear least-squares refinement of all camera parameters — and, in structure-from-motion, all 3-D points — that minimises the total reprojection error.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 7,
+      "readingTimeMinutes": 8,
       "access": "public",
       "prerequisites": [
         "pinhole-camera-model"

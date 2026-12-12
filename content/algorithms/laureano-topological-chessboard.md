@@ -72,7 +72,7 @@ $$
 R(p_c) = \max\!\left(\sum_{p_i \in \mathrm{dark}} |I(p_i) - m|,\; \sum_{p_i \in \mathrm{light}} |I(p_i) - m|\right),
 $$
 
-with $\mathrm{dark} = \{p_i : I(p_i) < T_\ell\}$ and $\mathrm{light} = \{p_i : I(p_i) > T_h\}$ partitioning the ring samples.
+where $\mathrm{dark}$ and $\mathrm{light}$ are the dark and light ring pixels. Defining them as $\{p_i : I(p_i) < T_\ell\}$ and $\{p_i : I(p_i) > T_h\}$ is an implementation convention, not stated in the paper; samples between the thresholds then belong to neither class.
 :::
 
 :::definition[Triangle colour]
@@ -80,7 +80,7 @@ Each triangle $t \in T$ inherits a single binary colour $c(t) \in \{0, 1\}$ from
 :::
 
 :::definition[Topological legality]
-A triangle $t \in T$ is legal iff all three hold: (i) $B$ is uniform on the shrunk interior of $t$; (ii) $t$ has at least one edge-neighbour with the same colour; (iii) $t$ has at most two edge-neighbours with the same colour. Under the chessboard pattern, each tile splits into exactly two legal triangles that share an interior edge.
+A triangle $t \in T$ is legal iff all three hold: (i) $B$ is uniform on the shrunk interior of $t$; (ii) $t$ has at least one edge-neighbour with the same colour; (iii) $t$ has at most two edge-neighbours with the same colour (a reading of the paper's rule 3, which is ambiguously worded). Under the chessboard pattern, each tile splits into exactly two legal triangles that share an interior edge.
 :::
 
 :::definition[Chen-Zhang Hessian response]
@@ -96,10 +96,10 @@ $S$ is negative at saddle-shaped X-junctions; the subpixel offset $(s, t)$ from 
 ## Procedure
 
 :::algorithm[Chessboard detection with x-corners and topology]
-::input[Grayscale image $I$; Bresenham ring with $n = 16$ samples at radius $r$; gate constant $\mathrm{gate} = 10$; border margin $r$.]
+::input[Grayscale image $I$; Bresenham ring with $n = 16$ samples at radius $r$; gate constant $\mathrm{gate} = 10$.]
 ::output[Subpixel corner set $\{(x_k, y_k)\}$ with integer pattern coordinates $\{(i_k, j_k)\}$.]
 
-1. For every pixel $p_c$ at distance $\geq r$ from the border, sample the ring $V$, compute $m$, $T_\ell$, $T_h$ and $N_\mathrm{alt}(p_c)$, and apply the x-corner classification. Collect candidates $C_0$.
+1. Take $I$ blurred beforehand (the paper's $\mathrm{gate} = 10$ is defined for a previously blurred image). For every pixel $p_c$ (restricting to pixels at distance $\geq r$ from the border is an implementation convention, not stated in the paper), sample the ring $V$, compute $m$, $T_\ell$, $T_h$ and $N_\mathrm{alt}(p_c)$, and apply the x-corner classification. Collect candidates $C_0$.
 2. Assign each candidate the NMS cost $R(p_c)$. Suppress non-maxima in a local window; keep the argmax. Call the result $C$.
 3. Compute the Bradley-Roth integral-image adaptive binarization $B$ of $I$.
 4. Compute $T = \operatorname{Del}(C)$.
@@ -107,7 +107,7 @@ $S$ is negative at saddle-shaped X-junctions; the subpixel offset $(s, t)$ from 
 6. Iterate: remove every $t \in T$ that fails topological legality; rebuild the adjacency; repeat until no removals occur. Discard vertices that no longer belong to any surviving triangle.
 7. Pick a seed legal triangle $T_1$ adjacent through a same-colour edge to a second legal triangle $T_2$. Fix the origin at the vertex of $T_1$ opposite to $T_2$; assign the two remaining vertices coordinates $(1, 0)$ and $(0, 1)$ along the pattern axes.
 8. Flood-fill integer grid coordinates across the legal mesh: the coordinate of the unlabelled opposite vertex of a neighbour triangle is the reflection of the already-labelled opposite vertex through the shared edge. Each triangle is visited once.
-9. At every surviving vertex, compute $S = I_{xx} I_{yy} - I_{xy}^{2}$ on a small window. Reject if $S \geq 0$. Otherwise solve $H\,[s,\,t]^\top = -[I_x,\,I_y]^\top$ and return $(x_k, y_k) = (x_0 + s, y_0 + t)$ with the propagated $(i_k, j_k)$.
+9. In a small region around each surviving vertex, compute $S = I_{xx} I_{yy} - I_{xy}^{2}$ and take $(x_0, y_0)$ as the pixel with the most negative $S$. Then solve $H\,[s,\,t]^\top = -[I_x,\,I_y]^\top$ at $(x_0, y_0)$ and return $(x_k, y_k) = (x_0 + s, y_0 + t)$ with the propagated $(i_k, j_k)$.
 :::
 
 ```mermaid
@@ -161,12 +161,12 @@ The caller further enforces $T_\ell < I(p_c) < T_h$ on the centre pixel before a
 
 # Remarks
 
-- Complexity: the x-corner scan is linear in image area with a fixed $n$-sample ring; Delaunay triangulation is $O(|C|\log|C|)$; topological filtering runs a bounded number of fixed-point sweeps, each linear in the mesh; coordinate propagation visits each triangle once; subpixel refinement is invoked only at surviving vertices, not image-wide.
+- Complexity: the x-corner scan is linear in image area with a fixed $n$-sample ring; Delaunay triangulation is $O(|C|\log|C|)$; topological filtering iterates until no triangle is removed; coordinate propagation visits each triangle once; subpixel refinement is invoked only at surviving vertices, not image-wide.
 - The detection threshold $\mathrm{gate}$ is set empirically to $10$ on a blurred input. The classification is dominated by the alternation count: any remaining false positives are discarded downstream by the topology, so results are weakly sensitive to $\mathrm{gate}$.
-- Binarization is integral-image adaptive (Bradley-Roth) — linear time, window-size independent, and tolerant of slow illumination gradients across the pattern.
+- Binarization is integral-image adaptive (Bradley-Roth) — linear time, window-size independent, and tolerant of slow illumination gradients across the pattern. If binarization fails, noisy points can be accepted as corners and true corners can be dropped.
 - The filter requires only that a sufficient subset of the pattern be visible; it does not demand the full grid. Partial occlusion, missing border tiles, and background clutter all reduce to discarded Delaunay triangles.
 - Scope: the method emits ordered integer-coordinate corner lists; it does not solve for camera intrinsics or extrinsics. Those are the downstream calibration problem (e.g. Zhang's method).
-- Failure modes: steep viewing angles defocus the X-junctions and push Delaunay edges across tile corners simultaneously; both detection and topology degrade at the same time rather than catching each other. Low-contrast images starve $N_\mathrm{alt}$ at the first stage.
+- Failure modes: steep viewing angles defocus the X-junctions (the paper cites high perspective distortion and lack of focus); Delaunay triangulation and corner detection both degrade there [2] (Shu §2.1: corner finding "is not reliable either"). Low-contrast images starve $N_\mathrm{alt}$ at the first stage.
 - Compared with Shu: see [When to choose Shu over Laureano](/atlas/shu-topological-grid#when-to-choose-shu-over-laureano) on the Shu page, which hosts the comparison per the older-paper-hosts rule.
 
 # References

@@ -30,7 +30,7 @@ sources:
     per-layer activations; Eq. (4)–(5) the weighted cross-entropy + L2 loss
     with output clipping; Eq. (6) the staircase exponential learning-rate
     schedule. Post-processing §2.2: adaptive threshold at 0.5·max, 4×4 NMS
-    with IoU 0.5, k-means++ with k=10 and cluster-size floor N_i ≥ 2.
+    with IoU 0.5, k-means++ with k=10, clusters with N_i ≤ 2 removed.
     Benchmarks: Table 1 (uEye, 1280×1024: 0.812 px / 1.169 % / 0 % / 93 FP);
     Table 2 (GoPro, 2000×1500 down-sampled: 0.576 px / 0.907 % / 0 % / 0 FP).
 implementations:
@@ -67,7 +67,7 @@ $$
 with $a(x, y)$ the output $L_6(X)(x, y)$ clipped to $[10^{-6}, 1]$ on positives and $[0, 1 - 10^{-6}]$ on negatives (Eq. 5) so the log stays finite.
 :::
 
-Inference appends three post-processing stages applied in order (§2.2): (i) drop pixels whose response is below $0.5 \cdot \max_{x,y} L_6(X)(x, y)$, (ii) non-maximum suppression on $4 \times 4$-pixel bounding boxes with IoU threshold $0.5$, (iii) $k$-means++ with $k = 10$ on the survivors, discarding clusters containing fewer than two points.
+Inference appends three post-processing stages applied in order (§2.2): (i) drop pixels whose response is below $0.5 \cdot \max_{x,y} L_6(X)(x, y)$, (ii) non-maximum suppression on $4 \times 4$-pixel bounding boxes with IoU threshold $0.5$, (iii) $k$-means++ with $k = 10$ on the survivors, discarding clusters containing two or fewer points ($N_i \le 2$).
 
 **Training.** Dataset: 8,900 grayscale VGA (640 × 480) images captured with 7×7 / 6×9 / 7×11 / 9×9 / 12×13 inner-corner checkerboards and synthetically augmented with $90/180/270°$ rotations, intensity inversion, Gaussian noise, and radial + tangential distortion (§3). Split: 8,000 train / 900 validation. Objective: the weighted cross-entropy + $L_2$ loss above. Optimiser: SGD with momentum $0.9$, batch size 20, initial learning rate $v_0 = 0.01$ on a staircase exponential schedule $v_i = v_0 \gamma^{\lfloor i / \tau \rfloor}$ (Eq. 6). Reported benchmarks on ROCHADE's external sets: mean corner-location error 0.812 px / missed rate 1.169 % on uEye (Table 1), 0.576 px / 0.907 % on GoPro (Table 2); zero double detections on both and zero false positives on GoPro.
 
@@ -75,7 +75,7 @@ Inference appends three post-processing stages applied in order (§2.2): (i) dro
 
 # Implementations
 
-One public TensorFlow implementation. The repository carries no LICENSE file, which defaults to all-rights-reserved — see Limitations.
+One public community TensorFlow implementation (the paper states only that its own implementation uses TensorFlow, §2.1). Its licence status is not from the paper — see Limitations.
 
 # Assessment
 
@@ -89,19 +89,19 @@ One public TensorFlow implementation. The repository carries no LICENSE file, wh
 
 - Accepts arbitrary input size and does not require the checkerboard's square count as a prior — unlike OCamCalib and ROCHADE which consume pattern dimensions (§4).
 - On the ROCHADE uEye set reduces mean corner-location error from 1.009 px (MATE) and 0.946 px (ChESS) to 0.812 px, and cuts the false-positive count from 492 (MATE) to 93 (Table 1).
-- On the ROCHADE GoPro set achieves 0 double detections and 0 false positives under strong lens distortion, with 0.576 px mean accuracy against MATE's 0.835 px (Table 2).
+- On the ROCHADE GoPro set achieves 0 double detections and 0 false positives under strong lens distortion, with 0.576 px mean accuracy against MATE's 0.835 px (Table 2). MATE figures in both tables are MATE's own best published results, not a re-run (§4).
 
 **Limitations.**
 
-- The 5-pixel acceptance radius used in the accuracy metric (§4) sets the precision floor; sub-pixel refinement is not part of the model and must be bolted on from a separate saddle-point or gradient method.
+- Corners are localised at pixel resolution (per-pixel response map + NMS); sub-pixel refinement is not part of the model and must be bolted on from a separate saddle-point or gradient method (§4). The 5-pixel radius in the accuracy metric is the gate for counting a detection as a true corner, not a precision limit.
 - OCamCalib reaches 0.319 px / 0 % missed on the same uEye set by exploiting known pattern dimensions; CCDN trades that precision for pattern-agnosticism (Table 1).
-- The only public TensorFlow implementation is unlicensed, unmaintained since 2018, ships no trained weights, and has no documented provenance from the paper's authors — downstream use requires retraining from scratch and resolving the licensing question.
-- The cluster-size floor $N_i \ge 2$ and the fixed $k = 10$ in k-means++ are hand-tuned; sparse partial checkerboards with only a few visible corners at the image border risk being pruned as outliers.
+- The public community TensorFlow implementation is listed as unlicensed (not from the paper) — downstream use requires resolving the licensing question.
+- The cluster-pruning rule (drop clusters with $N_i \le 2$) and the fixed $k = 10$ in k-means++ are fixed constants in the paper; sparse partial checkerboards with only a few visible corners at the image border may be pruned as outliers (an inference from the clustering rule, not discussed in the paper).
 
 # Remarks
 
 - Compared with MATE: see [When to choose MATE over CCDN](/atlas/mate-checkerboard-detector#when-to-choose-mate-over-ccdn) on the [MATE](/atlas/mate-checkerboard-detector) page, which hosts the comparison per the older-paper-hosts rule. CCDN doubles MATE's depth (six vs three convolutions), replaces MSE with positive-negative-balanced cross-entropy, enforces stride-1 max-pools to preserve input resolution, and adds adaptive-threshold + NMS + k-means++ post-processing.
-- Compared with CCS: see [When to choose CCS over CCDN](/atlas/ccs-camera-calibration#when-to-choose-ccs-over-ccdn) on the [CCS](/atlas/ccs-camera-calibration) page, which hosts the comparison per the older-paper-hosts rule (CCS 2022 < CCDN 2023). CCS embeds a UNet detector with sub-pixel Gaussian surface fitting inside a calibration pipeline that also performs CNN distortion correction and image-level RANSAC; CCDN remains a standalone pattern-agnostic detector with explicit threshold + NMS + k-means++ post-processing.
+- Compared with CCS: see [When to choose CCS over CCDN](/atlas/ccs-camera-calibration#when-to-choose-ccs-over-ccdn) on the [CCS](/atlas/ccs-camera-calibration) page. CCDN was published at ICIRA 2018 (arXiv 2302.05097 is a 2023 posting), earlier than CCS (2022). CCS embeds a UNet detector with sub-pixel Gaussian surface fitting inside a calibration pipeline that also performs CNN distortion correction and image-level RANSAC; CCDN remains a standalone pattern-agnostic detector with explicit threshold + NMS + k-means++ post-processing.
 
 # References
 

@@ -340,7 +340,7 @@ export const contentGraph: ContentGraph = {
       "slug": "puzzleboard",
       "type": "algorithm",
       "title": "PuzzleBoard",
-      "summary": "Detect and decode a self-identifying checkerboard calibration pattern: saddle-point corners from a Hessian response, grid reconstruction via Kruskal minimum spanning forest on the 9-nearest-neighbour graph, absolute corner position on a $501 \\times 501$ grid from cross-correlation against two binary de Bruijn factor maps.",
+      "summary": "Detect and decode a self-identifying checkerboard calibration pattern: saddle-point corners from a Hessian response, grid reconstruction via Kruskal minimum spanning forest over the direct-neighbour edges selected from each corner's 9 nearest neighbours, absolute corner position on a $501 \\times 501$ grid from cross-correlation against two binary de Bruijn factor maps.",
       "path": "/atlas/puzzleboard",
       "draft": false
     },
@@ -1464,7 +1464,7 @@ export const contentGraph: ContentGraph = {
           "type": "alternative_formulation_of",
           "target": "shu-topological-grid",
           "confidence": "medium",
-          "caution": "Different abstraction layer — topological grid recovery from a candidate corner set vs single-shot detection that integrates corner finding and grid linking. Not superseded by Geiger; both remain in practitioner use.",
+          "caution": "Different abstraction layer — topological grid recovery from a candidate corner set vs single-shot detection that integrates corner finding and grid linking. Neither paper evaluates the other.",
           "mirrored": true
         },
         {
@@ -2119,7 +2119,7 @@ export const contentGraph: ContentGraph = {
           "type": "alternative_formulation_of",
           "target": "geiger-chessboard-detector",
           "confidence": "medium",
-          "caution": "Different abstraction layer — topological grid recovery from a candidate corner set vs single-shot detection that integrates corner finding and grid linking. Not superseded by Geiger; both remain in practitioner use."
+          "caution": "Different abstraction layer — topological grid recovery from a candidate corner set vs single-shot detection that integrates corner finding and grid linking. Neither paper evaluates the other."
         }
       ]
     },

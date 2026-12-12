@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "79fe9a99afcf2f69813902a364c812c00345ae7de5521eca6be7d30257a961b7",
+  "pageHash": "4f972750e6f2b44e21dca3b0b30817b950ab8bf25022d88110f2083695466135",
   "sources": [
     {
       "id": "zhang2022-learning-based",
@@ -75,27 +75,12 @@
       "cacheFile": "docs/papers/.cache/tsai1987-versatile.pdf",
       "cacheHash": "78b0fe6c59cab752dd77b5e61a4d8a57e144243c8fc4b61e1894174deedc55bf",
       "reason": "text_empty: Scanned PDF without text layer; no page claim depends on it."
-    },
-    {
-      "id": "bennett2013-chess",
-      "cacheFile": "docs/papers/.cache/bennett2013-chess.txt",
-      "cacheHash": "60cd7f8fee2ef2c139cf857d4062bad209bcf3f43f65cef5700c4606421fe544"
-    },
-    {
-      "id": "bennett2013-chess",
-      "cacheFile": "docs/papers/.cache/bennett2013-chess.html",
-      "cacheHash": "a6c236a751150554c4a97dd2aa4049c6553c98859c990c32a5f405c266b8ad77"
-    },
-    {
-      "id": "bennett2013-chess",
-      "cacheFile": "docs/papers/.cache/bennett2013-chess.pdf",
-      "cacheHash": "5232a8c6d0923cb73a46b5d297307679832cc9a0b8abeffd99da65b0acf9f482"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 58,
-    "derived": 2,
+    "match": 52,
+    "derived": 3,
     "mismatch": 0,
     "not-in-source": 1,
     "unverifiable": 1
@@ -255,7 +240,7 @@
     },
     {
       "id": "c021",
-      "claim": "per-corner sub-pixel coordinates (with a per-corner σ used for outlier rejection) [Motivation]; 'per-corner σ used for outlier rejection' [When-to-choose table, Remarks]; calibration stage outputs intrinsics and per-corner sub-pixel coordinates [Family & shape]",
+      "claim": "per-corner sub-pixel coordinates (with a per-corner σ used for outlier rejection) [Motivation]; 'per-corner σ used for outlier rejection' [Remarks, MATE bullet]; calibration stage outputs intrinsics and per-corner sub-pixel coordinates [Family & shape]",
       "sourceQuote": "wrong detection according to σ compared with the",
       "sourceLocator": "§III-B",
       "sourceId": "zhang2022-learning-based",
@@ -337,14 +322,6 @@
       "id": "c031",
       "claim": "Intrinsic parameter error $E_{IP}$ (Table I) is 0.60 px at distortion level 1 and 1.12 px at distortion level 2",
       "sourceQuote": "distortion level 1 0.78 0.41   0.60 0.55 0.34",
-      "sourceLocator": "Table I",
-      "sourceId": "zhang2022-learning-based",
-      "quoteVerified": true
-    },
-    {
-      "id": "c032",
-      "claim": "CCS does not benchmark CCDN; its Table I and Table III baseline is Chen et al. 2021 (ICME), where CCS reports E_IP 0.60 vs 1.16 (level 1) and 1.12 vs 2.69 (level 2); table rows 'Not benchmarked by CCS (the 0.93 / 1.21 / 0.94 px baseline is Chen et al. 2021)' and 'Not benchmarked by CCS (Table I baseline is Chen et al. 2021)'",
-      "sourceQuote": "distortion level 2 0.98 1.26   1.12 0.53 0.42    4.35 6.33 5.35 0.57 0.87        2.13 3.25 2.69 0.97 0.83",
       "sourceLocator": "Table I",
       "sourceId": "zhang2022-learning-based",
       "quoteVerified": true
@@ -438,46 +415,6 @@
       "quoteVerified": true
     },
     {
-      "id": "c047",
-      "claim": "CCDN ... produces a corner response map, post-processed with adaptive thresholding + NMS + k-means++",
-      "sourceQuote": "means++ method is a widely used clustering technique that classes all points into cer-",
-      "sourceLocator": "§2 post-processing (Clustering)",
-      "sourceId": "chen2023-ccdn",
-      "quoteVerified": true
-    },
-    {
-      "id": "c048",
-      "claim": "CCDN: integer-grid accuracy; no sub-pixel refinement built in",
-      "sourceQuote": "be better by using sub-pixel precision approaches [13, 25]. By adopting threshold re-",
-      "sourceLocator": "§4 results",
-      "sourceId": "chen2023-ccdn",
-      "quoteVerified": true
-    },
-    {
-      "id": "c049",
-      "claim": "CCDN: detector handles distorted inputs via training augmentation",
-      "sourceQuote": "tions without much noise, so we artificially added both radial and tangential distortion",
-      "sourceLocator": "§3 datasets",
-      "sourceId": "chen2023-ccdn",
-      "quoteVerified": true
-    },
-    {
-      "id": "c050",
-      "claim": "CCDN framework: TensorFlow",
-      "sourceQuote": "TensorFlow [23].",
-      "sourceLocator": "§2 training",
-      "sourceId": "chen2023-ccdn",
-      "quoteVerified": true
-    },
-    {
-      "id": "c052",
-      "claim": "Choose CCDN ... when the checkerboard's size is unknown (no prior knowledge of the pattern dimensions is needed)",
-      "sourceQuote": "mentioned algorithms need to know the number of squares of the calibration pattern in",
-      "sourceLocator": "§1 Introduction (and abstract: 'without any prior knowledge of the checkerboard pattern')",
-      "sourceId": "chen2023-ccdn",
-      "quoteVerified": true
-    },
-    {
       "id": "c053",
       "claim": "CCS's UNet 2D-Gaussian heatmap ... delivers sub-pixel coordinates with a per-corner σ used for outlier rejection, where MATE's three-convolutional-layer CNN produces only a per-pixel response map at integer-grid accuracy without built-in refinement",
       "sourceQuote": "[16], which consists of three convolutional layers to extract the intrinsic feature effec-",
@@ -495,18 +432,18 @@
     },
     {
       "id": "c055",
-      "claim": "relations: compared_with ccdn-checkerboard-detector (high), caution 'Peer at the corner-detection level only; CCS adds distortion correction and RANSAC parameter estimation on top.'",
+      "claim": "relation compared_with ccdn-checkerboard-detector (confidence medium); caution 'Peer at the corner-detection level only; CCS adds distortion correction, sub-pixel heatmap fitting and RANSAC calibration, and never benchmarks CCDN.'",
       "sourceQuote": "neural network (CNN) is introduced [11], [12], [13]",
-      "sourceLocator": "§I",
+      "sourceLocator": "§I (and §II: learned detectors [11]-[13] 'trapped in pixel level accuracy'); Tables I-III",
       "sourceId": "zhang2022-learning-based",
       "quoteVerified": true
     },
     {
       "id": "c056",
-      "claim": "relations: learned_alternative_of chess-corners (high)",
-      "sourceQuote": "Keywords: Chess-board corner detection; Feature extraction; camera calibration",
-      "sourceLocator": "ChESS abstract / keywords",
-      "sourceId": "bennett2013-chess",
+      "claim": "relation learned_alternative_of geiger-chessboard-detector (confidence medium); caution 'CCS's UNet detection stage is benchmarked against libcb (Table III); CCS is a full calibration pipeline, not a drop-in detector.'",
+      "sourceQuote": "libcb [10]      1.91       2.72          2.76",
+      "sourceLocator": "Table III; ref [10] (Geiger, Moosmann, Car, Schuster); §II Corner Detection",
+      "sourceId": "zhang2022-learning-based",
       "quoteVerified": true
     },
     {
@@ -584,13 +521,22 @@
       "sourceId": "zhang2022-learning-based",
       "quoteVerified": true,
       "note": "Correct: 780.26, 1042.61 > 300 and 745.43, 538.24 > 360 (Table II 'Ours' column); rounding is correct. No rescaling is described in §IV."
+    },
+    {
+      "id": "c065",
+      "claim": "Compared with CCDN: see 'When to choose CCDN over CCS' on the CCDN page, which hosts the comparison per the older-paper-hosts rule (CCDN ICIRA 2018 < CCS 2022)",
+      "sourceQuote": "Springer, Cham, Aug. 2018, pp. 324–334.",
+      "sourceLocator": "ref [12] (CCDN); cache header arXiv:2202.00158",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true,
+      "note": "CCS cites CCDN as Intelligent Robotics and Applications, Aug. 2018; chen2023-ccdn's arXiv comments read 'ICIRA 2018 oral'. CCS's arXiv id 2202.00158 dates it to 2022. 2018 < 2022, so CCDN hosts: correct, and the anchor now exists on the CCDN page."
     }
   ],
   "findings": [
     {
       "id": "c046",
-      "claim": "Official PyTorch release, MIT-licensed; detection weights in-tree trained on the basic dataset ... per the repo README (not stated in the paper); table 'PyTorch / MIT'",
-      "location": "implementations[0]; Implementations section; When-to-choose table 'PyTorch / MIT'",
+      "claim": "Official PyTorch release, MIT-licensed; detection weights in-tree trained on the basic dataset ... per the repo README (not stated in the paper)",
+      "location": "implementations[0]; Implementations section",
       "verdict": "not-in-source",
       "category": "other",
       "sourceQuote": null,
@@ -617,5 +563,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "batch 2, after fixes (targeted re-verification)"
+  "runNote": "refresh after the relations review and comparison sections"
 }

@@ -292,7 +292,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "type": "compared_with",
           "target": "pyramidal-blur-aware-xcorner",
           "confidence": "medium",
-          "caution": "Abeles does not cite ChESS; its 16-sample x-corner score is a different formula (credited to Geiger 2012). The peer is its x-corner stage; Pyramidal is a full board detector."
+          "caution": "Abeles does not cite ChESS; its 16-sample x-corner score is a different formula (inspired by Geiger 2012's likelihood). The peer is its x-corner stage; Pyramidal is a full board detector."
         },
         {
           "type": "compared_with",
@@ -1042,7 +1042,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Computes a rectifying homography pair from the fundamental matrix and the point correspondences, sending the epipole to infinity with a perspectivity that is locally rigid near a chosen point (and quasi-affine on the view window when the epipole is far enough outside it) and fixing the matching transform by least-squares disparity minimisation.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 9,
+      "readingTimeMinutes": 10,
       "access": "public",
       "prerequisites": [
         "stereo-rectification",
@@ -1845,7 +1845,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Detects keypoints as scale-space extrema in a Difference-of-Gaussian image pyramid, refines location and scale by 3D quadratic interpolation, assigns canonical orientation from local gradient histograms, and emits a 128-D descriptor invariant to scale, rotation, and moderate affine and illumination change.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 9,
+      "readingTimeMinutes": 11,
       "access": "public",
       "prerequisites": [
         "scale-space",
@@ -1889,7 +1889,8 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "sources": {
         "primary": "lowe2004-sift",
         "references": [
-          "harris1988-corner"
+          "harris1988-corner",
+          "bay2006-surf"
         ],
         "notes": "Four-stage cascade. Stage 1 (§3): Gaussian pyramid with s=3 intervals/octave\n(k=2^(1/3)), σ=1.6 initial blur, optional 2× upsampling for fine-scale\nrecovery; DoG D(x,y,σ) = L(x,y,kσ) − L(x,y,σ) (Eq. 1) approximates\nσ²∇²G; 26-neighbor extrema in (x,y,σ). Stage 2 (§4): Taylor expansion to\nsecond order (Eq. 2); sub-pixel offset x̂ = −H⁻¹·∂D/∂x (Eq. 3); reject\n|D(x̂)| < 0.03 (low-contrast); reject Tr(H_2D)²/Det(H_2D) ≥ (r+1)²/r with\nr=10 → threshold 12.1 (edge response, Eq. 4). Stage 3 (§5): 36-bin\ngradient-orientation histogram in Gaussian window σ_w = 1.5×σ_keypoint;\nsecondary peaks within 80% of dominant peak emit additional keypoints\n(~15% multi-orientation rate). Stage 4 (§6.1): 16×16 sample grid rotated\nto keypoint frame; 4×4 array of 8-bin orientation histograms with\ntrilinear interpolation; Gaussian weighting σ = half-window; L2-normalize,\nclamp to 0.2 (illumination robustness), renormalize → 128-D vector.\nMatching (§7.1): nearest/second-nearest ratio < 0.8 discards ~90% false\nmatches with <5% correct-match loss.\n"
       },
@@ -2697,14 +2698,14 @@ export const modelPages: ModelIndexEntry[] = [
         "image-classification"
       ],
       "arch_family": "cnn",
-      "params": "60M (paper §3.5); 61.1M (torchvision impl)",
+      "params": "60M (paper Abstract and §4); 61.1M (torchvision impl)",
       "flops": "~720 MMAC @ 224×224 (torchvision impl)",
       "sources": {
         "primary": "krizhevsky2012-alexnet",
         "references": [
           "szegedy2015-inception"
         ],
-        "notes": "Paper §3.5 architecture: 5 conv + 3 FC, 60M params, 650K neurons; per-GPU\nkernel widths 48–128–192–192–128 (totals 96–256–384–384–256 across both\nGPUs); FC widths 4096-4096-1000. Torchvision single-GPU port collapses the\nchannels to 64–192–384–256–256 (see torchvision/models/alexnet.py). §3.1 ReLU f(x)=max(0,x); §3.2 two-GPU\nsplit with cross-GPU connectivity only at conv3 and FC layers; §3.3 LRN\nwith k=2, n=5, α=1e-4, β=0.75 reduces top-1/top-5 by 1.4%/1.2%; §3.4\noverlapping pooling z=3, s=2 reduces top-1/top-5 by 0.4%/0.3%; §4.1\ndata augmentation (random 224×224 crops from 256×256, horizontal flips,\nPCA colour jitter with α_i ~ N(0, 0.1²)); §4.2 dropout p=0.5 in first\ntwo FC layers; §5 SGD batch 128, momentum 0.9, weight decay 0.0005,\ninitial LR ε=0.01 divided by 10 three times, 90 epochs, 5–6 days on\ntwo GTX 580 3GB GPUs, weight init N(0, 0.01²), bias init 1 for conv2,\nconv4, conv5, FC6, FC7 (0 elsewhere). Results: Table 1 (ILSVRC-2010)\ntop-1 37.5% / top-5 17.0% vs prior best 45.7% / 25.7%; Table 2 (ILSVRC-2012)\ntop-5 15.3% ensemble vs 26.2% second place. Section 7: removing a middle\nconv layer costs ~2% top-1. Note: practical implementations use 227×227\ninput to make the §3.5 stride-4 11×11 first conv produce a 55×55 feature\nmap; the paper's stated 224×224 is a typographical inconsistency.\n"
+        "notes": "Paper §3.5 architecture: 5 conv + 3 FC, 60M params, 650K neurons; per-GPU\nkernel widths 48–128–192–192–128 (totals 96–256–384–384–256 across both\nGPUs); FC widths 4096-4096-1000. Torchvision single-GPU port collapses the\nchannels to 64–192–384–256–256 (see torchvision/models/alexnet.py). §3.1 ReLU f(x)=max(0,x); §3.2 two-GPU\nsplit with cross-GPU connectivity only at conv3 and FC layers; §3.3 LRN\nwith k=2, n=5, α=1e-4, β=0.75 reduces top-1/top-5 by 1.4%/1.2%; §3.4\noverlapping pooling z=3, s=2 reduces top-1/top-5 by 0.4%/0.3%; §4.1\ndata augmentation (random 224×224 crops from 256×256, horizontal flips,\nPCA colour jitter with α_i ~ N(0, 0.1²)); §4.2 dropout p=0.5 in first\ntwo FC layers; §5 SGD batch 128, momentum 0.9, weight decay 0.0005,\ninitial LR ε=0.01 divided by 10 three times, 90 epochs, 5–6 days on\ntwo GTX 580 3GB GPUs, weight init N(0, 0.01²), bias init 1 for conv2,\nconv4, conv5, FC6, FC7 (0 elsewhere). Results: Table 1 (ILSVRC-2010)\ntop-1 37.5% / top-5 17.0% vs prior best 45.7% / 25.7%; Table 2 (ILSVRC-2012)\ntop-5 15.3% ensemble vs 26.2% second place. Section 7: removing a middle\nconv layer costs ~2% top-1. Note: the paper uses 224×224 throughout and does not state conv1\npadding; with no padding, a 224 input and Fig. 2's 55×55 map are\ninconsistent. Caffe uses a 227 input and torchvision uses padding 2 to\nreach 55×55.\n"
       },
       "implementations": [
         {
@@ -4047,11 +4048,11 @@ export const modelPages: ModelIndexEntry[] = [
     "slug": "googlenet",
     "frontmatter": {
       "title": "GoogLeNet",
-      "summary": "Twenty-two-layer CNN built from Inception modules — parallel 1×1, 3×3, 5×5 convolutions and 3×3 max-pool concatenated along the channel axis, with 1×1 bottlenecks reducing dimensionality before the larger spatial convs. ILSVRC-2014 classification winner at 6.67% top-5 error with 7M parameters (12× fewer than AlexNet).",
+      "summary": "Twenty-two-layer CNN built from Inception modules — parallel 1×1, 3×3, 5×5 convolutions and 3×3 max-pool concatenated along the channel axis, with 1×1 bottlenecks reducing dimensionality before the larger spatial convs. ILSVRC-2014 classification winner at 6.67% top-5 error with 7M parameters (the paper reports 12× fewer than AlexNet).",
       "author": "Vitaly Vorobyev",
       "draft": false,
       "difficulty": "intermediate",
-      "readingTimeMinutes": 6,
+      "readingTimeMinutes": 7,
       "access": "public",
       "prerequisites": [
         "convolutional-neural-network"
@@ -4068,13 +4069,13 @@ export const modelPages: ModelIndexEntry[] = [
           "type": "compared_with",
           "target": "alexnet",
           "confidence": "high",
-          "caution": "22 layers vs AlexNet's 8; 7M vs 60M parameters; 56.5% relative reduction in top-5 error vs AlexNet (16.4% → 6.67%) over two ILSVRC years."
+          "caution": "22 vs 8 weight layers; paper reports 12× fewer parameters; 6.67% vs SuperVision 2012 (15.3%, external data) = 56.5% relative top-5 reduction."
         },
         {
           "type": "feeds_into",
           "target": "fcn-semantic-segmentation",
           "confidence": "medium",
-          "caution": "One of three backbones explored in FCN; FCN-GoogLeNet 42.5 mean IU vs FCN-VGG16 56.0 (FCN Table 1) — aggressive early downsampling hurts dense prediction."
+          "caution": "One of three backbones explored in FCN; FCN-GoogLeNet (FCN's own reimplementation) 42.5 mean IU vs FCN-VGG16 56.0 (FCN Table 1)."
         }
       ],
       "tags": [
@@ -4085,7 +4086,7 @@ export const modelPages: ModelIndexEntry[] = [
         "image-classification"
       ],
       "arch_family": "cnn",
-      "params": "7M (paper §1; 12× fewer than AlexNet)",
+      "params": "7M (paper §1 states 12× fewer than AlexNet; 7M vs 60M is ≈9×)",
       "flops": "~1.5 billion multiply-adds @ 224×224 (paper §1 target budget)",
       "sources": {
         "primary": "szegedy2015-inception",
@@ -4093,7 +4094,7 @@ export const modelPages: ModelIndexEntry[] = [
           "krizhevsky2012-alexnet",
           "simonyan2014-vgg"
         ],
-        "notes": "Paper §1 design target: 1.5 billion multiply-adds at inference;\n12× fewer parameters than AlexNet (7M vs ~60M). §3 motivation:\nHebbian principle + Arora et al. 2013 theorem on approximating\nsparse network topologies via correlation clustering. §4 Inception\nmodule: parallel 1×1, 3×3, 5×5 convs and 3×3 max-pool concatenated\non channel axis (Figure 2a naïve, Figure 2b with 1×1 reduction\nbottlenecks before 3×3/5×5 and 1×1 projection after pool). 1×1\nconvolutions sourced from Lin et al. Network-in-Network 2013. §5 /\nTable 1: full layer-by-layer architecture, 22 weight layers (27\nwith pooling), 9 Inception modules (3a, 3b, 4a–4e, 5a, 5b), stem\n7×7/2 conv → 3×3/2 max-pool → 3×3/1 conv → 3×3/2 max-pool before\nInception modules. Global average pooling before final softmax\n(improves top-1 by ~0.6% over FC layers, requires dropout in\nauxiliary classifier still). Auxiliary classifiers at Inception\n(4a) and (4d): 5×5 avg-pool stride 3 → 1×1/128 conv → FC-1024 +\nReLU → dropout 0.7 → FC-1000 softmax; auxiliary loss weight 0.3\nat training, discarded at inference. §6 training: DistBelief\ndistributed system, async SGD momentum 0.9, LR polynomial decrease\nby 4% every 8 epochs, Polyak averaging for inference. Augmentation:\naspect-ratio sampling area 8%–100%, ratio ∈ [3/4, 4/3], photometric\ndistortions, random interpolation. §7 / Table 2 / Table 3 ILSVRC\n2014 classification: ensemble top-5 6.67% (7 models × 144 crops),\nsingle model 7.9% (vs single VGG-16 7.0%). 56.5% relative reduction\nvs ILSVRC 2012 SuperVision (AlexNet 16.4%). §8 / Table 4 / Table 5\nILSVRC 2014 detection: 6-net ensemble mAP 43.9%, single model\n38.02%; uses Selective Search proposals; no bounding-box regression\n\"due to lack of time\". §7 test-time: 4 scales × 3 squares × 6 crops\n× 2 mirrors = 144 crops per image, softmax averaged. Torchvision\nInception block (336d36e): branches 1×1, 1×1→3×3, 1×1→3×3 (known\nbug, paper specifies 5×5), 3×3 maxpool→1×1; see pytorch/vision#906.\nTorchvision weights trained by maintainers, not the original BVLC\nGoogLeNet weights (which achieve 68.7% top-1 / 88.9% top-5 single\ncentre crop per BVLC model zoo readme).\n"
+        "notes": "Paper §1 design target: 1.5 billion multiply-adds at inference;\n12× fewer parameters than AlexNet as stated in §1 (7M vs ~60M is\n≈9×, so the two do not reconcile). §3 motivation:\nHebbian principle + Arora et al. 2013 theorem on approximating\nsparse network topologies via correlation clustering. §4 Inception\nmodule: parallel 1×1, 3×3, 5×5 convs and 3×3 max-pool concatenated\non channel axis (Figure 2a naïve, Figure 2b with 1×1 reduction\nbottlenecks before 3×3/5×5 and 1×1 projection after pool). 1×1\nconvolutions sourced from Lin et al. Network-in-Network 2013. §5 /\nTable 1: full layer-by-layer architecture, 22 weight layers (27\nwith pooling), 9 Inception modules (3a, 3b, 4a–4e, 5a, 5b), stem\n7×7/2 conv → 3×3/2 max-pool → 1×1/64 reduce → 3×3/1 conv (192) →\n3×3/2 max-pool before Inception modules (Table 1, Figure 3). Global average pooling before final softmax\n(improves top-1 by ~0.6% over FC layers, although dropout (40%,\nTable 1) remained essential even after removing the FC layers). Auxiliary classifiers at Inception\n(4a) and (4d): 5×5 avg-pool stride 3 → 1×1/128 conv → FC-1024 +\nReLU → dropout 0.7 → FC-1000 softmax; auxiliary loss weight 0.3\nat training, discarded at inference. §6 training: DistBelief\ndistributed system, async SGD momentum 0.9, fixed schedule decreasing\nLR by 4% every 8 epochs, Polyak averaging for inference. Augmentation:\naspect-ratio sampling area 8%–100%, ratio ∈ [3/4, 4/3], photometric\ndistortions, random interpolation. §7 / Table 2 / Table 3 ILSVRC\n2014 classification: ensemble top-5 6.67% (7 models × 144 crops),\nsingle model 7.9% (vs single VGG-19 / config E 7.0%). 56.5% relative reduction\nvs SuperVision 2012 with ImageNet-22k external data (15.3%); ≈59%\nvs its no-external-data 16.4% entry. §8 / Table 4 / Table 5\nILSVRC 2014 detection: 6-net ensemble mAP 43.9%, single model\n38.02%; uses Selective Search proposals combined with multibox proposals; no bounding-box regression\n\"due to lack of time\". §7 test-time: 4 scales × 3 squares × 6 crops\n× 2 mirrors = 144 crops per image, softmax averaged. Torchvision\nInception block (336d36e): branches 1×1, 1×1→3×3, 1×1→3×3 (known\nbug, paper specifies 5×5), 3×3 maxpool→1×1; see pytorch/vision#906.\nTorchvision weights trained by maintainers, not the original BVLC\nGoogLeNet weights (which achieve 68.7% top-1 / 88.9% top-5 single\ncentre crop per BVLC model zoo readme).\n"
       },
       "implementations": [
         {
@@ -4149,7 +4150,7 @@ export const modelPages: ModelIndexEntry[] = [
           "type": "compared_with",
           "target": "resnet",
           "confidence": "medium",
-          "caution": "ResNet is the dominant backbone for dense prediction; HRNet trades higher activation memory for better keypoint/segmentation accuracy via parallel high-resolution streams."
+          "caution": "Peer backbone choice; HRNet keeps a 1/4-resolution stream for dense prediction at similar or lower memory than ResNet baselines (journal Tables 17-18)."
         }
       ],
       "tags": [
@@ -4168,7 +4169,7 @@ export const modelPages: ModelIndexEntry[] = [
           "sun2019-hrnetv2",
           "wang2020-hrnet-journal"
         ],
-        "notes": "Four parallel resolution streams maintained throughout the network at\n$1\\times, \\frac{1}{2}\\times, \\frac{1}{4}\\times, \\frac{1}{8}\\times$ of\npost-stem resolution (¼ of input). Channel widths $C, 2C, 4C, 8C$ —\nW32 uses $C{=}32$ (32/64/128/256); W48 uses $C{=}48$ (48/96/192/384)\n(§3, Table 1 ablations). Exchange unit (§3): strided 3×3 for\ndownsampling, 1×1 conv + nearest-neighbour upsample for upsampling,\nidentity for same-resolution paths; each output branch is the sum of\nall transformed input branches: $Y_k = \\sum_i a(X_i, k)$. Total\narchitecture: Stage 1 = 4 residual bottleneck units (width 64), then\n1 exchange block; Stage 2 = 1 exchange block; Stage 3 = 4 blocks;\nStage 4 = 3 blocks; 8 cross-resolution fusions total. Head: 1×1 conv\non the high-resolution branch → K keypoint heatmaps; MSE loss against\n2D Gaussian GT with σ=1 px. Headline COCO val keypoint AP\n(256×192 input, ImageNet-pretrained): W32 74.4 AP / 28.5M / 7.10\nGFLOPs; W48 75.1 AP / 63.6M / 14.6 GFLOPs (Table 1). COCO test-dev:\nW48 75.5 AP; W48 + extra data 77.0 AP (Table 2). MPII PCKh@0.5: W32\n92.3, W48 92.3 (Table 3/4). Fusion ablation: 1 fusion → 70.8 AP,\n3 → 71.9, 8 (full) → 73.4 AP (W32 from scratch, Table 6).\nPretraining: ImageNet pretraining adds +1.0 AP on COCO val for W32\n(Table 1, 73.4 → 74.4). Efficiency: HRNet-W32 outperforms\nSimpleBaseline-ResNet152 by 1.5 AP at 384×288 input at ~45% of the\nGFLOPs (Table 1, §4.1).\n\nFamily extension grounded in sun2019-hrnetv2 + wang2020-hrnet-journal:\nHRNetV1 head — high-resolution stream output only (pose use). HRNetV2\nhead — upsample all four streams to ¼-resolution, concatenate (15C\nchannels for W32), 1×1 conv → per-pixel labels (sun2019-hrnetv2 §3).\nHRNetV2p head — V2 output downsampled to 5 pyramid levels (¼ to 1/64)\nfor FPN-style detection (sun2019-hrnetv2 §3, Mask R-CNN / Faster\nR-CNN backbone). ImageNet classification head (HRNet-C, wang2020-\nhrnet-journal Appendix B, Table XV): cascaded hierarchical merge of\nthe four streams, then global average pooling + linear. Width\nnomenclature for classification variants differs from dense-\nprediction variants (W18/W30/W40/W44/W76/W96 for classification;\nW18/W32/W40/W48 for dense). Headline benchmarks across the family:\nCityscapes val mIoU (HRNetV2-W48 81.1, sun2019-hrnetv2 Table); COCO\nobject detection AP with HRNetV2p (sun2019-hrnetv2 §4); ImageNet\nclassification top-1 advantage over ResNet at matched FLOPs is small\n(≤1.5 pp), confirming HRNet is a dense-prediction backbone first\n(wang2020-hrnet-journal Table XV).\n"
+        "notes": "Four parallel resolution streams maintained throughout the network at\n$1\\times, \\frac{1}{2}\\times, \\frac{1}{4}\\times, \\frac{1}{8}\\times$ of\npost-stem resolution (¼ of input). Channel widths $C, 2C, 4C, 8C$ —\nW32 uses $C{=}32$ (32/64/128/256); W48 uses $C{=}48$ (48/96/192/384)\n(§3, Table 1 ablations). Exchange unit (§3): strided 3×3 for\ndownsampling, 1×1 conv + nearest-neighbour upsample for upsampling,\nidentity for same-resolution paths; each output branch is the sum of\nall transformed input branches: $Y_k = \\sum_i a(X_i, k)$. Total\narchitecture: Stage 1 = 4 residual bottleneck units (width 64), then\none 3×3 conv reducing width to $C$; Stage 2 = 1 exchange block; Stage 3 = 4 blocks;\nStage 4 = 3 blocks; 8 cross-resolution fusions total. Head: high-resolution\nbranch output → K keypoint heatmaps; MSE loss against\n2D Gaussian GT with σ=1 px. Headline COCO val keypoint AP\n(256×192 input, ImageNet-pretrained): W32 74.4 AP / 28.5M / 7.10\nGFLOPs; W48 75.1 AP / 63.6M / 14.6 GFLOPs (Table 1). COCO test-dev:\nW48 75.5 AP; W48 + extra data 77.0 AP (Table 2). MPII PCKh@0.5: W32\n92.3, W48 92.3 (Table 3/4). Fusion ablation: 1 fusion → 70.8 AP,\n3 → 71.9, 8 (full) → 73.4 AP (W32 from scratch, Table 6).\nPretraining: ImageNet pretraining adds +1.0 AP on COCO val for W32\n(Table 1, 73.4 → 74.4). Efficiency: HRNet-W32 outperforms\nSimpleBaseline-ResNet152 by 1.5 AP at 384×288 input at ~45% of the\nGFLOPs (Table 1, §4.1).\n\nFamily extension grounded in sun2019-hrnetv2 + wang2020-hrnet-journal:\nHRNetV1 head — high-resolution stream output only (pose use). HRNetV2\nhead — upsample all four streams to ¼-resolution, concatenate (15C\nchannels for W32), 1×1 conv → per-pixel labels (sun2019-hrnetv2 §3).\nHRNetV2p head — V2 output downsampled to 5 pyramid levels\nfor FPN-style detection (sun2019-hrnetv2 §3, Mask R-CNN / Faster\nR-CNN backbone). ImageNet classification head (HRNet-C, wang2020-\nhrnet-journal Appendix B, Table XV): cascaded hierarchical merge of\nthe four streams, then global average pooling + linear. Width\nnomenclature for classification variants differs from dense-\nprediction variants (W18/W30/W40/W44/W76/W96 for classification;\nW18/W32/W40/W48 for dense). Headline benchmarks across the family:\nCityscapes val mIoU (HRNetV2-W48 81.1, sun2019-hrnetv2 Table); COCO\nobject detection AP with HRNetV2p (sun2019-hrnetv2 §4); ImageNet\nclassification top-1 advantage over ResNet at matched FLOPs is small\n(≤1.6 pp) (wang2020-hrnet-journal Table 15).\n"
       },
       "implementations": [
         {
@@ -4214,7 +4215,7 @@ export const modelPages: ModelIndexEntry[] = [
           "sun2021-loftr",
           "lowe2004-sift"
         ],
-        "notes": "§3 / Eq. 1–2 attention update + message aggregation inherited from\nSuperGlue. §3 / Eq. 3–4 rotary positional encoding R(p_j − p_i) at\nevery self-attention layer; learned 2D basis vectors b_k ∈ ℝ², one per\nd/2 = 128 subspace. §3 / Eq. 5 bidirectional cross-attention saves ~2×.\n§3 / Eq. 6 pairwise similarity S_ij = Linear(x_i^A)^⊤ Linear(x_j^B).\n§3 / Eq. 7 matchability σ_i = Sigmoid(Linear(x_i)). §3 / Eq. 8 dual-\nsoftmax × matchability assignment P_ij. §3 / Eq. 9 per-layer confidence\nc_i = Sigmoid(MLP(x_i)). §3 / Eq. 10 exit criterion (fraction confident\n> α). §3 / Eq. 11 deep-supervision loss averaged over L layers. §4\nL=9 layers, 4 attention heads, d=256, 2k keypoints/img, batch 32 on\n24 GB GPU with mixed precision + gradient checkpointing. §4 pre-train\non synthetic homographies from 1M images, fine-tune on MegaDepth\n(196 landmarks, 1M images). Table 2 (MegaDepth-1500) LightGlue+SP\nLO-RANSAC AUC 66.7/79.3/87.9 @ 5°/10°/20°, 44.2 ms; adaptive variant\n66.3/79.0/87.9 @ 31.4 ms; SuperGlue 65.8/78.7/87.5 @ 70.0 ms. Table 4\nLightGlue precision 86.8 / recall 96.3 / 19.4 ms vs SuperGlue\n74.6 / 90.5 / 29.1 ms. Table 5 average stopping layer 5.7 (easy 4.7,\nmedium 5.5, hard 6.9), per-difficulty speedup 1.86×/1.33×/1.16×,\naggregate 33% runtime reduction. Figure 1 caption: accuracy \"closer to\nthe dense matcher LoFTR at an 8× higher speed.\"\n"
+        "notes": "§3 / Eq. 1–2 attention update + message aggregation inherited from\nSuperGlue. §3 / Eq. 3–4 rotary positional encoding R(p_j − p_i) at\nevery self-attention layer; learned 2D basis vectors b_k ∈ ℝ², one per\nd/2 = 128 subspace. §3 / Eq. 5 bidirectional cross-attention saves ~2×.\n§3 / Eq. 6 pairwise similarity S_ij = Linear(x_i^A)^⊤ Linear(x_j^B).\n§3 / Eq. 7 matchability σ_i = Sigmoid(Linear(x_i)). §3 / Eq. 8 dual-\nsoftmax × matchability assignment P_ij. §3 / Eq. 9 per-layer confidence\nc_i = Sigmoid(MLP(x_i)). §3 / Eq. 10 exit criterion (fraction confident\n> α). §3 / Eq. 11 deep-supervision loss averaged over L layers. §4\nL=9 layers, 4 attention heads, d=256, 2k keypoints/img, batch 32 on\n24 GB GPU with mixed precision + gradient checkpointing. §4 pre-train\non synthetic homographies of 170k Oxford-Paris 1M-distractor images (App. C.3), fine-tune on MegaDepth\n(196 landmarks, 1M images). Table 2 (MegaDepth-1500) LightGlue+SP\nLO-RANSAC AUC 66.7/79.3/87.9 @ 5°/10°/20°, 44.2 ms; adaptive variant\n66.3/79.0/87.9 @ 31.4 ms; SuperGlue 65.8/78.7/87.5 @ 70.0 ms. Table 4\nLightGlue precision 86.8 / recall 96.3 / 19.4 ms vs SuperGlue\n74.6 / 90.5 / 29.1 ms. Table 5 average stopping layer 5.7 (easy 4.7,\nmedium 5.5, hard 6.9), per-difficulty speedup 1.86×/1.33×/1.16×,\nadaptive depth and width together reduce run time by 33%. Figure 1 caption: accuracy \"closer to\nthe dense matcher LoFTR at an 8× higher speed\" (optimized model, Fig. 1).\n"
       },
       "implementations": [
         {
@@ -4238,7 +4239,7 @@ export const modelPages: ModelIndexEntry[] = [
       "summary": "Detector-free dense feature matcher: shared CNN backbone produces coarse and fine feature maps, a Linear Transformer with interleaved self- and cross-attention establishes confidence-thresholded mutual nearest-neighbour correspondences, and a fine module refines each match to sub-pixel accuracy.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 8,
+      "readingTimeMinutes": 9,
       "access": "public",
       "prerequisites": [
         "feature-matching",
@@ -4278,7 +4279,7 @@ export const modelPages: ModelIndexEntry[] = [
           "he2016-resnet",
           "katharopoulos2020-linear-attention"
         ],
-        "notes": "§3 four sub-modules: (1) FPN-ResNet backbone → coarse maps at 1/8,\nfine maps at 1/2; (2) Local Feature Transformer with $N_c$ interleaved\nself/cross attention layers, ELU+1 Linear Transformer kernel\n$\\phi(x) = \\text{elu}(x) + 1$ for $O(N)$ complexity; (3) coarse\nmatching via dual-softmax (LoFTR-DS) or Sinkhorn (LoFTR-OT, 3 iters)\n+ MNN + confidence threshold; (4) fine refinement: $w \\times w$\ncorrelation window → sub-pixel expectation. §3.5 score matrix\n$\\mathcal{S}(i,j) = (1/\\tau) \\langle \\tilde{F}^A_{tr}(i),\n\\tilde{F}^B_{tr}(j) \\rangle$. §4.1 HPatches homography SOTA AUC@3px\n/5px/10px. §4.2 ScanNet pose AUC@10° improves SuperGlue by 13%, DRC\nby 61%. §4.4 runtime 116 ms (DS) / 130 ms (OT) per 640×480 pair on\nRTX 2080Ti. §B training: 64 GTX 1080Ti GPUs, ~24 h indoor; ScanNet\n640×480, MegaDepth 840 long-side training / 1200 long-side eval.\n"
+        "notes": "§3 four sub-modules: (1) FPN-ResNet backbone → coarse maps at 1/8,\nfine maps at 1/2; (2) Local Feature Transformer with $N_c$ interleaved\nself/cross attention layers, ELU+1 Linear Transformer kernel\n$\\phi(x) = \\text{elu}(x) + 1$ for $O(N)$ complexity; (3) coarse\nmatching via dual-softmax (LoFTR-DS) or Sinkhorn (LoFTR-OT, 3 iters)\n+ MNN + confidence threshold; (4) fine refinement: $w \\times w$\ncorrelation window → sub-pixel expectation. §3.3 score matrix\n$\\mathcal{S}(i,j) = (1/\\tau) \\langle \\tilde{F}^A_{tr}(i),\n\\tilde{F}^B_{tr}(j) \\rangle$. §4.1 HPatches homography SOTA AUC@3px\n/5px/10px. §4.2 MegaDepth (Table 3) pose AUC@10° improves SuperGlue by 13%, DRC-Net\nby 61%. §3.6 runtime 116 ms (DS) / 130 ms (OT) per 640×480 pair on\nRTX 2080Ti. §3.6 training: 64 GTX 1080Ti GPUs, 24 h (ScanNet); ScanNet\n640×480, MegaDepth 840 long-side training / 1200 long-side eval.\n"
       },
       "implementations": [
         {
@@ -4689,7 +4690,7 @@ export const modelPages: ModelIndexEntry[] = [
           "sandler2018-mobilenetv2",
           "howard2019-mobilenetv3"
         ],
-        "notes": "Multi-objective reward (Eq. 2-3): max_m ACC(m)·[LAT(m)/T]^w, w=alpha if LAT<=T else beta;\nalpha=beta=-0.07 (doubling latency trades ~5% relative accuracy). Factorized hierarchical\nsearch space (Sec 4.1, Fig 4): B=7 predefined blocks, each searched for\nConvOp/KernelSize{3,5}/SERatio{0,0.25}/SkipOp/output-filters/layers; ~432^5 ≈ 1e13 vs ~1e39\nflat per-layer. Direct Pixel-1 latency, not FLOPs (proxy fails: MobileNetV1 575M MAdds/113ms\nvs NASNet 564M MAdds/183ms). RNN controller + PPO; ~8K models/search, 4.5 days on 64 TPUv2.\nMnasNet-A1: 75.2% top-1 / 92.5% top-5 / 78ms / 3.9M / 312M MAdds (Table 1); 1.8x faster than\nMobileNetV2, 2.3x faster than NASNet-A. SE ablation (Table 2): A1 75.2% vs B1 74.5%/77ms.\nCOCO SSDLite: 23.0 mAP / 203ms / 4.9M / 0.8B MAdds vs SSD300 23.2 mAP (Table 3).\n"
+        "notes": "Multi-objective reward (Eq. 2-3): max_m ACC(m)·[LAT(m)/T]^w, w=alpha if LAT<=T else beta;\nalpha=beta=-0.07 (doubling latency trades ~5% relative accuracy). Factorized hierarchical\nsearch space (Sec 4.1, Fig 4): predefined blocks (Fig 4 draws 7), each searched for\nConvOp/KernelSize{3,5}/SERatio{0,0.25}/SkipOp/output-filters/layers; illustrative S=432, B=5, N=3:\nS^B ≈ 1e13 vs S^(B·N) ≈ 1e39 flat per-layer. Direct Pixel-1 latency, not FLOPs (proxy fails: MobileNetV1 575M MAdds/113ms\nvs NASNet 564M MAdds/183ms). RNN controller + PPO; ~8K models/search, 4.5 days on 64 TPUv2.\nMnasNet-A1: 75.2% top-1 / 92.5% top-5 / 78ms / 3.9M / 312M MAdds (Table 1); 1.8x faster than\nMobileNetV2 (1.4x), 2.3x faster than NASNet-A. SE ablation (Table 2): search without SE gives B1 74.5%/77ms vs A1 75.2%.\nCOCO SSDLite: 23.0 mAP / 203ms / 4.9M / 0.8B MAdds vs SSD300 23.2 mAP (Table 3).\n"
       },
       "implementations": [
         {
@@ -4763,7 +4764,7 @@ export const modelPages: ModelIndexEntry[] = [
           "tan2019-mnasnet",
           "howard2019-mobilenetv3"
         ],
-        "notes": "Inverted residual + linear bottleneck (Sec 3.2, Table 1): 1×1 expand to t·k channels (ReLU6) →\n3×3 depthwise (ReLU6) → 1×1 linear project to k' channels (NO nonlinearity); residual connects the\nthin bottleneck tensors. Default expansion t=6 (64→384 example). Linear projection motivated by the\nmanifold-of-interest argument: ReLU on a low-dim subspace collapses it; adding ReLU to the projection\ncosts several percent (Fig 6). Depthwise-separable cost reduction vs standard conv = k²·d_j/(k²+d_j)\n(~8–9× at k=3, Eq 1). ImageNet 1.0/224: 72.0% top-1, 300M MAdds, 3.4M params, 75ms Pixel-1 (Table 4);\nvs MobileNetV1 70.6% / 575M / 113ms. 1.4/224: 74.7% / 585M MAdds. SSDLite COCO: 22.1 mAP / 0.8B MAdds /\n4.3M / 200ms vs MobileNetV1+SSDLite 22.2 / 1.3B / 270ms; SSD300 23.2, SSD512 26.8 (Table 6). Mobile\nDeepLabv3 VOC: 75.70% mIOU / 4.52M / 5.8B MAdds, output stride 16 + ASPP (Table 7). Train (Sec 6.1):\nRMSProp 0.9/0.9, lr 0.045 ×0.98/epoch, weight decay 0.00004, batch 96 over 16 GPUs.\n"
+        "notes": "Inverted residual + linear bottleneck (Sec 3.2–3.3, Table 1): 1×1 expand to t·k channels (ReLU6) →\n3×3 depthwise (ReLU6) → 1×1 linear project to k' channels (NO nonlinearity); residual connects the\nthin bottleneck tensors. Default expansion t=6 (64→384 example). Linear projection motivated by the\nmanifold-of-interest argument: ReLU in a narrow (low-dim) layer destroys information; adding ReLU to the projection\ncosts several percent (Fig 6). Depthwise-separable cost reduction vs standard conv = k²·d_j/(k²+d_j)\n(~8–9× at k=3, Eq 1). ImageNet 1.0/224: 72.0% top-1, 300M MAdds, 3.4M params, 75ms Pixel-1 (Table 4);\nvs MobileNetV1 70.6% / 575M / 113ms. 1.4/224: 74.7% / 585M MAdds. SSDLite COCO: 22.1 mAP / 0.8B MAdds /\n4.3M / 200ms vs MobileNetV1+SSDLite 22.2 / 1.3B / 270ms; SSD300 23.2, SSD512 26.8 (Table 6). Mobile\nDeepLabv3 VOC: 75.70% mIOU / 4.52M / 5.8B MAdds, output stride 16 + ASPP (Table 7). Train (Sec 6.1):\nRMSProp 0.9/0.9, lr 0.045 ×0.98/epoch, weight decay 0.00004, batch 96 over 16 GPUs.\n"
       },
       "implementations": [
         {
@@ -4793,7 +4794,7 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "draft": false,
       "difficulty": "intermediate",
-      "readingTimeMinutes": 6,
+      "readingTimeMinutes": 7,
       "access": "public",
       "prerequisites": [
         "convolutional-neural-network",
@@ -4832,7 +4833,7 @@ export const modelPages: ModelIndexEntry[] = [
           "chen2018-deeplab",
           "long2015-fcn"
         ],
-        "notes": "h-swish (§5.2): h-swish[x] = x · ReLU6(x+3)/6; hard-sigmoid = ReLU6(x+3)/6;\nReLU6(x) = min(max(x,0),6). SE bottleneck = 1/4 of expansion-layer channels\n(§5.3). Inverted-residual + linear-bottleneck block inherited from MobileNetV2.\nTwo-stage search: platform-aware NAS reward ACC(m)·[LAT(m)/TAR]^w with\nw=-0.07 (Large) / w=-0.15 (Small) (§4.1), then NetAdapt per-layer filter\ntrim. Expensive-layer redesign (§5.1): last stage moved past global-avg-pool\nsaves 7 ms / 30 M MAdds (11% of runtime); stem 32→16 filters saves 2 ms /\n10 M MAdds. ImageNet float, Pixel 1 (Table 3): V3-Large 1.0 75.2% top-1 @\n51 ms vs V2 1.0 72.0% @ 64 ms (+3.2%, −20%); V3-Small 1.0 67.4% @ 15.8 ms\nvs V2-0.35 60.8% @ 16.6 ms (+6.6%). LR-ASPP (§6.4, Fig. 10): strips DeepLab\nASPP's parallel multi-rate branches, keeps global-avg-pool context + 1×1.\nCityscapes val (Table 7): V3-Large LR-ASPP F=128 72.36% mIOU @ 657 ms vs\nV2 R-ASPP F=256 72.56% @ 793 ms; abstract claims 34% (note records the\nmatched-row comparison gives ~16%).\n"
+        "notes": "h-swish (§5.2): h-swish[x] = x · ReLU6(x+3)/6; hard-sigmoid = ReLU6(x+3)/6;\nReLU6(x) = min(max(x,0),6). SE bottleneck = 1/4 of expansion-layer channels\n(§5.3). Inverted-residual + linear-bottleneck block inherited from MobileNetV2.\nTwo-stage search: platform-aware NAS reward ACC(m)·[LAT(m)/TAR]^w with\nw=-0.07 (Large) / w=-0.15 (Small) (§4.1), then NetAdapt per-layer filter\ntrim. Expensive-layer redesign (§5.1): last stage moved past global-avg-pool\nsaves 7 ms / 30 M MAdds (11% of runtime); stem 32→16 filters saves 2 ms /\n10 M MAdds. ImageNet float, Pixel 1 (Table 3): V3-Large 1.0 75.2% top-1 @\n51 ms vs V2 1.0 72.0% @ 64 ms (+3.2%, −20%); V3-Small 1.0 67.4% @ 15.8 ms\nvs V2-0.35 60.8% @ 16.6 ms (+6.6%). LR-ASPP (§6.4, Fig. 10): improves on\nR-ASPP (1×1 branch + global pooling); pooling becomes an SE-style gate on the 1×1 branch.\nCityscapes val (Table 7): V3-Large LR-ASPP F=128 72.36% mIOU @ 657 ms vs\nV2 R-ASPP F=256 72.56% @ 793 ms; abstract claims 34% (rows 2 vs 8\ngive ~17%; the paper does not state which comparison yields 34%).\n"
       },
       "implementations": [
         {
@@ -5079,7 +5080,7 @@ export const modelPages: ModelIndexEntry[] = [
     "slug": "resnet",
     "frontmatter": {
       "title": "ResNet",
-      "summary": "Family of very deep CNN image classifiers (18 to 152 layers) built from residual blocks $y = \\mathcal{F}(x, \\{W_i\\}) + x$ that reformulate each block as learning a residual mapping rather than a direct one, resolving the depth-degradation problem and enabling 152-layer training. ILSVRC-2015 classification winner (3.57% top-5 test ensemble) and the default backbone for downstream detection and segmentation.",
+      "summary": "Family of very deep CNN image classifiers (18 to 152 layers) built from residual blocks $y = \\mathcal{F}(x, \\{W_i\\}) + x$ that reformulate each block as learning a residual mapping rather than a direct one, resolving the depth-degradation problem and enabling 152-layer training. ILSVRC-2015 classification winner (3.57% top-5 test ensemble) and a widely used backbone for downstream detection and segmentation (e.g. Faster R-CNN, FPN, Mask R-CNN, DeepLab).",
       "author": "Vitaly Vorobyev",
       "draft": false,
       "difficulty": "intermediate",
@@ -5100,7 +5101,7 @@ export const modelPages: ModelIndexEntry[] = [
           "type": "compared_with",
           "target": "googlenet",
           "confidence": "high",
-          "caution": "Both push depth beyond VGG: GoogLeNet 22 layers via Inception modules, ResNet up to 152 via residual blocks. ResNet-152 single model 4.49% top-5 val vs GoogLeNet ensemble 6.66% top-5 test (Tab. 4/5)."
+          "caution": "GoogLeNet 22 layers via Inception modules, ResNet up to 152 via residual blocks; single-model top-5 val 4.49% vs 7.89% (Tab. 4), ensemble test 3.57% vs 6.66% (Tab. 5)."
         },
         {
           "type": "feeds_into",
@@ -5162,7 +5163,7 @@ export const modelPages: ModelIndexEntry[] = [
           "szegedy2015-inception",
           "long2015-fcn"
         ],
-        "notes": "Paper §1 / Fig. 1: degradation problem on CIFAR-10 — 56-layer plain net\nhas higher training error than 20-layer plain net, ruling out overfitting.\n§3.1 residual learning: stacked layers learn $\\mathcal{F}(x) := H(x) - x$\nrather than $H(x)$ directly, and the block computes $\\mathcal{F}(x) + x$.\n§3.2 / Eq. 1: $y = \\mathcal{F}(x, \\{W_i\\}) + x$ identity shortcut.\n§3.2 / Eq. 2: $y = \\mathcal{F}(x, \\{W_i\\}) + W_s x$ projection shortcut\nwhen input/output dimensions differ; $W_s$ is a 1×1 convolution.\n§3.3 / Table 1: five stages — conv1 (7×7/stride-2/64); conv2_x at 56×56\nwith 3 blocks (50-layer) / 3 (101-layer) / 3 (152-layer); conv3_x at\n28×28 with 4 / 4 / 8 blocks; conv4_x at 14×14 with 6 / 23 / 36 blocks;\nconv5_x at 7×7 with 3 / 3 / 3 blocks; global average pool + FC-1000 +\nsoftmax. Bottleneck block (§3.3, Fig. 5): 1×1 (reduce) → 3×3 → 1×1\n(restore), 4× channel expansion. Three shortcut options (§3.3, Table 3):\nA zero-padding, B projection only when dims change, C all projections;\nB selected as default. §3.4 implementation: 224×224 crops from short-side\n[256, 480]; per-pixel mean subtracted; standard color augmentation; BN\nafter every conv before activation [16]; He 2015 init [12]; SGD momentum\n0.9, weight decay 10⁻⁴, batch 256, initial LR 0.1 ÷10 at plateau, up to\n60·10⁴ iterations; no dropout. Test: 10-crop standard for comparison;\nfully-convolutional multi-scale {224, 256, 384, 480, 640} for best\nresults. Table 2 (top-1 val, 10-crop): plain-18 27.94%, plain-34 28.54%,\nResNet-18 27.88%, ResNet-34 25.03% — documents plain-net degradation\nand residual-net resolution. Table 4 single-model val: ResNet-152\n19.38% top-1 / 4.49% top-5; BN-Inception 21.99% / 5.81%. Table 5\nensemble test: ResNet 6-model 3.57% top-5; VGG (v5) 6.8%; GoogLeNet\n(ILSVRC'14) 6.66%; BN-Inception 4.82%. §4.2 CIFAR-10 (Table 6):\nResNet-110 6.43% (1.7M params); ResNet-1202 7.93% (19.4M params) —\noverfitting without strong regularization. §4.2 footnote 5: 110-layer\nneeds warm-up LR 0.01 until training error < 80%, then 0.1. §4.3\ntransfer (Table 7): PASCAL VOC 07 test mAP — VGG-16 73.2%, ResNet-101\n76.4%. Table 8 COCO: VGG-16 mAP@[.5,.95] 21.2%, ResNet-101 27.2% —\n28% relative improvement.\n"
+        "notes": "Paper §1 / Fig. 1: degradation problem on CIFAR-10 — 56-layer plain net\nhas higher training error than 20-layer plain net, ruling out overfitting.\n§3.1 residual learning: stacked layers learn $\\mathcal{F}(x) := H(x) - x$\nrather than $H(x)$ directly, and the block computes $\\mathcal{F}(x) + x$.\n§3.2 / Eq. 1: $y = \\mathcal{F}(x, \\{W_i\\}) + x$ identity shortcut.\n§3.2 / Eq. 2: $y = \\mathcal{F}(x, \\{W_i\\}) + W_s x$ projection shortcut\nwhen input/output dimensions differ; $W_s$ is a 1×1 convolution.\n§3.3 / Table 1: five stages — conv1 (7×7/stride-2/64); conv2_x at 56×56\nwith 3 blocks (50-layer) / 3 (101-layer) / 3 (152-layer); conv3_x at\n28×28 with 4 / 4 / 8 blocks; conv4_x at 14×14 with 6 / 23 / 36 blocks;\nconv5_x at 7×7 with 3 / 3 / 3 blocks; global average pool + FC-1000 +\nsoftmax. Bottleneck block (§4.1, Fig. 5): 1×1 (reduce) → 3×3 → 1×1\n(restore), 4× channel expansion. Three shortcut options (§4.1, Table 3):\nA zero-padding, B projection only when dims change, C all projections;\nB selected as default. §3.4 implementation: 224×224 crops from short-side\n[256, 480]; per-pixel mean subtracted; standard color augmentation; BN\nafter every conv before activation [16]; init as in [12]; SGD momentum\n0.9, weight decay 10⁻⁴, batch 256, initial LR 0.1 ÷10 at plateau, up to\n60·10⁴ iterations; no dropout. Test: 10-crop standard for comparison;\nfully-convolutional multi-scale {224, 256, 384, 480, 640} for best\nresults. Table 2 (top-1 val, 10-crop): plain-18 27.94%, plain-34 28.54%,\nResNet-18 27.88%, ResNet-34 25.03% — documents plain-net degradation\nand residual-net resolution. Table 4 single-model val: ResNet-152\n19.38% top-1 / 4.49% top-5; BN-Inception 21.99% / 5.81%. Table 5\nensemble test: ResNet 6-model 3.57% top-5; VGG (v5) 6.8%; GoogLeNet\n(ILSVRC'14) 6.66%; BN-Inception 4.82%. §4.2 CIFAR-10 (Table 6):\nResNet-110 6.43% (1.7M params); ResNet-1202 7.93% (19.4M params) —\noverfitting without strong regularization. §4.2 footnote 5: 110-layer\nwarm-up LR 0.01 until training error < 80%, then 0.1 (a convenience: LR 0.1 still reaches similar accuracy). §4.3\ntransfer (Table 7): PASCAL VOC 07 test mAP — VGG-16 73.2%, ResNet-101\n76.4%. Table 8 COCO: VGG-16 mAP@[.5,.95] 21.2%, ResNet-101 27.2% —\n28% relative improvement.\n"
       },
       "implementations": [
         {
@@ -5529,7 +5530,7 @@ export const modelPages: ModelIndexEntry[] = [
           "sun2021-loftr",
           "lindenberger2023-lightglue"
         ],
-        "notes": "§3 architecture: Attentional GNN + Optimal Matching Layer. §4 / Eq. 2\nkeypoint encoder MLP shape (32, 64, 128, 256, D), ~100k params.\n§4 / Eqs. 3–5 multiplex GNN, L=9 alternating self/cross attention\nlayers, 4 heads, D=256, ~0.66M params per layer, ~12M total.\n§3.2 / Eqs. 7–9 optimal matching layer: score $S_{ij} = \\langle f_i^A,\nf_j^B \\rangle$, dustbin scalar z, Sinkhorn T=100 iterations.\nEq. 10 NLL loss over augmented assignment $\\bar{P}$. §4 Adam lr 1e-4\ndecayed. §4 / Appendix C: 69 ms / 15 FPS at 512 kp on GTX 1080;\n270 ms at 2048 kp. §5.2 Table 2 ScanNet AUC@20° 51.84% (vs OANet\n43.85%). §5.3 Table 3 PhotoTourism AUC@20° 64.16%, precision 84.9%.\n§5.4 end-to-end training improves AUC@20° to 53.38%.\n"
+        "notes": "§3 architecture: Attentional GNN + Optimal Matching Layer. §4 / Eq. 2\nkeypoint encoder MLP shape (32, 64, 128, 256, D), ~100k params.\n§4 / Eqs. 3–5 multiplex GNN, L=9 alternating self/cross attention\nlayers, 4 heads, D=256, ~0.66M params per attention layer (18 layers), ~12M total (Appendix C).\n§3.2 / Eqs. 7–9 optimal matching layer: score $S_{ij} = \\langle f_i^A,\nf_j^B \\rangle$, dustbin scalar z, Sinkhorn T=100 iterations.\nEq. 10 NLL loss over augmented assignment $\\bar{P}$. §4 Adam lr 1e-4\ndecayed. §4 / Appendix C: 69 ms / 15 FPS at 512 kp on GTX 1080;\n270 ms at 2048 kp. §5.2 Table 2 ScanNet AUC@20° 51.84% (vs OANet\n43.85%). §5.3 Table 3 PhotoTourism AUC@20° 64.16%, precision 84.9%.\n§5.4 end-to-end training improves AUC@20° to 53.38%.\n"
       },
       "implementations": [
         {
@@ -5553,7 +5554,7 @@ export const modelPages: ModelIndexEntry[] = [
       "summary": "Fully-convolutional CNN that jointly detects interest points and computes 256-D descriptors in a single forward pass, trained without human annotations via Homographic Adaptation on synthetic shapes and MS-COCO images.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 8,
+      "readingTimeMinutes": 9,
       "access": "public",
       "prerequisites": [
         "image-gradient"
@@ -5569,13 +5570,13 @@ export const modelPages: ModelIndexEntry[] = [
           "type": "feeds_into",
           "target": "superglue",
           "confidence": "high",
-          "caution": "SuperGlue is the canonical learned matcher paired with SuperPoint; SuperPoint keypoints + descriptors are SuperGlue's typical front-end."
+          "caution": "SuperGlue borrows the dustbin idea and reports flagship results with SuperPoint, but it is detector-agnostic and is also run with SIFT features."
         },
         {
           "type": "feeds_into",
           "target": "lightglue",
           "confidence": "high",
-          "caution": "LightGlue ships SuperPoint-paired pretrained weights as the default configuration; recommended over SuperGlue for new pipelines (faster, Apache-2.0)."
+          "caution": "LightGlue is trained and evaluated with SuperPoint (and SIFT) features; it is compatible with any local features."
         },
         {
           "type": "learned_alternative_of",
@@ -5632,7 +5633,7 @@ export const modelPages: ModelIndexEntry[] = [
           "harris1988-corner",
           "shi-tomasi1994-features"
         ],
-        "notes": "§3.1 shared VGG-style encoder: eight 3×3 conv layers (64-64-64-64-128-\n128-128-128) with three 2×2 max-pools → H_c = H/8, W_c = W/8. ReLU +\nBatchNorm throughout. §3.2 detector head: 65-class softmax (8×8 grid +\n\"no-keypoint\" dustbin), pixel-shuffle reshape to H×W (no learned\nupsampling). §3.3 descriptor head: 256-D semi-dense map at H/8 × W/8,\nbicubic upsample + L2 normalise. §3.4 / Eq. 1 total loss = detector\ncross-entropy (Eq. 2-3) + λ · descriptor hinge (Eq. 5-6) with λ=0.0001,\nλ_d=250, m_p=1, m_n=0.2. §4 MagicPoint pre-training on Synthetic Shapes.\n§5 / Eq. 10 Homographic Adaptation: aggregate detections from N_h=100\nrandom homographies into pseudo-labels. §6 joint training on MS-COCO\n2014 (80k grayscale, 240×320), Adam lr=0.001. §7.1 70 FPS on Titan X\nat 480×640. Table 4 HPatches: NN mAP 0.821 (vs SIFT 0.694, LIFT 0.664,\nORB 0.735); MLE 1.158 px (vs SIFT 0.833 — SuperPoint outputs cell-\naligned integer positions, no subpixel refinement). §7.3 Figure 8\nexplicit failure mode: \"extreme in-plane rotation not seen in the\ntraining examples.\"\n"
+        "notes": "§3.1 shared VGG-style encoder: eight 3×3 conv layers (64-64-64-64-128-\n128-128-128) with three 2×2 max-pools → H_c = H/8, W_c = W/8. ReLU +\nBatchNorm throughout. §3.2 detector head: 65-class softmax (8×8 grid +\n\"no-keypoint\" dustbin), pixel-shuffle reshape to H×W (no learned\nupsampling). §3.3 descriptor head: 256-D semi-dense map at H/8 × W/8,\nbicubic upsample + L2 normalise. §3.4 / Eq. 1 total loss = detector\ncross-entropy (Eq. 2-3) + λ · descriptor hinge (Eq. 5-6) with λ=0.0001,\nλ_d=250, m_p=1, m_n=0.2. §4 MagicPoint pre-training on Synthetic Shapes.\n§5 / Eq. 10 Homographic Adaptation: aggregate detections from N_h=100\nrandom homographies into pseudo-labels. §6 joint training on MS-COCO\n2014 (80k grayscale, 240×320), Adam lr=0.001. §7.1 70 FPS on Titan X\nat 480×640. Table 4 HPatches: NN mAP 0.821 (vs SIFT 0.694, LIFT 0.664,\nORB 0.735); MLE 1.158 px (vs SIFT 0.833 — SuperPoint outputs integer-\npixel positions, no subpixel refinement). §7.3 Figure 8\nexplicit failure mode: \"extreme in-plane rotation not seen in the\ntraining examples.\"\n"
       },
       "implementations": [
         {
@@ -5829,13 +5830,13 @@ export const modelPages: ModelIndexEntry[] = [
           "type": "feeds_into",
           "target": "deeplab-semantic-segmentation",
           "confidence": "high",
-          "caution": "DeepLab v1 uses VGG-16 backbone; later versions switched to ResNet/Xception."
+          "caution": "DeepLab v1 uses VGG-16 backbone; DeepLab v2 adds ResNet-101."
         },
         {
           "type": "extended_by",
           "target": "resnet",
           "confidence": "high",
-          "caution": "ResNet reformulates VGG-style plain depth scaling: identity shortcuts let 152-layer nets train where 19-layer plain nets already plateau (ResNet §1, Fig. 1)."
+          "caution": "ResNet's plain baselines follow VGG design rules; identity shortcuts remove the degradation seen in deeper plain nets (ResNet Fig. 1, §4.1)."
         }
       ],
       "tags": [
@@ -5854,7 +5855,7 @@ export const modelPages: ModelIndexEntry[] = [
           "krizhevsky2012-alexnet",
           "szegedy2015-inception"
         ],
-        "notes": "Paper §2.1 architecture: 224×224 RGB input, 3×3 conv stride 1 padding 1\nthroughout (1×1 in config C only), 2×2 max-pool stride 2 after each\nblock, three FC layers (4096, 4096, 1000-way softmax), ReLU on all\nhidden layers, LRN only in config A-LRN (no help, removed in others).\n§2.2 / Table 1: configs A (11), A-LRN (11), B (13), C (16, with 1×1\nconvs), D (16, all 3×3 — \"VGG-16\"), E (19 — \"VGG-19\"). Channel schedule\n64 → 128 → 256 → 512 → 512, doubles after each pool. Table 2 parameter\ncounts: A/A-LRN 133M, B 133M, C 134M, D 138M, E 144M. §2.3 receptive-field\nargument: stack of three 3×3 convs has 7×7 receptive field with 3(3²C²)\n= 27C² parameters vs 7²C² = 49C² for a single 7×7 conv (45% fewer);\nalso adds two non-linearities per stack. §3.1 training: SGD batch 256,\nmomentum 0.9, weight decay 5·10⁻⁴, dropout 0.5 in first two FC layers,\ninitial LR 10⁻² divided by 10 three times → 370K iterations / 74 epochs.\nInitialisation: A from N(0, 10⁻²); deeper nets seed first 4 conv +\nlast 3 FC layers from trained A, middle from N(0, 10⁻²). Augmentation:\nisotropic rescale to shorter side S then random 224×224 crops + flips\n+ RGB jitter; fixed-scale (S=256 or S=384) and multi-scale (S ∈ [256,\n512]) regimes. Test: dense evaluation (FC → 1×1 conv) at scale Q,\noptionally averaged over multi-scale {S−32, S, S+32}, optionally\ncombined with multi-crop. §4 / Table 3: error decreases monotonically\nA → B → C → D and saturates at E; D top-5 8.1% at fixed S=[256;512] Q=384.\n§4.2 / Table 4: best single-network val 24.8% top-1 / 7.5% top-5 (D or E,\nmulti-scale). §4.5 / Table 7: single VGG-16 7.0% top-5 vs single GoogLeNet\n7.9%; 7-net VGG ensemble 7.3% (2nd place classification, 1st place\nlocalisation); post-submission 2-net VGG ensemble 6.8%; GoogLeNet 7-net\n6.7%. §3.1 training time: 2–3 weeks per net on 4 NVIDIA Titan Black GPUs.\n§5 generalisation: VGG features transfer strongly to PASCAL VOC and other\nrecognition tasks.\n"
+        "notes": "Paper §2.1 architecture: 224×224 RGB input, 3×3 conv stride 1 padding 1\nthroughout (1×1 in config C only), 2×2 max-pool stride 2 after each\nblock, three FC layers (4096, 4096, 1000-way softmax), ReLU on all\nhidden layers, LRN only in config A-LRN (no help, removed in others).\n§2.2 / Table 1: configs A (11), A-LRN (11), B (13), C (16, with 1×1\nconvs), D (16, all 3×3 — \"VGG-16\"), E (19 — \"VGG-19\"). Channel schedule\n64 → 128 → 256 → 512 → 512, doubles after each pool. Table 2 parameter\ncounts: A/A-LRN 133M, B 133M, C 134M, D 138M, E 144M. §2.3 receptive-field\nargument: stack of three 3×3 convs has 7×7 receptive field with 3(3²C²)\n= 27C² parameters vs 7²C² = 49C² for a single 7×7 conv (45% fewer);\nalso adds two non-linearities per stack. §3.1 training: SGD batch 256,\nmomentum 0.9, weight decay 5·10⁻⁴, dropout 0.5 in first two FC layers,\ninitial LR 10⁻² divided by 10 three times → 370K iterations / 74 epochs.\nInitialisation: A from N(0, 10⁻²); deeper nets seed first 4 conv +\nlast 3 FC layers from trained A, middle from N(0, 10⁻²). Augmentation:\nisotropic rescale to shorter side S then random 224×224 crops + flips\n+ RGB jitter; fixed-scale (S=256 or S=384) and multi-scale (S ∈ [256,\n512]) regimes. Test: dense evaluation (FC → 7×7 then 1×1 conv) at scale Q,\noptionally averaged over multi-scale {S−32, S, S+32}, optionally\ncombined with multi-crop. §4 / Table 3: error decreases monotonically\nA → B → C → D and saturates at E; D top-5 8.1% at jittered S ∈ [256;512], Q=384.\n§4.2 / Table 4: best single-network val 24.8% top-1 / 7.5% top-5 (D or E,\nmulti-scale). §4.5 / Table 7: single VGG-19 (config E) 7.0% top-5 vs single\nGoogLeNet 7.9%; 7-net VGG ensemble 7.3% (2nd place classification); post-submission 2-net VGG ensemble 6.8%; GoogLeNet 7-net\n6.7%. §3.1 training time: 2–3 weeks per net on 4 NVIDIA Titan Black GPUs.\nApp. B generalisation: VGG features transfer strongly to PASCAL VOC and other\nrecognition tasks.\n"
       },
       "implementations": [
         {
@@ -5887,7 +5888,7 @@ export const modelPages: ModelIndexEntry[] = [
       "summary": "A large feed-forward transformer that predicts cameras, depth maps, point maps and 3D point tracks for one to hundreds of views in a single pass, removing the optimization and global-alignment post-processing that pairwise pointmap methods require.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 8,
+      "readingTimeMinutes": 9,
       "access": "public",
       "prerequisites": [
         "epipolar-geometry",
@@ -6031,7 +6032,7 @@ export const modelPages: ModelIndexEntry[] = [
       "summary": "Lightweight CNN that jointly detects keypoints, extracts 64-D dense descriptors, and refines semi-dense matches from coarse descriptor pairs, targeting CPU-grade inference on hardware-constrained devices.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 8,
+      "readingTimeMinutes": 9,
       "access": "public",
       "prerequisites": [
         "image-gradient"
@@ -6080,7 +6081,7 @@ export const modelPages: ModelIndexEntry[] = [
         "references": [
           "detone2018-superpoint"
         ],
-        "notes": "§3.1 featherweight backbone with triple-rate channel progression\n{4, 8, 24, 64, 64, 128} across six basic blocks; stride-2 first basic\nlayer per block halves spatial resolution (H → H/32). Basic layer =\n2D conv (k ∈ {1, 3}) + ReLU + BatchNorm. §3.2 three-headed output:\ndescriptor head F ∈ R^(H/8 × W/8 × 64) via multi-scale fusion at\n{1/8, 1/16, 1/32} with bilinear upsample + element-wise sum, keypoint\nhead K ∈ R^(H/8 × W/8 × 65) on a parallel branch operating on 8×8\nunfolded image cells (64 positions + 1 dustbin), reliability head\nR ∈ R^(H/8 × W/8). Match refinement (Eq. 2): MLP on concatenated\nnearest-neighbour coarse descriptor pair produces 64 logits reshaped\nto an 8×8 offset grid. §3.3 loss is a linear combination (Eq. 7) of\ndual-softmax descriptor NLL (Eq. 3), reliability L1 (Eq. 4),\nfine-offset NLL (Eq. 5), and keypoint-cell NLL distilled from\nALIKE-tiny (Eq. 6). Training (§B): MegaDepth + synthetic COCO warps\n(6:4), 800×600, Adam, lr 3e-4, exponential decay 0.5 every 30k\nupdates, 160k iterations, 36 h on RTX 4090, 6.5 GB VRAM.\nBenchmarks: Table 1 Megadepth-1500 relative pose AUC@5°/@10°/@20°\n42.6/56.4/67.7 (XFeat sparse, 4k kpts) and 50.2/65.4/77.1\n(XFeat* semi-dense, 10k kpts) at 27.1/19.2 FPS on i5-1135G7 CPU\nvs SuperPoint 37.3/50.1/61.5 @ 3.0 FPS; Table 3 HPatches homography\nMHA on viewpoint split @3/5/7 px 68.6/81.1/86.1; Table 4 Aachen\nday-night visual localisation.\n"
+        "notes": "§3.1 featherweight backbone with triple-rate channel progression\n{4, 8, 24, 64, 64, 128} across six basic blocks; stride-2 first basic\nlayer of blocks 2-6 halves spatial resolution (H → H/32; block 1 stays\nat full resolution, Supp. §A, Fig. 6). Basic layer =\n2D conv (k ∈ {1, 3}) + ReLU + BatchNorm. §3.2 three-headed output:\ndescriptor head F ∈ R^(H/8 × W/8 × 64) via multi-scale fusion at\n{1/8, 1/16, 1/32} with bilinear upsample + element-wise sum, keypoint\nhead K ∈ R^(H/8 × W/8 × 65) on a parallel branch operating on 8×8\nunfolded image cells (64 positions + 1 dustbin), reliability head\nR ∈ R^(H/8 × W/8). Match refinement (Eq. 2): MLP on concatenated\nnearest-neighbour coarse descriptor pair produces 64 logits reshaped\nto an 8×8 offset grid. §3.3 loss is a linear combination (Eq. 7) of\ndual-softmax descriptor NLL (Eq. 3), reliability L1 (Eq. 4),\nfine-offset NLL (Eq. 5), and keypoint-cell NLL distilled from\nALIKE-tiny (Eq. 6). Training (§B): MegaDepth + synthetic COCO warps\n(6:4), 800×600, Adam, lr 3e-4, exponential decay 0.5 every 30k\nupdates, 160k iterations, 36 h on RTX 4090, 6.5 GB VRAM.\nBenchmarks: Table 1 Megadepth-1500 relative pose AUC@5°/@10°/@20°\n42.6/56.4/67.7 (XFeat sparse, 4k kpts) and 50.2/65.4/77.1\n(XFeat* semi-dense, 10k kpts) at 27.1/19.2 FPS on i5-1135G7 CPU\nvs SuperPoint 37.3/50.1/61.5 @ 3.0 FPS; Table 3 HPatches homography\nMHA on viewpoint split @3/5/7 px 68.6/81.1/86.1; Table 4 Aachen\nday-night visual localisation.\n"
       },
       "implementations": [
         {

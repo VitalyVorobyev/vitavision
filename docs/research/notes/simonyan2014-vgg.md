@@ -23,16 +23,16 @@ Depth is increased systematically across six configurations (A, A-LRN, B, C, D, 
 # Assumptions
 
 1. (**Hard**) Input is a fixed $224 \times 224$ RGB crop. At test time the fully-connected layers are reinterpreted as convolutional layers ($7 \times 7$ and $1 \times 1$), enabling dense sliding-window inference over larger images — but the training crop size is a design constant.
-2. (**Hard**) ImageNet-scale training data (1.3M images, 1000 classes). VGG weights transfer well, but the FC layers carry 122M of the 138M VGG-16 parameters and cannot be trivially resized for smaller class counts without replacement.
+2. (**Hard**) ImageNet-scale training data (1.3M images, 1000 classes). VGG weights transfer well, but the FC layers carry about 124M of the 138M VGG-16 parameters and cannot be trivially resized for smaller class counts without replacement.
 3. (**Soft**) Per-pixel mean subtraction is the only normalisation. The absence of batch normalisation (BN, published 2015) means training is sensitive to learning-rate schedule and initialisation.
 4. (**Soft**) All channels in a layer have the same spatial extent after pooling; this uniform depth-doubling schedule is not a fundamental constraint but is maintained across all six configs for comparability.
 
 # Failure regime
 
-- **Memory at inference**: VGG-16 requires ~4 GB GPU memory to run forward on a single $224 \times 224$ image at float32 in the dense-evaluation mode. This made it impractical on mobile hardware even at its release.
+- **Memory at inference**: the 138M float32 weights alone occupy about 0.55 GB; the paper gives no inference-memory figure.
 - **No residual connections**: gradient vanishes through 16–19 layers without skip connections; training relies on careful weight initialisation from the shallower config A. Post-publication authors note that Glorot/Xavier initialisation would have eliminated this dependency, but it was not used.
 - **Config E (VGG-19) does not improve over D (VGG-16)**: depth ablation (Table 3) shows error saturates at 19 layers for ImageNet-1000. Deeper VGG variants give no further gain on this dataset, suggesting the architecture hits its capacity ceiling for the task, not a principled stopping criterion.
-- **Large FC layers**: 122M parameters reside in the three FC layers. These are the primary source of overfitting risk and inference cost. Dropout (ratio $0.5$) in the first two FC layers is the sole regulariser targeting them.
+- **Large FC layers**: About 124M parameters reside in the three FC layers. These are the primary source of overfitting risk and inference cost. Dropout (ratio $0.5$) in the first two FC layers is the sole regulariser targeting them.
 - **Scale mismatch at test time**: a large discrepancy between training scale $S$ and test scale $Q$ drops performance (Section 4.2). Fixed-$S$ models evaluated at $Q \ne S$ degrade; multi-scale training $S \in [256, 512]$ mitigates this.
 
 # Numerical sensitivity
@@ -82,8 +82,8 @@ Primary source: this paper
 - Initial LR $10^{-2}$; decreased ×10 three times on validation plateau. Total: 370K iterations / 74 epochs (Section 3.1).
 - Two training-scale regimes: fixed $S \in \{256, 384\}$; multi-scale $S \in [256, 512]$.
 - Dense test evaluation (FC layers reinterpreted as conv) + multi-crop fusion. Best single-network: 24.8% / 7.5% top-1/top-5 val error (config D, multi-scale, Table 4). Configuration E achieves 7.3% top-5 test error (Table 4, Section 4.2).
-- ILSVRC-2014: 7-net ensemble 7.3% test top-5 (2nd place classification; 1st place localisation). Post-submission 2-net ensemble: 6.8% (Table 7).
-- GoogLeNet (ILSVRC-2014 winner): 6.7% top-5 (7 nets); single VGG-16 at 7.0% beats single GoogLeNet 7.9% (Table 7).
+- ILSVRC-2014: 7-net ensemble 7.3% test top-5 (2nd place classification; the localisation win used separate D-based localisation ConvNets, Appendix A / Table 10). Post-submission 2-net ensemble: 6.8% (Table 7).
+- GoogLeNet (ILSVRC-2014 winner): 6.7% top-5 (7 nets); single VGG-19 (config E) at 7.0% beats single GoogLeNet 7.9% (Table 7).
 
 **Implementations**:
 - Authors released VGG-16 and VGG-19 Caffe model files at http://www.robots.ox.ac.uk/~vgg/research/very_deep/
@@ -92,12 +92,12 @@ Primary source: this paper
 
 **Assessment**:
 - Foundational: established stacked $3 \times 3$ conv as the default conv-block primitive, adopted by ResNet, DenseNet, and nearly every subsequent architecture.
-- Superseded for production use by ResNet-50/101 (better accuracy, ~40% fewer parameters, faster inference), EfficientNet, and modern transformers. Retained for citation lineage and as a baseline.
+- Superseded for production use by ResNet (lower FLOPs: ResNet-152 11.3 vs VGG-16 15.3 billion, ResNet §4.1). Retained for citation lineage and as a baseline.
 - Transfer learning value remains: VGG-16 Conv4/5 features are among the most-studied image representations in the literature (style transfer, texture synthesis, perceptual loss functions).
 
 Relations:
 - { type: feeds_into, target: fcn-semantic-segmentation, confidence: high, caution: "VGG-16 is FCN's canonical backbone per FCN Table 1; FCN-VGG16 mean IU 56.0 vs FCN-AlexNet 39.8." }
-- { type: feeds_into, target: deeplab-semantic-segmentation, confidence: high, caution: "DeepLab v1 uses VGG-16 backbone; later versions switched to ResNet/Xception." }
+- { type: feeds_into, target: deeplab-semantic-segmentation, confidence: high, caution: "DeepLab v1 uses VGG-16 backbone; DeepLab v2 adds ResNet-101." }
 
 Cross-page edits to author later:
 - alexnet: add relations entry { type: extended_by, target: vgg, confidence: high, caution: "VGG extends AlexNet's CNN classifier paradigm from 8 to 16/19 layers via stacked 3×3 conv blocks." }
@@ -112,8 +112,8 @@ Cross-page edits to author later:
 - **Section 3.1 (Training)**: batch size 256; momentum 0.9; $L_2$ weight decay $5 \cdot 10^{-4}$; dropout ratio 0.5 in first two FC layers; initial LR $10^{-2}$; decreased ×10 three times; 370K iterations / 74 epochs. Net A: $\mathcal{N}(0, 10^{-2})$ init (std = 0.1, i.e., variance $= 10^{-2}$), biases zero; deeper nets: first 4 conv + last 3 FC from A. Fixed scale variants: $S = 256$, $S = 384$ (LR $10^{-3}$ for S=384 fine-tune). Multi-scale: $S \in [S_{min}, S_{max}] = [256, 512]$.
 - **Section 3.2 (Testing)**: FC layers reinterpreted as conv ($7 \times 7$ and $1 \times 1$); multi-crop fusion with dense evaluation.
 - **Section 3.3 (Implementation Details)**: 4 NVIDIA Titan Black GPUs; 2–3 weeks per net; $3.75\times$ speedup vs single GPU.
-- **Section 4.1 / Table 3**: LRN gives no improvement. Error decreases A→B→C→D; D better than C despite same depth (spatial context from $3 \times 3$ > non-linearity from $1 \times 1$). Best single-scale (Table 3): D $S=[256;512]$ Q=384: top-1 25.6%, top-5 8.1%.
+- **Section 4.1 / Table 3**: LRN gives no improvement. Error decreases A→B→C→D; D better than C despite same depth (spatial context from $3 \times 3$ > non-linearity from $1 \times 1$). Best D row (Table 3, jittered $S \in [256;512]$): Q=384: top-1 25.6%, top-5 8.1%.
 - **Section 4.2 / Table 4**: best single-network val: 24.8% top-1 / 7.5% top-5 (D or E, $S=[256;512]$, $Q=\{256,384,512\}$). Config E test set: 7.3% top-5.
 - **Section 4.3 / Table 5**: dense eval D top-5 val 7.5%; multi-crop D 7.5%; multi-crop + dense D 7.2%; best single model E multi-crop+dense: 7.1% top-5.
 - **Section 4.4 / Table 6**: ILSVRC submission 7-net ensemble: 7.3% test top-5. Post-submission D+E 2-net ensemble dense: 7.0%; multi-crop+dense: 6.8%.
-- **Section 4.5 / Table 7**: VGG "2 nets multi-crop & dense" = 6.8% top-5 test; VGG ILSVRC submission 7 nets = 7.3%; GoogLeNet 7 nets = 6.7%; GoogLeNet 1 net = 7.9%; single VGG-16 post-submission = 7.0% (outperforms single GoogLeNet by 0.9%).
+- **Section 4.5 / Table 7**: VGG "2 nets multi-crop & dense" = 6.8% top-5 test; VGG ILSVRC submission 7 nets = 7.3%; GoogLeNet 7 nets = 6.7%; GoogLeNet 1 net = 7.9%; single VGG-19 (config E) post-submission = 7.0% (outperforms single GoogLeNet by 0.9%).

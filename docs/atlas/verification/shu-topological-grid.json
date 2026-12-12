@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "4dd918ac0cda1825b689f3f7ac54e388fdf36e04dd7d60816e6e508c2c24184a",
+  "pageHash": "3b4a14a68bdd8a26742139e287ec14f5dea40d9b3dc031a176a7a939b07c2cf1",
   "sources": [
     {
       "id": "shu2009-topological",
@@ -48,8 +48,8 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 45,
-    "derived": 8,
+    "match": 44,
+    "derived": 7,
     "mismatch": 0,
     "not-in-source": 0,
     "unverifiable": 1
@@ -313,25 +313,17 @@
     },
     {
       "id": "c039",
-      "claim": "relations: compared_with laureano-topological-chessboard (confidence high)",
+      "claim": "relation compared_with laureano-topological-chessboard (confidence medium), caution: \"Laureano cites Shu as prior work and drops its Harris corners and marker circles; the Delaunay topology core is shared, but the paper claims no lineage and runs no comparison.\"",
       "sourceQuote": "The system named CAMcal [16] uses the Harris corner",
-      "sourceLocator": "Sect. 1, p.1",
+      "sourceLocator": "Laureano Sect. 1, p.1; ref [16] = Shu, Brunton, Fiala",
       "sourceId": "laureano2013-topological",
       "quoteVerified": true
     },
     {
       "id": "c040",
-      "claim": "relations: alternative_formulation_of geiger-chessboard-detector (confidence medium)",
-      "sourceQuote": "by optimizing an energy function subject to structural con-",
-      "sourceLocator": "Sect. III, p.2",
-      "sourceId": "geiger2012-automatic",
-      "quoteVerified": true
-    },
-    {
-      "id": "c041",
-      "claim": "caution: topological grid recovery from a candidate corner set vs single-shot detection that integrates corner finding and grid linking",
-      "sourceQuote": "as follows: First, we robustly locate checkerboard corners",
-      "sourceLocator": "Sect. III, p.2",
+      "claim": "relation alternative_formulation_of geiger-chessboard-detector (confidence medium), caution: \"Same subproblem, labelling candidate corners with grid coordinates: Shu walks a Delaunay quad mesh, Geiger grows seeds by energy minimisation (multi-board). Neither paper cites the other.\"",
+      "sourceQuote": "We iteratively expand seed points (a) into the",
+      "sourceLocator": "Geiger Fig. 3 caption / Sect. III-C",
       "sourceId": "geiger2012-automatic",
       "quoteVerified": true
     },
@@ -463,15 +455,6 @@
       "note": "Fixed. Checked whole paper: only Harris is used and no detector substitution is discussed. Statement correct."
     },
     {
-      "id": "c042",
-      "claim": "caution: Neither paper evaluates the other.",
-      "sourceQuote": "significantly outperforms current state-of-the art [4], [9], as",
-      "sourceLocator": "Geiger Sect. II-A / V-A",
-      "sourceId": "geiger2012-automatic",
-      "quoteVerified": true,
-      "note": "Fixed. Shu (online 2009) predates Geiger (2012). Geiger's related work and experiments compare against Kassir et al. [4] and [9], OpenCV and Rufli, and never against Shu. Statement correct."
-    },
-    {
       "id": "c047",
       "claim": "Laureano iterates its filter to a fixed point; the paper describes no iteration for Shu's topological then geometric filters.",
       "sourceQuote": "This filter is applied to the grid until there are no",
@@ -507,5 +490,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "batch 2, after fixes (targeted re-verification)"
+  "runNote": "refresh after the relations review and comparison sections"
 }

@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "11823102565288c0c3f20087e0d449b4684f610d78d743a93d41888a5cdfd8fd",
+  "pageHash": "51df62c0dd9b472a8996073924df7193618f9233d689bc16e75df9216ee099f6",
   "sources": [
     {
       "id": "hartley1999-projective-rectification",
@@ -50,11 +50,11 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 37,
-    "derived": 9,
+    "match": 45,
+    "derived": 13,
     "mismatch": 0,
-    "not-in-source": 1,
-    "unverifiable": 1
+    "not-in-source": 0,
+    "unverifiable": 2
   },
   "matches": [
     {
@@ -352,6 +352,70 @@
       "sourceLocator": "Pollefeys et al. 1999, Sec. 1 Introduction (right column, p.1)",
       "sourceId": "pollefeys1999-polar-rectification",
       "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Hartley's is hosted here as the broader method, since it also covers estimating F from the correspondences",
+      "sourceQuote": "The linear method of computation of F as the least-squares solution to",
+      "sourceLocator": "Sec. 8, step 2",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Inputs, Hartley: point correspondences; F estimated linearly (optionally refined)",
+      "sourceQuote": "the linear solution can be used as a basis for iteration to a least-squares solution.",
+      "sourceLocator": "Sec. 8, step 2",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Inputs, Loop-Zhang: F assumed known; no correspondences used",
+      "sourceQuote": "In this paper, we assume that F is known.",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Image-1 transform, Hartley: fitted by linear least squares, minimising disparity over matched points",
+      "sourceQuote": "The method used is a linear method described in Section 4.",
+      "sourceLocator": "Sec. 8, step 4 (Eq. 10)",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Image-1 transform, Loop-Zhang: fixed by an iterative degree-7 polynomial root-find on a projective-distortion criterion",
+      "sourceQuote": "root can be found iteratively starting from an initial guess.",
+      "sourceLocator": "Sec. 5.2",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Distortion control, Hartley: G is rigid to first order near a chosen point u0",
+      "sourceQuote": "a rigid transformation in the neighbourhood of u0",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Distortion control, Loop-Zhang: projective, similarity and shear stages with explicit distortion criteria",
+      "sourceQuote": "effect of image distortion at each stage is carefully",
+      "sourceLocator": "Abstract",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Epipole inside the view window, Hartley: no construction proved; shrink the window",
+      "sourceQuote": "shrunk, or some other projectivity chosen.",
+      "sourceLocator": "Sec. 5",
+      "sourceId": "hartley1999-projective-rectification",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -435,6 +499,42 @@
       "sourceId": "hartley1999-projective-rectification",
       "quoteVerified": true,
       "note": "Correct: GRT is quasi-affine on W' exactly when the line u = f (in the aligned frame) misses W'. The source states 'far enough' as a sufficient condition; the page's 'only if' is true when 'far enough' is read as 'the line u = f misses W'', and the following clause states the precise test. Remedies match the source."
+    },
+    {
+      "id": "c046",
+      "claim": "relation compared_with loop-zhang-rectification (confidence medium); caution: Loop-Zhang minimises rectification distortion explicitly; Hartley minimises disparity.",
+      "sourceQuote": "rectification is minimized. This is achieved by decomposing",
+      "sourceLocator": "Loop-Zhang Abstract",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true,
+      "note": "Retyped from parallel_foundation_with/high. Neither cached paper names the other (Loop-Zhang's Previous Work cites only [1], [3], [4]; Hartley's reference list has no Loop-Zhang), so the pairing is editorial. Both are 1999 planar-homography rectification methods with different criteria, which fits a peer practitioner choice (compared_with); medium confidence is appropriate for an editorial pairing. Caution supported by each paper's own text: Loop-Zhang (quoted) and Hartley 'it minimizes the horizontal disparity of points along the' (Sec. 1). Hartley also limits distortion via the locally rigid G, but the caution's contrast of objectives holds."
+    },
+    {
+      "id": "c051",
+      "claim": "Editorial comparison (neither paper evaluates the other)",
+      "sourceQuote": "A strictly 2D approach that does attempt to optimize the",
+      "sourceLocator": "Loop-Zhang Sec. 1.1 Previous Work",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true,
+      "note": "Check: Loop-Zhang's Previous Work cites only [1] Faugeras, [3] (the 2D heuristic criticised here) and [4]; a search of the Hartley cache finds no 'Loop' or 'Zhang' and its references end at 1996. Neither evaluates the other: correct."
+    },
+    {
+      "id": "c059",
+      "claim": "Epipole inside the view window, Loop-Zhang: not discussed",
+      "sourceQuote": "coordinate system origin is near the image and our mini-",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true,
+      "note": "Check: the Loop-Zhang cache contains no discussion of an epipole inside the image; it only assumes the minimisation 'will tend to keep the lines w and w' away from the images'. 'Not discussed' is correct."
+    },
+    {
+      "id": "c060",
+      "claim": "Choose Hartley when only correspondences are available or when disparity minimisation on the matched set is the goal. Choose Loop-Zhang when F is already known and an explicit, quantified distortion criterion is wanted.",
+      "sourceQuote": "find the projective component that minimizes a well defined",
+      "sourceLocator": "Loop-Zhang Sec. 1.2",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true,
+      "note": "Editorial recommendation that follows from c052-c057; each premise is sourced (Hartley: correspondences and disparity minimisation; Loop-Zhang: known F and a well-defined distortion criterion)."
     }
   ],
   "findings": [
@@ -453,20 +553,20 @@
       "resolution": null
     },
     {
-      "id": "c046",
-      "claim": "relation parallel_foundation_with loop-zhang-rectification (confidence high); caution: Loop-Zhang minimises rectification distortion explicitly; Hartley minimises disparity.",
-      "location": "frontmatter relations[0]",
-      "verdict": "not-in-source",
-      "category": "relation",
+      "id": "c049",
+      "claim": "Both papers appear in 1999",
+      "location": "## When to choose Hartley over Loop-Zhang, intro",
+      "verdict": "unverifiable",
+      "category": "attribution",
       "sourceQuote": null,
       "sourceLocator": null,
-      "sourceId": "loop1999-rectifying-homographies",
+      "sourceId": "hartley1999-projective-rectification",
       "quoteVerified": null,
-      "note": "Neither cached paper positions the other: Loop-Zhang's Previous Work cites only [1] Faugeras, [3] Robert et al. and [4] Seitz (the 'simple geometric heuristic' criticised there is [3], not Hartley); Hartley does not cite Loop-Zhang. The caution is supported by each paper separately (Loop: 'image distortion due to rectification is minimized'; Hartley: 'it minimizes the horizontal disparity'), though Hartley also limits distortion via the locally rigid G. The type is doubtful: parallel_foundation_with means concurrent peers that founded the field, but rectification predates both (Ayache-Hansen 1988 is cited by Hartley), and two live homography methods with different criteria reads as a peer practitioner choice (compared_with). Confidence high is not earned from these sources.",
-      "proposedFix": "Change type to compared_with with confidence medium (or keep the type and lower to medium/low); keep the caution.",
+      "note": "Loop-Zhang's cache carries '0-7695-0149-4/99$10.00 0 1999 IEEE' (CVPR 1999). The Hartley cache is an undated G.E. CRD preprint (see source_issues), so its 1999 date rests on the index entry (IJCV 1999) only; same limitation as c044. Needs the typeset IJCV article.",
+      "proposedFix": null,
       "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "batch 3, after fixes (targeted re-verification)"
+  "runNote": "refresh after the relations review and comparison sections"
 }

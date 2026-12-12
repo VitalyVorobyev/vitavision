@@ -520,7 +520,8 @@ export const searchRecords: SearchRecord[] = [
     ],
     "domain": "geometry",
     "headings": [
-      "Procedure"
+      "Procedure",
+      "When to choose Hartley over Loop-Zhang"
     ],
     "authors": [
       "R. I. Hartley"
@@ -945,7 +946,8 @@ export const searchRecords: SearchRecord[] = [
     "headings": [
       "Procedure",
       "When to choose SIFT over FAST",
-      "When to choose SIFT over ORB"
+      "When to choose SIFT over ORB",
+      "When to choose SIFT over SURF"
     ],
     "authors": [
       "D. G. Lowe"
@@ -1657,7 +1659,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/atlas/googlenet",
     "type": "model",
     "title": "GoogLeNet",
-    "summary": "Twenty-two-layer CNN built from Inception modules — parallel 1×1, 3×3, 5×5 convolutions and 3×3 max-pool concatenated along the channel axis, with 1×1 bottlenecks reducing dimensionality before the larger spatial convs. ILSVRC-2014 classification winner at 6.67% top-5 error with 7M parameters (12× fewer than AlexNet).",
+    "summary": "Twenty-two-layer CNN built from Inception modules — parallel 1×1, 3×3, 5×5 convolutions and 3×3 max-pool concatenated along the channel axis, with 1×1 bottlenecks reducing dimensionality before the larger spatial convs. ILSVRC-2014 classification winner at 6.67% top-5 error with 7M parameters (the paper reports 12× fewer than AlexNet).",
     "tags": [
       "deep-learning"
     ],
@@ -2029,7 +2031,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/atlas/resnet",
     "type": "model",
     "title": "ResNet",
-    "summary": "Family of very deep CNN image classifiers (18 to 152 layers) built from residual blocks $y = \\mathcal{F}(x, \\{W_i\\}) + x$ that reformulate each block as learning a residual mapping rather than a direct one, resolving the depth-degradation problem and enabling 152-layer training. ILSVRC-2015 classification winner (3.57% top-5 test ensemble) and the default backbone for downstream detection and segmentation.",
+    "summary": "Family of very deep CNN image classifiers (18 to 152 layers) built from residual blocks $y = \\mathcal{F}(x, \\{W_i\\}) + x$ that reformulate each block as learning a residual mapping rather than a direct one, resolving the depth-degradation problem and enabling 152-layer training. ILSVRC-2015 classification winner (3.57% top-5 test ensemble) and a widely used backbone for downstream detection and segmentation (e.g. Faster R-CNN, FPN, Mask R-CNN, DeepLab).",
     "tags": [
       "deep-learning"
     ],
@@ -2276,7 +2278,9 @@ export const searchRecords: SearchRecord[] = [
       "pose-estimation"
     ],
     "domain": "geometry",
-    "headings": [],
+    "headings": [
+      "When to choose VGGT over Depth Anything 3"
+    ],
     "authors": [
       "J. Wang",
       "M. Chen",
@@ -2705,7 +2709,6 @@ export const searchRecords: SearchRecord[] = [
       "Origin and naming",
       "Construction by two-pass recurrence",
       "Constant-time rectangle sum",
-      "Rotated integral images",
       "Higher-order tables"
     ],
     "authors": [

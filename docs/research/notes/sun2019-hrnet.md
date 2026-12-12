@@ -74,7 +74,7 @@ An HRNet-W18 variant is referenced in later work but the primary paper reports W
 
 2. **(Hard) Cross-resolution fusion must use strided/upsample convolutions, not pooling/interpolation alone.** The exchange unit's 3×3 strided conv for downsampling and 1×1 conv + nearest-neighbour upsample for upsampling are the specific mechanism that preserves learned spatial alignment across scales. The paper ablates the absence of intermediate exchange (Table 6): without any intermediate exchange AP is 70.8; with only across-stage exchanges 71.9; with both across-stage and within-stage exchanges (full method) 73.4.
 
-3. **(Soft) Position-sensitive task.** The architecture is designed for tasks where spatial precision matters. For image-level classification tasks, the parallel high-resolution streams add memory overhead without meaningful accuracy gains — the paper's own ImageNet classification experiment shows only comparable performance to ResNet (§Appendix, "Results on the ImageNet Validation Set"), with HRNet-W32 achieving 22.7% top-1 error vs. ResNet's roughly comparable number.
+3. **(Soft) Position-sensitive task.** The architecture is designed for tasks where spatial precision matters. For image-level classification tasks, the parallel high-resolution streams give no clear accuracy gain — the paper's own ImageNet classification experiment shows only comparable performance to ResNet (§Appendix, "Results on the ImageNet Validation Set"), with HRNet-W32 achieving 22.7% top-1 error vs. ResNet's roughly comparable number.
 
 4. **(Soft) Input resolution ≥ 128×96 for meaningful use of all four streams.** At the paper's smallest input size tested (128×96), AP is ~62% (Figure 6); the lowest-resolution parallel stream (1/8 scale = 16×12 spatial) carries very limited spatial information. The paper notes explicitly that "the quality of heatmap prediction over the lowest-resolution response map is too low and the AP score is below 10 points" (§4.4, "Representation resolution").
 
@@ -84,9 +84,9 @@ An HRNet-W18 variant is referenced in later work but the primary paper reports W
 
 **Very small inputs.** At 128×96, AP drops to ~62% and HRNet-W32 still outperforms SimpleBaseline-ResNet50 at the same size, but the absolute accuracy is low (Figure 6). Below this, the eight-times-downsampled stream is spatially degenerate.
 
-**Global-context tasks.** Image classification accuracy is only comparable to ResNet, not better (Appendix, ImageNet results). HRNet's design specifically targets *position-sensitive* dense prediction; for tasks that require only global reasoning (scene classification, image-level labels), the additional memory cost of maintaining four resolutions provides no benefit.
+**Global-context tasks.** Image classification accuracy is only comparable to ResNet, not better (Appendix, ImageNet results). HRNet's design specifically targets *position-sensitive* dense prediction; for tasks that require only global reasoning (scene classification, image-level labels), maintaining four resolutions provides no clear benefit.
 
-**Activation-memory-constrained environments.** Running four parallel streams at full throughput requires substantially more activation memory than a sequential encoder-decoder. At HRNet-W48 with 384×288 input, the network uses 63.6M parameters and 32.9 GFLOPs (Table 1). Parameter count is comparable to ResNet-152 (68.6M), but the four parallel activation maps at all depths mean peak memory is higher than the GFLOPs figure implies. For mobile or real-time video inference where memory bandwidth dominates, lighter alternatives (HRNet-W18-small or MobileNet-based backbones) are typically preferred.
+**Activation-memory-constrained environments.** The journal reports HRNet memory comparable to or lower than ResNet-based baselines for pose and segmentation, slightly higher for detection training (wang2020-hrnet-journal Tables 17-19). At HRNet-W48 with 384×288 input, the network uses 63.6M parameters and 32.9 GFLOPs (Table 1). Parameter count is comparable to ResNet-152 (68.6M).
 
 **Occluded or invisible keypoints.** The COCO OKS metric uses a visibility flag $v_i$; performance degrades on heavily occluded poses. The paper reports APM (medium objects) and APL (large objects) separately, but does not isolate occlusion regimes — standard keypoint estimation failure mode, not specific to HRNet.
 
@@ -130,7 +130,7 @@ Each additional level of fusion yields diminishing but positive returns.
 # Applicability
 
 - **Use when:** dense-prediction tasks where position accuracy matters — 2D keypoint detection, semantic segmentation, instance segmentation, face alignment, line/curve detection. HRNet-W32 provides strong accuracy at moderate computational cost; HRNet-W48 maximises accuracy.
-- **Don't use when:** image-level classification (no benefit over ResNet), low-resolution inputs (<128px on the short side), severely memory-constrained real-time inference (mobile, embedded), or tasks where global context dominates over local spatial precision.
+- **Don't use when:** image-level classification (no benefit over ResNet), low-resolution inputs (<128px on the short side), or tasks where global context dominates over local spatial precision.
 - **Compared against:** Hourglass [40] (symmetric encode-decode), CPN [11] (cascaded pyramid network, ResNet-50 backbone), SimpleBaseline [72] (ResNet + transposed convolutions), RMPE/PyraNet [77] (feature pyramid learning). HRNet outperforms all on COCO val and test-dev with comparable or fewer parameters and GFLOPs than SimpleBaseline-ResNet152 (see Table 1 and Table 2).
 
 # Stated relations
@@ -168,7 +168,7 @@ Category: backbone (dense-prediction)
 Primary source: this paper (sun2019-hrnet)
 Relations:
   - { type: feeds_into, target: ritm-interactive-segmentation, confidence: high }
-  - { type: compared_with, target: resnet, confidence: medium, caution: "ResNet is the dominant backbone for dense prediction; HRNet trades higher activation memory for better keypoint/segmentation accuracy via parallel high-resolution streams." }
+  - { type: compared_with, target: resnet, confidence: medium, caution: "Peer backbone choice; HRNet keeps a 1/4-resolution stream for dense prediction at similar or lower memory than ResNet baselines (journal Tables 17-18)." }
   - { type: feeds_into, target: hrnet, confidence: high }  # authored on resnet — Stage 1 = ResNet-50 bottleneck units (§3) (WS-H audit 2026-09-24, user-confirmed against # Stated relations)
 
 Bullets per public-page section:
@@ -178,13 +178,12 @@ Bullets per public-page section:
 - HRNet's central thesis: if the high-resolution representation is never discarded, the network can simultaneously accumulate semantic context (via lower-resolution parallel branches) and preserve spatial precision. The result is heatmaps that are "more accurate and spatially more precise" (§Abstract).
 
 **Architecture:**
-- Stem: two stride-2 3×3 convolutions reduce spatial dimensions to ¼ of input; 64 channels.
-- Stage 1: 4 residual bottleneck units (width 64), then a 3×3 conv to $C$ channels. One stream at full post-stem resolution.
+- Stem: two stride-2 3×3 convolutions reduce spatial dimensions to ¼ of input.- Stage 1: 4 residual bottleneck units (width 64), then a 3×3 conv to $C$ channels. One stream at full post-stem resolution.
 - Stages 2–4: each stage adds one lower-resolution branch. Final network has four parallel streams at $\frac{1}{4}, \frac{1}{8}, \frac{1}{16}, \frac{1}{32}$ of input resolution (i.e., $1\times, \frac{1}{2}\times, \frac{1}{4}\times, \frac{1}{8}\times$ post-stem).
 - Stream widths: $C, 2C, 4C, 8C$ channels. W32: $C$=32 (32/64/128/256); W48: $C$=48 (48/96/192/384).
 - Exchange unit: strided 3×3 for downsampling; 1×1 conv + nearest-neighbour upsample for upsampling; identity for same-resolution paths. Each output is a sum of all transformed inputs.
 - Exchange block: 4 residual units + 1 exchange unit. Stage 2: 1 block; Stage 3: 4 blocks; Stage 4: 3 blocks → 8 total fusions.
-- Head: the high-resolution stream output is passed directly to a regressor (1×1 conv) producing K heatmaps. MSE loss vs. 2D Gaussian GT (σ=1 px).
+- Head: the high-resolution stream output is passed directly to a regressor producing K heatmaps. MSE loss vs. 2D Gaussian GT (σ=1 px).
 
 **Implementations:**
 - Official PyTorch repo: https://github.com/leoxiaobin/deep-high-resolution-net.pytorch (cited in Abstract and §Abstract). This is the original paper repo from one of the first authors.
@@ -198,7 +197,7 @@ Bullets per public-page section:
 - On COCO test-dev: W48 75.5 AP; W48 + extra data 77.0 AP (Table 2).
 - On MPII PCKh@0.5: W32 and W48 both 92.3, matching the then-best published result (Table 3/4).
 - Efficiency: at matched input size 384×288, HRNet-W32 outperforms SimpleBaseline-ResNet152 by 1.5 AP at 45% of the GFLOPs (Table 1, §4.1 "Results on validation set").
-- Weakness: activation memory is higher than GFLOPs suggest due to four parallel streams; poor fit for memory-constrained deployment.
+- Weakness: classification accuracy is only comparable to ResNet (journal Table 15).
 - Downstream adoption: became a standard dense-prediction backbone; explicitly selected by RITM, HRNet+OCR, HigherHRNet, and numerous segmentation/detection frameworks.
 
 **References:**

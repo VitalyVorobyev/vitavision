@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "da0e352947ed75216900a51f318edd5e3d360320d0fab95cae67207adccdd70c",
+  "pageHash": "8bf99c429117c417bce4b6b6fc344f83bc8ad5ecebc066a55f34f6bf3fc7b562",
   "sources": [
     {
       "id": "dosovitskiy2020-vit",
@@ -91,21 +91,6 @@
       "cacheHash": "77992e7a518edcaf5200a750299b98f99de051066f7c1dac357e6baf8ce068bb"
     },
     {
-      "id": "zhang2023-mobilesam",
-      "cacheFile": "docs/papers/.cache/zhang2023-mobilesam.txt",
-      "cacheHash": "c21168679f46399705f5153f0e1a9c096caa51ef3462cf2ec840cfd811b572b6"
-    },
-    {
-      "id": "zhang2023-mobilesam",
-      "cacheFile": "docs/papers/.cache/zhang2023-mobilesam.html",
-      "cacheHash": "6d2715c86913453927f1b628b94e27e7d45cebff4b31de2b44bcc13c65d796e3"
-    },
-    {
-      "id": "zhang2023-mobilesam",
-      "cacheFile": "docs/papers/.cache/zhang2023-mobilesam.pdf",
-      "cacheHash": "499874fda6321c8e9171e9bceadc5b26bb0d5584396b56d6376173033e2e2f6d"
-    },
-    {
       "id": "ranftl2021-dpt",
       "cacheFile": "docs/papers/.cache/ranftl2021-dpt.txt",
       "cacheHash": "66f85a7535e7dc3c1eb6b20522306d1ff93608a949321e1370f11dad4459cb4f"
@@ -123,7 +108,7 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 56,
+    "match": 55,
     "derived": 7,
     "mismatch": 0,
     "not-in-source": 1,
@@ -407,7 +392,7 @@
       "claim": "$O(N^2)$ self-attention cost makes very-high-resolution inputs (1024×1024 at $P=16$ yields 4096 tokens) costly; the paper reports the quadratic scaling only barely starts to matter for the largest models at the largest resolutions tried, up to 512 px (Appendix D.5)",
       "sourceQuote": "the theoretical bi-quadratic scaling of ViT with image size only barely starts happening",
       "sourceLocator": "Appendix D.5, Figure 12",
-      "sourceId": null,
+      "sourceId": "dosovitskiy2020-vit",
       "quoteVerified": true
     },
     {
@@ -484,9 +469,9 @@
     },
     {
       "id": "c055",
-      "claim": "relations: extended_by deit (high); caution: DeiT is architecturally identical to ViT-B; extends the training recipe (ImageNet-1k only) and adds the distillation token. ViT + large-scale pretraining still reaches higher absolute accuracy.",
+      "claim": "relations: extended_by deit (high); caution: DeiT-B is architecturally identical to ViT-B; DeiT changes the training recipe (ImageNet-1k only) and adds a distillation token. JFT-pretrained ViT-H still reaches higher accuracy.",
       "sourceQuote": "training strategies, and the distillation token. Also we do not use a MLP head",
-      "sourceLocator": "DeiT §5.1; §5.2",
+      "sourceLocator": "DeiT Sec. 5.1",
       "sourceId": "touvron2020-deit",
       "quoteVerified": true
     },
@@ -507,14 +492,6 @@
       "quoteVerified": true
     },
     {
-      "id": "c058",
-      "claim": "relations: feeds_into mobilesam (high)",
-      "sourceQuote": "first distill the knowledge from the default image encoder ViT-H to a tiny ViT. After that, we can finetune the mask",
-      "sourceLocator": "MobileSAM §3",
-      "sourceId": "zhang2023-mobilesam",
-      "quoteVerified": true
-    },
-    {
       "id": "c059",
       "claim": "relations: feeds_into dpt (high)",
       "sourceQuote": "transformer (ViT) [11] as a backbone architecture.",
@@ -524,17 +501,17 @@
     },
     {
       "id": "c060",
-      "claim": "relations: feeds_into segformer (high)",
+      "claim": "relations: feeds_into segformer (medium); caution: SegFormer's MiT encoder is 'partly inspired by ViT' (via PVT). It is hierarchical, has no positional encoding and uses overlapping patches, so it contains no plain ViT component.",
       "sourceQuote": "Our design for MiT is partly inspired by ViT but tailored and",
-      "sourceLocator": "SegFormer §3.1",
+      "sourceLocator": "SegFormer Sec. 3.1",
       "sourceId": "xie2021-segformer",
       "quoteVerified": true
     },
     {
       "id": "c061",
-      "claim": "relations: compared_with resnet (high); caution: ViT vs ResNet (BiT: GroupNorm and weight-standardised convolutions, not vanilla He et al.) is the headline classification comparison in the paper. Both coexist as production backbones — ResNet's conv inductive bias dominates in small-data regimes; ViT scales better with large pretraining (JFT-300M).",
-      "sourceQuote": "ers (Ioffe & Szegedy, 2015) with Group Normalization (Wu & He, 2018), and used standardized",
-      "sourceLocator": "§4.1",
+      "claim": "relations: compared_with resnet (high); caution: The paper's baseline is ResNet (BiT: GroupNorm + standardised convs). ResNet wins on ImageNet-scale data; ViT wins with 14M-300M-image pretraining.",
+      "sourceQuote": "However, the picture changes if the models are trained on larger datasets (14M-300M images). We",
+      "sourceLocator": "Sec. 1",
       "sourceId": "dosovitskiy2020-vit",
       "quoteVerified": true
     },
@@ -661,5 +638,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "batch 1, after fixes (targeted re-verification)"
+  "runNote": "refresh after the relations review and comparison sections"
 }

@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "de5436d32e5caa877224ebfed766492f822f6f487dc86995105dc346648085a0",
+  "pageHash": "dfa63078393d2951e768daa497b2ceff75c12177715beacd199a0e0025e4da8c",
   "sources": [
     {
       "id": "tsai1987-versatile",
@@ -67,7 +67,7 @@
   "matches": [
     {
       "id": "c003",
-      "claim": "Superseded for practical use by Zhang's planar method.",
+      "claim": "relation generalized_by zhang-planar-calibration (confidence high); summary: 'Superseded for practical use by Zhang's planar method.'",
       "sourceQuote": "Compared with classical techniques which use expensive equipment such as two or three orthog-",
       "sourceLocator": "Abstract",
       "sourceId": "zhang2000-flexible",
@@ -75,9 +75,9 @@
     },
     {
       "id": "c004",
-      "claim": "feeds_into tsai-lenz-handeye (confidence high), caution: \"Tsai 1987's per-station extrinsics are the canonical input format for the Tsai-Lenz hand-eye AX = XB solver.\"",
+      "claim": "relation feeds_into tsai-lenz-handeye (confidence high), caution: \"Tsai–Lenz takes each station's camera pose from Tsai's RAC extrinsic calibration, the first method of its calibration trio; the AX = XB solver itself accepts poses from any source.\"",
       "sourceQuote": "computing the extrinsic calibration parameters (see Tsai 1986,",
-      "sourceLocator": "Sec. B 1) 'The Observables', line ~255; ref [10] is Tsai's versatile calibration paper",
+      "sourceLocator": "Tsai-Lenz Sec. II-B 1) 'The Observables'; Sec. I-A 'The Calibration Trio'; ref [10] = Tsai versatile calibration",
       "sourceId": "tsai1989-handeye",
       "quoteVerified": true
     },
@@ -491,5 +491,5 @@
       "resolution": null
     }
   ],
-  "runNote": "batch 2, after fixes (targeted re-verification)"
+  "runNote": "refresh after the relations review and comparison sections"
 }

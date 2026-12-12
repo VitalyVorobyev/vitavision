@@ -205,7 +205,7 @@ SIFT (2004) is the older method; this page hosts the comparison. SURF's authors 
 - **Detector.** SIFT finds DoG extrema in a Gaussian pyramid; SURF evaluates box-filter approximations of the Hessian determinant on an integral image, enlarging the filter rather than downsampling the image.
 - **Descriptor.** SIFT: 128-D gradient-orientation histograms ($4 \times 4 \times 8$), with about 15% of keypoints receiving multiple orientations. SURF: 64-D Haar-wavelet sums, plus a 128-D variant.
 - **Speed.** On an 800×640 Graffiti image (Pentium IV 3 GHz), SURF takes 354 ms against SIFT's 1036 ms (Bay et al., Table 2).
-- **Distinctiveness.** On the museum recognition test, SURF-128 reaches 85.7% and SURF 82.6% against SIFT's 78.1% (Bay et al., §5; descriptors compared on Fast-Hessian keypoints); SURF also reports higher recall on the Mikolajczyk benchmark sequences.
+- **Distinctiveness.** On the museum recognition test, SURF-128 reaches 85.7% and SURF 82.6% against SIFT's 78.1% (Bay et al., §5); SURF also reports higher recall on the Mikolajczyk benchmark sequences, with all descriptors computed on Fast-Hessian keypoints.
 
 Use SURF when CPU time and descriptor size dominate and rotation plus scale invariance suffice. Use SIFT when multiple orientations per keypoint matter and speed does not: about 15% of SIFT keypoints get more than one orientation, which Lowe reports contribute significantly to matching stability (§5), while SURF assigns a single dominant orientation. Viewpoint tolerance does not separate them: Lowe reports matching above 50% out to a 50° viewpoint change (§6.3), and Bay et al. report Fast-Hessian at least as repeatable as DoG on their 50° Wall sequence.
 

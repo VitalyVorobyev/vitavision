@@ -35,12 +35,12 @@ sources:
     $\phi(x) = \text{elu}(x) + 1$ for $O(N)$ complexity; (3) coarse
     matching via dual-softmax (LoFTR-DS) or Sinkhorn (LoFTR-OT, 3 iters)
     + MNN + confidence threshold; (4) fine refinement: $w \times w$
-    correlation window → sub-pixel expectation. §3.5 score matrix
+    correlation window → sub-pixel expectation. §3.3 score matrix
     $\mathcal{S}(i,j) = (1/\tau) \langle \tilde{F}^A_{tr}(i),
     \tilde{F}^B_{tr}(j) \rangle$. §4.1 HPatches homography SOTA AUC@3px
-    /5px/10px. §4.2 ScanNet pose AUC@10° improves SuperGlue by 13%, DRC
-    by 61%. §4.4 runtime 116 ms (DS) / 130 ms (OT) per 640×480 pair on
-    RTX 2080Ti. §B training: 64 GTX 1080Ti GPUs, ~24 h indoor; ScanNet
+    /5px/10px. §4.2 MegaDepth (Table 3) pose AUC@10° improves SuperGlue by 13%, DRC-Net
+    by 61%. §3.6 runtime 116 ms (DS) / 130 ms (OT) per 640×480 pair on
+    RTX 2080Ti. §3.6 training: 64 GTX 1080Ti GPUs, 24 h (ScanNet); ScanNet
     640×480, MegaDepth 840 long-side training / 1200 long-side eval.
 implementations:
   - role: official
@@ -54,11 +54,11 @@ implementations:
 
 # Motivation
 
-Produce dense, sub-pixel 2D-to-2D correspondences between an image pair without any keypoint detector. Input: a pair of grayscale images $(I^A, I^B)$. Output: a set of matched positions $\mathcal{M}_f = \{(p^A_k, p^B_k)\}$ at sub-pixel accuracy, consumed by pose estimators, SfM pipelines, or visual localisation engines. The defining property is a **coarse-to-fine, detector-free** design: both images are encoded by a shared CNN backbone; the resulting coarse feature maps are processed by a stack of interleaved self- and cross-attention layers using the Linear Transformer approximation, which gives every position a global receptive field and context-aware representation; a differentiable matching layer then selects confident mutual nearest-neighbour pairs; and a fine-level module refines each selected pair to sub-pixel accuracy. The global attention mechanism allows the model to establish correspondences in low-texture and homogeneous regions where repeatability-based keypoint detectors fail to find interest points.
+Produce dense, sub-pixel 2D-to-2D correspondences between an image pair without any keypoint detector. Input: a pair of images $(I^A, I^B)$. Output: a set of matched positions $\mathcal{M}_f = \{(\hat{i}, \hat{j}')\}$, where only the image-$B$ position $\hat{j}'$ is refined to sub-pixel accuracy (the image-$A$ position stays on the $1/2$-resolution fine grid), consumed by pose estimators, SfM pipelines, or visual localisation engines. The defining property is a **coarse-to-fine, detector-free** design: both images are encoded by a shared CNN backbone; the resulting coarse feature maps are processed by a stack of interleaved self- and cross-attention layers using the Linear Transformer approximation, which gives every position a global receptive field and context-aware representation; a differentiable matching layer then selects confident mutual nearest-neighbour pairs; and a fine-level module refines each selected match to sub-pixel accuracy on image $B$. The global attention mechanism allows the model to establish correspondences in low-texture and homogeneous regions where repeatability-based keypoint detectors fail to find interest points.
 
 # Architecture
 
-**Family & shape.** Hybrid encoder–decoder with Transformer cross-attention. Input: image pair $(I^A, I^B)$. Stage 1 extracts coarse feature maps $\tilde{F}^A$, $\tilde{F}^B$ at $1/8$ resolution and fine feature maps $\hat{F}^A$, $\hat{F}^B$ at $1/2$ resolution via a shared CNN backbone (ResNet-like with FPN structure). Stages 2–4 operate on the flattened coarse maps, culminating in the final correspondence set $\mathcal{M}_f$.
+**Family & shape.** CNN (FPN) feature extractor followed by Transformer encoder layers with self- and cross-attention. Input: image pair $(I^A, I^B)$. Stage 1 extracts coarse feature maps $\tilde{F}^A$, $\tilde{F}^B$ at $1/8$ resolution and fine feature maps $\hat{F}^A$, $\hat{F}^B$ at $1/2$ resolution via a shared CNN backbone (ResNet-like with FPN structure). Stages 2–4 operate on the flattened coarse maps, culminating in the final correspondence set $\mathcal{M}_f$.
 
 **Blocks.** Four sub-modules executed in sequence:
 
@@ -70,10 +70,10 @@ Produce dense, sub-pixel 2D-to-2D correspondences between an image pair without 
 The ELU+1 kernel substitutes vanilla softmax attention with a non-negative kernel that admits the associativity trick, reducing per-sequence complexity from $O(N^2)$ to $O(N)$ when the feature dimension $D \ll N$.
 
 $$
-\mathrm{Attention}(Q, K, V) = \phi(Q)\,\bigl(\phi(K)^\top V\bigr),
+\mathrm{Attention}(Q, K, V)_i = \frac{\phi(Q_i)^\top\bigl(\phi(K)^\top V\bigr)}{\phi(Q_i)^\top \sum_j \phi(K_j)},
 $$
 
-where the key–value product $\phi(K)^\top V \in \mathbb{R}^{D \times D}$ is computed once and shared across all queries.
+where the key–value product $\phi(K)^\top V \in \mathbb{R}^{D \times D}$ is computed once and shared across all queries. The denominator is the per-query normaliser of Katharopoulos et al. (eq. 6); LoFTR's Fig. 3(c) omits the scale factor for simplicity.
 :::
 
    Self-attention layers aggregate context within one image; cross-attention layers aggregate context across the image pair. Outputs are context- and position-dependent representations $\tilde{F}^A_{tr}$, $\tilde{F}^B_{tr}$.
@@ -86,7 +86,7 @@ $$
 
 where $\tau$ is a temperature parameter. Two matching variants are offered: (a) **dual-softmax** (LoFTR-DS) — applies row-wise and column-wise softmax and multiplies pointwise to form the confidence matrix $\mathcal{P}_c$; (b) **optimal transport** (LoFTR-OT) — applies the Sinkhorn algorithm with 3 iterations. Coarse matches $\mathcal{M}_c$ are selected by a confidence threshold combined with a mutual-nearest-neighbour (MNN) criterion.
 
-   The self/cross attention update at each layer, illustrating the residual structure:
+   A simplified single-head linear attention (normaliser and feed-forward sublayer omitted; the paper's encoder layer, Fig. 3(a), is multi-head attention, Cat&Linear&Norm, concatenation with the input, and Feed-Forward&Norm):
 
 ```python
 import torch
@@ -112,11 +112,11 @@ class LinearAttention(nn.Module):
         return x + self.to_out(out)              # residual
 ```
 
-4. **Fine-level refinement.** For each coarse match $(\tilde{i}, \tilde{j}) \in \mathcal{M}_c$, a $w \times w$ window is cropped from the fine feature maps $\hat{F}^A$, $\hat{F}^B$. A correlation volume over this window produces logits; the expected sub-pixel position is computed as a weighted sum over the $w \times w$ grid, yielding the final match set $\mathcal{M}_f$ with sub-pixel precision.
+4. **Fine-level refinement.** For each coarse match $(\tilde{i}, \tilde{j}) \in \mathcal{M}_c$, a $w \times w$ window is cropped from the fine feature maps $\hat{F}^A$, $\hat{F}^B$. A smaller LoFTR module ($N_f = 1$) transforms both windows; the centre feature of the $A$ window is correlated with every feature of the $B$ window to give a $w \times w$ heatmap ($w = 5$), whose expectation gives the refined position $\hat{j}'$ on image $B$, yielding $\mathcal{M}_f$. Refinement only corrects within this window around the coarse match; a wrong coarse match stays wrong (§3.5, §3.6).
 
-**Training.** The indoor model is trained on ScanNet; the outdoor model on MegaDepth — the same protocol as SuperGlue. Ground-truth coarse matches $\mathcal{M}_c^{gt}$ are derived from camera poses and depth maps: mutual nearest neighbours of the $1/8$-resolution grids projected through known depth. The coarse loss is negative log-likelihood on $\mathcal{P}_c$ over $\mathcal{M}_c^{gt}$ (NLL for dual-softmax; same formulation as SuperGlue for OT). The fine loss is weighted negative log-likelihood on fine-level window predictions, uncertainty-weighted so low-confidence predictions contribute less. Training runs end-to-end from random initialisation on 64 GTX 1080Ti GPUs, converging in approximately 24 hours for the indoor model. Images are resized to 840 long-side for training on MegaDepth and to $640 \times 480$ for ScanNet; MegaDepth evaluation uses 1200 long-side. Headline results: on ScanNet indoor relative pose estimation, LoFTR improves the state of the art by 13% over SuperGlue at AUC@10° and by 61% over DRC-Net at AUC@10°. On HPatches homography estimation, LoFTR-DS achieves state-of-the-art AUC across the @3 px, @5 px, and @10 px corner-error thresholds.
+**Training.** The indoor model is trained on ScanNet; the outdoor model on MegaDepth — the same protocol as SuperGlue. Ground-truth coarse matches $\mathcal{M}_c^{gt}$ are derived from camera poses and depth maps: mutual nearest neighbours of the $1/8$-resolution grids projected through known depth. The coarse loss is negative log-likelihood on $\mathcal{P}_c$ over $\mathcal{M}_c^{gt}$ (NLL for dual-softmax; same formulation as SuperGlue for OT). The fine loss is an $\ell_2$ loss on the refined position $\hat{j}'$, weighted by the inverse total variance $1/\sigma^2(\hat{i})$ of the heatmap so uncertain predictions contribute less. Training runs end-to-end from random initialisation on 64 GTX 1080Ti GPUs, converging in 24 hours on ScanNet. Images are resized to 840 long-side for training on MegaDepth and to $640 \times 480$ for ScanNet; MegaDepth evaluation uses 1200 long-side. Headline results: on MegaDepth outdoor relative pose estimation (Table 3), LoFTR improves AUC@10° by 13% over SuperGlue and by 61% over DRC-Net. On HPatches homography estimation, LoFTR-DS achieves state-of-the-art AUC across the @3 px, @5 px, and @10 px corner-error thresholds.
 
-**Complexity.** Runtime: 116 ms per 640×480 image pair for LoFTR-DS, 130 ms for LoFTR-OT (3 Sinkhorn iterations), measured on RTX 2080Ti. The LoFTR module operates on $(H/8 \times W/8)^2$ feature sequences; at 640×480 this gives sequences of length 4800, and the $O(N)$ linear attention avoids the $O(N^2)$ cost of full softmax attention. The paper does not report a parameter count.
+**Complexity.** Runtime: 116 ms per 640×480 image pair for LoFTR-DS, 130 ms for LoFTR-OT (3 Sinkhorn iterations), measured on RTX 2080Ti. The LoFTR module operates on sequences of length $N = (H/8)(W/8)$; at 640×480, $N = 4800$, and the $O(N)$ linear attention avoids the $O(N^2)$ cost of full softmax attention. The paper does not report a parameter count.
 
 # Implementations
 
@@ -132,15 +132,15 @@ Official PyTorch release with Apache-2.0 code and Apache-2.0 pretrained weights.
 
 **Strengths.**
 
-- On ScanNet indoor relative pose estimation, LoFTR improves AUC@10° by 13% over SuperGlue and by 61% over DRC-Net (Table §4.2). On HPatches homography estimation, LoFTR-DS achieves state-of-the-art AUC at @3 px, @5 px, and @10 px corner-error thresholds (§4.1).
+- On MegaDepth outdoor relative pose estimation, LoFTR improves AUC@10° by 13% over SuperGlue and by 61% over DRC-Net (§4.2, Table 3). On HPatches homography estimation, LoFTR-DS achieves state-of-the-art AUC at @3 px, @5 px, and @10 px corner-error thresholds (§4.1).
 - Strong in precisely the scenarios where detector-based methods fail: low-texture surfaces, wide-baseline indoor scenes (ScanNet), and outdoor landmark scenes with illumination variation (MegaDepth).
 - Apache-2.0 code and weights license — commercial deployment is unrestricted.
 
 **Limitations.**
 
-- Dense attention at $1/8$ resolution imposes a memory cost proportional to $(HW/64)^2$ even with linear attention. At 640×480 the coarse sequence length is 4800; at inference time on high-resolution inputs, memory and runtime scale quadratically in the image area before any linear-attention savings.
-- Slower per pair than sparse SuperPoint+SuperGlue at modest keypoint counts: 116 ms (LoFTR-DS) or 130 ms (LoFTR-OT) per 640×480 pair on RTX 2080Ti, whereas SuperGlue at 512 keypoints runs at approximately 69 ms on GTX 1080. The newer SuperPoint+[LightGlue](/atlas/lightglue) widens this gap further — Lindenberger et al. Fig. 1 reports approximately 8× the throughput of LoFTR at comparable accuracy on standard benchmarks.
-- Two separate model weights exist for indoor (ScanNet) and outdoor (MegaDepth) scenes; inference-time domain mismatch between trained weights and scene type degrades performance, and no single universal model is available.
+- Coarse matching forms a full $N_A \times N_B$ score matrix ($N = HW/64$), so memory grows quadratically with image area even though the linear-attention layers are $O(N)$. At 640×480 the coarse sequence length is 4800.
+- Slower per pair than sparse SuperPoint+SuperGlue at modest keypoint counts: 116 ms (LoFTR-DS) or 130 ms (LoFTR-OT) per 640×480 pair on RTX 2080Ti, whereas SuperGlue at 512 keypoints runs at approximately 69 ms on GTX 1080. The newer SuperPoint+[LightGlue](/atlas/lightglue) widens this gap further — Lindenberger et al. Fig. 1 reports accuracy approaching LoFTR at about 8× the speed in an outdoor (MegaDepth) setting.
+- Two separate model weights exist for indoor (ScanNet) and outdoor (MegaDepth) scenes; inference-time domain mismatch between trained weights and scene type degrades performance.
 
 # References
 

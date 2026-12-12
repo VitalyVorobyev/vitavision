@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "718934390582a78d4564a307bbf87bb4853403b24f2881311d73155f8d6b4414",
+  "pageHash": "317e14cf70b76de7312d656e83fbda29df10178c7dc2284d0157c3090fe94c75",
   "sources": [
     {
       "id": "raguram2013-usac",
@@ -14,24 +14,14 @@
       "id": "raguram2013-usac",
       "cacheFile": "docs/papers/.cache/raguram2013-usac.pdf",
       "cacheHash": "230a67050e66554b83eecff71e6d32853db483d93e15995ca48337891e7a6c65"
-    },
-    {
-      "id": "barath2019-magsac",
-      "cacheFile": "docs/papers/.cache/barath2019-magsac.txt",
-      "cacheHash": "a55f472c48d4fa2a56e9e96678299d5616d018a2ecbb33c7d0e0a220c5f3b9a2"
-    },
-    {
-      "id": "barath2019-magsac",
-      "cacheFile": "docs/papers/.cache/barath2019-magsac.pdf",
-      "cacheHash": "fdcd5a3f1d368d2dd74772d622367e710d912de5384f7c616e908e1c901e3ff5"
     }
   ],
-  "status": "verified-with-findings",
+  "status": "verified",
   "counts": {
-    "match": 41,
-    "derived": 3,
-    "mismatch": 1,
-    "not-in-source": 1,
+    "match": 32,
+    "derived": 2,
+    "mismatch": 0,
+    "not-in-source": 0,
     "unverifiable": 0
   },
   "matches": [
@@ -260,78 +250,6 @@
       "quoteVerified": true
     },
     {
-      "id": "c031",
-      "claim": "MAGSAC treats the noise scale σ as a random variable on [0, σ_max] and marginalises the quality function over σ (σ-consensus)",
-      "sourceQuote": "distributed, σ ∼ U(0, σmax ). Thus",
-      "sourceLocator": "MAGSAC §3.1, Eq. 2",
-      "sourceId": "barath2019-magsac",
-      "quoteVerified": true
-    },
-    {
-      "id": "c032",
-      "claim": "MAGSAC: σ-consensus with weighted least-squares refit on marginalised per-point weights",
-      "sourceQuote": "obtained by weighted least-squares fitting where the weights",
-      "sourceLocator": "MAGSAC abstract; Alg. 1 line 14",
-      "sourceId": "barath2019-magsac",
-      "quoteVerified": true
-    },
-    {
-      "id": "c033",
-      "claim": "USAC: fixed scalar t; final fit LO-RANSAC (inner RANSAC + IRLS) on the inlier set",
-      "sourceQuote": "with an iterative reweighted least squares procedure gives",
-      "sourceLocator": "§4.4",
-      "sourceId": "raguram2013-usac",
-      "quoteVerified": true
-    },
-    {
-      "id": "c034",
-      "claim": "MAGSAC verification cost: full-data σ-loop with d = 10 partitions",
-      "sourceQuote": "range was set to d = 10. Therefore, the processed set of σs",
-      "sourceLocator": "MAGSAC §5",
-      "sourceId": "barath2019-magsac",
-      "quoteVerified": true
-    },
-    {
-      "id": "c035",
-      "claim": "Degeneracy row: USAC user-provided check (DEGENSAC for F); MAGSAC degeneracy test inside the validation step",
-      "sourceQuote": "degeneracy testing and tests which stop the evaluation of the",
-      "sourceLocator": "MAGSAC §4.3 (Alg. 2 Validate)",
-      "sourceId": "barath2019-magsac",
-      "quoteVerified": true
-    },
-    {
-      "id": "c036",
-      "claim": "Choose USAC when (3) the problem is F-matrix estimation under planar-degenerate scenes — DEGENSAC's model-completion step handles it (§5.2, example E)",
-      "sourceQuote": "When the scene contains a dominant plane (example E), all",
-      "sourceLocator": "§5.2",
-      "sourceId": "raguram2013-usac",
-      "quoteVerified": true
-    },
-    {
-      "id": "c037",
-      "claim": "Choose MAGSAC when the threshold is unknown — σ_max = 10 px is a less sensitive upper bound",
-      "sourceQuote": "was set to 10 pixels for all problems. The partition of σ",
-      "sourceLocator": "MAGSAC §5",
-      "sourceId": "barath2019-magsac",
-      "quoteVerified": true
-    },
-    {
-      "id": "c039",
-      "claim": "MAGSAC reuses the SPRT pre-screen from USAC (with τ_ref = 1 px)",
-      "sourceQuote": "Also, as it was proposed for USAC [19], there are several",
-      "sourceLocator": "MAGSAC §4.1",
-      "sourceId": "barath2019-magsac",
-      "quoteVerified": true
-    },
-    {
-      "id": "c041",
-      "claim": "USAC's LO-RANSAC inner loop can be replaced with MAGSAC's weighted-LSQ refit (MAGSAC §4.1, §4.3)",
-      "sourceQuote": "sible option for polishing the RANSAC output instead of",
-      "sourceLocator": "MAGSAC §4.3",
-      "sourceId": "barath2019-magsac",
-      "quoteVerified": true
-    },
-    {
       "id": "c044",
       "claim": "Reference: Raguram, Chum, Pollefeys, Matas, Frahm. USAC ... IEEE TPAMI 35(8):2022–2038, 2013",
       "sourceQuote": "VOL. 35, NO. 8, AUGUST 2013",
@@ -375,15 +293,6 @@
       "note": "Homography 10-46% (§5.1), fundamental 22-92% (§5.2), essential 26-65% (§5.3); union 10-92%. Correct. (The paper's other '10-92 percent' in §3.3 refers to models rejected by the oriented constraint, unrelated.)"
     },
     {
-      "id": "c038",
-      "claim": "MAGSAC's weighted-LSQ refit was the most accurate on 5 of 6 real-world datasets in the MAGSAC paper (versus RANSAC/MSAC/LO variants, not USAC)",
-      "sourceQuote": "was the third best for AdelaideRMF dataset by a small mar-",
-      "sourceLocator": "MAGSAC Table 1, §5.2",
-      "sourceId": "barath2019-magsac",
-      "quoteVerified": true,
-      "note": "Check of Table 1 e_avg: kusvod2 0.38 best, AdelaideRMF 0.30 third (LO-RSC+σ 0.27), Multi-H 0.47 best, homogr 1.37 best, EVD 1.76 best, strecha 1.80 best → 5 of 6. Correct. Minor: the competitors also include LO-RANSAAC and AC-RANSAC."
-    },
-    {
       "id": "c049",
       "claim": "since 0<ε≤1 the base is non-positive, so this is a typesetting error — consistent with Eq. 3, the intended forms are η=(1−(1−α)ε^m)^k and η=∏_{i=0}^{l}(1−(1−A_i^{−h_i})ε^m)^{k_i}",
       "sourceQuote": "we must draw at least k samples, where",
@@ -393,36 +302,7 @@
       "note": "Check: 0<ε≤1 ⇒ 1/ε^m ≥ 1 ⇒ 1−1/ε^m ≤ 0 (Eq. 10 exactly); for Eq. 13 the base 1−(1−α)/ε^m ≤ 0 whenever ε^m ≤ 1−α, i.e. for all practical α. Eq. 3 k ≥ log(1−η0)/log(1−ε^m) ⇔ (1−ε^m)^k ≤ 1−η0, so the intended forms multiply by ε^m. Correct."
     }
   ],
-  "findings": [
-    {
-      "id": "c043",
-      "claim": "relation compared_with barath-magsac (confidence high)",
-      "location": "frontmatter relations[0]",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "Also, as it was proposed for USAC [19], there are several",
-      "sourceLocator": "MAGSAC §4.1",
-      "sourceId": "barath2019-magsac",
-      "quoteVerified": true,
-      "note": "MAGSAC positions USAC as the source of a reusable component (SPRT early skipping) and the two address different axes (threshold-free quality vs. pipeline engineering); the page itself says 'The two are orthogonal, not competing' and 'stackable'. Neither paper compares the two directly (MAGSAC's baselines are RANSAC/MSAC/LO variants, LO-RANSAAC, AC-RANSAC). A peer practitioner choice at high confidence is not earned by the sources and contradicts the page's own text. Re-check: relation and page text ('orthogonal, not competing', 'stackable', and now 'neither paper compares USAC with MAGSAC') unchanged by the fix round; the mismatch stands.",
-      "proposedFix": "Keep compared_with only at confidence medium with a caution ('different axes; stackable — MAGSAC reuses USAC-style SPRT'), or drop the relation and keep the inline section.",
-      "resolution": null
-    },
-    {
-      "id": "c046",
-      "claim": "Editorial guidance (neither paper compares USAC with MAGSAC). Choose USAC when (1) the threshold t is well calibrated ...; (2) cheap early-rejecting hypothesis verification via SPRT matters",
-      "location": "When to choose USAC over MAGSAC",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "raguram2013-usac",
-      "quoteVerified": null,
-      "note": "No source compares the two; the page now labels these criteria as editorial, which is the correct treatment.",
-      "proposedFix": null,
-      "resolution": null
-    }
-  ],
+  "findings": [],
   "omissions": [],
-  "runNote": "batch 3, after fixes (targeted re-verification)"
+  "runNote": "refresh after the relations review and comparison sections"
 }

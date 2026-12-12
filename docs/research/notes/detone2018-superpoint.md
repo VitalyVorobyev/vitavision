@@ -47,16 +47,16 @@ where $\lambda = 0.0001$ balances the two terms. The detector loss $\mathcal{L}_
 2. (soft) The image contains sufficient texture and structure for the VGG encoder to activate discriminatively. Uniform or near-uniform regions produce low detector scores and near-uniform descriptors; matching reliability degrades without degradation signal to the user.
 3. (hard) Input is grayscale. The model is trained on grayscale images (§6); no colour channel is used. RGB inputs must be converted before inference.
 4. (soft) No explicit scale invariance. The shared encoder uses fixed $3 \times 3$ kernels and the training homographies include moderate scale changes — coverage is empirical. The paper makes no scale-invariance claim. Unlike SIFT, no scale-space is built and no orientation normalisation is applied.
-5. (soft) No explicit rotation invariance. Training homographies include in-plane rotation within a limited range. The paper explicitly shows failure at "extreme in-plane rotation not seen in the training examples" (§7.3, Figure 8 caption). ORB, which applies a steered BRIEF descriptor, handles in-plane rotation; SuperPoint does not.
-6. (hard) At most one ground-truth corner per $8 \times 8$ cell. If two corners land in the same cell, one is randomly discarded (§6, footnote 2). This limits the effective keypoint density to one per 64 pixels — a design choice, not a capability limit of the encoder.
+5. (soft) No explicit rotation invariance. Training homographies include in-plane rotation within a limited range. The paper explicitly shows failure at "extreme in-plane rotation not seen in the training examples" (§7.3, Figure 8 caption). ORB, which applies oFAST + rBRIEF, handles in-plane rotation; SuperPoint does not.
+6. (hard) At most one ground-truth corner per $8 \times 8$ cell. If two corners land in the same cell, one is randomly discarded (§6, footnote 2). This applies to the training labels only.
 
 # Failure regime
 
 - **Extreme in-plane rotation.** Explicitly reported in §7.3 (Figure 8, row 4): "failure case of SuperPoint and LIFT due to extreme in-plane rotation not seen in the training examples." Rotation beyond the training distribution collapses descriptor matching.
 - **Non-planar depth variation.** The training supervision assumes planar scenes (homographic correspondences). On scenes with strong parallax — close objects, narrow baselines with depth discontinuities — the pseudo-labels from Homographic Adaptation are corrupted, and descriptor consistency is not guaranteed.
 - **Low-texture regions.** The detector produces low-confidence outputs in textureless areas; NMS at a typical threshold returns zero keypoints. Downstream SLAM or SfM degenerates if coverage is required for featureless regions.
-- **Keypoint density ceiling.** The $8 \times 8$ cell design caps effective keypoint density to $H W / 64$ points across the image. At $480 \times 640$, the theoretical maximum is 4800 keypoints; the paper evaluates at $N = 1000$.
-- **SIFT dominates at sub-pixel localisation.** The paper explicitly reports that SIFT achieves lower mean localization error (MLE = 0.833 vs. SuperPoint's 1.158; Table 4) because SIFT performs sub-pixel refinement via scale-space extrema interpolation, whereas SuperPoint outputs integer-cell-aligned positions with no sub-pixel correction.
+- **Training-label density.** Training labels keep at most one ground-truth point per $8 \times 8$ cell (footnote 2); the paper evaluates at $N = 1000$.
+- **SIFT dominates at sub-pixel localisation.** The paper explicitly reports that SIFT achieves lower mean localization error (MLE = 0.833 vs. SuperPoint's 1.158; Table 4) because SIFT performs sub-pixel refinement via scale-space extrema interpolation, whereas SuperPoint outputs integer-pixel positions with no sub-pixel correction.
 - **Descriptor size is fixed at $D = 256$.** The semi-dense descriptor grid runs at $H/8 \times W/8$; bicubic upsampling to full resolution is an approximation. For tasks requiring very dense coverage, the descriptor between detection sites is interpolated and not directly trained.
 - **MS-COCO-distribution bias.** The pseudo-labels are generated from MS-COCO generic images (indoors + outdoors, urban). On highly atypical domains (medical images, satellite imagery, underwater) repeatability has not been validated.
 
@@ -71,10 +71,10 @@ where $\lambda = 0.0001$ balances the two terms. The detector loss $\mathcal{L}_
 
 # Applicability
 
-- Use when: a learned detector+descriptor is needed for real-time homography estimation, relative pose, or visual SLAM front-ends on GPU hardware. The 70 FPS (Titan X, $480 \times 640$; §7.1) is well below SIFT's CPU runtime.
+- Use when: a learned detector+descriptor is needed for real-time homography estimation, relative pose, or visual SLAM front-ends on GPU hardware. The paper estimates 70 FPS (Titan X, $480 \times 640$; §7.1).
 - Use when: no labelled interest-point data is available in the target domain. The self-supervised pipeline can be re-run via Homographic Adaptation on any unlabelled image collection.
-- Use when: descriptor discriminability under illumination change matters more than subpixel localisation accuracy. SuperPoint's NN mAP (0.821) significantly outperforms SIFT (0.694) and ORB (0.735) on HPatches (Table 4).
-- Don't use when: subpixel localisation accuracy is required. SIFT's MLE (0.833 px) outperforms SuperPoint (1.158 px) on HPatches (Table 4) because SIFT applies subpixel refinement; SuperPoint outputs cell-aligned integer positions.
+- Use when: descriptor discriminability matters more than subpixel localisation accuracy. SuperPoint's NN mAP (0.821) significantly outperforms SIFT (0.694) and ORB (0.735) on HPatches (Table 4).
+- Don't use when: subpixel localisation accuracy is required. SIFT's MLE (0.833 px) outperforms SuperPoint (1.158 px) on HPatches (Table 4) because SIFT applies subpixel refinement; SuperPoint outputs integer-pixel positions.
 - Don't use when: the scene undergoes extreme in-plane rotation. The training homography distribution does not include large rotations; descriptor matching degrades in this regime (§7.3, Figure 8).
 - Don't use when: a lightweight, CPU-deployable model is required. The VGG-style encoder with eight $3 \times 3$ conv layers and $D = 256$ descriptor head is not designed for CPU inference. XFeat (potje2024-xfeat) is the direct successor in the hardware-constrained regime.
 - Compared against in the paper (§7.3, Tables 3–4):
@@ -93,8 +93,8 @@ where $\lambda = 0.0001$ balances the two terms. The detector loss $\mathcal{L}_
   - UCN (Choy et al., 2016) — cited as [3]; inspires the semi-dense descriptor design ("we use a model similar to UCN," §3.3). Not yet indexed.
   - LIFT (Yi et al., 2016) — cited as [32]; primary learned-descriptor comparison baseline. Not yet indexed.
 - Enables (in the atlas):
-  - `xfeat` — potje2024-xfeat explicitly builds on the SuperPoint two-head architecture (shared encoder + 65-class keypoint head with dustbin + descriptor head). The XFeat keypoint head operates on unfolded $8 \times 8$ raw-pixel blocks rather than a deep encoder output but inherits the identical cell + dustbin output convention (§3.2 of the XFeat paper).
-  - R2D2, DISK, ALIKE — follow-on learned descriptor pipelines that extend or compare against SuperPoint's two-head design. Not yet indexed; relevant for a future survey concept page on learned local features.
+  - `xfeat` — potje2024-xfeat builds on SuperPoint's 65-class cell-softmax-with-dustbin parameterisation, but its keypoint head is a separate branch (not a head on the shared encoder). The XFeat keypoint head operates on unfolded $8 \times 8$ raw-pixel blocks rather than a deep encoder output but inherits the cell + dustbin output convention (§3.2 of the XFeat paper).
+  - R2D2, DISK, ALIKE — related learned descriptor pipelines (no cached source states a lineage from SuperPoint). Not yet indexed; relevant for a future survey concept page on learned local features.
 - Refutes / supersedes:
   - LIFT (Yi et al., 2016) — explicitly outperformed on HPatches homography estimation across all thresholds and descriptor metrics (Table 4). SuperPoint's single-forward-pass design replaces LIFT's sequential detect-then-describe pipeline.
 
@@ -116,9 +116,9 @@ SuperPoint is a fully-convolutional network that takes a single grayscale image 
 
 **Blocks.** Shared encoder: eight $3 \times 3$ convolution layers (64-64-64-64-128-128-128-128), with $2 \times 2$ max-pool after every pair → three poolings → $H_c = H/8$, $W_c = W/8$ (§3.1, §6). All layers: ReLU + BatchNorm. Each decoder head: one $3 \times 3$ conv (256 ch) + one $1 \times 1$ conv (65 or 256 ch). Detector decoder: no learned upsampling — channel-wise softmax on 65 channels, dustbin removal, pixel-shuffle reshape to $H \times W$ (§3.2). Descriptor decoder: no learned upsampling — bicubic interpolation $H_c \times W_c \to H \times W$, then L2 normalisation (§3.3).
 
-**Training.** Two-stage: (1) MagicPoint on Synthetic Shapes with full supervision (200,000 iterations on-the-fly; §4); (2) SuperPoint joint training on MS-COCO 2014 (80k grayscale images, $240 \times 320$) with Homographic Adaptation pseudo-labels ($N_h = 100$) + descriptor hinge loss, Adam lr=0.001 (§6). Combined loss (eq. 1): cross-entropy detector loss + weighted hinge descriptor loss ($\lambda = 0.0001$, $\lambda_d = 250$, $m_p = 1$, $m_n = 0.2$). HPatches benchmark: homography estimation AUC at $\epsilon=3$: 0.684 (Table 4); NN mAP 0.821 outperforms SIFT (0.694), LIFT (0.664), ORB (0.735).
+**Training.** Two-stage: (1) MagicPoint on Synthetic Shapes with full supervision (200,000 iterations on-the-fly; §4); (2) SuperPoint joint training on MS-COCO 2014 (80k grayscale images, $240 \times 320$) with Homographic Adaptation pseudo-labels ($N_h = 100$) + descriptor hinge loss, Adam lr=0.001 (§6). Combined loss (eq. 1): cross-entropy detector loss + weighted hinge descriptor loss ($\lambda = 0.0001$, $\lambda_d = 250$, $m_p = 1$, $m_n = 0.2$). HPatches benchmark: homography estimation AUC at $\epsilon=3$: 0.684 (Table 4); NN mAP 0.821 (all HPatches sequences) vs SIFT (0.694), LIFT (0.664), ORB (0.735).
 
-**Complexity.** ~1.3M parameters (estimate from eight VGG-style conv layers + two heads; not stated explicitly in the paper). Inference: ~11 ms on Titan X GPU at $480 \times 640$ → 70 FPS (§7.1). Descriptor sampling for $N = 1000$ detected points: ~1.5 ms CPU. No FLOPs figure reported in the paper.
+**Complexity.** ~1.3M parameters (estimate from eight VGG-style conv layers + two heads; not stated explicitly in the paper). Inference: forward pass ~11 ms on Titan X GPU at $480 \times 640$; with descriptor sampling for $N = 1000$ detected points (~1.5 ms CPU) ~13 ms total → 70 FPS (§7.1). No FLOPs figure reported in the paper.
 
 ### Training pipeline illustration
 A Mermaid flowchart is appropriate for the Homographic Adaptation procedure (Figure 2 in the paper):
@@ -132,22 +132,22 @@ pseudo-labels + image pairs → [Joint training] → SuperPoint (detector + desc
 ### Assessment (for the `# Assessment` section)
 
 **Novelty.**
-- First system to jointly detect keypoints and compute descriptors in a single fully-convolutional forward pass operating on full images (not patches), with no human keypoint annotations and no SfM supervision (contrast: LIFT requires SfM-derived labels; SIFT uses handcrafted DoG).
+- Among the methods compared (Table 1), the only one to jointly detect keypoints and compute descriptors in a single fully-convolutional forward pass operating on full images (not patches), with no human keypoint annotations and no SfM supervision (contrast: LIFT requires SfM-derived labels; SIFT uses handcrafted DoG).
 - Homographic Adaptation: a multi-homography aggregation procedure for self-supervised label generation from any unlabelled image collection (eq. 10). The approach is general — not tied to any architecture.
 - 65-class cell softmax with dustbin: a compact, parameter-free upsampling scheme for keypoint localisation that avoids the checkerboard artifacts of deconvolution (§3.2, citing Odena et al. 2016 [18]).
 
 **Strengths.**
-- Descriptor discriminability under illumination change: NN mAP 0.821 on HPatches vs. SIFT 0.694 and LIFT 0.664 (Table 4).
-- Real-time on GPU: 70 FPS at $480 \times 640$ (§7.1) — well below SIFT's CPU runtime.
+- Descriptor discriminability: NN mAP 0.821 on HPatches (all sequences) vs. SIFT 0.694 and LIFT 0.664 (Table 4).
+- Real-time on GPU: 70 FPS at $480 \times 640$ (§7.1).
 - Self-supervised: no manual annotation required; re-training on a new domain requires only unlabelled images and the Homographic Adaptation procedure.
-- Foundational influence: the two-head (shared encoder + 65-class detector + descriptor) design is directly reused by XFeat (potje2024-xfeat) and inspired R2D2, DISK, and ALIKE.
+- Foundational influence: the two-head (shared encoder + 65-class detector + descriptor) design is the starting point for XFeat (potje2024-xfeat), which reuses the 65-class cell-softmax-with-dustbin parameterisation on a separate keypoint branch.
 
 **Limitations.**
-- No subpixel localisation: MLE 1.158 px on HPatches vs. SIFT 0.833 px (Table 4). The cell-aligned softmax output has no subpixel correction.
-- Not rotation-invariant: fails on extreme in-plane rotation outside the training homography distribution (§7.3, Figure 8 caption); ORB's steered BRIEF handles this regime better.
+- No subpixel localisation: MLE 1.158 px on HPatches vs. SIFT 0.833 px (Table 4). The integer-pixel softmax output has no subpixel correction.
+- Not rotation-invariant: fails on extreme in-plane rotation outside the training homography distribution (§7.3, Figure 8 caption); ORB's oFAST + rBRIEF handles this regime better.
 - Not scale-invariant by construction: no scale-space, no orientation normalisation. Scale coverage is empirical, limited to the training homography range.
 - Supervision from homographies only: generalisation to non-planar parallax scenes is unverified by the paper's evaluation protocol (HPatches uses primarily planar scenes with known homographies or affine approximations).
-- Keypoint density ceiling: one keypoint per $8 \times 8$ cell; at $480 \times 640$ the theoretical maximum is 4800 points.
+- Training-label density: at most one ground-truth point per $8 \times 8$ cell (footnote 2).
 
 ### References (for the `# References` section of the model page)
 1. DeTone, Malisiewicz, Rabinovich. *SuperPoint: Self-Supervised Interest Point Detection and Description.* CVPR Workshops, 2018.

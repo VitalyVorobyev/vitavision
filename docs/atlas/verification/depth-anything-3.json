@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "253943811a5d96ccc6fe99c66d51e1117784f65690bf27a7230c5dde21e31186",
+  "pageHash": "c65c28b93bf1f9a28dfeb64d335cf0dc28a8b99878642cb49606881c89cf9bea",
   "sources": [
     {
       "id": "lin2025-depth-anything-3",
@@ -98,7 +98,7 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 52,
+    "match": 53,
     "derived": 3,
     "mismatch": 0,
     "not-in-source": 1,
@@ -402,10 +402,18 @@
       "quoteVerified": true
     },
     {
+      "id": "c041",
+      "claim": "DA3-Giant (1.10 B params) surpasses VGGT (1.19 B) by an average of 35.7 % in camera pose accuracy and 23.6 % in geometric accuracy (abstract)",
+      "sourceQuote": "surpassing prior SOTA VGGT by an average of 35.7% in camera pose accuracy and 23.6%",
+      "sourceLocator": "DA3 Abstract (arXiv 2511.10647v1)",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
       "id": "c042",
-      "claim": "and by 25.1 % in geometric accuracy (F1 pose-free, Table 3, §7.1)",
+      "claim": "§7.1 states a 25.1 % average geometry gain (Table 3, F1, Chamfer distance on DTU)",
       "sourceQuote": "improvement of 25.1% over VGGT and 21.5% over Pi3",
-      "sourceLocator": "§7.1 Geometry estimation",
+      "sourceLocator": "§7.1 Geometry estimation; Table 3 caption",
       "sourceId": "lin2025-depth-anything-3",
       "quoteVerified": true
     },
@@ -542,13 +550,13 @@
       "note": "Check: (39.2 - 5.59)/39.2 = 85.7% ≈ 86%, correct. Context: the ablation replaces the dual head by two separate DPT heads, in the ViT-L / max-10-view ablation setting (§7.2), not the released Giant. The drop is largest on HiRoom; elsewhere smaller (ETH3D 21.0->13.6, 7Scenes 26.2->14.2, ScanNet++ 30.3->26.5), and 7Scenes F1 actually rises (47.6->49.4). The source reports 'consistent drops across metrics'. Also the section reference is §7.2.3, not §3.2."
     },
     {
-      "id": "c041",
-      "claim": "DA3-Giant surpasses VGGT by an average 44.3 % in camera pose accuracy (AUC3 per setting)",
-      "sourceQuote": "VGGT 1.19B 49.1 88.0 26.3 80.8 79.2 99.8 23.9 85.0 62.6 95.1",
-      "sourceLocator": "Table 2",
+      "id": "c058",
+      "claim": "Compared with VGGT: see When to choose VGGT over Depth Anything 3 on the VGGT page, which hosts the comparison per the older-paper-hosts rule.",
+      "sourceQuote": "arXiv:2511.10647v1 [cs.CV] 13 Nov 2025",
+      "sourceLocator": "DA3 cache header",
       "sourceId": "lin2025-depth-anything-3",
       "quoteVerified": true,
-      "note": "Check: relative AUC3 gains 80.3/49.1=+63.5%, 48.4/26.3=+84.0%, 94.1/79.2=+18.8%, 28.5/23.9=+19.2%, 85.0/62.6=+35.8%; mean = 44.3%. Correct for that definition. However the paper's own headline figure is 35.7% ('surpassing prior SOTA VGGT by an average of 35.7% in camera pose accuracy', Abstract); the page's 44.3% is a page-computed AUC3-only figure presented next to the paper's 25.1%."
+      "note": "Check: DA3 v1 is Nov 2025; VGGT cache 'arXiv:2503.11651v1 [cs.CV] 14 Mar 2025' (CVPR 2025). VGGT is older, so it hosts; anchor resolves to the VGGT page heading."
     }
   ],
   "findings": [
@@ -568,5 +576,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "batch 3, after fixes (targeted re-verification)"
+  "runNote": "refresh after the relations review and comparison sections"
 }

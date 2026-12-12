@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "0ba0cfd3737148af5267abd7c32154b6a6755d9bec53d504ff041550119a2b76",
+  "pageHash": "def2703d2b767add258ad8521dbc9eb6b9c472695a91166295f12b3d3f31fa9d",
   "sources": [
     {
       "id": "loop1999-rectifying-homographies",
@@ -29,7 +29,7 @@
   "status": "verified",
   "counts": {
     "match": 41,
-    "derived": 3,
+    "derived": 4,
     "mismatch": 0,
     "not-in-source": 0,
     "unverifiable": 0
@@ -391,9 +391,18 @@
       "sourceId": "pollefeys1999-polar-rectification",
       "quoteVerified": true,
       "note": "Caution replaced (151 chars) and now supported by Pollefeys Sec. 1, plus Sec. 4 ('works properly when the epipole is in the image'). Neither paper names the other. Loop-Zhang is in the homography class Pollefeys contrasts with polar rectification. compared_with is the right type. 'High' confidence rests on this class-level inference; medium remains arguable."
+    },
+    {
+      "id": "c045",
+      "claim": "The practitioner comparison against Hartley projective rectification is hosted on the Hartley page. See When to choose Hartley over Loop-Zhang.",
+      "sourceQuote": "In this paper, we assume that F is known.",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "loop1999-rectifying-homographies",
+      "quoteVerified": true,
+      "note": "Pointer only. Both methods solve planar-homography rectification (Hartley: 'it minimizes the horizontal disparity of points along the', Sec. 1), so a peer practitioner comparison is fair; the anchor resolves to the Hartley page heading. Neither paper evaluates the other; the Hartley section says so."
     }
   ],
   "findings": [],
   "omissions": [],
-  "runNote": "batch 3, after fixes (targeted re-verification)"
+  "runNote": "refresh after the relations review and comparison sections"
 }

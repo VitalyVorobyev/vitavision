@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "7d25eed27de9386ff0385861b1c385ea8e7a83413e1db287e2fd58b8425f52f4",
+  "pageHash": "d4805691995d1939141aa7778b5955fa03bb78a4e7f8e542122428031d523216",
   "sources": [
     {
       "id": "laureano2013-topological",
@@ -467,15 +467,15 @@
     },
     {
       "id": "c044",
-      "claim": "relations: alternative_formulation_of geiger-chessboard-detector (medium); caution: 'the X-corner detector is a ring-alternation count rather than a quadrant template, and the topology filter operates on Delaunay triangles directly.'",
-      "sourceQuote": "four filter kernels {A, B, C, D}, which are convolved with",
-      "sourceLocator": "Geiger §III (corner prototypes, Eq. 1; energy-based structure recovery, Fig. 3)",
+      "claim": "relations: alternative_formulation_of geiger-chessboard-detector (medium); caution: 'Same detect-and-label problem: ring-alternation x-corners plus a topological filter on Delaunay triangles vs corner-prototype filters plus energy-based seed growing. Neither paper cites the other.'",
+      "sourceQuote": "We iteratively expand seed points (a) into the",
+      "sourceLocator": "Geiger Fig. 3 caption / §III-B; Laureano §2-§3",
       "sourceId": "geiger2012-automatic",
       "quoteVerified": true,
-      "note": "Both sources address the same problem (chessboard corner detection plus grid-structure recovery) with different formulations: Geiger uses two n×n corner prototypes of four kernels and seed expansion with an energy; Laureano uses ring alternation + Delaunay topology. 'Quadrant template' is a fair paraphrase of the 4-kernel prototypes. Neither paper states the relation (Laureano does not cite Geiger); the 'Less influential in practice than Geiger' clause is editorial and not in any source."
+      "note": "Re-judged with the new caution. Geiger: two corner prototypes of four filter kernels, structure recovery 'by optimizing an energy function subject to structural constraints' with seed expansion. Laureano: x-corners from the number of 'alternations of high contrast' on a Bresenham circle, then a topological filter on triangles 'created from all the x-corners by Delaunay triangulation'. Same problem (detect corners and recover the grid), different formulations; Laureano's references have no Geiger/Moosmann entry and Geiger 2012 predates Laureano 2013. Caution accurate; type and medium confidence supported."
     }
   ],
   "findings": [],
   "omissions": [],
-  "runNote": "batch 2, after fixes (targeted re-verification)"
+  "runNote": "refresh after the relations review and comparison sections"
 }

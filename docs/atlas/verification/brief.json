@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "c081e02879d832986bf2d561c2e4832162d1165466ad67ef95c02b96615f6038",
+  "pageHash": "3d34998b71b381380be9e14d8ef39ef31e43274e34a0e327a464b1b5be63ad2f",
   "sources": [
     {
       "id": "calonder2010-brief",
@@ -68,9 +68,9 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 35,
+    "match": 36,
     "derived": 7,
-    "mismatch": 1,
+    "mismatch": 0,
     "not-in-source": 1,
     "unverifiable": 0
   },
@@ -324,6 +324,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c040",
+      "claim": "relation feeds_into orb (confidence high); caution: rBRIEF steers BRIEF via a 30-bin orientation LUT and replaces the random offset table with 256 learned, low-correlation tests",
+      "sourceQuote": "Our proposed feature builds on the well-known FAST",
+      "sourceLocator": "ORB §1 (continues 'keypoint detector [23] and the recently-developed BRIEF descriptor [6]')",
+      "sourceId": "rublee2011-orb",
+      "quoteVerified": true
+    },
+    {
       "id": "c041",
       "claim": "relation compared_with sift (confidence medium); caution: BRIEF is descriptor-only; SIFT/SURF bundle a detector",
       "sourceQuote": "Figure 7. Matching performance of SIFT, SURF, BRIEF with",
@@ -435,22 +443,8 @@
       "note": "Now explicitly attributed as an implementation convention, which is accurate (the paper's only clamp rule is to the patch edge, for G III: 'Test locations outside the patch are clamped to the edge of the patch'). No further fix needed.",
       "proposedFix": null,
       "resolution": null
-    },
-    {
-      "id": "c040",
-      "claim": "relation extended_by orb (confidence high); caution: rBRIEF steers BRIEF via a 30-bin orientation LUT and replaces the random offset table with 256 learned, low-correlation tests",
-      "location": "frontmatter relations[0]",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "Our proposed feature builds on the well-known FAST",
-      "sourceLocator": "ORB §1 (continues 'keypoint detector [23] and the recently-developed BRIEF descriptor [6]')",
-      "sourceId": "rublee2011-orb",
-      "quoteVerified": true,
-      "note": "ORB builds on BRIEF (2010 <= 2011) and the caution is accurate (2pi/30 LUT; 256 greedy-selected low-correlation tests). But ORB is a distinct detector+descriptor method (oFAST + rBRIEF) that uses BRIEF as a named component, which is the Atlas definition of feeds_into (the Atlas rules give FAST -> orb as the feeds_into example); extended_by is for the same method improved. Arguable only if the orb page is read as the rBRIEF descriptor alone.",
-      "proposedFix": "type: feeds_into, confidence high; keep the caution.",
-      "resolution": null
     }
   ],
   "omissions": [],
-  "runNote": "batch 4, after two fix rounds"
+  "runNote": "refresh after the relations review and comparison sections"
 }

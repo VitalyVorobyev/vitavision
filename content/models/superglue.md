@@ -29,7 +29,7 @@ sources:
     §3 architecture: Attentional GNN + Optimal Matching Layer. §4 / Eq. 2
     keypoint encoder MLP shape (32, 64, 128, 256, D), ~100k params.
     §4 / Eqs. 3–5 multiplex GNN, L=9 alternating self/cross attention
-    layers, 4 heads, D=256, ~0.66M params per layer, ~12M total.
+    layers, 4 heads, D=256, ~0.66M params per attention layer (18 layers), ~12M total (Appendix C).
     §3.2 / Eqs. 7–9 optimal matching layer: score $S_{ij} = \langle f_i^A,
     f_j^B \rangle$, dustbin scalar z, Sinkhorn T=100 iterations.
     Eq. 10 NLL loss over augmented assignment $\bar{P}$. §4 Adam lr 1e-4
@@ -67,12 +67,12 @@ The **Multiplex GNN** runs $L = 9$ alternating attention layers — odd layers a
 
 $$
 \begin{aligned}
-m_{\mathcal{E} \to i} &= \sum_{j:(i,j)\in\mathcal{E}} \alpha_{ij}\,v_j, \quad \alpha_{ij} = \text{Softmax}_j\!\left(q_i^\top k_j\right), \quad \text{(Eqs. 3–4)} \\
-x_i^{(\ell+1)} &= x_i^{(\ell)} + \text{MLP}\!\left(x_i^{(\ell)} \,\|\, m_{\mathcal{E} \to i}\right), \quad \text{(Eq. 4)}
+m_{\mathcal{E} \to i} &= \sum_{j:(i,j)\in\mathcal{E}} \alpha_{ij}\,v_j, \quad \alpha_{ij} = \text{Softmax}_j\!\left(q_i^\top k_j\right), \quad \text{(Eq. 4)} \\
+x_i^{(\ell+1)} &= x_i^{(\ell)} + \text{MLP}\!\left(x_i^{(\ell)} \,\|\, m_{\mathcal{E} \to i}\right), \quad \text{(Eq. 3)}
 \end{aligned}
 $$
 
-where $(q_i, k_j, v_j)$ are query/key/value linear projections with independent parameters per layer and per attention type (Eq. 5). Each layer contributes approximately 0.66M parameters; total GNN parameters are approximately 12M (§4).
+where $(q_i, k_j, v_j)$ are query/key/value linear projections with independent parameters per layer and per attention type (Eq. 5). Each of the 18 attention layers (9 self + 9 cross) has approximately 0.66M parameters; the full model has approximately 12M parameters (Appendix C).
 
 The **Optimal Matching Layer** first projects the final node states to matching descriptors $f_i^A = W \cdot x_i^{(L)} + b$ (Eq. 6), then computes the $M \times N$ score matrix as inner products $S_{i,j} = \langle f_i^A, f_j^B \rangle$ (Eq. 7). The score matrix is augmented with dustbin rows and columns filled by a single learned scalar $z$ (Eq. 8):
 
@@ -92,15 +92,15 @@ def attention_update(x_self, x_other, q_proj, k_proj, v_proj, mlp):
     v = v_proj(x_other)                         # (B, N, D)
     attn = F.softmax(
         torch.einsum("bmd,bnd->bmn", q, k), dim=-1
-    )                                           # (B, M, N)  Eqs. 3-4
+    )                                           # (B, M, N)  Eq. 4 attention weights
     msg = torch.einsum("bmn,bnd->bmd", attn, v) # (B, M, D)
     return x_self + mlp(
         torch.cat([x_self, msg], dim=-1)
-    )                                           # Eq. 4 residual update
+    )                                           # Eq. 3 residual update
 ```
 
 :::definition[Optimal-transport assignment]
-The Sinkhorn algorithm runs $T = 100$ iterations of alternating row and column log-sum-exp normalisation on the augmented score matrix $\bar{S} \in \mathbb{R}^{(M+1)\times(N+1)}$, solving the entropy-regularised optimal transport problem and yielding the augmented soft assignment $\bar{P}$. Unmatched keypoints are absorbed by the dustbin rows/columns (Eq. 9); the final partial assignment is $P = \bar{P}_{1:M,\,1:N}$.
+The Sinkhorn algorithm runs $T = 100$ iterations of alternating row and column log-sum-exp normalisation on the augmented score matrix $\bar{S} \in \mathbb{R}^{(M+1)\times(N+1)}$, solving the entropy-regularised optimal transport problem with row marginals $a = (1,\dots,1,N)$ and column marginals $b = (1,\dots,1,M)$ (Eq. 9), so that the dustbins can absorb unmatched keypoints, and yielding the augmented soft assignment $\bar{P}$. Unmatched keypoints are absorbed by the dustbin rows/columns (Eq. 9); the final partial assignment is $P = \bar{P}_{1:M,\,1:N}$.
 :::
 
 **Training.** Three data sources: synthetic homographies applied to Oxford and Paris distractor images (1M images) for homography estimation, ScanNet poses + depth maps for indoor matching, and MegaDepth MVS depth for outdoor matching (§4, Appendix E). Loss is the negative log-likelihood of the augmented assignment $\bar{P}$ over ground-truth matches $\mathcal{M}$ and unmatched sets $\mathcal{I}$, $\mathcal{J}$ (Eq. 10):
@@ -137,13 +137,13 @@ The official Magic Leap PyTorch release ships pretrained indoor and outdoor mode
 - Quadratic memory in keypoint count: cross-attention computes over the full $M \times N$ product, and the Sinkhorn layer operates on an $(M+1) \times (N+1)$ matrix — at 2048 keypoints this reaches 270 ms on GTX 1080 (Fig. 11).
 - Restrictive license: the official Magic Leap repository ships code and weights under a noncommercial-research-only agreement; commercial deployment requires a separate licensing arrangement or retraining under a permissive license.
 - Inference is bound to one image pair per forward pass: multi-image consistency (loop closure, bundle adjustment) is not enforced by the architecture and must be handled by a separate back-end.
-- For new pipelines, [LightGlue](/atlas/lightglue) (Lindenberger et al., 2023) extends this matcher with adaptive depth, token pruning, and a dual-softmax assignment head, achieving over 2× faster matching at equivalent or better pose-estimation accuracy. The LightGlue matcher half is Apache-2.0 (the SuperPoint front-end retains its Magic-Leap restriction either way — see LightGlue's Limitations). SuperGlue is retained as the historical reference and for teams already integrated with the Magic Leap release.
+- For new pipelines, [LightGlue](/atlas/lightglue) (Lindenberger et al., 2023) extends this matcher with adaptive depth, token pruning, and a dual-softmax assignment head, achieving over 2× faster matching at equivalent or better pose-estimation accuracy. The LightGlue matcher half is Apache-2.0 (the SuperPoint front-end retains its Magic-Leap restriction either way — see LightGlue's Limitations). SuperGlue is retained as the reference baseline and for teams already integrated with the Magic Leap release.
 
 ## When to choose SuperGlue over LoFTR
 
 SuperGlue is a detector-dependent matcher: it operates on pre-computed keypoints and descriptors from a front-end such as SuperPoint or SIFT and learns to match the provided sparse set. LoFTR is detector-free and operates directly on dense feature maps, with a coarse-to-fine transformer that establishes correspondences in low-texture regions where detectors fail.
 
-Choose SuperGlue when a reliable front-end detector already provides sufficient keypoints and per-pair latency matters: at ~512 keypoints, SuperGlue runs at 69 ms on GTX 1080 (§4), faster than LoFTR-DS at 116 ms per 640×480 pair on RTX 2080Ti. SuperGlue's quadratic memory in keypoint count caps practical use around 2048 keypoints per image (270 ms at 2048; Appendix C, Fig. 11), but for that regime it remains the strongest learned matcher for sparse-descriptor pipelines on indoor/outdoor pose estimation (Table 2, Table 3).
+Choose SuperGlue when a reliable front-end detector already provides sufficient keypoints and per-pair latency matters: at ~512 keypoints, SuperGlue runs at 69 ms on GTX 1080 (§4), faster than LoFTR-DS at 116 ms per 640×480 pair on RTX 2080Ti. SuperGlue's run-time grows quadratically with keypoint count (270 ms at 2048 keypoints per image; Appendix C, Fig. 11); it was the strongest sparse learned matcher at publication (Tables 2–3), but LightGlue now outperforms it on the same features (LightGlue §5.2). LoFTR reports higher pose AUC than SuperPoint+SuperGlue on ScanNet and MegaDepth (LoFTR Tables 2–3), at higher run-time.
 
 Choose LoFTR when matching must succeed in textureless or homogeneous regions where keypoint detectors find no repeatable interest points, when commercial deployment requires a permissive license (LoFTR is Apache-2.0; SuperGlue is noncommercial-research-only), or when a 100+ ms per-pair GPU budget is acceptable.
 

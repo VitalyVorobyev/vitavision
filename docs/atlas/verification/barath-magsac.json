@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "3c41d476bc3260ec6fea2007ec1be92e8cadb29792d628b567214a52d6f05f13",
+  "pageHash": "c477f9f99ad18e2da4e97f374cf1702966f0e4e945d0720a406dea892d325ec2",
   "sources": [
     {
       "id": "barath2019-magsac",
@@ -282,5 +282,5 @@
   ],
   "findings": [],
   "omissions": [],
-  "runNote": "batch 3, after fixes (targeted re-verification)"
+  "runNote": "refresh after the relations review and comparison sections"
 }

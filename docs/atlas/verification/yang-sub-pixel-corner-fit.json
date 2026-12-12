@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "a58e0574ad400f0099cf6dadaa4c6124019f989c651b74225b75eb391da042b6",
+  "pageHash": "dbbec28e782ca35d26a005b629684d9032e2fd50f6e32270979aa3e2626229cd",
   "sources": [
     {
       "id": "yang2018-sub-pixel",
@@ -66,16 +66,6 @@
       "cacheHash": "12641c186ea88b528629954a495ef276d2a63fc3c0f11cc86312b6440a96e158"
     },
     {
-      "id": "geiger2012-automatic",
-      "cacheFile": "docs/papers/.cache/geiger2012-automatic.txt",
-      "cacheHash": "f8fea160596dcabf8346265d26257be935c4934c7dd4d8711583e06ef4c101e2"
-    },
-    {
-      "id": "geiger2012-automatic",
-      "cacheFile": "docs/papers/.cache/geiger2012-automatic.pdf",
-      "cacheHash": "f7a360e85217c16a9cd2def85298ee61515f87768d47dda590180c7f6212ea0e"
-    },
-    {
       "id": "abeles2021-pyramidal",
       "cacheFile": "docs/papers/.cache/abeles2021-pyramidal.txt",
       "cacheHash": "391e084826cfb212a2c8daebf890138d043597f7fc144404d6ddfac49648813e"
@@ -101,12 +91,12 @@
       "cacheHash": "5fcb0624f67d4ed802433541c006180f81401524e2ee56861de3708ab2d407b7"
     }
   ],
-  "status": "verified-with-findings",
+  "status": "verified",
   "counts": {
     "match": 29,
-    "derived": 5,
+    "derived": 8,
     "mismatch": 0,
-    "not-in-source": 3,
+    "not-in-source": 0,
     "unverifiable": 0
   },
   "matches": [
@@ -381,6 +371,33 @@
       "note": "Seven unknowns → 7×7 normal matrix; forming JᵀJ costs O(49·(2r+1)²) per iteration and the solve is O(7³), independent of r; corners are fitted independently. Correct. The paper itself reports only wall-clock time (Table 4)."
     },
     {
+      "id": "c034",
+      "claim": "relation compared_with geiger-chessboard-detector (confidence low), caution: \"No cited source compares the two methods directly; the pairing is editorial.\"",
+      "sourceQuote": "method with three references detailed in literatures [16,20,24]. In order to decrease the influence on",
+      "sourceLocator": "Yang Sec. 4 opening; refs 16 = Bok, 20 = Zhao, 24 = Placht",
+      "sourceId": "yang2018-sub-pixel",
+      "quoteVerified": true,
+      "note": "Caution checked: Yang compares only against Bok [16], Zhao [20] and Placht/ROCHADE [24] and does not cite Geiger; Geiger (2012) predates Yang and its text has no Yang citation. 'No cited source compares them' is correct. The relation is now labelled editorial with confidence low, which is what the sources support (both refine chessboard corners to sub-pixel; Geiger Sec. III-B gradient-orthogonality refinement). Earlier finding (high confidence unearned) resolved."
+    },
+    {
+      "id": "c035",
+      "claim": "relation compared_with pyramidal-blur-aware-xcorner (confidence low), caution: \"Mean-shift refinement (Abeles) vs parametric blurred-corner fit (Yang); no source compares them directly\"",
+      "sourceQuote": "Remaining corners are refined to sub-pixel accuracy us-",
+      "sourceLocator": "Abeles Sec. II-B; Abeles benchmark set Sec. IV; Yang Sec. 4 refs [16,20,24]",
+      "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true,
+      "note": "Caution checked: Abeles refines by mean-shift; Yang fits a blurred two-edge model; Abeles benchmarks only DelChe, Geiger, OCamCalib, Binary, ChessSB and does not cite Yang; Yang (2018) predates Abeles. 'No source compares them directly' is correct. Confidence now low, matching the editorial pairing. Earlier finding (medium unearned) resolved."
+    },
+    {
+      "id": "c036",
+      "claim": "relation compared_with duda-radon-corners (confidence low), caution: \"No cited source compares the two methods directly; the pairing is editorial.\"",
+      "sourceQuote": "real images and compared against the checkerboard detector implemented in OpenCV [1]",
+      "sourceLocator": "Duda Sec. 4; Yang Sec. 4 refs [16,20,24]",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true,
+      "note": "Caution checked: Duda compares only against OpenCV/Förstner; Yang only against Bok, Zhao, Placht; neither cites the other (both 2018). 'No cited source compares them' is correct; confidence now low, matching the editorial pairing. Earlier finding (medium unearned) resolved."
+    },
+    {
       "id": "c037",
       "claim": "per-corner RMSE Ẽ_{m,n} compared against the standard boxplot (Tukey 1.5·IQR) interval [2.5Q₁ − 1.5Q₃, 2.5Q₃ − 1.5Q₁]",
       "sourceQuote": "Q1 - 1.5 × IQR                                                 Q3 + 1.5 × IQR",
@@ -390,50 +407,7 @@
       "note": "Fixed. 2.5Q1 − 1.5Q3 = Q1 − 1.5·IQR and 2.5Q3 − 1.5Q1 = Q3 + 1.5·IQR; the standard fence drawn in Fig. 4."
     }
   ],
-  "findings": [
-    {
-      "id": "c034",
-      "claim": "relation compared_with geiger-chessboard-detector (confidence high)",
-      "location": "frontmatter relations[1]",
-      "verdict": "not-in-source",
-      "category": "relation",
-      "sourceQuote": null,
-      "sourceLocator": "Yang 2018 references; Geiger 2012 Sec. III-B",
-      "sourceId": "geiger2012-automatic",
-      "quoteVerified": null,
-      "note": "Yang does not cite or test Geiger; Geiger (2012) predates Yang. Geiger's refinement is gradient-orthogonality (Eq. 2, 11×11 neighbourhood), which belongs to Yang's Sec. 2.1 'image gradient' category (Sroba, Bok), but no cached source compares the two methods. High confidence is not earned.",
-      "proposedFix": "Drop the relation, or downgrade to confidence: low with a caution that no source compares them directly.",
-      "resolution": null
-    },
-    {
-      "id": "c035",
-      "claim": "relation compared_with pyramidal-blur-aware-xcorner (confidence medium), caution: 'Mean-shift refinement (Abeles) vs parametric blurred-corner fit (Yang); no source compares them directly'",
-      "location": "frontmatter relations[2]",
-      "verdict": "not-in-source",
-      "category": "relation",
-      "sourceQuote": null,
-      "sourceLocator": "Abeles 2021 Sec. II-B; Yang 2018 refs",
-      "sourceId": "abeles2021-pyramidal",
-      "quoteVerified": null,
-      "note": "The caution is now accurate: Abeles refines by mean-shift ('Remaining corners are refined to sub-pixel accuracy using mean-shift'), Yang fits a blurred two-edge model, and neither paper cites the other. But because no cached source positions the pair, the relation is unsourced, and the caution itself says so. Confidence medium is not earned.",
-      "proposedFix": "Set confidence: low (keep the caution), or drop the relation.",
-      "resolution": null
-    },
-    {
-      "id": "c036",
-      "claim": "relation compared_with duda-radon-corners (confidence medium)",
-      "location": "frontmatter relations[3]",
-      "verdict": "not-in-source",
-      "category": "relation",
-      "sourceQuote": null,
-      "sourceLocator": "Duda 2018 Sec. 1, 4; Yang 2018 Sec. 2, 4",
-      "sourceId": "duda2018-accurate",
-      "quoteVerified": null,
-      "note": "Neither paper cites the other (both 2018). Duda compares only against OpenCV/Förstner. Both target accurate sub-pixel chessboard corners under blur and noise, so a practitioner comparison is plausible but unsourced.",
-      "proposedFix": "Downgrade to confidence: low with a caution that no source compares them, or drop.",
-      "resolution": null
-    }
-  ],
+  "findings": [],
   "omissions": [],
-  "runNote": "batch 4, after two fix rounds"
+  "runNote": "refresh after the relations review and comparison sections"
 }

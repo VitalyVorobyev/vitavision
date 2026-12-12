@@ -51,7 +51,7 @@ Two GPUs are used, each holding half the kernels; cross-GPU communication occurs
 
 # Failure regime
 
-- **Removing any convolutional layer costs $\sim$2% top-1** (Section 7). The architecture is brittle to depth reductions; each middle layer contributes $\le 1\%$ of parameters but a disproportionate share of performance.
+- **Removing any convolutional layer costs $\sim$2% top-1** (Section 7). The paper reads this as evidence that depth matters; each middle layer contributes $\le 1\%$ of parameters but a disproportionate share of performance.
 - **No unsupervised pre-training.** The paper explicitly defers this, expecting gains on smaller labeled sets (Section 7).
 - **Highly inter-dependent augmentation patches.** The $2048\times$ training-set expansion from crops and flips produces highly correlated examples, so effective sample diversity is much lower than the raw count suggests.
 - **GPU specialisation is unpredictable.** The two GPU branches spontaneously specialise (colour-agnostic vs colour-specific kernels); this is an emergent artefact of the architecture, not a designed property (Section 6.1).
@@ -67,21 +67,21 @@ Two GPUs are used, each holding half the kernels; cross-GPU communication occurs
 - **Weight initialisation.** All weights drawn from $\mathcal{N}(0, 0.01^2)$. A scale error here (e.g., $0.1$) would saturate tanh units; with ReLU the risk is smaller but large initialisations still produce exploding activations.
 - **PCA colour jitter scale.** Perturbation magnitudes proportional to eigenvalues times $\alpha_i \sim \mathcal{N}(0, 0.1^2)$. The standard deviation $0.1$ is a fixed hyper-parameter; larger values distort colour identity.
 - **LRN constants.** $k=2$, $n=5$, $\alpha=10^{-4}$, $\beta=0.75$ were tuned on a validation set. The scheme is sensitive to $\alpha$: too large and it suppresses useful activations; too small and it provides no benefit.
-- **Input size caveat.** The paper states $224 \times 224 \times 3$ input (Section 3.5, Figure 2 caption), but the stride-4 first layer with 11×11 kernels produces a $55 \times 55$ feature map only if the input is $227 \times 227$. Practical implementations use $227 \times 227$; the discrepancy is a typographical error in the paper.?
+- **Input size caveat.** The paper states $224 \times 224 \times 3$ input (Section 3.5, Figure 2 caption), but the stride-4 first layer with 11×11 kernels and no padding does not give a $55 \times 55$ feature map from 224. The paper does not state conv1 padding; with no padding the 224 input and the 55×55 map are inconsistent. Caffe uses a 227 input and torchvision uses padding 2 to reach 55×55.
 
 
 # Applicability
 
-- **Use when:** training a large CNN classifier on a millions-scale labeled image dataset with GPU resources; the ReLU + LRN + overlapping pooling + dropout combination is a proven baseline; the architecture is also the standard backbone for downstream transfer learning to detection (R-CNN) and segmentation (FCN) tasks.
-- **Don't use when:** dataset is small (<<100K images per class), inference latency is critical (60M parameters is heavy for embedded), or when more recent architectures (VGG, ResNet, EfficientNet) are available — they consistently outperform AlexNet.
+- **Use when:** training a large CNN classifier on a millions-scale labeled image dataset with GPU resources; the ReLU + LRN + overlapping pooling + dropout combination is a proven baseline; the paper does not itself report downstream detection or segmentation use.
+- **Don't use when:** dataset is small (<<100K images per class), inference latency is critical (60M parameters is heavy for embedded), or when more recent architectures (VGG, ResNet, EfficientNet) are available.
 - **Compared against (at time of publication):** Sparse coding features (top-1 47.1%, top-5 28.2% on ILSVRC-2010); SIFT + Fisher Vectors (top-1 45.7%, top-5 25.7%). AlexNet achieves 37.5% / 17.0% on ILSVRC-2010 and 15.3% top-5 on ILSVRC-2012 vs 26.2% for second place.
 
 
 # Connections
 
 - Builds on: ReLU units from Nair & Hinton 2010 [20]; dropout from Hinton et al. 2012 [10]; earlier CNN architectures from LeCun et al. [15, 16, 17]
-- Enables: FCN-style transfer learning for dense prediction (semantic segmentation uses AlexNet-style backbones); deep detection pipelines (HOG+SVM replaced by CNN features); modern image classification and representation learning
-- Refutes / supersedes: BoW + SIFT pipelines and sparse coding approaches for large-scale image classification (historical displacement, not a formal typed relation)
+- Enables: deep detection pipelines (HOG+SVM replaced by CNN features); modern image classification and representation learning
+- Refutes / supersedes: SIFT + Fisher Vector pipelines and sparse coding approaches for large-scale image classification (historical displacement, not a formal typed relation)
 
 
 # Atlas update plan

@@ -104,6 +104,14 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/felzenszwalb-deformable-parts",
       "draft": false
     },
+    "fitzgibbon-direct-ellipse-fit": {
+      "slug": "fitzgibbon-direct-ellipse-fit",
+      "type": "algorithm",
+      "title": "Direct Least-Squares Ellipse Fitting",
+      "summary": "Fit an ellipse to scattered 2D points by minimising the algebraic distance of a general conic under the quadratic constraint 4ac − b² = 1, which reduces to a generalised eigenproblem Sa = λCa with exactly one positive eigenvalue; its eigenvector is the unique solution and is always an ellipse, in one closed-form step without iteration or initial estimate.",
+      "path": "/atlas/fitzgibbon-direct-ellipse-fit",
+      "draft": false
+    },
     "dornaika-robot-world-handeye": {
       "slug": "dornaika-robot-world-handeye",
       "type": "algorithm",
@@ -126,6 +134,14 @@ export const contentGraph: ContentGraph = {
       "title": "FAST Corner Detector",
       "summary": "Segment-test corner detector on a 16-pixel Bresenham ring of radius 3 around each candidate; classifies a point as a corner when N contiguous ring pixels are all brighter (or all darker) than the centre by a margin t.",
       "path": "/atlas/fast-corner-detector",
+      "draft": false
+    },
+    "fast-normalized-cross-correlation": {
+      "slug": "fast-normalized-cross-correlation",
+      "type": "algorithm",
+      "title": "Fast Normalized Cross-Correlation",
+      "summary": "Locates a rigid template in a search window by maximising the normalised correlation coefficient, evaluating the numerator by an FFT correlation with the zero-mean template and the per-position denominator from running-sum tables of the image and its square.",
+      "path": "/atlas/fast-normalized-cross-correlation",
       "draft": false
     },
     "loy-fast-radial-symmetry": {
@@ -264,6 +280,14 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/horn-schunck",
       "draft": false
     },
+    "hough-transform": {
+      "slug": "hough-transform",
+      "type": "algorithm",
+      "title": "Hough Transform for Lines",
+      "summary": "Detect colinear or nearly colinear figure points in a binary picture by mapping each point to a sinusoid in a quantised (θ, ρ) accumulator, using the normal line parameterisation, and reading lines as cells with high counts; cost grows linearly with the number of points, and the same recipe extends to circles and other parametric curves at the price of a higher-dimensional accumulator.",
+      "path": "/atlas/hough-transform",
+      "draft": false
+    },
     "image-based-visual-servoing": {
       "slug": "image-based-visual-servoing",
       "type": "algorithm",
@@ -374,6 +398,14 @@ export const contentGraph: ContentGraph = {
       "title": "ORB: Oriented FAST and Rotated BRIEF",
       "summary": "Detects rotation-invariant oriented keypoints by running FAST-9 on a √2 image pyramid, ranking by Harris cornerness, and assigning orientation from the intensity centroid; describes each keypoint with a 256-bit rBRIEF binary string formed by greedy selection of low-correlation, high-variance pairwise pixel-intensity tests on a smoothed 31×31 patch.",
       "path": "/atlas/orb",
+      "draft": false
+    },
+    "trujillo-partial-area-edge": {
+      "slug": "trujillo-partial-area-edge",
+      "type": "algorithm",
+      "title": "Partial-Area Subpixel Edge Location",
+      "summary": "Subpixel edge localisation from an acquisition model rather than a gradient maximum: each pixel value is the area-weighted mix of the two intensities either side of the edge, so three column sums of a 5x3 window, together with two three-pixel corner averages that give the side intensities, determine in closed form the edge position, orientation, curvature and intensity step. Variants handle smoothed images, nearby edges (floating column limits) and high noise (iterative restoration).",
+      "path": "/atlas/trujillo-partial-area-edge",
       "draft": false
     },
     "photometric-visual-servoing": {
@@ -1467,6 +1499,13 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "fitzgibbon-direct-ellipse-fit": {
+      "prerequisites": [
+        "svd-null-space"
+      ],
+      "failureModes": [],
+      "relations": []
+    },
     "dornaika-robot-world-handeye": {
       "prerequisites": [
         "pose-estimation",
@@ -1510,6 +1549,14 @@ export const contentGraph: ContentGraph = {
           "mirrored": true
         }
       ]
+    },
+    "fast-normalized-cross-correlation": {
+      "prerequisites": [
+        "convolution",
+        "integral-image"
+      ],
+      "failureModes": [],
+      "relations": []
     },
     "loy-fast-radial-symmetry": {
       "prerequisites": [
@@ -1832,6 +1879,13 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "hough-transform": {
+      "prerequisites": [
+        "non-maximum-suppression"
+      ],
+      "failureModes": [],
+      "relations": []
+    },
     "image-based-visual-servoing": {
       "prerequisites": [
         "pinhole-camera-model",
@@ -2086,6 +2140,14 @@ export const contentGraph: ContentGraph = {
           "mirrored": true
         }
       ]
+    },
+    "trujillo-partial-area-edge": {
+      "prerequisites": [
+        "image-gradient",
+        "convolution"
+      ],
+      "failureModes": [],
+      "relations": []
     },
     "photometric-visual-servoing": {
       "prerequisites": [
@@ -4478,6 +4540,14 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "fitzgibbon-direct-ellipse-fit": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "dornaika-robot-world-handeye": {
       "usedBy": [],
       "affects": [],
@@ -4495,6 +4565,14 @@ export const contentGraph: ContentGraph = {
       "hasLearnedAlternative": []
     },
     "fast-corner-detector": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "fast-normalized-cross-correlation": {
       "usedBy": [],
       "affects": [],
       "generalises": [],
@@ -4691,6 +4769,14 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "hough-transform": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "image-based-visual-servoing": {
       "usedBy": [],
       "affects": [],
@@ -4856,6 +4942,14 @@ export const contentGraph: ContentGraph = {
           "caution": "XFeat targets ORB-class deployment budgets (mobile, real-time, low-power CPU) and replaces ORB's hand-crafted oFAST + rBRIEF binary pipeline with a learned 64-D float descriptor."
         }
       ]
+    },
+    "trujillo-partial-area-edge": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
     },
     "photometric-visual-servoing": {
       "usedBy": [],
@@ -5994,10 +6088,12 @@ export const contentGraph: ContentGraph = {
       "usedBy": [
         "canny-edge-detector",
         "convolutional-neural-network",
+        "fast-normalized-cross-correlation",
         "image-gradient",
         "mobilenetv2",
         "mobilenetv3",
-        "scale-space"
+        "scale-space",
+        "trujillo-partial-area-edge"
       ],
       "affects": [],
       "generalises": [],
@@ -6217,6 +6313,7 @@ export const contentGraph: ContentGraph = {
         "structure-tensor",
         "superpoint",
         "surf",
+        "trujillo-partial-area-edge",
         "xfeat",
         "yang-sub-pixel-corner-fit"
       ],
@@ -6244,6 +6341,7 @@ export const contentGraph: ContentGraph = {
     "integral-image": {
       "usedBy": [
         "brief",
+        "fast-normalized-cross-correlation",
         "orb",
         "surf",
         "viola-jones-detector"
@@ -6286,6 +6384,7 @@ export const contentGraph: ContentGraph = {
         "canny-edge-detector",
         "fast-corner-detector",
         "harris-corner-detector",
+        "hough-transform",
         "retinanet",
         "shi-tomasi-corner-detector"
       ],
@@ -6482,6 +6581,7 @@ export const contentGraph: ContentGraph = {
         "andreff-sfm-handeye",
         "dlt-normalisation",
         "epipolar-geometry",
+        "fitzgibbon-direct-ellipse-fit",
         "fundamental-matrix-eight-point",
         "gao-dual-homography-stitching",
         "hand-eye-calibration",
@@ -6581,9 +6681,11 @@ export const contentGraph: ContentGraph = {
     "hand-eye-calibration": 2,
     "daniilidis-dual-quaternion-handeye": 3,
     "felzenszwalb-deformable-parts": 2,
+    "fitzgibbon-direct-ellipse-fit": 1,
     "dornaika-robot-world-handeye": 3,
     "epnp": 2,
     "fast-corner-detector": 2,
+    "fast-normalized-cross-correlation": 1,
     "loy-fast-radial-symmetry": 2,
     "felzenszwalb-graph-segmentation": 0,
     "fischler-bolles-ransac": 1,
@@ -6604,6 +6706,7 @@ export const contentGraph: ContentGraph = {
     "hog-descriptor": 3,
     "horaud-dornaika-handeye": 3,
     "horn-schunck": 4,
+    "hough-transform": 1,
     "image-based-visual-servoing": 3,
     "klt-tracker": 4,
     "camera-distortion-models": 1,
@@ -6620,6 +6723,7 @@ export const contentGraph: ContentGraph = {
     "ocpad": 2,
     "image-pyramid": 0,
     "orb": 3,
+    "trujillo-partial-area-edge": 2,
     "photometric-visual-servoing": 4,
     "pollefeys-polar-rectification": 4,
     "puzzleboard": 3,

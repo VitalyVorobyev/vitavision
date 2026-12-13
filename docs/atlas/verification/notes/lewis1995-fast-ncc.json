@@ -1,0 +1,619 @@
+{
+  "slug": "lewis1995-fast-ncc",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "0ca6456e7c0729c4a79ddc5cf25d4c91f03442e0a3777f9dbb5e810f30fd7836",
+  "sources": [
+    {
+      "id": "lewis1995-fast-ncc",
+      "cacheFile": "docs/papers/.cache/lewis1995-fast-ncc.txt",
+      "cacheHash": "4adf288ff03d26f4d7df9eac806e895a1f5844b8e1c3829f2d8f5cf1daa7a4e4"
+    },
+    {
+      "id": "lewis1995-fast-ncc",
+      "cacheFile": "docs/papers/.cache/lewis1995-fast-ncc.pdf",
+      "cacheHash": "267daa17927ea94707d27ca8cbc5617755b4479e69ce1dce9c1259c08281ff1c"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 52,
+    "derived": 0,
+    "mismatch": 7,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "feature (template) t of size N x N, search window of size M x M",
+      "sourceQuote": "For a search window of size M 2 and a feature of size N 2",
+      "sourceLocator": "§4, p.3",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "The application context is special-effects feature tracking in film and video (§6).",
+      "sourceQuote": "The performance of this algorithm will be discussed in",
+      "sourceLocator": "§6, p.4",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "It is explicitly not a claim that NCC is the best tracker (§3).",
+      "sourceQuote": "This paper does not advocate the choice",
+      "sourceLocator": "§3, p.2",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "d2_{f,t}(u,v) = sum_{x,y} [f(x,y) - t(x-u, y-v)]^2, sum over the window containing the feature positioned at (u,v)",
+      "sourceQuote": "window containing the feature t positioned at u, v). In",
+      "sourceLocator": "§2, p.1",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Expansion d2 = sum [f^2 - 2 f t + t^2]; the t^2 sum is constant; if the f^2 sum is approximately constant the cross-correlation measures similarity",
+      "sourceQuote": "is a measure of the similarity between the image and the",
+      "sourceLocator": "§2, p.1",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Eq. (1): c(u,v) = sum_{x,y} f(x,y) t(x-u,y-v)",
+      "sourceQuote": "c(u, v) = f (x, y)t(x − u, y − v) (1)",
+      "sourceLocator": "§2 Eq. (1), p.1",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Eq. (1) is not robust to varying image energy, depends on feature size and is not invariant to amplitude change",
+      "sourceQuote": "The range of c(u, v) is dependent on the size of the",
+      "sourceLocator": "§2 bullets, p.2",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "the correlation coefficient (Eq. 2) fixes this by normalizing both image and feature vectors to unit length",
+      "sourceQuote": "by normalizing the image and feature vectors to unit",
+      "sourceLocator": "§2, p.2",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Eq. (2): gamma(u,v) = sum [f - f_bar_{u,v}][t(x-u,y-v) - t_bar] / { sum [f - f_bar_{u,v}]^2 * sum [t - t_bar]^2 }^0.5, t_bar the feature mean, f_bar_{u,v} the mean of f under the feature; named normalized cross-correlation",
+      "sourceQuote": "f (x, y) in the region under the feature. We refer to (2) as",
+      "sourceLocator": "§2 Eq. (2), p.2",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Eq. (3): gamma_num(u,v) = sum f'(x,y) t'(x-u,y-v), f' = f - f_bar_{u,v}, t' = t - t_bar",
+      "sourceQuote": "t̄ in which the mean value has already been removed:",
+      "sourceLocator": "§4 Eq. (3), p.3",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Eq. (4): F^-1{ F(f') F*(t') }; conjugate reverses the feature via F f*(-x) = F*(omega); Eq. (3) is a convolution with the reversed template t'(-x,-y)",
+      "sourceQuote": "gate accomplishes reversal of the feature via the Fourier",
+      "sourceLocator": "§4 Eq. (4), p.3",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Numerator rewritten: gamma_num = sum f t' - f_bar_{u,v} sum t'; second term zero because t' has zero sum, so (4) can be used",
+      "sourceQuote": "the normalized cross-correlation can be computed using",
+      "sourceLocator": "§5, p.4",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "The template norm is precomputed (the feature can be pre-normalized to length one); about 3N^2 operations",
+      "sourceQuote": "correlation), and in fact the feature can be pre-normalized",
+      "sourceLocator": "§5, p.4",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "the paper itself says only that the running-sum technique 'has been independently used in' a number of fields, citing Crow [5] for a graphics use",
+      "sourceQuote": "a number of fields; a computer graphics application is",
+      "sourceLocator": "§5, p.4; ref [5]",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Running sums: s(u,v) = f(u,v) + s(u-1,v) + s(u,v-1) - s(u-1,v-1); s2 likewise with f^2; zero when either u, v < 0",
+      "sourceQuote": "s(u, v) = f (u, v)+s(u−1, v)+s(u, v−1)−s(u−1, v−1)",
+      "sourceLocator": "§5, p.4",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "e_f(u,v) = s2(u+N-1, v+N-1) - s2(u-1, v+N-1) - s2(u+N-1, v-1) + s2(u-1, v-1); s case not written out",
+      "sourceQuote": "ef (u, v) = s2 (u + N − 1, v + N − 1)",
+      "sourceLocator": "§5, p.4",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "H(z) = 1/(1 - z^-1) (one-dimensional version) has a pole at z = 1",
+      "sourceQuote": "sional version here) has a pole at z = 1, whereas stabil-",
+      "sourceLocator": "§5, p.4",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "C1: unnormalized cross-correlation can be efficiently normalized using precomputed integrals of the image and image^2 over the search window",
+      "sourceQuote": "short paper shows that unnormalized cross correlation",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "C2: previously 'been computed in the spatial domain for this reason.' because the normalized form lacks a simple frequency-domain expression",
+      "sourceQuote": "been computed in the spatial domain for this reason.",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "C4: 'This paper does not advocate the choice' of NCC; concludes NCC is a reasonable choice for some applications",
+      "sourceQuote": "that NCC is a reasonable choice for some applications.",
+      "sourceLocator": "§3, p.2",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Priority: §1 describes it as a recently introduced algorithm [10] and a version of a familiar and widely used algorithm",
+      "sourceQuote": "Since we are presenting a version of a familiar and",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "NCC is not invariant with respect to imaging scale, rotation and perspective distortions; template rigid, axis-aligned, unscaled",
+      "sourceQuote": "ant with respect to imaging scale, rotation, and perspec-",
+      "sourceLocator": "§3, p.2",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "FFT: f' and t' zero-extended to a common power of two",
+      "sourceQuote": "that f 0 and t0 be extended with zeros to a common",
+      "sourceLocator": "§4, p.3",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "speedup depends on the ratio N/M and on M (§4, Fig. 1)",
+      "sourceQuote": "of both the search window size and the ratio of the fea-",
+      "sourceLocator": "§6, p.6",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "tables s, s2 built over the whole search window, about 3M^2 operations",
+      "sourceQuote": "bles requires approximately 3M 2 operations, which is",
+      "sourceLocator": "§5, p.4",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "translation-only motion assumed; beyond that a more sophisticated (possibly multi-resolution) matching scheme",
+      "sourceQuote": "as a component of a more sophisticated (possibly multi-",
+      "sourceLocator": "§3, p.3",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "direct spatial computation of Eq. (3) is faster than the FFT method when M >> N; transform method relatively more efficient as N approaches M and for larger M, N",
+      "sourceQuote": "cations/additions, and the direct method is faster than the",
+      "sourceLocator": "§4, p.3",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "running-sum tables marginally stable; use large integer rather than floating point",
+      "sourceQuote": "The computation should thus use large integer rather than",
+      "sourceLocator": "§5, p.4",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Fig. 2: a 10^2 or smaller area would not provide a usable feature; chosen feature more than 40^2 pixels",
+      "sourceQuote": "not provide a usable feature. The chosen feature size is",
+      "sourceLocator": "Fig. 2 caption, p.5",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "practical sizes: features of 20^2 and larger, search windows of 50^2 and larger",
+      "sourceQuote": "As a result of these considerations feature sizes of 202",
+      "sourceLocator": "§6, p.6",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Textured/repeated patterns mislead SSDA and gradient descent through narrow extrema (§3)",
+      "sourceQuote": "erate multiple narrow extrema in the correlation surface",
+      "sourceLocator": "§3, p.2",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "high-pass pre-filtering has a problematic cutoff choice; phase correlation weights all transform components equally",
+      "sourceQuote": "of the cutoff frequency is problematic—a low cutoff may",
+      "sourceLocator": "§4.2, p.3-4",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "direct numerator Eq. (3): about N^2 (M-N+1)^2 additions and N^2 (M-N+1)^2 multiplications",
+      "sourceQuote": "(3) requires approximately N 2 (M − N + 1)2 additions",
+      "sourceLocator": "§4, p.3",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "FFT version: 12 M^2 log2 M real multiplications and 18 M^2 log2 M real additions/subtractions",
+      "sourceQuote": "18M 2 log2 M real additions/subtractions. When M is",
+      "sourceLocator": "§4, p.3",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "direct method when M >> N: about N^2 M^2 multiplications/additions",
+      "sourceQuote": "tial’ computation (3) is approximately N 2 M 2 multipli-",
+      "sourceLocator": "§4, p.3",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "per-position mean and energy directly: almost 3 N^2 (M-N+1)^2 operations, counting add, subtract, multiply as one each",
+      "sourceQuote": "ations (counting add, subtract, multiply as one operation",
+      "sourceLocator": "§5, p.4",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Table construction may be fused with a row-scan search so the table need not be stored; table size not a major concern on a general-purpose computer",
+      "sourceQuote": "pose computer the size of the table is not a major consid-",
+      "sourceLocator": "§5, p.4",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Phase correlation: spectra normalized to unit magnitude; with rho ~ 0.95 the best pre-filtering is approximately Laplacian rather than pure whitening",
+      "sourceQuote": "approximately Laplacian rather than a pure whitening.",
+      "sourceLocator": "§4.2, p.4",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Compared against: SSDA 'does not guarantee finding' the maximum; gradient descent (Lucas-Kanade [12], Shi-Tomasi [19]); snakes; wavelets/multi-resolution; §6 Flint",
+      "sourceQuote": "has the disadvantage that it does not guarantee finding",
+      "sourceLocator": "§3, p.2; §6",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "NCC makes few requirements on the image sequence and has no parameters to be searched",
+      "sourceQuote": "few requirements on the image sequence and has no pa-",
+      "sourceLocator": "§3, p.3",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Table 1: 100 MHz R4000; identical features and search windows; includes 16^2 sub-pixel search [17] computed with direct Eq. (2) in all cases",
+      "sourceQuote": "R4000 processor. These times include a 162 sub-pixel search [17] at the location",
+      "sourceLocator": "Table 1 caption, p.5",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Table 1 rows: 168 x 86, 896 frames, 15 h vs 1.7 h; 115 x 200 and 150 x 150, 490 frames, 14.3 h vs 57 min",
+      "sourceQuote": "115 × 200, 150 × 150 490 frames 14.3 hours 57 minutes",
+      "sourceLocator": "Table 1, p.5",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Table 2: 200 MHz R4400, 380 MB; Flint MATCH LUM (ONLY), FIXED REF, OVERSAMPLE OFF; 40^2 / 110^2: Flint 1 min 40 s; fast NCC 16 s (subpixel=1), 21 s (subpixel=8); Flint n/a",
+      "sourceQuote": "on an unloaded 200 Mhz R4400 processor with 380 megabytes of memory (no",
+      "sourceLocator": "Table 2, p.5",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Fig. 1 axes (window 20-110, ratio 0.4-0.9, vertical 0 and 10), surface rises above 10 at large windows; relative performance increases along the window size axis; ripple tied to the bounding power of two",
+      "sourceQuote": "increases along the window size axis (Fig. 1); a higher",
+      "sourceLocator": "§6 p.6; Fig. 1 p.5",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Fig. 2: tracked out-of-focus, film-grain feature from Forest Gump",
+      "sourceQuote": "focus and has noticeable film-grain noise across frames.",
+      "sourceLocator": "Fig. 2 caption, p.5",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "relation compared_with lucas-kanade (confidence low)",
+      "sourceQuote": "whereas NCC permits parallel implementation.",
+      "sourceLocator": "§3, p.2",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "relation none klt-tracker / shi-tomasi1994-features (Reference [19] optimal tracking scheme within the gradient search framework)",
+      "sourceQuote": "timal feature tracking scheme within the gradient search",
+      "sourceLocator": "§3, p.3",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "relation none convolution (prerequisite): Eq. (3) is a convolution with the reversed feature t'(-x,-y), computed via the convolution theorem",
+      "sourceQuote": "Eq. (3) is a convolution of the image with the reversed",
+      "sourceLocator": "§4, p.3",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "relation none feature-matching (Rule B); NCC acknowledged as a default choice where feature tracking is not itself a subject of study",
+      "sourceQuote": "applications where feature tracking is not in itself a sub-",
+      "sourceLocator": "§3, p.3",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "relation none Kuglin-Hines [9], Barnea-Silverman [2], Burt-Yen-Xu [4]; NCC 'provides the best performance' in all image categories [4]; phase correlation more robust than high-pass filtering",
+      "sourceQuote": "A more robust approach is phase correlation [9]. In",
+      "sourceLocator": "§3 p.3; §4.2 p.3",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Edition: expanded version of a paper from Vision Interface, 1995 (reference [10]); [10] = J. P. Lewis, 'Fast Template Matching', Vision Interface, p. 120-123, 1995; this document titled 'Fast Normalized Cross-Correlation'; ILM, current address Interval Research",
+      "sourceQuote": "paper from Vision Interface, 1995",
+      "sourceLocator": "p.1 header; ref [10] p.6",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "registry stanza titled 'Fast normalized cross-correlation', venue 'Vision Interface (expanded version of the 1995 paper)', year 1995",
+      "sourceQuote": "Fast Normalized Cross-Correlation",
+      "sourceLocator": "p.1 title",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [],
+  "findings": [
+    {
+      "id": "c014",
+      "claim": "the per-position image-mean and energy term sum [f - f_bar_{u,v}]^2 is obtained from two running-sum tables s, s2 via four table lookups per position",
+      "location": "Core idea",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "and similarly for the image sum under the feature.",
+      "sourceLocator": "§5, p.4",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true,
+      "note": "The paper writes four s2 lookups for e_f and says the image sum is obtained 'similarly' from s: four lookups in each of the two tables (eight per position), then the energy term is expanded from image sum and sum squared.",
+      "proposedFix": "'via four table lookups per position' -> 'via four lookups in each table per position'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/lewis1995-fast-ncc.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c021",
+      "claim": "C3: order of magnitude speedup in some cases; 'Supported by Tables 1 and 2 and Fig. 1 (§6)'",
+      "location": "Claimed contributions C3",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "the performance of our algorithm with that of a high-end",
+      "sourceLocator": "§1 p.1; §6 p.6",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true,
+      "note": "Table 1 supports it (15 h -> 1.7 h is 8.8x; 14.3 h -> 57 min is 15.1x). Table 2 compares against the commercial Flint system, not against spatial-domain NCC, so it is not evidence for the speedup over spatial NCC.",
+      "proposedFix": "'Supported by Tables 1 and 2 and Fig. 1 (§6).' -> 'Supported by Table 1 and Fig. 1 (§6); Table 2 compares against the commercial Flint system, not spatial NCC.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/lewis1995-fast-ncc.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c050",
+      "claim": "relation feeds_into integral-image -> fast-normalized-cross-correlation (confidence medium)",
+      "location": "Stated relations row 3; Atlas update plan; UPDATE integral-image",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "computed running sum has been independently used in",
+      "sourceLocator": "§5, p.4",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true,
+      "note": "Mechanically admissible (chronology rule handles concept hosts; integral-image primary crow1984-summed-area, 1984 <= 1995) but not the right edge. Lewis does not say he built on Crow: he cites [5] as one graphics application of a technique 'independently used in a number of fields', and calls it 'tables containing the integral (running sum)', not a summed-area table. Atlas precedent: every page using the table (viola-jones-detector, surf, orb, brief) lists integral-image under prerequisites, and no concept page hosts any feeds_into edge; a concept is a knowledge dependency, not an intellectual-lineage method. The note already proposes integral-image as a prerequisite, so the feeds_into edge is redundant.",
+      "proposedFix": "Row 3 'feeds_into (integral-image to the new NCC page, authored on the integral-image side)' / 'medium' -> 'none (prerequisite: integral-image on the new page)' / 'high'; in Atlas update plan Relations drop 'integral-image feeds_into this page (author on integral-image side, medium);'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/lewis1995-fast-ncc.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c054",
+      "claim": "only crow1984-summed-area, lucas1981-lucas-kanade, shi-tomasi1994-features, tomasi1991-detection-tracking among the cited works are registered",
+      "location": "Stated relations row 6 notes",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "[12] B. D. Lucas and T. Kanade, “An Iterative Image",
+      "sourceLocator": "References, p.6",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true,
+      "note": "Lewis's reference list has no Tomasi-Kanade 1991 entry; tomasi1991-detection-tracking is registered but not cited. Registered cited works are crow1984-summed-area ([5]), lucas1981-lucas-kanade ([12]), shi-tomasi1994-features ([19]); [1],[2],[4],[9] etc. are not registered (checked).",
+      "proposedFix": "'shi-tomasi1994-features, tomasi1991-detection-tracking among the cited works' -> 'shi-tomasi1994-features among the cited works'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/lewis1995-fast-ncc.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c055",
+      "claim": "Builds on: [crow1984-summed-area] (running-sum technique cited, §5), [lucas1981-lucas-kanade] and [shi-tomasi1994-features] (discussed as the gradient-descent alternative, §3)",
+      "location": "Connections",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "computed running sum has been independently used in",
+      "sourceLocator": "§5, p.4",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true,
+      "note": "The paper claims no derivation from Crow ('independently used', [5] cited as one application) and cites LK/Shi-Tomasi only as alternatives, which the note itself says. 'Builds on' overstates all three.",
+      "proposedFix": "'- Builds on: [crow1984-summed-area] (running-sum technique cited, §5), [lucas1981-lucas-kanade] and [shi-tomasi1994-features] (discussed as the gradient-descent alternative, §3).' -> '- Builds on: none stated. Cites [crow1984-summed-area] as a graphics application of the running-sum technique (§5); discusses [lucas1981-lucas-kanade] and [shi-tomasi1994-features] as the gradient-descent alternative (§3).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/lewis1995-fast-ncc.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c057",
+      "claim": "The document is 7 PDF pages; the content is on pages 1 to 5, the remaining pages are references.",
+      "location": "Provenance",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "As a result of these considerations feature sizes of 202",
+      "sourceLocator": "p.6",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true,
+      "note": "§6 continues in the left column of page 6 (feature-size considerations, 20^2/50^2, overnight-to-over-lunch, footnote 1); references run from page 6 right column to page 7.",
+      "proposedFix": "'the content is on pages 1 to 5, the remaining pages are references' -> 'the content is on pages 1 to 6 (§6 ends in the left column of page 6); references are on pages 6 to 7'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/lewis1995-fast-ncc.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c058",
+      "claim": "Quote locator: 'been computed in the spatial domain for this reason.' (§1)",
+      "location": "Provenance",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "been computed in the spatial domain for this reason.",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true,
+      "note": "This exact sentence is in the Abstract; §1 has the different wording 'For this reason normalized cross-correlation has been computed in the spatial domain'.",
+      "proposedFix": "'\"been computed in the spatial domain for this reason.\" (§1)' -> '\"been computed in the spatial domain for this reason.\" (Abstract)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/lewis1995-fast-ncc.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Why the denominator is the bottleneck: computing the image mean and energy directly at every (u,v) costs more than the direct numerator itself and can outweigh the transform numerator.",
+      "location": "Numerical sensitivity (after the 3N^2(M-N+1)^2 bullet)",
+      "sourceQuote": "ations (counting add, subtract, multiply as one operation",
+      "sourceLocator": "§5, p.4",
+      "sourceId": "lewis1995-fast-ncc",
+      "proposedFix": "Add: '  - §5 notes this direct mean/energy computation is more than the direct computation of (3) and may considerably outweigh the transform numerator (4), which is why the tables are needed.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/lewis1995-fast-ncc.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "Non-transform fast convolution algorithms are slower than transform convolution at moderate sizes and do not address the denominator of (2).",
+      "location": "Failure regime (after the direct-vs-FFT bullet)",
+      "sourceQuote": "do not address computation of the denominator of (2).",
+      "sourceLocator": "§4.1, p.3",
+      "sourceId": "lewis1995-fast-ncc",
+      "proposedFix": "Add: '- Non-transform fast convolution algorithms are faster than direct convolution but slower than transform convolution at moderate sizes, and do not address the denominator of (2) (§4.1).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/lewis1995-fast-ncc.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "Table 2 measurement conditions: wall-clock times on a short sequence, unloaded machine, no swapping; and Table 2 compares against Flint, not against direct NCC.",
+      "location": "Performance data, Table 2 bullet",
+      "sourceQuote": "on an unloaded 200 Mhz R4400 processor with 380 megabytes of memory (no",
+      "sourceLocator": "Table 2 caption, p.5",
+      "sourceId": "lewis1995-fast-ncc",
+      "proposedFix": "In the Table 2 bullet replace '(200 MHz R4400, 380 MB memory;' with '(wall-clock times on a short sequence, unloaded 200 MHz R4400, 380 MB memory, no swapping;'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/lewis1995-fast-ncc.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 4: first pass; the ten findings were then fixed as dictated, not re-read"
+}

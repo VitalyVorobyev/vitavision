@@ -1,0 +1,619 @@
+{
+  "slug": "fitzgibbon1999-ellipse",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "a9335d90d96aae38253e5441edc99f3127cb82bafc3c83be97a79f4e89132f90",
+  "sources": [
+    {
+      "id": "fitzgibbon1999-ellipse",
+      "cacheFile": "docs/papers/.cache/fitzgibbon1999-ellipse.txt",
+      "cacheHash": "830b345609cd306cd28680d8a4b38d41f2b8a66fe9b21e3ea2dcfcfa43b9dc38"
+    },
+    {
+      "id": "fitzgibbon1999-ellipse",
+      "cacheFile": "docs/papers/.cache/fitzgibbon1999-ellipse.pdf",
+      "cacheHash": "66d46f2ce1ee1ad4cd6cb891732c51070b4bcdf63b00ee9abf7a8b9897b70c12"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 64,
+    "derived": 6,
+    "mismatch": 1,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "title: \"Direct least square fitting of ellipses\"; authors A. W. Fitzgibbon, M. Pilu, R. B. Fisher; year 1999",
+      "sourceQuote": "Direct Least Square Fitting of Ellipses",
+      "sourceLocator": "p. 476 title block; running head VOL. 21, NO. 5, MAY 1999",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Problem class: fitting an ellipse (not a general conic) to scattered 2D points, by least squares on the algebraic distance. Source: Abstract, §1.",
+      "sourceQuote": "rather than general conics, to segmented data",
+      "sourceLocator": "§1, p. 476; Abstract",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "The paper calls them \"segmented data\" (§1) and \"scattered data\" (Abstract).",
+      "sourceQuote": "to scattered data",
+      "sourceLocator": "Abstract, p. 476 ('segmented data' in §1)",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "No noise model is assumed beyond the isotropic Gaussian noise used in the experiments (§4.2, §4.3).",
+      "sourceQuote": "with different realizations of added isotropic Gaussian noise",
+      "sourceLocator": "§4.2, p. 479; also §4.3 arc experiment",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "a = [a b c d e f]^T of the conic F(a; x) = a·x = ax² + bxy + cy² + dx + ey + f = 0, with x = [x² xy y² x y 1]^T (Eq. 1, §2)",
+      "sourceQuote": "where a = [a b c d e f] and x = [x xy y x y 1]",
+      "sourceLocator": "§2, Eq. 1, p. 477 (exponents and transposes confirmed on PDF render)",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "The parameters are determined only up to a nonzero scale (any multiple represents the same conic, §2); the constraint aᵀCa = 1 fixes the scale up to sign.",
+      "sourceQuote": "recognizing that any multiple of a solution a",
+      "sourceLocator": "§2, p. 477; §3 after Eq. 8",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "The returned conic is always an ellipse (Theorem 1, §3).",
+      "sourceQuote": "admits exactly one elliptical solution corresponding to",
+      "sourceLocator": "Theorem 1, §3, p. 478",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "The ellipse constraint is b² − 4ac < 0.",
+      "sourceQuote": "namely, that the discriminant b - 4ac be negative",
+      "sourceLocator": "§3, p. 477",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "this inequality is hard to impose directly, because Kuhn-Tucker conditions do not guarantee a solution (§3)",
+      "sourceQuote": "the Kuhn-Tucker conditions [13] do not guarantee a solution",
+      "sourceLocator": "§3, p. 477",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "the scaling is absorbed into an equality constraint 4ac − b² = 1 (§3)",
+      "sourceQuote": "impose the equality constraint 4ac - b = 1 [4]",
+      "sourceLocator": "§3, p. 477 (b² confirmed on PDF render)",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "aᵀCa = 1 (Eq. 4), C a 6×6 matrix with only three nonzero entries: C(1,3) = C(3,1) = 2 and C(2,2) = −1",
+      "sourceQuote": "quadratic constraint which may be expressed in the matrix form",
+      "sourceLocator": "§3, Eq. 4, p. 477 (matrix read on PDF render: row 1 = [0 0 2 0 0 0], row 2 = [0 −1 0 0 0 0], row 3 = [2 0 0 0 0 0], rows 4-6 zero)",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "minimise E = ‖Da‖² subject to aᵀCa = 1 (Eq. 5). D is the N×6 design matrix with rows x_iᵀ.",
+      "sourceQuote": "is called the design matrix and C is the",
+      "sourceLocator": "§2 below Eq. 3 (D = [x1 x2 ... xn]^T) and §3 Eq. 5, p. 477",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "The Lagrangian conditions are 2DᵀDa − 2λCa = 0 and aᵀCa = 1 (Eq. 6).",
+      "sourceQuote": "2D Da - 2lCa = 0",
+      "sourceLocator": "§3, Eq. 6, p. 477",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "With S = DᵀD (the scatter matrix) they become the generalised eigenproblem Sa = λCa (Eq. 7) with aᵀCa = 1 (Eq. 8).",
+      "sourceQuote": "where S is the scatter matrix D D",
+      "sourceLocator": "§3, Eqs. 7-8, p. 477",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "μ_i = sqrt(1 / (u_iᵀ C u_i)) = sqrt(1 / (u_iᵀ S u_i)) (Eq. 9) gives a candidate â_i = μ_i u_i",
+      "sourceQuote": "then so does (li, mui) for any m and from (8) we can find the value",
+      "sourceLocator": "§3, Eq. 9, p. 477 (PDF render: both numerators print as 1)",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "The paper proves (Lemma 1, Theorem 1) that exactly one generalised eigenvalue is positive. The elliptical solution is the corresponding eigenvector, and it minimises the algebraic distance under the constraint.",
+      "sourceQuote": "Lemma 1 we have that (7) has exactly one positive eigenvalue li",
+      "sourceLocator": "Lemma 1 (S positive definite, C symmetric: generalised eigenvalue signs equal those of C up to permutation), Theorem 1 and proof, p. 478",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "It is a single closed-form eigensolve, with no iteration and no initial estimate (§3, §5).",
+      "sourceQuote": "which is specific to ellipses and direct at the same time",
+      "sourceLocator": "§5, p. 480; §3 end of §2 ('we show that this is no longer true')",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "C1: \"ellipse-specificity, providing useful results under all noise\" and occlusion conditions (§1, item 1). The Abstract says the method \"will always return an ellipse\".",
+      "sourceQuote": "ellipse-specificity, providing useful results under all noise",
+      "sourceLocator": "§1 item 1, p. 476; Abstract 'even bad data will always return an ellipse'",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "C2: \"invariance to affine transformation of the data;\" (§1, item 2). Argued at the end of §3 through the Rayleigh-quotient form.",
+      "sourceQuote": "invariance to affine transformation of the data;",
+      "sourceLocator": "§1 item 2, p. 476; §3 'affine invariance' bullet, pp. 478-479",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "C3: \"high robustness to noise\" (§1, item 3). Supported by Figs. 2 and 3, §4.3.",
+      "sourceQuote": "high robustness to noise",
+      "sourceLocator": "§1 item 3, p. 476; §4.3, Figs. 2-3",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "C4: \"high computational efficiency.\" (§1, item 4). Fig. 4 gives a six-line Matlab implementation (§5).",
+      "sourceQuote": "six-line implementation in Matlab",
+      "sourceLocator": "§1 item 4, p. 476; §5, p. 480; Fig. 4, p. 479",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "C5: \"we have not been able to locate any reference\" (§3), and \"there has been until now no computationally efficient ellipse-specific fitting algorithm\" (§1, with citations [14], [5]).",
+      "sourceQuote": "we have not been able to locate any reference",
+      "sourceLocator": "§3, p. 477; §1, p. 476 ('however, there has been until now no computationally effi-cient ellipse-specific fitting algorithm [14], [5]')",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "C6: a \"low eccentricity bias\" property, minimiser pulled away from the parabola singularity of the normalisation; the paper calls it a property, not a defect (§3 properties, §4.2).",
+      "sourceQuote": "This unique solution has also some desirable properties in",
+      "sourceLocator": "§3, p. 478; §4.2, p. 479",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "C7: the uniqueness theorem (Theorem 1, §3).",
+      "sourceQuote": "admits exactly one elliptical solution corresponding to",
+      "sourceLocator": "Theorem 1, p. 478",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "The cost is the algebraic distance D_A(a) = Σ F(x_i)² (Eq. 2), not the geometric distance; the result is a minimiser under 4ac − b² = 1 (Conclusion, §5).",
+      "sourceQuote": "minimize the sum of squared algebraic distances from the points",
+      "sourceLocator": "§2 Eq. 2, p. 477 (PDF render: 𝒟_A(a) = Σ_{i=1}^N F(x_i)²); §5, p. 480",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "The normalisation is the specific constraint 4ac − b² = 1. The paper says this fixes the scale, and the result is a single ellipse (§3).",
+      "sourceQuote": "in general, in this case we have the freedom to arbitrarily scale the",
+      "sourceLocator": "§3, p. 477",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Data should be \"minimally represented by an elliptical 'blob'\" (Conclusion); stability properties \"widen the scope of application of the algorithm\" (§5).",
+      "sourceQuote": "but need to be minimally represented by an elliptical",
+      "sourceLocator": "§5, p. 480",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "The scatter matrix S = DᵀD is assumed positive definite (§3, after Eq. 9: \"In general, S is positive definite\"). Lemma 1 requires it.",
+      "sourceQuote": "In general, S is positive definite, so the denominator",
+      "sourceLocator": "§3, paragraph after Eq. 9, p. 477; Lemma 1, p. 478",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Isotropic Gaussian noise is stated for the Fig. 1b and Fig. 2b experiments (§4.2, §4.3); the noise distribution of the Fig. 2a and Fig. 3 experiments is not specified.",
+      "sourceQuote": "The sampled ellipse was corrupted with noise",
+      "sourceLocator": "§4.2, §4.3, p. 479",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "competing methods \"they often yield unbounded fits to hyperbolae\" when data are non-strictly elliptical, occluded or noisy (§1)",
+      "sourceQuote": "they often yield unbounded fits to hyperbolae",
+      "sourceLocator": "§1, p. 476",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "On noisy parabolic data (three noise realisations, Fig. 1b), the fit is \"biased towards low eccentricity\" (§3 properties; Fig. 1b, §4.2).",
+      "sourceQuote": "the unique elliptical solution tends to be biased towards",
+      "sourceLocator": "§3, p. 478; §4.2 ('three experiments ... different realizations of added isotropic Gaussian noise'), p. 479",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Sampson's iterative fit gave a qualitatively similar low-eccentricity ellipse (§4.2).",
+      "sourceQuote": "with low eccentricity that was qualitatively similar to the one",
+      "sourceLocator": "§4.2, p. 479",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Shrinkage: \"the fitted ellipses shrink with increasing levels of noise\" on elliptical-arc data (§4.3, Fig. 2b); smooth for this method, \"presents itself more erratically\" for others.",
+      "sourceQuote": "the fitted ellipses shrink with increasing levels of noise",
+      "sourceLocator": "§4.3, p. 479",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "For precise elliptical data at low noise all methods perform similarly (§4.3, σ < 0.5, Fig. 2a; arcs: substantially the same at low noise level of precise elliptical data).",
+      "sourceQuote": "algorithms can be seen to perform similarly, while at high levels,",
+      "sourceLocator": "§4.3, p. 479 (σ < 0.5 confirmed on PDF render)",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "When \"more accurate results are required\", the method is recommended as an initial estimate (§5); \"the best trade-off\" between speed and accuracy.",
+      "sourceQuote": "more accurate results are required, this algorithm provides an",
+      "sourceLocator": "§5, p. 480",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Eq. 7 solved \"readily\" from generalised eigenvectors; experiments use Matlab's \"underlying EISPACK routines\" (§4).",
+      "sourceQuote": "Eigensystems are solved using the underlying EISPACK routines.",
+      "sourceLocator": "§4, p. 479",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "under an affine map H, the conic matrix becomes A' = HᵀAH and |A'| = |H'|²|A|, so the new error measure is a scalar multiple of the original and the minimiser transforms with H (§3 properties)",
+      "sourceQuote": "scalar multiple of the original one and thus the new",
+      "sourceLocator": "§3 affine-invariance bullet, pp. 478-479 (PDF render: A′ = HᵀAH, |A′| = |H′|²|A|, Rayleigh quotient aᵀSa/|A|)",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Use when: a fast, closed-form ellipse fit that must always return an ellipse even for noisy, occluded or roughly elliptical data (§1, §5); also as an initial estimate (§5). Don't use when more accurate results are required without refinement.",
+      "sourceQuote": "In our view, the method presented here offers the best trade-off",
+      "sourceLocator": "§1, p. 476; §5, p. 480",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Compared against (§4): LIN, BOOK (Bookstein [1]), TAUB (Taubin [17]), GAND (Gander et al. [5]), BIAS (Kanatani bias-corrector [8]). Also Sampson's iterative method [16] on the parabolic data of Fig. 1b.",
+      "sourceQuote": "BIAS = Kanatani bias-corrector method [8]; and finally",
+      "sourceLocator": "§4 abbreviation list, p. 479; §4.2",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Stated relation: Bookstein 1979 [1] (no registered id): \"In a seminal work, Bookstein [1] showed that if a quadratic\" constraint... rank-deficient generalised eigenproblem; §3 follows Bookstein [1]; type none.",
+      "sourceQuote": "In a seminal work, Bookstein [1] showed that if a quadratic",
+      "sourceLocator": "§2 and §3 ('Now, following Bookstein [1]'), p. 477",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Stated relation: Rosin 1993 [14], Gander et al. 1994 [5] (no registered ids), positioned against; type none.",
+      "sourceQuote": "however, there has been until now no computationally",
+      "sourceLocator": "§1, p. 476",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Stated relation: Hough-based clustering [9], [19]; categorised, not compared; pointer to sibling note duda1972-hough; no edge.",
+      "sourceQuote": "clustering (such as Hough-based methods [9], [19]) and",
+      "sourceLocator": "§2, p. 477",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Stated relation: Taubin 1991 [17], Sampson 1982 [16], Kanatani 1994 [8]: described in §2, future bias-correction work on Kanatani [8] (§5), compared in §4; type none.",
+      "sourceQuote": "bias-correction algorithm based on that of Kanatani [8]. We note",
+      "sourceLocator": "§2 p. 477; §4 p. 479; §5 p. 480",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Stated relation: `halir1998-ellipse`: not mentioned in this paper (index year 1998). type none.",
+      "sourceQuote": "Graphics and Image Processing, no. 18, pp. 97-108, 1982.",
+      "sourceLocator": "reference list, p. 480",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Builds on: Bookstein 1979 [1]; Sampson 1982, Taubin 1991, Gander et al. 1994, Kanatani 1994 as comparison baselines.",
+      "sourceQuote": "Graphics and Image Processing, no. 18, pp. 97-108, 1982.",
+      "sourceLocator": "References [1], [5], [8], [16], [17], p. 480",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Algorithm: design matrix D with rows [x² xy y² x y 1]; S = DᵀD; C (Eq. 4); solve Sa = λCa (Eq. 7); take the eigenvector with the single positive eigenvalue; scale with μ = 1/sqrt(uᵀCu) so aᵀCa = 1 (Eq. 9).",
+      "sourceQuote": "the single positive generalized eigenvalue of (7).",
+      "sourceLocator": "§3 Eqs. 4-9, Theorem 1, pp. 477-478",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "the Fig. 4 Matlab listing uses a negated C (entries C(1,3) = −2, C(2,2) = 1, C(3,1) = −2 as printed) and selects the single negative generalised eigenvalue, with no μ rescaling",
+      "sourceQuote": "Simple six-line Matlab implementation of the ellipse fitting method.",
+      "sourceLocator": "Fig. 4, p. 479 (listing read on PDF render; it is not in the .txt)",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Remarks: ellipse-specificity, affine invariance, low-eccentricity bias, shrinkage; excellent initial estimate (§5); hyperbola-specific or parabola variant (§5: \"trivially converted to a hyperbola-specific fitter\").",
+      "sourceQuote": "also that the algorithm can be trivially converted to a",
+      "sourceLocator": "§5, p. 480",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "UPDATE svd-null-space: this paper solves a rank-deficient generalised eigenproblem (Eq. 3, Eq. 7); the paper does not mention SVD or null-space methods.",
+      "sourceQuote": "the minimization (2) can be solved by considering",
+      "sourceLocator": "§2 Eq. 3, p. 477",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "The PDF cache has 5 pages (476-480). Page 476 begins with the tail of another article's reference list.",
+      "sourceQuote": "IRE Trans. Information Theory, vol. 8, 179-187, 1962.",
+      "sourceLocator": "p. 476 (pdfinfo: 5 pages)",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Provenance page map: §1 p. 476; §2 Eqs. 1-3 and prior-work discussion p. 477; §3 Eqs. 4-9 and footnote 1 p. 477; Lemma 1, Theorem 1, eig(C), low eccentricity bias, affine invariance p. 478; §4 abbreviations, EISPACK, Fig. 3, Fig. 4 p. 479; Figs. 1-2 p. 478; §5 p. 480.",
+      "sourceQuote": "We can now state Theorem 1.",
+      "sourceLocator": "pp. 476-480 (PDF pages 1-5)",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Fig. 1 (hand-input data fits; noisy parabolic data after Sampson; BOOK dotted, GAND dashed, TAUB dash-dot, B2AC solid)",
+      "sourceQuote": "coding is BOOK: dotted; GAND: dashed; TAUB: dash-dot; B2AC: solid.",
+      "sourceLocator": "Fig. 1 caption, p. 478",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Fig. 2 (centre error vs noise; arc fits with increasing noise, σ = 0.03...0.13)",
+      "sourceQuote": "Fits to arc of ellipse with increasing noise level.",
+      "sourceLocator": "Fig. 2b, p. 478 (panel labels on PDF render: Sigma=0.03, 0.05, 0.07, 0.09, 0.13)",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Fig. 3 (stability, σ = 0.10, five runs, 10% of data spread)",
+      "sourceQuote": "Fig. 3 shows five different runs for s =",
+      "sourceLocator": "§4.3 and Fig. 3 caption, p. 479",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "§4.3 constants: ellipse with semi-axes 1 and 0.5, rotated by 40 degrees, 100 runs, 90th percentile of the centre error",
+      "sourceQuote": "whole ellipse centered at the origin of semi-axis 1 and 0.5 and",
+      "sourceLocator": "§4.3, p. 479",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "noise from 2^-3 to 2^3 (text; the Fig. 2a axis runs 0.25 to 32)",
+      "sourceQuote": "(from 2- to 2 ) for 100 runs",
+      "sourceLocator": "§4.3, p. 479 (PDF render: 2^−3 to 2^3); Fig. 2a axis 0.25-32",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Fig. 2a axis label: \"Noise standard deviation (pixels/20)\", 0.25 to 32",
+      "sourceQuote": "Fig. 2a shows the 90th percentile error in the",
+      "sourceLocator": "Fig. 2a, p. 478 (axis read on PDF render; y-axis '90th Percentile center error [log of %]'; legend LIN, TAUB, BIAS, BOOK, B2AC)",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Fig. 1b noise σ = 7% of data spread",
+      "sourceQuote": "7% of data spread)",
+      "sourceLocator": "§4.2, p. 479 (left column ends '(σ =', right column begins '7% of data spread)')",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Arc experiment noise from 3% to 20% of data spread",
+      "sourceQuote": "from 3% in the leftmost column to 20% of data spread in the",
+      "sourceLocator": "§4.3, p. 479",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "§5 Conclusion: best trade-off, initial estimate, Kanatani bias-correction future work, hyperbola/parabola variants, Java demo URL: p. 480.",
+      "sourceQuote": "stration is available at http://vision.dai.ed.ac.uk/maurizp/ElliFitDemo/demo.html.)",
+      "sourceLocator": "§5, p. 480",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Counts: experiment constants (semi-axes 1 and 0.5, 40 degrees, 100 runs, 2^-3 to 2^3, σ = 0.1, 3% to 20%, 7% and 10% of data spread)",
+      "sourceQuote": "(from 2- to 2 ) for 100 runs",
+      "sourceLocator": "§4.2, §4.3, Fig. 3, p. 479",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Verbatim quotes used (each verified on a single line of the cache .txt): 13 listed quotes",
+      "sourceQuote": "Its simplicity is demonstrated by the inclusion in Fig. 4 of a",
+      "sourceLocator": "cache .txt",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "It also discards infinite generalised eigenvalues (`find(geval<0 & ~isinf(geval))`), which arise because C is singular.",
+      "sourceQuote": "Simple six-line Matlab implementation of the ellipse fitting method.",
+      "sourceLocator": "Fig. 4, p. 479 (listing read on PDF render)",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "In the Fig. 2a centre-error test, hyperbolae returned by the other algorithms were included in their statistics (§4.3).",
+      "sourceQuote": "Returned hyperbolae were included for the",
+      "sourceLocator": "§4.3, p. 479",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c008",
+      "claim": "The coefficients refer to the input coordinate frame (note's remark).",
+      "sourceQuote": "where a = [a b c d e f] and x = [x xy y x y 1]",
+      "sourceLocator": "§2, Eq. 1, p. 477",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true,
+      "note": "Marked as the note's remark; correct, since F is a polynomial in the input coordinates (x, y)."
+    },
+    {
+      "id": "c009",
+      "claim": "The paper gives no geometric (semi-axes, centre, angle) conversion formulas.",
+      "sourceQuote": "where a = [a b c d e f] and x = [x xy y x y 1]",
+      "sourceLocator": "whole paper, pp. 476-480",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true,
+      "note": "Checked: no conversion from a to centre/axes/angle anywhere in the five pages or the Fig. 4 listing. Correct."
+    },
+    {
+      "id": "c038",
+      "claim": "Failure of the generalised eigensolve itself (fewer than 5 independent points, collinear points) is not discussed in the paper.",
+      "sourceQuote": "This system is readily solved by",
+      "sourceLocator": "§3, p. 477",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true,
+      "note": "Checked: no degenerate-configuration discussion. The only degeneracy discussed is footnote 1 (Lagrange method invalid when Ca = 0, which violates the constraint). Correct."
+    },
+    {
+      "id": "c041",
+      "claim": "(note's inference) S = DᵀD squares the condition number of D and C is singular (three zero eigenvalues, Theorem 1 proof)",
+      "sourceQuote": "Since the eigenvalues of C are {-2, -1, 2, 0, 0, 0}, from",
+      "sourceLocator": "proof of Theorem 1, p. 478",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true,
+      "note": "Check: κ(DᵀD) = κ(D)²; eig(C) has three zeros, so C is singular. Locator now correct."
+    },
+    {
+      "id": "c053",
+      "claim": "This is consistent with Eq. 4 under negation of C, which flips the sign of the eigenvalue (note's inference; the paper does not comment on the sign convention).",
+      "sourceQuote": "Sa = lCa",
+      "sourceLocator": "Eq. 7, p. 477; Fig. 4, p. 479",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true,
+      "note": "Check: code C_code = −C. S u = λ′ C_code u ⇔ S u = (−λ′) C u, so the eigenvectors are the same and λ = −λ′. The unique positive λ of Eq. 7 is the unique finite negative λ′ the code selects. With S positive definite and λ′ < 0, uᵀC_code u < 0, i.e. uᵀCu = 4ac − b² > 0: an ellipse. The missing μ only rescales a conic that is scale-free. The paper indeed says nothing about the sign flip. Correct."
+    },
+    {
+      "id": "c069",
+      "claim": "As printed, the second form of Eq. 9 has 1 in the numerator; since u_iᵀSu_i = λ_i u_iᵀCu_i (Eq. 7), the consistent form is sqrt(λ_i / (u_iᵀ S u_i)), which the paper's next sentence (\"the square root exists if λ_i > 0\") relies on (note's derivation).",
+      "sourceQuote": "Therefore, the square root exists if li > 0, so any",
+      "sourceLocator": "§3, Eq. 9 and following paragraph, p. 477 (PDF render)",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true,
+      "note": "Check: premultiplying Eq. 7 by u_iᵀ gives u_iᵀSu_i = λ_i u_iᵀCu_i, so 1/(u_iᵀCu_i) = λ_i/(u_iᵀSu_i). The print has 1 in both numerators. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c042",
+      "claim": "The paper itself reports none, and registers a numerically stable variant (index year 1998; not cited by this paper) only by reference: see paper id `halir1998-ellipse`",
+      "location": "# Numerical sensitivity",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "IEEE TRANSACTIONS ON PATTERN ANALYSIS AND MACHINE INTELLIGENCE, VOL. 21, NO. 5, MAY 1999",
+      "sourceLocator": "running head, p. 476; reference list pp. 480",
+      "sourceId": "fitzgibbon1999-ellipse",
+      "quoteVerified": true,
+      "note": "The id, year 1998, missing cache and missing note are all correct. But the subject of 'registers' is 'The paper itself', so the sentence says the paper references a variant that, as it also says, the paper does not cite. The repo registers it, not the paper.",
+      "proposedFix": "'The paper itself reports none, and registers a numerically stable variant' → 'The paper itself reports none. The repo registers a numerically stable variant'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/fitzgibbon1999-ellipse.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "wave 4: re-check after fixes; c042 then fixed as dictated, not re-read"
+}

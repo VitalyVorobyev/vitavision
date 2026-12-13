@@ -225,6 +225,28 @@ export const searchRecords: SearchRecord[] = [
     "venue": "IEEE TPAMI"
   },
   {
+    "slug": "fitzgibbon-direct-ellipse-fit",
+    "path": "/atlas/fitzgibbon-direct-ellipse-fit",
+    "type": "algorithm",
+    "title": "Direct Least-Squares Ellipse Fitting",
+    "summary": "Fit an ellipse to scattered 2D points by minimising the algebraic distance of a general conic under the quadratic constraint 4ac − b² = 1, which reduces to a generalised eigenproblem Sa = λCa with exactly one positive eigenvalue; its eigenvector is the unique solution and is always an ellipse, in one closed-form step without iteration or initial estimate.",
+    "tags": [
+      "classical",
+      "linear-algebra",
+      "optimization"
+    ],
+    "domain": "geometry",
+    "headings": [
+      "Procedure"
+    ],
+    "authors": [
+      "A. W. Fitzgibbon",
+      "M. Pilu",
+      "R. B. Fisher"
+    ],
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence"
+  },
+  {
     "slug": "dornaika-robot-world-handeye",
     "path": "/atlas/dornaika-robot-world-handeye",
     "type": "algorithm",
@@ -281,6 +303,24 @@ export const searchRecords: SearchRecord[] = [
       "T. Drummond"
     ],
     "venue": "ECCV"
+  },
+  {
+    "slug": "fast-normalized-cross-correlation",
+    "path": "/atlas/fast-normalized-cross-correlation",
+    "type": "algorithm",
+    "title": "Fast Normalized Cross-Correlation",
+    "summary": "Locates a rigid template in a search window by maximising the normalised correlation coefficient, evaluating the numerator by an FFT correlation with the zero-mean template and the per-position denominator from running-sum tables of the image and its square.",
+    "tags": [
+      "classical"
+    ],
+    "domain": "features",
+    "headings": [
+      "Procedure"
+    ],
+    "authors": [
+      "J. P. Lewis"
+    ],
+    "venue": "Vision Interface (expanded version of the 1995 paper)"
   },
   {
     "slug": "loy-fast-radial-symmetry",
@@ -645,6 +685,29 @@ export const searchRecords: SearchRecord[] = [
     "venue": "Artificial Intelligence"
   },
   {
+    "slug": "hough-transform",
+    "path": "/atlas/hough-transform",
+    "type": "algorithm",
+    "title": "Hough Transform for Lines",
+    "summary": "Detect colinear or nearly colinear figure points in a binary picture by mapping each point to a sinusoid in a quantised (θ, ρ) accumulator, using the normal line parameterisation, and reading lines as cells with high counts; cost grows linearly with the number of points, and the same recipe extends to circles and other parametric curves at the price of a higher-dimensional accumulator.",
+    "tags": [
+      "classical",
+      "voting"
+    ],
+    "domain": "features",
+    "headings": [
+      "Procedure",
+      "Cost",
+      "Worked example",
+      "Extension to circles and other curves"
+    ],
+    "authors": [
+      "R. O. Duda",
+      "P. E. Hart"
+    ],
+    "venue": "Communications of the ACM"
+  },
+  {
     "slug": "image-based-visual-servoing",
     "path": "/atlas/image-based-visual-servoing",
     "type": "algorithm",
@@ -922,6 +985,32 @@ export const searchRecords: SearchRecord[] = [
       "G. Bradski"
     ],
     "venue": "ICCV"
+  },
+  {
+    "slug": "trujillo-partial-area-edge",
+    "path": "/atlas/trujillo-partial-area-edge",
+    "type": "algorithm",
+    "title": "Partial-Area Subpixel Edge Location",
+    "summary": "Subpixel edge localisation from an acquisition model rather than a gradient maximum: each pixel value is the area-weighted mix of the two intensities either side of the edge, so three column sums of a 5x3 window, together with two three-pixel corner averages that give the side intensities, determine in closed form the edge position, orientation, curvature and intensity step. Variants handle smoothed images, nearby edges (floating column limits) and high noise (iterative restoration).",
+    "tags": [
+      "subpixel",
+      "classical"
+    ],
+    "domain": "features",
+    "headings": [
+      "First-order model",
+      "Second-order model and curvature",
+      "Choice of window by gradient direction",
+      "Noisy images: smoothing and restoration",
+      "Nearby edges: floating limits"
+    ],
+    "authors": [
+      "A. Trujillo-Pino",
+      "K. Krissian",
+      "M. Alemán-Flores",
+      "D. Santana-Cedrés"
+    ],
+    "venue": "Image and Vision Computing"
   },
   {
     "slug": "photometric-visual-servoing",
@@ -7249,7 +7338,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/authors/A5061476709",
     "type": "author",
     "title": "Carsten Steger",
-    "summary": "3 papers",
+    "summary": "5 papers",
     "tags": [],
     "headings": []
   },
@@ -8905,6 +8994,150 @@ export const searchRecords: SearchRecord[] = [
     "path": "/authors/A5111425451",
     "type": "author",
     "title": "Gerd Hirzinger",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5005713123",
+    "path": "/authors/A5005713123",
+    "type": "author",
+    "title": "Richard O. Duda",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5091275445",
+    "path": "/authors/A5091275445",
+    "type": "author",
+    "title": "Peter E. Hart",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5043343170",
+    "path": "/authors/A5043343170",
+    "type": "author",
+    "title": "I. Kasa",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5103584849",
+    "path": "/authors/A5103584849",
+    "type": "author",
+    "title": "Dana H. Ballard",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5045236189",
+    "path": "/authors/A5045236189",
+    "type": "author",
+    "title": "Ali J. Tabatabai",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5113586886",
+    "path": "/authors/A5113586886",
+    "type": "author",
+    "title": "Owen Robert Mitchell",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5082264407",
+    "path": "/authors/A5082264407",
+    "type": "author",
+    "title": "Frédéric Devernay",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5057936203",
+    "path": "/authors/A5057936203",
+    "type": "author",
+    "title": "John P. Lewis",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5037851453",
+    "path": "/authors/A5037851453",
+    "type": "author",
+    "title": "Radim Halíř",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5018851970",
+    "path": "/authors/A5018851970",
+    "type": "author",
+    "title": "Andrew W Fitzgibbon",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5071725629",
+    "path": "/authors/A5071725629",
+    "type": "author",
+    "title": "Maurizio Pilu",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5020686179",
+    "path": "/authors/A5020686179",
+    "type": "author",
+    "title": "Robert Bob Fisher",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5004567495",
+    "path": "/authors/A5004567495",
+    "type": "author",
+    "title": "Agustín Trujillo",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5054223909",
+    "path": "/authors/A5054223909",
+    "type": "author",
+    "title": "Karl Krissian",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5065928015",
+    "path": "/authors/A5065928015",
+    "type": "author",
+    "title": "Miguel Alemán-Flores",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5001593313",
+    "path": "/authors/A5001593313",
+    "type": "author",
+    "title": "Daniel Santana–Cedrés",
     "summary": "1 paper",
     "tags": [],
     "headings": []
@@ -12379,5 +12612,184 @@ export const searchRecords: SearchRecord[] = [
       "G. Hirzinger"
     ],
     "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)"
+  },
+  {
+    "slug": "paper:duda1972-hough",
+    "path": "/papers/duda1972-hough",
+    "type": "paper",
+    "title": "Use of the Hough transformation to detect lines and curves in pictures",
+    "summary": "Communications of the ACM 1972",
+    "tags": [
+      "hough"
+    ],
+    "headings": [],
+    "authors": [
+      "R. O. Duda",
+      "P. E. Hart"
+    ],
+    "venue": "Communications of the ACM"
+  },
+  {
+    "slug": "paper:kasa1976-circle-fit",
+    "path": "/papers/kasa1976-circle-fit",
+    "type": "paper",
+    "title": "A circle fitting procedure and its error analysis",
+    "summary": "IEEE Transactions on Instrumentation and Measurement 1976",
+    "tags": [
+      "circle",
+      "fit"
+    ],
+    "headings": [],
+    "authors": [
+      "I. Kasa"
+    ],
+    "venue": "IEEE Transactions on Instrumentation and Measurement"
+  },
+  {
+    "slug": "paper:ballard1981-generalized-hough",
+    "path": "/papers/ballard1981-generalized-hough",
+    "type": "paper",
+    "title": "Generalizing the Hough transform to detect arbitrary shapes",
+    "summary": "Pattern Recognition 1981",
+    "tags": [
+      "generalized",
+      "hough"
+    ],
+    "headings": [],
+    "authors": [
+      "D. H. Ballard"
+    ],
+    "venue": "Pattern Recognition"
+  },
+  {
+    "slug": "paper:tabatabai1984-subpixel-edge",
+    "path": "/papers/tabatabai1984-subpixel-edge",
+    "type": "paper",
+    "title": "Edge location to subpixel values in digital imagery",
+    "summary": "IEEE Transactions on Pattern Analysis and Machine Intelligence 1984",
+    "tags": [
+      "subpixel",
+      "edge"
+    ],
+    "headings": [],
+    "authors": [
+      "A. J. Tabatabai",
+      "O. R. Mitchell"
+    ],
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence"
+  },
+  {
+    "slug": "paper:devernay1995-subpixel-nms",
+    "path": "/papers/devernay1995-subpixel-nms",
+    "type": "paper",
+    "title": "A non-maxima suppression method for edge detection with sub-pixel accuracy",
+    "summary": "INRIA Research Report RR-2724 1995",
+    "tags": [
+      "subpixel",
+      "nms"
+    ],
+    "headings": [],
+    "authors": [
+      "F. Devernay"
+    ],
+    "venue": "INRIA Research Report RR-2724"
+  },
+  {
+    "slug": "paper:lewis1995-fast-ncc",
+    "path": "/papers/lewis1995-fast-ncc",
+    "type": "paper",
+    "title": "Fast normalized cross-correlation",
+    "summary": "Vision Interface (expanded version of the 1995 paper) 1995",
+    "tags": [
+      "fast",
+      "ncc"
+    ],
+    "headings": [],
+    "authors": [
+      "J. P. Lewis"
+    ],
+    "venue": "Vision Interface (expanded version of the 1995 paper)"
+  },
+  {
+    "slug": "paper:steger1998-curvilinear",
+    "path": "/papers/steger1998-curvilinear",
+    "type": "paper",
+    "title": "An unbiased detector of curvilinear structures",
+    "summary": "IEEE Transactions on Pattern Analysis and Machine Intelligence 1998",
+    "tags": [
+      "curvilinear"
+    ],
+    "headings": [],
+    "authors": [
+      "C. Steger"
+    ],
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence"
+  },
+  {
+    "slug": "paper:halir1998-ellipse",
+    "path": "/papers/halir1998-ellipse",
+    "type": "paper",
+    "title": "Numerically stable direct least squares fitting of ellipses",
+    "summary": "Winter School of Computer Graphics (WSCG) 1998",
+    "tags": [
+      "ellipse"
+    ],
+    "headings": [],
+    "authors": [
+      "R. Halíř",
+      "J. Flusser"
+    ],
+    "venue": "Winter School of Computer Graphics (WSCG)"
+  },
+  {
+    "slug": "paper:fitzgibbon1999-ellipse",
+    "path": "/papers/fitzgibbon1999-ellipse",
+    "type": "paper",
+    "title": "Direct least square fitting of ellipses",
+    "summary": "IEEE Transactions on Pattern Analysis and Machine Intelligence 1999",
+    "tags": [
+      "ellipse"
+    ],
+    "headings": [],
+    "authors": [
+      "A. W. Fitzgibbon",
+      "M. Pilu",
+      "R. B. Fisher"
+    ],
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence"
+  },
+  {
+    "slug": "paper:steger2001-similarity",
+    "path": "/papers/steger2001-similarity",
+    "type": "paper",
+    "title": "Similarity measures for occlusion, clutter, and illumination invariant object recognition",
+    "summary": "Pattern Recognition (DAGM 2001), Lecture Notes in Computer Science 2191 2001",
+    "tags": [
+      "similarity"
+    ],
+    "headings": [],
+    "authors": [
+      "C. Steger"
+    ],
+    "venue": "Pattern Recognition (DAGM 2001), Lecture Notes in Computer Science 2191"
+  },
+  {
+    "slug": "paper:trujillo2013-partial-area",
+    "path": "/papers/trujillo2013-partial-area",
+    "type": "paper",
+    "title": "Accurate subpixel edge location based on partial area effect",
+    "summary": "Image and Vision Computing 2013",
+    "tags": [
+      "partial",
+      "area"
+    ],
+    "headings": [],
+    "authors": [
+      "A. Trujillo-Pino",
+      "K. Krissian",
+      "M. Alemán-Flores",
+      "D. Santana-Cedrés"
+    ],
+    "venue": "Image and Vision Computing"
   }
 ];

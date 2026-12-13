@@ -523,6 +523,33 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     }
   },
   {
+    "slug": "fitzgibbon-direct-ellipse-fit",
+    "frontmatter": {
+      "title": "Direct Least-Squares Ellipse Fitting",
+      "summary": "Fit an ellipse to scattered 2D points by minimising the algebraic distance of a general conic under the quadratic constraint 4ac − b² = 1, which reduces to a generalised eigenproblem Sa = λCa with exactly one positive eigenvalue; its eigenvector is the unique solution and is always an ellipse, in one closed-form step without iteration or initial estimate.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 8,
+      "access": "public",
+      "prerequisites": [
+        "svd-null-space"
+      ],
+      "failureModes": [],
+      "tags": [
+        "classical",
+        "linear-algebra",
+        "optimization"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "fitzgibbon1999-ellipse",
+        "notes": "Conic a·x = 0 with x = [x² xy y² x y 1]ᵀ (Eq. 1); algebraic distance Σ F(x_i)² (Eq. 2).\nConstraint 4ac − b² = 1 as aᵀCa = 1, C(1,3) = C(3,1) = 2, C(2,2) = −1 (Eq. 4).\nProblem min ‖Da‖² s.t. aᵀCa = 1 (Eq. 5); Lagrange system (Eq. 6); Sa = λCa (Eq. 7)\nwith S = DᵀD and aᵀCa = 1 (Eq. 8). Eigenvalues of C are {−2, −1, 2, 0, 0, 0}.\nLemma 1 / Theorem 1: exactly one positive generalised eigenvalue; its eigenvector is the\nunique elliptical solution. Scale μ_i = sqrt(λ_i / (u_iᵀ S u_i)) = sqrt(1 / (u_iᵀ C u_i)),\nderived from u_iᵀ S u_i = λ_i u_iᵀ C u_i (Eq. 7).\nExperiments (§4): semi-axes 1 and 0.5 rotated 40°, 100 runs, 90th percentile of centre error;\nFig. 1b noise σ = 7% of data spread; arcs 3% to 20% of data spread; Fig. 3 σ = 0.10, five runs.\n"
+      },
+      "date": "2026-12-13",
+      "year": 1999
+    }
+  },
+  {
     "slug": "dornaika-robot-world-handeye",
     "frontmatter": {
       "title": "Dornaika-Horaud Simultaneous Robot-World and Hand-Eye Calibration",
@@ -621,6 +648,37 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-04-15",
       "year": 2006
+    }
+  },
+  {
+    "slug": "fast-normalized-cross-correlation",
+    "frontmatter": {
+      "title": "Fast Normalized Cross-Correlation",
+      "summary": "Locates a rigid template in a search window by maximising the normalised correlation coefficient, evaluating the numerator by an FFT correlation with the zero-mean template and the per-position denominator from running-sum tables of the image and its square.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 9,
+      "access": "public",
+      "prerequisites": [
+        "convolution",
+        "integral-image"
+      ],
+      "failureModes": [],
+      "tags": [
+        "classical"
+      ],
+      "domain": "features",
+      "sources": {
+        "primary": "lewis1995-fast-ncc",
+        "references": [
+          "crow1984-summed-area",
+          "lucas1981-lucas-kanade",
+          "shi-tomasi1994-features"
+        ],
+        "notes": "Edition: the cited document is the author's expanded version of the Vision Interface 1995\nconference paper \"Fast Template Matching\" (pp. 120-123); the expansion is titled\n\"Fast Normalized Cross-Correlation\". Locators are to the expansion's sections and equations.\nCorrelation coefficient (Eq. 2); numerator as FFT correlation with the zero-mean template\n(Eqs. 3-4); running sums s, s2 and the four-corner energy e_f (Sec. 5); operation counts\n(Secs. 4, 5); timings (Sec. 6, Tables 1-2).\n"
+      },
+      "date": "2026-12-13",
+      "year": 1995
     }
   },
   {
@@ -1321,6 +1379,35 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     }
   },
   {
+    "slug": "hough-transform",
+    "frontmatter": {
+      "title": "Hough Transform for Lines",
+      "summary": "Detect colinear or nearly colinear figure points in a binary picture by mapping each point to a sinusoid in a quantised (θ, ρ) accumulator, using the normal line parameterisation, and reading lines as cells with high counts; cost grows linearly with the number of points, and the same recipe extends to circles and other parametric curves at the price of a higher-dimensional accumulator.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 9,
+      "access": "public",
+      "prerequisites": [
+        "non-maximum-suppression"
+      ],
+      "failureModes": [],
+      "tags": [
+        "classical",
+        "voting"
+      ],
+      "domain": "features",
+      "tasks": [
+        "feature-detection"
+      ],
+      "sources": {
+        "primary": "duda1972-hough",
+        "notes": "Normal form x cosθ + y sinθ = ρ (§2); point-to-curve map ρ = x_i cosθ + y_i sinθ (Eq. 1);\nθ in [0, π) with d1 values, ρ in [-R, R] with d2 cells, R the retina size (§3).\nCost: n·d1 evaluations of ρ, linear in n, versus n(n-1)/2 pairs (§3); the saving needs\nn large compared with d1 and inexact line determination (§3, §5).\nExample (§4, Table I): 120 x 120 picture, d1 = 9 (20-degree steps), d2 = 86, threshold 35,\nnine local maxima, largest 77 at (0°, -5); two box lines missed; threshold 24 admits a false line.\nCircles (§5): (x-a)² + (y-b)² = c², cone in (a, b, c) space.\n"
+      },
+      "date": "2026-12-13",
+      "year": 1972
+    }
+  },
+  {
     "slug": "image-based-visual-servoing",
     "frontmatter": {
       "title": "Image-Based Visual Servoing",
@@ -1856,6 +1943,33 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-05-09",
       "year": 2011
+    }
+  },
+  {
+    "slug": "trujillo-partial-area-edge",
+    "frontmatter": {
+      "title": "Partial-Area Subpixel Edge Location",
+      "summary": "Subpixel edge localisation from an acquisition model rather than a gradient maximum: each pixel value is the area-weighted mix of the two intensities either side of the edge, so three column sums of a 5x3 window, together with two three-pixel corner averages that give the side intensities, determine in closed form the edge position, orientation, curvature and intensity step. Variants handle smoothed images, nearby edges (floating column limits) and high noise (iterative restoration).",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 17,
+      "access": "public",
+      "prerequisites": [
+        "image-gradient",
+        "convolution"
+      ],
+      "failureModes": [],
+      "tags": [
+        "subpixel",
+        "classical"
+      ],
+      "domain": "features",
+      "sources": {
+        "primary": "trujillo2013-partial-area",
+        "notes": "Partial-area hypothesis $F_{ij} = (A S_A + B S_B)/h^2$ (§2); first-order\nwindow solution (Eq. 2-6), second-order with curvature (Eq. 7-9),\noctant handling (Eq. 10-12), smoothed variant (Eq. 13-15), floating\nlimits for nearby edges (Eq. 16-20), iterative restoration (§6).\nDrafted from the research note, which was made from the authors'\naccepted manuscript (not the typeset journal article); equation and\ntable numbers are those of the manuscript. Accuracy figures are the\nauthors' own; competitors were not re-run, each comparison reproduces\nthe competitor's published experiment.\n"
+      },
+      "date": "2026-12-13",
+      "year": 2013
     }
   },
   {

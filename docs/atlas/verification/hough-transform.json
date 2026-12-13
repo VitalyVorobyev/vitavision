@@ -1,0 +1,380 @@
+{
+  "slug": "hough-transform",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "b8958e3fd9102ee594f08aae08fa9fc6924f8381f08cf4153629472aff3c62f7",
+  "sources": [
+    {
+      "id": "duda1972-hough",
+      "cacheFile": "docs/papers/.cache/duda1972-hough.txt",
+      "cacheHash": "537dcb2f80ca1af3eaf6c9433c8b5e9c6d8672e5b134520c422f21a5b48c7656",
+      "reason": "text-garbled: Scanned CACM article; .txt interleaves columns, renders θ/ρ as 0/p/o and drops superscripts; Table I values (incl. circled 77) are garbled. All equations, Fig. 3 captions and Table I were read on PDF pages 2-5 (Table I at 600 dpi). Edition matches the index (CACM 15(1):11-15, 1972)."
+    },
+    {
+      "id": "duda1972-hough",
+      "cacheFile": "docs/papers/.cache/duda1972-hough.pdf",
+      "cacheHash": "d41d69f72460e4eaa6b58fb066ac644366145297b9ece3f6248ffd0ceb87eee2",
+      "reason": "text-garbled: Scanned CACM article; .txt interleaves columns, renders θ/ρ as 0/p/o and drops superscripts; Table I values (incl. circled 77) are garbled. All equations, Fig. 3 captions and Table I were read on PDF pages 2-5 (Table I at 600 dpi). Edition matches the index (CACM 15(1):11-15, 1972)."
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 35,
+    "derived": 5,
+    "mismatch": 1,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Detect colinear or nearly colinear figure points in a binary picture ... cost grows linearly with the number of points, and the same recipe extends to circles and other parametric curves at the price of a higher-dimensional accumulator.",
+      "sourceQuote": "computation required grows linearly with the number",
+      "sourceLocator": "§3, p.13",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Normal form x cosθ + y sinθ = ρ (§2); point-to-curve map ρ = x_i cosθ + y_i sinθ (Eq. 1)",
+      "sourceQuote": "parameterization specifies a straight line by the angle 0",
+      "sourceLocator": "§2, p.12 (equation and Eq. (1) confirmed on the PDF page: 'x cos θ + y sin θ = ρ' and 'ρ = x_i cos θ + y_i sin θ. (1)')",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Both parameters are bounded: θ ∈ [0, π) and ρ ∈ [-R, R] ... where R is the size of the picture (\"retina\").",
+      "sourceQuote": "where R is the size of the retina, since points outside",
+      "sourceLocator": "§3, p.13 ('confined to the region 0 ≤ θ < π, −R ≤ ρ ≤ R' on the PDF)",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Slope-intercept parameters are unbounded, and near-vertical lines have arbitrarily large slope and intercept, so the whole unbounded parameter plane must be considered (or the problem solved twice with the axes interchanged) and the result depends on the choice of axes. The normal form removes both problems.",
+      "sourceQuote": "the entire two-dimensional parameter plane must be",
+      "sourceLocator": "§5, p.14",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "A figure point (x_i, y_i) maps to the sinusoid (Eq. 1) ... in the θ-ρ plane, the set of all lines through that point.",
+      "sourceQuote": "Property 1. A point in the picture plane corresponds",
+      "sourceLocator": "§2 Property 1, p.12; 'all the lines in the plane passing through (x_i, y_i)' §3 p.13",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Curves from colinear points meet in one point (θ0, ρ0), the parameters of their common line.",
+      "sourceQuote": "This point in the 0-p plane, say (00, o0), defines the",
+      "sourceLocator": "§2, p.12 (Property 3)",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Each point of the θ-ρ plane is a line of the picture plane, and each figure point is a sinusoid in the θ-ρ plane. Two further properties follow. ... Dually, the points on the curve ρ = x0 cosθ + y0 sinθ map to lines through (x0, y0).",
+      "sourceQuote": "A dual property of the point-to-curve transforma-",
+      "sourceLocator": "§2, p.12 (Properties 1, 2 and 4)",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Quantising the plane into accumulator cells follows Hough's basic proposal.",
+      "sourceQuote": "siderably. Following Hough's basic proposal, we specify",
+      "sourceLocator": "§3, p.13",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Each figure point increments the cell containing (θ_j, ρ_ij) ... for every j = 1, ..., d1. The count A(j, k) is the number of figure points whose curve passes through cell (j, k).",
+      "sourceQuote": "by incrementing the count in each cell along the curve.",
+      "sourceLocator": "§3, p.13",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Fixing θ_j, the counts A(j, ·) form a histogram of the projections x_i cosθ_j + y_i sinθ_j of the figure points onto the direction θ_j",
+      "sourceQuote": "in the O-p accumulator array is just a histogram for",
+      "sourceLocator": "§3, p.13 (Fig. 2)",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Output: quantised line parameters (θ, ρ) together with the number of figure points supporting each.",
+      "sourceQuote": "the count in a given cell (0i, pi) is k, then precisely k",
+      "sourceLocator": "§3, p.13",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "typically the black pixels of a binary picture",
+      "sourceQuote": "crete, black figure points lying on a white background.",
+      "sourceLocator": "§1, p.11",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Select the cells with A(j, k) ≥ T that are local maxima of A.",
+      "sourceQuote": "The nine circled entries correspond to locally maximum",
+      "sourceLocator": "§4, p.13",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "The threshold T is set from the minimum size of a significant group; when that size is known, all such groups can be detected, subject to the quantisation limits below.",
+      "sourceQuote": "mum size of a significant group is known, all such groups",
+      "sourceLocator": "§4, p.14",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Selecting local maxima in step 3 is the peak-finding step; it applies the idea behind [non-maximum suppression](/atlas/non-maximum-suppression) to the accumulator: a cell is kept only if no neighbouring cell has a higher count. The paper does not specify the neighbourhood.",
+      "sourceQuote": "The nine circled entries correspond to locally maximum",
+      "sourceLocator": "§4, p.13",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Step 2 evaluates ρ n d1 times, and inspecting the accumulator touches d1 d2 cells, so the computation grows linearly with the number of figure points n.",
+      "sourceQuote": "this computation nd~ times.",
+      "sourceLocator": "§3, p.13 ('nd_1 times', 'the d_1d_2 cells of the two-dimensional accumulator are inspected' on the PDF)",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Testing all lines through pairs of points examines n(n-1)/2 pairs and grows quadratically.",
+      "sourceQuote": "computation required grows quadratically with the num-",
+      "sourceLocator": "§3, p.13; n(n-1)/2 pairs §3; 'approximately proportional to n²' §1",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "The paper explains the saving with the dual property: adding the curve of a point records the d1 quantised lines through it, and because θ is quantised these are all the lines through that point; an exhaustive method instead considers the n - 1 lines joining the point to every other figure point. The saving holds because the line parameters are determined only to within a cell and when n is large compared with d1; performing the transformation analytically, with exact intersections of curves, gives no saving.",
+      "sourceQuote": "siders only the set of all d~ lines through that point,",
+      "sourceLocator": "§3, p.13",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "The example picture is 120 × 120 and is obtained from a television image of a box by a differencing operation that marks significant intensity changes.",
+      "sourceQuote": "120 X 120 picture contains many nearly colinear figure",
+      "sourceLocator": "§4, p.13; Fig. 3",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "The accumulator uses d1 = 9 angle values (a 20° step, chosen to keep the array small) and d2 = 86 two-element ρ cells.",
+      "sourceQuote": "0 and, quantizing p into d2 = 86 two-element cells, we",
+      "sourceLocator": "§4, p.13; 'Sampling θ at d_1 = 9 twenty-degree increments'; 'The 20° angular quantization interval was chosen to keep the accumulator array small'",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "With threshold 35, nine local maxima are found; the largest entry is 77 at (0°, -5).",
+      "sourceQuote": "is large. The largest entry in Table I occurs at (0 °, - 5 )",
+      "sourceLocator": "§4, p.13; Table I, p.15 (read at 600 dpi)",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Two significant lines on top of the box are missed: one because it contains very few points, the other because it falls between the angle samples at 80° and 100°.",
+      "sourceQuote": "because it fell between the lines at 0 = 80 ° and 0 = 100 °.",
+      "sourceLocator": "§4, p.13",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Lowering the threshold from 35 to 24, the value needed for the top left-hand edge of the box, would also admit a false line.",
+      "sourceQuote": "to detect the top left-hand edge of the box.",
+      "sourceLocator": "§4, p.14 ('a false line would be detected if the threshold were reduced from 35 to 24, the value needed')",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "With threshold 35, nine local maxima are found; the largest entry is 77 at (0°, -5), the middle vertical edge of the box. Every one of the nine groups corresponds to a physically meaningful line. The example and the paper's remarks on it show three limitations: ... In general (not in this example), because the grouping ignores contiguity, a best-fit line can be distorted ... and meaningless colinear groups can be detected.",
+      "sourceQuote": "happens that every group corresponds to some phys-",
+      "sourceLocator": "§4, p.13-14",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "A step smaller than 20° is required in practice.",
+      "sourceQuote": "smaller quantization interval would have to be used in",
+      "sourceLocator": "§4, p.13",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "For circles (x - a)² + (y - b)² = c², a figure point (x_i, y_i) maps to the surface (x_i - a)² + (y_i - b)² = c², a right circular cone in (a, b, c) space, and the accumulator is three-dimensional.",
+      "sourceQuote": "formed into a right circular cone in a three-dimensional",
+      "sourceLocator": "§5, p.15 (equations confirmed on the PDF)",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "For any curve family with a convenient parameterisation, each figure point maps to the locus of parameter values of curves through that point, and the accumulator is built over the full parameter space.",
+      "sourceQuote": "implementation requires quantization of the entire pa-",
+      "sourceLocator": "§5, p.15",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Bounded parameters are preferable but not essential. The quantisation covers the whole parameter space, so the computation grows exponentially with the number of parameters.",
+      "sourceQuote": "rameter space and the computation grown exponentially",
+      "sourceLocator": "§5, p.15",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Quantisation trade-off: finer θ and ρ cells give better resolution but increase computation time and expose the problem of clustering entries from nearly colinear points; coarse cells make a line fall between samples and be missed.",
+      "sourceQuote": "computation time and exposes the problem of clustering",
+      "sourceLocator": "§4, p.13",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Threshold trade-off: a threshold low enough to detect weak true lines can admit false lines, and a line with few points can be missed even when the angle sampling is adequate.",
+      "sourceQuote": "one, because it contained very few points, and the other,",
+      "sourceLocator": "§4, p.13-14",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Restricted searches: testing for points on a line through (x0, y0) needs only the curve ρ = x0 cosθ + y0 sinθ; testing for lines of direction θ0 needs only the vicinity of θ = θ0.",
+      "sourceQuote": "restricted to the region of the 0-p plane near this curve.",
+      "sourceLocator": "§5, p.14",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Rust: theta_j = π j / d1 for j in 0..d1 (\"theta_j in [0, pi)\"); rho = x*c + y*s (\"Eq. 1\"); votes into d1 x d2 grid over [-r, r]; keep cells with v >= t that are 3 x 3 local maxima.",
+      "sourceQuote": "of 0 uniformly spaced in the interval [0, 7r). Suppose",
+      "sourceLocator": "§3, p.13",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "let k = ((rho + r) / (2.0 * r) * d2 as f32).floor() as isize; if (0..d2 as isize).contains(&k) { ... }",
+      "sourceQuote": "confined to the region 0 _< 0 < 7r, - R _< p _< R,",
+      "sourceLocator": "§3, p.13",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "prerequisites: [non-maximum-suppression]",
+      "sourceQuote": "The nine circled entries correspond to locally maximum",
+      "sourceLocator": "§4, p.13",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Hough's original method used slope-intercept parameters; the normal parameterisation is the change this paper proposes.",
+      "sourceQuote": "in the picture plane. Hough chose to use the familiar",
+      "sourceLocator": "§1, p.11 ('In this note we suggest an alternative parameteri-zation that eliminates this problem')",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c031",
+      "claim": "Scope: the transform finds colinear points without regard to contiguity, takes the figure points as given from an upstream operation, and gives no sub-cell refinement of (θ, ρ).",
+      "sourceQuote": "figure points lie (to within quantization error) along the",
+      "sourceLocator": "§3, p.13; contiguity §4 p.14",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true,
+      "note": "Contiguity is stated directly. 'Upstream operation' follows from §4 (figure points produced by a differencing operation) and the closing view of the transform as 'a conceptually simple step in scene analysis'. 'No sub-cell refinement' is a correct reading: the paper gives parameters only to within the quantisation error and describes no refinement."
+    },
+    {
+      "id": "c033",
+      "claim": "Complexity: O(n d1) votes plus an inspection of d1 d2 cells ... Memory is d1 d2 cells.",
+      "sourceQuote": "this computation nd~ times.",
+      "sourceLocator": "§3, p.13",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true,
+      "note": "Memory = d1 × d2 accumulators follows from the two-dimensional array of d1 × d2 cells. Correct."
+    },
+    {
+      "id": "c037",
+      "claim": "The ρ cell index and the 3 × 3 local-maximum window are implementation conventions; the procedure fixes only the grid, the threshold and the vote of Eq. 1.",
+      "sourceQuote": "values that exceed the arbitrary threshold of 35.",
+      "sourceLocator": "§4, p.13; Table I p.15",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true,
+      "note": "The paper does not state a neighbourhood or a cell-index rule (its own Table I labels a cell by its lower edge, ρ0 to ρ0 + 2, whereas the code reports the cell centre). Correctly declared as conventions. Check against Table I: a 3 × 3 window with T = 35 selects exactly the nine circled entries (c021)."
+    },
+    {
+      "id": "c040",
+      "claim": "where R is the size of the picture (\"retina\"), at least the largest distance from the origin to a picture point (in the example the origin is at the centre of the 120 × 120 picture and ρ runs from -85 to 85).",
+      "sourceQuote": "this rectangle correspond to lines in the picture plane",
+      "sourceLocator": "§3, p.13 ('... that do not cross the retina'); Table I, p.15",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true,
+      "note": "The bound follows from the paper's justification that points outside [-R, R] are lines that do not cross the retina. The example's origin is not stated in the text; it is inferred from Table I, whose ρ rows run 85 ... -85 (cells of 2) for a 120 × 120 picture: a centred origin gives |ρ| ≤ 60√2 ≈ 84.9, while a corner origin would need ρ from about -120 to 170. Inference correct."
+    },
+    {
+      "id": "c041",
+      "claim": "/// ... rho in [-r, r], where r must bound |rho| (e.g. half the diagonal with the origin at the picture centre); votes outside are dropped.",
+      "sourceQuote": "where R is the size of the retina, since points outside",
+      "sourceLocator": "§3, p.13",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true,
+      "note": "Ran the snippet: corner-origin case (39 points on θ = 45°, ρ = 150 inside a 120 × 120 picture) with r = 120 violates the documented precondition and gives 0 detections, as the comment warns; with r = 170 (≥ 120√2) the line is found at (45°, ρ = 151, 39 votes), plus two weaker side lobes (41° and 49°, 25 votes) at the low threshold t = 20. Comment accurate."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c036",
+      "claim": "The window does not wrap the θ axis, although (θ, ρ) near π and (0, -ρ) are the same line, so a near-vertical line can be reported twice.  [code: is_max = (j.saturating_sub(1)..=(j + 1).min(d1 - 1)).all(... acc[jj * d2 + kk] <= v)]",
+      "location": "Implementation, code local-maximum window and the note after the code",
+      "verdict": "mismatch",
+      "category": "code",
+      "sourceQuote": "every line in the x - y plane corresponds to a unique point",
+      "sourceLocator": "§2, p.12",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true,
+      "note": "Ran the snippet as it stands (centred origin, r = 86, d1 = 180, d2 = 86, t = 60). Line θ = 179.6°, ρ = 20: 6 detections (θ = 0° and 1° at ρ = -21 and -19, n = 60 each; θ = 178° and 179° at ρ = 19, n = 61). An exactly vertical line x = 20 (θ = 0): 2 detections ((0°, 21) n = 119 and a spurious (179°, -19) n = 60). So one line is reported up to six times: the missing θ wrap gives the duplicate across 0/π, and the '<= v' test reports every cell of a tied plateau. The note's 'reported twice' understates this, and the paper gives one parameter pair per line ('every line ... corresponds to a unique point in the θ-ρ plane'; one circled cell per line in Table I). A wrap-aware window with scan-order tie-breaking was tested: both cases give exactly 1 detection ((178°, 19) n = 61; (0°, 21) n = 119), the centred θ = 40° test is unchanged (1 detection), and the ρ < -r case is unaffected.",
+      "proposedFix": "Code, replace the three lines\n            let is_max = (j.saturating_sub(1)..=(j + 1).min(d1 - 1)).all(|jj| {\n                (k.saturating_sub(1)..=(k + 1).min(d2 - 1)).all(|kk| acc[jj * d2 + kk] <= v)\n            });\nwith\n            // 3 x 3 window; theta wraps at pi, where cell k pairs with d2 - 1 - k (rho -> -rho);\n            // ties go to the first cell in scan order, so each peak is reported once\n            let is_max = [(j + d1 - 1) % d1, j, (j + 1) % d1].iter().enumerate().all(|(dj, &jj)| {\n                let wrap = (dj == 0 && j == 0) || (dj == 2 && j == d1 - 1);\n                (k.saturating_sub(1)..=(k + 1).min(d2 - 1)).all(|kk| {\n                    let i = jj * d2 + if wrap { d2 - 1 - kk } else { kk };\n                    acc[i] < v || (acc[i] == v && i >= j * d2 + k)\n                })\n            });\nand replace the note sentence 'The window does not wrap the $\\theta$ axis, although $(\\theta, \\rho)$ near $\\pi$ and $(0, -\\rho)$ are the same line, so a near-vertical line can be reported twice.' with 'The window wraps the $\\theta$ axis, since $(\\theta, \\rho)$ near $\\pi$ and $(0, -\\rho)$ are the same line, and breaks ties in scan order, so each peak is reported once ($d_1 \\geq 2$).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/hough-transform.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "wave 4: re-check after fixes; c036 (peak test) then replaced with the verifier's tested block, compiled and run by the fixer (one detection for a near-vertical line), not re-read"
+}

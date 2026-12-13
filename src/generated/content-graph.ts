@@ -184,6 +184,14 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/fischler-bolles-ransac",
       "draft": false
     },
+    "fpfh-sac-ia": {
+      "slug": "fpfh-sac-ia",
+      "type": "algorithm",
+      "title": "FPFH and SAC-IA: Fast Point Feature Histograms for 3D Registration",
+      "summary": "Coarse rigid alignment of two overlapping 3D point clouds: describe each point by a histogram of three Darboux-frame angles over its neighbourhood, computed in O(nk) through a simplified, re-weighted form (FPFH), then search for the rigid transform by sample consensus over descriptor-similar correspondences (SAC-IA), scored with a Huber penalty.",
+      "path": "/atlas/fpfh-sac-ia",
+      "draft": false
+    },
     "fusiello-compact-rectification": {
       "slug": "fusiello-compact-rectification",
       "type": "algorithm",
@@ -320,6 +328,14 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/image-based-visual-servoing",
       "draft": false
     },
+    "icp-registration": {
+      "slug": "icp-registration",
+      "type": "algorithm",
+      "title": "Iterative Closest Point (ICP) Registration",
+      "summary": "Register a 3-D data shape to a model shape by alternating closest-point matching with a closed-form least-squares rigid motion (unit-quaternion eigenproblem), with a monotone-convergence guarantee to a local minimum, a line-search acceleration, and global matching by multiple initial rotations.",
+      "path": "/atlas/icp-registration",
+      "draft": false
+    },
     "klt-tracker": {
       "slug": "klt-tracker",
       "type": "algorithm",
@@ -446,6 +462,14 @@ export const contentGraph: ContentGraph = {
       "title": "Photometric Visual Servoing",
       "summary": "Drives a 6-DOF camera to a stored desired image by using the luminance of every pixel as the visual feature vector, with an analytic image interaction matrix and a modified Levenberg-Marquardt control law.",
       "path": "/atlas/photometric-visual-servoing",
+      "draft": false
+    },
+    "point-pair-feature-matching": {
+      "slug": "point-pair-feature-matching",
+      "type": "algorithm",
+      "title": "Point Pair Feature Matching",
+      "summary": "Recover the rigid pose of a known free-form 3D model in a point cloud without a pose prior: store a four-component feature of every model point pair in a hash table, then let scene point pairs vote for a model reference point and a rotation angle about its normal.",
+      "path": "/atlas/point-pair-feature-matching",
       "draft": false
     },
     "pollefeys-polar-rectification": {
@@ -662,6 +686,14 @@ export const contentGraph: ContentGraph = {
       "title": "DeiT",
       "summary": "Data-efficient image transformers: ViT's architecture unchanged, made ImageNet-1k-competitive by a heavy augmentation/regularization recipe and distillation through attention — a dedicated distillation token supervised by a convnet teacher's hard decisions.",
       "path": "/atlas/deit",
+      "draft": false
+    },
+    "densefusion": {
+      "slug": "densefusion",
+      "type": "model",
+      "title": "DenseFusion",
+      "summary": "RGB-D 6D pose estimator for known objects: per-pixel colour and point-cloud embeddings are fused with a global feature, each fused pixel regresses a pose and a confidence, and a learned residual network refines the highest-confidence pose without ICP.",
+      "path": "/atlas/densefusion",
       "draft": false
     },
     "depth-anything": {
@@ -918,6 +950,22 @@ export const contentGraph: ContentGraph = {
       "title": "PointRend",
       "summary": "Treats mask prediction as rendering: starts from a coarse mask and refines it by predicting labels only at adaptively selected uncertain points with a small point-wise MLP over fine-grained and coarse features, giving sharp boundaries at a fraction of dense-upsampling cost.",
       "path": "/atlas/pointrend",
+      "draft": false
+    },
+    "posecnn": {
+      "slug": "posecnn",
+      "type": "model",
+      "title": "PoseCNN",
+      "summary": "Single-image 6D object pose network that decouples translation from rotation: a Hough voting layer on per-pixel centre directions and depths gives the 2D centre and Tz, and a quaternion branch trained with ShapeMatch-Loss handles symmetric objects; 53.7 / 75.9 ADD / ADD-S AUC on YCB-Video from colour alone.",
+      "path": "/atlas/posecnn",
+      "draft": false
+    },
+    "pvnet": {
+      "slug": "pvnet",
+      "type": "model",
+      "title": "PVNet",
+      "summary": "Single-RGB-image 6DoF pose network for known rigid objects: a fully convolutional net predicts per-pixel unit vectors to object keypoints, weighted voting yields a mean and covariance per keypoint, and an uncertainty-driven PnP recovers the pose.",
+      "path": "/atlas/pvnet",
       "draft": false
     },
     "raft": {
@@ -1581,7 +1629,14 @@ export const contentGraph: ContentGraph = {
         "ransac"
       ],
       "failureModes": [],
-      "relations": []
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "pvnet",
+          "confidence": "medium",
+          "caution": "EPnP only initialises PVNet's PnP from the four lowest-trace keypoints; the final pose is LM on the Mahalanobis objective."
+        }
+      ]
     },
     "fast-corner-detector": {
       "prerequisites": [
@@ -1666,6 +1721,14 @@ export const contentGraph: ContentGraph = {
           "confidence": "high"
         }
       ]
+    },
+    "fpfh-sac-ia": {
+      "prerequisites": [
+        "feature-descriptors",
+        "ransac"
+      ],
+      "failureModes": [],
+      "relations": []
     },
     "fusiello-compact-rectification": {
       "prerequisites": [
@@ -1975,6 +2038,11 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "icp-registration": {
+      "prerequisites": [],
+      "failureModes": [],
+      "relations": []
+    },
     "klt-tracker": {
       "prerequisites": [
         "image-gradient",
@@ -2246,6 +2314,11 @@ export const contentGraph: ContentGraph = {
         "image-gradient",
         "optical-flow"
       ],
+      "failureModes": [],
+      "relations": []
+    },
+    "point-pair-feature-matching": {
+      "prerequisites": [],
       "failureModes": [],
       "relations": []
     },
@@ -2900,6 +2973,21 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "densefusion": {
+      "prerequisites": [
+        "pose-estimation"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "posecnn",
+          "confidence": "medium",
+          "caution": "PoseCNN estimates pose from colour alone and uses depth only for ICP refinement; DenseFusion requires RGB-D input.",
+          "mirrored": true
+        }
+      ]
+    },
     "depth-anything": {
       "prerequisites": [
         "monocular-depth-estimation",
@@ -3219,6 +3307,12 @@ export const contentGraph: ContentGraph = {
       "prerequisites": [],
       "failureModes": [],
       "relations": [
+        {
+          "type": "feeds_into",
+          "target": "posecnn",
+          "confidence": "medium",
+          "caution": "PoseCNN's labelling branch is inspired by FCN and its centre-regression branch reuses that design; Hough voting and the rotation branch are its own."
+        },
         {
           "type": "extended_by",
           "target": "unet-segmentation",
@@ -3724,6 +3818,44 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "posecnn": {
+      "prerequisites": [
+        "pose-estimation",
+        "pinhole-camera-model"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "densefusion",
+          "confidence": "medium",
+          "caution": "PoseCNN estimates pose from colour alone and uses depth only for ICP refinement; DenseFusion requires RGB-D input."
+        },
+        {
+          "type": "compared_with",
+          "target": "pvnet",
+          "confidence": "medium",
+          "caution": "PVNet's PoseCNN figures on YCB-Video are taken from Oberweger et al., not from the PoseCNN paper's own tables."
+        }
+      ]
+    },
+    "pvnet": {
+      "prerequisites": [
+        "pose-estimation",
+        "ransac",
+        "pinhole-camera-model"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "posecnn",
+          "confidence": "medium",
+          "caution": "PVNet's PoseCNN figures on YCB-Video are taken from Oberweger et al., not from the PoseCNN paper's own tables.",
+          "mirrored": true
+        }
+      ]
+    },
     "raft": {
       "prerequisites": [
         "optical-flow",
@@ -3790,6 +3922,12 @@ export const contentGraph: ContentGraph = {
           "target": "detr",
           "confidence": "high",
           "caution": "DETR's CNN backbone is an ImageNet-pretrained ResNet-50/101 feeding the transformer encoder (DETR §3.2, §4)."
+        },
+        {
+          "type": "feeds_into",
+          "target": "pvnet",
+          "confidence": "medium",
+          "caution": "PVNet's encoder is a pretrained ResNet-18 kept at stride 8 with dilated convolutions, named in its implementation details (PVNet §4)."
         },
         {
           "type": "compared_with",
@@ -4100,6 +4238,12 @@ export const contentGraph: ContentGraph = {
       ],
       "failureModes": [],
       "relations": [
+        {
+          "type": "feeds_into",
+          "target": "posecnn",
+          "confidence": "medium",
+          "caution": "PoseCNN's first stage and the first two FC layers of its rotation branch are VGG16's, initialised from ImageNet weights."
+        },
         {
           "type": "feeds_into",
           "target": "fcn-semantic-segmentation",
@@ -4732,6 +4876,14 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "fpfh-sac-ia": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "fusiello-compact-rectification": {
       "usedBy": [],
       "affects": [],
@@ -4921,6 +5073,14 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "icp-registration": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "klt-tracker": {
       "usedBy": [],
       "affects": [],
@@ -5096,6 +5256,14 @@ export const contentGraph: ContentGraph = {
       "hasLearnedAlternative": []
     },
     "photometric-visual-servoing": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "point-pair-feature-matching": {
       "usedBy": [],
       "affects": [],
       "generalises": [],
@@ -5419,6 +5587,14 @@ export const contentGraph: ContentGraph = {
           "caution": "DeiT-B is architecturally identical to ViT-B; DeiT changes the training recipe (ImageNet-1k only) and adds a distillation token. JFT-pretrained ViT-H still reaches higher accuracy."
         }
       ],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "densefusion": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
       "fedBy": [],
       "hasLearnedAlternative": []
     },
@@ -5914,6 +6090,44 @@ export const contentGraph: ContentGraph = {
       ],
       "hasLearnedAlternative": []
     },
+    "posecnn": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "fcn-semantic-segmentation",
+          "confidence": "medium",
+          "caution": "PoseCNN's labelling branch is inspired by FCN and its centre-regression branch reuses that design; Hough voting and the rotation branch are its own."
+        },
+        {
+          "slug": "vgg",
+          "confidence": "medium",
+          "caution": "PoseCNN's first stage and the first two FC layers of its rotation branch are VGG16's, initialised from ImageNet weights."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
+    "pvnet": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "epnp",
+          "confidence": "medium",
+          "caution": "EPnP only initialises PVNet's PnP from the four lowest-trace keypoints; the final pose is LM on the Mahalanobis objective."
+        },
+        {
+          "slug": "resnet",
+          "confidence": "medium",
+          "caution": "PVNet's encoder is a pretrained ResNet-18 kept at stride 8 with dilated convolutions, named in its implementation details (PVNet §4)."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
     "raft": {
       "usedBy": [],
       "affects": [],
@@ -6344,6 +6558,7 @@ export const contentGraph: ContentGraph = {
       "usedBy": [
         "brief",
         "feature-matching",
+        "fpfh-sac-ia",
         "hog-descriptor",
         "mast3r",
         "orb",
@@ -6602,6 +6817,8 @@ export const contentGraph: ContentGraph = {
         "midas",
         "monocular-depth-estimation",
         "pose-estimation",
+        "posecnn",
+        "pvnet",
         "scaramuzza-omni-calibration",
         "steger-tilt-lens-camera-model",
         "stereo-rectification",
@@ -6622,6 +6839,7 @@ export const contentGraph: ContentGraph = {
         "apriltag",
         "aruco-fiducial-markers",
         "colmap",
+        "densefusion",
         "depth-anything-3",
         "dornaika-robot-world-handeye",
         "dust3r",
@@ -6633,6 +6851,8 @@ export const contentGraph: ContentGraph = {
         "hybrid-2-5d-visual-servoing",
         "longuet-higgins-eight-point",
         "mast3r",
+        "posecnn",
+        "pvnet",
         "stereo-rectification",
         "vggt",
         "visual-servoing"
@@ -6663,11 +6883,13 @@ export const contentGraph: ContentGraph = {
         "epipolar-geometry",
         "epnp",
         "fischler-bolles-ransac",
+        "fpfh-sac-ia",
         "fundamental-matrix-eight-point",
         "gao-dual-homography-stitching",
         "homography",
         "lin-sva-stitching",
         "lo-ransac",
+        "pvnet",
         "raguram-usac",
         "spatially-varying-image-stitching",
         "zhang-planar-calibration"
@@ -6858,6 +7080,7 @@ export const contentGraph: ContentGraph = {
     "loy-fast-radial-symmetry": 2,
     "felzenszwalb-graph-segmentation": 0,
     "fischler-bolles-ransac": 1,
+    "fpfh-sac-ia": 3,
     "stereo-rectification": 3,
     "fusiello-compact-rectification": 4,
     "gao-dual-homography-stitching": 3,
@@ -6879,6 +7102,7 @@ export const contentGraph: ContentGraph = {
     "horn-schunck": 4,
     "hough-transform": 1,
     "image-based-visual-servoing": 3,
+    "icp-registration": 0,
     "klt-tracker": 4,
     "kannala-brandt-model": 2,
     "kumar-generalized-rac": 2,
@@ -6896,6 +7120,7 @@ export const contentGraph: ContentGraph = {
     "orb": 3,
     "trujillo-partial-area-edge": 2,
     "photometric-visual-servoing": 4,
+    "point-pair-feature-matching": 0,
     "pollefeys-polar-rectification": 4,
     "puzzleboard": 3,
     "pyramidal-blur-aware-xcorner": 2,
@@ -6931,6 +7156,7 @@ export const contentGraph: ContentGraph = {
     "deeplab-semantic-segmentation": 0,
     "knowledge-distillation": 0,
     "deit": 3,
+    "densefusion": 2,
     "monocular-depth-estimation": 1,
     "depth-anything": 3,
     "feed-forward-3d-reconstruction": 3,
@@ -6966,6 +7192,8 @@ export const contentGraph: ContentGraph = {
     "mobilesam": 3,
     "patchcore": 3,
     "pointrend": 2,
+    "posecnn": 2,
+    "pvnet": 2,
     "raft": 4,
     "resnet": 2,
     "retinanet": 2,

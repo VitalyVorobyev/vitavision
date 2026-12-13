@@ -431,6 +431,31 @@ export const searchRecords: SearchRecord[] = [
     "venue": "Communications of the ACM"
   },
   {
+    "slug": "fpfh-sac-ia",
+    "path": "/atlas/fpfh-sac-ia",
+    "type": "algorithm",
+    "title": "FPFH and SAC-IA: Fast Point Feature Histograms for 3D Registration",
+    "summary": "Coarse rigid alignment of two overlapping 3D point clouds: describe each point by a histogram of three Darboux-frame angles over its neighbourhood, computed in O(nk) through a simplified, re-weighted form (FPFH), then search for the rigid transform by sample consensus over descriptor-similar correspondences (SAC-IA), scored with a Huber penalty.",
+    "tags": [
+      "local-descriptors",
+      "robust-estimation",
+      "classical"
+    ],
+    "domain": "geometry",
+    "headings": [
+      "Pair features",
+      "PFH and the FPFH simplification",
+      "Persistence analysis",
+      "SAC-IA"
+    ],
+    "authors": [
+      "R. B. Rusu",
+      "N. Blodow",
+      "M. Beetz"
+    ],
+    "venue": "IEEE International Conference on Robotics and Automation (ICRA)"
+  },
+  {
     "slug": "fusiello-compact-rectification",
     "path": "/atlas/fusiello-compact-rectification",
     "type": "algorithm",
@@ -798,6 +823,32 @@ export const searchRecords: SearchRecord[] = [
     "venue": "IEEE Transactions on Robotics and Automation"
   },
   {
+    "slug": "icp-registration",
+    "path": "/atlas/icp-registration",
+    "type": "algorithm",
+    "title": "Iterative Closest Point (ICP) Registration",
+    "summary": "Register a 3-D data shape to a model shape by alternating closest-point matching with a closed-form least-squares rigid motion (unit-quaternion eigenproblem), with a monotone-convergence guarantee to a local minimum, a line-search acceleration, and global matching by multiple initial rotations.",
+    "tags": [
+      "classical",
+      "optimization",
+      "linear-algebra"
+    ],
+    "domain": "geometry",
+    "headings": [
+      "Closest point",
+      "Least-squares registration step",
+      "Procedure",
+      "Convergence",
+      "Accelerated ICP",
+      "Global matching"
+    ],
+    "authors": [
+      "P. J. Besl",
+      "N. D. McKay"
+    ],
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence"
+  },
+  {
     "slug": "klt-tracker",
     "path": "/atlas/klt-tracker",
     "type": "algorithm",
@@ -1118,6 +1169,29 @@ export const searchRecords: SearchRecord[] = [
       "É. Marchand"
     ],
     "venue": "IEEE Transactions on Robotics"
+  },
+  {
+    "slug": "point-pair-feature-matching",
+    "path": "/atlas/point-pair-feature-matching",
+    "type": "algorithm",
+    "title": "Point Pair Feature Matching",
+    "summary": "Recover the rigid pose of a known free-form 3D model in a point cloud without a pose prior: store a four-component feature of every model point pair in a hash table, then let scene point pairs vote for a model reference point and a rotation angle about its normal.",
+    "tags": [
+      "classical",
+      "voting",
+      "pose-estimation"
+    ],
+    "domain": "geometry",
+    "headings": [
+      "Procedure"
+    ],
+    "authors": [
+      "B. Drost",
+      "M. Ulrich",
+      "N. Navab",
+      "S. Ilić"
+    ],
+    "venue": "IEEE Conference on Computer Vision and Pattern Recognition (CVPR)"
   },
   {
     "slug": "pollefeys-polar-rectification",
@@ -1689,6 +1763,29 @@ export const searchRecords: SearchRecord[] = [
       "H. Jégou"
     ],
     "venue": "ICML 2021 (arXiv 2020)"
+  },
+  {
+    "slug": "densefusion",
+    "path": "/atlas/densefusion",
+    "type": "model",
+    "title": "DenseFusion",
+    "summary": "RGB-D 6D pose estimator for known objects: per-pixel colour and point-cloud embeddings are fused with a global feature, each fused pixel regresses a pose and a confidence, and a learned residual network refines the highest-confidence pose without ICP.",
+    "tags": [
+      "deep-learning",
+      "pose-estimation"
+    ],
+    "domain": "geometry",
+    "headings": [],
+    "authors": [
+      "C. Wang",
+      "D. Xu",
+      "Y. Zhu",
+      "R. Martín-Martín",
+      "C. Lu",
+      "L. Fei-Fei",
+      "S. Savarese"
+    ],
+    "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
   },
   {
     "slug": "depth-anything",
@@ -2427,6 +2524,54 @@ export const searchRecords: SearchRecord[] = [
       "R. Girshick"
     ],
     "venue": "CVPR"
+  },
+  {
+    "slug": "posecnn",
+    "path": "/atlas/posecnn",
+    "type": "model",
+    "title": "PoseCNN",
+    "summary": "Single-image 6D object pose network that decouples translation from rotation: a Hough voting layer on per-pixel centre directions and depths gives the 2D centre and Tz, and a quaternion branch trained with ShapeMatch-Loss handles symmetric objects; 53.7 / 75.9 ADD / ADD-S AUC on YCB-Video from colour alone.",
+    "tags": [
+      "deep-learning",
+      "pose-estimation",
+      "voting",
+      "dense-prediction"
+    ],
+    "domain": "geometry",
+    "headings": [
+      "When to choose PoseCNN over DenseFusion",
+      "When to choose PoseCNN over PVNet"
+    ],
+    "authors": [
+      "Y. Xiang",
+      "T. Schmidt",
+      "V. Narayanan",
+      "D. Fox"
+    ],
+    "venue": "Robotics: Science and Systems (RSS)"
+  },
+  {
+    "slug": "pvnet",
+    "path": "/atlas/pvnet",
+    "type": "model",
+    "title": "PVNet",
+    "summary": "Single-RGB-image 6DoF pose network for known rigid objects: a fully convolutional net predicts per-pixel unit vectors to object keypoints, weighted voting yields a mean and covariance per keypoint, and an uncertainty-driven PnP recovers the pose.",
+    "tags": [
+      "deep-learning",
+      "pose-estimation",
+      "voting",
+      "dense-prediction"
+    ],
+    "domain": "geometry",
+    "headings": [],
+    "authors": [
+      "S. Peng",
+      "Y. Liu",
+      "Q. Huang",
+      "X. Zhou",
+      "H. Bao"
+    ],
+    "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
   },
   {
     "slug": "raft",
@@ -4954,7 +5099,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/authors/A5007656938",
     "type": "author",
     "title": "Jiří Matas",
-    "summary": "3 papers",
+    "summary": "4 papers",
     "tags": [],
     "headings": []
   },
@@ -4990,7 +5135,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/authors/A5070382607",
     "type": "author",
     "title": "Vincent Lepetit",
-    "summary": "2 papers",
+    "summary": "3 papers",
     "tags": [],
     "headings": []
   },
@@ -5107,7 +5252,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/authors/A5020223882",
     "type": "author",
     "title": "Kurt Konolige",
-    "summary": "1 paper",
+    "summary": "2 papers",
     "tags": [],
     "headings": []
   },
@@ -5116,7 +5261,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/authors/A5035523929",
     "type": "author",
     "title": "Gary Bradski",
-    "summary": "1 paper",
+    "summary": "2 papers",
     "tags": [],
     "headings": []
   },
@@ -5161,7 +5306,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/authors/A5059021869",
     "type": "author",
     "title": "Hujun Bao",
-    "summary": "1 paper",
+    "summary": "2 papers",
     "tags": [],
     "headings": []
   },
@@ -5170,7 +5315,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/authors/A5101814482",
     "type": "author",
     "title": "Xiaowei Zhou",
-    "summary": "1 paper",
+    "summary": "2 papers",
     "tags": [],
     "headings": []
   },
@@ -5269,7 +5414,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/authors/A5034290170",
     "type": "author",
     "title": "Carsten Rother",
-    "summary": "1 paper",
+    "summary": "2 papers",
     "tags": [],
     "headings": []
   },
@@ -9324,6 +9469,519 @@ export const searchRecords: SearchRecord[] = [
     "headings": []
   },
   {
+    "slug": "A5056369189",
+    "path": "/authors/A5056369189",
+    "type": "author",
+    "title": "Paul J. Besl",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5038182313",
+    "path": "/authors/A5038182313",
+    "type": "author",
+    "title": "Neil David McKay",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5112225953",
+    "path": "/authors/A5112225953",
+    "type": "author",
+    "title": "Radu Bogdan Rusu",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5042048088",
+    "path": "/authors/A5042048088",
+    "type": "author",
+    "title": "Nico Blodow",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5003274224",
+    "path": "/authors/A5003274224",
+    "type": "author",
+    "title": "Michael Beetz",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5038473313",
+    "path": "/authors/A5038473313",
+    "type": "author",
+    "title": "Bertram Drost",
+    "summary": "2 papers",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5031522635",
+    "path": "/authors/A5031522635",
+    "type": "author",
+    "title": "Markus Ulrich",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5046896448",
+    "path": "/authors/A5046896448",
+    "type": "author",
+    "title": "Nassir Navab",
+    "summary": "2 papers",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5045382199",
+    "path": "/authors/A5045382199",
+    "type": "author",
+    "title": "Slobodan Ilić",
+    "summary": "2 papers",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5033413547",
+    "path": "/authors/A5033413547",
+    "type": "author",
+    "title": "Stefan Hinterstoißer",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5021750947",
+    "path": "/authors/A5021750947",
+    "type": "author",
+    "title": "Tomáš Hodaň",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5013569934",
+    "path": "/authors/A5013569934",
+    "type": "author",
+    "title": "Frank Michel",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5056030247",
+    "path": "/authors/A5056030247",
+    "type": "author",
+    "title": "Eric Brachmann",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5000146074",
+    "path": "/authors/A5000146074",
+    "type": "author",
+    "title": "Wadim Kehl",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5051922438",
+    "path": "/authors/A5051922438",
+    "type": "author",
+    "title": "Anders Glent Buch",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5024921282",
+    "path": "/authors/A5024921282",
+    "type": "author",
+    "title": "Dirk Kraft",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5054177644",
+    "path": "/authors/A5054177644",
+    "type": "author",
+    "title": "Joel Vidal",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5055194378",
+    "path": "/authors/A5055194378",
+    "type": "author",
+    "title": "Stephan Ihrke",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5089987396",
+    "path": "/authors/A5089987396",
+    "type": "author",
+    "title": "Xenophon Zabulis",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5065550618",
+    "path": "/authors/A5065550618",
+    "type": "author",
+    "title": "Caner Şahin",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5006401089",
+    "path": "/authors/A5006401089",
+    "type": "author",
+    "title": "Fabian Manhardt",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5041092666",
+    "path": "/authors/A5041092666",
+    "type": "author",
+    "title": "Federico Tombari",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5100653784",
+    "path": "/authors/A5100653784",
+    "type": "author",
+    "title": "Tae‐Kyun Kim",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5101426810",
+    "path": "/authors/A5101426810",
+    "type": "author",
+    "title": "Yu Xiang",
+    "summary": "2 papers",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5027342435",
+    "path": "/authors/A5027342435",
+    "type": "author",
+    "title": "Tanner Schmidt",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5055659576",
+    "path": "/authors/A5055659576",
+    "type": "author",
+    "title": "Venkatraman Narayanan",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5108257764",
+    "path": "/authors/A5108257764",
+    "type": "author",
+    "title": "Dieter Fox",
+    "summary": "3 papers",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5052530128",
+    "path": "/authors/A5052530128",
+    "type": "author",
+    "title": "Jonathan Tremblay",
+    "summary": "2 papers",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5026501534",
+    "path": "/authors/A5026501534",
+    "type": "author",
+    "title": "Thang To",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5053446613",
+    "path": "/authors/A5053446613",
+    "type": "author",
+    "title": "Balakumar Sundaralingam",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5040617006",
+    "path": "/authors/A5040617006",
+    "type": "author",
+    "title": "Stan T. Birchfield",
+    "summary": "3 papers",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5073087748",
+    "path": "/authors/A5073087748",
+    "type": "author",
+    "title": "Sida Peng",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5034194344",
+    "path": "/authors/A5034194344",
+    "type": "author",
+    "title": "Yuan Liu",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5056540212",
+    "path": "/authors/A5056540212",
+    "type": "author",
+    "title": "Qixing Huang",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5100337522",
+    "path": "/authors/A5100337522",
+    "type": "author",
+    "title": "Chen Wang",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5028834865",
+    "path": "/authors/A5028834865",
+    "type": "author",
+    "title": "Danfei Xu",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5030826237",
+    "path": "/authors/A5030826237",
+    "type": "author",
+    "title": "Yuke Zhu",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5065655761",
+    "path": "/authors/A5065655761",
+    "type": "author",
+    "title": "Roberto Martín-Martín",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5010726528",
+    "path": "/authors/A5010726528",
+    "type": "author",
+    "title": "Cewu Lu",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5100450462",
+    "path": "/authors/A5100450462",
+    "type": "author",
+    "title": "Li Fei-Fei",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5042646536",
+    "path": "/authors/A5042646536",
+    "type": "author",
+    "title": "Silvio Savarese",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5075606222",
+    "path": "/authors/A5075606222",
+    "type": "author",
+    "title": "He Wang",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5014973945",
+    "path": "/authors/A5014973945",
+    "type": "author",
+    "title": "Srinath Sridhar",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5101529571",
+    "path": "/authors/A5101529571",
+    "type": "author",
+    "title": "Jingwei Huang",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5106282912",
+    "path": "/authors/A5106282912",
+    "type": "author",
+    "title": "Julien Valentin",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5004644695",
+    "path": "/authors/A5004644695",
+    "type": "author",
+    "title": "Shuran Song",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5111954013",
+    "path": "/authors/A5111954013",
+    "type": "author",
+    "title": "Leonidas J. Guibas",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5019358264",
+    "path": "/authors/A5019358264",
+    "type": "author",
+    "title": "Yann Labbé",
+    "summary": "2 papers",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5059986205",
+    "path": "/authors/A5059986205",
+    "type": "author",
+    "title": "Justin Carpentier",
+    "summary": "2 papers",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5061634216",
+    "path": "/authors/A5061634216",
+    "type": "author",
+    "title": "Mathieu Aubry",
+    "summary": "2 papers",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5025398783",
+    "path": "/authors/A5025398783",
+    "type": "author",
+    "title": "Josef Šivic",
+    "summary": "2 papers",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5018953170",
+    "path": "/authors/A5018953170",
+    "type": "author",
+    "title": "Lucas Manuelli",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5021728625",
+    "path": "/authors/A5021728625",
+    "type": "author",
+    "title": "Arsalan Mousavian",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5073763227",
+    "path": "/authors/A5073763227",
+    "type": "author",
+    "title": "Stephen Tyree",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5003458289",
+    "path": "/authors/A5003458289",
+    "type": "author",
+    "title": "Bowen Wen",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5057246165",
+    "path": "/authors/A5057246165",
+    "type": "author",
+    "title": "Wei Yang",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5056503617",
+    "path": "/authors/A5056503617",
+    "type": "author",
+    "title": "Jan Kautz",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
     "slug": "paper:bennett2013-chess",
     "path": "/papers/bennett2013-chess",
     "type": "paper",
@@ -13069,5 +13727,265 @@ export const searchRecords: SearchRecord[] = [
       "M. J. Marín-Jiménez"
     ],
     "venue": "Pattern Recognition"
+  },
+  {
+    "slug": "paper:besl1992-icp",
+    "path": "/papers/besl1992-icp",
+    "type": "paper",
+    "title": "A method for registration of 3-D shapes",
+    "summary": "IEEE Transactions on Pattern Analysis and Machine Intelligence 1992",
+    "tags": [
+      "icp"
+    ],
+    "headings": [],
+    "authors": [
+      "P. J. Besl",
+      "N. D. McKay"
+    ],
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence"
+  },
+  {
+    "slug": "paper:rusu2009-fpfh",
+    "path": "/papers/rusu2009-fpfh",
+    "type": "paper",
+    "title": "Fast Point Feature Histograms (FPFH) for 3D registration",
+    "summary": "IEEE International Conference on Robotics and Automation (ICRA) 2009",
+    "tags": [
+      "fpfh"
+    ],
+    "headings": [],
+    "authors": [
+      "R. B. Rusu",
+      "N. Blodow",
+      "M. Beetz"
+    ],
+    "venue": "IEEE International Conference on Robotics and Automation (ICRA)"
+  },
+  {
+    "slug": "paper:drost2010-ppf",
+    "path": "/papers/drost2010-ppf",
+    "type": "paper",
+    "title": "Model globally, match locally: Efficient and robust 3D object recognition",
+    "summary": "IEEE Conference on Computer Vision and Pattern Recognition (CVPR) 2010",
+    "tags": [
+      "ppf"
+    ],
+    "headings": [],
+    "authors": [
+      "B. Drost",
+      "M. Ulrich",
+      "N. Navab",
+      "S. Ilić"
+    ],
+    "venue": "IEEE Conference on Computer Vision and Pattern Recognition (CVPR)"
+  },
+  {
+    "slug": "paper:hinterstoisser2012-linemod",
+    "path": "/papers/hinterstoisser2012-linemod",
+    "type": "paper",
+    "title": "Model Based Training, Detection and Pose Estimation of Texture-Less 3D Objects in Heavily Cluttered Scenes",
+    "summary": "Asian Conference on Computer Vision (ACCV) 2012",
+    "tags": [
+      "linemod"
+    ],
+    "headings": [],
+    "authors": [
+      "S. Hinterstoißer",
+      "V. Lepetit",
+      "S. Ilić",
+      "S. Holzer",
+      "G. R. Bradski",
+      "K. Konolige",
+      "N. Navab"
+    ],
+    "venue": "Asian Conference on Computer Vision (ACCV)"
+  },
+  {
+    "slug": "paper:hodan2018-bop",
+    "path": "/papers/hodan2018-bop",
+    "type": "paper",
+    "title": "BOP: Benchmark for 6D Object Pose Estimation",
+    "summary": "European Conference on Computer Vision (ECCV) 2018",
+    "tags": [
+      "bop"
+    ],
+    "headings": [],
+    "authors": [
+      "T. Hodaň",
+      "F. Michel",
+      "E. Brachmann",
+      "W. Kehl",
+      "A. G. Buch",
+      "D. Kraft",
+      "B. Drost",
+      "J. Vidal",
+      "S. Ihrke",
+      "X. Zabulis",
+      "C. Şahin",
+      "F. Manhardt",
+      "F. Tombari",
+      "T. Kim",
+      "J. Matas",
+      "C. Rother"
+    ],
+    "venue": "European Conference on Computer Vision (ECCV)"
+  },
+  {
+    "slug": "paper:xiang2018-posecnn",
+    "path": "/papers/xiang2018-posecnn",
+    "type": "paper",
+    "title": "PoseCNN: A Convolutional Neural Network for 6D Object Pose Estimation in Cluttered Scenes",
+    "summary": "Robotics: Science and Systems (RSS) 2018",
+    "tags": [
+      "posecnn"
+    ],
+    "headings": [],
+    "authors": [
+      "Y. Xiang",
+      "T. Schmidt",
+      "V. Narayanan",
+      "D. Fox"
+    ],
+    "venue": "Robotics: Science and Systems (RSS)"
+  },
+  {
+    "slug": "paper:tremblay2018-dope",
+    "path": "/papers/tremblay2018-dope",
+    "type": "paper",
+    "title": "Deep Object Pose Estimation for Semantic Robotic Grasping of Household Objects",
+    "summary": "Conference on Robot Learning (CoRL) 2018",
+    "tags": [
+      "dope"
+    ],
+    "headings": [],
+    "authors": [
+      "J. Tremblay",
+      "T. To",
+      "B. Sundaralingam",
+      "Y. Xiang",
+      "D. Fox",
+      "S. T. Birchfield"
+    ],
+    "venue": "Conference on Robot Learning (CoRL)"
+  },
+  {
+    "slug": "paper:peng2019-pvnet",
+    "path": "/papers/peng2019-pvnet",
+    "type": "paper",
+    "title": "PVNet: Pixel-Wise Voting Network for 6DoF Pose Estimation",
+    "summary": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) 2019",
+    "tags": [
+      "pvnet"
+    ],
+    "headings": [],
+    "authors": [
+      "S. Peng",
+      "Y. Liu",
+      "Q. Huang",
+      "X. Zhou",
+      "H. Bao"
+    ],
+    "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+  },
+  {
+    "slug": "paper:wang2019-densefusion",
+    "path": "/papers/wang2019-densefusion",
+    "type": "paper",
+    "title": "DenseFusion: 6D Object Pose Estimation by Iterative Dense Fusion",
+    "summary": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) 2019",
+    "tags": [
+      "densefusion"
+    ],
+    "headings": [],
+    "authors": [
+      "C. Wang",
+      "D. Xu",
+      "Y. Zhu",
+      "R. Martín-Martín",
+      "C. Lu",
+      "L. Fei-Fei",
+      "S. Savarese"
+    ],
+    "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+  },
+  {
+    "slug": "paper:wang2019-nocs",
+    "path": "/papers/wang2019-nocs",
+    "type": "paper",
+    "title": "Normalized Object Coordinate Space for Category-Level 6D Object Pose and Size Estimation",
+    "summary": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) 2019",
+    "tags": [
+      "nocs"
+    ],
+    "headings": [],
+    "authors": [
+      "H. Wang",
+      "S. Sridhar",
+      "J. Huang",
+      "J. Valentin",
+      "S. Song",
+      "L. J. Guibas"
+    ],
+    "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+  },
+  {
+    "slug": "paper:labbe2020-cosypose",
+    "path": "/papers/labbe2020-cosypose",
+    "type": "paper",
+    "title": "CosyPose: Consistent Multi-view Multi-object 6D Pose Estimation",
+    "summary": "European Conference on Computer Vision (ECCV) 2020",
+    "tags": [
+      "cosypose"
+    ],
+    "headings": [],
+    "authors": [
+      "Y. Labbé",
+      "J. Carpentier",
+      "M. Aubry",
+      "J. Šivic"
+    ],
+    "venue": "European Conference on Computer Vision (ECCV)"
+  },
+  {
+    "slug": "paper:labbe2022-megapose",
+    "path": "/papers/labbe2022-megapose",
+    "type": "paper",
+    "title": "MegaPose: 6D Pose Estimation of Novel Objects via Render & Compare",
+    "summary": "Conference on Robot Learning (CoRL) 2023",
+    "tags": [
+      "megapose"
+    ],
+    "headings": [],
+    "authors": [
+      "Y. Labbé",
+      "L. Manuelli",
+      "A. Mousavian",
+      "S. Tyree",
+      "S. T. Birchfield",
+      "J. Tremblay",
+      "J. Carpentier",
+      "M. Aubry",
+      "D. Fox",
+      "J. Šivic"
+    ],
+    "venue": "Conference on Robot Learning (CoRL)"
+  },
+  {
+    "slug": "paper:wen2024-foundationpose",
+    "path": "/papers/wen2024-foundationpose",
+    "type": "paper",
+    "title": "FoundationPose: Unified 6D Pose Estimation and Tracking of Novel Objects",
+    "summary": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) 2024",
+    "tags": [
+      "foundationpose"
+    ],
+    "headings": [],
+    "authors": [
+      "B. Wen",
+      "W. Yang",
+      "J. Kautz",
+      "S. T. Birchfield"
+    ],
+    "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
   }
 ];

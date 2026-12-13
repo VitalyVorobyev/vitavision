@@ -1,0 +1,1031 @@
+{
+  "slug": "owl-vit",
+  "kind": "model",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "e239142d1ac22cf8ffc7ef790e673de860f2606d50185a3da8f63ceae1624674",
+  "sources": [
+    {
+      "id": "minderer2022-owlvit",
+      "cacheFile": "docs/papers/.cache/minderer2022-owlvit.txt",
+      "cacheHash": "0ea2828b30e07ae161233c7ccda8d7f1e49eaed3583b67f10cd969123ded150b"
+    },
+    {
+      "id": "minderer2022-owlvit",
+      "cacheFile": "docs/papers/.cache/minderer2022-owlvit.html",
+      "cacheHash": "e67ade69b9c64203d396512272ba0556765c6f1c446d7f25cf22526c516c51c6"
+    },
+    {
+      "id": "minderer2022-owlvit",
+      "cacheFile": "docs/papers/.cache/minderer2022-owlvit.pdf",
+      "cacheHash": "3d38f1ae5c64a45203c51e3dda842dfc866228e744952d52547de55f284cd23d"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.txt",
+      "cacheHash": "419157a1a3add8a8250698c7e9bdb24d99664b8eadcdf085021eca29622d0d67"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.html",
+      "cacheHash": "e52115fc50525e7271b509028806dac66155a5dd593b7a2990bf7c0bef4db4ca"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.pdf",
+      "cacheHash": "d4b846bd44896e1d21527f48eddc422c263c9a4f8a3fa4be249750956882698d"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.txt",
+      "cacheHash": "6f00f0fd90f3f3da2945cdbb0b57968da5c14c5800e36c21bd3f836d96f2b632"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.html",
+      "cacheHash": "38433afece65ee3bcf76712d5d867efe3c6afad0e6a41dc495b38a0e4fbcf150"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.pdf",
+      "cacheHash": "8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6"
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.txt",
+      "cacheHash": "39dd980739af5cb652edef0b4f00113ca089a9e07ebde0266d49ae430d9c4ef7"
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.html",
+      "cacheHash": "eb72e74d9b2b554d4c32e202b872e01945e720f3f0f1e6bd8dd945ed159ee035"
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.pdf",
+      "cacheHash": "6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5"
+    },
+    {
+      "id": "liu2024-grounding-dino",
+      "cacheFile": "docs/papers/.cache/liu2024-grounding-dino.txt",
+      "cacheHash": "8a8b19816c92321decd14ba680f4d0f8f8f74a05f9c55b9a8483d8b2217faebe"
+    },
+    {
+      "id": "liu2024-grounding-dino",
+      "cacheFile": "docs/papers/.cache/liu2024-grounding-dino.html",
+      "cacheHash": "5ce343430b6b83d08364509d8d1383c664df6acb82c70a8f5525b06e7c9e853e"
+    },
+    {
+      "id": "liu2024-grounding-dino",
+      "cacheFile": "docs/papers/.cache/liu2024-grounding-dino.pdf",
+      "cacheHash": "ba1c64ec2ac4fedeb50b269eadc994456a8428dbe64a8dba2673f22df0fa20b3"
+    },
+    {
+      "id": "lin2017-retinanet",
+      "cacheFile": "docs/papers/.cache/lin2017-retinanet.txt",
+      "cacheHash": "9c5def2c76cd1ef0304620aacc7d0dd439f1ed3112856a6249fb51e4d7079363"
+    },
+    {
+      "id": "lin2017-retinanet",
+      "cacheFile": "docs/papers/.cache/lin2017-retinanet.html",
+      "cacheHash": "65c9b2bcdfb34ad8f9c27967dae6f2287ee139a31e869cf9844e3be59b904131"
+    },
+    {
+      "id": "lin2017-retinanet",
+      "cacheFile": "docs/papers/.cache/lin2017-retinanet.pdf",
+      "cacheHash": "957060a5139b26ff4a41af8af84ad6be57495f11e349b805f48a1ecbdfc8cc6f"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 89,
+    "derived": 7,
+    "mismatch": 3,
+    "not-in-source": 0,
+    "unverifiable": 4
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "summary: pooling removed, one box and one class embedding per output token, text-query embeddings as classifier weights, no decoder and no image-text fusion; fine-tuned end-to-end with a bipartite matching loss",
+      "sourceQuote": "To adapt the image encoder for detection, we remove the token pooling and final",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "summary: 34.6 AP / 31.2 AP_rare on LVIS (ViT-L/14, CLIP initialisation)",
+      "sourceQuote": "16 OWL-ViT (ours) ViT-L/14 CLIP O365, VG 840 34.6 31.2",
+      "sourceLocator": "Table 1, ViT-L/14 CLIP row (PDF p. 8)",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "summary: image-conditioned one-shot detection with no model change",
+      "sourceQuote": "can supply image- instead of text-derived embeddings as queries to the classifi-",
+      "sourceLocator": "Sec. 3.1 One- or Few-Shot Transfer",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "tags: [\"deep-learning\"]",
+      "sourceQuote": "we use standard Vision Transformers [22]",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "sources.notes digest (Sec. 3.1 / 3.2 / 4.1 / A1.3 / A1.7 / Tables 1, 2, 3, A3, A4)",
+      "sourceQuote": "used focal loss with α = 0.3 and γ = 2.0;",
+      "sourceLocator": "A1.3 (and the other sections listed)",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "prerequisites: [vit, clip, detr, transformer]",
+      "sourceQuote": "Our setup resembles DETR [6], but",
+      "sourceLocator": "Sec. 3.1; Sec. 4.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "domain: detection",
+      "sourceQuote": "Object detection is a fundamental task in computer vision. Until recently, de-",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "arch_family: vit",
+      "sourceQuote": "For the image model, we use standard Vision Transformers [22]. We follow the",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "OWL-ViT takes an RGB image and a set of queries and returns, for each image token, one box and the probability with which each query applies to it.",
+      "sourceQuote": "model then becomes to predict, for each object, a bounding box and a probability",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "A query is a free-text category name or an embedding derived from an example image.",
+      "sourceQuote": "or other textual object descriptions through the text encoder. The task of the",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "the fixed classification weights are replaced by query embeddings, so the label space is a per-image input",
+      "sourceQuote": "each image therefore has its own discriminative label space",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "this subsumes classical closed-vocabulary detection as the special case in which the complete set of category names is the query set for each image (Sec. 3.1)",
+      "sourceQuote": "vocabulary object detection as the special case in which the complete set of",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Detectors trained on annotated boxes are limited to a small, fixed set of semantic categories because localised labels are costly (Sec. 1)",
+      "sourceQuote": "because obtaining localized training data with large or open label spaces is costly",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Encoder-only transformer detector.",
+      "sourceQuote": "An advantage of our encoder-only architecture",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "at most one box and one per-query probability per image token, so the maximum number of detections equals the token count (Sec. 3.1)",
+      "sourceQuote": "maximum number of predicted objects is therefore equal to the number of tokens",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "the sequence length is at least 576 (ViT-B/32 at 768 x 768) against a 294-instance maximum in LVIS",
+      "sourceQuote": "the sequence length of our models is at least 576 (ViT-B/32 at input size 768 ×",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "The image encoder is a standard Vision Transformer, or a ResNet-ViT hybrid.",
+      "sourceQuote": "R50+H/32 refers to a hybrid ResNet50 + ViT-Huge with stride 32.",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "The final token pooling and projection layer of the image encoder are removed. Each output token is linearly projected to a per-object class embedding, and a small MLP maps each token representation to box coordinates.",
+      "sourceQuote": "projection layer, and instead linearly project each output token representation",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "The box is predicted as an offset from a default box centred on the image patch of the token (Sec. 4.1).",
+      "sourceQuote": "We add a bias to the predicted box coordinates such that each box is by default",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Position embeddings are resized with linear interpolation when the input size changes.",
+      "sourceQuote": "position embeddings with linear interpolation.",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Each query string is encoded on its own by the text transformer: for the authors' LiT-style models 12 layers, 512 hidden size, 2048 MLP size and 8 heads (Sec. 4.1)",
+      "sourceQuote": "Unless otherwise noted, we use a text model with 12 layers, 512 hidden",
+      "sourceLocator": "Sec. 4.1; Sec. 3.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "the CLIP-initialised models keep the CLIP text encoder",
+      "sourceQuote": "able pre-trained CLIP models [33] (details in Appendix A1.3).",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Text input is limited to 16 tokens for both (A1.3).",
+      "sourceQuote": "limited the text encoder input length to 16 tokens for both LIT and CLIP-",
+      "sourceLocator": "A1.3",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "The resulting embeddings take the place of the fixed classification weights.",
+      "sourceQuote": "classification is enabled by replacing the fixed classification layer weights with",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "The model has no decoder, which simplifies DETR, and no image-text fusion: query embeddings are independent of the image, which allows thousands of queries per image (Sec. 3.1).",
+      "sourceQuote": "query embeddings independently of the image, allowing us to use thousands of",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "The detection-specific heads contain at most 1.1% of the parameters, depending on model size (Sec. 3.2). [repeated under Complexity]",
+      "sourceQuote": "The detection-specific heads contain at most 1.1% (depending on the model size)",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "The default encoders are trained from scratch by the authors in the LiT style on an image-text dataset of 3.6 billion pairs (Sec. 4.1, Sec. 3.2).",
+      "sourceQuote": "LiT [44] (uu in their notation) on their dataset of 3.6 billion image-text pairs.",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Publicly released CLIP checkpoints (CLIP ViT-B/32, ViT-B/16, ViT-L/14) are an alternative initialisation; for them the CLIP class token is multiplied into the feature-map tokens, followed by layer norm (A1.3).",
+      "sourceQuote": "class token with the feature map tokens, followed by layer norm, worked best for",
+      "sourceLocator": "A1.3; Table A3 CLIP rows",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "The two initialisations are different models in the paper's tables and are reported per backbone below.",
+      "sourceQuote": "16 OWL-ViT (ours) ViT-L/14 CLIP O365, VG 840 34.6 31.2",
+      "sourceLocator": "Table 1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Both encoders are fine-tuned end-to-end on public detection data (around 2 million images in total across OpenImages V4, Objects365 and Visual Genome).",
+      "sourceQuote": "and/or Visual Genome (VG) [23], as indicated).",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "The loss is the bipartite matching loss introduced by DETR, adapted to federated datasets with non-disjoint label spaces",
+      "sourceQuote": "We use the bipartite matching loss introduced by DETR [6], but adapt it",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "focal sigmoid cross-entropy, which the paper cites to Deformable DETR, replaces softmax cross-entropy",
+      "sourceQuote": "therefore use focal sigmoid cross-entropy [48] instead of softmax cross-entropy",
+      "sourceLocator": "Sec. 3.2; ref. 48",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "(the focal loss of RetinaNet is related background, not the paper's citation)",
+      "sourceQuote": "We propose a novel loss we term the Focal Loss that",
+      "sourceLocator": "lin2017-retinanet Sec. 1",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "every image uses its positive and known negative annotations as queries, plus randomly sampled \"pseudo-negative\" queries to reach at least 50 negatives (Sec. 3.2, A1.5)",
+      "sourceQuote": "pseudo-negatives to the real negatives of each image until there are at least 50",
+      "sourceLocator": "A1.5; Sec. 3.2",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Focal loss alpha = 0.3, gamma = 2.0; equal weights for box, gIoU and classification losses; Adam with cosine learning-rate decay",
+      "sourceQuote": "used focal loss with α = 0.3 and γ = 2.0;",
+      "sourceLocator": "A1.3",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "batch 256 for at most 140,000 steps, fewer for larger models (A1.3, Sec. 4.1)",
+      "sourceQuote": "size of 256 for at most 140’000 steps (fewer for larger models). We implement",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "a text-encoder learning rate 100x lower than the image-encoder rate in the baseline (2e-6 vs 2e-4; Table A3 lists other fine-tuning learning rates — 5e-5 for CLIP B/32 and B/16 and for LiT L/16 and H/14, 2e-5 for CLIP L/14 — and does not give their text-encoder rates)",
+      "sourceQuote": "Text encoder learning rate. Baseline uses image LR 2 × 10−4 and text LR 2 × 10−6 .",
+      "sourceLocator": "Table A5 legend; Sec. 4.6; Table A3 (PDF p. 21)",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "a randomly sampled CLIP prompt template during training on OI with ensembling over 7 templates at test time",
+      "sourceQuote": "random prompting for the OI dataset, where it yields consistent benefits.",
+      "sourceLocator": "A1.9 Prompting",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "mosaic augmentation, per-example gradient clipping at 1.0 with per-example loss normalisation",
+      "sourceQuote": "with per-example gradient clipping, i.e. when clipping the gradient norm to 1.0",
+      "sourceLocator": "A1.9 Loss normalization and gradient clipping",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "merging of overlapping federated instances (baseline IoU >= 0.9; \"a moderately high threshold of 0.7-0.9 works best\")",
+      "sourceQuote": "Instance merging. Baseline merges instance that overlap with IoU ≥ 0.9",
+      "sourceLocator": "Table A5 legend; A1.9 Instance merging",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "The mosaic probabilities are 0.5 / 0.33 / 0.17 for 1x1 / 2x2 / 3x3 grids in the ablation, scaling and one-shot models, and 0.4 / 0.3 / 0.3 for the models of Table 1 (Table A3).",
+      "sourceQuote": ".8/.2 .4/.3/.3 yes",
+      "sourceLocator": "Table A3 Mosaic proportions column (PDF p. 21)",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Stochastic-depth rates vary per model in Table A3.",
+      "sourceQuote": "Where two numbers are given for the droplayer rate, the first is for the image encoder",
+      "sourceLocator": "Table A3 caption",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Fine-tuning recipe elements that the ablations support (Sec. 4.6, Table 3, A1.9)",
+      "sourceQuote": "(3) Same LR for image and text encoders −3.0 −8.5 −0.5 0.4",
+      "sourceLocator": "Table 3",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Because queries are embeddings, an image-derived embedding can serve as the query with no change to the model (Sec. 3.1, 4.4).",
+      "sourceQuote": "can supply image- instead of text-derived embeddings as queries to the classifi-",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "class embeddings z_i whose predicted box has IoU > 0.65 with Q form a group, and the query is the member that is most dissimilar to the others (A1.7)",
+      "sourceQuote": "whose corresponding box has IoU > 0.65 with Q.",
+      "sourceLocator": "A1.7",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "f(z_i) = sum_{j=0}^{N-1} z_i . z_j^T,  z_q = argmin_{z_i} f(z_i)",
+      "sourceQuote": "similarity to other class embeddings as f (zi ) = j=0 zi · zjT",
+      "sourceLocator": "A1.7 (.txt line; LaTeX in the .html)",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "For k query examples the embeddings are averaged (Sec. 4.4).",
+      "sourceQuote": "we can simply average image embeddings for multiple query examples for each",
+      "sourceLocator": "Sec. 4.4",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "When no box reaches IoU > 0.65 (about 10% of cases) the text query \"an image of an object\" is used instead (A1.7).",
+      "sourceQuote": "In about 10% of the cases, there are no predicted boxes",
+      "sourceLocator": "A1.7",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "The evaluation protocol assumes at least one instance of the query category is in the target image (A1.7).",
+      "sourceQuote": "assumed that there is at least one instance of the query image category within",
+      "sourceLocator": "A1.7",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "The official code is the OWL-ViT project inside the multi-project Google Research Scenic repository, at scenic/projects/owl_vit, written in JAX (the paper cites JAX and Scenic, Sec. 4.1).",
+      "sourceQuote": "github.com/google-research/scenic/tree/main/scenic/projects/owl_vit",
+      "sourceLocator": "Footnote 1; Sec. 4.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "A recipe for transferring image-level image-text pre-training to open-vocabulary detection with a plain ViT and per-token heads: no region proposals, no decoder, no cross-modal fusion (Sec. 1, 3.1).",
+      "sourceQuote": "Our work also simplifies DETR, in that we do not use a decoder.",
+      "sourceLocator": "Sec. 2; Sec. 3.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Detection with the DETR bipartite matching loss on federated datasets using positive, negative and pseudo-negative text queries, with focal sigmoid cross-entropy in place of softmax (Sec. 3.2).",
+      "sourceQuote": "we use all its positive and negative annotations as queries",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Image-conditioned detection by using an image embedding as the query, with no change to the model (Sec. 3.1, 4.4).",
+      "sourceQuote": "can supply image- instead of text-derived embeddings as queries to the classifi-",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "OWL-ViT results in Tables 1 and A4 are means over three fine-tuning runs; Table 2 averages three runs of a stochastic evaluation and the ablations average two replicates; the paper reports no variance.",
+      "sourceQuote": "For our models, we report the mean performance over three fine-tuning",
+      "sourceLocator": "Table 1 caption; Table A4 caption; Table 2 caption; Table 3 caption",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Table row: LVIS, ViT-L/14, CLIP initialisation, O365+VG, 840 px — 34.6 / 31.2",
+      "sourceQuote": "16 OWL-ViT (ours) ViT-L/14 CLIP O365, VG 840 34.6 31.2",
+      "sourceLocator": "Table 1 (PDF p. 8)",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Table row: LVIS, ViT-H/14, LiT-style pre-training, O365+VG, 840 px — 33.6 / 30.6",
+      "sourceQuote": "13 OWL-ViT (ours) ViT-H/14 LiT O365, VG 840 33.6 30.6",
+      "sourceLocator": "Table 1 (PDF p. 8)",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Table row: LVIS, ViT-B/32, LiT-style pre-training, O365+VG, 768 px — 23.3 / 19.7",
+      "sourceQuote": "9 OWL-ViT (ours) ViT-B/32 LiT O365, VG 768 23.3 19.7",
+      "sourceLocator": "Table 1 (PDF p. 8)",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Table row: LVIS, GLIP Swin-L — 26.9 / 17.1",
+      "sourceQuote": "8 GLIP [26] Swin-L CC12M, SBU OI, O365, VG, ... ? 26.9 17.1",
+      "sourceLocator": "Table 1 (PDF p. 8)",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Table row: LVIS, ViLD-ens EffNet-b7 ALIGN, trained on LVIS base — 29.3 / 26.3",
+      "sourceQuote": "2 ViLD-ens [12] EffNet-b7 ALIGN LVIS base 1024 29.3 26.3",
+      "sourceLocator": "Table 1 (PDF p. 8)",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "AP_rare is \"zero-shot\" in the paper's sense: for its own models, annotations matching LVIS rare category names are removed from all detection training data, so the model has seen no localised annotations for these categories (Sec. 4.3, Table 1 caption).",
+      "sourceQuote": "els, we remove annotations matching LVIS rare category names from all detection",
+      "sourceLocator": "Table 1 caption; Sec. 4.3",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "COCO with the same CLIP ViT-L/14 model: 43.5 AP and 64.7 AP50 (Table A4, O365+VG row; not a zero-shot setting).",
+      "sourceQuote": "OWL-ViT (ours) ViT-L/14 CLIP O365, VG 840 43.5 64.7 - -",
+      "sourceLocator": "Table A4 (PDF p. 24); Sec. 4.3",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "One-shot COCO (R50+H/32 hybrid with the authors' own image-text pre-training, fine-tuned on OI, O365 and VG at 960 px per Table A3; mean over four splits, Table 2): unseen 41.8 AP50 vs 24.3 AIT, 22.0 CoAE, 16.8 SiamMask; k = 10: 46.8; seen 49.1 vs 47.5 AIT",
+      "sourceQuote": "OWL-ViT (ours) 43.6 41.3 40.2 41.9 41.8",
+      "sourceLocator": "Table 2 (PDF p. 10); Table A3 (PDF p. 21)",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Here \"unseen\" means unseen during detection fine-tuning only: the held-out COCO categories are removed from the detection data, but the image-text pre-training stage is not modified (Sec. 4.4).",
+      "sourceQuote": "We do not modify the image-text pre-training stage.",
+      "sourceLocator": "Sec. 4.4",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Scaling: increasing model size and pre-training duration continue to improve detection beyond 20 billion image-text pairs seen (Sec. 1, Fig. 3).",
+      "sourceQuote": "performance beyond 20 billion image-text pairs. This is important since image-",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Queries are encoded independently, which supports 1203 LVIS queries per image (Sec. 4.3) and thousands of image embeddings at once (Sec. 4.4).",
+      "sourceQuote": "i.e. 1203 queries per image for LVIS.",
+      "sourceLocator": "Sec. 4.3; Sec. 4.4",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Image-level quality is \"necessary, but not sufficient\" for transfer to detection: Pearson r = 0.73 between zero-shot ImageNet accuracy and zero-shot AP_rare (Sec. 4.5, Fig. 3).",
+      "sourceQuote": "for high object-level performance (Pearson’s r = 0.73",
+      "sourceLocator": "Fig. 3 caption",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Detection performance rises with pre-training and then peaks while image-level performance continues to increase.",
+      "sourceQuote": "but then peaks, while image-level performance continues to increase (Figure 3,",
+      "sourceLocator": "Sec. 4.5",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "ResNets perform poorly in this setup; hybrids are more efficient than pure ViTs at small sizes, and pure ViTs overtake them at large sizes (Sec. 4.5, Fig. 4).",
+      "sourceQuote": "ResNets perform poorly in our setup (Figure 4). However, for large models, pure",
+      "sourceLocator": "Sec. 4.5",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Table 3, R26+B/32: only VG -14.5, only OI -6.9 LVIS AP; same LR -3.0 AP / -8.5 AP_rare; no test-time prompt ensembling -2.8 / -5.5; no location bias -1.2 / -1.1",
+      "sourceQuote": "(4) No prompt ensembling at inference −2.8 −5.5 −5.9 −0.1",
+      "sourceLocator": "Table 3 (PDF p. 13)",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "A setting chosen for zero-shot transfer can lower in-distribution AP (A1.9).",
+      "sourceQuote": "necessarily maximize in-distribution performance (APOI ).",
+      "sourceLocator": "A1.9 Learning rates",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Free-text region annotations from Visual Genome hurt generalisation (A1.9); freezing the text encoder yields poor results (Sec. 4.6).",
+      "sourceQuote": "freezing the text encoder completely yields poor results.",
+      "sourceLocator": "Sec. 4.6; A1.9",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "There is no image-text fusion: each query is a separate token sequence for an individual object description (Sec. 3.1), and text input is limited to 16 tokens (A1.3). The paper presents this as a strength and does not evaluate sentence or referring queries; that queries needing image context or a whole sentence fall outside the design is this page's inference.",
+      "sourceQuote": "arate token sequence which represents an individual object description, and is",
+      "sourceLocator": "Sec. 3.1; A1.3",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Image-conditioned selection fails to find a matching box in about 10% of cases, and text queries can fail where an image query succeeds (Fig. 2, Sec. 4.4, A1.7).",
+      "sourceQuote": "query. In contrast, text-based querying (not shown) detects the correct species only for",
+      "sourceLocator": "Fig. 2 caption; A1.7",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "Its text queries are embedded independently of the image, which supports 1203 LVIS queries per image and thousands of image or text queries in principle",
+      "sourceQuote": "query embeddings independently of the image, allowing us to use thousands of",
+      "sourceLocator": "OWL-ViT Sec. 3.1; Sec. 4.3; Sec. 4.4",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "an image embedding can be used as a query with no model change, reaching 41.8 AP50 on unseen COCO categories in one-shot detection (R50+H/32 hybrid, mean over four splits; OWL-ViT paper, §3.1, §4.3, §4.4, Table 2)",
+      "sourceQuote": "OWL-ViT (ours) 43.6 41.3 40.2 41.9 41.8",
+      "sourceLocator": "OWL-ViT Table 2 (PDF p. 10); Sec. 3.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Grounding DINO fuses text and image throughout",
+      "sourceQuote": "feature fusion approaches in the neck, query initialization, and head phases.",
+      "sourceLocator": "Grounding DINO Sec. 1",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "caps the prompt at 256 text tokens (Grounding DINO paper, §4.1)",
+      "sourceQuote": "maximum text token number as 256.",
+      "sourceLocator": "Grounding DINO Sec. 4.1",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "The only shared numbers are in Grounding DINO's Table 4, ODinW zero-shot AP, average / median.",
+      "sourceQuote": "Table 4: Model results on the ODinW benchmark.",
+      "sourceLocator": "Grounding DINO Table 4 (PDF p. 11); Table 1",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "OWL-ViT (CLIP ViT-L/14, over 1243M parameters, O365 and VG) scores 18.8 / 9.8.",
+      "sourceQuote": "OWL-ViT [35] ✓ ViT L/14(CLIP) >1243M O365, VG 18.8 9.8",
+      "sourceLocator": "Grounding DINO Table 4 (PDF p. 11)",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "Grounding DINO T (172M, O365 and GoldG) scores 20.0 / 9.5, or 22.3 / 11.9 with Cap4M.",
+      "sourceQuote": "Grounding DINO T(Ours) ✓ Swin-T 172M O365,GoldG 20.0 9.5",
+      "sourceLocator": "Grounding DINO Table 4 (PDF p. 11)",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "Grounding DINO L (341M, O365, OI, GoldG, Cap4M, COCO and RefC) scores 26.1 / 18.4.",
+      "sourceQuote": "Grounding DINO L(Ours) ✓ Swin-L 341M O365,OI,GoldG,Cap4M,COCO,RefC 26.1 18.4",
+      "sourceLocator": "Grounding DINO Table 4 (PDF p. 11)",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "Grounding DINO also covers referring expressions, on which OWL-ViT is not tested.",
+      "sourceQuote": "OWL-ViT [35] - - ✓ sentence ✓ partial label partial label zero-shot",
+      "sourceLocator": "Grounding DINO Table 1 (OWL-ViT row, RefCOCO/+/g column empty); Sec. 4.3",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "The two papers' rare-class LVIS figures use different splits and are not comparable, so they are not quoted here.",
+      "sourceQuote": "We use LVIS v1.0 val [13] as our main benchmark since this dataset has a long",
+      "sourceLocator": "OWL-ViT Sec. 4.3 / Table 1 caption; Grounding DINO Table 3 ('MiniVal [18]'), Tables 6, 11, 17 ('LVIS minival')",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "relation compared_with grounding-dino (confidence medium); caution: \"Compared only on ODinW zero-shot in Grounding DINO's Table 4 (CLIP ViT-L/14 OWL-ViT); OWL-ViT has no cross-modal fusion; training data and model sizes differ.\"",
+      "sourceQuote": "OWL-ViT [35] ✓ ViT L/14(CLIP) >1243M O365, VG 18.8 9.8",
+      "sourceLocator": "Grounding DINO Table 4; Table 1",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c099",
+      "claim": "relation feeds_into owl-vit (confidence high), authored on content/models/detr.md; caution: \"Uses DETR's bipartite-matching set loss, with focal sigmoid CE in place of softmax CE, but drops the decoder: one box per ViT output token.\"",
+      "sourceQuote": "We use the bipartite matching loss introduced by DETR [6], but adapt it",
+      "sourceLocator": "OWL-ViT Sec. 3.2, Sec. 3.1; carion2020-detr Sec. 3",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "relation feeds_into owl-vit (confidence medium), authored on content/models/clip.md; caution: \"Default encoders are LiT-style (from scratch); public CLIP B/32, B/16, L/14 are an alternative init (best LVIS model) and CLIP prompt templates are reused.\"",
+      "sourceQuote": "able pre-trained CLIP models [33] (details in Appendix A1.3).",
+      "sourceLocator": "OWL-ViT Sec. 3.2; Sec. 4.3; A1.9 Prompting",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c101",
+      "claim": "relation feeds_into owl-vit (confidence high), authored on content/models/vit.md; caution: \"Image encoder is a standard ViT (or ResNet-ViT hybrid) with token pooling removed; each output token yields one box and one class embedding.\"",
+      "sourceQuote": "We start with the Vision Transformer architecture [22], which has been",
+      "sourceLocator": "OWL-ViT Sec. 1; Sec. 3.1; Sec. 4.1; dosovitskiy2020-vit Sec. 3.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "Reference 5: Liu, S., Zeng, Z., Ren, T., Li, F., Zhang, H., Yang, J., Jiang, Q., Li, C., Yang, J., Su, H., Zhu, J., & Zhang, L. Grounding DINO: Marrying DINO with Grounded Pre-training for Open-Set Object Detection. ECCV, 2024. arXiv 2303.05499",
+      "sourceQuote": "Grounding DINO: Marrying DINO with Grounded",
+      "sourceLocator": "Grounding DINO title page",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c103",
+      "claim": "References 1-4: Minderer et al. ECCV 2022 (arXiv 2205.06230); Carion et al. ECCV 2020; Dosovitskiy et al. ICLR 2021; Radford et al. ICML 2021",
+      "sourceQuote": "Simple Open-Vocabulary Object Detection",
+      "sourceLocator": "title page; refs. 6, 22, 33",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c015",
+      "claim": "pre-training at 224 x 224 for most models; detection fine-tuning and evaluation at 672 to 960 px depending on the model, Tables 1, A3, A4",
+      "sourceQuote": "in most models for pre-training",
+      "sourceLocator": "Sec. 4.1; Tables 1, A3, A4",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true,
+      "note": "Check: 224 stated in Sec. 4.1 (288 for some hybrids, A1.4). Fine-tuning resolutions in the tables: 768 / 840 (Table 1), 960 for R50+H/32 (Table A3), 672 for LiT L/16 OI+VG (Table A4). Range 672-960 is correct."
+    },
+    {
+      "id": "c028",
+      "claim": "Code: owl_vit_heads, labelled 'An illustrative sketch of the per-token heads (the page's own PyTorch code, not the official JAX implementation; the paper does not specify the box parameterisation or any embedding normalisation)'; z = class_proj(tokens); boxes = token_xy + box_mlp(tokens); logits = einsum('bte,qe->btq', z, query_emb); sigmoid(logits) per-query probability",
+      "sourceQuote": "therefore use focal sigmoid cross-entropy [48] instead of softmax cross-entropy",
+      "sourceLocator": "Sec. 3.1, 3.2, 4.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true,
+      "note": "Traced by hand: [B,T,D] -> [B,T,E]; [B,T,E] x [Q,E] -> [B,T,Q]; token_xy [T,4] broadcasts over B. Linear class projection (Sec. 3.1), small-MLP box head biased to the token's patch (Sec. 4.1), query embeddings as classifier weights (Sec. 3.1), sigmoid probability consistent with focal sigmoid CE (Sec. 3.2). The snippet is now labelled as the page's own illustration. The label's claim that the paper specifies no box parameterisation and no embedding normalisation holds: the only 'normalization' in the text is loss normalisation (A1.9)."
+    },
+    {
+      "id": "c053",
+      "claim": "The paper does not report precision (fp16 or bf16).",
+      "sourceQuote": "our model using JAX [5] and the Scenic library [8].",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true,
+      "note": "Searched the text: no bfloat/fp16/float16/precision mention. Absence claim holds."
+    },
+    {
+      "id": "c068",
+      "claim": "with CLIP initialisation, ViT-L/14 reaches 34.6 AP and 31.2 AP_rare, above the GLIP and ViLD-ens rows of Table 1 on AP_rare",
+      "sourceQuote": "8 GLIP [26] Swin-L CC12M, SBU OI, O365, VG, ... ? 26.9 17.1",
+      "sourceLocator": "Table 1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true,
+      "note": "Check: 31.2 > 17.1 / 10.1 (GLIP-L / -T) and > 26.3 / 16.6 (ViLD-ens EffNet-b7 / R50). Correct."
+    },
+    {
+      "id": "c083",
+      "claim": "Choose OWL-ViT when the query set is large or given as images.",
+      "sourceQuote": "query embeddings independently of the image, allowing us to use thousands of",
+      "sourceLocator": "OWL-ViT Sec. 3.1; Grounding DINO Sec. 4.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true,
+      "note": "Guidance synthesised from facts the section then cites: OWL-ViT's image-independent queries (thousands per image, 'many more than is possible with early fusion') and image-query support, against Grounding DINO's 256-token cap and lack of image queries. Neither paper states this guidance about the other (OWL-ViT predates Grounding DINO), and no throughput is measured, so it is the page's inference; it is supported, though not labelled as inference. See o001 for a fairness caveat on the 'large query set' half."
+    },
+    {
+      "id": "c088",
+      "claim": "and is not evaluated with image queries",
+      "sourceQuote": "inputs such as category names or referring expressions.",
+      "sourceLocator": "Grounding DINO abstract",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true,
+      "note": "Absence check: Grounding DINO's inputs are text (category names, referring expressions); the text contains no visual-prompt, exemplar or image-conditioned evaluation. Holds."
+    },
+    {
+      "id": "c094",
+      "claim": "Training data and model sizes differ, so this is not a controlled comparison.",
+      "sourceQuote": "OWL-ViT [35] ✓ ViT L/14(CLIP) >1243M O365, VG 18.8 9.8",
+      "sourceLocator": "Grounding DINO Table 4",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true,
+      "note": "Pre-training data and model-size columns differ across the four rows. Correct. Also backbones differ (ViT-L/14 vs Swin-T/L)."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c033",
+      "claim": "Each model uses a subset: OI+VG by default, O365+VG for the Table 1 models, all three for the one-shot model (Sec. 4.2, Table A3).",
+      "location": "# Architecture / Training 2",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "In Table 1, as indicated, we use either LVIS base training (for comparability to",
+      "sourceLocator": "Sec. 4.3 (data paragraph after Table 1); Table 1 rows 'OWL-ViT (ours) ... LVIS base' (PDF p. 8); Table A3 (PDF p. 21)",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true,
+      "note": "OI+VG default ('Unless otherwise noted, we mix OI and VG randomly at a ratio of 70% to 30%'), O365+VG for every Table 1 model listed in Table A3, and OI+O365+VG for the one-shot R50+H/32 ('0.1 960 OI, O365, VG .4/.4/.2') are all correct. But Table 1 also contains two OWL-ViT rows trained on LVIS base, not O365+VG ('5 OWL-ViT (ours) ViT-H/14 LiT LVIS base 840 35.3 23.3' and the CLIP L/14 LVIS-base row). 'for the Table 1 models' therefore over-generalises. Low severity: the page's own table shows only O365+VG rows.",
+      "proposedFix": "O365+VG for the Table 1 models, all three for the one-shot model -> O365+VG for the unrestricted Table 1 models (two further Table 1 rows train on LVIS base), all three for the one-shot model",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/owl-vit.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c055",
+      "claim": "The repository is not a fork and carries an Apache License 2.0 LICENSE file; the project README states that both the code and the model checkpoints are under the Apache 2.0 license.",
+      "location": "# Implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": null,
+      "note": "No cached source covers repository licence facts. Confirmed by a live check earlier today (per the task: scenic, Apache-2.0, README states code and checkpoints Apache 2.0); not repeated. Wording unchanged in substance.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c056",
+      "claim": "The released checkpoints for this paper are the CLIP-initialised ViT-B/32, ViT-B/16 and ViT-L/14 (the L/14 README figures match Table 1; the B/32 and B/16 README figures are lower than Table 1); the LiT-style models and the one-shot R50+H/32 are not released. The same directory also hosts the later OWLv2 models.",
+      "location": "# Implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": null,
+      "note": "README content is not cached. The wording matches what the earlier live check found (only CLIP-initialised v1 checkpoints released; L/14 34.6/31.2 as in Table 1; B/32 and B/16 README figures below Table 1's 22.1/18.9 and 27.2/20.6; OWLv2 in the same directory). The Table 1 side of the comparison is confirmed: '14 OWL-ViT (ours) ViT-B/32 CLIP O365, VG 768 22.1 18.9', '15 ... ViT-B/16 CLIP ... 27.2 20.6'. No new live request made.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c057",
+      "claim": "The pinned commit is the repository head at the time of writing.",
+      "location": "# Implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": null,
+      "note": "Not in any cache; confirmed by the earlier live check (77d19427 = head of main on 2026-12-13).",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c058",
+      "claim": "implementations[]: role official, repo google-research/scenic, commit 77d19427a71d9fb8318b656d9710d4dfd7af0ba7, framework jax, license Apache-2.0",
+      "location": "frontmatter implementations[]",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": null,
+      "note": "The paper supports 'official' and 'jax' (footnote 1 link; Sec. 4.1 JAX/Scenic). Commit and licence confirmed only by the earlier live check.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c089",
+      "claim": "Neither paper compares speed.",
+      "location": "## When to choose OWL-ViT over Grounding DINO, para 1 sentence 4",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "Table 20: Comparison of model size and model efficiency between GLIP and Grounding",
+      "sourceLocator": "Grounding DINO App. Table 20; OWL-ViT Sec. 3.1, Table 1 caption",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true,
+      "note": "Intended meaning (neither paper compares the two models' speed) is true: OWL-ViT predates Grounding DINO, and Grounding DINO gives no OWL-ViT speed. But read literally the sentence is false: Grounding DINO's Table 20 reports FPS against GLIP (8.37 vs 6.11), and OWL-ViT argues inference efficiency against early fusion and gives GFLOPs (ViT-B/32 139.6 vs ResNet50 141.5).",
+      "proposedFix": "Neither paper compares speed. -> Neither paper compares the speed of the two models.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/owl-vit.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c095",
+      "claim": "All three Grounding DINO rows have a higher average than OWL-ViT; T trails it on the median, 9.5 against 9.8.",
+      "location": "## When to choose OWL-ViT over Grounding DINO, para 2 sentence 6",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "Grounding DINO T(Ours) ✓ Swin-T 172M O365,GoldG,Cap4M 22.3 11.9",
+      "sourceLocator": "Grounding DINO Table 4 (PDF p. 11)",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true,
+      "note": "First half correct (20.0, 22.3, 26.1 > 18.8). Second half ambiguous: the paragraph names two T rows, and only the O365+GoldG one trails on the median (9.5 < 9.8); T with Cap4M leads (11.9 > 9.8).",
+      "proposedFix": "T trails it on the median, 9.5 against 9.8. -> T trained on O365 and GoldG only trails it on the median, 9.5 against 9.8; with Cap4M it leads, 11.9.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/owl-vit.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Fairness to Grounding DINO: the section sets Grounding DINO's 256-token prompt cap against OWL-ViT's 'thousands of queries' to support 'choose OWL-ViT when the query set is large', but Grounding DINO is itself evaluated zero-shot on LVIS (more than 1000 categories), concatenating category names into the prompt. It does not say how a vocabulary beyond 256 tokens is split. Without this, the cap reads as a hard vocabulary limit, which neither paper states.",
+      "location": "## When to choose OWL-ViT over Grounding DINO, paragraph 1, sentence 3",
+      "sourceQuote": "than 1000 categories for evaluation. We use LVIS as a downstream task to test",
+      "sourceLocator": "Grounding DINO Sec. 4.2 (LVIS Benchmark); Sec. 4.1",
+      "sourceId": "liu2024-grounding-dino",
+      "proposedFix": "caps the prompt at 256 text tokens (Grounding DINO paper, §4.1) and is not evaluated with image queries. -> caps the prompt at 256 text tokens (Grounding DINO paper, §4.1), although it is evaluated on LVIS's more than 1000 categories without saying how the prompt is split (§4.2), and is not evaluated with image queries.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/owl-vit.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 7: full re-verification against five papers after the Grounding DINO comparison section was added; four dictated fixes then applied, plus the verifier's two optional wordings (parameter count attributed; guidance labelled as inference), not re-read"
+}

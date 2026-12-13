@@ -3615,6 +3615,109 @@ export const modelPages: ModelIndexEntry[] = [
     }
   },
   {
+    "slug": "blip",
+    "frontmatter": {
+      "title": "BLIP",
+      "summary": "Vision-language pre-training with one mixture-of-encoder-decoder transformer that serves both understanding and generation, plus CapFilt, which bootstraps noisy web alt-text with a finetuned captioner and filter — 80.6 / 63.1 COCO retrieval R@1 at 14M images, against 77.6 / 60.7 for ALBEF.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 8,
+      "access": "public",
+      "prerequisites": [
+        "transformer",
+        "attention-mechanism",
+        "vit"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "blip-2",
+          "confidence": "medium",
+          "caution": "BLIP-2 adopts BLIP's 129M data, a CapFilt variant (BLIP-large captions ranked by CLIP) and BLIP-style ITC/ITM/ITG objectives, but trains only a Q-Former between frozen models."
+        }
+      ],
+      "tags": [
+        "deep-learning"
+      ],
+      "domain": "representation-learning",
+      "arch_family": "hybrid",
+      "sources": {
+        "primary": "li2022-blip",
+        "references": [
+          "dosovitskiy2020-vit",
+          "radford2021-clip",
+          "hinton2015-distillation"
+        ],
+        "notes": "MED: three functionalities (unimodal encoder, image-grounded text\nencoder, image-grounded text decoder), all text-transformer parameters\nshared except the SA layers (Sec. 3.1, 3.2, Fig. 2). Losses ITC / ITM /\nLM, label smoothing 0.1 (Sec. 3.2); no displayed equations in the paper.\nCapFilt (Sec. 3.3, Fig. 3), nucleus sampling p = 0.9 (Sec. 4.3). Table 1\nCapFilt ablation; Table 2 decoding; Table 3 sharing; Table 4\ncaptioner/filter sharing; Table 5-6 retrieval; Table 7 captioning;\nTable 8 VQA / NLVR2; Table 9 VisDial; Tables 10-11 video; Tables\n12-15 appendix.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/salesforce/BLIP",
+          "commit": "056a169437371659074aa2732649d5de3bffb4a8",
+          "framework": "pytorch",
+          "license": "BSD-3-Clause"
+        }
+      ],
+      "date": "2026-12-13",
+      "year": 2022
+    }
+  },
+  {
+    "slug": "blip-2",
+    "frontmatter": {
+      "title": "BLIP-2",
+      "summary": "Vision-language pre-training that keeps both a pre-trained image encoder and a large language model frozen and trains only a 188M-parameter Querying Transformer between them in two stages — 65.0 zero-shot VQAv2 test-dev with a FlanT5-XXL backbone, and instructed zero-shot image-to-text generation.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 9,
+      "access": "public",
+      "prerequisites": [
+        "transformer",
+        "attention-mechanism",
+        "vit",
+        "clip"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "llava",
+          "confidence": "low",
+          "caution": "Compared only on LLaVA's 24-image In-the-Wild benchmark (GPT-4 judge) and two qualitative examples; BLIP-2 lacks visual instruction tuning; Q-Former vs linear connector."
+        }
+      ],
+      "tags": [
+        "deep-learning"
+      ],
+      "domain": "representation-learning",
+      "arch_family": "hybrid",
+      "params": "Q-Former 188M; trainable 108M, total 12.1B (ViT-g FlanT5-XXL, zero-shot setting, Table 2)",
+      "sources": {
+        "primary": "li2023-blip2",
+        "references": [
+          "li2022-blip",
+          "radford2021-clip",
+          "alayrac2022-flamingo",
+          "liu2023-llava"
+        ],
+        "notes": "Q-Former: 32 queries x 768, 188M parameters, BERT-base init,\ncross-attention every other block (Sec. 3.1). Stage 1: ITC/ITG/ITM with\nthree query-text self-attention masks (Sec. 3.2, Fig. 2). Stage 2: FC\nprojection, soft visual prompts, LM loss (OPT) / prefix LM loss (FlanT5)\n(Sec. 3.3, Fig. 3). Pre-training recipe (Sec. 3.4). Zero-shot VQA\nTable 2; captioning Table 3; fine-tuned VQA Table 4; retrieval Table 5;\nITG ablation Table 6; limitations Sec. 5.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/salesforce/LAVIS",
+          "commit": "05cb670f47296522e24e7727e366b4a997d28582",
+          "framework": "pytorch",
+          "license": "BSD-3-Clause"
+        }
+      ],
+      "date": "2026-12-13",
+      "year": 2023
+    }
+  },
+  {
     "slug": "ccdn-checkerboard-detector",
     "frontmatter": {
       "title": "CCDN",
@@ -3747,6 +3850,30 @@ export const modelPages: ModelIndexEntry[] = [
       ],
       "failureModes": [],
       "relations": [
+        {
+          "type": "feeds_into",
+          "target": "blip-2",
+          "confidence": "medium",
+          "caution": "BLIP-2 plugs a frozen CLIP ViT-L/14 into a swappable encoder slot; its best models use EVA-CLIP ViT-g/14."
+        },
+        {
+          "type": "feeds_into",
+          "target": "llava",
+          "confidence": "high",
+          "caution": "LLaVA keeps CLIP ViT-L/14 frozen as its vision encoder; its grid features are linearly projected into Vicuna. A component, not a replacement."
+        },
+        {
+          "type": "feeds_into",
+          "target": "flamingo",
+          "confidence": "medium",
+          "caution": "Flamingo trains its own NFNet-F6 with CLIP's contrastive loss; its main models do not use CLIP weights (CLIP ViT-L/14 appears only in ablations)."
+        },
+        {
+          "type": "feeds_into",
+          "target": "owl-vit",
+          "confidence": "medium",
+          "caution": "Default encoders are LiT-style (from scratch); public CLIP B/32, B/16, L/14 are an alternative init (best LVIS model) and CLIP prompt templates are reused."
+        },
         {
           "type": "feeds_into",
           "target": "sam",
@@ -4185,6 +4312,18 @@ export const modelPages: ModelIndexEntry[] = [
       "failureModes": [],
       "relations": [
         {
+          "type": "feeds_into",
+          "target": "owl-vit",
+          "confidence": "high",
+          "caution": "Uses DETR's bipartite-matching set loss, with focal sigmoid CE in place of softmax CE, but drops the decoder: one box per ViT output token."
+        },
+        {
+          "type": "feeds_into",
+          "target": "grounding-dino",
+          "confidence": "medium",
+          "caution": "Indirect: built on the DETR-family detector DINO (Zhang et al. 2022), not DETR itself; inherits DETR object queries, bipartite matching, L1+GIoU losses."
+        },
+        {
           "type": "compared_with",
           "target": "faster-rcnn",
           "confidence": "high",
@@ -4253,6 +4392,12 @@ export const modelPages: ModelIndexEntry[] = [
       ],
       "failureModes": [],
       "relations": [
+        {
+          "type": "feeds_into",
+          "target": "siglip-2",
+          "confidence": "low",
+          "caution": "Self-distillation enters via SILC's local-to-global loss; the paper credits 'the DINO line of work' (DINO, DINOv2). Indirect lineage."
+        },
         {
           "type": "feeds_into",
           "target": "dinov2",
@@ -4955,6 +5100,50 @@ export const modelPages: ModelIndexEntry[] = [
     }
   },
   {
+    "slug": "flamingo",
+    "frontmatter": {
+      "title": "Flamingo",
+      "summary": "Few-shot visual language model that bridges a frozen contrastive vision encoder and a frozen Chinchilla language model with a Perceiver Resampler and gated cross-attention layers; interleaved image/video and text in, free-form text out, adapted to new tasks by prompting alone — Flamingo-80B beats the fine-tuned state of the art on six of 16 benchmarks with 32 examples.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 11,
+      "access": "public",
+      "prerequisites": [
+        "transformer",
+        "attention-mechanism",
+        "self-supervised-learning",
+        "clip"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "blip-2",
+          "confidence": "medium",
+          "caution": "BLIP-2 beats Flamingo80B on zero-shot VQAv2 (65.0 vs 56.3) with 108M vs 10.2B trainable parameters, but trails it on zero-shot OK-VQA and shows no gain from in-context examples."
+        }
+      ],
+      "tags": [
+        "deep-learning"
+      ],
+      "domain": "representation-learning",
+      "noPublicImpl": true,
+      "arch_family": "hybrid",
+      "params": "3.2B / 9.3B / 80B total (3B / 9B / 80B models)",
+      "sources": {
+        "primary": "alayrac2022-flamingo",
+        "references": [
+          "radford2021-clip",
+          "li2022-blip",
+          "li2023-blip2"
+        ],
+        "notes": "Eq. 1 (Sec. 2): p(y|x) = prod_l p(y_l | y_<l, x_<=l); Eq. 2 (Sec. 2.4):\nweighted sum of per-dataset expected negative log-likelihoods; gating\ny = y + tanh(alpha) * f(y) (Fig. 4 pseudo-code, Sec. 2.2). phi in\nApp. A.1.3. Architecture: Table 4 (layers, widths, heads), Table 5\n(parameter counts; the page uses Table 5 for the added-layer sizes).\nResults: Table 1 (few-shot), Table 2 / Table 8 (fine-tuned), Table 3 and\nTable 10 (ablations), Table 7 (ImageNet / Kinetics700), Table 9\n(contrastive encoder retrieval). Training: App. B.1.2; data: Sec. 2.4,\nApp. A.3. Limitations: Sec. 5, App. D.1. noPublicImpl: the paper states\nno code or weights release; no repository was found under the authors'\norganisation by direct lookup (google-deepmind/flamingo: 404).\n"
+      },
+      "date": "2026-12-13",
+      "year": 2022
+    }
+  },
+  {
     "slug": "focalclick",
     "frontmatter": {
       "title": "FocalClick",
@@ -5124,6 +5313,49 @@ export const modelPages: ModelIndexEntry[] = [
     }
   },
   {
+    "slug": "grounding-dino",
+    "frontmatter": {
+      "title": "Grounding DINO",
+      "summary": "Open-set text-prompted detector: an (image, text) pair in, boxes with phrase labels out; language is fused into a DINO-style DETR detector at the neck, query initialization and head, then pre-trained on detection, grounding and caption data for zero-shot transfer (Swin-L: 52.5 AP on COCO zero-shot).",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 9,
+      "access": "public",
+      "prerequisites": [
+        "detr",
+        "transformer",
+        "attention-mechanism"
+      ],
+      "failureModes": [],
+      "tags": [
+        "deep-learning"
+      ],
+      "domain": "detection",
+      "arch_family": "hybrid",
+      "params": "172M (Swin-T), 341M (Swin-L)",
+      "flops": "464 GFLOPs (Swin-T)",
+      "sources": {
+        "primary": "liu2024-grounding-dino",
+        "references": [
+          "carion2020-detr",
+          "liu2021-swin"
+        ],
+        "notes": "Eq. 1 (Sec. 3.2): I_{N_q} = Top_{N_q}( Max^{(-1)}( X_I X_T^T ) ),\nX_I in R^{N_I x d}, X_T in R^{N_T x d}; Algorithm 1 (App. A.2).\nArchitecture: Sec. 3, 3.1-3.5, Fig. 3, Fig. 4; Table 1 (fusion phases).\nHyperparameters: Sec. 4.1, Table 8. Results: Tables 2 (COCO),\n3 (LVIS), 4 (ODinW), 5 (RefCOCO), 6 (RefC trade-off), 7 (ablation),\n11 (closed set, App. C.2), 20 (size, App. C.4). Limitations: Sec. 5.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/IDEA-Research/GroundingDINO",
+          "commit": "856dde20aee659246248e20734ef9ba5214f5e44",
+          "framework": "pytorch",
+          "license": "Apache-2.0"
+        }
+      ],
+      "date": "2026-12-13",
+      "year": 2024
+    }
+  },
+  {
     "slug": "hrnet",
     "frontmatter": {
       "title": "HRNet",
@@ -5232,6 +5464,49 @@ export const modelPages: ModelIndexEntry[] = [
         }
       ],
       "date": "2026-05-10",
+      "year": 2023
+    }
+  },
+  {
+    "slug": "llava",
+    "frontmatter": {
+      "title": "LLaVA",
+      "summary": "Visual instruction tuning: a frozen CLIP ViT-L/14 encoder, one trainable linear projection and a Vicuna LLM, trained in two stages (projection-only alignment on 595K filtered CC3M caption pairs, then end-to-end tuning on 158K image-grounded instruction samples written by text-only GPT-4 from captions and boxes) — 85.1 relative score on LLaVA-Bench (COCO) and 92.53% on ScienceQA when ensembled with GPT-4.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 8,
+      "access": "public",
+      "prerequisites": [
+        "transformer",
+        "attention-mechanism",
+        "vit",
+        "clip"
+      ],
+      "failureModes": [],
+      "tags": [
+        "deep-learning"
+      ],
+      "domain": "representation-learning",
+      "arch_family": "hybrid",
+      "sources": {
+        "primary": "liu2023-llava",
+        "references": [
+          "radford2021-clip",
+          "li2023-blip2",
+          "alayrac2022-flamingo"
+        ],
+        "notes": "Data generation with text-only GPT-4 from captions and boxes, 158K =\n58K + 23K + 77K (Sec. 3, Table 1). Eq. 1 linear projection, Eq. 2\ninstruction format, Eq. 3 autoregressive likelihood (Sec. 4.1-4.2,\nTable 2). Training setup (Sec. 5, App. C). Table 4 data ablation,\nTable 5 In-the-Wild comparison, Table 7 ScienceQA, Table 8 ablations.\nLimitations Sec. 5.1 and App. A.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/haotian-liu/LLaVA",
+          "commit": "c121f0432da27facab705978f83c4ada465e46fd",
+          "framework": "pytorch",
+          "license": "Apache-2.0"
+        }
+      ],
+      "date": "2026-12-13",
       "year": 2023
     }
   },
@@ -6074,6 +6349,59 @@ export const modelPages: ModelIndexEntry[] = [
     }
   },
   {
+    "slug": "owl-vit",
+    "frontmatter": {
+      "title": "OWL-ViT",
+      "summary": "Open-vocabulary detector built from an image-text pre-trained ViT: pooling removed, one box and one class embedding per output token, text-query embeddings as classifier weights, no decoder and no image-text fusion; fine-tuned end-to-end with a bipartite matching loss. 34.6 AP / 31.2 AP_rare on LVIS (ViT-L/14, CLIP initialisation), and image-conditioned one-shot detection with no model change.",
+      "author": "Vitaly Vorobyev",
+      "draft": false,
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 13,
+      "access": "public",
+      "prerequisites": [
+        "vit",
+        "clip",
+        "detr",
+        "transformer"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "grounding-dino",
+          "confidence": "medium",
+          "caution": "Compared only on ODinW zero-shot in Grounding DINO's Table 4 (CLIP ViT-L/14 OWL-ViT); OWL-ViT has no cross-modal fusion; training data and model sizes differ."
+        }
+      ],
+      "tags": [
+        "deep-learning"
+      ],
+      "domain": "detection",
+      "arch_family": "vit",
+      "sources": {
+        "primary": "minderer2022-owlvit",
+        "references": [
+          "carion2020-detr",
+          "dosovitskiy2020-vit",
+          "radford2021-clip",
+          "liu2024-grounding-dino"
+        ],
+        "notes": "Sec. 3.1: remove token pooling and final projection, linear class-embedding\nprojection per token, box from a small MLP, text embeddings replace the\nclassification weights, no image-text fusion. Sec. 3.2: DETR bipartite\nmatching loss with focal sigmoid cross-entropy (cited to Deformable DETR),\npseudo-negative queries. Sec. 4.1: default box centred on the token's patch,\ntext model 12 layers / 512 / 2048 / 8 heads, batch 256, at most 140k steps.\nA1.3: focal alpha 0.3, gamma 2.0, text input 16 tokens. A1.7 (image\nembeddings as queries): f(z_i) = sum_j z_i . z_j^T, argmin over the group\nwith IoU > 0.65. Table 1: LVIS AP / AP_rare by backbone. Table 2: one-shot\nCOCO AP50, unseen mean 41.8 vs AIT 24.3. Table 3: ablations on R26+B/32.\nTable A3: per-model hyper-parameters. Table A4: COCO and O365 results.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/google-research/scenic",
+          "commit": "77d19427a71d9fb8318b656d9710d4dfd7af0ba7",
+          "framework": "jax",
+          "license": "Apache-2.0"
+        }
+      ],
+      "date": "2026-12-13",
+      "year": 2022
+    }
+  },
+  {
     "slug": "patchcore",
     "frontmatter": {
       "title": "PatchCore",
@@ -6832,6 +7160,114 @@ export const modelPages: ModelIndexEntry[] = [
     }
   },
   {
+    "slug": "siglip",
+    "frontmatter": {
+      "title": "SigLIP",
+      "summary": "CLIP-style image-text dual encoder trained with an independent per-pair sigmoid loss instead of batch-wide softmax: no global normalization, a chunked multi-device implementation, better than softmax below 16k batch and equal at large batch, with SigLiT reaching 79.8% ImageNet zero-shot on four TPUv4 chips in one day.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 11,
+      "access": "public",
+      "prerequisites": [
+        "clip",
+        "vit",
+        "transformer"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "alternative_formulation_of",
+          "target": "clip",
+          "confidence": "high",
+          "caution": "Same dual-encoder recipe; only the loss differs. Sigmoid leads at small batch (<16k; <32k for SigLIP), softmax catches up at large batch (Fig. 2; App. Table 5)."
+        },
+        {
+          "type": "generalized_by",
+          "target": "siglip-2",
+          "confidence": "medium",
+          "caution": "Same ViT+MAP architecture and unchanged sigmoid loss; SigLIP 2 adds decoder, self-distillation, masked-prediction losses and multilingual data. SigLIP remains the loss's source."
+        }
+      ],
+      "tags": [
+        "deep-learning"
+      ],
+      "domain": "representation-learning",
+      "tasks": [
+        "image-classification"
+      ],
+      "arch_family": "vit",
+      "sources": {
+        "primary": "zhai2023-siglip",
+        "references": [
+          "radford2021-clip",
+          "dosovitskiy2020-vit"
+        ],
+        "notes": "Softmax loss (Sec. 3.1), sigmoid loss with z_ij, learnable t = exp(t')\nand bias b, init t' = log 10, b = -10 (Sec. 3.2, Sec. 4.9, Table 4);\nAlgorithm 1 (logits = t x.y + b); chunked loss (Sec. 3.3, Figure 1).\nTable 1 compute rows; Figure 2 / Sec. 4.2 batch-size study with\nAppendix Table 5 (9B examples); Table 2 mSigLIP; Table 3 released\ncheckpoints; Sec. 4.5 fine-tuning from a pre-trained tower; Sec. 4.7\nbeta2 = 0.95; Sec. 4.8 negative ratio.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/google-research/big_vision",
+          "commit": "7f662cea36eedf97ec34719202edfe3f1953de5b",
+          "framework": "jax",
+          "license": "Apache-2.0"
+        }
+      ],
+      "date": "2026-12-13",
+      "year": 2023
+    }
+  },
+  {
+    "slug": "siglip-2",
+    "frontmatter": {
+      "title": "SigLIP 2",
+      "summary": "Multilingual image-text dual encoder that keeps SigLIP's architecture and sigmoid loss and adds a captioning decoder loss, self-distillation, masked prediction, active data curation for small sizes and a native-aspect-ratio NaFlex variant, released at four sizes (86M to 1B); 82.5% zero-shot ImageNet-1k at L/16 256 versus 80.5% for SigLIP.",
+      "author": "Vitaly Vorobyev",
+      "draft": false,
+      "difficulty": "advanced",
+      "readingTimeMinutes": 9,
+      "access": "public",
+      "prerequisites": [
+        "siglip",
+        "clip",
+        "vit",
+        "transformer",
+        "self-supervised-learning",
+        "knowledge-distillation"
+      ],
+      "failureModes": [],
+      "tags": [
+        "deep-learning"
+      ],
+      "domain": "representation-learning",
+      "tasks": [
+        "image-classification"
+      ],
+      "arch_family": "vit",
+      "params": "ViT-B 86M, L 303M, So400m 400M, g 1B",
+      "sources": {
+        "primary": "tschannen2025-siglip2",
+        "references": [
+          "zhai2023-siglip",
+          "radford2021-clip",
+          "dosovitskiy2020-vit"
+        ],
+        "notes": "Training (Sec. 2.1): WebLI 10B images / 12B alt-texts / 109 languages,\n90% English / 10% non-English, Gemma tokenizer (256k vocabulary), text\nlength 64; Adam, lr 1e-3, decoupled weight decay 1e-4, gradient clip 1,\nbatch 32k, cosine schedule, 20k warmup, 40B examples, up to 2048\nTPUv5e chips. Decoder loss added with equal weight (Sec. 2.2).\nSelf-distillation + masked prediction from 80% of training, weights 1\nand 0.25, 1 global + 8 local views, 50% of patches masked (Sec. 2.3).\nResolution adaptation at 95% (fixed) / 90% (NaFlex), NaFlex lengths\n{128, 256, 576, 784, 1024} (Sec. 2.4). ACID: 32k selected from a super-batch\n(64k at filtering ratio 0.5; ratio 0.75 for B/32), 4B examples, lr 1e-5 (Sec. 2.5).\nTable 1 (zero-shot ImageNet-1k, XM3600), Table 2 (frozen dense probe),\nTable 3 (Cat-Seg), Table 4 (OWL-ViT detection), Table 5 (RefCOCO val),\nTables 8-9 (fairness).\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/google-research/big_vision",
+          "commit": "7f662cea36eedf97ec34719202edfe3f1953de5b",
+          "framework": "jax",
+          "license": "Apache-2.0"
+        }
+      ],
+      "date": "2026-12-13",
+      "year": 2025
+    }
+  },
+  {
     "slug": "superglue",
     "frontmatter": {
       "title": "SuperGlue",
@@ -7300,6 +7736,24 @@ export const modelPages: ModelIndexEntry[] = [
       "failureModes": [],
       "quality": "canonical",
       "relations": [
+        {
+          "type": "feeds_into",
+          "target": "blip",
+          "confidence": "high",
+          "caution": "ViT-B/16 or L/16 is BLIP's image encoder, initialised from ImageNet weights (DeiT/ViT); the ITC/ITM objectives follow ALBEF and MED is BLIP's own design."
+        },
+        {
+          "type": "feeds_into",
+          "target": "siglip",
+          "confidence": "high",
+          "caution": "SigLIP's contribution is the loss; ViT (B, L or So-400m) is the image tower of every released SigLIP model."
+        },
+        {
+          "type": "feeds_into",
+          "target": "owl-vit",
+          "confidence": "high",
+          "caution": "Image encoder is a standard ViT (or ResNet-ViT hybrid) with token pooling removed; each output token yields one box and one class embedding."
+        },
         {
           "type": "extended_by",
           "target": "deit",

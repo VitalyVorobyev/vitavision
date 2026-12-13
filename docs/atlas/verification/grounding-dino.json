@@ -1,0 +1,961 @@
+{
+  "slug": "grounding-dino",
+  "kind": "model",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "bb7d2fd88d95c4b822eee70d719fa1c993712cbc1d9efaebf9b89af376ee638c",
+  "sources": [
+    {
+      "id": "liu2024-grounding-dino",
+      "cacheFile": "docs/papers/.cache/liu2024-grounding-dino.txt",
+      "cacheHash": "8a8b19816c92321decd14ba680f4d0f8f8f74a05f9c55b9a8483d8b2217faebe"
+    },
+    {
+      "id": "liu2024-grounding-dino",
+      "cacheFile": "docs/papers/.cache/liu2024-grounding-dino.html",
+      "cacheHash": "5ce343430b6b83d08364509d8d1383c664df6acb82c70a8f5525b06e7c9e853e"
+    },
+    {
+      "id": "liu2024-grounding-dino",
+      "cacheFile": "docs/papers/.cache/liu2024-grounding-dino.pdf",
+      "cacheHash": "ba1c64ec2ac4fedeb50b269eadc994456a8428dbe64a8dba2673f22df0fa20b3"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.txt",
+      "cacheHash": "419157a1a3add8a8250698c7e9bdb24d99664b8eadcdf085021eca29622d0d67"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.html",
+      "cacheHash": "e52115fc50525e7271b509028806dac66155a5dd593b7a2990bf7c0bef4db4ca"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.pdf",
+      "cacheHash": "d4b846bd44896e1d21527f48eddc422c263c9a4f8a3fa4be249750956882698d"
+    },
+    {
+      "id": "liu2021-swin",
+      "cacheFile": "docs/papers/.cache/liu2021-swin.txt",
+      "cacheHash": "a0ca5fd014e05bbe8ba9e93b7ffe2dea5abd3de32907b51e5fd18e20eaf3059e"
+    },
+    {
+      "id": "liu2021-swin",
+      "cacheFile": "docs/papers/.cache/liu2021-swin.html",
+      "cacheHash": "de1dd4d1fe28c41acaa799340f0add0706c70b78461bb734bc5f9bc1de9260e6"
+    },
+    {
+      "id": "liu2021-swin",
+      "cacheFile": "docs/papers/.cache/liu2021-swin.pdf",
+      "cacheHash": "dfdc7631fe2a35bb5892080b9c0eeadc4432d55cf1856f84bc88802efa877a7c"
+    },
+    {
+      "id": "minderer2022-owlvit",
+      "cacheFile": "docs/papers/.cache/minderer2022-owlvit.txt",
+      "cacheHash": "0ea2828b30e07ae161233c7ccda8d7f1e49eaed3583b67f10cd969123ded150b"
+    },
+    {
+      "id": "minderer2022-owlvit",
+      "cacheFile": "docs/papers/.cache/minderer2022-owlvit.html",
+      "cacheHash": "e67ade69b9c64203d396512272ba0556765c6f1c446d7f25cf22526c516c51c6"
+    },
+    {
+      "id": "minderer2022-owlvit",
+      "cacheFile": "docs/papers/.cache/minderer2022-owlvit.pdf",
+      "cacheHash": "3d38f1ae5c64a45203c51e3dda842dfc866228e744952d52547de55f284cd23d"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 85,
+    "derived": 1,
+    "mismatch": 5,
+    "not-in-source": 0,
+    "unverifiable": 3
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "an (image, text) pair in, boxes with phrase labels out",
+      "sourceQuote": "Grounding DINO outputs multiple pairs of object boxes and noun phrases for a",
+      "sourceLocator": "Sec. 3, p.5",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "language is fused into a DINO-style DETR detector at the neck, query initialization and head",
+      "sourceQuote": "neck (phase A), query initialization (phase B), and head (phase C). For example,",
+      "sourceLocator": "Sec. 1, p.3",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "then pre-trained on detection, grounding and caption data for zero-shot transfer",
+      "sourceQuote": "including object detection data, grounding data, and caption data, and",
+      "sourceLocator": "Abstract, p.2",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "(Swin-L: 52.5 AP on COCO zero-shot)",
+      "sourceQuote": "Grounding DINO L (Ours)    Swin-L           O365,OI [19],GoldG          52.5",
+      "sourceLocator": "Table 2, p.8",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "params: \"172M (Swin-T), 341M (Swin-L)\"",
+      "sourceQuote": "Grounding DINO L(Ours)         ✓             Swin-L           341M",
+      "sourceLocator": "Table 4 (Model Size column), p.11; Table 20, p.26",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "flops: \"464 GFLOPs (Swin-T)\"",
+      "sourceQuote": "Grounding DINO T (Ours)    172M       464G         8.37",
+      "sourceLocator": "Table 20, App. C.4, p.26",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "The prompt is either a concatenation of category names (open-set detection) or a referring expression (REC, one box per expression).",
+      "sourceQuote": "names as input texts for object detection tasks. REC requires a bounding box for",
+      "sourceLocator": "Sec. 3, pp.5-6",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "The paper treats open-set, open-world and open-vocabulary detection as the same task.",
+      "sourceQuote": "We view the terms open-set object detection, open-world object detection, and open-",
+      "sourceLocator": "Footnote 2, p.2",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "language features enter the detector in all three phases of a closed-set detector (neck, query initialization, head)",
+      "sourceQuote": "propose a tight fusion solution, which includes a feature enhancer, a",
+      "sourceLocator": "Abstract, p.1; Sec. 1, p.3",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "\"DINO\" in the name is the DETR-family detector DINO of Zhang et al. 2022 (not the self-supervised DINO), the closed-set base on which Grounding DINO is built.",
+      "sourceQuote": "Detection Transformers. Grounding DINO is built upon the DETR-like",
+      "sourceLocator": "Sec. 2, p.4; reference [57] (PDF reference list, p.18)",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Dual-encoder-single-decoder hybrid (Sec. 3).",
+      "sourceQuote": "Grounding DINO is a dual-encoder-single-decoder architecture. It contains",
+      "sourceLocator": "Sec. 3, p.6",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "a text prompt of at most 256 tokens",
+      "sourceQuote": "maximum text token number as 256. Using BERT as our text encoder, we follow",
+      "sourceLocator": "Sec. 4.1, p.9",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Outputs: N_q = 900 candidate (box, per-token logit) predictions",
+      "sourceQuote": "By default, we use 900 queries in our model following DINO. We set the",
+      "sourceLocator": "Sec. 4.1, p.9; Sec. 3.2; Table 8",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "the phrase label of a box comes from the prompt tokens its logits select",
+      "sourceQuote": "Specifically, we dot product each query with text features to predict logits for",
+      "sourceLocator": "Sec. 3.5, p.8; Sec. 3, p.6",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Image backbone: Swin Transformer (swin, swappable; Swin-T for variant T, Swin-L for variant L).",
+      "sourceQuote": "We trained two model variants, Grounding DINO T with Swin-T [32], and",
+      "sourceLocator": "Sec. 4.1, p.9; Sec. 3.1",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "/atlas/swin link: Swin-T and Swin-L are Swin Transformer variants",
+      "sourceQuote": "We also introduce Swin-T, Swin-S and Swin-L,",
+      "sourceLocator": "Swin paper Sec. 3.3",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Text backbone: BERT-base.",
+      "sourceQuote": "leveraged BERT-base [8] from Hugging Face [49] as text backbones. As we focus",
+      "sourceLocator": "Sec. 4.1, p.9",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Feature dimension d = 256.",
+      "sourceQuote": "experiments, we specifically utilize a feature dimension of d = 256. Typically, in",
+      "sourceLocator": "Sec. 3.2, p.7; Table 8 (hidden dim 256)",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "The decoder follows a DETR-style design with object queries, bipartite matching and L1 + GIoU box losses.",
+      "sourceQuote": "Following previous DETR-like works [2, 24, 31, 33, 57, 64], we use the L1 loss and",
+      "sourceLocator": "Sec. 3.5, p.8; Sec. 3, p.6",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "DETR itself uses object queries, bipartite matching and an L1 + GIoU box loss (what /atlas/detr is linked for)",
+      "sourceQuote": "a linear combination of the `1 loss and the generalized IoU loss [38]",
+      "sourceLocator": "DETR Sec. 3.1",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Feature enhancer: ... pass through six layers.",
+      "sourceQuote": "BERT to tokenize texts with a BPE scheme [42]. We use six feature enhancer",
+      "sourceLocator": "Sec. 4.1, p.9; Table 8 (number of encoder layers 6)",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "deformable self-attention for image, vanilla self-attention for text",
+      "sourceQuote": "self-attention to enhance image features and the vanilla self-attention for text",
+      "sourceLocator": "Sec. 3.1, p.6",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "The N_q image tokens most similar to any text token initialize the decoder queries (Eq. 1).",
+      "sourceQuote": "language-guided query selection module to select features that are more relevant",
+      "sourceLocator": "Sec. 3.2, pp.6-7",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Following DINO's mixed query selection, the positional part is a dynamic anchor box initialised from the selected encoder outputs and the content part is learnable.",
+      "sourceQuote": "anchor boxes [31], which are initialized with encoder outputs. The other part,",
+      "sourceLocator": "Sec. 3.2, p.7",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Cross-modality decoder (head). Six layers",
+      "sourceQuote": "of six decoder layers as well. We leverage deformable attention [64] in image",
+      "sourceLocator": "Sec. 4.1, p.9; Table 8",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "each with self-attention, image cross-attention (deformable), text cross-attention and an FFN",
+      "sourceQuote": "as shown in Fig. 3 block 3. Each cross-modality query is fed into a self-attention",
+      "sourceLocator": "Sec. 3.3, p.7; Fig. 3 block 3, p.5; Sec. 4.1",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "the text cross-attention layer is the one addition compared with the DINO decoder layer",
+      "sourceQuote": "decoder layer. Each decoder layer has an extra text cross-attention layer compared",
+      "sourceLocator": "Sec. 3.3, p.7",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Attention uses 8 heads and FFN dimension 2048.",
+      "sourceQuote": "dim feedforward            2048",
+      "sourceLocator": "Table 8, App. A.1, p.19",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "attention masks block attention between unrelated category names in the concatenated prompt while each word keeps its own feature (Sec. 3.4, Fig. 4)",
+      "sourceQuote": "unwanted word interactions, we introduce attention masks to block attentions",
+      "sourceLocator": "Sec. 3.4, p.8",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "I_{N_q} = Top_{N_q}(Max^{(-1)}(X_I X_T^T)), X_I in R^{N_I x d}, X_T in R^{N_T x d}",
+      "sourceQuote": "\\Imat _{N_q} = \\texttt {Top}_{{N_q}}(\\texttt {Max}^{(-1)}(\\Xmat _{I}\\Xmat _{T}^{\\intercal })).",
+      "sourceLocator": "Eq. 1, Sec. 3.2, p.7",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Typically N_I > 10,000 and N_T < 256 (Sec. 3.2).",
+      "sourceQuote": "our models, the value of NI exceeds 10, 000, while NT remains below 256. Our",
+      "sourceLocator": "Sec. 3.2, p.7",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "code: language_guided_query_selection (einsum bic,btc->bit; max(-1)[0]; topk(num_query, dim=1)[1])",
+      "sourceQuote": "logits = torch.einsum(\"bic,btc->bit\", image_feat, text_feat) # bs, num_img_tokens,",
+      "sourceLocator": "Algorithm 1, App. A.2, p.20",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "The loss combines L1 (weight 5.0) and GIoU (weight 2.0) box terms",
+      "sourceQuote": "during Hungarian matching. The corresponding loss weights are 1.0, 5.0, and 2.0",
+      "sourceLocator": "Sec. 4.1, p.9; Table 8 (bbox loss coef 5.0, giou loss coef 2.0)",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "contrastive classification term: each query is dot-multiplied with the text features to give one logit per text token, and focal loss is applied to each logit",
+      "sourceQuote": "each text token and then compute focal loss [28] for each logit. Box regression and",
+      "sourceLocator": "Sec. 3.5, p.8",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "bipartite matching uses box and classification costs, and auxiliary losses follow each decoder layer and the encoder outputs (Sec. 3.5, Sec. 4.1)",
+      "sourceQuote": "auxiliary loss after each decoder layer and after the encoder outputs.",
+      "sourceLocator": "Sec. 3.5, p.8",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Pre-training data (App. B): COCO, Objects365 (O365) and OpenImage (OI) as detection data; GoldG and RefC as grounding data",
+      "sourceQuote": "text prompts. We use COCO [29], O365 [43], and OpenImage(OI) [19] for",
+      "sourceLocator": "App. B, p.20",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "caption data pseudo-labelled with GLIP (GLIP-T annotations for variant T, GLIP-L for variant L)",
+      "sourceQuote": "use GLIP-T annotated caption data for Grounding DINO T, while GLIP-L",
+      "sourceLocator": "App. B, p.20",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Variant T uses O365v1 (about 600K images), variant L O365v2 (about 1.7M images).",
+      "sourceQuote": "[25, 52], we pre-train the Grounding DINO T on O365v1 for a fair comparison.",
+      "sourceLocator": "App. B, p.20",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Detection prompts are category names sampled from all categories of a dataset on the fly.",
+      "sourceQuote": "category names from all categories in a dataset on the fly during training.",
+      "sourceLocator": "App. B, p.20",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Optimization: AdamW, learning rate 1e-5 for image and text backbones and 1e-4 for the rest, weight decay 0.0001, gradient clip max norm 0.1, dropout 0.0 (Table 8).",
+      "sourceQuote": "lr of image backbone       1e-5",
+      "sourceLocator": "Table 8, p.19",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Swin-T is trained on 16 V100 GPUs with batch 32, Swin-L on 64 A100 GPUs with batch 64 (Sec. 4.1).",
+      "sourceQuote": "trained on 64 Nvidia A100 GPUs with a total batch size of 64.",
+      "sourceLocator": "Sec. 4.1, p.9",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Swin-T uses three feature scales from 8x to 32x plus an extra downsampled map; Swin-L uses four scales from 4x to 32x (Sec. 4.1).",
+      "sourceQuote": "with a total batch size of 32. We extract three image feature scales, from 8× to",
+      "sourceLocator": "Sec. 4.1, p.9",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "COCO (zero-shot) | T, O365 | 46.7 AP | Table 2",
+      "sourceQuote": "Grounding DINO T (Ours)    Swin-T                 O365                  46.7               56.9 / -",
+      "sourceLocator": "Table 2, p.8",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "COCO (zero-shot) | T, O365+GoldG | 48.1 AP | Table 2",
+      "sourceQuote": "Grounding DINO T (Ours)    Swin-T              O365,GoldG               48.1               57.1 / -",
+      "sourceLocator": "Table 2, p.8",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "COCO (zero-shot) | T, O365+GoldG+Cap4M | 48.4 AP | Table 2",
+      "sourceQuote": "Grounding DINO T (Ours)    Swin-T           O365,GoldG,Cap4M            48.4               57.2 / -",
+      "sourceLocator": "Table 2, p.8",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "COCO (zero-shot) | L, O365+OI+GoldG | 52.5 AP | Table 2",
+      "sourceQuote": "Grounding DINO L (Ours)    Swin-L           O365,OI [19],GoldG          52.5",
+      "sourceLocator": "Table 2, p.8",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "LVIS minival (zero-shot) | T, O365+GoldG | 25.6 AP | Table 3",
+      "sourceQuote": "Grounding DINO T   Swin-T           O365,GoldG        25.6    14.4/19.6/32.2",
+      "sourceLocator": "Table 3, p.10",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "LVIS minival (zero-shot) | T, O365+GoldG+Cap4M | 27.4 AP | Table 3",
+      "sourceQuote": "Grounding DINO T   Swin-T       O365,GoldG,Cap4M      27.4    18.1/23.3/32.7",
+      "sourceLocator": "Table 3, p.10",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "LVIS minival (zero-shot) | L, O365+OI+GoldG+Cap4M+COCO+RefC | 33.9 AP | Table 3",
+      "sourceQuote": "Grounding DINO L   Swin-L                             33.9    22.2/30.7/38.8",
+      "sourceLocator": "Table 3, p.10",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "ODinW (zero-shot) | T, O365+GoldG | 20.0 mean / 9.5 median AP | Table 4",
+      "sourceQuote": "Grounding DINO T(Ours)         ✓             Swin-T           172M                   O365,GoldG              20.0      9.5",
+      "sourceLocator": "Table 4, p.11",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "ODinW (zero-shot) | T, O365+GoldG+Cap4M | 22.3 mean / 11.9 median AP | Table 4",
+      "sourceQuote": "Grounding DINO T(Ours)         ✓             Swin-T           172M                O365,GoldG,Cap4M           22.3     11.9",
+      "sourceLocator": "Table 4, p.11",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "ODinW (zero-shot) | L, O365+OI+GoldG+Cap4M+COCO+RefC | 26.1 mean / 18.4 median AP | Table 4",
+      "sourceQuote": "O365,OI,GoldG,Cap4M,COCO,RefC     26.1     18.4",
+      "sourceLocator": "Table 4, p.11",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "RefCOCO val (fine-tuned) | T, O365+GoldG+RefC | 89.19 | Table 5",
+      "sourceQuote": "Grounding DINO T (Ours)    Swin-T      O365,GoldG,RefC              ✓         89.19 91.86 85.99 81.09 87.40 74.71 84.15 84.94",
+      "sourceLocator": "Table 5, p.12",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "RefCOCO val (fine-tuned) | L, O365+OI+GoldG+Cap4M+COCO+RefC | 90.56 | Table 5",
+      "sourceQuote": "Grounding DINO L (Ours)* Swin-L O365,OI,GoldG,Cap4M,COCO,RefC       ✓         90.56 93.19 88.24 82.75 88.95 75.92 86.13 87.02",
+      "sourceLocator": "Table 5, p.12",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "The 52.5 COCO figure and the 26.1 ODinW figure belong to different L checkpoints: the former is pre-trained without COCO and RefC data, the latter with them.",
+      "sourceQuote": "Grounding DINO L(Ours)         ✓             Swin-L           341M         O365,OI,GoldG,Cap4M,COCO,RefC     26.1     18.4",
+      "sourceLocator": "Table 2 p.8 vs Table 4 p.11",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Under the same O365 setting, Grounding DINO T reaches 46.7 AP on COCO zero-shot against 46.2 for DINO with Swin-T, a gain of 1.8 AP over GLIP under the same setting (Table 2, Sec. 4.2).",
+      "sourceQuote": "models on the zero-shot transfer setting, with +0.5AP and +1.8AP compared",
+      "sourceLocator": "Sec. 4.2, p.9; Table 2",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Swin-T: 172M parameters, 464 GFLOPs, 8.37 FPS, against 232M, 488 GFLOPs and 6.11 FPS for GLIP-T (Table 20; the FPS hardware is not stated). Swin-L: 341M parameters (Table 4).",
+      "sourceQuote": "GLIP-T [25]                232M       488G         6.11",
+      "sourceLocator": "Table 20, p.26; Table 4, p.11",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "The authors' repository, released with the paper (Abstract).",
+      "sourceQuote": "ence codes at https://github.com/IDEA-Research/GroundingDINO.",
+      "sourceLocator": "Abstract, p.2",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "implementations[0]: role official, repo https://github.com/IDEA-Research/GroundingDINO",
+      "sourceQuote": "ence codes at https://github.com/IDEA-Research/GroundingDINO.",
+      "sourceLocator": "Abstract, p.2",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Table 1 marks Grounding DINO as fusing in phases A, B and C.",
+      "sourceQuote": "Grounding DINO (Ours)        DINO             A,B,C",
+      "sourceLocator": "Table 1, p.4",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Language-guided query selection initializes decoder queries from the image tokens most similar to the prompt (Eq. 1), rather than from image features alone.",
+      "sourceQuote": "language-guided query selection module to select features that are more relevant",
+      "sourceLocator": "Sec. 3.2, pp.6-7",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Adopts and refines GLIP's grounded pre-training, concatenating category names into the prompt, and adds sub-sentence level text features that remove attention between unrelated category names.",
+      "sourceQuote": "We have adopted and refined the grounded training methodology. GLIP’s",
+      "sourceLocator": "Sec. 1, p.3",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Evaluates referring expression comprehension in addition to open-set detection.",
+      "sourceQuote": "scenario Referring Expression Comprehension (REC) [30, 34]3 , where objects are",
+      "sourceLocator": "Sec. 1, p.3",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "COCO zero-shot: Swin-T (O365) 46.7 AP, +1.8 over GLIP-T under the same setting; Swin-L (O365, OI, GoldG) 52.5 AP (Table 2, Sec. 4.2).",
+      "sourceQuote": "GLIP-T (B) [25]            Swin-T                 O365                  44.9              53.8 / -",
+      "sourceLocator": "Table 2, p.8",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "OWL-ViT with ViT L/14 (CLIP) is listed in the same table at 18.8 mean / 9.8 median AP.",
+      "sourceQuote": "OWL-ViT [35]                   ✓          ViT L/14(CLIP)     >1243M                 O365, VG                 18.8       9.8",
+      "sourceLocator": "Table 4 (zero-shot block), p.11",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Ablation (Table 7; COCO zero-shot / COCO fine-tune / LVIS zero-shot): full 46.7 / 56.9 / 16.1; w/o encoder fusion 45.8 / 56.1 / 13.1; static query selection 46.3 / 56.6 / 13.6; w/o text cross-attention 46.1 / 56.3 / 14.3; word-level text prompt 46.4 / 56.6 / 15.6.",
+      "sourceQuote": "0     Grounding DINO (Full Model)     46.7      56.9         16.1",
+      "sourceLocator": "Table 7, p.14",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "the paper chains detected boxes to Stable Diffusion inpainting and to GLIGEN (App. D.4-D.5)",
+      "sourceQuote": "To enable fine-grained image editing, we combine the Grounding DINO with",
+      "sourceLocator": "App. D.4-D.5, p.26",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Rare LVIS categories: Swin-T (O365, GoldG) reaches 14.4 APr against 17.7 for GLIP-T (C) (Table 3); the paper notes DETR-like models often show lower rare-category AP and that this may be a characteristic of the architecture (Sec. 4.2).",
+      "sourceQuote": "challenge in LVIS without extra training data, which may be a characteristic",
+      "sourceLocator": "Table 3 p.10; Sec. 4.2 p.10",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "without RefC in pre-training, Swin-T (O365, GoldG) scores 50.41 on RefCOCO val; with RefC in pre-training 73.98; with fine-tuning 89.19 (Table 5, Sec. 4.3)",
+      "sourceQuote": "Grounding DINO T (Ours)    Swin-T      O365,GoldG,RefC                        73.98 74.88 59.29 66.81 69.91 56.09 71.06 72.07",
+      "sourceLocator": "Table 5, p.12; Sec. 4.3",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Each RefCOCO expression has one target box, while the model tends to predict multiple objects (App. D.3).",
+      "sourceQuote": "RefCOCO text prompt corresponds to only one box, while our model tends to",
+      "sourceLocator": "App. D.3, p.25",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "Adding RefC data trades accuracy elsewhere: LVIS zero-shot falls from 25.6 to 21.9 and ODinW from 20.0 to 17.7, while COCO improves (Table 6, Swin-T).",
+      "sourceQuote": "Grounding DINO T      O365,GoldG,RefC       48.5      57.3         21.9       17.7",
+      "sourceLocator": "Table 6, p.13",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "In closed-set training (ResNet-50, 12 epochs) Grounding DINO reaches 48.1 AP against 49.0 for the DINO 4-scale detector (Table 11); the paper suspects the added components make optimization harder.",
+      "sourceQuote": "inferior compared with the original DINO. We suspect that the new components",
+      "sourceLocator": "Table 11 / App. C.2, p.22",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "No segmentation output, unlike GLIPv2; less training data than the largest GLIP model; false positives in some cases (Sec. 5).",
+      "sourceQuote": "Grounding DINO cannot be used for segmentation tasks like GLIPv2. Our training",
+      "sourceLocator": "Sec. 5 Limitations, p.14",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "PlantDoc on ODinW scores 0.36 AP against 1.1 for GLIP (App. C.8).",
+      "sourceQuote": "0.36 compared to GLIP’s 1.1. This dataset includes infrequent categories such as",
+      "sourceLocator": "App. C.8, p.24; Table 18, p.33",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "Training cost is high: 64 A100 GPUs for Swin-L (Sec. 4.1).",
+      "sourceQuote": "It is computationally expensive to train a Grounding DINO",
+      "sourceLocator": "App. C.1, pp.20-21; Sec. 4.1",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "The paper positions the design against CLIP-reliant open-set detectors, arguing that image-text pre-training of CLIP is limited for region-text detection tasks (Introduction); the text backbone here is BERT-base, not CLIP.",
+      "sourceQuote": "tion. Nevertheless, the efficacy of CLIP, specifically pre-trained on image-text",
+      "sourceLocator": "Sec. 1, p.3",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Reference 1: Liu, S., Zeng, Z., ... Zhang, L. Grounding DINO ... ECCV, 2024. arXiv 2303.05499",
+      "sourceQuote": "arXiv:2303.05499v5 [cs.CV] 19 Jul 2024",
+      "sourceLocator": "Title page",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Reference 2: Zhang, H., Li, F., Liu, S., Zhang, L., Su, H., Zhu, J., Ni, L. M., & Shum, H.-Y. DINO ... 2022. Cited as reference [57] in the Grounding DINO paper.",
+      "sourceQuote": "57. Zhang, H., Li, F., Liu, S., Zhang, L., Su, H., Zhu, J., Ni, L.M., Shum, H.Y.: DINO:",
+      "sourceLocator": "Reference list, p.18",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Reference 3: Carion, N., ... Zagoruyko, S. End-to-End Object Detection with Transformers. ECCV, 2020. arXiv 2005.12872",
+      "sourceQuote": "arXiv:2005.12872v3 [cs.CV] 28 May 2020",
+      "sourceLocator": "DETR title page; Grounding DINO ref [2]",
+      "sourceId": "carion2020-detr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Reference 4: Liu, Z., ... Guo, B. Swin Transformer ... ICCV, 2021. arXiv 2103.14030",
+      "sourceQuote": "arXiv:2103.14030v2 [cs.CV] 17 Aug 2021",
+      "sourceLocator": "Swin title page; Grounding DINO ref [32]",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "sources.notes: Eq. 1 string; Architecture Sec. 3, 3.1-3.5, Fig. 3, Fig. 4; Table 1; Hyperparameters Sec. 4.1, Table 8; Results Tables 2-7, 11 (App. C.2), 20 (App. C.4); Limitations Sec. 5",
+      "sourceQuote": "Table 11: Results for Grounding DINO and other detection models with the ResNet50",
+      "sourceLocator": "Tables 1-11, 20; Secs. 3-5",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "prerequisites: [detr, transformer, attention-mechanism]",
+      "sourceQuote": "Detection Transformers. Grounding DINO is built upon the DETR-like",
+      "sourceLocator": "Sec. 2, p.4; Sec. 3",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "domain: detection; tags: [deep-learning]; arch_family: hybrid; no tasks field",
+      "sourceQuote": "Grounding DINO is a dual-encoder-single-decoder architecture. It contains",
+      "sourceLocator": "Sec. 3, p.6",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "relation feeds_into grounding-dino (confidence medium), authored on detr; caution: \"Indirect: built on the DETR-family detector DINO (Zhang et al. 2022), not DETR itself; inherits DETR object queries, bipartite matching, L1+GIoU losses.\"",
+      "sourceQuote": "model DINO [57], which is an end-to-end Transformer-based detector. DETR",
+      "sourceLocator": "Sec. 2, p.4; Sec. 3 p.6; Sec. 3.5 p.8",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "relation compared_with grounding-dino (confidence medium), authored on owl-vit; caution: \"Compared only on ODinW zero-shot (Table 4); OWL-ViT is CLIP-based without cross-modal fusion; training data and model sizes differ.\"",
+      "sourceQuote": "no fusion between image and text encoders. Although early fusion seems intu-",
+      "sourceLocator": "OWL-ViT Sec. 3.1; Grounding DINO Table 4 p.11, Table 1 p.4",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c033",
+      "claim": "Max^{(-1)} takes the maximum along the last dimension, that is over text tokens, giving one score per image token; Top_{N_q} returns the indices of the N_q largest scores.",
+      "sourceQuote": "The function Max(−1) executes the max operation along the −1 dimension, and",
+      "sourceLocator": "Sec. 3.2, p.7",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true,
+      "note": "Check: X_I X_T^T is (N_I x d)(d x N_T) = N_I x N_T; the last (-1) dimension indexes text tokens, so the max gives an N_I-vector, one score per image token. Correct. The Top_{N_q} reading matches 'Top_Nq represents the operation to pick the top Nq indices.'"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c021",
+      "claim": "Three components implement the fusion, on top of the DINO detector (Sec. 3.1-3.4, Fig. 3)",
+      "location": "Architecture / Blocks",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "cross-modality decoder for box refinement (Sec. 3.3).",
+      "sourceLocator": "Sec. 3, p.6",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true,
+      "note": "The three fusion components are Sec. 3.1-3.3. Sec. 3.4 is the sub-sentence text feature, which the page itself introduces separately as 'A fourth element ... (Sec. 3.4, Fig. 4)'. Only the locator is wrong.",
+      "proposedFix": "Three components implement the fusion, on top of the DINO detector (Sec. 3.1-3.4, Fig. 3): -> Three components implement the fusion, on top of the DINO detector (Sec. 3.1-3.3, Fig. 3):",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/grounding-dino.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c024",
+      "claim": "Each layer applies self-attention within each modality ..., then image-to-text and text-to-image cross-attention.",
+      "location": "Architecture / Blocks 1",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "illustrate a feature enhancer layer in Fig. 3 block 2. We leverage the Deformable",
+      "sourceLocator": "Sec. 3.1, p.6; Fig. 3 block 2, p.5",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true,
+      "note": "The order matches Fig. 3 block 2 (rendered PDF p.5, bottom to top): self-attention / deformable self-attention, then image-to-text cross-attention, then text-to-image cross-attention. The figure then applies an FFN to each modality, and the page leaves that FFN out, so the layer composition is incomplete. (The Introduction's prose lists the two cross-attentions in the other order, 'self-attention, text-to-image cross-attention, and image-to-text cross-attention'. The page follows the figure.)",
+      "proposedFix": "then image-to-text and text-to-image cross-attention. -> then image-to-text and text-to-image cross-attention, and finally an FFN on each modality (Fig. 3, block 2).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/grounding-dino.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c050",
+      "claim": "COCO (fine-tuned) | L | 62.6 val / 62.7 test-dev AP | Table 2",
+      "location": "Headline table",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Grounding DINO L (Ours)    Swin-L           O365,OI [19],GoldG          52.5      62.6 / 62.7 (63.0 / 63.0)*",
+      "sourceLocator": "Table 2, p.8",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true,
+      "note": "The values are correct, but the row leaves out the pre-training data that its column header promises. Table 2 has two L checkpoints: 62.6 / 62.7 is the O365,OI,GoldG one; the O365,OI,GoldG,Cap4M,COCO,RefC one has 62.6 / - (no test-dev).",
+      "proposedFix": "| COCO (fine-tuned) | L | 62.6 val / 62.7 test-dev AP | Table 2 | -> | COCO (fine-tuned) | L, O365+OI+GoldG | 62.6 val / 62.7 test-dev AP | Table 2 |",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/grounding-dino.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c064",
+      "claim": "implementations[0].commit 856dde20aee659246248e20734ef9ba5214f5e44",
+      "location": "frontmatter implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": null,
+      "note": "No cache covers repository commits. Live check: GET /repos/IDEA-Research/GroundingDINO/commits/856dde2... returns that SHA, dated 2024-08-12T08:52:02Z, message 'Grounded SAM 2 Release'. This is also the repo's latest push (pushed_at 2024-08-12T08:52:02Z), i.e. the tip of main.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c065",
+      "claim": "implementations[0].license \"Apache-2.0\"",
+      "location": "frontmatter implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": null,
+      "note": "Not in the paper. Live check: the GitHub API licence is apache-2.0 (spdx Apache-2.0). The LICENSE file at the pinned commit is the Apache License 2.0 text, 'Copyright 2023 - present, IDEA Research.' The README states no separate licence for the weights (no licence mention at all); the checkpoints are served from GitHub releases v0.1.0-alpha/alpha2 and the HF repo ShilongLiu/GroundingDINO, so the weights licence is not stated.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c066",
+      "claim": "implementations[0].framework pytorch",
+      "location": "frontmatter implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": null,
+      "note": "The paper only says that Algorithm 1 is 'PyTorch-like'. Live check: the README says 'PyTorch implementation and pretrained models for Grounding DINO'.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c074",
+      "claim": "Each fusion component contributes in the Swin-T, O365 ablation",
+      "location": "Assessment / Strengths",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "model for open-set object detection and a sub-sentence level text prompt. To",
+      "sourceLocator": "Sec. 4.5, p.13",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true,
+      "note": "The list includes 'word-level text prompt', which ablates the sub-sentence text representation. The paper treats that as separate from the fusion blocks ('a tight fusion grounding model ... and a sub-sentence level text prompt'). Every listed row is below the full model on all three metrics, so 'contributes' is correct; only the label 'fusion component' is too narrow.",
+      "proposedFix": "Each fusion component contributes in the Swin-T, O365 ablation -> Each fusion component and the sub-sentence text prompt contribute in the Swin-T, O365 ablation",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/grounding-dino.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c081",
+      "claim": "Gains also shrink with a 1.5x larger input (Sec. 4.2).",
+      "location": "Assessment / Limitations",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "images by 1.5×, the benefits reduce. We suspect that the text branch enlarges the",
+      "sourceLocator": "Sec. 4.2, p.10; Table 2 note *",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true,
+      "note": "The sentence sits in the closed-set bullet (ResNet-50, 12 epochs, Table 11), but the paper's statement is about COCO fine-tuning of the Swin-L model with a 1.5x image size (Table 2 bracketed 63.0 / 63.0, max image size 2000). As placed, it misattributes the context.",
+      "proposedFix": "Gains also shrink with a 1.5x larger input (Sec. 4.2). -> Separately, for COCO fine-tuning of the Swin-L model the paper reports that the benefit of 1.5x larger input images is reduced (63.0 vs 62.7 AP test-dev; Table 2, Sec. 4.2).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/grounding-dino.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The headline RefCOCO result of the L model (90.56) carries a data-leak caveat in the paper: its pre-training includes COCO, and COCO contains validation images of RefC. The page reports 90.56 without the caveat.",
+      "location": "Headline table, RefCOCO L row",
+      "sourceQuote": "and RefCOCOg three datasets. * There might be a data leak since COCO includes",
+      "sourceLocator": "Table 5 caption, p.12",
+      "sourceId": "liu2024-grounding-dino",
+      "proposedFix": "| RefCOCO val (fine-tuned) | L, O365+OI+GoldG+Cap4M+COCO+RefC | 90.56 | Table 5 | -> | RefCOCO val (fine-tuned) | L, O365+OI+GoldG+Cap4M+COCO+RefC | 90.56 (possible data leak: COCO includes RefC validation images) | Table 5 |",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/grounding-dino.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The paper releases only 'some checkpoints and inference codes'. Live check at the pinned commit: the README lists a Swin-T (O365,GoldG,Cap4M) checkpoint and a Swin-B checkpoint that is not in the paper (trained on COCO,O365,GoldG,Cap4M,OpenImage,ODinW-35,RefCOCO). There is no Swin-L checkpoint, and 'Release training codes' is unchecked. The headline Swin-L numbers therefore cannot be reproduced from released weights, and the page's Implementations section does not say so.",
+      "location": "Implementations",
+      "sourceQuote": "benchmark with a mean 26.1 AP. We release some checkpoints and infer-",
+      "sourceLocator": "Abstract, p.2 (plus live README check)",
+      "sourceId": "liu2024-grounding-dino",
+      "proposedFix": "The authors' repository, released with the paper (Abstract). -> The authors' repository, released with the paper; the paper releases inference code and some checkpoints (Abstract). At the pinned commit the README lists Swin-T (O365, GoldG, Cap4M) and Swin-B checkpoints, no Swin-L checkpoint, and no training code.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/grounding-dino.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "The paper's 'zero-shot' only means that the test dataset's training split is unused (footnote 1). For COCO, O365 nearly covers all COCO categories (Sec. 4.2), so COCO zero-shot measures domain transfer, not novel-category detection. The page uses 'zero-shot' throughout without this definition, which overstates the 52.5 / 48.x COCO numbers as open-set evidence.",
+      "location": "Architecture, sentence before the headline table",
+      "sourceQuote": "In this paper, ‘zero-shot’ refers to scenarios where the training split of the test dataset",
+      "sourceLocator": "Footnote 1, p.2; Sec. 4.2, p.9",
+      "sourceId": "liu2024-grounding-dino",
+      "proposedFix": "Headline numbers, each with variant, pre-training data and setting: -> Headline numbers, each with variant, pre-training data and setting. In the paper 'zero-shot' means only that the test dataset's training split is unused; O365 nearly covers all COCO categories, so COCO zero-shot is domain transfer rather than novel-category detection (footnote 1, Sec. 4.2):",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/grounding-dino.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 7 first pass; text fixes then applied as dictated, not re-read; a pointer line to the comparison section on the OWL-ViT page added afterwards"
+}

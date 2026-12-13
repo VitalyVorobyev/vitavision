@@ -1,9 +1,9 @@
 {
   "slug": "dino",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
+  "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "12fec520f0468b8d6710a1faa3e2974f099c4da9bde1b4827ef8c9ddc781b442",
+  "pageHash": "b9f0a5292d74b8f10fc3ab68d05401582420016d7cc11bd9b90bd704b05e2a46",
   "sources": [
     {
       "id": "caron2021-dino",
@@ -576,5 +576,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "Batch 7: first pass, two fix rounds, final check"
+  "runNote": "verdicts of 2026-12-12 re-recorded after frontmatter-only edits on 2026-12-13 (feeds_into links to wave 7 pages added, each judged by that page's verifier); body not re-read"
 }

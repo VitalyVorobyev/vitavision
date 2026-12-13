@@ -19,6 +19,10 @@ sources:
     - touvron2020-deit
 relations:
   - type: feeds_into
+    target: siglip-2
+    confidence: low
+    caution: "Self-distillation enters via SILC's local-to-global loss; the paper credits 'the DINO line of work' (DINO, DINOv2). Indirect lineage."
+  - type: feeds_into
     target: dinov2
     confidence: high
     caution: "DINOv2 describes its objective as a combination of the DINO and iBOT losses; DINO is one named component, not the whole method."

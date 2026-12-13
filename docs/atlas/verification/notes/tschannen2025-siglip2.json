@@ -1,0 +1,962 @@
+{
+  "slug": "tschannen2025-siglip2",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "db0822e53a5ae0e390ee76384505858e5c76823280294fc0295730c36643eb66",
+  "sources": [
+    {
+      "id": "tschannen2025-siglip2",
+      "cacheFile": "docs/papers/.cache/tschannen2025-siglip2.txt",
+      "cacheHash": "85d2a6be12f637b185a333362b8a7faece1bc490223323162acea307f5c343e1"
+    },
+    {
+      "id": "tschannen2025-siglip2",
+      "cacheFile": "docs/papers/.cache/tschannen2025-siglip2.html",
+      "cacheHash": "5ae6f86eee9e6c8f0dbf862f9bbc6c58bd62c63b2d7a687865ab350b21eefd27"
+    },
+    {
+      "id": "tschannen2025-siglip2",
+      "cacheFile": "docs/papers/.cache/tschannen2025-siglip2.pdf",
+      "cacheHash": "b840240c075aad94d46f739712c594cb6848d0bf0e5b516da5d8da7586ad6bb9"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 89,
+    "derived": 1,
+    "mismatch": 6,
+    "not-in-source": 2,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Training data: WebLI, 10 billion images and 12 billion alt-texts in 109 languages",
+      "sourceQuote": "We use the WebLI dataset [10] containing 10",
+      "sourceLocator": "Sec. 2.1, p. 3",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "mixed 90% English / 10% non-English pairs",
+      "sourceQuote": "such that 90% of the training image-text pairs",
+      "sourceLocator": "Sec. 2.1, p. 3",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "with a de-biasing filter (Sec. 2.1)",
+      "sourceQuote": "techniques from [2] to mitigate data biases",
+      "sourceLocator": "Sec. 2.1, p. 3",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Text is lower-cased, tokenized with the multilingual Gemma tokenizer (256k vocabulary), length 64",
+      "sourceQuote": "We set the text length to 64",
+      "sourceLocator": "Sec. 2.1, p. 3",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "four sizes, ViT-B (86M), L (303M), So400m (400M), g (1B)",
+      "sourceQuote": "release model checkpoints at four sizes: ViT-B (86M), L (303M), So400m (400M), and g (1B).",
+      "sourceLocator": "Abstract, p. 1",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "The decoder used in pretraining is not released (Sec. 2.2, last paragraph); Don't use when text-decoder abilities are needed from the released checkpoint",
+      "sourceQuote": "is not part of the model release.",
+      "sourceLocator": "Sec. 2.2, p. 3",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "SigLIP 2 keeps the SigLIP architecture and sigmoid image-text loss",
+      "sourceQuote": "For the architecture, we follow SigLIP [71] so that",
+      "sourceLocator": "Sec. 2.1, p. 2; Sec. 2.2 'We use the original implementation'",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "LocCa-style decoder loss is added to the SigLIP loss with equal weight",
+      "sourceQuote": "the two losses with equal weight",
+      "sourceLocator": "Sec. 2.2, p. 3",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "decoder with cross-attention on the un-pooled vision features, trained on captioning, referring-expression prediction and grounded captioning",
+      "sourceQuote": "Besides image captioning,",
+      "sourceLocator": "Sec. 2.2, p. 3",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Self-distillation (local-to-global consistency, from SILC) and masked prediction (from TIPS)",
+      "sourceQuote": "Following SILC [45] and TIPS [38]",
+      "sourceLocator": "Sec. 2.3, p. 3",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "added only for the last 20% of training, i.e. from 80% completion",
+      "sourceQuote": "We add these losses at 80% of training",
+      "sourceLocator": "Sec. 2.3, p. 4; Fig. 1 caption",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "the teacher is initialised from the student and is an EMA of it",
+      "sourceQuote": "initializing the teacher with the student",
+      "sourceLocator": "Sec. 2.3, pp. 3-4",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "NaFlex resizes images to the nearest patch-multiple size preserving aspect ratio under a sequence-length cap",
+      "sourceQuote": "the input image such that the height and width",
+      "sourceLocator": "Sec. 2.4.2, p. 4",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "resizes the learned positional embedding bilinearly to the non-square grid, and masks padding tokens",
+      "sourceQuote": "the target, non-square patch grid for the resized",
+      "sourceLocator": "Sec. 2.4.2, p. 4",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "\"SigLIP creates binary classification problems by\" combining every image embedding with every text embedding ... via logistic regression",
+      "sourceQuote": "SigLIP creates binary classification problems by",
+      "sourceLocator": "Sec. 2.2, p. 3",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "The paper contains no numbered equations; it refers to [71] for the loss.",
+      "sourceQuote": "refer to [71] for details.",
+      "sourceLocator": "Sec. 2.2, p. 3",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Adam, learning rate 1e-3, decoupled weight decay 1e-4, gradient clip norm 1",
+      "sourceQuote": "with learning rate 10−3 , decoupled weight",
+      "sourceLocator": "Sec. 2.1, p. 3",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "batch size 32k, cosine schedule",
+      "sourceQuote": "We set the batch size to 32k and use a cosine",
+      "sourceLocator": "Sec. 2.1, p. 3",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "20k warmup steps, 40B training examples",
+      "sourceQuote": "schedule with 20k warmup steps, training for a",
+      "sourceLocator": "Sec. 2.1, p. 3",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "up to 2048 TPUv5e chips, FSDP",
+      "sourceQuote": "on up to 2048 TPUv5e chips [24]",
+      "sourceLocator": "Sec. 2.1, p. 3",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Patch size 16, resolution 256, so sequence length 256 (Sec. 2.2)",
+      "sourceQuote": "patch size to 16 and the image resolution to 256",
+      "sourceLocator": "Sec. 2.2, p. 3",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Vision and text are pooled with a MAP (attention pooling) head",
+      "sourceQuote": "representations are pooled using a MAP head",
+      "sourceLocator": "Sec. 2.1, p. 2",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "g-sized vision encoder is paired with an So400m-sized text encoder",
+      "sourceQuote": "for the g-sized vision encoder which is paired with",
+      "sourceLocator": "Sec. 2.1, p. 2",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Decoder: shapes of the text encoder plus cross-attention, with half the number of layers",
+      "sourceQuote": "of the text encoder except that we add",
+      "sourceLocator": "Sec. 2.2, p. 3",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Captioning target predicted in parallel with probability 50%",
+      "sourceQuote": "with probability of 50%, i.e. all caption tokens",
+      "sourceLocator": "Sec. 2.2, p. 3",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Self-distillation: one global teacher view and 8 local student views",
+      "sourceQuote": "view and 8 local (student) views and otherwise",
+      "sourceLocator": "Sec. 2.3, p. 4",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Masked prediction replaces 50% of embedded patches with mask tokens",
+      "sourceQuote": "We replace 50% of the",
+      "sourceLocator": "Sec. 2.3, p. 4",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Loss weights: the two added terms have weights 1 and 0.25",
+      "sourceQuote": "the first and the second loss terms are set to 1",
+      "sourceLocator": "Sec. 2.3, p. 4",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "further multiplied by 0.25, 0.5, 1.0, 0.5 for B, L, So400m, g respectively",
+      "sourceQuote": "1.0, and 0.5 for the B, L, So400m and g, model",
+      "sourceLocator": "Sec. 2.3, p. 4",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Resolution adaptation: resume at 95% of training (fixed-resolution variants, Sec. 2.4.1)",
+      "sourceQuote": "sequence length 256 and patch size 16) at 95% of",
+      "sourceLocator": "Sec. 2.4.1, p. 4",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "NaFlex resumes at 90%",
+      "sourceQuote": "at 90% training completion",
+      "sourceLocator": "Sec. 2.4.2, p. 4",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "samples sequence length uniformly from {128, 256, 576, 784, 1024} per mini-batch",
+      "sourceQuote": "quence length from {128, 256, 576, 784, 1024}",
+      "sourceLocator": "Sec. 2.4.2, p. 5",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "stretches the last-10% learning-rate schedule by 3.75",
+      "sourceQuote": "10% by a factor 3.75 to ensure that each",
+      "sourceLocator": "Sec. 2.4.2, p. 5",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "NaFlex does not use self-distillation or masked prediction",
+      "sourceQuote": "complexity manageable, we do not apply",
+      "sourceLocator": "Sec. 2.4.2, p. 5",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "C1: strong results on English-focused tasks and on multilingual benchmarks \"with a single model\"",
+      "sourceQuote": "tilingual benchmarks with a single model.",
+      "sourceLocator": "Sec. 1, bullet 1, p. 1",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "C2: self-supervised losses and a decoder-based loss give better dense features and improve localization",
+      "sourceQuote": "loss, which result in better dense features",
+      "sourceLocator": "Sec. 1, bullet 2, p. 2",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "C3: same architecture as SigLIP so users can swap weights and tokenizer",
+      "sourceQuote": "SigLIP by relying on the same architecture.",
+      "sourceLocator": "Sec. 1, bullet 3, p. 2",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "C4: the NaFlex variant",
+      "sourceQuote": "SigLIP 2 also includes a NaFlex variant,",
+      "sourceLocator": "Sec. 1, bullet 4, p. 2",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "C5: B/16 and B/32 improved via distillation by active data curation",
+      "sourceQuote": "and B/32 models), by using techniques in",
+      "sourceLocator": "Sec. 1, bullet 5, p. 2",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "C6: unifies \"several prior, independently developed techniques\"; outperforms SigLIP \"at all model scales in core\" capabilities; diverse data with de-biasing improves multilingual understanding and fairness",
+      "sourceQuote": "with several prior, independently developed techniques into a unified recipe",
+      "sourceLocator": "Abstract, p. 1",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Assumption 1: the 90/10 English/non-English split is chosen to balance English and multilingual quality",
+      "sourceQuote": "To strike a good balance",
+      "sourceLocator": "Sec. 2.1, p. 3",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Assumption 2: teacher SigLIP 2 So400m fine-tuned for 1B examples on a curated dataset",
+      "sourceQuote": "model) and fine-tune it for 1B examples on the",
+      "sourceLocator": "Sec. 2.5, p. 6",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Assumption 4: NaFlex distortion bounded by (patch_size-1)/width and (patch_size-1)/height, small for common resolutions",
+      "sourceQuote": "tends to be small for common resolutions",
+      "sourceLocator": "Sec. 2.4.2, p. 4",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "NaFlex \"interpolates fairly well between training resolutions, but does not extrapolate well (not shown)\"",
+      "sourceQuote": "training resolutions, but does not extrapolate well (not shown).",
+      "sourceLocator": "Fig. 3 caption, p. 7",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "standard B-sized variant outperforms NaFlex on natural-image benchmarks, arguably due to distillation; So400m on par",
+      "sourceQuote": "B-sized variant outperforms NaFlex, arguably",
+      "sourceLocator": "Sec. 3.1.1, p. 7",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "RefCOCO: SigLIP 2 below LocCa (L, seq. 256, RefCOCO val 86.04 vs 88.34); hypothesis multilingual pretraining",
+      "sourceQuote": "SigLIP 2 86.04 89.02 81.85",
+      "sourceLocator": "Table 5, p. 11 (checked on the rendered PDF page)",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "SigLIP 2 \"only lagging slightly behind\" mSigLIP on XM3600",
+      "sourceQuote": "while only lagging slightly behind mSigLIP, which",
+      "sourceLocator": "Sec. 3.1, p. 7",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "So/16 256: 48.1 / 57.5 vs mSigLIP 50.0 / 62.8 (T→I / I→T, Table 1)",
+      "sourceQuote": "mSigLIP [71] 80.8 74.1 86.1 79.5 77.1 49.4 68.6 80.0 92.1 50.0 62.8",
+      "sourceLocator": "Table 1, p. 5 (rendered PDF checked)",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Fairness by group: \"very minor benefits, or\" no benefits for Dollar Street by income and GeoDE by region",
+      "sourceQuote": "context we only observe very minor benefits, or",
+      "sourceLocator": "Sec. 3.5, p. 11; Table 9",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "SigLIP L/16 at 256px \"representation bias of about 35.5%\" and prefers men over women \"more than 85.5% of the time\" while SigLIP 2 has 7.3%",
+      "sourceQuote": "representation bias of about 35.5%",
+      "sourceLocator": "Sec. 3.5, p. 11; Table 9, p. 20",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Positional embedding length is fixed at 256 (16 x 16 grid), resized bilinearly with anti-aliasing for NaFlex",
+      "sourceQuote": "positional embedding to 256, assuming a 16 × 16",
+      "sourceLocator": "Sec. 2.4.2, p. 4",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "For patch-size change 16 to 14, the pseudoinverse (PI) resize of the patch embedding from FlexiViT is used",
+      "sourceQuote": "the pseudoinverse (PI)-resize strategy from [6]),",
+      "sourceLocator": "Sec. 2.4.1, p. 4",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "common practice of fine-tuning the final checkpoint with smaller learning rate and without weight decay \"did not lead to good results across all sizes and resolutions\"",
+      "sourceQuote": "did not lead to good results",
+      "sourceLocator": "Sec. 2.4.1, pp. 4-5",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Decoder loss computed in chunks to reduce memory from the 256k vocabulary",
+      "sourceQuote": "chunked version of the decoder loss.",
+      "sourceLocator": "Sec. 2.2, p. 3",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "For the largest NaFlex sequence length the batch size is halved and steps doubled",
+      "sourceQuote": "the batch size and double the number of training",
+      "sourceLocator": "Sec. 2.4.2, p. 5",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Table 1, zero-shot ImageNet-1k val: B/16 224 SigLIP 76.2 vs SigLIP 2 78.2 (seq. 196)",
+      "sourceQuote": "SigLIP 2 78.2 71.4 84.8 73.6 72.1 52.1 68.9 80.7 93.0 40.3 50.7",
+      "sourceLocator": "Table 1, p. 5 (rendered PDF checked)",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "XM3600 T→I for B/16 224: SigLIP 22.4 vs SigLIP 2 40.3",
+      "sourceQuote": "SigLIP [71] 76.2 69.5 82.8 70.7 69.9 47.2 64.5 77.9 89.6 22.4 29.3",
+      "sourceLocator": "Table 1, p. 5",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "B/16 256: 76.7 vs 79.1",
+      "sourceQuote": "SigLIP 2 79.1 72.5 85.4",
+      "sourceLocator": "Table 1, p. 5",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "B/16 512: 79.2 vs 81.2",
+      "sourceQuote": "SigLIP [71] 79.2 72.9 84.9",
+      "sourceLocator": "Table 1, p. 5",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "L/16 256: 80.5 vs 82.5 (the SigLIP row is L/16 256 in the paper's layout)",
+      "sourceQuote": "SigLIP [71] 80.5 74.2 85.9",
+      "sourceLocator": "Table 1, p. 5 (rendered PDF confirms the row is L/16 256)",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "So/14 224: 82.2 vs 83.2",
+      "sourceQuote": "SigLIP [71] 82.2 76.0 87.1",
+      "sourceLocator": "Table 1, p. 5",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "So/14 384: 83.2 vs 84.1",
+      "sourceQuote": "SigLIP [71] 83.2 77.1 87.5",
+      "sourceLocator": "Table 1, p. 5",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "g/16 256: 84.5; g/16 384: 85.0",
+      "sourceQuote": "SigLIP 2 84.5 79.2 88.3",
+      "sourceLocator": "Table 1, p. 5",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "B/32 256 SigLIP 2: 74.0",
+      "sourceQuote": "SigLIP 2 74.0 66.9 81.4",
+      "sourceLocator": "Table 1, p. 5",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Table 2, So/14 224: PASCAL 72.0 vs 77.1; ADE20k 37.6 vs 41.8; NYUv2 depth RMSE 0.576 vs 0.493",
+      "sourceQuote": "SigLIP 2 So/14 224 77.1 41.8 0.493",
+      "sourceLocator": "Table 2, p. 9 (rendered PDF checked)",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Table 2, So/14 384: ADE20k 40.8 vs 45.4, PASCAL 73.8 vs 78.1",
+      "sourceQuote": "SigLIP 2 So/14 384 78.1 45.4",
+      "sourceLocator": "Table 2, p. 9",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Table 3 (Cat-Seg), L/16: A-847 14.0 vs 14.3; A-150 37.5 vs 38.8; PC-59 61.6 vs 62.4",
+      "sourceQuote": "SigLIP 2 L/16 14.3 24.1 38.8 62.4",
+      "sourceLocator": "Table 3, p. 10 (rendered PDF checked)",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Table 4: B/16 COCO AP 42.2 vs 42.8, LVIS AP 33.0 vs 34.4, LVIS APr 31.0 vs 32.7",
+      "sourceQuote": "SigLIP 2 42.8 34.4 32.7",
+      "sourceLocator": "Table 4, p. 10 (rendered PDF checked)",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Table 4: So/14 COCO 44.3 vs 45.2, LVIS 39.5 vs 40.5, APr 40.9 vs 42.3",
+      "sourceQuote": "SigLIP 2 45.2 40.5 42.3",
+      "sourceLocator": "Table 4, p. 10",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Table 5, B seq. 256: SigLIP 64.05 vs SigLIP 2 83.76",
+      "sourceQuote": "SigLIP 2 83.76 86.21 79.57",
+      "sourceLocator": "Table 5, p. 11 (rendered PDF checked)",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Table 5, L seq. 256: 67.33 vs 86.04",
+      "sourceQuote": "SigLIP [71] 67.33 72.40 61.21",
+      "sourceLocator": "Table 5, p. 11",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Table 5, So seq. 256: 64.68 vs 86.42",
+      "sourceQuote": "SigLIP 2 86.42 89.41 82.48",
+      "sourceLocator": "Table 5, p. 11",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "GeoDE (region) 10-shot geolocalization 36.2% (SigLIP L/16 256px) to 44.4%",
+      "sourceQuote": "gion) improves from 36.2% for SigLIP L/16 at",
+      "sourceLocator": "Sec. 3.5, p. 10; Table 8, p. 19",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "Dollar Street 0-shot 52.1% to 55.2%",
+      "sourceQuote": "curacy on Dollar Street improves from 52.1% to",
+      "sourceLocator": "Sec. 3.5, p. 10; Table 8",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "UPDATE clip: L/14 224 CLIP 75.5 vs SigLIP 2 L/16 256 82.5, different resolution and patch size",
+      "sourceQuote": "CLIP [50] 75.5 69.0",
+      "sourceLocator": "Table 1, p. 5",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Use when: frozen dense features (Table 2); Cat-Seg (Table 3); OWL-ViT fine-tuning (Table 4); REC with a trained decoder (Table 5); documents and screens via NaFlex",
+      "sourceQuote": "Probing the frozen SigLIP 2 representation for a range of dense prediction tasks",
+      "sourceLocator": "Table 2 caption p. 9; Tables 3-5; Sec. 2.4.2",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Compared against: SigLIP, mSigLIP, CLIP, OpenCLIP, MetaCLIP, EVA-CLIP, DFN, CLIPA-v2 (Table 1); AIMv2 (Fig. 4); LocCa, Cap, CapPa (Table 5)",
+      "sourceQuote": "SigLIP 2 performs better than SigLIP and AIMv2 [20] for different",
+      "sourceLocator": "Fig. 4 caption p. 8; Tables 1, 5",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Enables: frozen encoder in a Gemma 2 2B VLM, PaliGemma-style recipe (Sec. 3.2)",
+      "sourceQuote": "Gemma 2 2B LLM [23] and train the LLM on 50M",
+      "sourceLocator": "Sec. 3.2, p. 8",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "UPDATE knowledge-distillation: ACID selecting 32k of a 64k super-batch by learnability; filtering ratio 0.5 (0.75 for B/32); 4B additional examples at learning rate 1e-5",
+      "sourceQuote": "select an optimal batch of size 32k from a larger",
+      "sourceLocator": "Sec. 2.5, p. 6",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "UPDATE dinov2: DINOv2 does not appear in Tables 2-3",
+      "sourceQuote": "We use Cat-Seg [11] to compare open-vocabulary segmentation performance (mIoU) of",
+      "sourceLocator": "Tables 2-3, pp. 9-10",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Stated relations row: zhai2023-siglip, quote \"SigLIP training recipe [71], we incorporate sev-\"; none (no page), if a SigLIP page exists generalized_by medium with caution",
+      "sourceQuote": "SigLIP training recipe [71], we incorporate",
+      "sourceLocator": "Sec. 1, p. 1",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "Stated relations row: clip, quotes \"mainstream approach for high-level\" and \"which relies on a contrastive loss\"; none directly",
+      "sourceQuote": "which relies on a contrastive loss,",
+      "sourceLocator": "Sec. 2.2, p. 3; Sec. 1",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "Stated relations row: dinov2, dino, \"and masked prediction as in the DINO line\" ... \"of work [9, 47]\"; none, borrowing is indirect via SILC/TIPS",
+      "sourceQuote": "and masked prediction as in the DINO line",
+      "sourceLocator": "Sec. 2, p. 2; Sec. 2.3 'Following SILC [45] and TIPS [38]'",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "Stated relations row: li2023-blip2, minderer2022-owlvit; OWL-ViT \"Here, we apply this approach to SigLIP\"; none",
+      "sourceQuote": "Here, we apply this approach to SigLIP",
+      "sourceLocator": "Sec. 3.4.2, p. 10",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "RECOMMENDED relation: zhai2023-siglip (SigLIP page) generalized_by SigLIP 2 (confidence medium); two pages, not one combined page",
+      "sourceQuote": "We combine the original SigLIP training",
+      "sourceLocator": "Sec. 2 p. 2; Sec. 2.1; Sec. 2.2; Abstract",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "RECOMMENDED relation: SigLIP 2 compared_with clip (confidence medium)",
+      "sourceQuote": "which relies on a contrastive loss,",
+      "sourceLocator": "Sec. 2.2 p. 3; Tables 1-3, 5",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "RECOMMENDED relation: dino feeds_into SigLIP 2 (confidence low)",
+      "sourceQuote": "and masked prediction as in the DINO line",
+      "sourceLocator": "Sec. 2 p. 2; Sec. 2.3 p. 3",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "RECOMMENDED relation: dinov2 → SigLIP 2: none",
+      "sourceQuote": "[9, 47, 75] to improve the local semantics of the",
+      "sourceLocator": "Sec. 2.3, p. 3",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "RECOMMENDED relation: vit feeds_into SigLIP 2 (confidence high)",
+      "sourceQuote": "relies on the standard ViT architecture [15] with",
+      "sourceLocator": "Sec. 2.1, p. 2",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c053",
+      "claim": "note's inference: the second figure is probably 50% + 35.5%",
+      "sourceQuote": "more than 85.5% of the time",
+      "sourceLocator": "Sec. 3.5, p. 11",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true,
+      "note": "Arithmetic 50 + 35.5 = 85.5 is consistent with the printed pair. The formal definition of representation bias is in [2], not in this paper ('as defined in [2]'); the note correctly labels it an unchecked inference."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c013",
+      "claim": "For the smallest fixed-resolution models (B/16, B/32), a short fine-tuning stage with implicit distillation via active data curation (ACID), selecting 32k batches from a 64k super-batch (Sec. 2.5).",
+      "location": "# Core idea, item 3",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "filtering ratio of 0.75 is worth the extra cost.",
+      "sourceLocator": "Sec. 2.5, p. 6",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true,
+      "note": "Note applies the 64k super-batch (filtering ratio 0.5) to both B/16 and B/32. The paper uses ratio 0.5 ('super-batch size of 64k') in general but 0.75 for B/32 ('For the B/32 model, we find leveraging a filtering ratio of 0.75 is worth the extra cost'). The note's own knowledge-distillation update states this correctly.",
+      "proposedFix": "selecting 32k batches from a 64k super-batch (Sec. 2.5). → selecting 32k batches from a 64k super-batch (filtering ratio 0.5; 0.75 for B/32) (Sec. 2.5).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/tschannen2025-siglip2.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c044",
+      "claim": "The decoder-based and self-supervised losses use the original image (SigLIP, LocCa) versus extra augmented views (consistency losses), so that augmentation does not hurt image-text alignment (Sec. 2.3).",
+      "location": "# Assumptions, 3",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "image for computing the SigLIP and LocCa",
+      "sourceLocator": "Sec. 2.3, p. 4",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true,
+      "note": "As written, the sentence says the self-supervised losses use the original image. Paper: the original image is used for the SigLIP and LocCa losses, and 'the additional losses on additional augmented views'. Wording fix only.",
+      "proposedFix": "The decoder-based and self-supervised losses use the original image (SigLIP, LocCa) versus extra augmented views (consistency losses), → The SigLIP and LocCa (decoder) losses use the original image, while the self-distillation and masked-prediction losses use additional augmented views,",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/tschannen2025-siglip2.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c056",
+      "claim": "so resolution adaptation resumes at 95% (or 90% for NaFlex) of training with all losses (Sec. 2.4.1).",
+      "location": "# Numerical sensitivity, bullet 2",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "complexity manageable, we do not apply",
+      "sourceLocator": "Sec. 2.4.1 p. 4; Sec. 2.4.2 p. 5",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true,
+      "note": "The 'did not lead to good results' quote and 'with all losses' are from Sec. 2.4.1 (fixed-resolution). NaFlex resumes at 90% but does NOT apply self-distillation and masked prediction (Sec. 2.4.2), so 'with all losses' is wrong for NaFlex. The note's Key hyperparameters paragraph states this correctly.",
+      "proposedFix": "so resolution adaptation resumes at 95% (or 90% for NaFlex) of training with all losses (Sec. 2.4.1). → so fixed-resolution adaptation resumes at 95% of training with all losses (Sec. 2.4.1); NaFlex resumes at 90% without self-distillation and masked prediction (Sec. 2.4.2).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/tschannen2025-siglip2.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c060",
+      "claim": "Precision (bf16/fp32) is not stated in the main text; ? .",
+      "location": "# Numerical sensitivity, last bullet",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": null,
+      "note": "Open question answered: numeric precision is stated nowhere in the paper. grep of the .txt and .html for bf16/bfloat16/float/fp32/precision/mixed finds nothing relevant (only 'half the batch size'); appendices A-C are result tables only.",
+      "proposedFix": "Precision (bf16/fp32) is not stated in the main text; ? . → Precision (bf16/fp32) is not stated anywhere in the paper (main text or appendices A-C).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/tschannen2025-siglip2.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c084",
+      "claim": "also SigLIP, LocCa, SILC, TIPS, FlexiViT, NaViT, ACID (cited in §2 and Fig. 1, not registered as papers here ?).",
+      "location": "# Connections, Builds on",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "the sigmoid loss from SigLIP [71]",
+      "sourceLocator": "Fig. 1 caption, p. 2",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true,
+      "note": "SigLIP IS registered in docs/papers/index.yaml as zhai2023-siglip (the note itself uses that id in # Stated relations). DINO [9] and DINOv2 [47], cited for the self-distillation/masked-prediction lineage, are registered as caron2021-dino and oquab2023-dinov2. LocCa, SILC, TIPS, FlexiViT, NaViT, ACID are not registered. The index 'cites' list [radford2021-clip, dosovitskiy2020-vit] is correctly reported.",
+      "proposedFix": "also SigLIP, LocCa, SILC, TIPS, FlexiViT, NaViT, ACID (cited in §2 and Fig. 1, not registered as papers here ?). → also SigLIP (registered: zhai2023-siglip), DINO [9] and DINOv2 [47] (registered: caron2021-dino, oquab2023-dinov2), and LocCa, SILC, TIPS, FlexiViT, NaViT, ACID (cited in §2 and Fig. 1, not registered in docs/papers/index.yaml).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/tschannen2025-siglip2.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c085",
+      "claim": "UPDATE clip: SigLIP 2 replaces the softmax contrastive loss with a sigmoid loss",
+      "location": "# Atlas update plan, UPDATE: clip",
+      "verdict": "not-in-source",
+      "category": "definition",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": null,
+      "note": "This paper never says 'softmax'; it says 'Unlike CLIP [50], which relies on a contrastive loss, SigLIP creates binary classification problems' (Sec. 2.2). 'softmax' comes from the SigLIP paper (zhai2023-siglip), not a listed source for this note.",
+      "proposedFix": "replaces the softmax contrastive loss with a sigmoid loss → replaces CLIP's contrastive loss with a sigmoid (pairwise binary-classification) loss",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/tschannen2025-siglip2.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c088",
+      "claim": "Related-work framing: these open-weight works \"follow training methods that are relatively\" close to the original CLIP method, \"proposing modified loss functions and [19, 66]\" targeting data quality and filtering",
+      "location": "# Stated relations, Related-work framing",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "close to the original CLIP method, mainly [71]",
+      "sourceLocator": "Sec. 4, p. 11",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true,
+      "note": "The paraphrase drops the subject 'mainly [71]': it is SigLIP [71] that proposes modified loss functions, not the open-weight works as a group. Quotes themselves are verbatim.",
+      "proposedFix": "close to the original CLIP method, \"proposing modified loss functions and [19, 66]\" targeting → close to the original CLIP method, mainly [71] (SigLIP) \"proposing modified loss functions and [19, 66]\" targeting",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/tschannen2025-siglip2.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c093",
+      "claim": "Stated relations row: tschannen2023-capa, wan2024-locca (no notes); none (paper ids not registered here?)",
+      "location": "# Stated relations, row 5",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "We combine the original SigLIP training",
+      "sourceLocator": "Sec. 2, p. 2; references [60], [62]",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true,
+      "note": "Open '?' answered: neither tschannen2023-capa nor wan2024-locca exists in docs/papers/index.yaml, so the row names non-existent ids. [60] is Tschannen et al. NeurIPS 2023 'Image captioners are scalable vision learners too' (Cap/CapPa); [62] is Wan et al. NeurIPS 2024 'LocCa'.",
+      "proposedFix": "| tschannen2023-capa, wan2024-locca (no notes) | → | CapPa [60] (Tschannen et al. 2023), LocCa [62] (Wan et al. 2024): not registered in docs/papers/index.yaml |; and none (paper ids not registered here?) → none (not registered)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/tschannen2025-siglip2.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Table 1 caveat: DFN, the baseline closest to SigLIP 2, filters its data with a network fine-tuned on ImageNet, COCO and Flickr, the main Table 1 benchmarks.",
+      "location": "# Applicability, Key results (Table 1 bullet)",
+      "sourceQuote": "Note that DFN [19] relies on a data filtering",
+      "sourceLocator": "Table 1 caption p. 5; Sec. 3.1 p. 6",
+      "sourceId": "tschannen2025-siglip2",
+      "proposedFix": "Append to the Table 1 bullet: \"Caveat: DFN, the closest baseline, uses a data-filtering network fine-tuned on ImageNet, COCO and Flickr, the main Table 1 benchmarks (Table 1 caption, Sec. 3.1).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/tschannen2025-siglip2.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "B-sized gains over baselines are attributed to the ACID distillation stage, so B/16 and B/32 numbers are not a pure effect of the pretraining recipe.",
+      "location": "# Applicability, Key results",
+      "sourceQuote": "models owing to distillation (Sec. 2.5).",
+      "sourceLocator": "Sec. 3.1, p. 6",
+      "sourceId": "tschannen2025-siglip2",
+      "proposedFix": "Add a Key results bullet: \"The improvements over baselines are particularly large for B-sized models, which the paper attributes to the ACID distillation stage (Sec. 3.1).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/tschannen2025-siglip2.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "Table 5 protocol: a 6-layer decoder trained from scratch on the frozen, un-pooled encoder (the pretraining decoder is not used and not released); the paper expects significant further gains with the pretraining decoder, as for LocCa.",
+      "location": "# Failure regime, referring-expression bullet",
+      "sourceQuote": "to the un-pooled, frozen vision encoder",
+      "sourceLocator": "Sec. 3.4.1, pp. 9-10",
+      "sourceId": "tschannen2025-siglip2",
+      "proposedFix": "Append to the referring-expression bullet: \"Protocol: a 6-layer decoder trained from scratch on the frozen encoder; the paper expects significant improvements with the (unreleased) pretraining decoder, as observed for LocCa (Sec. 3.4.1).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/tschannen2025-siglip2.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o004",
+      "description": "ACID stage details: training uses only the sigmoid image-text loss with weight decay removed, and SigLIP 2 uses ACID alone with a single curated-fine-tuned teacher instead of ACED (ACID plus explicit softmax distillation with a second teacher).",
+      "location": "# Core idea, item 3",
+      "sourceQuote": "remove weight-decay,",
+      "sourceLocator": "Sec. 2.5, p. 6",
+      "sourceId": "tschannen2025-siglip2",
+      "proposedFix": "Append to Core idea item 3: \"The stage trains with the sigmoid loss only, no weight decay, learning rate 1e-5, for 4B examples; it uses ACID alone with one teacher fine-tuned on curated data, in place of ACED's explicit softmax distillation (Sec. 2.5).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/tschannen2025-siglip2.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 7 first pass; fixes applied as dictated, not re-read; the ACID statements (joint teacher-and-learner scoring; 64k super-batch only at filtering ratio 0.5) then corrected after the page verifier's findings c050 and c051"
+}

@@ -1,9 +1,9 @@
 {
   "slug": "clip",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
+  "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "b08614eac0025bb3a83a23a70533025b2dd6949d325303e3acce5c7610e10091",
+  "pageHash": "a6a6105bfa92944ce6166f333f4cc4ec83a1fa01ff8ee13ae1038ba3d6c75cf7",
   "sources": [
     {
       "id": "radford2021-clip",
@@ -866,5 +866,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "relation added or retargeted in wave 1; changed entries re-verified"
+  "runNote": "verdicts of 2026-12-12 re-recorded after frontmatter-only edits on 2026-12-13 (feeds_into links to wave 7 pages added, each judged by that page's verifier); body not re-read"
 }

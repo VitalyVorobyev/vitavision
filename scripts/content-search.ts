@@ -175,7 +175,9 @@ export function emitContentSearch(records: SearchRecord[], outDir: string): void
         "    venue?: string;",
         "}",
         "",
-        `export const searchRecords: SearchRecord[] = ${JSON.stringify(records, null, 2)};`,
+        // A JSON string, not an array literal: past about 1100 records tsc fails on the
+        // literal with TS2590 (union type too complex), and JSON.parse is faster to load.
+        `export const searchRecords = JSON.parse(${JSON.stringify(JSON.stringify(records))}) as SearchRecord[];`,
         "",
     ];
 

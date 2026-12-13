@@ -1,0 +1,931 @@
+{
+  "slug": "flamingo",
+  "kind": "model",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "6e73f308943e4edba8bbc3c7362d106fadd2a00d4ead0cb2760df808115e59b7",
+  "sources": [
+    {
+      "id": "alayrac2022-flamingo",
+      "cacheFile": "docs/papers/.cache/alayrac2022-flamingo.txt",
+      "cacheHash": "7645da209dd96389df5b2ecbfd613b8785434a6d31290e85e0a0f8789e08fa4e"
+    },
+    {
+      "id": "alayrac2022-flamingo",
+      "cacheFile": "docs/papers/.cache/alayrac2022-flamingo.html",
+      "cacheHash": "9d41717a416842afa33ed6fb77dc8ce252393f098104a4fd2c4f948dc45e67de"
+    },
+    {
+      "id": "alayrac2022-flamingo",
+      "cacheFile": "docs/papers/.cache/alayrac2022-flamingo.pdf",
+      "cacheHash": "27af622bf50987fd98a03451a27a670adfaeefd5218a3e990b37abc326ba63f0"
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.txt",
+      "cacheHash": "39dd980739af5cb652edef0b4f00113ca089a9e07ebde0266d49ae430d9c4ef7"
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.html",
+      "cacheHash": "eb72e74d9b2b554d4c32e202b872e01945e720f3f0f1e6bd8dd945ed159ee035"
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.pdf",
+      "cacheHash": "6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5"
+    },
+    {
+      "id": "li2022-blip",
+      "cacheFile": "docs/papers/.cache/li2022-blip.txt",
+      "cacheHash": "2b90ce6edd26289bdcba0802f9ce8ee86d74e51b827f9afc77fc21ab74cf6ee9",
+      "reason": "source_version_mismatch: Only li2022-blip.html is a different revision from the cited ICML paper; it was not used. The BLIP check (c053) used li2022-blip.txt / .pdf."
+    },
+    {
+      "id": "li2022-blip",
+      "cacheFile": "docs/papers/.cache/li2022-blip.html",
+      "cacheHash": "0f461bb803609cd79f74e165516b739ae229eaa47d2c1ccc5d21af402cc3f597",
+      "reason": "source_version_mismatch: Only li2022-blip.html is a different revision from the cited ICML paper; it was not used. The BLIP check (c053) used li2022-blip.txt / .pdf."
+    },
+    {
+      "id": "li2022-blip",
+      "cacheFile": "docs/papers/.cache/li2022-blip.pdf",
+      "cacheHash": "d957b2efb56f8b0a5b7bb630c7a93bc045f45c96e86f20e00f4b4e9f3040a2b0",
+      "reason": "source_version_mismatch: Only li2022-blip.html is a different revision from the cited ICML paper; it was not used. The BLIP check (c053) used li2022-blip.txt / .pdf."
+    },
+    {
+      "id": "li2023-blip2",
+      "cacheFile": "docs/papers/.cache/li2023-blip2.txt",
+      "cacheHash": "a050d22716641c67eba7af5b5e36869b84cf5cad84e4cad2edfb017e96a1c569",
+      "reason": "internal_inconsistency: BLIP-2 prints Flamingo80B trainable parameters as 10.2B (Tables 1-2) and 10.6B (Tables 3-4); BLIP-2 as 188M (Table 1) vs 108M for the same 65.0 VQAv2 model (Table 2), with '54x' following Table 1; and Table 4 labels Flamingo's VQAv2 82.00 / 82.10 as val / test-dev where Flamingo's Table 2 has test-dev / test-std. The page attaches each value to its table (after the c075 and c089 fixes)."
+    },
+    {
+      "id": "li2023-blip2",
+      "cacheFile": "docs/papers/.cache/li2023-blip2.html",
+      "cacheHash": "001c8b70b54c0cd3f2842f2d70dbb3396bb548be3372bdf72cbde09f6304c030",
+      "reason": "internal_inconsistency: BLIP-2 prints Flamingo80B trainable parameters as 10.2B (Tables 1-2) and 10.6B (Tables 3-4); BLIP-2 as 188M (Table 1) vs 108M for the same 65.0 VQAv2 model (Table 2), with '54x' following Table 1; and Table 4 labels Flamingo's VQAv2 82.00 / 82.10 as val / test-dev where Flamingo's Table 2 has test-dev / test-std. The page attaches each value to its table (after the c075 and c089 fixes)."
+    },
+    {
+      "id": "li2023-blip2",
+      "cacheFile": "docs/papers/.cache/li2023-blip2.pdf",
+      "cacheHash": "d59913d16edf1dc7e661ca3510c6efaa2b001146840d2e464a7fde980d088dd2",
+      "reason": "internal_inconsistency: BLIP-2 prints Flamingo80B trainable parameters as 10.2B (Tables 1-2) and 10.6B (Tables 3-4); BLIP-2 as 188M (Table 1) vs 108M for the same 65.0 VQAv2 model (Table 2), with '54x' following Table 1; and Table 4 labels Flamingo's VQAv2 82.00 / 82.10 as val / test-dev where Flamingo's Table 2 has test-dev / test-std. The page attaches each value to its table (after the c075 and c089 fixes)."
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 87,
+    "derived": 4,
+    "mismatch": 4,
+    "not-in-source": 1,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Flamingo-80B beats the fine-tuned state of the art on six of 16 benchmarks with 32 examples",
+      "sourceQuote": "art despite using only 32 task-specific examples, around 1000 times less task-specific training data",
+      "sourceLocator": "§1 Contributions (iii); also §3.1 'On six tasks'; Fig. 2 caption '6 of the 16 tasks'",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Flamingo takes a sequence of text tokens interleaved with images and/or videos and produces free-form text, generated autoregressively",
+      "sourceQuote": "generation models able to ingest a sequence of text tokens interleaved with images and/or videos,",
+      "sourceLocator": "§1",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "adapted to a new task (captioning, VQA, visual dialogue or classification) by a prompt of a few (image, text) or (video, text) support pairs followed by the query, with no gradient update",
+      "sourceQuote": "context learning, analogously to GPT-3 [11], by interleaving support example pairs in the form of",
+      "sourceLocator": "§2.5; abstract; Table 1 caption 'without adapting any model weights'",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "contrastive dual-encoder models such as CLIP, which the paper describes as lacking the ability to generate language (§1)",
+      "sourceQuote": "finite set of outcomes is provided beforehand. They crucially lack the ability to generate language,",
+      "sourceLocator": "§1 (contrastive models [50, 85]; [85] = Radford et al., CLIP)",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "it keeps both a pretrained vision encoder and a pretrained text-only language model frozen, training only the layers that connect them (§2)",
+      "sourceQuote": "and produce text as output. Flamingo models leverage two complementary pre-trained and frozen",
+      "sourceLocator": "§1; §2; Fig. 3 legend",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "a frozen decoder-only Transformer language model (Chinchilla, 1.4B / 7B / 70B)",
+      "sourceQuote": "Varying model sizes. We perform experiments across three models sizes, building on the 1.4B, 7B,",
+      "sourceLocator": "§2.2 'Varying model sizes'; App. B.3.1 'frozen decoder-only Transformer'",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "joined by a trainable Perceiver Resampler and trainable gated cross-attention layers inserted between the language-model blocks (§2, Fig. 3)",
+      "sourceQuote": "pretrained LM blocks, and insert gated cross-attention dense blocks (Figure 4) between the original",
+      "sourceLocator": "§2.2",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Images are resized to 320 x 320 preserving aspect ratio, padding with the mean value",
+      "sourceQuote": "The visual inputs are resized to 320 × 320 while preserving their aspect ratios, padding the image",
+      "sourceLocator": "App. B.1.2",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "video frames are encoded independently, with learned temporal embeddings added per frame; training uses 8-frame clips at 1 FPS and inference 30 frames at 3 FPS, by linearly interpolating the temporal embeddings (§2.1; App. B.1.2)",
+      "sourceQuote": "frames, at inference time, we input 30 frames at 3 FPS. This is achieved by linearly interpolating the",
+      "sourceLocator": "App. B.1.2 Data augmentation and preprocessing ('we temporally sample a clip of 8 frames sampled at one frame per second'); §2.1 (independent encoding, learned temporal embeddings)",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Vision encoder: NFNet-F6, 435M parameters, pretrained by the authors with the two-term contrastive loss of CLIP on image-text pairs (ALIGN and LTIP) and then frozen",
+      "sourceQuote": "objective on our datasets of image and text pairs, using the two-term contrastive loss from Radford",
+      "sourceLocator": "§2.1; App. B.1.3 'pretrained on the ALIGN and LTIP datasets'; Table 5 (Vision 435M)",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "It is not a CLIP checkpoint: the main models use no CLIP weights, and a CLIP ViT-L/14 encoder appears only in the ablations (Table 3 (vii))",
+      "sourceQuote": "The vision encoder is trained from scratch, together with a language encoder. Using these encoders,",
+      "sourceLocator": "App. B.1.3; App. B.1.1 ('NFNet-F6 model trained contrastively ... unless explicitly stated otherwise in the ablation study'); Table 3 (vii); Table 10 (vii)",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Its final-stage 2D feature grid is flattened to a 1D sequence",
+      "sourceQuote": "We use the output of the final stage, a 2D spatial grid of features that is flattened to a 1D",
+      "sourceLocator": "§2.1",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Perceiver Resampler maps a variable number of visual features to a fixed 64 visual tokens",
+      "sourceQuote": "visual outputs (64), reducing the computational complexity of the vision-text cross-attention. Similar",
+      "sourceLocator": "§2.1",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "small Transformer (6 layers, width 1536, 16 heads, Squared ReLU)",
+      "sourceQuote": "Flamingo-3B 6 1536 16 Sq. ReLU 24 2048 16 Sq. ReLU 24 2048 16 GeLU",
+      "sourceLocator": "App. A.1.4, Table 4 (Perceiver Resampler columns; identical for all three sizes)",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "learned latent queries cross-attend to the features; keys and values are the concatenation of the visual features with the latents themselves",
+      "sourceQuote": "has a set of learned latent vectors as queries, and the keys and values are a concatenation of the",
+      "sourceLocator": "Fig. 5 caption and pseudo-code (attention_i(q=x, kv=concat([x_f, x])))",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "similar to Perceiver and DETR in learning a predefined number of latent queries; unlike in those models, the keys and values include the latents",
+      "sourceQuote": "number of learnt latent queries. Unlike in DETR and Perceiver, the keys and values computed from",
+      "sourceLocator": "§2.1; App. A.1.1",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "GATED XATTN-DENSE: gated cross-attention (queries from text, keys/values from visual tokens) followed by a gated feed-forward layer, inserted before the frozen LM blocks",
+      "sourceQuote": "layers are obtained from the vision features while the queries are derived from the language inputs.",
+      "sourceLocator": "Fig. 4 caption and pseudo-code; App. B.1.1 ('Before each transformer block')",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "gate is tanh(alpha) with alpha a learned scalar per layer initialised to 0, so the model equals the original language model at initialisation and training is stable (§2.2; §3.3)",
+      "sourceQuote": "model output matches that of the pretrained LM, improving training stability and final performance.",
+      "sourceLocator": "§2.2 (preceding line: 'alpha is a layer-specific learnable scalar initialized to 0 [4]'); §3.3 'disabling the 0-initialized tanh gating leads to training instabilities'",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "The paper credits the tanh-gating mechanism to the LSTM and the zero initialisation to ReZero",
+      "sourceQuote": "results as the original language model, we use a tanh-gating mechanism [41]. This multiplies the",
+      "sourceLocator": "§2.2; references [41] Hochreiter & Schmidhuber, Long short-term memory; [4] Bachlechner et al., ReZero",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Image-causal masking: each text token cross-attends only to the visual tokens of the single most recent preceding image; dependence on earlier images persists through the LM self-attention",
+      "sourceQuote": "token, the model attends to the visual tokens of the image that appeared just before it in the interleaved",
+      "sourceLocator": "§2.3; App. A.1.3 (phi: [1, L] -> [0, N]); Fig. 7",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "allows up to 32 in-context shots at test time after training on sequences of up to 5 images",
+      "sourceQuote": "used during training. In particular, we use only up to 5 images per sequence when training on our",
+      "sourceLocator": "§2.3; App. B.3.1 ('N = 5 at training time ... up to N = 32 at test time')",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "code: y = y + tanh(alpha_xattn) * attention(q=y, kv=x); y = y + tanh(alpha_dense) * ffw(y); then frozen self-attention and frozen FFW",
+      "sourceQuote": "y = y + tanh(alpha_xattn) * attention(q=y, kv=x)",
+      "sourceLocator": "Fig. 4 pseudo-code",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "# one gated block followed by a frozen LM block (Fig. 4 pseudo-code); every LM block in -3B, every 4th / 7th in -9B / -80B",
+      "sourceQuote": "from the very first layer and before every fourth transformer blocks, we add a GATED",
+      "sourceLocator": "Fig. 4 pseudo-code; App. B.1.1; Table 5 ('(every)', '(every 4th)', '(every 7th)')",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Flamingo-3B: frozen LM 1.4B, 24 layers; 24 gated blocks (every block); added-layer parameters 1.2B; total 3.2B",
+      "sourceQuote": "Flamingo-3B 7 1.4B 435M 1.2B (every) 194M 3.2B",
+      "sourceLocator": "Table 5; Table 4 (GATED XATTN-DENSE L = 24, frozen LM L = 24)",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Flamingo-9B: frozen LM 7.1B, 40 layers; 10 gated blocks (every 4th); added 1.6B; total 9.3B",
+      "sourceQuote": "Flamingo-9B 7 7.1B 435M 1.6B (every 4th) 194M 9.3B",
+      "sourceLocator": "Table 5; Table 4 (GATED L = 10, frozen LM L = 40)",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Flamingo-80B: frozen LM 70B, 80 layers; 12 gated blocks (every 7th); added 10B; total 80B",
+      "sourceQuote": "Flamingo 6 1536 16 Sq. ReLU 12 8192 64 Sq. ReLU 80 8192 64 GeLU",
+      "sourceLocator": "Table 4; Table 5 ('70B 435M 10B (every 7th) 194M 80B')",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "The Resampler adds 194M parameters (Table 5)",
+      "sourceQuote": "Flamingo-3B 7 1.4B 435M 1.2B (every) 194M 3.2B",
+      "sourceLocator": "Table 5 (Resampler column); App. B.1.1 says 'approximately 200M'",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "The 80B model is sharded 16-way (App. B.1.2)",
+      "sourceQuote": "across 16 devices. Megatron type sharding [99] is used to enable 16-way model parallelism for",
+      "sourceLocator": "App. B.1.2 Infrastructure",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "p(y | x) = prod_{l=1}^{L} p(y_l | y_<l, x_<=l), where x_<=l is the set of images and videos preceding token y_l (Eq. 1)",
+      "sourceQuote": "Flamingo models the likelihood of text 𝑦 conditioned on interleaved images and videos 𝑥 as follows:",
+      "sourceLocator": "§2, Eq. (1); rendered on PDF p. 4",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "sum_{m=1}^{M} lambda_m E_{(x,y)~D_m}[ - sum_{l=1}^{L} log p(y_l | y_<l, x_<=l) ] (Eq. 2)",
+      "sourceQuote": "sum of per-dataset expected negative log-likelihoods of text, given the visual inputs:",
+      "sourceLocator": "§2.4, Eq. (2); rendered on PDF p. 6",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "M3W: about 43M scraped web pages, sequences of 256 tokens with up to 5 images",
+      "sourceQuote": "(M3W) dataset. We extract both text and images from the HTML of approximately 43 million",
+      "sourceLocator": "§2.4 (L = 256 tokens, N = 5 images on the following lines); datasheet App. F.1 '43.3M instances'",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "ALIGN (1.8B image-alt-text pairs)",
+      "sourceQuote": "dataset, composed of 1.8 billion images paired with alt-text. To complement this dataset, we collect",
+      "sourceLocator": "§2.4",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "LTIP (312M image-text pairs)",
+      "sourceQuote": "Text & Image Pairs) which consists of 312 million image and text pairs. We also collect a similar",
+      "sourceLocator": "§2.4",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "VTP (27M short videos with text)",
+      "sourceQuote": "dataset but with videos instead of still images: VTP (Video & Text Pairs) consists of 27 million short",
+      "sourceLocator": "§2.4",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "weighted lambda_m = 1.0 / 0.2 / 0.2 / 0.03",
+      "sourceQuote": "of 1.0, 0.2, 0.2 and 0.03 respectively.",
+      "sourceLocator": "App. B.1.2 Loss and optimisation (M3W, ALIGN, LTIP, VTP order)",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Gradients are accumulated over all datasets in one update",
+      "sourceQuote": "We accumulate gradients over all datasets, which we found outperforms a",
+      "sourceLocator": "§2.4",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "AdamW with global-norm clipping 1",
+      "sourceQuote": "Loss and optimisation. All our models are trained using the AdamW optimizer with global norm",
+      "sourceLocator": "App. B.1.2 ('clipping of 1' on the next line)",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "learning rate warmed up to 10^-4 over 5000 steps then constant",
+      "sourceQuote": "up over the first 5000 steps",
+      "sourceLocator": "App. B.1.2 ('increased linearly from 0 to 10^-4 ... then held constant')",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "500k steps",
+      "sourceQuote": "Unless specified otherwise we train our models for 500",
+      "sourceLocator": "App. B.1.2 ('500k steps')",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "the 80B model used 1536 TPUv4 chips for 15 days",
+      "sourceQuote": "largest model containing 80 billion parameters is trained on 1536 chips for 15 days and sharded",
+      "sourceLocator": "App. B.1.2 ('All training and evaluation was performed on TPUv4 instances')",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Few-shot prompts use 'Output: {output}' for non-QA tasks and 'Question: {question} Answer: {answer}' for QA and dialogue; HatefulMemes and RareAct use their own prompts",
+      "sourceQuote": "Except for HatefulMemes and RareAct, we always use the prompt",
+      "sourceLocator": "App. B.1.5",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Open-ended tasks decode with beam size 3; close-ended tasks rank candidate answers by log-likelihood",
+      "sourceQuote": "beam size of 3. In a close-ended setting, all possible outputs are independently appended to the query",
+      "sourceLocator": "App. A.2",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Flamingo-80B with 32 shots scores 67.6 on VQAv2 and 113.8 on COCO captioning (Table 1)",
+      "sourceQuote": "57.8 67.6 113.8 52.3 65.1 49.8 75.4 31.0 45.3 86.8 42.2 55.6 37.9 33.5 70.0",
+      "sourceLocator": "Table 1, Flamingo 32-shot row (columns OKVQA, VQAv2, COCO, ...); checked on PDF p. 7",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "3.2B, 9.3B and 80B total parameters (Table 5); frontmatter params '3.2B / 9.3B / 80B total (3B / 9B / 80B models)'",
+      "sourceQuote": "Flamingo-9B 7 7.1B 435M 1.6B (every 4th) 194M 9.3B",
+      "sourceLocator": "Table 5 (Total count column)",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "The paper states no release of code or weights, and no public implementation is listed here.",
+      "sourceQuote": "mental results (either in the supplemental material or as a URL)? [No] The code and",
+      "sourceLocator": "NeurIPS checklist 3(a) ('[No] The code and the data are proprietary'); 4(c) new assets '[No]'",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "the data mixture is all web-derived and without ML-annotated labels",
+      "sourceQuote": "mixture of complementary large-scale multimodal data coming only from the web, without using any",
+      "sourceLocator": "§1 ('data annotated for machine learning purposes' on the next line); §2.4",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Removing M3W drops the overall ablation score from 70.7 to 53.4",
+      "sourceQuote": "w/o M3W 3.2B 1.02s 54.1 36.5 52.7 31.4 23.5 53.4",
+      "sourceLocator": "Table 3 (i)",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "replacing the gated block with vanilla cross-attention scores 66.9",
+      "sourceQuote": "VANILLA XATTN 2.4B 1.16s 80.6 41.5 53.4 32.9 50.7 66.9",
+      "sourceLocator": "Table 3 (iv)",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "removing tanh gating 66.5",
+      "sourceQuote": "Tanh gating 3 7 3.2B 1.74s 78.4 40.5 52.9 35.9 47.5 66.5",
+      "sourceLocator": "Table 3 (iii)",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Concurrent work cited in §4 includes BLIP",
+      "sourceQuote": "Concurrent works [17, 58, 119, 124, 154] also propose to formulate numerous vision tasks as text",
+      "sourceLocator": "§4; reference [58] = Li et al., BLIP, arXiv:2201.12086",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Table 1 lists BLIP as the prior zero-shot state of the art on MSVDQA (35.2) and MSRVTTQA (19.2)",
+      "sourceQuote": "BLIP 19.2 35.2",
+      "sourceLocator": "BLIP Table 11 (zero-shot; MSRVTT-QA, MSVD-QA); Flamingo Table 1 Zero/Few-shot SOTA row cites [58] for 35.2 (0) MSVDQA and 19.2 (0) MSRVTTQA (PDF p. 7)",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Few-shot state of the art on 16 multimodal benchmarks",
+      "sourceQuote": "state of the art in few-shot learning on a wide array of 16 multimodal language and image/video",
+      "sourceLocator": "§1 Contributions (iii); §3.1",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "with 32 examples Flamingo-80B outperforms the fine-tuned SotA on six: OKVQA 57.8 vs 54.4, MSVDQA 52.3 vs 47.9, Flickr30K 75.4 vs 67.4, iVQA 45.3 vs 35.4, STAR 42.2 vs 36.7, NextQA 33.5 vs 25.2, using around 1000 times less task-specific data",
+      "sourceQuote": "54.4 80.2 143.3 47.9 76.3 57.2 67.4 46.8 35.4 138.7 36.7 75.2 54.7 25.2 79.1",
+      "sourceLocator": "Table 1, Pretrained FT SOTA row and Flamingo 32-shot row; PDF p. 7",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Fine-tuning Flamingo-80B sets a new SotA on five benchmarks: VQAv2 test-dev 82.0, VATEX 84.2, VizWiz 65.7, MSRVTTQA 47.4, HatefulMemes 86.6 (Table 2)",
+      "sourceQuote": "82.0 82.1 138.1 84.2 65.7 65.4 47.4 61.8 59.7 118.6 57.1 54.1 86.6",
+      "sourceLocator": "Table 2, Fine-tuned row; §3.2",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "VQAv2 test-dev 82.0 (prior 81.3; 80.2 among single non-ensemble models, Table 8)",
+      "sourceQuote": "methods that use a single model (not ensembles) and do not directly optimise the test metric (no",
+      "sourceLocator": "Table 2 SotA row (81.3† [133]); Table 8 caption and 'Restricted SotA†' row (80.2 [140], Florence); App. B.2.2 ('previous state of the art (81.3%, Yan et al. [133])')",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Fine-tuning keeps the language model frozen and unfreezes the vision backbone at 480 x 480 (App. B.2.2)",
+      "sourceQuote": "the input images from 320 × 320 to 480 × 480. Unlike in the pretraining phase, we also fine-tune the",
+      "sourceLocator": "App. B.2.2 Freezing and hyperparameters",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Hyperparameters and prompts were fixed on five development benchmarks; eleven held-out benchmarks were not used to validate design decisions",
+      "sourceQuote": "We emphasize that we do not validate any design decisions on these 11 benchmarks and use them",
+      "sourceLocator": "§3; App. B.1.4–B.1.5",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Ablations at 3B scale (4 shots on the validation subsets of the five DEV benchmarks, with a shorter schedule and smaller batches than the final models; overall score of baseline 70.7): round-robin 62.9",
+      "sourceQuote": "Round Robin 3.2B 1.68s 76.1 39.8 52.1 33.2 40.8 62.9",
+      "sourceLocator": "Table 3 (ii); §3.3",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "the NFNet-F6 encoder beats CLIP ViT-L/14 (64.9) and NFNet-F0 (62.7)",
+      "sourceQuote": "CLIP ViT-L/14 3.1B 1.58s 76.5 41.6 53.4 33.2 44.5 64.9",
+      "sourceLocator": "Table 3 (vii)",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "inserting a GATED XATTN-DENSE block before every LM block scores above inserting one every 4th or every 2nd block (68.8 / 68.2) or a single one in the middle (59.8)",
+      "sourceQuote": "Compute/Memory vs. performance trade-offs. In row (v), we ablate the frequency at which we",
+      "sourceLocator": "§3.3; Table 3 (v)",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "a language model trained from scratch scores 57.8",
+      "sourceQuote": "7 (random init) 3.2B 2.42s 74.8 31.5 45.6 26.9 50.1 57.8",
+      "sourceLocator": "Table 3 (viii) Freezing LM: ✗ (random init)",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "on ImageNet Flamingo-80B with RICES and ensembling reaches 77.3 top-1, against 77.9 for the paper's own contrastive NFNet-F6 (Table 7; §5)",
+      "sourceQuote": "RICES+ensembling 16 5 77.3 64.2",
+      "sourceLocator": "Table 7 (NFNetF6 'Our contrastive' row: 77.9); App. B.2.1",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "The paper conjectures that contrastive training optimises retrieval directly, which the language-modelling objective does not",
+      "sourceQuote": "lags behind that of contrastive models on classification tasks. We believe this is because the contrastive",
+      "sourceLocator": "App. D.1 Classification performance; §5",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Inherits language-model weaknesses: hallucination and ungrounded guesses, poor generalisation to sequences longer than the 2048-token training length, and poor sample efficiency",
+      "sourceQuote": "hallucinations and ungrounded guesses. Furthermore, LMs generalise poorly to sequences longer",
+      "sourceLocator": "§5 Limitations; App. D.1 ('maximum sequence length (2048) our LMs have been trained on')",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "VisDial is evaluated with at most 16 shots, since 32 shots would give 4096 to 8192 tokens",
+      "sourceQuote": "been trained on [42]. To this end, we have capped our reported results on VisDial at 16 shots. On",
+      "sourceLocator": "App. D.1 Legacies of language models",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "In-context performance is sensitive to the demonstrations, and inference compute and absolute performance scale poorly with the number of shots (§5)",
+      "sourceQuote": "to various aspects of the demonstrations [80, 148], and its inference compute cost and absolute",
+      "sourceLocator": "§5 Limitations (third point); App. D.1 Prompt sensitivity / Leveraging more shots",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Training data are English only: non-English documents were filtered from M3W (App. A.3.1; model card, App. E)",
+      "sourceQuote": "is trained on English data. Our model is designed for re-",
+      "sourceLocator": "App. E model card (Relevant Factor); App. A.3.1 'We start by filtering out non-English documents'",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Some evaluation sets were not deduplicated against the training data (VizWiz, HatefulMemes and TextVQA), and the M3W and VTP training sets were not deduplicated either (App. A.3.4)",
+      "sourceQuote": "We did not deduplicate our image datasets against VizWiz, HatefulMemes and TextVQA as we",
+      "sourceLocator": "App. A.3.4",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "On some fine-tuning benchmarks results trail the state of the art, which the paper attributes in part to optimising only log-likelihood, without task-specific tricks such as CIDEr optimisation for COCO or dense-annotation fine-tuning for VisDial (App. B.2.2).",
+      "sourceQuote": "In some cases our results likely trail the state of the art due in part to the fact that we simply optimise",
+      "sourceLocator": "App. B.2.2 Results",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "No public release (this page's observation, not a limitation the paper lists): the paper's checklist states that the code and the data are proprietary, and no weights are released, so the results cannot be checked against a public checkpoint.",
+      "sourceQuote": "mental results (either in the supplemental material or as a URL)? [No] The code and",
+      "sourceLocator": "NeurIPS checklist 3(a) (next line: 'the data are proprietary.'); 4(c) 'Did you include any new assets ... ? [No]'",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "References list cites radford2021-clip, li2022-blip and li2023-blip2, and each is used on the page",
+      "sourceQuote": "[58] Junnan Li, Dongxu Li, Caiming Xiong, and Steven Hoi. BLIP: Bootstrapping language-image",
+      "sourceLocator": "Flamingo references [58] (BLIP) and [85] (CLIP)",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "relation feeds_into flamingo (confidence medium) — authored on content/models/clip.md, caution: \"Flamingo trains its own NFNet-F6 with CLIP's contrastive loss; its main models do not use CLIP weights (CLIP ViT-L/14 appears only in ablations).\"",
+      "sourceQuote": "contrastive models as it can generate text, although we build and rely upon them for our vision encoder.",
+      "sourceLocator": "§4 Related work; §2.1 ('two-term contrastive loss from Radford et al. [85]'); App. B.1.3 ('We use the same loss as in CLIP [85]')",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "ablations use 4 shots on the validation subsets of the five DEV benchmarks, with a shorter schedule and smaller batches than the final models",
+      "sourceQuote": "DEV benchmarks with 4 shots. Note that we use smaller batch sizes and a shorter training schedule",
+      "sourceLocator": "§3.3 (PDF p. 8); App. B.3.1",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Flamingo takes arbitrarily interleaved images, video and text and learns a task from up to 32 in-context examples (Flamingo paper, §2.3).",
+      "sourceQuote": "interleaved datasets, yet our model is able to benefit from sequences of up to 32 pairs (or “shots”) of",
+      "sourceLocator": "§2.3 Multi-visual input support; §1 ('can efficiently accept arbitrarily interleaved visual data and text')",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "BLIP-2 reports no VQA gain from in-context examples",
+      "sourceQuote": "do not observe an improved VQA performance when pro-",
+      "sourceLocator": "BLIP-2 §5 Limitation ('viding the LLM with in-context VQA examples' on the next line)",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "and attributes this to pre-training on samples with a single image-text pair (BLIP-2 paper, §5)",
+      "sourceQuote": "training dataset, which only contains a single image-text",
+      "sourceLocator": "BLIP-2 §5 Limitation ('We attribute the lack of in-context learning capability to our pre-training dataset, which only contains a single image-text pair per sample')",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "the BLIP-2 paper's Table 2 (zero-shot, BLIP-2 ViT-g FlanT5-XXL) gives Flamingo-80B one lead: OK-VQA test 50.6 against 45.9",
+      "sourceQuote": "Flamingo80B (Alayrac et al., 2022) 10.2B 80B - 56.3 50.6 -",
+      "sourceLocator": "BLIP-2 Table 2 (PDF p. 6); FlanT5XXL row '108M 12.1B 65.2 65.0 45.9 44.7'; §4.1 'BLIP-2 comes secondary to Flamingo80B'",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Zero-shot VQAv2 test-dev is 65.0 against 56.3, with 108M trainable parameters against 10.2B (BLIP-2 Table 2).",
+      "sourceQuote": "BLIP-2 ViT-g FlanT5XXL 108M 12.1B 65.2 65.0 45.9 44.7",
+      "sourceLocator": "BLIP-2 Table 2 (PDF p. 6); Flamingo80B row '10.2B 80B - 56.3 50.6 -'",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Fine-tuned, BLIP-2 ViT-g reports COCO CIDEr 145.8 (OPT2.7B, Table 3)",
+      "sourceQuote": "All methods optimize the cross-",
+      "sourceLocator": "BLIP-2 Table 3, COCO Fine-tuned Karpathy test, C column, BLIP-2 ViT-g OPT2.7B row (1.1B, B@4 43.7, C 145.8); PDF p. 7",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "against Flamingo's 138.1 (Flamingo Table 2)",
+      "sourceQuote": "82.0 82.1 138.1 84.2 65.7 65.4 47.4 61.8 59.7 118.6 57.1 54.1 86.6",
+      "sourceLocator": "Flamingo Table 2 Fine-tuned row, COCO test (PDF p. 8); also Table 8. BLIP-2 Table 3 also prints Flamingo 138.1",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "BLIP-2's code is released through LAVIS",
+      "sourceQuote": "https://github.com/salesforce/LAVIS/tree/main/projects/blip2",
+      "sourceLocator": "BLIP-2 title block; Table 1 'Open-sourced?' ✓ for BLIP-2",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "Flamingo's code and data are proprietary (Flamingo paper checklist)",
+      "sourceQuote": "mental results (either in the supplemental material or as a URL)? [No] The code and",
+      "sourceLocator": "NeurIPS checklist 3(a); next line 'the data are proprietary.'",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "Flamingo's prompt includes two text-only examples",
+      "sourceQuote": "generalization by prompting the model with two text-only examples from the task, with no corre-",
+      "sourceLocator": "§2.5; App. A.2 Zero-shot generalization ('We hence use two text examples in all zero-shot results')",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "BLIP-2 uses a fixed question prompt, so the two zero-shot columns are not the same protocol",
+      "sourceQuote": "models, we use the prompt “Question: {} Short answer:”.",
+      "sourceLocator": "BLIP-2 §4.1 Zero-shot VQA ('For OPT models, we use the prompt “Question: {} Answer:”'); beam width 5, length penalty -1",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "no GQA claim for Flamingo anywhere on the page",
+      "sourceQuote": "Flamingo80B (Alayrac et al., 2022) 10.2B 80B - 56.3 50.6 -",
+      "sourceLocator": "BLIP-2 Table 2 GQA column '-' for all Flamingo rows",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "prerequisites include clip",
+      "sourceQuote": "objective on our datasets of image and text pairs, using the two-term contrastive loss from Radford",
+      "sourceLocator": "§2.1; App. B.1.3 'We use the same loss as in CLIP [85]'",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "Reference 4: Li, J., Li, D., Savarese, S., & Hoi, S. C. H. BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models. ICML, 2023. arXiv 2301.12597; frontmatter sources.references li2023-blip2",
+      "sourceQuote": "Junnan Li 1 Dongxu Li 1 Silvio Savarese 1 Steven Hoi 1",
+      "sourceLocator": "BLIP-2 title block; docs/papers/index.yaml id li2023-blip2 (title identical, authors J. Li, D. Li, S. Savarese, S. C. H. Hoi, year 2023, venue ICML, arxiv 2301.12597)",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c045",
+      "claim": "The paper reports no FLOPs figure",
+      "sourceQuote": "Table 5: Parameter counts for Flamingo models. We focus on increasing the parameter count of",
+      "sourceLocator": "Table 5; whole-text search",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true,
+      "note": "Full-text search of the cache finds no 'FLOP' (case-insensitive); compute is given only as step times (Tables 3, 10) and 1536 TPUv4 chips x 15 days. Correct."
+    },
+    {
+      "id": "c077",
+      "claim": "Choose Flamingo when the task is specified by a few interleaved examples or involves video.",
+      "sourceQuote": "interleaved datasets, yet our model is able to benefit from sequences of up to 32 pairs (or “shots”) of",
+      "sourceLocator": "Flamingo §2.3; BLIP-2 §5 (no in-context gain); BLIP-2 cache has no occurrence of 'video'",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true,
+      "note": "Guidance inferred from the two papers, and the following sentences give its basis. Correct: Flamingo handles interleaved image/video prompts and in-context shots; BLIP-2 reports no in-context gain and no video evaluation. A 'When to choose' section is guidance by nature, so no explicit inference label is needed."
+    },
+    {
+      "id": "c081",
+      "claim": "its reported results (Tables 2 to 5) are all on single images",
+      "sourceQuote": "Table 2. Comparison with state-of-the-art methods on zero-shot visual question answering.",
+      "sourceLocator": "BLIP-2 Tables 1-6 (VQAv2, OK-VQA, GQA, NoCaps, COCO, Flickr30K)",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true,
+      "note": "True. Every BLIP-2 benchmark (Tables 1-6) is a single-image task; a case-insensitive search of the BLIP-2 cache finds no occurrence of 'video', so BLIP-2 reports no video result. 'Tables 2 to 5' is correct as written, though Tables 1 and 6 are single-image too."
+    },
+    {
+      "id": "c084",
+      "claim": "The Flamingo figures in that table equal Flamingo's own Table 1 zero-shot rows.",
+      "sourceQuote": "7 0 50.6 56.3 84.3 35.6 46.7 31.6 67.2 17.4 40.7 60.1 39.7 52.0 35.0 26.7 46.4 60.8",
+      "sourceLocator": "Flamingo Table 1, Flamingo-80B 0-shot row (OKVQA, VQAv2, ...); Flamingo-3B 0-shot 41.2 / 49.2, -9B 44.7 / 51.8 (PDF p. 7); Table 5 for parameters",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true,
+      "note": "Correct for the accuracies: BLIP-2 Table 2 prints 49.2 / 51.8 / 56.3 (VQAv2 test-dev) and 41.2 / 44.7 / 50.6 (OK-VQA) for 3B / 9B / 80B, exactly Flamingo Table 1's 0-shot rows (VQAv2 test-dev per Flamingo Table 6). The parameter columns in that table are not in Flamingo Table 1: the totals 3.2B / 9.3B / 80B are Table 5's, and the trainable 1.4B / 1.8B / 10.2B are Table 5's added layers plus the 194M Resampler (1.2B+0.194, 1.6B+0.194, 10B+0.194). 'figures' therefore over-reaches slightly."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c047",
+      "claim": "noPublicImpl: true (no official repository exists)",
+      "location": "frontmatter noPublicImpl; sources.notes",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": null,
+      "note": "No cached source covers repository existence. One live request, GitHub search API 'flamingo org:google-deepmind', returned total_count 0 on 2026-12-13, which supports noPublicImpl. Community reimplementations (e.g. OpenFlamingo) are not official and must not be listed as such.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "absence of an official repository cannot be shown from the paper cache; paper checklist states code and data are proprietary; first-pass verifier's GitHub search on 2026-12-13 found none",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c075",
+      "claim": "relation compared_with blip-2 (confidence medium), caution: \"BLIP-2 beats Flamingo80B on zero-shot VQAv2 (65.0 vs 56.3) with 54x fewer trainable parameters, but trails it on zero-shot OK-VQA and shows no gain from in-context examples.\"",
+      "location": "frontmatter relations[0]",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "8.7% on VQAv2, despite having 54x fewer trainable parame-",
+      "sourceLocator": "BLIP-2 §4.1 (and abstract, §1 '54× fewer trainable parameters'); Table 1 (BLIP-2 188M, Flamingo 10.2B); Table 2 (BLIP-2 ViT-g FlanT5XXL 108M, Flamingo80B 10.2B)",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true,
+      "note": "Type, direction and confidence are right: both papers bridge a frozen image encoder and a frozen LLM with a small trained module; BLIP-2 compares itself with Flamingo directly (Tables 1-4, §5) and neither recovers everything the other does (Flamingo: interleaved/video input and in-context learning; BLIP-2: higher zero-shot VQAv2 and fine-tuned COCO with far fewer trainable parameters), so peer compared_with; older paper (Flamingo 2022) hosts. Medium is fair because the comparisons are on different protocols. Caution facts: 65.0 vs 56.3 (Table 2, test-dev), OK-VQA 45.9 vs 50.6, no in-context gain (§5) — all supported, no GQA claim. Problem: '54x' is BLIP-2's own figure, but it equals 10.2B / 188M = 54.3 (Table 1's BLIP-2 count, the whole Q-Former), whereas the page's section attaches the 65.0 model to Table 2's 108M, giving 10.2B / 108M = 94.4. Caution and section therefore disagree; the fix uses the Table 2 pair in both (the section already does). Pointer check: content/models/blip-2.md line 94 links to /atlas/flamingo#when-to-choose-flamingo-over-blip-2, which is the slug of this page's heading '## When to choose Flamingo over BLIP-2'; the bullet is one sentence and duplicates no prose. 177 chars after the fix.",
+      "proposedFix": "caution: \"BLIP-2 beats Flamingo80B on zero-shot VQAv2 (65.0 vs 56.3) with 54x fewer trainable parameters, but trails it on zero-shot OK-VQA and shows no gain from in-context examples.\" -> caution: \"BLIP-2 beats Flamingo80B on zero-shot VQAv2 (65.0 vs 56.3) with 108M vs 10.2B trainable parameters, but trails it on zero-shot OK-VQA and shows no gain from in-context examples.\" (the section's sentence 'with 108M trainable parameters against 10.2B (BLIP-2 Table 2)' stays as is)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/flamingo.md (caution as dictated)",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c083",
+      "claim": "BLIP-2's authors attribute this to the 70B language model holding more knowledge than the 11B FlanT5-XXL.",
+      "location": "When to choose Flamingo over BLIP-2, para 2 sentence 2",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "comes secondary to Flamingo80B. We hypothesis that this is",
+      "sourceLocator": "BLIP-2 §4.1 (continues: 'because OK-VQA focuses more on open-world knowledge than visual understanding, and the 70B Chinchilla ... language model from Flamingo80B possesses more knowledge than the 11B FlanT5XXL')",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true,
+      "note": "The page states the cause as an attribution and drops half of it. BLIP-2 hedges ('We hypothesis') and gives two reasons: OK-VQA tests open-world knowledge more than visual understanding, and Chinchilla-70B holds more knowledge. The blip-2 page already says 'hypothesises'. The 'β1 … β1' typo is not on this page.",
+      "proposedFix": "BLIP-2's authors attribute this to the 70B language model holding more knowledge than the 11B FlanT5-XXL. -> BLIP-2's authors hypothesise that OK-VQA tests open-world knowledge more than visual understanding, and that Flamingo-80B's 70B Chinchilla holds more knowledge than the 11B FlanT5-XXL.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/flamingo.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c085",
+      "claim": "Elsewhere BLIP-2 is not worse.",
+      "location": "When to choose Flamingo over BLIP-2, para 3 sentence 1",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": "Flamingo Table 1 (Flamingo-80B 32-shot VQAv2 67.6, OKVQA 57.8); BLIP-2 Table 2 (65.0, 45.9)",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": null,
+      "note": "Fairness to Flamingo. The sentence is the page's own summary and holds only for the like-protocol rows that follow (zero-shot VQAv2, fine-tuned COCO and VQAv2). Flamingo is a few-shot model, and its own few-shot results exceed BLIP-2's best zero-shot numbers: VQAv2 67.6 (32-shot) vs 65.0, OK-VQA 57.8 vs 45.9 (Flamingo Table 1 vs BLIP-2 Table 2). Neither paper makes this cross-protocol comparison, but leaving it out makes 'not worse' read as an overall verdict.",
+      "proposedFix": "Elsewhere BLIP-2 is not worse. -> In the other settings both papers report, BLIP-2 is not worse, although Flamingo-80B's own few-shot results (VQAv2 67.6 and OK-VQA 57.8 with 32 shots, Flamingo Table 1) exceed BLIP-2's zero-shot numbers, in a setting where BLIP-2 reports no gain.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/flamingo.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c089",
+      "claim": "and VQAv2 82.19 / 82.30 (OPT6.7B, Table 4) against 82.0 / 82.1, which is level",
+      "location": "When to choose Flamingo over BLIP-2, para 3 sentence 3",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "test-dev test-std test test test-dev test-std test valid test-std valid valid test-std test seen",
+      "sourceLocator": "Flamingo Table 2 header and Fine-tuned row (VQAv2 test-dev 82.0, test-std 82.1; PDF p. 8); BLIP-2 Table 4 (OPT6.7B 1.2B, val 82.19, test-dev 82.30; Flamingo80B listed as val 82.00, test-dev 82.10; PDF p. 7)",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true,
+      "note": "Values are correctly copied but the pairs mix splits. BLIP-2's 82.19 / 82.30 are val / test-dev; Flamingo's 82.0 / 82.1 are test-dev / test-std in Flamingo's own Table 2. (BLIP-2 Table 4 relabels them as val / test-dev, a BLIP-2 slip.) BLIP-2's VQA fine-tuning data also include the VQAv2 validation split (§4.3), so its val column is not held out. The only like-for-like pair is test-dev: BLIP-2 82.30 vs Flamingo 82.0, still level. The variant, OPT6.7B, is right.",
+      "proposedFix": "and VQAv2 82.19 / 82.30 (OPT6.7B, Table 4) against 82.0 / 82.1, which is level. -> and VQAv2 test-dev 82.30 (OPT6.7B, Table 4) against Flamingo's 82.0 (Flamingo Table 2), which is level.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/flamingo.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c090",
+      "claim": "BLIP-2 fine-tunes the image encoder too (1.1B to 1.2B trainable), so these are not like-for-like.",
+      "location": "When to choose Flamingo over BLIP-2, para 3 sentence 4",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "Q-Former together with the image encoder. We experiment",
+      "sourceLocator": "BLIP-2 §4.2 ('We keep the LLM frozen during finetuning, and updates the parameters of the Q-Former together with the image encoder'); §4.3 ('we finetune the parameters of the Q-Former and the image encoder while keeping the LLM frozen'); Tables 3-4 (1.1B / 1.2B); Flamingo App. B.2.2 ('Unlike in the pretraining phase, we also fine-tune the' vision backbone, 480 x 480); BLIP-2 Tables 7-8 (resolution 364 captioning, 490 VQA)",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true,
+      "note": "The facts are right: BLIP-2 fine-tunes its image encoder for captioning (§4.2) and VQA (§4.3), with 1.1B (Table 3) or 1.2B (Table 4) trainable parameters. The stated reason does not hold. Flamingo also unfreezes its vision backbone for fine-tuning, with the LM frozen (App. B.2.2; this page's Strengths bullet), so updating the image encoder is common to both and cannot be why the rows are not like-for-like. The real differences the sources show are pre-training data, input resolution (480 vs 364 / 490) and recipe. 'too' is also ambiguous.",
+      "proposedFix": "BLIP-2 fine-tunes the image encoder too (1.1B to 1.2B trainable), so these are not like-for-like. -> Both fine-tune their image encoder with the language model frozen (BLIP-2 §4.2–4.3, 1.1B to 1.2B trainable parameters in Tables 3 and 4; Flamingo App. B.2.2), but pre-training data, input resolution and fine-tuning recipe differ, so these are not controlled comparisons.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/flamingo.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "wave 7: full re-verification against four papers after the BLIP-2 comparison section was added; six dictated fixes (incl. the blip-2 caution) then applied, not re-read"
+}

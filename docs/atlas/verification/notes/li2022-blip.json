@@ -1,0 +1,827 @@
+{
+  "slug": "li2022-blip",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "661c72f8a91576c7f08ee50563bcca5666eb7c65bb26539a7485ae39893ebfe0",
+  "sources": [
+    {
+      "id": "li2022-blip",
+      "cacheFile": "docs/papers/.cache/li2022-blip.txt",
+      "cacheHash": "2b90ce6edd26289bdcba0802f9ce8ee86d74e51b827f9afc77fc21ab74cf6ee9",
+      "reason": "source_version_mismatch: Only the .html: it is an arXiv 2201.12086 revision (ar5iv; version not recorded) that differs from the PMLR 162 camera-ready .pdf/.txt (VG text 769K vs 821K, +12.4% vs +9.4%, no ALPRO rows, no p-sensitivity sentence, release wording, section numbering). All verdicts judged against the .pdf/.txt, which match the index url (PMLR v162)."
+    },
+    {
+      "id": "li2022-blip",
+      "cacheFile": "docs/papers/.cache/li2022-blip.html",
+      "cacheHash": "0f461bb803609cd79f74e165516b739ae229eaa47d2c1ccc5d21af402cc3f597",
+      "reason": "source_version_mismatch: Only the .html: it is an arXiv 2201.12086 revision (ar5iv; version not recorded) that differs from the PMLR 162 camera-ready .pdf/.txt (VG text 769K vs 821K, +12.4% vs +9.4%, no ALPRO rows, no p-sensitivity sentence, release wording, section numbering). All verdicts judged against the .pdf/.txt, which match the index url (PMLR v162)."
+    },
+    {
+      "id": "li2022-blip",
+      "cacheFile": "docs/papers/.cache/li2022-blip.pdf",
+      "cacheHash": "d957b2efb56f8b0a5b7bb630c7a93bc045f45c96e86f20e00f4b4e9f3040a2b0",
+      "reason": "source_version_mismatch: Only the .html: it is an arXiv 2201.12086 revision (ar5iv; version not recorded) that differs from the PMLR 162 camera-ready .pdf/.txt (VG text 769K vs 821K, +12.4% vs +9.4%, no ALPRO rows, no p-sensitivity sentence, release wording, section numbering). All verdicts judged against the .pdf/.txt, which match the index url (PMLR v162)."
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 74,
+    "derived": 9,
+    "mismatch": 2,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Inputs: web image/alt-text pairs {(I_w,T_w)} plus a small set of human-annotated pairs {(I_h,T_h)} (COCO-style) (§3.3)",
+      "sourceQuote": "larger number of image and alt-text pairs {(Iw , Tw )} that",
+      "sourceLocator": "§3.3, p.4",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "encoder-decoder models \"have not been\" [successfully adopted] for retrieval (§1 model perspective)",
+      "sourceQuote": "encoder-decoder models have not been",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "MED operates in one of three functionalities: unimodal encoder, image-grounded text encoder, image-grounded text decoder",
+      "sourceQuote": "operate in one of the three functionalities:",
+      "sourceLocator": "§3.1, p.3",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Image-grounded text encoder: one extra CA layer between SA and FFN of each text transformer block",
+      "sourceQuote": "layer between the self-attention (SA) layer and the feed",
+      "sourceLocator": "§3.1, p.3",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Task-specific [Encode] token whose output embedding is the multimodal representation",
+      "sourceQuote": "to the text, and the output embedding of [Encode] is used",
+      "sourceLocator": "§3.1, p.3",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Decoder replaces bi-directional SA with causal SA, [Decode] token starts, end-of-sequence token ends",
+      "sourceQuote": "end-of-sequence token is used to signal its end.",
+      "sourceLocator": "§3.1, p.3",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Text encoder and decoder share all parameters except the SA layers (§3.2, §4.4)",
+      "sourceQuote": "all parameters except for the SA layers. The reason is that",
+      "sourceLocator": "§3.2, p.3; §4.4",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "ITC on the unimodal encoder follows ALBEF's formulation with a momentum encoder and soft labels from it",
+      "sourceQuote": "ITC loss by Li et al. (2021a), where a momentum encoder",
+      "sourceLocator": "§3.2, p.3",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "ITM: binary matched/unmatched classification by a linear ITM head on the image-grounded text encoder",
+      "sourceQuote": "where the model uses an ITM head",
+      "sourceLocator": "§3.2, p.3",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "ITM uses ALBEF's hard-negative mining",
+      "sourceQuote": "adopt the hard negative mining strategy by Li et al. (2021a),",
+      "sourceLocator": "§3.2, p.3",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "LM: autoregressive cross-entropy with label smoothing 0.1 on the decoder (§3.2)",
+      "sourceQuote": "of 0.1 when computing the loss",
+      "sourceLocator": "§3.2, p.3",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "One forward pass through the ViT and three through the text transformer per pair",
+      "sourceQuote": "and three forward passes through the text",
+      "sourceLocator": "§3.2, p.3",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Captioner and filter initialised from the same pre-trained MED and finetuned individually on COCO",
+      "sourceQuote": "model, and finetuned individually on the COCO dataset.",
+      "sourceLocator": "§3.3, p.4",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Captioner (image-grounded text decoder) finetuned with LM",
+      "sourceQuote": "coder. It is finetuned with the LM objective to decode texts",
+      "sourceLocator": "§3.3, p.4",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Filter (image-grounded text encoder) finetuned with ITC and ITM",
+      "sourceQuote": "with the ITC and ITM objectives to learn whether a text",
+      "sourceLocator": "§3.3, p.4",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Captioner produces one synthetic caption T_s per web image I_w",
+      "sourceQuote": "erates synthetic captions Ts with one caption per image.",
+      "sourceLocator": "§3.3, p.4",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Filter discards any text (web T_w or synthetic T_s) that the ITM head predicts as unmatched",
+      "sourceQuote": "a text is considered to be noisy if the ITM head predicts it",
+      "sourceLocator": "§3.3, p.4",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Filtered pairs plus human-annotated pairs form the bootstrapped dataset, on which a new model is pre-trained",
+      "sourceQuote": "new dataset, which we use to pre-train a new model.",
+      "sourceLocator": "§3.3, p.4",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Synthetic captions generated by nucleus sampling, not beam search, p=0.9 (§4.3)",
+      "sourceQuote": "hence we set p = 0.9 for CapFilt.",
+      "sourceLocator": "§4.3, p.5",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "The paper 'introduces two contributions from the model' (§1)",
+      "sourceQuote": "It introduces two contributions from the model",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "C1 quotes 'Multimodal mixture of Encoder-Decoder (MED)', 'for effective multi-task pre-training and'",
+      "sourceQuote": "Multimodal mixture of Encoder-Decoder (MED)",
+      "sourceLocator": "§1(a), p.1",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "C2 quotes 'a new dataset boos-' 'trapping method for learning from noisy image-text pairs'",
+      "sourceQuote": "trapping method for learning from noisy image-text pairs.",
+      "sourceLocator": "§1(b), p.1",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "C3 'work together to' ... 'more diverse captions yield larger gains'",
+      "sourceQuote": "find that more diverse captions yield larger gains.",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "C4 SOTA on retrieval, captioning, VQA, visual reasoning, visual dialog, plus zero-shot text-to-video retrieval and videoQA",
+      "sourceQuote": "BLIP achieves state-of-the-art performance on a wide",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Abstract figures '+2.7% in average recall@1', '+2.8% in CIDEr', '+1.6% in'",
+      "sourceQuote": "(+2.7% in average recall@1)",
+      "sourceLocator": "Abstract",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Abstract says code 'and models are available at' GitHub; Conclusion says the dataset 'will be released' (§6)",
+      "sourceQuote": "dataset will be released to facilitate future",
+      "sourceLocator": "§6, p.9; Abstract",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Assumption 1: a small human-annotated corpus (COCO) is needed to finetune captioner and filter",
+      "sourceQuote": "finetuned individually on a small-scale",
+      "sourceLocator": "Fig. 3 caption, p.4",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Assumption 3: captioner and filter must be decoupled (§4.4, Table 4)",
+      "sourceQuote": "finetuned individually on COCO. In Table 4, we study the",
+      "sourceLocator": "§4.4, p.6",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Assumption 5: image encoder from ImageNet-pre-trained ViT, text transformer from BERT-base (§4.1)",
+      "sourceQuote": "the text transformer is initialized from BERTbase",
+      "sourceLocator": "§4.1, p.4",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Shared captioner/filter: noise ratio 8% vs 25%; attributed to confirmation bias (§4.4, Table 4)",
+      "sourceQuote": "indicated by the lower noise ratio (8% compared to 25%).",
+      "sourceLocator": "§4.4, p.6",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Sharing SA layers degrades: Table 3 All-shared 224M 77.3 TR@1 vs 78.4 for all-except-SA",
+      "sourceQuote": "performance would degrade due to the conflict",
+      "sourceLocator": "§4.4, p.6; Table 3 p.5",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "NLVR2 'does not benefit much from additional' web images, 'possibly due to the domain gap' (§5.4)",
+      "sourceQuote": "web images, possibly due to the domain gap between web",
+      "sourceLocator": "§5.4, p.8",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Video transfer ignores temporal information (uniform sampling, concatenated frame features); temporal model initialised from BLIP could do better",
+      "sourceQuote": "simple approach ignores all temporal information.",
+      "sourceLocator": "§5.6, p.8-9",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Table 7: SimVLM-huge 1.8B COCO CIDEr 143.3 vs BLIP ViT-L 136.7; LEMON-large 200M 135.7 vs 136.7; SimVLM uses '13× more' data and a larger backbone",
+      "sourceQuote": "SimVLMhuge uses 13× more training data and a larger vision backbone than ViT-L.",
+      "sourceLocator": "Table 7 caption, p.7",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Unexplored directions 'due to the increased computation cost' (§6): multiple rounds, multiple captions per image, ensemble",
+      "sourceQuote": "due to the increased computation cost",
+      "sourceLocator": "§6, p.9",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Pre-training 20 epochs, batch 2880 (ViT-B) / 2400 (ViT-L)",
+      "sourceQuote": "model for 20 epochs using a batch size of 2880 (ViT-B) /",
+      "sourceLocator": "§4.1, p.4",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "AdamW, weight decay 0.05",
+      "sourceQuote": "optimizer with a weight decay of 0.05. The learning rate",
+      "sourceLocator": "§4.1, p.4",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "LR warmed up to 3e-4 (ViT-B) / 2e-4 (ViT-L), decayed linearly with a rate of 0.85",
+      "sourceQuote": "is warmed-up to 3e-4 (ViT-B) / 2e-4 (ViT-L) and decayed",
+      "sourceLocator": "§4.1, p.4",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Random crops 224x224 at pre-training, 384x384 at finetuning",
+      "sourceQuote": "resolution 224 × 224 during pre-training, and increase the",
+      "sourceLocator": "§4.1, p.4",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Two 16-GPU nodes",
+      "sourceQuote": "pre-trained on two 16-GPU nodes",
+      "sourceLocator": "§4.1, p.4",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "ViT-B/16 and ViT-L/16; BERT-base; 'BLIP' means ViT-B unless specified",
+      "sourceQuote": "We explore two variants of ViTs: ViT-B/16",
+      "sourceLocator": "§4.1, p.4",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "p in {0.85, 0.9, 0.95} 'give similar pre-training results' (§4.3)",
+      "sourceQuote": "give similar pre-training results,",
+      "sourceLocator": "§4.3, p.5",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Retrieval: top-k by ITC feature similarity then ITM rerank; k=256 COCO, k=128 Flickr30K",
+      "sourceQuote": "We set k = 256 for COCO and k = 128 for Flickr30K.",
+      "sourceLocator": "§5.1, p.6",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Captioning inference: beam size 3, max length 20",
+      "sourceQuote": "with a beam size of 3, and set the maximum generation",
+      "sourceLocator": "Appendix B, p.12",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Prompt 'a picture of' prepended (§5.2)",
+      "sourceQuote": "we add a prompt",
+      "sourceLocator": "§5.2, p.7",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Finetuning at 384x384; VQA at 480x480 (Appendix B)",
+      "sourceQuote": "and use 480 × 480 images",
+      "sourceLocator": "Appendix B, p.12",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "VQA as answer generation; decoder ranks 3,128 candidate answers",
+      "sourceQuote": "inference on VQA, we use the decoder to rank the 3,128",
+      "sourceLocator": "Appendix B, p.12; §5.3",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "NLVR2: two CA layers per block; merge = average pooling in first 6 layers, concat + linear projection in 'layer 6-12' (as stated)",
+      "sourceQuote": "nation followed by a linear projection in layer 6-12.",
+      "sourceLocator": "§5.4, p.8",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Video: n=8 frames retrieval, n=16 QA, uniformly sampled",
+      "sourceQuote": "(n = 8 for retrieval and n = 16 for QA), and concatenate",
+      "sourceLocator": "§5.6, p.8",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Table 14 finetuning hyperparameters (retrieval 1e-5 (5e-6) 256 6; captioning 1e-5 (2e-6) 256 5; VQA 2e-5 256 10; NLVR2 3e-5 256 15; VisDial 2e-5 240 20); AdamW wd 0.05, cosine",
+      "sourceQuote": "Retrieval 1e−5 (5e−6 ) 256 6",
+      "sourceLocator": "Table 14, Appendix B, p.12",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Table 15: COCO 113K/567K; VG 100K/821K; SBU 860K/860K; CC3M 3M/3M; CC12M 10M/10M; LAION 115M/115M; 14M = COCO+VG+CC3M+CC12M+SBU",
+      "sourceQuote": "# text 567K 821K 860K 3M 10M 115M",
+      "sourceLocator": "Table 15, Appendix C, p.12; §4.1",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "LAION: only images with shorter edge > 256 px, 1/5 used per epoch (§4.1 footnote 1)",
+      "sourceQuote": "LAION, we only use 1/5 of it each epoch during pre-training.",
+      "sourceLocator": "§4.1 footnote 1, p.4",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Compared against: ALBEF, ALIGN, CLIP (Tables 5-6); VinVL, LEMON, SimVLM (Table 7); ALBEF, SimVLM, UNITER, OSCAR (Table 8); VD-BERT, VD-ViLBERT (Table 9); ALPRO, VideoCLIP, FiT, ClipBERT (Tables 10-11)",
+      "sourceQuote": "ALBEF (Li et al., 2021a) 14M 77.6 94.3 97.2 60.7 84.3 90.5 95.9 99.8 100.0 85.6 97.5 98.9",
+      "sourceLocator": "Tables 5-11, pp.6-8",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "relation none clip (radford2021-clip) (confidence n/a)",
+      "sourceQuote": "encoder-based model (Radford et al., 2021; Li et al., 2021a),",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "relation feeds_into vit -> blip (confidence high)",
+      "sourceQuote": "We employ a visual transformer (Dosovitskiy et al., 2021)",
+      "sourceLocator": "§3.1, p.3",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "relation none knowledge-distillation / hinton2015-distillation (concept link only)",
+      "sourceQuote": "as a more effective way to perform KD in the context of",
+      "sourceLocator": "§2.2, p.2",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "relation none ALBEF (li2021-albef; not registered, no Atlas page)",
+      "sourceQuote": "vious best model ALBEF by +2.7% in average recall@1",
+      "sourceLocator": "§5.1, p.7",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "relation none SimVLM (wang2021-simvlm; unregistered)",
+      "sourceQuote": "nor encoder-decoder models (Cho et al., 2021; Wang",
+      "sourceLocator": "§2.1, p.2",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "relation none UNIMO, UNITER, OSCAR, VinVL, LEMON, VD-BERT, ALPRO, VideoCLIP (benchmark rows)",
+      "sourceQuote": "VD-BERT 67.44 54.02 83.96 92.33 3.53",
+      "sourceLocator": "Tables 5-11",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Connections 'Builds on: [dosovitskiy2020-vit, radford2021-clip, hinton2015-distillation, touvron2020-deit]'; unregistered ALBEF, BERT, SimVLM",
+      "sourceQuote": "(Touvron et al., 2020; Dosovitskiy et al., 2021)",
+      "sourceLocator": "§4.1, p.4",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Atlas plan: official repo github.com/salesforce/BLIP cited by the paper (abstract)",
+      "sourceQuote": "com/salesforce/BLIP.",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Atlas plan UPDATE knowledge-distillation: CapFilt 'as a more effective way to perform KD in the context of' VLP; Appendix A KD remark",
+      "sourceQuote": "This observation agrees with the common practice in",
+      "sourceLocator": "Appendix A, p.12",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Provenance edition: cached .pdf/.txt is the ICML 2022 (PMLR 162) version; .html is a different (arXiv) revision; listed differences (p-sentence, VG 821K vs 769K, ALPRO rows, +9.4% vs +12.4%, abstract release wording, ablations under §6 in HTML)",
+      "sourceQuote": "Learning, Baltimore, Maryland, USA, PMLR 162, 2022.",
+      "sourceLocator": "p.1 footer",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Table 1 (14M and 129M rows, all 9 rows x 8 columns as listed)",
+      "sourceQuote": "80.6 63.1 94.8 84.9 38.6 129.7 105.1 14.4",
+      "sourceLocator": "Table 1, rendered PDF p.5",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Table 2: None 78.4/60.7; Beam 19% 79.6/61.9, 94.1/83.1, 38.4/128.9, 103.5/14.2; Nucleus 25% 80.6/63.1, 94.8/84.9, 38.6/129.7, 105.1/14.4",
+      "sourceQuote": "Nucleus 25% 80.6 63.1 94.8 84.9 38.6 129.7 105.1 14.4",
+      "sourceLocator": "Table 2, PDF p.5",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Table 3: All 224M 77.3/59.5, 93.1/81.0, 37.2/125.9, 100.9/13.1; all except CA 252M 77.5/59.9; all except SA 252M 78.4/...; None 361M 78.3/60.5, 93.6/81.9, 37.8/127.4, 101.8/13.9",
+      "sourceQuote": "All 224M 77.3 59.5 93.1 81.0 37.2 125.9 100.9 13.1",
+      "sourceLocator": "Table 3, PDF p.5",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Table 4: shared 8% 79.8/62.2, 94.3/83.7, 38.4/129.0, 103.5/14.2; decoupled 25% 80.6/63.1, ...",
+      "sourceQuote": "Share parameters 8% 79.8 62.2 94.3 83.7 38.4 129.0 103.5 14.2",
+      "sourceLocator": "Table 4, PDF p.6",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Table 6 zero-shot Flickr30K: CLIP 88.0/68.7; ALIGN 88.6/75.7; ALBEF 94.1/82.8; BLIP 14M 94.8/84.9; 129M 96.0/85.0; ViT-L 96.7/86.7",
+      "sourceQuote": "CLIP 400M 88.0 98.7 99.4 68.7 90.6 95.2",
+      "sourceLocator": "Table 6, PDF p.6",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Table 7 BLIP/LEMON/SimVLM captioning values",
+      "sourceQuote": "SimVLMhuge (Wang et al., 2021) 1.8B 113.7 - 110.9 - 115.2 - 112.2 - 40.6 143.3",
+      "sourceLocator": "Table 7, PDF p.7",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "Table 8 VQA/NLVR2 values (ALBEF, SimVLM-base, BLIP 14M/129M/CapFilt-L)",
+      "sourceQuote": "BLIP 14M 77.54 77.62 82.67 82.30",
+      "sourceLocator": "Table 8, PDF p.8",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Table 9 VisDial: BLIP MRR 69.41, R@1 56.44, R@5 85.90, R@10 93.30, MR 3.20",
+      "sourceQuote": "BLIP 69.41 56.44 85.90 93.30 3.20",
+      "sourceLocator": "Table 9, PDF p.8",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Table 11: zero-shot BLIP 19.2/35.2; zero-shot VQA-T 2.9/7.5; finetuned VQA-T 41.5/46.3, ALPRO 42.1/45.9",
+      "sourceQuote": "BLIP 19.2 35.2",
+      "sourceLocator": "Table 11, PDF p.8",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "Table 12: 15.3M 78.4/60.7...; replicated 24.7M 78.3/60.5, 93.7/82.2, 37.9/127.7, 102.1/14.0; CapFilt 24.7M 80.6/63.1...",
+      "sourceQuote": "No 24.7M 78.3 60.5 93.7 82.2 37.9 127.7 102.1 14.0",
+      "sourceLocator": "Table 12, Appendix A, PDF p.12",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Table 13: continue 80.6/63.0, 94.5/84.6, 38.5/129.9, 104.5/14.2; new 80.6/63.1, ...",
+      "sourceQuote": "Yes 80.6 63.0 94.5 84.6 38.5 129.9 104.5 14.2",
+      "sourceLocator": "Table 13, Appendix A, PDF p.12",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c003",
+      "claim": "No equations appear in the paper; the method is described in prose and figures",
+      "sourceQuote": "It optimizes a cross entropy loss",
+      "sourceLocator": "§3.2, p.3",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true,
+      "note": "Checked all 13 PDF pages: no displayed or numbered equations; losses (ITC/ITM/LM) are described in prose only; inline symbols only (p, k, n, I_w, T_s). Correct."
+    },
+    {
+      "id": "c029",
+      "claim": "Assumption 2: ablations on 14M (and 129M) sets; other scales untested",
+      "sourceQuote": "CapFilt can further boost performance with a larger dataset",
+      "sourceLocator": "§4.2, p.5",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true,
+      "note": "Correct: Table 1 covers 14M and 129M; Tables 2-4, 12-13 are 14M only. 'Not tested' is the note's inference."
+    },
+    {
+      "id": "c031",
+      "claim": "Assumption 4: 'The bootstrapped dataset trains a new model from the initial initialisation; continuing ... offers less gain (Appendix A, Table 13)'",
+      "sourceQuote": "Table 13 hows that continue training does not help.",
+      "sourceLocator": "Appendix A, p.12",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true,
+      "note": "Paper says a new model is pre-trained and that continuing from the previous pre-trained model 'offers less gain' (Table 13 caption). 'From the initial initialisation' is not stated in those words; it is consistent with §4.1 (ImageNet ViT + BERT-base init) and the KD remark that the student cannot be initialised from the teacher. Acceptable as inference."
+    },
+    {
+      "id": "c056",
+      "claim": "Applicability: use for both understanding and generation; paper tests no scales beyond 129M images",
+      "sourceQuote": "which contains 115M images with more noisy texts",
+      "sourceLocator": "§4.1, p.4",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true,
+      "note": "Correct: largest corpus is 14M + LAION 115M = 129M. Labelling '129M' as one of the 'paper's own limits' is the note's inference, not a stated limit."
+    },
+    {
+      "id": "c064",
+      "claim": "relation none self-supervised-learning / transformer / attention-mechanism",
+      "sourceQuote": "training the model on large-scale image-text pairs",
+      "sourceLocator": "§2.1, p.2",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true,
+      "note": "Correct: BLIP is image-text supervised; no positioning statement toward SSL. transformer/attention-mechanism are prerequisites, not relations. RECOMMENDATION: none."
+    },
+    {
+      "id": "c075",
+      "claim": "Table 5 rows (ALBEF, BLIP 14M/129M/ViT-L, ALIGN) and '+2.7% average recall@1 = mean(3.0, 2.4)' on COCO",
+      "sourceQuote": "BLIP 14M 80.6 95.2 97.6 63.1 85.3 91.1 96.6 99.8 100.0 87.2 97.5 98.8",
+      "sourceLocator": "Table 5, PDF p.6; §5.1 p.7",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true,
+      "note": "All values match the rendered PDF. Check: COCO TR@1 80.6-77.6 = 3.0, IR@1 63.1-60.7 = 2.4, mean 2.7 = the text's '+2.7% in average recall@1 on COCO'. Correct."
+    },
+    {
+      "id": "c078",
+      "claim": "Abstract '+2.8% in CIDEr' baseline not stated; not reproducible from Table 7 without choosing a baseline",
+      "sourceQuote": "BLIPCapFilt-L 129M 111.8 14.9 108.6 14.8 111.5 14.2 109.6 14.7 39.7 133.3",
+      "sourceLocator": "Table 7, PDF p.7; Abstract",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true,
+      "note": "Correct that the paper never names the baseline. One reading that reproduces it exactly: NoCaps overall CIDEr, BLIP-CapFilt-L 109.6 vs LEMON-base 200M 106.8 = +2.8 (the paper does not say so)."
+    },
+    {
+      "id": "c080",
+      "claim": "'+1.64%' vs ALBEF at 14M; Table 8 differences 1.70 (test-dev) and 1.58 (test-std); 'does not match either column (?; possibly averaged or from a different run)'",
+      "sourceQuote": "BLIP outperforms ALBEF by +1.64% on the test set.",
+      "sourceLocator": "§5.3, p.7; Table 8 p.8",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true,
+      "note": "Arithmetic correct: 77.54-75.84 = 1.70; 77.62-76.04 = 1.58. Answer to the '?': their mean (1.70+1.58)/2 = 1.64 exactly, so the text figure is reproduced by averaging test-dev and test-std, although the paper only says 'on the test set' and does not state the averaging. The abstract's '+1.6% in VQA score' is that figure rounded (inference)."
+    },
+    {
+      "id": "c082",
+      "claim": "Table 10: BLIP zero-shot 43.3/65.6/74.7/2; finetuned ALPRO 33.9/60.7/73.2/3, VideoCLIP 30.9/55.4/66.8, ClipBERT 22.0/46.8/59.9/6; +9.4% = 43.3-33.9",
+      "sourceQuote": "video dataset by +9.4% in recall@1.",
+      "sourceLocator": "§5.6, p.9; Table 10 p.8",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true,
+      "note": "All values match the rendered PDF; 43.3-33.9 = 9.4 (best finetuned row = ALPRO). Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c065",
+      "claim": "relation BLIP -> BLIP-2 (li2023-blip2), Connections 'Enables: [li2023-blip2] ... the paper itself says nothing about successors'",
+      "location": "# Connections",
+      "verdict": "unverifiable",
+      "category": "relation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "li2022-blip",
+      "quoteVerified": null,
+      "note": "Correctly stated by the note: this 2022 paper cannot mention a 2023 successor. Any BLIP <-> BLIP-2 relation must be judged from li2023-blip2's own source/note, not from this cache. li2023-blip2 exists in index.yaml.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/li2022-blip.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c067",
+      "claim": "Atlas plan NEW blip: 'new model trained from scratch on bootstrapped data'",
+      "location": "# Atlas update plan / NEW: blip / CapFilt bullet",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "new dataset, which we use to pre-train a new model.",
+      "sourceLocator": "§3.3, p.4; §4.1; Appendix A",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true,
+      "note": "Note says 'from scratch'; the paper says a new model is pre-trained on the bootstrapped data, and every BLIP model is initialised from ImageNet-pre-trained ViT and BERT-base (§4.1). 'From scratch' (random init) is not what the paper says.",
+      "proposedFix": "'new model trained from scratch on bootstrapped data' -> 'a new model pre-trained on the bootstrapped data (initialised as in §4.1, not continued from the previous pre-trained model)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/li2022-blip.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c084",
+      "claim": "'BLIP zero-shot is below finetuned rows' (Table 11)",
+      "location": "# Provenance Table 11",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "HME (Fan et al., 2019) 33.0 33.7",
+      "sourceLocator": "Table 11, PDF p.8",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true,
+      "note": "Note says zero-shot BLIP is below the finetuned rows; on MSVD-QA zero-shot BLIP (35.2) exceeds finetuned HME (33.7) and is below HCRN 36.1, VQA-T 46.3, ALPRO 45.9. On MSRVTT-QA (19.2) it is below every finetuned row.",
+      "proposedFix": "'BLIP zero-shot is below finetuned rows.' -> 'BLIP zero-shot is below every finetuned row on MSRVTT-QA, and on MSVD-QA below all but HME (35.2 vs 33.7).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/li2022-blip.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "NLVR2 qualification: BLIP does not beat ALBEF on NLVR2; the paper says it outperforms all existing methods except ALBEF, which performs an extra step of customised pre-training (Table 8: ALBEF test-P 83.14 vs BLIP 129M 83.08). C4 repeats the §1 'state-of-the-art ... visual reasoning' claim without this caveat.",
+      "location": "# Failure regime (new bullet)",
+      "sourceQuote": "all existing methods except for ALBEF which performs an",
+      "sourceLocator": "§5.4, p.8; Table 8",
+      "sourceId": "li2022-blip",
+      "proposedFix": "Add to # Failure regime: '- NLVR2: BLIP outperforms all existing methods except ALBEF, which performs an extra customised pre-training step (§5.4; Table 8: ALBEF 83.14 vs BLIP 129M 83.08 test-P).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/li2022-blip.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "'Zero-shot' conditions: the zero-shot Flickr30K result (Table 6) is the model finetuned on COCO retrieval, and the zero-shot video results use the models finetuned on COCO retrieval and VQA. The note's CLIP comparison (Stated relations, UPDATE: clip) sets BLIP 94.8/84.9 against CLIP 88.0/68.7 without this condition, which overstates like-for-like-ness.",
+      "location": "# Provenance Table 6 bullet and # Atlas update plan / UPDATE: clip",
+      "sourceQuote": "transferring the model finetuned on COCO to Flickr30K.",
+      "sourceLocator": "§5.1, p.7; §5.6 p.8",
+      "sourceId": "li2022-blip",
+      "proposedFix": "In # Provenance, 'Table 6 (§5.1) zero-shot Flickr30K (TR R@1, IR R@1):' -> 'Table 6 (§5.1) zero-shot Flickr30K (TR R@1, IR R@1; BLIP/ALBEF rows are COCO-finetuned models transferred to Flickr30K):'; in UPDATE: clip, 'against 94.8 / 84.9 for BLIP at 14M.' -> 'against 94.8 / 84.9 for BLIP at 14M (BLIP's figure is from its COCO-retrieval-finetuned model, §5.1).'; in # Setting after '(§5.6)' add ', evaluated with the models finetuned on COCO retrieval and VQA'.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/li2022-blip.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "Provenance list of HTML/PDF differences is accurate but incomplete: the HTML Conclusion says 'Our bootstrapped dataset are released' (PDF: 'will be released') and lacks the clause 'which we do not explore in this paper due to the increased computation cost' that the note quotes in # Failure regime; the HTML §4.3 states '(p = 0.9 in our experiments)' in place of the p-sensitivity sentence.",
+      "location": "# Provenance (Edition sentence)",
+      "sourceQuote": "dataset will be released to facilitate future",
+      "sourceLocator": "§6, p.9",
+      "sourceId": "li2022-blip",
+      "proposedFix": "In # Provenance after 'HTML shows ablation sections under §6 rather than Appendix A' add '; HTML Conclusion (§7) says the bootstrapped dataset \"are released\" (PDF: \"will be released\") and omits the \"due to the increased computation cost\" clause; the PDF is the PMLR camera-ready (no arXiv stamp), so its arXiv revision is not identified'.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/li2022-blip.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o004",
+      "description": "Captioning comparison context the paper insists on: VinVL and LEMON require an object detector pre-trained on 2.5M box-annotated images and 800x1333 inputs, whereas BLIP is detector-free at 384x384; the note's Table 7 'larger-data gaps' bullet omits this.",
+      "location": "# Failure regime, Table 7 bullet",
+      "sourceQuote": "boxes and high resolution (800×1333) input images.",
+      "sourceLocator": "Table 7 caption, p.7; §5.2",
+      "sourceId": "li2022-blip",
+      "proposedFix": "Append to the Table 7 bullet: ' LEMON/VinVL also need a pre-trained object detector and 800×1333 inputs, versus detector-free BLIP at 384×384 (Table 7 caption, §5.2).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/li2022-blip.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 7 first pass; fixes applied as dictated, not re-read"
+}

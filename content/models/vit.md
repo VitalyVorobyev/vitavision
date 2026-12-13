@@ -13,6 +13,18 @@ params: "86M (ViT-B/16), 307M (ViT-L/16), 632M (ViT-H/14)"
 prerequisites: [convolutional-neural-network, attention-mechanism]
 failureModes: []
 relations:
+  - type: feeds_into
+    target: blip
+    confidence: high
+    caution: "ViT-B/16 or L/16 is BLIP's image encoder, initialised from ImageNet weights (DeiT/ViT); the ITC/ITM objectives follow ALBEF and MED is BLIP's own design."
+  - type: feeds_into
+    target: siglip
+    confidence: high
+    caution: "SigLIP's contribution is the loss; ViT (B, L or So-400m) is the image tower of every released SigLIP model."
+  - type: feeds_into
+    target: owl-vit
+    confidence: high
+    caution: "Image encoder is a standard ViT (or ResNet-ViT hybrid) with token pooling removed; each output token yields one box and one class embedding."
   - type: extended_by
     target: deit
     confidence: high

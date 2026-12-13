@@ -648,6 +648,22 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/bisenet",
       "draft": false
     },
+    "blip": {
+      "slug": "blip",
+      "type": "model",
+      "title": "BLIP",
+      "summary": "Vision-language pre-training with one mixture-of-encoder-decoder transformer that serves both understanding and generation, plus CapFilt, which bootstraps noisy web alt-text with a finetuned captioner and filter — 80.6 / 63.1 COCO retrieval R@1 at 14M images, against 77.6 / 60.7 for ALBEF.",
+      "path": "/atlas/blip",
+      "draft": false
+    },
+    "blip-2": {
+      "slug": "blip-2",
+      "type": "model",
+      "title": "BLIP-2",
+      "summary": "Vision-language pre-training that keeps both a pre-trained image encoder and a large language model frozen and trains only a 188M-parameter Querying Transformer between them in two stages — 65.0 zero-shot VQAv2 test-dev with a FlanT5-XXL backbone, and instructed zero-shot image-to-text generation.",
+      "path": "/atlas/blip-2",
+      "draft": false
+    },
     "ccdn-checkerboard-detector": {
       "slug": "ccdn-checkerboard-detector",
       "type": "model",
@@ -824,6 +840,14 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/fpn",
       "draft": false
     },
+    "flamingo": {
+      "slug": "flamingo",
+      "type": "model",
+      "title": "Flamingo",
+      "summary": "Few-shot visual language model that bridges a frozen contrastive vision encoder and a frozen Chinchilla language model with a Perceiver Resampler and gated cross-attention layers; interleaved image/video and text in, free-form text out, adapted to new tasks by prompting alone — Flamingo-80B beats the fine-tuned state of the art on six of 16 benchmarks with 32 examples.",
+      "path": "/atlas/flamingo",
+      "draft": false
+    },
     "focalclick": {
       "slug": "focalclick",
       "type": "model",
@@ -848,6 +872,14 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/googlenet",
       "draft": false
     },
+    "grounding-dino": {
+      "slug": "grounding-dino",
+      "type": "model",
+      "title": "Grounding DINO",
+      "summary": "Open-set text-prompted detector: an (image, text) pair in, boxes with phrase labels out; language is fused into a DINO-style DETR detector at the neck, query initialization and head, then pre-trained on detection, grounding and caption data for zero-shot transfer (Swin-L: 52.5 AP on COCO zero-shot).",
+      "path": "/atlas/grounding-dino",
+      "draft": false
+    },
     "hrnet": {
       "slug": "hrnet",
       "type": "model",
@@ -862,6 +894,14 @@ export const contentGraph: ContentGraph = {
       "title": "LightGlue",
       "summary": "Adaptive-depth Transformer matcher for sparse local features: stacks 9 self+cross-attention layers with rotary positional encoding and a per-token confidence head, exits early on easy image pairs, and replaces SuperGlue's Sinkhorn solver with a dual-softmax × matchability assignment head — over 2× faster than SuperGlue at equivalent or better pose-estimation accuracy.",
       "path": "/atlas/lightglue",
+      "draft": false
+    },
+    "llava": {
+      "slug": "llava",
+      "type": "model",
+      "title": "LLaVA",
+      "summary": "Visual instruction tuning: a frozen CLIP ViT-L/14 encoder, one trainable linear projection and a Vicuna LLM, trained in two stages (projection-only alignment on 595K filtered CC3M caption pairs, then end-to-end tuning on 158K image-grounded instruction samples written by text-only GPT-4 from captions and boxes) — 85.1 relative score on LLaVA-Bench (COCO) and 92.53% on ScienceQA when ensembled with GPT-4.",
+      "path": "/atlas/llava",
       "draft": false
     },
     "loftr": {
@@ -976,6 +1016,14 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/nocs",
       "draft": false
     },
+    "owl-vit": {
+      "slug": "owl-vit",
+      "type": "model",
+      "title": "OWL-ViT",
+      "summary": "Open-vocabulary detector built from an image-text pre-trained ViT: pooling removed, one box and one class embedding per output token, text-query embeddings as classifier weights, no decoder and no image-text fusion; fine-tuned end-to-end with a bipartite matching loss. 34.6 AP / 31.2 AP_rare on LVIS (ViT-L/14, CLIP initialisation), and image-conditioned one-shot detection with no model change.",
+      "path": "/atlas/owl-vit",
+      "draft": false
+    },
     "patchcore": {
       "slug": "patchcore",
       "type": "model",
@@ -1062,6 +1110,22 @@ export const contentGraph: ContentGraph = {
       "title": "SegFormer",
       "summary": "Hierarchical Transformer encoder (MiT) producing multi-scale features at $1/4, 1/8, 1/16, 1/32$ without positional encodings, plus an all-MLP decoder that fuses per-stage features into a per-pixel prediction. Six variants MiT-B0..B5 trade compute for accuracy; B5 reaches 51.8 mIoU on ADE20K and 84.0 mIoU on Cityscapes (Tables 1 and 2).",
       "path": "/atlas/segformer",
+      "draft": false
+    },
+    "siglip": {
+      "slug": "siglip",
+      "type": "model",
+      "title": "SigLIP",
+      "summary": "CLIP-style image-text dual encoder trained with an independent per-pair sigmoid loss instead of batch-wide softmax: no global normalization, a chunked multi-device implementation, better than softmax below 16k batch and equal at large batch, with SigLiT reaching 79.8% ImageNet zero-shot on four TPUv4 chips in one day.",
+      "path": "/atlas/siglip",
+      "draft": false
+    },
+    "siglip-2": {
+      "slug": "siglip-2",
+      "type": "model",
+      "title": "SigLIP 2",
+      "summary": "Multilingual image-text dual encoder that keeps SigLIP's architecture and sigmoid loss and adds a captioning decoder loss, self-distillation, masked prediction, active data curation for small sizes and a native-aspect-ratio NaFlex variant, released at four sizes (86M to 1B); 82.5% zero-shot ImageNet-1k at L/16 256 versus 80.5% for SigLIP.",
+      "path": "/atlas/siglip-2",
       "draft": false
     },
     "superglue": {
@@ -2877,6 +2941,46 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "blip": {
+      "prerequisites": [
+        "transformer",
+        "attention-mechanism",
+        "vit"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "blip-2",
+          "confidence": "medium",
+          "caution": "BLIP-2 adopts BLIP's 129M data, a CapFilt variant (BLIP-large captions ranked by CLIP) and BLIP-style ITC/ITM/ITG objectives, but trains only a Q-Former between frozen models."
+        }
+      ]
+    },
+    "blip-2": {
+      "prerequisites": [
+        "transformer",
+        "attention-mechanism",
+        "vit",
+        "clip"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "llava",
+          "confidence": "low",
+          "caution": "Compared only on LLaVA's 24-image In-the-Wild benchmark (GPT-4 judge) and two qualitative examples; BLIP-2 lacks visual instruction tuning; Q-Former vs linear connector."
+        },
+        {
+          "type": "compared_with",
+          "target": "flamingo",
+          "confidence": "medium",
+          "caution": "BLIP-2 beats Flamingo80B on zero-shot VQAv2 (65.0 vs 56.3) with 108M vs 10.2B trainable parameters, but trails it on zero-shot OK-VQA and shows no gain from in-context examples.",
+          "mirrored": true
+        }
+      ]
+    },
     "ccdn-checkerboard-detector": {
       "prerequisites": [
         "image-gradient"
@@ -2949,6 +3053,30 @@ export const contentGraph: ContentGraph = {
       "relations": [
         {
           "type": "feeds_into",
+          "target": "blip-2",
+          "confidence": "medium",
+          "caution": "BLIP-2 plugs a frozen CLIP ViT-L/14 into a swappable encoder slot; its best models use EVA-CLIP ViT-g/14."
+        },
+        {
+          "type": "feeds_into",
+          "target": "llava",
+          "confidence": "high",
+          "caution": "LLaVA keeps CLIP ViT-L/14 frozen as its vision encoder; its grid features are linearly projected into Vicuna. A component, not a replacement."
+        },
+        {
+          "type": "feeds_into",
+          "target": "flamingo",
+          "confidence": "medium",
+          "caution": "Flamingo trains its own NFNet-F6 with CLIP's contrastive loss; its main models do not use CLIP weights (CLIP ViT-L/14 appears only in ablations)."
+        },
+        {
+          "type": "feeds_into",
+          "target": "owl-vit",
+          "confidence": "medium",
+          "caution": "Default encoders are LiT-style (from scratch); public CLIP B/32, B/16, L/14 are an alternative init (best LVIS model) and CLIP prompt templates are reused."
+        },
+        {
+          "type": "feeds_into",
           "target": "sam",
           "confidence": "medium",
           "caution": "SAM's prompt encoder uses a frozen CLIP text encoder for free-form text prompts — a proof-of-concept path in SAM v1, not its primary interface."
@@ -2964,6 +3092,13 @@ export const contentGraph: ContentGraph = {
           "target": "anomalyclip",
           "confidence": "high",
           "caution": "AnomalyCLIP keeps CLIP frozen and learns object-agnostic text prompts on top of it for zero-shot anomaly detection."
+        },
+        {
+          "type": "alternative_formulation_of",
+          "target": "siglip",
+          "confidence": "high",
+          "caution": "Same dual-encoder recipe; only the loss differs. Sigmoid leads at small batch (<16k; <32k for SigLIP), softmax catches up at large batch (Fig. 2; App. Table 5).",
+          "mirrored": true
         }
       ]
     },
@@ -3121,6 +3256,18 @@ export const contentGraph: ContentGraph = {
       "failureModes": [],
       "relations": [
         {
+          "type": "feeds_into",
+          "target": "owl-vit",
+          "confidence": "high",
+          "caution": "Uses DETR's bipartite-matching set loss, with focal sigmoid CE in place of softmax CE, but drops the decoder: one box per ViT output token."
+        },
+        {
+          "type": "feeds_into",
+          "target": "grounding-dino",
+          "confidence": "medium",
+          "caution": "Indirect: built on the DETR-family detector DINO (Zhang et al. 2022), not DETR itself; inherits DETR object queries, bipartite matching, L1+GIoU losses."
+        },
+        {
           "type": "compared_with",
           "target": "faster-rcnn",
           "confidence": "high",
@@ -3155,6 +3302,12 @@ export const contentGraph: ContentGraph = {
       ],
       "failureModes": [],
       "relations": [
+        {
+          "type": "feeds_into",
+          "target": "siglip-2",
+          "confidence": "low",
+          "caution": "Self-distillation enters via SILC's local-to-global loss; the paper credits 'the DINO line of work' (DINO, DINOv2). Indirect lineage."
+        },
         {
           "type": "feeds_into",
           "target": "dinov2",
@@ -3478,6 +3631,23 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "flamingo": {
+      "prerequisites": [
+        "transformer",
+        "attention-mechanism",
+        "self-supervised-learning",
+        "clip"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "blip-2",
+          "confidence": "medium",
+          "caution": "BLIP-2 beats Flamingo80B on zero-shot VQAv2 (65.0 vs 56.3) with 108M vs 10.2B trainable parameters, but trails it on zero-shot OK-VQA and shows no gain from in-context examples."
+        }
+      ]
+    },
     "focalclick": {
       "prerequisites": [],
       "failureModes": [],
@@ -3552,6 +3722,23 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "grounding-dino": {
+      "prerequisites": [
+        "detr",
+        "transformer",
+        "attention-mechanism"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "owl-vit",
+          "confidence": "medium",
+          "caution": "Compared only on ODinW zero-shot in Grounding DINO's Table 4 (CLIP ViT-L/14 OWL-ViT); OWL-ViT has no cross-modal fusion; training data and model sizes differ.",
+          "mirrored": true
+        }
+      ]
+    },
     "hrnet": {
       "prerequisites": [
         "convolutional-neural-network"
@@ -3609,6 +3796,24 @@ export const contentGraph: ContentGraph = {
           "target": "mast3r",
           "confidence": "medium",
           "caution": "MASt3R is 3D-grounded and pose-robust; LightGlue is a fast sparse 2D matcher.",
+          "mirrored": true
+        }
+      ]
+    },
+    "llava": {
+      "prerequisites": [
+        "transformer",
+        "attention-mechanism",
+        "vit",
+        "clip"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "blip-2",
+          "confidence": "low",
+          "caution": "Compared only on LLaVA's 24-image In-the-Wild benchmark (GPT-4 judge) and two qualitative examples; BLIP-2 lacks visual instruction tuning; Q-Former vs linear connector.",
           "mirrored": true
         }
       ]
@@ -3917,6 +4122,23 @@ export const contentGraph: ContentGraph = {
       ],
       "failureModes": [],
       "relations": []
+    },
+    "owl-vit": {
+      "prerequisites": [
+        "vit",
+        "clip",
+        "detr",
+        "transformer"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "grounding-dino",
+          "confidence": "medium",
+          "caution": "Compared only on ODinW zero-shot in Grounding DINO's Table 4 (CLIP ViT-L/14 OWL-ViT); OWL-ViT has no cross-modal fusion; training data and model sizes differ."
+        }
+      ]
     },
     "patchcore": {
       "prerequisites": [
@@ -4261,6 +4483,40 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "siglip": {
+      "prerequisites": [
+        "clip",
+        "vit",
+        "transformer"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "alternative_formulation_of",
+          "target": "clip",
+          "confidence": "high",
+          "caution": "Same dual-encoder recipe; only the loss differs. Sigmoid leads at small batch (<16k; <32k for SigLIP), softmax catches up at large batch (Fig. 2; App. Table 5)."
+        },
+        {
+          "type": "generalized_by",
+          "target": "siglip-2",
+          "confidence": "medium",
+          "caution": "Same ViT+MAP architecture and unchanged sigmoid loss; SigLIP 2 adds decoder, self-distillation, masked-prediction losses and multilingual data. SigLIP remains the loss's source."
+        }
+      ]
+    },
+    "siglip-2": {
+      "prerequisites": [
+        "siglip",
+        "clip",
+        "vit",
+        "transformer",
+        "self-supervised-learning",
+        "knowledge-distillation"
+      ],
+      "failureModes": [],
+      "relations": []
+    },
     "superglue": {
       "prerequisites": [
         "feature-matching",
@@ -4457,6 +4713,24 @@ export const contentGraph: ContentGraph = {
       ],
       "failureModes": [],
       "relations": [
+        {
+          "type": "feeds_into",
+          "target": "blip",
+          "confidence": "high",
+          "caution": "ViT-B/16 or L/16 is BLIP's image encoder, initialised from ImageNet weights (DeiT/ViT); the ITC/ITM objectives follow ALBEF and MED is BLIP's own design."
+        },
+        {
+          "type": "feeds_into",
+          "target": "siglip",
+          "confidence": "high",
+          "caution": "SigLIP's contribution is the loss; ViT (B, L or So-400m) is the image tower of every released SigLIP model."
+        },
+        {
+          "type": "feeds_into",
+          "target": "owl-vit",
+          "confidence": "high",
+          "caution": "Image encoder is a standard ViT (or ResNet-ViT hybrid) with token pooling removed; each output token yields one box and one class embedding."
+        },
         {
           "type": "extended_by",
           "target": "deit",
@@ -5676,6 +5950,39 @@ export const contentGraph: ContentGraph = {
       ],
       "hasLearnedAlternative": []
     },
+    "blip": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "vit",
+          "confidence": "high",
+          "caution": "ViT-B/16 or L/16 is BLIP's image encoder, initialised from ImageNet weights (DeiT/ViT); the ITC/ITM objectives follow ALBEF and MED is BLIP's own design."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
+    "blip-2": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "blip",
+          "confidence": "medium",
+          "caution": "BLIP-2 adopts BLIP's 129M data, a CapFilt variant (BLIP-large captions ranked by CLIP) and BLIP-style ITC/ITM/ITG objectives, but trains only a Q-Former between frozen models."
+        },
+        {
+          "slug": "clip",
+          "confidence": "medium",
+          "caution": "BLIP-2 plugs a frozen CLIP ViT-L/14 into a swappable encoder slot; its best models use EVA-CLIP ViT-g/14."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
     "ccdn-checkerboard-detector": {
       "usedBy": [],
       "affects": [],
@@ -5694,7 +6001,13 @@ export const contentGraph: ContentGraph = {
     },
     "clip": {
       "usedBy": [
-        "anomalyclip"
+        "anomalyclip",
+        "blip-2",
+        "flamingo",
+        "llava",
+        "owl-vit",
+        "siglip",
+        "siglip-2"
       ],
       "affects": [],
       "generalises": [],
@@ -5838,7 +6151,10 @@ export const contentGraph: ContentGraph = {
       "hasLearnedAlternative": []
     },
     "detr": {
-      "usedBy": [],
+      "usedBy": [
+        "grounding-dino",
+        "owl-vit"
+      ],
       "affects": [],
       "generalises": [],
       "extending": [],
@@ -6016,6 +6332,20 @@ export const contentGraph: ContentGraph = {
       ],
       "hasLearnedAlternative": []
     },
+    "flamingo": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "clip",
+          "confidence": "medium",
+          "caution": "Flamingo trains its own NFNet-F6 with CLIP's contrastive loss; its main models do not use CLIP weights (CLIP ViT-L/14 appears only in ablations)."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
     "focalclick": {
       "usedBy": [],
       "affects": [],
@@ -6056,6 +6386,20 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "grounding-dino": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "detr",
+          "confidence": "medium",
+          "caution": "Indirect: built on the DETR-family detector DINO (Zhang et al. 2022), not DETR itself; inherits DETR object queries, bipartite matching, L1+GIoU losses."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
     "hrnet": {
       "usedBy": [],
       "affects": [],
@@ -6082,6 +6426,20 @@ export const contentGraph: ContentGraph = {
         }
       ],
       "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "llava": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "clip",
+          "confidence": "high",
+          "caution": "LLaVA keeps CLIP ViT-L/14 frozen as its vision encoder; its grid features are linearly projected into Vicuna. A component, not a replacement."
+        }
+      ],
       "hasLearnedAlternative": []
     },
     "loftr": {
@@ -6291,6 +6649,30 @@ export const contentGraph: ContentGraph = {
       ],
       "hasLearnedAlternative": []
     },
+    "owl-vit": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "clip",
+          "confidence": "medium",
+          "caution": "Default encoders are LiT-style (from scratch); public CLIP B/32, B/16, L/14 are an alternative init (best LVIS model) and CLIP prompt templates are reused."
+        },
+        {
+          "slug": "detr",
+          "confidence": "high",
+          "caution": "Uses DETR's bipartite-matching set loss, with focal sigmoid CE in place of softmax CE, but drops the decoder: one box per ViT output token."
+        },
+        {
+          "slug": "vit",
+          "confidence": "high",
+          "caution": "Image encoder is a standard ViT (or ResNet-ViT hybrid) with token pooling removed; each output token yields one box and one class embedding."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
     "patchcore": {
       "usedBy": [],
       "affects": [],
@@ -6467,6 +6849,42 @@ export const contentGraph: ContentGraph = {
       ],
       "hasLearnedAlternative": []
     },
+    "siglip": {
+      "usedBy": [
+        "siglip-2"
+      ],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "vit",
+          "confidence": "high",
+          "caution": "SigLIP's contribution is the loss; ViT (B, L or So-400m) is the image tower of every released SigLIP model."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
+    "siglip-2": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [
+        {
+          "slug": "siglip",
+          "confidence": "medium",
+          "caution": "Same ViT+MAP architecture and unchanged sigmoid loss; SigLIP 2 adds decoder, self-distillation, masked-prediction losses and multilingual data. SigLIP remains the loss's source."
+        }
+      ],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "dino",
+          "confidence": "low",
+          "caution": "Self-distillation enters via SILC's local-to-global loss; the paper credits 'the DINO line of work' (DINO, DINOv2). Indirect lineage."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
     "superglue": {
       "usedBy": [],
       "affects": [],
@@ -6558,11 +6976,17 @@ export const contentGraph: ContentGraph = {
     "vit": {
       "usedBy": [
         "anomalyclip",
+        "blip",
+        "blip-2",
         "deit",
         "depth-anything",
         "depth-anything-v2",
         "dino",
         "dinov2",
+        "llava",
+        "owl-vit",
+        "siglip",
+        "siglip-2",
         "swin",
         "vggt"
       ],
@@ -6600,13 +7024,18 @@ export const contentGraph: ContentGraph = {
       "usedBy": [
         "anomalyclip",
         "bisenet",
+        "blip",
+        "blip-2",
         "clip",
         "detr",
         "dino",
         "dinov2",
         "dpt",
         "feature-matching",
+        "flamingo",
+        "grounding-dino",
         "lightglue",
+        "llava",
         "loftr",
         "mae",
         "mask2former",
@@ -6956,7 +7385,8 @@ export const contentGraph: ContentGraph = {
         "deit",
         "dino",
         "dinov2",
-        "dinov3"
+        "dinov3",
+        "siglip-2"
       ],
       "affects": [],
       "generalises": [],
@@ -7151,7 +7581,9 @@ export const contentGraph: ContentGraph = {
       "usedBy": [
         "clip",
         "dino",
-        "dinov2"
+        "dinov2",
+        "flamingo",
+        "siglip-2"
       ],
       "affects": [],
       "generalises": [],
@@ -7231,9 +7663,17 @@ export const contentGraph: ContentGraph = {
     },
     "transformer": {
       "usedBy": [
+        "blip",
+        "blip-2",
         "clip",
         "dpt",
+        "flamingo",
+        "grounding-dino",
+        "llava",
         "maskformer",
+        "owl-vit",
+        "siglip",
+        "siglip-2",
         "swin"
       ],
       "affects": [],
@@ -7384,6 +7824,8 @@ export const contentGraph: ContentGraph = {
     "anomalyclip": 4,
     "asymmetric-student-teacher": 3,
     "bisenet": 2,
+    "blip": 3,
+    "blip-2": 4,
     "ccdn-checkerboard-detector": 2,
     "ccs-camera-calibration": 3,
     "cosypose": 2,
@@ -7408,11 +7850,14 @@ export const contentGraph: ContentGraph = {
     "faster-rcnn": 0,
     "fcn-semantic-segmentation": 0,
     "fpn": 2,
+    "flamingo": 4,
     "focalclick": 0,
     "foundationpose": 2,
     "googlenet": 2,
+    "grounding-dino": 3,
     "hrnet": 2,
     "lightglue": 4,
+    "llava": 4,
     "loftr": 4,
     "mae": 2,
     "mask-rcnn": 0,
@@ -7428,6 +7873,7 @@ export const contentGraph: ContentGraph = {
     "sam": 2,
     "mobilesam": 3,
     "nocs": 2,
+    "owl-vit": 4,
     "patchcore": 3,
     "pointrend": 2,
     "posecnn": 2,
@@ -7438,6 +7884,8 @@ export const contentGraph: ContentGraph = {
     "rf-detr": 2,
     "ritm-interactive-segmentation": 0,
     "segformer": 2,
+    "siglip": 4,
+    "siglip-2": 5,
     "superglue": 4,
     "superpoint": 2,
     "swin": 3,

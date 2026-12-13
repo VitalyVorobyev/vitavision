@@ -2729,3 +2729,80 @@
   arxiv: "2312.08344"
   doi: "10.1109/cvpr52733.2024.01692"
   pdf: wen2024-foundationpose.pdf
+
+- id: li2022-blip
+  title: "BLIP: Bootstrapping Language-Image Pre-training for Unified Vision-Language Understanding and Generation"
+  authors: ["J. Li", "D. Li", "C. Xiong", "S. C. H. Hoi"]
+  authorIds: [A5100608759, A5100386792, A5032046813, A5074834854]
+  year: 2022
+  venue: International Conference on Machine Learning (ICML)
+  url: https://proceedings.mlr.press/v162/li22n/li22n.pdf
+  arxiv: "2201.12086"
+  doi: "10.48550/arxiv.2201.12086"
+  pdf: li2022-blip.pdf
+
+- id: li2023-blip2
+  title: "BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models"
+  authors: ["J. Li", "D. Li", "S. Savarese", "S. C. H. Hoi"]
+  authorIds: [A5100608759, A5100386792, A5042646536, A5074834854]
+  year: 2023
+  venue: International Conference on Machine Learning (ICML)
+  url: https://proceedings.mlr.press/v202/li23q/li23q.pdf
+  arxiv: "2301.12597"
+  doi: "10.48550/arxiv.2301.12597"
+  pdf: li2023-blip2.pdf
+
+- id: alayrac2022-flamingo
+  title: "Flamingo: A Visual Language Model for Few-Shot Learning"
+  authors: ["J. Alayrac", "J. Donahue", "P. Luc", "A. Miech", "I. Barr", "Y. Hasson", "K. Lenc", "A. Mensch", "K. Millican", "M. Reynolds", "R. Ring", "E. Rutherford", "S. Cabi", "T. Han", "Z. Gong", "S. Samangooei", "M. Monteiro", "J. Menick", "S. Borgeaud", "A. Brock", "A. Nematzadeh", "S. Sharifzadeh", "M. Bińkowski", "R. Barreira", "O. Vinyals", "A. Zisserman", "K. Simonyan"]
+  authorIds: [A5012826868, A5077819827, A5030447052, A5021766835, A5165986155, A5051252812, A5056875847, A5061701877, A5023079707, A5103531364, A5089972944, A5042672461, A5007394281, A5075613881, A5165986153, A5044225594, A5012706153, A5088720016, A5059460567, A5165986154, A5052196188, A5039442998, A5048416373, A5040619988, A5003562101, A5057678172, A5004625775]
+  year: 2022
+  venue: Conference on Neural Information Processing Systems (NeurIPS)
+  url: https://arxiv.org/pdf/2204.14198
+  arxiv: "2204.14198"
+  doi: "10.52202/068431-1723"
+  pdf: alayrac2022-flamingo.pdf
+
+- id: minderer2022-owlvit
+  title: "Simple Open-Vocabulary Object Detection with Vision Transformers"
+  authors: ["M. Minderer", "A. A. Gritsenko", "A. Stone", "M. Neumann", "D. Weissenborn", "A. Dosovitskiy", "A. Mahendran", "A. Arnab", "M. Dehghani", "Z. Shen", "X. Wang", "X. Zhai", "T. Kipf", "N. Houlsby"]
+  authorIds: [A5088239541, A5083585691, A5008753578, A5103132468, A5038019602, A5090113830, A5051934274, A5035108037, A5102906366, A5034560865, A5100411538, A5071668416, A5025691113, A5068878643]
+  year: 2022
+  venue: European Conference on Computer Vision (ECCV)
+  url: https://arxiv.org/pdf/2205.06230
+  arxiv: "2205.06230"
+  doi: "10.1007/978-3-031-20080-9_42"
+  pdf: minderer2022-owlvit.pdf
+
+- id: zhai2023-siglip
+  title: "Sigmoid Loss for Language Image Pre-Training"
+  authors: ["X. Zhai", "B. Mustafa", "A. Kolesnikov", "L. Beyer"]
+  authorIds: [A5071668416, A5072796087, A5000026575, A5055629014]
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  url: https://arxiv.org/pdf/2303.15343
+  arxiv: "2303.15343"
+  doi: "10.1109/iccv51070.2023.01100"
+  pdf: zhai2023-siglip.pdf
+
+- id: liu2023-llava
+  title: "Visual Instruction Tuning"
+  authors: ["H. Liu", "C. Li", "Q. Wu", "Y. J. Lee"]
+  authorIds: [A5127843043, A5127857511, A5127815685, A5127785338]
+  year: 2023
+  venue: Conference on Neural Information Processing Systems (NeurIPS)
+  url: https://arxiv.org/pdf/2304.08485
+  arxiv: "2304.08485"
+  doi: "10.52202/075280-1516"
+  pdf: liu2023-llava.pdf
+
+- id: liu2024-grounding-dino
+  title: "Grounding DINO: Marrying DINO with Grounded Pre-training for Open-Set Object Detection"
+  authors: ["S. Liu", "Z. Zeng", "T. Ren", "F. Li", "H. Zhang", "J. Yang", "Q. Jiang", "C. Li", "J. Yang", "H. Su", "J. Zhu", "L. Zhang"]
+  authorIds: [A5045682635, A5052555143, A5100786007, A5100396813, A5071355076, A5101417967, A5030624782, A5100341885, A5100686240, A5115604378]
+  year: 2024
+  venue: European Conference on Computer Vision (ECCV)
+  url: https://arxiv.org/pdf/2303.05499
+  arxiv: "2303.05499"
+  doi: "10.1007/978-3-031-72970-6_3"
+  pdf: liu2024-grounding-dino.pdf

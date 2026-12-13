@@ -9,6 +9,11 @@ author: "Vitaly Vorobyev"
 difficulty: advanced
 prerequisites: [pinhole-camera-model, camera-distortion-models, bundle-adjustment]
 failureModes: []
+relations:
+  - type: compared_with
+    target: mei-rives-omni-calibration
+    confidence: medium
+    caution: "Mei and Rives argue against polynomial approximation in words only; neither paper reports a head-to-head accuracy comparison."
 sources:
   primary: scaramuzza2006-omni
   references:
@@ -140,7 +145,7 @@ fn solve_per_view_extrinsics(
 }
 ```
 
-The intrinsic stage stacks $2KL$ rows from equations (10.1) and (10.2) into $\Phi$ and the $r_{31}, r_{32}$ recovery from orthonormality closes the per-view rotation, while $t_3$ comes out of $\Phi$ together with the Taylor coefficients; both follow the same SVD-and-substitute pattern as above and are omitted for brevity.
+The intrinsic stage stacks $2KL$ rows from equations (10.1) and (10.2) into $\Phi$ and the $r_{31}, r_{32}$ recovery from orthonormality closes the per-view rotation, while $t_3$ comes out of $\Phi$ together with the Taylor coefficients; both are ordinary linear solves (pseudoinverse for $\Phi$, closed-form orthonormality for $r_{31}, r_{32}$) and are omitted for brevity.
 
 # Remarks
 
@@ -149,6 +154,16 @@ The intrinsic stage stacks $2KL$ rows from equations (10.1) and (10.2) into $\Ph
 - The model assumes a single effective viewpoint; the paper chooses the polynomial $f$ to absorb misalignment between the mirror (or lens) focus and the camera optical centre and to hold approximately for near-central sensors. $a_1 = 0$ follows from $df/d\rho|_{\rho=0} = 0$ for standard mirror and fisheye models.
 - The algorithm does not recover pixel skew or non-unit aspect ratio in the linear phase — $A$ is initialised to the identity and refined only by Levenberg–Marquardt. Taking $A = I$ is reasonable because the eccentricity of the external boundary of the image is usually close to 0.
 - Compared with Kannala–Brandt: see [When to choose Kannala–Brandt over Scaramuzza](/atlas/kannala-brandt-model#when-to-choose-kannalabrandt-over-scaramuzza) on the Kannala–Brandt page, which hosts the comparison per the same-year, broader-scope tiebreaker.
+
+## When to choose Scaramuzza over Mei-Rives
+
+[Mei–Rives omnidirectional calibration](/atlas/mei-rives-omni-calibration) (2007) addresses the same problem: calibrating a central omnidirectional camera from planar-grid views. Scaramuzza fits a radially symmetric Taylor polynomial of the sensor-plane radius, with no model of the mirror or lens. Mei–Rives use the unified sphere model with mirror parameter $\xi$, generalised focal lengths, skew, principal point and five distortion coefficients.
+
+- **Start-up.** Scaramuzza starts from linear least squares that need no initial guess of the polynomial coefficients (the affine matrix $A$ is fixed to the identity and each candidate centre is taken as the image origin), and finds the image centre by iterative search without a visible mirror border; every corner is clicked by the user, with a sub-pixel Harris detector refining each click. Mei–Rives start from $\xi = 1$, a principal point from the mirror border or image centre, and a focal length from at least four points on a non-radial line image.
+- **Output.** Scaramuzza returns the polynomial coefficients, an affine pixel-to-sensor transform, the image centre and per-view extrinsics. Mei–Rives return $\xi$, the distortion coefficients, the generalised-camera parameters and per-grid extrinsics.
+- **Tested.** Scaramuzza reports simulation and one real 1024 × 768 hyperbolic catadioptric camera with three images. Mei–Rives report parabolic, hyperbolic, wide-angle and spherical-mirror sensors.
+
+Mei–Rives argue that with a polynomial model initial values are hard to obtain and every grid point must be clicked, and that such polynomials are valid only locally. Neither paper reports a head-to-head accuracy comparison, so that objection is an argument, not a measurement.
 
 # References
 

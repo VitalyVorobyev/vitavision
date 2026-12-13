@@ -3,6 +3,8 @@ export interface GeneratedHtmlModule { html: string; }
 
 export const algorithmHtmlLoaders: Record<string, () => Promise<GeneratedHtmlModule>> = {
   "hybrid-2-5d-visual-servoing": () => import("./content/algorithms/hybrid-2-5d-visual-servoing.ts"),
+  "apriltag": () => import("./content/algorithms/apriltag.ts"),
+  "aruco-fiducial-markers": () => import("./content/algorithms/aruco-fiducial-markers.ts"),
   "apap-image-stitching": () => import("./content/algorithms/apap-image-stitching.ts"),
   "black-anandan-robust-flow": () => import("./content/algorithms/black-anandan-robust-flow.ts"),
   "brief": () => import("./content/algorithms/brief.ts"),
@@ -31,6 +33,7 @@ export const algorithmHtmlLoaders: Record<string, () => Promise<GeneratedHtmlMod
   "andreff-sfm-handeye": () => import("./content/algorithms/andreff-sfm-handeye.ts"),
   "harris-corner-detector": () => import("./content/algorithms/harris-corner-detector.ts"),
   "hartley-projective-rectification": () => import("./content/algorithms/hartley-projective-rectification.ts"),
+  "heikkila-four-step-calibration": () => import("./content/algorithms/heikkila-four-step-calibration.ts"),
   "hog-descriptor": () => import("./content/algorithms/hog-descriptor.ts"),
   "horaud-dornaika-handeye": () => import("./content/algorithms/horaud-dornaika-handeye.ts"),
   "horn-schunck": () => import("./content/algorithms/horn-schunck.ts"),
@@ -46,6 +49,7 @@ export const algorithmHtmlLoaders: Record<string, () => Promise<GeneratedHtmlMod
   "loop-zhang-rectification": () => import("./content/algorithms/loop-zhang-rectification.ts"),
   "lucas-kanade": () => import("./content/algorithms/lucas-kanade.ts"),
   "barath-magsac": () => import("./content/algorithms/barath-magsac.ts"),
+  "mei-rives-omni-calibration": () => import("./content/algorithms/mei-rives-omni-calibration.ts"),
   "fundamental-matrix-eight-point": () => import("./content/algorithms/fundamental-matrix-eight-point.ts"),
   "ocpad": () => import("./content/algorithms/ocpad.ts"),
   "orb": () => import("./content/algorithms/orb.ts"),
@@ -60,6 +64,7 @@ export const algorithmHtmlLoaders: Record<string, () => Promise<GeneratedHtmlMod
   "scaramuzza-omni-calibration": () => import("./content/algorithms/scaramuzza-omni-calibration.ts"),
   "shi-tomasi-corner-detector": () => import("./content/algorithms/shi-tomasi-corner-detector.ts"),
   "sift": () => import("./content/algorithms/sift.ts"),
+  "steger-tilt-lens-camera-model": () => import("./content/algorithms/steger-tilt-lens-camera-model.ts"),
   "sturm-plane-based-calibration": () => import("./content/algorithms/sturm-plane-based-calibration.ts"),
   "surf": () => import("./content/algorithms/surf.ts"),
   "shu-topological-grid": () => import("./content/algorithms/shu-topological-grid.ts"),

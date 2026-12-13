@@ -1,0 +1,917 @@
+{
+  "slug": "steger2017-tilt-lens",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "8e059c6f4df4cd7cb67fac146806dbecd379eed83aaa3c7f091e05e8aacf8dbf",
+  "sources": [
+    {
+      "id": "steger2017-tilt-lens",
+      "cacheFile": "docs/papers/.cache/steger2017-tilt-lens.txt",
+      "cacheHash": "472626961e0afbea94ca7bbe0bd54d52e7626e27be3ce4e9987c885b91457ec9"
+    },
+    {
+      "id": "steger2017-tilt-lens",
+      "cacheFile": "docs/papers/.cache/steger2017-tilt-lens.pdf",
+      "cacheHash": "469203485b352c4ee281d3f99860143c20b0f3267dc18618f3fb9fcff2826eb5"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 107,
+    "derived": 3,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Cache is Int J Comput Vis 123:121-159 (2017), Steger, 'A comprehensive and versatile camera model for cameras with tilt lenses'",
+      "sourceQuote": "A Comprehensive and Versatile Camera Model for Cameras with",
+      "sourceLocator": "p. 121 title; header 'Int J Comput Vis (2017) 123:121-159'",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "One camera model per lens type in common use: entocentric/perspective, image-side telecentric, object-side telecentric, bilateral telecentric (Sect. 4, Figs. 8-11)",
+      "sourceQuote": "entocentric lenses (perspective in object and image space,",
+      "sourceLocator": "Sect. 1 p. 121; Sect. 4 Figs. 8-11 pp. 126",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Planar calibration object with hexagonal layout of circular control points and five finder patterns (Fig. 17)",
+      "sourceQuote": "The calibration object uses a hexagonal layout of control",
+      "sourceLocator": "Sect. 9 p. 139, Fig. 17",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Control points extracted by fitting ellipses (Fitzgibbon et al. 1999) to subpixel edges (Sect. 9)",
+      "sourceQuote": "The points p jkl are extracted by fitting ellipses (Fitzgib-",
+      "sourceLocator": "Sect. 9 p. 140",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Outputs: per-image poses (6 each), relative poses of cameras 2..n_c w.r.t. camera 1 (6 each), per-camera interior orientation c or m; kappa or K1,K2,K3,P1,P2; s_x,s_y,c_x,c_y (list after Eq. 14)",
+      "sourceQuote": "The six parameters of the relative orientation of the n c",
+      "sourceLocator": "Sect. 6.1 p. 132, list after Eq. (14)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Units: c, d in m; kappa m^-2; K_i m^-(2i); P_j m^-2; s_x, s_y in um/pixel (Tables 1-4)",
+      "sourceQuote": "K 3 (m−6 )",
+      "sourceLocator": "Tables 1-4 pp. 142-145 (row labels)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Pipeline: pose -> untilted virtual image plane -> distortion in that plane -> tilt homography -> pixel transform; tilt inserted 'between the distortion (10)-(12) and the transformation to the image coordinate system (13)'",
+      "sourceQuote": "the camera model between the distortion (10)–(12) and the",
+      "sourceLocator": "Sect. 7.1 p. 134 after Eq. (24); repeated p. 136 after Eq. (30)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Justification for distorting before tilting: distortion models 'essentially model distortions of ray angles with respect to the optical axis', unaffected by tilting the image plane",
+      "sourceQuote": "models discussed above essentially model distortions of ray",
+      "sourceLocator": "Sect. 7.1 p. 133 (citing Sturm et al. 2010)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Ray angles: `tan w / tan w' = m_p` (w object side, w' image side), Eq. 2",
+      "sourceQuote": "where m p is the diameter of the exit pupil divided by the",
+      "sourceLocator": "Sect. 4 p. 128, Eq. (2) (read on PDF p. 8)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Projection centres are the centres of the entrance and exit pupils; pinhole model inadequate for tilt lenses",
+      "sourceQuote": "can be the projection centers of the lens. The actual projec-",
+      "sourceLocator": "Sect. 4 p. 127-128",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "m_p = d/c (Eq. 33, Remark 8)",
+      "sourceQuote": "Remark 8 It is trivial to show that in the perspective tilt cam-",
+      "sourceLocator": "Remark 8, Eq. (33) p. 136",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "rho: direction of tilt axis n = (cos rho, sin rho, 0)^T, 0 <= rho < 2 pi (Eq. 21); tau: 0 <= tau < pi/2",
+      "sourceQuote": "be parameterized by the angle ρ (0 ≤ ρ < 2π ) as follows:",
+      "sourceLocator": "Sect. 7.1 p. 133, Eq. (21) and following sentence",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Internally the Rodrigues parameterisation r = n tan(tau/2) is used (Eq. 51, Remark 16) so rho need not be defined at tau = 0",
+      "sourceQuote": "= n tan(τ/2). In our",
+      "sourceLocator": "Remark 16 p. 138, Eq. (51)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Every affine camera is a bilateral telecentric tilt camera with square pixels and principal point (0,0) (Thm 1); finite projective -> image-side telecentric with square pixels (Thm 2); general camera at infinity -> object-side telecentric (Thm 3); Corollary 2",
+      "sourceQuote": "Every affine camera can be regarded as a bilat-",
+      "sourceLocator": "Sect. 8 pp. 138-139, Theorems 1-3, Corollary 2",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Camera matrices P_pp = K H_p P_p H_w (52), P_po = K H_o P_p H_w (53), P_op = K H_p P_o H_w (54), P_oo = K H_o P_o H_w (55); K Eq. 20, P_p Eq. 16, P_o Eq. 18",
+      "sourceQuote": "where K, Hp , Pp , and Hw are given by (20), (32), (16), and",
+      "sourceLocator": "Sect. 8 p. 138, Eqs. (52)-(55) (PDF p. 18)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "(a_x, a_y) = (c/s_x, c/s_y) perspective in object space, (m/s_x, m/s_y) telecentric in object space (Eq. 20)",
+      "sourceQuote": "tive in object space and (ax , a y ) = (m/sx , m/s y ) for cameras",
+      "sourceLocator": "Sect. 6.1 p. 132, Eq. (20)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Untilted projections: (x_u,y_u) = (c/z_k)(x_k,y_k) (6), P_p = [[c,0,0,0],[0,c,0,0],[0,0,1,0]] (7); (x_u,y_u) = m(x_k,y_k) (8), P_o = [[m,0,0,0],[0,m,0,0],[0,0,0,1]] (9)",
+      "sourceQuote": "where m is the magnification of the lens. Again, we use the",
+      "sourceLocator": "Sect. 6.1 p. 131, Eqs. (6)-(9) (PDF p. 11)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "R_t (Eq. 22) entries [[c_rho^2(1-c_tau)+c_tau, c_rho s_rho(1-c_tau), s_rho s_tau],[c_rho s_rho(1-c_tau), s_rho^2(1-c_tau)+c_tau, -c_rho s_tau],[-s_rho s_tau, c_rho s_tau, c_tau]]",
+      "sourceQuote": "where cθ = cos θ and sθ = sin θ . Note that the rotation",
+      "sourceLocator": "Sect. 7.1 p. 134, Eq. (22) (PDF p. 14)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "H_o^-1 = [[r11,r12,0],[r21,r22,0],[0,0,1]] (23); H_o = (1/(r11 r22 - r12 r21)) [[r22,-r12,0],[-r21,r11,0],[0,0,det]] (24)",
+      "sourceQuote": "the inverse tilt transformation is an affine transformation:",
+      "sourceLocator": "p. 134, Eqs. (23)-(24) (PDF p. 14)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "H_o simplified (Eq. 31): [[(c_rho^2 c_tau + s_rho^2)/c_tau, c_rho s_rho (c_tau-1)/c_tau, 0],[c_rho s_rho (c_tau-1)/c_tau, (s_rho^2 c_tau + c_rho^2)/c_tau, 0],[0,0,1]]",
+      "sourceQuote": "Proof By substituting (22) into (24) and (30) and simplifying",
+      "sourceLocator": "Proposition 2 proof p. 136, Eq. (31) (PDF p. 16)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "H_p = T K_s R K_u^-1 (25), K_u = diag(d,d,1) (26), K_s = diag(d r33, d r33, 1) (27), R = R_t^T (28), T = [[1,0,-d r31],[0,1,-d r32],[0,0,1]] (29)",
+      "sourceQuote": "where Ku is given by (26) and Kt is given by",
+      "sourceLocator": "p. 135, Eqs. (25)-(29) (PDF p. 15)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "H_p (Eq. 30) = [[r11 r33 - r13 r31, r21 r33 - r23 r31, 0],[r12 r33 - r13 r32, r22 r33 - r23 r32, 0],[r13/d, r23/d, r33]]",
+      "sourceQuote": "By Substituting (26)–(29) into (25), we obtain",
+      "sourceLocator": "p. 136, Eq. (30) (PDF p. 16)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "H_p simplified (Eq. 32): [[c_rho^2 c_tau + s_rho^2, c_rho s_rho (c_tau-1), 0],[c_rho s_rho (c_tau-1), s_rho^2 c_tau + c_rho^2, 0],[s_rho s_tau/d, -c_rho s_tau/d, c_tau]]; H_p -> H_o as d -> inf by dividing by c_tau (Prop. 2)",
+      "sourceQuote": "If we dehomogenize Hp by dividing by cτ , the result follows.",
+      "sourceLocator": "Proposition 2, Eq. (32) p. 136 (PDF p. 16)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Remark 7: lenses with d >= 1000 m can be regarded as telecentric in image space for all practical purposes",
+      "sourceQuote": "Remark 7 Lenses with d ≥ 1000 m can be regarded as tele-",
+      "sourceLocator": "Remark 7 p. 136",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "rho = 0: lens tilted downwards by tau; 90 deg leftwards; 180 deg upwards; 270 deg rightwards",
+      "sourceQuote": "(i.e., the optical axis) is tilted downwards by τ with respect",
+      "sourceLocator": "Sect. 7.1 p. 134",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Division model (Fitzgibbon 2001; in common use earlier): (x_u,y_u) = (x_d,y_d)/(1+kappa r_d^2) (10); inverse (x_d,y_d) = 2/(1+sqrt(1-4 kappa r_u^2)) (x_u,y_u) (11); radial only",
+      "sourceQuote": "division model by Fitzgibbon (2001). It was in common use,",
+      "sourceLocator": "Sect. 6.1 p. 131, Eqs. (10)-(11) (PDF p. 11)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Polynomial (Brown 1966, 1971) Eq. 12 with K1,K2,K3 radial and P1 (r_d^2+2x_d^2)+2P2 x_d y_d, 2P1 x_d y_d + P2 (r_d^2+2y_d^2)",
+      "sourceQuote": "model proposed by Brown (1966, 1971), which models radial",
+      "sourceLocator": "Sect. 6.1 p. 131, Eq. (12) (PDF p. 11)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Polynomial model not analytically invertible; distorted-from-undistorted needs numerical root finding",
+      "sourceQuote": "The polynomial model cannot be inverted analytically. The",
+      "sourceLocator": "Sect. 6.1 p. 131",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Pixel transform x_i = x_d/s_x + c_x, y_i = y_d/s_y + c_y (13); K = [[1/s_x,0,c_x],[0,1/s_y,c_y],[0,0,1]] (14)",
+      "sourceQuote": "Here, sx and s y denote the pixel sizes on the sensor (more",
+      "sourceLocator": "Sect. 6.1 pp. 131-132, Eqs. (13)-(14)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Rational distortion (Claus & Fitzgibbon 2005) easy to add 'should the need arise'",
+      "sourceQuote": "should the need",
+      "sourceLocator": "Sect. 6.1 p. 131",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "If c or m is moved into K: kappa, K1 divided by c^2 or m^2, K2 by c^4 or m^4, etc.",
+      "sourceQuote": "or m 2 , K 2 must be divided by c4 or m 4 , etc.",
+      "sourceLocator": "Sect. 6.1 p. 132 after Eq. (20)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Objective Eq. 58: eps^2 = sum_l sum_k sum_j v_jkl || pi_i^-1(p_jkl, i_k) - pi_u(p_j, e_l, r_k, i_k) ||^2, residual in the undistorted image plane; pi_i^-1 = inverse of (13), optionally inverse of (24)/(30), and (10)/(12)",
+      "sourceQuote": "To calibrate an arbitrary combination of cameras, the fol-",
+      "sourceLocator": "Sect. 9 p. 140, Eq. (58) (PDF p. 20)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Undistorted-plane objective avoids root finding for the polynomial model and allows 'an arbitrary mixture of distortion models'",
+      "sourceQuote": "an arbitrary mixture of distortion models",
+      "sourceLocator": "Sect. 9 p. 141",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Minimisation by sparse Levenberg-Marquardt (Hartley & Zisserman 2003, App. A6), footnote 12",
+      "sourceQuote": "sparse Levenberg–Marquardt algorithms described in (Hart-",
+      "sourceLocator": "Sect. 9 p. 140, footnote 12",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Initialisation: s_x,s_y data sheet; c/m lens barrel; d from exit-pupil distance else d = m_p c by eye; object-side telecentric d ~ flange focal distance (20-50 mm for C mount, flange 17.526 mm); tau, rho from Scheimpflug/Eq. 1; (c_x,c_y) image centre; distortion 0",
+      "sourceQuote": "for which the flange focal distance is 17.526 mm). Initial val-",
+      "sourceLocator": "Sect. 9 p. 140",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Initial values need only be within a factor 'typically more than 5'; initial d for perspective tilt lenses can usually be set to initial c",
+      "sourceQuote": "atively large factor, typically more than 5, of the actual value.",
+      "sourceLocator": "Sect. 9 p. 140",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Exterior orientation initialised from ellipse shapes (Lanser 1997); relative orientations from exterior orientations",
+      "sourceQuote": "ellipses in the images (Lanser 1997, Chapter 3.2.1.2; Lanser",
+      "sourceLocator": "Sect. 9 p. 140",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "rho and tau can only be excluded jointly (Rodrigues); s_x excluded automatically for bilateral/image-side telecentric (Prop. 6); configuration-dependent degeneracies (Prop. 5, Remarks 11, 12, 14) must be handled by the user",
+      "sourceQuote": "tilt angles ρ and τ can only be excluded jointly. This is a result",
+      "sourceLocator": "Sect. 9 p. 140",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Two kinds of bias: perspective bias and distortion bias (Sect. 5.2)",
+      "sourceQuote": "camera calibration. Like Mallon and Whelan (2007), we will",
+      "sourceLocator": "Sect. 5.2 p. 129",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Approach 1 extends Heikkila 2000: contours to undistorted plane via pi_i^-1, ellipses fitted there, Heikkila's correction applied, recalibrate; second iteration 'typically results in insignificant improvements'",
+      "sourceQuote": "contours. Afterwards, the bias correction computed by the",
+      "sourceLocator": "Sect. 10 p. 141",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "The Heikkila correction step is applied only for lenses perspective in object space (footnote 15: no perspective bias for object-side telecentric)",
+      "sourceQuote": "This is only done for lenses that are perspective in object",
+      "sourceLocator": "Sect. 10 p. 141, footnote 15",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Approach 2 transforms contours to the calibration-object plane, fits circles, projects centres back; 'equally accurate'; used for line-scan, approach 1 for area-scan",
+      "sourceQuote": "cameras. It basically is an efficient version of the approaches",
+      "sourceLocator": "Sect. 10 p. 141",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Timing: calibration 30 ms without bias removal; +700 ms; contour transformation ~11 ms/image; Datta/Vo ~650 ms/image + 300 ms/image; 'more than 20 times more efficient'",
+      "sourceQuote": "more than 20 times more efficient than the approaches by",
+      "sourceLocator": "Sect. 10 p. 142",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Bias magnitudes: pincushion perspective up to 2.5 px (SD 0.2), distortion 4.5 px (SD 0.4), overall 6 px (SD 0.5); barrel 1.5 px, 1.1 px, 0.7 px",
+      "sourceQuote": "≈ 0.2 pixels), a distortion bias of up to 4.5 pixels (SD ≈ 0.4",
+      "sourceLocator": "Sect. 10 p. 141",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Stereo geometry: baseline b parallel to telecentric optical axis a_2; common plane parallel to b; rectified telecentric camera = object-side telecentric camera with image plane tilted 90 deg and shifted by t; optical axis meets plane at infinity",
+      "sourceQuote": "plane at infinity π∞ . Therefore, b is parallel to the optical",
+      "sourceLocator": "Sect. 12 pp. 145-146, Figs. 19-20",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "H_90 = K_t R^T K_u^-1 (59), K_t = diag(t,t,1) (60); H_90 (61) = [[0,0,t],[(t/d)cos rho,(t/d)sin rho,0],[-(1/d) sin rho,(1/d) cos rho,0]]; (62) = [[0,0,-t],[-(t/d)cos rho,-(t/d) sin rho,0],[-(1/d) sin rho,(1/d) cos rho,0]]",
+      "sourceQuote": "where Ku is given by (26) and Kt is given by",
+      "sourceLocator": "Sect. 12 p. 147, Eqs. (59)-(62) (PDF p. 27)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "(61) if telecentric camera is left of perspective, (62) otherwise; (62) with t<0 equals (61) with t>0",
+      "sourceQuote": "The appropriate choice is (61) if the telecentric camera is",
+      "sourceLocator": "Sect. 12 p. 147",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Free parameters: d so rectified widths match; t = principal distance of perspective camera; s_x,s_y so pixels ~original size; c_y equal from bounding-box intersection",
+      "sourceQuote": "large values of d to wide images. We choose d such that i",
+      "sourceLocator": "Sect. 12 pp. 146-147",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Remark 21: (61)/(62) in (54) gives a matrix in D of Lemma 2, an object-side telecentric tilt camera with cos rho = 0; DIAC (63) independent of rho",
+      "sourceQuote": "object-side telecentric tilt camera with cos ρ = 0.",
+      "sourceLocator": "Remark 21 pp. 148-149, Eq. (63)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "C1: 'all tilt lens types that are in common use for machine vision and consumer cameras' and lenses 'for which the ray angles in object and image space differ'",
+      "sourceQuote": "all tilt lens types that are",
+      "sourceLocator": "Abstract",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "C2: versatility - rectification geometry of a perspective + telecentric stereo pair",
+      "sourceQuote": "of a stereo image pair in which one camera is perspective and",
+      "sourceLocator": "Abstract; Sect. 12",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "C3: degeneracy analysis and methods to handle them",
+      "sourceQuote": "eracies of the models and propose methods to handle the",
+      "sourceLocator": "Abstract; Sects. 6.2, 7.2",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "C4: all classes of projective cameras can be interpreted as tilt cameras",
+      "sourceQuote": "eras can be interpreted as cameras with tilt lenses in a natural",
+      "sourceLocator": "Abstract; Sect. 8",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "C5: calibration of an arbitrary combination of perspective and telecentric cameras with a planar object with circular control points",
+      "sourceQuote": "brate an arbitrary combination of perspective and telecentric",
+      "sourceLocator": "Abstract; Sect. 9",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "C6: two efficient bias-removal algorithms; 'at least an order of magnitude faster than the existing approaches that are capable of compensating perspective and distortion bias'",
+      "sourceQuote": "posed algorithms are at least an order of magnitude faster",
+      "sourceLocator": "Abstract; Sect. 13 p. 149",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "C7: extensive experimental evaluation (Sect. 11)",
+      "sourceQuote": "evaluation of the proposed camera models and calibration",
+      "sourceLocator": "Abstract",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "A1: Gaussian optics with aperture stop; projection centres pupil centres; camera-frame origin at entrance-pupil centre",
+      "sourceQuote": "coordinate system is the center of the entrance pupil of the",
+      "sourceLocator": "Sect. 4; Sect. 6.1 p. 131",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "A2: distortion within the untilted virtual plane, division or polynomial; rational easy to add",
+      "sourceQuote": "In our experience, these two models are accurate enough",
+      "sourceLocator": "Sect. 6.1 p. 131; Sect. 7.1 p. 133",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "A3: the lens type (entocentric, image-side, object-side or bilateral telecentric) is selected by the user; hypercentric lenses (Sect. 4, Fig. 12) are not modelled; 0 < d < inf; Remark 7",
+      "sourceQuote": "ically if the user selects a bilateral or image-side telecentric",
+      "sourceLocator": "Sect. 9 p. 140; Sect. 4 p. 127 (hypercentric is only an example lens, Fig. 12)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "A4: s_y fixed because camera signals are transmitted line-synchronously; s_x may differ for analog images (Remark 1)",
+      "sourceQuote": "ted line-synchronously, i.e., the acquired image necessarily",
+      "sourceLocator": "Remark 1 p. 132",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "A5: telecentric-in-object-space without distortion: principal point undeterminable, fixed at user value (Remark 2); t_{l,z} set to 1 m (Remark 4)",
+      "sourceQuote": "solely determined by the distortions for this kind of",
+      "sourceLocator": "Remarks 2, 4 pp. 132-133",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Regular lenses: Remarks 1-5 (c/m, s_x, s_y dependent; principal point undeterminable for telecentric w/o distortion; Sturm-Maybank planar configs; t_{l,z} and relative t along axes fixed by convention, sphere radius 1 m; Necker reversal alpha = 20 vs -20 deg, multi-view resolved up to overall reversal by user)",
+      "sourceQuote": "a plane rotated by αl = 20◦ looks identical to a plane rotated",
+      "sourceLocator": "Remarks 1-5 pp. 132-133",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Corollary 1 / Remark 6: d cannot be determined if tau = 0; smaller tau -> less precise d; harmless if RMS small; select standard perspective model if no tilt",
+      "sourceQuote": "the image plane distance d cannot be determined if the image",
+      "sourceLocator": "Corollary 1, Remark 6 p. 136",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Proposition 5: rho in {0, pi/2, pi, 3pi/2} -> tau, d, s_x, s_y not unique; resolved if pixel aspect ratio known",
+      "sourceQuote": "is tilted around the horizontal or vertical axis, i.e., if ρ ∈",
+      "sourceLocator": "Proposition 5 p. 136",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Proof family: s_{x,2} = s_{x,1}, s_{y,2} = s_{y,1} cos tau_1/cos tau_2, d_2 = d_1 tan tau_2/tan tau_1 (Eqs. 47-49)",
+      "sourceQuote": "Therefore, we can find a valid solution for any chosen τ2 by",
+      "sourceLocator": "Eqs. (47)-(49) p. 137 (PDF p. 17)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Remark 11: degeneracy present even with s_y fixed (s_x,s_y effects modelled by c or m and s_x)",
+      "sourceQuote": "Remark 1, this implies that the degeneracy is present even if",
+      "sourceLocator": "Remark 11 p. 137",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Remark 12: d = 3c, tau_1 = 5 deg, forcing d_2 = c gives tau_2 ~ 1.67 deg, s_{y,2} wrong by ~ -0.34 %",
+      "sourceQuote": "we have τ2 ≈ 1.67◦ . From (48), it follows that s y,2 will be",
+      "sourceLocator": "Remark 12, Eq. (50) p. 137",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Remark 13 consequences for equal-ray-angle models (three cases)",
+      "sourceQuote": "will converge with a low RMS error, i.e., the model will",
+      "sourceLocator": "Remark 13 p. 137",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Remark 14: user must exclude s_y for tilts near horizontal/vertical",
+      "sourceQuote": "vertical direction. This means that the user must exclude s y",
+      "sourceLocator": "Remark 14 p. 137",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Remark 15: image-space analogue of the Sturm-Maybank single-image planar degeneracy",
+      "sourceQuote": "space analog to the fact that a regular camera cannot be cal-",
+      "sourceLocator": "Remark 15 p. 137",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Prop. 3 / Remark 9: H_o(rho,-tau) = H_o(rho,tau), H_o(rho+pi,tau) = H_o(rho,tau), H_o(rho+pi,tau) = H_o(rho,-tau) (34-36); resolvable with 0 <= rho < pi but not done; converges to half-space of initial rho",
+      "sourceQuote": "do not reduce ρ modulo π .",
+      "sourceLocator": "Proposition 3, Remark 9 p. 136, Eqs. (34)-(36) (PDF p. 16)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Prop. 4 / Remark 10: H_p(rho,-tau,d) = H_p(rho+pi,tau,d), H_p(rho,tau,-d) = H_p(rho,-tau,d), H_p(rho,tau,-d) = H_p(rho+pi,tau,d) (37-39); no degeneracy for 0<=tau<pi/2, 0<=rho<2pi, d>0",
+      "sourceQuote": "eracies in the perspective tilt homography if we require",
+      "sourceLocator": "Proposition 4, Remark 10 p. 136, Eqs. (37)-(39)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Prop. 6: image-side/bilateral telecentric: c or m, rho, tau, s_x, s_y not unique even with s_y fixed; resolved if s_x known; H/V tilt is 1/cos tau scaling; other directions from Theorems 1-2; holds with distortion (Remarks 18-19)",
+      "sourceQuote": "the parameters c or m, ρ, τ, sx , and s y cannot be determined",
+      "sourceLocator": "Proposition 6 p. 137, proof p. 138, Remarks 18-19 pp. 138-139",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Remark 16: rho undefined at tau = 0; Rodrigues singularity only at tau = +-pi",
+      "sourceQuote": "occurs for τ = ±π",
+      "sourceLocator": "Remark 16 p. 138",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Decomposition non-unique on measure-zero set D (Eqs. 105-107; sin tau = 0 (affine, handled by Theorem 1), sin tau = 1, cos rho = 0, or sin rho = 0)",
+      "sourceQuote": "D corresponds to the set in the parameter space where",
+      "sourceLocator": "Lemma 1 proof p. 153; Lemma 2 p. 156",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Remark 24: decomposition parameters 'may not correspond to the geometric intuition' unless principal point known; 10 parameters",
+      "sourceQuote": "sition may not correspond to the geometric intuition one",
+      "sourceLocator": "Remark 24 p. 157",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Theorem 3 uses a finite set of maps indexed by choices of (c_x, c_y)",
+      "sourceQuote": "set of maps that are parameterized by a finite set of values",
+      "sourceLocator": "Remark 20 p. 139; Lemma 1 proof pp. 153-156",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "Empirical: perspective tilt model at tau ~ 0 (Table 2) d converges to arbitrary 0.000765 m with RMS 0.12552 px",
+      "sourceQuote": "is why d has converged to an essentially arbitrary value in",
+      "sourceLocator": "Sect. 11 p. 143, Table 2",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Nikon PC-E 24 mm as perspective tilt lens converged to `d >= 10^60 m`, hence image-side telecentric",
+      "sourceQuote": "tently converged to values ≥1060 m. Therefore, the lens was",
+      "sourceLocator": "Sect. 11 p. 143 (read on PDF p. 23)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Use when: Scheimpflug/tilt lenses, converging stereo, sheet-of-light, fringe projection (Sect. 2)",
+      "sourceQuote": "Another application where a tilted object plane must be",
+      "sourceLocator": "Sect. 2 pp. 122-123",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Compared against: equal-ray-angle models (Tables 2-3), Kumar & Ahuja's pupil-centric model (Sect. 5.1), bias methods Heikkila 2000, Lenz 1988, Datta 2009, Vo 2011, Douxchamps & Chihara 2009 (Sect. 5.2, 10)",
+      "sourceQuote": "the approach by Kumar and Ahuja (2014a, 2015).8 Their",
+      "sourceLocator": "Sects. 5.1, 5.2, 10, 11",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Table 1 conditions: 20 MP Canon EOS 6D sensor specs, 17 mm tilt/shift, 16 images tilted up to 45 deg, diameters 60-330 px; ground truth c 0.024, d 0.05, tau 15, rho 30, s 6.55, c_x 2636, c_y 1874",
+      "sourceQuote": "the same sensor specifications as a Canon EOS 6D and a",
+      "sourceLocator": "Sect. 10 p. 141; Table 1 p. 142 (PDF p. 22)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "Table 1 kappa=+500 and kappa=-500 columns: RMS, kappa, tau, rho, c_x, c_y, eps_t, eps_a (all values as listed in the note)",
+      "sourceQuote": "0.074351",
+      "sourceLocator": "Table 1 p. 142 (PDF p. 22)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "'reduces the relative errors by 2-4 orders of magnitude in this example'",
+      "sourceQuote": "As can be seen from Table 1, the bias removal reduces the",
+      "sourceLocator": "Sect. 10 p. 142",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Table 2 (Nikon D3, Sigma 150 mm on Novoflex Balpro T/S): perspective tilt model RMS, c, d, tau, rho; equal-ray-angle rows (s_x fixed / optimised) as listed",
+      "sourceQuote": "RMS error (Pixel)        0.12552           0.14296                    0.13522",
+      "sourceLocator": "Table 2 p. 144 (PDF p. 24)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Pupil magnification ~0.3 (Sigma 150 mm); 105 mm ~0.73; Cosmicar/Pentax C1614-M 16 mm ~3; Cosmicar B1214D-2 12.5 mm ~2.7; Schneider BK-Makro 50 mm close to 1",
+      "sourceQuote": "lens at this particular focus setting is ≈0.3. Note that the",
+      "sourceLocator": "Sect. 11 p. 143",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Table 3 (Nikon PC-E 24 mm, image-side telecentric model) RMS, tau, rho, c; equal-ray-angle rows as listed; other image-side telecentric lenses (45 mm, 85 mm, TS-E 17, TS-E 24 II, Pentax C815B)",
+      "sourceQuote": "RMS error (Pixel)        0.10965           0.17466                         0.17374",
+      "sourceLocator": "Table 3 p. 144 (PDF p. 24); Sect. 11 p. 145",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Table 4 (object-side telecentric, IDS uEye UI-1222LE, 6.0 um, division model, ~14 deg vertical-axis tilt): Vicotar T201/0.19 and L-VS-TC017 values as listed",
+      "sourceQuote": "RMS error (Pixel)                   0.03742                      0.12973",
+      "sourceLocator": "Table 4 p. 145 (PDF p. 25)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "Calibrated tilt angles close to expected; magnifications slightly larger than nominal",
+      "sourceQuote": "magnifications are slightly larger than the nominal values. In",
+      "sourceLocator": "Sect. 11 p. 145",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "Stereo relative pose t_x = -46.00 mm, t_y = 6.41 mm, t_z = 19.23 mm, alpha 3.38, beta 37.39, gamma -2.66 deg; perspective camera tilted ~3.5 deg, ~37 deg view; qualitative results only",
+      "sourceQuote": "telecentric camera was computed as tx = −46.00 mm, t y =",
+      "sourceLocator": "Sect. 12 p. 148, Fig. 22",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "relation: kumar2014-grac / kumar-generalized-rac (Kumar & Ahuja 2014b) listed among models that 'do not model different ray angles in' object and image space, among Euler-angle parameterisations, and among approaches not analysing degeneracies; proposed none, at most generalized_by (gRAC -> Steger), low; also listed among models that 'can only handle the case of horizontal and vertical tilts without excessive residual errors' (p. 129)",
+      "sourceQuote": "2012; Kumar and Ahuja 2014b; Cornic et al. 2015; Fasog-",
+      "sourceLocator": "Sect. 5.1 pp. 128-129; reference list p. 159 (2014b = ICPR 'Generalized radial alignment constraint')",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "Row 1 notes: the two use different inputs (gRAC non-coplanar 3D points per Kumar & Ahuja 2014b itself; Steger planar object with circular marks, Sect. 9)",
+      "sourceQuote": "Finally, some approaches inherently require a 3D calibra-",
+      "sourceLocator": "Sect. 5.1 end p. 129",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "relation row 2: Kumar & Ahuja 2014a, 2015 'The only exception is'; 'is unnecessarily complex and' redundant parameters; 'whereas three are sufficient'; requires data few manufacturers provide; footnote 8 calibrates only the ray-angle subset",
+      "sourceQuote": "camera model, however, is unnecessarily complex and con-",
+      "sourceLocator": "Sect. 5.1 p. 128, footnote 8",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "relation row 3: heikkila2000-circular feeds_into steger2017-tilt-lens (low, caution: one step of the first area-scan bias-removal approach, not of the tilt camera model; author only if the page covers Sect. 10)",
+      "sourceQuote": "approach to correctly handle the distortion bias. The core",
+      "sourceLocator": "Sect. 10 p. 141",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "relation row 4: sturm-plane-based-calibration - Remark 15 analogue; Remark 3 cites Sturm & Maybank; none",
+      "sourceQuote": "space analog to the fact that a regular camera cannot be cal-",
+      "sourceLocator": "Remarks 3, 15 pp. 133, 137",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "relation row 5: Datta 2009, Vo 2011 'they are very time-consuming'; none",
+      "sourceQuote": "they are very time-consuming",
+      "sourceLocator": "Sect. 5.2 p. 130",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "relation row 6: 'Existing approaches always deal with' a single lens type; none handle image-side or bilateral telecentric; Peng et al. 2015 only telecentric (object-side) tilt approach",
+      "sourceQuote": "Existing approaches always deal with",
+      "sourceLocator": "Sect. 5.1 p. 128",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c099",
+      "claim": "Base camera model from Steger et al. 2008, Chapter 3.9 (book; no paper id) (Sect. 6.1)",
+      "sourceQuote": "presentation is based on the description in (Steger et al. 2008,",
+      "sourceLocator": "Sect. 6.1 p. 130",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c101",
+      "claim": "Builds on heikkila2000-circular and sturm2003-plane-based (ids exist)",
+      "sourceQuote": "Therefore, we extend his",
+      "sourceLocator": "Sect. 10; Remarks 3, 15",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "UPDATE pinhole-camera-model: the pinhole model is correct for entocentric and image-side telecentric lenses only while the image plane is perpendicular to the optical axis; for tilted sensors an exit-pupil distance d is needed",
+      "sourceQuote": "to model entocentric and image-side telecentric lenses cor-",
+      "sourceLocator": "Sect. 4 pp. 125-128",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c103",
+      "claim": "UPDATE camera-distortion-models: division model Eqs. 10-11 (Fitzgibbon 2001); distortion applied in the untilted virtual plane before the tilt; existing page has no division model",
+      "sourceQuote": "division model by Fitzgibbon (2001). It was in common use,",
+      "sourceLocator": "Sect. 6.1 p. 131; Sect. 7.1 pp. 133-134",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c105",
+      "claim": "UPDATE sturm-plane-based-calibration: optional pointer to Remark 15",
+      "sourceQuote": "space analog to the fact that a regular camera cannot be cal-",
+      "sourceLocator": "Remark 15 p. 137",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c106",
+      "claim": "Provenance: Tilt axis Eq. 21: PDF p. 13 (article p. 133); rotation Eq. 22, H_o Eqs. 23-24: PDF p. 14 (article p. 134)",
+      "sourceQuote": "be parameterized by the angle ρ (0 ≤ ρ < 2π ) as follows:",
+      "sourceLocator": "Eq. (21) p. 133 (PDF p. 13)",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c107",
+      "claim": "Provenance: equations transcribed in this note: 2, 6-14, 21-33, 34-39, 47-49, 51-55, 58-63",
+      "sourceQuote": "Therefore, we can find a valid solution for any chosen τ2 by",
+      "sourceLocator": "Eqs. (1), (40)-(46) pp. 123, 137",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c108",
+      "claim": "Not every pose must be visible in every camera, but the observations must form a chain connecting all cameras (Sect. 9, p. 139)",
+      "sourceQuote": "calibration object in multiple cameras that connects all the",
+      "sourceLocator": "Sect. 9 p. 139",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c109",
+      "claim": "'Perspective' and 'telecentric' refer to the object side only; construction holds whether lenses are perspective or telecentric in image space, tilted or not (footnote 20)",
+      "sourceQuote": "In this section, the terms perspective and telecentric refer to the",
+      "sourceLocator": "Sect. 12 footnote 20 p. 145",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c110",
+      "claim": "Kumar & Ahuja 2014b also listed among models that 'can only handle the case of horizontal and vertical tilts without excessive residual errors', whose parameters then 'will not correspond to the correct values' (Sect. 5.1, p. 129)",
+      "sourceQuote": "can only handle the case of horizontal and vertical tilts with-",
+      "sourceLocator": "Sect. 5.1 p. 129",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c062",
+      "claim": "A7: tilt = rotation of the image plane about axis n in the untilted plane through the principal point; tau in [0, pi/2)",
+      "sourceQuote": "τ (0 ≤ τ < π/2) around n, the coordinate axes (xt , yt , zt ) of",
+      "sourceLocator": "Sect. 7.1 p. 133; Fig. 16; Remark 17 p. 138",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true,
+      "note": "Correct: n lies in the untilted image plane (Eq. 21); Fig. 16 shows both planes meeting the optical axis at distance d; Remark 17 defines the principal point as the intersection of the optical axis with the image plane."
+    },
+    {
+      "id": "c100",
+      "claim": "Zhang 2000 is not cited (grep finds 'Zhang' only inside other authors' names)",
+      "sourceQuote": "Wang, J., Shi, F., Zhang, J., & Liu, Y. (2008). A new calibration model",
+      "sourceLocator": "Reference list p. 159",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true,
+      "note": "Checked: the only 'Zhang' in the cache is J. Zhang, co-author of Wang et al. 2008. Correct."
+    },
+    {
+      "id": "c104",
+      "claim": "NEW steger-tilt-lens-camera-model: prerequisites pinhole-camera-model, camera-distortion-models, homography; zhang-planar-calibration covers untilted planar calibration (not cited); kumar-generalized-rac is an earlier tilt calibration in the same problem class",
+      "sourceQuote": "Existing approaches always deal with",
+      "sourceLocator": "Sects. 6-7, 9",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true,
+      "note": "All three prerequisite slugs exist under content/concepts/. Appropriate: the model is pose -> pinhole projection -> distortion -> homography. zhang-planar-calibration: not cited, and Steger's initialisation comes from data sheets, not Zhang's homography closed form. So no relation and no prerequisite (Rule C: no feeds_into for mere data flow). 'kumar-generalized-rac covers a different problem' is too strong: gRAC is the same problem class (tilted-sensor calibration); see the row-1 judgement."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "wave 5: first pass (10 mismatches, 3 omissions, verdict file rejected for a category) fixed, then full re-check"
+}

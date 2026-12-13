@@ -1,0 +1,752 @@
+{
+  "slug": "apriltag",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "808f4183fd4204de070fe47d87b485c6383a336b40c2526d96f7b0adbe2e172c",
+  "sources": [
+    {
+      "id": "olson2011-apriltag",
+      "cacheFile": "docs/papers/.cache/olson2011-apriltag.txt",
+      "cacheHash": "72cdde812679f85c987a63246e91c4f65b5cdf876b4f71cf4446165a900b40ad"
+    },
+    {
+      "id": "olson2011-apriltag",
+      "cacheFile": "docs/papers/.cache/olson2011-apriltag.pdf",
+      "cacheHash": "bbac21a440e46289eacd2961b284c9e64b7f6ffebf2f1fc5858d4dae2f3a1b16"
+    },
+    {
+      "id": "felzenszwalb2004-graph-segm",
+      "cacheFile": "docs/papers/.cache/felzenszwalb2004-graph-segm.txt",
+      "cacheHash": "8620fde4a515fa57c80951e884d68ce3177808ee6ae7f9440e59e4f2783cdce0"
+    },
+    {
+      "id": "felzenszwalb2004-graph-segm",
+      "cacheFile": "docs/papers/.cache/felzenszwalb2004-graph-segm.pdf",
+      "cacheHash": "11f5b2c239e416b99a81473174680956bc5998d40f77d830388e5b5ff886fc19"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 84,
+    "derived": 4,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "summary: gradient-based graph clustering into line segments, a depth-four quad search, a DLT homography factored into rotation and translation, and a lexicode-based coding system that removes the false positives the permissive detector lets through",
+      "sourceQuote": "with a depth of four: each level of the search tree adds an",
+      "sourceLocator": "§III-B, p.4",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "notes: §III-A line-segment clustering (Eq. 1), §III-B quad search, §III-C homography and pose (Eq. 2-3), §IV payload threshold (Eq. 4), §V coding system",
+      "sourceQuote": "IV. PAYLOAD DECODING",
+      "sourceLocator": "section headings, pp.3-5",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Experimental values K_D = 100, K_M = 1200, sigma = 0.8 are the paper's; the paper gives no units for K.",
+      "sourceQuote": "In our experiments, we used KD = 100 and",
+      "sourceLocator": "§III-A, p.3",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "each carrying a small binary payload (\"perhaps 12 bits\")",
+      "sourceQuote": "(perhaps 12 bits), but is designed to be automatically detected",
+      "sourceLocator": "§I, p.1",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Tags use few data cells (the paper's tags span about 49 to 100 cells, which it calls pixels, including the payload, against about 268 for a QR code's alignment markers alone), which aids detection at long range",
+      "sourceQuote": "from about 49 to 100 pixels, including the payload.",
+      "sourceLocator": "§I, p.1",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Tags may be ... unevenly lit, rotated, partly occluded or embedded in clutter, and several may appear in one image",
+      "sourceQuote": "lit, oddly rotated, or tucked away in the corner of an",
+      "sourceLocator": "§I, p.1",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Pose requires the camera focal lengths and the physical tag size",
+      "sourceQuote": "physical size of the tag",
+      "sourceLocator": "§III-C, p.4",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "The tag detector is deliberately permissive: its quad search has a very low false-negative rate and consequently a high false-positive rate. The coding system then rejects the false quads",
+      "sourceQuote": "low false negative rate, and consequently has a high false",
+      "sourceLocator": "§III intro, p.2",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "After low-pass filtering the image (the paper recommends sigma = 0.8)",
+      "sourceQuote": "We recommend a value of σ = 0.8.",
+      "sourceLocator": "§III-A, p.3",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Build a graph with one node per pixel and edges between adjacent pixels, weighted by the difference in gradient direction",
+      "sourceQuote": "each node represents a pixel. Edges are added between",
+      "sourceLocator": "§III-A, p.3",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Edges are sorted by increasing weight (the weights are quantised to fixed point so that a linear-time counting sort applies)",
+      "sourceQuote": "be sorted using a linear-time counting sort [20].",
+      "sourceLocator": "§III-A, p.3",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "processed with union-find",
+      "sourceQuote": "find algorithm [20] with the upper and lower bounds of",
+      "sourceLocator": "§III-A, p.3",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "The scheme adapts the size-dependent merge test of Felzenszwalb and Huttenlocher's graph-based segmentation to gradient direction and magnitude",
+      "sourceQuote": "The conditions are adapted from [19] and can be intu-",
+      "sourceLocator": "§III-A, p.3",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "D(n ∪ m) ≤ min(D(n), D(m)) + K_D/|n ∪ m|",
+      "sourceQuote": "min(D(n), D(m)) + KD /|n ∪ m| (1)",
+      "sourceLocator": "Eq. 1, p.3",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "M(n ∪ m) ≤ min(M(n), M(m)) + K_M/|n ∪ m|; joined when both conditions hold",
+      "sourceQuote": "min(M (n), M (m)) + KM /|n ∪ m|",
+      "sourceLocator": "Eq. 1, p.3",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "D(·) and M(·) are the ranges (maximum minus minimum) of gradient direction and gradient magnitude over a component, and |·| is its pixel count",
+      "sourceQuote": "M (n) are scalar values representing the difference between",
+      "sourceLocator": "§III-A, p.3",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "The K terms allow extra intra-component variation that shrinks quickly as components grow; early on they let each component learn its own variation",
+      "sourceQuote": "parameters, however this rapidly shrinks as the components",
+      "sourceLocator": "§III-A, p.3",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "The experimental values are K_D = 100 and K_M = 1200; the paper gives no units for them and reports that the method works well over a broad range",
+      "sourceQuote": "KM = 1200, though the algorithm works well over a broad",
+      "sourceLocator": "§III-A, p.3",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "D(·) has to handle the 2π wrap-around; useful edges have a direction span much smaller than π",
+      "sourceQuote": "useful edges will have a span of much less than π degrees,",
+      "sourceLocator": "§III-A, p.3",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Each resulting component is fitted with a line segment by least squares with gradient magnitude as the weight",
+      "sourceQuote": "least-squares procedure, weighting each point by its gradient",
+      "sourceLocator": "§III-A, p.3",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "the segment is oriented so that the dark side is on its left and the light side on its right",
+      "sourceQuote": "the dark side of the line is on its left, and the light side is",
+      "sourceLocator": "§III-A, p.3",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Segmentation is the slowest phase; running it at half resolution gives a 4x speedup at the cost of a modestly reduced detection range, because very small quads may be lost",
+      "sourceQuote": "performed at half the image resolution with a 4x improve-",
+      "sourceLocator": "§III-A, p.4",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Quads are found by a depth-four depth-first search over the directed segments. At depth one every segment is a candidate",
+      "sourceQuote": "At depth one, we consider all line segments.",
+      "sourceLocator": "§III-B, p.4",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "a segment is considered if it begins close enough to the end of the previous one, with a threshold of twice the length of the previous segment plus five pixels",
+      "sourceQuote": "twice the length of the line plus five additional pixels. This",
+      "sourceLocator": "§III-B, p.4",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "and if it continues the counter-clockwise winding",
+      "sourceQuote": "line segment ended and which obey a counter-clockwise",
+      "sourceLocator": "§III-B, p.4",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "A segment is not reused within a quad",
+      "sourceQuote": "use a segment more than once, the quad detection algorithm",
+      "sourceLocator": "§III-B, p.4",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "The four corners are the intersections of the four fitted lines; ... accurate to a small fraction of a pixel",
+      "sourceQuote": "to a small fraction of a pixel.",
+      "sourceLocator": "§III-B, p.4",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "The search accepts regions with a darker interior than exterior",
+      "sourceQuote": "that have a darker interior",
+      "sourceLocator": "§III intro, p.2",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "an image with two tags can yield extra quads, for instance one formed by three tag edges and the paper edge, or one around a single payload bit. These are discarded later because their payload is invalid",
+      "sourceQuote": "The third detected quad corresponds to three of",
+      "sourceLocator": "Fig. 4 caption, p.3",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Take tag coordinates with the tag centre at [0 0 1]^T and the tag extending one unit in x and y",
+      "sourceQuote": "system (in which [0 0 1]T is at the center of the tag and the",
+      "sourceLocator": "§III-C, p.4",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "H = s P E with P = [[f_x,0,0,0],[0,f_y,0,0],[0,0,1,0]] and E = [[R00,R01,Tx],[R10,R11,Ty],[R20,R21,Tz],[0,0,1]]",
+      "sourceQuote": "the 3 × 4 camera projection matrix P (which we assume is",
+      "sourceLocator": "Eq. 2, PDF p.4",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "the extrinsics matrix E with its third column removed (tag points have z = 0)",
+      "sourceQuote": "with z implicitly zero, and remove the third column of the",
+      "sourceLocator": "§III-C, p.4",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "h00 = s R00 f_x, h01 = s R01 f_x, h02 = s T_x f_x",
+      "sourceQuote": "h00 = sR00 fx",
+      "sourceLocator": "Eq. 3, p.4",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "The scale s is the geometric average of the magnitudes of the two known rotation columns",
+      "sourceQuote": "geometric average of their magnitudes",
+      "sourceLocator": "§III-C, p.4",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "its sign is fixed by requiring T_z < 0 (the paper's convention puts a visible tag at negative T_z)",
+      "sourceQuote": "camera, i.e., that Tz < 0.",
+      "sourceLocator": "§III-C, p.4",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "the third rotation column is the cross product of the first two",
+      "sourceQuote": "matrix can be recovered by computing the cross product of",
+      "sourceLocator": "§III-C, p.4",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "R is replaced by the nearest rotation in Frobenius norm via polar decomposition",
+      "sourceQuote": "minimizing the Frobenius matrix norm of the error [23].",
+      "sourceLocator": "§III-C, p.4",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Each payload bit-cell centre is mapped through H and the image intensity is sampled there",
+      "sourceQuote": "bit field, transforming them into image coordinates using the",
+      "sourceLocator": "§IV, p.4",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "I(x, y) = A x + B x y + C y + D",
+      "sourceQuote": "I(x, y) = Ax + Bxy + Cy + D",
+      "sourceLocator": "Eq. 4, p.4",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Two intensity models ... fitted by least squares, one to the image samples on the tag border that should be black and one to those that should be white",
+      "sourceQuote": "using least squares regression. We build two such models,",
+      "sourceLocator": "§IV, p.5",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "The threshold at a bit cell is the average of the two models' predicted intensities there",
+      "sourceQuote": "decoding data bits is then just the average of the predicted",
+      "sourceLocator": "§IV, p.5",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "This follows lighting variations across the tag that a single global threshold would miss",
+      "sourceQuote": "tag to tag, but also within a tag), we use a spatially-varying",
+      "sourceLocator": "§IV, p.4",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "modified lexicode with parameters n (bits) and minimum Hamming distance d, written for example \"36h10\"",
+      "sourceQuote": "minimum Hamming distance of 10 (for example) as a 36h10",
+      "sourceLocator": "§V-A, p.5",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Code words are generated greedily",
+      "sourceQuote": "ered in lexicographic order (from smallest to largest), adding",
+      "sourceLocator": "§V-A, p.5",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "a lexicode of distance d corrects ⌊(d-1)/2⌋ bit errors and detects d/2",
+      "sourceQuote": "correct ⌊(d − 1)/2⌋ bit errors and detect d/2 bit errors.",
+      "sourceLocator": "§V-A, p.5",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "The minimum Hamming distance is enforced over all four rotations of every candidate",
+      "sourceQuote": "new candidate codeword, we can simply ensure that all four",
+      "sourceLocator": "§V-A, p.5",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "so a tag read at a different orientation cannot be mistaken for another tag",
+      "sourceQuote": "a tag is rotated by 90, 180, or 270 degrees, that it still",
+      "sourceLocator": "§V-A, p.5",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Candidates whose complexity is below a threshold (typically 10) are rejected",
+      "sourceQuote": "a minimum complexity less than a threshold (typically 10",
+      "sourceLocator": "§V-A, p.5",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Complexity is the number of rectangles needed to generate the tag's two-dimensional pattern (a solid square needs one, a black-white-black stripe two)",
+      "sourceQuote": "requires just one rectangle, while a black-white-black stripe",
+      "sourceLocator": "§V-A, p.5",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "approximated greedily by repeatedly adding the rectangle that most reduces the error",
+      "sourceQuote": "repeatedly considers all possible rectangles and adds the one",
+      "sourceLocator": "§V-A, p.5",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "This removes the simple patterns, such as all zeros or a solid black square, that occur often in natural scenes",
+      "sourceQuote": "consisting of all zeros would result in a tag that looks like",
+      "sourceLocator": "§V-A, p.5",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Candidates are tried in the order b, b+p, b+2p, ..., with p a large prime and the lowest n bits kept",
+      "sourceQuote": "b is an arbitrary number, p is a large prime, and the lowest",
+      "sourceLocator": "§V-A, p.5",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "This gave empirically lower false-positive scores, at the cost of fewer distinguishable codes because the packing is less efficient",
+      "sourceQuote": "valued codes. The disadvantage of this method is that fewer",
+      "sourceLocator": "§V-A, p.5",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "A sampled word is compared with every code word by Hamming distance and accepted if the best distance is under a user-specified threshold",
+      "sourceQuote": "has a Hamming distance less than the user-specified thresh-",
+      "sourceLocator": "§V-B, p.6",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "the cost is linear in the code-book size and negligible next to image processing",
+      "sourceQuote": "takes linear time in the size of the codebook, since every",
+      "sourceLocator": "§V-B, p.6",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "For random bit patterns the theoretical false-positive probability is the number of accepted code words (those within the chosen error-correction radius of a code word) divided by 2^n",
+      "sourceQuote": "is random. The probability of a false positive is the fraction of",
+      "sourceLocator": "§V-B, p.5",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Allowing more bit corrections raises the false-positive rate",
+      "sourceQuote": "correction increases this rate, since it increases the number",
+      "sourceLocator": "§V-B, p.6",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "36h9 | 36 | 4164 | 9",
+      "sourceQuote": "Proposed (36h9) 36 4164 9",
+      "sourceLocator": "§V-B table, p.6",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "36h10 | 36 | 2221 | 10",
+      "sourceQuote": "Proposed (36h10) 36 2221 10",
+      "sourceLocator": "§V-B table, p.6",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "36h15 | 36 | 27 | 15",
+      "sourceQuote": "comes at a price: there are only 27 distinguishable code-",
+      "sourceLocator": "§V-B, p.6",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "The family 25h9 is used in the paper's complexity experiment (its code count is not stated)",
+      "sourceQuote": "of the 25h9 family with minimum complexities ranging from",
+      "sourceLocator": "§VI-A, p.6",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Generation is cheap for 5x5 codes (seconds to minutes) and expensive for 6x6 codes (several days of CPU time)",
+      "sourceQuote": "can be easily computed in seconds or minutes, but larger",
+      "sourceLocator": "§V-A, p.5",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "The minimum distance of the proposed codes holds by construction, whereas the paper's comparison shows other systems' code books containing some very similar code words",
+      "sourceQuote": "minimum Hamming distance by construction, whereas other systems have",
+      "sourceLocator": "Fig. 5 caption, p.6",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "On a corpus of 180,829 natural images containing none of these tags",
+      "sourceQuote": "180,829 images from a wide variety of indoor and outdoor",
+      "sourceLocator": "§VI-A, p.6",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "the paper ranks the false-positive rates of the 36h10 code (generated with minimum complexity 10) below those of the ARToolkitPlus BCH code and ARTag",
+      "sourceQuote": "generated with a minimum complexity of 10, performs better",
+      "sourceLocator": "§VI-A, p.7",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "ray-traced 400 x 400 images with a pinhole camera of focal length 400 pixels",
+      "sourceQuote": "with a pinhole lens and focal length of 400 pixels.",
+      "sourceLocator": "§VI-B, p.7",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Orientation error is much lower than ARToolkitPlus's",
+      "sourceQuote": "dramatically lower localization error and is able to detect targets more",
+      "sourceLocator": "Fig. 9 caption, p.7",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "the detection rate holds up at larger off-axis angles",
+      "sourceQuote": "more accurate, but it can detect tags over a larger range of",
+      "sourceLocator": "§VI-B, p.7",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "the paper reports reliable detection to 50 m, against a detection rate under 50% at about 25 m for ARToolkitPlus",
+      "sourceQuote": "detection rate drops to under 50% at around 25 m",
+      "sourceLocator": "§VI-B, p.7",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "The paper gives no real-world quantitative evaluation of localisation (its real-image experiment measures false positives only)",
+      "sourceQuote": "180,829 images from a wide variety of indoor and outdoor",
+      "sourceLocator": "§VI-A, p.6",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "states that real performance will be lower because of noise, lighting variation, lens distortion and tag non-planarity",
+      "sourceQuote": "variation, and other non-idealities (such as lens distortion or",
+      "sourceLocator": "§VI-B, p.7",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Segmentation is sensitive to noise unless the image is low-pass filtered",
+      "sourceQuote": "This gradient-based clustering method is sensitive to noise",
+      "sourceLocator": "§III-A, p.3",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "higher image resolutions raise the runtime significantly because of the graph clustering",
+      "sourceQuote": "resolutions signficantly impact runtime due to the graph-",
+      "sourceLocator": "§VI-B, p.7",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "The paper's Java implementation runs at 30 fps on VGA images (Intel Core2, 2.6 GHz)",
+      "sourceQuote": "plementation runs at interactive rates (30 fps) on VGA",
+      "sourceLocator": "§VI-B, p.7",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "the paper contrasts it with QR codes, which carry hundreds of bytes",
+      "sourceQuote": "obtaining hundreds of bytes, such as a web address. In",
+      "sourceLocator": "§I, p.1",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "Non-planarity is named only as a non-ideality; the paper does not analyse it.",
+      "sourceQuote": "variation, and other non-idealities (such as lens distortion or",
+      "sourceLocator": "§VI-B, p.7; Fig. 2 caption, p.2",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Reference 2: P. F. Felzenszwalb, D. P. Huttenlocher. Efficient Graph-Based Image Segmentation. IJCV 59(2), 2004",
+      "sourceQuote": "age segmentation,” International Journal of Computer Vision, vol. 59,",
+      "sourceLocator": "References [19], p.8",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Rust should_merge implements Eq. (1): both conditions, non-strict <=, min of the two ranges, K over |n u m|",
+      "sourceQuote": "min(D(n), D(m)) + KD /|n ∪ m| (1)",
+      "sourceLocator": "Eq. 1, p.3",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Each component's direction interval is stored unwrapped (it may extend below 0 or above 2π) and spans much less than π, so the 2π wrap-around that D(·) must handle reduces to shifting one interval by a multiple of 2π before taking the union; align_dir snippet",
+      "sourceQuote": "useful edges will have a span of much less than π degrees,",
+      "sourceLocator": "§III-A, p.3",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "relation feeds_into apriltag (confidence medium) [authored on content/algorithms/felzenszwalb-graph-segmentation.md], caution: AprilTag adapts the size-adaptive merge test to gradient-direction and magnitude ranges; it is not this algorithm verbatim.",
+      "sourceQuote": "The conditions are adapted from [19] and can be intu-",
+      "sourceLocator": "§III-A, p.3",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "The lowest rates in the same test belong to 36h15 and ARToolkitPlus-Simple, which the paper attributes to their much smaller code books (27 and 512 codes)",
+      "sourceQuote": "ARToolkitPlus-Simple. These two coding families also have the fewest",
+      "sourceLocator": "Fig. 7 caption, p.7",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "per code, ARToolkitPlus-Simple performs about the same as 36h10",
+      "sourceQuote": "Simple performs about the same as our 36h10 encoding, but",
+      "sourceLocator": "§VI-A, p.7",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "although the method is generally more expensive than ARToolkitPlus's",
+      "sourceQuote": "expensive than those used by ARToolkitPlus, our Java im-",
+      "sourceLocator": "§VI-B, p.7",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "with the tag facing the camera (the off-axis experiment fixes the range instead)",
+      "sourceQuote": "The complementary experiment is to hold φ = 0 and",
+      "sourceLocator": "§VI-B, p.7; Fig. 9 caption",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c031",
+      "claim": "H from tag to image is estimated from the four corner correspondences by the direct linear transform",
+      "sourceQuote": "Direct Linear Transform (DLT) algorithm [22]",
+      "sourceLocator": "§III-C, p.4",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true,
+      "note": "Paper names DLT; that the correspondences are the four detected corners is implied (corners are the only tag–image correspondences the detector produces). Correct."
+    },
+    {
+      "id": "c035",
+      "claim": "The matrix has no principal-point terms, so image coordinates are taken relative to the principal point",
+      "sourceQuote": "the 3 × 4 camera projection matrix P (which we assume is",
+      "sourceLocator": "Eq. 2, PDF p.4",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true,
+      "note": "Paper does not say this; it follows from P in Eq. 2 having no c_x, c_y entries, so the homography must be expressed in principal-point-centred image coordinates. Correct inference, presented by the page as its own."
+    },
+    {
+      "id": "c065",
+      "claim": "Step 6: Match the word against the code book under all four rotations",
+      "sourceQuote": "a tag is rotated by 90, 180, or 270 degrees, that it still",
+      "sourceLocator": "§V-A, p.5",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true,
+      "note": "The paper's decoding paragraph only says the distance to each valid code word is computed; testing the four rotations at decode time follows from the unknown quad orientation and the rotation-robust code design. Reasonable inference."
+    },
+    {
+      "id": "c088",
+      "claim": "the paper does not state the simulated tag size, so these distances apply only to its setup",
+      "sourceQuote": "with a pinhole lens and focal length of 400 pixels.",
+      "sourceLocator": "§VI-B, Figs. 8-10, pp.7-8",
+      "sourceId": "olson2011-apriltag",
+      "quoteVerified": true,
+      "note": "Checked §VI-B text and the Fig. 8, 9, 10 captions on the PDF pages: the camera (400x400, f = 400 px) is given, the tag's physical size is not (Fig. 8 gives only a 10 m distance and a 30.3° angle for one example). Correct."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "wave 5: re-check after fixes"
+}

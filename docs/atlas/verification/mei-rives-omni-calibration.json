@@ -1,0 +1,584 @@
+{
+  "slug": "mei-rives-omni-calibration",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "cffda49fa0e70a1a4abf065b0cf1aa96a7f6498da4941c2abe71ae7e049d7815",
+  "sources": [
+    {
+      "id": "mei2007-omnidirectional",
+      "cacheFile": "docs/papers/.cache/mei2007-omnidirectional.txt",
+      "cacheHash": "d85b925f2c2f78cac1975ee1089450c98ca79e4f79c70a9964a32db19f439d36"
+    },
+    {
+      "id": "mei2007-omnidirectional",
+      "cacheFile": "docs/papers/.cache/mei2007-omnidirectional.pdf",
+      "cacheHash": "e80b87971c4989f523109b7a20085fe6e056c32d38acbefbac1073e472cd5d3d"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 62,
+    "derived": 6,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Calibrate a central catadioptric, wide-angle or spherical-mirror camera from a few planar-grid views with the unified sphere projection model plus radial and tangential distortion, initialised from four clicked grid corners and refined by non-linear least squares.",
+      "sourceQuote": "approach with the calibration of parabolic, hyperbolic, wide-",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Page follows the ICRA 2007 paper: §II unified projection (Eq. 1-2, Tables I-II), §III distortion and camera stages (Eq. 4-7), §IV-V initialisation and calibration steps (Eq. 9-12), §VI experiments.",
+      "sourceQuote": "II. U NIFIED PROJECTION MODEL",
+      "sourceLocator": "§II-§VI, pp.2-6",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "single-viewpoint omnidirectional camera (parabolic or hyperbolic catadioptric sensor, wide-angle lens, or approximately central spherical-mirror sensor)",
+      "sourceQuote": "discuss the validity of the approach for fish-eye and spherical",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "The mirror parameters need not be known.",
+      "sourceQuote": "tion steps are simple without the need to know the mirror",
+      "sourceLocator": "Conclusion, p.6",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "The input per image is four clicked grid corners, optionally a mirror centre and border point, and the grid corners subsequently refined at subpixel level",
+      "sourceQuote": "select the four grid corners and the extrinsic parameters",
+      "sourceLocator": "§V steps 1,3,4, p.4",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "X is projected onto the unit sphere ... X_s = X/||X|| = (X_s, Y_s, Z_s)",
+      "sourceQuote": "world points in the mirror frame are projected onto",
+      "sourceLocator": "§II step 1, p.2",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "the origin is shifted along the optical axis by ξ",
+      "sourceQuote": "centered in C p = (0, 0, ξ), (X s )Fm −→(X s )Fp =",
+      "sourceLocator": "§II step 2, p.3",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "m = (X_s/(Z_s+ξ), Y_s/(Z_s+ξ), 1) = h(X_s)",
+      "sourceQuote": "we then project the point onto the normalised plane,",
+      "sourceLocator": "§II step 3, p.3",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "K = [[γ1, γ1α, u0],[0, γ2, v0],[0,0,1]]",
+      "sourceQuote": "f1 η f1 ηα u0",
+      "sourceLocator": "§II Eq. 1, p.3",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "γ_i = f_i η",
+      "sourceQuote": "estimated independently. We will note γi = fi η.",
+      "sourceLocator": "§II, p.3",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "The focal length f_i and the mirror factor η cannot be estimated independently, so only γ_i is estimated.",
+      "sourceQuote": "for calibration because it shows that f and η cannot be",
+      "sourceLocator": "§II, p.3",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "α models skew",
+      "sourceQuote": "(u0 , v0 ) the principal point and α the skew)",
+      "sourceLocator": "§II step 4, p.3",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "h^{-1}(m) = [s x, s y, s - ξ]^T, s = (ξ + sqrt(1+(1-ξ²)(x²+y²)))/(x²+y²+1)",
+      "sourceQuote": "ξ+ 1+(1−ξ 2 )(x2 +y 2 )",
+      "sourceLocator": "§II Eq. 2, p.3",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Table I lists ξ and η per mirror type, where d is the distance between the mirror's focal points and 4p its latus rectum (Table I).",
+      "sourceQuote": "d : distance between focal points",
+      "sourceLocator": "Table I footnote, p.3",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Parabola: ξ = 1, η = -2p",
+      "sourceQuote": "Parabola          1           −2p",
+      "sourceLocator": "Table I, p.3",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Hyperbola: ξ = d/sqrt(d²+4p²), η = -2p/sqrt(d²+4p²)",
+      "sourceQuote": "√  d          √ −2p",
+      "sourceLocator": "Table I, p.3",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Ellipse: ξ = d/sqrt(d²+4p²), η = 2p/sqrt(d²+4p²)",
+      "sourceQuote": "Ellipse       √ d           √ 2p",
+      "sourceLocator": "Table I, p.3",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Planar: ξ = 0, η = -1",
+      "sourceQuote": "Planar           0           -1",
+      "sourceLocator": "Table I, p.3",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "a = ½(sqrt(d²+4p²) ± 2p), b = sqrt(p(sqrt(d²+4p²) ± 2p)), with the sign - for a hyperbola and + for an ellipse",
+      "sourceQuote": "With ’−’ for a hyperbola and ’+’",
+      "sourceLocator": "Table II, p.3",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "For a wide-angle lens ξ has no simple interpretation.",
+      "sourceQuote": "does not have a simple interpretation for wide-angle sensors.",
+      "sourceLocator": "§VI.D, p.6",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "With ξ = 1 the unified model coincides with the division model for fisheye lenses.",
+      "sourceQuote": "which is the division model, known to approximate a large",
+      "sourceLocator": "§II.a Eq. 3, p.3",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Distortion acts on the normalised point (x,y) after the mirror map",
+      "sourceQuote": "3) application of the distortion induced by the lens(es)",
+      "sourceLocator": "§III step 3, p.4",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "L(ρ) = 1 + k1ρ² + k2ρ⁴ + k5ρ⁶, ρ² = x²+y²",
+      "sourceQuote": "L(ρ) = 1 + k1 ρ2 + k2 ρ4 + k5 ρ6",
+      "sourceLocator": "§III.C Eq. 4, p.4",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "δ = [2k3 xy + k4(ρ²+2x²); k3(ρ²+2y²) + 2k4 xy]",
+      "sourceQuote": "2k3 xy + k4 (ρ2 + 2x2 )",
+      "sourceLocator": "§III.C Eq. 5, p.4",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "(x_d, y_d) = L(ρ)(x,y) + δ — 'The paper states L and δ (Eq. 4–5) but not their composition; the form above is the standard one of the five-parameter model it cites (Heikkilä–Silvén).'",
+      "sourceQuote": "Five parameters can be used to model the distortion [6].",
+      "sourceLocator": "§III.C, p.4; ref [6]",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "pixel = [γ1(x_d + α y_d) + u0; γ2 y_d + v0]",
+      "sourceQuote": "γ1 (x + αy) + u0",
+      "sourceLocator": "§III.D Eq. 6, p.4",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Applying distortion before the collineation induced by η is equivalent, since it is only a change of variable.",
+      "sourceQuote": "it consists only in a change of variable.",
+      "sourceLocator": "§III, p.4",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "extrinsics V1 (quaternion and translation, 7)",
+      "sourceQuote": "will note V 1 = [qw1 qw2 qw3 qw4 tw1 tw2 tw3 ] the unknowns",
+      "sourceLocator": "§III.A, p.4",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "mirror parameter V2 = ξ (1), distortion V3 = [k1..k5] (5), generalised camera V4 = [α, γ1, γ2, u0, v0] (5): 18 parameters in total",
+      "sourceQuote": "functions and let V be the 18 parameters :",
+      "sourceLocator": "§III.B-E, p.4",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "G the composition of grid transform, mirror map, distortion and camera",
+      "sourceQuote": "G = P ◦ D ◦ H ◦ W,",
+      "sourceLocator": "§III.E, p.4",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "F(x) = ½ Σ_i ||G(V, g_i) - e_i||²",
+      "sourceQuote": "[G(V, gi ) − ei ]",
+      "sourceLocator": "§III.E Eq. 7, p.4",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "At ξ=1 ... n_x u_c + n_y v_c + a/2 - (b/2)(u_c²+v_c²) = 0, a = γ n_z, b = n_z/γ, (u_c,v_c) relative to the principal point",
+      "sourceQuote": "ℏ−1 (m)⊤ N = 0 ⇐⇒         a = γnz",
+      "sourceLocator": "§IV.B Eq. 9-10, p.5",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Stacking n ≥ 4 points gives an n×4 matrix P with rows [u_c, v_c, ½, -½(u_c²+v_c²)]; c the right singular vector of the smallest singular value",
+      "sourceQuote": "associated to the minimal singular value.",
+      "sourceLocator": "§IV.B, p.5",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "t = c1² + c2² + c3c4 (required t>0)",
+      "sourceQuote": "Calculatept = c21 + c22 + c3 c4 and check that t > 0.",
+      "sourceLocator": "§IV.B step 1, p.5",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "d = sqrt(1/t), n_x = c1 d, n_y = c2 d",
+      "sourceQuote": "Let d = 1/t, nx = c1 d and ny = c2 d.",
+      "sourceLocator": "§IV.B step 2, p.5",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "n_z = sqrt(1 - n_x² - n_y²), γ = c3 d / n_z",
+      "sourceQuote": "If the line is not radial, nz = 1 − n2x − n2y .",
+      "sourceLocator": "§IV.B steps 4-5, p.5",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Initialise k1,...,k5 ≈ 0, α ≈ 0, γ1 ≈ γ2 and ξ = 1.",
+      "sourceQuote": "small, we have k1 ≈ k2 ≈ k3 ≈ k4 ≈ k5 ≈ α ≈ 0, γ1 ≈ γ2 .",
+      "sourceLocator": "§IV, p.4",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Initialise the principal point (u0,v0) from the mirror border (circle fit by random sampling and medians) or, without a visible border, from the image centre.",
+      "sourceQuote": "circle centers and radii by random sampling. The",
+      "sourceLocator": "§IV.A, p.4",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Estimate the extrinsics of each grid from its four clicked corners, reproject the full grid, and refine each reprojected corner at subpixel level by fitting a saddle point (hyperbolic paraboloid)",
+      "sourceQuote": "4) the grid pattern is then reprojected and a subpixel",
+      "sourceLocator": "§V steps 3-4, §V.A, p.4-5",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "F(x,y) = ax² + bxy + cy² + dx + ey + f, whose stationary point solves 2ax+by+d=0, bx+2cy+e=0",
+      "sourceQuote": "F (x, y) = ax2 + bxy + cy 2 + dx + ey + f",
+      "sourceLocator": "§V.A Eq. 11-12, p.5",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "input: ... at least four clicked points on a non-radial line image",
+      "sourceQuote": "2) the user selects at least four non-radial points belong-",
+      "sourceLocator": "§V step 2, p.4",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Rust project(): unit sphere, shift by xi, normalised plane, L with k[0],k[1],k[4], tangential with k[2],k[3], then g1*(xd + alpha*yd) + u0, g2*yd + v0; doc comment: 'Valid for points with z_s + xi > 0; no visibility check is made.'",
+      "sourceQuote": "γ1 (x + αy) + u0",
+      "sourceLocator": "§II steps 1-3, §III.C-D Eq. 4-6",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Rust lift(): inverts K (y=(v−v0)/g2, x=(u−u0)/g1 − alpha*y), then Eq. (2); doc comment: 'Inverse of project (zero distortion) for points with z_s > -min(xi, 1/xi); for xi > 1 ... NaN when x^2 + y^2 > 1/(xi^2 - 1).'",
+      "sourceQuote": "ξ+ 1+(1−ξ 2 )(x2 +y 2 )",
+      "sourceLocator": "§II Eq. 2, p.3",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "the sensor was calibrated even when the mirror parameters used during corner extraction were wrong by 40 %: the share of correctly extracted points fell from 99.7 % (0 % error in (ξ,η)) to 76 % (40 % error).",
+      "sourceQuote": "% of correct points    99.7     88   81   83   76",
+      "sourceLocator": "§VI.A Table III, p.5",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "The single-viewpoint assumption holds exactly for the parabolic and hyperbolic sensors.",
+      "sourceQuote": "model is based on an exact theoretical projection function to",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "A spherical mirror is not single-viewpoint and is handled by approximation",
+      "sourceQuote": "does not have a single viewpoint. However the results",
+      "sourceLocator": "§II.b, p.3",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "the mirror-border extraction was not effective on it, so the image centre initialised the principal point.",
+      "sourceQuote": "The border extraction process did not prove very efficient",
+      "sourceLocator": "§VI.E, p.6",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "approaches based on polynomial approximation of the projection are impractical, because initial values are hard to obtain and every grid point must be selected by hand, and such polynomials are often valid only locally and approximate the projection poorly near the image edges.",
+      "sourceQuote": "so the user has to select each point of the calibration grid",
+      "sourceLocator": "§I, p.2; Abstract; §VI, p.5",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "parabolic sensor with a telecentric lens: [0.18, 0.31] px with distortion and [0.74, 0.82] px without",
+      "sourceQuote": "[0.74, 0.82] with 3σ = [0.59, 0.71]. The distortion should",
+      "sourceLocator": "§VI.B, p.6",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "hyperbolic sensor: rose only from [0.29, 0.30] to [0.31, 0.31] px",
+      "sourceQuote": "[0.31, 0.31] ± [0.29, 0.27] pixels.",
+      "sourceLocator": "§VI.C, p.6",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "parabolic S80 mirror with telecentric lens, 2048 × 1016 px, 5 × 7 grid of 42 mm squares, [1.92, 2.02] to [0.18, 0.31] px",
+      "sourceQuote": "perspective camera with an image resolution of 2048×1016.",
+      "sourceLocator": "§VI, p.5; §VI.B",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "hyperbolic mirror, 800 × 600 px, 7 × 9 grid of 30 mm squares, 6 images, ξ = 0.780, [1.02, 1.24] to [0.29, 0.30] px",
+      "sourceQuote": "resolution of 800 × 600. 6 images of a grid of size 7 × 9",
+      "sourceLocator": "§VI, p.5; §VI.C",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "wide-angle lens (about 70°), 320 × 240 px, 21 images, ξ = 1.40, [0.73, 0.69] to [0.13, 0.14] px",
+      "sourceQuote": "(∼ 70o ) with image resolution 320 × 240 with 21 images.",
+      "sourceLocator": "§VI, p.5; §VI.D",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "with γ moving from 448 to [635.91, 641.02]",
+      "sourceQuote": "• [γ1 , γ2 ] = [635.91, 641.02] ± [0.38, 0.38],",
+      "sourceLocator": "§VI.D, p.6",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "spherical-mirror webcam setup, 352 × 264 px, 7 images, ξ = 0.945, [0.65, 0.62] to [0.16, 0.15] px, with an error distributed uniformly over the image",
+      "sourceQuote": "this case was 352 × 264 with 7 images. The grid was the",
+      "sourceLocator": "§VI, p.5; §VI.E, p.6",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "The unified-model theory is taken from the cited Geyer–Daniilidis and Barreto–Araujo works",
+      "sourceQuote": "modified version of the projection model of Geyer and",
+      "sourceLocator": "§II, p.2",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "the contribution here is the distortion stage, the initialisation, and the calibration procedure.",
+      "sourceQuote": "errors. This leads to a full methodology from the initialisation",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "C. Mei, P. Rives. Single view point omnidirectional camera calibration from planar grids. ICRA 2007. HAL PDF hal-00767674v1",
+      "sourceQuote": "https://inria.hal.science/hal-00767674v1",
+      "sourceLocator": "HAL cover page",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "prerequisites [pinhole-camera-model, camera-distortion-models, bundle-adjustment]",
+      "sourceQuote": "A standard pin-hole model was used for the generalised",
+      "sourceLocator": "§III.D, p.4",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "relation compared_with scaramuzza-omni-calibration (confidence medium) [authored on the Scaramuzza page; judged here from this page's source]",
+      "sourceQuote": "[10], the authors propose a method relying on a polynomial",
+      "sourceLocator": "§I, p.2 (ref [10] = Scaramuzza, Martinelli, Siegwart, IROS 2006)",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "The model assumes the mirror–camera assembly errors are small: misalignment between mirror and camera, and the distortion of a telecentric lens in parabolic sensors, are absorbed into these distortion terms rather than modelled explicitly.",
+      "sourceQuote": "function is added that models misalignment between the",
+      "sourceLocator": "§III, p.3; §I, p.2",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Choosing between this method and Scaramuzza's polynomial model: see [When to choose Scaramuzza over Mei-Rives](/atlas/scaramuzza-omni-calibration#when-to-choose-scaramuzza-over-mei-rives).",
+      "sourceQuote": "[10], the authors propose a method relying on a polynomial",
+      "sourceLocator": "§I, p.2",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c002",
+      "claim": "The paper's 18-parameter vector is 7 extrinsic + 1 mirror + 5 distortion + 5 generalised-camera parameters.",
+      "sourceQuote": "functions and let V be the 18 parameters :",
+      "sourceLocator": "§III.E, p.3",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true,
+      "note": "7 (V1 quaternion+translation) + 1 (V2=ξ) + 5 (V3=k1..k5) + 5 (V4=α,γ1,γ2,u0,v0) = 18; correct. This is the paper's single-grid formulation (Eq. 7 sums over the m points of one grid)."
+    },
+    {
+      "id": "c007",
+      "claim": "the output is the 11 intrinsic parameters (ξ, five distortion coefficients, five generalised-camera parameters) and the 7 extrinsic parameters of each grid, jointly minimising pixel reprojection error.",
+      "sourceQuote": "functions and let V be the 18 parameters :",
+      "sourceLocator": "§III.E Eq. 7, p.3",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true,
+      "note": "18 = 7 (one grid's V1) + 1 + 5 + 5, so the intrinsics are 11 and each grid adds 7 extrinsics; Eq. 7 is written for one grid, and the paper's experiments use several (e.g. 7) images. Correct."
+    },
+    {
+      "id": "c015",
+      "claim": "γ1 ≠ γ2 models the aspect ratio.",
+      "sourceQuote": "projection matrix K (with [f1 , f2 ]⊤ the focal length,",
+      "sourceLocator": "§II step 4, p.3",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true,
+      "note": "The paper allows separate focal lengths f1, f2 (hence γ1, γ2) but does not use the words 'aspect ratio'; distinct horizontal/vertical focal lengths encoding pixel aspect ratio is the standard reading. Correct."
+    },
+    {
+      "id": "c042",
+      "claim": "Estimate γ from at least four points on a non-radial line image by the SVD above. The line must not be radial: a radial line image passes through the principal point, has n_z = 0 and leaves γ undetermined, so lines with n_z close to zero are rejected.",
+      "sourceQuote": "threshold = 0.95) to be sure the line image is not",
+      "sourceLocator": "§IV.B steps 3-5, p.5",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true,
+      "note": "The paper requires the line image to be non-radial and computes γ = c3 d / n_z (step 5). Check: C = λ(n_x, n_y, γn_z, n_z/γ); a line image through the principal point has n_z = 0, so a = b = 0 and γ = c3 d/n_z is undetermined; n_z near zero is ill-conditioned. Correct. The page no longer reproduces the paper's printed inequality (n_x²+n_y² > 0.95), which is inverted, and does not discuss it."
+    },
+    {
+      "id": "c045",
+      "claim": "Minimise F, summed over all grids, over the 11 intrinsic parameters and the 7 extrinsic parameters of every grid, for example by Levenberg–Marquardt. / ::output: Intrinsics V2, V3, V4 (11 parameters) and the extrinsics V1 (7 parameters) of each grid.",
+      "sourceQuote": "tion of (7) that can be solved using for example a Levenberg-",
+      "sourceLocator": "§IV, p.4; §III.E, p.3",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true,
+      "note": "Levenberg–Marquardt matches §IV. Counts: V2 (1) + V3 (5) + V4 (5) = 11 intrinsics; V1 = 7 per grid. Correct, and consistent with the 18-parameter single-grid V."
+    },
+    {
+      "id": "c054",
+      "claim": "It reports no experimental comparison.",
+      "sourceQuote": "valid only locally and badly approximate the projection",
+      "sourceLocator": "§VI, p.5",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true,
+      "note": "Read the whole paper (PDF pp.2-6): no experiment compares against a polynomial model; the edge-bias statement is an unsupported remark. Correct."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "wave 5: re-check after fixes"
+}

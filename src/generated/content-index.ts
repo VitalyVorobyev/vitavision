@@ -148,6 +148,67 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     }
   },
   {
+    "slug": "apriltag",
+    "frontmatter": {
+      "title": "AprilTag",
+      "summary": "Detect small square planar fiducials in a single image and recover their id and 6 DOF pose: gradient-based graph clustering into line segments, a depth-four quad search, a DLT homography factored into rotation and translation, and a lexicode-based coding system that removes the false positives the permissive detector lets through.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 11,
+      "access": "public",
+      "prerequisites": [
+        "homography",
+        "pose-estimation",
+        "pinhole-camera-model",
+        "image-gradient"
+      ],
+      "failureModes": [],
+      "tags": [
+        "fiducial-markers",
+        "classical"
+      ],
+      "domain": "targets",
+      "sources": {
+        "primary": "olson2011-apriltag",
+        "references": [
+          "felzenszwalb2004-graph-segm"
+        ],
+        "notes": "Page follows Olson, ICRA 2011: §III-A line-segment clustering (Eq. 1),\n§III-B quad search, §III-C homography and pose (Eq. 2-3), §IV payload\nthreshold (Eq. 4), §V coding system. Experimental values K_D = 100,\nK_M = 1200, sigma = 0.8 are the paper's; the paper gives no units for K.\n"
+      },
+      "date": "2026-12-13",
+      "year": 2011
+    }
+  },
+  {
+    "slug": "aruco-fiducial-markers",
+    "frontmatter": {
+      "title": "ArUco Fiducial Markers",
+      "summary": "Generate a dictionary of square binary fiducial markers by stochastic word selection that maximises inter-marker Hamming distance over rotations, detect them with dictionary-based error correction of up to $\\lfloor(\\hat\\tau-1)/2\\rfloor$ bits, and mask occluders on marker boards with a hue colour map.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 11,
+      "access": "public",
+      "prerequisites": [
+        "homography",
+        "pose-estimation",
+        "pinhole-camera-model"
+      ],
+      "failureModes": [],
+      "tags": [
+        "fiducial-markers",
+        "classical",
+        "real-time"
+      ],
+      "domain": "targets",
+      "sources": {
+        "primary": "garrido-jurado2014-aruco",
+        "notes": "Page follows Garrido-Jurado et al., Pattern Recognition 47 (2014): §3\ndictionary generation (Algorithm 1, Eqs. 1-13), §4 detection and error\ncorrection, §5 colour-map occlusion mask (Eqs. 14-16), §6 experiments.\nBaselines in the paper are ARTag and ARToolKitPlus only. Figure readings\nare approximate.\n"
+      },
+      "date": "2026-12-13",
+      "year": 2014
+    }
+  },
+  {
     "slug": "apap-image-stitching",
     "frontmatter": {
       "title": "As-Projective-As-Possible Image Stitching",
@@ -729,6 +790,14 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "access": "public",
       "prerequisites": [],
       "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "apriltag",
+          "confidence": "medium",
+          "caution": "AprilTag adapts the size-adaptive merge test to gradient-direction and magnitude ranges; it is not this algorithm verbatim."
+        }
+      ],
       "tags": [
         "graph-based"
       ],
@@ -1254,6 +1323,38 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-07-19",
       "year": 1999
+    }
+  },
+  {
+    "slug": "heikkila-four-step-calibration",
+    "frontmatter": {
+      "title": "Heikkilä–Silvén Four-Step Camera Calibration",
+      "summary": "Calibrate a camera with radial and tangential distortion from a known 3-D target in four steps: DLT initialisation, nonlinear refinement, correction of the circular-control-point bias, and a fitted eight-parameter implicit inverse of the distortion.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 6,
+      "access": "public",
+      "prerequisites": [
+        "pinhole-camera-model",
+        "camera-distortion-models"
+      ],
+      "failureModes": [],
+      "tags": [
+        "camera-model"
+      ],
+      "domain": "calibration",
+      "tasks": [
+        "camera-calibration"
+      ],
+      "sources": {
+        "primary": "heikkila1997-four-step",
+        "references": [
+          "heikkila2000-circular"
+        ],
+        "notes": "Page follows Heikkilä and Silvén (CVPR 1997): forward model Eq. 2-6,\nobjective Eq. 10, implicit inverse Eq. 21-24 on a 40 x 40 tie-point grid.\nSection \"Later treatment\" follows Heikkilä (TPAMI 2000), Sec. 2-5.\n"
+      },
+      "date": "2026-12-13",
+      "year": 1997
     }
   },
   {
@@ -1836,6 +1937,36 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     }
   },
   {
+    "slug": "mei-rives-omni-calibration",
+    "frontmatter": {
+      "title": "Mei–Rives Omnidirectional Camera Calibration",
+      "summary": "Calibrate a central catadioptric, wide-angle or spherical-mirror camera from a few planar-grid views with the unified sphere projection model plus radial and tangential distortion, initialised from four clicked grid corners and refined by non-linear least squares.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 8,
+      "access": "public",
+      "prerequisites": [
+        "pinhole-camera-model",
+        "camera-distortion-models",
+        "bundle-adjustment"
+      ],
+      "failureModes": [],
+      "tags": [
+        "camera-model"
+      ],
+      "domain": "calibration",
+      "tasks": [
+        "camera-calibration"
+      ],
+      "sources": {
+        "primary": "mei2007-omnidirectional",
+        "notes": "Page follows the ICRA 2007 paper: §II unified projection (Eq. 1-2,\nTables I-II), §III distortion and camera stages (Eq. 4-7), §IV-V\ninitialisation and calibration steps (Eq. 9-12), §VI experiments.\nThe paper's 18-parameter vector is 7 extrinsic + 1 mirror + 5\ndistortion + 5 generalised-camera parameters.\n"
+      },
+      "date": "2026-12-13",
+      "year": 2007
+    }
+  },
+  {
     "slug": "fundamental-matrix-eight-point",
     "frontmatter": {
       "title": "Normalised Eight-Point Algorithm",
@@ -2207,7 +2338,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Calibrate any central catadioptric or fisheye camera from a few planar checkerboard views by fitting a radially-symmetric Taylor-polynomial imaging function with a linear estimate followed by maximum-likelihood refinement.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 7,
+      "readingTimeMinutes": 8,
       "access": "public",
       "prerequisites": [
         "pinhole-camera-model",
@@ -2215,6 +2346,14 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         "bundle-adjustment"
       ],
       "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "mei-rives-omni-calibration",
+          "confidence": "medium",
+          "caution": "Mei and Rives argue against polynomial approximation in words only; neither paper reports a head-to-head accuracy comparison."
+        }
+      ],
       "tags": [
         "camera-model"
       ],
@@ -2325,6 +2464,39 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-05-05",
       "year": 2004
+    }
+  },
+  {
+    "slug": "steger-tilt-lens-camera-model",
+    "frontmatter": {
+      "title": "Steger Camera Model for Tilt Lenses",
+      "summary": "Calibrate cameras whose lens is tilted against the sensor, for entocentric and telecentric lenses, by inserting a tilt homography after the lens distortion and fitting all parameters from planar circular-mark images.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 16,
+      "access": "public",
+      "prerequisites": [
+        "pinhole-camera-model",
+        "camera-distortion-models",
+        "homography"
+      ],
+      "failureModes": [],
+      "tags": [
+        "camera-model"
+      ],
+      "domain": "calibration",
+      "tasks": [
+        "camera-calibration"
+      ],
+      "sources": {
+        "primary": "steger2017-tilt-lens",
+        "references": [
+          "heikkila2000-circular"
+        ],
+        "notes": "Page follows Steger, IJCV 123:121-159 (2017): Sect. 4 (lens types and\npupils), Sects. 6-7 (camera models, tilt homography, Eqs. 10-32),\nSect. 7.2 (degeneracies, Propositions 3-6, Remarks 6-15), Sect. 9\n(calibration, Eq. 58) and Sects. 10-11 (Table 1, Tables 2-3). Stereo\nrectification (Sect. 12), the projective-geometry theorems (Sect. 8)\nand bias removal (Sect. 10) are not covered in depth.\n"
+      },
+      "date": "2026-12-13",
+      "year": 2017
     }
   },
   {

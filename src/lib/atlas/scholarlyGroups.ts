@@ -1,7 +1,7 @@
 /**
  * Domain → community mapping for the People directory and network.
  *
- * The Atlas has eleven domains; colouring a network by eleven hues is unreadable,
+ * The Atlas has twelve domains; colouring a network by twelve hues is unreadable,
  * so domains fold into five communities that match how the co-author graph
  * actually clusters. Shared by the build (`scripts/build/scholarly.ts`, which
  * assigns each author a group from their main domain) and the client (labels,
@@ -17,6 +17,7 @@ const GROUP_OF_DOMAIN: Record<string, ScholarlyGroup> = {
     segmentation: "recognition",
     "representation-learning": "representation",
     "anomaly-detection": "representation",
+    "robot-guidance": "representation",
     features: "features",
     geometry: "geometry",
     stitching: "geometry",

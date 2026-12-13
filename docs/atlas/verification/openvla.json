@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "2d14b606573e3af0413ef2428757fbca7b617a9cc2010ea2bc87b68dd2fac041",
+  "pageHash": "75ad831e92a90ff0ef6c36f6ae65b6875aab0aa61be60711594c191fb7d8f15a",
   "sources": [
     {
       "id": "kim2024-openvla",
@@ -1043,5 +1043,5 @@
       }
     }
   ],
-  "runNote": "wave 7: full re-verification against the OpenVLA and π0 papers and the other cited sources after the π0 comparison section was added; four dictated fixes then applied, not re-read"
+  "runNote": "wave 7: full re-verification against the OpenVLA and π0 papers and the other cited sources after the π0 comparison section was added; four dictated fixes then applied, not re-read; 2026-12-13 hash refreshed without re-verification: frontmatter domain changed from representation-learning to robot-guidance (new domain, owner's decision); body unchanged"
 }

@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "f16c5b180419e1dda4bf5478dc284a70817f62a6b25d425ba52ccafc09451cd0",
+  "pageHash": "ea9e92f28c8b9c57737e2e7747e052ac566221d835b55c961f9abdf841cc95a9",
   "sources": [
     {
       "id": "brohan2023-rt2",
@@ -631,5 +631,5 @@
       }
     }
   ],
-  "runNote": "wave 7 first pass; text fixes then applied as dictated, not re-read; an extended_by link to openvla added to the frontmatter as the OpenVLA page verifier advised"
+  "runNote": "wave 7 first pass; text fixes then applied as dictated, not re-read; an extended_by link to openvla added to the frontmatter as the OpenVLA page verifier advised; 2026-12-13 hash refreshed without re-verification: frontmatter domain changed from representation-learning to robot-guidance (new domain, owner's decision); body unchanged"
 }

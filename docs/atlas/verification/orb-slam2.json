@@ -1,0 +1,682 @@
+{
+  "slug": "orb-slam2",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "ab7c290c7c84b95e8dda5678c810965092952578f7ced64af3955621fac596ef",
+  "sources": [
+    {
+      "id": "murartal2017-orb-slam2",
+      "cacheFile": "docs/papers/.cache/murartal2017-orb-slam2.txt",
+      "cacheHash": "a467d644350cbc5a05012379915c0f97e8dcd3977b1a52e010ece509d01834c4"
+    },
+    {
+      "id": "murartal2017-orb-slam2",
+      "cacheFile": "docs/papers/.cache/murartal2017-orb-slam2.html",
+      "cacheHash": "fffd513920d3196bdebf8d3f63837ec812970f758b14c28aa9caa3e46bc9d107"
+    },
+    {
+      "id": "murartal2017-orb-slam2",
+      "cacheFile": "docs/papers/.cache/murartal2017-orb-slam2.pdf",
+      "cacheHash": "2b94552a20378d6dfbe863ba7317d4a86874fe54e43ca8b918abefcbdc64ce24"
+    },
+    {
+      "id": "murartal2015-orb-slam",
+      "cacheFile": "docs/papers/.cache/murartal2015-orb-slam.txt",
+      "cacheHash": "9924ec726dfe6d3f4205ef698c00583718c160fe9047c902d5c229abb33b57e9"
+    },
+    {
+      "id": "murartal2015-orb-slam",
+      "cacheFile": "docs/papers/.cache/murartal2015-orb-slam.html",
+      "cacheHash": "7c918af075100ed7e07b3f19c7a17400ad05c6b5848ab49dd4bdb73c1bc271f4"
+    },
+    {
+      "id": "murartal2015-orb-slam",
+      "cacheFile": "docs/papers/.cache/murartal2015-orb-slam.pdf",
+      "cacheHash": "442bcef21b04c007628c452e21b3122296e76fee727b1fc766e7d2b666ec3634"
+    },
+    {
+      "id": "rublee2011-orb",
+      "cacheFile": "docs/papers/.cache/rublee2011-orb.txt",
+      "cacheHash": "bb6941516d6de3ee75dec21b3e9223cd27ed2b8ddc7716e132f253e3a57291e9"
+    },
+    {
+      "id": "rublee2011-orb",
+      "cacheFile": "docs/papers/.cache/rublee2011-orb.pdf",
+      "cacheHash": "1b2018118468edf9f29fea42ad1cf9579ff3cd63a7c4e836bfc18d16cacd95b7"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 64,
+    "derived": 6,
+    "mismatch": 1,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Feature-based visual SLAM for monocular, rectified-stereo and RGB-D cameras ... motion-only, local and full bundle adjustment on a CPU.",
+      "sourceQuote": "back-end based on bundle adjustment with monocular and stereo",
+      "sourceLocator": "Abstract; Sec. III-C",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "with loop closing, relocalization and map reuse, in real time on a CPU",
+      "sourceQuote": "for monocular, stereo and RGB-D cameras, including map reuse,",
+      "sourceLocator": "Abstract",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Stereo and RGB-D input make metric scale observable; monocular input does not.",
+      "sourceQuote": "However as depth is not observable from just one camera,",
+      "sourceLocator": "Sec. I; also Sec. III-D",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "ORB-SLAM2 builds on the monocular ORB-SLAM system (Mur-Artal et al., 2015), keeps its monocular mode",
+      "sourceQuote": "Although it is not shown in this figure, ORB-SLAM2 also works with a monocular input as in [1].",
+      "sourceLocator": "Fig. 2 caption; Sec. I 'we build on our monocular ORB-SLAM [1]'",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "the paper itself refers to [1] for the detailed description of each block (§III)",
+      "sourceQuote": "we refer the reader to our monocular publication [1].",
+      "sourceLocator": "Sec. III",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "$(f_x, f_y)$ focal lengths, $(c_x, c_y)$ principal point, $b$ stereo baseline (all known from calibration, §III-C)",
+      "sourceQuote": "point and b the baseline, all known from calibration.",
+      "sourceLocator": "Sec. III-C, after Eq. 3",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "After pre-processing the input images are discarded (§III-A)",
+      "sourceQuote": "The input images are then discarded and all system",
+      "sourceLocator": "Sec. III-A",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "a monocular keypoint $\\mathbf{x}_m = (u_L, v_L)$ (no stereo match, or invalid depth)",
+      "sourceQuote": "for which a stereo match could not be found or that have",
+      "sourceLocator": "Sec. III-A",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "a stereo keypoint $\\mathbf{x}_s = (u_L, v_L, u_R)$, called close if its depth is below 40 baselines and far otherwise",
+      "sourceQuote": "is less than 40 times the stereo/RGB-D baseline, as suggested",
+      "sourceLocator": "Sec. III-A",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "each left ORB is matched in the right image along the (horizontal) row, and $u_R$ is subpixel refined by patch correlation (§III-A). Stereo images are assumed rectified, so the match is a one-dimensional search.",
+      "sourceQuote": "be done very efficiently assuming stereo rectified images,",
+      "sourceLocator": "Sec. III-A",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "For RGB-D input an ORB is extracted in the colour image and its depth $d$ is converted to a virtual right coordinate (Eq. 1)",
+      "sourceQuote": "transform its depth value d into a virtual right coordinate:",
+      "sourceLocator": "Sec. III-A",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "u_R = u_L - \\frac{f_x b}{d} (Eq. 1)",
+      "sourceQuote": "u_{R}=u_{L}-\\frac{f_{x}b}{d}",
+      "sourceLocator": "Eq. 1 (ar5iv LaTeX)",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "The projector-to-IR-camera baseline is approximated as 8 cm for Kinect and Asus Xtion",
+      "sourceQuote": "which we approximate to 8cm for Kinect and Asus Xtion.",
+      "sourceLocator": "Sec. III-A, after Eq. 1",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "so stereo and RGB-D keypoints are handled identically downstream",
+      "sourceQuote": "from stereo and RGB-D input are handled equally by the rest",
+      "sourceLocator": "Sec. III-A",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Close points are triangulated from a single frame and give scale, translation and rotation",
+      "sourceQuote": "be safely triangulated from one frame as depth is accurately",
+      "sourceLocator": "Sec. III-A",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "The 40-baseline close/far split is the strategy of Paz et al., adopted by the paper (§II-A, §III-A).",
+      "sourceQuote": "strategy of treating in a different way close and far points, as",
+      "sourceLocator": "Sec. II-A",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Optimisation uses Levenberg–Marquardt in g2o",
+      "sourceQuote": "points (full BA). We use the Levenberg–Marquardt method",
+      "sourceLocator": "Sec. III-C",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "a Huber robust cost $\\rho$ and a covariance $\\Sigma$ associated to the scale of the keypoint (§III-C)",
+      "sourceQuote": "where ρ is the robust Huber cost function and Σ the covariance",
+      "sourceLocator": "Sec. III-C, after Eq. 2",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "pi_m = (f_x X/Z + c_x, f_y Y/Z + c_y), pi_s = (f_x X/Z + c_x, f_y Y/Z + c_y, f_x (X-b)/Z + c_x) (Eq. 3)",
+      "sourceQuote": "f_{x}\\frac{X-b}{Z}+c_{x}",
+      "sourceLocator": "Eq. 3 (ar5iv LaTeX)",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "{R,t} = argmin_{R,t} sum_{i in X} rho(|| x^i - pi(R X^i + t) ||^2_Sigma) (Eq. 2)",
+      "sourceQuote": "\\sum_{i\\in\\mathcal{X}}\\rho\\left(\\left\\|\\mathbf{x}^{i}_{\\mathrm{(\\cdot)}}-\\pi_{\\mathrm{(\\cdot)}}\\left(\\mathbf{R}\\mathbf{X}^{i}+\\mathbf{t}\\right)\\right\\|^{2}_{\\Sigma}\\right)",
+      "sourceLocator": "Eq. 2 (ar5iv LaTeX)",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Other keyframes K_F that observe P_L contribute to the cost but are held fixed; X_k is the set of matches between points in P_L and keypoints in keyframe k",
+      "sourceQuote": "KF , not in KL , observing points in PL contribute to the cost",
+      "sourceLocator": "Sec. III-C",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Local BA objective and E_kj = || x^j - pi(R_k X^j + t_k) ||^2_Sigma (Eq. 4)",
+      "sourceQuote": "E_{kj}=\\left\\|\\mathbf{x}^{j}_{\\mathrm{(\\cdot)}}-\\pi_{\\mathrm{(\\cdot)}}\\left(\\mathbf{R}_{k}\\mathbf{X}^{j}+\\mathbf{t}_{k}\\right)\\right\\|^{2}_{\\Sigma}",
+      "sourceLocator": "Eq. 4 (ar5iv LaTeX)",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Full BA is the special case of local BA in which all keyframes and points are optimised, except the origin keyframe, which is fixed to remove gauge freedom (§III-C).",
+      "sourceQuote": "origin keyframe that is fixed to eliminate the gauge freedom.",
+      "sourceLocator": "Sec. III-C",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Output: keyframe trajectory and sparse map of ORB points; metric for stereo and RGB-D.",
+      "sourceQuote": "observations allows for accurate trajectory estimation with metric",
+      "sourceLocator": "Abstract",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Initialise: the first frame becomes a keyframe at the origin and the initial map is built from all its stereo keypoints.",
+      "sourceQuote": "with the first frame, set its pose to the origin, and create an",
+      "sourceLocator": "Sec. III-B",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "No structure-from-motion initialisation is needed (§III-B).",
+      "sourceQuote": "do not need a specific structure from motion initialization as",
+      "sourceLocator": "Sec. III-B",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Tracking thread: match the frame to the local map and refine its pose by motion-only BA (Eq. 2).",
+      "sourceQuote": "the camera with every frame by finding feature matches to",
+      "sourceLocator": "Sec. III",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "insert a keyframe when tracked close points drop below tau_t and the frame could create at least tau_c new close stereo points",
+      "sourceQuote": "points drops below τt and the frame could create at least τc",
+      "sourceLocator": "Sec. III-E",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "tau_t = 100, tau_c = 70",
+      "sourceQuote": "We empirically found that τt = 100 and τc = 70 works well",
+      "sourceLocator": "Sec. III-E",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "This adds to ORB-SLAM's insert-often-then-cull policy (§III-E).",
+      "sourceQuote": "ORB-SLAM of inserting keyframes very often and culling",
+      "sourceLocator": "Sec. III-E",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Local mapping thread: triangulate new points and run local BA (Eq. 4)",
+      "sourceQuote": "keyframes in the covisibility graph to triangulate new points.",
+      "sourceLocator": "ORB-SLAM Sec. III-A (local mapping overview)",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Because depth makes scale observable, validation and the pose graph use rigid-body transformations rather than similarities (§III-D).",
+      "sourceQuote": "with scale drift and are based on rigid body transformations",
+      "sourceLocator": "Sec. III-D",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "detect loops with DBoW2 place recognition ... Relocalization uses place recognition when tracking is lost.",
+      "sourceQuote": "based on DBoW2 [16] for relocalization, in case of tracking",
+      "sourceLocator": "Sec. III",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "run full BA in a separate thread. It is aborted if a new loop is detected meanwhile",
+      "sourceQuote": "is running, we abort the optimization and proceed to close the",
+      "sourceLocator": "Sec. III-D",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "on completion the corrections are propagated to the keyframes not updated by it through the spanning tree (§III-D)",
+      "sourceQuote": "keyframes through the spanning tree. Non-updated points",
+      "sourceLocator": "Sec. III-D",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "The covisibility graph and minimum spanning tree structure the keyframes, and ORB is used for tracking, mapping and place recognition (§III).",
+      "sourceQuote": "The system uses the same ORB features [17] for tracking,",
+      "sourceLocator": "Sec. III",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "A lightweight mode disables local mapping and loop closing",
+      "sourceQuote": "In this mode the local mapping and loop closing threads",
+      "sourceLocator": "Sec. III-F",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "tracks the camera against the existing map using visual-odometry matches together with map-point matches (§III-F)",
+      "sourceQuote": "tracking leverages visual odometry matches and matches to",
+      "sourceLocator": "Sec. III-F",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "It works as long as there are not significant changes in the environment. / Localization mode assumes a largely static environment (§III-F).",
+      "sourceQuote": "as long as there are not significant changes in the environment.",
+      "sourceLocator": "Sec. III-F",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "tracking is lost in parts of EuRoC V2_03 (difficult) due to severe motion blur (Table II marks it X; the paper notes the sequence can be processed with IMU information)",
+      "sourceQuote": "some parts of V2 03 difficult due to severe motion blur.",
+      "sourceLocator": "Sec. IV-B; Table II",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "On highway KITTI 01 few close points can be tracked because of high speed and low frame rate, so translation error is slightly worse while orientation stays accurate (§IV-A)",
+      "sourceQuote": "few close points can be tracked, due to high speed and low",
+      "sourceLocator": "Sec. IV-A",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "The loop in KITTI 09 is not detected because it happens in very few frames at the end of the sequence (§IV-A).",
+      "sourceQuote": "except for sequence 09 where the loop happens in very few",
+      "sourceLocator": "Sec. IV-A",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Monocular ORB-SLAM fails on KITTI 01",
+      "sourceQuote": "where the monocular system failed",
+      "sourceLocator": "Sec. IV-A",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Monocular ORB-SLAM ... suffers scale drift on KITTI 08; the stereo system does not (§IV-A).",
+      "sourceQuote": "SLAM suffers from severe scale drift in this sequence, especially at the turns.",
+      "sourceLocator": "Fig. 5 caption (cited from Sec. IV-A)",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Far points give weak translation and scale information (§III-A).",
+      "sourceQuote": "information but weaker scale and translation information",
+      "sourceLocator": "Sec. III-A",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Scenes with dense covisibility make loop fusion, the pose graph and full BA costlier (fr3 office, Table IV, §IV-D).",
+      "sourceQuote": "the indoor fr3 office is denser and therefore the loop fusion,",
+      "sourceLocator": "Sec. IV-D",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "the authors say direct methods are expected to be more robust to motion blur and poorly textured environments (§II-A)",
+      "sourceQuote": "the method is expected to be more robust to motion blur or",
+      "sourceLocator": "Sec. II-A",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "dense reconstruction is outside its scope (§II-B)",
+      "sourceQuote": "of building the most detailed dense reconstruction. However",
+      "sourceLocator": "Sec. II-B (end)",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Each sequence is run five times and the median reported because of multithreading non-determinism",
+      "sourceQuote": "5 times and show median results for the accuracy of the",
+      "sourceLocator": "Sec. IV",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Intel Core i7-4790, 16 GB",
+      "sourceQuote": "ORB-SLAM2 in an Intel Core i7-4790 desktop computer with",
+      "sourceLocator": "Sec. IV",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "KITTI t_rel % ORB-SLAM2/Stereo LSD-SLAM: 00 0.70/0.63; 01 1.39/2.36; 02 0.76/0.79; 03 0.71/1.01; 04 0.48/0.38; 05 0.40/0.64; 06 0.51/0.71; 07 0.50/0.56; 08 1.05/1.11; 09 0.87/1.14; 10 0.60/0.72",
+      "sourceQuote": "00 0.70 0.25 1.3 0.63 0.26 1.0",
+      "sourceLocator": "Table I",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "EuRoC translation RMSE in m, ORB-SLAM2/Stereo LSD-SLAM: V1_01 0.035/0.066; V1_02 0.020/0.074; V1_03 0.048/0.089",
+      "sourceQuote": "V1 02 medium 0.020 0.074",
+      "sourceLocator": "Table II",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "TUM RGB-D RMSE: fr1/desk 0.016/0.020/0.037/0.021/0.026; fr2/xyz 0.004/0.011/0.029/0.018/-; fr3/office 0.010/0.017/0.030/0.035/-",
+      "sourceQuote": "fr1/desk 0.016 0.020 0.037 0.021 0.026",
+      "sourceLocator": "Table III",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "The authors compensated a 4% depth scale bias in the freiburg2 depth maps and say this could partly explain their better results there (§IV-C).",
+      "sourceQuote": "for freiburg2 sequences have a 4% scale bias, probably coming",
+      "sourceLocator": "Sec. IV-C",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Timing (Table IV, mean ± 2 std in ms ...)",
+      "sourceQuote": "different image resolutions and sensors. The mean and two",
+      "sourceLocator": "Sec. IV-D; Table IV title",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "EuRoC V2_02 stereo 752×480, 20 Hz, 1000 ORB / KITTI 07 stereo 1226×370, 10 Hz, 2000 ORB / TUM fr3 office RGB-D 640×480, 30 Hz, 1000 ORB",
+      "sourceQuote": "Resolution 752 × 480 1226 × 370 640 × 480",
+      "sourceLocator": "Table IV, Settings",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "tracking 41.66 ± 18.90 / 49.47 ± 12.10 / 25.58 ± 9.76",
+      "sourceQuote": "Total 41.66 ± 18.90 49.47 ± 12.10 25.58 ± 9.76",
+      "sourceLocator": "Table IV, Tracking Total",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "local BA 137.99 ± 248.18 / 69.29 ± 61.88 / 196.67 ± 213.42",
+      "sourceQuote": "Local BA 137.99 ± 248.18 69.29 ± 61.88 196.67 ± 213.42",
+      "sourceLocator": "Table IV, Mapping",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "full BA 349.25 / 1144.06 / 1640.96",
+      "sourceQuote": "Full BA 349.25 1144.06 1640.96",
+      "sourceLocator": "Table IV, BA",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "loop sizes of 82 / 248 / 225 keyframes",
+      "sourceQuote": "Loop size (#keyframes) 82 248 225",
+      "sourceLocator": "Table IV",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "frontmatter notes section map: Sec. III-A Eq. 1; Sec. III-C Eqs. 2-4; III-E tau_t=100, tau_c=70; III-D full BA; III-F localization; Sec. IV Tables I-IV on KITTI, EuRoC, TUM RGB-D",
+      "sourceQuote": "C. Bundle Adjustment with Monocular and Stereo Constraints",
+      "sourceLocator": "Sec. III-C heading",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "R. Mur-Artal, J. D. Tardós. ORB-SLAM2 ... IEEE Transactions on Robotics, 2017. arXiv:1610.06475",
+      "sourceQuote": "arXiv:1610.06475v2 [cs.RO] 19 Jun 2017",
+      "sourceLocator": "title page",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "R. Mur-Artal, J. M. M. Montiel, J. D. Tardós. ORB-SLAM: A Versatile and Accurate Monocular SLAM System. IEEE Transactions on Robotics, 2015.",
+      "sourceQuote": "versatile and accurate monocular SLAM system,” IEEE Trans. Robot.,",
+      "sourceLocator": "ref. [1]",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "E. Rublee, V. Rabaud, K. Konolige, G. Bradski. ORB: An efficient alternative to SIFT or SURF. ICCV, 2011.",
+      "sourceQuote": "alternative to SIFT or SURF,” in IEEE Int. Conf. Comput. Vision (ICCV),",
+      "sourceLocator": "ref. [17]",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c008",
+      "claim": "$\\mathbf{R}\\mathbf{X} + \\mathbf{t}$ a world point $\\mathbf{X}$ expressed in the camera frame",
+      "sourceQuote": "between matched 3D points Xi ∈ R3 in world coordinates and",
+      "sourceLocator": "Sec. III-C, Eq. 2",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true,
+      "note": "X^i are world points and pi is applied to R X^i + t, so R X + t is the camera-frame point; correct reading."
+    },
+    {
+      "id": "c043",
+      "claim": "residual_stereo: p = R x_world + t; returns obs - (fx p0/p2 + cx, fy p1/p2 + cy, fx (p0 - b)/p2 + cx)",
+      "sourceQuote": "f_{x}\\frac{X-b}{Z}+c_{x}",
+      "sourceLocator": "Eqs. 2-4",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true,
+      "note": "Traced by hand: row-major r[i][j] gives p_i = sum_j r_ij x_j + t_i = (R X + t)_i; the three components equal pi_s of Eq. 3; sign obs - pi matches x - pi in Eqs. 2 and 4. Correct."
+    },
+    {
+      "id": "c044",
+      "claim": "virtual_right(u_l, d, fx, b) = u_l - fx * b / d",
+      "sourceQuote": "u_{R}=u_{L}-\\frac{f_{x}b}{d}",
+      "sourceLocator": "Eq. 1",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true,
+      "note": "Exactly Eq. 1; consistent with the third row of pi_s when d = Z."
+    },
+    {
+      "id": "c054",
+      "claim": "The paper gives no numeric Huber threshold or $\\Sigma$ values (§III-C).",
+      "sourceQuote": "where ρ is the robust Huber cost function and Σ the covariance",
+      "sourceLocator": "Sec. III-C",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true,
+      "note": "Read Sec. III-C in full: rho and Sigma are defined only qualitatively, with no numbers. The statement holds."
+    },
+    {
+      "id": "c058",
+      "claim": "ORB-SLAM2 is not better on 00 and 04 in t_rel nor on 00, 01, 02 in t_abs (04, 07 tied)",
+      "sourceQuote": "01 1.39 0.21 10.4 2.36 0.36 9.0",
+      "sourceLocator": "Table I",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true,
+      "note": "t_rel worse only on 00 (0.70>0.63) and 04 (0.48>0.38). t_abs: 00 1.3>1.0, 01 10.4>9.0, 02 5.7>2.6 worse; 04 0.2=0.2, 07 0.5=0.5 tied; all others better. Correct."
+    },
+    {
+      "id": "c061",
+      "claim": "It is not best on fr1/room (DVO-SLAM 0.043 against 0.047) or fr3/nst (ElasticFusion 0.016 against 0.019).",
+      "sourceQuote": "fr1/room 0.047 0.068 0.075 0.043 0.087",
+      "sourceLocator": "Table III",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true,
+      "note": "fr3/nst row: 0.019 0.016 0.031 0.018. ORB-SLAM2 is best on the other five rows (fr1/desk, fr1/desk2, fr2/desk, fr2/xyz, fr3/office), so these are the only two exceptions. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c006",
+      "claim": "the monocular system blocks are described in the ORB-SLAM page",
+      "location": "Goal",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": null,
+      "note": "Internal cross-reference to an Atlas page that does not exist: content/algorithms/ has no orb-slam.md (only orb-slam2.md, orb.md, ptam.md, lsd-slam.md, monoslam.md, svo.md). Correct only if an orb-slam page ships in the same change.",
+      "proposedFix": "If no orb-slam page ships with this page: 'the monocular system blocks are described in the ORB-SLAM page' -> 'the monocular system blocks are described in the ORB-SLAM paper (Mur-Artal et al., 2015)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/orb-slam2.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c018",
+      "claim": "far points and monocular keypoints are triangulated only from multiple views and give no scale, and far points give weak translation information (§III-A)",
+      "location": "Algorithm, Keypoints (paragraph after Eq. 1)",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "information but weaker scale and translation information",
+      "sourceLocator": "Sec. III-A",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true,
+      "note": "Page says far points give no scale. Source: far points 'provide accurate rotation information but weaker scale and translation information'; only monocular keypoints 'do not provide scale information, but contribute to the rotation and translation estimation'. The page's own Remarks (third bullet) states the source version, so the page contradicts itself.",
+      "proposedFix": "'far points and monocular keypoints are triangulated only from multiple views and give no scale, and far points give weak translation information (§III-A)' -> 'far points and monocular keypoints are triangulated only from multiple views; far points give accurate rotation but only weak scale and translation information, and monocular keypoints give no scale but contribute to rotation and translation (§III-A)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/orb-slam2.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The pipeline is headed 'Monocular, rectified stereo or RGB-D stream', but steps 2 (single-frame map initialisation, no SfM), 4 (close-point keyframe condition) and 6 (rigid-body loop validation and pose graph) apply only to stereo/RGB-D input. Monocular input runs as in ORB-SLAM [1]: multi-view initialisation, no close points, and similarity-based loop correction because scale drifts. As written, a reader would apply single-frame initialisation and SE(3) loop closing to monocular input.",
+      "location": "System, algorithm block (step 2 and a sentence after the ::output line)",
+      "sourceQuote": "Although it is not shown in this figure, ORB-SLAM2 also works with a monocular input as in [1].",
+      "sourceLocator": "Fig. 2 caption; Sec. III-B ('as in the monocular case'); Sec. III-D ('In contrast to monocular ORB-SLAM, where scale drift may occur')",
+      "sourceId": "murartal2017-orb-slam2",
+      "proposedFix": "Change step 2 '2. Initialise: the first frame becomes a keyframe' -> '2. Initialise (stereo/RGB-D): the first frame becomes a keyframe'; and add after the algorithm block: 'Steps 2, 4 and 6 describe stereo and RGB-D input. Monocular input runs as in ORB-SLAM: the initial map comes from multi-view initialisation, and loops are validated and corrected with similarities, because scale can drift (Fig. 2, §III-B, §III-D).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/orb-slam2.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 9 first pass; fixes applied as dictated"
+}

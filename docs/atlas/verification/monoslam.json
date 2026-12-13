@@ -1,0 +1,856 @@
+{
+  "slug": "monoslam",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "e304eef14925dde97f2702a16d4e40e19971714adbf14b82d04934edf7d94ab8",
+  "sources": [
+    {
+      "id": "davison2007-monoslam",
+      "cacheFile": "docs/papers/.cache/davison2007-monoslam.txt",
+      "cacheHash": "f5e86673372c78bd66b3930441c6f597e02dc4d3a91388ca370c9781383a4dee"
+    },
+    {
+      "id": "davison2007-monoslam",
+      "cacheFile": "docs/papers/.cache/davison2007-monoslam.pdf",
+      "cacheHash": "52ca797a45cef58c6512ea097056b1c8ad610d2bb25f34d59e74b541fcf81b96"
+    },
+    {
+      "id": "shi-tomasi1994-features",
+      "cacheFile": "docs/papers/.cache/shi-tomasi1994-features.txt",
+      "cacheHash": "e8bc40e60ed5fe899ee30ac13e981c81ee28fe0a9a3cba8dee5534769d45562f"
+    },
+    {
+      "id": "shi-tomasi1994-features",
+      "cacheFile": "docs/papers/.cache/shi-tomasi1994-features.pdf",
+      "cacheHash": "644976855e1176f73d0b96a6684e80d8260b80cb8119b841b474a8057e368e6b"
+    },
+    {
+      "id": "klein2007-ptam",
+      "cacheFile": "docs/papers/.cache/klein2007-ptam.txt",
+      "cacheHash": "d6a8f6abf452b712108414a98ccfbedf87d182b1c1894970eeb105a12bddb6e9"
+    },
+    {
+      "id": "klein2007-ptam",
+      "cacheFile": "docs/papers/.cache/klein2007-ptam.pdf",
+      "cacheHash": "aeb4e421192c47336ef837f18b25c515578c34c5adf23faaad68c06f6d4de40d"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 87,
+    "derived": 2,
+    "mismatch": 3,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Real-time single-camera SLAM as a full-covariance extended Kalman filter: one Gaussian over the camera state and a sparse map of 3D patch landmarks, a constant-velocity motion prior, active gated patch search, and ray-with-depth-hypotheses initialization",
+      "sourceQuote": "single, full covariance EKF approach",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "monochrome image stream at 30 Hz (320 x 240 in the reported calibration)",
+      "sourceQuote": "monochrome images obtained from the camera",
+      "sourceLocator": "Sec. 3.2; 320 x 240 and 30 Hz in Sec. 3.5 and Sec. 4 (PDF p.7, p.11)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "a pre-calibrated camera model (pinhole plus one-parameter radial distortion)",
+      "sourceQuote": "a one parameter radial distortion model as in Section 3.5.",
+      "sourceLocator": "Sec. 5.1 (model in Sec. 3.5, Eqs. 7-10)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "a small known target, typically four features of known position and appearance, placed in front of the camera at start-up",
+      "sourceQuote": "several features (typically four) with known positions and",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "the target fixes the world frame and the metric scale",
+      "sourceQuote": "It is now these features which define the world",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "The paper treats localization as the main output and the sparse map as \"optimized toward enabling localization\".",
+      "sourceQuote": "landmarks optimized toward enabling localization.",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "aimed at room-sized, extended and looping motion in a restricted environment, not at large-scale exploration",
+      "sourceQuote": "involve extended and looping motions within a restricted",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "the off-diagonal blocks of P store the correlations between camera and features, which is what lets a loop closure pull many features into place at once",
+      "sourceQuote": "number of features are seen to swing into better estimated",
+      "sourceLocator": "Sec. 5.3 (off-diagonal blocks: Sec. 3.1)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Stacked state x^ = (x_v, y_1, y_2, ...) and partitioned covariance P (Eq. 1)",
+      "sourceQuote": "state vector x^ and covariance matrix P",
+      "sourceLocator": "Sec. 3.1, Eq. 1",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "The camera state has 13 parameters: x_v = (r^W, q^{WR}, v^W, omega^R)",
+      "sourceQuote": "(13 parameters):",
+      "sourceLocator": "Sec. 3.1, Eq. 2",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "r^W metric position in W, q^{WR} orientation quaternion, v^W linear velocity in W, omega^R angular velocity in R",
+      "sourceQuote": "3D position vector rW , orientation quaternion qRW , velocity",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "The covariance is O(N^2) in memory and the update O(N^2) in computation; real-time operation at 30 Hz is bounded to around 100 features.",
+      "sourceQuote": "time processing is bounded—in our system to around 100 in",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "The map is kept to roughly 12 visible reliable features with a wide-angle camera.",
+      "sourceQuote": "region of 12 gives accurate localization",
+      "sourceLocator": "Sec. 3.7",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "n = (V^W, Omega^R) = (a^W dt, alpha^R dt); zero-mean Gaussian accelerations act as impulses",
+      "sourceQuote": "mean and Gaussian distribution cause an impulse of",
+      "sourceLocator": "Sec. 3.4, Eq. 3 (PDF p.6)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "P_n taken diagonal (uncorrelated noise in all linear and rotational components), although V^W and Omega^R could in principle be coupled",
+      "sourceQuote": "diagonal, representing uncorrelated noise in all linear and",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "State update f_v (Eq. 4): r + (v+V)dt; q x q((omega+Omega)dt); v+V; omega+Omega",
+      "sourceQuote": "The state update produced is:",
+      "sourceLocator": "Sec. 3.4, Eq. 4 (PDF p.6)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "q(u) is the quaternion defined by the angle-axis rotation vector u",
+      "sourceQuote": "nion trivially defined by the angle-axis rotation vector",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Q_v = (df_v/dn) P_n (df_v/dn)^T",
+      "sourceQuote": "find Qv via the Jacobian calculation:",
+      "sourceLocator": "Sec. 3.4, Eq. 5",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "the paper describes these Jacobian calculations as complicated but a tractable matter of differentiation and does not give them",
+      "sourceQuote": "Jacobian calculations are complicated but a tractable matter of",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "small P_n suits very smooth motion but cannot cope with sudden movement; large P_n copes with rapid acceleration but requires many good measurements at each step",
+      "sourceQuote": "uncertainty means that a lot of good measurements must be",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "standard deviation of 10 m s^-2 linear and 6 rad s^-2 angular acceleration",
+      "sourceQuote": "(1 acceleration due to gravity), and angular components with",
+      "sourceLocator": "Sec. 4 (PDF p.11)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "h_L^R = R^{RW}(y_i^W - r^W)",
+      "sourceQuote": "the camera is expected to be:",
+      "sourceLocator": "Sec. 3.5, Eq. 6 (PDF p.6)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "u = u0 - f k_u h_Lx/h_Lz, v = v0 - f k_v h_Ly/h_Lz",
+      "sourceQuote": "found using the standard pinhole model:",
+      "sourceLocator": "Sec. 3.5, Eq. 7 (PDF p.6)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "one-parameter radial distortion chosen because it is approximately invertible; u_d - u0 = (u - u0)/sqrt(1 + 2 K1 r^2), same for v; r = sqrt((u-u0)^2 + (v-v0)^2)",
+      "sourceQuote": "model was chosen because, to a good approximation, it is",
+      "sourceLocator": "Sec. 3.5, Eqs. 8-10 (PDF p.7)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "K1 = 6 x 10^-6, f k_u = f k_v = 195 pixels, (u0, v0) = (162, 125) for 320 x 240",
+      "sourceQuote": "were fku ¼ fkv ¼ 195 pixels",
+      "sourceLocator": "Sec. 3.5 (PDF p.7)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Feature matching is performed on the raw, distorted wide-angle images rather than undistorting them first.",
+      "sourceQuote": "perform feature matching on these raw images rather than",
+      "sourceLocator": "Sec. 3.5",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "2 x 2 innovation covariance S_i (four Jacobian-covariance terms plus R)",
+      "sourceQuote": "of the uncertainty in the prediction of the feature image",
+      "sourceLocator": "Sec. 3.5, Eq. 11 (PDF p.7)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "R is the diagonal measurement-noise covariance, its magnitude set by the image resolution",
+      "sourceQuote": "be diagonal with magnitude determined by image resolution.",
+      "sourceLocator": "Sec. 3.5",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "saved 11 x 11 templates",
+      "sourceQuote": "who showed that relatively large",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Features with high S_i (high expected information) are measured first; at most 10 or 12 searches are made per frame.",
+      "sourceQuote": "feature searches per frame to the 10 or 12 most informative.",
+      "sourceLocator": "Sec. 3.5",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "warp the saved 11 x 11 patch through the current pose estimate as if it lay on a plane",
+      "sourceQuote": "we make the approximation that each landmark lies on a",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "normalized cross-correlation only inside the elliptical 3 sigma gate of S_i",
+      "sourceQuote": "within gated search regions, maximizing efficiency and",
+      "sourceLocator": "Sec. 3.5",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "The search regions are typically 15 to 20 pixels across.",
+      "sourceQuote": "within very small image regions (typically, 15-20 pixels",
+      "sourceLocator": "Sec. 3.7",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "the cross-covariances in P propagate the correction to all features",
+      "sourceQuote": "nonzero entries in the off-diagonal matrix blocks and comes",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "new feature inserted as a semi-infinite ray y_pi = (r_i^W, h^_i^W), origin the camera position at detection, unit direction",
+      "sourceQuote": "semiinfinite line, starting at the estimated camera position",
+      "sourceLocator": "Sec. 3.6 (PDF p.7)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "y_{lambda,i} = r_i^W + lambda h^_i^W",
+      "sourceQuote": "has 3D world location",
+      "sourceLocator": "Sec. 3.6",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "hypotheses spread uniformly in depth (0.5 m to 5 m, 100 particles in the paper's Fig. 5)",
+      "sourceQuote": "particles are initially spread evenly along the range 0.5 m to 5.0 m",
+      "sourceLocator": "Fig. 5 caption",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "the correlation outcome reweights the hypotheses by Bayes' rule",
+      "sourceQuote": "reweighted via Bayes’ rule",
+      "sourceLocator": "Sec. 3.6",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Measurements during these few frames inform only the depth, not the ray parameters, a good approximation because depth uncertainty is much larger than direction uncertainty.",
+      "sourceQuote": "of uncertainty in depth is very large compared with the",
+      "sourceLocator": "Sec. 3.6",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "When sigma_depth/depth drops below 0.3, the feature is converted to a Gaussian 3D point",
+      "sourceQuote": "estimate drops below a threshold (currently 0.3), the",
+      "sourceLocator": "Sec. 3.6",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "the paper reports that 2 to 4 frames are sufficient",
+      "sourceQuote": "2-4 frames is sufficient",
+      "sourceLocator": "Sec. 3.6",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "New features are found with the Shi and Tomasi interest operator, taking the best candidate inside a box of around 80 x 60 pixels.",
+      "sourceQuote": "Tomasi to locate the best candidate within a box of limited",
+      "sourceLocator": "Sec. 3.7",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "added only when fewer than the target number are visible; box placed at a random non-overlapping position where, given the velocity estimates, new features are not expected to leave the view immediately",
+      "sourceQuote": "position of the search box is currently chosen randomly, with",
+      "sourceLocator": "Sec. 3.7",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "A feature is deleted if more than 50 percent of its measurement attempts fail, which also removes features on moving structures.",
+      "sourceQuote": "our work, 50 percent) are failures",
+      "sourceLocator": "Sec. 3.7",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "predicted measurable only if the camera has not translated too far from the initialization viewpoint; a full range of rotation can be handled",
+      "sourceQuote": "can cope with a full range of rotation",
+      "sourceLocator": "Sec. 3.7",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Saved patches are never updated, because updated templates tend to drift from their initial positions.",
+      "sourceQuote": "are updated over time will tend to drift gradually from their",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "The normal of each patch is initially assumed parallel to the feature-to-camera vector at initialization.",
+      "sourceQuote": "is parallel to the vector from the feature to the camera at",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Optionally, the normal can be estimated per feature in a separate two-parameter EKF, using a probabilistic inverse-compositional image alignment step",
+      "sourceQuote": "vector, but maintained in a separate two-parameter EKF for",
+      "sourceLocator": "Sec. 3.8",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "H = C R [n^T x_p I - t n^T] C^{-1}, with C the calibration matrix, R and t the camera motion, n the normal, x_p the patch-centre projection, I identity",
+      "sourceQuote": "where C is the camera’s calibration matrix, describing",
+      "sourceLocator": "Sec. 3.8, Eq. 12 (PDF p.10)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Normal estimation works only for large, well-textured patches; simple corner-like patches constrain the warp badly.",
+      "sourceQuote": "works well with patches which are large and have significant",
+      "sourceLocator": "Sec. 3.8",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Normal estimates are assumed only weakly correlated with camera and feature positions, so they stay out of the main state.",
+      "sourceQuote": "tion that estimates of feature normals are only weakly",
+      "sourceLocator": "Sec. 3.8",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "The paper reports a 30 Hz implementation on standard PC and camera hardware.",
+      "sourceQuote": "algorithm which runs at 30 Hz with standard PC and camera",
+      "sourceLocator": "Abstract",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "On a 1.6 GHz Pentium M, per-frame cost: 2/3/5/4/5 ms, total 19 ms within 33 ms (Sec. 6.2)",
+      "sourceQuote": "On a 1.6 GHz Pentium M processor, a typical breakdown of",
+      "sourceLocator": "Sec. 6.2",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "doubling the rate to 60 Hz should be possible if the graphical rendering were simplified",
+      "sourceQuote": "doubling the frequency of operation to 60 Hz should be",
+      "sourceLocator": "Sec. 6.2",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "hand-held camera with plumb-line on a precisely measured rectangular track; ground truth at four corner way-points known to an assessed 1 cm",
+      "sourceQuote": "be accurately known (to an assessed 1 cm precision) as it",
+      "sourceLocator": "Sec. 6.1",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "localization is accurate to a few centimetres, with jitter on the order of 1 to 2 cm",
+      "sourceQuote": "accurate to a few centimeters, with “jitter” levels on the",
+      "sourceLocator": "Sec. 6.1",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Some coordinates show consistent errors larger than the jitter that persist during loops while reducing by around 1 cm per loop.",
+      "sourceQuote": "experiment by around 1 cm per loop) as probabilistic SLAM",
+      "sourceLocator": "Sec. 6.1",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "HRP-2 with a 3-axis gyro (200 Hz, sampled at 30 Hz, standard deviation 0.01 rad s^-1 per element) fused as an internal measurement update before visual processing",
+      "sourceQuote": "We sampled the gyro at the 30 Hz rate of vision for use",
+      "sourceLocator": "Sec. 5.2",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "walking a circle of radius 0.75 m in about 30 s (Sec. 5)",
+      "sourceQuote": "in which the robot was programmed to walk in a circle of",
+      "sourceLocator": "Sec. 5.3",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Assumptions: rigid static scene; calibrated camera; known target with zero uncertainty and initial pose known to a few degrees and centimetres; smooth motion; locally planar patches; single multivariate Gaussian",
+      "sourceQuote": "positions placed into the map at system start-up with zero",
+      "sourceLocator": "Secs. 3.1-3.4",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "The paper calls it unproven whether FastSLAM-type methods coping with many more features could give such good repeatable localization",
+      "sourceQuote": "In our opinion, it remains to be proven whether a",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "lists large environments as future work needing a submapping strategy",
+      "sourceQuote": "environments, some type of submapping strategy certainly",
+      "sourceLocator": "Sec. 7",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "initialization performs more poorly with motion along the optic axis, where little parallax is measured",
+      "sourceQuote": "would perform more poorly with motions along the optic",
+      "sourceLocator": "Sec. 3.6",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Very sudden, jerky movement cannot be coped with",
+      "sourceQuote": "algorithm cannot cope with very sudden, jerky movement",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "views with no useful features (blank wall or ceiling) cannot be coped with, although tracking survives periods with as few as two or three visible features",
+      "sourceQuote": "regularly survive periods when as few as two or three",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "The paper does not claim active search is sensible when the camera is lost; a different process would be needed to relocalize",
+      "sourceQuote": "do not claim that active search is sensible if the camera were",
+      "sourceLocator": "Sec. 3.5",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Mismatches caused by similar appearance can potentially lead to catastrophic failure; extremely rare during good tracking because of large templates and tiny search regions",
+      "sourceQuote": "this can potentially lead to catastrophic failure",
+      "sourceLocator": "Sec. 3.7",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "features that have just crossed the 0.3 threshold typically retain large depth uncertainty; partially initialized measurements do not refine the camera until full initialization",
+      "sourceQuote": "have just crossed this threshold typically retain large depth",
+      "sourceLocator": "Sec. 3.6",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "the paper notes Sola et al. (uniform-in-inverse-depth Gaussians) and Montiel et al. (inverse-depth reparametrization permitting more straightforward and efficient initialization within the standard EKF) improve on this",
+      "sourceQuote": "depth rather than uniform in depth as in our technique",
+      "sourceLocator": "Sec. 3.6",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Accuracy is significantly improved by trading per-pixel angular resolution for field of view; wide-angle cameras (near 100 degrees) with shutter and gain set to suppress motion blur",
+      "sourceQuote": "cameras with fields of view of nearly 100 degrees since",
+      "sourceLocator": "Sec. 3.5; shutter/gain Sec. 4",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "PTAM keeps tracking and mapping in two threads and refines a keyframe map with bundle adjustment; MonoSLAM keeps one filter over the camera and the map.",
+      "sourceQuote": "Tracking and Mapping are separated, and run in two parallel",
+      "sourceLocator": "PTAM Sec. 2",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "The only head-to-head numbers come from the PTAM paper (Sec. 7.3), and its comparator was an EKF-SLAM system built on the SceneLib library with JCBB data association.",
+      "sourceQuote": "tion [30] of EKF-SLAM based on Davison’s SceneLib library with",
+      "sourceLocator": "PTAM Sec. 7.3",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "one synthetic sequence of continual exploration with a 18.2 m trajectory, after alignment to ground truth by a 6-DOF rigid transform plus scale",
+      "sourceQuote": "over a 6-DOF rigid body transformation and 1-DOF scale change.",
+      "sourceLocator": "PTAM Sec. 7.3",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "PTAM built a map of 6600 features with a 6 mm standard deviation from ground truth, the EKF system 114 features and 135 mm",
+      "sourceQuote": "SLAM and 6mm for our system (the camera travels 18.2m through",
+      "sourceLocator": "PTAM Sec. 7.3",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "per-frame time was about 20 ms for PTAM and grew from 3 ms to 40 ms for the EKF system as its map grew",
+      "sourceQuote": "from 3ms when the map is empty to 40ms at the end of the sequence",
+      "sourceLocator": "PTAM Sec. 7.3",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "the EKF timings include mapping, while PTAM's 20 ms is tracking only, with mapping on a second core",
+      "sourceQuote": "(although of course this includes mapping as well as tracking.)",
+      "sourceLocator": "PTAM Sec. 7.3; dual-core: Abstract",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "PTAM's map contains clear outliers, while all 114 EKF features appear to be inliers",
+      "sourceQuote": "map of 6600 features, of which several are clearly outliers",
+      "sourceLocator": "PTAM Sec. 7.3",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "continual exploration is not typical use in an augmented-reality setting (PTAM Sec. 7.3)",
+      "sourceQuote": "system’s strong point, and not typical usage in an AR context",
+      "sourceLocator": "PTAM Sec. 7.3",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "the filter carries an explicit joint covariance over camera and features (Davison et al. Sec. 3.1, Eq. 1), whereas PTAM's covariance is implicit and not trivial to access (PTAM Sec. 7.3)",
+      "sourceQuote": "codes the full covariance, but it is not trivial to access",
+      "sourceLocator": "PTAM Sec. 7.3",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "metric scale and a fixed world frame from the start: a known target of typically four features defines both (Davison et al. Sec. 3.3), while PTAM's map has arbitrary scale, set by assuming a 10 cm stereo baseline (PTAM Sec. 6.1)",
+      "sourceQuote": "by assuming that the camera translated 10cm between the stereo",
+      "sourceLocator": "PTAM Sec. 6.1",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "the EKF covariance is O(N^2) and bounds real-time operation to about 100 features at 30 Hz (Davison et al. Sec. 3.1), while PTAM runs with 2000 to 6000 points and 40 to 120 keyframes (PTAM Sec. 4), with a practical limit of about 6000 points and 150 keyframes (PTAM Sec. 7.2)",
+      "sourceQuote": "M =2000 to 6000 points and N =40 to 120 keyframes.",
+      "sourceLocator": "PTAM Sec. 4; Sec. 7.2",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "its tracking time stays near 20 ms per frame, while the EKF frame rate drops as the map grows (PTAM Sec. 7.3, Sec. 7.4); the cost is that exploring new areas slows down (PTAM Sec. 7.4)",
+      "sourceQuote": "SLAM, the frame-rate will start to drop; in our system, the frame-",
+      "sourceLocator": "PTAM Sec. 7.4",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Choose PTAM when a refined map matters more than a filtered one: mapping is based on keyframes processed with bundle adjustment (PTAM Sec. 2).",
+      "sourceQuote": "Mapping is based on keyframes, which are processed using",
+      "sourceLocator": "PTAM Sec. 2",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "Its start-up does need the user to translate smoothly between two key presses (PTAM Sec. 6.1), where MonoSLAM needs the known target in view (Davison et al. Sec. 3.3).",
+      "sourceQuote": "translates (and possibly rotates) the camera to a slightly offset posi-",
+      "sourceLocator": "PTAM Sec. 6.1",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "relation compared_with ptam (confidence medium); caution: PTAM's numeric comparison used a SceneLib EKF-SLAM with JCBB on one synthetic exploration sequence, not MonoSLAM itself.",
+      "sourceQuote": "two most convincing systems for tracking-while-mapping a sin-",
+      "sourceLocator": "PTAM Sec. 2; Sec. 7.3; Sec. 9",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "A. J. Davison, I. D. Reid, N. D. Molton, O. Stasse. MonoSLAM: Real-Time Single Camera SLAM. IEEE TPAMI 29(6), 2007. doi:10.1109/tpami.2007.1049",
+      "sourceQuote": "Digital Object Identifier no. 10.1109/TPAMI.2007.1049.",
+      "sourceLocator": "p.1 footer",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "J. Shi, C. Tomasi. Good Features to Track. IEEE CVPR, 1994.",
+      "sourceQuote": "[43] J. Shi and C. Tomasi, “Good Features to Track,” Proc. IEEE Conf.",
+      "sourceLocator": "Davison et al. reference [43]",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c058",
+      "claim": "The paper reports no quantitative head-to-head comparison with other systems.",
+      "sourceQuote": "These figures show that on this “tabletop” scale of",
+      "sourceLocator": "Secs. 4-6",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true,
+      "note": "Checked Secs. 4-6: the only quantitative evaluation is the ground-truth table of Sec. 6.1 and the timing table of Sec. 6.2; no other system is measured. Correct absence claim."
+    },
+    {
+      "id": "c066",
+      "claim": "fast motion is handled only within what P_n and 30 Hz capture allow",
+      "sourceQuote": "with even faster motion than currently, a promising possibi-",
+      "sourceLocator": "Sec. 3.4, Sec. 7",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true,
+      "note": "Follows from Sec. 3.4 (P_n sets the agility trade-off) and Sec. 7 (faster cameras proposed to cope with faster motion). Reasonable synthesis."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c082",
+      "claim": "Choose MonoSLAM when a calibrated, probabilistic estimate matters",
+      "location": "When to choose, bullet 1",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "'calibrated' implies the covariance is statistically consistent (well calibrated). Neither paper tests or claims consistency of the MonoSLAM covariance; the cited support is only that the covariance is explicit and accessible. The word is also easily confused with camera calibration, which both systems require.",
+      "proposedFix": "Choose MonoSLAM when a calibrated, probabilistic estimate matters: -> Choose MonoSLAM when an explicit, accessible uncertainty estimate matters:",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/monoslam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c084",
+      "claim": "Choose MonoSLAM for a small room-sized workspace with looping motion: the off-diagonal covariance blocks let a loop closure pull many features into place at once (Davison et al. Sec. 3.1, Sec. 5.3), while PTAM is not designed to close large loops (PTAM Sec. 8.2).",
+      "location": "When to choose, bullet 3",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "In practical AR use, this is not an issue.",
+      "sourceLocator": "PTAM Sec. 8.2; also Sec. 1 and Sec. 2",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true,
+      "note": "The MonoSLAM half matches (Sec. 5.3). The contrast is unfair to PTAM: PTAM is designed precisely for a small workspace where 'features are constantly re-visited' (Sec. 2; 'small AR workspaces', Sec. 1), and its limitation is closing LARGE loops, which it says is not an issue in practical AR use and which can be done 'by judicious placement of the camera near the boundary' (Sec. 8.2). A small room-sized workspace is PTAM's design target, so the scenario does not separate the two methods; the supported differentiator is loop closure in the SLAM sense (consistent correction through the covariance).",
+      "proposedFix": "Choose MonoSLAM for a small room-sized workspace with looping motion: the off-diagonal covariance blocks let a loop closure pull many features into place at once (Davison et al. Sec. 3.1, Sec. 5.3), while PTAM is not designed to close large loops (PTAM Sec. 8.2). -> Choose MonoSLAM when loops must be closed in the SLAM sense: the off-diagonal covariance blocks let a loop closure pull many features into place at once (Davison et al. Sec. 3.1, Sec. 5.3), while PTAM is not designed to close large loops because its tracker's M-estimator is not informed of feature-map uncertainties; its authors add that loops can be closed by careful camera placement and that this is not an issue in practical AR use (PTAM Sec. 8.2).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/monoslam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c085",
+      "claim": "Choose MonoSLAM when a per-frame search budget is wanted: active search measures only the most informative features inside gated regions, at most 10 or 12 per frame (Davison et al. Sec. 3.5).",
+      "location": "When to choose, bullet 4",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "A larger number (1000) of points is re-projected and searched",
+      "sourceLocator": "PTAM Sec. 5 (steps 3 and 5), Sec. 5.5",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true,
+      "note": "The MonoSLAM facts match Davison Sec. 3.5, but as a reason to prefer MonoSLAM over PTAM it is contradicted: PTAM also has a fixed per-frame search budget (50 coarse-level features, then up to 1000 points, each within a fixed search radius, Sec. 5 and 5.5). Neither paper compares the two budgets. The supported contrast is image-processing / hardware cost: MonoSLAM's whole frame takes 19 ms on a single 1.6 GHz Pentium M (Davison Sec. 6.2), while PTAM needs a dual-core desktop and its authors say it 'requires fairly powerful computing hardware' (PTAM Sec. 6.5, Sec. 8).",
+      "proposedFix": "Choose MonoSLAM when a per-frame search budget is wanted: active search measures only the most informative features inside gated regions, at most 10 or 12 per frame (Davison et al. Sec. 3.5). -> Choose MonoSLAM when computing hardware is modest: active search measures at most 10 or 12 features per frame, each only inside its gated region (Davison et al. Sec. 3.5), and a whole frame takes 19 ms on a single 1.6 GHz Pentium M (Davison et al. Sec. 6.2), while PTAM searches 50 coarse and up to 1000 fine patches per frame on a dual-core desktop and its authors note that it requires fairly powerful computing hardware (PTAM Sec. 5.5, Sec. 6.5, Sec. 8).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/monoslam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c089",
+      "claim": "Choose PTAM when no deliberate camera motion is acceptable during use: its authors report that no \"SLAM wiggle\" is needed (PTAM Sec. 7.4).",
+      "location": "When to choose, bullet 8",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "of interest, the user then pauses briefly, and then proceeds (not nec-",
+      "sourceLocator": "PTAM Sec. 7.4; Sec. 6.2",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true,
+      "note": "Overstated. PTAM Sec. 7.4 says it does not need the 'SLAM wiggle', defined as continual smooth camera motion to initialise new features at their correct depth; it works best when the user pauses at a point of interest and then proceeds, 'not necessarily smoothly'. PTAM still needs camera motion: a keyframe is added only when 'the camera must be a minimum distance away from the nearest keypoint already in the map', which 'ensures a stereo baseline for new feature triangulation' (Sec. 6.2). 'No deliberate camera motion' is not what the paper says.",
+      "proposedFix": "Choose PTAM when no deliberate camera motion is acceptable during use: its authors report that no \"SLAM wiggle\" is needed (PTAM Sec. 7.4). -> Choose PTAM when the user should not have to keep the camera moving smoothly: its authors report that no \"SLAM wiggle\" (continual smooth motion to initialise new features at the correct depth) is needed, and that it works best when the user pauses at a point of interest and then moves on, not necessarily smoothly (PTAM Sec. 7.4); new map points still need a keyframe a minimum distance from existing ones (PTAM Sec. 6.2).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/monoslam.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The comparison intro lists PTAM's caveats about the synthetic test but drops the one that matters most for fairness: PTAM's authors state that continual exploration is 'neither system's strong point'. Without it, the numbers and bullet 6 read as if the test favoured neither side equally by design.",
+      "location": "When to choose MonoSLAM over PTAM, intro paragraph, last sentence",
+      "sourceQuote": "system’s strong point, and not typical usage in an AR context",
+      "sourceLocator": "PTAM Sec. 7.3",
+      "sourceId": "klein2007-ptam",
+      "proposedFix": "and continual exploration is not typical use in an augmented-reality setting (PTAM Sec. 7.3). -> and, by the PTAM authors' own account, continual exploration is neither system's strong point and not typical use in an augmented-reality setting (PTAM Sec. 7.3).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/monoslam.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 9 first pass; fixes applied as dictated"
+}

@@ -8,6 +8,11 @@ author: "Vitaly Vorobyev"
 difficulty: intermediate
 prerequisites: []
 failureModes: []
+relations:
+  - type: feeds_into
+    target: kinectfusion
+    confidence: medium
+    caution: "KinectFusion tracks with a point-to-plane, projective-association ICP variant against the fused model, not Besl–McKay point-to-point."
 sources:
   primary: besl1992-icp
   notes: |

@@ -25,6 +25,7 @@ export const modelHtmlLoaders: Record<string, () => Promise<GeneratedHtmlModule>
   "dinov3": () => import("./content/models/dinov3.ts"),
   "dope": () => import("./content/models/dope.ts"),
   "dpt": () => import("./content/models/dpt.ts"),
+  "droid-slam": () => import("./content/models/droid-slam.ts"),
   "dust3r": () => import("./content/models/dust3r.ts"),
   "efficientad": () => import("./content/models/efficientad.ts"),
   "fast-scnn": () => import("./content/models/fast-scnn.ts"),

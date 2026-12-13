@@ -10,13 +10,13 @@ relevant_atlas_pages: [lucas-kanade, fast-corner-detector, shi-tomasi-corner-det
 
 # Setting
 
-Monocular visual odometry (VO) for micro aerial vehicles (MAVs): recover the 6-DoF camera pose per frame and a sparse 3D point map from a single calibrated camera (intrinsics known; Sec. III), in GPS-denied environments. Motivating configuration: a single downward-looking camera, optionally with an IMU (§I). Input: a grayscale intensity image stream $I_k : \Omega \subset \mathbb{R}^2 \to \mathbb{R}$ (Sec. III). Output: the camera pose $\mathbf{T}_{k,w} \in SE(3)$ per frame plus a map of 3D points (Sec. III, Fig. 1). Scale is not observable from a single camera: that it is impossible to obtain the scale of the map through a Structure from Motion pipeline (§VII-A, paraphrase); the evaluation aligns scale on the first 10 measurements and reports the residual scale drift (Fig. 10).
+Monocular visual odometry (VO) for micro aerial vehicles (MAVs): recover the 6-DoF camera pose per frame and a sparse 3D point map from a single calibrated camera (intrinsics known; Sec. III), in GPS-denied environments. Motivating configuration: a single downward-looking camera combined with an IMU, as proposed in prior MAV work [1]-[5] (§I); SVO itself uses the camera only. Input: a grayscale intensity image stream $I_k : \Omega \subset \mathbb{R}^2 \to \mathbb{R}$ (Sec. III). Output: the camera pose $\mathbf{T}_{k,w} \in SE(3)$ per frame plus a map of 3D points (Sec. III, Fig. 1). Scale is not observable from a single camera: that it is impossible to obtain the scale of the map through a Structure from Motion pipeline (§VII-A, paraphrase); the evaluation aligns scale on the first 10 measurements and reports the residual scale drift (Fig. 10).
 
 The paper's own taxonomy (§I-A): feature-based methods (detect, descriptor-match, robustly estimate with epipolar geometry, refine by reprojection error) versus direct methods (estimate structure and motion from intensities; photometric error). SVO is positioned as combining the two.
 
 # Core idea
 
-SVO (Semi-direct Visual Odometry) runs two parallel threads (Fig. 1, §II). The **motion-estimation thread** has three steps per frame: (1) sparse model-based image alignment: the relative pose to the previous frame is found by minimising the photometric error of small patches around the projections of known 3D points (Sec. IV-A); (2) feature alignment: each projected 2D feature position is individually refined by aligning its patch against a reference patch in the closest keyframe, which gives subpixel correspondences at the cost of violating the epipolar constraint (Sec. IV-B); (3) pose and structure refinement: minimise the reprojection error left by step 2, as motion-only BA, then structure-only BA, optionally local BA (Sec. IV-C). The **mapping thread** keeps a probabilistic depth filter per candidate feature; the filter models each triangulated depth measurement as Gaussian inlier + uniform outlier mixture, and a 3D point enters the map only when its filter has converged (Sec. V). Feature extraction is only run when a keyframe is selected (§I-C, Fig. 1).
+SVO (Semi-direct Visual Odometry) runs two parallel threads (Fig. 1, §II). The **motion-estimation thread** has three steps per frame: (1) sparse model-based image alignment: the relative pose to the previous frame is found by minimising the photometric error of small patches around the projections of known 3D points (Sec. IV-A); (2) feature alignment: each projected 2D feature position is individually refined by aligning its patch against a reference patch in the closest keyframe, which gives subpixel correspondences at the cost of violating the epipolar constraint (Sec. IV-B); (3) pose and structure refinement: minimise the reprojection error left by step 2, as motion-only BA, then structure-only BA, optionally local BA (Sec. IV-C). The **mapping thread** keeps a probabilistic depth filter per candidate feature; the filter models each triangulated depth measurement as Gaussian inlier + uniform outlier mixture, and a 3D point enters the map only when its filter has converged (Sec. V). Feature extraction is only run when a keyframe is selected (§I-C, Fig. 1). The sparse image alignment step implicitly satisfies the epipolar constraint and ensures that there are no outliers, so feature alignment needs no separate outlier detection (§IV-D).
 
 Equations (all numbered equations (1)-(14) plus two unnumbered ones were read on the rendered PDF pages 3-5):
 
@@ -60,13 +60,13 @@ Numbers claimed in the abstract: 55 fps on the onboard embedded computer, more t
 
 Stated by the paper:
 
-- Scale drift: the unknown scale and its drift that the unknown scale and the scale drift motivate a camera-IMU state estimation system for MAV control (§VII-A, Fig. 10; scale change within roughly +-8 % on the plotted axis; reading from the plot axis only).
+- Scale drift: the unknown scale and the scale drift motivate a camera-IMU state estimation system for MAV control (§VII-A, Fig. 10; scale change within roughly +-8 % on the plotted axis; reading from the plot axis only).
 - Feature alignment deliberately violates the epipolar constraint: average residual "around 0.3 pixels" (Sec. IV-C; Fig. 11), so the third step is needed.
 - Sparse image alignment alone: using the first step only results in significantly more drift than all three steps (Sec. IV-D, paraphrase of "We found empirically that using"), stated as an empirical finding without numbers.
-- Tracking all features directly over large distances (e.g. 30 pixels) needs a larger patch and a pyramidal implementation and may track some features inaccurately, requiring outlier detection (Sec. IV-D).
+- Rejected alternative, not an SVO failure: skipping step 1 and tracking all features directly over large distances (e.g. 30 pixels) needs a larger patch and a pyramidal implementation and may track some features inaccurately, requiring outlier detection (Sec. IV-D).
 - Image-border / visibility: only points visible in the current image domain contribute (eq. 6).
 - Not evaluated by the paper (note's inference, labelled): fast motion beyond the pyramid range, illumination changes, rolling shutter (the camera used is global shutter, footnote 1), non-planar start scene, and dynamic scenes; none are discussed.
-- Depth filters start "with a high uncertainty" and the mean is set to the average scene depth in the reference frame (paraphrase) (Sec. V); convergence needs parallax, and Fig. 6 shows little motion suffices in the demonstrated setting.
+- Depth filters start "with a high uncertainty" and the mean is set to the average scene depth in the reference frame (paraphrase) (Sec. V); convergence needs parallax (note's inference), and Fig. 6 shows little motion suffices in the demonstrated setting.
 
 # Numerical sensitivity
 
@@ -108,9 +108,11 @@ Experimental setup and results (all in §VII unless stated):
 | Accurate setting | motion estimation 6 ms on laptop on average; local BA run at every keyframe, takes 14 ms | §VII-B |
 | Mean reprojection residual after feature alignment | about 0.3 pixels | §IV-C, Fig. 11 |
 
+Table II values are relative pose and rotation errors per second, following [32] (Sturm et al., TUM RGB-D benchmark), on the single 84 m trajectory.
+
 Observations stated with the table: "both versions of SVO are more accurate than PTAM" (§VII-A, after Table II); rotation errors of the three are close (note's reading of Table II: Rot-Median is 0.3686 fast, 0.3808 PTAM, 0.3858 accurate, so SVO accurate is slightly above PTAM on that column and Rot-RMSE is lowest for fast; the text does not discuss this). The paper's suspected reason for the accuracy gap: PTAM of [2] does not extract features on the highest-resolution pyramid level and does not perform subpixel refinement for all features (paraphrase) (§VII-A; stated as suspicion: "We suspect"). The accuracy difference between fast and accurate "is not significant" (§VII-A). Mapping thread: on average faster than the motion estimation thread (§VII-B).
 
-Cache check: 1/3.04 ms is about 329 fps (note's arithmetic, consistent with the stated faster-than-300-fps figure (cache line "The laptop is capable to process the frames faster than")); 1/18.17 ms is about 55 fps (note's arithmetic, consistent with the stated 55). Timing plot labels in Fig. 13/14 are per-stage means with box-plot spread; the numbers above are the labels printed on the figure.
+Cache check: 1/3.04 ms is about 329 fps (note's arithmetic, consistent with the stated faster-than-300-fps figure (cache line "The laptop is capable to process the frames faster than")); 1/18.17 ms is about 55 fps (note's arithmetic, consistent with the stated 55). Timing plot labels in Fig. 13/14 are printed beside box plots; the paper does not say whether they are means or medians, and the stage labels do not sum to the printed totals (2.76 vs 3.04 ms laptop, 16.60 vs 18.17 ms embedded); the numbers above are the labels printed on the figure.
 
 # Stated relations
 
@@ -126,7 +128,7 @@ Cache check: 1/3.04 ms is about 329 fps (note's arithmetic, consistent with the 
 
 # Connections
 
-- Builds on: [klein2007-ptam] (architecture, §II and §VI as above), Baker and Matthews 2004 [27] (inverse compositional LK; no registered id), Vogiatzis and Hernandez 2011 [28] (depth filter; no registered id), Rosten et al. 2010 [30] (FAST; no registered id), Strasdat et al. 2010 [17] (motion-only/structure-only/local BA; no registered id), Kümmerle et al. [25] (g2o, fast and established bundle-adjustment frameworks (paraphrase), §I-C).
+- Builds on: [klein2007-ptam] (architecture, §II and §VI as above), Baker and Matthews [27] (printed as IJCV 2002) (inverse compositional LK; no registered id), Vogiatzis and Hernandez 2011 [28] (depth filter; no registered id), Rosten et al. 2010 [30] (FAST; no registered id), Strasdat et al. 2010 [17] (motion-only/structure-only/local BA; no registered id), Kümmerle et al. [25] (g2o, fast and established bundle-adjustment frameworks (paraphrase), §I-C).
 - Related direct methods cited: Comport et al. [8], Tykkälä et al. [9], Kerl et al. [10], Meilland and Comport [11] (RGB-D/stereo direct alignment, §I-B); DTAM [15]; Engel et al. [23].
 - Enables: other work cited by the paper itself: REMODE [29] (dense mapping with the same depth filter, §V), and the camera-IMU fusion of [33] (§VII-A). No other downstream claims are made by this paper.
 - Refutes / supersedes: none stated.
@@ -142,11 +144,11 @@ Primary source: this paper
 Criterion check: a clear novel method (semi-direct three-step motion estimation plus a Gaussian+uniform depth filter) with several technical contributions not described on any existing page. Concept-page route not applicable.
 Bullets:
 - Goal: sparse, feature-based-in-the-end monocular VO from photometric pose initialisation; inputs/outputs as in Setting.
-- Algorithm: the three motion-estimation steps with eqs. 7-9, 12, 13, 14 and the mapping thread; patch sizes $4\times4$ and $8\times8$; 5-level pyramid stopped at the third level; keyframe rule 12 % of average scene depth; 30x30 cell grid with FAST+Shi-Tomasi seeding.
+- Algorithm: the three motion-estimation steps with eqs. 7-9, 12, 13, 14 and the mapping thread; patch sizes $4\times4$ and $8\times8$; 5-level pyramid stopped at the third level; keyframe rule 12 % of average scene depth; 30x30 cell grid with FAST+Shi-Tomasi seeding. A fixed number of keyframes is kept; on inserting a keyframe, the keyframe farthest from the current camera position is removed (§VI). A cell is seeded only if it has no 2D-to-3D correspondence yet; the same grid is used to reproject the map before feature alignment (§VI).
 - Depth filter: mixture model equation above; the page must not claim a Beta posterior (not in this paper; refer to Vogiatzis and Hernandez).
 - Remarks: complexity numbers from Table I, II and Figs. 13-14 with platform attached; scale drift; the stated PTAM comparison conditions (modified PTAM of [2], dataset 84 m).
 - Relations (proposals only, not confirmed): see the Stated relations table; the lucas-kanade side requires an edit to that page's frontmatter, which belongs to a later `algo-page` run.
-- References: this paper; Baker and Matthews 2004; Vogiatzis and Hernandez 2011.
+- References: this paper; Baker and Matthews (IJCV, printed as 2002); Vogiatzis and Hernandez 2011.
 
 ## UPDATE: lucas-kanade
 Section: Remarks (or Affine and photometric generalisations)

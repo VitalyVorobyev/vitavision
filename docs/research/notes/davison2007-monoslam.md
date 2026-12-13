@@ -20,7 +20,7 @@ Equations (as printed, checked symbol by symbol on the rendered pages):
 
 - Eq. 1: x-hat = (x-hat_v, y-hat_1, y-hat_2, ...)^T stacked, P = block matrix with blocks P_xx, P_xy1, P_xy2, ...; P_y1x, P_y1y1, P_y1y2, ...; etc. (p. 4).
 - Eq. 2: camera state x_v = (r^W, q^WR, v^W, omega^R)^T: metric position in world frame W, orientation quaternion, velocity in W, angular velocity in the robot frame R carried by the camera; 13 parameters (p. 4).
-- Eq. 3: n = (V^W, Omega^R)^T = (a^W Delta t, alpha^W Delta t)^T, impulses of velocity and angular velocity from zero-mean Gaussian acceleration a^W and angular acceleration alpha^W (p. 6). (The page prints alpha^W as the angular-acceleration superscript in the second component of the right-hand side; the left side uses Omega^R. Printed as such.)
+- Eq. 3: n = (V^W, Omega^R)^T = (a^W Delta t, alpha^R Delta t)^T, impulses of velocity and angular velocity from zero-mean Gaussian acceleration a^W and angular acceleration alpha^W (p. 6). (The equation prints alpha^R Delta t in the second component; the prose above it names the angular acceleration alpha^W. Printed as such.) The covariance P_n of n is taken diagonal (uncorrelated noise in all linear and rotational components), although V^W and Omega^R could in principle be coupled (§3.4).
 - Eq. 4: f_v = (r_new^W, q_new^WR, v_new^W, omega_new^R) = (r^W + (v^W + V^W) Delta t; q^WR x q((omega^R + Omega^R) Delta t); v^W + V^W; omega^R + Omega^R), where q(.) is the quaternion defined by the angle-axis vector (omega^R + Omega^R) Delta t (p. 6).
 - Eq. 5: Q_v = (df_v/dn) P_n (df_v/dn)^T; the paper also states the Jacobian df_v/dx_v is needed and that these Jacobians are not presented (p. 6).
 - Eq. 6: h_L^R = R^RW (y_i^W - r^W), feature position relative to the camera (p. 6).
@@ -45,11 +45,12 @@ Equations (as printed, checked symbol by symbol on the rendered pages):
 2. Calibrated camera with a known radial distortion model (Eqs. 7-10, §3.5). Hard.
 3. A known initialization target (typically four features with known 3D positions, measured appearance, and zero uncertainty) in view at start-up, with the initial camera pose known to within a few degrees and centimeters (§3.3). Hard for start-up; it fixes metric scale. For HRP-2 a mixture of natural and artificial features at measured positions on a far wall replaced the target (§5.1).
 4. Smooth motion: the constant-velocity / constant-angular-velocity model with zero-mean Gaussian acceleration noise; the paper says the algorithm cannot cope with very sudden, jerky movement (§4). Soft up to the chosen P_n, then degrades.
-5. Each landmark lies on a locally planar surface; the normal is initially assumed parallel to the camera-to-feature vector at initialization (§3.2). Soft (the paper says it is a great deal better than assuming the patch appearance does not change at all).
+5. Each landmark lies on a locally planar surface; the normal is initially assumed parallel to the feature-to-camera vector at initialization (§3.2). Soft (the paper says it is a great deal better than assuming the patch appearance does not change at all).
 6. Probability distribution over all map parameters is a single multivariate Gaussian (§3.1); linearization via Jacobians (Eqs. 5, 11). Soft but unquantified in the paper.
 7. During the few frames of feature initialization, measurements inform only the depth coordinate and not the ray parameters (§3.6). Soft; stated to be a good approximation because depth uncertainty is much larger than direction uncertainty.
 8. Features are not re-templated: saved patches are never updated, because updated templates tend to drift gradually from their initial positions (§3.2). Hard design choice for repeatability.
 9. Monochrome images, wide-angle camera (fov near 100 degrees; about 90 degrees for HRP-2) with shutter/gain set to suppress motion blur (§3.2, §3.5, §4, §5.1).
+10. Feature-normal estimates are assumed only weakly correlated with camera and feature positions, so they are kept out of the main state in a separate two-parameter EKF per feature (§3.8). Soft simplifying approximation.
 
 # Failure regime
 
@@ -60,6 +61,7 @@ Equations (as printed, checked symbol by symbol on the rendered pages):
 - Mismatches: clutter-induced mismatches due to appearance similarity "can potentially lead to catastrophic failure"; the paper says they are extremely rare during periods of good tracking, owing to large templates and tiny search regions (typically 15-20 pixels across) (§3.7).
 - Very sudden, jerky motion (§4); fast motion handled only up to what P_n (10 m s^-2 linear, 6 rad s^-2 angular sd) and 30 Hz capture allow (§4; §7 suggests faster cameras as future work).
 - Normal estimation works only for large, well-textured patches; simple corner-like patches constrain the warp badly (§3.8).
+- Viewpoint change: a feature is only predicted measurable if the camera has not translated too far from the viewpoint where it was initialized, since correlation would be expected to fail; a full range of rotation can be handled (§3.7).
 - Scale of environment: demonstrated indoors in room-sized domains (§1.1); large environments are listed as future work needing a submapping strategy (§7).
 - Residual bias after loops: in the ground-truth experiment some coordinates (the 0.93 mean x at the second way-point) display consistent errors larger than the jitter level, which persist during loops although reducing by around 1 cm per loop (paraphrase, §6.1).
 
@@ -68,10 +70,10 @@ Equations (as printed, checked symbol by symbol on the rendered pages):
 - The EKF needs the Jacobians df_v/dx_v, df_v/dn (Eq. 5) and the projection Jacobians (Eq. 11); the paper states "Jacobian calculations are complicated but a tractable matter of" differentiation and does not give them (§3.4, §3.5).
 - Noise settings set the smoothness/agility trade-off: small P_n suits very smooth motion but cannot cope with sudden movement; large P_n copes with rapid acceleration but "a lot of good measurements must be" made at each time step to constrain estimates (§3.4).
 - Gate size: elliptical search window at 3 sigma of S_i (§3.5).
-- Depth hypotheses are uniform in depth over 0.5 m to 5 m; the paper (§3.6) reports that Sola et al. distribute Gaussians uniform in inverse depth, which "appears to be a more efficient use of multiple samples" (the line reads "a more efficient use of multiple samples"), and that Montiel et al. showed an inverse-depth reparametrization "permits even more straightforward and efficient" initialization within the standard EKF framework.
+- Depth hypotheses are uniform in depth over 0.5 m to 5 m; the paper (§3.6) reports that Sola et al. distribute Gaussians uniform in inverse depth, which "appears to be a more efficient use of multiple samples" (the line reads "a more efficient use of multiple samples"), and that Montiel et al. showed an inverse-depth reparametrization "permits even more straightforward and efficient" initialization within the standard EKF framework. Measurements of a partially initialized feature do not refine the camera estimate until the feature is fully initialized; the paper notes Sola et al.'s technique lets new features affect camera localization immediately (§3.6).
 - Features that have just crossed the 0.3 depth-ratio threshold "typically retain large depth" uncertainty (§3.6).
 - Quaternion update uses the angle-axis vector (omega^R + Omega^R) Delta t (Eq. 4); the paper does not discuss quaternion normalization or filter consistency (note's inference: nothing is stated either way, so no claim is made).
-- Radial model parameter K1 = 6 x 10^-6 for 320 x 240 capture, f k_u = f k_v = 195 pixels, (u0, v0) = (162, 125) (§3.5, text following Eq. 10); a wide-angle camera is used directly on the raw, undistorted-in-place images, with matching performed on raw images (§3.5).
+- Radial model parameter K1 = 6 x 10^-6 for 320 x 240 capture, f k_u = f k_v = 195 pixels, (u0, v0) = (162, 125) (§3.5, text following Eq. 10); feature matching is performed on the raw, distorted wide-angle images rather than undistorting them first (§3.5).
 - Preference for wide field of view over angular resolution: accuracy is significantly improved by trading per-pixel angular resolution for increased field of view (§3.5, citing [6]).
 
 # Applicability
@@ -106,7 +108,7 @@ Other reported constants: gyro (HRP-2) 3-axis at 200 Hz sampled at 30 Hz with pe
 | Structure from Motion with bundle adjustment (concept bundle-adjustment) | SFM systems are fundamentally offline and do not scale to consistent localization over arbitrarily long sequences in real time (paraphrase, §1) | none (Rule B: positioning against a method class, not a peer of a distinct page) | n/a | The paper does not cite Triggs et al.; do not add an edge from this paper alone. |
 | Nistér et al. [39] (no id) | a real-time system based on standard SFM frame-to-frame matching, with no ability to "rerecognize features after periods of neglect" (§2.1) | none (no page / id) | n/a | Paper-stated limitation of a competing real-time system. |
 | Sola et al. [46]; Montiel et al. [47]; Eade and Drummond [42] (no ids) | Sola: overlapping 3D Gaussians distributed "uniform in inverse" depth; Montiel: inverse-depth reparametrization "permits even more straightforward and efficient" initialization (§3.6) | none (no id; follow-up work noted by the paper) | n/a | Paper's own acknowledgement that the initialization idea (published first in [5]) was subsequently improved. |
-| Baker-Matthews inverse-compositional alignment [49], [50] (no id); lucas-kanade | a probabilistic inverse-compositional gradient-descent image alignment step, citing [49], [50] (paraphrase, §3.8) | none | n/a | Cites the inverse-compositional variant, not the Lucas-Kanade paper itself; no stated link to the lucas-kanade page. |
+| Molton et al. [49] and Baker-Matthews [50] inverse-compositional alignment (no ids); lucas-kanade | a probabilistic inverse-compositional gradient-descent image alignment step, citing [49], [50] (paraphrase, §3.8) | none | n/a | Cites the inverse-compositional variant, not the Lucas-Kanade paper itself; no stated link to the lucas-kanade page. |
 
 # Connections
 

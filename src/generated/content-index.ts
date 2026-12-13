@@ -645,6 +645,43 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     }
   },
   {
+    "slug": "dso",
+    "frontmatter": {
+      "title": "DSO (Direct Sparse Odometry)",
+      "summary": "Monocular visual odometry that jointly minimises a photometric error over poses, intrinsics, affine brightness parameters and per-point inverse depths in a sliding window of keyframes, with no keypoints and no geometry prior.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 18,
+      "access": "public",
+      "prerequisites": [
+        "bundle-adjustment",
+        "pose-estimation",
+        "image-pyramid",
+        "epipolar-geometry"
+      ],
+      "failureModes": [],
+      "tags": [
+        "classical",
+        "optimization",
+        "probabilistic",
+        "pose-estimation",
+        "real-time"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "engel2018-dso",
+        "references": [
+          "engel2014-lsd-slam",
+          "murartal2015-orb-slam",
+          "forster2014-svo"
+        ],
+        "notes": "Engel, Koltun and Cremers, IEEE TPAMI 2018 (locators refer to arXiv v2,\n7 Oct 2016). Photometric model Eqs. 2-3; residual Eqs. 4-7; energy\nEqs. 8-9; Gauss-Newton with First Estimate Jacobians Eqs. 10-14;\nSchur-complement marginalisation Eqs. 15-19; keyframe distance score\nEq. 20. Constants: 8-pixel pattern, N_f = 7, N_p = 2000, 32 x 32 blocks\nwith g_th = 7, T_kf = 1, at most 6 Gauss-Newton iterations. The paper\ngives no values for c (Eq. 7), the Huber threshold gamma, or the\nkeyframe weights w_f, w_ft, w_a.\n"
+      },
+      "date": "2026-12-13",
+      "year": 2018
+    }
+  },
+  {
     "slug": "epnp",
     "frontmatter": {
       "title": "EPnP: O(n) Perspective-n-Point",
@@ -704,6 +741,11 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       ],
       "failureModes": [],
       "relations": [
+        {
+          "type": "feeds_into",
+          "target": "ptam",
+          "confidence": "medium"
+        },
         {
           "type": "feeds_into",
           "target": "orb",
@@ -1629,6 +1671,14 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "access": "public",
       "prerequisites": [],
       "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "kinectfusion",
+          "confidence": "medium",
+          "caution": "KinectFusion tracks with a point-to-plane, projective-association ICP variant against the fused model, not Besl–McKay point-to-point."
+        }
+      ],
       "tags": [
         "classical",
         "optimization",
@@ -1723,6 +1773,39 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-09-15",
       "year": 2006
+    }
+  },
+  {
+    "slug": "kinectfusion",
+    "frontmatter": {
+      "title": "KinectFusion",
+      "summary": "Real-time dense tracking and mapping of room-sized scenes from a handheld depth camera: each frame is aligned by a coarse-to-fine point-to-plane ICP against a surface raycast from a fused truncated signed distance volume, then fused into that volume by a weighted running average.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 14,
+      "access": "public",
+      "prerequisites": [
+        "icp-registration",
+        "pose-estimation"
+      ],
+      "failureModes": [],
+      "tags": [
+        "classical",
+        "optimization",
+        "real-time",
+        "multi-scale"
+      ],
+      "domain": "depth",
+      "sources": {
+        "primary": "newcombe2011-kinectfusion",
+        "references": [
+          "besl1992-icp",
+          "klein2007-ptam"
+        ],
+        "notes": "Newcombe et al., ISMAR 2011. Four components (Sec. 3, Fig. 3); surface\nmeasurement Eqs. 2-4; TSDF fusion Eqs. 5-13; raycast Eqs. 14-15; ICP\ntracking Eqs. 16-26 (Sec. 3.5); limits Sec. 4.3 and Sec. 6.\n"
+      },
+      "date": "2026-12-13",
+      "year": 2011
     }
   },
   {
@@ -2024,6 +2107,55 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     }
   },
   {
+    "slug": "lsd-slam",
+    "frontmatter": {
+      "title": "LSD-SLAM",
+      "summary": "Direct (feature-less) monocular SLAM that tracks each frame against a keyframe's semi-dense inverse depth map with a depth-variance-normalised photometric error, and keeps a global pose graph of keyframes joined by scale-aware sim(3) edges.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 12,
+      "access": "public",
+      "prerequisites": [
+        "image-pyramid",
+        "pose-estimation",
+        "optical-flow"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "dso",
+          "confidence": "low",
+          "caution": "DSO borrows LSD-SLAM's epipolar candidate tracking; its sparse, prior-free joint optimisation is a different formulation."
+        },
+        {
+          "type": "compared_with",
+          "target": "orb-slam",
+          "confidence": "high"
+        }
+      ],
+      "tags": [
+        "classical",
+        "optimization",
+        "graph-based",
+        "probabilistic",
+        "pose-estimation",
+        "real-time"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "engel2014-lsd-slam",
+        "references": [
+          "klein2007-ptam",
+          "murartal2015-orb-slam"
+        ],
+        "notes": "Engel, Schöps and Cremers, ECCV 2014. Three components (Fig. 3):\ntracking, depth map estimation, map optimization. Equations: se(3)\nGauss-Newton with left-multiplied increment and IRLS (Eq. 5-9);\nvariance-normalised photometric residual (Eq. 12-14) with Huber norm\n(Eq. 15); keyframe selection (Eq. 16); sim(3) alignment with depth\nresidual (Eq. 17-19); reciprocal tracking check (Eq. 20); pose-graph\nenergy (Eq. 21). Constants: coarsest pyramid level 20 x 15 pixels,\nten closest keyframes plus one appearance-based candidate, depth maps\nscaled to mean inverse depth 1, Fig. 9 ATE benchmark.\n"
+      },
+      "date": "2026-12-13",
+      "year": 2014
+    }
+  },
+  {
     "slug": "lucas-kanade",
     "frontmatter": {
       "title": "Lucas-Kanade Image Registration",
@@ -2039,6 +2171,17 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       ],
       "failureModes": [],
       "relations": [
+        {
+          "type": "feeds_into",
+          "target": "vins-mono",
+          "confidence": "medium"
+        },
+        {
+          "type": "feeds_into",
+          "target": "svo",
+          "confidence": "medium",
+          "caution": "SVO uses inverse-compositional alignment, citing it through Baker and Matthews."
+        },
         {
           "type": "feeds_into",
           "target": "shi-tomasi-corner-detector",
@@ -2130,6 +2273,93 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     }
   },
   {
+    "slug": "monoslam",
+    "frontmatter": {
+      "title": "MonoSLAM",
+      "summary": "Real-time single-camera SLAM as a full-covariance extended Kalman filter: one Gaussian over the camera state and a sparse map of 3D patch landmarks, a constant-velocity motion prior, active gated patch search, and ray-with-depth-hypotheses initialization of new features.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 18,
+      "access": "public",
+      "prerequisites": [
+        "pinhole-camera-model",
+        "camera-distortion-models",
+        "pose-estimation",
+        "feature-matching"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "ptam",
+          "confidence": "medium",
+          "caution": "PTAM's numeric comparison used a SceneLib EKF-SLAM with JCBB on one synthetic exploration sequence, not MonoSLAM itself."
+        }
+      ],
+      "tags": [
+        "classical",
+        "probabilistic",
+        "real-time",
+        "pose-estimation"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "davison2007-monoslam",
+        "references": [
+          "shi-tomasi1994-features",
+          "klein2007-ptam"
+        ],
+        "notes": "Davison, Reid, Molton and Stasse, IEEE TPAMI 29(6), 2007. State and\ncovariance (Sec. 3.1, Eqs. 1-2); motion model (Sec. 3.4, Eqs. 3-5);\nmeasurement model and innovation covariance (Sec. 3.5, Eqs. 6-11);\nfeature initialization (Sec. 3.6); map management (Sec. 3.7); patch\nnormal estimation (Sec. 3.8, Eq. 12); experiments (Sec. 4-6); limits\n(Sec. 3.1, 3.5-3.8, 4, 7).\n"
+      },
+      "date": "2026-12-13",
+      "year": 2007
+    }
+  },
+  {
+    "slug": "msckf",
+    "frontmatter": {
+      "title": "MSCKF (Multi-State Constraint Kalman Filter)",
+      "summary": "Extended Kalman filter for vision-aided inertial navigation that keeps a sliding window of camera poses, never the 3D feature positions, and turns each lost feature track into a state-only constraint by projecting its residual onto the left nullspace of the feature Jacobian.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 14,
+      "access": "public",
+      "prerequisites": [
+        "pose-estimation",
+        "pinhole-camera-model",
+        "epipolar-geometry",
+        "bundle-adjustment",
+        "svd-null-space"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "alternative_formulation_of",
+          "target": "vins-mono",
+          "confidence": "medium",
+          "caution": "VINS-Mono's paper positions filter-based and optimisation-based tightly coupled VIO as alternatives; it reports no head-to-head comparison with MSCKF."
+        }
+      ],
+      "tags": [
+        "classical",
+        "probabilistic",
+        "pose-estimation",
+        "real-time"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "mourikis2007-msckf",
+        "references": [
+          "triggs2000-bundle-adjustment",
+          "lowe2004-sift"
+        ],
+        "notes": "Mourikis and Roumeliotis, ICRA 2007. State and error state (Eq. 1-5),\nIMU propagation (Eq. 6-13), state augmentation (Eq. 14-16),\nmeasurement model and nullspace projection (Eq. 18-24), stacked\nupdate with QR reduction (Eq. 25-31), feature intersection with\ninverse depth (Eq. 32-38). Experiment (Sec. IV): 3.2 km, N_max = 30.\n"
+      },
+      "date": "2026-12-13",
+      "year": 2007
+    }
+  },
+  {
     "slug": "fundamental-matrix-eight-point",
     "frontmatter": {
       "title": "Normalised Eight-Point Algorithm",
@@ -2200,6 +2430,144 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     }
   },
   {
+    "slug": "orb-slam",
+    "frontmatter": {
+      "title": "ORB-SLAM",
+      "summary": "Monocular feature-based SLAM that uses one feature, ORB, for tracking, mapping, relocalization and loop closing: three parallel threads, a covisibility graph that keeps work local, automatic homography-or-fundamental initialization, and Sim(3) pose-graph loop closing over a sparse Essential Graph.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 18,
+      "access": "public",
+      "prerequisites": [
+        "orb",
+        "bundle-adjustment",
+        "pose-estimation",
+        "epipolar-geometry",
+        "homography",
+        "feature-matching",
+        "ransac"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "extended_by",
+          "target": "orb-slam2",
+          "confidence": "high"
+        },
+        {
+          "type": "compared_with",
+          "target": "dso",
+          "confidence": "medium",
+          "caution": "DSO is visual odometry; its comparison disabled ORB-SLAM's explicit loop closure and relocalisation, keeping local and global BA."
+        }
+      ],
+      "tags": [
+        "classical",
+        "optimization",
+        "pose-estimation",
+        "real-time"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "murartal2015-orb-slam",
+        "references": [
+          "klein2007-ptam",
+          "engel2014-lsd-slam",
+          "rublee2011-orb",
+          "triggs2000-bundle-adjustment",
+          "engel2018-dso"
+        ],
+        "notes": "Mur-Artal, Montiel and Tardos, IEEE T-RO 2015. Feature choice and\ngraphs (Sec. III), automatic initialization (Sec. IV, Eq. 1-4),\ntracking (Sec. V), local mapping (Sec. VI), loop closing (Sec. VII),\nexperiments (Sec. VIII, Tables I-VI), discussion (Sec. IX), and the\noptimization appendix (Eq. 5-11).\n"
+      },
+      "date": "2026-12-13",
+      "year": 2015
+    }
+  },
+  {
+    "slug": "orb-slam2",
+    "frontmatter": {
+      "title": "ORB-SLAM2",
+      "summary": "Feature-based visual SLAM for monocular, rectified-stereo and RGB-D cameras: stereo and depth input are reduced to close, far and monocular ORB keypoints, tracked, mapped and loop-closed with motion-only, local and full bundle adjustment on a CPU.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 8,
+      "access": "public",
+      "prerequisites": [
+        "orb",
+        "bundle-adjustment",
+        "stereo-rectification",
+        "pose-estimation"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "generalized_by",
+          "target": "orb-slam3",
+          "confidence": "medium",
+          "caution": "Same pipeline plus IMU, fisheye and multi-map; per-sequence EuRoC stereo results vs ORB-SLAM2 are mixed."
+        }
+      ],
+      "tags": [
+        "classical",
+        "optimization",
+        "stereo",
+        "real-time"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "murartal2017-orb-slam2",
+        "references": [
+          "murartal2015-orb-slam",
+          "rublee2011-orb"
+        ],
+        "notes": "Mur-Artal and Tardos, IEEE T-RO 2017. Keypoint kinds and the virtual\nright coordinate (Sec. III-A, Eq. 1); bundle adjustment variants\n(Sec. III-C, Eqs. 2-4); keyframe insertion tau_t = 100, tau_c = 70\n(Sec. III-E); full BA after loop closing (Sec. III-D); localization\nmode (Sec. III-F); experiments on KITTI, EuRoC and TUM RGB-D\n(Sec. IV, Tables I-IV).\n"
+      },
+      "date": "2026-12-13",
+      "year": 2017
+    }
+  },
+  {
+    "slug": "orb-slam3",
+    "frontmatter": {
+      "title": "ORB-SLAM3",
+      "summary": "Feature-based visual, visual-inertial and multi-map SLAM for pin-hole and fisheye cameras: adds a MAP-based IMU initialisation, a higher-recall place recognition and the Atlas of disconnected maps merged by welding bundle adjustment to the ORB-SLAM2 pipeline.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 18,
+      "access": "public",
+      "prerequisites": [
+        "orb-slam",
+        "orb-slam2",
+        "bundle-adjustment",
+        "pose-estimation",
+        "feature-matching",
+        "orb",
+        "kannala-brandt-model",
+        "pinhole-camera-model"
+      ],
+      "failureModes": [],
+      "tags": [
+        "classical",
+        "optimization",
+        "graph-based",
+        "real-time"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "campos2021-orb-slam3",
+        "references": [
+          "murartal2015-orb-slam",
+          "murartal2017-orb-slam2",
+          "kannala2006-generic",
+          "qin2018-vins-mono"
+        ],
+        "notes": "Campos, Elvira, Gomez Rodriguez, Montiel and Tardos, IEEE T-RO 2021.\nVisual-inertial state and residuals (Sec. V-A, Eqs. 1-4); MAP IMU\ninitialisation (Sec. V-B, Eqs. 5-10); tracking loss (Sec. V-D);\nplace recognition and map merging (Sec. VI-A to VI-D); camera\nabstraction (Sec. IV); experiments on EuRoC and TUM-VI (Sec. VII,\nTables II-VII).\n"
+      },
+      "date": "2026-12-13",
+      "year": 2021
+    }
+  },
+  {
     "slug": "orb",
     "frontmatter": {
       "title": "ORB: Oriented FAST and Rotated BRIEF",
@@ -2216,6 +2584,13 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         "image-pyramid"
       ],
       "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "orb-slam",
+          "confidence": "high"
+        }
+      ],
       "tags": [
         "local-descriptors",
         "binary-descriptor"
@@ -2393,6 +2768,61 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-07-19",
       "year": 1999
+    }
+  },
+  {
+    "slug": "ptam",
+    "frontmatter": {
+      "title": "PTAM (Parallel Tracking and Mapping)",
+      "summary": "Monocular keyframe SLAM for small, mostly static workspaces: a frame-rate tracker and a separately scheduled mapper run in two threads, the mapper refining a map of thousands of patch features by Tukey-robust bundle adjustment on keyframes, initialised from a five-point stereo pair.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 10,
+      "access": "public",
+      "prerequisites": [
+        "bundle-adjustment",
+        "pose-estimation",
+        "feature-matching",
+        "epipolar-geometry",
+        "pinhole-camera-model",
+        "camera-distortion-models",
+        "image-pyramid",
+        "ransac"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "svo",
+          "confidence": "medium",
+          "caution": "SVO adopts PTAM's parallel tracking and mapping threads; its experiments compare against the MAV-modified PTAM of Weiss et al."
+        },
+        {
+          "type": "generalized_by",
+          "target": "orb-slam",
+          "confidence": "medium",
+          "caution": "Adds loop closing, invariant relocalisation and automatic initialisation; PTAM is slightly more accurate on 3 of 16 TUM sequences (ORB-SLAM Table III)."
+        }
+      ],
+      "tags": [
+        "classical",
+        "optimization",
+        "pose-estimation",
+        "real-time"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "klein2007-ptam",
+        "references": [
+          "rosten2006-fast",
+          "shi-tomasi1994-features",
+          "fischler1981-ransac",
+          "davison2007-monoslam"
+        ],
+        "notes": "Klein and Murray, ISMAR 2007. Camera model and pose update (Sec. 5.2,\nEq. 1-6); patch warp and pyramid level (Sec. 5.3, Eq. 7); robust\ntracking objective (Sec. 5.4, Eq. 8-9); initialisation, keyframe\ninsertion, new points (Sec. 6.1-6.2); global and local bundle\nadjustment (Sec. 6.3, Eq. 10-11); timings (Sec. 7, Tables 1-2);\nfailure modes (Sec. 8).\n"
+      },
+      "date": "2026-12-13",
+      "year": 2007
     }
   },
   {
@@ -2816,6 +3246,42 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     }
   },
   {
+    "slug": "svo",
+    "frontmatter": {
+      "title": "SVO (Semi-Direct Visual Odometry)",
+      "summary": "Monocular visual odometry that estimates frame-to-frame pose by sparse photometric alignment of small patches, refines each feature position by patch alignment against a keyframe, then minimises reprojection error; a mapping thread keeps a depth filter per candidate point whose measurement model is a Gaussian plus uniform mixture.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 12,
+      "access": "public",
+      "prerequisites": [
+        "lucas-kanade",
+        "bundle-adjustment",
+        "pose-estimation",
+        "epipolar-geometry",
+        "homography",
+        "image-pyramid",
+        "pinhole-camera-model"
+      ],
+      "failureModes": [],
+      "tags": [
+        "classical",
+        "optimization",
+        "pose-estimation",
+        "real-time"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "forster2014-svo",
+        "references": [
+          "klein2007-ptam"
+        ]
+      },
+      "date": "2026-12-13",
+      "year": 2014
+    }
+  },
+  {
     "slug": "shu-topological-grid",
     "frontmatter": {
       "title": "Topological Grid Finding",
@@ -2979,6 +3445,55 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-05-03",
       "year": 2013
+    }
+  },
+  {
+    "slug": "vins-mono",
+    "frontmatter": {
+      "title": "VINS-Mono",
+      "summary": "Monocular visual-inertial state estimator: KLT tracking and IMU pre-integration feed a vision-only SfM plus visual-inertial alignment initialiser, a tightly coupled sliding-window optimisation with marginalisation, tightly coupled relocalisation, and a 4-DOF pose graph.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 21,
+      "access": "public",
+      "prerequisites": [
+        "bundle-adjustment",
+        "pose-estimation",
+        "epipolar-geometry",
+        "ransac",
+        "lucas-kanade"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "orb-slam3",
+          "confidence": "high"
+        }
+      ],
+      "tags": [
+        "classical",
+        "optimization",
+        "pose-estimation",
+        "real-time"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "qin2018-vins-mono",
+        "references": [
+          "lucas1981-lucas-kanade",
+          "shi-tomasi1994-features",
+          "nister2004-five-point",
+          "lepetit2009-epnp",
+          "triggs2000-bundle-adjustment",
+          "calonder2010-brief",
+          "mourikis2007-msckf",
+          "campos2021-orb-slam3"
+        ],
+        "notes": "Qin, Li and Shen, IEEE T-RO 2018; section and equation numbers follow\nthe arXiv v1 text (1708.03852). Measurement preprocessing (Sec. IV,\nEqs. 1-13); initialisation (Sec. V, Eqs. 14-20, Algorithm 1);\nsliding-window cost (Sec. VI, Eqs. 21-25); relocalisation (Sec. VII,\nEq. 26); 4-DOF pose graph (Sec. VIII, Eqs. 27-29); experiments\n(Sec. IX, Table I).\n"
+      },
+      "date": "2026-12-13",
+      "year": 2018
     }
   },
   {
@@ -4544,7 +5059,7 @@ export const modelPages: ModelIndexEntry[] = [
       "tags": [
         "deep-learning"
       ],
-      "domain": "representation-learning",
+      "domain": "robot-guidance",
       "arch_family": "diffusion",
       "params": "CNN denoiser 256M (most simulation tasks), 67M (real-world tasks); transformer denoiser 9M (robomimic, Push-T, Block Push), 80M (Kitchen, real Push-T)",
       "sources": {
@@ -4877,6 +5392,52 @@ export const modelPages: ModelIndexEntry[] = [
         }
       ],
       "date": "2026-09-23",
+      "year": 2021
+    }
+  },
+  {
+    "slug": "droid-slam",
+    "frontmatter": {
+      "title": "DROID-SLAM",
+      "summary": "Deep visual SLAM for monocular, stereo and RGB-D video: a RAFT-style recurrent update operator whose state is camera poses and per-pixel inverse depth, with a differentiable dense bundle adjustment layer that turns predicted flow revisions into Gauss-Newton pose and depth updates.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 10,
+      "access": "public",
+      "prerequisites": [
+        "bundle-adjustment",
+        "optical-flow",
+        "pose-estimation",
+        "convolutional-neural-network",
+        "pinhole-camera-model"
+      ],
+      "failureModes": [],
+      "tags": [
+        "deep-learning",
+        "optimization",
+        "pose-estimation",
+        "optical-flow"
+      ],
+      "domain": "geometry",
+      "arch_family": "hybrid",
+      "sources": {
+        "primary": "teed2021-droid-slam",
+        "references": [
+          "teed2020-raft",
+          "campos2021-orb-slam3"
+        ],
+        "notes": "§3.1 feature network (6 residual blocks, 3 downsampling layers, 1/8\nresolution), context network, correlation volume (Eq. 1) in a 4-level\npyramid with radius-r lookup. §3.2 correspondence field (Eq. 3), ConvGRU\nupdate giving revision flow, confidence and damping, DBA cost (Eq. 4),\nSchur-complement solve (Eq. 5), retraction (Eq. 2). §3.3 training: 7-frame\nclips, 8-96 px adjacent-frame flow, gamma=0.9, gauge fixing. §3.4 system:\ninitialization, frontend, backend, stereo, RGB-D. §4 Tables 1-4, Fig. 4\ntable, timing and memory; App. A Table 5; App. B ablations; App. C\nJacobians.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/princeton-vl/DROID-SLAM",
+          "commit": "2dfd39f0dcad44012ca7bbb8aa70b55edbfa9c99",
+          "framework": "pytorch",
+          "license": "BSD-3-Clause"
+        }
+      ],
+      "date": "2026-12-13",
       "year": 2021
     }
   },
@@ -6582,7 +7143,7 @@ export const modelPages: ModelIndexEntry[] = [
       "tags": [
         "deep-learning"
       ],
-      "domain": "representation-learning",
+      "domain": "robot-guidance",
       "arch_family": "hybrid",
       "params": "27M (Octo-Small); 93M (Octo-Base)",
       "sources": {
@@ -6638,7 +7199,7 @@ export const modelPages: ModelIndexEntry[] = [
       "tags": [
         "deep-learning"
       ],
-      "domain": "representation-learning",
+      "domain": "robot-guidance",
       "arch_family": "hybrid",
       "params": "7B (Llama 2 backbone) with a 600M-parameter visual encoder",
       "sources": {
@@ -6745,7 +7306,7 @@ export const modelPages: ModelIndexEntry[] = [
       "tags": [
         "deep-learning"
       ],
-      "domain": "representation-learning",
+      "domain": "robot-guidance",
       "noPublicImpl": true,
       "arch_family": "hybrid",
       "params": "12B / 84B / 562B",
@@ -7020,6 +7581,11 @@ export const modelPages: ModelIndexEntry[] = [
       ],
       "failureModes": [],
       "relations": [
+        {
+          "type": "feeds_into",
+          "target": "droid-slam",
+          "confidence": "high"
+        },
         {
           "type": "learned_alternative_of",
           "target": "horn-schunck",
@@ -7368,7 +7934,7 @@ export const modelPages: ModelIndexEntry[] = [
       "tags": [
         "deep-learning"
       ],
-      "domain": "representation-learning",
+      "domain": "robot-guidance",
       "arch_family": "hybrid",
       "params": "35M",
       "sources": {
@@ -7417,7 +7983,7 @@ export const modelPages: ModelIndexEntry[] = [
       "tags": [
         "deep-learning"
       ],
-      "domain": "representation-learning",
+      "domain": "robot-guidance",
       "noPublicImpl": true,
       "arch_family": "hybrid",
       "params": "5B / 55B (PaLI-X); 12B (PaLM-E); 3B (PaLI, Language-Table variant)",
@@ -8484,7 +9050,7 @@ export const modelPages: ModelIndexEntry[] = [
       "tags": [
         "deep-learning"
       ],
-      "domain": "representation-learning",
+      "domain": "robot-guidance",
       "arch_family": "hybrid",
       "params": "3.3B total (PaliGemma 3B + about 300M action expert)",
       "sources": {
@@ -8563,12 +9129,12 @@ export const conceptPages: ConceptIndexEntry[] = [
       ],
       "domain": "calibration",
       "sources": {
-        "primary": "zhang2000-flexible",
+        "primary": "triggs2000-bundle-adjustment",
         "references": [
+          "zhang2000-flexible",
           "tsai1987-versatile",
           "weng1992-camera",
-          "schonberger2016-colmap",
-          "triggs2000-bundle-adjustment"
+          "schonberger2016-colmap"
         ]
       },
       "date": "2026-05-16",

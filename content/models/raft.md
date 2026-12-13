@@ -17,6 +17,9 @@ implementations:
     framework: pytorch
     license: BSD-3-Clause
 relations:
+  - type: feeds_into
+    target: droid-slam
+    confidence: high
   - type: learned_alternative_of
     target: horn-schunck
     confidence: medium

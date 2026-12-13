@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "33ba8ad19afcd4ba37cca0a1847593117eb7f6174163ee13534e4597799e26bc",
+  "pageHash": "dce503b5186c764379d8b9884f012e13ed1bac5736c4c16c41ef2dda4df05f34",
   "sources": [
     {
       "id": "rosten2006-fast",
@@ -395,5 +395,5 @@
   ],
   "findings": [],
   "omissions": [],
-  "runNote": "batch 4, after two fix rounds"
+  "runNote": "batch 4, after two fix rounds; 2026-12-13 hash refreshed without re-verification: feeds_into ptam (medium) added to the frontmatter as the PTAM page verifier advised; body unchanged"
 }

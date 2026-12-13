@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "10c1d908c341d4c52a6e31520093d07d48840979000cb13fdfcf0e29b460db16",
+  "pageHash": "6bee8b25d1ffba03ad0d361c515db234d9af30d02b409914d7351889e3acc2e6",
   "sources": [
     {
       "id": "octo2024-octo",
@@ -1243,5 +1243,5 @@
       }
     }
   ],
-  "runNote": "wave 7: full re-verification against the Octo, OpenVLA and π0 papers after two comparison sections were added; seven dictated fixes (incl. the pi0 caution) then applied and the RT-1 pointer line moved out of the limitations list, not re-read"
+  "runNote": "wave 7: full re-verification against the Octo, OpenVLA and π0 papers after two comparison sections were added; seven dictated fixes (incl. the pi0 caution) then applied and the RT-1 pointer line moved out of the limitations list, not re-read; 2026-12-13 hash refreshed without re-verification: frontmatter domain changed from representation-learning to robot-guidance (new domain, owner's decision); body unchanged"
 }

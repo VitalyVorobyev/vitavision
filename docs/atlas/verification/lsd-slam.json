@@ -1,0 +1,589 @@
+{
+  "slug": "lsd-slam",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "1200ae25e3984bea50be11e7b5f6cedf6c3253f098f12f77d86921a685b3d061",
+  "sources": [
+    {
+      "id": "engel2014-lsd-slam",
+      "cacheFile": "docs/papers/.cache/engel2014-lsd-slam.txt",
+      "cacheHash": "ce418dfedd8f8a99ad7c6b5183932342b41589df14fba0f385f77bca91129d47"
+    },
+    {
+      "id": "engel2014-lsd-slam",
+      "cacheFile": "docs/papers/.cache/engel2014-lsd-slam.pdf",
+      "cacheHash": "9d39989b15d1847d51432e90ba02cf5c7ae2b04da478214cf3fa050d2c39c64a"
+    },
+    {
+      "id": "klein2007-ptam",
+      "cacheFile": "docs/papers/.cache/klein2007-ptam.txt",
+      "cacheHash": "d6a8f6abf452b712108414a98ccfbedf87d182b1c1894970eeb105a12bddb6e9"
+    },
+    {
+      "id": "klein2007-ptam",
+      "cacheFile": "docs/papers/.cache/klein2007-ptam.pdf",
+      "cacheHash": "aeb4e421192c47336ef837f18b25c515578c34c5adf23faaad68c06f6d4de40d"
+    },
+    {
+      "id": "murartal2015-orb-slam",
+      "cacheFile": "docs/papers/.cache/murartal2015-orb-slam.txt",
+      "cacheHash": "9924ec726dfe6d3f4205ef698c00583718c160fe9047c902d5c229abb33b57e9"
+    },
+    {
+      "id": "murartal2015-orb-slam",
+      "cacheFile": "docs/papers/.cache/murartal2015-orb-slam.html",
+      "cacheHash": "7c918af075100ed7e07b3f19c7a17400ad05c6b5848ab49dd4bdb73c1bc271f4"
+    },
+    {
+      "id": "murartal2015-orb-slam",
+      "cacheFile": "docs/papers/.cache/murartal2015-orb-slam.pdf",
+      "cacheHash": "442bcef21b04c007628c452e21b3122296e76fee727b1fc766e7d2b666ec3634"
+    },
+    {
+      "id": "engel2018-dso",
+      "cacheFile": "docs/papers/.cache/engel2018-dso.txt",
+      "cacheHash": "fdca89f42b524aaf2db749747e6ef021d198c198dc1f74365be6e35af651f778"
+    },
+    {
+      "id": "engel2018-dso",
+      "cacheFile": "docs/papers/.cache/engel2018-dso.html",
+      "cacheHash": "29ede85cff42dd4eb3595d4fc0a90ad133f4776faa2eb0ee2ef2961bc68c0f4a"
+    },
+    {
+      "id": "engel2018-dso",
+      "cacheFile": "docs/papers/.cache/engel2018-dso.pdf",
+      "cacheHash": "cd85260a38b0b5d0e82c85c37c3540c498a953e39a501d9af5192a35b8284223"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 53,
+    "derived": 4,
+    "mismatch": 2,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Direct (feature-less) monocular SLAM that tracks each frame against a keyframe's semi-dense inverse depth map with a depth-variance-normalised photometric error, and keeps a global pose graph of keyframes joined by scale-aware sim(3) edges.",
+      "sourceQuote": "the 3D environment is reconstructed in real-time as pose-graph of keyframes with associated semi-dense depth maps",
+      "sourceLocator": "Abstract; §3.2-3.3",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "sources.notes: three components (Fig. 3); Eq. 5-9 se(3) Gauss-Newton with left-multiplied increment and IRLS; Eq. 12-14 residual; Eq. 15 Huber; Eq. 16 keyframe selection; Eq. 17-19 sim(3) alignment; Eq. 20 reciprocal check; Eq. 21 pose graph; coarsest level 20 x 15; ten closest keyframes plus one appearance candidate; mean inverse depth 1; Fig. 9 ATE benchmark.",
+      "sourceQuote": "Fig. 3: Overview over the complete LSD-SLAM algorithm.",
+      "sourceLocator": "Fig. 3; Eq. 5-21; §3.5; Fig. 9",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "The map is a pose graph whose vertices are keyframes, each carrying a semi-dense inverse depth map with a per-pixel variance, and whose edges are similarity transforms sim(3) between keyframes.",
+      "sourceQuote": "The map is represented as a pose graph of keyframes",
+      "sourceLocator": "§3.2 Map Representation",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Images I: Omega -> R, inverse depth maps D: Omega -> R+, variance maps V: Omega -> R+, d = z^-1.",
+      "sourceQuote": "the paper we use d to denote the inverse of the depth z of a point",
+      "sourceLocator": "§2 Notation",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Pixel coordinates are normalised: the intrinsic calibration is folded into the image, so (p_x, p_y, 1) is a viewing ray in the camera frame.",
+      "sourceQuote": "pixel coordinates, i.e., they include the intrinsic camera calibration",
+      "sourceLocator": "§2 Notation; Eq. 3",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "G = [R t; 0 1], S = [sR t; 0 1] with s in R+; xi in se(3) has 6 parameters and xi in sim(3) has 7.",
+      "sourceQuote": "freedom, that is ξ ∈ R7",
+      "sourceLocator": "§2.1 Eq. 1, 4",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "xi_ji maps points expressed in camera frame i to camera frame j; concatenation xi_ki = xi_kj o xi_ji via exp and log.",
+      "sourceQuote": "The transformation moving a point from frame i to frame j is written as ξ ji",
+      "sourceLocator": "§2.1 Eq. 2",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "omega(p,d,xi) = (x'/z', y'/z', 1/z')^T with (x',y',z',1)^T = exp_se(3)(xi)(p_x/d, p_y/d, 1/d, 1)^T; the sim(3) warp omega_s is defined analogously.",
+      "sourceQuote": "a projective warp function ωs can be defined analogously to the se(3)",
+      "sourceLocator": "§2.1 Eq. 3 (PDF p. 4)",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "The system has three components: tracking, depth map estimation, map optimization.",
+      "sourceQuote": "The algorithm consists of three major components",
+      "sourceLocator": "§3.1",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Each new frame is aligned to the current keyframe over se(3). A new frame has no depth map, so its scale is undefined and se(3) suffices.",
+      "sourceQuote": "the scale of the new image is not defined, and the",
+      "sourceLocator": "§3.3",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Tracked frames either refine the current keyframe's depth map or, when the camera has moved too far, give rise to a new keyframe.",
+      "sourceQuote": "uses tracked frames to either refine",
+      "sourceLocator": "§3.1",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "A keyframe that stops being the tracking reference is added to the map; its sim(3) constraints to other keyframes are estimated and the pose graph is optimised in the background.",
+      "sourceQuote": "Once a keyframe is replaced as tracking reference",
+      "sourceLocator": "§3.1; §3.6",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "r_p = I_i(p) - I_j(omega(p, D_i(p), xi_ji)); sigma^2_rp = 2 sigma_I^2 + (dr_p/dD_i(p))^2 V_i(p); E_p = sum over Omega_Di of ||r_p^2/sigma^2_rp||_delta.",
+      "sourceQuote": "computed by minimizing the variance-normalized",
+      "sourceLocator": "§3.3 Eq. 12-14 (PDF p. 7)",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Huber norm ||r^2||_delta = r^2/(2 delta) if |r| <= delta, |r| - delta/2 otherwise, applied to the normalised residual.",
+      "sourceQuote": "applied to the normalized residual",
+      "sourceLocator": "§3.3 Eq. 15 (PDF p. 8)",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "The weighting matters because monocular inverse-depth noise varies strongly between pixels, depending on how long they were visible, whereas for RGB-D it is roughly constant.",
+      "sourceQuote": "depending on how long they were visible",
+      "sourceLocator": "§3.3",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Iteratively re-weighted Gauss-Newton: delta_xi = -(J^T W J)^-1 J^T W r, J w.r.t. left-multiplied increment, xi^(n+1) = delta_xi^(n) o xi^(n).",
+      "sourceQuote": "We use a left-compositional formulation",
+      "sourceLocator": "§2.2 Eq. 6, 7, 9",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "(J^T W J)^-1 from the last iteration is the covariance estimate of the pose, a lower bound because residuals are highly correlated; the covariance depends on left vs right multiplication; left multiplication is used.",
+      "sourceQuote": "In practice, the residuals are highly correlated",
+      "sourceLocator": "§2.2 Eq. 10 and following",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Pixels refine the keyframe's depth map by filtering over many pixelwise small-baseline stereo comparisons, interleaved with spatial regularisation, as in the preceding semi-dense visual odometry method of the same group.",
+      "sourceQuote": "regularization as originally proposed in [9]",
+      "sourceLocator": "§3.1; ref. [9] Engel, Sturm, Cremers ICCV 2013",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "A new keyframe is created when dist(xi_ji) = xi_ji^T W xi_ji (W diagonal) exceeds a threshold.",
+      "sourceQuote": "where W is a diagonal matrix containing the weights",
+      "sourceLocator": "§3.4 Eq. 16",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "The new keyframe's depth map is initialised by projecting the points of the previous keyframe into it, regularising, and rescaling to mean inverse depth 1; this scaling factor is incorporated directly into the sim(3) pose.",
+      "sourceQuote": "this scaling factor is directly incorporated into the sim(3) camera pose",
+      "sourceLocator": "§3.4 Depth Map Creation",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Without normalisation the Huber threshold delta and threshold-based outlier rejection would be ill-defined, and the keyframe-distance threshold is relative to the current scene scale.",
+      "sourceQuote": "This threshold is therefore relative to the current scale of the scene",
+      "sourceLocator": "§3.4; §3.5",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Depth is defined only for image regions in the vicinity of sufficiently large intensity gradient (semi-dense).",
+      "sourceQuote": "in the vicinity of sufficiently large intensity gradient, hence semi-dense",
+      "sourceLocator": "§3.2",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Constraints are estimated between a keyframe and close-by keyframes (the ten closest, plus one appearance-based loop-closure candidate) by direct sim(3) alignment.",
+      "sourceQuote": "ten keyframes, as well as a suitable candidate proposed by an appearance-based",
+      "sourceLocator": "§3.5 Constraint Search",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "sim(3) alignment error E = sum ||r_p^2/sigma^2_rp + r_d^2/sigma^2_rd||_delta, r_d = [p']_3 - D_j([p']_1,2), sigma^2_rd = V_j(.)(dr_d/dD_j)^2 + V_i(p)(dr_d/dD_i)^2, p' = omega_s(p, D_i(p), xi_ji).",
+      "sourceQuote": "In addition to the photometric residual rp , we incorporate a depth residual rd which",
+      "sourceLocator": "§3.5 Eq. 17-19",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "The Huber weighting acts on the sum, since if one residual is an outlier the other typically is as well; photometric error alone does not constrain scale.",
+      "sourceQuote": "if one is an outlier, the other typically is as well",
+      "sourceLocator": "§3.5",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "The depth-map gradient is approximated as zero in this alignment, which significantly speeds up the computation.",
+      "sourceQuote": "We approximate the gradient of the depth map to be zero, which significantly speeds",
+      "sourceLocator": "§3.5 footnote 1",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Reciprocal tracking check e = (xi_jki o xi_ijk)^T (Sigma_jki + Adj Sigma_ijk Adj^T)^-1 (xi_jki o xi_ijk); adjoint transports Sigma_ijk into the correct tangent space.",
+      "sourceQuote": "into the correct tangent space",
+      "sourceLocator": "§3.5 Eq. 20",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Pose-graph energy sum (xi_ji o xi_Wi^-1 o xi_Wj)^T Sigma_ji^-1 (xi_ji o xi_Wi^-1 o xi_Wj), minimised in the background.",
+      "sourceQuote": "optimized in the background using pose graph optimization",
+      "sourceLocator": "§3.6 Eq. 21",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Algorithm box: tracking starts from the pose of the previous frame; refine or create keyframe (project previous depth map, regularise, rescale); for a keyframe leaving the tracking reference estimate sim(3) edges to ten closest + one appearance candidate, keep only if reciprocal check passes; background pose-graph optimisation.",
+      "sourceQuote": "using the pose of the previous frame as initialization",
+      "sourceLocator": "§3.1, §3.4-3.6",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "The paper reports sim(3) tracking to be only marginally more expensive than se(3) tracking.",
+      "sourceQuote": "computationally only marginally more expensive than tracking on se(3)",
+      "sourceLocator": "§3.5",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Direct alignment is non-convex, so it needs a sufficiently accurate initialisation; frame-to-frame tracking initialised from the previous pose.",
+      "sourceQuote": "the inherent non-convexity of the problem, and hence",
+      "sourceLocator": "§3.5 Convergence Radius",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Convergence radius, enlarged by ESM and a coarse pyramid level of only 20x15 pixels, was sufficient even for large-scale loop closures; ESM does not significantly increase the precision of dense alignment.",
+      "sourceQuote": "of only 20 × 15 pixels",
+      "sourceLocator": "§3.5",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Fewer pyramid levels and no ESM track fewer frames (Fig. 10).",
+      "sourceQuote": "ESM and more pyramid levels clearly increase the",
+      "sourceLocator": "Fig. 10 caption",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Fig. 9 ATE RMSE (cm), keyframes in brackets: fr2/desk 4.52 (116), fr2/xyz 1.47 (38), sim/desk 0.04 (39), sim/slowmo 0.35 (12).",
+      "sourceQuote": "fr2/xyz 1.47 (38) 3.79 24.28 1.18 2.6",
+      "sourceLocator": "Fig. 9",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "The first depth map bootstraps scale, so the figures are not scale-free monocular results.",
+      "sourceQuote": "We use the very first depth map to bootstrap the system and get the correct initial",
+      "sourceLocator": "§4.2",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Same table: PTAM 'tracking failure' on fr2/desk and 24.28 cm on fr2/xyz; preceding semi-dense monocular odometry 13.50, 3.79, 1.53, 2.21 cm.",
+      "sourceQuote": "fr2/desk 4.52 (116) 13.50 x 1.77 9.5",
+      "sourceLocator": "Fig. 9; [15] = Klein and Murray, [9] = semi-dense VO",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "The TUM RGB-D benchmark contains fast rotational motion, strong motion blur and rolling-shutter artifacts.",
+      "sourceQuote": "fast rotational movement, strong motion blur and rolling shutter artifacts",
+      "sourceLocator": "§4.2",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Random-depth initialisation, which locks to a configuration given enough translation, is not evaluated.",
+      "sourceQuote": "bootstrapping is outside the scope of this paper, and remains for future work",
+      "sourceLocator": "§3.1 Initialization",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Qualitative demonstration (Fig. 7, 8): a trajectory of roughly 500 m over 6 minutes, and views with average inverse depth from below 20 cm to over 10 m.",
+      "sourceQuote": "7 shows a roughly 500 m long trajectory which takes 6 minutes just before and",
+      "sourceLocator": "§4.1; Fig. 8 caption",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Photometric consistency is assumed with Huber re-weighting for outliers such as occlusions and reflections.",
+      "sourceQuote": "In order to be robust to outliers arising e.g. from occlusions or reflections",
+      "sourceLocator": "§2.2",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "The method has no photometric-calibration, exposure or vignetting model.",
+      "sourceQuote": "that they assume brightness constancy (ignoring exposure",
+      "sourceLocator": "DSO §4.1 (about LSD-SLAM and SVO); also §4.2 'naive brightness constancy assumption (as used in ... LSD-SLAM or SVO)'",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "The only head-to-head numbers were measured by the ORB-SLAM authors (ORB Table III), not by the LSD-SLAM authors, so they carry that protocol.",
+      "sourceQuote": "For comparison we have also executed the novel, direct, semi-dense LSD-SLAM",
+      "sourceLocator": "ORB §VIII-B",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Choose LSD-SLAM when a denser map is wanted: it builds semi-dense depth maps (LSD abstract, §1.2), while the ORB-SLAM map is sparse (ORB §IX-C); the ORB-SLAM paper itself calls LSD-SLAM's output more useful for robotics (ORB §II-C).",
+      "sourceQuote": "building a semi-dense map, with more potential applications for robotics than the sparse output generated by feature-based SLAM",
+      "sourceLocator": "ORB §II-C; §IX-C 'upgrade the sparse map of our system'",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Choose LSD-SLAM for little texture, blur or edge-dominated scenes: it keeps edge information that keypoints discard (LSD §1.1), and the ORB-SLAM paper concedes that direct methods are more robust to blur, low texture and asphalt-like high-frequency texture (ORB §IX-B).",
+      "sourceQuote": "They are also more robust to blur, low-texture environments and high-frequency texture like asphalt",
+      "sourceLocator": "ORB §IX-B; LSD §1.1",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Neither paper tests this head to head; the ORB-SLAM evaluation excluded the TUM sequences without texture.",
+      "sourceQuote": "strong rotations, no texture or no motion",
+      "sourceLocator": "ORB §VIII-B",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Shared ground: both run in real time on a CPU and correct scale drift with a Sim(3) pose graph (LSD §1.2; ORB §VII-D).",
+      "sourceQuote": "similarity transformations to correct the scale drift",
+      "sourceLocator": "ORB §VII-D; ORB §I 'real-time performance without GPUs'; LSD §1.2",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "In the ORB-SLAM evaluation the first 10 LSD-SLAM keyframes were discarded (ORB §VIII-B), and on NewCollege LSD-SLAM initialised a corrupted planar map (ORB Fig. 3).",
+      "sourceQuote": "PTAM and LSD-SLAM initialize a corrupted planar solution",
+      "sourceLocator": "ORB Fig. 3 caption; §VIII-B 'discarded the first 10 keyframes'",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "LSD-SLAM lost track in 3 sequences and was less robust to dynamic objects (fr2 desk with person 0.63 against 31.73 cm; fr3 walk xyz 1.24 against 12.44 cm).",
+      "sourceQuote": "loosing track in eight and three sequences respectively",
+      "sourceLocator": "ORB §VIII-B, Table III",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "LSD-SLAM proposes loop candidates from the 10 closest keyframes plus FAB-MAP appearance matching (LSD §3.5).",
+      "sourceQuote": "OpenFABMAP: an open source toolbox for appearance-based loop closure",
+      "sourceLocator": "LSD §3.5 Constraint Search; ref. [11]",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "The ORB-SLAM paper lists as limits of direct methods a narrower matching baseline, sensitivity to rolling shutter and auto-exposure, and a pose graph that discards measurements (ORB §IX-B).",
+      "sourceQuote": "The photometric consistency limits the baseline of the matches",
+      "sourceLocator": "ORB §IX-B",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Protocol caveat: LSD-SLAM's own reported fr2/xyz error is 1.47 cm, with PTAM at 24.28 cm, bootstrapped from the first depth map (LSD §4.2, Fig. 9). The ORB-SLAM authors measured LSD-SLAM at 2.15 cm and PTAM at 0.20 cm on that sequence and report they could not reproduce the 24.28 cm (ORB §VIII-B).",
+      "sourceQuote": "and we have been unable to reproduce them",
+      "sourceLocator": "ORB §VIII-B, Table III ('fr2 xyz 0.30 0.20 2.15'); LSD Fig. 9",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "relation compared_with orb-slam (confidence high)",
+      "sourceQuote": "For comparison we have also executed the novel, direct, semi-dense LSD-SLAM",
+      "sourceLocator": "ORB §II-C, §VIII-B, §IX-B",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "relation feeds_into dso (confidence low), caution: DSO borrows LSD-SLAM's epipolar candidate tracking; its sparse, prior-free joint optimisation is a new formulation.",
+      "sourceQuote": "This tracking strategy is inspired by LSD-SLAM",
+      "sourceLocator": "DSO §3.2 Step 2 Candidate Point Tracking; §1 (Sparse + Direct)",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c004",
+      "claim": "Because the scale of a monocular reconstruction is unobservable and drifts, scale is a state of the map (one scale factor per edge) rather than a fixed constant, which allows drift in position, orientation and scale to be detected and corrected on loop closure.",
+      "sourceQuote": "The scale of the world cannot be observed and drifts over time",
+      "sourceLocator": "§1; §1.2; §3.5",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true,
+      "note": "Paper: edges are sim(3) (each carries a relative scale), keyframes are rescaled to mean inverse depth 1 with the factor folded into the sim(3) pose, 'allowing to detect and correct accumulated drift' (§1.2). The page's 'one scale factor per edge' is a fair reading."
+    },
+    {
+      "id": "c031",
+      "claim": "The Huber weight is derived from the norm above: it equals 1 for |u| <= delta and delta/|u| otherwise, up to a constant factor.",
+      "sourceQuote": "applied to the normalized residual",
+      "sourceLocator": "§3.3 Eq. 15",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true,
+      "note": "rho(u) = u^2/(2 delta) or |u| - delta/2; IRLS weight rho'(u)/u = 1/delta (|u|<=delta) or 1/|u| (otherwise) = (1/delta)*{1, delta/|u|}. Correct."
+    },
+    {
+      "id": "c032",
+      "claim": "Rust irls_step: normalises each residual, Huber weight, w = huber/var, accumulates -J^T W r and J^T W J, Cholesky solve, increment applied as xi <- exp(d) o xi.",
+      "sourceQuote": "δξ (n) = −(JT WJ)−1 JT Wr(ξ (n) )",
+      "sourceLocator": "§2.2 Eq. 7, 9; §3.3 Eq. 12, 15",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true,
+      "note": "Traced by hand: with u = r/sigma and J_u = J_r/sigma, J_u^T W_h J_u = J_r^T (w_h/sigma^2) J_r, so w = huber/var is the right diagonal entry for the raw residuals. Cholesky factorisation (l[a][b] = (h[a][b] - sum l[a][k] l[b][k]) / l[b][b]), forward substitution and back substitution with L^T (l[k][a]) are correct. Left-multiplied update matches Eq. 7."
+    },
+    {
+      "id": "c045",
+      "claim": "Values of delta, sigma_I^2 and W are not specified.",
+      "sourceQuote": "where W is a diagonal matrix containing the weights",
+      "sourceLocator": "§3.3, §3.4",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true,
+      "note": "Checked the full text: no numeric value for delta, sigma_I^2 or the entries of W appears. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c051",
+      "claim": "Choose ORB-SLAM for initialisation without a cooperative start: LSD-SLAM starts from a random depth map and needs translational motion (LSD §3).",
+      "location": "## When to choose LSD-SLAM over ORB-SLAM, bullet 4",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "while our method has waited until there is enough parallax",
+      "sourceLocator": "ORB §IV (Fig. 3 discussion); ORB §VIII-B and Table III (fr3 nstr tex far: 'ambiguity detected')",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true,
+      "note": "The LSD facts are right (LSD §3.1), but 'without a cooperative start' implies ORB-SLAM does not need one. ORB-SLAM also needs parallax (translation) before it initialises; its advantage is that it waits rather than locking to a wrong (planar) solution. On fr3 nstr tex far ORB-SLAM refused to initialise, while LSD-SLAM produced a (high-error, 18.31 cm) result. As written, the bullet is unfair to LSD-SLAM.",
+      "proposedFix": "Choose ORB-SLAM for initialisation without a cooperative start: LSD-SLAM starts from a random depth map and needs translational motion (LSD §3). -> Choose ORB-SLAM for a safer initialisation: LSD-SLAM starts from a random depth map and needs translational motion to lock to a configuration (LSD §3); ORB-SLAM also needs parallax, but waits until there is enough before initialising and refuses an ambiguous planar scene (ORB §IV, Table III: fr3 nstr tex far, where LSD-SLAM ran with 18.31 cm error).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/lsd-slam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c053",
+      "claim": "Choose ORB-SLAM for accuracy and robustness, as measured by its authors (ORB Table III, TUM RGB-D, median over runs): lower trajectory error on all 15 sequences where both ran, for example fr1 xyz 0.90 cm against 9.00 cm.",
+      "location": "## When to choose LSD-SLAM over ORB-SLAM, bullet 5",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "16 sequences selected.",
+      "sourceLocator": "ORB §VIII-B, Table III",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true,
+      "note": "Table III has 16 sequences. LSD-SLAM is X on fr2 360 kidnap, fr3 str tex near and fr3 walk halfsph; ORB-SLAM reports 'ambiguity detected' on fr3 nstr tex far. Both produced a number on 12 sequences, not 15; ORB-SLAM is lower on all 12 (checked each). The fr1 xyz pair 0.90 / 9.00 is correct ('fr1 xyz 0.90 1.15 9.00 1.34 (1.34)').",
+      "proposedFix": "lower trajectory error on all 15 sequences where both ran, for example fr1 xyz 0.90 cm against 9.00 cm. -> lower trajectory error on all 12 of the 16 sequences where both produced a result, for example fr1 xyz 0.90 cm against 9.00 cm.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/lsd-slam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c055",
+      "claim": "Choose ORB-SLAM for loop closing: ... The ORB-SLAM paper lists as limits of direct methods a narrower matching baseline, sensitivity to rolling shutter and auto-exposure, and a pose graph that discards measurements (ORB §IX-B).",
+      "location": "## When to choose LSD-SLAM over ORB-SLAM, bullet 6",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": "ORB §II-C, §IX-B; LSD §3.5",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": null,
+      "note": "The evidence cited is correct (ORB §IX-B lists those three limits), but none of it concerns loop closing: baseline width is about reconstruction accuracy, and pose-graph-only optimisation is the ORB authors' suggested cause of LSD-SLAM's lower accuracy. Neither paper compares loop closing between the two. ORB §II-C says only that LSD-SLAM 'still need[s] features for loop detection'; LSD §3.5 reports the sim(3) convergence radius 'sufficiently large even for large-scale loop closures'. The 'Choose ORB-SLAM for loop closing' headline is therefore unsupported and one-sided.",
+      "proposedFix": "Choose ORB-SLAM for loop closing: LSD-SLAM proposes loop candidates from the 10 closest keyframes plus FAB-MAP appearance matching (LSD §3.5). The ORB-SLAM paper lists as limits of direct methods a narrower matching baseline, sensitivity to rolling shutter and auto-exposure, and a pose graph that discards measurements (ORB §IX-B). -> Loop closing is not compared head to head. LSD-SLAM proposes loop candidates from the 10 closest keyframes plus FAB-MAP appearance matching and verifies them by direct sim(3) alignment, whose convergence radius its authors found sufficient even for large-scale loops (LSD §3.5); the ORB-SLAM paper notes that LSD-SLAM still needs features for loop detection (ORB §II-C). Choose ORB-SLAM when its authors' general case against direct methods applies: a narrower matching baseline, sensitivity to rolling shutter, auto-gain and auto-exposure, and a pose graph that discards sensor measurements (ORB §IX-B).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/lsd-slam.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "wave 9; full re-verification after the comparison section and relations were added; fixes applied as dictated"
+}

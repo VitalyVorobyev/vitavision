@@ -3,7 +3,7 @@ title: "Octo"
 date: 2026-12-13
 summary: "Open-source generalist robot policy: a transformer over language, goal-image and observation tokens with a small conditional-diffusion action head, pretrained on 800k Open X-Embodiment trajectories (Octo-Small 27M, Octo-Base 93M) and finetuned to new observations and action spaces from about 100 demonstrations — 72% average success over six finetuning domains against 20% for a from-scratch baseline (Table I)."
 tags: ["deep-learning"]
-domain: representation-learning
+domain: robot-guidance
 author: "Vitaly Vorobyev"
 difficulty: advanced
 arch_family: hybrid

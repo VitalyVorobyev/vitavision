@@ -20,6 +20,13 @@ sources:
     proved in the paper) for initial misregistration $|h - h_0| < \pi$, i.e. half a wavelength (§4.3).
 relations:
   - type: feeds_into
+    target: vins-mono
+    confidence: medium
+  - type: feeds_into
+    target: svo
+    confidence: medium
+    caution: "SVO uses inverse-compositional alignment, citing it through Baker and Matthews."
+  - type: feeds_into
     target: shi-tomasi-corner-detector
     confidence: high
     caution: "Shi-Tomasi derives the feature-selection threshold from the conditioning of the LK normal-equation matrix and adds a 6-DOF affine variant with dissimilarity monitoring."

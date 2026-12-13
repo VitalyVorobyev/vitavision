@@ -3,7 +3,7 @@ title: "PaLM-E"
 date: 2026-12-13
 summary: "Embodied multimodal language model: images, object-centric scene representations and state vectors are encoded into the embedding space of a pre-trained PaLM decoder-only LLM and interleaved with text tokens as 'multi-modal sentences', then trained on robot and internet-scale vision-language data; output is text (answers or plans for separate low-level policies) — PaLM-E-562B scores 80.0 on VQAv2 test-dev and 66.1 on OK-VQA (Table 5)."
 tags: ["deep-learning"]
-domain: representation-learning
+domain: robot-guidance
 author: "Vitaly Vorobyev"
 difficulty: advanced
 arch_family: hybrid

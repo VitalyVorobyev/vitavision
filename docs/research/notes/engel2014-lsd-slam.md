@@ -18,7 +18,7 @@ Notation (§2): images I : Ω → R, inverse depth map D : Ω → R+, inverse-de
 
 Three components (§3.1, Fig. 3): tracking, depth map estimation, map optimization.
 
-1. Tracking: each new image is aligned to the current keyframe by minimising a variance-normalised photometric error over se(3) (Eq. 12–14), with Huber robustification (Eq. 15), solved by iteratively re-weighted Gauss-Newton with a left-multiplied increment (Eq. 5–9). The residual variance comes from propagating the keyframe's inverse-depth variance V_i through the residual (Eq. 14, using Eq. 11).
+1. Tracking: each new image is aligned to the current keyframe by minimising a variance-normalised photometric error over se(3) (Eq. 12–14), with Huber robustification (Eq. 15), solved by iteratively re-weighted Gauss-Newton with a left-multiplied increment (Eq. 5–9). The residual variance comes from propagating the keyframe's inverse-depth variance V_i through the residual (Eq. 14, using Eq. 11). Frame tracking is on se(3) because a new frame has no depth map, so its scale is undefined (§3.3). The variance weighting matters because monocular inverse-depth noise varies strongly between pixels, depending on how long they were visible, whereas for RGB-D it is roughly constant (§3.3).
 2. Depth map estimation: tracked frames either refine the current keyframe's depth map by "filtering over a large number of pixelwise small-baseline stereo" comparisons (Abstract) with interleaved spatial regularisation (as proposed in the authors' earlier work, reference [9]), or, if the camera has moved too far (Eq. 16), a new keyframe is created by projecting the previous keyframe's points into it, regularising, and rescaling to mean inverse depth 1 (§3.4).
 3. Map optimization: when a keyframe stops being the tracking reference it is added to the map; sim(3) constraints to close-by keyframes (ten closest plus one appearance-based loop-closure candidate) are estimated by direct sim(3) alignment, with an added depth residual (Eq. 17–19) and a reciprocal tracking check (Eq. 20); the pose graph is optimised in the background (Eq. 21) (§3.5–3.6).
 
@@ -58,17 +58,17 @@ Other mechanism details stated in the paper:
 From §1.2 and the Abstract:
 
 - C1: "a framework for large-scale, direct monocular SLAM, in particular" "a novel scale-aware image alignment algorithm to directly estimate the similarity" transform ξ ∈ sim(3) between two keyframes (§1.2).
-- C2: "probabilistically consistent" of the estimated depth into tracking (§1.2); Abstract: "an elegant probabilistic solution to include the effect of noisy depth" values into tracking.
+- C2: "probabilistically consistent" incorporation of uncertainty of the estimated depth into tracking (§1.2); Abstract: "an elegant probabilistic solution to include the effect of noisy depth" values into tracking.
 - C3: a global map represented as a pose graph "consisting of keyframes as vertices with 3D similarity transforms as edges", "elegantly incorporating changing scale" of the environment and allowing detection and correction of accumulated drift (§1.2).
 - C4: real-time on a CPU, and, as odometry, even on a modern smartphone [22] (§1.2).
-- C5 (Conclusion): existing direct approaches are described as "all pure odometries"; this system "maintains and" (§5).
+- C5 (Conclusion): existing direct approaches are described as "all pure odometries"; this system "maintains and" tracks on a global map of the environment (a pose graph of keyframes with probabilistic semi-dense depth maps) (§5).
 
 Caveat (note's inference): the depth-map filtering and small-baseline stereo machinery is attributed to reference [9] (Engel, Sturm, Cremers, ICCV 2013); this paper's own claimed novelties are C1/C2 and the pose-graph over sim(3) edges.
 
 # Assumptions
 
-1. Hard: sufficiently accurate initialisation for direct alignment, because the problem is "inherent non-convexity" (§3.5 "Convergence Radius"). For frame tracking the previous frame's pose provides it; for loop closures it is not available.
-2. Soft: photometric consistency between frames; outliers from "occlusions or reflections" are down-weighted by the Huber/IRLS scheme (§2.2, §3.3). No explicit photometric-calibration or exposure model is described in this paper (?; absence only, not a claim the paper makes).
+1. Hard: sufficiently accurate initialisation for direct alignment, because the problem is "inherent non-convexity" (§3.5 "Convergence Radius"). For frame tracking the previous frame's pose provides it; for loop closures it is not available. The paper reports that in practice the convergence radius, enlarged by ESM and a coarse 20 × 15 pyramid level, was sufficient even for large-scale loop closures; initialising from a few keypoints with Horn's closed-form alignment [13] is mentioned only as an alternative (§3.5).
+2. Soft: photometric consistency between frames; outliers from "occlusions or reflections" are down-weighted by the Huber/IRLS scheme (§2.2, §3.3). The paper has no photometric-calibration, exposure or vignetting model.
 3. Gaussian image intensity noise σ_I² (§3.3) and independent, Gaussian residuals for the covariance estimate; the paper itself says "In practice, the residuals are highly correlated, such that" Σ_ξ is only a lower bound (§2.2).
 4. Semi-dense: depth defined only where there is "sufficiently large intensity gradient" (§3.2).
 5. Sufficient translational motion for depth to converge from a random initialisation (§3.1).
@@ -89,7 +89,7 @@ Only stated failure regimes:
 - Scale: depth maps are normalised to mean inverse depth one so that the keyframe-selection threshold (Eq. 16) is relative to the current scale of the scene (§3.4). Huber/threshold rules would be "ill-defined" with scale-ambiguous distances (§3.5).
 - Covariance convention: left-multiplication vs g2o's default right-multiplication must be reconciled when feeding Σ into pose-graph optimisation (§2.2).
 - Σ_ξ from (J^T W J)^-1 is only a lower bound (§2.2).
-- Coarse-to-fine pyramid starting "starting at a very low resolution" of only 20 × 15 pixels (§3.5); ESM slightly increases convergence radius but "does not significantly increase the" precision of dense image alignment (§3.5).
+- Coarse-to-fine pyramid "starting at a very low resolution" of only 20 × 15 pixels (§3.5); ESM slightly increases convergence radius but "does not significantly increase the" precision of dense image alignment (§3.5).
 - Huber threshold δ and the noise σ_I² and the keyframe weight matrix W are not given numeric values in this paper (checked: no value appears in §3.3, §3.4 or §4).
 - Fig. 4 caption: for pure rotation depth noise has no effect on the residual noise; for z translation no effect at the image centre; for x translation it only affects residuals with x intensity gradient.
 
@@ -154,4 +154,4 @@ Section: Where it appears / Remarks
 - Cache: docs/papers/.cache/engel2014-lsd-slam.txt (703 lines, 16 pages; author copy, text extraction clean except for math) and .pdf; equations read on rendered PDF pages 4, 5, 7, 8, 10, 11 and Fig. 9 on page 13.
 - Eq. 1–4: §2.1 (pp. 4–5). Eq. 5–10: §2.2 (p. 5). Eq. 11: §2.3 (p. 6). Eq. 12–14: §3.3 (p. 7). Eq. 15: §3.3 (p. 8). Eq. 16: §3.4 (p. 8). Eq. 17–19: §3.5 (p. 10). Eq. 20: §3.5 (p. 11). Eq. 21: §3.6 (p. 11).
 - Benchmark table: Fig. 9, p. 13, §4.2. Convergence-radius figure: Fig. 10, p. 14, §4.3.
-- Counts: 21 numbered equations; constants: 20 × 15 pixels (coarsest pyramid), ten closest keyframes for loop-closure candidates, mean inverse depth normalised to 1, 640 x 480 at 30 Hz (Fig. 3), 500 m / 6 minutes trajectory, 20 cm to 10 m inverse depth range, and the 16 benchmark entries of Fig. 9.
+- Counts: 21 numbered equations; constants: 20 × 15 pixels (coarsest pyramid), ten closest keyframes for loop-closure candidates, mean inverse depth normalised to 1, 640 x 480 at 30 Hz (Fig. 3), 500 m / 6 minutes trajectory, 20 cm to 10 m inverse depth range, and the 20 cells of Fig. 9 (4 sequences × 5 methods: 15 ATE values, one 'x', four '-'; plus 4 keyframe counts).

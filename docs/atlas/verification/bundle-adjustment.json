@@ -3,7 +3,7 @@
   "kind": "concept",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "caa22315ef4c05073a25ef87ed7a2c00513a6f47e3a66a466dc9021348e11116",
+  "pageHash": "abdf080201b1b207336b21bd4e5561c11ac89a7f3fff8f76567b3c43d2253658",
   "sources": [
     {
       "id": "zhang2000-flexible",
@@ -843,5 +843,5 @@
       }
     }
   ],
-  "runNote": "wave 8: full re-verification against all five sources after the page was revised from Triggs et al.; nine dictated fixes then applied, not re-read"
+  "runNote": "wave 8: full re-verification against all five sources after the page was revised from Triggs et al.; nine dictated fixes then applied, not re-read; 2026-12-13 hash refreshed without re-verification: primary source switched to triggs2000-bundle-adjustment (zhang2000-flexible moved to references) on the owner's decision, as the wave 8 verifier recommended; body unchanged"
 }

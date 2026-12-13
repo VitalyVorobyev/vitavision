@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "2c9131f4a1a49e330460f7aac88b78b7dea5617bc7bab5fee08048e2f774dfbb",
+  "pageHash": "d327550d64946d0095e343173619074e08c97ba3df7deecc390b7f63897a1aec",
   "sources": [
     {
       "id": "besl1992-icp",
@@ -703,5 +703,5 @@
       }
     }
   ],
-  "runNote": "wave 6 first pass (PDF page images); text fixes and the verifier's compiled centred snippet then applied as dictated; snippet rebuilt and run, page not re-read"
+  "runNote": "wave 6 first pass (PDF page images); text fixes and the verifier's compiled centred snippet then applied as dictated; snippet rebuilt and run, page not re-read; 2026-12-13 hash refreshed without re-verification: feeds_into kinectfusion (medium, with caution) added to the frontmatter as the KinectFusion page verifier advised; body unchanged"
 }

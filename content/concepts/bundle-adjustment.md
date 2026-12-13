@@ -9,12 +9,12 @@ difficulty: advanced
 prerequisites:
   - pinhole-camera-model
 sources:
-  primary: zhang2000-flexible
+  primary: triggs2000-bundle-adjustment
   references:
+    - zhang2000-flexible
     - tsai1987-versatile
     - weng1992-camera
     - schonberger2016-colmap
-    - triggs2000-bundle-adjustment
 ---
 
 # Definition

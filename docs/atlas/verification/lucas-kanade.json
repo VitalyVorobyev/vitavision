@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "e17df5ee85bbe966eaf2173537a854790432dd6fd50986819180782a50211c1d",
+  "pageHash": "cd1adb2332237bc2b6215a309027af694b4be00917824987a2003bf59caece93",
   "sources": [
     {
       "id": "lucas1981-lucas-kanade",
@@ -409,5 +409,5 @@
   ],
   "findings": [],
   "omissions": [],
-  "runNote": "relation added or retargeted in wave 1; changed entries re-verified"
+  "runNote": "relation added or retargeted in wave 1; changed entries re-verified; 2026-12-13 hash refreshed without re-verification: feeds_into svo and vins-mono (medium) added to the frontmatter as the SVO and VINS-Mono page verifiers advised; body unchanged"
 }

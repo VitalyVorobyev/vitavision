@@ -19,6 +19,22 @@ sources:
     - oquab2023-dinov2
 relations:
   - type: feeds_into
+    target: blip-2
+    confidence: medium
+    caution: "BLIP-2 plugs a frozen CLIP ViT-L/14 into a swappable encoder slot; its best models use EVA-CLIP ViT-g/14."
+  - type: feeds_into
+    target: llava
+    confidence: high
+    caution: "LLaVA keeps CLIP ViT-L/14 frozen as its vision encoder; its grid features are linearly projected into Vicuna. A component, not a replacement."
+  - type: feeds_into
+    target: flamingo
+    confidence: medium
+    caution: "Flamingo trains its own NFNet-F6 with CLIP's contrastive loss; its main models do not use CLIP weights (CLIP ViT-L/14 appears only in ablations)."
+  - type: feeds_into
+    target: owl-vit
+    confidence: medium
+    caution: "Default encoders are LiT-style (from scratch); public CLIP B/32, B/16, L/14 are an alternative init (best LVIS model) and CLIP prompt templates are reused."
+  - type: feeds_into
     target: sam
     confidence: medium
     caution: "SAM's prompt encoder uses a frozen CLIP text encoder for free-form text prompts — a proof-of-concept path in SAM v1, not its primary interface."

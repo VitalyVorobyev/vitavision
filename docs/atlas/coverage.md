@@ -18,10 +18,10 @@ Re-run the same inventory before planning a wave; the counts below go stale with
 
 | Item | Count |
 |---|---|
-| Published pages | 179 — 75 algorithms · 67 models · 37 concepts (0 drafts) |
+| Published pages | 187 — 75 algorithms · 75 models · 37 concepts (0 drafts) |
 | Narratives | 13 published (+ `example-draft`) |
-| Registered sources | 217 — 215 papers · 2 repos · 0 docs |
-| Research notes | 191 (80 v2 · 111 v1); every note has an index entry |
+| Registered sources | 224 — 222 papers · 2 repos · 0 docs |
+| Research notes | 199 (88 v2 · 111 v1); every note has an index entry |
 | Registered, no note | 9 |
 | Note, but not `sources.primary` of any page ("note-only") | 41 (39 papers · 2 repos) |
 | Cited ids missing from the index | 0 |
@@ -500,13 +500,14 @@ Coverage: 0 page / 0 note-only / 12 missing. Gap: whole field. Few existing page
 | Work | Status | Ref |
 |---|---|---|
 | Radford et al. 2021, CLIP | page | `clip` |
-| Li et al. 2022, BLIP (ICML) / Li et al. 2023, BLIP-2 (ICML) | missing | |
-| Alayrac et al. 2022, Flamingo (NeurIPS) | missing | |
-| Minderer et al. 2022, OWL-ViT (ECCV) | missing | |
-| Zhai et al. 2023, SigLIP (ICCV) | missing | |
-| Liu et al. 2023, LLaVA (NeurIPS) | missing | |
-| Liu et al. 2024, Grounding DINO (ECCV) | missing | |
-| Tschannen et al. 2025, SigLIP 2 | registered | `tschannen2025-siglip2` |
+| Li et al. 2022, BLIP (ICML) | page | `blip` |
+| Li et al. 2023, BLIP-2 (ICML) | page | `blip-2` |
+| Alayrac et al. 2022, Flamingo (NeurIPS) | page | `flamingo` |
+| Minderer et al. 2022, OWL-ViT (ECCV) | page | `owl-vit` |
+| Zhai et al. 2023, SigLIP (ICCV) | page | `siglip` |
+| Liu et al. 2023, LLaVA (NeurIPS) | page | `llava` |
+| Liu et al. 2024, Grounding DINO (ECCV) | page | `grounding-dino` |
+| Tschannen et al. 2025, SigLIP 2 | page | `siglip-2` |
 | Brohan et al. 2023, RT-1 (RSS) | missing | |
 | Driess et al. 2023, PaLM-E (ICML) | missing | |
 | Brohan et al. 2023, RT-2 (CoRL) | missing | |
@@ -515,8 +516,9 @@ Coverage: 0 page / 0 note-only / 12 missing. Gap: whole field. Few existing page
 | Kim et al. 2024, OpenVLA (CoRL) | missing | |
 | Black et al. 2024, π0 | missing | |
 
-Coverage: 1 page / 0 note-only / 1 registered / 13 missing. Gaps: generative VLMs, open-vocabulary
-detection, every VLA model. SigLIP 2 is narrative debt.
+Coverage: 9 page / 0 note-only / 0 registered / 7 missing. Gaps: every VLA model (RT-1, PaLM-E,
+RT-2, Diffusion Policy, Octo, OpenVLA, π0) — wave 7 part 2. Methods the new pages lean on that have
+no page or registered paper: ALBEF, LiT, GLIP, the DETR-family DINO detector, Perceiver.
 
 ### Stitching
 
@@ -561,7 +563,7 @@ blending and seams, post-APAP warps.
 | Image formation & low-level | 1 | 0 | 0 | 14 |
 | Representation learning | 8 | 2 | 0 | 6 |
 | Generative (diffusion) | 0 | 0 | 0 | 12 |
-| VLM / VLA | 1 | 0 | 1 | 13 |
+| VLM / VLA | 9 | 0 | 0 | 7 |
 | Stitching | 3 | 0 | 0 | 9 |
 
 Counts are table rows (a row may bundle several pages). Empty fields: SLAM/VO, generative. Near-empty: metrology, image-formation primary sources, VLM/VLA, hand-eye.

@@ -12,6 +12,14 @@ flops: "86 GFLOPs (DETR R50), 152 GFLOPs (DETR R101)"
 prerequisites: [convolutional-neural-network, attention-mechanism]
 failureModes: []
 relations:
+  - type: feeds_into
+    target: owl-vit
+    confidence: high
+    caution: "Uses DETR's bipartite-matching set loss, with focal sigmoid CE in place of softmax CE, but drops the decoder: one box per ViT output token."
+  - type: feeds_into
+    target: grounding-dino
+    confidence: medium
+    caution: "Indirect: built on the DETR-family detector DINO (Zhang et al. 2022), not DETR itself; inherits DETR object queries, bipartite matching, L1+GIoU losses."
   - type: compared_with
     target: faster-rcnn
     confidence: high

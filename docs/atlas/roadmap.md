@@ -30,8 +30,8 @@ strictly one PR at a time; PRs must be substantial — every main commit trigger
 
 ## Current state (2026-12-13)
 
-179 published pages (75 algorithms · 67 models · 37 concepts) · 13 narratives · 217 registered
-sources (215 papers, 2 repos) · 191 research notes (80 v2, 111 v1) · 44 notes with no page of their
+187 published pages (75 algorithms · 75 models · 37 concepts) · 13 narratives · 224 registered
+sources (222 papers, 2 repos) · 199 research notes (88 v2, 111 v1) · 44 notes with no page of their
 own. Per-field coverage: `docs/atlas/coverage.md`.
 
 ## Workstream status
@@ -64,7 +64,7 @@ Ledgers: `docs/atlas/verification/<slug>.json`; status: `bun run atlas:verify-st
 - **Unverifiable findings** (178): mostly licence, checkpoint size and repo facts that need the
   implementation repo at the pinned commit, and attributions to uncached sources. Triage per domain;
   cache the repos where a page states repo facts.
-- **Note ledgers:** 47 of 191 notes have a ledger (`docs/atlas/verification/notes/`). New notes get one
+- **Note ledgers:** 55 of 199 notes have a ledger (`docs/atlas/verification/notes/`). New notes get one
   at ingestion (rule above); whether to backfill existing notes — status to confirm.
 
 ### I — Coverage waves
@@ -116,6 +116,17 @@ ingest → verify notes → pages → verify pages → one PR.
   `pvnet` ↔ `cosypose`, `megapose` ↔ `foundationpose`. Rejected on the papers' evidence: `nocs` ↔
   `posecnn` (category-level vs instance-level, Rule B); any edge from `icp-registration`; CosyPose →
   MegaPose as `feeds_into` or `generalized_by`. Next for the field: an object-pose survey concept.
+- **Wave 7 — vision-language models, part 1:** done. Pages: `blip`, `blip-2`, `flamingo`, `owl-vit`,
+  `siglip`, `siglip-2`, `llava`, `grounding-dino`. Eight verified notes. Relations: `vit`
+  `feeds_into` `blip`, `siglip`, `owl-vit` (high); `clip` `feeds_into` `llava` (high), `blip-2`,
+  `flamingo`, `owl-vit` (medium); `detr` `feeds_into` `owl-vit` (high), `grounding-dino` (medium);
+  `dino` `feeds_into` `siglip-2` (low); `blip` `feeds_into` `blip-2` (medium); `siglip`
+  `alternative_formulation_of` `clip` (high) and `generalized_by` `siglip-2` (medium);
+  `compared_with`, hosted on the older page: `flamingo` ↔ `blip-2` (medium), `blip-2` ↔ `llava`
+  (low), `owl-vit` ↔ `grounding-dino` (medium). Not authored on the papers' evidence: `clip` ↔
+  `blip`; `clip` ↔ `siglip-2` (reachable through `siglip`); `flamingo` ↔ `llava`; any edge from the
+  self-supervised `dino*` pages to `grounding-dino`. Part 2 (VLA models: RT-1, PaLM-E, RT-2,
+  Diffusion Policy, Octo, OpenVLA, π0) is next.
 - Later waves by field, in the order listed in `coverage.md`.
 - Carried over from the previous plan and folded into the waves: survey concept
   `multi-scale-feature-fusion` (FPN, U-Net, HRNet, DeepLab/ASPP, SegFormer, DPT) — segmentation wave;
@@ -126,7 +137,7 @@ ingest → verify notes → pages → verify pages → one PR.
 
 ### H — Note v2 migration
 
-111 of 191 notes predate the structured-ingestion pivot (no `# Claimed contributions` /
+111 of 199 notes predate the structured-ingestion pivot (no `# Claimed contributions` /
 `# Stated relations`), so relations on most pages cannot be confirmed against the counterpart's note.
 Method: paper-ingest **Refresh mode** (insert-only sections, one Sonnet agent per note, `git diff` shows
 insertions only), then a per-page relation audit — each edge *supported* / *unsupported* / *new

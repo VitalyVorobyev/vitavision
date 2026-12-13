@@ -1,0 +1,1017 @@
+{
+  "slug": "blip-2",
+  "kind": "model",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "ff30dbe359faf8e533276041790f12b86892404c872d962e5dc2fa59a285ea08",
+  "sources": [
+    {
+      "id": "li2023-blip2",
+      "cacheFile": "docs/papers/.cache/li2023-blip2.txt",
+      "cacheHash": "a050d22716641c67eba7af5b5e36869b84cf5cad84e4cad2edfb017e96a1c569",
+      "reason": "other: Paper-internal slips the page correctly does not discuss: 'β1 = 0.9, β1 = 0.98' (Sec. 3.4; page gives β2 = 0.98); Flamingo trainable params 10.2B (Tables 1-2) vs 10.6B (Tables 3-4); Sec. 5 cites 'Figure 7' for incorrect outputs shown in Figure 6."
+    },
+    {
+      "id": "li2023-blip2",
+      "cacheFile": "docs/papers/.cache/li2023-blip2.html",
+      "cacheHash": "001c8b70b54c0cd3f2842f2d70dbb3396bb548be3372bdf72cbde09f6304c030",
+      "reason": "other: Paper-internal slips the page correctly does not discuss: 'β1 = 0.9, β1 = 0.98' (Sec. 3.4; page gives β2 = 0.98); Flamingo trainable params 10.2B (Tables 1-2) vs 10.6B (Tables 3-4); Sec. 5 cites 'Figure 7' for incorrect outputs shown in Figure 6."
+    },
+    {
+      "id": "li2023-blip2",
+      "cacheFile": "docs/papers/.cache/li2023-blip2.pdf",
+      "cacheHash": "d59913d16edf1dc7e661ca3510c6efaa2b001146840d2e464a7fde980d088dd2",
+      "reason": "other: Paper-internal slips the page correctly does not discuss: 'β1 = 0.9, β1 = 0.98' (Sec. 3.4; page gives β2 = 0.98); Flamingo trainable params 10.2B (Tables 1-2) vs 10.6B (Tables 3-4); Sec. 5 cites 'Figure 7' for incorrect outputs shown in Figure 6."
+    },
+    {
+      "id": "li2022-blip",
+      "cacheFile": "docs/papers/.cache/li2022-blip.txt",
+      "cacheHash": "2b90ce6edd26289bdcba0802f9ce8ee86d74e51b827f9afc77fc21ab74cf6ee9",
+      "reason": "source_version_mismatch: li2022-blip.html is a different arXiv revision than the .txt/.pdf; not used for any value (all BLIP quotes from li2022-blip.txt)."
+    },
+    {
+      "id": "li2022-blip",
+      "cacheFile": "docs/papers/.cache/li2022-blip.html",
+      "cacheHash": "0f461bb803609cd79f74e165516b739ae229eaa47d2c1ccc5d21af402cc3f597",
+      "reason": "source_version_mismatch: li2022-blip.html is a different arXiv revision than the .txt/.pdf; not used for any value (all BLIP quotes from li2022-blip.txt)."
+    },
+    {
+      "id": "li2022-blip",
+      "cacheFile": "docs/papers/.cache/li2022-blip.pdf",
+      "cacheHash": "d957b2efb56f8b0a5b7bb630c7a93bc045f45c96e86f20e00f4b4e9f3040a2b0",
+      "reason": "source_version_mismatch: li2022-blip.html is a different arXiv revision than the .txt/.pdf; not used for any value (all BLIP quotes from li2022-blip.txt)."
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.txt",
+      "cacheHash": "39dd980739af5cb652edef0b4f00113ca089a9e07ebde0266d49ae430d9c4ef7"
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.html",
+      "cacheHash": "eb72e74d9b2b554d4c32e202b872e01945e720f3f0f1e6bd8dd945ed159ee035"
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.pdf",
+      "cacheHash": "6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5"
+    },
+    {
+      "id": "alayrac2022-flamingo",
+      "cacheFile": "docs/papers/.cache/alayrac2022-flamingo.txt",
+      "cacheHash": "7645da209dd96389df5b2ecbfd613b8785434a6d31290e85e0a0f8789e08fa4e"
+    },
+    {
+      "id": "alayrac2022-flamingo",
+      "cacheFile": "docs/papers/.cache/alayrac2022-flamingo.html",
+      "cacheHash": "9d41717a416842afa33ed6fb77dc8ce252393f098104a4fd2c4f948dc45e67de"
+    },
+    {
+      "id": "alayrac2022-flamingo",
+      "cacheFile": "docs/papers/.cache/alayrac2022-flamingo.pdf",
+      "cacheHash": "27af622bf50987fd98a03451a27a670adfaeefd5218a3e990b37abc326ba63f0"
+    },
+    {
+      "id": "liu2023-llava",
+      "cacheFile": "docs/papers/.cache/liu2023-llava.txt",
+      "cacheHash": "a30a43f590b9d667a72e06fd54c87cd3b496ad3e22c1bca3935e3f88ae14f552",
+      "reason": "other: LLaVA Sec. 5.1 text says 'We compare LLaVA, BLIP, and OpenFlamingo in Table 5' while the table row is BLIP-2 [28]; the page correctly uses BLIP-2."
+    },
+    {
+      "id": "liu2023-llava",
+      "cacheFile": "docs/papers/.cache/liu2023-llava.html",
+      "cacheHash": "3443fe2fb143328058d6400b4bbef82c41e268043fed8f7589ea3bb7f12298cf",
+      "reason": "other: LLaVA Sec. 5.1 text says 'We compare LLaVA, BLIP, and OpenFlamingo in Table 5' while the table row is BLIP-2 [28]; the page correctly uses BLIP-2."
+    },
+    {
+      "id": "liu2023-llava",
+      "cacheFile": "docs/papers/.cache/liu2023-llava.pdf",
+      "cacheHash": "dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf",
+      "reason": "other: LLaVA Sec. 5.1 text says 'We compare LLaVA, BLIP, and OpenFlamingo in Table 5' while the table row is BLIP-2 [28]; the page correctly uses BLIP-2."
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 82,
+    "derived": 2,
+    "mismatch": 5,
+    "not-in-source": 1,
+    "unverifiable": 7
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "summary: keeps both a pre-trained image encoder and a large language model frozen and trains only a 188M-parameter Querying Transformer between them in two stages",
+      "sourceQuote": "initialized. In total, Q-Former contains 188M parameters.",
+      "sourceLocator": "Sec. 3.1; Table 1 (BLIP-2 #Trainable 188M)",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "summary: 65.0 zero-shot VQAv2 test-dev with a FlanT5-XXL backbone",
+      "sourceQuote": "BLIP-2 ViT-g FlanT5XXL 108M 12.1B 65.2 65.0 45.9 44.7",
+      "sourceLocator": "Table 2 (VQAv2 test-dev column), rendered PDF p.6",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "summary: instructed zero-shot image-to-text generation",
+      "sourceQuote": "Figure 4. Selected examples of instructed zero-shot image-to-text generation",
+      "sourceLocator": "Fig. 4 caption",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "params: Q-Former 188M; trainable 108M, total 12.1B (ViT-g FlanT5-XXL, zero-shot setting, Table 2)",
+      "sourceQuote": "BLIP-2 ViT-g FlanT5XXL 108M 12.1B 65.2 65.0 45.9 44.7",
+      "sourceLocator": "Sec. 3.1 (188M); Table 2 row",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "sources.notes: 32 queries x 768, 188M parameters, BERT-base init, cross-attention every other block (Sec. 3.1); Stage 1 ITC/ITG/ITM with three masks (Sec. 3.2, Fig. 2); Stage 2 FC projection, soft visual prompts, LM / prefix LM loss (Sec. 3.3, Fig. 3); recipe Sec. 3.4; Tables 2-6; limitations Sec. 5",
+      "sourceQuote": "In our experiments, we use 32 queries where each query",
+      "sourceLocator": "Sec. 3.1-3.4, Tables 2-6, Sec. 5",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "prerequisites: [transformer, attention-mechanism, vit, clip]",
+      "sourceQuote": "vision transformer models: (1) ViT-L/14 from CLIP (Rad-",
+      "sourceLocator": "Sec. 3.4; Sec. 3.1",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "domain: representation-learning; tags: [deep-learning]; arch_family: hybrid; no tasks field",
+      "sourceQuote": "Vision-and-Language                 Vision-to-Language",
+      "sourceLocator": "Fig. 1; Sec. 3",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "BLIP-2 ... produces generated text (captioning, visual question answering, instructed zero-shot image-to-text generation) or image-text similarity (retrieval)",
+      "sourceQuote": "ing, image captioning, and image-text retrieval.",
+      "sourceLocator": "Sec. 1 key advantages; Sec. 4.1-4.4",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "It reuses two off-the-shelf unimodal models and keeps both frozen: a pre-trained image encoder and a large language model (LLM).",
+      "sourceQuote": "pre-trained models remain frozen during the pre-training.",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Only a small connecting module, the Querying Transformer (Q-Former), is trained during pre-training.",
+      "sourceQuote": "We propose Q-Former as the trainable module to bridge the",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "relative to Frozen- and Flamingo-style approaches that rely on a generation loss ... The paper argues that a generation-only loss is insufficient to bridge the modality gap (§1).",
+      "sourceQuote": "resort to an image-to-text generation loss,",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Pre-training images are 224×224.",
+      "sourceQuote": "images of size 224×224, augmented with random resized",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "ViT-L/14 from CLIP and ViT-g/14 from EVA-CLIP, with the last ViT layer removed and the second-last layer's output features used (§3.4)",
+      "sourceQuote": "ford et al., 2021) and (2) ViT-g/14 from EVA-CLIP (Fang",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Frozen LLMs are decoder-only OPT and encoder-decoder FlanT5 (§3.3).",
+      "sourceQuote": "family (Zhang et al., 2022) for decoder-based LLMs, and",
+      "sourceLocator": "Sec. 3.3-3.4",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "32 learnable query embeddings of dimension 768",
+      "sourceQuote": "In our experiments, we use 32 queries where each query",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "queries self-attend to each other and cross-attend to the frozen image features; cross-attention is inserted every other transformer block",
+      "sourceQuote": "through cross-attention layers (inserted every other",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "A text transformer shares the same self-attention layers and acts as text encoder or decoder.",
+      "sourceQuote": "function as both a text encoder and a text decoder. We create",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "initialised from BERT-base weights, with randomly initialised cross-attention, and has 188M parameters (§3.1)",
+      "sourceQuote": "initialized. In total, Q-Former contains 188M parameters.",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Z is 32×768, much smaller than the frozen image features (for example 257×1024 for ViT-L/14), so it acts as an information bottleneck",
+      "sourceQuote": "than the size of frozen image features (e.g. 257 × 1024 for",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "The Q-Former extracts a fixed number of output features independent of input image resolution (§3.1).",
+      "sourceQuote": "extracts a fixed number of output features from the image",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Stage 1: three objectives that share one input format and one parameter set; they differ in the query-text self-attention mask (§3.2, Fig. 2)",
+      "sourceQuote": "the same input format and model parameters. Each objec-",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "ITC uses a unimodal mask; similarity = max over per-query similarities with the text [CLS] embedding",
+      "sourceQuote": "then select the highest one as the image-text similarity. To",
+      "sourceLocator": "Sec. 3.2 ITC",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "negatives are in-batch rather than drawn from BLIP's momentum queue",
+      "sourceQuote": "ods. Therefore, we use in-batch negatives instead of the",
+      "sourceLocator": "Sec. 3.2 ITC",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "ITG uses a multimodal causal mask: queries cannot see the text, text tokens see all queries and the previous text, and a [DEC] token replaces [CLS]",
+      "sourceQuote": "text token can attend to all queries and its previous text to-",
+      "sourceLocator": "Sec. 3.2 ITG",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "ITM uses a bidirectional mask; per-query two-class logits are averaged, with hard negative mining",
+      "sourceQuote": "two-class linear classifier to obtain a logit, and average the",
+      "sourceLocator": "Sec. 3.2 ITM",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Stage 2: an FC layer projects Z to the LLM's text-embedding dimension; projected queries are prepended to the LLM input as soft visual prompts",
+      "sourceQuote": "projected query embeddings are then prepended to the input",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Decoder LLMs (OPT): language modeling loss. Encoder-decoder (FlanT5): prefix LM loss, prefix text to the encoder with the visual tokens, suffix as decoder target",
+      "sourceQuote": "The prefix text is concatenated with the visual representation",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "stage 1 makes the queries extract text-relevant visual features, leaving the frozen LLM less alignment to learn",
+      "sourceQuote": "LLM to learn vision-language alignment, thus mitigating",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Pre-training data are 129M images: COCO, Visual Genome, CC3M, CC12M, SBU, and 115M images from LAION400M.",
+      "sourceQuote": "BLIP with 129M images in total, including COCO (Lin",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "CapFilt improves caption quality",
+      "sourceQuote": "method to improve the quality of the text corpus. Figure 3",
+      "sourceLocator": "li2022-blip Sec. 3.3",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "10 synthetic captions per image are generated with BLIP-large, ranked with CLIP ViT-L/14 together with the web caption, and the top two are kept",
+      "sourceQuote": "captions using the BLIPlarge captioning model, and rank the",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Stage 1 runs 250k steps and stage 2 runs 80k steps",
+      "sourceQuote": "first stage and 80k steps in the second stage. We use a batch",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "batch sizes 2320 (ViT-L) / 1680 (ViT-g) in stage 1 and 1920 (OPT) / 1520 (FlanT5) in stage 2",
+      "sourceQuote": "size of 2320/1680 for ViT-L/ViT-g in the first stage and",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "AdamW with β1 = 0.9, β2 = 0.98, weight decay 0.05",
+      "sourceQuote": "optimizer with β1 = 0.9, β1 = 0.98, and a weight decay",
+      "sourceLocator": "Sec. 3.4; Table 9",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "peak learning rate 1e-4, 2k warmup steps, minimum learning rate 5e-5 in the second stage",
+      "sourceQuote": "learning rate of 1e-4 and a linear warmup of 2k steps. The",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Frozen ViT and LLM parameters are converted to FP16 (BFloat16 for FlanT5) with no performance degradation relative to 32-bit models.",
+      "sourceQuote": "we use BFloat16. We found no performance degradation",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "The largest model trains in under 6 days (stage 1) plus under 3 days (stage 2) on 16 A100 (40G) GPUs.",
+      "sourceQuote": "ViT-g and FlanT5-XXL requires less than 6 days for the first",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Zero-shot VQA uses beam search of width 5 and length penalty −1, which encourages shorter answers",
+      "sourceQuote": "of 5. We also set the length-penalty to -1 which encourages",
+      "sourceLocator": "Sec. 4.1 Zero-shot VQA",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "prompts are \"Question: {} Answer:\" (OPT) and \"Question: {} Short answer:\" (FlanT5) (§4.1)",
+      "sourceQuote": "models, we use the prompt “Question: {} Short answer:”.",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Q-Former 188M parameters (Table 1).",
+      "sourceQuote": "BLIP-2 188M ✓ 65.0 121.6 15.8 97.6 89.7",
+      "sourceLocator": "Table 1 (#Trainable Params); Sec. 3.1",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "In the zero-shot setting (Table 2), ViT-g FlanT5-XXL has 108M trainable and 12.1B total parameters, against 10.2B trainable and 80B total for Flamingo80B.",
+      "sourceQuote": "Flamingo80B (Alayrac et al., 2022) 10.2B 80B - 56.3 50.6 -",
+      "sourceLocator": "Table 2, rendered PDF p.6",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "In fine-tuning, the image encoder is also updated while the LLM stays frozen; retrieval fine-tunes the first-stage model without an LLM (§4.2–4.4)",
+      "sourceQuote": "frozen during finetuning, and updates the parameters of the",
+      "sourceLocator": "Sec. 4.2 (captioning); Sec. 4.3 (VQA); Sec. 4.4 (retrieval)",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "the ViT-g rows list 1.1B trainable parameters in Table 3 and 1.2B in Tables 4 and 5",
+      "sourceQuote": "BLIP-2 ViT-g OPT2.7B 1.1B 123.0 15.8 117.8 15.4 123.4 15.1 119.7 15.4 43.7 145.8",
+      "sourceLocator": "Tables 3, 4, 5, rendered PDF pp.7-8",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "The paper points to the LAVIS library (projects/blip2) as its release.",
+      "sourceQuote": "https://github.com/salesforce/LAVIS/tree/main/projects/blip2",
+      "sourceLocator": "title block, p.1",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "implementations[0].repo: https://github.com/salesforce/LAVIS, role: official",
+      "sourceQuote": "https://github.com/salesforce/LAVIS/tree/main/projects/blip2",
+      "sourceLocator": "title block, p.1",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "A two-stage strategy for a lightweight Q-Former bridging a frozen image encoder and a frozen LLM: a representation learning stage followed by a generative learning stage (§1).",
+      "sourceQuote": "sentation learning stage and generative learning stage.",
+      "sourceLocator": "Sec. 1 key advantages",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Reuses the pre-training data and CapFilt of BLIP, and replaces BLIP's momentum queue with in-batch negatives in the contrastive objective (§3.2, §3.4).",
+      "sourceQuote": "adopt the CapFilt method (Li et al., 2022) to create synthetic",
+      "sourceLocator": "Sec. 3.4; Sec. 3.2",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Powered by the frozen LLM, whose capability to follow text prompts is preserved, the model follows natural-language instructions for zero-shot image-to-text generation (visual knowledge reasoning, visual conversation; §1, Fig. 4).",
+      "sourceQuote": "while preserving its capability in following text prompts,",
+      "sourceLocator": "Sec. 4.1 (first paragraph); Sec. 1 key advantages; Fig. 4",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "The method is generic: stronger frozen image encoders and larger or better LLMs improve results (§4.1, Table 2).",
+      "sourceQuote": "image encoder or a stronger LLM both lead to better per-",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Zero-shot VQAv2 test-dev: 65.0 (val 65.2) for ViT-g FlanT5-XXL against 56.3 for Flamingo80B (Table 2)",
+      "sourceQuote": "BLIP-2 ViT-g FlanT5XXL 108M 12.1B 65.2 65.0 45.9 44.7",
+      "sourceLocator": "Table 2",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "the paper reports 8.7% over Flamingo with 54x fewer trainable parameters (§1)",
+      "sourceQuote": "zero-shot VQAv2, while using 54× fewer trainable pa-",
+      "sourceLocator": "Sec. 1 (also abstract and Sec. 4.1)",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Zero-shot GQA test-dev 44.7 (ViT-g FlanT5-XXL, Table 2).",
+      "sourceQuote": "BLIP-2 ViT-g FlanT5XXL 108M 12.1B 65.2 65.0 45.9 44.7",
+      "sourceLocator": "Table 2 (GQA test-dev column)",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "NoCaps val overall CIDEr in zero-shot transfer after COCO caption fine-tuning, ViT-g OPT2.7B / OPT6.7B / FlanT5-XL: 119.7 / 121.0 / 121.6",
+      "sourceQuote": "BLIP-2 ViT-g FlanT5XL 1.1B 123.7 16.3 120.2 15.9 124.8 15.1 121.6 15.8 42.4 144.5",
+      "sourceLocator": "Table 3, rendered PDF p.7",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "COCO Karpathy test CIDEr 145.8 / 145.2 / 144.5 (Table 3)",
+      "sourceQuote": "BLIP-2 ViT-g OPT6.7B 1.1B 123.7 15.8 119.2 15.3 124.4 14.8 121.0 15.3 43.5 145.2",
+      "sourceLocator": "Table 3",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Fine-tuned VQAv2 test-dev for ViT-g OPT6.7B (open-ended) 82.30, against 84.03 for BEiT-3 (closed-ended; Table 4).",
+      "sourceQuote": "BLIP-2 ViT-g OPT6.7B 1.2B 82.19 82.30",
+      "sourceLocator": "Table 4, rendered PDF p.7",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Retrieval (Table 5, ViT-g): COCO fine-tuned I→T R@1 85.4, T→I R@1 68.3. Flickr30K zero-shot transfer after COCO fine-tuning: I→T R@1 97.6, T→I R@1 89.7.",
+      "sourceQuote": "BLIP-2 ViT-g 1.2B 97.6 100.0 100.0 89.7 98.1 98.9 85.4 97.0 98.5 68.3 87.7 92.6",
+      "sourceLocator": "Table 5, rendered PDF p.8",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Retrieval uses stage 1 plus the image encoder, with k = 128 candidates re-ranked by ITM (§4.4, Table 9).",
+      "sourceQuote": "which first select k = 128 candidates based on the image-",
+      "sourceLocator": "Sec. 4.4",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "ITG ablation on COCO (Table 6): ITC+ITM gives 84.5 / 67.2 (I→T / T→I R@1) and ITC+ITM+ITG gives 85.4 / 68.3.",
+      "sourceQuote": "ITC + ITM + ITG 85.4 97.0 68.3 87.7",
+      "sourceLocator": "Table 6",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Without stage 1, the Q-Former fails to bridge the modality gap and OPT shows catastrophic forgetting, with performance degrading as training proceeds (§4.1, Fig. 5).",
+      "sourceQuote": "OPT suffers from catastrophic forgetting where performance",
+      "sourceLocator": "Sec. 4.1; Fig. 5 caption",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "No in-context learning gain: providing the LLM with in-context VQA examples does not improve VQA performance. The paper attributes this to pre-training data with a single image-text pair per sample (§5).",
+      "sourceQuote": "viding the LLM with in-context VQA examples. We at-",
+      "sourceLocator": "Sec. 5",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "On zero-shot OK-VQA, BLIP-2 ViT-g FlanT5-XXL scores 45.9 against 50.6 for Flamingo80B (Table 2); the paper hypothesises that Flamingo's 70B Chinchilla LLM holds more knowledge than the 11B FlanT5-XXL (§4.1).",
+      "sourceQuote": "comes secondary to Flamingo80B. We hypothesis that this is",
+      "sourceLocator": "Table 2; Sec. 4.1",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Unsatisfactory generations arise from inaccurate LLM knowledge, activation of an incorrect reasoning path, or lack of up-to-date information; the model also inherits LLM risks of offensive language, social bias and leaked private information (§5, Fig. 6).",
+      "sourceQuote": "edge from the LLM, activating the incorrect reasoning path,",
+      "sourceLocator": "Sec. 5; Fig. 6",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Ref 1: Li, Li, Savarese, Hoi. BLIP-2 ... ICML, 2023. arXiv 2301.12597",
+      "sourceQuote": "Proceedings of the 40 th International Conference on Machine",
+      "sourceLocator": "p.1 footer",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Ref 2: Li, Li, Xiong, Hoi. BLIP ... ICML, 2022. arXiv 2201.12086",
+      "sourceQuote": "Proceedings of the 39 th International Conference on Machine",
+      "sourceLocator": "li2022-blip p.1 footer",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Ref 4: Alayrac et al. Flamingo ... NeurIPS, 2022. arXiv 2204.14198",
+      "sourceQuote": "36th Conference on Neural Information Processing Systems (NeurIPS 2022).",
+      "sourceLocator": "alayrac2022-flamingo p.1",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "whose output is 32 query vectors (BLIP-2 paper, §3.1)",
+      "sourceQuote": "In our experiments, we use 32 queries where each query",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "LLaVA keeps the image encoder frozen but fine-tunes the LLM in its second stage (LLaVA paper, §4.2)",
+      "sourceQuote": "to update both the pre-trained weights of the projection layer and LLM in LLaVA; i.e., the trainable",
+      "sourceLocator": "LLaVA Sec. 4.2 'Stage 2: Fine-tuning End-to-End'",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "the paper does not state a token count",
+      "sourceQuote": "Thus, we have a sequence of visual tokens Hv . Note that our simple projection scheme is lightweight,",
+      "sourceLocator": "LLaVA Sec. 4.1",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "BLIP-2 reports zero-shot VQA, captioning and retrieval (Tables 2, 3 and 5)",
+      "sourceQuote": "ing, image captioning, and image-text retrieval.",
+      "sourceLocator": "Tables 2, 3, 5; Sec. 4.1-4.4",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "LLaVA leads on instruction following.",
+      "sourceQuote": "LLaVA performs significantly better than others.",
+      "sourceLocator": "LLaVA Table 5 caption",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "LLaVA-Bench (In-the-Wild), 24 images and 60 questions",
+      "sourceQuote": "generalizability to novel domains, we collect a diverse set of 24 images with 60 questions in total,",
+      "sourceLocator": "LLaVA Sec. 5.1",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "scored relative to a text-only GPT-4 reference by a GPT-4 judge",
+      "sourceQuote": "the generated responses from both assistants, to the judge (i.e., text-only GPT-4). It evaluates the",
+      "sourceLocator": "LLaVA Sec. 5.1 Quantitative Evaluation; Table 5 caption",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "LLaVA scores 67.3 against 38.1 for BLIP-2 (LLaVA paper, Table 5, mean of three runs)",
+      "sourceQuote": "BLIP-2 [28] 54.6 ± 1.4 29.1 ± 1.2 32.9 ± 0.7 38.1 ± 1.0",
+      "sourceLocator": "LLaVA Table 5, rendered PDF p.7",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "The benchmark is LLaVA's own",
+      "sourceQuote": "generalizability to novel domains, we collect a diverse set of 24 images with 60 questions in total,",
+      "sourceLocator": "LLaVA Sec. 5.1; Sec. 1 contributions",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "The LLaVA paper also compares the two on two qualitative examples (its Tables 3 and 9)",
+      "sourceQuote": "Table 3: Example prompt from GPT-4 paper [36] to compare visual reasoning and chat capabilities.",
+      "sourceLocator": "LLaVA Table 3 (p.6); Table 9 (App. B)",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "and says models such as BLIP-2 are not explicitly tuned with visual instruction data",
+      "sourceQuote": "generalization performance, they are not explicitly tuned with vision-language instruction data, and",
+      "sourceLocator": "LLaVA Sec. 2 Related Work",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "BLIP-2 has no visual instruction tuning (also caution: 'BLIP-2 lacks visual instruction tuning')",
+      "sourceQuote": "the instruction-trained FlanT5 model family (Chung et al.,",
+      "sourceLocator": "BLIP-2 Sec. 3.4; LLaVA Sec. 2",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "its own paper lists the absence of an in-context-learning gain among its limits (§5)",
+      "sourceQuote": "tribute the lack of in-context learning capability to our pre-",
+      "sourceLocator": "Sec. 5 Limitation",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "Ref 5: Liu, H., Li, C., Wu, Q., & Lee, Y. J. Visual Instruction Tuning. NeurIPS, 2023. arXiv 2304.08485",
+      "sourceQuote": "37th Conference on Neural Information Processing Systems (NeurIPS 2023).",
+      "sourceLocator": "liu2023-llava p.1 footer",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "relation compared_with llava (confidence low); caution: \"Compared only on LLaVA's 24-image In-the-Wild benchmark (GPT-4 judge) and two qualitative examples; BLIP-2 lacks visual instruction tuning; Q-Former vs linear connector.\"",
+      "sourceQuote": "in Flamingo [2] and Q-former in BLIP-2 [28]. We leave exploring possibly more effective and",
+      "sourceLocator": "LLaVA Sec. 4.1; Sec. 5.1, Table 5; Tables 3, 9",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "relation feeds_into blip-2 (confidence medium) — authored on content/models/blip.md; caution: \"BLIP-2 adopts BLIP's 129M data, a CapFilt variant (BLIP-large captions ranked by CLIP) and BLIP-style ITC/ITM/ITG objectives, but trains only a Q-Former between frozen models.\"",
+      "sourceQuote": "captions using the BLIPlarge captioning model, and rank the",
+      "sourceLocator": "BLIP-2 Sec. 3.4, Sec. 3.2; li2022-blip Sec. 3.3",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "relation feeds_into blip-2 (confidence medium) — authored on content/models/clip.md; caution: \"BLIP-2 plugs a frozen CLIP ViT-L/14 into a swappable encoder slot; its best models use EVA-CLIP ViT-g/14.\"",
+      "sourceQuote": "vision transformer models: (1) ViT-L/14 from CLIP (Rad-",
+      "sourceLocator": "BLIP-2 Sec. 3.4; Sec. 4.1; Table 2",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c026",
+      "claim": "$$ s(I, T) = \\max_{i \\in \\{1,\\dots,32\\}} \\operatorname{sim}(z_i, t_{[CLS]}) $$",
+      "sourceQuote": "pairwise similarity between each query output and t, and",
+      "sourceLocator": "Sec. 3.2 ITC",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true,
+      "note": "The paper gives no equation; the page formalises the prose ('compute the pairwise similarity between each query output and t, and then select the highest one'). With 32 queries (Sec. 3.1) and t = [CLS] output, the max over i=1..32 of sim(z_i, t_[CLS]) is a faithful rendering. Correct."
+    },
+    {
+      "id": "c072",
+      "claim": "a ratio that matches Flamingo's 10.2B against BLIP-2's 188M in Table 1",
+      "sourceQuote": "BLIP-2 188M ✓ 65.0 121.6 15.8 97.6 89.7",
+      "sourceLocator": "Table 1 (BLIP-2 row; Flamingo row 'Flamingo (Alayrac et al., 2022) 10.2B')",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true,
+      "note": "Check: 10.2e9 / 188e6 = 54.3 -> 54x, matching the paper's '54×'. (Against Table 2's 108M it would be ~94x, so the page's pointer to Table 1 is the right one.) Correct. Resolves earlier omission o003."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c046",
+      "claim": "The repository is archived.",
+      "location": "Implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Not checkable from any cached source (repository facts). Not re-checked live in this pass (verifier reads caches only).",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c048",
+      "claim": "implementations[0].commit: 05cb670f47296522e24e7727e366b4a997d28582",
+      "location": "frontmatter implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Not checkable from any cached source (repository facts). Not re-checked live in this pass (verifier reads caches only).",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c049",
+      "claim": "implementations[0].license: BSD-3-Clause; repo not a fork",
+      "location": "frontmatter implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Not checkable from any cached source (repository facts). Not re-checked live in this pass (verifier reads caches only).",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c050",
+      "claim": "implementations[0].framework: pytorch",
+      "location": "frontmatter implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Not checkable from any cached source (repository facts). Not re-checked live in this pass (verifier reads caches only).",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c070",
+      "claim": "Ref 3: Radford et al. Learning Transferable Visual Models From Natural Language Supervision. ICML, 2021. arXiv 2103.00020",
+      "location": "References",
+      "verdict": "unverifiable",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "radford2021-clip",
+      "quoteVerified": null,
+      "note": "Title and first author match the cache, which is the arXiv version and carries no venue line; BLIP-2 also cites it as an arXiv preprint. ICML 2021 cannot be confirmed from caches. Used on the page (ViT-L/14 from CLIP; CLIP ViT-L/14 caption ranking).",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c073",
+      "claim": "Choose BLIP-2 for standard benchmarked image-to-text tasks",
+      "location": "When to choose BLIP-2 over LLaVA, ¶1, sentence 1",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Guidance, not a result: no cached source compares BLIP-2 and LLaVA on any standard benchmark (BLIP-2 predates LLaVA and never mentions it; LLaVA reports no VQAv2/captioning/retrieval numbers). It is a defensible inference from what each paper reports (see c080, c081), but the page presents it unmarked. Fix marks it as the page's inference. The same replacement also fixes c074 (apply once).",
+      "proposedFix": "OLD: \"Choose BLIP-2 for standard benchmarked image-to-text tasks and for training cost.\" -> NEW: \"Choose BLIP-2 when you need published numbers on standard image-to-text benchmarks (this page's inference from what each paper reports; neither paper compares the two on them) or a small trainable-parameter count. It is not the cheaper model to train: BLIP-2's largest model pre-trains in up to about 9 days on 16 A100s (BLIP-2 paper, §3.4), LLaVA in about 14 hours on 8 A100s (LLaVA paper, App. C).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/blip-2.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c074",
+      "claim": "Choose BLIP-2 ... for training cost.",
+      "location": "When to choose BLIP-2 over LLaVA, ¶1, sentence 1",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "We train all models with 8× A100s. Pretraining on CC-595K completes within 4 hours. Finetuning",
+      "sourceLocator": "LLaVA App. C; BLIP-2 Sec. 3.4",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true,
+      "note": "Contradicted by both papers' reported compute. BLIP-2 trains fewer parameters (188M vs LLaVA's projection + full LLM in stage 2), but its largest model needs 'less than 6 days for the first' / 'stage and less than 3 days for the second stage' on 'a single 16-A100(40G) machine' (BLIP-2 Sec. 3.4) on 129M images, i.e. up to ~3,456 A100-hours; LLaVA reports 4 h pre-training + 10 h fine-tuning ('on Instruct-158K completes within 10 hours.') on 8 A100s, ~112 A100-hours. 'Training cost' therefore favours LLaVA on wall-clock compute; only the trainable-parameter count favours BLIP-2. Unfair to LLaVA as written. Same replacement as c073 (apply once).",
+      "proposedFix": "OLD: \"Choose BLIP-2 for standard benchmarked image-to-text tasks and for training cost.\" -> NEW: \"Choose BLIP-2 when you need published numbers on standard image-to-text benchmarks (this page's inference from what each paper reports; neither paper compares the two on them) or a small trainable-parameter count. It is not the cheaper model to train: BLIP-2's largest model pre-trains in up to about 9 days on 16 A100s (BLIP-2 paper, §3.4), LLaVA in about 14 hours on 8 A100s (LLaVA paper, App. C).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/blip-2.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c075",
+      "claim": "BLIP-2 keeps both the image encoder and the LLM frozen and trains only the 188M-parameter Q-Former",
+      "location": "When to choose BLIP-2 over LLaVA, ¶1, sentence 2",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "frozen during finetuning, and updates the parameters of the",
+      "sourceLocator": "Sec. 3.1-3.4 (pre-training); Sec. 4.2-4.4 (fine-tuning)",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true,
+      "note": "True of pre-training only (both stages; stage 2 also trains the FC projection, Sec. 3.3). In fine-tuning BLIP-2 updates the image encoder too (Sec. 4.2 'Q-Former together with the image encoder'; Sec. 4.3; Sec. 4.4), 1.1B-1.2B trainable (Tables 3-5); the LLM stays frozen throughout. The same paragraph then cites Tables 3 and 5 (fine-tuned results) and contrasts with LLaVA keeping its encoder frozen, so the unqualified sentence misleads; the page's own Complexity paragraph states the fine-tuning case correctly.",
+      "proposedFix": "OLD: \"BLIP-2 keeps both the image encoder and the LLM frozen and trains only the 188M-parameter Q-Former, whose output is 32 query vectors (BLIP-2 paper, §3.1);\" -> NEW: \"BLIP-2 keeps both the image encoder and the LLM frozen in its two pre-training stages and trains only the 188M-parameter Q-Former, whose output is 32 query vectors (BLIP-2 paper, §3.1–3.3); its task fine-tuning also updates the image encoder, while the LLM stays frozen (§4.2–4.4);\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/blip-2.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c078",
+      "claim": "behind a linear projection of grid features (LLaVA paper, §4.2; ...)",
+      "location": "When to choose BLIP-2 over LLaVA, ¶1, sentence 2",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "the word embedding space. Specifically, we apply a trainable projection matrix W to convert Zv into",
+      "sourceLocator": "LLaVA Sec. 4.1 Architecture, Eq. 1",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true,
+      "note": "Content matches (also 'provides the visual feature Zv = g(Xv ). The grid features before and after the last Transformer layer'), but the linear projection of grid features is described in §4.1 (Architecture), not §4.2 (Training). Locator only.",
+      "proposedFix": "OLD: \"(LLaVA paper, §4.2; the paper does not state a token count)\" -> NEW: \"(LLaVA paper, §4.1–4.2; the paper does not state a token count)\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/blip-2.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c081",
+      "claim": "the LLaVA paper reports none of these and points to a later version for academic benchmarks",
+      "location": "When to choose BLIP-2 over LLaVA, ¶1, sentence 3",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "real-life tasks. For more quantitative results of LLaVA on academic benchmarks, please refer to the",
+      "sourceLocator": "LLaVA Sec. 6 (also App. B); Sec. 5.2, Table 7",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true,
+      "note": "'None of these' is literally true (no zero-shot VQA, captioning or retrieval in the LLaVA paper). But the paper says 'For more quantitative results' — it does report a standard academic benchmark, fine-tuned ScienceQA, with a SoTA 92.53% ('accuracy when fine-tuned on ScienceQA, and excellent visual chat capabilities when fine-tuned'), which the page omits, so the sentence reads as if LLaVA has no benchmark numbers at all (unfair to LLaVA). Also, the target is a separate follow-up paper, ref [32] 'Improved baselines with visual instruction tuning', not 'a later version' of this paper ('improved baselines with visual instruction tuning [32]. We hope our work can inspire future research').",
+      "proposedFix": "OLD: \"the LLaVA paper reports none of these and points to a later version for academic benchmarks.\" -> NEW: \"the LLaVA paper reports none of these (its quantitative results are LLaVA-Bench and fine-tuned ScienceQA, §5.2) and refers to its follow-up, Improved Baselines with Visual Instruction Tuning, for more academic-benchmark results (§6).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/blip-2.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c087",
+      "claim": "the paper queries a released BLIP-2 checkpoint without naming the variant",
+      "location": "When to choose BLIP-2 over LLaVA, ¶2",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "prompt and response of the multimodal GPT-4 from their paper, and query BLIP-2 and OpenFlamingo",
+      "sourceLocator": "LLaVA Sec. 5.1 (qualitative chatbot comparison, Table 3)",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true,
+      "note": "The variant is indeed never named (no OPT/FlanT5 mention for BLIP-2 anywhere in the cache). But the checkpoint statement ('... and query BLIP-2 and OpenFlamingo' / 'model checkpoints to get their response.') is made for the qualitative Table 3 examples, not for the Table 5 benchmark; the paper says nothing about how BLIP-2 was run for Table 5. 'Released' is the page's word (the paper says 'model checkpoints'). Placed in the In-the-Wild sentence, it attributes to the paper a statement about the benchmark run that it does not make.",
+      "proposedFix": "OLD: \"The benchmark is LLaVA's own, and the paper queries a released BLIP-2 checkpoint without naming the variant.\" -> NEW: \"The benchmark is LLaVA's own, and the paper never names the BLIP-2 variant it used; it says only that it queried BLIP-2 model checkpoints for its qualitative examples (§5.1).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/blip-2.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c092",
+      "claim": "the LAVIS repository is BSD-3-Clause",
+      "location": "When to choose BLIP-2 over LLaVA, ¶3",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Repository licence; no cached source covers it (consistent with frontmatter implementations[0].license, also unverifiable, c049).",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c093",
+      "claim": "the LLaVA repository is Apache-2.0; per the LLaVA repository, its datasets and checkpoints keep their original licences",
+      "location": "When to choose BLIP-2 over LLaVA, ¶3",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "The LLaVA paper's cache has no licence statement (search for licen/Apache/terms of use finds nothing; App. D lists an anonymised repo only). Attributed to the repository on the page, which is the right framing; needs a live check of the repo LICENSE/README.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "wave 7: full re-verification against five papers after the LLaVA comparison section was added; six dictated fixes then applied, not re-read"
+}

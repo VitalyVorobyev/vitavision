@@ -1,0 +1,757 @@
+{
+  "slug": "siglip",
+  "kind": "model",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "402ad206757f9c105d04038dfac2f9d8a71c6ab37ba434cc975e808b14eb7464",
+  "sources": [
+    {
+      "id": "zhai2023-siglip",
+      "cacheFile": "docs/papers/.cache/zhai2023-siglip.txt",
+      "cacheHash": "2ce74ec8563ce842e53d7fe3fc839bc0d6fc9e86cbce134345923067d2eca748",
+      "reason": "text-empty-html: zhai2023-siglip.html is an empty stub (187 non-space chars); .txt (arXiv v4, ICCV camera-ready layout) and .pdf are complete and were used; equations and tables were confirmed on the rendered PDF pages."
+    },
+    {
+      "id": "zhai2023-siglip",
+      "cacheFile": "docs/papers/.cache/zhai2023-siglip.html",
+      "cacheHash": "2763489235028a2e0b95d07dfe6304ab59a0d05402131b77e21d9095745765fe",
+      "reason": "text-empty-html: zhai2023-siglip.html is an empty stub (187 non-space chars); .txt (arXiv v4, ICCV camera-ready layout) and .pdf are complete and were used; equations and tables were confirmed on the rendered PDF pages."
+    },
+    {
+      "id": "zhai2023-siglip",
+      "cacheFile": "docs/papers/.cache/zhai2023-siglip.pdf",
+      "cacheHash": "2efade8de3baeffe9eba759aab9f510ea8f8ac3c365f02f0da75d9baf9ffa2db",
+      "reason": "text-empty-html: zhai2023-siglip.html is an empty stub (187 non-space chars); .txt (arXiv v4, ICCV camera-ready layout) and .pdf are complete and were used; equations and tables were confirmed on the rendered PDF pages."
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.txt",
+      "cacheHash": "39dd980739af5cb652edef0b4f00113ca089a9e07ebde0266d49ae430d9c4ef7"
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.html",
+      "cacheHash": "eb72e74d9b2b554d4c32e202b872e01945e720f3f0f1e6bd8dd945ed159ee035"
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.pdf",
+      "cacheHash": "6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.txt",
+      "cacheHash": "6f00f0fd90f3f3da2945cdbb0b57968da5c14c5800e36c21bd3f836d96f2b632"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.html",
+      "cacheHash": "38433afece65ee3bcf76712d5d867efe3c6afad0e6a41dc495b38a0e4fbcf150"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.pdf",
+      "cacheHash": "8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 69,
+    "derived": 5,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 4
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "independent per-pair sigmoid loss instead of batch-wide softmax: no global normalization",
+      "sourceQuote": "pose a simpler alternative that does not require computing",
+      "sourceLocator": "Sec. 3.2, p. 3",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "better than softmax below 16k batch and equal at large batch",
+      "sourceQuote": "forms the softmax loss significantly with small batch sizes, and performs similarly at larger batch sizes. We successfully",
+      "sourceLocator": "Figure 2 caption (SigLiT), p. 4; Sec. 1",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "SigLiT reaching 79.8% ImageNet zero-shot on four TPUv4 chips in one day",
+      "sourceQuote": "SigLiT B/8 L∗ 32 k 4 1 79.8",
+      "sourceLocator": "Table 1, p. 1",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "The recipe is that of clip; only the loss changes.",
+      "sourceQuote": "we investigate sigmoid-based loss with two promi-",
+      "sourceLocator": "Sec. 1, p. 1-2",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "The softmax contrastive loss normalizes the pairwise similarities across the whole batch, twice (across images and across texts)",
+      "sourceQuote": "batch-level softmax-based contrastive loss, applied twice to",
+      "sourceLocator": "Sec. 1, p. 1",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "requires a |B|x|B| similarity matrix",
+      "sourceQuote": "memory-intensive |B| × |B| matrix of pairwise similarities.",
+      "sourceLocator": "Sec. 3.3, p. 3",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "SigLIP replaces it with a sigmoid loss that treats every image-text pair as an independent binary classification",
+      "sourceQuote": "ing the learning problem into the standard binary classifica-",
+      "sourceLocator": "Sec. 3.2, p. 3",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Dual encoder: a vision transformer for images and a transformer for texts (§3.1)",
+      "sourceQuote": "adopt the vision transformer architecture [17] for images",
+      "sourceLocator": "Sec. 3.1, p. 3",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Image and text features are l2-normalized, x_i=f(I_i)/||f(I_i)||_2, y_i=g(T_i)/||g(T_i)||_2",
+      "sourceQuote": "image→text softmax text→image softmax",
+      "sourceLocator": "Sec. 3.1, p. 3 (rendered PDF)",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "compared by a dot product scaled by t=exp(t'), where t' is a global freely learnable parameter",
+      "sourceQuote": "where t0 is a global freely learnable parameter.",
+      "sourceLocator": "Sec. 3.1, p. 3",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Released image towers are ViT-B, ViT-L and So-400m, the shape-optimized ViT of Alabdulmohsin et al. (Table 3, §4.6)",
+      "sourceQuote": "ViT-L or So-400m [1] as the vision encoder, with a text en-",
+      "sourceLocator": "Sec. 4.6, p. 7",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "SigLiT applies the sigmoid loss to the locked-image-tower protocol of LiT: frozen pre-trained image tower with precomputed embeddings, only the text tower trained, from scratch (§4.1)",
+      "sourceQuote": "a base size text tower from scratch with the same hyperpa-",
+      "sourceLocator": "Sec. 4.1, p. 4",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "mSigLIP uses the 100 languages of WebLI (§4.3)",
+      "sourceQuote": "100 languages from the WebLI dataset [13]. With multi-",
+      "sourceLocator": "Sec. 4.3, p. 5",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Softmax loss: -1/(2|B|) sum_i ( log e^{t x_i.y_i}/sum_j e^{t x_i.y_j} + log e^{t x_i.y_i}/sum_j e^{t x_j.y_i} )",
+      "sourceQuote": "image→text softmax text→image softmax",
+      "sourceLocator": "Sec. 3.1 display equation, p. 3 (rendered PDF)",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "all |B|^2-|B| other pairs are negative",
+      "sourceQuote": "tains |B| positive pairs, but |B|2 − |B| negative examples.",
+      "sourceLocator": "Sec. 4.8, p. 8",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "A learnable bias b is added next to the learnable temperature t.",
+      "sourceQuote": "introduce an additional learnable bias term b similar to the",
+      "sourceLocator": "Sec. 3.2, p. 3",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "t' and b are initialized to log 10 (so t=10) and -10",
+      "sourceQuote": "and temperature initialization to b = −10 and t0 = log 10",
+      "sourceLocator": "Sec. 4.9, p. 9; Sec. 3.2",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "At initialization the many negatives dominate the loss and cause large initial optimization steps; the bias starts training roughly close to the prior (§3.2)",
+      "sourceQuote": "spectively. This makes sure the training starts roughly close",
+      "sourceLocator": "Sec. 3.2, p. 3",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "The pseudocode of Algorithm 1 (p. 2), with n the mini-batch size",
+      "sourceQuote": "Algorithm 1 Sigmoid loss pseudo-implementation.",
+      "sourceLocator": "Algorithm 1, p. 2",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "code: t = exp(t_prime); zimg = l2_normalize(img_emb); ztxt = l2_normalize(txt_emb)",
+      "sourceQuote": "zimg = l2_normalize(img_emb)",
+      "sourceLocator": "Algorithm 1 lines 6-8, p. 2",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "code: logits = dot(zimg, ztxt.T) * t + b   # [n, n]",
+      "sourceQuote": "logits = dot(zimg, ztxt.T) * t + b",
+      "sourceLocator": "Algorithm 1 line 9, p. 2",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "code: labels = 2 * eye(n) - ones(n)  # -1 everywhere, +1 on the diagonal",
+      "sourceQuote": "labels = 2 * eye(n) - ones(n) # -1 with diagonal 1",
+      "sourceLocator": "Algorithm 1 line 10, p. 2",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "code: l = -sum(log_sigmoid(labels * logits)) / n",
+      "sourceQuote": "l = -sum(log_sigmoid(labels * logits)) / n",
+      "sourceLocator": "Algorithm 1 line 11, p. 2",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "each device computes the loss for its local positives and the b_d-1 local negatives, then permutes the text representations to a neighbouring device and accumulates the next chunk",
+      "sourceQuote": "loss corresponding to the positive pairs, and b − 1 nega-",
+      "sourceLocator": "Sec. 3.3, p. 4; Figure 1(c)",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "per-device batch size b_d = |B|/D",
+      "sourceQuote": "device batch size as b = |B|",
+      "sourceLocator": "Sec. 3.3, p. 3 (rendered PDF: b = |B|/D)",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "No all-gather is needed",
+      "sourceQuote": "are no all-gathers, and at any point in time only the bright yellow square (size 4 × 4) is materialized in memory.",
+      "sourceLocator": "Figure 1 caption, p. 3",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "the memory of the pairwise-similarity matrix falls from |B|^2 to b_d^2",
+      "sourceQuote": "duced from |B|2 to b2 (for sum C). Usually b is constant as",
+      "sourceLocator": "Sec. 3.3, p. 4",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "With four TPU-v4 chips a Base SigLIP fits batch 4096, against 2048 for the corresponding CLIP model (§4.2)",
+      "sourceQuote": "4096 with a Base SigLIP but only 2048 with a correspond-",
+      "sourceLocator": "Sec. 4.2, p. 5",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Default optimizer is ScalingViT-Adafactor (§4)",
+      "sourceQuote": "We use the ScalingViT-Adafactor optimizer [58] by default",
+      "sourceLocator": "Sec. 4, p. 4",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Adam and AdaFactor use beta2=0.95 instead of the default 0.999, which reduces the gradient-norm spikes that grow with batch size, though occasional spikes still occur (§4.7, Figure 5)",
+      "sourceQuote": "AdaFactor from its default 0.999 to 0.95 (which was sug-",
+      "sourceLocator": "Sec. 4.7, p. 8; Figure 5 caption, p. 6",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Table 4 (Base, 8k batch, 900M examples) tests the initialization on ImageNet (INet-0), Pet-0 and C100-0 zero-shot",
+      "sourceQuote": "Base architecture with an 8 k batch size, trained for 900M",
+      "sourceLocator": "Sec. 4.9, p. 9",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Table 4 rows: none/log10 62.0 81.8 59.9; -10/log10 63.0 82.4 61.0; -10/log1 61.0 80.0 60.4; 0/log10 61.7 79.9 59.0; 0/log1 53.7 73.2 53.8",
+      "sourceQuote": "n/a log 10 62.0 81.8 59.9",
+      "sourceLocator": "Table 4, p. 9 (rendered PDF)",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "The effect is largest with a small t' initialization (§4.9)",
+      "sourceQuote": "worse results. This effect is particularly noticeable when",
+      "sourceLocator": "Sec. 4.9, p. 9",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "SigLiT B/8: text tower 12-layer Large variant, 32k, 4 chips, 1 day; image tower frozen public ViT-AugReg B/8 with precomputed embeddings",
+      "sourceQuote": "the publicly available ViT-AugReg-B/8 [42] model as the",
+      "sourceLocator": "Table 1 p. 1; Sec. 4.4 p. 6",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "SigLiT g/14: Large text, 20k, 4 chips, 2 days, 84.5; frozen public ViT-g/14, precomputed embeddings",
+      "sourceQuote": "SigLiT g/14 L 20 k 4 2 84.5",
+      "sourceLocator": "Table 1, p. 1; Sec. 4.4",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "SigLIP B/16: Base text, 16k, 16 chips, 3 days, 71.0; starts from the public unlocked ViT-AugReg B/16 checkpoint",
+      "sourceQuote": "SigLIP B/16 B 16 k 16 3 71.0",
+      "sourceLocator": "Table 1, p. 1; Sec. 4.5, p. 7",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "SigLIP B/16: Base, 32k, 32 TPUv4 chips, 2 days, 72.1, randomly initialized",
+      "sourceQuote": "SigLIP B/16 B 32 k 32 2 72.1",
+      "sourceLocator": "Table 1, p. 1",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "SigLIP B/16: Base, 32k, 32 TPUv4 chips, 5 days, 73.4, randomly initialized",
+      "sourceQuote": "SigLIP B/16 B 32 k 32 5 73.4",
+      "sourceLocator": "Table 1, p. 1",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "SigLiT B/8 row uses LION with decoupled weight decay 1e-7, peak lr 1e-4, 6.5k warm-up steps, cosine decay and 65,000 steps (§4.4)",
+      "sourceQuote": "It is trained using the LION [12] optimizer with decoupled",
+      "sourceLocator": "Sec. 4.4, p. 6; Appendix A, p. 14",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "When an image tower is initialized from a pre-trained checkpoint, weight decay is disabled on its pre-trained weights and a 0.1 learning-rate multiplier is applied to it (§4.5)",
+      "sourceQuote": "SigLIP. In all the experiments, we apply a 0.1 learning rate",
+      "sourceLocator": "Sec. 4.5, p. 7",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "with default weight decay, fine-tuning is barely better than the from-scratch baseline on ImageNet 10-shot (Figure 4)",
+      "sourceQuote": "setup is barely better than the from-scratch baseline.",
+      "sourceLocator": "Sec. 4.5, p. 7; Figure 4",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "published SigLIP checkpoints of Table 3 are trained for 40 billion examples at batch 32k (§4.6), with the extra 5B examples at the target resolution using a 100x smaller learning rate and no weight decay",
+      "sourceQuote": "models for 40 billion examples seen at batch size 32 k, but",
+      "sourceLocator": "Sec. 4.6, p. 7",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "The sigmoid-loss trainer and released SigLIP checkpoints are part of the big_vision repository.",
+      "sourceQuote": "We use the big vision codebase [5, 4] for all experi-",
+      "sourceLocator": "Acknowledgements p. 10; Abstract",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Replaces the softmax InfoNCE loss of clip",
+      "sourceQuote": "learning by Oord et al. (2018) as the InfoNCE loss, and was",
+      "sourceLocator": "CLIP Sec. 2.3",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Removes the batch-wide normalization, which enables the chunked implementation without all-gathers (§3.3) and decouples batch size from the loss, allowing controlled studies of the negative-to-positive ratio (§4.8)",
+      "sourceQuote": "the loss further allows us to study the impact of exam-",
+      "sourceLocator": "Abstract; Sec. 4.8 p. 8",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Applies the sigmoid loss to the locked-image-tower protocol of LiT (SigLiT), giving the Table 1 efficiency results",
+      "sourceQuote": "LiT [59], which we call sigmoid language image pre-",
+      "sourceLocator": "Sec. 1, p. 2",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Sigmoid performs significantly better than softmax when the batch size is below 16k; as the batch grows the gap closes (§1, Figure 2)",
+      "sourceQuote": "We find that the sigmoid loss performs significantly better",
+      "sourceLocator": "Sec. 1, p. 2",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "SigLIP peaks at batch 32k and softmax at 98k without exceeding the sigmoid peak (§4.2)",
+      "sourceQuote": "size 32 k, whereas the softmax loss required 98 k for optimal",
+      "sourceLocator": "Sec. 4.2, p. 5",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "The paper still recommends the sigmoid recipe at large batch sizes, citing simplicity, compute savings and a straightforward memory-efficient implementation (§4.1)",
+      "sourceQuote": "the SigLIP recipe for large batch sizes as well, due to the",
+      "sourceLocator": "Sec. 4.1, p. 4",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "84.5% for g/14 in under two days (Table 1)",
+      "sourceQuote": "chips for 107 k steps in under two days. This further pushes",
+      "sourceLocator": "Sec. 4.4, p. 6",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "FLIP and CLIP require approximately 5 and 10 days on 256 TPUv3 cores (§1)",
+      "sourceQuote": "and CLIP [36], which require approximately 5 and 10 days",
+      "sourceLocator": "Sec. 1, p. 2",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "The best SigLiT, with a Base-sized text model, reaches 84.7% ImageNet zero-shot, against 85.2% reported for LiT with a text model 10 times larger (§4.1)",
+      "sourceQuote": "achieves 84.7% zero-shot transfer accuracy on ImageNet,",
+      "sourceLocator": "Sec. 4.1, p. 5",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Table 3 reproduction: CLIP B196 68.3 61.9 - 55.3 52.4 33.1; OpenCLIP B196 70.2 62.3 - 56.0 59.4 42.3; EVA-CLIP B196 74.7 67.0 - 62.3 58.7 42.2; SigLIP B196 76.2 69.6 82.8 70.7 64.4 47.2; SigLIP B1024 79.2 73.0 84.9 74.7 67.6 50.4; SigLIP L256 80.5 74.2 85.9 77.9 69.5 51.1; SigLIP L576 82.1 75.9 87.0 81.0 70.6 52.7; SigLIP So-400m 729 83.2 77.2 87.5 82.9 70.2 52.0",
+      "sourceQuote": "SigLIP SO (400M) 729 83.2 77.2 87.5 82.9 70.2 52.0",
+      "sourceLocator": "Table 3, p. 8 (rendered PDF)",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "mSigLIP with a Base model reaches 34.9% XM3600 text-to-image retrieval, against 28.5% previously reported with a four-billion-parameter ViT-e LiT model (§4.3)",
+      "sourceQuote": "34.9%, which is more than 6% higher than the previously",
+      "sourceLocator": "Sec. 4.3, p. 6",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "A 250k vocabulary gives slightly more than 1% improvement over 32k (§4.3)",
+      "sourceQuote": "ples seen, and observe slightly more than 1% improvement",
+      "sourceLocator": "Sec. 4.3, p. 5",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "a bottlenecked token embedding (K=96, W=768) costs about half a percent of ImageNet zero-shot (§4.3)",
+      "sourceQuote": "architecture with W = 768, we only see about a half per-",
+      "sourceLocator": "Sec. 4.3, p. 5",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "A scaled mSigLIP ViT-B reaches 42.6% image-retrieval and 54.1% text-retrieval recall@1 (§4.6)",
+      "sourceQuote": "art 42.6% image retrieval recall@1 and 54.1% text retrieval",
+      "sourceLocator": "Sec. 4.6, p. 7",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Appendix runs with 9B examples seen: softmax 73.2 at 98k vs 73.0 sigmoid; 72.6 at 307k vs 71.6; sigmoid 73.4 at 32k (Appendix Table 5)",
+      "sourceQuote": "98 k 69.5 69.7 73.0 73.2",
+      "sourceLocator": "Appendix B, Table 5, p. 14 (rendered PDF)",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Batch size saturates around 32k for both losses, even when pushed to one million for SigLiT (Figure 2)",
+      "sourceQuote": "trained an SigLiT model with up to one million batch size. However, performance for both sigmoid and softmax saturate at",
+      "sourceLocator": "Figure 2 caption, p. 4",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "\"a larger batch size like 307 k hurts\" SigLIP (§4.2)",
+      "sourceQuote": "variant. Scaling further, a larger batch size like 307 k hurts",
+      "sourceLocator": "Sec. 4.2, p. 5",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "mSigLIP: batch sizes beyond 32k give worse XM3600 results on average (XM avg 34.8, 34.9, 34.4, 33.6, 32.7 at 16k-240k; Table 2) while ImageNet zero-shot stays flat",
+      "sourceQuote": "XM avg 34.8 34.9 34.4 33.6 32.7",
+      "sourceLocator": "Table 2, p. 5; Sec. 4.3",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Very large batches need long schedules; with short schedules they yield few update steps, and at the shortest duration of Figure 3 the 262k batch falls below the 8k batch",
+      "sourceQuote": "ule to ramp up, as for short schedules, very large batch size",
+      "sourceLocator": "Figure 3 caption, p. 5 (rendered PDF)",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Training instability grows with batch size (§4.7)",
+      "sourceQuote": "we increase batch-size, we observe more frequent training",
+      "sourceLocator": "Figure 5 caption, p. 6; Sec. 4.7",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Every non-matching pair in the batch is treated as a negative, although the paper notes this assumption is noisy and imperfect (§3)",
+      "sourceQuote": "is not related to i, and vice-versa. This assumption is usu-",
+      "sourceLocator": "Sec. 3, p. 2",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Removing negatives at random deteriorates performance, and keeping only the easiest examples does not work (§4.8)",
+      "sourceQuote": "gies. Randomly removing negatives to rebalance does dete-",
+      "sourceLocator": "Sec. 4.8, p. 8",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "prerequisites: [clip, vit, transformer]",
+      "sourceQuote": "adopt the vision transformer architecture [17] for images",
+      "sourceLocator": "Sec. 3.1, p. 3",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "domain: representation-learning; tasks: [image-classification]; tags: [deep-learning]; arch_family: vit",
+      "sourceQuote": "method for obtaining generic computer vision backbones,",
+      "sourceLocator": "Sec. 1, p. 1",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "relation alternative_formulation_of clip (confidence high) [planned, on siglip]; caution: 'Same dual-encoder recipe; only the loss differs. Sigmoid leads below 16k batch, softmax catches up at large batch (Fig. 2; App. Table 5).'",
+      "sourceQuote": "32 k batch size, SigLIP outperforms CLIP (WebLI) base-",
+      "sourceLocator": "Sec. 1 p. 2; Sec. 4.2 p. 5; Fig. 2; App. Table 5",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "relation feeds_into siglip from vit (confidence high) [planned, on vit]; caution: 'SigLIP's contribution is the loss; ViT (B, L or So-400m) is the image tower of every released SigLIP model.'",
+      "sourceQuote": "adopt the vision transformer architecture [17] for images",
+      "sourceLocator": "Sec. 3.1 p. 3; Appendix F (Model Card) p. 17",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c017",
+      "claim": "L = -1/|B| sum_i sum_j log sigma( z_ij (t x_i.y_j + b) ), z_ij = 1 if paired, -1 otherwise",
+      "sourceQuote": "logits = dot(zimg, ztxt.T) * t + b",
+      "sourceLocator": "Algorithm 1 line 9-11, p. 2; Sec. 3.2 equation, p. 3",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true,
+      "note": "The page writes the loss in the form consistent with Algorithm 1 (logits = t x.y + b; l = -sum(log_sigmoid(labels*logits))/n; labels = 2I-1) and with the initialisation b=-10. Check: log sigma(z(t x.y+b)) = log 1/(1+e^{-z(t x.y+b)}) = log 1/(1+e^{z(-t x.y-b)}); summed over all i,j and divided by |B| = Algorithm 1 exactly. The printed Sec. 3.2 equation has +b inside z(-t x.y + b), i.e. the opposite bias sign (known source slip); the page correctly follows Algorithm 1 and does not discuss the slip. Prefactor 1/|B| (not 1/|B|^2) matches both the printed equation and Algorithm 1 '/ n'. z_ij definition matches Sec. 3.2."
+    },
+    {
+      "id": "c035",
+      "claim": "Numerical precision is not specified in the paper.",
+      "sourceQuote": "in the big vision codebase [5, 4] and trained on",
+      "sourceLocator": "Appendix F (Model Card), p. 17",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true,
+      "note": "Checked: the .txt contains no 'precision', 'float', 'bf16' or 'mixed'; the model card states only codebase and Google Cloud TPUs. The negative statement is correct."
+    },
+    {
+      "id": "c058",
+      "claim": "Released SigLIP checkpoints compared against public CLIP, OpenCLIP and EVA-CLIP checkpoints in Table 3; comparisons of released models trained on different data, not controlled loss ablations; the controlled comparison is the softmax CLIP (WebLI) baseline of §4.2",
+      "sourceQuote": "Table 3: Comparison with other publicly released models. Our SigLIP models outperform all prior models, e.g. Open-",
+      "sourceLocator": "Table 3 caption p. 8; Sec. 4.2 p. 5",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true,
+      "note": "Correct inference: Table 3 compares publicly released models (SigLIP trained on WebLI, Appendix F; CLIP on its own data); Sec. 4.2 defines 'CLIP (WebLI)' as the softmax baseline on the same data. Table 3 also lists CLIPA-v2 (not mentioned on the page; fine)."
+    },
+    {
+      "id": "c068",
+      "claim": "the drop is language-dependent, e.g. zh falls from 32.5 at 32k to 23.7 at 240k (Table 2)",
+      "sourceQuote": "XM zh 30.7 32.5 32.0 30.6 23.7",
+      "sourceLocator": "Table 2, p. 5",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true,
+      "note": "Check: zh 32.5 -> 23.7 (-8.8) while de 54.8 -> 54.7 and en 46.2 -> 46.6; language dependence correctly read from Table 2."
+    },
+    {
+      "id": "c073",
+      "claim": "The reported evaluation covers classification, retrieval and noise robustness; no dense, localization or captioning results are reported.",
+      "sourceQuote": "for zero-shot image classification and zero-shot image-",
+      "sourceLocator": "Appendix F (Model Card), p. 17",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true,
+      "note": "Correct reading of the paper (Sec. 4, Appendix F evaluation data: ImageNet variants, ObjectNet, COCO, XM3600; Sec. 4.10 corruption study), but it is the page's inference presented as a limitation, and 'noise robustness' is robustness to corrupted training data, not an evaluation axis. Suggested: 'The reported evaluation covers classification, retrieval and noise robustness; no dense, localization or captioning results are reported.' -> 'The paper evaluates only zero-shot classification and retrieval (plus robustness to corrupted training data, §4.10); it reports no dense, localization or captioning results (an observation about the paper's scope, not a claim it makes).'"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c046",
+      "claim": "implementations[0]: repo https://github.com/google-research/big_vision, role official, framework jax",
+      "location": "frontmatter implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": null,
+      "note": "Cache supports the repo as the authors' release location (Abstract, Table 3 caption). Live check 2026-12-13 (GitHub API, anonymous): google-research/big_vision fork=false, archived=false, default branch main; repo is the authors' (Beyer/Zhai/Kolesnikov) codebase, JAX. Consistent with role official.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c047",
+      "claim": "implementations[0].commit: 7f662cea36eedf97ec34719202edfe3f1953de5b",
+      "location": "frontmatter implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": null,
+      "note": "Not in any cache. Live check: GET /repos/google-research/big_vision/commits/7f662cea... returns that SHA (committer date 2026-12-03); the commit exists.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c048",
+      "claim": "implementations[0].license: Apache-2.0",
+      "location": "frontmatter implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": null,
+      "note": "Not in any cache. Live check: GitHub API license spdx_id Apache-2.0; LICENSE at the pinned commit is 'Apache License Version 2.0, January 2004'; README at the pinned commit: 'Unless explicitly noted otherwise, everything in the big_vision codebase (including models and colabs) is released under the Apache2 license.' So released models are covered by Apache-2.0 unless noted otherwise. Note the README's SigLIP entry still says 'code TODO' although trainers/proj/image_text/siglip.py exists.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c078",
+      "claim": "relation generalized_by siglip-2 (confidence medium) [planned, on siglip]",
+      "location": "planned relation (not on page)",
+      "verdict": "unverifiable",
+      "category": "relation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": null,
+      "note": "Cannot be judged from the SigLIP paper (2023), which predates SigLIP 2 and is the only cached source for this page; the target's primary source (tschannen2025-siglip2) is not among this page's resolved sources. Needs judging against the SigLIP 2 paper.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "cannot be judged from this paper; judged a match by the SigLIP 2 page verifier (siglip-2 ledger, relation item on generalized_by)",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Fairness of the softmax baseline is not qualified. The paper reports a hyperparameter sweep only on the SigLIP (sigmoid) setup and uses the same default LR 0.001 / WD 0.0001 across batch sizes; no separate tuning of the softmax baseline is reported. Its five-seed repeat at the recommended 32k batch (3B examples) gives softmax 69.9 +/- 0.1 vs sigmoid 70.1 +/- 0.2 (Table 7), i.e. near parity, which bounds the 'controlled comparison' claim in Strengths bullet 5.",
+      "location": "Limitations, new bullet after bullet 1",
+      "sourceQuote": "eters across 3 batch sizes on the from-scratch SigLIP setup",
+      "sourceLocator": "Appendix C, Tables 6-7, p. 14",
+      "sourceId": "zhai2023-siglip",
+      "proposedFix": "Add after Limitations bullet 1: '- The softmax baseline shares the sigmoid run's default hyperparameters (learning rate 0.001, weight decay 0.0001); the reported hyperparameter sweep covers only the sigmoid setup (Appendix C, Table 6). Over five repeats at the recommended 32k batch and 3B examples the two losses are within noise: 69.9 ± 0.1 softmax vs 70.1 ± 0.2 sigmoid (Table 7).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/siglip.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 7 first pass; text fixes then applied as dictated, not re-read; relations to clip and siglip-2 added to the frontmatter as the page verifiers advised"
+}

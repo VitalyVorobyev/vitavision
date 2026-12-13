@@ -1,0 +1,648 @@
+{
+  "slug": "liu2023-llava",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "2efa8bd63e283ca690dbc2a75dbf22af86fe286a340a9d006a64bf8b089e5310",
+  "sources": [
+    {
+      "id": "liu2023-llava",
+      "cacheFile": "docs/papers/.cache/liu2023-llava.txt",
+      "cacheHash": "a30a43f590b9d667a72e06fd54c87cd3b496ad3e22c1bca3935e3f88ae14f552"
+    },
+    {
+      "id": "liu2023-llava",
+      "cacheFile": "docs/papers/.cache/liu2023-llava.html",
+      "cacheHash": "3443fe2fb143328058d6400b4bbef82c41e268043fed8f7589ea3bb7f12298cf"
+    },
+    {
+      "id": "liu2023-llava",
+      "cacheFile": "docs/papers/.cache/liu2023-llava.pdf",
+      "cacheHash": "dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 56,
+    "derived": 3,
+    "mismatch": 5,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c002",
+      "claim": "language-augmented vision models that solve \"each task is solved independently by one single large vision model\" with a \"fixed interface\" (§1)",
+      "sourceQuote": "each task is solved independently by one single large vision model",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "because \"the available amount\" of multimodal instruction-following data \"is limited\" (§3)",
+      "sourceQuote": "following data, the available amount is limited",
+      "sourceLocator": "§3, p.3",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "a text-only GPT-4 (or ChatGPT) is prompted with symbolic image descriptions — COCO captions and, optionally, bounding boxes with class names — and asked to write three response types: conversation, detailed description, complex reasoning",
+      "sourceQuote": "Captions typically describe the visual scene from various perspectives",
+      "sourceLocator": "§3, p.3",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "The image itself is not shown to GPT (Table 1 caption).",
+      "sourceQuote": "Note that the visual image is not used to prompt GPT",
+      "sourceLocator": "Table 1 caption, p.3",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "A few hand-written seed examples per type are the only human annotation (§3).",
+      "sourceQuote": "They are the only human annotations we have during data collection",
+      "sourceLocator": "§3, p.3",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Model: a frozen CLIP ViT-L/14 visual encoder g, a single trainable linear projection W, and a Vicuna LLM f_phi (§4.1).",
+      "sourceQuote": "we consider the pre-trained CLIP visual encoder ViT-L/14 [40], which",
+      "sourceLocator": "§4.1, p.4",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "We choose Vicuna as our LLM f_phi (§4.1).",
+      "sourceQuote": "We choose Vicuna [9] as our LLM",
+      "sourceLocator": "§4.1, p.4",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Eq. (1): H_v = W · Z_v, with Z_v = g(X_v); H_v has the same dimensionality as the LLM word-embedding space.",
+      "sourceQuote": "Hv = W · Zv , with Zv = g(Xv )",
+      "sourceLocator": "Eq. (1), §4.1",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "visual feature candidates are the \"grid features before and after the last Transformer layer\" of CLIP ViT-L/14 (the quote is on line 245 of the .txt)",
+      "sourceQuote": "grid features before and after the last Transformer layer",
+      "sourceLocator": "§4.1, txt line 245",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "the best variant uses the layer before the last (§5.2, Table 8)",
+      "sourceQuote": "For LLaVA, we use the visual features before the last layer",
+      "sourceLocator": "§5.2; Table 8",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Eq. (2): X^t_instruct = random choice of [X^1_q, X_v] or [X_v, X^1_q] for t = 1, and X^t_q for t > 1.",
+      "sourceQuote": "Randomly choose [X1q , Xv ] or [Xv , X1q ], the first turn t = 1",
+      "sourceLocator": "Eq. (2), §4.2",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Unified sequence format in Table 2, with <STOP> = ### and the system message following Vicuna-v0.",
+      "sourceQuote": "we follow Vicuna-v0 [9] to set the system message",
+      "sourceLocator": "Table 2 caption, p.5",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Eq. (3): p(X_a | X_v, X_instruct) = prod_{i=1}^{L} p_theta(x_i | X_v, X_instruct,<i, X_a,<i)",
+      "sourceQuote": "where θ is the trainable parameters",
+      "sourceLocator": "Eq. (3), §4.2",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "\"only green sequence/tokens are used to compute the loss\" (Table 2 caption), i.e. the assistant answers and the stop token",
+      "sourceQuote": "The model is trained to predict the assistant answers and where to stop",
+      "sourceLocator": "Table 2 caption, p.5",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Unnumbered §3: Human: X_q X_v <STOP> Assistant: X_c <STOP>, X_c the caption, X_q a question from a GPT-4-curated list; used for stage-1 data.",
+      "sourceQuote": "Human : Xq Xv <STOP> Assistant : Xc <STOP>",
+      "sourceLocator": "§3, p.3",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "X_q drawn from a GPT-4-curated list of \"describe the image\" questions",
+      "sourceQuote": "We prompt GPT-4 to curate such a list",
+      "sourceLocator": "§3, p.3",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Trainable parameters: stage 1 theta = W; stage 2 theta = {W, phi}; the visual encoder is frozen in both stages (§4.2).",
+      "sourceQuote": "We always keep the visual encoder weights frozen, and continue",
+      "sourceLocator": "§4.2 Stage 2, p.5",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Stage 1 \"can be understood as training a compatible visual tokenizer for the frozen LLM\" (§4.2)",
+      "sourceQuote": "can be understood as training a compatible visual tokenizer for the frozen LLM",
+      "sourceLocator": "§4.2 Stage 1",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "stage 1 trains only W on filtered CC3M captions (595K pairs)",
+      "sourceQuote": "we filter CC3M to 595K image-text pairs",
+      "sourceLocator": "§4.2 Stage 1",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "C1: a \"data reformation perspective and pipeline\" to convert image-text pairs into instruction-following format using ChatGPT/GPT-4",
+      "sourceQuote": "data reformation perspective and pipeline",
+      "sourceLocator": "§1, first bullet",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Abstract frames it as the \"first attempt to use language-only GPT-4\"",
+      "sourceQuote": "first attempt to use language-only GPT-4",
+      "sourceLocator": "Abstract",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "C2: LMM connecting CLIP visual encoder with Vicuna decoder, fine-tuned end-to-end; SoTA on ScienceQA when ensembled with GPT-4 (92.53%, Table 7)",
+      "sourceQuote": "our approach achieves SoTA on the Science QA [34] multimodal reasoning dataset",
+      "sourceLocator": "§1, second bullet",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "C3: \"LLaVA-Bench with two challenging\" benchmarks, \"with a diverse selection of paired images\"; conclusion: \"we present the first benchmark\"",
+      "sourceQuote": "LLaVA-Bench with two challenging",
+      "sourceLocator": "§1 third bullet; §6",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "C4: release of generated data, code, checkpoints and a chat demo",
+      "sourceQuote": "We release the following assets to the public",
+      "sourceLocator": "§1, fourth bullet",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "\"the first attempt to extend instruction-tuning to\" the language-image multimodal space (§1)",
+      "sourceQuote": "the first attempt to extend instruction-tuning to",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "§5.2 claims \"the first time that GPT-4 is used for model ensembling\" (the GPT-4 as the judge scheme)",
+      "sourceQuote": "the first time that GPT-4 is used for model ensembling",
+      "sourceLocator": "§5.2, p.9",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Assumption 2: \"a simple linear layer\"; richer connectors (Flamingo gated cross-attention, BLIP-2 Q-former) left to \"future work\" (§4.1)",
+      "sourceQuote": "We leave exploring possibly more effective and",
+      "sourceLocator": "§4.1, p.4",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Assumption 3: skipping stage 1 and training on ScienceQA from scratch gives 85.81% vs 90.92% (Table 8)",
+      "sourceQuote": "to 85.81% accuracy. The 5.11% absolute degradation indicates the importance of our pre-training",
+      "sourceLocator": "§5.2 (iii); Table 8 (PDF p.9)",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Assumption 4: GPT-4 scoring 'consistent' across three queries (Table 5 †), robustness listed as future work (App. A)",
+      "sourceQuote": "GPT-4 gives a consistent evaluation",
+      "sourceLocator": "Table 5 caption; App. A",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Fridge: high resolution images and \"extensive knowledge coverage\"; ramen: \"a large knowledge coverage and multilingual understanding capability\"",
+      "sourceQuote": "a large knowledge coverage and multilingual understanding capability",
+      "sourceLocator": "§5.1 Limitations; Table 6",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Hallucination: LLaVA \"might generate outputs that aren’t grounded in facts\", concern for critical applications such as medical; biases from CLIP and LLaMA/Vicuna (App. A)",
+      "sourceQuote": "might generate outputs that aren’t grounded in facts",
+      "sourceLocator": "App. A, Hallucination / Biases",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Evaluation does not cover \"the degree of visual content hallucination and fine-grained understanding of visual content\"",
+      "sourceQuote": "the degree of visual content hallucination and fine-grained understanding of visual content",
+      "sourceLocator": "App. A, Evaluation complexities",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Conversation-only training drops All to 73.8 and Detail description to 59.8 (Table 4)",
+      "sourceQuote": "Conversation 76.5 (-6.6) 59.8 (-16.2) 84.9 (-12.4) 73.8 (-11.3)",
+      "sourceLocator": "Table 4 (PDF p.7)",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Text-only GPT-4 fails on ScienceQA questions \"because it reports that there is insufficient context such as images or plots\"",
+      "sourceQuote": "because it reports that there is insufficient context such as images or plots",
+      "sourceLocator": "§5.2, p.8",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Visual feature layer: before-last 90.92 vs last 89.96 (−0.96) (Table 8)",
+      "sourceQuote": "which yields 89.96% and is",
+      "sourceLocator": "§5.2 (i); Table 8 (PDF p.9)",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Hypothesis: last-layer CLIP features focus more on global and abstract image properties (§5.2)",
+      "sourceQuote": "CLIP’s last layer features may focus more on",
+      "sourceLocator": "§5.2 (i)",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Model size: 13B 90.92 vs 7B 89.84 (−1.08) (Table 8)",
+      "sourceQuote": "89.84% accuracy, which is 1.08% lower than 90.92%",
+      "sourceLocator": "§5.2 (iv); Table 8",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Answer order: reasoning-first 89.77% in 6 epochs then plateaus; answer-first 89.77% in 12 epochs; Table 8 'Predict answer first' 89.77 (−1.15); 24 epochs did not help",
+      "sourceQuote": "reports the best number 89.77% accuracy in 12 epochs, while reasoning-first can quickly reach",
+      "sourceLocator": "§5.2 (ii); Table 8",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Table 4 (relative score vs text-only GPT-4), Conv/Detail/Complex/All: Full 83.1/75.3/96.5/85.1; Detail+Complex 81.5/73.3/90.8/81.9; Conv+5% Detail+10% Complex 81.0/68.4/91.5/80.5; Conversation 76.5/59.8/84.9/73.8; No instruction tuning 22.0/24.0/18.5/21.5",
+      "sourceQuote": "Full data 83.1 75.3 96.5 85.1",
+      "sourceLocator": "Table 4 (PDF p.7)",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Table 5 (In-the-Wild), mean ± std: OpenFlamingo 19.3/19.0/19.1/19.1; BLIP-2 54.6/29.1/32.9/38.1; LLaVA 57.3/52.5/81.7/67.3; LLaVA† 58.8/49.2/81.4/66.7",
+      "sourceQuote": "LLaVA 57.3 ± 1.9 52.5 ± 6.3 81.7 ± 1.8 67.3 ± 2.0",
+      "sourceLocator": "Table 5 (PDF p.7)",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Text claims +29% over BLIP-2 and +48% over OpenFlamingo (§5.1)",
+      "sourceQuote": "compared with BLIP-2 (+29%) and OpenFlamingo (+48%)",
+      "sourceLocator": "§5.1 LLaVA-Bench (In-the-Wild)",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Training cost: 8 × A100; pre-training CC-595K within 4 h, fine-tuning Instruct-158K within 10 h, ScienceQA within 4 h (App. C)",
+      "sourceQuote": "Pretraining on CC-595K completes within 4 hours",
+      "sourceLocator": "App. C",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "ScienceQA Table 7 Average: Human 88.40; GPT-3.5 73.97; GPT-3.5 w/ CoT 75.17; LLaMA-Adapter 85.19; MM-CoT Base 84.91; MM-CoT Large 91.68; GPT-4† 82.69; LLaVA 90.92; LLaVA+GPT-4† (complement) 90.97; LLaVA+GPT-4† (judge) 92.53",
+      "sourceQuote": "LLaVA 90.36 95.95 88.00 89.49 88.00 90.66 90.93 90.90 90.92",
+      "sourceLocator": "Table 7 (PDF p.9)",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Compared against: BLIP-2 and OpenFlamingo (Tables 3, 5); GPT-3.5 ± CoT, LLaMA-Adapter, MM-CoT, text-only GPT-4 (Table 7)",
+      "sourceQuote": "query BLIP-2 and OpenFlamingo",
+      "sourceLocator": "§5.1, p.5",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Training setup: 8 A100; pre-train 1 epoch, lr 2e-3, batch 128 on CC-595K; fine-tune 3 epochs, lr 2e-5, batch 32 on LLaVA-Instruct-158K",
+      "sourceQuote": "on the filtered CC-595K subset for 1 epoch with a learning rate of 2e-3 and a batch size of 128, and",
+      "sourceLocator": "§5, p.5; App. C",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "\"80K unique images\" in §5.1",
+      "sourceQuote": "80K unique images",
+      "sourceLocator": "§5.1, p.6",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "LLaVA-Bench (COCO) = 30 COCO-Val-2014 images × 3 question types = 90 questions; In-the-Wild = 24 images, 60 questions",
+      "sourceQuote": "We randomly select 30 images from COCO-Val-2014, and for each",
+      "sourceLocator": "§5.1",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "ScienceQA: 21k questions; splits 12726/4241/4241; LLaVA run with 12 epochs, features before last layer, reason-then-answer",
+      "sourceQuote": "validation, and test splits with 12726, 4241, and 4241 examples, respectively",
+      "sourceLocator": "§5.2, p.8",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "158K = 58K conversation + 23K detailed description + 77K complex reasoning (§3)",
+      "sourceQuote": "We collect 158K unique language-image instruction-following samples in total, including 58K in",
+      "sourceLocator": "§3, p.4",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "filtered CC3M 595K (App. E: noun-phrase frequency thresholds 3 and 100)",
+      "sourceQuote": "is larger than 100, we randomly choose a subset of size 100 out of all its captions",
+      "sourceLocator": "App. E, CC3M",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "GPT-4 vs ChatGPT quality ablated \"in our early experiments\"",
+      "sourceQuote": "We ablated",
+      "sourceLocator": "§3, p.4",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "relation vit / transformer: none",
+      "sourceQuote": "we consider the pre-trained CLIP visual encoder ViT-L/14 [40], which",
+      "sourceLocator": "§4.1, p.4",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "relation compared_with li2023-blip2 (confidence low)",
+      "sourceQuote": "BLIP-2 [28] 54.6 ± 1.4 29.1 ± 1.2 32.9 ± 0.7 38.1 ± 1.0",
+      "sourceLocator": "Table 5; also Table 3; §2; §4.1",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "relation alayrac2022-flamingo: none (or compared_with low if a page for each exists)",
+      "sourceQuote": "Flamingo [2] can be viewed as the GPT-3 moment in the multimodal domain",
+      "sourceLocator": "§2, p.2",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "relation none: visual prompt tuning [23] (Rule B)",
+      "sourceQuote": "is different from visual prompt tuning [23]",
+      "sourceLocator": "§2, p.2",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Paper ids radford2021-clip, alayrac2022-flamingo, li2023-blip2 and slugs clip, vit, transformer, attention-mechanism, self-supervised-learning exist",
+      "sourceQuote": "Learning transferable visual",
+      "sourceLocator": "References [40]",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c001",
+      "claim": "Input: one image X_v plus a (possibly multi-turn) text instruction; output: a free-form text answer (§4.1, §4.2). Only the image-and-text case is treated; no video, no region/box prompts, no image output.",
+      "sourceQuote": "we generate multi-turn conversation data",
+      "sourceLocator": "§4.2",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true,
+      "note": "Multi-turn per-image conversation (§4.2) and free-form answers X_a are stated; 'no video / no box prompts / no image output' is the note's correct reading of the single-image formulation (Eq. 1-3), not a sentence of the paper."
+    },
+    {
+      "id": "c003",
+      "claim": "the paper does not evaluate on standard VQA/captioning academic benchmarks and defers those to a follow-up (§6, \"improved baselines\", ref [32])",
+      "sourceQuote": "improved baselines with visual instruction tuning [32]",
+      "sourceLocator": "§6 Conclusion; also App. B",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true,
+      "note": "Correct reading: §6 says 'For more quantitative results of LLaVA on academic benchmarks, please refer to' [32]; evaluation is LLaVA-Bench (COCO, In-the-Wild) and ScienceQA only."
+    },
+    {
+      "id": "c029",
+      "claim": "Abstract: 85.1% relative score versus GPT-4 on a synthetic dataset (Table 4 'Full data', All = 85.1)",
+      "sourceQuote": "having all three types of data yields the best performance at 85.1%",
+      "sourceLocator": "Abstract; §5.1; Table 4",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true,
+      "note": "Correct mapping: the abstract's 'synthetic multimodal instruction-following dataset' is LLaVA-Bench (COCO), whose questions come from the §3 GPT pipeline; Table 4 Full data All = 85.1 (PDF p.7)."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c016",
+      "claim": "Eq. (3) is \"the standard auto-regressive likelihood over the $L$ answer tokens\"",
+      "location": "# Core idea, Eq. (3)",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "for a sequence of length L, we compute the probability of the target answers",
+      "sourceLocator": "§4.2, p.4",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true,
+      "note": "The paper defines L as the length of the (whole multi-turn) sequence, not the number of answer tokens; only the green prediction tokens x_i (assistant answers + stop) contribute to the loss.",
+      "proposedFix": "the standard auto-regressive likelihood over the $L$ answer tokens → the standard auto-regressive likelihood for a sequence of length $L$",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/liu2023-llava.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c035",
+      "claim": "- \"Bag of patches\": LLaVA answered yes ... perceives the image as a “bag of patches” (lines 446-447 of the .txt)",
+      "location": "# Failure regime, bullet 2",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "the image as a “bag of patches”, failing to grasp the complex semantics within the image",
+      "sourceLocator": "§5.1 Limitations, p.7",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true,
+      "note": "This is the quote that does not grep: the bullet label \"Bag of patches\" is capitalised with straight quotes, the source has lowercase “bag of patches” (curly quotes). The inline quote later in the bullet is correct.",
+      "proposedFix": "- \"Bag of patches\": LLaVA answered → - \"bag of patches\": LLaVA answered",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/liu2023-llava.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c057",
+      "claim": "All locators are to the arXiv v-cache of 2304.08485",
+      "location": "# Provenance",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "arXiv:2304.08485v2 [cs.CV] 11 Dec 2023",
+      "sourceLocator": "txt line 13; footer p.1",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true,
+      "note": "Version unstated. The cache is arXiv v2 (11 Dec 2023), whose first page carries the '37th Conference on Neural Information Processing Systems (NeurIPS 2023)' footer, i.e. the camera-ready the index cites; no version mismatch.",
+      "proposedFix": "All locators are to the arXiv v-cache of 2304.08485 → All locators are to the arXiv v2 cache (11 Dec 2023, NeurIPS 2023 camera-ready) of 2304.08485",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/liu2023-llava.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c058",
+      "claim": "(Vicuna, LLaMA, Alpaca) row: \"Based on the recent\" \"best\" open-source LLM LLaMA (§2; line 101 of the .txt); Vicuna chosen as the LLM in §4.1",
+      "location": "# Stated relations, Vicuna/LLaMA row",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "As LLaVA is built upon LLaMA, Vicuna, and CLIP, it inherits some of the issues",
+      "sourceLocator": "App. A, p.19",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true,
+      "note": "The §2 sentence says OpenFlamingo and LLaMA-Adapter are based on LLaMA ('Based on the recent “best” open-source LLM LLaMA, OpenFlamingo [5] and LLaMA-Adapter [59] are open-source efforts'); it is not a statement about LLaVA. The App. A sentence is the paper's own build-on statement.",
+      "proposedFix": "\"Based on the recent\" \"best\" open-source LLM LLaMA (§2; line 101 of the .txt); Vicuna chosen as the LLM in §4.1 → \"As LLaVA is built upon LLaMA, Vicuna, and CLIP\" (App. A); Vicuna chosen as the LLM in §4.1",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/liu2023-llava.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c059",
+      "claim": "relation feeds_into clip → llava (confidence medium)",
+      "location": "# Stated relations, clip row",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "open-set visual encoder of CLIP [40] with the language decoder Vicuna [9], and fine-tuning",
+      "sourceLocator": "§1 C2; §4.1",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true,
+      "note": "Type is right under Rule C: LLaVA was conceived building on CLIP, which it names in its contribution list and keeps frozen as the vision encoder (§4.1 'we consider the pre-trained CLIP visual encoder ViT-L/14'); chronology CLIP 2021 ≤ LLaVA 2023. Confidence is under-rated: CLIP is the core named internal component, not a peripheral path (precedent in content/models/clip.md: anomalyclip feeds_into, high, for a frozen-CLIP model; sam is medium only because CLIP text is a proof-of-concept path). Recommended: feeds_into, high, authored on the clip side once a llava page exists. Caution (≤200): \"LLaVA keeps CLIP ViT-L/14 frozen as its vision encoder (penultimate-layer grid features, linear projection to Vicuna); a component, not a replacement.\"",
+      "proposedFix": "if a model page is authored | medium | → if a model page is authored | high |",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/liu2023-llava.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Optimiser and schedule are omitted: Adam, no weight decay, cosine learning rate with 3% warmup (following Vicuna); FSDP + gradient checkpointing during fine-tuning, no offloading; BF16 and TF32.",
+      "location": "# Numerical sensitivity, Training cost bullet",
+      "sourceQuote": "weight decay and a cosine learning rate with a warmup ratio of 3%. During finetuning, FSDP (Full",
+      "sourceLocator": "App. C",
+      "sourceId": "liu2023-llava",
+      "proposedFix": "Append to the Training cost bullet: 'Optimiser (App. C, following Vicuna): Adam, no weight decay, cosine learning rate with 3% warmup; FSDP and gradient checkpointing in fine-tuning; BF16 and TF32.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/liu2023-llava.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The 'relative score' metric is never defined in the note: a text-only GPT-4 judge sees the question, the textual ground-truth description and both answers, scores each 1-10 (helpfulness, relevance, accuracy, detail), and LLaVA's score is reported relative to a text-only GPT-4 reference that answered from the ground-truth descriptions (captions + boxes for COCO). The numbers in Tables 4-5 are not accuracies.",
+      "location": "# Numerical sensitivity, Table 4 bullet",
+      "sourceQuote": "overall score on a scale of 1 to 10, where a higher score indicates better overall performance",
+      "sourceLocator": "§5.1 Quantitative Evaluation",
+      "sourceId": "liu2023-llava",
+      "proposedFix": "Add before the Table 4 bullet: 'Relative score (§5.1): a text-only GPT-4 judge scores both the candidate and a text-only GPT-4 reference answer (given the ground-truth descriptions) on a 1-10 scale; the table reports the candidate's score relative to the reference.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/liu2023-llava.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "Stage-2 data handling is omitted: in the chatbot fine-tune, conversation samples are multi-turn and detailed-description / complex-reasoning samples single-turn, uniformly sampled; ScienceQA is a separate stage-2 fine-tune with question & context as X_instruct and reasoning & answer as X_a (single turn).",
+      "location": "# Core idea, after the two-stage training sentence",
+      "sourceQuote": "They are uniformly sampled in training.",
+      "sourceLocator": "§4.2 Stage 2",
+      "sourceId": "liu2023-llava",
+      "proposedFix": "Add after 'Trainable parameters: ...': 'Stage 2 has two separate use cases (§4.2): the chatbot (Instruct-158K; conversation multi-turn, the other two types single-turn, uniformly sampled) and ScienceQA (single turn: question & context → reasoning & answer).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/liu2023-llava.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 7 first pass; fixes applied as dictated, not re-read; two statements on the feature layer then scoped to the ScienceQA model after the page verifier's finding c011"
+}

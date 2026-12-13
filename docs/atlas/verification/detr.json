@@ -1,9 +1,9 @@
 {
   "slug": "detr",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
+  "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "e18a2ce597ebf1fbfdd1d6ba2b7c6acba7501e3fdce2fe66ac06790e7208c1c7",
+  "pageHash": "18193f1002517b327fafa0e374d35661f661392fe1d77998f96b1bc579bbe5c1",
   "sources": [
     {
       "id": "carion2020-detr",
@@ -666,5 +666,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "relation added or retargeted in wave 1; changed entries re-verified"
+  "runNote": "verdicts of 2026-12-12 re-recorded after frontmatter-only edits on 2026-12-13 (feeds_into links to wave 7 pages added, each judged by that page's verifier); body not re-read"
 }

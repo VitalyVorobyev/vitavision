@@ -1,0 +1,911 @@
+{
+  "slug": "drost2010-ppf",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "f458f058e4b22e9b9da83b9592dddccc5641cc739f277ea449e8ca7b384b0a3b",
+  "sources": [
+    {
+      "id": "drost2010-ppf",
+      "cacheFile": "docs/papers/.cache/drost2010-ppf.txt",
+      "cacheHash": "6051c37e12210f4a49b69bff0b5e80cd67cbfbb732bf0a14756e85e96e34746c"
+    },
+    {
+      "id": "drost2010-ppf",
+      "cacheFile": "docs/papers/.cache/drost2010-ppf.pdf",
+      "cacheHash": "83baf7a81edc8b8c2df470b92a0223991cfe5f890e29a56262b5b11acdc57e73"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 84,
+    "derived": 5,
+    "mismatch": 6,
+    "not-in-source": 2,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c002",
+      "claim": "Input: model M and scene S, each represented as a finite set of oriented points with a normal per point; can be easily computed from meshes or point clouds (§3, p.2).",
+      "sourceQuote": "resented as a finite set of oriented points, where a normal",
+      "sourceLocator": "§3 intro, p.2",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Sensors named in §1: laser scans, TOF cameras, stereo.",
+      "sourceQuote": "by different sensors, such as laser scans, TOF cameras and",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Output: rigid pose(s); several clusters (instances) may be returned (§3.4, p.4).",
+      "sourceQuote": "can be in the scene, several clusters can be returned by the",
+      "sourceLocator": "§3.4, p.4",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Poses are not refined (no ICP) in any reported timing or result (§4, p.5).",
+      "sourceQuote": "the pose was not refined by way of, for example, ICP [26],",
+      "sourceLocator": "§4, p.5",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Offline model description stores the point pair feature of all model point pairs in a hash table; online: sparse set of scene reference points paired with all other scene points, lookup, vote for (m_r, α).",
+      "sourceQuote": "tion is represented as a hash table indexed by the sampled",
+      "sourceLocator": "§3.2, p.3; §3 intro p.2-3",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Eq. 1: d = m2 − m1, F(m1, m2) = (‖d‖₂, ∠(n1, d), ∠(n2, d), ∠(n1, n2)).",
+      "sourceQuote": "F(m1 , m2 ) = (kdk2 , ∠(n1 , d), ∠(n2 , d), ∠(n1 , n2 )),",
+      "sourceLocator": "§3.1, Eq. 1, p.3",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "∠(a, b) ∈ [0; π] is the angle between two vectors.",
+      "sourceQuote": "where ∠(a, b) ∈ [0; π] denotes the angle between two vec-",
+      "sourceLocator": "§3.1, p.3",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Fig. 2(a) caption: F1 = distance of the points, F2 and F3 = angles between the normals and the vector defined by the two points, F4 = angle between the two normals.",
+      "sourceQuote": "The component F1 is set to the distance of the points, F2 and F3 to the angle",
+      "sourceLocator": "Fig. 2 caption, p.3",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "\"Contrary to [23], our feature F is asymmetric\" (§3.1).",
+      "sourceQuote": "Contrary to [23], our feature F is asymmetric.",
+      "sourceLocator": "§3.1, p.3",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "The feature is described as \"similar to the surflet-pair feature from [17, 23]\" (§3.1).",
+      "sourceQuote": "which is similar to the surflet-pair feature from [17, 23] and",
+      "sourceLocator": "§3.1, p.3",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "[17] = Rusu FPFH (id rusu2009-fpfh).",
+      "sourceQuote": "[17] R. B. Rusu, N. Blodow, and M. Beetz. Fast point feature",
+      "sourceLocator": "References [17], p.8",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "[23] = Wahl et al. 2003 (no registered id).",
+      "sourceQuote": "[23] E. Wahl, G. Hillenbrand, and G. Hirzinger. Surflet-pair-",
+      "sourceLocator": "References [23], p.8",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Distances sampled in steps d_dist and angles in steps d_angle = 2π / n_angle.",
+      "sourceQuote": "angles are sampled in steps of ddist and dangle = 2π/nangle",
+      "sourceLocator": "§3.2, p.3",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "\"Feature vectors whose discrete versions are equal are then grouped together.\"",
+      "sourceQuote": "respectively. Feature vectors whose discrete versions are",
+      "sourceLocator": "§3.2, p.3",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Mapping L : Z⁴ → A ⊂ M² sending each sampled 4-D feature to the set A of all model pairs (m_i, m_j) with that feature.",
+      "sourceQuote": "write this mapping as L : Z4 → A ⊂ M 2 , where the four",
+      "sourceLocator": "§3.2, p.3",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Similar model features can be searched in constant time by using F_s as a key (§3.2).",
+      "sourceQuote": "constant time by using Fs as a key to access the hash table.",
+      "sourceLocator": "§3.2, p.3",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Fig. 2(b): pairs with similar F are stored in the same table slot.",
+      "sourceQuote": "Right: Those point pairs are stored in the same slot in the",
+      "sourceLocator": "Fig. 2(b) caption, p.3",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Reference point s_r ∈ S assumed to lie on the object; then some m_r corresponds; after aligning points and normals one DoF remains: rotation about the normal of s_r.",
+      "sourceQuote": "be rotated around the normal of sr to align the model to the",
+      "sourceLocator": "§3.3 Local Coordinates, p.3",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "(m_r, α) are \"the local coordinates of the model with respect to reference point s_r\".",
+      "sourceQuote": "(mr , α) the local coordinates of the model with respect to",
+      "sourceLocator": "§3.3, p.3",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Local coordinates have three DoF (one angle, two for a point on the model surface) vs six for a general rigid motion (p.4).",
+      "sourceQuote": "three degrees of freedom (one for the rotation angle α and",
+      "sourceLocator": "§3.3, p.4",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Eq. 2: s_i = T_{s→g}⁻¹ R_x(α) T_{m→g} m_i.",
+      "sourceQuote": "si = Ts→g Rx (α)Tm→g mi",
+      "sourceLocator": "§3.3, Eq. 2, p.3 (bottom right)",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Fig. 3 caption: T_{m→g} translates m_r to the origin and rotates its normal n_r^m onto the x-axis; T_{s→g} does the same for the scene pair; T_{m→g} n_r^m = T_{s→g} n_r^s = e1.",
+      "sourceQuote": "lates mr into the origin and rotates its normal nm",
+      "sourceLocator": "Fig. 3 caption and graphic, p.4",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "R_x(α) is the rotation about the x-axis by α that fixes the residual misalignment of the images of s_i and m_i.",
+      "sourceQuote": "x-axis with angle α is required to match them.",
+      "sourceLocator": "Fig. 3 caption, p.4",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "2-D accumulator per s_r: N_m rows = |M|, N_angle columns = n_angle sampling steps of α.",
+      "sourceQuote": "array is created. The number of rows, Nm , is equal to",
+      "sourceLocator": "§3.3 Voting Scheme, p.4",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "The accumulator \"represents the discrete space of local coordinates for a fixed reference point\".",
+      "sourceQuote": "resents the discrete space of local coordinates for a fixed",
+      "sourceLocator": "§3.3, p.4",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Each returned model pair gives α via Eq. 2 and a vote is cast for (m_r, α).",
+      "sourceQuote": "A vote is cast for the local coordinates (mr , α). Fig. 4 out-",
+      "sourceLocator": "§3.3, p.4",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Accumulator peak = optimal local coordinate; all peaks with a certain amount of votes relative to the maximum are used (fraction not given).",
+      "sourceQuote": "votes relative to the maximum peak are used.",
+      "sourceLocator": "§3.3, p.4",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Voting is \"similar to the Generalized Hough Transform and very efficient since the local coordinates only have three degrees of freedom\".",
+      "sourceQuote": "Generalized Hough Transform and very efficient since the",
+      "sourceLocator": "§3.3, p.4",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "α = α_m − α_s with α_m, α_s depending only on the model pair and the scene pair respectively.",
+      "sourceQuote": "we split α into two parts, α = αm − αs , such that αm and",
+      "sourceLocator": "§3.3 Efficient Voting Loop, p.4",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Eq. 3: R_x(α) = R_x(−α_s) R_x(α_m), R_x⁻¹(−α_s) = R_x(α_s), t = R_x(α_s) T_{s→g} s_i = R_x(α_m) T_{m→g} m_i ∈ ℝx + ℝ₀⁺y.",
+      "sourceQuote": "respectively. We split Rx (α) = Rx (−αs )Rx (αm ) and use",
+      "sourceLocator": "§3.3, Eq. 3, p.4",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "t lies in the half-plane bounded by the x-axis and the non-negative y-axis; t is unique per pair; α_m precomputed offline and stored; α_s computed once per scene pair; α is a simple difference.",
+      "sourceQuote": "model or in the scene, t is unique. αm can thus be precal-",
+      "sourceLocator": "§3.3, p.4",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Poses clustered so that poses in one cluster do not differ in translation and rotation by more than a predefined threshold (value not given).",
+      "sourceQuote": "for more than a predefined threshold. The score of a clus-",
+      "sourceLocator": "§3.4, p.4",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Pose score = number of votes; cluster score = sum of its poses' scores.",
+      "sourceQuote": "ter is the sum of the scores of the contained poses, and the",
+      "sourceLocator": "§3.4, p.4",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Best cluster's poses are averaged; several clusters can be returned; clustering removes isolated low-score poses and averaging increases accuracy.",
+      "sourceQuote": "rithm by removing isolated poses with low scores, and the",
+      "sourceLocator": "§3.4, p.4-5",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "C1: method \"creates a global model description based on oriented point pair features and matches that model locally using a fast voting scheme\" (Abstract).",
+      "sourceQuote": "that creates a global model description based on oriented",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "C2: global description consists of all model point pair features ...; allows much sparser object and scene point clouds, very fast performance.",
+      "sourceQuote": "sentation allows using much sparser object and scene point",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "C3: recognition done locally using an efficient voting scheme on a reduced two-dimensional search space.",
+      "sourceQuote": "done locally using an efficient voting scheme on a reduced",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "C5: \"We introduced an efficient, stable and accurate method to find free-form 3D objects in point clouds\" (§5, p.7).",
+      "sourceQuote": "We introduced an efficient, stable and accurate method",
+      "sourceLocator": "§5, p.7",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Assumption 1: experiments recompute normals by plane fitting after resampling (§4, p.5).",
+      "sourceQuote": "fitting a plane into the neighbourhood of each point. This",
+      "sourceLocator": "§4, p.5",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Assumption 2: at least one reference point must lie on the object; handled by many reference points.",
+      "sourceQuote": "multiple reference points are necessary to ensure that one of",
+      "sourceLocator": "§3.4, p.4",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Assumption 5: \"all point pairs in the subsampled model cloud were used\" (§4).",
+      "sourceQuote": "all point pairs in the subsampled model cloud were used.",
+      "sourceLocator": "§4, p.5",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Assumption 6: \"The scene and the model are sampled in the same way and the same parameters were used for all experiments except where noted otherwise\" (§4, p.5).",
+      "sourceQuote": "in the same way and the same parameters were used for all",
+      "sourceLocator": "§4, p.5",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "\"The missed objects are mostly the highly occluded ones\" (§4.1, p.6).",
+      "sourceQuote": "The missed objects are mostly the highly occluded ones:",
+      "sourceLocator": "§4.1, p.6",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "With |S|/5 reference points, 98% of objects with >15% visible surface (<85% occlusion) found; 89.3% of all objects.",
+      "sourceQuote": "98% of all objects with more than 15% of visible surface,",
+      "sourceLocator": "§4.1, p.6",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "With |S|/40: 77.2% of all objects, 89.1% of those >15% visible; roughly 4 times faster.",
+      "sourceQuote": "ence points, 77.2% of all objects and 89.1% of objects more",
+      "sourceLocator": "§4.1, p.6",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Fig. 6(b) readings: ≈1 up to roughly σ = 2–3, ≈0.6 at the right end (σ ≈ 5.5); approximate plot readings (?).",
+      "sourceQuote": "covered in 0.96 seconds. (b) Detection rate against gaussian noise",
+      "sourceLocator": "Fig. 6(b), p.6",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Text says noise std is relative to the object's diameter; σ unit in Fig. 6(b) axis not labelled; Fig. 6(a) uses σ = 5% of model diameter.",
+      "sourceQuote": "(σ = 5% of the model diameter)",
+      "sourceLocator": "Fig. 6 caption; §4.1, p.6",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Coarser sampling (τ_d = 0.04 vs 0.025) lowers recall on the Mian set: 89.2% vs 97.0% for objects with <84% occlusion (§4.2, p.7).",
+      "sourceQuote": "recognition rate drops to 89.2% for objects with less than",
+      "sourceLocator": "§4.2, p.7",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "\"We will show that our approach has no problem with such self-similar objects\" (§2, p.2).",
+      "sourceQuote": "We will show that our approach has no problem with",
+      "sourceLocator": "§2, p.2",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "d_dist = τ_d · diam(M), default τ_d = 0.05, independent of model size.",
+      "sourceQuote": "to 0.05. This makes the parameter independent from the",
+      "sourceLocator": "§4, p.5",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "n_angle = 30, d_angle = 2π/30 = 12°, \"a variation of the normal orientation in respect to the correct normal orientation of up to 12°\".",
+      "sourceQuote": "spect to the correct normal orientation of up to 12",
+      "sourceLocator": "§4, p.5",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Poses \"will only approximate the ground truth due to different sampling rates of the scene and the model and the sampling of the rotation in the local coordinates\" (§3.4).",
+      "sourceQuote": "retrieved poses will only approximate the ground truth due",
+      "sourceLocator": "§3.4, p.4",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Detection success criterion: translation error < diam(M)/10 and rotation error < 12° (§4.1, p.6).",
+      "sourceQuote": "to diam(M )/10 for the translation and 12",
+      "sourceLocator": "§4.1, p.6",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Model and scene subsampled to minimum distance d_dist; 1/5th of subsampled scene points as reference points by default.",
+      "sourceQuote": "have a minimum distance of ddist . 1/5th of the points in the",
+      "sourceLocator": "§4, p.5",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Offline model construction \"took several minutes for each model\".",
+      "sourceQuote": "The construction took several minutes for each model.",
+      "sourceLocator": "§4, p.5",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "\"Both the recognition rate and the execution time depend on the number of used reference points\" (§4.1).",
+      "sourceQuote": "Both the recognition rate and the execution time",
+      "sourceLocator": "§4.1, p.6",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Java, 2.00 GHz Intel Core Duo T7300, 1 GB RAM, single thread; timings include subsampling, normal calculation, voting, pose clustering; C++/parallel would significantly speed up (authors' assumption).",
+      "sourceQuote": "and all benchmarks were run on a 2.00GHz Intel Core Duo",
+      "sourceLocator": "§4, p.5",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Fig. 5 models: five Mian objects (rhino excluded from comparisons); Clamp, Cross Shaft (authors'), Stanford Bunny [22]; synthetic uses T-Rex, Chef, Bunny, Clamp.",
+      "sourceQuote": "choosed four models of Fig. 5, the T-Rex, the Chef, the",
+      "sourceLocator": "Fig. 5 caption, §4.1, p.5",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "E1: 4 models × 50 directions = 200 point clouds; Gaussian noise relative to diameter applied before subsampling.",
+      "sourceQuote": "sults in 200 point clouds, which were then corrupted by",
+      "sourceLocator": "§4.1, p.6",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Fig. 6(a): Bunny, σ = 5% of model diameter, pose recovered in 0.96 s.",
+      "sourceQuote": "covered in 0.96 seconds.",
+      "sourceLocator": "Fig. 6 caption, p.6",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "E2: 50 scenes, 4 to 9 objects, instances may repeat, 347 objects; mean |S| ≈ 1690.",
+      "sourceQuote": "scene. In total, 347 objects were placed in 50 scenes. We",
+      "sourceLocator": "§4.1, p.6",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Occlusion definition credited to [7], clutter to [10], both per object instance.",
+      "sourceQuote": "The definition of [7] for occlusion and [10] for clutter,",
+      "sourceLocator": "§4.1, p.6",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Eq. 4: occlusion = 1 − (model surface area in the scene) / (total model surface area).",
+      "sourceQuote": "total model surface area",
+      "sourceLocator": "§4.1, Eq. 4, p.6",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Eq. 5: clutter = 1 − (model surface area in the scene) / (total surface area of scene).",
+      "sourceQuote": "total surface area of scene",
+      "sourceLocator": "§4.1, Eq. 5, p.6",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Three runs with 1/5, 1/10, 1/40 of scene points as reference points.",
+      "sourceQuote": "1/5th, 1/10th and 1/40th of the scene points as reference",
+      "sourceLocator": "§4.1, p.6",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Fig. 7(b) legend timings: 1.32 s/object (|S|/5), 0.76 (|S|/10), 0.35 (|S|/40).",
+      "sourceQuote": "0.76 sec/object (|S|/10)",
+      "sourceLocator": "Fig. 7(b), p.6",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Fig. 7(b) x-axis is occlusion from about 0.67 to 0.92.",
+      "sourceQuote": "rate against occlusion for the synthetic scenes with multiple",
+      "sourceLocator": "Fig. 7(b), p.6",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "E3: Mian dataset, 50 scenes, Minolta range scanner, 4 or 5 objects each, known ground truth; rhino excluded because spin images failed on it in every scene.",
+      "sourceQuote": "consists of 50 scenes taken with a Minolta range scanner.",
+      "sourceLocator": "§4.2, p.6-7",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Each object searched in every scene; best-scoring pose from clustering compared with ground truth; two runs with different τ_d; comparison data from [10]; spin-image parameters set for maximum performance, very large runtime.",
+      "sourceQuote": "maximum performance, resulting in a very large runtime.",
+      "sourceLocator": "§4.2, p.7",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Table: Ours τ_d = 0.025 97.0%, Tensor 96.6%, Spin images 87.8% (objects <84% occlusion).",
+      "sourceQuote": "increases slightly to 97.0% of all objects with less than 84%",
+      "sourceLocator": "§4.2, p.7",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Fig. 8 legend timings: 85 s (τ=0.025), 90 s (Tensor), 2 h (Spin), 1.97 s (τ=0.04); text: approximately as fast as Tensor Matching; more than 40 times faster, less than 2 s per instance.",
+      "sourceQuote": "times faster and took less than 2 seconds per object instance.",
+      "sourceLocator": "Fig. 8(c) legend; §4.2, p.7",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "\"The values relative to the 84%-boundary was taken from [10]\".",
+      "sourceQuote": "boundary was taken from [10] and is given for",
+      "sourceLocator": "§4.2, p.7",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Fig. 8 caption: τ_d = 0.025 with |S|/5 (green) and τ_d = 0.04 with |S|/10 (light blue).",
+      "sourceQuote": "|S|/5 reference points for the green curve, and τd = 0.04 with",
+      "sourceLocator": "Fig. 8 caption, p.7",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Clutter: recognition rate w.r.t. clutter is similar; all other objects count as clutter; Fig. 8(d) plots only the two own runs; occlusion axis 62–90%.",
+      "sourceQuote": "recognition rate in respect to clutter is similar. Note that",
+      "sourceLocator": "§4.2, Fig. 8(c)-(d), p.7",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "E4: self-built laser scanning setup, no post-processing such as outlier removal and smoothing; clamps found; poses seem accurate enough for pick and place.",
+      "sourceQuote": "ject manipulation, such as pick and place applications.",
+      "sourceLocator": "§4.2 Qualitative results, Figs. 1 and 9, p.7",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "Stated relation: hough-transform (slug) — proposed none (Rule B), low.",
+      "sourceQuote": "Generalized Hough Transform and very efficient since the",
+      "sourceLocator": "§3.3, p.4; §1, p.2; §2, p.2",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "Stated relation: ransac / fischler-bolles-ransac — none, low; quote 'processing step such as RANSAC for grouping the' correspondences (§2, p.2).",
+      "sourceQuote": "processing step such as RANSAC for grouping the",
+      "sourceLocator": "§2, p.2",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Stated relation: Wahl et al. 2003 surflet pairs — 'our method is based on the idea of surflet pairs' (§2); 'Contrary to [23], our feature F is asymmetric.' (§3.1); none (no registered id).",
+      "sourceQuote": "our method is based on the idea of surflet pairs.",
+      "sourceLocator": "§2, p.2",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Stated relation: rusu2009-fpfh — none (no page), low; paper says 'similar to the surflet-pair feature from [17, 23]' and lists [17] among descriptor methods.",
+      "sourceQuote": "build a Point Feature Histogram of two-point descriptors for",
+      "sourceLocator": "§2, p.2; §3.1, p.3",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Stated relation: besl1992-icp — none, low; cited ICP [26] is Zhang 1994; pose not refined by ICP; data-flow only.",
+      "sourceQuote": "[26] Z. Zhang. Iterative point matching for registration of free-",
+      "sourceLocator": "References [26], p.8; §2, p.2; §4, p.5",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Stated relation: Spin Images and Tensors — none (no pages); empirical comparison.",
+      "sourceQuote": "Tensors [10] in terms of recognition rates and efficiency.",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "Stated relation: feature-descriptors (slug) — none (Rule B), low; 'The problem with point descriptors is that they are often sensitive to occlusion, noise and local clutter.' (§2, p.2).",
+      "sourceQuote": "The problem with point descriptors is that they are",
+      "sourceLocator": "§2, p.2",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "Fig. 4 caption writes \"s_i = T_{s→g}⁻¹ R_x(α) T_{s→g} m_i\" and \"a vote is cast for the local coordinate (m_i, α)\", while Eq. 2 and §3.3 use T_{m→g} and (m_r, α).",
+      "sourceQuote": "Rx (α)Ts→g mi . (4) After α is calculated, a vote is cast for the local coordinate (mi , α).",
+      "sourceLocator": "Fig. 4 caption, p.5",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "Provenance: Eq. 2 printed at the bottom of p.3; Fig. 4 on p.5; §4 parameters/hardware p.5; §4.1 numbers p.6; §4.2 numbers p.7; §5 p.7; references p.7–8.",
+      "sourceQuote": "Figure 4. Visualisation of different steps in the voting scheme:",
+      "sourceLocator": "PDF p.3-8",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c006",
+      "claim": "No camera intrinsics, no images: a 3D-3D registration/recognition method, not PnP-style (note's inference).",
+      "sourceQuote": "This paper addresses the problem of recognizing free-",
+      "sourceLocator": "Abstract; §3 intro",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true,
+      "note": "Correct inference: input is oriented 3-D point sets for both model and scene; no camera model appears anywhere in the paper. Labelled as inference."
+    },
+    {
+      "id": "c012",
+      "claim": "F(m1, m2) ≠ F(m2, m1) in general because F2 and F3 swap roles (note's inference from the definition).",
+      "sourceQuote": "mals n1 and n2 , we set d = m2 −m1 and define the feature",
+      "sourceLocator": "§3.1, Eq. 1, p.3",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true,
+      "note": "Conclusion correct, reason imprecise: swapping the points flips d, so F(m2, m1) = (F1, π − F3, π − F2, F4); F2 and F3 swap position AND are replaced by their supplements. Optional precision fix only."
+    },
+    {
+      "id": "c057",
+      "claim": "Note's inference: angles in [0, π] with 12° step populate only 15 bins per angle component.",
+      "sourceQuote": "where ∠(a, b) ∈ [0; π] denotes the angle between two vec-",
+      "sourceLocator": "§3.1, §4",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true,
+      "note": "180°/12° = 15. Correct; labelled as inference."
+    },
+    {
+      "id": "c062",
+      "claim": "The paper gives no asymptotic complexity statement; only constant-time hash lookup and a 2-D accumulator per reference point.",
+      "sourceQuote": "constant time by using Fs as a key to access the hash table.",
+      "sourceLocator": "§3.2, p.3",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true,
+      "note": "Checked: no 'complexity' or O(...) in the cache; the abstract says only 'very fast performance'. Nearest statements: 'computationally too expensive' (§2, about GHT for 6-DoF, other methods) and 'very efficient since the local coordinates only have three degrees of freedom' (§3.3). Claim correct."
+    },
+    {
+      "id": "c093",
+      "claim": "Atlas update plan: NEW algorithm page point-pair-feature-matching; relations none confirmed.",
+      "sourceQuote": "that creates a global model description based on oriented",
+      "sourceLocator": "Abstract; §3",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true,
+      "note": "Slug is free (no content/{algorithms,models,concepts}/point-pair-feature-matching.md). The listed contributions (Eq. 1 feature, hash-table model, (m_r, α) voting with Eq. 3, pose clustering) are all in the paper; criterion supported. 'Relations: none' is consistent with the verified Stated relations."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c001",
+      "claim": "Paper (§2, p.2): \"we are only interested in methods for object registration that do not need a coarse pose as input\" (paraphrased; the sentence is split across lines in the cache).",
+      "location": "# Setting, line 13",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "only interested in methods for object registration that do not",
+      "sourceLocator": "§2, p.2",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true,
+      "note": "The quoted sentence is verbatim in the paper (\"However, we are only interested in methods for object registration that do not need a coarse pose as input.\"), only split across two lines; labelling it 'paraphrased' is wrong. Locator §2 p.2 is correct.",
+      "proposedFix": "\"(paraphrased; the sentence is split across lines in the cache)\" -> \"(verbatim; the sentence is split across lines in the cache)\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/drost2010-ppf.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c041",
+      "claim": "C4: \"we obtain better results than Spin Images [7] and Tensors [10] in terms of recognition rates and efficiency\" (§1, p.1).",
+      "location": "# Claimed contributions, C4",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "Tensors [10] in terms of recognition rates and efficiency.",
+      "sourceLocator": "§1, p.2 (top of left column)",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true,
+      "note": "Quote is verbatim, but the sentence is on p.2, not p.1 (§1 runs onto p.2). Locator-only error. The abstract quote ('much faster then the current state of the art approaches') is verbatim.",
+      "proposedFix": "\"and efficiency\" (§1, p.1);\" -> \"and efficiency\" (§1, p.2);\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/drost2010-ppf.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c043",
+      "claim": "C6: Independence from local surface information and from a RANSAC post-processing step (§2, p.2, quoted in Stated relations).",
+      "location": "# Claimed contributions, C6",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "global representation of the object that leads to",
+      "sourceLocator": "§5, p.7 (independence); §2, p.2 (RANSAC)",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true,
+      "note": "The 'independence from local surface information' claim is in §5 (\"leads to independence from local surface information\"), not §2; only the RANSAC half is in §2 ('processing step such as RANSAC for grouping the' correspondences). Locator error.",
+      "proposedFix": "\"(§2, p.2, quoted in Stated relations)\" -> \"(independence from local surface information: §5, p.7; no RANSAC post-processing: §2, p.2, quoted in Stated relations)\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/drost2010-ppf.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c083",
+      "claim": "Note the default (1/5 reference points) in the §4 text and the Fig. 8 caption (|S|/10 for the τ_d = 0.04 run) are not fully consistent about which run used which fraction; the caption is the more specific statement.",
+      "location": "# Experiments, line 121",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "experiments except where noted otherwise.",
+      "sourceLocator": "§4, p.5; Fig. 8 caption, p.7",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true,
+      "note": "No inconsistency: §4 sets 1/5 as the default 'except where noted otherwise', and the Fig. 8 caption is such a note. What is true is that the §4.2 text mentions only the τ_d change.",
+      "proposedFix": "Replace the sentence with: \"Note: the §4 default is 1/5 reference points 'except where noted otherwise'; the Fig. 8 caption records the exception (|S|/10 for the τ_d = 0.04 run), while the §4.2 text mentions only the τ_d change.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/drost2010-ppf.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c091",
+      "claim": "Connections: Builds on: [rusu2009-fpfh] (feature described as \"similar to the surflet-pair feature from [17, 23]\"); Wahl et al. 2003 surflet pairs; the Generalized Hough Transform voting idea (named in §3.3).",
+      "location": "# Connections, line 137",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "our method is based on the idea of surflet pairs.",
+      "sourceLocator": "§2, p.2; §3.1, p.3; §3.3, p.4",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true,
+      "note": "The paper says it is 'based on' only Wahl's surflet pairs [23]; FPFH and the GHT are only 'similar to'. Listing FPFH and GHT under 'Builds on' contradicts the note's own Stated relations and could prompt a feeds_into edge.",
+      "proposedFix": "\"Builds on: [rusu2009-fpfh] (feature described as \"similar to the surflet-pair feature from [17, 23]\"); Wahl et al. 2003 surflet pairs; the Generalized Hough Transform voting idea (named in §3.3).\" -> \"Builds on: Wahl et al. 2003 surflet pairs (\"based on the idea of surflet pairs\", §2). Described only as similar to (not built on): [rusu2009-fpfh] (\"similar to the surflet-pair feature from [17, 23]\", §3.1) and the Generalized Hough Transform (§1, §3.3).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/drost2010-ppf.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c092",
+      "claim": "Enables: [hodan2018-bop] (authors include B. Drost; the paper does not mention BOP — note's inference from the registered author list only).",
+      "location": "# Connections, line 138",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": null,
+      "note": "Correctly labelled as coming from docs/papers/index.yaml, not the paper; verified there (hodan2018-bop authors include 'B. Drost', same authorId A5038473313). No fix needed.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/drost2010-ppf.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c094",
+      "claim": "Provenance: Abstract, §1: p.1. §2 Related Work: p.1–2.",
+      "location": "# Provenance, line 163",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "2. Related Work",
+      "sourceLocator": "PDF p.1-2",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true,
+      "note": "Rendered PDF: §1 runs from p.1 onto p.2; §2 starts and ends on p.2.",
+      "proposedFix": "\"Abstract, §1: p.1. §2 Related Work: p.1–2\" -> \"Abstract: p.1; §1: p.1–2. §2 Related Work: p.2\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/drost2010-ppf.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c096",
+      "claim": "Calling the Fig. 4 caption discrepancy a \"typo-level inconsistency\".",
+      "location": "# Provenance, line 167",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": null,
+      "note": "The printed discrepancy is real (c095), but the paper does not flag it; 'typo' is the note's reading and is not labelled as inference. Reasonable reading (Fig. 4 graphic votes into rows m_r / m'_r, matching §3.3).",
+      "proposedFix": "\"Note a typo-level inconsistency in the Fig. 4 caption:\" -> \"Note (note's reading; the paper does not flag it) a typo-level inconsistency in the Fig. 4 caption:\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/drost2010-ppf.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The τ_d = 0.04 Mian-set run also used |S|/10 instead of |S|/5 reference points (Fig. 8 caption), so the 97.0% -> 89.2% drop and the >40x speed-up reflect both parameter changes, not τ_d alone. The Failure regime bullet attributes them to coarser sampling only.",
+      "location": "# Failure regime, bullet 'Coarser sampling (τ_d = 0.04 vs 0.025) ...'",
+      "sourceQuote": "|S|/10 reference points for the light blue curve.",
+      "sourceLocator": "Fig. 8 caption, p.7",
+      "sourceId": "drost2010-ppf",
+      "proposedFix": "Append to that bullet: \" The τ_d = 0.04 run also used |S|/10 instead of |S|/5 reference points (Fig. 8 caption), so the drop and the >40x speed-up combine both changes.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/drost2010-ppf.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 6 first pass; prose-only fixes then applied as dictated, not re-read"
+}

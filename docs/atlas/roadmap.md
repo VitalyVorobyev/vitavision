@@ -28,10 +28,10 @@
 **PR policy (user mandate, 2026-08-23):** Claude opens and merges PRs itself, no codex review;
 strictly one PR at a time; PRs must be substantial — every main commit triggers a production deploy.
 
-## Current state (2026-12-12)
+## Current state (2026-12-13)
 
-168 published pages (72 algorithms · 59 models · 37 concepts) · 13 narratives · 204 registered
-sources (202 papers, 2 repos) · 179 research notes (68 v2, 111 v1) · 44 notes with no page of their
+174 published pages (75 algorithms · 62 models · 37 concepts) · 13 narratives · 217 registered
+sources (215 papers, 2 repos) · 186 research notes (75 v2, 111 v1) · 44 notes with no page of their
 own. Per-field coverage: `docs/atlas/coverage.md`.
 
 ## Workstream status
@@ -64,7 +64,7 @@ Ledgers: `docs/atlas/verification/<slug>.json`; status: `bun run atlas:verify-st
 - **Unverifiable findings** (178): mostly licence, checkpoint size and repo facts that need the
   implementation repo at the pinned commit, and attributions to uncached sources. Triage per domain;
   cache the repos where a page states repo facts.
-- **Note ledgers:** 35 of 179 notes have a ledger (`docs/atlas/verification/notes/`). New notes get one
+- **Note ledgers:** 42 of 186 notes have a ledger (`docs/atlas/verification/notes/`). New notes get one
   at ingestion (rule above); whether to backfill existing notes — status to confirm.
 
 ### I — Coverage waves
@@ -101,6 +101,15 @@ ingest → verify notes → pages → verify pages → one PR.
   `scaramuzza-omni-calibration` `compared_with` `mei-rives-omni-calibration` (medium, hosted on the
   Scaramuzza page). Rejected on the papers' evidence: any edge between `kumar-generalized-rac` and the
   Steger page; Heikkilä → Steger; AprilTag ↔ ArUco (needs a source that compares them).
+- **Wave 6 — object pose (6-DoF), part 1:** done. Pages: `icp-registration`, `fpfh-sac-ia`,
+  `point-pair-feature-matching`, `posecnn`, `pvnet`, `densefusion`. Seven verified notes (the BOP
+  benchmark note is a reference, no page). Relations: `vgg` and `fcn-semantic-segmentation`
+  `feeds_into` `posecnn` (medium); `epnp` and `resnet` `feeds_into` `pvnet` (medium); `posecnn`
+  `compared_with` `densefusion` and `pvnet` (medium, both hosted on the PoseCNN page). Rejected on the
+  papers' evidence: `resnet` → `densefusion`; `posecnn` → `pvnet` or `densefusion` as lineage; any edge
+  from `hough-transform` or `icp-registration` to these pages; FPFH ↔ point-pair features. A link
+  Horn 1987 → ICP would be supported once an absolute-orientation page exists. Part 2 (registered and
+  fetched, no notes yet): DOPE, NOCS, CosyPose, MegaPose, FoundationPose. LINEMOD needs a PDF.
 - Later waves by field, in the order listed in `coverage.md`.
 - Carried over from the previous plan and folded into the waves: survey concept
   `multi-scale-feature-fusion` (FPN, U-Net, HRNet, DeepLab/ASPP, SegFormer, DPT) — segmentation wave;
@@ -111,7 +120,7 @@ ingest → verify notes → pages → verify pages → one PR.
 
 ### H — Note v2 migration
 
-111 of 179 notes predate the structured-ingestion pivot (no `# Claimed contributions` /
+111 of 186 notes predate the structured-ingestion pivot (no `# Claimed contributions` /
 `# Stated relations`), so relations on most pages cannot be confirmed against the counterpart's note.
 Method: paper-ingest **Refresh mode** (insert-only sections, one Sonnet agent per note, `git diff` shows
 insertions only), then a per-page relation audit — each edge *supported* / *unsupported* / *new

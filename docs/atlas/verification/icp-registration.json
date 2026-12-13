@@ -1,0 +1,707 @@
+{
+  "slug": "icp-registration",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "2c9131f4a1a49e330460f7aac88b78b7dea5617bc7bab5fee08048e2f774dfbb",
+  "sources": [
+    {
+      "id": "besl1992-icp",
+      "cacheFile": "docs/papers/.cache/besl1992-icp.txt",
+      "cacheHash": "ffceeaaa05a5e910c9cdf97acfb036a5fbbdef1342ad00132bcacaf08ac5d988",
+      "reason": "ocr_text_garbled: Cache .txt is tesseract OCR of an 18-page scan: equations, subscripts and Greek are garbled (e.g. 'feast' for 'least', eq. 41 lost). All equations, tables and numbers were read on 300-dpi pdftoppm renders; quotes are prose lines the OCR got right. Cache is the cited TPAMI 14(2) 1992 paper; no version mismatch."
+    },
+    {
+      "id": "besl1992-icp",
+      "cacheFile": "docs/papers/.cache/besl1992-icp.pdf",
+      "cacheHash": "e6bc4e9f932ec348c90b8be2e793f8eccffe1e864d860c804bdc4002a047e6ec",
+      "reason": "ocr_text_garbled: Cache .txt is tesseract OCR of an 18-page scan: equations, subscripts and Greek are garbled (e.g. 'feast' for 'least', eq. 41 lost). All equations, tables and numbers were read on 300-dpi pdftoppm renders; quotes are prose lines the OCR got right. Cache is the cited TPAMI 14(2) 1992 paper; no version mismatch."
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 65,
+    "derived": 5,
+    "mismatch": 5,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "The method handles six degrees of freedom and requires only a procedure that returns the closest model point to a given point.",
+      "sourceQuote": "which requires only a procedure to find the closest point on a",
+      "sourceLocator": "Abstract, p.239",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "The data shape is reduced to a point set; the model may be a point set, segments, triangles, or implicit/parametric curves or surfaces.",
+      "sourceQuote": "the data shape must be decomposed into a point set if it is",
+      "sourceLocator": "Sec. IV, p.243",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Each iteration pairs closest-point matching and a closed-form least-squares motion, so the error converges monotonically to a local minimum.",
+      "sourceQuote": "converges monotonically to the nearest local minimum of a mean-",
+      "sourceLocator": "Abstract, p.239",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "q = [q_R | q_T]: q_R = [q0 q1 q2 q3] unit quaternion with q0 >= 0, q_T = [q4 q5 q6] translation; q_0 = [1,0,0,0,0,0,0].",
+      "sourceQuote": "The unit quaternion is a four vector",
+      "sourceLocator": "Sec. III-C, p.243 (q0 >= 0 and q_T = [q4 q5 q6] read on the 300-dpi page image)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "d(p, X) = min_{x in X} ||x − p||, Y = C(P, X)",
+      "sourceQuote": "points, and let C be the closest point operator:",
+      "sourceLocator": "Sec. IV, eqs. 28-29, p.243 (equations read on page image)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "For a point set A, d(p, A) = min_i d(p, a_i).",
+      "sourceQuote": "The distance between the point p and the point",
+      "sourceLocator": "Sec. III, eq. 1, p.241 (image)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "d(p, l) = min_{u+v=1, u,v in [0,1]} ||u r1 + v r2 − p||",
+      "sourceQuote": "and v € [0,1]. The required closed-form",
+      "sourceLocator": "Sec. III, eq. 2, p.241 (constraint u+v=1 under the min, u,v in [0,1], read on page image)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "d(p, t) = min_{u+v+w=1, u,v,w in [0,1]} ||u r1 + v r2 + w r3 − p||; both have closed-form solutions; set distance is the minimum over members.",
+      "sourceQuote": "closed-form computations are again straightforward. Let T",
+      "sourceLocator": "Sec. III, eqs. 4-5, p.241 (constraint u+v+w=1 read on page image)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Parametric entity: polyline/triangle approximation deviating by at most delta, vertices tagged with parameter values, supplies the start u_0.",
+      "sourceQuote": "curve by more than a prespecified distance 6. By tagging each",
+      "sourceLocator": "Sec. III-A, p.241 (OCR renders delta as 6)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Newton minimises f(u) = ||r(u) − p||^2 with u_{k+1} = u_k − [grad grad^T f(u_k)]^{-1} grad f(u_k).",
+      "sourceQuote": "The point-to-parametric-entity distance problem is ideal for",
+      "sourceLocator": "Sec. III-A, eqs. 8 and 15, pp.241-242 (image)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "One to five Newton iterations, typically three, for a reasonably small delta.",
+      "sourceQuote": "the closest point generally converges in one to five iterations",
+      "sourceLocator": "Sec. III-A, p.242",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Implicit entity: min ||r − p||^2 s.t. g(r)=0 via Lagrange system grad f + lambda^T grad g = 0, g = 0.",
+      "sourceQuote": "One approach to this problem is to form the augmented",
+      "sourceLocator": "Sec. III-B, eqs. 18-19, p.242 (image)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "f(q) = (1/N_p) sum ||x_i − R(q_R) p_i − q_T||^2 for corresponding sets with N_x = N_p.",
+      "sourceQuote": "mean square objective function to be minimized is",
+      "sourceLocator": "Sec. III-C, eq. 22, p.243 (image)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "The quaternion solution follows Horn, as cited in the paper.",
+      "sourceQuote": "solution of Horn [31] is described below, although the method",
+      "sourceLocator": "Sec. III-C, p.242",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "mu_p, mu_x centres of mass; Sigma_px = (1/N_p) sum (p_i − mu_p)(x_i − mu_x)^T = (1/N_p) sum p_i x_i^T − mu_p mu_x^T",
+      "sourceQuote": "The cross-covariance matrix ,, of the sets P and X is given",
+      "sourceLocator": "Sec. III-C, eqs. 23-24, p.243 (both forms and the 1/N_p factor read on page image)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "A_ij = (Sigma_px − Sigma_px^T)_ij, Delta = [A23 A31 A12]^T",
+      "sourceQuote": "The cyclic components of the anti-symmetric matrix Aj; =",
+      "sourceLocator": "Sec. III-C, p.243 (image)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Q(Sigma_px) = [[tr Sigma_px, Delta^T], [Delta, Sigma_px + Sigma_px^T − tr(Sigma_px) I_3]]",
+      "sourceQuote": "symmetric 4 x 4 matrix Q(,,)",
+      "sourceLocator": "Sec. III-C, eq. 25, p.243 (image)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "q_R is the unit eigenvector of the maximum eigenvalue of Q(Sigma_px).",
+      "sourceQuote": "eigenvalue of the matrix Q(Xp.) is selected as the optimal",
+      "sourceLocator": "Sec. III-C, p.243",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "R(q_R) matrix (all nine entries) as displayed on the page.",
+      "sourceQuote": "generated by a unit rotation quaternion is found at the bottom",
+      "sourceLocator": "Eq. 21, foot of p.243 (all nine entries compared on the page image; also checked numerically against Rodrigues, max entry error 7.8e-16)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "q_T = mu_x − R(q_R) mu_p",
+      "sourceQuote": "rotation. The optimal translation vector is given by",
+      "sourceLocator": "Sec. III-C, eq. 26, p.243 (image)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "The step costs O(N_p) and is written (q, d_ms) = Q(P, X), d_ms the mean-square matching error.",
+      "sourceQuote": "This feast squares quaternion operation is O(N,) and is",
+      "sourceLocator": "Sec. III-C, eq. 27, p.243 (OCR 'feast' = 'least')",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Quaternion form preferred to SVD in 2-D and 3-D because it excludes reflections; SVD generalises to n > 3.",
+      "sourceQuote": "algorithm is preferred over the singular value decomposition",
+      "sourceLocator": "Sec. III-C, p.242",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Registration vectors are defined relative to P_0, so the last one is the complete transformation.",
+      "sourceQuote": "are defined relative to the initial data set Py so that the",
+      "sourceLocator": "Sec. IV-A, p.244",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Steps: Y_k = C(P_k, X); (q_k, d_k) = Q(P_0, Y_k); P_{k+1} = q_k(P_0).",
+      "sourceQuote": "b. Compute the registration: (q,,dx) = Q(Po, Yr)",
+      "sourceLocator": "Sec. IV-A steps a-c, p.244 (image)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Stop if d_k − d_{k+1} < tau, tau > 0.",
+      "sourceQuote": "square error falls below a preset threshold 7 > 0",
+      "sourceLocator": "Sec. IV-A step d, p.244 (inequality read on page image)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Dimensionless threshold: replace tau with tau*sqrt(tr Sigma_x), Sigma_x the model covariance.",
+      "sourceQuote": "covariance of the model shape indicates the rough size of the",
+      "sourceLocator": "Sec. IV-A, p.244 (image)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Theorem: ICP always converges monotonically to a local minimum of the mean-square distance objective.",
+      "sourceQuote": "verges monotonically to a local minimum with respect to the",
+      "sourceLocator": "Sec. IV-B, p.244",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "e_k and d_k as defined; d_k <= e_k since the identity would otherwise beat the least-squares motion; keeping matches leaves d_k; recomputing closest points cannot lengthen a match.",
+      "sourceQuote": "would yield a smaller mean square error than the least squares",
+      "sourceLocator": "Sec. IV-B, eqs. 31-34, pp.244-245 (image)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "0 <= d_{k+1} <= e_{k+1} <= d_k <= e_k; a non-increasing bounded sequence converges.",
+      "sourceQuote": "is nonincreasing and bounded below, the algorithm as stated",
+      "sourceLocator": "Sec. IV-B, eq. 35, p.245 (image)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Fast convergence in the first iterations, slow near the minimum; 30 to 50 iterations reach an error of about 0.1% of the model size.",
+      "sourceQuote": "minimum. Even at this slow pace, somewhere between 30",
+      "sourceLocator": "Sec. IV-B, p.245 (d_k ~ 0.1% read on image)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Delta q_k = q_k − q_{k−1}; theta_k = arccos(Delta q_k^T Delta q_{k−1} / (||Delta q_k|| ||Delta q_{k−1}||)).",
+      "sourceQuote": "the angle in 7 space between the two last directions be denoted",
+      "sourceLocator": "Sec. IV-C, eqs. 36-37, p.245 (image)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Extrapolate when theta_k < delta-theta and theta_{k−1} < delta-theta, delta-theta = 10 degrees suggested.",
+      "sourceQuote": "and let 6@ be a sufficiently small angular tolerance (e.g., 10°).",
+      "sourceLocator": "Sec. IV-C, eq. 38, p.245",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "v_k = 0, v_{k−1} = −||Delta q_k||, v_{k−2} = −||Delta q_{k−1}|| + v_{k−1}",
+      "sourceQuote": "Ue—1, and vz_2 be associated approximate arc length argument",
+      "sourceLocator": "Sec. IV-C, eq. 39, p.245 (image)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "d_1(v) = c_1 v + b_1, d_2(v) = a_2 v^2 + b_2 v + c_2",
+      "sourceQuote": "approximation and a parabolic interpolant to the last three",
+      "sourceLocator": "Sec. IV-C, eq. 40, p.245 (image)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Update rules: parabola if 0<v2<v1<vmax or 0<v2<vmax<v1; line if 0<v1<v2<vmax, 0<v1<vmax<v2, or (v2<0 and 0<v1<vmax); vmax if both exceed vmax; q'_k = q_k + v Delta q_k/||Delta q_k||, P_{k+1} = q'_k(P_0).",
+      "sourceQuote": "v1, use the parabola-based updated registration vector:",
+      "sourceLocator": "Sec. IV-C rules 1-3, p.245 (all inequalities read on page image)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "v_max = 25||Delta q_k|| found experimentally; more than 50 basic iterations reduced to 15 or 20.",
+      "sourceQuote": "steps. A nominal run of more than 50 basic ICP iterations for a",
+      "sourceLocator": "Sec. IV-C, p.245 (25||Delta q_k|| read on image)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "An update that worsens the error can be ignored to be rigorous; overshoot not needed in the authors' experience.",
+      "sourceQuote": "our experience. To be rigorous, one can simply ignore the",
+      "sourceLocator": "Sec. IV-C, p.245",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Six-dimensional state space with q0 = sqrt(1 − q1^2 − q2^2 − q3^2), partitioned into disjoint equivalence classes, one per local minimum psi_n, n = 1..N_m.",
+      "sourceQuote": "This induces a natural partitioning of { into equivalence",
+      "sourceLocator": "Sec. V, eqs. 42-43, p.246 (image)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "A 20^6 hypervoxel grid requires an 8-Mbyte array for a single object.",
+      "sourceQuote": "registrations of all shapes of interest requires an 8-Mbyte",
+      "sourceLocator": "Sec. V, p.247",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "alpha_1 sqrt(tr Sigma_x) <= sqrt(tr Sigma_p) <= sqrt(tr Sigma_x), alpha_1 = 1/sqrt(2) ~ 0.71: multiple initial translations generally unnecessary.",
+      "sourceQuote": "holds for a sufficiently large factor, say a; = 1//2 = 0.71,",
+      "sourceLocator": "Sec. V-A, eq. 44, p.247 (image)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Translation omitted or centroids pre-aligned; no difference with e.g. 24 rotations; pre-translation saves 2 to 4 of about 20 iterations.",
+      "sourceQuote": "a few iterations (e.g., 2 to 4) out of the usual 20 or so total.",
+      "sourceLocator": "Sec. V-A, p.247",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "p_y <= alpha_2 p_x, p_z <= alpha_2 p_y, r_y <= alpha_2 r_x, r_z <= alpha_2 r_y, alpha_2 = 1/sqrt(2): identity and three 180-degree rotations (four) suffice for a wide class of models.",
+      "sourceQuote": "very good set of only four initial rotations that will yield the",
+      "sourceLocator": "Sec. V-A, eqs. 45-46, p.247 (image)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Two eigenvalues nearly equal: expand rotations about the unambiguous axis only; all similar: sample the northern hemisphere of the unit 4-sphere uniformly.",
+      "sourceQuote": "rotations about the nonambiguous axis, thereby reducing the",
+      "sourceLocator": "Sec. V-A, p.247",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "12 (tetrahedral), 24 (octahedral) or 60 (icosahedral) group rotations.",
+      "sourceQuote": "(a) 12 tetrahedral group states, (b) 24 octahedral/hexahedral",
+      "sourceLocator": "Sec. V-A, p.247",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "40 states from q0 in {1,0}, q1,q2,q3 in {+1,0,−1}, first nonzero component positive.",
+      "sourceQuote": "an easy-to-compute set of 40 rotation states that includes the",
+      "sourceLocator": "Sec. V-A, p.247",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "312 states with q0 in {1, 0.5, 0} and q1,q2,q3 in {1, 0.5, 0, −0.5, −1}.",
+      "sourceQuote": "compute set of 312 initial rotation states. Another scheme for",
+      "sourceLocator": "Sec. V-A, p.248",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Or the 60 icosahedral states refined by a 1-to-4 triangle split.",
+      "sourceQuote": "the icosahedral group by subdividing triangles using a 1 to 4",
+      "sourceLocator": "Sec. V-A, p.248",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "The more complicated the object, the more initial states are needed; for any fixed rotation set a sphere-with-spikes shape defeats ICP.",
+      "sourceQuote": "a sphere of radius R. Add a thin spike of length § to the",
+      "sourceLocator": "Sec. V-B, p.248",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Closest point O(N_x) worst case, expected O(log N_x) with a suitable search structure.",
+      "sourceQuote": "that computing the closest point is O(N) worst case with",
+      "sourceLocator": "Sec. IV p.243; Sec. VIII mentions k-d trees for expected O(log N_x)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "One iteration O(N_p N_x) worst case, O(N_p log N_x) average; quaternion step O(N_p).",
+      "sourceQuote": "O(N,N,) worst case, 0(.N, log N;) average).",
+      "sourceLocator": "Sec. IV-A step a, p.244",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Global matching with N_q rotations O(N_q N_x N_p); local matching adds a factor N_t.",
+      "sourceQuote": "matching is O(N,N,N;Np) as opposed to the cost of global",
+      "sourceLocator": "Sec. V-C, p.248",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "ICP \"may or may not converge\" to the global minimum; very fine-featured shapes or very localised matching (1% or less) degrade toward brute-force template matching.",
+      "sourceQuote": "of very localized matching (1% of object shape or less) on",
+      "sourceLocator": "Sec. VII, p.254; 'may or may not converge' Sec. V p.246",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Gross statistical outliers are not handled; outlier removal is a preprocessing step.",
+      "sourceQuote": "preprocessing step, is probably best implemented as such,",
+      "sourceLocator": "Sec. I, p.239; Sec. VII p.254",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Local matching with a small allowable occlusion (10% or less) needs many more initial translations.",
+      "sourceQuote": "allowable occlusion percentages, e.g., 10% or less. We do",
+      "sourceLocator": "Sec. VII, p.254 (cost driven by N_t, Sec. V-C)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Equal measurement uncertainty assumed; weighted least squares not directly supported by quaternion or SVD solution.",
+      "sourceQuote": "not so easily adapted to weighted least squares extensions,",
+      "sourceLocator": "Sec. VII, p.254; Sec. I p.239",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Any shape with a closest-point routine is admissible; no feature extraction and no derivatives.",
+      "sourceQuote": "* It does not require any derivative estimation or any local",
+      "sourceLocator": "Sec. VII, p.254",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Single-processor 1.6 Mflops machine.",
+      "sourceQuote": "given for execution on a single-processor computer rated at 1.6",
+      "sourceLocator": "Sec. VI, p.248",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Table I: 8 data points vs 11-point model, one rotation and one translation, six iterations; translation (−48.078, 6.65685, 119.479), axis (0.0321865, 0.998188, −0.0508331), angle 55.7188 degrees.",
+      "sourceQuote": "-48.078 6.65685 119.479",
+      "sourceLocator": "Sec. VI-A and Table I, pp.248-249",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "B-spline curve 2.3x2x1, 64-point polyline, sigma = 0.1, more than half cut off, 12 x 6 = 72 states, residual translation (0.023540, 0.006925, −0.015471).",
+      "sourceQuote": "with 64 points. Each x,y,z component of each point of the",
+      "sourceLocator": "Sec. VI-B, pp.249-250; translation line 'Translation: 0.023540 0.006925 -0.015471'",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Bezier patch 3x3x1, 450 triangles, 250 points sigma 0.1, 24 rotations: (−0.057329, 0.013923, 0.018430).",
+      "sourceQuote": "Translation: -0.057329 0.013923 0.018430",
+      "sourceLocator": "Sec. VI-C-1, p.250",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "138-point subset, 24 rotations x 6 translations: (−0.166476, 0.159480, 0.128289), less precise.",
+      "sourceQuote": "Translation: -0.166476 0.159480 0.128289",
+      "sourceLocator": "Sec. VI-C-1, p.251",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Mask (90 mm): 8442 triangles (4221 quadrilaterals), 2546 points, six iterations on each of 24 states then full iteration on the best; all converged to 0.59 mm RMS.",
+      "sourceQuote": "10 min, and all cases had a 0.59-mm RMS error. This includes",
+      "sourceLocator": "Sec. VI-C-2, p.251",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "97 cubic Bezier patches: expected ~1.2 mm, 3.4 mm resulted until points not within a few degrees of the surface normal were ignored.",
+      "sourceQuote": "mm rms distance, but the final solution had a 3.4-mm rms",
+      "sourceLocator": "Sec. VI-C-2, pp.251-252",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Terrain: 45 900 triangles; 13 655 points from 56 planar cuts, ~60% of area; 24 rotations, one translation: (−11.330336, 1.404177, 0.934043).",
+      "sourceQuote": "Translation: -11.330336 1.404177 0.934043",
+      "sourceLocator": "Sec. VI-C-3, pp.252-253",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "The ICP loop calls this with x_i = y_i, the closest model points to the current P_k, and applies the result to P_0.",
+      "sourceQuote": "b. Compute the registration: (q,,dx) = Q(Po, Yr)",
+      "sourceLocator": "Sec. IV-A steps b-c, p.244",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c036",
+      "claim": "v_1 = −b_1/c_1 > 0, v_2 = −b_2/(2 a_2): zero of the line and extremum of the parabola.",
+      "sourceQuote": "crossing of the line, and a possible parabola update, based on",
+      "sourceLocator": "Sec. IV-C, eqs. 40-41, p.245",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true,
+      "note": "Correct: the zero of d_1(v) = c_1 v + b_1 is v = −b_1/c_1, and the vertex of a_2 v^2 + b_2 v + c_2 is −b_2/(2a_2). (The page silently uses the correct form; no change.)"
+    },
+    {
+      "id": "c064",
+      "claim": "Brute force needs 11!/3! = 6 652 800 registrations vs 14 400 operations for 24 x 60 x 10 (ratio 462:1; 1440 initial states).",
+      "sourceQuote": "force test would require 6 652 800 quaternion registration",
+      "sourceLocator": "Sec. VI-A-1, p.249 (formula N_x!/(N_x−N_p)! read on image)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true,
+      "note": "Checked: N_x!/(N_x−N_p)! = 11!/3! = 39 916 800/6 = 6 652 800; 24*60*10 = 14 400; 6 652 800/14 400 = 462; 24*60 = 1440. All correct."
+    },
+    {
+      "id": "c072",
+      "claim": "Snippet computes Sigma_px (1/N), Delta = [A23 A31 A12], Q(Sigma_px), the max-eigenvalue eigenvector by Jacobi, R(q) per eq. 21 and t = mu_x − R mu_p.",
+      "sourceQuote": "The cross-covariance matrix ,, of the sets P and X is given",
+      "sourceLocator": "Sec. III-C, eqs. 21-26, p.243",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true,
+      "note": "Compiled with rustc 1.100 and run (harness /private/tmp/claude-501/s/925774808380/scratchpad/wave6/icp-verify/harness.rs). Term-by-term: snippet quaternion is an eigenvector of an independently built paper-Q (centred eq. 24) with the maximum eigenvalue (|Qq − lambda q| <= 4.9e-15, Rayleigh quotient = lambda_max to 2.4e-15, 2000 noisy trials); eq. 21 entries vs Rodrigues max error 7.8e-16; exact recovery over 3000 random motions incl. identity, 1e-9, 180 deg, 180 deg − 1e-7 and − 1e-3: max |R − R0| 3.3e-13, |t − t0| 2.0e-13, |det R − 1| 5.6e-15; noisy data (sigma 0.1 and 0.5): cost never above an independent random-restart SO(3) hill-climb minimum (gap <= 8.9e-16) and no 1e-4 perturbation lowers it; planar sets recovered exactly (3.0e-14); reflected data return det R = +1 and the SO(3) minimum; Jacobi sign conventions correct and convergence within 6 sweeps (50 is ample); eigenvector sign ambiguity harmless since R(q) = R(−q) and only R is returned. Correct."
+    },
+    {
+      "id": "c073",
+      "claim": "Snippet's Sigma_px uses the uncentred form (1/N) sum p_i x_i^T − mu_p mu_x^T.",
+      "sourceQuote": "The cross-covariance matrix ,, of the sets P and X is given",
+      "sourceLocator": "Sec. III-C, eq. 24, p.243 (the paper gives both forms as equal)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true,
+      "note": "Mathematically equal to the paper's eq. 24, but numerically fragile: catastrophic cancellation when the data lie far from the origin relative to their spread. Measured rotation error for unit-spread clouds offset by 1e3 / 1e5 / 1e6 / 1e7: 2.7e-9 / 2.7e-5 / 2.7e-3 / 0.28 (snippet) vs 5.8e-14 / 1.1e-11 / 6.1e-11 / 8.5e-10 with centred accumulation. Real scans in georeferenced coordinates hit this. The centred replacement also brings the snippet to 40 lines (house limit) with no loss: compiled and re-run through the same harness, all tests pass."
+    },
+    {
+      "id": "c074",
+      "claim": "Snippet behaviour on degenerate input (collinear points, N = 1, N = 0) is not documented.",
+      "sourceQuote": "eigenvalue of the matrix Q(Xp.) is selected as the optimal",
+      "sourceLocator": "Sec. III-C, p.243",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true,
+      "note": "For collinear data the top eigenvalue of Q is repeated and the rotation about the line is not determined; max_by returns the last tied index, so the snippet returns an arbitrary minimiser (e.g. p = x on the x-axis gives R = diag(1, −1, −1), a 180-degree turn, residual 0). N = 1 returns a 180-degree turn about z (residual 0); N = 0 does not panic and returns that turn with t = 0 (t = NaN in the centred version). All are valid least-squares minimisers, but a reader using the snippet in ICP should know the rotation is not unique. The paper does not discuss this; it is an implementation note."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c030",
+      "claim": "\"The step $d_{k+1} \\le e_{k+1}$ relies on $C$ returning the exact closest point; the paper's argument does not cover approximate closest points.\"",
+      "location": "Convergence, after display",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "because the point 4, was the closest point prior to transforma-",
+      "sourceLocator": "Sec. IV-B, eq. 34, p.245",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true,
+      "note": "Wrong link of the chain. In the proof, d_{k+1} <= e_{k+1} is the least-squares optimality step (same argument as d_k <= e_k); the step that uses the closest-point property is e_{k+1} <= d_k (eq. 34: ||y_{i,k+1} − p_{i,k+1}|| <= ||y_{ik} − p_{i,k+1}||). The remark about approximate closest points is an inference from the proof, not a statement of the paper, and the page phrases it as a statement about the paper's argument without saying so.",
+      "proposedFix": "Replace \"The step $d_{k+1} \\le e_{k+1}$ relies on $C$ returning the exact closest point; the paper's argument does not cover approximate closest points.\" with \"The step $e_{k+1} \\le d_k$ (the per-point inequality above) relies on $C$ returning the exact closest point, and $d_{k+1} \\le e_{k+1}$ on the least-squares step being exact; it follows from the proof (the paper does not discuss it) that approximate closest points are not covered by the guarantee.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/icp-registration.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c055",
+      "claim": "\"global matching is not useful when the data include significant points not on the model\"",
+      "location": "Remarks, third bullet",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "The proposed registration algorithm is definitely nor useful",
+      "sourceLocator": "Sec. V-C, p.248 (OCR 'nor' = 'not')",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true,
+      "note": "The paper says the registration algorithm as a whole is not useful when a significant number of data points do not correspond to the model; the page narrows this to 'global matching', implying local matching escapes it.",
+      "proposedFix": "Replace \"global matching is not useful when the data include significant points not on the model\" with \"the method is not useful when the data include a significant number of points that do not correspond to the model\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/icp-registration.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c056",
+      "claim": "\"registrations with extraneous points or mixed segments are wrong\"",
+      "location": "Remarks, third bullet",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "conclude that a minor misgrouping of nearby points will",
+      "sourceLocator": "Sec. VI-C-2, p.252; Sec. VII p.254",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true,
+      "note": "The paper says registrations are wrong when data points from two shapes are intermixed (segmentation failure), but also that a minor misgrouping of nearby points usually has a minor effect (mask parametric test: 3.4 mm instead of 1.2 mm, 'not bad'). 'Registrations with extraneous points ... are wrong' overstates.",
+      "proposedFix": "Replace \"and registrations with extraneous points or mixed segments are wrong\" with \"and if data points from two shapes are intermixed the registrations are wrong, although a minor misgrouping of nearby points usually has a minor effect\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/icp-registration.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c063",
+      "claim": "\"RMS error $0.437608$\" (no unit)",
+      "location": "Remarks, experiments, Table I bullet",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "0.437608 mm",
+      "sourceLocator": "Sec. VI-A, p.248 (printed 'RMS Error: 0.437608 mm')",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true,
+      "note": "The paper prints the unit mm; the page drops it.",
+      "proposedFix": "Replace \"RMS error $0.437608$\" with \"RMS error $0.437608$ mm\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/icp-registration.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c070",
+      "claim": "\"deleting about 30% of the points (1781 points) locked in the result\"",
+      "location": "Remarks, experiments, mask bullet",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "As a final test on the mask, about 30% of the points from",
+      "sourceLocator": "Sec. VI-C-2, p.252; Fig. 17 caption p.253 'Subset of the data point set: 1781 points' (read on page image)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true,
+      "note": "Two problems. (1) 1781 is the size of the remaining subset (Fig. 17), not the number deleted; the parenthesis reads as the deleted count. (2) In the paper the 30% deletion is a separate final test that 'locked in on the solution and gave a slightly improved rms distance in less time'; the page's sentence, chained to the parametric-model fix, reads as if deletion was what fixed the parametric registration.",
+      "proposedFix": "Replace \"; deleting about 30% of the points (1781 points) locked in the result.\" with \". In a final test with about 30% of the points deleted (1781 remaining), the registration still locked in, with a slightly improved RMS distance in less time than the full set.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/icp-registration.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The paper's statement that multiple initial translations are generally unnecessary under eq. 44 is conditional on using enough rotation states; the page drops the condition.",
+      "location": "Global matching, 'Initial translation' bullet",
+      "sourceQuote": "multiple initial translation states, as long as enough rotation",
+      "sourceLocator": "Sec. V-A, p.247",
+      "sourceId": "besl1992-icp",
+      "proposedFix": "Replace \"multiple initial translations are generally unnecessary.\" with \"multiple initial translations are generally unnecessary, as long as enough initial rotations are used.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/icp-registration.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 6 first pass (PDF page images); text fixes and the verifier's compiled centred snippet then applied as dictated; snippet rebuilt and run, page not re-read"
+}

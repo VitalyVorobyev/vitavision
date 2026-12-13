@@ -14,6 +14,10 @@ prerequisites: [convolutional-neural-network]
 failureModes: []
 relations:
   - type: feeds_into
+    target: posecnn
+    confidence: medium
+    caution: "PoseCNN's first stage and the first two FC layers of its rotation branch are VGG16's, initialised from ImageNet weights."
+  - type: feeds_into
     target: fcn-semantic-segmentation
     confidence: high
     caution: "VGG-16 is FCN's canonical backbone per FCN Table 1; FCN-VGG16 mean IU 56.0 vs FCN-AlexNet 39.8."

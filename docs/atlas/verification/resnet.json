@@ -1,9 +1,9 @@
 {
   "slug": "resnet",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
+  "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "b9bac31d438df5bd28f0f9d70882508033dce78a22b3e02690358dc4bd29d49a",
+  "pageHash": "3ab7574c34873f0c06a98bf0a27c4b2e1b3fbae7b67e652605dee6804820e977",
   "sources": [
     {
       "id": "he2016-resnet",
@@ -686,5 +686,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "batch 5, after the relations decisions"
+  "runNote": "verdicts of 2026-12-12 re-recorded after a frontmatter-only edit on 2026-12-13 (feeds_into link to a wave 6 page added, judged by that page's verifier); body not re-read"
 }

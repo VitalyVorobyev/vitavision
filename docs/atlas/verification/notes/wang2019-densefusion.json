@@ -1,0 +1,850 @@
+{
+  "slug": "wang2019-densefusion",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "55e884d0315413bf4e3e880d5664ac6f5f9359f1cd33d41272c0082ae262497a",
+  "sources": [
+    {
+      "id": "wang2019-densefusion",
+      "cacheFile": "docs/papers/.cache/wang2019-densefusion.txt",
+      "cacheHash": "c516fa8f0168a458799766490977ba6576e7c03198d4315c61c8bb331b1b1429",
+      "reason": "source_version_mismatch: Index cites the CVPR 2019 paper (doi 10.1109/cvpr.2019.00346); cache is arXiv 1901.04780v1 (15 Jan 2019). All claims were judged against the arXiv v1 text."
+    },
+    {
+      "id": "wang2019-densefusion",
+      "cacheFile": "docs/papers/.cache/wang2019-densefusion.html",
+      "cacheHash": "9537bf52f9d7972065e9f4c993a5369d2abdfc7e528fa7d134119f301f9e400c",
+      "reason": "source_version_mismatch: Index cites the CVPR 2019 paper (doi 10.1109/cvpr.2019.00346); cache is arXiv 1901.04780v1 (15 Jan 2019). All claims were judged against the arXiv v1 text."
+    },
+    {
+      "id": "wang2019-densefusion",
+      "cacheFile": "docs/papers/.cache/wang2019-densefusion.pdf",
+      "cacheHash": "e04a4c884ee00ccbbc22470ab002717f1c98bfb089a02cfc195f200da200acef",
+      "reason": "source_version_mismatch: Index cites the CVPR 2019 paper (doi 10.1109/cvpr.2019.00346); cache is arXiv 1901.04780v1 (15 Jan 2019). All claims were judged against the arXiv v1 text."
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 77,
+    "derived": 8,
+    "mismatch": 3,
+    "not-in-source": 2,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Poses are homogeneous transforms p = [R|t] in SE(3), defined in the camera frame (§3).",
+      "sourceQuote": "defined with respect to the camera coordinate frame",
+      "sourceLocator": "§3, p.3",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Intrinsics are used to lift the segmented depth pixels to a point cloud and to project points back onto the image (§3.3-3.4).",
+      "sourceQuote": "point cloud using the known camera intrinsics, and then use",
+      "sourceLocator": "§3.3, p.4",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Output: the pose of the highest-confidence per-pixel prediction (§3.5).",
+      "sourceQuote": "mation that has the highest confidence as the final output",
+      "sourceLocator": "§3.5, p.5",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "YCB-Video training: 80 training videos plus the same 80,000 synthetic images released with PoseCNN (§4.1).",
+      "sourceQuote": "the same 80,000 synthetic images released by [40]",
+      "sourceLocator": "§4.1, p.6",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "LineMOD: same split as prior learning-based work, no synthetic data (§4.1).",
+      "sourceQuote": "works [17, 24, 33] without additional synthetic data and",
+      "sourceLocator": "§4.1, p.6",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Stage 1 is semantic segmentation; an existing network from PoseCNN is reused (§3.2).",
+      "sourceQuote": "use an existing segmentation architecture proposed by [40].",
+      "sourceLocator": "§3.2, p.3",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Masked depth pixels (converted to a 3D point cloud) and an image crop of the mask's bounding box go to stage 2 (§3.1).",
+      "sourceQuote": "object, we feed the masked depth pixels (converted to 3D",
+      "sourceLocator": "§3.1, p.3",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Stage 2 has four parts: colour FCN embedding, PointNet-based geometric embedding, pixel-wise fusion with confidence, iterative refinement (§3.1).",
+      "sourceQuote": "to a color feature embedding, b) a PointNet-based [23]",
+      "sourceLocator": "§3.1, p.3",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Each point's geometric feature is paired, through projection with the known intrinsics, with the colour feature of its pixel (§3.4).",
+      "sourceQuote": "feature pixel based on a projection onto the image plane",
+      "sourceLocator": "§3.4, p.4",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "The pairs are concatenated, passed through another network and reduced by a symmetric function to a fixed-size global feature (§3.4).",
+      "sourceQuote": "of features are then concatenated and fed to another network",
+      "sourceLocator": "§3.4, p.4",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "'each dense pixel-feature' is enriched with this global feature (§3.4).",
+      "sourceQuote": "dense pixel-feature with the global densely-fused feature to",
+      "sourceLocator": "§3.4, p.4",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "One pose per fused per-pixel feature, giving P predicted poses, plus a confidence c_i per prediction (§3.4-3.5).",
+      "sourceQuote": "a confidence score ci for each prediction in addition to the",
+      "sourceLocator": "§3.4, p.4",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Eq. 1: L^p_i = (1/M) sum_j ||(R x_j + t) - (R^_i x_j + t^_i)||, x_j one of M randomly selected 3D model points.",
+      "sourceQuote": "point of the M randomly selected",
+      "sourceLocator": "§3.5 Eq. 1, p.4",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "[R|t] the ground truth, [R^_i|t^_i] the pose predicted from the i-th dense pixel.",
+      "sourceQuote": "generated from the fused embedding of the ith dense-pixel.",
+      "sourceLocator": "§3.5, p.4",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Eq. 2 (symmetric): L^p_i = (1/M) sum_j min_{0<k<M} ||(R x_j + t) - (R^_i x_k + t^_i)||; each GT-pose point matched to the closest predicted-pose model point.",
+      "sourceQuote": "Therefore, for symmetric objects, we instead minimize the",
+      "sourceLocator": "§3.5 Eq. 2, PDF p.5",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Eq. 3: L = (1/N) sum_i (L^p_i c_i - w log(c_i)).",
+      "sourceQuote": "dence, and add a second confidence regularization term:",
+      "sourceLocator": "§3.5 Eq. 3, PDF p.5",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "N = number of randomly sampled dense-pixel features out of the P elements of the segment; w a balancing hyper-parameter.",
+      "sourceQuote": "where N is the number of randomly sampled dense-pixel",
+      "sourceLocator": "§3.5, p.5",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "w = 0.01, chosen 'by empirical evaluation' (§4.3); no sensitivity study reported.",
+      "sourceQuote": "choose w = 0.01 for Eq. 3 by empirical evaluation.",
+      "sourceLocator": "§4.3, p.6",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Quoted intuition: 'low confidence will result in low pose estimation loss but would incur high penalty from the second term, and vice versa.'",
+      "sourceQuote": "from the second term, and vice versa",
+      "sourceLocator": "§3.5, p.5",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Refinement: previous pose treated as estimate of canonical frame; input cloud transformed into it, so the transformed cloud 'implicitly encodes the estimated pose' (§3.6).",
+      "sourceQuote": "point cloud implicitly encodes the estimated pose. We then",
+      "sourceLocator": "§3.6, p.5",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "The transformed cloud is fed back to the network, which predicts a residual pose (§3.6).",
+      "sourceQuote": "feed the transformed point cloud back into the network and",
+      "sourceLocator": "§3.6, p.5",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Image feature embedding reused; dense fusion redone with geometric features of the transformed cloud; residual estimator takes a global feature from the fused pixel features (§3.6).",
+      "sourceQuote": "as input a global feature from the set of fused pixel features.",
+      "sourceLocator": "§3.6, p.5",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Eq. 4: p^ = [R_K|t_K]·[R_{K-1}|t_{K-1}]···[R_0|t_0] after K iterations.",
+      "sourceQuote": "the concatenation of the per-iteration estimations:",
+      "sourceLocator": "§3.6 Eq. 4, PDF p.5",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Joint training of the residual estimator starts only after the main network has converged, because early predictions are too noisy (§3.6).",
+      "sourceQuote": "the main network has converged.",
+      "sourceLocator": "§3.6, p.5",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "'the contributions of this work are two-fold' (§1).",
+      "sourceQuote": "In summary, the contributions of this work are two-fold:",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "C1: 'a principled way to combine color and depth information from the RGB-D input'; each 3D point augmented with 2D information from a task-learned embedding.",
+      "sourceQuote": "depth information from the RGB-D input. We augment",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "C2: 'an iterative refinement procedure within the neural network architecture', removing 'the dependency of previous methods of a post-processing ICP step'.",
+      "sourceQuote": "network architecture, removing the dependency of previous",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "§1: outperforms PoseCNN after ICP by 3.5% in pose accuracy and is 200x faster; robot table clearing; stated in the paragraph above the contribution list.",
+      "sourceQuote": "PoseCNN after ICP refinement [40] by 3.5% in pose",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Assumption 1: objects are known with 3D models.",
+      "sourceQuote": "Our goal is to estimate the 6D pose of a set of known",
+      "sourceLocator": "§3, p.2",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Assumption 3: PoseCNN segmentation network; comparisons use 'the same segmentation masks as in PoseCNN' (§4.5).",
+      "sourceQuote": "comparison, all methods use the same segmentation masks",
+      "sourceLocator": "§4.5, p.7",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Soft: dense fusion reduces dependence on segmentation accuracy because poses come from the visible part (§4.5, Qualitative evaluation).",
+      "sourceQuote": "approach localizes the clamp from only the visible part of",
+      "sourceLocator": "§4.5, p.8",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Assumption 4: symmetric objects must be identified ahead of training; which YCB objects are symmetric is marked by bold names in Table 1, not recoverable from the text (?).",
+      "sourceQuote": "Objects with bold name are symmetric.",
+      "sourceLocator": "Table 1 caption, PDF p.6",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Banana: 7 of 12 grasps; reason 'our banana model is not exactly the same as in the dataset – ours is plain yellow', hindering orientation, failures along the longer axis (§4.7).",
+      "sourceQuote": "most difficult object to grasp is the banana (7 out of 12",
+      "sourceLocator": "§4.7, p.9",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Refinement matters most for 'texture-less symmetric object, e.g., bowl (29%), banana (6%), and extra large clamp (6%)'; bowl <2cm 69.5 to 98.8.",
+      "sourceQuote": "(29%), banana (6%), and extra large clamp (6%)",
+      "sourceLocator": "§4.5, p.7",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Occlusion test (Fig. 5): Ours (per-pixel) and Ours (iterative) 'only decrease by 2% overall'; PointFusion and PoseCNN+ICP degrade significantly (§4.5).",
+      "sourceQuote": "(iterative) only decrease by 2% overall.",
+      "sourceLocator": "§4.5, p.7",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Invisible-surface percentage uses a depth margin h = 20 mm (Supplement §6.1).",
+      "sourceQuote": "set to be 20mm in the experiment",
+      "sourceLocator": "§6.1, p.11",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "About 16 FPS for about 5 objects per frame (§4.5).",
+      "sourceQuote": "for real-time application (16 FPS, about 5 objects in each",
+      "sourceLocator": "§4.5, p.7",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Compared against PointFusion and PoseCNN+ICP on YCB-Video; BB8, PoseCNN+DeepIM, Implicit+ICP, SSD-6D+ICP, PointFusion on LineMOD.",
+      "sourceQuote": "the result of [40] after depth refinement(ICP) and",
+      "sourceLocator": "§4.1, p.6; Table 2, p.8",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Image embedding: ResNet-18 encoder followed by 4 up-sampling layers as the decoder (§4.3).",
+      "sourceQuote": "encoder followed by 4 up-sampling layers as the",
+      "sourceLocator": "§4.3, p.6",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Maps H x W x 3 to H x W x d_rgb (§3.3).",
+      "sourceQuote": "H × W × 3 into a H × W × drgb embedding space",
+      "sourceLocator": "§3.3, p.4",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Geometric embedding: an MLP followed by average-pooling as the symmetric reduction (PointNet variant with average- instead of max-pooling).",
+      "sourceQuote": "The PointNet architecture is an MLP followed by",
+      "sourceLocator": "§4.3, p.6; §3.3",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Both embeddings have dimension 128 (d_rgb = d_geo = 128).",
+      "sourceQuote": "metric dense feature embedding are of dimension 128.",
+      "sourceLocator": "§4.3, p.6",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Refinement module: 4 fully connected layers outputting the pose residual from the global dense feature; 2 refinement iterations for all experiments.",
+      "sourceQuote": "iterative pose refinement module consists of a 4 fully",
+      "sourceLocator": "§4.3, p.6",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Model variants §4.4: PointFusion, Ours (single), Ours (per-pixel), Ours (iterative).",
+      "sourceQuote": "We compare four model variants that showcase the",
+      "sourceLocator": "§4.4, p.6-7",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "ADD-S: mean distance from each model point under the estimated pose to its closest neighbour on the model under the GT pose.",
+      "sourceQuote": "neighbour on the target model transformed by",
+      "sourceLocator": "§4.2, p.6",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "AUC with maximum threshold 0.1 m.",
+      "sourceQuote": "threshold of AUC to be 0.1m.",
+      "sourceLocator": "§4.2, p.6",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "<2cm: 'the minimum tolerance for robot manipulation (2cm for most of the robot grippers)'.",
+      "sourceQuote": "nipulation (2cm for most of the robot grippers).",
+      "sourceLocator": "§4.2, p.6",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "LineMOD: ADD for non-symmetric objects, ADD-S for eggbox and glue.",
+      "sourceQuote": "ADD-S for the two symmetric objects (eggbox and glue)",
+      "sourceLocator": "§4.2, p.6",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "YCB-Video: 21 objects; 2,949 test key frames from 12 videos; same masks as PoseCNN.",
+      "sourceQuote": "frames chosen from the rest 12 videos for testing",
+      "sourceLocator": "§4.1, p.6",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Table 1 MEAN rows: PointFusion 83.9/74.1, PoseCNN+ICP 93.0/93.2, single 88.2/87.9, per-pixel 91.2/95.3, iterative 93.1/96.8.",
+      "sourceQuote": "MEAN 83.9 74.1 93.0 93.2 88.2 87.9 91.2 95.3 93.1 96.8",
+      "sourceLocator": "Table 1, p.6",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Selected rows (bowl, banana, extra large clamp, large clamp, wood block) for PoseCNN+ICP / per-pixel / iterative.",
+      "sourceQuote": "052 extra large clamp 60.4 20.1 64.4 48.8 66.4 50.2 69.0 69.5 69.8 76.3",
+      "sourceLocator": "Table 1, p.6",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "PoseCNN+ICP beats Ours (iterative) on AUC for sugar box 98.2 vs 97.5, mustard 98.6 vs 97.2, power drill 98.2 vs 96.0, large clamp 75.2 vs 72.9.",
+      "sourceQuote": "035 power drill 71.5 22.8 98.2 99.6 83.1 64.2 92.4 97.1 96.0 98.7",
+      "sourceLocator": "Table 1, p.6",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "LineMOD Table 2 MEAN: 62.7 / 88.6 / 64.7 / 79 / 73.7 / 86.2 / 94.3.",
+      "sourceQuote": "MEAN 62.7 88.6 64.7 79 73.7 86.2 94.3",
+      "sourceLocator": "Table 2, p.8",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Per-object LineMOD values for Ours (iterative) and Ours (per-pixel).",
+      "sourceQuote": "hole p. 67.2 52.8 49.9 49 71.8 79.0 92.1",
+      "sourceLocator": "Table 2, p.8",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Table 2: the first two columns are RGB methods, the rest RGB-D.",
+      "sourceQuote": "RGB RGB-D",
+      "sourceLocator": "Table 2 header, PDF p.8",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "LineMOD refinement improves 'by an average of 0.8 cm (ADD) after 2 refinement iterations' (§4.6, Fig. 6).",
+      "sourceQuote": "estimation improves by an average of 0.8 cm (ADD) after 2",
+      "sourceLocator": "§4.6, p.8",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Fig. 6 row: ADD 0.029, 0.022, 0.018, 0.018 m.",
+      "sourceQuote": "ADD (m): 0.029 0.022 0.018 0.018",
+      "sourceLocator": "Fig. 6, p.8",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Table 3: PoseCNN+ICP Seg 0.03, PE 0.17, ICP 10.4, ALL 10.6; Ours Seg 0.03, PE 0.02, Refine 0.01, ALL 0.06 (s/frame, YCB-Video).",
+      "sourceQuote": "0.03 0.17 10.4 10.6 0.03 0.02 0.01 0.06",
+      "sourceLocator": "Table 3, p.8",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Toyota HSR with Asus Xtion RGB-D sensor, holonomic base, two-finger gripper.",
+      "sourceQuote": "an Asus Xtion RGB-D sensor, a holonomic mobile",
+      "sourceLocator": "§6.2, p.11",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Trained on YCB-Video 'without finetuning'; training camera Kinect-v2.",
+      "sourceQuote": "dataset (Kinect-v2).",
+      "sourceLocator": "§6.2, p.11",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Five YCB objects: 005 tomato soup can, 006 mustard bottle, 007 tuna fish can, 011 banana, 021 bleach cleanser.",
+      "sourceQuote": "011 banana, and 021 bleach cleanser.",
+      "sourceLocator": "§6.2, p.11",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Four random locations, three random orientations, including partial occlusion.",
+      "sourceQuote": "jects in four different random locations on the table, at three",
+      "sourceLocator": "§4.7, p.9",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "12 grasps per object, 60 attempts.",
+      "sourceQuote": "object, 60 attempts in total.",
+      "sourceLocator": "§4.7, p.9",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Gripper alignment computed from the estimated orientation to the object's narrower dimension.",
+      "sourceQuote": "fingers to the object narrower dimension.",
+      "sourceLocator": "§4.7, p.9",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Success 73% (44 of 60 is the arithmetic implication).",
+      "sourceQuote": "The robot succeeds on 73% of the grasps",
+      "sourceLocator": "§4.7, p.9",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Following the procedure of Tremblay et al. (ref [34]).",
+      "sourceQuote": "procedure to Tremblay et al. [34]",
+      "sourceLocator": "§4.7, p.9",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Ablation: both dense-fusion variants outperform PointFusion 'by a large margin'; per-pixel improves on single; iterative improves per-pixel; no ablation of w, iterations, embedding dimension.",
+      "sourceQuote": "sion by a large margin, which shows that dense fusion has",
+      "sourceLocator": "§4.5, p.7",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "relation compared_with xiang2018-posecnn (confidence low) - future densefusion page to a future posecnn page.",
+      "sourceQuote": "performs [40] on the YCB-Video dataset [40] without the",
+      "sourceLocator": "§2, p.2",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "relation none besl1992-icp - refinement module replaces the ICP post-step functionally; no listed type fits.",
+      "sourceQuote": "ICP implementations are often not efficient enough for",
+      "sourceLocator": "§3.6, p.5",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "PointFusion (unregistered): closest prior work; 'significantly outperforms PointFusion's naive fusion-by-concatenation method'.",
+      "sourceQuote": "Our method is most related to PointFusion [41], in which",
+      "sourceLocator": "§2, p.2",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Per-pixel self-supervised confidence 'inspired by the work by Xu et al. [41]' (§3.4).",
+      "sourceQuote": "supervised manner, inspired by the work by Xu et al. [41].",
+      "sourceLocator": "§3.4, p.4",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "PointNet (unregistered): 'We implement a variant of PointNet architecture that uses average-pooling as opposed to the commonly used max-pooling'.",
+      "sourceQuote": "ture that uses average-pooling as opposed to the commonly",
+      "sourceLocator": "§3.3, p.4",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "he2016-resnet: 'a Resnet-18 encoder followed by 4 up-sampling layers' (§4.3); proposed none, feeds_into defensible, orchestrator decides.",
+      "sourceQuote": "encoder followed by 4 up-sampling layers as the",
+      "sourceLocator": "§4.3, p.6",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "Li et al. MCN: 'Li et al. [16] further fuses the depth input as an additional channel to a CNN-based architecture. However, these approaches rely on expensive post-processing steps'.",
+      "sourceQuote": "additional channel to a CNN-based architecture. However,",
+      "sourceLocator": "§2, p.2",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "xiang2018-posecnn provides the segmentation network, YCB-Video dataset, ADD-S metric.",
+      "sourceQuote": "The average closest point distance (ADD-S) [40] is an",
+      "sourceLocator": "§4.2, p.6",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "The paper links code at a project site but no repository URL is given in the cache.",
+      "sourceQuote": "are available at https://sites.google.com/view/densefusion/.",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "Motivation: global-fusion baselines (PointFusion) degrade under occlusion (§1, §4.5).",
+      "sourceQuote": "methods fall short under heavy occlusion, which is common",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c033",
+      "claim": "Assumption 5 (soft): refinement starts from a reasonable initial estimate (joint training after convergence).",
+      "sourceQuote": "the main network has converged.",
+      "sourceLocator": "§3.6, p.5",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true,
+      "note": "Reasonable reading of the stated training schedule; labelled soft."
+    },
+    {
+      "id": "c037",
+      "claim": "The paper has no limitations section.",
+      "sourceQuote": "5. Conclusion",
+      "sourceLocator": "§5, p.9",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true,
+      "note": "Sections are 1 Introduction, 2 Related Work, 3 Model, 4 Experiments, 5 Conclusion, 6 Supplementary; no limitations section. Correct."
+    },
+    {
+      "id": "c038",
+      "claim": "How the network parameterises c_i (kept positive inside log) is not stated (?).",
+      "sourceQuote": "To do so, we modify the network to output",
+      "sourceLocator": "§3.4, p.4",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true,
+      "note": "Open question answered: the paper only says the network outputs a confidence score per prediction; no activation (e.g. sigmoid) is stated anywhere. The '(?)' can be replaced by 'not stated in the paper'."
+    },
+    {
+      "id": "c039",
+      "claim": "M, N, crop size, optimiser, learning rate and epochs are not stated in the paper or its supplement (checked §3, §4.3, §6) (?); timing hardware not stated (?).",
+      "sourceQuote": "We use the 2 refinement iterations for",
+      "sourceLocator": "§4.3, p.6",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true,
+      "note": "Confirmed absent: a full read of the text and a search for optimiser, epoch, learning rate, batch, GPU, CPU, crop size found nothing. §4.3 states only ResNet-18 + 4 up-sampling layers, MLP + average pooling, 128-d embeddings, w = 0.01, 4 FC layers, 2 iterations. Table 3 states s/frame without hardware. The '(?)' marks can be dropped."
+    },
+    {
+      "id": "c058",
+      "claim": "Text: 3.5% on ADD-S<2cm; table arithmetic 96.8-93.2 = 3.6; mean AUC difference 0.1.",
+      "sourceQuote": "PoseCNN + ICP by 3.5% on the ADD-S<2cm metric.",
+      "sourceLocator": "§4.5, p.7",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true,
+      "note": "96.8-93.2 = 3.6; 93.1-93.0 = 0.1. Correct."
+    },
+    {
+      "id": "c059",
+      "claim": "'Our method is able to outperform PoseCNN + ICP even without iterative refinement'; holds on <2cm (95.3 vs 93.2) not mean AUC (91.2 vs 93.0).",
+      "sourceQuote": "able to outperform PoseCNN + ICP[40] even without",
+      "sourceLocator": "§4.5, p.7",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true,
+      "note": "Inference correct. The note's quote drops the '[40]' citation marker; otherwise verbatim."
+    },
+    {
+      "id": "c064",
+      "claim": "§4.6: 'outperform 7% over the state-of-the-art depth refinement method ... another 8% improvement'; 86.2-79 = 7.2, 94.3-86.2 = 8.1.",
+      "sourceQuote": "step, our method can outperform 7% over the",
+      "sourceLocator": "§4.6, p.8",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true,
+      "note": "Arithmetic correct. 'depth refinement' comparison is to SSD-6D+ICP (79), the best ICP column; §4.6 says 'previous RGB methods with depth refinement(ICP)'."
+    },
+    {
+      "id": "c068",
+      "claim": "'approximately 200x faster'; 10.6/0.06 is about 177.",
+      "sourceQuote": "Our method is approximately 200x faster than",
+      "sourceLocator": "Table 3 caption, p.8",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true,
+      "note": "10.6/0.06 = 176.7. Correct; §4.5 also says 'two order of magnitude faster'."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c035",
+      "claim": "Large and extra-large clamp are the lowest rows of Table 1 for every variant (Ours (iterative): AUC 72.9 and 69.8; <2cm 79.2 and 76.3).",
+      "location": "# Failure regime",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "024 bowl 75.7 24.1 81.0 54.9 83.4 55.4 86.6 69.5 88.2 98.8",
+      "sourceLocator": "Table 1, p.6",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true,
+      "note": "The clamps are the two lowest AUC rows for every variant, but not the two lowest <2cm rows except for Ours (iterative): PointFusion <2cm wood block 18.2 is lowest; PoseCNN+ICP bowl 54.9 < large clamp 74.9; Ours (single) bowl 55.4, banana 62.0, drill 64.2 < large clamp 77.1; Ours (per-pixel) bowl 69.5 ties extra-large clamp. Quoted numbers (72.9, 69.8, 79.2, 76.3) are correct.",
+      "proposedFix": "Replace 'are the lowest rows of Table 1 for every variant' with 'are the two lowest AUC rows of Table 1 for every variant (on <2cm they are the two lowest only for Ours (iterative))'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/wang2019-densefusion.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c063",
+      "claim": "LineMOD (Table 2, ADD, % correct ...)",
+      "location": "# Results",
+      "verdict": "not-in-source",
+      "category": "definition",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": null,
+      "note": "The caption is 'Quantitative evaluation of 6D pose (ADD[13])'; the paper never states the ADD accuracy threshold behind the Table 2 numbers (unlike the YCB metrics, §4.2). '% correct' is the note's gloss, without a stated threshold.",
+      "proposedFix": "Replace 'LineMOD (Table 2, ADD, % correct;' with 'LineMOD (Table 2, ADD; the accuracy threshold behind these percentages is not stated in the paper;'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/wang2019-densefusion.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c086",
+      "claim": "Dataset: hinterstoisser2012-linemod (LineMOD, registered, no cache copy).",
+      "location": "# Connections",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "LineMOD Dataset. The LineMOD dataset Hinterstoisser",
+      "sourceLocator": "§4.1, p.6; refs [12], [13]",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true,
+      "note": "The paper cites the LineMOD dataset as [12] = Hinterstoisser et al., 'Multimodal templates for real-time detection of texture-less objects in heavily cluttered scenes', ICCV 2011 (not registered). The registered hinterstoisser2012-linemod (ACCV 2012, 'Model based training...') is its ref [13], cited for the ADD metric (§4.2, Table 2 caption). 'no cache copy' is correct.",
+      "proposedFix": "Replace 'Dataset: hinterstoisser2012-linemod (LineMOD, registered, no cache copy).' with 'Dataset: LineMOD, which this paper cites as Hinterstoisser et al. ICCV 2011 [12] (not registered); the registered hinterstoisser2012-linemod is its ref [13], cited for the ADD metric (no cache copy).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/wang2019-densefusion.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c087",
+      "claim": "All locators refer to arXiv 1901.04780v1 (15 Jan 2019; CVPR 2019 version, 11 pages including supplement).",
+      "location": "# Provenance",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": null,
+      "note": "The cache is arXiv v1 of 15 Jan 2019, 11 pages with supplement (correct). Nothing in the cache says it is the CVPR 2019 version; the index records CVPR 2019 as venue, but the arXiv v1 predates the camera-ready.",
+      "proposedFix": "Replace 'CVPR 2019 version, 11 pages including supplement' with 'published at CVPR 2019 per the index; the cache is the arXiv preprint, 11 pages including supplement'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/wang2019-densefusion.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c088",
+      "claim": "Pipeline, stages, components a)-d): §3.1, Fig. 2, Fig. 3 (p. 3-4).",
+      "location": "# Provenance",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "Figure 3. Iterative Pose Refinement.",
+      "sourceLocator": "Fig. 3, PDF p.5",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true,
+      "note": "§3.1 and Fig. 2 are on p.3, but Fig. 3 is on p.5.",
+      "proposedFix": "Replace '§3.1, Fig. 2, Fig. 3 (p. 3-4).' with '§3.1, Fig. 2 (p. 3), Fig. 3 (p. 5).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/wang2019-densefusion.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Grasping protocol excluded stacked objects: configurations where objects lie on top of each other were not allowed because the picking order was not optimised. The 73% figure holds only under this restriction.",
+      "location": "# Results, Robot grasping",
+      "sourceQuote": "on top of each other. The robot attempts 12 grasps on each",
+      "sourceLocator": "§4.7, p.9",
+      "sourceId": "wang2019-densefusion",
+      "proposedFix": "Add after 'including partial occlusion;': 'configurations with objects lying on top of each other were excluded (picking order not optimised);'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/wang2019-densefusion.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The paper's prose for the symmetric loss states the matching direction opposite to Eq. 2 (prose: each point of the estimated model to the closest ground-truth point; Eq. 2: min over predicted-pose points k for each ground-truth point j). A page author must know the note follows the equation.",
+      "location": "# Core idea, Loss (after Eq. 2)",
+      "sourceQuote": "tation and the closest point on the ground truth model. The",
+      "sourceLocator": "§3.5, p.5",
+      "sourceId": "wang2019-densefusion",
+      "proposedFix": "Add after Eq. 2: 'The surrounding prose states the reverse direction (each estimated-model point to the closest ground-truth point); the equation, followed here, takes the min over predicted-pose points for each ground-truth point.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/wang2019-densefusion.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 6 first pass; prose-only fixes then applied as dictated, not re-read"
+}

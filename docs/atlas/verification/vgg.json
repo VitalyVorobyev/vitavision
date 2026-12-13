@@ -1,9 +1,9 @@
 {
   "slug": "vgg",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
+  "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "dff2332c1aaea4ee236f58d1dd8d96454d7b380a510b634faa096229d907d5fb",
+  "pageHash": "1fcfc2bd07c76123456a41eb0d9b2874563ee94ba940453177499786b0190fab",
   "sources": [
     {
       "id": "simonyan2014-vgg",
@@ -641,5 +641,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "batch 5, after the relations decisions"
+  "runNote": "verdicts of 2026-12-12 re-recorded after a frontmatter-only edit on 2026-12-13 (feeds_into link to a wave 6 page added, judged by that page's verifier); body not re-read"
 }

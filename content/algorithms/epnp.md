@@ -8,6 +8,11 @@ author: "Vitaly Vorobyev"
 difficulty: advanced
 prerequisites: [pinhole-camera-model, pose-estimation, dlt-normalisation, ransac]
 failureModes: []
+relations:
+  - type: feeds_into
+    target: pvnet
+    confidence: medium
+    caution: "EPnP only initialises PVNet's PnP from the four lowest-trace keypoints; the final pose is LM on the Mahalanobis objective."
 sources:
   primary: lepetit2009-epnp
   references:

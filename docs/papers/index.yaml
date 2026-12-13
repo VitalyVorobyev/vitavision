@@ -2590,3 +2590,142 @@
   url: https://cs-courses.mines.edu/csci507/schedule/24/ArUco.pdf
   doi: "10.1016/j.patcog.2014.01.005"
   pdf: garrido-jurado2014-aruco.pdf
+
+- id: besl1992-icp
+  title: "A method for registration of 3-D shapes"
+  authors: ["P. J. Besl", "N. D. McKay"]
+  authorIds: [A5056369189, A5038182313]
+  year: 1992
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  url: https://graphics.stanford.edu/courses/cs164-09-spring/Handouts/paper_icp.pdf
+  doi: "10.1109/34.121791"
+  pdf: besl1992-icp.pdf
+
+- id: rusu2009-fpfh
+  title: "Fast Point Feature Histograms (FPFH) for 3D registration"
+  authors: ["R. B. Rusu", "N. Blodow", "M. Beetz"]
+  authorIds: [A5112225953, A5042048088, A5003274224]
+  year: 2009
+  venue: IEEE International Conference on Robotics and Automation (ICRA)
+  url: https://www.cvl.iis.u-tokyo.ac.jp/class2016/2016w/papers/6.3DdataProcessing/Rusu_FPFH_ICRA2009.pdf
+  doi: "10.1109/robot.2009.5152473"
+  pdf: rusu2009-fpfh.pdf
+
+- id: drost2010-ppf
+  title: "Model globally, match locally: Efficient and robust 3D object recognition"
+  authors: ["B. Drost", "M. Ulrich", "N. Navab", "S. Ilić"]
+  authorIds: [A5038473313, A5031522635, A5046896448, A5045382199]
+  year: 2010
+  venue: IEEE Conference on Computer Vision and Pattern Recognition (CVPR)
+  url: https://cvg.cit.tum.de/_media/teaching/ss2019/seminar_3dcv/material/drost2010cvpr.pdf
+  doi: "10.1109/cvpr.2010.5540108"
+  pdf: drost2010-ppf.pdf
+
+- id: hinterstoisser2012-linemod
+  title: "Model Based Training, Detection and Pose Estimation of Texture-Less 3D Objects in Heavily Cluttered Scenes"
+  authors: ["S. Hinterstoißer", "V. Lepetit", "S. Ilić", "S. Holzer", "G. R. Bradski", "K. Konolige", "N. Navab"]
+  authorIds: [A5033413547, A5070382607, A5045382199, A5035523929, A5020223882, A5046896448]
+  year: 2012
+  venue: Asian Conference on Computer Vision (ACCV)
+  url: https://doi.org/10.1007/978-3-642-37331-2_42
+  doi: "10.1007/978-3-642-37331-2_42"
+  pdf: hinterstoisser2012-linemod.pdf
+
+- id: hodan2018-bop
+  title: "BOP: Benchmark for 6D Object Pose Estimation"
+  authors: ["T. Hodaň", "F. Michel", "E. Brachmann", "W. Kehl", "A. G. Buch", "D. Kraft", "B. Drost", "J. Vidal", "S. Ihrke", "X. Zabulis", "C. Şahin", "F. Manhardt", "F. Tombari", "T. Kim", "J. Matas", "C. Rother"]
+  authorIds: [A5021750947, A5013569934, A5056030247, A5000146074, A5051922438, A5024921282, A5038473313, A5054177644, A5055194378, A5089987396, A5065550618, A5006401089, A5041092666, A5100653784, A5007656938, A5034290170]
+  year: 2018
+  venue: European Conference on Computer Vision (ECCV)
+  url: https://arxiv.org/pdf/1808.08319
+  arxiv: "1808.08319"
+  doi: "10.48550/arxiv.1808.08319"
+  pdf: hodan2018-bop.pdf
+
+- id: xiang2018-posecnn
+  title: "PoseCNN: A Convolutional Neural Network for 6D Object Pose Estimation in Cluttered Scenes"
+  authors: ["Y. Xiang", "T. Schmidt", "V. Narayanan", "D. Fox"]
+  authorIds: [A5101426810, A5027342435, A5055659576, A5108257764]
+  year: 2018
+  venue: "Robotics: Science and Systems (RSS)"
+  url: https://arxiv.org/pdf/1711.00199
+  arxiv: "1711.00199"
+  doi: "10.15607/rss.2018.xiv.019"
+  pdf: xiang2018-posecnn.pdf
+
+- id: tremblay2018-dope
+  title: "Deep Object Pose Estimation for Semantic Robotic Grasping of Household Objects"
+  authors: ["J. Tremblay", "T. To", "B. Sundaralingam", "Y. Xiang", "D. Fox", "S. T. Birchfield"]
+  authorIds: [A5052530128, A5026501534, A5053446613, A5101426810, A5108257764, A5040617006]
+  year: 2018
+  venue: Conference on Robot Learning (CoRL)
+  url: https://arxiv.org/pdf/1809.10790
+  arxiv: "1809.10790"
+  doi: "10.48550/arxiv.1809.10790"
+  pdf: tremblay2018-dope.pdf
+
+- id: peng2019-pvnet
+  title: "PVNet: Pixel-Wise Voting Network for 6DoF Pose Estimation"
+  authors: ["S. Peng", "Y. Liu", "Q. Huang", "X. Zhou", "H. Bao"]
+  authorIds: [A5073087748, A5034194344, A5056540212, A5101814482, A5059021869]
+  year: 2019
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  url: https://arxiv.org/pdf/1812.11788
+  arxiv: "1812.11788"
+  doi: "10.1109/cvpr.2019.00469"
+  pdf: peng2019-pvnet.pdf
+
+- id: wang2019-densefusion
+  title: "DenseFusion: 6D Object Pose Estimation by Iterative Dense Fusion"
+  authors: ["C. Wang", "D. Xu", "Y. Zhu", "R. Martín-Martín", "C. Lu", "L. Fei-Fei", "S. Savarese"]
+  authorIds: [A5100337522, A5028834865, A5030826237, A5065655761, A5010726528, A5100450462, A5042646536]
+  year: 2019
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  url: https://arxiv.org/pdf/1901.04780
+  arxiv: "1901.04780"
+  doi: "10.1109/cvpr.2019.00346"
+  pdf: wang2019-densefusion.pdf
+
+- id: wang2019-nocs
+  title: "Normalized Object Coordinate Space for Category-Level 6D Object Pose and Size Estimation"
+  authors: ["H. Wang", "S. Sridhar", "J. Huang", "J. Valentin", "S. Song", "L. J. Guibas"]
+  authorIds: [A5075606222, A5014973945, A5101529571, A5106282912, A5004644695, A5111954013]
+  year: 2019
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  url: https://arxiv.org/pdf/1901.02970
+  arxiv: "1901.02970"
+  doi: "10.1109/cvpr.2019.00275"
+  pdf: wang2019-nocs.pdf
+
+- id: labbe2020-cosypose
+  title: "CosyPose: Consistent Multi-view Multi-object 6D Pose Estimation"
+  authors: ["Y. Labbé", "J. Carpentier", "M. Aubry", "J. Šivic"]
+  authorIds: [A5019358264, A5059986205, A5061634216, A5025398783]
+  year: 2020
+  venue: European Conference on Computer Vision (ECCV)
+  url: https://arxiv.org/pdf/2008.08465
+  arxiv: "2008.08465"
+  doi: "10.1007/978-3-030-58520-4_34"
+  pdf: labbe2020-cosypose.pdf
+
+- id: labbe2022-megapose
+  title: "MegaPose: 6D Pose Estimation of Novel Objects via Render & Compare"
+  authors: ["Y. Labbé", "L. Manuelli", "A. Mousavian", "S. Tyree", "S. T. Birchfield", "J. Tremblay", "J. Carpentier", "M. Aubry", "D. Fox", "J. Šivic"]
+  authorIds: [A5019358264, A5018953170, A5021728625, A5073763227, A5040617006, A5052530128, A5059986205, A5061634216, A5108257764, A5025398783]
+  year: 2023
+  venue: Conference on Robot Learning (CoRL)
+  url: https://arxiv.org/pdf/2212.06870
+  arxiv: "2212.06870"
+  doi: "10.48550/arxiv.2212.06870"
+  pdf: labbe2022-megapose.pdf
+
+- id: wen2024-foundationpose
+  title: "FoundationPose: Unified 6D Pose Estimation and Tracking of Novel Objects"
+  authors: ["B. Wen", "W. Yang", "J. Kautz", "S. T. Birchfield"]
+  authorIds: [A5003458289, A5057246165, A5056503617, A5040617006]
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  url: https://arxiv.org/pdf/2312.08344
+  arxiv: "2312.08344"
+  doi: "10.1109/cvpr52733.2024.01692"
+  pdf: wen2024-foundationpose.pdf

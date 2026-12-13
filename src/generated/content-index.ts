@@ -660,6 +660,14 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         "ransac"
       ],
       "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "pvnet",
+          "confidence": "medium",
+          "caution": "EPnP only initialises PVNet's PnP from the four lowest-trace keypoints; the final pose is LM on the Mahalanobis objective."
+        }
+      ],
       "tags": [
         "pose-estimation"
       ],
@@ -855,6 +863,34 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-05-03",
       "year": 1981
+    }
+  },
+  {
+    "slug": "fpfh-sac-ia",
+    "frontmatter": {
+      "title": "FPFH and SAC-IA: Fast Point Feature Histograms for 3D Registration",
+      "summary": "Coarse rigid alignment of two overlapping 3D point clouds: describe each point by a histogram of three Darboux-frame angles over its neighbourhood, computed in O(nk) through a simplified, re-weighted form (FPFH), then search for the rigid transform by sample consensus over descriptor-similar correspondences (SAC-IA), scored with a Huber penalty.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 9,
+      "access": "public",
+      "prerequisites": [
+        "feature-descriptors",
+        "ransac"
+      ],
+      "failureModes": [],
+      "tags": [
+        "local-descriptors",
+        "robust-estimation",
+        "classical"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "rusu2009-fpfh",
+        "notes": "Rusu, Blodow, Beetz, ICRA 2009. Darboux-frame angles (alpha, phi, theta), Eq. 1 (§II-A);\nPFH 5x5x5 = 125 bins, O(n k^2) (§III, §III-A); SPFH + weighted neighbours, Eq. 4,\nO(n k), reach up to 2r (§III-A); persistence analysis Eq. 2 (§II-B, §III-B);\nSAC-IA three steps and Huber penalty Eq. 5, Levenberg-Marquardt refinement (§IV);\nTable I timings on the Ljubljana outdoor pair (§V). FPFH length 15 inferred from the Fig. 7 axis.\n"
+      },
+      "date": "2026-12-13",
+      "year": 2009
     }
   },
   {
@@ -1548,6 +1584,31 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     }
   },
   {
+    "slug": "icp-registration",
+    "frontmatter": {
+      "title": "Iterative Closest Point (ICP) Registration",
+      "summary": "Register a 3-D data shape to a model shape by alternating closest-point matching with a closed-form least-squares rigid motion (unit-quaternion eigenproblem), with a monotone-convergence guarantee to a local minimum, a line-search acceleration, and global matching by multiple initial rotations.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 16,
+      "access": "public",
+      "prerequisites": [],
+      "failureModes": [],
+      "tags": [
+        "classical",
+        "optimization",
+        "linear-algebra"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "besl1992-icp",
+        "notes": "Besl and McKay, IEEE TPAMI 14(2), 1992. Closest-point operator per\nrepresentation (eqs. 1-20); quaternion registration via the 4x4\nmatrix Q(Sigma_px) (eqs. 21-27); ICP loop and termination d_k - d_{k+1}\n< tau (eqs. 28-30); convergence theorem (eqs. 31-35); accelerated ICP\nwith angle test delta-theta = 10 degrees and line/parabola extrapolation\n(eqs. 36-41); initial-state sets and occlusion factor 1/sqrt(2)\n(eqs. 42-47); experiments in Sec. VI (Table I).\n"
+      },
+      "date": "2026-12-13",
+      "year": 1992
+    }
+  },
+  {
     "slug": "klt-tracker",
     "frontmatter": {
       "title": "Kanade-Lucas-Tomasi Feature Tracker",
@@ -2133,6 +2194,31 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-12-13",
       "year": 2011
+    }
+  },
+  {
+    "slug": "point-pair-feature-matching",
+    "frontmatter": {
+      "title": "Point Pair Feature Matching",
+      "summary": "Recover the rigid pose of a known free-form 3D model in a point cloud without a pose prior: store a four-component feature of every model point pair in a hash table, then let scene point pairs vote for a model reference point and a rotation angle about its normal.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 7,
+      "access": "public",
+      "prerequisites": [],
+      "failureModes": [],
+      "tags": [
+        "classical",
+        "voting",
+        "pose-estimation"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "drost2010-ppf",
+        "notes": "Drost, Ulrich, Navab, Ilic, CVPR 2010. Feature Eq. 1 (§3.1); quantisation and hash table (§3.2);\nlocal coordinates (m_r, alpha), Eq. 2, accumulator and Eq. 3 (§3.3); pose clustering (§3.4);\nparameters and hardware (§4); synthetic experiments, Eqs. 4-5 (§4.1); Mian dataset (§4.2).\nThe paper states no asymptotic complexity.\n"
+      },
+      "date": "2026-12-13",
+      "year": 2010
     }
   },
   {
@@ -3830,6 +3916,47 @@ export const modelPages: ModelIndexEntry[] = [
     }
   },
   {
+    "slug": "densefusion",
+    "frontmatter": {
+      "title": "DenseFusion",
+      "summary": "RGB-D 6D pose estimator for known objects: per-pixel colour and point-cloud embeddings are fused with a global feature, each fused pixel regresses a pose and a confidence, and a learned residual network refines the highest-confidence pose without ICP.",
+      "author": "Vitaly Vorobyev",
+      "draft": false,
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 10,
+      "access": "public",
+      "prerequisites": [
+        "pose-estimation"
+      ],
+      "failureModes": [],
+      "tags": [
+        "deep-learning",
+        "pose-estimation"
+      ],
+      "domain": "geometry",
+      "arch_family": "hybrid",
+      "sources": {
+        "primary": "wang2019-densefusion",
+        "references": [
+          "xiang2018-posecnn",
+          "besl1992-icp"
+        ],
+        "notes": "Pipeline: §3.1, Fig. 2 (p. 3); Fig. 3 (p. 5). Losses: Eq. 1, Eq. 2, Eq. 3 (§3.5), w = 0.01 (§4.3).\nRefinement composition Eq. 4 (§3.6); 2 iterations in all experiments (§4.3).\nEmbeddings 128-d, ResNet-18 + 4 up-sampling layers, 4 FC refinement layers (§4.3).\nResults: Table 1 (YCB-Video, p. 6), Table 2 (LineMOD, p. 8), Table 3 (runtime, p. 8); grasping §4.7.\nCache is the arXiv preprint (v1, 11 pages with supplement).\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/j96w/DenseFusion",
+          "commit": "f7af2d99a38890183fe1c97d84f6bf1488a175f5",
+          "framework": "pytorch",
+          "license": "MIT"
+        }
+      ],
+      "date": "2026-12-13",
+      "year": 2019
+    }
+  },
+  {
     "slug": "depth-anything",
     "frontmatter": {
       "title": "Depth Anything",
@@ -4573,6 +4700,12 @@ export const modelPages: ModelIndexEntry[] = [
       "prerequisites": [],
       "failureModes": [],
       "relations": [
+        {
+          "type": "feeds_into",
+          "target": "posecnn",
+          "confidence": "medium",
+          "caution": "PoseCNN's labelling branch is inspired by FCN and its centre-regression branch reuses that design; Hough voting and the rotation branch are its own."
+        },
         {
           "type": "extended_by",
           "target": "unet-segmentation",
@@ -5804,6 +5937,111 @@ export const modelPages: ModelIndexEntry[] = [
     }
   },
   {
+    "slug": "posecnn",
+    "frontmatter": {
+      "title": "PoseCNN",
+      "summary": "Single-image 6D object pose network that decouples translation from rotation: a Hough voting layer on per-pixel centre directions and depths gives the 2D centre and Tz, and a quaternion branch trained with ShapeMatch-Loss handles symmetric objects; 53.7 / 75.9 ADD / ADD-S AUC on YCB-Video from colour alone.",
+      "author": "Vitaly Vorobyev",
+      "draft": false,
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 14,
+      "access": "public",
+      "prerequisites": [
+        "pose-estimation",
+        "pinhole-camera-model"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "densefusion",
+          "confidence": "medium",
+          "caution": "PoseCNN estimates pose from colour alone and uses depth only for ICP refinement; DenseFusion requires RGB-D input."
+        },
+        {
+          "type": "compared_with",
+          "target": "pvnet",
+          "confidence": "medium",
+          "caution": "PVNet's PoseCNN figures on YCB-Video are taken from Oberweger et al., not from the PoseCNN paper's own tables."
+        }
+      ],
+      "tags": [
+        "deep-learning",
+        "pose-estimation",
+        "voting",
+        "dense-prediction"
+      ],
+      "domain": "geometry",
+      "arch_family": "cnn",
+      "sources": {
+        "primary": "xiang2018-posecnn",
+        "references": [
+          "wang2019-densefusion",
+          "peng2019-pvnet"
+        ],
+        "notes": "Eq. 1 pinhole projection of T; Eq. 2 per-pixel target (unit direction to the centre, Tz) (§III-C).\nEq. 3 PLoss and Eq. 4 SLoss, each with 1/(2m) (§III-D). Eq. 5 ADD and Eq. 6 ADD-S, each with 1/m (§V-B).\nYCB-Video statistics: Table I, §IV-B, §V-A. Table II (YCB-Video AUC, ADD / ADD-S) p. 7; Table III (OccludedLINEMOD) p. 8.\nColour-only comparison with Tekin et al. [29]: Fig. 8(b), §V-G.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/yuxng/PoseCNN",
+          "commit": "9f3dd7b7bce21dcafc05e8f18ccc90da3caabd04",
+          "framework": "tensorflow",
+          "license": "MIT"
+        }
+      ],
+      "date": "2026-12-13",
+      "year": 2018
+    }
+  },
+  {
+    "slug": "pvnet",
+    "frontmatter": {
+      "title": "PVNet",
+      "summary": "Single-RGB-image 6DoF pose network for known rigid objects: a fully convolutional net predicts per-pixel unit vectors to object keypoints, weighted voting yields a mean and covariance per keypoint, and an uncertainty-driven PnP recovers the pose.",
+      "author": "Vitaly Vorobyev",
+      "draft": false,
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 11,
+      "access": "public",
+      "prerequisites": [
+        "pose-estimation",
+        "ransac",
+        "pinhole-camera-model"
+      ],
+      "failureModes": [],
+      "tags": [
+        "deep-learning",
+        "pose-estimation",
+        "voting",
+        "dense-prediction"
+      ],
+      "domain": "geometry",
+      "arch_family": "cnn",
+      "sources": {
+        "primary": "peng2019-pvnet",
+        "references": [
+          "fischler1981-ransac",
+          "lepetit2009-epnp",
+          "he2016-resnet",
+          "xiang2018-posecnn"
+        ],
+        "notes": "Eq. 1 (unit vector), Eq. 2 (voting score, theta = 0.99), Eqs. 3-4 (weighted mean and covariance), FPS keypoints: Section 3.1.\nEq. 5 (Mahalanobis objective), EPnP initialisation, Levenberg-Marquardt: Section 3.2. Architecture, Eq. 6, data, schedule: Sections 4, 4.1.\nMetrics: Section 5.2. Results: Tables 1-7 (Sections 5.3, 5.4); runtime: Section 5.5.\nCache is the arXiv v1 preprint (1812.11788v1); the page follows the preprint.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/zju3dv/pvnet",
+          "commit": "e5c74f73c31f2b3f50bb10f02292a4dcb01e649a",
+          "framework": "pytorch",
+          "license": "Apache-2.0"
+        }
+      ],
+      "date": "2026-12-13",
+      "year": 2019
+    }
+  },
+  {
     "slug": "raft",
     "frontmatter": {
       "title": "RAFT",
@@ -5914,6 +6152,12 @@ export const modelPages: ModelIndexEntry[] = [
           "target": "detr",
           "confidence": "high",
           "caution": "DETR's CNN backbone is an ImageNet-pretrained ResNet-50/101 feeding the transformer encoder (DETR §3.2, §4)."
+        },
+        {
+          "type": "feeds_into",
+          "target": "pvnet",
+          "confidence": "medium",
+          "caution": "PVNet's encoder is a pretrained ResNet-18 kept at stride 8 with dilated convolutions, named in its implementation details (PVNet §4)."
         }
       ],
       "tags": [
@@ -6634,6 +6878,12 @@ export const modelPages: ModelIndexEntry[] = [
       ],
       "failureModes": [],
       "relations": [
+        {
+          "type": "feeds_into",
+          "target": "posecnn",
+          "confidence": "medium",
+          "caution": "PoseCNN's first stage and the first two FC layers of its rotation branch are VGG16's, initialised from ImageNet weights."
+        },
         {
           "type": "feeds_into",
           "target": "fcn-semantic-segmentation",

@@ -1,0 +1,889 @@
+{
+  "slug": "hodan2018-bop",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "8d0dba9ba944fe881f3c8b60aec83806a8423e2fd3899a3e6cc1ee520442028d",
+  "sources": [
+    {
+      "id": "hodan2018-bop",
+      "cacheFile": "docs/papers/.cache/hodan2018-bop.txt",
+      "cacheHash": "f3861e9e29f1e3d61b70f97aa0318120eada436b3315f2c710cf37b19afaa24e",
+      "reason": "source_version_mismatch: Cache is arXiv 1808.08319v1 (24 Aug 2018); the index cites the ECCV 2018 proceedings. The arXiv v1 is the camera-ready-era preprint; claims were judged against the arXiv text. No differences known, but the proceedings PDF was not compared."
+    },
+    {
+      "id": "hodan2018-bop",
+      "cacheFile": "docs/papers/.cache/hodan2018-bop.html",
+      "cacheHash": "67f9ebae1cf494e71359f2e087c472529e237d30dd3bb9452f4237ac888742f1",
+      "reason": "source_version_mismatch: Cache is arXiv 1808.08319v1 (24 Aug 2018); the index cites the ECCV 2018 proceedings. The arXiv v1 is the camera-ready-era preprint; claims were judged against the arXiv text. No differences known, but the proceedings PDF was not compared."
+    },
+    {
+      "id": "hodan2018-bop",
+      "cacheFile": "docs/papers/.cache/hodan2018-bop.pdf",
+      "cacheHash": "172781ddcbabfdf1716d080d1878fbdc7a7ab602b184c2941cfe316397726b2c",
+      "reason": "source_version_mismatch: Cache is arXiv 1808.08319v1 (24 Aug 2018); the index cites the ECCV 2018 proceedings. The arXiv v1 is the camera-ready-era preprint; claims were judged against the arXiv text. No differences known, but the proceedings PDF was not compared."
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 88,
+    "derived": 7,
+    "mismatch": 1,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "A benchmark (not a method) for 6D pose estimation of a rigid object from a single RGB-D image; training data is a texture-mapped 3D model or images in known 6D poses",
+      "sourceQuote": "object from a single RGB-D input image. The training data consists of",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Four parts: eight datasets in a unified format, an evaluation methodology with a pose-error function, an evaluation of 15 methods, and an online evaluation system",
+      "sourceQuote": "The benchmark comprises of: i) eight datasets in a unified format",
+      "sourceLocator": "Abstract; §1 contributions 1-4",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Task is the simplest variant of the 6D localization task of [17]: one instance of one object per test target; the abbreviation SiSo does not appear in the paper text",
+      "sourceQuote": "variant of the 6D localization task [17] and a common denominator of its other",
+      "sourceLocator": "§2.1, p.4",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Training: T = {T_o}, o = 1..n; T_o may be a 3D mesh model or a set of RGB-D images in known 6D poses",
+      "sourceQuote": "have different forms, e.g. a 3D mesh model of the object or a set of RGB-D",
+      "sourceLocator": "§2.1, p.3",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Test target is a pair (I, o), I showing at least one instance of o; goal is the 6D pose of one of the visible instances",
+      "sourceQuote": "method is provided with a test target defined by a pair (I, o), where I is an",
+      "sourceLocator": "§2.1, p.3",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Several instances: pose of an arbitrary instance may be reported; each annotated model defines a separate test target (three models in two instances each give three test targets)",
+      "sourceQuote": "model may define a different test target. For example, if a test image shows three",
+      "sourceLocator": "§2.1, p.3",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "P = [R, t; 0, 1] maps homogeneous model point x_m to x_c = P x_m; a 3D model is a set of vertices in R^3 plus polygons",
+      "sourceQuote": "transforms a 3D homogeneous point xm in the model",
+      "sourceLocator": "§2.2, p.4",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Motivation: industry-relevant bin-picking where a robot needs to grasp a single arbitrary instance of the required object",
+      "sourceQuote": "This task reflects the industry-relevant bin-picking scenario where a robot",
+      "sourceLocator": "§2.1, p.4",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "The task is the core of 6D detection, where no prior information about object presence is given",
+      "sourceQuote": "the 6D detection task, where no prior information about the object presence in",
+      "sourceLocator": "§2.1, p.4",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Test input: one RGB-D image from Kinect v1 or Primesense Carmine 1.09, approximately VGA, plus the object identifier",
+      "sourceQuote": "Kinect v1 or Primesense Carmine 1.09. The test images originate from indoor",
+      "sourceLocator": "§3.1, p.7; 'All images are of approximately VGA resolution' §3.1 p.6; Fig. 1 caption",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Benchmark focused on models-only training; all datasets contain synthesized training images; methods may synthesize more but none did; only T-LESS and TUD-L include real training images of isolated objects",
+      "sourceQuote": "option was not utilized for the evaluation in this paper. Only T-LESS and TUD-L",
+      "sourceLocator": "§3.1, p.6",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "A distance map stores at p the distance from the camera centre to the 3D point projecting to p; it follows from the depth map storing Z",
+      "sourceQuote": "A distance map stores at a pixel p the distance from the camera center to a 3D point",
+      "sourceLocator": "§2.2 footnote 1, p.4",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Eq. 1: e_VSD(S^, S-bar, S_I, V^, V-bar, tau) = avg over p in V^ ∪ V-bar of {0 if p in V^ ∩ V-bar and |S^(p) - S-bar(p)| < tau; 1 otherwise}",
+      "sourceQuote": "where the model M is visible in the image I (Fig. 2). Given a misalignment",
+      "sourceLocator": "§2.2 Eq. 1, p.4 (checked on the 400-dpi PDF image)",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Visibility masks are calculated as in [17], with the occlusion tolerance delta set to 15 mm",
+      "sourceQuote": "in [17], with the occlusion tolerance δ set to 15 mm. Only the ground truth poses",
+      "sourceLocator": "§5.1 Pose Error, p.11",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Only ground-truth poses in which the object is visible from at least 10% were evaluated",
+      "sourceQuote": "in which the object is visible from at least 10% were considered in the evaluation.",
+      "sourceLocator": "§5.1, p.11",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "In [17] the pixel-wise cost linearly increases to 1 as the distance difference increases to tau; the new binary definition is easier to interpret and does not penalize small differences from sensor or GT imprecision",
+      "sourceQuote": "is easier to interpret and does not penalize small distance differences that may",
+      "sourceLocator": "§2.2, p.4",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "e_VSD does not consider color information, like the commonly used functions",
+      "sourceQuote": "pose-error functions, eVSD does not consider color information.",
+      "sourceLocator": "§2.2, p.4",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Pose ambiguity arises from multiple fits of the visible part of the surface to the entire surface; visible part set by self-occlusion and occlusion; fits induced by global or partial symmetries",
+      "sourceQuote": "multiple fits of the visible part of the object surface to the entire object surface.",
+      "sourceLocator": "§2.2 Properties of e_VSD, p.4",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "e_VSD is calculated only over the visible part, so indistinguishable poses are treated as equivalent; not provided by commonly used functions including e_ADD and e_ADI",
+      "sourceQuote": "and thus the indistinguishable poses are treated as equivalent. This is a desirable",
+      "sourceLocator": "§2.2, p.4",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Correct if e_VSD < theta; with multiple instances, compared with the GT instance minimising the error",
+      "sourceQuote": "ground-truth instance that minimizes the error. The choice of the misalignment",
+      "sourceLocator": "§2.2 Criterion of Correctness, p.5",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "For robotic manipulation tau = 20 mm, theta = 0.3, the default setting in Sec. 5",
+      "sourceQuote": "θ need to be low, e.g. τ = 20 mm, θ = 0.3, which is the default setting in the",
+      "sourceLocator": "§2.2, p.5",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "For AR, Z alignment matters less than X and Y, so tau can be relaxed but theta must stay low",
+      "sourceQuote": "The tolerance τ can be therefore relaxed, but θ needs to stay low.",
+      "sourceLocator": "§2.2, p.5",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "e_ADD: average distance from vertices at GT pose to the same vertex at estimated pose if no indistinguishable views; else to the closest vertex (e_ADI)",
+      "sourceQuote": "of the same vertex if the object has no indistinguishable views (eADD ), otherwise",
+      "sourceLocator": "§2.2 Comparison to Hinterstoisser et al., p.6",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Correct if e <= theta_AD = 0.1 d, e being e_ADD or e_ADI",
+      "sourceQuote": "correct if e ≤ θAD = 0.1d, where e is eADD or eADI , and d is the object diameter,",
+      "sourceLocator": "§2.2, p.6",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "d the object diameter, 'the largest distance between any pair of model vertices'",
+      "sourceQuote": "i.e. the largest distance between any pair of model vertices.",
+      "sourceLocator": "§2.2, p.6",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "e_ADI 'can be un-intuitively low because of many-to-one vertex' 'matching' 'established by the search for the closest vertex'",
+      "sourceQuote": "Error eADI can be un-intuitively low because of many-to-one vertex",
+      "sourceLocator": "§2.2, p.6",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Fig. 3: 16 estimates a-p sorted by e_VSD at tau = 20 mm, annotated e_ADI/theta_AD in mm; (f)-(n) satisfy the Hinterstoisser criterion but not e_VSD; (a)-(e) correct and (o)-(p) wrong by both",
+      "sourceQuote": "indistinguishable views. Overall, (f)-(n) yield low eADI scores and satisfy the",
+      "sourceLocator": "§2.2 and Fig. 3, pp.5-6",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Recall = fraction of test targets with a correct pose; per dataset and per object; overall score = average of per-dataset recalls so larger datasets do not dominate",
+      "sourceQuote": "by the average of per-dataset recall scores. We thus treat each dataset as a",
+      "sourceLocator": "§5.1 Performance Score, p.11",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Methods evaluated by their original authors; parameters fixed per method for all objects and datasets",
+      "sourceQuote": "Fixed Parameters. The parameters of each method were fixed for all objects",
+      "sourceLocator": "§5 intro and §5.1, p.11",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "The test-pose distribution was the only dataset-specific information used, fixing the viewpoint range of rendered training images",
+      "sourceQuote": "and datasets. The distribution of object poses in the test scenes was the only",
+      "sourceLocator": "§5.1, p.11",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Of 62K test images, 7K were sub-sampled, reducing test targets from 110K to 17K",
+      "sourceQuote": "methods. From the total of 62K test images, we sub-sampled 7K, reducing the",
+      "sourceLocator": "§5.1 Subsets, p.12",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "TYO-L not used for the evaluation in this paper but part of the online evaluation",
+      "sourceQuote": "of the selected test images are on the project website. TYO-L was not used for",
+      "sourceLocator": "§5.1, p.12",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Synthetic training images rendered from viewpoints on a sphere (as in [14]) with radius = distance of the closest object instance in the test scenes",
+      "sourceQuote": "in [14], with the sphere radius set to the distance of the closest object instance",
+      "sourceLocator": "§3.1, p.6",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Fixed lighting, black background",
+      "sourceQuote": "in the test scenes. The objects were rendered with fixed lighting conditions and",
+      "sourceLocator": "§3.1, p.6",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Test images real structured-light RGB-D from indoor scenes, poses annotated manually; LM, IC-MI and RU-APC annotate only one object per image, the others all modelled objects",
+      "sourceQuote": "were annotated manually. While LM, IC-MI and RU-APC provide annotation for",
+      "sourceLocator": "§3.1, p.7",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "3D models created with KinectFusion-like systems",
+      "sourceQuote": "models were created using KinectFusion-like systems for 3D surface",
+      "sourceLocator": "§3.1, p.6",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Contribution 1: 89 objects, 277K training RGB-D images, 62K test RGB-D images",
+      "sourceQuote": "shapes and reflectance properties, ii) 277K training RGB-D images showing",
+      "sourceLocator": "§1 contribution 1, p.2",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Table 1 (all 9 rows x 8 numeric columns incl. Total 89 / 7450 / 62155 / 16951 / 110793)",
+      "sourceQuote": "T-LESS [16] 30 1296 2562 2000 10080 9819 49805",
+      "sourceLocator": "Table 1, p.7 (checked cell by cell on the 450-dpi PDF image)",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "LM: 'the most commonly used' dataset; 15 texture-less household objects; one annotated instance per test set, significant clutter, mild occlusion; LM-O annotates all other instances in one test set",
+      "sourceQuote": "LM/LM-O [14,1]. LM (a.k.a. Linemod) has been the most commonly used",
+      "sourceLocator": "§3.2, p.7",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "IC-MI two texture-less and four textured objects; IC-BIN two IC-MI objects in bin-picking with heavy occlusion; low-quality GT images removed, IC-BIN annotations refined",
+      "sourceQuote": "appear in multiple locations with heavy occlusion in a bin-picking scenario. We",
+      "sourceLocator": "§3.2, p.7",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "T-LESS: 30 industry-relevant objects, symmetries and similarities; only Primesense images and automatically reconstructed models used",
+      "sourceQuote": "models. For our evaluation, we only used RGB-D images from the Primesense",
+      "sourceLocator": "§3.2, p.7",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "RU-APC: 14 textured APC 2015 products, LED strips for constant lighting; ten objects omitted, one of four same-viewpoint images kept",
+      "sourceQuote": "to ensure constant lighting. From the original dataset, we omitted ten objects",
+      "sourceLocator": "§3.2, p.8",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "TUD-L: three moving objects under eight lighting conditions; GT by manual alignment on the first frame propagated with ICP",
+      "sourceQuote": "contains training and test image sequences that show three moving objects under",
+      "sourceLocator": "§3.2, p.8",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "TYO-L: 21 objects, four table cloths, five lighting conditions; rough poses from manual correspondences refined by ICP; images labelled by lighting condition",
+      "sourceQuote": "table cloths and five different lighting conditions. To obtain the ground truth",
+      "sourceLocator": "§3.2, p.8",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Hinterstoisser LM set has constant lighting and easy-to-distinguish, unoccluded objects around the image centre",
+      "sourceQuote": "has several limitations: the lighting conditions are constant and the objects are",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Varying lighting 'is an aspect not covered by the existing datasets'",
+      "sourceQuote": "lighting conditions, which is an aspect not covered by the existing datasets.",
+      "sourceLocator": "§1.1, p.3",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Brachmann-14: offset 20 px, 1000 features/node, 1.5M patches/object, 3 trees, pool 210, 25 refined; real training images for TUD-L and T-LESS",
+      "sourceQuote": "set as follows: maximum feature offset: 20 px, features per tree node: 1000,",
+      "sourceLocator": "§4.1, p.8",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Brachmann-16: auto-context and identity hypotheses disabled; mean-shift multi-modal leaf distributions; 3D model not used for fitting; offset 10 px, 100 features/node, 3 trees, 256 hypotheses, 10K pixels per RANSAC iteration, inlier threshold 1 cm",
+      "sourceQuote": "256, pixels drawn in each RANSAC iteration: 10K, inlier threshold: 1 cm.",
+      "sourceLocator": "§4.1, pp.8-9",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Tejani-14: no iterative segmentation/refinement or ICP in the evaluated baseline; 10 trees, depth 25, 20 features per channel, patch 1/2 image, 360 rendered images per forest",
+      "sourceQuote": "number of trees: 10, maximum depth of each tree: 25, number of features in both",
+      "sourceLocator": "§4.1, p.9",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Kehl-16: patch 32x32 px, step 6 px, k = 3, t = 2, 8 modes; real training images for T-LESS",
+      "sourceQuote": "k-nearest neighbors: 3, threshold t: 2, number of extracted modes from the pose",
+      "sourceLocator": "§4.1, p.9",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Hodan-15: cascade, objectness filter, hashing-based voting, Linemod-style verification, PSO refinement; 10 degree in-plane step, 11-23K templates per object",
+      "sourceQuote": "are refined by particle swarm optimization (PSO). The templates were",
+      "sourceLocator": "§4.2, pp.9-10",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Hodan-15-nr omits the refinement; Tab. 2 labels it 'Hodan-15-nopso', the text and Tab. 3 'Hodan-15-nr'",
+      "sourceQuote": "6. Hodan-15-nopso 69.83 34.39 84.67 76.00 62.70 32.39 27.83 55.40 12.3",
+      "sourceLocator": "Table 2 row 6, p.13 (PDF image); §4.2 p.10; Table 3; Fig. 4 legend p.14",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Drost-10: HALCON 13.0.2 find surface model; sampling 3% of diameter, 10% reference points, mls normals, points beyond 2 m discarded; no colour",
+      "sourceQuote": "13.0.2 [12]. The sampling distances for model and scene were set to 3% of the",
+      "sourceLocator": "§4.3, p.10",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Drost-10-edge: 3D edges, contour alignment, multi-modal refinement; same software with train 3d edges activated",
+      "sourceQuote": "the scene and favors poses in which the model contours are aligned with the",
+      "sourceLocator": "§4.3, p.10",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Vidal-18: normal-orientation clustering, 'Inspired by improvements of [15]', 500 candidates sorted, best 200 refined by projective ICP, final 10 checked; sampling 5% of diameter, 20% reference points",
+      "sourceQuote": "500 pose candidates are sorted by a surface fitting score and the 200 best",
+      "sourceLocator": "§4.3, p.10",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Buch-16: RANSAC on triples, consensus scoring, ICP; cubic complexity; 10000 iterations allowing only limited search; 153d SI, 352d SHOT, 30d ECSAD, 1536d PPFH; no colour",
+      "sourceQuote": "was set to 10000, allowing only for a limited search in cluttered scenes.",
+      "sourceLocator": "§4.4, p.11",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Buch-17: 1-DoF rotational subgroup votes, linear complexity, KDE, ICP; 60 angle tessellations, bandwidths 10 mm / 22.5 degrees",
+      "sourceQuote": "tessellations were used for casting rotational votes, and the translation/rotation",
+      "sourceLocator": "§4.4, p.11",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Table 2: recall (%) at tau = 20 mm, theta = 0.3 for 15 rows x (7 datasets + average) plus time (s)",
+      "sourceQuote": "1. Vidal-18 87.83 59.31 95.33 96.50 66.51 36.52 80.17 74.60 4.7",
+      "sourceLocator": "Table 2, p.13 (450-dpi PDF image)",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Buch-16-si and Buch-16-shot 'are inferior to the other variants of this method and not presented'; TYO-L not in the table",
+      "sourceQuote": "based on 3D local features, with 54.0%. Scores of Buch-16-si and Buch-16-shot",
+      "sourceLocator": "§5.2, p.12",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Table 3: per-object recall (%) at tau = 20 mm, theta = 0.3; object-id headers LM 1-15, LM-O 1,5,6,8,9,10,11,12, TUD-L 1-3, IC-MI 1-6, IC-BIN 2,4, T-LESS 1-30, RU-APC 1-14; all values in the three bands",
+      "sourceQuote": "Table 3. Recall scores (%) per object for τ = 20 mm and θ = 0.3.",
+      "sourceLocator": "Table 3, p.13",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "'Ranking of the methods according to the recall score is mostly stable across the datasets. Methods based on point-pair features perform best.'",
+      "sourceQuote": "and the correctness threshold θ = 0.3. Ranking of the methods according to the",
+      "sourceLocator": "§5.2 Accuracy, p.12",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Vidal-18 top at 74.6%, followed by Drost-10-edge, Drost-10 and Hodan-15, all above 67%",
+      "sourceQuote": "recall of 74.6%, followed by Drost-10-edge, Drost-10, and the template matching",
+      "sourceLocator": "§5.2, p.12",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Brachmann-16 best learning-based (55.4%); Buch-17-ppfh best 3D-local-feature (54.0%)",
+      "sourceQuote": "best learning-based method, with 55.4%, and Buch-17-ppfh is the best method",
+      "sourceLocator": "§5.2, p.12",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Fig. 4: raising tau from 20 to 80 mm raises scores only slightly for most methods; scores rise only slowly for theta > 0.3",
+      "sourceQuote": "the scores increase only slightly for most methods. Similarly, the scores increase",
+      "sourceLocator": "§5.2, p.12; Fig. 4 p.14",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Poses 'are either of a high quality or totally off, i.e. it is a hit or miss'",
+      "sourceQuote": "either of a high quality or totally off, i.e. it is a hit or miss.",
+      "sourceLocator": "§5.2, p.12",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Curves do not change much for tau > 80 mm (Fig. 4 caption); Fig. 4 right is recall vs visible fraction",
+      "sourceQuote": "The curves do not change much for τ > 80 mm. Right: The recall scores w.r.t. the visible",
+      "sourceLocator": "Fig. 4 caption, p.14",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Drost-10 time can drop by a factor of about 5 to 0.5 s with average recall falling from 68.1% to 65.8%",
+      "sourceQuote": "the average recall score from 68.1% to 65.8%. However, in Tab. 2 we present the",
+      "sourceLocator": "§5.2 Speed, p.12",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Brachmann-14 could be sped up by sub-sampling models, Hodan-15 by fewer templates; the study 'is left for future work'; times from different computers",
+      "sourceQuote": "such speed/accuracy trade-offs is left for future work.",
+      "sourceLocator": "§5.2, p.12",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Occlusion: 'scores dropping swiftly already at low levels of occlusion (Fig. 4, right)'; T-LESS inspection confirms",
+      "sourceQuote": "scores dropping swiftly already at low levels of occlusion (Fig. 4, right). The",
+      "sourceLocator": "§5.2 Open Problems, p.12",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "'All methods perform on LM by at least 30% better than on LM-O'",
+      "sourceQuote": "form on LM by at least 30% better than on LM-O, which includes the same but",
+      "sourceLocator": "§5.2, p.12",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Lighting: TUD-L serious challenge for fixed-lighting synthetic RGB training; depth-only methods 'are noticeably more robust'",
+      "sourceQuote": "relying only on depth information (e.g. Vidal-18, Drost-10) are noticeably",
+      "sourceLocator": "§5.2, pp.12-14",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Brachmann-16 scores high on TUD-L because it used real training images under the same lighting range",
+      "sourceQuote": "images, which were captured under the same range of lighting conditions as the",
+      "sourceLocator": "§5.2, p.14",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "3D-local-feature and learning-based methods very low on T-LESS, 'likely caused by the object symmetries and similarities'",
+      "sourceQuote": "have very low scores on T-LESS, which is likely caused by the object",
+      "sourceLocator": "§5.2, p.14",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "RU-APC: all methods poor, 'likely because of a higher level of noise in the depth images'",
+      "sourceQuote": "because of a higher level of noise in the depth images.",
+      "sourceLocator": "§5.2, p.14",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "C1: eight datasets in a unified format, two new focusing on varying lighting",
+      "sourceQuote": "1. Eight datasets in a unified format, including two new datasets focusing",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "C2: methodology based on [17]; pose-error function that deals well with pose ambiguity of symmetric or partially occluded objects, in contrast to Hinterstoisser et al. [14]",
+      "sourceQuote": "2. An evaluation methodology based on [17] that includes the formulation",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "C3: evaluation of 15 methods, analysis, state of the art, open problems",
+      "sourceQuote": "3. A comprehensive evaluation of 15 methods on the benchmark datasets",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "C4: online evaluation system at bop.felk.cvut.cz with continuous submission and leaderboards",
+      "sourceQuote": "4. An online evaluation system at bop.felk.cvut.cz that allows for",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Headline: point-pair-feature methods currently perform best, outperforming template matching, learning-based and 3D-local-feature methods",
+      "sourceQuote": "on point-pair features currently perform best, outperforming template",
+      "sourceLocator": "Abstract; §6",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "Conclusion lists 'occlusion, varying lighting conditions, and object symmetries and similarities' as open problems",
+      "sourceQuote": "occlusion, varying lighting conditions, and object symmetries and similarities.",
+      "sourceLocator": "§6, p.14",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Assumptions 1-2: Brachmann-16's RGB-only mode and identity hypotheses disabled; object identity given at test time",
+      "sourceQuote": "image. Both improvements were disabled for the evaluation since we deal with",
+      "sourceLocator": "§4.1, p.9; §2.1",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Assumption 6: poses annotated manually, TUD-L and TYO-L refined with ICP",
+      "sourceQuote": "initial pose through the sequence using ICP. TYO-L (Toyota Light) contains 21",
+      "sourceLocator": "§3.2, p.8",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "relation none hinterstoisser2012-linemod (confidence low): 'in contrast to the commonly used function by Hinterstoisser et al. [14]'; Rule B rationale",
+      "sourceQuote": "pose ambiguity of symmetric or partially occluded objects, in contrast to the",
+      "sourceLocator": "§1 contribution 2, p.2; ref [14] p.15",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "relation none drost2010-ppf (confidence low): evaluation relationship, not lineage",
+      "sourceQuote": "9. Drost, B., Ulrich, M., Navab, N., Ilic, S.: Model globally, match locally: Efficient",
+      "sourceLocator": "§4.3 and ref [9], pp.10, 15",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "Related Work positions only against other benchmarks (Middlebury, PASCAL VOC, ImageNet, KITTI)",
+      "sourceQuote": "recent benchmarks moved to real-world scenarios. A great example is the KITTI",
+      "sourceLocator": "§1.1, p.3",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "[17] is Hodan et al., ECCVW 2016, not registered",
+      "sourceQuote": "On evaluation of 6D object pose estimation.",
+      "sourceLocator": "ref [17], p.15",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "Brachmann-14/16 and Buch-16 are RANSAC-based pose pipelines (UPDATE: ransac)",
+      "sourceQuote": "Buch-16 [3]. A RANSAC-based method that iteratively samples three feature",
+      "sourceLocator": "§4.1, §4.4",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "Fig. 1 caption: at test time the method gets one test image and the identifier of the target object",
+      "sourceQuote": "test time, the method is provided with one test image and an identifier of the target",
+      "sourceLocator": "Fig. 1 caption, p.2",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c014",
+      "claim": "So the error is the fraction of pixels in the union of the two masks that are visible in only one mask, or in both with distance difference at least tau",
+      "sourceQuote": "where the model M is visible in the image I (Fig. 2). Given a misalignment",
+      "sourceLocator": "§2.2 Eq. 1, p.4",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true,
+      "note": "Correct reading of Eq. 1: avg of a 0/1 indicator over V̂ ∪ V̄ is a fraction; the cost-1 set is (V̂ ∪ V̄) minus {p in V̂ ∩ V̄ with |ΔS| < τ}, i.e. symmetric difference plus intersection pixels with |ΔS| ≥ τ."
+    },
+    {
+      "id": "c021",
+      "claim": "No symmetry annotation of the models is needed in the definition (note's inference)",
+      "sourceQuote": "Pose error eVSD is calculated only over the visible part of the model surface",
+      "sourceLocator": "§2.2 Eq. 1 and Properties, p.4",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true,
+      "note": "Correct and correctly labelled: Eq. 1's arguments (Ŝ, S̄, S_I, V̂, V̄, τ) carry no symmetry information, whereas the e_ADD/e_ADI choice requires knowing whether the object has indistinguishable views."
+    },
+    {
+      "id": "c061",
+      "claim": "The Average column equals the mean of the seven per-dataset recalls (Vidal-18: 522.17/7 = 74.60; note's inference)",
+      "sourceQuote": "by their average recall score calculated as the average of the per-dataset recall scores.",
+      "sourceLocator": "Table 2 caption, p.13",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true,
+      "note": "Checked for all 15 rows: the mean of the 7 dataset columns reproduces the Average column to rounding (e.g. Hodan-15 67.234 -> 67.23, Buch-16-ecsad 2.379 -> 2.38). The caption states this rule directly, so it is not only an inference."
+    },
+    {
+      "id": "c085",
+      "claim": "Assumption 1: single RGB-D input with a calibrated depth channel; e_VSD needs S_I",
+      "sourceQuote": "this work requires a specific set of calibrated modalities that cannot be easily",
+      "sourceLocator": "§1.1 p.3; §2.2 p.4",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true,
+      "note": "Supported: Eq. 1 takes S_I, the test-image distance map, and §1.1 says the task requires calibrated modalities."
+    },
+    {
+      "id": "c090",
+      "claim": "pose-estimation: reference (citation), not a relations[] edge",
+      "sourceQuote": "The proposed evaluation methodology formulates the 6D object pose estimation",
+      "sourceLocator": "§2, p.3",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true,
+      "note": "Slug content/concepts/pose-estimation.md exists. Citing as a source rather than an edge is correct under the Relations rules."
+    },
+    {
+      "id": "c094",
+      "claim": "Template matching (Hodan-15) comparable to Drost-10 on average (67.23 vs 68.06)",
+      "sourceQuote": "3. Drost-10 82.00 55.36 94.33 87.00 56.81 22.25 78.67 68.06 2.3",
+      "sourceLocator": "Table 2, p.13",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true,
+      "note": "Numbers correct (Tab. 2 rows 3-4). 'Comparable' is the note's wording; the paper groups both as 'all with the average recall above 67%'."
+    },
+    {
+      "id": "c096",
+      "claim": "Update plan: no NEW page; benchmark material belongs to a future object-pose concept page subject to the >=500 words / >=3 sources criteria",
+      "sourceQuote": "The proposed evaluation methodology formulates the 6D object pose estimation",
+      "sourceLocator": "§2, p.3",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true,
+      "note": "Correct call under .claude/CLAUDE.md: the paper contributes a task definition, a pose-error function, datasets and an evaluation, with no method of its own, so neither algo-page nor deep-model-page applies; a benchmark is not a fundamental concept on its own. A future object-pose concept page (task, VSD vs ADD/ADI, symmetry, datasets) is the right home and must meet the >=3-sources gate. No typed relation is warranted."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c074",
+      "claim": "Failure regime: 'all methods at least 30% lower on LM-O than LM'",
+      "location": "# Failure regime",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "form on LM by at least 30% better than on LM-O, which includes the same but",
+      "sourceLocator": "§5.2, p.12",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true,
+      "note": "Note inverts the base of the percentage. The paper says LM is >= 30% better than LM-O (LM/LM-O >= 1.3). 'LM-O at least 30% lower than LM' means LM-O <= 0.7 LM (LM/LM-O >= 1.43), a stronger claim that Table 2 contradicts for Buch-17-ecsad (9.62/13.27 = 0.725, only 27.5% lower). All other rows satisfy both readings.",
+      "proposedFix": "all methods at least 30% lower on LM-O than LM → all methods at least 30% better on LM than on LM-O (relative gap)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/hodan2018-bop.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c093",
+      "claim": "Enables: xiang2018-posecnn, peng2019-pvnet, wang2019-densefusion (note's inference)",
+      "location": "# Connections",
+      "verdict": "not-in-source",
+      "category": "relation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": null,
+      "note": "The 2018 paper cannot mention later works; the note labels this as its own inference, which is acceptable. All three ids are registered.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/hodan2018-bop.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The paper never states how the visibility masks are computed from S^, S-bar, S_I and delta; it defers to [17] (Hodan et al. ECCVW 2016, unregistered). A page writing out the mask rule needs [17], not this paper.",
+      "location": "# Core idea, first bullet (after the delta = 15 mm sentence)",
+      "sourceQuote": "error function eVSD defined in Sec. 2.2. The visibility masks were calculated as",
+      "sourceLocator": "§5.1 p.11; §2.2 p.4",
+      "sourceId": "hodan2018-bop",
+      "proposedFix": "Add: 'The paper does not restate the mask rule (how delta is applied); it is in [17], which must be registered before a page writes it out.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/hodan2018-bop.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The paper's 'at least 30% better on LM than on LM-O' holds only as a relative ratio, not in percentage points; a page quoting it as points would be wrong.",
+      "location": "## Results, Occlusion bullet (after the quote)",
+      "sourceQuote": "form on LM by at least 30% better than on LM-O, which includes the same but",
+      "sourceLocator": "§5.2 p.12; Table 2 p.13",
+      "sourceId": "hodan2018-bop",
+      "proposedFix": "Add after the quote: '(relative: LM/LM-O >= 1.38 in every Tab. 2 row; in points the gap is smaller for most methods, e.g. Vidal-18 87.83 vs 59.31 = 28.52; note's check)'.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/hodan2018-bop.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "Table 3 values are all correct, but in bands 2 and 3 the pdftotext whitespace does not put numbers under their header ids, so a reader aligning by column would mis-assign cells (e.g. band 3 RU-APC header is offset from its data).",
+      "location": "## Results, sentence introducing the Table 3 block; # Provenance last bullet",
+      "sourceQuote": "Table 3. Recall scores (%) per object for τ = 20 mm and θ = 0.3.",
+      "sourceLocator": "Table 3, p.13",
+      "sourceId": "hodan2018-bop",
+      "proposedFix": "In the intro sentence replace 'the layout is the paper's.' → 'each row lists its 26 values in header order; the whitespace is pdftotext's and does not align with the headers in bands 2-3. All 1170 values were verified against the PDF word positions and a 600-dpi page image.' In # Provenance replace 'but values were not cross-checked against the PDF image.' → 'and all values were later verified against the PDF word positions and page image (no differences).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/hodan2018-bop.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 6 first pass; prose-only fixes then applied as dictated, not re-read"
+}

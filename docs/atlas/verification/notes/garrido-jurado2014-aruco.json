@@ -1,0 +1,828 @@
+{
+  "slug": "garrido-jurado2014-aruco",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "af4ac581a7694a52b4b7ce624375b2d090373ff1cc2908cab72247f856b18ff5",
+  "sources": [
+    {
+      "id": "garrido-jurado2014-aruco",
+      "cacheFile": "docs/papers/.cache/garrido-jurado2014-aruco.txt",
+      "cacheHash": "2df243331e69397cbcfd0a0bccf2661d7c2a270b6ecb093b5bf78b2687a8d4d8"
+    },
+    {
+      "id": "garrido-jurado2014-aruco",
+      "cacheFile": "docs/papers/.cache/garrido-jurado2014-aruco.pdf",
+      "cacheHash": "7f0acf31c5ace5c3867eaa658088eb5a0f9421d2f94da7965f9ddcce7982a6a5"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 78,
+    "derived": 6,
+    "mismatch": 3,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c003",
+      "claim": "Detection: a gray-scale image (§4: we take as input a gray-scale image)",
+      "sourceQuote": "input a gray-scale image",
+      "sourceLocator": "§4, p. 2285",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Pose estimation assumes a calibrated camera (§1: \"given that the camera is properly calibrated\")",
+      "sourceQuote": "given that the camera is properly calibrated",
+      "sourceLocator": "§1, p. 2280",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Occlusion mask: ... a board pose, and one unoccluded view to build the colour map (§5); Assumption 4",
+      "sourceQuote": "the map must be created from a view of the",
+      "sourceLocator": "§5, p. 2286",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Occlusion: a binary mask of visible board pixels (Fig. 6b)",
+      "sourceQuote": "white pixels represent visible regions of the board",
+      "sourceLocator": "Fig. 6 caption, p. 2287",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Marker geometry: an (n+2) x (n+2) grid whose external cells are black, leaving an n x n coding grid (§3.1, Fig. 3 shows n = 5, 6, 8)",
+      "sourceQuote": "are set as black, creating an external border easily detectable",
+      "sourceLocator": "§3.1, p. 2282; Fig. 3 p. 2283",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "A marker is a tuple of n words m = (w_0, ..., w_{n-1}), each word n bits (Eqs. 2-3; W is the set of all words, |W| = 2^n)",
+      "sourceQuote": "as a tuple composed by n binary words w of length n such that",
+      "sourceLocator": "§3.1, Eqs. 2-3, p. 2282",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "A candidate is built by drawing n words from W with replacement ... P{w = w_i} = T(w_i) O(w_i, D) / sum_{w_j in W} T(w_j) O(w_j, D) (Eq. 4)",
+      "sourceQuote": "generating a marker consists in selecting n words from W with",
+      "sourceLocator": "§3.2, Eq. 4, p. 2283",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "T(w_i) = 1 - ( sum_{j=0}^{n-2} delta(w_i^{j+1}, w_i^j) ) / (n-1), delta = 1 if both elements are equal; T in [0,1]",
+      "sourceQuote": "the j-bit of the word wi, and δ is 1 if both elements are",
+      "sourceLocator": "§3.2, Eq. 5, p. 2283",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "T is \"proportional to the number of bit transitions\"; worked example 010110 -> T = 4/5, 000011 -> T = 1/5",
+      "sourceQuote": "For instance, the words 010110",
+      "sourceLocator": "§3.2, p. 2283",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "O(w_i, D) = 1 - (double sum delta(w_j, w_i)) / (n |D|) if |D| != 0, else 1; 1 if w_i not in D, tends to 0 as w_i appears more often; |D|=0 -> 1 so all words have the same probability",
+      "sourceQuote": "is 1 if wi is not in D, and tends to 0 as it appears a",
+      "sourceLocator": "§3.2, Eq. 6, p. 2283",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "D(m_i, m_j) = min_{k in {0,1,2,3}} H(m_i, R_k(m_j)), H = sum of word Hamming distances, R_k rotates by k x 90 degrees clockwise (Eq. 7)",
+      "sourceQuote": "is then the rotation-invariant Hamming distance between the",
+      "sourceLocator": "§3.3, Eq. 7, p. 2283",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "D(m_i, D) = min_{m_j in D} D(m_i, m_j) (Eq. 8)",
+      "sourceQuote": "as the distance of the marker to the nearest one in the dictionary.",
+      "sourceLocator": "§3.3, Eq. 8, p. 2283",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "S(m_i) = min_{k in {1,2,3}} H(m_i, R_k(m_i)) (Eq. 9)",
+      "sourceQuote": "guarantee that the minimum distance to its own rotations is above",
+      "sourceLocator": "§3.3, Eq. 9, p. 2283",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "tau-hat(D) = min{ min S(m_i), min_{m_i != m_j} D(m_i, m_j) } (Eq. 10), the last tau employed; computable for any dictionary",
+      "sourceQuote": "dictionary (manually or automatically generated) as",
+      "sourceLocator": "§3.3, Eq. 10, p. 2283",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "On the first iteration only the self-distance applies, so the maximum self-distance S*_n of an n x n marker is the maximum distance any dictionary of such markers can have",
+      "sourceQuote": "distance (Eq. (9)), since the distance to other markers is not",
+      "sourceLocator": "§3.4, p. 2284",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "quartet {(x,y), (n-y-1,x), (n-x-1,n-y-1), (y,n-x-1)} (Fig. 4)",
+      "sourceQuote": "another three locations until it returns to its original position (see",
+      "sourceLocator": "§3.4, p. 2284",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "C = floor(n^2/4) (Eq. 11; for odd n the central bit is a quartet by itself that adds no distance)",
+      "sourceQuote": "of the marker constitutes a quartet by itself which does not",
+      "sourceLocator": "§3.4, Eq. 11, p. 2284",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "There are only 6 quartet groups Q1..Q6 (Table 1); Q3 and Q4 dominate the Pareto front",
+      "sourceQuote": "groups Q3 and Q4 dominate the rest of the solutions",
+      "sourceLocator": "§3.4, Table 1, p. 2284",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "S*_n = 2 floor(4C/3) (Eq. 12), obtained by assigning {Q3, Q3, Q4} repeatedly until the C quartets are filled",
+      "sourceQuote": "(in this order) repeatedly until",
+      "sourceLocator": "§3.4, Eq. 12, p. 2284",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "tau^0 = S*_n (Eq. 13)",
+      "sourceQuote": "as a starting point for our algorithm.",
+      "sourceLocator": "§3.4, Eq. 13, p. 2284",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "2x2 (C=1) S* = 2; 3x3 (C=2) S* = 4; 4x4 (C=4) S* = 10 with groups {Q3, Q3, Q4, Q3} (Table 2: totals 10, 12, 10; min = 10)",
+      "sourceQuote": "This last case is shown in detail in Table 2.",
+      "sourceLocator": "§3.4, Table 2, p. 2284",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "For the 6x6 experiments the paper uses tau^0 = 24 (§6.2)",
+      "sourceQuote": "For our algorithm, the initial distance",
+      "sourceLocator": "§6.2, p. 2287",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "(i) image segmentation by local adaptive thresholding (Canny was the \"initial approach\" but very slow for our real-time purposes)",
+      "sourceQuote": "a local adaptive thresholding approach which has proven to be",
+      "sourceLocator": "§4, p. 2285",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "(ii) contour extraction (Suzuki-Abe), polygonal approximation (Douglas-Peucker), discard non-4-vertex polygons, keep only external contours",
+      "sourceQuote": "4-vertex polygons are discarded. Finally, we simplify near",
+      "sourceLocator": "§4, p. 2285",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "(iii) homography, Otsu, regular grid, each cell the majority value of its pixels",
+      "sourceQuote": "divided into a regular grid and each element is assigned the",
+      "sourceLocator": "§4, p. 2285",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "(iv) four identifiers looked up in D; balanced binary tree keyed by concatenated bits, O(4 log2 |D|)",
+      "sourceQuote": "dictionary elements are sorted as a balanced binary tree. To",
+      "sourceLocator": "§4, p. 2285",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "(v) errors of at most floor((tau-hat - 1)/2) bits can be detected and corrected; distance (Eq. 8) to all markers; <= bound -> nearest marker; O(4|D|)",
+      "sourceQuote": "the markers in D (using Eq. (8)). If the distance is equal to or",
+      "sourceLocator": "§4, p. 2285",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "(vi) corner refinement by linear regression of side pixels; pose by iteratively minimising reprojection error (Levenberg-Marquardt given as an example)",
+      "sourceQuote": "camera by iteratively minimizing the reprojection error of the",
+      "sourceLocator": "§4, p. 2286",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Use marker boards (several markers whose corners are expressed in a common frame) and a colour map of the board to compute a per-pixel occlusion mask",
+      "sourceQuote": "composed by multiple markers whose corner locations are",
+      "sourceLocator": "§5, p. 2286",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "C1: ... we derive the maximum theoretical inter-marker distance that dictionaries of square binary markers can have",
+      "sourceQuote": "we derive the maximum theoretical inter-marker distance that dictionaries of square binary",
+      "sourceLocator": "Abstract, p. 2280",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "C2: correction capability floor((tau-hat - 1)/2) bits and so exceeds ARToolKitPlus (none) and ARTag (two)",
+      "sourceQuote": "(which cannot correct errors using the BCH set) and ARTag (only",
+      "sourceLocator": "§4, p. 2286",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "C3: \"multiple markers are combined with an occlusion mask calculated by color segmentation\"",
+      "sourceQuote": "To that aim, multiple markers are combined with an occlusion mask calculated by color segmentation.",
+      "sourceLocator": "Abstract, p. 2280",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "C4: higher inter-marker distances and lower false negative rates; Conclusions add false positive rate; §6.4 no false positives detected by any method",
+      "sourceQuote": "distances and lower false negative rates than state-of-the-art systems, and provides an effective solution",
+      "sourceLocator": "Abstract, p. 2280; §7; §6.4",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "C5: released in the ArUco library, BSD licence; BSD is stated in §6",
+      "sourceQuote": "license in the ArUco library [13].",
+      "sourceLocator": "§6 intro, p. 2286",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "(soft) Otsu assumes bimodal distribution (\"which holds true in this case\", §4)",
+      "sourceQuote": "(which holds true in this case)",
+      "sourceLocator": "§4, p. 2285",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "colour-map grid relatively small vs board in image, so each cell has two main colours -> two-Gaussian mixture",
+      "sourceQuote": "the board in the images, I c will contain pixels of the two main",
+      "sourceLocator": "§5, p. 2286",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Occluders have tonalities different from the board hue (§6.6.2)",
+      "sourceQuote": "different tonalities than the board and thus can be recognized by",
+      "sourceLocator": "§6.6.2, p. 2289",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Marker reflection treated as optional; uncommon case (§6.2)",
+      "sourceQuote": "However, we consider that this is as an uncommon case in",
+      "sourceLocator": "§6.2, p. 2287",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "a few erroneous bits can lead to another valid marker of the dictionary, and the error could not be even detected",
+      "sourceQuote": "erroneous bits can lead to another valid marker of the dictionary,",
+      "sourceLocator": "§3 intro, p. 2282",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Occlusion mask sensitive to lighting; Fig. 16 lamp saturates lower right; hue unreliable",
+      "sourceQuote": "lighting conditions, i.e., too bright or too dark regions make it",
+      "sourceLocator": "§6.6.2, p. 2290",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "error insignificant until the occlusion degree is above 85%; larger for larger camera-board distance",
+      "sourceQuote": "until the occlusion degree is above 85%",
+      "sourceLocator": "§6.6.1, p. 2289",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Green-and-blue markers show higher vertex jitter (hue channel has less contrast)",
+      "sourceQuote": "It can be observed that the jitter level is lower in black-and-white",
+      "sourceLocator": "§6.5, p. 2289",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "std dev of tau-hat over 30 runs mostly at most 0.5, up to 1.4 (with reflection) and 0.7 (without) for first markers; max std dev of bit transitions 1.7",
+      "sourceQuote": "deviation ascends up to 1.4 and 0.7 (with and without considering",
+      "sourceLocator": "§6.2, p. 2287; §6.3 p. 2288",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "6x6 markers with psi = 5000: approximately 8, 20 and 90 minutes for 10, 100 and 1000 markers",
+      "sourceQuote": "and 1000 elements are approximately 8, 20 and 90 min",
+      "sourceLocator": "§6.1, p. 2287",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Correction search O(4|D|) but highly parallelizable",
+      "sourceQuote": "Nonetheless, it is a highly parallelizable",
+      "sourceLocator": "§4, p. 2285",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Hue-only colour model: highest robustness to lighting changes and shadows",
+      "sourceQuote": "that it provides the highest robustness to lighting changes and",
+      "sourceLocator": "§5, p. 2286",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "downsampling (factor 4 in Fig. 6)",
+      "sourceQuote": "downsampling factor of 4. As can be seen, the occluding hand is",
+      "sourceLocator": "§5, p. 2286",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Fig. 10; units of sigma not stated in the paper (?)",
+      "sourceQuote": "Fig. 10. False negative rates for different levels of additive Gaussian noise.",
+      "sourceLocator": "Fig. 10, p. 2288",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "11.08 ms/image at |D| = 24, 640x480, single core",
+      "sourceQuote": "11.08 ms/image",
+      "sourceLocator": "Table 3, p. 2287",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Compared against: ARTag (distance, transitions, noise, jitter), ARToolKitPlus (noise, jitter, min BCH distance), ARToolKit and BinARyID (discussion)",
+      "sourceQuote": "is compared with the state-of-the-art systems in terms of",
+      "sourceLocator": "§6 intro, p. 2286",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "single core of Intel Core 2 Quad 2.40 GHz, 2048 MB RAM, Ubuntu 12.04, load average 0.1",
+      "sourceQuote": "a single core of a system equipped with an Intel Core 2 Quad",
+      "sourceLocator": "§6.1, p. 2287",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Table 3: 8.17 ms/image; 0.17 ms/candidate; 0.71 ms/candidate; total 11.08 ms/image; 6000 images 640x480",
+      "sourceQuote": "0.71 ms/candidate",
+      "sourceLocator": "Table 3, p. 2287",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Colour map creation 170 ms, occlusion mask 4 ms (sequences of §6.6; board average 320 x 240 pixels)",
+      "sourceQuote": "occlusion mask in the sequences reported in Section 6.6, is 170 and",
+      "sourceLocator": "§6.1, p. 2287",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Compared with the first 1000 ARTag-recommended markers added incrementally; tau^0 = 24, decrement after psi = 5000; 30 runs; reflection condition",
+      "sourceQuote": "We have compared the dictionaries generated with our method",
+      "sourceLocator": "§6.2, p. 2287",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Fig. 7 (approx): ArUco ~23 -> 12 within ~50, ~11-10 through ~800, 9 at 1000; ARTag ~16-15, 10 until ~270, 8 until ~830, 6 at 1000; reflection ends at 9",
+      "sourceQuote": "Fig. 7. Inter-marker distances of ARTag dictionaries and ours (Eq. (10)) for an",
+      "sourceLocator": "Fig. 7, p. 2287",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "outperforms ARTag in the majority of cases, same in the worst; with reflection still outperforms in most cases; ARToolKitPlus min distance 2",
+      "sourceQuote": "considering all the BCH markers is 2, which is a low value in",
+      "sourceLocator": "§6.2, p. 2287",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Fig. 9 (approx): ArUco ~16.5 (starts ~17.4), ARTag ~15 (starts ~12); ARToolKitPlus mean 15.0",
+      "sourceQuote": "is 15.0 which is also below our method.",
+      "sourceLocator": "§6.3, Fig. 9, p. 2288",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "100 test images per system ... sigma up to about 145; Fig. 10 at ~145: ArUco ~0.52, ARTag ~0.53, ARToolKitPlus ~0.96",
+      "sourceQuote": "from a set of 100 test images for each system. The images showed",
+      "sourceLocator": "§6.4, Fig. 10, p. 2288",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "ARTag has higher sensitivity for low levels of noise but is nearly as robust at high levels; no false positives detected by any method",
+      "sourceQuote": "presents a higher sensitivity for low levels of noise, however it is",
+      "sourceLocator": "§6.4, p. 2288",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "this paper's false positives are not detected by checking redundant bits but analyzing the distance to the dictionary markers",
+      "sourceQuote": "positives are not detected by checking redundant bits but",
+      "sourceLocator": "§6.4, p. 2288",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "jitter: four methods; ArUco similar to ARToolKitPlus and ARTag; differences attributable to implementation details",
+      "sourceQuote": "that our method obtains similar results than these obtained by",
+      "sourceLocator": "§6.5, p. 2289",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Fig. 12 (approx, whisker maxima px): None B&W ~1.4; ArUco B&W ~0.2; ARToolKitPlus B&W ~0.25; ARTag B&W ~0.7; None chromatic ~2.25; ArUco chromatic ~0.85; ARToolKitPlus chromatic ~0.9; ARTag chromatic ~1.85",
+      "sourceQuote": "and upper ends of the whiskers represent the minimum and",
+      "sourceLocator": "§6.5, Fig. 12, p. 2289",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "theta_c = 10^-4, gamma_c = 50, n_c = m_c = 5 (good results in a wide range of sequences)",
+      "sourceQuote": "have been employed, providing good results in a wide range of",
+      "sourceLocator": "§6.6, p. 2289",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "6.6.1: board of 24 markers; GT pose = average over frames (assuming Gaussian noise); random removal; three distances",
+      "sourceQuote": "showing a board composed by 24 markers without occlusion so",
+      "sourceLocator": "§6.6.1, p. 2289",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Rotation error phi(q1, q2) = 1 - |q1 . q2| (unit quaternions, range [0,1], ref. [47]); translation error Euclidean",
+      "sourceQuote": "which gives values in the range",
+      "sourceLocator": "§6.6.1, p. 2289",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "No comparison with ARTag/ARToolKit/ARToolKitPlus because the occlusion-mask estimation is not present in previous works",
+      "sourceQuote": "the previous works (ARTag, ARToolKit or ARToolKitPlus), thus a",
+      "sourceLocator": "§6.6, p. 2289",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "6x6 bits, 30 markers, tau-hat = 12, hence floor((12-1)/2) = 5 correctable bits; ARTag dictionary of 30 markers -> 5 bits instead of 2",
+      "sourceQuote": "our approach can correct 5 bits of errors in this dictionary.",
+      "sourceLocator": "§4, p. 2285",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Eq. 14: P(u, c) = sum_{k=1,2} pi_k N_k^c(u | mu_k^c, Sigma_k^c), sum pi_k^c = 1; parameters by EM; colour u is hue",
+      "sourceQuote": "using the Expectation–Maximization algorithm [45] to obtain its",
+      "sourceLocator": "§5, Eq. 14, p. 2286",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Eq. 15: P-bar(p) = sum_{c in H(p_c)} w(p_m, c) P(p_u, c) / sum w(p_m, c); H(p_c) subset of M nearest neighbour cells (count not stated, ?)",
+      "sourceQuote": "weighted average of the probabilities obtained by the neighbor",
+      "sourceLocator": "§5, Eq. 15, p. 2286",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Eq. 16: w(p_m, c) = (2 - |p_m - c|_1)^2; 2 is the maximum possible L1 distance between neighbors",
+      "sourceQuote": "maximum possible L1 distance between neighbors.",
+      "sourceLocator": "§5, Eq. 16, p. 2286",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "pixel flagged occluded when its probability is below theta_c",
+      "sourceQuote": "is done analyzing if the probability of a pixel is below a certain",
+      "sourceLocator": "§5, p. 2286",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Map update only for cells with |I_c| > gamma_c; every frame or less often",
+      "sourceQuote": "applies to cells with a minimum number of visible pixels γc, i.e.,",
+      "sourceLocator": "§5, p. 2286",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "first sentence of §3.3 says below tau; Algorithm 1 and the closing paragraph of §3.3 say at least tau (>=), so 'below' is a wording slip (note's inference)",
+      "sourceQuote": "its distance to the markers in the dictionary is below τ. The",
+      "sourceLocator": "§3.3, p. 2283; Algorithm 1",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "ARTag row: quotes \"occlusion, ARTag still has a main drawback: it cannot detect\", \"Its main drawback is that the proposed\", \"fixed to 36 bits\", multiple markers (as in ARTag); proposed no edge",
+      "sourceQuote": "occlusion, ARTag still has a main drawback: it cannot detect",
+      "sourceLocator": "§2, p. 2282",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "ARToolKit row: \"very sensitive to varying lighting conditions\"; \"template matching approach to identify markers\"",
+      "sourceQuote": "very sensitive to varying lighting conditions.",
+      "sourceLocator": "§2, p. 2281",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "BinARyID row: \"achieves Hamming distance of one between two markers and does\" not present error correction",
+      "sourceQuote": "achieves Hamming distance of one between two markers and does",
+      "sourceLocator": "§2, p. 2282",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Builds on: ARToolKit (Kato and Billinghurst 1999), ARTag (Fiala 2010), ARToolKitPlus (Wagner and Schmalstieg 2007), BinARyID (Flohr and Fischer 2007), Matrix (Rekimoto 1998); none registered in index.yaml",
+      "sourceQuote": "D. Wagner, D. Schmalstieg, ARToolKitPlus for pose tracking on mobile devices,",
+      "sourceLocator": "References [24], p. 2291",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Atlas update plan: no typed relation (every row no-edge); existing pages pose-estimation, homography, pinhole-camera-model, puzzleboard; no aruco/apriltag/charuco/fiducial page",
+      "sourceQuote": "the gray-scale image are extracted. Our initial approach was",
+      "sourceLocator": "§4, p. 2285",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c002",
+      "claim": "the cache is the 13-page published article; PDF page k is article page 2279+k",
+      "sourceQuote": "Pattern Recognition 47 (2014) 2280–2292",
+      "sourceLocator": "p. 1 header",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true,
+      "note": "2280..2292 is 13 pages; PDF p.4 carries page number 2283 = 2279+4 (checked on the rendered page). Correct."
+    },
+    {
+      "id": "c009",
+      "claim": "lower tau by one after psi consecutive rejections",
+      "sourceQuote": "the value of τ is decreased by one so as",
+      "sourceLocator": "§3.3, p. 2283; Algorithm 1",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true,
+      "note": "Algorithm 1 (PDF p.4): counter ϱ is reset to 0 on every acceptance and on every decrement, incremented on each rejection, and τ <- τ-1 when ϱ = ψ. So ψ counts consecutive unproductive iterations since the last acceptance or decrement. 'consecutive rejections' is correct."
+    },
+    {
+      "id": "c026",
+      "claim": "C for n = 2, 3, 4, 6 is 1, 2, 4, 9, and 2 floor(4C/3) = 2, 4, 10, 24, consistent with the stated 2, 4, 10 and with tau^0 = 24 in §6.2 (note's inference)",
+      "sourceQuote": "(Eq. (13)), which has been decremented by",
+      "sourceLocator": "§6.2, p. 2287",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true,
+      "note": "floor(4/4)=1, floor(9/4)=2, floor(16/4)=4, floor(36/4)=9; 2*floor(4/3)=2, 2*floor(8/3)=4, 2*floor(16/3)=10, 2*floor(12)=24. Correct."
+    },
+    {
+      "id": "c031",
+      "claim": "reject if any border bit is not zero (If all the bits of the border are zero, then the inner grid is analyzed)",
+      "sourceQuote": "the presence of the black border. If all the bits of the border are",
+      "sourceLocator": "§4, p. 2285",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true,
+      "note": "The note's rule is the contrapositive of the printed rule; correct."
+    },
+    {
+      "id": "c049",
+      "claim": "Local-thresholding parameters, polygon-approximation tolerance and Otsu/grid cell-sampling details are not stated in the paper (?)",
+      "sourceQuote": "a local adaptive thresholding approach which has proven to be",
+      "sourceLocator": "§4, pp. 2285-2286",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true,
+      "note": "Open question answered: §4 read in full on PDF pp.6-7; no window size/offset, Douglas-Peucker epsilon, minimum contour size or cell sampling rule is printed. The '?' can be dropped."
+    },
+    {
+      "id": "c086",
+      "claim": "olson2011-apriltag: not cited; no edge",
+      "sourceQuote": "M. Fiala, Designing highly reliable",
+      "sourceLocator": "References [11], p. 2291",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true,
+      "note": "Checked the full reference list [1]-[47] on the PDF/txt: no Olson, no AprilTag. Fiducial systems cited: point/LED markers [14,15], circular markers [16,17], Cybercode [18], VisualCode [19], ReacTIVision [20], Claus-Fitzgibbon [21], ARToolKit [10], Matrix [23], ARTag [11,22], ARToolKitPlus [24], Studierstube [12], BinARyID [26], SCR/HOM/IGD [27] (ARVIKA [28]). Experimental baselines are only ARTag and ARToolKitPlus. No edge is correct; also 2011 < 2014 so AprilTag cannot cite ArUco either."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c001",
+      "claim": "Pattern Recognition 47(6), pp. 2280-2292",
+      "location": "Setting",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": null,
+      "note": "The cache header prints 'Pattern Recognition 47 (2014) 2280-2292'; the issue number (6) appears nowhere in the cache (nor in the index.yaml entry). Volume, year and pages match.",
+      "proposedFix": "Pattern Recognition 47(6), pp. 2280-2292 -> Pattern Recognition 47 (2014), pp. 2280-2292",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/garrido-jurado2014-aruco.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c008",
+      "claim": "accept it only if its distance to the dictionary and its own rotation self-distance are both at least a target tau, and lower tau by one after psi consecutive rejections (Algorithm 1, §3.1)",
+      "location": "Core idea, first sentence",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "are greater than or equal to τ. Otherwise, the",
+      "sourceLocator": "§3.3, p. 2283",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true,
+      "note": "The rule is correct, but Algorithm 1 tests only 'distance of m to elements in D is >= τ' and §3.1 mentions only the distance to markers in D; the self-distance condition is stated in §3.3 (closing paragraph). Locator only.",
+      "proposedFix": "(Algorithm 1, §3.1) -> (Algorithm 1, §3.1; the self-distance test is stated in §3.3)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/garrido-jurado2014-aruco.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c075",
+      "claim": "Count: 16 numbered equations (Eqs. 1-16 ...) + 3 unnumbered = 19",
+      "location": "Equations and constants",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "Then, the corresponding cell pc is obtained by discretizing the",
+      "sourceLocator": "§5, p. 2286",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true,
+      "note": "Internal arithmetic: the note itself lists four unnumbered equations (p_m = H_m p, p_c = [p_m], the correction bound, phi), so the total is 16 + 4 = 20.",
+      "proposedFix": "+ 3 unnumbered = 19. -> + 4 unnumbered = 20.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/garrido-jurado2014-aruco.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c083",
+      "claim": "ARToolKitPlus row: \"cannot perform error correction\" (§2); \"improves the\" features of ARToolKit (§2)",
+      "location": "Stated relations",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "ARToolKit Plus [24] improves some of the features of ARToolKit.",
+      "sourceLocator": "§2, p. 2282",
+      "sourceId": "garrido-jurado2014-aruco",
+      "quoteVerified": true,
+      "note": "'improves the' is not in the ARToolKitPlus sentence; it comes from the ARTag sentence ('[11] system is based on the same principles but improves the robustness...'). The ARToolKitPlus sentence reads 'improves some of the features of ARToolKit'. 'cannot perform error correction' is verbatim. No-edge verdict unaffected.",
+      "proposedFix": "\"improves the\" features of ARToolKit (§2) -> \"improves some of the features of ARToolKit\" (§2)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/garrido-jurado2014-aruco.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "§4 states that the image-analysis steps are not novel; the novelty is the identification and dictionary-search error correction, and the line-regression corner refinement is the one ARTag, ARToolKit and ARToolKitPlus already use.",
+      "location": "Core idea, *Detection (§4)*, after the pipeline list",
+      "sourceQuote": "While the image analysis is not a novel",
+      "sourceLocator": "§4, p. 2285; corner refinement p. 2286",
+      "sourceId": "garrido-jurado2014-aruco",
+      "proposedFix": "Add: 'The paper states that the image-analysis steps are not a novel contribution; only the code identification and error correction are new, and the side-line regression for corners was also used in ARTag, ARToolKit and ARToolKitPlus (§4).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/garrido-jurado2014-aruco.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "Eq. 12 is reached by an informal argument (Pareto dominance of Q3/Q4, then 'from a brief analysis, it can be deduced'), not a proof; a page should not present S*_n as a proven bound.",
+      "location": "Core idea, after 'tau^0 = S*_n (Eq. 13)'",
+      "sourceQuote": "From a brief analysis, it can be deduced that",
+      "sourceLocator": "§3.4, p. 2284",
+      "sourceId": "garrido-jurado2014-aruco",
+      "proposedFix": "Add: 'The paper reaches Eq. 12 from Pareto dominance of Q3/Q4 and \"a brief analysis\", checked on n = 2, 3, 4; no formal proof is given (§3.4).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/garrido-jurado2014-aruco.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "Besides §3.3's 'below τ', §3.1 says a marker is added if its distance 'is greater than a minimum value τ' (strict) and §3.3 says the self-distance must be 'above τ'; only Algorithm 1 and the §3.3 summary print >=.",
+      "location": "Provenance, §3.3 bullet",
+      "sourceQuote": "these in D is greater than a minimum value τ, then it is added.",
+      "sourceLocator": "§3.1, p. 2282; §3.3, p. 2283",
+      "sourceId": "garrido-jurado2014-aruco",
+      "proposedFix": "Append to the §3.3 Provenance bullet: '§3.1 also writes \"greater than a minimum value τ\" and §3.3 \"above τ\" for the self-distance; the >= of Algorithm 1 and the §3.3 summary is taken as operative (note's inference).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/garrido-jurado2014-aruco.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 5 first pass; prose-only fixes then applied as dictated, not re-read"
+}

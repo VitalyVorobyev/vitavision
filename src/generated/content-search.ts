@@ -34,6 +34,55 @@ export const searchRecords: SearchRecord[] = [
     "venue": "IEEE Transactions on Robotics and Automation"
   },
   {
+    "slug": "apriltag",
+    "path": "/atlas/apriltag",
+    "type": "algorithm",
+    "title": "AprilTag",
+    "summary": "Detect small square planar fiducials in a single image and recover their id and 6 DOF pose: gradient-based graph clustering into line segments, a depth-four quad search, a DLT homography factored into rotation and translation, and a lexicode-based coding system that removes the false positives the permissive detector lets through.",
+    "tags": [
+      "fiducial-markers",
+      "classical"
+    ],
+    "domain": "targets",
+    "headings": [
+      "Line segments by gradient clustering",
+      "Quad search",
+      "Homography and pose",
+      "Payload decoding",
+      "Coding system"
+    ],
+    "authors": [
+      "E. Olson"
+    ],
+    "venue": "IEEE International Conference on Robotics and Automation (ICRA)"
+  },
+  {
+    "slug": "aruco-fiducial-markers",
+    "path": "/atlas/aruco-fiducial-markers",
+    "type": "algorithm",
+    "title": "ArUco Fiducial Markers",
+    "summary": "Generate a dictionary of square binary fiducial markers by stochastic word selection that maximises inter-marker Hamming distance over rotations, detect them with dictionary-based error correction of up to $\\lfloor(\\hat\\tau-1)/2\\rfloor$ bits, and mask occluders on marker boards with a hue colour map.",
+    "tags": [
+      "fiducial-markers",
+      "classical",
+      "real-time"
+    ],
+    "domain": "targets",
+    "headings": [
+      "Dictionary generation",
+      "Initial target distance",
+      "Detection",
+      "Occlusion mask"
+    ],
+    "authors": [
+      "S. Garrido-Jurado",
+      "R. Muñoz-Salinas",
+      "F. J. Madrid-Cuevas",
+      "M. J. Marín-Jiménez"
+    ],
+    "venue": "Pattern Recognition"
+  },
+  {
     "slug": "apap-image-stitching",
     "path": "/atlas/apap-image-stitching",
     "type": "algorithm",
@@ -627,6 +676,26 @@ export const searchRecords: SearchRecord[] = [
     "venue": "International Journal of Computer Vision"
   },
   {
+    "slug": "heikkila-four-step-calibration",
+    "path": "/atlas/heikkila-four-step-calibration",
+    "type": "algorithm",
+    "title": "Heikkilä–Silvén Four-Step Camera Calibration",
+    "summary": "Calibrate a camera with radial and tangential distortion from a known 3-D target in four steps: DLT initialisation, nonlinear refinement, correction of the circular-control-point bias, and a fitted eight-parameter implicit inverse of the distortion.",
+    "tags": [
+      "camera-model"
+    ],
+    "domain": "calibration",
+    "headings": [
+      "Procedure",
+      "Later treatment"
+    ],
+    "authors": [
+      "J. Heikkilä",
+      "O. Silvén"
+    ],
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition (CVPR)"
+  },
+  {
     "slug": "hog-descriptor",
     "path": "/atlas/hog-descriptor",
     "type": "algorithm",
@@ -923,6 +992,23 @@ export const searchRecords: SearchRecord[] = [
     "venue": "CVPR"
   },
   {
+    "slug": "mei-rives-omni-calibration",
+    "path": "/atlas/mei-rives-omni-calibration",
+    "type": "algorithm",
+    "title": "Mei–Rives Omnidirectional Camera Calibration",
+    "summary": "Calibrate a central catadioptric, wide-angle or spherical-mirror camera from a few planar-grid views with the unified sphere projection model plus radial and tangential distortion, initialised from four clicked grid corners and refined by non-linear least squares.",
+    "tags": [
+      "camera-model"
+    ],
+    "domain": "calibration",
+    "headings": [],
+    "authors": [
+      "C. Mei",
+      "P. Rives"
+    ],
+    "venue": "IEEE International Conference on Robotics and Automation (ICRA)"
+  },
+  {
     "slug": "fundamental-matrix-eight-point",
     "path": "/atlas/fundamental-matrix-eight-point",
     "type": "algorithm",
@@ -1153,7 +1239,8 @@ export const searchRecords: SearchRecord[] = [
     ],
     "domain": "calibration",
     "headings": [
-      "Procedure"
+      "Procedure",
+      "When to choose Scaramuzza over Mei-Rives"
     ],
     "authors": [
       "D. Scaramuzza",
@@ -1201,6 +1288,28 @@ export const searchRecords: SearchRecord[] = [
     ],
     "authors": [
       "D. G. Lowe"
+    ],
+    "venue": "International Journal of Computer Vision"
+  },
+  {
+    "slug": "steger-tilt-lens-camera-model",
+    "path": "/atlas/steger-tilt-lens-camera-model",
+    "type": "algorithm",
+    "title": "Steger Camera Model for Tilt Lenses",
+    "summary": "Calibrate cameras whose lens is tilted against the sensor, for entocentric and telecentric lenses, by inserting a tilt homography after the lens distortion and fitting all parameters from planar circular-mark images.",
+    "tags": [
+      "camera-model"
+    ],
+    "domain": "calibration",
+    "headings": [
+      "Why the pinhole model is not enough",
+      "One pipeline, four lens types",
+      "Tilt parameterisation and homographies",
+      "Distortion models",
+      "Calibration"
+    ],
+    "authors": [
+      "C. Steger"
     ],
     "venue": "International Journal of Computer Vision"
   },
@@ -7338,7 +7447,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/authors/A5061476709",
     "type": "author",
     "title": "Carsten Steger",
-    "summary": "5 papers",
+    "summary": "6 papers",
     "tags": [],
     "headings": []
   },
@@ -8787,7 +8896,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/authors/A5010097635",
     "type": "author",
     "title": "Patrick Rives",
-    "summary": "1 paper",
+    "summary": "2 papers",
     "tags": [],
     "headings": []
   },
@@ -9138,6 +9247,78 @@ export const searchRecords: SearchRecord[] = [
     "path": "/authors/A5001593313",
     "type": "author",
     "title": "Daniel Santana–Cedrés",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5072890921",
+    "path": "/authors/A5072890921",
+    "type": "author",
+    "title": "Janne Heikkilä",
+    "summary": "2 papers",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5036240267",
+    "path": "/authors/A5036240267",
+    "type": "author",
+    "title": "Olli Sílven",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5112036837",
+    "path": "/authors/A5112036837",
+    "type": "author",
+    "title": "Christopher Mei",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5103139078",
+    "path": "/authors/A5103139078",
+    "type": "author",
+    "title": "Edwin Olson",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5009593542",
+    "path": "/authors/A5009593542",
+    "type": "author",
+    "title": "Sergio Garrido-Jurado",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5085664138",
+    "path": "/authors/A5085664138",
+    "type": "author",
+    "title": "Rafael Muñoz‐Salinas",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5077876490",
+    "path": "/authors/A5077876490",
+    "type": "author",
+    "title": "Francisco José Madrid-Cuevas",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5041004091",
+    "path": "/authors/A5041004091",
+    "type": "author",
+    "title": "Manuel Jesús Marín-Jiménez",
     "summary": "1 paper",
     "tags": [],
     "headings": []
@@ -12791,5 +12972,102 @@ export const searchRecords: SearchRecord[] = [
       "D. Santana-Cedrés"
     ],
     "venue": "Image and Vision Computing"
+  },
+  {
+    "slug": "paper:heikkila1997-four-step",
+    "path": "/papers/heikkila1997-four-step",
+    "type": "paper",
+    "title": "A four-step camera calibration procedure with implicit image correction",
+    "summary": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition (CVPR) 1997",
+    "tags": [
+      "four",
+      "step"
+    ],
+    "headings": [],
+    "authors": [
+      "J. Heikkilä",
+      "O. Silvén"
+    ],
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition (CVPR)"
+  },
+  {
+    "slug": "paper:heikkila2000-circular",
+    "path": "/papers/heikkila2000-circular",
+    "type": "paper",
+    "title": "Geometric camera calibration using circular control points",
+    "summary": "IEEE Transactions on Pattern Analysis and Machine Intelligence 2000",
+    "tags": [
+      "circular"
+    ],
+    "headings": [],
+    "authors": [
+      "J. Heikkilä"
+    ],
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence"
+  },
+  {
+    "slug": "paper:mei2007-omnidirectional",
+    "path": "/papers/mei2007-omnidirectional",
+    "type": "paper",
+    "title": "Single view point omnidirectional camera calibration from planar grids",
+    "summary": "IEEE International Conference on Robotics and Automation (ICRA) 2007",
+    "tags": [
+      "omnidirectional"
+    ],
+    "headings": [],
+    "authors": [
+      "C. Mei",
+      "P. Rives"
+    ],
+    "venue": "IEEE International Conference on Robotics and Automation (ICRA)"
+  },
+  {
+    "slug": "paper:steger2017-tilt-lens",
+    "path": "/papers/steger2017-tilt-lens",
+    "type": "paper",
+    "title": "A comprehensive and versatile camera model for cameras with tilt lenses",
+    "summary": "International Journal of Computer Vision 2017",
+    "tags": [
+      "tilt",
+      "lens"
+    ],
+    "headings": [],
+    "authors": [
+      "C. Steger"
+    ],
+    "venue": "International Journal of Computer Vision"
+  },
+  {
+    "slug": "paper:olson2011-apriltag",
+    "path": "/papers/olson2011-apriltag",
+    "type": "paper",
+    "title": "AprilTag: A robust and flexible visual fiducial system",
+    "summary": "IEEE International Conference on Robotics and Automation (ICRA) 2011",
+    "tags": [
+      "apriltag"
+    ],
+    "headings": [],
+    "authors": [
+      "E. Olson"
+    ],
+    "venue": "IEEE International Conference on Robotics and Automation (ICRA)"
+  },
+  {
+    "slug": "paper:garrido-jurado2014-aruco",
+    "path": "/papers/garrido-jurado2014-aruco",
+    "type": "paper",
+    "title": "Automatic generation and detection of highly reliable fiducial markers under occlusion",
+    "summary": "Pattern Recognition 2014",
+    "tags": [
+      "aruco"
+    ],
+    "headings": [],
+    "authors": [
+      "S. Garrido-Jurado",
+      "R. Muñoz-Salinas",
+      "F. J. Madrid-Cuevas",
+      "M. J. Marín-Jiménez"
+    ],
+    "venue": "Pattern Recognition"
   }
 ];

@@ -1,0 +1,614 @@
+{
+  "slug": "heikkila1997-four-step",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "07d8feb67136f7b9d645e63459dc5bdeadd7a181b21b9a19c81d7646f2c8c58f",
+  "sources": [
+    {
+      "id": "heikkila1997-four-step",
+      "cacheFile": "docs/papers/.cache/heikkila1997-four-step.txt",
+      "cacheHash": "3d66bd4fa82399fa634587e8b08e8130598354be1ed52331c68fbaedf2bfc686",
+      "reason": "source_misprint: Eq. 15 prints an undefined 'w' in (wp - qs) (should be t, verified symbolically); Eq. 14 coefficient list prints t, s for alpha, beta and drops y from 2(lm+pq-st)y; Table 2 a3 = 3.269e-06 is inconsistent with Table 1 (refit gives ~3.3e-05).; text_layer_garbled: .txt is two-column interleaved pdftotext; Eqs. 7-10, 13-15, 18, 20-24 and Tables 1-2 were read from 300-dpi renders of PDF pp. 3-6."
+    },
+    {
+      "id": "heikkila1997-four-step",
+      "cacheFile": "docs/papers/.cache/heikkila1997-four-step.pdf",
+      "cacheHash": "33a9bd95fbeea0726178533050ea284881de8955e8b763c6ccaf520e54b41f8b",
+      "reason": "source_misprint: Eq. 15 prints an undefined 'w' in (wp - qs) (should be t, verified symbolically); Eq. 14 coefficient list prints t, s for alpha, beta and drops y from 2(lm+pq-st)y; Table 2 a3 = 3.269e-06 is inconsistent with Table 1 (refit gives ~3.3e-05).; text_layer_garbled: .txt is two-column interleaved pdftotext; Eqs. 7-10, 13-15, 18, 20-24 and Tables 1-2 were read from 300-dpi renders of PDF pp. 3-6."
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 62,
+    "derived": 7,
+    "mismatch": 0,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "the paper states that the procedure \"is performed with a known target\"; self-calibration is mentioned only as a contrast",
+      "sourceQuote": "is performed with a known target.",
+      "sourceLocator": "Sec. 2, p. 2",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Input: observed image coordinates (U_i, V_i) of N control points with known object coordinates (X_i, Y_i, Z_i)",
+      "sourceQuote": "between the model and N observations (Ui, Vi), where i =",
+      "sourceLocator": "Sec. 2.2, p. 3",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "control points can be circular dots whose projections are \"larger than one pixel in size\" (Sec. 1)",
+      "sourceQuote": "tions are larger than one pixel in size. In Section 2.3., we",
+      "sourceLocator": "Sec. 1, p. 1",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Output: f, s_u, (u0, v0), k1, k2, ..., p1, p2, per-view extrinsics; step four: inverse model with eight coefficients a1...a8",
+      "sourceQuote": "The model (21)-(22) contains only eight unknown",
+      "sourceLocator": "Sec. 2 Eq. 6 text; Sec. 3, p. 6",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "The paper concentrates its experiments on step four only; explicit-calibration experiments are deferred to the authors' earlier ICPR 1996 paper [4] (Sec. 4)",
+      "sourceQuote": "the image correction. Let us assume that the first three steps",
+      "sourceLocator": "Sec. 4, p. 6; ref [4] = Heikkila & Silven, 13th ICPR 1996",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "extends the \"two-step\" calibration scheme (linear initial values, then nonlinear minimisation) with two additional steps, giving four (Sec. 1)",
+      "sourceQuote": "four-step calibration procedure that is an extension to the",
+      "sourceLocator": "Abstract; Sec. 1, p. 1",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Step 1 Linear estimation (Sec. 2.1): DLT from the 3x4 matrix (Eq. 7-8), physical parameters extracted by decomposition A = lambda V^-1 B^-1 F M T (Eq. 9)",
+      "sourceQuote": "physical camera parameters are extracted from the DLT",
+      "sourceLocator": "Sec. 2.1, Eqs. 7-9, p. 3 (read on PDF image)",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "For a coplanar target the 3x4 DLT matrix is singular and a 3x3 matrix with nine unknowns must be used, from which \"only a subset of physical camera parameters can be estimated\"",
+      "sourceQuote": "decomposing the 3 x 3 matrix, but only a subset of physical",
+      "sourceLocator": "Sec. 2.1, p. 3",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Step 2: minimise the sum of squared pixel residuals F (Eq. 10) over the pinhole + radial + tangential model (Eq. 1-6) with Levenberg-Marquardt, initialised from the DLT solution",
+      "sourceQuote": "ters from the DLT method as the initial values for the opti-",
+      "sourceLocator": "Sec. 2.2, Eq. 10, p. 4",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Step 3: the centre of the projected ellipse differs from the projection of the circle centre (Eq. 11-16); observed centres are corrected (Eq. 17) with the step-2 parameters and the parameters are recomputed",
+      "sourceQuote": "After correction, the camera parameters are recomputed.",
+      "sourceLocator": "Sec. 2.3, Eqs. 15-17, p. 5",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Step 4: the forward model (Eq. 6) has no analytic inverse; implicit inverse model (Eq. 21-22) with eight parameters fitted by linear LS (Eq. 23-24) on a dense grid of tie-points generated from the known physical parameters, then interpolates",
+      "sourceQuote": "nents are considered, we can notice that there is no analytic",
+      "sourceLocator": "Sec. 3, pp. 5-6",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Forward model Eq. 6: [u;v] = [D_u s_u (u~ + du^(r) + du^(t)); D_v (v~ + dv^(r) + dv^(t))] + [u0; v0], with (u~, v~) = (f/z)(x, y) (Eq. 2)",
+      "sourceQuote": "tion for the radial and tangential distortion components:",
+      "sourceLocator": "Sec. 2, Eqs. 2, 6, p. 2 (PDF image)",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Radial term Eq. 4: delta^(r) = (u~, v~)(k1 r^2 + k2 r^4 + ...), r^2 = u~^2 + v~^2",
+      "sourceQuote": "where k1, k2,... are coefficients for radial distortion, and",
+      "sourceLocator": "Sec. 2, Eq. 4, p. 2 (PDF image)",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Tangential term Eq. 5: du^(t) = 2 p1 u~ v~ + p2 (r^2 + 2 u~^2); dv^(t) = p1 (r^2 + 2 v~^2) + 2 p2 u~ v~",
+      "sourceQuote": "where p1 and p2 are coefficients for tangential distortion.",
+      "sourceLocator": "Sec. 2, Eq. 5, p. 2 (PDF image)",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "The implicit inverse model maps distorted metric image-plane coordinates (mm) (u~_i', v~_i') = ((u_i - u0)/(D_u s_u), (v_i - v0)/D_v) to undistorted (u~_i, v~_i)",
+      "sourceQuote": "( u i – u 0 ) ⁄ ( D u s u )",
+      "sourceLocator": "Sec. 3, below Eq. 22, p. 6",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Eq. 21: [u~; v~] = (1/G)[u~' + u~'(a1 r^2 + a2 r^4) + 2 a3 u~' v~' + a4 (r^2 + 2 u~'^2); v~' + v~'(a1 r^2 + a2 r^4) + a3 (r^2 + 2 v~'^2) + 2 a4 u~' v~']",
+      "sourceQuote": "The counterparts for the distortion",
+      "sourceLocator": "Sec. 3, Eq. 21, p. 6 (PDF image)",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Eq. 22: G = (a5 r^2 + a6 u~' + a7 v~' + a8) r^2 + 1, with r_i = sqrt(u~'^2 + v~'^2)",
+      "sourceQuote": "If we compare this implicit inverse model",
+      "sourceLocator": "Sec. 3, Eq. 22, p. 6 (PDF image)",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Note a3, a4 sit in the same positions as p1, p2 in Eq. 5 (the first row carries a3 in the cross term, a4 in the quadratic term)",
+      "sourceQuote": "parameters k1, k2, p1, and p2 are the coefficients a1,..., a4.",
+      "sourceLocator": "Sec. 2 Eq. 5 and Sec. 3 Eq. 21 (PDF images)",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "The paper says only that \"the counterparts for the distortion parameters k1, k2, p1, and p2 are the coefficients a1,..., a4\" (Sec. 3)",
+      "sourceQuote": "parameters k1, k2, p1, and p2 are the coefficients a1,..., a4.",
+      "sourceLocator": "Sec. 3, p. 6",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "C1: four-step procedure \"that is an extension to the two-step method\" with \"an additional step to compensate for distortion caused by circular features, and a step for correcting the distorted image coordinates\"",
+      "sourceQuote": "for correcting the distorted image coordinates. The image",
+      "sourceLocator": "Abstract, p. 1",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "C2: review and correction of the bias between the projected circle centre and the fitted ellipse centre, Eq. 11-17 (Sec. 2.3)",
+      "sourceQuote": "has been often disregarded. Therefore, we shall next review",
+      "sourceLocator": "Sec. 2.3, p. 4",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "C3: \"empirical inverse model that accurately compensates for radial and tangential distortions\" (Abstract), Eq. 21-22",
+      "sourceQuote": "correction is performed with an empirical inverse model",
+      "sourceLocator": "Abstract, p. 1",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "C4: \"a linear method for solving the parameters of the inverse model\" (Abstract), Eq. 23-24",
+      "sourceQuote": "tortions. Finally, a linear method for solving the parame-",
+      "sourceLocator": "Abstract, p. 1",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "C5: Matlab toolbox \"will be available through the Internet\" (Sec. 1, Sec. 5), future availability",
+      "sourceQuote": "cedure is implemented and it will be available through the",
+      "sourceLocator": "Sec. 5, p. 7; Sec. 1, p. 1",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Assumption 1: known 3-D (or coplanar, multi-view) target; paper does not treat self-calibration (Sec. 2)",
+      "sourceQuote": "However, the calibration procedure presented in this article",
+      "sourceLocator": "Sec. 2, p. 2",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Assumption 2: after systematic errors are compensated, measurement error is white Gaussian noise, so LS (Eq. 10) is the best estimate (Sec. 2.2)",
+      "sourceQuote": "compensated for, it is convenient to assume that the error is",
+      "sourceLocator": "Sec. 2.2, p. 3",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Assumption 3: step-three correction derived only for circular features (\"we are only concerned with circles\", Sec. 2.3)",
+      "sourceQuote": "features, but in this article we are only concerned with",
+      "sourceLocator": "Sec. 2.3, p. 4",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Assumption 4: linear distortion b1, b2 dropped, \"the linear distortion in modern CCD arrays is typically negligible\" (Sec. 2.2); s_u assumed 1 in Melen's DLT decomposition (Sec. 2.1)",
+      "sourceQuote": "the scale factor su is assumed to be 1. In the case of copla-",
+      "sourceLocator": "Sec. 2.1 p. 3; Sec. 2.2 p. 4",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Assumption 5: \"Two coefficients for both radial and tangential distortion is normally enough [4]\" (Sec. 2.2)",
+      "sourceQuote": "Two coefficients for both radial and tangential distortion",
+      "sourceLocator": "Sec. 2.2, p. 4",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Assumption 6: D_u, D_v from data sheets; \"their precise values are not necessary, because they are linearly dependent on the focal length f and the scale factor sx\"; s_x read as s_u",
+      "sourceQuote": "linearly dependent on the focal length f and the scale factor",
+      "sourceLocator": "Sec. 2, p. 2",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Assumption 7: inverse model fitted on tie-points that \"cover the entire image and a small portion outside the effective area\" (Sec. 4)",
+      "sourceQuote": "portion outside the effective area so that we can guarantee",
+      "sourceLocator": "Sec. 4, p. 6",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "\"without proper initial parameter values the optimization may stick in a local minimum and thereby cause the calibration to fail\"; DLT is the initialiser (Sec. 2.2)",
+      "sourceQuote": "stick in a local minimum and thereby cause the calibration",
+      "sourceLocator": "Sec. 2.2, p. 4",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "\"In the case of a coplanar target, a singularity is introduced that limits the number of parameters that can be estimated from a single view\"; multiple views needed",
+      "sourceQuote": "get, a singularity is introduced that limits the number of",
+      "sourceLocator": "Sec. 2.2, p. 4",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Cubic target with two perpendicular visible faces: \"no way to select the viewing angle so that the projection asymmetry vanishes\"; bias about 0.14 pixels peak to peak, \"systematic causing bias to the camera parameters\" (Sec. 2.3, Fig. 2b)",
+      "sourceQuote": "case is quite small (about 0.14 pixels peak to peak), but it is",
+      "sourceLocator": "Sec. 2.3, Fig. 2, p. 5",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Direct methods cannot incorporate lens distortion and \"the accuracy of the final solution is relatively poor\" in presence of noise (Sec. 2.2, citing [10] for the latter)",
+      "sourceQuote": "constraints, and the accuracy of the final solution is rela-",
+      "sourceLocator": "Sec. 2.2, p. 3",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Inverse model: \"For more intensive distortion, the error will be slightly bigger, but under realistic conditions always less than 0.01 pixels\" (Sec. 4)",
+      "sourceQuote": "error will be slightly bigger, but under realistic conditions",
+      "sourceLocator": "Sec. 4, p. 7",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Wei-Ma third-order implicit polynomial gives only about 0.1 pixel accuracy because the forward model has fifth-order terms (Sec. 3)",
+      "sourceQuote": "0.1 pixel accuracy with typical camera parameters. This is",
+      "sourceLocator": "Sec. 3, p. 6",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "DLT normalisation a34 = 1 singular if true a34 near zero; a31^2 + a32^2 + a33^2 = 1 (Faugeras-Toscani) \"is singularity free\" (Sec. 2.1)",
+      "sourceQuote": "close to zero. Instead of a34 = 1 Faugeras and Toscani [3]",
+      "sourceLocator": "Sec. 2.1, p. 3",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Forward model with two radial coefficients is a fifth-order polynomial (Eq. 18); back-projection needs a nonlinear search or approximate inverse (Sec. 3)",
+      "sourceQuote": "We can infer from Eq. (18) that a nonlinear search is",
+      "sourceLocator": "Sec. 3, Eq. 18, p. 5 (PDF image)",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Melen's two-iteration inverse (Eq. 19) gave \"a maximum residual of about 0.1 pixels for typical lens distortion parameters\"; more iterations for more accuracy",
+      "sourceQuote": "method gave a maximum residual of about 0.1 pixels for",
+      "sourceLocator": "Sec. 3, Eq. 19, p. 5",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Eq. 24 is p_hat = (T^T T)^-1 T^T e; no conditioning discussion",
+      "sourceQuote": "The vector p is now estimated in a least squares sense:",
+      "sourceLocator": "Sec. 3, Eq. 24, p. 6 (PDF image)",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Step 3 not iterated: \"the remaining error is so small that no further iterations are needed\" (Sec. 2.3)",
+      "sourceQuote": "the remaining error is so small that no further iterations are",
+      "sourceLocator": "Sec. 2.3, p. 5",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Tie-point grid: \"about 1000 - 2000 points, e.g. 40 x 40, is enough\" (Sec. 3); feature detection std \"was about 0.02 pixels [4]\" (Sec. 4)",
+      "sourceQuote": "1000 - 2000 points, e.g. 40 x 40, is enough. Let us define",
+      "sourceLocator": "Sec. 3 p. 6; Sec. 4 p. 7",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Use when: procedure is \"most beneficial in camera based 3-D measurements and in robot vision, where high geometrical accuracy is needed\" (Sec. 5)",
+      "sourceQuote": "where high geometrical accuracy is needed. This procedure",
+      "sourceLocator": "Sec. 5, p. 7",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Don't use when: features not circles (\"similar analysis can be made for arbitrary feature shapes\", Sec. 1) or sub-pixel features (step three \"needed if we use control points whose projections are larger than one pixel in size\")",
+      "sourceQuote": "only consider circular features, but similar analysis can be",
+      "sourceLocator": "Sec. 1, p. 1",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Compared against: Wei-Ma (Eq. 20; third-order, ~0.1 px, 63 parameters at fifth order) and Melen's iterative inverse (Eq. 19, ~0.1 px after two iterations); no comparison against other explicit methods (deferred to [4])",
+      "sourceQuote": "parameters instead of 63 parameters that were in the origi-",
+      "sourceLocator": "Sec. 3, p. 6",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "relation none tsai1987-versatile / tsai-versatile-calibration (Tsai [8] cited among closed-form solutions based on simplifications)",
+      "sourceQuote": "simplifications in the camera model, and therefore, they do",
+      "sourceLocator": "Sec. 1, p. 1",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "relation none weng1992-camera (two-step methods [5],[10]; [10] for thin prism and poor linear accuracy)",
+      "sourceQuote": "values are computed linearly and the final values are",
+      "sourceLocator": "Sec. 1, p. 1; Sec. 2.2 p. 3",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "relation none Wei & Ma 1993: \"Based on the implicit camera model proposed by Wei and Ma [9]\" (Sec. 3)",
+      "sourceQuote": "proposed by Wei and Ma [9] we can express the mapping",
+      "sourceLocator": "Sec. 3, p. 6",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "relation none Melen 1994: DLT decomposition (Eq. 9) and iterative inverse (Eq. 19) baseline; \"this model will require less computation than the iterative approach suggested by Melen giving also more accurate results\"",
+      "sourceQuote": "this model will require less computation than the iterative",
+      "sourceLocator": "Sec. 3, p. 6",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "relation none heikkila2000-circular: not stated; the paper says only other error sources are \"discussed in [4]\"",
+      "sourceQuote": "mination, but they are discussed in [4]. The fourth step of",
+      "sourceLocator": "Sec. 1, p. 1",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Builds on: [weng1992-camera] (two-step scheme, Sec. 1; tsai1987-versatile is cited only as a closed-form contrast)",
+      "sourceQuote": "closed-form solutions have been also suggested (e.g.",
+      "sourceLocator": "Sec. 1, p. 1",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "camera-distortion-models plan: accuracy claims fit residual < 0.0005 px (Fig. 3 / Sec. 4); random-points error ~1e-4 px magnitude (Fig. 4); \"always less than 0.01 pixels\"; baselines Melen ~0.1 px, Wei-Ma cubic ~0.1 px",
+      "sourceQuote": "less than 0.0005 pixels. For more intensive distortion, the",
+      "sourceLocator": "Sec. 4, Figs. 3-4, pp. 6-7",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Sec. 2 (pp. 1-2): Eq. 1 with Euler angles omega, phi, kappa; \"Typically, one or two coefficients are enough\"",
+      "sourceQuote": "enough to compensate for the distortion.",
+      "sourceLocator": "Sec. 2, p. 2",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Sec. 3: Eq. 20 Wei-Ma rational polynomial, 21 terms per set at fifth order, 63 parameters total; Eq. 23-24 with u_i, v_i, T, p, e defined on p. 6",
+      "sourceQuote": "where each set of unknown parameters { a jk } includes 21",
+      "sourceLocator": "Sec. 3, Eqs. 20, 23-24, p. 6 (PDF image)",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Table 1: s_u = 1.0039, f = 8.3431 mm, u0 = 367.6093, v0 = 305.8503 px; k1 = -3.186e-03 mm^-2, k2 = 4.755e-05 mm^-4, p1 = -3.275e-05 mm^-1, p2 = -1.565e-05 mm^-1",
+      "sourceQuote": "-3.186e-03                     4.755e-05                  -3.275e-05                    -1.565e-05",
+      "sourceLocator": "Table 1, p. 6 (PDF image)",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Table 2: a1 = -8.328e-03, a2 = 1.670e-04, a3 = 3.269e-06, a4 = 1.568e-05, a5 = 2.202e-04, a6 = -1.518e-07, a7 = -3.428e-08, a8 = -1.151e-02",
+      "sourceQuote": "-8.328e-03                     1.670e-04                     3.269e-06                   1.568e-05",
+      "sourceLocator": "Table 2, p. 6 (PDF image)",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Fig. 3 fitting residual maximum less than 0.0005 pixels; Fig. 4 2000 random points error histograms",
+      "sourceQuote": "tributed random set of 2000 points in the image area. These",
+      "sourceLocator": "Sec. 4, Figs. 3-4, pp. 6-7",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Sec. 5: \"the error caused by the inverse model is negligible\"",
+      "sourceQuote": "showed that the error caused by the inverse model is negli-",
+      "sourceLocator": "Sec. 5, p. 7",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Sec. 2.1: decomposition Eq. 9 with V, B, F (focal length f, principal point (u0, v0), linear distortion b1, b2); normalisations",
+      "sourceQuote": "Matrices V, B, and F contain the focal length f, principal",
+      "sourceLocator": "Sec. 2.1, p. 3",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "The decomposition is Melen's RQ-based method, which extracts eleven physical parameters; its five-step algorithm is given in Melen 1994 [5] and is not reproduced in the paper (Sec. 2.1)",
+      "sourceQuote": "a method based on RQ decomposition where a set of eleven",
+      "sourceLocator": "Sec. 2.1, p. 3",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "The step-four accuracies (< 0.0005 px fit residual, ~1e-4 px on 2000 random points, < 0.01 px for strong distortion) measure only how well the inverse model reproduces the forward model on synthetic points generated from the Table 1 parameters; not image-based calibration accuracies (Sec. 3-4)",
+      "sourceQuote": "points are first distorted and then corrected with the inverse",
+      "sourceLocator": "Sec. 4, p. 7",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c005",
+      "claim": "Image units are pixels, camera-plane units are mm (Table 1)",
+      "sourceQuote": "f [mm]",
+      "sourceLocator": "Table 1, p. 6",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true,
+      "note": "Table 1 headers give f [mm], u0/v0 [pixels], k1 [mm^-2], k2 [mm^-4], p1/p2 [mm^-1]; Sec. 2: \"The unit of the image coordinates is pixels\". Correct."
+    },
+    {
+      "id": "c043",
+      "claim": "Magnitudes of fitted a_j span ~1e-2 to ~1e-8 (Table 2)",
+      "sourceQuote": "2.202e-04                    -1.518e-07                 -3.428e-08                    -1.151e-02",
+      "sourceLocator": "Table 2, p. 6",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true,
+      "note": "Largest |a8| = 1.151e-02, smallest |a7| = 3.428e-08: span correct."
+    },
+    {
+      "id": "c058",
+      "claim": "camera-distortion-models plan: the inverse model places a3, a4 in the same positions as p1, p2 (with opposite sign at first order)",
+      "sourceQuote": "-3.186e-03                     4.755e-05                  -3.275e-05                    -1.565e-05",
+      "sourceLocator": "Tables 1-2, p. 6; Eqs. 5, 21",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true,
+      "note": "Positions match Eq. 5 vs Eq. 21. Sign: a4 = 1.568e-05 vs p2 = -1.565e-05; a3 = 3.269e-06 (printed) vs p1 = -3.275e-05: opposite sign in both, as expected for a first-order inverse."
+    },
+    {
+      "id": "c060",
+      "claim": "NEW page Remarks: eight intrinsic parameters (f, s_u, u0, v0, k1, k2, p1, p2; Sec. 2.2); 6 extrinsic per view; b1, b2 dropped",
+      "sourceQuote": "out, and totally eight intrinsic parameters are then esti-",
+      "sourceLocator": "Sec. 2.2, p. 4",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true,
+      "note": "Paper gives the count (eight) after dropping b1, b2 with two radial + two tangential coefficients; the enumeration f, s_u, u0, v0, k1, k2, p1, p2 = 8 is the consistent reading. \"added by six for each perspective view\" matches."
+    },
+    {
+      "id": "c062",
+      "claim": "Eq. 15: the printed numerator contains an undefined \"w\" in the factor (wp - qs); it is a misprint for t: with w = t, Eq. 15 equals the centre of the conic Eq. 14, checked symbolically",
+      "sourceQuote": "ns – pr ) ( wp – qs )",
+      "sourceLocator": "Sec. 2.3, Eq. 15, p. 5 (PDF image at 300 dpi)",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true,
+      "note": "The PDF prints \"(wp – qs)\" as the last factor of the u~_c numerator; w is defined nowhere. Check: writing Eq. 14 as A x^2 + 2Bxy + C y^2 + 2Dx + 2Ey + F = 0, the conic centre is x_c = (BE - CD)/(AC - B^2). Symbolic expansion (sympy) shows the printed denominator equals AC - B^2 exactly, the printed v~_c equals (BD - AE)/(AC - B^2) exactly, and the printed u~_c equals x_c exactly when w = t (difference p(t - w)(pr - ns)/den otherwise). Also by symmetry with (qr - nt) in v~_c. Setting r = s = t = 0 reproduces Eq. 16. The note's reading w -> t is justified; the \"?\" can be resolved."
+    },
+    {
+      "id": "c070",
+      "claim": "Eq. 14 is also misprinted: in the coefficient list t and s stand for alpha and beta in k, l, m and n, p, q (compare Eq. 13), and the term 2(lm + pq - st) lacks its factor y",
+      "sourceQuote": "k = a 11 – ta 31                 n = a 21 – sa 31                  r = γ a 31",
+      "sourceLocator": "Sec. 2.3, Eqs. 13-14, p. 4 (PDF image, 300 dpi)",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true,
+      "note": "PDF prints k = a11 - t a31, l = a12 - t a32, m = (a13 - t a33) f, n = a21 - s a31, p = a22 - s a32, q = (a23 - s a33) f; Eq. 13 has (a11 - alpha a31), (a21 - beta a31) etc., so t -> alpha, s -> beta. Eq. 14 prints \"+ 2(lm + pq - st) + m^2 + q^2 - t^2 = 0\" with no y; the conic needs 2(...)y for consistency with the x-term 2(km + nq - rt)x and with Eq. 15/16 (checked symbolically). Statement correct."
+    },
+    {
+      "id": "c072",
+      "claim": "Table 2's a3 = 3.269e-06 appears misprinted: at first order a3 ≈ -p1 = 3.275e-05 (as a4 = 1.568e-05 ≈ -p2), and a refit of Eqs. 21-24 from the Table 1 parameters gives a3 ≈ 3.3e-05 (verifier's check, not stated in the paper)",
+      "sourceQuote": "-8.328e-03                     1.670e-04                     3.269e-06                   1.568e-05",
+      "sourceLocator": "Tables 1-2, p. 6 (PDF image)",
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": true,
+      "note": "Table 2 printed values re-read on the 300-dpi render: a3 = 3.269e-06, a4 = 1.568e-05; Table 1 p1 = -3.275e-05, p2 = -1.565e-05. Refit (40x40 grid, sensor half-width 3.2-4.0 mm assumed since D_u, D_v are not given) gives a3 = 3.28e-05 to 3.33e-05, a4 = 1.57e-05 to 1.60e-05. Correctly labelled as the verifier's check."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c056",
+      "claim": "Enables: [heikkila2000-circular] (note's inference; this paper does not say so)",
+      "location": "# Connections",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "heikkila1997-four-step",
+      "quoteVerified": null,
+      "note": "Correctly labelled as the note's inference; nothing in this source supports or contradicts it. Keep the label.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled in the note as the note's own inference",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "wave 5: re-check after fixes"
+}

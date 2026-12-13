@@ -1,9 +1,9 @@
 {
   "slug": "felzenszwalb-graph-segmentation",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
+  "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "4e7b4e29b2ede5153c23a39f9aa4e1b6fba07a522393b477d7052e36c067c362",
+  "pageHash": "a01c06e2c8704818509fa8c78e4130cf5ddfeadce24d304f2101e6b2bbf1c3d8",
   "sources": [
     {
       "id": "felzenszwalb2004-graph-segm",
@@ -319,5 +319,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "Batch 6 relations decisions applied; relation items re-judged"
+  "runNote": "batch 6 verdict re-recorded after a frontmatter-only edit: relations[] gained feeds_into -> apriltag (medium), which was verified against both papers in the apriltag ledger (item c083)"
 }

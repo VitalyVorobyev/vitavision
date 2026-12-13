@@ -2530,3 +2530,63 @@
   url: https://accedacris.ulpgc.es/server/api/core/bitstreams/6fa8677b-a0bf-429d-aca6-d87b2b3a2b5b/content
   doi: "10.1016/j.imavis.2012.10.005"
   pdf: trujillo2013-partial-area.pdf
+
+- id: heikkila1997-four-step
+  title: "A four-step camera calibration procedure with implicit image correction"
+  authors: ["J. Heikkilä", "O. Silvén"]
+  authorIds: [A5072890921, A5036240267]
+  year: 1997
+  venue: IEEE Computer Society Conference on Computer Vision and Pattern Recognition (CVPR)
+  url: http://robots.stanford.edu/cs223b04/JeanYvesCalib/papers/heikkila97.pdf
+  doi: "10.1109/cvpr.1997.609468"
+  pdf: heikkila1997-four-step.pdf
+
+- id: heikkila2000-circular
+  title: "Geometric camera calibration using circular control points"
+  authors: ["J. Heikkilä"]
+  authorIds: [A5072890921]
+  year: 2000
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  url: https://bibbase.org/service/mendeley/bddcf02d-403b-3b06-9def-6d15cc293e20/file/091e8721-0bb5-eed1-4dcc-c081b46bcaf3/00879788.pdf.pdf
+  doi: "10.1109/34.879788"
+  pdf: heikkila2000-circular.pdf
+
+- id: mei2007-omnidirectional
+  title: "Single view point omnidirectional camera calibration from planar grids"
+  authors: ["C. Mei", "P. Rives"]
+  authorIds: [A5112036837, A5010097635]
+  year: 2007
+  venue: IEEE International Conference on Robotics and Automation (ICRA)
+  url: https://inria.hal.science/hal-00767674v1/file/omni_calib.pdf
+  doi: "10.1109/robot.2007.364084"
+  pdf: mei2007-omnidirectional.pdf
+
+- id: steger2017-tilt-lens
+  title: "A comprehensive and versatile camera model for cameras with tilt lenses"
+  authors: ["C. Steger"]
+  authorIds: [A5061476709]
+  year: 2017
+  venue: International Journal of Computer Vision
+  url: https://link.springer.com/content/pdf/10.1007%2Fs11263-016-0964-8.pdf
+  doi: "10.1007/s11263-016-0964-8"
+  pdf: steger2017-tilt-lens.pdf
+
+- id: olson2011-apriltag
+  title: "AprilTag: A robust and flexible visual fiducial system"
+  authors: ["E. Olson"]
+  authorIds: [A5103139078]
+  year: 2011
+  venue: IEEE International Conference on Robotics and Automation (ICRA)
+  url: https://april.eecs.umich.edu/media/pdfs/olson2011tags.pdf
+  doi: "10.1109/icra.2011.5979561"
+  pdf: olson2011-apriltag.pdf
+
+- id: garrido-jurado2014-aruco
+  title: "Automatic generation and detection of highly reliable fiducial markers under occlusion"
+  authors: ["S. Garrido-Jurado", "R. Muñoz-Salinas", "F. J. Madrid-Cuevas", "M. J. Marín-Jiménez"]
+  authorIds: [A5009593542, A5085664138, A5077876490, A5041004091]
+  year: 2014
+  venue: Pattern Recognition
+  url: https://cs-courses.mines.edu/csci507/schedule/24/ArUco.pdf
+  doi: "10.1016/j.patcog.2014.01.005"
+  pdf: garrido-jurado2014-aruco.pdf

@@ -9,6 +9,11 @@ author: "Vitaly Vorobyev"
 difficulty: intermediate
 prerequisites: []
 failureModes: []
+relations:
+  - type: feeds_into
+    target: apriltag
+    confidence: medium
+    caution: "AprilTag adapts the size-adaptive merge test to gradient-direction and magnitude ranges; it is not this algorithm verbatim."
 sources:
   primary: felzenszwalb2004-graph-segm
   notes: |

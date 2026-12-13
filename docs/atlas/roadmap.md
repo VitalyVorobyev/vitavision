@@ -30,8 +30,8 @@ strictly one PR at a time; PRs must be substantial — every main commit trigger
 
 ## Current state (2026-12-12)
 
-162 published pages (66 algorithms · 59 models · 37 concepts) · 13 narratives · 198 registered
-sources (196 papers, 2 repos) · 173 research notes (62 v2, 111 v1) · 44 notes with no page of their
+168 published pages (72 algorithms · 59 models · 37 concepts) · 13 narratives · 204 registered
+sources (202 papers, 2 repos) · 179 research notes (68 v2, 111 v1) · 44 notes with no page of their
 own. Per-field coverage: `docs/atlas/coverage.md`.
 
 ## Workstream status
@@ -64,7 +64,7 @@ Ledgers: `docs/atlas/verification/<slug>.json`; status: `bun run atlas:verify-st
 - **Unverifiable findings** (178): mostly licence, checkpoint size and repo facts that need the
   implementation repo at the pinned commit, and attributions to uncached sources. Triage per domain;
   cache the repos where a page states repo facts.
-- **Note ledgers:** 29 of 173 notes have a ledger (`docs/atlas/verification/notes/`). New notes get one
+- **Note ledgers:** 35 of 179 notes have a ledger (`docs/atlas/verification/notes/`). New notes get one
   at ingestion (rule above); whether to backfill existing notes — status to confirm.
 
 ### I — Coverage waves
@@ -95,6 +95,12 @@ ingest → verify notes → pages → verify pages → one PR.
   registered papers with no usable copy (Kåsa, Ballard, Tabatabai–Mitchell, Devernay, Steger 1998 and
   2001, Halíř–Flusser); proposed and not authored: `fast-normalized-cross-correlation` `compared_with`
   `lucas-kanade` (medium; needs a section on the Lucas–Kanade page and its re-verification).
+- **Wave 5 — camera calibration & targets:** done. Pages: `heikkila-four-step-calibration`,
+  `mei-rives-omni-calibration`, `steger-tilt-lens-camera-model`, `apriltag`, `aruco-fiducial-markers`.
+  Six verified notes. Relations: `felzenszwalb-graph-segmentation` `feeds_into` `apriltag` (medium);
+  `scaramuzza-omni-calibration` `compared_with` `mei-rives-omni-calibration` (medium, hosted on the
+  Scaramuzza page). Rejected on the papers' evidence: any edge between `kumar-generalized-rac` and the
+  Steger page; Heikkilä → Steger; AprilTag ↔ ArUco (needs a source that compares them).
 - Later waves by field, in the order listed in `coverage.md`.
 - Carried over from the previous plan and folded into the waves: survey concept
   `multi-scale-feature-fusion` (FPN, U-Net, HRNet, DeepLab/ASPP, SegFormer, DPT) — segmentation wave;
@@ -105,7 +111,7 @@ ingest → verify notes → pages → verify pages → one PR.
 
 ### H — Note v2 migration
 
-111 of 173 notes predate the structured-ingestion pivot (no `# Claimed contributions` /
+111 of 179 notes predate the structured-ingestion pivot (no `# Claimed contributions` /
 `# Stated relations`), so relations on most pages cannot be confirmed against the counterpart's note.
 Method: paper-ingest **Refresh mode** (insert-only sections, one Sonnet agent per note, `git diff` shows
 insertions only), then a per-page relation audit — each edge *supported* / *unsupported* / *new

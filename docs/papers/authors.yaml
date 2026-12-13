@@ -410,6 +410,9 @@
   name: "Christopher K. I. Williams"
   orcid: "0000-0002-6270-4703"
 
+- id: A5112036837
+  name: "Christopher Mei"
+
 - id: A5103852640
   name: "Christopher Ré"
 
@@ -552,6 +555,10 @@
   name: "Edward Rosten"
   orcid: "0000-0001-8675-4230"
 
+- id: A5103139078
+  name: "Edwin Olson"
+  orcid: "0000-0002-8228-5075"
+
 - id: A5120717412
   name: "Effrosyni Mavroudi"
 
@@ -622,6 +629,10 @@
 - id: A5106691454
   name: "Francesc Moreno-Noguer"
   orcid: "0000-0002-8640-684X"
+
+- id: A5077876490
+  name: "Francisco José Madrid-Cuevas"
+  orcid: "0000-0001-6557-7431"
 
 - id: A5032569443
   name: "Francisco Massa"
@@ -837,6 +848,10 @@
 
 - id: A5010104340
   name: "Jana Nosková"
+
+- id: A5072890921
+  name: "Janne Heikkilä"
+  orcid: "0000-0003-0073-0866"
 
 - id: A5002497004
   name: "Jawad Tayyub"
@@ -1143,6 +1158,10 @@
 - id: A5111517850
   name: "Manni Duan"
 
+- id: A5041004091
+  name: "Manuel Jesús Marín-Jiménez"
+  orcid: "0000-0001-9294-6714"
+
 - id: A5021908609
   name: "Marc Pollefeys"
   orcid: "0000-0003-2448-2318"
@@ -1354,6 +1373,10 @@
   name: "Olivier J. Hénaff"
   orcid: "0000-0001-8183-9489"
 
+- id: A5036240267
+  name: "Olli Sílven"
+  orcid: "0000-0002-2661-804X"
+
 - id: A5081434393
   name: "Omer Car"
 
@@ -1527,6 +1550,10 @@
   name: "Radu Horaud"
   orcid: "0000-0001-5232-024X"
 
+- id: A5085664138
+  name: "Rafael Muñoz‐Salinas"
+  orcid: "0000-0002-8773-8571"
+
 - id: A5065975557
   name: "Rahul Raguram"
 
@@ -1665,6 +1692,10 @@
 - id: A5002668762
   name: "Sergey Zagoruyko"
   orcid: "0000-0001-9684-5240"
+
+- id: A5009593542
+  name: "Sergio Garrido-Jurado"
+  orcid: "0000-0001-6872-7458"
 
 - id: A5112143390
   name: "Sergiu Dotenco"

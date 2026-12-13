@@ -1,0 +1,805 @@
+{
+  "slug": "mei2007-omnidirectional",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "f208f247b77e5cc300c755fc1df0e4e057f95248844441c385b261078022f84f",
+  "sources": [
+    {
+      "id": "mei2007-omnidirectional",
+      "cacheFile": "docs/papers/.cache/mei2007-omnidirectional.txt",
+      "cacheHash": "d85b925f2c2f78cac1975ee1089450c98ca79e4f79c70a9964a32db19f439d36"
+    },
+    {
+      "id": "mei2007-omnidirectional",
+      "cacheFile": "docs/papers/.cache/mei2007-omnidirectional.pdf",
+      "cacheHash": "e80b87971c4989f523109b7a20085fe6e056c32d38acbefbac1073e472cd5d3d"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 78,
+    "derived": 0,
+    "mismatch": 5,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c002",
+      "claim": "standard planar grid (chessboard-like; sizes 5 x 7, 7 x 9) with known square size",
+      "sourceQuote": "of size 5 × 7 with squares of 42 mm.",
+      "sourceLocator": "§VI, PDF p.6 (7 x 9 with 30 mm: hyperbolic paragraph)",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "user clicks four grid corners per image plus, optionally, a mirror centre and border point, and at least four points on a line image (§V steps 1-3)",
+      "sourceQuote": "select the four grid corners and the extrinsic parameters",
+      "sourceLocator": "§V steps 1-3, PDF p.5",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "18-parameter vector V = [V1 V2 V3 V4] (§III.E)",
+      "sourceQuote": "functions and let V be the 18 parameters",
+      "sourceLocator": "§III.E, PDF p.4",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "extrinsics V1 (quaternion + translation, 7)",
+      "sourceQuote": "qw1 qw2 qw3 qw4 tw1 tw2 tw3",
+      "sourceLocator": "§III.A, PDF p.4",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "distortion V3 = [k1 k2 k3 k4 k5] (5)",
+      "sourceQuote": "[k1 k2 k3 k4 k5 ] the parameters.",
+      "sourceLocator": "§III.C, PDF p.4",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "generalised camera V4 = [alpha gamma1 gamma2 u0 v0] (5)",
+      "sourceQuote": "V 4 = [α γ1 γ2 u0 v0 ]",
+      "sourceLocator": "§III.D Eq. (6), PDF p.4",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "The mirror parameters need not be known (\"simple without the need to know the mirror parameters\", Conclusion)",
+      "sourceQuote": "steps are simple without the need to know the mirror",
+      "sourceLocator": "Conclusion, PDF p.7",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "6-page ICRA paper (HAL copy: cover page + pp. 3945-3950)",
+      "sourceQuote": "Apr 2007, Rome, Italy. pp.3945-3950",
+      "sourceLocator": "HAL cover, PDF p.1",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "exact theoretical projection (the Geyer-Barreto unified model, \"slightly modified\", §II)",
+      "sourceQuote": "modified version of the projection model of Geyer and",
+      "sourceLocator": "§II, PDF p.2",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Step 1: world point normalised onto the unit sphere, X_s = X/||X|| = (Xs, Ys, Zs)",
+      "sourceQuote": "world points in the mirror frame are projected onto",
+      "sourceLocator": "§II step 1, PDF p.2 (equation read on page image)",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Step 2: shifted to a frame centred at C_p = (0, 0, xi), (Xs, Ys, Zs + xi)",
+      "sourceQuote": "(Xs , Ys , Zs + ξ)",
+      "sourceLocator": "§II step 2, PDF p.3",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Step 3: m = (Xs/(Zs+xi), Ys/(Zs+xi), 1) = h(X_s)",
+      "sourceQuote": "we then project the point onto the normalised plane,",
+      "sourceLocator": "§II step 3, PDF p.3 (page image)",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "K = [[f1 eta, f1 eta alpha, u0],[0, f2 eta, v0],[0, 0, 1]] (Eq. 1)",
+      "sourceQuote": "projection matrix K (with [f1 , f2 ]⊤ the focal length,",
+      "sourceLocator": "§II step 4, Eq. (1), PDF p.3 (page image)",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "\"f and eta cannot be estimated independently\"; the paper writes gamma_i = f_i eta (§II)",
+      "sourceQuote": "estimated independently. We will note γi = fi η.",
+      "sourceLocator": "§II, PDF p.3",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Eq. (2) lifting h^-1(m) = [(xi + sqrt(1+(1-xi^2)(x^2+y^2)))/(x^2+y^2+1) x, ... y, (...)/(x^2+y^2+1) - xi]^T",
+      "sourceQuote": "We will call lifting the calculation of the X s",
+      "sourceLocator": "§II Eq. (2), PDF p.3 (page image)",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "distortion D inserted between H and P: G = P o D o H o W (§III.E)",
+      "sourceQuote": "G = P ◦ D ◦ H ◦ W,",
+      "sourceLocator": "§III.E, PDF p.4",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Radial distortion L(rho) = 1 + k1 rho^2 + k2 rho^4 + k5 rho^6 (Eq. 4)",
+      "sourceQuote": "L(ρ) = 1 + k1 ρ2 + k2 ρ4 + k5 ρ6",
+      "sourceLocator": "§III.C Eq. (4), PDF p.4",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "tangential dx = [2 k3 xy + k4 (rho^2 + 2x^2); k3 (rho^2 + 2y^2) + 2 k4 xy] (Eq. 5)",
+      "sourceQuote": "2k3 xy + k4 (ρ2 + 2x2 )",
+      "sourceLocator": "§III.C Eq. (5), PDF p.4",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "P(X, V4) = [gamma1 (x + alpha y) + u0; gamma2 y + v0] (Eq. 6)",
+      "sourceQuote": "γ1 (x + αy) + u0",
+      "sourceLocator": "§III.D Eq. (6), PDF p.4",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "F(x) = 1/2 sum_i [G(V, g_i) - e_i]^2 (Eq. 7)",
+      "sourceQuote": "can be obtained by minimising the following function :",
+      "sourceLocator": "§III.E Eq. (7), PDF p.4 (page image)",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "non-linear minimisation, \"for example a Levenberg-Marquardt approach\" (§IV)",
+      "sourceQuote": "Marquardt approach. For the minimisation to be successful,",
+      "sourceLocator": "§IV, PDF p.4",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Jacobian chain of Eq. (8) (blocks 2x2, 2x2, 2x2, 2x7, 2x1, 2x5, 2x5 for a total 2x18)",
+      "sourceQuote": "The corresponding Jacobians can be written as :",
+      "sourceLocator": "§III.E Eq. (8), PDF p.4 (page image at 400 dpi)",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "assume small errors, k1..k5 ~ alpha ~ 0, gamma1 ~ gamma2",
+      "sourceQuote": "small, we have k1 ≈ k2 ≈ k3 ≈ k4 ≈ k5 ≈ α ≈ 0, γ1 ≈ γ2 .",
+      "sourceLocator": "§IV, PDF p.4",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "take xi = 1 for initialisation",
+      "sourceQuote": "ξ = 1 and show that we can estimate linearly the focal from",
+      "sourceLocator": "§IV, PDF p.4",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "estimate gamma linearly from >= 4 points on a non-radial line image",
+      "sourceQuote": "at least four image points that belong to a non-radial line",
+      "sourceLocator": "§IV; §V step 2, PDF p.4-5",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "principal point from the mirror border (circle fit by random sampling and medians, §IV.A) or the image centre",
+      "sourceQuote": "circle centers and radii by random sampling. The",
+      "sourceLocator": "§IV.A step 3, PDF p.4",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Eq. (9) f(m) = 1/2 - 1/2 (x^2+y^2) at xi = 1",
+      "sourceQuote": "From equation (2), with ξ = 1, we obtain the following",
+      "sourceLocator": "§IV.B Eq. (9), PDF p.5 (page image)",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Eq. (10) g(m) = gamma/2 - (u_c^2 + v_c^2)/(2 gamma); the PDF prints 'y_c^2' in one place (source typo)",
+      "sourceQuote": "g(m) = γ − 1 (u2 + y 2 )",
+      "sourceLocator": "§IV.B Eq. (10), PDF p.5 (page image at 400 dpi)",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "line-image constraint n_x u_c + n_y v_c + a/2 - b (u_c^2+v_c^2)/2 = 0 with a = gamma n_z, b = n_z/gamma; P rows [u_ci, v_ci, 1/2, -(u_ci^2+v_ci^2)/2]",
+      "sourceQuote": "a = γnz",
+      "sourceLocator": "§IV.B, PDF p.5 (page image)",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "SVD of the n x 4 matrix P, least-squares solution from the last right singular vector",
+      "sourceQuote": "least square solution is obtained from the last column of V",
+      "sourceLocator": "§IV.B, PDF p.5",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "t = c1^2 + c2^2 + c3 c4 must be > 0; d = sqrt(1/t); n_x = c1 d, n_y = c2 d; n_z = sqrt(1 - n_x^2 - n_y^2); gamma = c3 d / n_z (§IV.B steps 1-5)",
+      "sourceQuote": "c3 c4 and check that t > 0.",
+      "sourceLocator": "§IV.B steps 1-5, PDF p.5 (page image)",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "step 3 checks n_x^2 + n_y^2 > threshold, \"for example threshold = 0.95\"",
+      "sourceQuote": "threshold = 0.95) to be sure the line image is not",
+      "sourceLocator": "§IV.B step 3, PDF p.5",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "estimate each grid's extrinsics from four user-selected grid corners",
+      "sourceQuote": "be estimated from four points of a grid of known size.",
+      "sourceLocator": "§IV; §V step 3, PDF p.4-5",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "subpixel saddle-point (hyperbolic paraboloid) fit, Eq. (11) F = a x^2 + b xy + c y^2 + d x + e y + f; Eq. (12) 2ax + by + d = 0, bx + 2cy + e = 0",
+      "sourceQuote": "F (x, y) = ax2 + bxy + cy 2 + dx + ey + f",
+      "sourceLocator": "§V.A Eqs. (11)-(12), PDF p.5-6",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "C1: \"based on an exact theoretical projection function to which we add well identified parameters to model real-world errors\", \"a full methodology from the initialisation of the intrinsic parameters to the general calibration\" (Abstract)",
+      "sourceQuote": "which we add well identified parameters to model real-world",
+      "sourceLocator": "Abstract, PDF p.2",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "C2: \"only four points need to be selected for each calibration grid\" (§I)",
+      "sourceQuote": "need to be selected for each calibration grid.",
+      "sourceLocator": "§I, PDF p.2",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "C3: fisheye validity via the division model (Eq. 3 and rho_u = 2 rho_d/(1 - rho_d^2)); \"We also discuss the validity of the approach for fish-eye and spherical models\"",
+      "sourceQuote": "which is the division model, known to approximate a large",
+      "sourceLocator": "§II a Eq. (3), PDF p.3; Abstract",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "C4: Validation on parabolic, hyperbolic, wide-angle and spherical sensors",
+      "sourceQuote": "Our calibration approach was tested with four different",
+      "sourceLocator": "§VI, PDF p.6",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "C5: open-source implementation \"available ... on the author's Web page\" (the URL is not given in the paper)",
+      "sourceQuote": "opensource software on the author’s Web page",
+      "sourceLocator": "Abstract, PDF p.2",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "C6: \"in a RANSAC fashion\", \"an auto-calibration approach\" (§IV.B)",
+      "sourceQuote": "image to obtain an estimate of the focal length in a RANSAC",
+      "sourceLocator": "§IV.B closing parenthesis, PDF p.5",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Assumption 1: \"A spherical sensor does not have a single viewpoint\" (§II b)",
+      "sourceQuote": "does not have a single viewpoint. However the results",
+      "sourceLocator": "§II b, PDF p.3",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Assumption 2: \"We decided to reduce the number of parameters by making the assumption that the errors due to the assembly of the system are small\" (§I), reduced model Fig. 2",
+      "sourceQuote": "by making the assumption that the errors due to the assembly",
+      "sourceLocator": "§I, PDF p.2",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Assumption 4: \"This assumption stays locally valid for catadioptric sensors\" (§V.A)",
+      "sourceQuote": "This assumption stays locally valid for catadioptric sensors",
+      "sourceLocator": "§V.A, PDF p.5",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Table III: % error in (xi, eta) 0/10/20/30/40 -> % correct points 99.7/88/81/83/76",
+      "sourceQuote": "% of correct points 99.7 88 81 83 76",
+      "sourceLocator": "§VI.A Table III, PDF p.6",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "\"We still managed to calibrate the sensor with an error of 40 %\" (§VI.A)",
+      "sourceQuote": "still managed to calibrate the sensor with an error of 40 %.",
+      "sourceLocator": "§VI.A, PDF p.6",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Spherical: \"The border extraction process did not prove very efficient in this case\", image centre used (§VI.E)",
+      "sourceQuote": "The border extraction process did not prove very efficient",
+      "sourceLocator": "§VI.E, PDF p.7",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Wide-angle: \"The value of xi does not have a simple interpretation for wide-angle sensors\"",
+      "sourceQuote": "does not have a simple interpretation for wide-angle sensors.",
+      "sourceLocator": "§VI.D, PDF p.7",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "gamma changed strongly (448 initial to 635.91 / 641.02 final), \"probably due to the radial distortion and the change in xi\"",
+      "sourceQuote": "The strong change in γ after minimisation is probably due",
+      "sourceLocator": "§VI.D, PDF p.7",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Parabolic without distortion [0.74, 0.82] px (3 sigma [0.59, 0.71]) vs [0.18, 0.31] with; distortion \"should thus be taken into account\"",
+      "sourceQuote": "[0.74, 0.82] with 3σ = [0.59, 0.71]. The distortion should",
+      "sourceLocator": "§VI.B, PDF p.7",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Hyperbolic: ignoring distortion raised error only to [0.31, 0.31] px (+- [0.29, 0.27])",
+      "sourceQuote": "[0.31, 0.31] ± [0.29, 0.27] pixels.",
+      "sourceLocator": "§VI.C, PDF p.7",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Wide-angle result \"[k1, k2] = [-0.882.76] +- [0.087, 1.28]\" printed this way (§VI.D)",
+      "sourceQuote": "[k1 , k2 ] = [−0.882.76] ± [0.087, 1.28] (radial distortion)",
+      "sourceLocator": "§VI.D, PDF p.7 (page image at 400 dpi)",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Gaussian convolution \"generally employed\" for saddle-point robustness (§V.A)",
+      "sourceQuote": "To improve robustness, a Gaussian convolution is generally",
+      "sourceLocator": "§V.A, PDF p.6",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "polynomial approximations \"are often valid only locally and badly approximate the projection around the edges\", biasing ML motion estimation under Gaussian errors",
+      "sourceQuote": "valid only locally and badly approximate the projection",
+      "sourceLocator": "§VI intro, PDF p.6",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "The cost (Eq. 7) is minimised in pixel space",
+      "sourceQuote": "This cost function minimises the euclidean distance",
+      "sourceLocator": "§III.E, PDF p.4",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Rotation parametrised by quaternion citing Salamin [9]",
+      "sourceQuote": "be used advantageously to parametrise the rotation [9]. We",
+      "sourceLocator": "§III.A, PDF p.4; ref [9]",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "intervals are three times the standard deviation (§VI.B)",
+      "sourceQuote": "interval of 3 times the standard deviation):",
+      "sourceLocator": "§VI.B, PDF p.6",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Scaramuzza [10] quote: \"In [10], the authors propose a method relying on a polynomial approximation ... select each point of the calibration grid independently for the calibration.\"; Abstract \"approximations lead to impractical calibration methods\"; no experimental comparison with [10]",
+      "sourceQuote": "[10], the authors propose a method relying on a polynomial",
+      "sourceLocator": "§I, PDF p.2; Abstract",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "spherical case validated only on a low-quality webcam setup (§VI)",
+      "sourceQuote": "Finally we tested a low-quality camera comprised of a",
+      "sourceLocator": "§VI intro, PDF p.6",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "refs [4] Geyer and Daniilidis, ECCV 2000; [1] Barreto and Araujo, CVPR 2001",
+      "sourceQuote": "[1] J. P. Barreto and H. Araujo. Issues on the geometry of central",
+      "sourceLocator": "References, PDF p.7",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "The modification: eta absorbed into the generalised camera matrix K and an extra distortion stage added (§II, §III)",
+      "sourceQuote": "Compared to the theoretical model, an extra distortion",
+      "sourceLocator": "§II Eq. (1); §III, PDF p.3",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Table I (xi, eta: parabola 1, -2p; hyperbola d/sqrt(d^2+4p^2), -2p/sqrt(d^2+4p^2); ellipse d/sqrt(d^2+4p^2), 2p/sqrt(d^2+4p^2); planar 0, -1)",
+      "sourceQuote": "Parabola 1 −2p",
+      "sourceLocator": "Table I, PDF p.3 (page image at 400 dpi)",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Table II a = 1/2 (sqrt(d^2+4p^2) +- 2p), b = sqrt(p (sqrt(d^2+4p^2) +- 2p))",
+      "sourceQuote": "With ’−’ for a hyperbola and ’+’",
+      "sourceLocator": "Table II, PDF p.3",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Zhang quote: \"In the specific case of perspective cameras, methods using planar grids [14] are popular ... This article aims at generalising this type of approach to central catadioptric sensors.\" ([14] is Zhang, ICCV 1999)",
+      "sourceQuote": "at generalising this type of approach to central catadioptric",
+      "sourceLocator": "§I, PDF p.2; ref [14]",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "relation (proposed) none / possibly feeds_into zhang2000-flexible -> this paper (confidence low)",
+      "sourceQuote": "at generalising this type of approach to central catadioptric",
+      "sourceLocator": "§I, PDF p.2",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "relation none kannala-brandt-model: not mentioned in the paper (the 2006 Kannala-Brandt paper is not cited)",
+      "sourceQuote": "[14] Z. Zhang. Flexible camera calibration by viewing a plane from",
+      "sourceLocator": "References [1]-[14], PDF p.7",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Lucchese-Mitra saddle points (ref [7]; the index has lucchese2003-saddle, which may be a different edition of the same work, ? unchecked)",
+      "sourceQuote": "[7] L. Lucchese and S. K. Mitra. Using saddle points for subpixel",
+      "sourceLocator": "ref [7], PDF p.7",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Heikkila-Silven four-step (heikkila1997-four-step; distortion model, ref [6]); Fitzgibbon division model ref [3], fitzgibbon1999-ellipse is a different paper",
+      "sourceQuote": "Five parameters can be used to model the distortion [6].",
+      "sourceLocator": "§III.C; refs [3], [6], PDF p.4, p.7",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Positions against: scaramuzza2006-omni (ref [10]); Gonzalez-Barbosa [5] over-parametrised quote; Sturm-Ramalingam [11] \"Non-parametric [11] approaches have also been studied\"",
+      "sourceQuote": "However too many parameters make the equations difficult",
+      "sourceLocator": "§I, PDF p.2; refs [5], [10], [11]",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Parabolic setup: S80 mirror (RemoteReality), p = 16.7 mm, r = 40 mm, telecentric lens, 2048 x 1016, 8 images of a 5 x 7 grid with 42 mm squares (7 images used in the calibration step)",
+      "sourceQuote": "a S80 parabolic mirror (with p = 16.7 mm and radius r =",
+      "sourceLocator": "§VI intro and §VI.B, PDF p.6",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Hyperbolic setup: Accowle HM-N15, a = 37.67 mm, b = 24.62 mm, r ~ 30 mm, 800 x 600, 6 images of 7 x 9 grid with 30 mm squares",
+      "sourceQuote": "Accowle (Seiwapro) (with a = 37.67 mm, b = 24.62 mm",
+      "sourceLocator": "§VI intro, PDF p.6",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Wide-angle (~70 deg), 320 x 240, 21 images, same grid as hyperbolic; spherical: webcam in front of a ball, 352 x 264, 7 images, grid same as parabolic",
+      "sourceQuote": "this case was 352 × 264 with 7 images. The grid was the",
+      "sourceLocator": "§VI intro, PDF p.6",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "§VI.B parabolic: (u0, v0) = (983.65, 545.17); gamma = 569; initial [1.92, 2.02]; [gamma1, gamma2] = [598.66, 597.69] +- [6.52, 7.75]; [u0, v0] = [980.87, 545.02] +- [3.73, 4.11]; [k1, k2] = [-0.088, 0.017] +- [0.007, 0.004]; final [0.18, 0.31] +- [0.16, 0.28]",
+      "sourceQuote": "[γ1 , γ2 ] = [598.66, 597.69] ± [6.52, 7.75],",
+      "sourceLocator": "§VI.B, PDF p.6-7",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "§VI.C hyperbolic: (390.67, 317.69), gamma = 270; initial [1.02, 1.24]; [242.11, 241.05] +- [9.54, 9.32]; [386.54, 321.69] +- [1.70, 1.61]; xi = 0.780; [k1, k2] = [-0.101, 0.013] +- [0.0120, 0.0013]; error [0.29, 0.30] +- [0.27, 0.26]",
+      "sourceQuote": "[γ1 , γ2 ] = [242.11, 241.05] ± [9.54, 9.32],",
+      "sourceLocator": "§VI.C, PDF p.7",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "§VI.D wide-angle: (160, 120), gamma = 448; initial [0.73, 0.69]; after [0.13, 0.14] +- [0.12, 0.14]; [635.91, 641.02] +- [0.38, 0.38]; [166.40, 110.23] +- [1.65, 1.19]; xi = 1.40",
+      "sourceQuote": "[γ1 , γ2 ] = [635.91, 641.02] ± [0.38, 0.38],",
+      "sourceLocator": "§VI.D, PDF p.7",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "§VI.E spherical: (184, 127), gamma = 137.7, initial [0.65, 0.62]; final [0.16, 0.15] +- [0.12, 0.11]; [164.79, 162.84] +- [9.36, 9.31]; [183.10, 126.31] +- [1.33, 0.30]; xi = 0.945; [k1, k2, k4] = [-0.322, 0.067, 0.0043] +- [7.6, 6.3, 2.0] x 1e-3",
+      "sourceQuote": "[k1 , k2 , k4 ] = [−0.322, 0.067, 0.0043] ± [7.6, 6.3, 2.0] ×",
+      "sourceLocator": "§VI.E, PDF p.7",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Fig. 11 radial error: \"The error is distributed uniformly in the image.\"",
+      "sourceQuote": "intervals of ρ. The error is distributed uniformly in the image.",
+      "sourceLocator": "§VI.E, Fig. 11, PDF p.7",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Conclusion: \"In this article, we presented a general calibration approach\"; \"We showed theoretically that the method can be used to model central catadioptric, fisheye and spherical sensors.\"",
+      "sourceQuote": "In this article, we presented a general calibration approach",
+      "sourceLocator": "Conclusion, PDF p.7",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "12 numbered equations (Eqs. 1-12)",
+      "sourceQuote": "The saddle point can then be obtained from the equations :",
+      "sourceLocator": "Eqs. (1)-(12), PDF p.3-6",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [],
+  "findings": [
+    {
+      "id": "c001",
+      "claim": "parabolic, hyperbolic, wide-angle (fisheye-like) and spherical-mirror sensors (Abstract; §VI)",
+      "location": "# Setting",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "The calibration was also tested on a wide-angle sensor",
+      "sourceLocator": "§VI intro, PDF p.6",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true,
+      "note": "The tested sensor is a ~70 deg wide-angle camera (§VI: '(∼ 70o ) with image resolution 320 × 240'), not a fisheye; fisheye validity is argued only theoretically in §II a. 'fisheye-like' is the note's gloss.",
+      "proposedFix": "\"wide-angle (fisheye-like)\" -> \"wide-angle (~70 deg)\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mei2007-omnidirectional.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c065",
+      "claim": "relation (proposed) none / compared_with scaramuzza-omni-calibration (confidence low)",
+      "location": "# Stated relations row 1",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "[10], the authors propose a method relying on a polynomial",
+      "sourceLocator": "§I, PDF p.2; Abstract; §VI intro",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true,
+      "note": "Quotes are verbatim. But the paper explicitly positions [10] as the competing method for the same problem (central omnidirectional calibration from planar grids) and argues practicality (initialisation, clicks) — a peer practitioner choice. Under the repo rules that is compared_with, not 'none'. Not Rule A (no claim of strict generalisation), not alternative_formulation_of in the paper's framing (it argues which to use). Confidence medium: positioning is argued, never measured. Both notes (scaramuzza2006-omni, this one) exist, so comparison prose is allowed; older paper (Scaramuzza 2006) hosts the 'When to choose' section; the edge can be authored only once a Mei page exists.",
+      "proposedFix": "In the row, \"none (Rule A / alternative); if an edge is wanted: compared_with | low\" -> \"compared_with | medium\"; and in its notes \"Needs the user's decision; default no edge on this page's side.\" -> \"Peer practitioner choice argued in §I/Abstract/§VI without measurement; Scaramuzza page (older) hosts the comparison once a Mei page exists.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mei2007-omnidirectional.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c068",
+      "claim": "camera-distortion-models row: radial + tangential model citing Weng et al. [12] and Heikkila-Silven [6] (§III.C); also cites the division model [2],[3] for fisheye (§II a)",
+      "location": "# Stated relations row 4",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "which is the division model, known to approximate a large",
+      "sourceLocator": "§II a (cites [2] only); §I ('division model [2], [3]')",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true,
+      "note": "[12] and [6] in §III.C correct. In §II a the division model is credited to [2] only; [2], [3] together appear in §I (auto-calibration techniques).",
+      "proposedFix": "\"also cites the division model [2],[3] for fisheye (§II a)\" -> \"also cites the division model ([2], [3] in §I; [2] for fisheye in §II a)\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mei2007-omnidirectional.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c069",
+      "claim": "Weng et al. (ref [12], unregistered)",
+      "location": "# Connections",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "[12] J. Weng, P. Cohen, and M. Herniou. Camera calibration with distortion",
+      "sourceLocator": "ref [12], PDF p.7",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true,
+      "note": "Ref [12] is registered in docs/papers/index.yaml as weng1992-camera (same title, TPAMI 1992).",
+      "proposedFix": "\"Weng et al. (ref [12], unregistered)\" -> \"Weng et al. (ref [12], weng1992-camera)\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mei2007-omnidirectional.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c083",
+      "claim": "Cache notes: \"Eq. (10) caption in text prints y_c^2 for v_c^2 in one place\"",
+      "location": "# Provenance cache notes",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "g(m) = γ − 1 (u2 + y 2 )",
+      "sourceLocator": "§IV.B Eq. (10), PDF p.5",
+      "sourceId": "mei2007-omnidirectional",
+      "quoteVerified": true,
+      "note": "The misprint is in the g(m) line of the displayed equation, not in a caption.",
+      "proposedFix": "\"Eq. (10) caption in text prints y_c^2 for v_c^2 in one place\" -> \"Eq. (10) prints y_c^2 for v_c^2 in its g(m) line\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mei2007-omnidirectional.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The paper places distortion after the mirror map in the normalised plane and states that applying it before the eta collineation (separate mirror + camera) is equivalent up to a change of variable.",
+      "location": "# Core idea, after the G = P o D o H o W sentence",
+      "sourceQuote": "camera, the distortion would have been applied before the",
+      "sourceLocator": "§III, PDF p.4",
+      "sourceId": "mei2007-omnidirectional",
+      "proposedFix": "Add: \"Distortion is applied after the mirror map, in the normalised plane; the paper notes that applying it before the collineation induced by eta (separate mirror + camera) would be equivalent, 'as it consists only in a change of variable' (§III).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mei2007-omnidirectional.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "Table II sign convention for a, b: '-' for a hyperbola, '+' for an ellipse.",
+      "location": "# Provenance §II, after the Table II a/b formulas",
+      "sourceQuote": "With ’−’ for a hyperbola and ’+’",
+      "sourceLocator": "Table II, PDF p.3",
+      "sourceId": "mei2007-omnidirectional",
+      "proposedFix": "Add after the a/b formulas: \"(the +- is '-' for a hyperbola and '+' for an ellipse)\".",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mei2007-omnidirectional.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "Mirror-border principal-point initialisation needs a visible mirror border: for the wide-angle sensor there is no border and the image centre is used.",
+      "location": "# Failure regime, wide-angle bullet",
+      "sourceQuote": "For the wide-angle sensor, there is no border so the",
+      "sourceLocator": "§VI.D, PDF p.7",
+      "sourceId": "mei2007-omnidirectional",
+      "proposedFix": "Add to the wide-angle bullet: \"There is no mirror border, so the principal point was initialised at the image centre (160, 120) (§VI.D).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mei2007-omnidirectional.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o004",
+      "description": "Eq. (8) printing oddities a page author copying it would trip over: the V1-V3 bracket is labelled 2x12 although its blocks sum to 2x13 (7+1+5), and dH/dW, dW/dV1 are printed 2x2 and 2x7 although W outputs a 3-D point (2x3 and 3x7 dimensionally); the overall 2x18 is correct.",
+      "location": "# Provenance cache notes (typo-level oddities)",
+      "sourceQuote": "The corresponding Jacobians can be written as :",
+      "sourceLocator": "§III.E Eq. (8), PDF p.4",
+      "sourceId": "mei2007-omnidirectional",
+      "proposedFix": "Append to the typo-level oddities: \"Eq. (8) labels the V1-V3 bracket 2x12 though its blocks sum to 2x13, and prints dH/dW, dW/dV1 as 2x2, 2x7 although W yields a 3-D point; the overall 2x18 is right.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mei2007-omnidirectional.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 5 first pass; prose-only fixes applied as dictated, not re-read; Zhang feeds_into option removed as advised; one sentence then appended recording the inverted line-selection test found by the page verifier (page ledger mei-rives-omni-calibration)"
+}

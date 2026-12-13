@@ -18,10 +18,10 @@ Re-run the same inventory before planning a wave; the counts below go stale with
 
 | Item | Count |
 |---|---|
-| Published pages | 162 — 66 algorithms · 59 models · 37 concepts (0 drafts) |
+| Published pages | 168 — 72 algorithms · 59 models · 37 concepts (0 drafts) |
 | Narratives | 13 published (+ `example-draft`) |
-| Registered sources | 198 — 196 papers · 2 repos · 0 docs |
-| Research notes | 173 (62 v2 · 111 v1); every note has an index entry |
+| Registered sources | 204 — 202 papers · 2 repos · 0 docs |
+| Research notes | 179 (68 v2 · 111 v1); every note has an index entry |
 | Registered, no note | 9 |
 | Note, but not `sources.primary` of any page ("note-only") | 41 (39 papers · 2 repos) |
 | Cited ids missing from the index | 0 |
@@ -72,15 +72,15 @@ Calibration methods and models:
 |---|---|---|
 | Tsai 1987, radial alignment constraint | page | `tsai-versatile-calibration` (historical) |
 | Weng, Cohen, Herniou 1992, distortion models and accuracy evaluation | note-only | `weng1992-camera` |
-| Heikkilä & Silvén 1997, four-step calibration with implicit image correction (CVPR) | missing | |
+| Heikkilä & Silvén 1997, four-step calibration with implicit image correction (CVPR) | page | `heikkila-four-step-calibration` |
 | Sturm & Maybank 1999, plane-based calibration | page | `sturm-plane-based-calibration` |
 | Zhang 2000, flexible planar calibration | page | `zhang-planar-calibration` |
-| Heikkilä 2000, calibration using circular control points (TPAMI) | missing | |
+| Heikkilä 2000, calibration using circular control points (TPAMI) | page | `heikkila-four-step-calibration` (reference source) |
 | Kannala & Brandt 2006, generic fisheye model | page | `kannala-brandt-model` |
 | Scaramuzza et al. 2006, omnidirectional toolbox | page | `scaramuzza-omni-calibration` |
-| Mei & Rives 2007, unified omnidirectional model from planar grids (ICRA) | missing | |
+| Mei & Rives 2007, unified omnidirectional model from planar grids (ICRA) | page | `mei-rives-omni-calibration` |
 | Kumar & Ahuja 2014, generalized RAC (tilted sensor) | page | `kumar-generalized-rac` |
-| Steger 2017, camera model for tilt (Scheimpflug) lenses (IJCV) | missing | |
+| Steger 2017, camera model for tilt (Scheimpflug) lenses (IJCV) | page | `steger-tilt-lens-camera-model` |
 | Learning-based distortion correction + feature detection (Zhang et al. 2022) | page | `ccs-camera-calibration` |
 
 Targets and target detectors:
@@ -95,8 +95,8 @@ Targets and target detectors:
 | Placht et al. 2014, ROCHADE | page | `rochade` |
 | Duda & Frese 2018, Radon checkerboard corners | page | `duda-radon-corners` |
 | Stelldinger et al. 2024, PuzzleBoard | page | `puzzleboard` |
-| Olson 2011, AprilTag (ICRA) | missing | |
-| Garrido-Jurado et al. 2014, ArUco markers (Pattern Recognition) | missing | |
+| Olson 2011, AprilTag (ICRA) | page | `apriltag` |
+| Garrido-Jurado et al. 2014, ArUco markers (Pattern Recognition) | page | `aruco-fiducial-markers` |
 | Deep checkerboard corners (MATE 2016, CCDN 2023) | page | `mate-checkerboard-detector` (stub), `ccdn-checkerboard-detector` |
 | Wu & Wan 2021, deep checkerboard corner detector | page | `wu-deep-checkerboard-detector` |
 
@@ -104,10 +104,10 @@ Further pages in the field: `ocpad`, `laureano-topological-chessboard`, `shu-top
 `pyramidal-blur-aware-xcorner`, `gp-checkerboard-enhancement`, `yang-sub-pixel-corner-fit`, concepts
 `chessboard-x-corner-detection`, `topological-grid-recovery`, `camera-distortion-models`.
 
-Coverage: 13 page / 4 note-only / 1 registered / 6 missing. Gaps: fiducial markers (AprilTag, ArUco —
-no marker page at all, though the editor ships ChArUco/markerboard detectors), circular/ring targets
-(Heikkilä 2000; ringgrid in the editor has no Atlas anchor), Scheimpflug model (Steger 2017),
-Mei unified omnidirectional model.
+Coverage: 19 page / 4 note-only / 1 registered / 0 missing. Gaps: a fiducial-marker survey concept
+(two marker pages exist; a third surveyed method with a note is needed), ChArUco and marker boards
+(the editor ships detectors with no Atlas anchor), ring targets (ringgrid has no Atlas anchor).
+`lucchese2003-saddle` still has no open copy.
 
 ### Multi-view geometry & pose
 

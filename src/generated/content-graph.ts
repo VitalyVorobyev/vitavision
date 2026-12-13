@@ -32,6 +32,22 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/hybrid-2-5d-visual-servoing",
       "draft": false
     },
+    "apriltag": {
+      "slug": "apriltag",
+      "type": "algorithm",
+      "title": "AprilTag",
+      "summary": "Detect small square planar fiducials in a single image and recover their id and 6 DOF pose: gradient-based graph clustering into line segments, a depth-four quad search, a DLT homography factored into rotation and translation, and a lexicode-based coding system that removes the false positives the permissive detector lets through.",
+      "path": "/atlas/apriltag",
+      "draft": false
+    },
+    "aruco-fiducial-markers": {
+      "slug": "aruco-fiducial-markers",
+      "type": "algorithm",
+      "title": "ArUco Fiducial Markers",
+      "summary": "Generate a dictionary of square binary fiducial markers by stochastic word selection that maximises inter-marker Hamming distance over rotations, detect them with dictionary-based error correction of up to $\\lfloor(\\hat\\tau-1)/2\\rfloor$ bits, and mask occluders on marker boards with a hue colour map.",
+      "path": "/atlas/aruco-fiducial-markers",
+      "draft": false
+    },
     "apap-image-stitching": {
       "slug": "apap-image-stitching",
       "type": "algorithm",
@@ -256,6 +272,14 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/hartley-projective-rectification",
       "draft": false
     },
+    "heikkila-four-step-calibration": {
+      "slug": "heikkila-four-step-calibration",
+      "type": "algorithm",
+      "title": "Heikkilä–Silvén Four-Step Camera Calibration",
+      "summary": "Calibrate a camera with radial and tangential distortion from a known 3-D target in four steps: DLT initialisation, nonlinear refinement, correction of the circular-control-point bias, and a fitted eight-parameter implicit inverse of the distortion.",
+      "path": "/atlas/heikkila-four-step-calibration",
+      "draft": false
+    },
     "hog-descriptor": {
       "slug": "hog-descriptor",
       "type": "algorithm",
@@ -376,6 +400,14 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/barath-magsac",
       "draft": false
     },
+    "mei-rives-omni-calibration": {
+      "slug": "mei-rives-omni-calibration",
+      "type": "algorithm",
+      "title": "Mei–Rives Omnidirectional Camera Calibration",
+      "summary": "Calibrate a central catadioptric, wide-angle or spherical-mirror camera from a few planar-grid views with the unified sphere projection model plus radial and tangential distortion, initialised from four clicked grid corners and refined by non-linear least squares.",
+      "path": "/atlas/mei-rives-omni-calibration",
+      "draft": false
+    },
     "fundamental-matrix-eight-point": {
       "slug": "fundamental-matrix-eight-point",
       "type": "algorithm",
@@ -478,6 +510,14 @@ export const contentGraph: ContentGraph = {
       "title": "SIFT: Scale-Invariant Feature Transform",
       "summary": "Detects keypoints as scale-space extrema in a Difference-of-Gaussian image pyramid, refines location and scale by 3D quadratic interpolation, assigns canonical orientation from local gradient histograms, and emits a 128-D descriptor invariant to scale, rotation, and moderate affine and illumination change.",
       "path": "/atlas/sift",
+      "draft": false
+    },
+    "steger-tilt-lens-camera-model": {
+      "slug": "steger-tilt-lens-camera-model",
+      "type": "algorithm",
+      "title": "Steger Camera Model for Tilt Lenses",
+      "summary": "Calibrate cameras whose lens is tilted against the sensor, for entocentric and telecentric lenses, by inserting a tilt homography after the lens distortion and fitting all parameters from planar circular-mark images.",
+      "path": "/atlas/steger-tilt-lens-camera-model",
       "draft": false
     },
     "sturm-plane-based-calibration": {
@@ -1340,6 +1380,25 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "apriltag": {
+      "prerequisites": [
+        "homography",
+        "pose-estimation",
+        "pinhole-camera-model",
+        "image-gradient"
+      ],
+      "failureModes": [],
+      "relations": []
+    },
+    "aruco-fiducial-markers": {
+      "prerequisites": [
+        "homography",
+        "pose-estimation",
+        "pinhole-camera-model"
+      ],
+      "failureModes": [],
+      "relations": []
+    },
     "apap-image-stitching": {
       "prerequisites": [
         "homography",
@@ -1574,7 +1633,14 @@ export const contentGraph: ContentGraph = {
     "felzenszwalb-graph-segmentation": {
       "prerequisites": [],
       "failureModes": [],
-      "relations": []
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "apriltag",
+          "confidence": "medium",
+          "caution": "AprilTag adapts the size-adaptive merge test to gradient-direction and magnitude ranges; it is not this algorithm verbatim."
+        }
+      ]
     },
     "fischler-bolles-ransac": {
       "prerequisites": [
@@ -1813,6 +1879,14 @@ export const contentGraph: ContentGraph = {
           "mirrored": true
         }
       ]
+    },
+    "heikkila-four-step-calibration": {
+      "prerequisites": [
+        "pinhole-camera-model",
+        "camera-distortion-models"
+      ],
+      "failureModes": [],
+      "relations": []
     },
     "hog-descriptor": {
       "prerequisites": [
@@ -2083,6 +2157,23 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "mei-rives-omni-calibration": {
+      "prerequisites": [
+        "pinhole-camera-model",
+        "camera-distortion-models",
+        "bundle-adjustment"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "scaramuzza-omni-calibration",
+          "confidence": "medium",
+          "caution": "Mei and Rives argue against polynomial approximation in words only; neither paper reports a head-to-head accuracy comparison.",
+          "mirrored": true
+        }
+      ]
+    },
     "fundamental-matrix-eight-point": {
       "prerequisites": [
         "epipolar-geometry",
@@ -2291,6 +2382,12 @@ export const contentGraph: ContentGraph = {
       "relations": [
         {
           "type": "compared_with",
+          "target": "mei-rives-omni-calibration",
+          "confidence": "medium",
+          "caution": "Mei and Rives argue against polynomial approximation in words only; neither paper reports a head-to-head accuracy comparison."
+        },
+        {
+          "type": "compared_with",
           "target": "kannala-brandt-model",
           "confidence": "medium",
           "caution": "Same year, different fit: polynomial in incidence angle vs Taylor polynomial in image radius.",
@@ -2364,6 +2461,15 @@ export const contentGraph: ContentGraph = {
           "mirrored": true
         }
       ]
+    },
+    "steger-tilt-lens-camera-model": {
+      "prerequisites": [
+        "pinhole-camera-model",
+        "camera-distortion-models",
+        "homography"
+      ],
+      "failureModes": [],
+      "relations": []
     },
     "sturm-plane-based-calibration": {
       "prerequisites": [
@@ -4425,6 +4531,28 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "apriltag": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "felzenszwalb-graph-segmentation",
+          "confidence": "medium",
+          "caution": "AprilTag adapts the size-adaptive merge test to gradient-direction and magnitude ranges; it is not this algorithm verbatim."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
+    "aruco-fiducial-markers": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "apap-image-stitching": {
       "usedBy": [],
       "affects": [],
@@ -4739,6 +4867,14 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "heikkila-four-step-calibration": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "hog-descriptor": {
       "usedBy": [],
       "affects": [],
@@ -4885,6 +5021,14 @@ export const contentGraph: ContentGraph = {
           "caution": "MAGSAC marginalises the inlier threshold rather than fixing it"
         }
       ],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "mei-rives-omni-calibration": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
       "fedBy": [],
       "hasLearnedAlternative": []
     },
@@ -5050,6 +5194,14 @@ export const contentGraph: ContentGraph = {
           "caution": "XFeat cites SIFT only as a classic detector and does not evaluate against it; its replacement claim targets lightweight handcrafted features (ORB)."
         }
       ]
+    },
+    "steger-tilt-lens-camera-model": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
     },
     "sturm-plane-based-calibration": {
       "usedBy": [],
@@ -6045,6 +6197,7 @@ export const contentGraph: ContentGraph = {
         "colmap",
         "dust3r",
         "feed-forward-3d-reconstruction",
+        "mei-rives-omni-calibration",
         "scaramuzza-omni-calibration",
         "tsai-versatile-calibration",
         "vggt",
@@ -6059,10 +6212,13 @@ export const contentGraph: ContentGraph = {
     "camera-distortion-models": {
       "usedBy": [
         "ccs-camera-calibration",
+        "heikkila-four-step-calibration",
         "kannala-brandt-model",
         "kumar-generalized-rac",
+        "mei-rives-omni-calibration",
         "rufli-blurred-checkerboard-detection",
         "scaramuzza-omni-calibration",
+        "steger-tilt-lens-camera-model",
         "tsai-versatile-calibration",
         "zhang-planar-calibration"
       ],
@@ -6256,6 +6412,8 @@ export const contentGraph: ContentGraph = {
     "homography": {
       "usedBy": [
         "apap-image-stitching",
+        "apriltag",
+        "aruco-fiducial-markers",
         "epipolar-geometry",
         "fundamental-matrix-eight-point",
         "gao-dual-homography-stitching",
@@ -6266,6 +6424,7 @@ export const contentGraph: ContentGraph = {
         "lin-sva-stitching",
         "loop-zhang-rectification",
         "spatially-varying-image-stitching",
+        "steger-tilt-lens-camera-model",
         "stereo-rectification",
         "sturm-plane-based-calibration",
         "zhang-planar-calibration"
@@ -6278,6 +6437,7 @@ export const contentGraph: ContentGraph = {
     },
     "image-gradient": {
       "usedBy": [
+        "apriltag",
         "black-anandan-robust-flow",
         "brief",
         "canny-edge-detector",
@@ -6422,6 +6582,8 @@ export const contentGraph: ContentGraph = {
     },
     "pinhole-camera-model": {
       "usedBy": [
+        "apriltag",
+        "aruco-fiducial-markers",
         "bundle-adjustment",
         "camera-distortion-models",
         "depth-anything-3",
@@ -6432,13 +6594,16 @@ export const contentGraph: ContentGraph = {
         "fusiello-compact-rectification",
         "geometric-bev",
         "hand-eye-calibration",
+        "heikkila-four-step-calibration",
         "hybrid-2-5d-visual-servoing",
         "image-based-visual-servoing",
         "kannala-brandt-model",
+        "mei-rives-omni-calibration",
         "midas",
         "monocular-depth-estimation",
         "pose-estimation",
         "scaramuzza-omni-calibration",
+        "steger-tilt-lens-camera-model",
         "stereo-rectification",
         "sturm-plane-based-calibration",
         "tsai-versatile-calibration",
@@ -6454,6 +6619,8 @@ export const contentGraph: ContentGraph = {
     "pose-estimation": {
       "usedBy": [
         "andreff-sfm-handeye",
+        "apriltag",
+        "aruco-fiducial-markers",
         "colmap",
         "depth-anything-3",
         "dornaika-robot-world-handeye",
@@ -6655,11 +6822,13 @@ export const contentGraph: ContentGraph = {
     "svd-null-space": 0,
     "homography": 1,
     "hybrid-2-5d-visual-servoing": 3,
+    "convolution": 0,
+    "image-gradient": 1,
+    "apriltag": 2,
+    "aruco-fiducial-markers": 2,
     "dlt-normalisation": 1,
     "spatially-varying-image-stitching": 2,
     "apap-image-stitching": 3,
-    "convolution": 0,
-    "image-gradient": 1,
     "scale-space": 1,
     "structure-tensor": 2,
     "optical-flow": 3,
@@ -6703,13 +6872,14 @@ export const contentGraph: ContentGraph = {
     "andreff-sfm-handeye": 3,
     "harris-corner-detector": 3,
     "hartley-projective-rectification": 4,
+    "camera-distortion-models": 1,
+    "heikkila-four-step-calibration": 2,
     "hog-descriptor": 3,
     "horaud-dornaika-handeye": 3,
     "horn-schunck": 4,
     "hough-transform": 1,
     "image-based-visual-servoing": 3,
     "klt-tracker": 4,
-    "camera-distortion-models": 1,
     "kannala-brandt-model": 2,
     "kumar-generalized-rac": 2,
     "lin-sva-stitching": 3,
@@ -6719,6 +6889,7 @@ export const contentGraph: ContentGraph = {
     "loop-zhang-rectification": 4,
     "lucas-kanade": 4,
     "barath-magsac": 1,
+    "mei-rives-omni-calibration": 2,
     "fundamental-matrix-eight-point": 3,
     "ocpad": 2,
     "image-pyramid": 0,
@@ -6734,6 +6905,7 @@ export const contentGraph: ContentGraph = {
     "scaramuzza-omni-calibration": 2,
     "shi-tomasi-corner-detector": 3,
     "sift": 4,
+    "steger-tilt-lens-camera-model": 2,
     "sturm-plane-based-calibration": 2,
     "surf": 2,
     "shu-topological-grid": 2,

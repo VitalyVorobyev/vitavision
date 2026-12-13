@@ -1,0 +1,606 @@
+{
+  "slug": "heikkila2000-circular",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "c3d906e63416b269538a3a5ec2f49052594f8f11b1e380983fc6cf137df32f72",
+  "sources": [
+    {
+      "id": "heikkila2000-circular",
+      "cacheFile": "docs/papers/.cache/heikkila2000-circular.txt",
+      "cacheHash": "ec68ca365e6eff7c0160ab59c09aa8b30d740e7acf10773d4c652c4988dfde0b",
+      "reason": "tables_raster_only: Tables 1 and 2 are images in the PDF; the .txt has only their captions, and it drops minus signs in Q and garbles matrices. Table and matrix values were confirmed on PDF pages 2-8."
+    },
+    {
+      "id": "heikkila2000-circular",
+      "cacheFile": "docs/papers/.cache/heikkila2000-circular.pdf",
+      "cacheHash": "b5d2a9390b157a4e5fe082d0a9a43252a4fb9354e74b55a1bc972ac52505ccd7",
+      "reason": "tables_raster_only: Tables 1 and 2 are images in the PDF; the .txt has only their captions, and it drops minus signs in Q and garbles matrices. Table and matrix values were confirmed on PDF pages 2-8."
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 69,
+    "derived": 2,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "IEEE TPAMI 22(10), pp. 1066-1077 (12-page published article)",
+      "sourceQuote": "IEEE TRANSACTIONS ON PATTERN ANALYSIS AND MACHINE INTELLIGENCE",
+      "sourceLocator": "running header p. 1066 (VOL. 22, NO. 10, OCTOBER 2000); last page 1077",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "eight intrinsic parameters theta_int=[s,f,u0,v0,k1,k2,p1,p2]^T and six extrinsic per frame [tx,ty,tz,omega,phi,kappa]^T (§4)",
+      "sourceQuote": "u0, v0, k1, k2, p1, p2]T and six extrinsic",
+      "sourceLocator": "§4, p. 1070",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "known 3D coordinates, radius r (0 for point-like marks), known Du, Dv",
+      "sourceQuote": "In that case, the radius is set to zero",
+      "sourceLocator": "§4, p. 1069-1070",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Target accuracy: \"an accuracy of 1/50 of the pixel size\"",
+      "sourceQuote": "that an accuracy of 1/50 of the pixel size is achievable with",
+      "sourceLocator": "§7 p. 1076; also §1 and Abstract",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Multiframe calibration shares intrinsics across frames",
+      "sourceQuote": "multiframe calibration, each frame has separate extrinsic",
+      "sourceLocator": "§4, p. 1070",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Planar or non-planar control points are both handled (§4, Step 1)",
+      "sourceQuote": "If all the control points are coplanar, only a submatrix",
+      "sourceLocator": "§4 Step 1, p. 1070",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Two main improvements: camera model mapping in both directions; elimination of the circle-centre bias",
+      "sourceQuote": "camera model, which allows accurate mapping in both",
+      "sourceLocator": "§1, p. 1066",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "backward: distorted image to lines of sight or a known 3D plane",
+      "sourceQuote": "distorted camera coordinates to lines of sight in the",
+      "sourceLocator": "§2 p. 1069; §7",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Eq. 1-3: [u,v,1]^T ∝ [λu,λv,λ]^T = F[X,Y,Z,1]^T = PM[X,Y,Z,1]^T, P=[[sf,0,u0,0],[0,f,v0,0],[0,0,1,0]], M=[[R,t],[0,1]], s aspect ratio",
+      "sourceQuote": "is a scale factor, s is the aspect ratio, and M is a 4 by 4",
+      "sourceLocator": "Eq. 1-3, p. 1067",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Eq. 4: phi = sin^-1 r31, etc.; singular at r31 = ±1",
+      "sourceQuote": "has singularity if r31",
+      "sourceLocator": "Eq. 4, p. 1067",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Euler singularity: paper allows choosing kappa=0 and omega=atan2(r12,r22), or vice versa, citing Melen (§2)",
+      "sourceQuote": "those cases, we can choose",
+      "sourceLocator": "§2, p. 1067",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Eq. 5: a_c = a_d + F_D(a_d, δ); radial plus decentering; ū_d=u_d−u0, v̄_d=v_d−v0, r_d=sqrt(ū_d²+v̄_d²)",
+      "sourceQuote": "decompose the distortion into radial and decentering",
+      "sourceLocator": "Eq. 5-6, p. 1068",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Eq. 6 (all signs positive): u-row ū_d(k1r_d²+k2r_d⁴+k3r_d⁶+…)+(2p1ū_d v̄_d+p2(r_d²+2ū_d²))(1+p3r_d²+…); v-row v̄_d(k1r_d²+k2r_d⁴+k3r_d⁶+…)+(p1(r_d²+2v̄_d²)+2p2ū_d v̄_d)(1+p3r_d²+…); δ=[k1,k2,…,p1,p2,…]^T",
+      "sourceQuote": "the decentering or tangential distortion which may occur",
+      "sourceLocator": "Eq. 6, p. 1068 (PDF image)",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Eq. 9-11: first-order Taylor expansion of F_D about a_c; a_d = a_c − (I+D(a_c))^-1 F_D(a_c,δ)",
+      "sourceQuote": "first order Taylor series approximation of F D about ac",
+      "sourceLocator": "Eq. 9-11, p. 1068",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Eq. 12: a_d ≈ a_c − 1/(d11+d22+1) F_D(a_c,δ) ≡ a_c − F*_D(a_c,δ), since elements of D are small",
+      "sourceQuote": "are small (<< 1) which makes it",
+      "sourceLocator": "Eq. 12, p. 1068",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Eq. 13: for two radial and two decentering coefficients the factor is 1/(4k1r_c²+6k2r_c⁴+8p1v̄_c+8p2ū_c+1)",
+      "sourceQuote": "coefficients p1 and p2 are used, the approximation of the",
+      "sourceLocator": "Eq. 13, p. 1069",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "This forward model lets least squares run on observed (distorted) coordinates",
+      "sourceQuote": "optimization with the distorted image coordinates",
+      "sourceLocator": "§7, p. 1076; §2",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Q = diag(−1/r², −1/r², 1) (the .txt drops the minus signs)",
+      "sourceQuote": "For the circle R,",
+      "sourceLocator": "§3, p. 1069 (PDF image)",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "plane-to-image map FH with H = [[h1,h2,h0],[0,0,1]] (Eq. 14)",
+      "sourceQuote": "lines with a known 2D plane",
+      "sourceLocator": "Eq. 14 and the unnumbered H after it, p. 1069",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "image conic S = ((FH)^-1)^T Q (FH)^-1 (Eq. 17, 18)",
+      "sourceQuote": "We can see that the result is a quadratic curve, whose",
+      "sourceLocator": "Eq. 17-18, p. 1069",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "ellipse centre λ[e_c;1] = S^-1[0,0,1]^T (Eq. 19) combining to λ[e_c;1] = F G f3 (Eq. 20), G = HQ^-1H^T, f3 last row of F",
+      "sourceQuote": "The matrix G specifies the geometry, position, and",
+      "sourceLocator": "Eq. 19-20, p. 1069",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "e_d = e_c − F*_D(e_c,δ) (Eq. 21); using (20) instead of (1) gives an unbiased relationship",
+      "sourceQuote": "obtain an unbiased relationship between the observed",
+      "sourceLocator": "Eq. 21, p. 1069",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Step 1: nominal focal length, aspect ratio, image centre; F̂ = PM̂ = [P13R̂ P13t̂] (Eq. 23); R̂ = P13^-1 F̂13, t̂ = P13^-1 F̂4 (Eq. 24-25)",
+      "sourceQuote": "where P13 is a matrix containing the first three columns",
+      "sourceLocator": "Eq. 23-25, p. 1070",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "SVD R̂ = UΣV^T, R̂' = UΣ'V^T with Σ' = diag(1,1,|UV^T|) (Eq. 26-27)",
+      "sourceQuote": "normalize and orthogonalize it using the singular value",
+      "sourceLocator": "Eq. 26-27, p. 1070",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "coplanar points: only two columns of R̂' estimated, third from orthogonality",
+      "sourceQuote": "by utilizing the orthogonality of the basis vectors. If",
+      "sourceLocator": "§4 Step 1, p. 1070",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "θ̂0 = [1, f0, Nu/2, Nv/2, 0,0,0,0, θ_ext^T(1), …]^T (Eq. 28)",
+      "sourceQuote": "where f0 is the nominal focal length, Nu and Nv are the",
+      "sourceLocator": "Eq. 28, p. 1070",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Step 2: minimise J(θ) = y^T C_e^-1 y (Eq. 29), y stacks e_o(n,k) − e_d(n,k), C_e block-diagonal (Eq. 30), sample covariance from W images (Eq. 31), θ̂ = argmin J (Eq. 32)",
+      "sourceQuote": "forward camera model are estimated by minimizing the",
+      "sourceLocator": "Eq. 29-32, pp. 1070-1071",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Levenberg-Marquardt is named as a suitable optimiser",
+      "sourceQuote": "Levenberg-Marquardt method [12], that can be applied",
+      "sourceLocator": "§4 Step 2, p. 1071",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Step 3: grid of about 1,000 to 2,000 points (e.g. 40 by 40) extending approximately 5-10 percent outside the effective image region",
+      "sourceQuote": "approximately 5-10 percent outside the effective image",
+      "sourceLocator": "§4 Step 3, p. 1071",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "[a_c(i) − a_d(i)] = [B(i)]δ (Eq. 33); δ̂' = [B]^+[a_c − a_d] (Eq. 34); other intrinsics shared",
+      "sourceQuote": "would fulfill (5) expressed in the following matrix form:",
+      "sourceLocator": "Eq. 33-34, p. 1071",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "C1: \"bias correction for circular control\" points and \"a nonrecursive method for reversing the distortion model\"",
+      "sourceQuote": "points and a nonrecursive method for reversing the distortion model",
+      "sourceLocator": "Abstract",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "C2: camera model \"which allows accurate mapping in both\" directions",
+      "sourceQuote": "camera model, which allows accurate mapping in both",
+      "sourceLocator": "§1, p. 1066",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "C3: \"The accuracy analysis is presented\"",
+      "sourceQuote": "The accuracy analysis is presented and the error sources that can",
+      "sourceLocator": "Abstract",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "C4: 1/50 pixel achievable if line jitter and chromatic aberration are eliminated",
+      "sourceQuote": "that an accuracy of 1/50 of the pixel size is achievable with",
+      "sourceLocator": "§7, p. 1076",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Assumption 1: target accuracy \"should be better that the accuracy aspired to in the image\" space; 2 µm for 100 mm target at 1/50 pixel",
+      "sourceQuote": "should be better that the accuracy aspired to in the image",
+      "sourceLocator": "§6 Calibration target, p. 1076",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Assumption 2: principal point coincides with centre of distortion (citing Willson and Shafer)",
+      "sourceQuote": "The camera model used assumes that the principal point",
+      "sourceLocator": "§6, p. 1075; ref [16]",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Assumption 3: pinhole single projection centre; real optics deviate for large apertures and short distances",
+      "sourceQuote": "unfortunately real optics do not behave exactly like that.",
+      "sourceLocator": "§6, p. 1075",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Assumption 4: nominal-value initialisation \"more reliable\"",
+      "sourceQuote": "it is often more reliable to use the nominal values",
+      "sourceLocator": "§4 Step 1, p. 1070",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Assumption 5: C_e^-1 may be omitted when noise iid or C_e unknown; iid generally not fulfilled (ellipse size, inclined ellipses)",
+      "sourceQuote": "and identically distributed noise is not fulfilled, because",
+      "sourceLocator": "§4 Step 2, p. 1071",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Assumption 7: linear distortion neglected, \"less than 0.01 pixels\"",
+      "sourceQuote": "than 0.01 pixels [8])",
+      "sourceLocator": "§2, p. 1068",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Real image residual 0.048 px horizontal, 0.038 px vertical vs about 0.01 synthetic",
+      "sourceQuote": "average residual error is 0.048 pixels (horizontal) and",
+      "sourceLocator": "§5.1, p. 1074",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Fluorescent→halogen shifted points up to roughly 0.6 px, growing radially, chromatic aberration; horizontal shift from line jitter (PLL)",
+      "sourceQuote": "deviation is called line jitter, and it can be systematic as",
+      "sourceLocator": "§6 p. 1076; Fig. 4 p. 1075",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Eq. 33 \"does not hold exactly\" so δ' is refit",
+      "sourceQuote": "inverse distortion model, (33) does not hold exactly.",
+      "sourceLocator": "§4 Step 3, p. 1071",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Wide-angle optics: components not compensated by the model",
+      "sourceQuote": "angle optics that are not compensated for by this model.",
+      "sourceLocator": "§6, p. 1075",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Ellipse detector not completely unbiased; remaining error of no practical significance",
+      "sourceQuote": "which is not completely unbiased. However, the effect of",
+      "sourceLocator": "§5.1, pp. 1073-1074",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "\"Even small inaccuracy in F can cause significant errors especially in the intrinsic parameters. As a consequence, optimization may fail.\"",
+      "sourceQuote": "can cause significant errors especially in the",
+      "sourceLocator": "§4 Step 1, p. 1070",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "s and f linearly coupled to Du, Dv",
+      "sourceQuote": "they are linearly dependent on the parameters s and f that",
+      "sourceLocator": "§2, p. 1068",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Distortion parameters strongly coupled; cannot be reliably estimated without the other camera parameters",
+      "sourceQuote": "strong coupling, they cannot be reliably estimated without",
+      "sourceLocator": "§2, p. 1068",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Iterations: A and B 11 on average; C about 20",
+      "sourceQuote": "11 iterations were performed on average. For method C,",
+      "sourceLocator": "§5.1, p. 1074",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Inverse model error below 0.005 px for almost all k1 (Fig. 3a); decentering error insignificantly small for all three methods",
+      "sourceQuote": "remains below 0.005 pixels for almost all parameter values.",
+      "sourceLocator": "§5.2, p. 1074; Fig. 3a",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "C_e estimated from 200 images underestimated, making theoretical covariance (Eq. 35) smaller than the true one",
+      "sourceQuote": "became underestimated in this case, causing the theoretical",
+      "sourceLocator": "§5.1, p. 1074; Eq. 35",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Don't use when error sources of §6 uncontrolled (suppression is a prerequisite, Abstract)",
+      "sourceQuote": "the suppression of external error sources becomes a prerequisite for successful calibration.",
+      "sourceLocator": "Abstract",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "the weighted variant (method C) needs many repeated images to estimate C_e (§4); without them C_e^-1 can be omitted (method B), which keeps the bias correction",
+      "sourceQuote": "in (29) can be omitted",
+      "sourceLocator": "§4 Step 2, p. 1071; §5.1",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Compared against methods A/B/C and inverse methods 1/2/3 (method 3 recursion Eq. 8 with three iterations)",
+      "sourceQuote": "Method 3 is a recursive approach and it is based on (8) with",
+      "sourceLocator": "§5.1 p. 1073; §5.2 pp. 1074-1075",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Tsai quotes: \"only radial distortion\" and \"the solution is not optimal\" (§2, on Tsai and Lenz-Tsai)",
+      "sourceQuote": "can be used and the solution is not optimal",
+      "sourceLocator": "§2, p. 1068",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "\"are fast but quite inaccurate\" (§1, said of the 'other techniques also based on the linear transformation', refs [3]-[6]; Tsai [2] only placed in the same 'simplifying or linearizing' category)",
+      "sourceQuote": "[5], [6], are fast but quite inaccurate",
+      "sourceLocator": "§1, p. 1066",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "relation none tsai1987-versatile / tsai-versatile-calibration (confidence low): no stated supersession; do not mark Tsai historical on this evidence",
+      "sourceQuote": "by Roger Tsai [2] belongs to this category",
+      "sourceLocator": "§1 p. 1066; §2 p. 1068",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "weng1992-camera: \"suggested an iterative scheme where the parameters of the\"; none",
+      "sourceQuote": "suggested an iterative scheme where the parameters of the",
+      "sourceLocator": "§2, p. 1068",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "bundle adjustment (Brown 1974 [1]): \"are computationally greedy full-scale\"; none",
+      "sourceQuote": "adjustment [1], are computationally greedy full-scale",
+      "sourceLocator": "§1, p. 1066",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "heikkila1997-four-step: the paper does not cite a 1997 Heikkilä work (reference list [1]-[18] checked); none",
+      "sourceQuote": "Moment and Curvature Preserving Technique for",
+      "sourceLocator": "References [1]-[18], pp. 1076-1077",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Builds on: [tsai1987-versatile, weng1992-camera] (cited as prior calibration work, §2); Melen 1994, Brown 1974, Faugeras-Toscani 1987, Kanatani 1993/1994 named",
+      "sourceQuote": "Tsai [2] and Lenz and Tsai [9] decomposed",
+      "sourceLocator": "§2 p. 1068; refs [5], [6], [11], [15]",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Provenance page map (§2 pp. 1066-1069, Eq. 1-4 p.1067, Eq. 5-12 p.1068, Eq. 13-21 p.1069, Eq. 22-34 pp.1070-1071, Tables p.1072/1073, Eq. 35 & Fig. 3 p.1074, Fig. 4 p.1075, §7 p.1076)",
+      "sourceQuote": "Computationally, the new procedure does not increase",
+      "sourceLocator": "PDF pages 1066-1077",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Experimental setup: 200 synthetic ray-traced images, Gaussian noise sigma=2, 3x3 Gaussian blur sigma=1 px; Sony SSC-M370CE, 6.3x4.7 mm sensor, 8.5 mm Cosmicar lens, 768x576, 256 grey levels; two perpendicular planes with 256 points each",
+      "sourceQuote": "with a 6.3 mm by 4.7 mm image sensor and an 8.5 mm",
+      "sourceLocator": "§5.1, pp. 1072-1073",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Table 1 cell layout as the header states ('estimated bias / conf. min. (99%) / conf. max. (99%)'); text says 95 percent (inconsistency)",
+      "sourceQuote": "a 95 percent confidence level are also presented",
+      "sourceLocator": "Table 1 header p. 1072 (PDF image); §5.1 text p. 1073",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Table 1 true values and biases A/B/C for s_u, f, u0, v0, k1, k2, p1, p2 (all 32 cells as in the note)",
+      "sourceQuote": "Estimated Bias with Confidence Limits",
+      "sourceLocator": "Table 1, p. 1072 (raster in .txt; values read on PDF image)",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Table 2 theoretical std and estimated std A/B/C (all 32 cells as in the note; first row = estimate; 95% limits)",
+      "sourceQuote": "Estimated Standard Deviation with Confidence Limits",
+      "sourceLocator": "Table 2, p. 1073 (raster in .txt; values read on PDF image)",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Residual about 0.01 px (B, C synthetic), over 0.02 (A); inverse-model test 10,000 random points",
+      "sourceQuote": "10,000 random points were generated inside the image",
+      "sourceLocator": "§5.1-5.2, p. 1074",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Fig. 3a k1 range about ±5·10^-3 mm^-2; Fig. 3b k2 about ±1·10^-4 mm^-4",
+      "sourceQuote": "The error of three different inverse distortion models (a) as a",
+      "sourceLocator": "Fig. 3, p. 1074 (axes on PDF image)",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "For k2 (Fig. 3b) the three-iteration recursion (method 3) outperforms method 1, though both errors remain small; method 2 is the least accurate (§5.2)",
+      "sourceQuote": "radial distortion coefficient k2. Now, method 3 seems to",
+      "sourceLocator": "§5.2, p. 1075; Fig. 3b",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c061",
+      "claim": "zhang2000-flexible: not mentioned; none",
+      "sourceQuote": "Linejitter and Geometric Calibration of CCD",
+      "sourceLocator": "References [1]-[18] (last entry [18]), p. 1076",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true,
+      "note": "Checked the full reference list and body: no Zhang citation (manuscript received Dec 1998). none is right. Id exists."
+    },
+    {
+      "id": "c063",
+      "claim": "UPDATE fitzgibbon-direct-ellipse-fit: paper extracts ellipse centres via moment and curvature preserving boundary detection and renormalisation conic fitting (Kanatani), not direct least squares",
+      "sourceQuote": "ellipse detection technique [14] and renormalization conic",
+      "sourceLocator": "§5.1, p. 1073; refs [14], [15]",
+      "sourceId": "heikkila2000-circular",
+      "quoteVerified": true,
+      "note": "Method attribution correct. 'not direct least squares' is the note's inference: the paper never names Fitzgibbon or direct least-squares ellipse fitting, so it does not position itself against that page; the optional UPDATE adds no source-backed relation and is best dropped."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "wave 5: re-check after fixes; the optional fitzgibbon-direct-ellipse-fit UPDATE entry was then removed as the verifier advised (c063)"
+}

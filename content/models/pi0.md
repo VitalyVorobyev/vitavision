@@ -3,7 +3,7 @@ title: "π0"
 date: 2026-12-13
 summary: "Vision-language-action flow model: a pre-trained PaliGemma 3B VLM plus a roughly 300M-parameter action expert (3.3B in total) that generates 50-step continuous action chunks by conditional flow matching, integrated with 10 forward-Euler steps, pre-trained on about 10,000 hours of multi-robot data and then post-trained on task-specific data."
 tags: ["deep-learning"]
-domain: representation-learning
+domain: robot-guidance
 author: "Vitaly Vorobyev"
 difficulty: advanced
 arch_family: hybrid

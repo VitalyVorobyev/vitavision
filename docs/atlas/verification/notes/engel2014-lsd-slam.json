@@ -1,0 +1,719 @@
+{
+  "slug": "engel2014-lsd-slam",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "a89c874d46b4fbfd73e1266a33537bebc75055b68044572577a83c6fe7c0dbb6",
+  "sources": [
+    {
+      "id": "engel2014-lsd-slam",
+      "cacheFile": "docs/papers/.cache/engel2014-lsd-slam.txt",
+      "cacheHash": "ce418dfedd8f8a99ad7c6b5183932342b41589df14fba0f385f77bca91129d47"
+    },
+    {
+      "id": "engel2014-lsd-slam",
+      "cacheFile": "docs/papers/.cache/engel2014-lsd-slam.pdf",
+      "cacheHash": "9d39989b15d1847d51432e90ba02cf5c7ae2b04da478214cf3fa050d2c39c64a"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 70,
+    "derived": 3,
+    "mismatch": 3,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "direct, i.e. feature-less: it works on image intensities, not keypoints (\"a direct (feature-less) monocular SLAM algo-\", Abstract)",
+      "sourceQuote": "We propose a direct (feature-less) monocular SLAM algo-",
+      "sourceLocator": "Abstract",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "the overview figure labels the input \"640 x 480 at 30Hz\", Fig. 3",
+      "sourceQuote": "(640 x 480 at 30Hz)",
+      "sourceLocator": "Fig. 3, p. 6",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "images are in normalised pixel coordinates, i.e. intrinsic calibration is folded in (§2 Notation)",
+      "sourceQuote": "pixel coordinates, i.e., they include the intrinsic camera calibration",
+      "sourceLocator": "§2 Notation, p. 4",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Output: a global map that is a pose graph of keyframes, each with a semi-dense inverse depth map and its variance, and sim(3) edges between keyframes (§3.2)",
+      "sourceQuote": "The map is represented as a pose graph of keyframes: Each keyframe Ki consists",
+      "sourceLocator": "§3.2, p. 7",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Scale is unobservable for a monocular camera and drifts; the method represents it explicitly (§1, §3.5)",
+      "sourceQuote": "the world cannot be observed and drifts over time, being one of the major error",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "The paper says it runs in real time on a CPU (Abstract)",
+      "sourceQuote": "in real-time on a CPU.",
+      "sourceLocator": "Abstract",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Notation (§2): I : Ω → R, D : Ω → R+, V : Ω → R+; d = z^-1",
+      "sourceQuote": "the paper we use d to denote the inverse of the depth z of a point",
+      "sourceLocator": "§2 Notation, p. 4 (PDF checked)",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Three components (§3.1, Fig. 3): tracking, depth map estimation, map optimization",
+      "sourceQuote": "The algorithm consists of three major components: tracking, depth map es-",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Tracking: variance-normalised photometric error over se(3) (Eq. 12-14), Huber (Eq. 15), iteratively re-weighted Gauss-Newton with left-multiplied increment (Eq. 5-9); residual variance from propagating V_i (Eq. 14, Eq. 11)",
+      "sourceQuote": "using covariance propagation as described in Sec. 2.3, and utilizing the inverse",
+      "sourceLocator": "§3.3, p. 8",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "\"filtering over a large number of pixelwise small-baseline stereo\" comparisons (Abstract) with interleaved spatial regularisation (as proposed in [9])",
+      "sourceQuote": "filtering over a large number of pixelwise small-baseline stereo compar-",
+      "sourceLocator": "Abstract; §3.1 p. 7",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "if the camera has moved too far (Eq. 16), a new keyframe is created by projecting the previous keyframe's points into it, regularising, and rescaling to mean inverse depth 1 (§3.4)",
+      "sourceQuote": "depth map is initialized by projecting points from the previous keyframe into it,",
+      "sourceLocator": "§3.4 Depth Map Creation, p. 9",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "sim(3) constraints to close-by keyframes (ten closest plus one appearance-based loop-closure candidate)",
+      "sourceQuote": "ten keyframes, as well as a suitable candidate proposed by an appearance-based",
+      "sourceLocator": "§3.5 Constraint Search, pp. 10-11",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "direct sim(3) alignment with an added depth residual (Eq. 17-19), reciprocal tracking check (Eq. 20); pose graph optimised in the background (Eq. 21)",
+      "sourceQuote": "tinuously optimized in the background using pose graph optimization [18]. The",
+      "sourceLocator": "§3.6, p. 11",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Eq. 1: G = [[R, t],[0, 1]], R in SO(3), t in R^3",
+      "sourceQuote": "denotes rotation and translation in 3D, i.e. is defined by",
+      "sourceLocator": "Eq. 1, p. 4 (PDF)",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Eq. 2: ξ_ki := ξ_kj ∘ ξ_ji := log_SE(3)( exp_se(3)(ξ_kj) · exp_se(3)(ξ_ji) )",
+      "sourceQuote": "nation operator ◦ : se(3) × se(3) → se(3) as",
+      "sourceLocator": "Eq. 2, p. 4 (PDF)",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Eq. 3: ω(p, d, ξ) := (x'/z', y'/z', 1/z')^T with (x', y', z', 1)^T := exp_se(3)(ξ) · (p_x/d, p_y/d, 1/d, 1)^T",
+      "sourceQuote": "Further, we define the 3D projective warp function ω, which projects an",
+      "sourceLocator": "Eq. 3, p. 4 (PDF)",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Eq. 4: S = [[sR, t],[0, 1]], s in R+; ξ in sim(3) in R^7; exp/log, concatenation, ω_s defined analogously, details deferred to [23] (Strasdat et al. 2010, RSS)",
+      "sourceQuote": "tion and a projective warp function ωs can be defined analogously to the se(3)",
+      "sourceLocator": "Eq. 4, pp. 4-5; ref. [23]",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Eq. 5: E(ξ) = Σ_i ( I_ref(p_i) − I(ω(p_i, D_ref(p_i), ξ)) )², r_i² := squared summand",
+      "sourceQuote": "Two images are aligned by Gauss-Newton minimization of the photometric error",
+      "sourceLocator": "Eq. 5, p. 5 (PDF)",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Eq. 6: δξ^(n) = −(J^T J)^-1 J^T r(ξ^(n)), J = ∂r(ε ∘ ξ^(n))/∂ε at ε = 0",
+      "sourceQuote": "where J is the derivative of the stacked residual vector r = (r1 , . . . , rn )T with",
+      "sourceLocator": "Eq. 6, p. 5 (PDF)",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Eq. 7: ξ^(n+1) = δξ^(n) ∘ ξ^(n)",
+      "sourceQuote": "ξ (n+1) = δξ (n) ◦ ξ (n) .",
+      "sourceLocator": "Eq. 7, p. 5",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Eq. 8: E(ξ) = Σ_i w_i(ξ) r_i²(ξ); Eq. 9: δξ^(n) = −(J^T W J)^-1 J^T W r(ξ^(n))",
+      "sourceQuote": "δξ (n) = −(JT WJ)−1 JT Wr(ξ (n) ).",
+      "sourceLocator": "Eqs. 8-9, p. 5",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Eq. 10: ξ^(n) = ε ∘ ξ_true, ε ~ N(0, Σ_ξ); (J^T W J)^-1 from last iteration is the covariance estimate",
+      "sourceQuote": "last iteration (JT WJ)−1 is an estimate for the covariance Σ ξ of a left-multiplied",
+      "sourceLocator": "Eq. 10, p. 5",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Eq. 11: Σ_f ≈ J_f Σ_X J_f^T",
+      "sourceQuote": "Σ f ≈ Jf Σ X JTf .",
+      "sourceLocator": "Eq. 11, §2.3, p. 6",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Eq. 12: E_p(ξ_ji) = Σ_{p in Ω_Di} || r_p²(p, ξ_ji) / σ²_{r_p(p, ξ_ji)} ||_δ",
+      "sourceQuote": "photometric error",
+      "sourceLocator": "Eq. 12, §3.3, p. 7 (PDF)",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Eq. 13: r_p(p, ξ_ji) := I_i(p) − I_j( ω(p, D_i(p), ξ_ji) )",
+      "sourceQuote": "with rp (p, ξ ji ) := Ii (p) − Ij (ω(p, Di (p), ξ ji ))",
+      "sourceLocator": "Eq. 13, p. 7",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Eq. 14: σ²_{r_p(p, ξ_ji)} := 2σ_I² + ( ∂r_p(p, ξ_ji)/∂D_i(p) )² V_i(p)",
+      "sourceQuote": "using covariance propagation as described in Sec. 2.3, and utilizing the inverse",
+      "sourceLocator": "Eq. 14, p. 7 (PDF)",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Eq. 15: ||r²||_δ := r²/(2δ) if |r| ≤ δ, |r| − δ/2 otherwise, \"applied to the normalized residual\"",
+      "sourceQuote": "applied to the normalized residual.",
+      "sourceLocator": "Eq. 15, §3.3, p. 8 (PDF)",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Eq. 16: dist(ξ_ji) := ξ_ji^T W ξ_ji, W diagonal weight matrix; keyframe selection threshold",
+      "sourceQuote": "where W is a diagonal matrix containing the weights.",
+      "sourceLocator": "Eq. 16, §3.4, p. 8",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Eq. 17: E(ξ_ji) := Σ_{p in Ω_Di} || r_p²/σ²_{r_p} + r_d²/σ²_{r_d} ||_δ",
+      "sourceQuote": "where the photometric residual rp2 and σr2p is defined as in (13) - (14). The depth",
+      "sourceLocator": "Eq. 17, §3.5, p. 10 (PDF)",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Eq. 18: r_d(p, ξ_ji) := [p']_3 − D_j([p']_{1,2}), p' := ω_s(p, D_i(p), ξ_ji)",
+      "sourceQuote": "where p0 := ωs (p, Di (p), ξ ji ) denotes the transformed point.",
+      "sourceLocator": "Eq. 18, p. 10 (PDF)",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Eq. 19: σ²_{r_d} := V_j([p']_{1,2}) (∂r_d/∂D_j([p']_{1,2}))² + V_i(p) (∂r_d/∂D_i(p))²",
+      "sourceQuote": "residual and its variance is computed as",
+      "sourceLocator": "Eq. 19, p. 10 (PDF)",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Eq. 20: e(ξ_{jk i}, ξ_{i jk}) := (ξ_{jk i} ∘ ξ_{i jk})^T ( Σ_{jk i} + Adj_{jk i} Σ_{i jk} Adj_{jk i}^T )^-1 (ξ_{jk i} ∘ ξ_{i jk}); adjoint transforms Σ_{i jk} into correct tangent space",
+      "sourceQuote": "Adjjk i is used to transform Σ ijk into the correct tangent space.",
+      "sourceLocator": "Eq. 20, §3.5, p. 11 (PDF)",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Eq. 21: E(ξ_W1 … ξ_Wn) := Σ_{(ξ_ji, Σ_ji) in E} (ξ_ji ∘ ξ_Wi^-1 ∘ ξ_Wj)^T Σ_ji^-1 (ξ_ji ∘ ξ_Wi^-1 ∘ ξ_Wj); PDF prints inverse in both factors; .txt garbles",
+      "sourceQuote": "convention from Sec. 2.2 – defined by (W defining the world frame)",
+      "sourceLocator": "Eq. 21, §3.6, p. 11 (PDF)",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Huber weighting applied to the sum of normalised photometric and depth residuals \"which accounts for the fact that if one is an outlier, the other typically is as well\"",
+      "sourceQuote": "– which accounts for the fact that if one is an outlier, the other typically is as well.",
+      "sourceLocator": "§3.5, p. 10",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "each keyframe's depth map is scaled to mean inverse depth one, and \"this scaling factor is directly incorporated into the sim(3) camera pose\"; depth residual required because \"photometric error alone does not constrain the scale\"",
+      "sourceQuote": "this scaling factor is directly incorporated into the sim(3) camera pose. Finally, it",
+      "sourceLocator": "§3.4 p. 9; §3.5 p. 10",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Footnote 1: gradient of the depth map approximated as zero in the sim(3) computation, \"which significantly speeds\" up",
+      "sourceQuote": "We approximate the gradient of the depth map to be zero, which significantly speeds",
+      "sourceLocator": "§3.5 footnote 1, p. 10",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Initialisation: \"a first keyframe with a random depth map and large variance\"; \"locks\"; evaluation deferred to future work",
+      "sourceQuote": "a first keyframe with a random depth map and large variance.",
+      "sourceLocator": "§3.1 Initialization, p. 7",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "paper uses left multiplication (consistent with [23]) while \"the default type-implementation in g2o [18] assumes\" right-multiplication",
+      "sourceQuote": "with [23], while e.g. the default type-implementation in g2o [18] assumes right-",
+      "sourceLocator": "§2.2, p. 6",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "C1: \"a framework for large-scale, direct monocular SLAM, in particular\" \"a novel scale-aware image alignment algorithm to directly estimate the similarity\" transform ξ ∈ sim(3) between two keyframes (§1.2)",
+      "sourceQuote": "a novel scale-aware image alignment algorithm to directly estimate the similarity",
+      "sourceLocator": "§1.2, p. 3",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "C3: pose graph \"consisting of keyframes as vertices with 3D similarity transforms as edges\", \"elegantly incorporating changing scale\", allowing detection and correction of accumulated drift",
+      "sourceQuote": "graph consisting of keyframes as vertices with 3D similarity transforms as edges,",
+      "sourceLocator": "§1.2, p. 3",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "C4: real-time on a CPU, and, as odometry, even on a modern smartphone [22]",
+      "sourceQuote": "and correct accumulated drift. The method runs in real-time on a CPU, and as",
+      "sourceLocator": "§1.2, p. 3",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Caveat: depth-map filtering and small-baseline stereo machinery attributed to reference [9] (Engel, Sturm, Cremers, ICCV 2013)",
+      "sourceQuote": "into the existing depth map, thereby refining it and potentially adding new pixels",
+      "sourceLocator": "§3.4 Depth Map Refinement, p. 9; ref. [9]",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Assumption 1: sufficiently accurate initialisation, problem has \"inherent non-convexity\"; previous frame pose provides it for tracking, not available for loop closures",
+      "sourceQuote": "rect image alignment lies in the inherent non-convexity of the problem, and hence",
+      "sourceLocator": "§3.5 Convergence Radius, p. 11",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Assumption 2: photometric consistency; outliers from \"occlusions or reflections\" down-weighted by Huber/IRLS",
+      "sourceQuote": "In order to be robust to outliers arising e.g. from occlusions or reflections, dif-",
+      "sourceLocator": "§2.2, p. 5",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Assumption 3: Gaussian intensity noise σ_I²; independent Gaussian residuals for the covariance; \"In practice, the residuals are highly correlated, such that\" Σ_ξ is only a lower bound",
+      "sourceQuote": "In practice, the residuals are highly correlated, such that Σ ξ is only a lower",
+      "sourceLocator": "§2.2, p. 6",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Assumption 4: semi-dense, depth only where \"sufficiently large intensity gradient\"",
+      "sourceQuote": "in the vicinity of sufficiently large intensity gradient, hence semi-dense.",
+      "sourceLocator": "§3.2, p. 7",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Assumption 5: sufficient translational motion for depth to converge from random initialisation",
+      "sourceQuote": "translational camera movement in the first seconds, the algorithm “locks” to a",
+      "sourceLocator": "§3.1, p. 7",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Tracking failure 'x' for keypoint-based mono-SLAM [15] on fr2/desk; LSD-SLAM reports numbers on all four sequences",
+      "sourceQuote": "fr2/desk 4.52 (116) 13.50 x 1.77 9.5",
+      "sourceLocator": "Fig. 9, p. 13 (PDF)",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "TUM RGB-D \"is a very challenging\" benchmark for monocular SLAM: \"fast rotational movement, strong motion blur and rolling shutter artifacts\"",
+      "sourceQuote": "fast rotational movement, strong motion blur and rolling shutter artifacts.",
+      "sourceLocator": "§4.2, p. 12",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Fig. 10 shows that without ESM and with fewer pyramid levels tracking succeeds for fewer frames (\"ESM and more pyramid levels clearly increase the\")",
+      "sourceQuote": "the final translational error. ESM and more pyramid levels clearly increase the",
+      "sourceLocator": "Fig. 10 caption, p. 14",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Scale: depth normalised to mean inverse depth one so the keyframe threshold (Eq. 16) is relative to scene scale; Huber/threshold rules would be \"ill-defined\" with scale-ambiguous distances",
+      "sourceQuote": "bust kernels (e.g. Huber) to be ill-defined.",
+      "sourceLocator": "§3.4 p. 8; §3.5 p. 9",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Coarse-to-fine pyramid \"starting at a very low resolution\" of only 20 × 15 pixels; ESM slightly increases convergence radius but \"does not significantly increase the\" precision",
+      "sourceQuote": "of only 20 × 15 pixels – much smaller than usually done – already helps to",
+      "sourceLocator": "§3.5, p. 11",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Fig. 4 caption: pure rotation, depth noise no effect; z translation no effect at image centre; x translation only residuals with x gradient",
+      "sourceQuote": "for x translation it only affects residuals with intensity-gradient in x direction.",
+      "sourceLocator": "Fig. 4 caption, p. 8",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "\"a roughly 500 m long trajectory which takes 6 minutes\" (§4.1); average inverse depth below 20 cm to over 10 m (Fig. 8; §5)",
+      "sourceQuote": "7 shows a roughly 500 m long trajectory which takes 6 minutes just before and",
+      "sourceLocator": "§4.1 p. 12; Fig. 8 p. 13",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Compared against in Fig. 9: semi-dense mono-VO [9], keypoint-based mono-SLAM [15] (PTAM), direct RGB-D SLAM [14], keypoint-based RGB-D SLAM [7]",
+      "sourceQuote": "[9], keypoint-based mono-SLAM [15], direct RGB-D SLAM [14] and keypoint-",
+      "sourceLocator": "Fig. 9 caption, p. 13; ref. [15]",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Benchmark row fr2/desk: 4.52 (116) | 13.50 | x | 1.77 | 9.5",
+      "sourceQuote": "fr2/desk 4.52 (116) 13.50 x 1.77 9.5",
+      "sourceLocator": "Fig. 9, p. 13 (PDF)",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Benchmark row fr2/xyz: 1.47 (38) | 3.79 | 24.28 | 1.18 | 2.6",
+      "sourceQuote": "fr2/xyz 1.47 (38) 3.79 24.28 1.18 2.6",
+      "sourceLocator": "Fig. 9, p. 13 (PDF)",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Benchmark row sim/desk: 0.04 (39) | 1.53 | - | 0.27 | -",
+      "sourceQuote": "sim/desk 0.04 (39) 1.53 - 0.27 -",
+      "sourceLocator": "Fig. 9, p. 13 (PDF)",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Benchmark row sim/slowmo: 0.35 (12) | 2.21 | - | 0.13 | -",
+      "sourceQuote": "sim/slowmo 0.35 (12) 2.21 - 0.13 -",
+      "sourceLocator": "Fig. 9, p. 13 (PDF)",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "absolute trajectory RMSE in cm; fr2/* are TUM RGB-D [25]; sim/* two simulated sequences from [12]; [14] and [7] use sensor depth",
+      "sourceQuote": "from [12], measured as absolute trajectory RMSE (cm). For LSD-SLAM, we also",
+      "sourceLocator": "Fig. 9 caption, p. 13",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Fig. 10 (p. 14): convergence radius and accuracy with/without ESM for different pyramid levels on two sequences, tracking all frames against frame 300 and frame 500 with identity initialisation; no tabulated numbers",
+      "sourceQuote": "on frame 300 (left) and frame 500 (right), using the identity as initialization.",
+      "sourceLocator": "Fig. 10 caption, p. 14",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Stated relation: Engel/Sturm/Cremers ICCV 2013 [9], \"uses direct image alignment coupled with filtering-based estimation of semi-dense\" depth maps as originally proposed in [9]; no registered id",
+      "sourceQuote": "uses direct image alignment coupled with filtering-based estimation of semi-dense",
+      "sourceLocator": "§1.2, p. 3",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "relation none forster2014-svo (confidence low): \"By combining direct tracking with keypoints, [10] achieves high frame-\"; \"All these approaches however are pure visual\"",
+      "sourceQuote": "[22]. By combining direct tracking with keypoints, [10] achieves high frame-",
+      "sourceLocator": "§1.1, p. 3",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "relation compared_with klein2007-ptam (confidence low, candidate)",
+      "sourceQuote": "proaches (both filtering-based [15, 19] and keyframe-based [15]) is to split the",
+      "sourceLocator": "§1.1 p. 1; Fig. 9 p. 13",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Stated relation: dense variational methods [24, 20, 21] incl. DTAM, \"In [24, 20, 21], accurate and fully dense depth maps are computed using a vari-\"",
+      "sourceQuote": "In [24, 20, 21], accurate and fully dense depth maps are computed using a vari-",
+      "sourceLocator": "§1.1, pp. 2-3",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Stated relation: Strasdat, Montiel, Davison RSS 2010 [23], \"To account for scale-drift arising in monocular SLAM, [23] proposed a keypoint-\"; no registered id",
+      "sourceQuote": "To account for scale-drift arising in monocular SLAM, [23] proposed a keypoint-",
+      "sourceLocator": "§1.1, p. 3",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Stated relation: Kerl, Sturm, Cremers [14], \"In [14], a pose graph based RGB-D SLAM method is proposed, which also\"; used for IRLS weighting (§2.2) and Fig. 9 column",
+      "sourceQuote": "In [14], a pose graph based RGB-D SLAM method is proposed, which also",
+      "sourceLocator": "§1.1 p. 3; §2.2 p. 5",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Connections: builds on [9], Strasdat [23], g2o [18], ESM [3]; klein2007-ptam only positioned against",
+      "sourceQuote": "graph optimization framework like g2o [18].",
+      "sourceLocator": "§1.1, §2.1, §3.5, refs. [3], [9], [18], [23]",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Provenance: index stanza engel2014-lsd-slam (ECCV 2014, DOI 10.1007/978-3-319-10605-2_54); cache 703 lines, 16 pages",
+      "sourceQuote": "LSD-SLAM: Large-Scale Direct Monocular SLAM",
+      "sourceLocator": "title, p. 1; index.yaml",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Provenance: Eq. 1-4 §2.1 (pp. 4-5); Eq. 5-10 p. 5; Eq. 11 p. 6; Eq. 12-14 p. 7; Eq. 15-16 p. 8; Eq. 17-19 p. 10; Eq. 20-21 p. 11; Fig. 9 p. 13; Fig. 10 p. 14",
+      "sourceQuote": "2.1 3D Rigid Body and Similarity Transformations",
+      "sourceLocator": "PDF pp. 4-14",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c047",
+      "claim": "No explicit photometric-calibration or exposure model is described in this paper (?)",
+      "sourceQuote": "Further, we assume Gaussian image intensity noise",
+      "sourceLocator": "§3.3, p. 8",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true,
+      "note": "Open question answered: full read of the cache finds no exposure, vignetting, response-function or affine-brightness term; intensities enter only through Eq. 13 and the Gaussian noise σ_I^2. The absence claim holds; the '?' can be dropped."
+    },
+    {
+      "id": "c051",
+      "claim": "Assumption 7: TUM RGB-D evaluation uses the first depth map to bootstrap scale; ATE numbers therefore not scale-free from-scratch monocular results (inference)",
+      "sourceQuote": "use the very first depth map to bootstrap the system and get the correct initial",
+      "sourceLocator": "§4.2, p. 12",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true,
+      "note": "Inference is correct: the sensor depth of frame 1 fixes initial depth and scale, so the LSD-SLAM column is not a pure-monocular bootstrap."
+    },
+    {
+      "id": "c057",
+      "claim": "Huber δ, noise σ_I² and keyframe weight matrix W are not given numeric values (§3.3, §3.4, §4)",
+      "sourceQuote": "where W is a diagonal matrix containing the weights.",
+      "sourceLocator": "§3.3-§3.4, p. 8",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true,
+      "note": "Checked the whole cache: no numeric value for δ, σ_I, W, nor for the Eq. 20 'sufficiently small' threshold. Absence holds."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c040",
+      "claim": "C2: \"probabilistically consistent\" of the estimated depth into tracking (§1.2); Abstract: \"an elegant probabilistic solution to include the effect of noisy depth\" values into tracking",
+      "location": "# Claimed contributions",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "transform ξ ∈ sim(3) between two keyframes, and (2) probabilistically consistent",
+      "sourceLocator": "§1.2, p. 3",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true,
+      "note": "Quotes are verbatim, but the paraphrase drops the object of the contribution: the source says 'probabilistically consistent incorporation of uncertainty of the estimated depth into tracking'. As written the sentence is ungrammatical and loses 'uncertainty', which is the substance of C2.",
+      "proposedFix": "\"probabilistically consistent\" of the estimated depth into tracking (§1.2) → \"probabilistically consistent\" incorporation of uncertainty of the estimated depth into tracking (§1.2)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/engel2014-lsd-slam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c043",
+      "claim": "C5 (Conclusion): existing direct approaches are described as \"all pure odometries\"; this system \"maintains and\" (§5)",
+      "location": "# Claimed contributions",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "existing direct approaches – which are all pure odometries – it maintains and",
+      "sourceLocator": "§5, p. 14",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true,
+      "note": "Quote is verbatim but truncated at a line break, so the note states no claim. Source continues: 'tracks on a global map of the environment, which contains a pose-graph of keyframes with associated probabilistic semi-dense depth maps'.",
+      "proposedFix": "this system \"maintains and\" (§5). → this system \"maintains and\" tracks on a global map of the environment (a pose graph of keyframes with probabilistic semi-dense depth maps) (§5).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/engel2014-lsd-slam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c076",
+      "claim": "Provenance counts: \"the 16 benchmark entries of Fig. 9\"",
+      "location": "# Provenance",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "show the number of keyframes created. ’x’ denotes tracking failure, ’-’ no avail-",
+      "sourceLocator": "Fig. 9, p. 13",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true,
+      "note": "Fig. 9 has 4 sequences × 5 methods = 20 cells (15 numeric ATE values, 1 'x', 4 '-'), plus 4 keyframe counts. No natural count gives 16 entries.",
+      "proposedFix": "the 16 benchmark entries of Fig. 9 → the 20 cells of Fig. 9 (4 sequences × 5 methods: 15 ATE values, one 'x', four '-'; plus 4 keyframe counts)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/engel2014-lsd-slam.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Why frame tracking is on se(3) and not sim(3): a new frame has no depth map, so its scale is undefined.",
+      "location": "# Core idea item 1",
+      "sourceQuote": "image is available – therefore, the scale of the new image is not defined, and the",
+      "sourceLocator": "§3.3, p. 8",
+      "sourceId": "engel2014-lsd-slam",
+      "proposedFix": "Append to Core idea item 1: \"Frame tracking is on se(3) because a new frame has no depth map, so its scale is undefined (§3.3).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/engel2014-lsd-slam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The paper reports that, in practice, the sim(3) convergence radius (with ESM and a 20 × 15 coarsest level) was sufficient even for large-scale loop closures, so keypoint/Horn initialisation was not needed; it mentions keypoints + Horn closed-form alignment only as a possible alternative. Without this, Assumption 1 reads as if loop closure needs an external initial pose.",
+      "location": "# Assumptions 1",
+      "sourceQuote": "sufficiently large even for large-scale loop closures - in particular we found that",
+      "sourceLocator": "§3.5 Convergence Radius, p. 11; §4.3",
+      "sourceId": "engel2014-lsd-slam",
+      "proposedFix": "Append to Assumption 1: \"The paper reports that in practice the convergence radius, enlarged by ESM and a coarse 20 × 15 pyramid level, was sufficient even for large-scale loop closures; initialising from a few keypoints with Horn's closed-form alignment [13] is mentioned only as an alternative (§3.5).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/engel2014-lsd-slam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "Motivation for per-pixel depth-variance normalisation: in monocular direct SLAM the inverse-depth noise differs strongly between pixels (depending on how long each was observed), unlike RGB-D where it is roughly constant.",
+      "location": "# Core idea item 1",
+      "sourceQuote": "relevance as for direct, monocular SLAM, this noise differs significantly for dif-",
+      "sourceLocator": "§3.3, p. 8",
+      "sourceId": "engel2014-lsd-slam",
+      "proposedFix": "Append to Core idea item 1: \"The variance weighting matters because monocular inverse-depth noise varies strongly between pixels, depending on how long they were visible, whereas for RGB-D it is roughly constant (§3.3).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/engel2014-lsd-slam.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 9 first pass; fixes applied as dictated, not re-read"
+}

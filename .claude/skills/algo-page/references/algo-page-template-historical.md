@@ -26,7 +26,7 @@ title: "<Display name>"
 date: YYYY-MM-DD
 summary: "<One sentence describing what the original paper set out to do. Present tense. No algorithmic detail.>"
 tags: ["<primary>", "<secondary>"]
-domain: <features|calibration|targets|geometry|stitching|depth|detection|image-formation>
+domain: <features|calibration|targets|geometry|stitching|depth|detection|image-formation|robot-guidance>
 author: "Vitaly Vorobyev"
 
 # Required for historical pages

@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "4b5fda0dbf3f3f52c8f173671f4a35fe68f8ff08d617ada7c964b31133848956",
+  "pageHash": "7887de7e3cd84778a4cb97a8718068610b89b37cdbf43df52d1c26394ac45e10",
   "sources": [
     {
       "id": "chi2023-diffusion-policy",
@@ -1172,5 +1172,5 @@
       }
     }
   ],
-  "runNote": "wave 7: full re-verification against the Diffusion Policy (arXiv v5, extended version), OpenVLA, Octo and other cited papers after the OpenVLA comparison section was added; seven dictated fixes (incl. the openvla caution and the summary) then applied, not re-read"
+  "runNote": "wave 7: full re-verification against the Diffusion Policy (arXiv v5, extended version), OpenVLA, Octo and other cited papers after the OpenVLA comparison section was added; seven dictated fixes (incl. the openvla caution and the summary) then applied, not re-read; 2026-12-13 hash refreshed without re-verification: frontmatter domain changed from representation-learning to robot-guidance (new domain, owner's decision); body unchanged"
 }

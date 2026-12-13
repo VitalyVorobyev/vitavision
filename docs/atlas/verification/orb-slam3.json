@@ -1,0 +1,925 @@
+{
+  "slug": "orb-slam3",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "4f61a76d0fc15804cf8921e0cd2ca74947cac433fa11202f13db8690065b1543",
+  "sources": [
+    {
+      "id": "campos2021-orb-slam3",
+      "cacheFile": "docs/papers/.cache/campos2021-orb-slam3.txt",
+      "cacheHash": "d8954f2eb71f116f112f4a79870d02ab4dc02126a685b256aee8904911656031"
+    },
+    {
+      "id": "campos2021-orb-slam3",
+      "cacheFile": "docs/papers/.cache/campos2021-orb-slam3.html",
+      "cacheHash": "d27d4ce2d9441a65fbcc41bd309973d4cea7ab3eabec8c689dfc518f272e8133"
+    },
+    {
+      "id": "campos2021-orb-slam3",
+      "cacheFile": "docs/papers/.cache/campos2021-orb-slam3.pdf",
+      "cacheHash": "4d119517be7565c9651fbf1e36a330d605b7a534d738558858c96feca7b99156"
+    },
+    {
+      "id": "murartal2015-orb-slam",
+      "cacheFile": "docs/papers/.cache/murartal2015-orb-slam.txt",
+      "cacheHash": "9924ec726dfe6d3f4205ef698c00583718c160fe9047c902d5c229abb33b57e9"
+    },
+    {
+      "id": "murartal2015-orb-slam",
+      "cacheFile": "docs/papers/.cache/murartal2015-orb-slam.html",
+      "cacheHash": "7c918af075100ed7e07b3f19c7a17400ad05c6b5848ab49dd4bdb73c1bc271f4"
+    },
+    {
+      "id": "murartal2015-orb-slam",
+      "cacheFile": "docs/papers/.cache/murartal2015-orb-slam.pdf",
+      "cacheHash": "442bcef21b04c007628c452e21b3122296e76fee727b1fc766e7d2b666ec3634"
+    },
+    {
+      "id": "murartal2017-orb-slam2",
+      "cacheFile": "docs/papers/.cache/murartal2017-orb-slam2.txt",
+      "cacheHash": "a467d644350cbc5a05012379915c0f97e8dcd3977b1a52e010ece509d01834c4"
+    },
+    {
+      "id": "murartal2017-orb-slam2",
+      "cacheFile": "docs/papers/.cache/murartal2017-orb-slam2.html",
+      "cacheHash": "fffd513920d3196bdebf8d3f63837ec812970f758b14c28aa9caa3e46bc9d107"
+    },
+    {
+      "id": "murartal2017-orb-slam2",
+      "cacheFile": "docs/papers/.cache/murartal2017-orb-slam2.pdf",
+      "cacheHash": "2b94552a20378d6dfbe863ba7317d4a86874fe54e43ca8b918abefcbdc64ce24"
+    },
+    {
+      "id": "kannala2006-generic",
+      "cacheFile": "docs/papers/.cache/kannala2006-generic.txt",
+      "cacheHash": "3b34ad7516477e0d6405fb9718c8e507871ab81d773ee51f7cd2a1ac00c7e7f8"
+    },
+    {
+      "id": "kannala2006-generic",
+      "cacheFile": "docs/papers/.cache/kannala2006-generic.pdf",
+      "cacheHash": "d864ba8ac007577ddf0ddb504ba0de52dc64e83e3ec9243f2066fc5620695f4d"
+    },
+    {
+      "id": "qin2018-vins-mono",
+      "cacheFile": "docs/papers/.cache/qin2018-vins-mono.txt",
+      "cacheHash": "fe230dc799151f50983d520eb15e112460a64825189503b079f78714a663daa2"
+    },
+    {
+      "id": "qin2018-vins-mono",
+      "cacheFile": "docs/papers/.cache/qin2018-vins-mono.html",
+      "cacheHash": "64e3d9aa075d9db7bfebcbf5b64c0922564e0c8d57821cfc58208bec6d0217f6"
+    },
+    {
+      "id": "qin2018-vins-mono",
+      "cacheFile": "docs/papers/.cache/qin2018-vins-mono.pdf",
+      "cacheHash": "1f44f92f057cbb05a6570f14d2fe5cae2b9736198a8eeca7c93438adbc38a087"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 85,
+    "derived": 9,
+    "mismatch": 3,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Feature-based visual, visual-inertial and multi-map SLAM for pin-hole and fisheye cameras: adds a MAP-based IMU initialisation, a higher-recall place recognition and the Atlas of disconnected maps merged by welding bundle adjustment to the ORB-SLAM2 pipeline.",
+      "sourceQuote": "ORB-SLAM3 is built on ORB-SLAM2 [3] and ORB-",
+      "sourceLocator": "Sec. III; contributions listed in Sec. I; welding BA in Sec. VI-B",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "The paper describes itself as essentially a system paper (§I).",
+      "sourceQuote": "This is essentially a system paper, whose most important",
+      "sourceLocator": "Sec. I",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "It is built on ORB-SLAM2 and on a visual-inertial predecessor, ORB-SLAM-VI (§III), and keeps their thread structure",
+      "sourceQuote": "components, that are parallel to those of ORB-SLAM2 with",
+      "sourceLocator": "Sec. III",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "The additions are: visual-inertial operation with a MAP initialisation, a place-recognition method with higher recall, the Atlas multi-map system with map merging, and an abstract camera model with a Kannala–Brandt fisheye implementation (§I).",
+      "sourceQuote": "An abstract camera representation making the SLAM",
+      "sourceLocator": "Sec. I, list of main novelties",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "T_CB in SE(3) the body-to-camera extrinsic, known from calibration (§V-A).",
+      "sourceQuote": "for the rigid transformation from body-IMU to camera (left",
+      "sourceLocator": "Sec. V-A, after Eq. 3",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Loop and map merging: runs place recognition on every new keyframe against a single DBoW2 database shared by all maps, then closes loops (same map) or merges maps (different maps) (§III, §VI).",
+      "sourceQuote": "a unique DBoW2 database of keyframes that is used for",
+      "sourceLocator": "Sec. III; Sec. VI ('Whenever the mapping thread creates a new keyframe, place recognition is launched')",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Short-, mid-, long-term data association classification; mid-term association is the key to the better accuracy compared with visual odometry systems with loop detection (§I).",
+      "sourceQuote": "the key of the better accuracy obtained by our system",
+      "sourceLocator": "Sec. I, data-association bullets",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "S_i = {T_i, v_i, b^g_i, b^a_i} (Eq. 1), with the biases assumed to evolve as a Brownian motion",
+      "sourceQuote": "bai , which are assumed to evolve according to a Brownian",
+      "sourceLocator": "Sec. V-A, Eq. 1",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "the inertial residual r_I = [r_dR, r_dv, r_dp] adopted from the manifold pre-integration formulation",
+      "sourceQuote": "we adopt the definition of inertial residual rIi,i+1 from [61]:",
+      "sourceLocator": "Sec. V-A; [61] = Forster et al., on-manifold preintegration",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "r_dR = Log(dR_{i,i+1}^T R_i^T R_{i+1}); r_dv = R_i^T(v_{i+1} - v_i - g dt_{i,i+1}) - dv_{i,i+1}",
+      "sourceQuote": "r∆vi,i+1 = RTi (vi+1 − vi − g∆ti,i+1 ) − ∆vi,i+1",
+      "sourceLocator": "Sec. V-A, Eq. 2 (confirmed in .html LaTeX)",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "r_ij = u_ij - Pi(T_CB T_i^{-1} (+) x_j) (Eq. 3), u_ij observed point with covariance Sigma_ij, Pi the projection function of the camera model, (+) applies the SE(3) transformation to a 3-D point",
+      "sourceQuote": "rij = uij − Π TCB T−1",
+      "sourceLocator": "Sec. V-A, Eq. 3 (.html confirms \\Pi(T_CB T_i^{-1} \\oplus x_j))",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "keyframe-based minimisation over k+1 keyframes $\\bar S_k=\\{S_0,\\dots,S_k\\}$ and l points, with K^j the set of keyframes observing point j",
+      "sourceQuote": "Given a set of k + 1 keyframes and its state",
+      "sourceLocator": "Sec. V-A, before Eq. 4",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "The Huber kernel is applied to the reprojection terms only, because mis-associations do not exist for inertial residuals (§V-A).",
+      "sourceQuote": "while for inertial residuals it is not needed, since",
+      "sourceLocator": "Sec. V-A",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Vision-only MAP estimation: monocular SLAM runs for 2 s with keyframes inserted at 4 Hz",
+      "sourceQuote": "inserting keyframes at 4Hz. After this period, we have an",
+      "sourceLocator": "Sec. V-B, step 1",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "producing an up-to-scale map of k=10 camera poses and several hundred points, optimised by visual-only bundle adjustment",
+      "sourceQuote": "up-to-scale map composed of k = 10 camera poses and",
+      "sourceLocator": "Sec. V-B, step 1",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Y_k = {s, R_wg, b, v̄_{0:k}} (Eq. 5), s in R+ the scale factor of the vision-only solution",
+      "sourceQuote": "where s ∈ R+ is the scale factor of the vision-only",
+      "sourceLocator": "Sec. V-B, Eq. 5",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "R_wg in SO(3) is the gravity rotation with g = R_wg g_I and g_I = (0,0,G)^T",
+      "sourceQuote": "g = Rwg gI , where gI = (0, 0, G)T and G is the gravity",
+      "sourceLocator": "Sec. V-B, after Eq. 5",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "b=(b^a,b^g) in R^6 are the biases (assumed constant during initialisation), and v̄_{0:k} are the up-to-scale body velocities",
+      "sourceQuote": "and gyroscope biases assumed to be constant during",
+      "sourceLocator": "Sec. V-B, after Eq. 5",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "The posterior is proportional to the likelihood times the prior (Eq. 6)",
+      "sourceQuote": "p(Yk |I0:k ) ∝ p(I0:k |Yk )p(Yk )",
+      "sourceLocator": "Sec. V-B, Eq. 6",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "with independent inertial measurements, Y_k* = argmax p(Y_k) prod_{i=1}^{k} p(I_{i-1,i} | s, R_wg, b, v̄_{i-1}, v̄_i) (Eq. 7)",
+      "sourceQuote": "Considering independence of measurements, the",
+      "sourceLocator": "Sec. V-B, Eq. 7 (.html LaTeX matches symbol by symbol)",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "With Gaussian errors, taking the negative logarithm gives Y_k* = argmin ||b||^2_{Sigma_b^{-1}} + sum_{i=1}^{k} ||r_{I_{i-1,i}}||^2_{Sigma_{I_{i-1,i}}^{-1}} (Eq. 8)",
+      "sourceQuote": "Taking negative logarithm and assuming Gaussian error",
+      "sourceLocator": "Sec. V-B, Eq. 8 (.html LaTeX matches, including Sigma_{I_{i-1,i}})",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "There are no visual residuals: the up-to-scale trajectory is held constant. The term in b is a prior residual, with Sigma_b encoding prior knowledge of the range of values IMU biases may take; it pushes the biases toward zero.",
+      "sourceQuote": "IMU biases to be close to zero. Covariance matrix Σb",
+      "sourceLocator": "Sec. V-B, after Eq. 8",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Rotation about the gravity direction does not change gravity, so the gravity rotation is updated by two angles only: R_wg^new = R_wg^old Exp(dalpha_g, dbeta_g, 0) (Eq. 9)",
+      "sourceQuote": "a change in gravity, this update is parameterized with",
+      "sourceLocator": "Sec. V-B, Eq. 9 (.html matches)",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "the scale is updated multiplicatively so that it stays positive: s^new = s^old exp(ds) (Eq. 10)",
+      "sourceQuote": "To guarantee that scale factor remains positive during",
+      "sourceLocator": "Sec. V-B, Eq. 10 (.html: s^{new}=s^{old}\\exp(\\delta s))",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "After this step the poses, velocities and points are scaled by s and rotated so that the z axis is aligned with gravity; the biases are updated and the pre-integration is repeated to reduce future linearisation error.",
+      "sourceQuote": "with the estimated scale factor and rotated to align the",
+      "sourceLocator": "Sec. V-B, step 2 end",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Visual-inertial joint optimisation: a joint optimisation (Eq. 4 form) with common biases for all keyframes and the same bias prior.",
+      "sourceQuote": "sented as figure 2a but having common biases for all",
+      "sourceLocator": "Sec. V-B, step 3; Fig. 2a is the factor graph of Eq. 4",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "For stereo-inertial initialisation the scale is fixed to s=1 and removed from the variables (§V-B).",
+      "sourceQuote": "and taking it out from the inertial-only optimization variables,",
+      "sourceLocator": "Sec. V-B, last paragraph",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "After initialisation, bundle adjustments at 5 s and 15 s refine the estimate",
+      "sourceQuote": "the initial estimation, visual-inertial BA is performed 5 and",
+      "sourceLocator": "Sec. V-B",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "the paper reports about 5% scale error within 2 s and 1% scale error in 15 s, §II-B, §V-B",
+      "sourceQuote": "uncertainties, and estimates the true scale with 5% error in",
+      "sourceLocator": "Sec. II-B",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "scale refinement is run every 10 s until the map has more than 100 keyframes or more than 75 s have passed (§V-B)",
+      "sourceQuote": "has more than 100 keyframes, or more than 75 seconds have",
+      "sourceLocator": "Sec. V-B",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "The visual-inertial system is visually lost when fewer than 15 map points are tracked",
+      "sourceQuote": "enters into visually lost state when less than 15 point maps are",
+      "sourceLocator": "Sec. V-D",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "in short-term loss it uses IMU prediction with a wide search window for up to 5 s, after which a new map is started",
+      "sourceQuote": "to recover visual tracking. Otherwise, after 5 seconds, we",
+      "sourceLocator": "Sec. V-D",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "A map is discarded if the system is lost within 15 s after IMU initialisation (§V-D).",
+      "sourceQuote": "If the system gets lost within 15 seconds after IMU initial-",
+      "sourceLocator": "Sec. V-D",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Query the DBoW2 database for the three most similar keyframes, excluding those covisible with K_a; build a local window around each candidate K_m.",
+      "sourceQuote": "retrieve the three most similar keyframes, excluding",
+      "sourceLocator": "Sec. VI-A, steps 1-2",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Run RANSAC with Horn's algorithm on minimal sets of three 3-D–3-D map-point matches to estimate T_am: a Sim(3) for pure monocular or not-yet-mature monocular-inertial maps, otherwise an SE(3).",
+      "sourceQuote": "algorithm [77] using a minimal set of three 3D-3D",
+      "sourceLocator": "Sec. VI-A, step 3",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Guided matching, then non-linear refinement of T_am with bidirectional reprojection error and a Huber kernel.",
+      "sourceQuote": "the goal function is the bidirectional reprojection error,",
+      "sourceLocator": "Sec. VI-A, step 4",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Verify the candidate on covisible keyframes; stop on three verifying keyframes or two consecutive failures.",
+      "sourceQuote": "The validation continues until three keyframes",
+      "sourceLocator": "Sec. VI-A, step 5",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "In the visual-inertial case, additionally check the pitch and roll against a threshold.",
+      "sourceQuote": "Tam ∈ SE(3). We further check whether the pitch and",
+      "sourceLocator": "Sec. VI-A, step 6",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Compared with DBoW2's temporal consistency over three consecutive keyframes, the candidate is checked geometrically first and then for local consistency with three covisible keyframes that are in most cases already in the map (§I).",
+      "sourceQuote": "candidate keyframes are first checked for geometrical",
+      "sourceLocator": "Sec. I, second novelty bullet",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "The paper quotes DBoW2 raw queries at 50–80% precision and recall, and the added checks at 100% precision with 30–40% recall (§VI).",
+      "sourceQuote": "to 100% precision and 30-40% recall [9], [75]. Crucially, the",
+      "sourceLocator": "Sec. VI",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "builds a welding window of keyframes around the two matched places and runs a welding bundle adjustment; keyframes of the older map M_m outside the welding window that observe local points are included with fixed poses to fix the gauge (§VI-B step 3)",
+      "sourceQuote": "keyframes of Mm not belonging to the welding window",
+      "sourceLocator": "Sec. VI-B, steps 1 and 3",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "finishes with an optimisation of the essential graph (§VI-B step 4, §VI-C).",
+      "sourceQuote": "tion is performed using the essential graph of the whole",
+      "sourceLocator": "Sec. VI-B, step 4",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Loop closure within a map follows the same detection and ends in a full bundle adjustment; in the visual-inertial case the full bundle adjustment is skipped if the number of keyframes is above a threshold (§VI-D).",
+      "sourceQuote": "performed if the number of keyframes is below a threshold to",
+      "sourceLocator": "Sec. VI-D",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "All geometry that depends on the lens (projection, unprojection and their Jacobians) is placed in separate camera modules (§IV). Pin-hole and Kannala–Brandt fisheye modules are provided",
+      "sourceQuote": "unprojection functions, Jacobian, etc.) into separate modules.",
+      "sourceLocator": "Sec. IV",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "The paper regards rectifying fisheye images or coordinates onto an ideal planar retina as problematic for SLAM (§IV).",
+      "sourceQuote": "ideal planar retina. However, this approach is problematic",
+      "sourceLocator": "Sec. IV",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "A stereo rig is two monocular cameras with a constant relative SE(3) transformation and optionally a common observed region; rectification is not required, and features seen in only one camera are used as monocular observations (§IV-B).",
+      "sourceQuote": "cation, considering the stereo rig as two monocular cameras",
+      "sourceLocator": "Sec. IV-B",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "For relocalisation the ePnP solver of ORB-SLAM is replaced by MLPnP, because MLPnP uses projective rays as input and is therefore independent of the camera model (§IV-A).",
+      "sourceQuote": "camera model as it uses projective rays as input. The camera",
+      "sourceLocator": "Sec. IV-A",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "the main failure case is low-texture environments, where direct methods are said to be more robust, although limited to short- and mid-term association; descriptor matching seems less robust for tracking than Lucas–Kanade (§VIII)",
+      "sourceQuote": "but seems to be less robust for tracking than Lucas-Kanade,",
+      "sourceLocator": "Sec. VIII",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "With slow motion or no roll and pitch rotation (a car on flat ground) the IMU parameters are hard to initialise, and the initialisation may fail to converge to accurate solutions in 15 s (§V-B, §VIII).",
+      "sourceQuote": "In applications with slow motions, or without roll and pitch",
+      "sourceLocator": "Sec. VIII; Sec. V-B ('may fail to converge to accurate solutions in just 15 seconds')",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Pure rotations during exploration do not allow depth estimation in monocular-inertial operation (§VIII).",
+      "sourceQuote": "rotations during exploration would not allow to estimate depth.",
+      "sourceLocator": "Sec. VIII",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "In long outdoor TUM-VI sequences, scarcity of close features lets scale and accelerometer bias drift, with errors of 10 to 70 m",
+      "sourceQuote": "to errors in the order of 10 to 70 meters. Even though,",
+      "sourceLocator": "Sec. VII-B",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "(outdoors1 about 60 m in the single-session run)",
+      "sourceQuote": "drift (≈ 60 m). In contrast, if outdoors1 is processed after",
+      "sourceLocator": "Sec. VII-C, Fig. 6",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "points beyond 20 m are discarded on the outdoor sequences only",
+      "sourceQuote": "For preventing this, we discard points further than 20 meters",
+      "sourceLocator": "Sec. VII-B",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Scale and bias estimation are better when the tracked points are within about 5 m (§VII-B).",
+      "sourceQuote": "are typically closer than 5 m, what makes easier to estimate",
+      "sourceLocator": "Sec. VII-B",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "On the TUM-VI slides sequences (dark tube, almost no features), ORB-SLAM3 processes them but VINS-Mono and BASALT, which track features with Lucas–Kanade, sometimes obtain better results (§VII-B, Table III).",
+      "sourceQuote": "Mono and BASALT, that track features using Lukas-Kanade,",
+      "sourceLocator": "Sec. VII-B; Table III slides1-3",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "The paper states that the stereo-inertial configuration is the most robust and accurate",
+      "sourceQuote": "question, stereo-inertial SLAM provides the most robust and",
+      "sourceLocator": "Sec. VIII",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "monocular-inertial loses little and is preferable when stereo is undesirable (§VIII)",
+      "sourceQuote": "you can use monocular-inertial without missing much in terms",
+      "sourceLocator": "Sec. VIII",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "RMS ATE after alignment with a Sim(3) transformation in the pure monocular case and an SE(3) transformation otherwise",
+      "sourceQuote": "a Sim(3) transformation in the pure monocular case, and a",
+      "sourceLocator": "Sec. VII",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "the scale error is computed from the Sim(3) alignment as |1-s|",
+      "sourceQuote": "error is computed using s from Sim(3) alignment, as |1 − s|.",
+      "sourceLocator": "Sec. VII",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "ORB-SLAM3 values are the median of 10 runs (Table II), 3 runs (Tables III, IV) or 5 runs (Table V)",
+      "sourceQuote": "Ours are median of three executions.",
+      "sourceLocator": "Table III footnote; Sec. VII-A ('median after 10 executions'); Table IV caption ('median of 3 executions'); Table V caption ('median of 5')",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "on a CPU only (Intel Core i7-7700, 3.6 GHz, 32 GB)",
+      "sourceQuote": "All experiments have been run on an Intel Core i7-7700 CPU,",
+      "sourceLocator": "Sec. VII",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "A star marks a system that did not complete all sequences; its average covers the successful sequences only",
+      "sourceQuote": "Average error of the successful sequences. Systems that did no complete all sequences are denoted by * and are not marked in bold.",
+      "sourceLocator": "Table II, footnote 1",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "the VINS-Mono and stereo-inertial VINS-Fusion values were obtained by the paper's authors with the default configuration, and the MSCKF, OKVIS and ROVIO values are taken from another paper (footnote 5, [78]); some entries use raw ground truth or the keyframe trajectory (footnotes 2, 3)",
+      "sourceQuote": "Errors obtained by ourselves, running the code with its default configuration.",
+      "sourceLocator": "Table II, footnotes 2-5",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Monocular: ORB-SLAM3 0.041 m* (V203 not solved); ORB-SLAM 0.047 m*; DSO 0.601 m; SVO 0.294 m*; DSM 0.126 m.",
+      "sourceQuote": "0.023      0.029     -     0.041*",
+      "sourceLocator": "Table II, Monocular block, EuRoC",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Stereo: ORB-SLAM3 0.084 m (all 11 sequences, V203 = 0.521 m); ORB-SLAM2 0.044 m* (V203 missing); VINS-Fusion 0.424 m*; SVO 0.159 m.",
+      "sourceQuote": "0.028   0.521   0.084",
+      "sourceLocator": "Table II, Stereo block, EuRoC",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Monocular-inertial: ORB-SLAM3 0.043 m (scale error 0.9%); VINS-Mono 0.110 m; VI-DSO 0.089 m (0.7%); ORB-SLAM-VI 0.075 m*; OKVIS 0.231 m; ROVIO 0.224 m; MSCKF 0.414 m.",
+      "sourceQuote": "0.042      0.021   0.027   0.043",
+      "sourceLocator": "Table II, Monocular-Inertial block",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Stereo-inertial: ORB-SLAM3 0.035 m (scale error 0.6%); BASALT 0.051 m*; Kimera 0.119 m; VINS-Fusion 0.138 m.",
+      "sourceQuote": "0.032      0.014   0.024   0.035",
+      "sourceLocator": "Table II, Stereo-Inertial block",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "Competitor values in Table III are taken from another paper ([82]); in Table III a star means that one of the three ORB-SLAM3 runs failed, a different meaning from Table II.",
+      "sourceQuote": "* points out that one out of three runs has not been successful",
+      "sourceLocator": "Table III footnotes",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Stereo-inertial ORB-SLAM3 reaches 0.01 m on the room sequences against 0.02–0.13 m for BASALT, 0.03–0.11 m for OKVIS and 0.05–0.33 m for ROVIO.",
+      "sourceQuote": "room2        0.07    0.02       0.11    0.33      0.07     0.01 142",
+      "sourceLocator": "Table III, room1-room6 (column grouping confirmed on PDF p. 13)",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Table IV room averages: monocular 0.039 m, stereo 0.068 m, monocular-inertial 0.011 m, stereo-inertial 0.009 m.",
+      "sourceQuote": "Avg.       0.039     0.068      0.011       0.009",
+      "sourceLocator": "Table IV",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "the monocular advantage over stereo is only apparent, since the monocular solution is up to scale and aligned with 7 degrees of freedom, whereas stereo is aligned with 6",
+      "sourceQuote": "aligned with ground-truth with 7 DoFs, while stereo provides",
+      "sourceLocator": "Sec. VII-B",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "On the Magistrale sequences (up to about 900 m) errors are around 1 m except one near 5 m",
+      "sourceQuote": "obtains errors around 1 m except in one sequence that goes",
+      "sourceLocator": "Sec. VII-B; Table III",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "on the outdoor sequences errors are 10 to 70 m, and ORB-SLAM3 is the best of the compared systems there (§VII-B)",
+      "sourceQuote": "ORB-SLAM3 is the best performing system in the outdoor",
+      "sourceLocator": "Sec. VII-B",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "Multi-session EuRoC (Table V, median of 5 runs; CCM-SLAM and VINS-Mono values are those reported by their authors): monocular ORB-SLAM3 0.030 m (MH01–03), 0.058 m (MH01–05), 0.058 m (V101–103), 0.284 m (V201–203); CCM-SLAM monocular on MH01–03 0.077 m.",
+      "sourceQuote": "ATE       0.030     0.058  0.058    0.284",
+      "sourceLocator": "Table V",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Monocular-inertial on MH01–05: ORB-SLAM3 0.065 m against VINS-Mono 0.210 m.",
+      "sourceQuote": "ATE       0.037     0.065  0.040    0.048",
+      "sourceLocator": "Table V",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Stereo-inertial ORB-SLAM3: 0.041, 0.047, 0.031 and 0.046 m for the four groups (on MH01–03 higher than monocular-inertial, 0.037 m).",
+      "sourceQuote": "ORB-SLAM3          ATE       0.041     0.047  0.031    0.046",
+      "sourceLocator": "Table V",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Table VI, EuRoC V202, 752×480 at 20 Hz: tracking total 21.52 ± 6.45 (monocular), 31.48 ± 5.80 (stereo), 23.22 ± 14.98 (monocular-inertial), 33.05 ± 9.29 (stereo-inertial), against 37.87 ± 7.49 for ORB-SLAM2 stereo",
+      "sourceQuote": "Total            37.87±7.49        21.52±6.45        31.48±5.80      23.22±14.98        33.05±9.29",
+      "sourceLocator": "Table VI, Tracking Total",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "mapping total 266.61 ± 207.80, 158.84 ± 147.84, 191.50 ± 80.54 and 196.61 ± 54.52 for the same configurations (ORB-SLAM2 stereo 173.81 ± 139.07); IMU integration 0.18 ± 0.11 and 0.22 ± 0.20",
+      "sourceQuote": "Total          173.81±139.07     266.61±207.80     158.84±147.84     191.50±80.54      196.61±54.52",
+      "sourceLocator": "Table VI, Mapping Total and IMU integr.",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "The paper states real-time operation at 30–40 frames and 3–6 keyframes per second.",
+      "sourceQuote": "that our system is able to run in real time at 30-40 frames and",
+      "sourceLocator": "Sec. VII-D",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "Table VII (multi-session run on EuRoC V201, V202, V203): place-recognition totals 3.92 ± 3.28, 5.26 ± 4.39, 3.45 ± 2.81 and 5.89 ± 4.29 ms, although the text quotes about 10 ms per keyframe",
+      "sourceQuote": "Total                          3.92±3.28         5.26±4.39         3.45±2.81           5.89±4.29",
+      "sourceLocator": "Table VII; Sec. VII-D ('only takes 10 ms per keyframe')",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "merge totals 221.90, 120.63, 287.33 and 187.82 ms",
+      "sourceQuote": "Total                         221.90±58.73      120.63±16.23      287.33±15.58       187.82±6.38",
+      "sourceLocator": "Table VII, Map Merging Total",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "loop-closing totals without full bundle adjustment 570.39, 118.62, – and 124.77 ms; full bundle adjustment 4010 ms (monocular), 1118 ms (stereo) and 1367 ms (stereo-inertial)",
+      "sourceQuote": "Full BA                     4010.14±1835.85    1118.54±563.75           -               1366.64",
+      "sourceLocator": "Table VII, Loop Total and Full BA",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "the authors do not compare running time with other systems",
+      "sourceQuote": "running time against other systems, since this would require",
+      "sourceLocator": "Sec. VII-D",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "The authors attribute the better accuracy over ORB-SLAM2 to the new place recognition and the use of mid-term matching in the local window (§VI).",
+      "sourceQuote": "the better accuracy obtained by ORB-SLAM3 compared with",
+      "sourceLocator": "Sec. VI introduction",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "References 1-5: ORB-SLAM3 IEEE T-RO 2021; ORB-SLAM T-RO 2015; ORB-SLAM2 T-RO 2017; Kannala-Brandt TPAMI 2006; VINS-Mono T-RO 2018",
+      "sourceQuote": "vol. 34, no. 4, pp. 1004–1020, 2018.",
+      "sourceLocator": "Reference list [2], [3], [7], [12]; header DOI 10.1109/TRO.2021.3075644",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c005",
+      "claim": "T_i=[R_i, p_i] in SE(3) is the body pose of keyframe i (R_i maps body to world coordinates, p_i is the body position in the world frame); v_i the body velocity in the world frame",
+      "sourceQuote": "pose Ti = [Ri , pi ] ∈ SE(3) and velocity vi in the world",
+      "sourceLocator": "Sec. V-A",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true,
+      "note": "The paper says only that pose and velocity are 'in the world frame'; the body-to-world reading of R_i follows from Eq. 2, where R_i^T rotates world-frame differences into body frame i. Consistent."
+    },
+    {
+      "id": "c014",
+      "claim": "r_dp = R_i^T(p_{i+1} - p_i - v_i dt_{i,i+1} - 1/2 g dt_{i,i+1}^2) - dp_{i,i+1}",
+      "sourceQuote": "r∆pi,i+1 = RTi pj − pi − vi ∆ti,i+1 − g∆t2 − ∆pi,i+1",
+      "sourceLocator": "Sec. V-A, Eq. 2 (.html: \\textbf{p}_{j} ... \\frac{1}{2}\\textbf{g}\\Delta t^{2})",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true,
+      "note": "The paper prints p_j (a misprint: the residual is between states S_i and S_{i+1}) and an unsubscripted dt^2. The page's p_{i+1} and dt_{i,i+1}^2 are the self-consistent forms (the residual is defined 'Given these preintegrated terms and states Si and Si+1'). Correct. The page does not mention the misprint, as required."
+    },
+    {
+      "id": "c017",
+      "claim": "min over S_{0:k}, X of sum_{i=1}^{k} ||r_{I_{i-1,i}}||^2_{Sigma_{I_{i-1,i}}^{-1}} + sum_j sum_{i in K^j} rho_Hub(||r_ij||_{Sigma_ij^{-1}}) (Eq. 4)",
+      "sourceQuote": "where Kj is the set of keyframes observing 3D point j.",
+      "sourceLocator": "Sec. V-A, Eq. 4 (.html: \\Sigma^{-1}_{\\mathcal{I}_{i,i+1}} under r_{I_{i-1,i}})",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true,
+      "note": "The paper's Eq. 4 weights r_{I_{i-1,i}} with Sigma_{I_{i,i+1}} (index mismatch); its own Eq. 8 uses Sigma_{I_{i-1,i}}. The page's Sigma_{I_{i-1,i}} is the self-consistent form. Point sum j=0..l-1 and Huber on reprojection only match. Correct."
+    },
+    {
+      "id": "c054",
+      "claim": "Rust position_residual: w = p_j - p_i - v_i dt - 0.5 g dt^2; returns R_i^T w - dp, computed as column k of R_i dotted with w",
+      "sourceQuote": "r∆pi,i+1 = RTi pj − pi − vi ∆ti,i+1 − g∆t2 − ∆pi,i+1",
+      "sourceLocator": "Sec. V-A, Eq. 2",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true,
+      "note": "Traced by hand: sum_m r_i[m][k]*w[m] = (R_i^T w)_k for row-major R_i; signs and the 0.5 g dt^2 term match Eq. 2. Correct. The argument named p_j stands for p_{i+1} (the doc comment says p_{i+1}); the name echoes the paper's misprint."
+    },
+    {
+      "id": "c055",
+      "claim": "Inputs and assumptions: calibrated cameras and a known camera–IMU extrinsic T_CB; IMU noise statistics are needed for the pre-integration covariances Sigma_I (§IV, §V-A).",
+      "sourceQuote": "or right), known from calibration, and ⊕ is the transformation",
+      "sourceLocator": "Sec. V-A",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true,
+      "note": "T_CB known from calibration is stated; the need for IMU noise statistics follows from the covariance Sigma_I of the preintegrated measurement ('Details for preintegration of IMU covariance can be found at [61]'). Reasonable deduction."
+    },
+    {
+      "id": "c056",
+      "claim": "The monocular map is up to scale and metric scale comes only from the IMU, stereo or RGB-D (§V-B).",
+      "sourceQuote": "maps [2], whose main problem is that scale is unknown.",
+      "sourceLocator": "Sec. V-B (monocular); Sec. IV-B (stereo gives scale)",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true,
+      "note": "Up-to-scale monocular is in Sec. V-B; stereo scale in Sec. IV-B; RGB-D scale is not discussed in the paper but follows from depth sensing. Correct."
+    },
+    {
+      "id": "c075",
+      "claim": "On the ten sequences both systems solve, the per-sequence results are mixed (ORB-SLAM2 lower on MH02, V102, V103, V201; tie on V101; ORB-SLAM3 lower on the other five) and the ten-sequence means are 0.040 m (ORB-SLAM3) and 0.044 m (ORB-SLAM2).",
+      "sourceQuote": "0.035   0.018    0.028      0.119   0.060      0.035    0.020   0.048     0.037      0.035     -     0.044*",
+      "sourceLocator": "Table II, Stereo block (ORB-SLAM2 and ORB-SLAM3 rows)",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true,
+      "note": "OS3 vs OS2: MH01 .029/.035, MH02 .019/.018, MH03 .024/.028, MH04 .085/.119, MH05 .052/.060, V101 .035/.035, V102 .025/.020, V103 .061/.048, V201 .041/.037, V202 .028/.035. OS2 lower on MH02, V102, V103, V201; tie V101; OS3 lower on MH01, MH03, MH04, MH05, V202. Sums 0.399 and 0.435, means 0.0399 and 0.0435. Correct."
+    },
+    {
+      "id": "c078",
+      "claim": "The paper notes stereo-inertial is less accurate than monocular-inertial on two Machine Hall sequences and hypothesises that the greater scene depth makes stereo triangulation less accurate (§VII-A); in Table II the ATE is worse only on MH05 (0.082 m against 0.057 m).",
+      "sourceQuote": "for two Machine Hall (MH) sequences a lower accuracy is",
+      "sourceLocator": "Sec. VII-A; Table II MI and SI rows",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true,
+      "note": "SI vs MI ATE: MH01 .036/.062, MH02 .033/.037, MH03 .035/.046, MH04 .051/.075, MH05 .082/.057; all V sequences SI lower. Only MH05 is worse in ATE (MH05 scale error is also worse, 0.9 vs 0.3). Correct."
+    },
+    {
+      "id": "c088",
+      "claim": "The paper reports ORB-SLAM3 as 2.6 times more accurate than VINS-Mono in the single-session monocular-inertial case and 3.2 times in the multi-session case (§VII-C; ratios of Table II 0.110/0.043 and Table V 0.210/0.065).",
+      "sourceQuote": "the advantage to 3.2 times better accuracy than VINS-Mono",
+      "sourceLocator": "Sec. II-C; Sec. VII-C; Tables II, V",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true,
+      "note": "0.110/0.043 = 2.56 -> 2.6; 0.210/0.065 = 3.23 -> 3.2. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c007",
+      "claim": "Tracking: ... The tracking optimisation involves only the last two frames, with map points held fixed (§V-C).",
+      "location": "Algorithm, Thread structure, item 1",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "Tracking solves a simplified visual-inertial optimization",
+      "sourceLocator": "Sec. V-C",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true,
+      "note": "Page states the two-frame optimisation as the general tracking scheme; the paper states it only for visual-inertial tracking ('a simplified visual-inertial optimization where only the states of the last two frames are optimized, while map points remain fixed'). Pure visual tracking is not described this way.",
+      "proposedFix": "Replace 'The tracking optimisation involves only the last two frames, with map points held fixed (§V-C).' with 'In visual-inertial mode the tracking optimisation involves only the states of the last two frames, with map points held fixed (§V-C).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/orb-slam3.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c008",
+      "claim": "Local mapping: ... runs local visual or visual-inertial bundle adjustment on a sliding window of keyframes with the observations of covisible keyframes held fixed (§V-C)",
+      "location": "Algorithm, Thread structure, item 2",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "covisible keyframes but keeping their pose fixed.",
+      "sourceLocator": "Sec. V-C",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true,
+      "note": "The paper includes the observations from covisible keyframes in the optimisation and holds those keyframes' poses fixed; 'observations ... held fixed' misstates what is fixed.",
+      "proposedFix": "Replace 'on a sliding window of keyframes with the observations of covisible keyframes held fixed (§V-C)' with 'on a sliding window of keyframes and their points, also including the observations of those points from covisible keyframes, whose poses are held fixed (§V-C)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/orb-slam3.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c046",
+      "claim": "Tracking loss starts a new active map; when place recognition finds a match between the active map and another map, the maps are merged (§III, §VI-B).",
+      "location": "Atlas and map merging",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "Otherwise, after a certain time, the active map is stored",
+      "sourceLocator": "Sec. III, Tracking-thread bullet",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true,
+      "note": "The paper first tries to relocalise the lost frame in all the Atlas' maps ('If relocalized, tracking is resumed, switching the active map if needed'); only if that fails, after a certain time, is a new active map started. The page skips the relocalisation step.",
+      "proposedFix": "Replace 'Tracking loss starts a new active map;' with 'When tracking is lost, the system tries to relocalise the frame in all maps of the Atlas; if that fails, after a certain time the active map is stored as non-active and a new active map is started (§III);'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/orb-slam3.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "TUM-VI ground truth exists only at the start and end of most sequences (room sequences excepted), so the magistrale and outdoor errors measure accumulated drift over the whole trajectory, not a full-trajectory RMS ATE. Without this, the 1 m and 10-70 m figures read as like-for-like with the room and EuRoC ATEs.",
+      "location": "Remarks, TUM-VI bullet, before 'On the Magistrale sequences'",
+      "sourceQuote": "available at the beginning and at the end of the sequences,",
+      "sourceLocator": "Sec. VII-B, first paragraph",
+      "sourceId": "campos2021-orb-slam3",
+      "proposedFix": "In the TUM-VI bullet, before 'On the Magistrale sequences (up to about 900 m)', insert: 'Outside the room sequences, ground truth covers only the start and end of each sequence, so these errors measure accumulated drift (§VII-B).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/orb-slam3.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 9 first pass; fixes applied as dictated"
+}

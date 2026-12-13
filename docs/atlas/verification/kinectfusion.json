@@ -1,0 +1,633 @@
+{
+  "slug": "kinectfusion",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "a3753647d03b8755adcbe396b580bb1092998ce91121b39ad5f75696c06fb47e",
+  "sources": [
+    {
+      "id": "newcombe2011-kinectfusion",
+      "cacheFile": "docs/papers/.cache/newcombe2011-kinectfusion.txt",
+      "cacheHash": "3d2a30909ca6b8f83e2c5d716ad35d39e1885dafbe6d580dad809ef537c48d94"
+    },
+    {
+      "id": "newcombe2011-kinectfusion",
+      "cacheFile": "docs/papers/.cache/newcombe2011-kinectfusion.pdf",
+      "cacheHash": "19ebf6d57456eb5321ebde55bd324451ea65ad7348e5f70fc26b1ffff113d1b0"
+    },
+    {
+      "id": "besl1992-icp",
+      "cacheFile": "docs/papers/.cache/besl1992-icp.txt",
+      "cacheHash": "ffceeaaa05a5e910c9cdf97acfb036a5fbbdef1342ad00132bcacaf08ac5d988"
+    },
+    {
+      "id": "besl1992-icp",
+      "cacheFile": "docs/papers/.cache/besl1992-icp.pdf",
+      "cacheHash": "e6bc4e9f932ec348c90b8be2e793f8eccffe1e864d860c804bdc4002a047e6ec"
+    },
+    {
+      "id": "klein2007-ptam",
+      "cacheFile": "docs/papers/.cache/klein2007-ptam.txt",
+      "cacheHash": "d6a8f6abf452b712108414a98ccfbedf87d182b1c1894970eeb105a12bddb6e9"
+    },
+    {
+      "id": "klein2007-ptam",
+      "cacheFile": "docs/papers/.cache/klein2007-ptam.pdf",
+      "cacheHash": "aeb4e421192c47336ef837f18b25c515578c34c5adf23faaad68c06f6d4de40d"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 61,
+    "derived": 8,
+    "mismatch": 1,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "summary: aligned by a coarse-to-fine point-to-plane ICP against a surface raycast from a fused TSDF, then fused by a weighted running average",
+      "sourceQuote": "coarse-to-fine iterative closest point (ICP) algorithm, which uses",
+      "sourceLocator": "Abstract; §3.4-3.5; Eq. 11",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "sources.notes: four components (Sec. 3, Fig. 3); Eqs. 2-4 / 5-13 / 14-15 / 16-26 (Sec. 3.5); limits Sec. 4.3 and 6",
+      "sourceQuote": "comprised of the following four components:",
+      "sourceLocator": "§3, Fig. 3; equation numbering checked on PDF pp. 4-7",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "\"a 11-bit 640x480 depth map is generated at 30Hz\" (§2.1)",
+      "sourceQuote": "a 11-bit 640x480 depth map is generated at 30Hz",
+      "sourceLocator": "§2.1",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "from the depth stream alone (no colour, no features)",
+      "sourceQuote": "Using only depth data, the system",
+      "sourceLocator": "§1",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "T_{g,k} maps the camera frame at time k into the global frame g",
+      "sourceQuote": "maps the camera coordinate frame at time k into the global frame",
+      "sourceLocator": "§3.1, Eq. 1",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "S_k(p) = [F_k(p), W_k(p)] whose zero level set is the surface",
+      "sourceQuote": "encoded in the zero level set Fk = 0 into a virtual camera with the",
+      "sourceLocator": "Eq. 5; §3.4",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "runs on a GPU at the 30 Hz sensor rate and, for a fixed voxel resolution, in constant time per frame (§1, §4.2)",
+      "sourceQuote": "tion of tracking and mapping for a given voxel resolution",
+      "sourceLocator": "§1; §4.2",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "tracking against the fully up-to-date fused model \"close[s] the loop between mapping and localisation\" (§3)",
+      "sourceQuote": "we close the loop between mapping and local",
+      "sourceLocator": "§3 (Surface prediction)",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "\"drift-free operation without explicit global optimisation\" on its turntable experiment (Fig. 11 caption)",
+      "sourceQuote": "drift-free operation without explicit global optimisation",
+      "sourceLocator": "Fig. 11 caption",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Four components in order: surface measurement, pose estimation, reconstruction update, surface prediction (§3, Fig. 3)",
+      "sourceQuote": "comprised of the following four components:",
+      "sourceLocator": "§3, Fig. 3 (order checked on Fig. 3, PDF p. 4)",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Bilateral filter Eq. 2 with N_sigma(t) = exp(-t^2 sigma^-2), U the window, W_p normalising constant",
+      "sourceQuote": "and Wp is a normalizing constant",
+      "sourceLocator": "Eq. 2 (PDF p. 4)",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Vertex map V_k(u) = D_k(u) K^-1 u_dot (Eq. 3)",
+      "sourceQuote": "We back-project the filtered depth values into the sensor",
+      "sourceLocator": "Eq. 3",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Normal map N_k(u) = nu[(V(u+1,v)-V(u,v)) x (V(u,v+1)-V(u,v))], nu[x]=x/||x||_2 (Eq. 4)",
+      "sourceQuote": "where ν[x] = x/kxk2",
+      "sourceLocator": "Eq. 4 (PDF p. 4)",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Validity mask M_k(u) = 1 for valid vertex, 0 where depth is missing",
+      "sourceQuote": "if a depth measurement is missing Mk (u) 7→ 0",
+      "sourceLocator": "§3.2",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Pyramid of L = 3 levels; block averaging + half-resolution subsampling; values used only within 3 sigma_r of central pixel",
+      "sourceQuote": "values are used in the average only if they are within 3σr of the",
+      "sourceLocator": "§3.2",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "V^g_k = T_{g,k} V_dot_k and N^g_k = R_{g,k} N_k",
+      "sourceQuote": "the equivalent mapping of normal vectors into the global frame is",
+      "sourceLocator": "§3.2 (PDF p. 4)",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "bilateral filter \"greatly increases the quality of the normal maps produced, improving the data association required in tracking\"",
+      "sourceQuote": "version of the depth map greatly increases the quality of the normal",
+      "sourceLocator": "§3.2",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Fig. 7 shows fewer compatibility outliers with the bilateral filter",
+      "sourceQuote": "(Equation 17) using a surface measurement with (center) and with-",
+      "sourceLocator": "Fig. 7 caption; image on PDF p. 7",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Projective TSDF Eqs. 6-8: F_Rk(p) = Psi(lambda^-1 ||t_{g,k} - p||_2 - R_k(x)), lambda = ||K^-1 x_dot||_2, x = floor(pi(K T^-1 p)), at a global-frame point p",
+      "sourceQuote": "frame projective TSDF [FRk , WRk ] at a point p in the global frame",
+      "sourceLocator": "Eqs. 6-8 (PDF p. 5)",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Psi(eta) = min(1, eta/mu) sgn(eta) if eta >= -mu, null otherwise (Eq. 9)",
+      "sourceQuote": "iff η ≥ −µ",
+      "sourceLocator": "Eq. 9 (PDF p. 5)",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "nearest-neighbour lookup \"to prevent smearing of measurements at depth discontinuities\"; lambda scales ray length to depth; mu is the truncation distance",
+      "sourceQuote": "1/λ converts the ray distance to p to a depth",
+      "sourceLocator": "§3.3",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "raw depth R_k (not D_k) is fused; early filtering \"removes desired high frequency structure and noise alike ...\"",
+      "sourceQuote": "we note that the raw depth measurements are used for TSDF fusion",
+      "sourceLocator": "§3.3",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "per-frame weight proportional to cos(theta)/R_k(x), theta between pixel ray and surface normal; W_Rk = 1 gives good results",
+      "sourceQuote": "letting WRk (p) = 1, resulting in a simple average, provides good re",
+      "sourceLocator": "§3.3",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "L2 objective sum_k ||W_Rk F_Rk - F||_2 (Eq. 10)",
+      "sourceQuote": "Under an L2 norm the de",
+      "sourceLocator": "Eq. 10 (PDF p. 5)",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Running average F_k = (W_{k-1}F_{k-1} + W_Rk F_Rk)/(W_{k-1}+W_Rk), W_k = W_{k-1} + W_Rk, point-wise where F_Rk != null (Eqs. 11-12)",
+      "sourceQuote": "as more data terms are added using a simple weighted running av",
+      "sourceLocator": "Eqs. 11-12 (PDF p. 5)",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "W_k <- min(W_{k-1}+W_Rk, W_eta) (Eq. 13) gives a moving-average reconstruction for dynamic scenes",
+      "sourceQuote": "a moving average surface reconstruction can be obtained enabling",
+      "sourceLocator": "Eq. 13",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "projective TSDF \"only correct exactly at the surface ... or ... single point measurement in isolation\"; cosine correction not applied; converges to pseudo-Euclidean SDF that does not hinder mapping/tracking",
+      "sourceQuote": "pseudo-Euclidean metric that does not hinder mapping and tracking",
+      "sourceLocator": "§3.3",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "truncation scaled to give at least one non-truncated voxel either side; support increases linearly with distance",
+      "sourceQuote": "least one non truncated voxel value in the discretised volume ei",
+      "sourceLocator": "§3.3",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "ray T_{g,k} K^-1 u_dot marched from minimum depth to +ve->-ve crossing; stops on -ve->+ve back face or leaving the volume",
+      "sourceQuote": "Marching also stops if a −ve to +ve back face is found, or ulti",
+      "sourceLocator": "§3.4",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "conservative range \"≈ [0.4, 8] meters for the Kinect\"",
+      "sourceQuote": "to conservative minimum and maximum sensor range (≈ [0.4, 8]",
+      "sourceLocator": "§3.4",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Eq. 14 normal = nu[grad F], scaled per dimension for voxel anisotropy",
+      "sourceQuote": "Further, this derivative is scaled in each dimension to ensure cor",
+      "sourceLocator": "Eq. 14 (PDF p. 6)",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "ray skipping with step < mu over positive truncated values; Fig. 6 caption ≈6x speed-up",
+      "sourceQuote": "(white equals 70 iterations and black 10 ≈ 6× speedup)",
+      "sourceLocator": "§3.4; Fig. 6 caption",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "t* = t - Delta t F+_t / (F+_{t+Delta t} - F+_t) between two trilinearly interpolated values (Eq. 15)",
+      "sourceQuote": "trilinearly interpolated SDF values either side of the zero crossing",
+      "sourceLocator": "Eq. 15 (PDF p. 6)",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "aligns live (V_k, N_k) to model prediction (V_hat_{k-1}, N_hat_{k-1}) raycast at previous pose",
+      "sourceQuote": "aligning a live surface measurement (Vk , Nk ) against the model pre",
+      "sourceLocator": "§3.5",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "differs from point-to-point ICP: point-to-plane metric, projective association instead of closest-point search, linearised 6x6 small-angle step",
+      "sourceQuote": "tive data association algorithm [4] to obtain correspondence and the",
+      "sourceLocator": "§3.5; Besl-McKay closest-point step: besl1992-icp §IV",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "\"by maintaining a high tracking frame-rate, we can assume small motion from one frame to the next\"",
+      "sourceQuote": "taining a high tracking frame-rate, we can assume small motion",
+      "sourceLocator": "§3.5",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Point-to-plane energy Eq. 16",
+      "sourceQuote": "under the L2 norm for the desired camera pose estimate Tg,k is",
+      "sourceLocator": "Eq. 16 (PDF p. 6)",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Projective association u_hat = pi(K T~_{k-1,k} V_dot_k(u)), T~_{k-1,k} = T^-1_{g,k-1} T~^z_{g,k}; accept when M=1, vertex distance <= eps_d, normal angle within eps_theta",
+      "sourceQuote": "distance of vertices and difference in normal values suffices to re",
+      "sourceLocator": "Eq. 17 (PDF p. 6)",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "The iteration starts from the previous frame's pose T_{g,k-1}",
+      "sourceQuote": "initialised with the previous frame pose Tg,k",
+      "sourceLocator": "§3.5 after Eq. 17",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Eq. 18 small-angle incremental transform [[1,alpha,-gamma,tx],[-alpha,1,beta,ty],[gamma,-beta,1,tz]], T~^z = T~_inc T~^{z-1}",
+      "sourceQuote": "Using the small angle assumption for an incremental",
+      "sourceLocator": "Eq. 18 (PDF p. 6), update rule PDF p. 7",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "x = (beta, gamma, alpha, tx, ty, tz) (Eq. 19)",
+      "sourceQuote": "x = (β , γ, α,tx ,ty ,tz )> ∈ R6",
+      "sourceLocator": "Eq. 19",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Eqs. 20-21: T~^z V_dot = R~ V~^g + t~ = G x + V~^g, G = [[V~^g]_x | I_3x3]",
+      "sourceQuote": "where the 3×6 matrix G is formed with the skew-symmetric matrix",
+      "sourceLocator": "Eqs. 20-21 (PDF p. 7)",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Eqs. 22-23: min sum ||E||^2, E = N_hat^T (G x + V~ - V_hat)",
+      "sourceQuote": "An iteration is obtained by solving:",
+      "sourceLocator": "Eqs. 22-23 (PDF p. 7)",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Normal equations sum A^T A x = sum A^T b, A^T = G^T N_hat, b = N_hat^T (V_hat - V~) (Eqs. 24-26)",
+      "sourceQuote": "to the parameter vector x and setting to zero, a 6 × 6 symmetric",
+      "sourceLocator": "Eqs. 24-26 (PDF p. 7)",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "GPU parallel summands, tree reduction keeping upper-triangular part; Cholesky on host; coerced to SE(3) and composed",
+      "sourceQuote": "x is efficiently computed using a Cholesky decomposition on the",
+      "sourceLocator": "§3.5",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "bottom 3 pyramid levels; z_max = [4, 5, 10] in levels [3, 2, 1], coarsest first; final pose T <- T~^{z_max}",
+      "sourceQuote": "pyramid. We iterate for a maximum of zmax = [4, 5, 10] iterations in",
+      "sourceLocator": "§3.5 (PDF p. 7)",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "null-space check and threshold on |x|; failing either enters relocalisation; interactive relocalisation from last known pose",
+      "sourceQuote": "a check on the null space of the normal system to ensure it is ade",
+      "sourceLocator": "§3.5 Stability and validity check; Relocalisation",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "default volume of 256^3 voxels (§4.1)",
+      "sourceQuote": "are kept constant using a reconstruction resolution of 2563 voxels",
+      "sourceLocator": "§4.1",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "16 bits per component; \"as few as 6 bits are required for the SDF value\" (§3.3)",
+      "sourceQuote": "ified that as few as 6 bits are required for the SDF value.",
+      "sourceLocator": "§3.3",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "turntable experiment: Kinect fixed, scene rotated, equivalent to circular camera path (§4.1)",
+      "sourceQuote": "a precise circular track around a static table",
+      "sourceLocator": "§4.1",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "frame-to-frame drifts rapidly (Fig. 8a); every 8th frame drastically reduces drift; frame-to-model drift-free (Fig. 11)",
+      "sourceQuote": "N frames to use every 8th frame only. While the drift is drasti",
+      "sourceLocator": "§4.1; Figs. 8, 11",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "small loop-closure artefacts (diagonal slash across the books, Fig. 8 caption)",
+      "sourceQuote": "across the books in the bottom-right",
+      "sourceLocator": "Fig. 8 caption",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "over 65 gigavoxels/second (≈2 ms per full 512^3 update) (§3.3)",
+      "sourceQuote": "over 65 gigavoxels/second (≈ 2ms per full volume",
+      "sourceLocator": "§3.3",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Fig. 12: 64^3, every 6th frame, 64x less memory",
+      "sourceQuote": "time to use every 6th frame, and 64 times less GPU memory is used",
+      "sourceLocator": "§4.1, Fig. 12",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Fig. 13: timings for 64^3 to 512^3 in a 3 m^3 region (figures only, no tables)",
+      "sourceQuote": "els) as the sensor reconstructs inside a volume of 3m3 . Timings",
+      "sourceLocator": "§4.2, Fig. 13",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "\"A planar scene leaves three of the sensor's 6DOF motion unconstrained ...\" (§4.3); main failure case in standard indoor scenes",
+      "sourceQuote": "three of the sensor’s 6DOF motion unconstrained in the linear sys",
+      "sourceLocator": "§4.3",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Large inter-frame motion breaks linearisation and projective association (§3.5); depth holes and motion blur give invalid pixels (§2.1)",
+      "sourceQuote": "sensor motion increases the assumptions made in both linearisation",
+      "sourceLocator": "§3.5; §2.1",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Scale: \"very large exploratory sequences would lead to reconstructions with inevitable drift\"; dense volume \"would require too much memory\" (§6); sparse representations and relocalisation left as future work",
+      "sourceQuote": "umetric representation would require too much memory and more",
+      "sourceLocator": "§6",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "PTAM's mapping component described as \"nothing but bundle adjustment\" (§2.2); this system performs no global optimisation",
+      "sourceQuote": "PTAM’s mapping component is nothing but bundle adjustment, the",
+      "sourceLocator": "§2.2; §4.1 ('no explicit joint optimisation is performed')",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Reference: Besl, McKay, A method for registration of 3-D shapes, IEEE TPAMI 14(2), 1992",
+      "sourceQuote": "P. Besl and N. McKay. A method for registration of 3D shapes. IEEE",
+      "sourceLocator": "ref. [3]",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Reference: Klein, Murray, Parallel Tracking and Mapping for Small AR Workspaces, ISMAR 2007",
+      "sourceQuote": "Parallel Tracking and Mapping for Small AR Workspaces",
+      "sourceLocator": "klein2007-ptam title",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c010",
+      "claim": "t_{g,k} is the camera centre in the global frame",
+      "sourceQuote": "pg = Tg,k pk",
+      "sourceLocator": "§3.1, Eq. 1",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true,
+      "note": "Camera-frame origin p_k = 0 maps to p_g = R*0 + t = t_{g,k}; correct."
+    },
+    {
+      "id": "c046",
+      "claim": "Linearised point-to-plane system recovers a small twist (numerical check of G and the normal-equation form from the page's text)",
+      "sourceQuote": "where the 3×6 matrix G is formed with the skew-symmetric matrix",
+      "sourceLocator": "Eqs. 18-26 (PDF pp. 6-7)",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true,
+      "note": "Simulated 500 random points + random unit normals in scratchpad tools/kf_icp_check.py. (i) Model points generated with the Eq. 18 matrix exactly: the page's G/A/b recover x to 1e-16. (ii) True rigid motion with rotation vector -(beta,gamma,alpha): error is O(|x|^2) (relative 1.2e-2, 1.1e-3, 1.8e-4 for |x| ~ 1e-2, 1e-3, 1e-4). (iii) Iterating with Eq. 18 composition plus SVD re-orthonormalisation converges quadratically from a ~3-degree, 4 cm motion (rotation error 1.9e-4 -> 1.6e-10 -> 8e-16). Page's linearisation, ordering of x and sign of b are correct."
+    },
+    {
+      "id": "c048",
+      "claim": "Code sketch icp_step: builds G = [skew(v) | I], a = G^T n, b = n.(vh - v), accumulates outer(a,a), a*b and solves",
+      "sourceQuote": "where the 3×6 matrix G is formed with the skew-symmetric matrix",
+      "sourceLocator": "Eqs. 21, 24-26",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true,
+      "note": "Traced and executed (same function in tools/kf_icp_check.py): skew() is the standard [v]_x, a and b match Eqs. 25-26, output order (beta,gamma,alpha,tx,ty,tz) matches Eq. 19; recovers the twist as in the derivation item. Uses np.linalg.solve instead of the paper's Cholesky, which the page labels as its own illustration."
+    },
+    {
+      "id": "c051",
+      "claim": "The paper gives no numeric value for mu, sigma_s, sigma_r, W_eta, eps_d, eps_theta or stability thresholds and has no parameter table",
+      "sourceQuote": "where εd and εθ are threshold parameters of our system",
+      "sourceLocator": "§3.2-3.5, §4",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true,
+      "note": "Full text read: these symbols are named but never assigned values; no table exists. Correct."
+    },
+    {
+      "id": "c054",
+      "claim": "Accuracy evidence is qualitative; no numerical trajectory or reconstruction error reported",
+      "sourceQuote": "allows us to",
+      "sourceLocator": "§4",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true,
+      "note": "Full text read: no numeric trajectory/reconstruction error is given (the only numbers in §4 are frame counts, resolutions and timing/memory figures). Correct, though the abstract says it shows 'qualitative and quantitative results' (the quantitative ones are timing/memory)."
+    },
+    {
+      "id": "c062",
+      "claim": "Point-to-point ICP convergence guarantee requires exact closest points and exact least-squares step",
+      "sourceQuote": "converges monotonically to the nearest local minimum of a mean",
+      "sourceLocator": "besl1992-icp abstract and §IV",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true,
+      "note": "Besl-McKay's monotone-convergence theorem is proved for the iteration of exact closest-point operator C and exact quaternion least-squares registration Q; that the guarantee depends on both is a correct reading of the theorem's construction."
+    },
+    {
+      "id": "c063",
+      "claim": "this tracker uses approximate projective association, small-angle linearisation, fixed iteration cap; paper makes no convergence claim for it",
+      "sourceQuote": "pyramid. We iterate for a maximum of zmax = [4, 5, 10] iterations in",
+      "sourceLocator": "§3.5",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true,
+      "note": "Correct: §3.5 gives no convergence analysis; §4's 'convergence properties' refer to the empirical loop-closure behaviour of the whole tracking-and-mapping scheme, not the ICP step."
+    },
+    {
+      "id": "c066",
+      "claim": "A static scene is assumed by default; capped weight of Eq. 13 tolerates some motion; Fig. 7 person stepping in produces association outliers",
+      "sourceQuote": "reconstruction in scenes with dynamic object motion",
+      "sourceLocator": "Eq. 13; Fig. 7 caption",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true,
+      "note": "The paper never says 'static scene assumed' in so many words, but the plain running average (Eqs. 11-12) and Eq. 13's stated purpose imply it; Fig. 7 caption matches. Acceptable inference."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c058",
+      "claim": "The claim of tracking through agile motion is supported by the accompanying video only (§4.3)",
+      "location": "# Remarks",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "Figure 9: Agile sensor motion based reconstruction of the same",
+      "sourceLocator": "§4.3; Fig. 9 caption",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true,
+      "note": "Page says the video is the only support; the paper also presents Fig. 9, a reconstruction from 560x4 frames of free-moving hand-held ('agile') sensor motion, which indirectly evidences successful tracking. 'Only' overstates.",
+      "proposedFix": "\"The claim of tracking through agile motion is supported by the accompanying video only (§4.3).\" -> \"The claim of tracking through agile, rapid motion rests on the accompanying video (§4.3); the paper's only agile-motion figure is a hand-held reconstruction (Fig. 9), with no tracking-error measurement.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/kinectfusion.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "wave 9 first pass; fixes applied as dictated"
+}

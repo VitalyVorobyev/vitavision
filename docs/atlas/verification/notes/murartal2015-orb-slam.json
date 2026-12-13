@@ -1,0 +1,906 @@
+{
+  "slug": "murartal2015-orb-slam",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "93c5f180cdc533a857b95f154253a43523336ba84f2a5cbb32d6a36d4c2349ae",
+  "sources": [
+    {
+      "id": "murartal2015-orb-slam",
+      "cacheFile": "docs/papers/.cache/murartal2015-orb-slam.txt",
+      "cacheHash": "9924ec726dfe6d3f4205ef698c00583718c160fe9047c902d5c229abb33b57e9"
+    },
+    {
+      "id": "murartal2015-orb-slam",
+      "cacheFile": "docs/papers/.cache/murartal2015-orb-slam.html",
+      "cacheHash": "7c918af075100ed7e07b3f19c7a17400ad05c6b5848ab49dd4bdb73c1bc271f4"
+    },
+    {
+      "id": "murartal2015-orb-slam",
+      "cacheFile": "docs/papers/.cache/murartal2015-orb-slam.pdf",
+      "cacheHash": "442bcef21b04c007628c452e21b3122296e76fee727b1fc766e7d2b666ec3634"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 94,
+    "derived": 0,
+    "mismatch": 3,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "intrinsics f_u, f_v, c_u, c_v stored per keyframe; ORB coordinates undistorted if a distortion model is provided, §III-C",
+      "sourceQuote": "or not to a map point, whose coordinates are undistorted",
+      "sourceLocator": "§III-C, keyframe contents",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "keyframe poses T_iw in SE(3) and a sparse 3D map of points X_w,j in R^3 (App.)",
+      "sourceQuote": "Tiw ∈ SE(3), where w stands for the world reference, are",
+      "sourceLocator": "Appendix, Bundle Adjustment",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "trajectories are compared to ground truth after a similarity (7DoF) alignment (§VIII-B, §VIII-E)",
+      "sourceQuote": "keyframe trajectories using a similarity transformation, as",
+      "sourceLocator": "§VIII-B; §VIII-E repeats it",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "512x384 to 752x480 and 1241x376 (KITTI) pixels (§V-A)",
+      "sourceQuote": "For image resolutions from 512 × 384 to 752 × 480",
+      "sourceLocator": "§V-A",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "at the native frame rate of each dataset",
+      "sourceQuote": "exactly at the frame rate they were acquired",
+      "sourceLocator": "§VIII",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Intel Core i7-4700MQ (4 cores, 2.40 GHz), 8 GB RAM, no GPU (§VIII)",
+      "sourceQuote": "out all experiments with an Intel Core i7-4700MQ (4 cores",
+      "sourceLocator": "§VIII",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "One feature type (ORB: oriented multi-scale FAST corners with a 256-bit descriptor) serves every task (§III-A)",
+      "sourceQuote": "We chose ORB [9], which are oriented multi-scale FAST",
+      "sourceLocator": "§III-A",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Three parallel threads (Fig. 1): tracking, local mapping, loop closing",
+      "sourceQuote": "threads that run in parallel: tracking, local mapping and loop",
+      "sourceLocator": "§III-B, Fig. 1",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "tracking (per-frame pose via motion-only BA against a local map retrieved through the covisibility graph)",
+      "sourceQuote": "using the covisibility graph of keyframes that is maintained",
+      "sourceLocator": "§III-B",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "loop closing (bag-of-words detection, Sim(3) validation, pose-graph optimization over a sparse Essential Graph)",
+      "sourceQuote": "Essential Graph, a sparser subgraph of the covisibility graph",
+      "sourceLocator": "§III-B, §VII",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Map initialization computes a homography H_cr and a fundamental matrix F_cr in parallel inside RANSAC and chooses by a score ratio (Eq. 1-3)",
+      "sourceQuote": "Compute in parallel threads a homography Hcr and a",
+      "sourceLocator": "§IV step 2, Eq. 1",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "refuses to initialize unless one solution is clearly best (§IV)",
+      "sourceQuote": "not a clear winner solution, we do not initialize and",
+      "sourceLocator": "§IV step 4",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "S_M = sum_i ( rho_M(d^2_cr(x_c^i, x_r^i, M)) + rho_M(d^2_rc(x_c^i, x_r^i, M)) ), symmetric transfer error (Eq. 2)",
+      "sourceQuote": "where d2cr and d2rc are the symmetric transfer errors [2]",
+      "sourceLocator": "§IV step 2, Eq. 2 (LaTeX confirmed in .html)",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "rho_M(d^2) = Gamma - d^2 if d^2 < T_M, 0 if d^2 >= T_M",
+      "sourceQuote": "Γ − d2 if d2 < TM",
+      "sourceLocator": "Eq. 2",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "T_H = 5.99, T_F = 3.84 (chi^2 at 95%)",
+      "sourceQuote": "threshold based on the χ2 test at 95% (TH = 5.99,",
+      "sourceLocator": "§IV step 2",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Gamma = T_H",
+      "sourceQuote": "Γ is defined equal to TH so that",
+      "sourceLocator": "§IV step 2",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "homography selected if R_H = S_H/(S_H+S_F) > 0.45 (Eq. 3)",
+      "sourceQuote": "and select the homography if RH > 0.45, which",
+      "sourceLocator": "§IV step 3, Eq. 3",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "E_rc = K^T F_rc K (Eq. 4)",
+      "sourceQuote": "Erc = KT Frc K",
+      "sourceLocator": "§IV step 4, Eq. 4",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "covisibility edge when two keyframes share at least 15 map points; weight theta = number of shared points (§III-D)",
+      "sourceQuote": "same map points (at least 15), being the weight θ of the edge",
+      "sourceLocator": "§III-D",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Essential Graph: spanning tree + covisibility edges with theta_min = 100 + loop-closure edges",
+      "sourceQuote": "(θmin = 100), and the loop closure edges, resulting in a strong",
+      "sourceLocator": "§III-D",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "survival of the fittest: inserts keyframes generously, culls strictly",
+      "sourceQuote": "keyframe selection that is generous in the spawning but",
+      "sourceLocator": "§I bullet 6; §III-C",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "all optimizations Levenberg-Marquardt in g2o (§III-B)",
+      "sourceQuote": "We use the Levenberg-Marquardt algorithm implemented in",
+      "sourceLocator": "§III-B",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "e_ij = x_ij - pi_i(T_iw, X_wj) (Eq. 5)",
+      "sourceQuote": "ei,j = xi,j − πi (Tiw , Xw,j )",
+      "sourceLocator": "Appendix, Eq. 5",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "pi_i = [f_u x/z + c_u, f_v y/z + c_v]^T with [x y z]^T = R_iw X_wj + t_iw (Eq. 6)",
+      "sourceQuote": "xi,j yi,j zi,j = Riw Xw,j + tiw",
+      "sourceLocator": "Appendix, Eq. 6 (LaTeX confirmed in .html)",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "C = sum rho_h(e^T Omega^-1 e) (Eq. 7), rho_h Huber, Omega = sigma^2 I_2x2 the covariance associated to the scale of detection",
+      "sourceQuote": "is the Huber robust cost function and",
+      "sourceLocator": "Appendix, Eq. 7",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "full BA: all points and keyframes, first keyframe fixed",
+      "sourceQuote": "all points and keyframes, by the exception of the first",
+      "sourceLocator": "Appendix",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "local BA: points in the local area optimized, a subset of keyframes fixed",
+      "sourceQuote": "are optimized, while a subset of keyframes is fixed",
+      "sourceLocator": "Appendix; §VI-D",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "motion-only BA: points fixed, only the pose",
+      "sourceQuote": "points are fixed and only the camera pose is optimized",
+      "sourceLocator": "Appendix",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "e_ij = log_Sim(3)(S_ij S_jw S_iw^-1) (Eq. 8)",
+      "sourceQuote": "where Sij is the relative Sim(3) transformation between",
+      "sourceLocator": "Appendix, Eq. 8 (LaTeX confirmed in .html)",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "C = sum e^T Lambda e (Eq. 9), Lambda set to identity",
+      "sourceQuote": "as in [48], we set to the identity. We fix the loop closure",
+      "sourceLocator": "Appendix, Eq. 9",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "loop keyframe fixed (7 DoF gauge)",
+      "sourceQuote": "keyframe to fix the 7 degrees of gauge freedom. Although",
+      "sourceLocator": "Appendix",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Relative Sim(3): e1 = x_1i - pi_1(S12, X_2j), e2 = x_2j - pi_2(S12^-1, X_1i) (Eq. 10), C = sum rho_h(e1^T Omega_1i^-1 e1) + rho_h(e2^T Omega_2j^-1 e2) (Eq. 11), points fixed",
+      "sourceQuote": "In this optimization the points are fixed.",
+      "sourceLocator": "Appendix, Eq. 10-11 (LaTeX confirmed in .html)",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "C1: \"Use of the same features for all tasks: tracking, mapping,\" ... \"real-time performance without GPUs\" (§I, bullet 1)",
+      "sourceQuote": "Use of the same features for all tasks: tracking, mapping,",
+      "sourceLocator": "§I bullet 1",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "C2: \"Real time operation in large environments.\" ... \"focused in a local covisible area, independent of global\" (§I, bullet 2)",
+      "sourceQuote": "focused in a local covisible area, independent of global",
+      "sourceLocator": "§I bullet 2",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "C3: real-time loop closing by pose-graph optimization over the Essential Graph (spanning tree, loop closure links, strong covisibility edges) (§I, bullet 3)",
+      "sourceQuote": "Real time loop closing based on the optimization of a",
+      "sourceLocator": "§I bullet 3",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "C4: Real-time relocalization \"with significant invari\" ance to viewpoint and illumination (§I, bullet 4)",
+      "sourceQuote": "Real time camera relocalization with significant",
+      "sourceLocator": "§I bullet 4",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "C5: \"A new automatic and robust initialization procedure based\" on model selection for planar and non-planar scenes (§I, bullet 5)",
+      "sourceQuote": "A new automatic and robust initialization procedure based",
+      "sourceLocator": "§I bullet 5",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "C6: \"A survival of the fittest approach to map point and\" keyframe selection, \"generous in the spawning but very restrictive in the culling\" (§I, bullet 6)",
+      "sourceQuote": "A survival of the fittest approach to map point and",
+      "sourceLocator": "§I bullet 6",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "\"To the best of our knowledge, this is the most complete and\" reliable solution to monocular SLAM (§I)",
+      "sourceQuote": "To the best of our knowledge, this is the most complete and",
+      "sourceLocator": "§I",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "better localization accuracy than the state of the art in direct methods (LSD-SLAM) (§I, §VIII-B)",
+      "sourceQuote": "camera localization accuracy than the state of the art in direct",
+      "sourceLocator": "§I; ref [10] = Engel et al. LSD-SLAM; Table III",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Source code released",
+      "sourceQuote": "the community we make the source code public",
+      "sourceLocator": "§I",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Static scene dominates; dynamic objects tolerated only moderately (§VIII-C/D)",
+      "sourceQuote": "robustly under moderate dynamic changes",
+      "sourceLocator": "§VIII-D",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Calibrated camera with known intrinsics; Eq. 4 uses K",
+      "sourceQuote": "an essential matrix using the calibration matrix K:",
+      "sourceLocator": "§IV step 4",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "initialization needs enough matches (§IV step 1); at least 50 tracked points to insert a keyframe (§V-E condition 3)",
+      "sourceQuote": "Current frame tracks at least 50 points.",
+      "sourceLocator": "§V-E condition 3",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "points at infinity (not seen with sufficient parallax) omitted from the map (§IX-C)",
+      "sourceQuote": "are not seen with sufficient parallax and our system does not",
+      "sourceLocator": "§IX-C",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Visual vocabulary trained offline on a large generic set of images (§III-E, citing [11])",
+      "sourceQuote": "The vocabulary is created offline with the ORB descriptors",
+      "sourceLocator": "§III-E",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Constant velocity motion model, wider search fallback (§V-B)",
+      "sourceQuote": "velocity motion model to predict the camera pose and perform",
+      "sourceLocator": "§V-B",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "standard deviation of 1 pixel assumed for the chi^2 thresholds (§IV step 2)",
+      "sourceQuote": "TF = 3.84, assuming a standard deviation of 1 pixel in",
+      "sourceLocator": "§IV step 2",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Pure planar scenes with the twofold ambiguity: initialization refuses (fr3 nstr tex far, 'ambiguity detected' in Table III)",
+      "sourceQuote": "Our initialization method detects the ambiguity and for safety",
+      "sourceLocator": "§VIII-B; Table III (PDF p.11)",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "KITTI 01 (highway with few trackable close objects) not processed (Table V 'X')",
+      "sourceQuote": "of sequence 01 which is a highway with few trackable close",
+      "sourceLocator": "§VIII-E, Table V",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Sequences with strong rotations, no texture or no motion excluded from TUM comparison",
+      "sourceQuote": "monocular SLAM systems, as they contain strong rotations,",
+      "sourceLocator": "§VIII-B",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "KITTI 08 no loops, RMSE 46.58 m, 5% error; KITTI 09 loop 'our system not always detects it'",
+      "sourceQuote": "higher as in sequence 08 with the 5%. In sequence 08 there",
+      "sourceLocator": "§VIII-E, Table V",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "NewCollege large loop traversed in opposite directions; no closure found (Fig. 6)",
+      "sourceQuote": "in opposite directions and the place recognizer was not able",
+      "sourceLocator": "§VIII-A, Fig. 6",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "\"the solution is so far from the optimal, that BA has\" convergence problems: BA(100) 18.82 m vs EG(100) 8.36 m (Table VI)",
+      "sourceQuote": "from the optimal, that BA has convergence problems",
+      "sourceLocator": "§VIII-E, Table VI",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "direct methods: robustness to blur, low texture and high-frequency texture such as asphalt; denser maps (§IX-B)",
+      "sourceQuote": "also more robust to blur, low-texture environments and",
+      "sourceLocator": "§IX-B",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "normalized DLT (4 points) and normalized 8-point (8 points) with the same prefixed iteration count; iteration count not given (?)",
+      "sourceQuote": "iteration, 8 for the fundamental matrix, and 4 of them for",
+      "sourceLocator": "§IV step 2",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Sim(3) pose graph described as \"a rough approximation of a full BA\" (App.)",
+      "sourceQuote": "this method is a rough approximation of a full BA, we",
+      "sourceLocator": "Appendix",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "map point accepted in search if v.n >= cos 60 deg and d in [d_min, d_max] (§V-D)",
+      "sourceQuote": "v · n < cos(60◦ ).",
+      "sourceLocator": "§V-D steps 2-3",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Use when: monocular camera, indoor hand-held, car and robot trajectories, small and large environments (§I, §IX-A)",
+      "sourceQuote": "outdoor scenes and from car, robot and hand-held motions.",
+      "sourceLocator": "§IX-A",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Don't use when scale-metric output required (monocular, 7DoF drift, §VII-B)",
+      "sourceQuote": "in which the map can drift, three translations, three rotations",
+      "sourceLocator": "§VII-B",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "dense reconstruction needed (sparse map; §IX-C)",
+      "sourceQuote": "Another open way is to upgrade the sparse map of our",
+      "sourceLocator": "§IX-C",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Compared against (paper): PTAM, LSD-SLAM, RGBD-SLAM (TUM, §VIII-B/C); Lim et al. [25] qualitatively on KITTI (§VIII-E)",
+      "sourceQuote": "semi-dense LSD-SLAM [10] and PTAM [4] in the benchmark.",
+      "sourceLocator": "§VIII-B; §VIII-E",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "ORB pyramid 8 levels, scale factor 1.2",
+      "sourceQuote": "We extract FAST corners at 8 scale levels with a scale factor",
+      "sourceLocator": "§V-A",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Corners per frame 1000 / 2000 (KITTI); at least 5 per grid cell",
+      "sourceQuote": "extract at least 5 corners per cell",
+      "sourceLocator": "§V-A",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Homography motion hypotheses 8 (Faugeras et al.); fundamental: 4 (SVD)",
+      "sourceQuote": "we retrieve 8 motion hypotheses using the method of",
+      "sourceLocator": "§IV step 4",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Loop-candidate covisibility theta_min 30",
+      "sourceQuote": "graph (θmin = 30) and retain the lowest score smin",
+      "sourceLocator": "§VII-A",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Loop candidate consistency: 3 consecutive consistent candidates",
+      "sourceQuote": "accept a loop candidate we must detect consecutively three",
+      "sourceLocator": "§VII-A",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Place recognition returns keyframes scoring higher than 75% of the best",
+      "sourceQuote": "keyframe matches whose scores are higher than the 75% of",
+      "sourceLocator": "§III-E",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "BoW vocabulary tree level used for matching: second of six",
+      "sourceQuote": "tree at a certain level (we select the second out of six),",
+      "sourceLocator": "§III-E",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Keyframe insertion: >20 frames since relocalization; local mapping idle or >20 frames since last KF; >=50 tracked points; <90% of K_ref points",
+      "sourceQuote": "More than 20 frames must have passed from the last",
+      "sourceLocator": "§V-E conditions 1-4",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Map point test: found in >25% of predicted frames; if more than one keyframe since creation, seen from at least three keyframes",
+      "sourceQuote": "The tracking must find the point in more than the 25%",
+      "sourceLocator": "§VI-B",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Keyframe culling: 90% of map points seen in at least three other keyframes at same or finer scale",
+      "sourceQuote": "We discard all the keyframes in Kc whose 90% of the",
+      "sourceLocator": "§VI-E",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Pose graph LM iterations 10 (Table VI footnote)",
+      "sourceQuote": "All EG optimizations perform 10 LM iterations.",
+      "sourceLocator": "Table VI footnote",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "NewCollege tracking medians: ORB 11.10, initial pose 3.38, local map 14.84, total 30.57 ms",
+      "sourceQuote": "Track Local Map 14.84 16.01 9.98",
+      "sourceLocator": "Table I (checked on PDF p.10)",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "NewCollege local mapping medians: map point creation 66.79, local BA 296.08, total 383.59 ms",
+      "sourceQuote": "Local BA 296.08 360.41 171.11",
+      "sourceLocator": "Table I",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "NewCollege loop 6: 4496 keyframes, 21797 edges, total 4.69 s",
+      "sourceQuote": "6 4496 21797 13.52 48.68 0.97 3.62 4.69",
+      "sourceLocator": "Table II",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "TUM RMSE (cm) ORB-SLAM/PTAM/LSD-SLAM: fr1 xyz 0.90/1.15/9.00; fr2 xyz 0.30/0.20/2.15; fr1 desk 1.69/X/10.65; fr3 long office 3.45/X/38.53",
+      "sourceQuote": "fr1 xyz 0.90 1.15 9.00 1.34 (1.34)",
+      "sourceLocator": "Table III (checked on PDF p.11)",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Relocalization recall fr2 xyz: PTAM 34.9%, ORB-SLAM 78.4%",
+      "sourceQuote": "ORB-SLAM 24 0.19 78.4 0.38 1.67",
+      "sourceLocator": "Table IV",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Relocalization recall fr3 walking xyz: PTAM 0.0%, ORB-SLAM 77.9%",
+      "sourceQuote": "ORB-SLAM 31 0.82 77.9 1.32 4.95",
+      "sourceLocator": "Table IV",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "KITTI RMSE (m): 00 6.68; 02 21.75; 05 8.23; 06 14.68; 07 3.36; 08 46.58; 09 7.62; 10 8.68; 01 failed",
+      "sourceQuote": "KITTI 00 564 × 496 1391 6.68 5.33 24.83",
+      "sourceLocator": "Table V",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "KITTI 09 loop strategies RMSE (m): none 48.77; BA(100) 18.82; EG(100) 8.36; EG(100)+BA(20) 7.22",
+      "sourceQuote": "BA (100) 72.16 - 18.82",
+      "sourceLocator": "Table VI",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "tracking about 25-30 Hz (§VIII-A); abstract '27 sequences'",
+      "sourceQuote": "around 25-30Hz, being the most demanding task to track the",
+      "sourceLocator": "§VIII-A; abstract",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "relation klein2007-ptam: feeds_into (PTAM -> ORB-SLAM) or extended_by (confidence medium); quotes \"In this work we build on the main ideas of PTAM, the\" (§I), PTAM \"does not detect large loops, and the relocalization\" (§II-C), \"The main contribution of our work is to expand the versatility\" (§IX-A)",
+      "sourceQuote": "In this work we build on the main ideas of PTAM, the",
+      "sourceLocator": "§I; §II-C; §IX-A",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "relation engel2014-lsd-slam: compared_with (confidence medium); \"localization accuracy is significantly lower than in our system\" (§II-C)",
+      "sourceQuote": "localization accuracy is significantly lower than in our system",
+      "sourceLocator": "§II-C; Table III; §IX-B",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "relation forster2014-svo: compared_with (weak), confidence low; \"However no loop detection is performed and\" (§II-C)",
+      "sourceQuote": "However no loop detection is performed and",
+      "sourceLocator": "§II-C (SVO is ref [22])",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "relation rublee2011-orb: feeds_into ORB -> ORB-SLAM plausible (confidence medium); \"We chose ORB [9], which are oriented multi-scale FAST\" (§III-A)",
+      "sourceQuote": "We chose ORB [9], which are oriented multi-scale FAST",
+      "sourceLocator": "§III-A; §IX-A",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "Strasdat 2010 [6]: \"the idea of loop closing with 7DoF pose graph optimization\" taken from this work (§II-C); no registered id",
+      "sourceQuote": "the idea of loop closing with 7DoF pose graph optimization",
+      "sourceLocator": "§II-C",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "DBoW2 [5]: BRIEF, neither rotation nor scale invariant, \"limited the system to in-plane\" trajectories (§II-A); no registered id",
+      "sourceQuote": "rotation nor scale invariant, limited the system to in-plane",
+      "sourceLocator": "§II-A",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "Lim et al. [25]: \"the choice of BRIEF limits the system to in-plane trajectories.\" (§II-C); qualitative KITTI comparison (§VIII-E)",
+      "sourceQuote": "the choice of BRIEF limits the system to in-plane trajectories.",
+      "sourceLocator": "§II-C; §VIII-E",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "nister2004-five-point cited as an alternative initialization, not used",
+      "sourceQuote": "using the five-point algorithm of Nister",
+      "sourceLocator": "§II-B",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "Relocalization by RANSAC with PnP (EPnP cited [41]) over BoW keyframe candidates (§V-C); Sim(3) from 3D-3D matches with Horn's method inside RANSAC (§VII-B)",
+      "sourceQuote": "pose using the PnP algorithm [41]. If we find a camera",
+      "sourceLocator": "§V-C; §VII-B; refs [41] EPnP, [42] Horn",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "twofold planar ambiguity (Longuet-Higgins [27])",
+      "sourceQuote": "the well-known twofold planar ambiguity [27], avoiding to",
+      "sourceLocator": "§IV; ref [27] Longuet-Higgins 1986",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "orientation consistency test (§III-E)",
+      "sourceQuote": "orientation consistency test, see [11] for details, that discards",
+      "sourceLocator": "§III-E",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "it does cite optical flow only in describing Strasdat et al. [6], §II-C",
+      "sourceQuote": "system with a front-end based on optical flow implemented",
+      "sourceLocator": "§II-C",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [],
+  "findings": [
+    {
+      "id": "c058",
+      "claim": "theta_min does not significantly affect accuracy but reduces time: edges 890 (theta_min=200) to 6663 (theta_min=15) at 8.84-8.95 m RMSE (Table VI)",
+      "location": "# Numerical sensitivity",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "EG (100) 0.48 1979 8.36",
+      "sourceLocator": "Table VI",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true,
+      "note": "Table VI EG rows: EG(200) 890 edges 8.84 m; EG(100) 1979 edges 8.36 m; EG(50) 3583 edges 8.95 m; EG(15) 6663 edges 8.88 m. The EG RMSE range is 8.36-8.95 m, not 8.84-8.95 m (the note's range drops the best value, EG(100)). Times 0.38-0.94 s.",
+      "proposedFix": "at 8.84–8.95 m RMSE (Table VI) → at 8.36–8.95 m RMSE, 0.38–0.94 s (Table VI)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/murartal2015-orb-slam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c062",
+      "claim": "Don't use when: pure rotation or planar-only motion at start (initialization waits, §IV)",
+      "location": "# Applicability",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "of planar and non-planar scenes.",
+      "sourceLocator": "§I bullet 5; §IV steps 3-4",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true,
+      "note": "The paper initializes from planar scenes (homography branch). It waits only for low parallax (e.g. pure rotation) or the twofold planar ambiguity. 'Planar-only motion' is not a stated failure.",
+      "proposedFix": "pure rotation or planar-only motion at start (initialization waits, §IV) → pure rotation / low parallax, or a planar scene in the twofold-ambiguity configuration, at start (initialization waits, §IV)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/murartal2015-orb-slam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c089",
+      "claim": "relation triggs2000-bundle-adjustment: BA is \"the gold standard\" for SfM [2] (§VIII-B); BA used for all optimizations (App.)",
+      "location": "# Stated relations",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "sensor measurements, which is the gold standard algorithm to",
+      "sourceLocator": "§VIII-B; §III-B; Appendix",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true,
+      "note": "The 'gold standard' sentence cites [2] = Hartley and Zisserman (MVG), not Triggs [1]. Triggs is cited as 'Bundle Adjustment (BA) [1]' (App.). 'BA used for all optimizations' is wrong: LM in g2o is used for all optimizations (§III-B), and two of the three (Sim(3) pose graph, relative Sim(3)) are not BA. 'none (usage)' is still correct.",
+      "proposedFix": "BA is \"the gold standard\" for SfM [2] (§VIII-B); BA used for all optimizations (App.) → BA [1] (Triggs et al.) used as full, local and motion-only BA (App.); the \"gold standard\" remark (§VIII-B) cites [2] (Hartley–Zisserman), not [1]",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/murartal2015-orb-slam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c094",
+      "claim": "Enables: murartal2017-orb-slam2, campos2021-orb-slam3 (note's inference; this paper does not cite them)",
+      "location": "# Connections",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": null,
+      "note": "Already labelled as an inference not in the paper; both ids exist in index.yaml. No fix needed.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/murartal2015-orb-slam.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The PTAM comparison is not one-sided: accuracy is similar in open trajectories, ORB-SLAM is more accurate only when large loops are closed, PTAM is better on some sequences (fr2_xyz 0.20 vs 0.30 cm, fr2_360_kidnap, fr3_str_tex_near), and PTAM was run from two manually selected initialization frames. ORB-SLAM's advantage is robustness: PTAM and LSD-SLAM lose track in 8 and 3 of the 16 sequences. Fig. 3 shows PTAM and LSD-SLAM initializing a corrupted planar solution on NewCollege, though PTAM can initialize well with suitable manual keyframes. This decides the PTAM relation type.",
+      "location": "# Claimed contributions (after 'Stated outcome claim')",
+      "sourceQuote": "In terms of accuracy ORB-SLAM and PTAM are similar",
+      "sourceLocator": "§VIII-B; Table III; Fig. 3",
+      "sourceId": "murartal2015-orb-slam",
+      "proposedFix": "Add: '- Caveat (§VIII-B, Table III, Fig. 3): ORB-SLAM and PTAM are similar in accuracy on open trajectories (PTAM better on fr2 xyz, fr2 360 kidnap, fr3 str tex near); ORB-SLAM is more accurate when it closes large loops; PTAM was run from two manually selected initialization frames and lost track in 8 of 16 sequences (LSD-SLAM in 3).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/murartal2015-orb-slam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "Caveats on the LSD-SLAM comparison: the first 10 LSD-SLAM keyframes were discarded (random-depth initialization), and Engel et al. had reported PTAM as less accurate than LSD-SLAM on fr2_xyz (24.28 cm), a result these authors could not reproduce.",
+      "location": "# Stated relations, engel2014-lsd-slam notes cell",
+      "sourceQuote": "we have discarded the first 10 keyframes when comparing",
+      "sourceLocator": "§VIII-B",
+      "sourceId": "murartal2015-orb-slam",
+      "proposedFix": "Append to the notes cell: 'First 10 LSD-SLAM keyframes discarded; Engel et al. reported the opposite PTAM-vs-LSD-SLAM ordering on fr2 xyz (24.28 cm), not reproduced here (§VIII-B).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/murartal2015-orb-slam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "The definition of the Sim(3) pose-graph edge measurement is left out: S_ij is computed from the SE(3) poses just before optimization with the scale set to 1; the loop-closure edge comes from Horn's method.",
+      "location": "# Core idea, Sim(3) pose graph bullet",
+      "sourceQuote": "both keyframes computed from the SE(3) poses just",
+      "sourceLocator": "Appendix, Eq. 8",
+      "sourceId": "murartal2015-orb-slam",
+      "proposedFix": "Add after Eq. 8: '$S_{ij}$ is computed from the SE(3) poses just before the optimization, with scale set to 1; for the loop-closure edge it comes from Horn's method [42].'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/murartal2015-orb-slam.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 9 first pass; fixes applied as dictated, not re-read"
+}

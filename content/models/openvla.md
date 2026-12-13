@@ -3,7 +3,7 @@ title: "OpenVLA"
 date: 2026-12-13
 summary: "Open 7B vision-language-action model: a Prismatic-7B vision-language model (fused SigLIP and DinoV2 encoders, 2-layer MLP projector, Llama 2) fine-tuned on 970k Open X-Embodiment trajectories to emit 7-dimensional robot actions as 256-bin language tokens — 70.6% mean success on 17 BridgeData V2 tasks against 50.6% for the 55B RT-2-X (Table 4)."
 tags: ["deep-learning"]
-domain: representation-learning
+domain: robot-guidance
 author: "Vitaly Vorobyev"
 difficulty: advanced
 arch_family: hybrid

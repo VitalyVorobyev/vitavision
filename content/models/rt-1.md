@@ -3,7 +3,7 @@ title: "RT-1"
 date: 2026-12-13
 summary: "Robotics Transformer: a language-conditioned manipulation policy that turns a history of six camera images and an instruction into 48 tokens with a FiLM-conditioned EfficientNet-B3 and TokenLearner, then emits 256-bin action tokens with an 8-layer decoder-only Transformer (35M parameters, 3 Hz) — 97% on seen training instructions and 76% on held-out instructions (Table 2), trained on about 130k demonstrations."
 tags: ["deep-learning"]
-domain: representation-learning
+domain: robot-guidance
 author: "Vitaly Vorobyev"
 difficulty: advanced
 arch_family: hybrid

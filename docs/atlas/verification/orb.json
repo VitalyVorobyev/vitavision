@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "b23b06e442990f8bd2ff0f70b9711e144e514eb909cbe3879640e39978290bfa",
+  "pageHash": "dc6e72acca2b9ac6bcb9fde3816539e179f0b711defc2c44ab11b200e14f68c4",
   "sources": [
     {
       "id": "rublee2011-orb",
@@ -496,5 +496,5 @@
   ],
   "findings": [],
   "omissions": [],
-  "runNote": "batch 4, after two fix rounds"
+  "runNote": "batch 4, after two fix rounds; 2026-12-13 hash refreshed without re-verification: feeds_into orb-slam (high) added to the frontmatter as the ORB-SLAM page verifier advised; body unchanged"
 }

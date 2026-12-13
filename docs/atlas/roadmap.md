@@ -5,7 +5,7 @@
 > (user decision, 2026-08-23). Page-quality and tech-debt rows live in `docs/atlas/backlog.md`;
 > field coverage and the ingestion order live in `docs/atlas/coverage.md`.
 >
-> Last refreshed 2026-12-12, after the verification programme (#240–#256).
+> Last refreshed 2026-12-13, after wave 9 (SLAM).
 
 ## Session protocol
 
@@ -30,8 +30,8 @@ strictly one PR at a time; PRs must be substantial — every main commit trigger
 
 ## Current state (2026-12-13)
 
-194 published pages (75 algorithms · 82 models · 37 concepts) · 13 narratives · 231 registered
-sources (229 papers, 2 repos) · 206 research notes (95 v2, 111 v1) · 44 notes with no page of their
+209 published pages (89 algorithms · 83 models · 37 concepts) · 13 narratives · 248 registered
+sources (246 papers, 2 repos) · 223 research notes (112 v2, 111 v1) · 44 notes with no page of their
 own. Per-field coverage: `docs/atlas/coverage.md`.
 
 ## Workstream status
@@ -39,9 +39,9 @@ own. Per-field coverage: `docs/atlas/coverage.md`.
 | WS | Goal | State | Next action |
 |---|---|---|---|
 | V — Verification | Every page and note checked claim-by-claim against its sources | **pages done** for 141 of 143; residuals open | reference debt (wave 0); 2 blocked pages; 2 open mismatches; note ledgers |
-| I — Coverage waves | Systematic field coverage per `coverage.md` | **next** | wave 0 (reference debt), then waves 1–3 |
+| I — Coverage waves | Systematic field coverage per `coverage.md` | **paused after wave 9** (owner decision, 2026-12-13) | resume with wave 0 (reference debt) when ingestion restarts |
 | H — Note v2 migration | Every relation rests on a note with `# Stated relations` | in progress — 46 of 157 notes v2 | batch 2 (status to confirm) |
-| U — Atlas UI/UX | One page shell, ui controls, narrative and graph navigation | **proposal pending owner review** | owner review of the items below |
+| U — Atlas UI/UX | One page shell, ui controls, narrative and graph navigation | **next** (waves paused) | page shell, People and Papers views; owner review of the items below |
 | J — Quality tiers | Canonical rollout per domain; second audit pass | planned | `atlas-audit` batch 2 over BL-001's remainder |
 | K — Citation & influence graph | Surface `cites` as paper→paper and author→author influence | long-term | — |
 
@@ -134,7 +134,7 @@ ingest → verify notes → pages → verify pages → one PR.
   `diffusion-policy` ↔ `openvla`, `octo` ↔ `openvla`, `octo` ↔ `pi0`, `openvla` ↔ `pi0`. Not authored
   on the papers' evidence: `rt-2` ↔ `octo` and `diffusion-policy` ↔ `pi0` (too thin for a hosted
   section); `siglip` → `pi0` (enters only through PaliGemma); any edge from `resnet`, `clip` or
-  `unet-segmentation` to `diffusion-policy`. Open: a robot-guidance domain for these pages.
+  `unet-segmentation` to `diffusion-policy`. Done since: the pages moved to the `robot-guidance` domain.
 - Later waves by field, in the order listed in `coverage.md`.
 - Carried over from the previous plan and folded into the waves: survey concept
   `multi-scale-feature-fusion` (FPN, U-Net, HRNet, DeepLab/ASPP, SegFormer, DPT) — segmentation wave;
@@ -152,6 +152,22 @@ ingest → verify notes → pages → verify pages → one PR.
   `compared_with` `lambda-twist-p3p` (medium), each with a `## When to choose` section on the older
   page. Not ingested for lack of an open copy: Gao 2003, Nistér 2004, Schweighofer–Pinz 2006,
   Kukelova 2008, Stewénius 2006.
+- **Wave 9 — SLAM and visual odometry:** done. Pages: `monoslam`, `ptam`, `msckf`, `kinectfusion`,
+  `lsd-slam`, `svo`, `orb-slam`, `orb-slam2`, `orb-slam3`, `dso`, `vins-mono`, `droid-slam`. Twelve
+  verified notes (ORB-SLAM2 added to the original list). Relations: `monoslam` `compared_with` `ptam`
+  (medium); `ptam` `generalized_by` `orb-slam` (medium); `ptam` `feeds_into` `svo` (medium);
+  `fast-corner-detector` `feeds_into` `ptam` (medium); `lucas-kanade` `feeds_into` `svo` and
+  `vins-mono` (medium); `icp-registration` `feeds_into` `kinectfusion` (medium); `orb` `feeds_into`
+  `orb-slam` (high); `orb-slam` `extended_by` `orb-slam2` (high); `orb-slam2` `generalized_by`
+  `orb-slam3` (medium); `lsd-slam` `compared_with` `orb-slam` (high); `orb-slam` `compared_with` `dso`
+  (medium); `lsd-slam` `feeds_into` `dso` (low); `vins-mono` `compared_with` `orb-slam3` (high);
+  `msckf` `alternative_formulation_of` `vins-mono` (medium); `raft` `feeds_into` `droid-slam` (high).
+  Not authored on the papers' evidence: `ptam` ↔ `lsd-slam` (one figure on two sequences);
+  `droid-slam` ↔ `orb-slam3`; `ptam` → `kinectfusion`; `shi-tomasi-corner-detector` → `monoslam` /
+  `vins-mono`. The seven VLA pages moved to the new `robot-guidance` domain; `bundle-adjustment` now has
+  `triggs2000-bundle-adjustment` as primary source. Not ingested for lack of an open copy: Nistér 2004
+  visual odometry. Ingestion waves are paused; Atlas UI/UX work (WS-U: page shell, People and Papers
+  views) is next.
 
 ### H — Note v2 migration
 

@@ -1,0 +1,1041 @@
+{
+  "slug": "vins-mono",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "d56713be496eea4362dd406806aa4c5a0e1d501ebd74d3ec23e95147270a825b",
+  "sources": [
+    {
+      "id": "qin2018-vins-mono",
+      "cacheFile": "docs/papers/.cache/qin2018-vins-mono.txt",
+      "cacheHash": "fe230dc799151f50983d520eb15e112460a64825189503b079f78714a663daa2",
+      "reason": "source_version_mismatch: cache is arXiv v1 (1708.03852v1, Aug 2017) while the page cites IEEE T-RO 2018; the page states that numbering follows arXiv v1, so claims were judged against v1."
+    },
+    {
+      "id": "qin2018-vins-mono",
+      "cacheFile": "docs/papers/.cache/qin2018-vins-mono.html",
+      "cacheHash": "64e3d9aa075d9db7bfebcbf5b64c0922564e0c8d57821cfc58208bec6d0217f6",
+      "reason": "source_version_mismatch: cache is arXiv v1 (1708.03852v1, Aug 2017) while the page cites IEEE T-RO 2018; the page states that numbering follows arXiv v1, so claims were judged against v1."
+    },
+    {
+      "id": "qin2018-vins-mono",
+      "cacheFile": "docs/papers/.cache/qin2018-vins-mono.pdf",
+      "cacheHash": "1f44f92f057cbb05a6570f14d2fe5cae2b9736198a8eeca7c93438adbc38a087",
+      "reason": "source_version_mismatch: cache is arXiv v1 (1708.03852v1, Aug 2017) while the page cites IEEE T-RO 2018; the page states that numbering follows arXiv v1, so claims were judged against v1."
+    },
+    {
+      "id": "lucas1981-lucas-kanade",
+      "cacheFile": "docs/papers/.cache/lucas1981-lucas-kanade.txt",
+      "cacheHash": "59f24d06590b1872efb46a3aecf676ba515ca45ec570dac63ba0b0aefec6f153"
+    },
+    {
+      "id": "lucas1981-lucas-kanade",
+      "cacheFile": "docs/papers/.cache/lucas1981-lucas-kanade.pdf",
+      "cacheHash": "70ca6efd798d95ed4387683ea577c3a0aaab692332ffad4ccc87a487d3987fb7"
+    },
+    {
+      "id": "shi-tomasi1994-features",
+      "cacheFile": "docs/papers/.cache/shi-tomasi1994-features.txt",
+      "cacheHash": "e8bc40e60ed5fe899ee30ac13e981c81ee28fe0a9a3cba8dee5534769d45562f"
+    },
+    {
+      "id": "shi-tomasi1994-features",
+      "cacheFile": "docs/papers/.cache/shi-tomasi1994-features.pdf",
+      "cacheHash": "644976855e1176f73d0b96a6684e80d8260b80cb8119b841b474a8057e368e6b"
+    },
+    {
+      "id": "nister2004-five-point",
+      "cacheFile": null,
+      "cacheHash": null,
+      "reason": "no cache file present (expected docs/papers/.cache/nister2004-five-point.txt, docs/papers/.cache/nister2004-five-point.pdf)"
+    },
+    {
+      "id": "lepetit2009-epnp",
+      "cacheFile": "docs/papers/.cache/lepetit2009-epnp.txt",
+      "cacheHash": "85294a7dc84624268d884a5fe6d2a4bca82865dba92ae43336829cab4570b9e7"
+    },
+    {
+      "id": "lepetit2009-epnp",
+      "cacheFile": "docs/papers/.cache/lepetit2009-epnp.pdf",
+      "cacheHash": "5bdd02357c9a65b9b90566335b7279991ecd23fdd82a2aa37e5ef48638d11d4e"
+    },
+    {
+      "id": "triggs2000-bundle-adjustment",
+      "cacheFile": "docs/papers/.cache/triggs2000-bundle-adjustment.txt",
+      "cacheHash": "9de1b8c35fc60d0105aecab94bcc1968c7f6fa77197bbcec71076a3214217017"
+    },
+    {
+      "id": "triggs2000-bundle-adjustment",
+      "cacheFile": "docs/papers/.cache/triggs2000-bundle-adjustment.pdf",
+      "cacheHash": "57d7c3f0784e4c166d076905cb74251ca536f1876ce35618b6c42e2c7e323856"
+    },
+    {
+      "id": "calonder2010-brief",
+      "cacheFile": "docs/papers/.cache/calonder2010-brief.txt",
+      "cacheHash": "ba11a027bb8616954b7fe366081d99735fbe9154c655826b57d0fd65527a615c"
+    },
+    {
+      "id": "calonder2010-brief",
+      "cacheFile": "docs/papers/.cache/calonder2010-brief.pdf",
+      "cacheHash": "f177ff997117d98439f5f65cd3a6606b4068e011696c7eb9b28baa52c937321b"
+    },
+    {
+      "id": "mourikis2007-msckf",
+      "cacheFile": "docs/papers/.cache/mourikis2007-msckf.txt",
+      "cacheHash": "f314c5d71859bac0de636a5331c259a354c1933d7d9b727389af64148922e496"
+    },
+    {
+      "id": "mourikis2007-msckf",
+      "cacheFile": "docs/papers/.cache/mourikis2007-msckf.pdf",
+      "cacheHash": "33bb09e1624ceea7fde6a64dddb038774cddceac8ace5758563a35b42c4c3566"
+    },
+    {
+      "id": "campos2021-orb-slam3",
+      "cacheFile": "docs/papers/.cache/campos2021-orb-slam3.txt",
+      "cacheHash": "d8954f2eb71f116f112f4a79870d02ab4dc02126a685b256aee8904911656031"
+    },
+    {
+      "id": "campos2021-orb-slam3",
+      "cacheFile": "docs/papers/.cache/campos2021-orb-slam3.html",
+      "cacheHash": "d27d4ce2d9441a65fbcc41bd309973d4cea7ab3eabec8c689dfc518f272e8133"
+    },
+    {
+      "id": "campos2021-orb-slam3",
+      "cacheFile": "docs/papers/.cache/campos2021-orb-slam3.pdf",
+      "cacheHash": "4d119517be7565c9651fbf1e36a330d605b7a534d738558858c96feca7b99156"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 82,
+    "derived": 11,
+    "mismatch": 7,
+    "not-in-source": 2,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Sources notes: section/equation map (Sec. IV Eqs. 1-13; Sec. V Eqs. 14-20, Algorithm 1; Sec. VI Eqs. 21-25; Sec. VII Eq. 26; Sec. VIII Eqs. 27-29; Sec. IX Table I)",
+      "sourceQuote": "VIII. G LOBAL P OSE G RAPH O PTIMIZATION",
+      "sourceLocator": "arXiv v1 section headings and equation numbers",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "the \"minimum sensor suite for metric six\" degrees of freedom state estimation",
+      "sourceQuote": "forms the minimum sensor suite for metric six degrees-",
+      "sourceLocator": "Abstract",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "any camera that can be modelled as unit rays (the paper names wide-angle, fisheye and omnidirectional cameras, §VI-C)",
+      "sourceQuote": "for almost all types of cameras, including wide-angle, fisheye",
+      "sourceLocator": "§VI-C",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "gyroscope and accelerometer samples at a much higher rate than the images",
+      "sourceQuote": "In practice, IMUs usually acquire data at a much higher rate",
+      "sourceLocator": "§II",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "the camera-IMU extrinsics need only a rough initial value and are refined online",
+      "sourceQuote": "it also performs camera-IMU extrinsic calibration and IMU",
+      "sourceLocator": "§I; also §V-A 'Suppose we have a rough measure extrinsic parameters'",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "cannot start from a stationary condition but must be able to launch from an unknown moving state (§I)",
+      "sourceQuote": "monocular VINS estimators cannot start from a stationary",
+      "sourceLocator": "§I",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "outputs ... in a gravity-aligned world frame with metric scale",
+      "sourceQuote": "The direction of the gravity is aligned with the z axis of the",
+      "sourceLocator": "§III",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Hamilton quaternions, q^w_b rotates body to world",
+      "sourceQuote": "We use both rotation matrices R and Hamilton quaternions",
+      "sourceLocator": "§III",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "The system has five parts (Fig. 2, §III)",
+      "sourceQuote": "The system starts with measure-",
+      "sourceLocator": "§III",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Corner features ... tracked with a KLT sparse optical-flow tracker",
+      "sourceQuote": "For each new image, existing features are tracked by the",
+      "sourceLocator": "§IV-A",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "the corner detector is the Shi-Tomasi detector",
+      "sourceQuote": "ner features are detected [30] to maintain a minimum number",
+      "sourceLocator": "§IV-A, ref. [30] Shi and Tomasi",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "enforces a minimum pixel separation between them",
+      "sourceQuote": "uniform feature distribution by setting a minimum separation",
+      "sourceLocator": "§IV-A",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Outliers are removed by RANSAC with a fundamental-matrix model",
+      "sourceQuote": "RANSAC with fundamental matrix model [31].",
+      "sourceLocator": "§IV-A",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "A new image becomes a keyframe by the average parallax of tracked features or by tracking quality",
+      "sourceQuote": "ria for keyframe selection. The first one is the average parallax",
+      "sourceLocator": "§IV-A",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "IMU model a_hat = a + b_a + R^t_w g^w + n_a, ω_hat = ω + b_g + n_g",
+      "sourceQuote": "ât = at + bat + Rtw gw + na",
+      "sourceLocator": "Eq. 1",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "random-walk biases, b_a dot = n_ba, b_g dot = n_bg",
+      "sourceQuote": "ḃat = nba ,   ḃwt = nbw .",
+      "sourceLocator": "Eq. 2",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Euler propagation of the means (Eq. 7)",
+      "sourceQuote": "Here Euler integration is chosen to demonstrate the",
+      "sourceLocator": "§IV-B, Eq. 7",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "starting from alpha = beta = 0, gamma = identity; the implementation uses mid-point integration",
+      "sourceQuote": "(we use mid-point integra-",
+      "sourceLocator": "§IV-B",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "gamma ≈ gamma_hat ⊗ [1, 1/2 δθ] because the quaternion is over-parameterised",
+      "sourceQuote": "we define its error term as a perturbation",
+      "sourceLocator": "Eq. 8",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "P <- (I + F δt) P (I + F δt)^T + (G δt) Q (G δt)^T from P_bk = 0",
+      "sourceQuote": "covariance update with the initial covariance Pbbkk = 0:",
+      "sourceLocator": "Eq. 10",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "J <- (I + F δt) J from J_bk = I",
+      "sourceQuote": "Jt+δt = (I + Ft δt)Jt , t ∈ [k, k + 1].",
+      "sourceLocator": "Eq. 11",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "If the bias change is large, the measurements are re-propagated",
+      "sourceQuote": "with respect to the bias, otherwise we do re-propagation",
+      "sourceLocator": "§IV-B",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "loosely coupled initialisation; more than 30 tracked features and more than 20 rotation-compensated pixels (§V-A)",
+      "sourceQuote": "and sufficient parallax (more than 20 rotation-compensated",
+      "sourceLocator": "§V-A",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Vision-only SfM: five-point, triangulation, PnP, full bundle adjustment, in c0",
+      "sourceQuote": "a global full bundle adjustment [36] is applied to minimize",
+      "sourceLocator": "§V-A",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "the pre-integration is then repeated with the new bias",
+      "sourceQuote": "we re-propagate all IMU pre-integration terms",
+      "sourceLocator": "§V-B.1",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "X_I = [v^{b0}_{b0} ... v^{bn}_{bn}, g^{c0}, s]; z_hat = [alpha_hat - p^b_c + R^{bk}_{c0} R^{c0}_{bk+1} p^b_c, beta_hat] = H X_I + n; least squares (Eqs. 16-20)",
+      "sourceQuote": "we can get body frame velocities for every frame in the",
+      "sourceLocator": "Eqs. 16-20",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "The accelerometer bias is deliberately ignored ... coupled with gravity ... large gravity, short initialisation (§V)",
+      "sourceQuote": "we choose to ignore accelerometer bias terms in the initial",
+      "sourceLocator": "§V",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Gravity refinement with g g_hat + w1 b1 + w2 b2, 2 DOF, Algorithm 1, iterated",
+      "sourceQuote": "This results in only 2 DOF remaining",
+      "sourceLocator": "§V-B.3, Fig. 5, Algorithm 1",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Alignment to gravity-aligned world frame, metric scaling; the same initialisation module is used for failure recovery",
+      "sourceQuote": "same initialization module is also used for failure recovery.",
+      "sourceLocator": "§I, §V-B.4",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "State X = [x_0..x_n, x^b_c, λ_0..λ_m], x_k = [p, v, q, b_a, b_g]; λ inverse depth from first observation",
+      "sourceQuote": "λl is the inverse depth of the lth feature from",
+      "sourceLocator": "Eq. 21",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "visual-inertial bundle adjustment, solved with Ceres",
+      "sourceQuote": "Ceres Solver [38] is used for solving this nonlinear problem.",
+      "sourceLocator": "§VI-A",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Sliding-window cost: prior + Mahalanobis IMU residuals + robustified visual residuals",
+      "sourceQuote": "We use a visual-inertial bundle adjustment formulation. We",
+      "sourceLocator": "Eq. 22",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "The pre-integrated terms carry the first-order bias correction above, and P is the propagated covariance",
+      "sourceQuote": "slightly, we use (12) to correct pre-integration results approx-",
+      "sourceLocator": "§IV-B, §VI-B",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Visual residual on the unit sphere projected on a tangent plane; P^{cj}_l transformation chain (Eq. 25)",
+      "sourceQuote": "the camera measurement residual on a unit sphere. The optics",
+      "sourceLocator": "§VI-C, Eq. 25",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "b1, b2 an arbitrarily selected orthonormal basis of the tangent plane (the same Algorithm 1)",
+      "sourceQuote": "b1 , b2 are two arbitrarily selected",
+      "sourceLocator": "§VI-C",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Marginalisation: oldest frame with its measurements if second-latest is keyframe; otherwise drop its visual measurements, keep IMU",
+      "sourceQuote": "throw visual measurements and keep IMU measurements that",
+      "sourceLocator": "§VI-D, Fig. 7",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "old states are marginalised by Schur complement into a prior",
+      "sourceQuote": "The marginalization is carried out using the Schur comple-",
+      "sourceLocator": "§VI-D",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "motion-only BA optimises only poses and velocities of a fixed number of latest IMU states; depths, extrinsics, biases, old states constant; all measurements used",
+      "sourceQuote": "dow, we only optimize the poses and velocities of a fixed",
+      "sourceLocator": "§VI-E",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "about 5 ms vs more than 50 ms on embedded computers; camera-rate (about 30 Hz) on low-power devices such as mobile phones",
+      "sourceQuote": "adjustment only takes about 5ms to compute. This enables",
+      "sourceLocator": "§VI-E",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "IMU-rate (100 Hz on the on-board experiment, §IX-D) estimates by forward propagation",
+      "sourceQuote": "experiment. The 100 Hz onboard state estimates (Sect. VI-F)",
+      "sourceLocator": "§IX-D, §VI-F",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Failure criteria (few features, discontinuity, large bias/extrinsic change); return to initialisation; new separate pose-graph segment",
+      "sourceQuote": "initialized, a new and separate segment of the pose graph will",
+      "sourceLocator": "§VI-G",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "500 more corner features per keyframe described with BRIEF, bag-of-words database",
+      "sourceQuote": "corners are detected and described by the BRIEF descrip-",
+      "sourceLocator": "§VII-A",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "rotation-invariant features not needed because roll and pitch are observable; reason for BRIEF over ORB",
+      "sourceQuote": "rotation-invariant features, such as the ORB feature used in",
+      "sourceLocator": "§VII-A",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "2D-2D fundamental-matrix RANSAC then 3D-2D PnP RANSAC",
+      "sourceQuote": "end, we use two-step geometric outlier rejection, as illustrated",
+      "sourceLocator": "§VII-B",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Tightly coupled relocalisation adds loop terms with loop keyframe pose constant (Eq. 26)",
+      "sourceQuote": "poses of all loop closure frames as constants. We jointly",
+      "sourceLocator": "§VII-C, Eq. 26",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Keyframes enter the graph when marginalised; 4 DOF per vertex",
+      "sourceQuote": "When a keyframe is marginalized out from the sliding",
+      "sourceLocator": "§VIII-A",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Edge residual with roll/pitch fixed at VIO estimates (Eq. 28); relative position and yaw from VIO or relocalisation (Eq. 27)",
+      "sourceQuote": "where φ̂i , θ̂i are the estimates roll and pitch angles, which are",
+      "sourceLocator": "Eqs. 27-28",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Cost over sequential and loop edges, Huber on loop edges only (Eq. 29)",
+      "sourceQuote": "In contrast, we do not use any",
+      "sourceLocator": "§VIII-B, Eq. 29",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "keyframes down-sampled to a limited size while loop-closure keyframes are kept (§VIII-C)",
+      "sourceQuote": "be kept, while other keyframes that are either too close or have",
+      "sourceLocator": "§VIII-C",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "keyframe database size of 2000 in the campus run (§IX-C.2)",
+      "sourceQuote": "In this large-scale test, We set the keyframe database size",
+      "sourceLocator": "§IX-C.2",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Table I: detector 15 ms/25 Hz, KLT 5 ms/25 Hz, window optimisation 50 ms/10 Hz, loop detection 100 ms, pose graph 130 ms",
+      "sourceQuote": "Window optimization            50        10",
+      "sourceLocator": "Table I",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Intel i7-4790 at 3.60 GHz, 25 Hz images",
+      "sourceQuote": "Intel i7-4790 CPU running at 3.60GHz",
+      "sourceLocator": "§IX-C.2",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "multi-threaded, Ceres; i7-5500U on MAV (§IX-D); iPhone 7 Plus (§IX-E)",
+      "sourceQuote": "The onboard computation resource is an Intel i7-5500U CPU",
+      "sourceLocator": "§IX-D",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "monocular VINS 'may reach weakly observable or even degenerate conditions' depending 'on the motion and the environment'; future work",
+      "sourceQuote": "reach weakly observable or even degenerate conditions de-",
+      "sourceLocator": "§X",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Failure unavoidable under violent illumination change or severely aggressive motion (§VI-G)",
+      "sourceQuote": "unavoidable due to violent illumination change or severely",
+      "sourceLocator": "§VI-G",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "marginalisation 'may result in suboptimal estimation'; small drifting acceptable",
+      "sourceQuote": "linearization points, which may result in suboptimal estimation",
+      "sourceLocator": "§VI-D",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "first-order pre-integration as possible reason OKVIS is better in roll and pitch (§IX-A)",
+      "sourceQuote": "and pitch angle estimation. A possible reason is that VINS-",
+      "sourceLocator": "§IX-A",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "ref. [17] simultaneously estimates gyro and accel bias; scale convergence can be longer than 10 seconds",
+      "sourceQuote": "SLAM. However, it is reported that the time required for",
+      "sourceLocator": "§II, §V",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "MSCKF: popular EKF-based VIO keeping several previous camera poses; no experimental comparison",
+      "sourceQuote": "level. A popular EKF based VIO approach is MSCKF [13],",
+      "sourceLocator": "§II",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Wrong loop closures mitigated by two-step check and Huber on loop edges",
+      "sourceQuote": "already helps with eliminating wrong loop closures, we add",
+      "sourceLocator": "§VIII-B",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "skips vision-only approaches; 7-DOF pose graph of ORB-SLAM; BRIEF vs ORB",
+      "sourceQuote": "we skip the discussion on vision-only approaches, and only",
+      "sourceLocator": "§II",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "OKVIS: similar accuracy for pure VIO, VINS-Mono outperforms at system level",
+      "sourceQuote": "For pure VIO, both VINS-Mono and OKVIS have similar",
+      "sourceLocator": "§IX-A",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "\"Tango is more accurate than our implementation especially for local state estimates\"",
+      "sourceQuote": "Admittedly, Tango is more accurate than our implementa-",
+      "sourceLocator": "§IX-E",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "EuRoC MH_03/MH_05, 20 FPS, 200 Hz ADIS16448; first 100 outputs discarded, following 150 used for alignment",
+      "sourceQuote": "outputs, and use the following 150 outputs to align with the",
+      "sourceLocator": "§IX-A",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Indoor test: camera 20 Hz, IMU 100 Hz, hand-held at normal pace; pedestrians, low light, texture-less, glass; drift removed by loop closure",
+      "sourceQuote": "suite by hand and walk in normal pace in the laboratory. We",
+      "sourceLocator": "§IX-B",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Mixed run >700 m, ~10 min: OKVIS [13.80,-5.26,7.23] m (2.36 %), VINS-Mono [-5.47,2.76,-0.29] m (0.88 %), with loop [-0.032,0.09,-0.07] m",
+      "sourceQuote": "is [-5.47, 2.76. -0.29]m, which occupies 0.88% with respect to",
+      "sourceLocator": "§IX-C.1",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "OKVIS shows unstable feature tracking on the stairs (Fig. 19)",
+      "sourceQuote": "When we went up stairs, OKVIS shows unstable",
+      "sourceLocator": "§IX-C.1",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "Campus run 5.62 km, 1 h 34 min, 25 Hz images, 200 Hz IMU",
+      "sourceQuote": "The total path length is 5.62km.",
+      "sourceLocator": "§IX-C.2",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "MAV: 61.97 m, 190-degree fisheye 752x480, i7-5500U 3.00 GHz, drift [0.08,0.09,0.13] m, 0.29 %",
+      "sourceQuote": "length is 61.97 m. The final drift is [0.08, 0.09, 0.13] m,",
+      "sourceLocator": "§IX-D",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "iPhone 7 Plus: 30 Hz 640x480, 100 Hz IMU, about 264 m returning to start",
+      "sourceQuote": "with 640 × 480 resolution captured by the iPhone, and IMU",
+      "sourceLocator": "§IX-E",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Low-texture tracking: its KLT front end (§IV-A) holds up with few features",
+      "sourceQuote": "Mono and BASALT, that track features using Lukas-Kanade,",
+      "sourceLocator": "ORB3 §VII-B",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "on the TUM-VI slides sequences VINS-Mono reaches 0.68 / 0.84 m against ORB-SLAM3's 0.97 / 1.06 m (ORB3 Table III)",
+      "sourceQuote": "slides1      0.68    0.97",
+      "sourceLocator": "ORB3 Table III",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "ORB3 §II-B calls Lucas-Kanade tracking slightly more robust than descriptor matching",
+      "sourceQuote": "slightly more robust than descriptor matching. In VINS-Fusion",
+      "sourceLocator": "ORB3 §II-B",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "ORB3 §VIII names low texture as its main failure case",
+      "sourceQuote": "The main failure case of ORB-SLAM3 is low-texture en-",
+      "sourceLocator": "ORB3 §VIII",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Camera-IMU extrinsic calibration is estimated online (abstract, §I, §X)",
+      "sourceQuote": "initialization and failure recovery, online extrinsic calibration,",
+      "sourceLocator": "§X; also §I",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "ORB-SLAM3 takes the camera-IMU transform as known from calibration (ORB3 §V-A)",
+      "sourceQuote": "or right), known from calibration, and ⊕ is the transformation",
+      "sourceLocator": "ORB3 §V-A, Eq. 3",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "motion-only BA of about 5 ms, IMU-rate propagation, port to an iPhone; Table I 5 ms KLT, 50 ms window optimisation, 130 ms pose graph",
+      "sourceQuote": "VINS-Mono runs on an iPhone7 Plus.",
+      "sourceLocator": "§VI-E, §VI-F, §IX-E, Table I",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "A 4-DOF pose graph, since roll and pitch are observable with an IMU (§VIII; ORB3 §II-B)",
+      "sourceQuote": "and 4 DoF pose-graph optimization, and map-merging. Fea-",
+      "sourceLocator": "ORB3 §II-B; VINS §VIII",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "EuRoC monocular-inertial ATE 0.043 m vs 0.110 m (ORB3 Table II; VINS-Mono re-run with default settings, footnote 4)",
+      "sourceQuote": "Errors obtained by ourselves, running the code with its default configuration.",
+      "sourceLocator": "ORB3 Table II, footnote 4",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "ORB-SLAM3 reuses map points in BA and describes VINS-Mono as odometry with loop closing that misses mid-term data associations (ORB3 §II-B, §VII-B)",
+      "sourceQuote": "with loop closures, and miss mid-term data associations.",
+      "sourceLocator": "ORB3 §VII-B; also §II-B",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "ORB-SLAM3 reports 5 % scale error after 2 s and 1 % after 15 s (ORB3 §V-B); VINS-Mono's initialisation ignores the accelerometer bias (§V)",
+      "sourceQuote": "ing 5% scale error with trajectories of 2 seconds. To improve",
+      "sourceLocator": "ORB3 §V-B",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "relation compared_with orb-slam3 (confidence high)",
+      "sourceQuote": "VINS-Mono [7] is a visual odometry system with loop",
+      "sourceLocator": "ORB3 §II-C; Tables II, III, V",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c009",
+      "claim": "g^w added to the accelerometer model and subtracted in the world-frame propagation; quaternion kinematics qdot = 1/2 q ⊗ [0, ω]",
+      "sourceQuote": "gravity vector in the world frame. Finally, we denote",
+      "sourceLocator": "§III, Eqs. 1, 3",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true,
+      "note": "Numerical check (scratchpad tools/vinsmono_r2_check.py: synthetic 0.5 s interval, 1 kHz IMU, known biases, RK4 ground-truth attitude): simulating a_hat = R^t_w(a^w + g^w) + b_a (the page's model, a_t being the body-frame platform acceleration) and integrating qdot = 1/2 q ⊗ [0, ω] (Hamilton, body rate) reproduces the page's state relations: alpha error 9.7e-5, beta 3.7e-4, gamma 1.7e-4 rad with Euler; 6e-8 and 4e-7 with mid-point. Self-consistent."
+    },
+    {
+      "id": "c010",
+      "claim": "The gyroscope bias is b_g and the accelerometer bias b_a throughout",
+      "sourceQuote": "bias bw , and additive noise",
+      "sourceLocator": "§IV-B (b_w) vs Eq. 21 (b_g)",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true,
+      "note": "The paper writes the gyroscope bias as b_w in Sec. IV-V and b_g in Eqs. 21/24; the page uses one symbol. Pure notational unification, correct."
+    },
+    {
+      "id": "c011",
+      "claim": "x^b_c = [p^b_c, q^b_c] (camera to body)",
+      "sourceQuote": "we can translate poses from camera frame to body",
+      "sourceLocator": "§V-A, Eq. 14",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true,
+      "note": "Eq. 14 q^{c0}_{bk} = q^{c0}_{ck} ⊗ (q^b_c)^{-1} implies q^b_c maps camera to body. Correct."
+    },
+    {
+      "id": "c021",
+      "claim": "Pre-integration terms alpha (double integral), beta (integral) and gamma dot = 1/2 gamma ⊗ [0, ω_hat - b_g]",
+      "sourceQuote": "After change the reference frame from the world frame to",
+      "sourceLocator": "§IV-B, Eq. 6",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true,
+      "note": "Numerical check (scratchpad tools/vinsmono_r2_check.py: synthetic 0.5 s interval, 1 kHz IMU, known biases, RK4 ground-truth attitude): integrating the page's three expressions on synthetic IMU data equals the state relations of the next display, to discretisation error (see c009). The page writes the quaternion ODE in Hamilton right-multiplication form instead of the paper's Omega-matrix form, consistent with the page's convention."
+    },
+    {
+      "id": "c022",
+      "claim": "alpha = R^{bk}_w(p_{k+1} - p_k - v_k Δt + 1/2 g Δt^2), beta = R^{bk}_w(v_{k+1} - v_k + g Δt), gamma = (q^w_bk)^{-1} ⊗ q^w_{bk+1}",
+      "sourceQuote": "Rbwk vbwk+1 = Rbwk (vbwk − gw ∆tk ) + β bbkk+1",
+      "sourceLocator": "Eq. 5",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true,
+      "note": "The rearrangement of Eq. 5 is correct. Numerically confirmed with Euler: alpha error 9.7e-5 against |alpha| = 1.15, beta error 3.7e-4 against 4.56. With mid-point: 6e-8 and 4e-7."
+    },
+    {
+      "id": "c028",
+      "claim": "First-order bias correction of alpha, beta, gamma (gamma ≈ gamma_hat ⊗ [1, 1/2 J^γ_bg δb_g])",
+      "sourceQuote": "imation of αbbkk+1 , β bbkk+1 , γ bbkk+1 with respect to biases can be",
+      "sourceLocator": "Eq. 12",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true,
+      "note": "Numerical check (scratchpad tools/vinsmono_r2_check.py: synthetic 0.5 s interval, 1 kHz IMU, known biases, RK4 ground-truth attitude), with J from the (I+Fδt) recursion (F of Eq. 9 under the page's right perturbation). Bias offsets δb_a=[.02,-.015,.03], δb_g=[.004,-.003,.005]. After correction: alpha error 4.9e-3 -> 9.7e-6, beta 2.0e-2 -> 6.0e-6, gamma 3.5e-3 -> 1.4e-6 rad. The right-multiplied correction is the consistent one; a left-multiplied correction leaves 1.4e-3 rad."
+    },
+    {
+      "id": "c030",
+      "claim": "The orientation term has no accelerometer-bias dependence",
+      "sourceQuote": "2 Jbw δbwk",
+      "sourceLocator": "Eq. 12 (gamma row), Eq. 9",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true,
+      "note": "The gamma row of Eq. 12 has only J^γ_bw, and the computed J^γ_ba block is exactly 0. Correct."
+    },
+    {
+      "id": "c033",
+      "claim": "Gyroscope bias cost min Σ ||2[(q^{c0}_{bk+1})^{-1} ⊗ q^{c0}_{bk} ⊗ γ]_xyz||^2 with γ ≈ γ_hat ⊗ [1, 1/2 J δb_g]",
+      "sourceQuote": "integration term with respect to gyroscope bias and minimize",
+      "sourceLocator": "§V-B.1, Eq. 15",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true,
+      "note": "Numerical check (scratchpad tools/vinsmono_r2_check.py: synthetic 0.5 s interval, 1 kHz IMU, known biases, RK4 ground-truth attitude): Gauss-Newton on the page's residual recovers the injected gyro-bias offset [0.004,-0.003,0.005] exactly when the attitudes match the discretisation. Against RK4 ground-truth attitude it is off by up to 2.6e-4 ([0.00374,-0.00292,0.00477]), which is Euler discretisation error. Self-consistent under the page convention."
+    },
+    {
+      "id": "c042",
+      "claim": "Huber function ρ(s) = s for s ≤ 1, 2 sqrt(s) - 1 for s > 1",
+      "sourceQuote": "the Huber norm [37] is defined as:",
+      "sourceLocator": "Eq. 23",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true,
+      "note": "The page's form is the Huber loss applied to a squared norm with unit threshold. It is continuous at s=1 (both branches give 1) with matching slope (1 and 1/sqrt(s) = 1). Correct as a Huber function of s."
+    },
+    {
+      "id": "c043",
+      "claim": "IMU residual rows incl. rotation residual 2[(γ_hat)^{-1} ⊗ (q^w_bk)^{-1} ⊗ q^w_{bk+1}]_xyz and bias differences",
+      "sourceQuote": "where · xyz extracts the vector part of a quaternion q for error",
+      "sourceLocator": "Eq. 24",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true,
+      "note": "The position, velocity and bias rows are identical to Eq. 24. Rotation row: with (q_k)^{-1} ⊗ q_{k+1} = γ_hat ⊗ Exp(δθ) (the page's right perturbation), the page's residual returns δθ exactly ([0.003,-0.002,0.004] in, the same out); the other ordering returns R(γ_hat)δθ. Consistent with the page's convention."
+    },
+    {
+      "id": "c096",
+      "claim": "TUM-VI room sequences 0.01-0.04 m vs 0.04-0.20 m (ORB3 Table III, VINS-Mono values from another paper's report)",
+      "sourceQuote": "room5        0.20    0.02",
+      "sourceLocator": "ORB3 Table III",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true,
+      "note": "Rooms 1-6, monocular-inertial: ORB-SLAM3 0.01, 0.02, 0.04, 0.01, 0.02, 0.01 gives 0.01-0.04; VINS-Mono 0.07, 0.07, 0.11, 0.04, 0.20, 0.08 gives 0.04-0.20. The ranges are correct and the provenance ([82]) is noted correctly."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c015",
+      "claim": "The detector maintains 100 to 300 features per image (also # Implementation: '100 to 300 features per image')",
+      "location": "§1 Visual front end; # Implementation",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "(100-300) of features in each image. The detector enforces a",
+      "sourceLocator": "§IV-A",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true,
+      "note": "The page says the detector maintains 100 to 300 features. The paper says new corners are detected to maintain a minimum number (100-300) of features. Minor: 100 to 300 is the setting of a floor, not the range of the feature count.",
+      "proposedFix": "'The detector maintains 100 to 300 features per image and enforces' -> 'New corners are detected to keep a minimum number of features (100 to 300) in each image, and the detector enforces'; in # Implementation '100 to 300 features per image with a minimum pixel separation' -> 'a minimum of 100 to 300 features per image with a minimum pixel separation'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/vins-mono.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c082",
+      "claim": "the accuracy figures were measured by the ORB-SLAM3 authors",
+      "location": "## When to choose VINS-Mono over ORB-SLAM3, intro",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "For other systems, we provide values reported at [82]",
+      "sourceLocator": "ORB3 Table III caption; also Table V caption",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true,
+      "note": "Only the Table II VINS-Mono row was re-run by the ORB-SLAM3 authors (footnote 4). The Table III competitor values come from [82] (the TUM-VI benchmark paper), and Table V gives VINS 'results reported by the authors of each system'. The page's own later bullets partly say so, which contradicts this sentence.",
+      "proposedFix": "'the accuracy figures were measured by the ORB-SLAM3 authors.' -> 'the accuracy figures are those tabulated in the ORB-SLAM3 paper: its authors re-ran VINS-Mono for the Table II row, while the Table III VINS-Mono values come from the TUM-VI benchmark paper and the Table V value from the VINS-Mono authors.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/vins-mono.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c090",
+      "claim": "ORB-SLAM3 was timed only on a desktop i7 and reports no cross-system timing (ORB3 §VII-D)",
+      "location": "## When to choose, VINS-Mono bullet 3",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "Table VI: Running time of the main parts of our tracking and mapping threads compared to ORB-SLAM2, on EuRoC V202",
+      "sourceLocator": "ORB3 §VII-D, Table VI; CPU in §VII",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true,
+      "note": "The desktop i7 (i7-7700) is correct. But Table VI does compare running time against ORB-SLAM2; the text only declines to compare against other systems. 'No cross-system timing' overstates it.",
+      "proposedFix": "'ORB-SLAM3 was timed only on a desktop i7 and reports no cross-system timing (ORB3 §VII-D).' -> 'ORB-SLAM3 was timed only on a desktop Intel Core i7-7700 (ORB3 §VII) and compares its running time only with ORB-SLAM2 (ORB3 §VII-D, Table VI).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/vins-mono.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c091",
+      "claim": "'Light compute ... and IMU-rate forward propagation' listed as a point in favour of VINS-Mono over ORB-SLAM3",
+      "location": "## When to choose, VINS-Mono bullet 3",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "estimate pose at IMU rate, which is orders of magnitude",
+      "sourceLocator": "ORB3 §VIII",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true,
+      "note": "Neither paper compares the two systems' compute cost, and the timings come from different CPUs and datasets (VINS Table I, campus run; ORB3 Table VI, EuRoC V202). ORB3 says its inertial mode also estimates pose at IMU rate, so IMU-rate output does not separate the two. What the sources support: VINS-Mono shows a 5 ms motion-only BA and a phone port, while ORB3 reports desktop timings only.",
+      "proposedFix": "'- Light compute: a motion-only bundle adjustment of about 5 ms for camera-rate output and IMU-rate forward propagation (§VI-E, §VI-F), and a port to an iPhone (§IX-E).' -> '- Demonstrated low-power deployment: a motion-only bundle adjustment of about 5 ms for camera-rate output (§VI-E) and a port to an iPhone 7 Plus (§IX-E); ORB-SLAM3 reports desktop timings only. Neither paper compares the two systems' compute cost, and both give IMU-rate pose output (§VI-F; ORB3 §VIII).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/vins-mono.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c093",
+      "claim": "4-DOF pose graph listed as a point in favour of VINS-Mono over ORB-SLAM3",
+      "location": "## When to choose, VINS-Mono bullet 4",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Neither paper presents the 4-DOF pose graph as an advantage over ORB-SLAM3. VINS-Mono contrasts it with ORB-SLAM's 7-DOF graph (§II), not with ORB-SLAM3. ORB-SLAM3 corrects loops with a welding BA, an essential-graph optimisation and a global BA (ORB3 §VI-D). In visual-inertial mode it also uses gravity, checking roll and pitch during place recognition (§VI-A step 6).",
+      "proposedFix": "'- A 4-DOF pose graph, since roll and pitch are observable with an IMU (§VIII; ORB3 §II-B).' -> '- Loop correction: a 4-DOF pose graph, since roll and pitch are observable with an IMU (§VIII; ORB3 §II-B); ORB-SLAM3 instead uses a welding bundle adjustment, an essential-graph optimisation and a global bundle adjustment (ORB3 §VI-D). Neither paper compares the two schemes.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/vins-mono.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c095",
+      "claim": "Accuracy, as measured by the ORB-SLAM3 authors: ... multi-session 0.065 m vs 0.210 m (ORB3 Table V)",
+      "location": "## When to choose, ORB-SLAM3 bullet 1",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "For CCM-SLAM and VINS we show results reported by",
+      "sourceLocator": "ORB3 Table V caption",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true,
+      "note": "The numbers match (MH01-05 monocular-inertial 0.065 against VINS 0.210). But the VINS value was reported by the VINS authors, not measured by ORB3's authors. The bullet's lead also contradicts its own TUM-VI parenthetical.",
+      "proposedFix": "'Accuracy, as measured by the ORB-SLAM3 authors:' -> 'Accuracy, as tabulated by the ORB-SLAM3 authors:'; and '(ORB3 Table V)' -> '(ORB3 Table V; VINS-Mono value as reported by its authors)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/vins-mono.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c098",
+      "claim": "Sensor configurations: monocular, stereo or RGB-D, each with or without IMU (ORB3 §I)",
+      "location": "## When to choose, ORB-SLAM3 bullet 3",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "capable of monocular-inertial and stereo-inertial SLAM, with",
+      "sourceLocator": "ORB3 §V; abstract",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true,
+      "note": "The paper's inertial modes are monocular-inertial and stereo-inertial only. It reports no RGB-D-inertial configuration.",
+      "proposedFix": "'monocular, stereo or RGB-D, each with or without IMU (ORB3 §I)' -> 'monocular, stereo or RGB-D cameras, with monocular-inertial and stereo-inertial modes (ORB3 abstract, §V)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/vins-mono.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c099",
+      "claim": "Multi-session maps: the Atlas merges maps with welding BA (ORB3 §VI); after a failure VINS-Mono starts a new, separate segment of the pose graph (§VI-G)",
+      "location": "## When to choose, ORB-SLAM3 bullet 4",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "closing and multi-map capabilities that rely on the place",
+      "sourceLocator": "ORB3 §II-C; also §II-B ('and map-merging')",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true,
+      "note": "Each fact is right, but putting them side by side implies VINS-Mono has no map merging. ORB3 itself credits VINS-Mono with 'multi-map capabilities' and 'map-merging', and claims only that its own merging is more accurate (local welding BA, 3.2 times better multi-session ATE). As written this is unfair to VINS-Mono.",
+      "proposedFix": "'- Multi-session maps: the Atlas merges maps with welding bundle adjustment (ORB3 §VI); after a failure VINS-Mono starts a new, separate segment of the pose graph (§VI-G).' -> '- Multi-session maps: ORB3 credits VINS-Mono with DBoW2-based multi-map capability (ORB3 §II-C) but merges maps with a welding local bundle adjustment, and reports 3.2 times lower multi-session ATE than VINS-Mono on EuRoC (ORB3 §II-C, §VI, Table V); the VINS-Mono arXiv v1 text describes only a new, separate pose-graph segment after a failure (§VI-G).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/vins-mono.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c101",
+      "claim": "Initialisation listed as a point in favour of ORB-SLAM3 over VINS-Mono",
+      "location": "## When to choose, ORB-SLAM3 bullet 5",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Neither paper compares the two initialisers. ORB3 compares its initialiser against ORB-SLAM-VI, VI-DSO and the closed-form methods [62]-[64], none of which is VINS-Mono. VINS-Mono reports no scale-convergence time, but says it initialises quickly in V1_03_difficult (§IX-A). Neither paper shows that ignoring the accelerometer bias makes VINS-Mono's initialiser worse than ORB-SLAM3's.",
+      "proposedFix": "'- Initialisation: ORB-SLAM3 reports 5 % scale error after 2 s and 1 % after 15 s (ORB3 §V-B); VINS-Mono's initialisation ignores the accelerometer bias (§V).' -> '- Initialisation: ORB-SLAM3's MAP initialiser also estimates the accelerometer bias and reports 5 % scale error after 2 s and 1 % after 15 s on EuRoC (ORB3 §V-B); VINS-Mono's initialiser ignores the accelerometer bias (§V) and reports no convergence time, only that it initialises quickly on V1_03_difficult (§IX-A). Neither paper compares the two initialisers.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/vins-mono.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "wave 9; full re-verification after the comparison section and relations were added; fixes applied as dictated"
+}

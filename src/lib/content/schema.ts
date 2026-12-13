@@ -93,6 +93,7 @@ export const domainValues = [
     "features",
     "representation-learning",
     "geometry",
+    "robot-guidance",
     "targets",
     "calibration",
     "stitching",

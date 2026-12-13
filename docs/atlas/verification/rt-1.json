@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "e90ba3cabaca4a5121f57136c6fa80cda26049d2a7f79a058dead6982468fc8e",
+  "pageHash": "ecadcc75b15df4d022e910122354c5abe69fb9fc6d7408a2c5a2d9c500b50a86",
   "sources": [
     {
       "id": "brohan2023-rt1",
@@ -1077,5 +1077,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "wave 7: full re-verification against the RT-1, Octo and RT-2 papers after the Octo comparison section was added; three dictated fixes (incl. the octo caution) then applied, not re-read"
+  "runNote": "wave 7: full re-verification against the RT-1, Octo and RT-2 papers after the Octo comparison section was added; three dictated fixes (incl. the octo caution) then applied, not re-read; 2026-12-13 hash refreshed without re-verification: frontmatter domain changed from representation-learning to robot-guidance (new domain, owner's decision); body unchanged"
 }

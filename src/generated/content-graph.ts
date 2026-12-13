@@ -136,6 +136,14 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/dornaika-robot-world-handeye",
       "draft": false
     },
+    "dso": {
+      "slug": "dso",
+      "type": "algorithm",
+      "title": "DSO (Direct Sparse Odometry)",
+      "summary": "Monocular visual odometry that jointly minimises a photometric error over poses, intrinsics, affine brightness parameters and per-point inverse depths in a sliding window of keyframes, with no keypoints and no geometry prior.",
+      "path": "/atlas/dso",
+      "draft": false
+    },
     "epnp": {
       "slug": "epnp",
       "type": "algorithm",
@@ -360,6 +368,14 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/kannala-brandt-model",
       "draft": false
     },
+    "kinectfusion": {
+      "slug": "kinectfusion",
+      "type": "algorithm",
+      "title": "KinectFusion",
+      "summary": "Real-time dense tracking and mapping of room-sized scenes from a handheld depth camera: each frame is aligned by a coarse-to-fine point-to-plane ICP against a surface raycast from a fused truncated signed distance volume, then fused into that volume by a weighted running average.",
+      "path": "/atlas/kinectfusion",
+      "draft": false
+    },
     "kneip-p3p": {
       "slug": "kneip-p3p",
       "type": "algorithm",
@@ -424,6 +440,14 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/loop-zhang-rectification",
       "draft": false
     },
+    "lsd-slam": {
+      "slug": "lsd-slam",
+      "type": "algorithm",
+      "title": "LSD-SLAM",
+      "summary": "Direct (feature-less) monocular SLAM that tracks each frame against a keyframe's semi-dense inverse depth map with a depth-variance-normalised photometric error, and keeps a global pose graph of keyframes joined by scale-aware sim(3) edges.",
+      "path": "/atlas/lsd-slam",
+      "draft": false
+    },
     "lucas-kanade": {
       "slug": "lucas-kanade",
       "type": "algorithm",
@@ -448,6 +472,22 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/mei-rives-omni-calibration",
       "draft": false
     },
+    "monoslam": {
+      "slug": "monoslam",
+      "type": "algorithm",
+      "title": "MonoSLAM",
+      "summary": "Real-time single-camera SLAM as a full-covariance extended Kalman filter: one Gaussian over the camera state and a sparse map of 3D patch landmarks, a constant-velocity motion prior, active gated patch search, and ray-with-depth-hypotheses initialization of new features.",
+      "path": "/atlas/monoslam",
+      "draft": false
+    },
+    "msckf": {
+      "slug": "msckf",
+      "type": "algorithm",
+      "title": "MSCKF (Multi-State Constraint Kalman Filter)",
+      "summary": "Extended Kalman filter for vision-aided inertial navigation that keeps a sliding window of camera poses, never the 3D feature positions, and turns each lost feature track into a state-only constraint by projecting its residual onto the left nullspace of the feature Jacobian.",
+      "path": "/atlas/msckf",
+      "draft": false
+    },
     "fundamental-matrix-eight-point": {
       "slug": "fundamental-matrix-eight-point",
       "type": "algorithm",
@@ -462,6 +502,30 @@ export const contentGraph: ContentGraph = {
       "title": "OCPAD: Occluded Checkerboard Pattern Detection",
       "summary": "Recover the largest visible checkerboard subgraph from a partially occluded pattern by running VF2 subgraph isomorphism against a model graph under a binary-search driver over vertex counts, then closing gaps by breadth-first region growing from a quad-density anchor.",
       "path": "/atlas/ocpad",
+      "draft": false
+    },
+    "orb-slam": {
+      "slug": "orb-slam",
+      "type": "algorithm",
+      "title": "ORB-SLAM",
+      "summary": "Monocular feature-based SLAM that uses one feature, ORB, for tracking, mapping, relocalization and loop closing: three parallel threads, a covisibility graph that keeps work local, automatic homography-or-fundamental initialization, and Sim(3) pose-graph loop closing over a sparse Essential Graph.",
+      "path": "/atlas/orb-slam",
+      "draft": false
+    },
+    "orb-slam2": {
+      "slug": "orb-slam2",
+      "type": "algorithm",
+      "title": "ORB-SLAM2",
+      "summary": "Feature-based visual SLAM for monocular, rectified-stereo and RGB-D cameras: stereo and depth input are reduced to close, far and monocular ORB keypoints, tracked, mapped and loop-closed with motion-only, local and full bundle adjustment on a CPU.",
+      "path": "/atlas/orb-slam2",
+      "draft": false
+    },
+    "orb-slam3": {
+      "slug": "orb-slam3",
+      "type": "algorithm",
+      "title": "ORB-SLAM3",
+      "summary": "Feature-based visual, visual-inertial and multi-map SLAM for pin-hole and fisheye cameras: adds a MAP-based IMU initialisation, a higher-recall place recognition and the Atlas of disconnected maps merged by welding bundle adjustment to the ORB-SLAM2 pipeline.",
+      "path": "/atlas/orb-slam3",
       "draft": false
     },
     "orb": {
@@ -510,6 +574,14 @@ export const contentGraph: ContentGraph = {
       "title": "Pollefeys Polar Rectification",
       "summary": "Rectification by polar reparametrisation around the epipole, requiring only the oriented fundamental matrix and remaining bounded even when the epipole lies inside the image.",
       "path": "/atlas/pollefeys-polar-rectification",
+      "draft": false
+    },
+    "ptam": {
+      "slug": "ptam",
+      "type": "algorithm",
+      "title": "PTAM (Parallel Tracking and Mapping)",
+      "summary": "Monocular keyframe SLAM for small, mostly static workspaces: a frame-rate tracker and a separately scheduled mapper run in two threads, the mapper refining a map of thousands of patch features by Tukey-robust bundle adjustment on keyframes, initialised from a five-point stereo pair.",
+      "path": "/atlas/ptam",
       "draft": false
     },
     "puzzleboard": {
@@ -592,6 +664,14 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/surf",
       "draft": false
     },
+    "svo": {
+      "slug": "svo",
+      "type": "algorithm",
+      "title": "SVO (Semi-Direct Visual Odometry)",
+      "summary": "Monocular visual odometry that estimates frame-to-frame pose by sparse photometric alignment of small patches, refines each feature position by patch alignment against a keyframe, then minimises reprojection error; a mapping thread keeps a depth filter per candidate point whose measurement model is a Gaussian plus uniform mixture.",
+      "path": "/atlas/svo",
+      "draft": false
+    },
     "shu-topological-grid": {
       "slug": "shu-topological-grid",
       "type": "algorithm",
@@ -622,6 +702,14 @@ export const contentGraph: ContentGraph = {
       "title": "USAC: Universal RANSAC Framework",
       "summary": "Unifying framework for practical RANSAC (stages 0–4); USAC-1.0 fills four modules — sampling (PROSAC), model verification (SPRT), degeneracy handling (DEGENSAC), and local optimisation (LO-RANSAC) — in a single reference C++ implementation, with an SPRT-corrected stopping criterion.",
       "path": "/atlas/raguram-usac",
+      "draft": false
+    },
+    "vins-mono": {
+      "slug": "vins-mono",
+      "type": "algorithm",
+      "title": "VINS-Mono",
+      "summary": "Monocular visual-inertial state estimator: KLT tracking and IMU pre-integration feed a vision-only SfM plus visual-inertial alignment initialiser, a tightly coupled sliding-window optimisation with marginalisation, tightly coupled relocalisation, and a 4-DOF pose graph.",
+      "path": "/atlas/vins-mono",
       "draft": false
     },
     "viola-jones-detector": {
@@ -830,6 +918,14 @@ export const contentGraph: ContentGraph = {
       "title": "DPT (Dense Prediction Transformer)",
       "summary": "ViT encoder whose tokens from four layers are reassembled into image-like feature maps at multiple resolutions and fused by a convolutional decoder into full-resolution dense predictions; trained for monocular depth with the MiDaS protocol and for semantic segmentation.",
       "path": "/atlas/dpt",
+      "draft": false
+    },
+    "droid-slam": {
+      "slug": "droid-slam",
+      "type": "model",
+      "title": "DROID-SLAM",
+      "summary": "Deep visual SLAM for monocular, stereo and RGB-D video: a RAFT-style recurrent update operator whose state is camera poses and per-pixel inverse depth, with a differentiable dense bundle adjustment layer that turns predicted flow revisions into Gauss-Newton pose and depth updates.",
+      "path": "/atlas/droid-slam",
       "draft": false
     },
     "dust3r": {
@@ -1813,6 +1909,24 @@ export const contentGraph: ContentGraph = {
       "failureModes": [],
       "relations": []
     },
+    "dso": {
+      "prerequisites": [
+        "bundle-adjustment",
+        "pose-estimation",
+        "image-pyramid",
+        "epipolar-geometry"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "orb-slam",
+          "confidence": "medium",
+          "caution": "DSO is visual odometry; its comparison disabled ORB-SLAM's explicit loop closure and relocalisation, keeping local and global BA.",
+          "mirrored": true
+        }
+      ]
+    },
     "epnp": {
       "prerequisites": [
         "pinhole-camera-model",
@@ -1850,6 +1964,11 @@ export const contentGraph: ContentGraph = {
       ],
       "failureModes": [],
       "relations": [
+        {
+          "type": "feeds_into",
+          "target": "ptam",
+          "confidence": "medium"
+        },
         {
           "type": "feeds_into",
           "target": "orb",
@@ -2255,7 +2374,14 @@ export const contentGraph: ContentGraph = {
     "icp-registration": {
       "prerequisites": [],
       "failureModes": [],
-      "relations": []
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "kinectfusion",
+          "confidence": "medium",
+          "caution": "KinectFusion tracks with a point-to-plane, projective-association ICP variant against the fused model, not Besl–McKay point-to-point."
+        }
+      ]
     },
     "klt-tracker": {
       "prerequisites": [
@@ -2288,6 +2414,14 @@ export const contentGraph: ContentGraph = {
           "caution": "Same year, different fit: polynomial in incidence angle vs Taylor polynomial in image radius."
         }
       ]
+    },
+    "kinectfusion": {
+      "prerequisites": [
+        "icp-registration",
+        "pose-estimation"
+      ],
+      "failureModes": [],
+      "relations": []
     },
     "kneip-p3p": {
       "prerequisites": [
@@ -2421,6 +2555,27 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "lsd-slam": {
+      "prerequisites": [
+        "image-pyramid",
+        "pose-estimation",
+        "optical-flow"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "dso",
+          "confidence": "low",
+          "caution": "DSO borrows LSD-SLAM's epipolar candidate tracking; its sparse, prior-free joint optimisation is a different formulation."
+        },
+        {
+          "type": "compared_with",
+          "target": "orb-slam",
+          "confidence": "high"
+        }
+      ]
+    },
     "lucas-kanade": {
       "prerequisites": [
         "image-gradient",
@@ -2429,6 +2584,17 @@ export const contentGraph: ContentGraph = {
       ],
       "failureModes": [],
       "relations": [
+        {
+          "type": "feeds_into",
+          "target": "vins-mono",
+          "confidence": "medium"
+        },
+        {
+          "type": "feeds_into",
+          "target": "svo",
+          "confidence": "medium",
+          "caution": "SVO uses inverse-compositional alignment, citing it through Baker and Matthews."
+        },
         {
           "type": "feeds_into",
           "target": "shi-tomasi-corner-detector",
@@ -2487,6 +2653,41 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "monoslam": {
+      "prerequisites": [
+        "pinhole-camera-model",
+        "camera-distortion-models",
+        "pose-estimation",
+        "feature-matching"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "ptam",
+          "confidence": "medium",
+          "caution": "PTAM's numeric comparison used a SceneLib EKF-SLAM with JCBB on one synthetic exploration sequence, not MonoSLAM itself."
+        }
+      ]
+    },
+    "msckf": {
+      "prerequisites": [
+        "pose-estimation",
+        "pinhole-camera-model",
+        "epipolar-geometry",
+        "bundle-adjustment",
+        "svd-null-space"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "alternative_formulation_of",
+          "target": "vins-mono",
+          "confidence": "medium",
+          "caution": "VINS-Mono's paper positions filter-based and optimisation-based tightly coupled VIO as alternatives; it reports no head-to-head comparison with MSCKF."
+        }
+      ]
+    },
     "fundamental-matrix-eight-point": {
       "prerequisites": [
         "epipolar-geometry",
@@ -2521,6 +2722,75 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "orb-slam": {
+      "prerequisites": [
+        "orb",
+        "bundle-adjustment",
+        "pose-estimation",
+        "epipolar-geometry",
+        "homography",
+        "feature-matching",
+        "ransac"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "extended_by",
+          "target": "orb-slam2",
+          "confidence": "high"
+        },
+        {
+          "type": "compared_with",
+          "target": "dso",
+          "confidence": "medium",
+          "caution": "DSO is visual odometry; its comparison disabled ORB-SLAM's explicit loop closure and relocalisation, keeping local and global BA."
+        },
+        {
+          "type": "compared_with",
+          "target": "lsd-slam",
+          "confidence": "high",
+          "mirrored": true
+        }
+      ]
+    },
+    "orb-slam2": {
+      "prerequisites": [
+        "orb",
+        "bundle-adjustment",
+        "stereo-rectification",
+        "pose-estimation"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "generalized_by",
+          "target": "orb-slam3",
+          "confidence": "medium",
+          "caution": "Same pipeline plus IMU, fisheye and multi-map; per-sequence EuRoC stereo results vs ORB-SLAM2 are mixed."
+        }
+      ]
+    },
+    "orb-slam3": {
+      "prerequisites": [
+        "orb-slam",
+        "orb-slam2",
+        "bundle-adjustment",
+        "pose-estimation",
+        "feature-matching",
+        "orb",
+        "kannala-brandt-model",
+        "pinhole-camera-model"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "vins-mono",
+          "confidence": "high",
+          "mirrored": true
+        }
+      ]
+    },
     "orb": {
       "prerequisites": [
         "image-gradient",
@@ -2531,6 +2801,11 @@ export const contentGraph: ContentGraph = {
       ],
       "failureModes": [],
       "relations": [
+        {
+          "type": "feeds_into",
+          "target": "orb-slam",
+          "confidence": "high"
+        },
         {
           "type": "compared_with",
           "target": "sift",
@@ -2602,6 +2877,40 @@ export const contentGraph: ContentGraph = {
           "target": "loop-zhang-rectification",
           "confidence": "high",
           "caution": "Homography rectification fails for an epipole inside the image (infinitely large image) and gives very large images when it is near; polar rectification handles both.",
+          "mirrored": true
+        }
+      ]
+    },
+    "ptam": {
+      "prerequisites": [
+        "bundle-adjustment",
+        "pose-estimation",
+        "feature-matching",
+        "epipolar-geometry",
+        "pinhole-camera-model",
+        "camera-distortion-models",
+        "image-pyramid",
+        "ransac"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "svo",
+          "confidence": "medium",
+          "caution": "SVO adopts PTAM's parallel tracking and mapping threads; its experiments compare against the MAV-modified PTAM of Weiss et al."
+        },
+        {
+          "type": "generalized_by",
+          "target": "orb-slam",
+          "confidence": "medium",
+          "caution": "Adds loop closing, invariant relocalisation and automatic initialisation; PTAM is slightly more accurate on 3 of 16 TUM sequences (ORB-SLAM Table III)."
+        },
+        {
+          "type": "compared_with",
+          "target": "monoslam",
+          "confidence": "medium",
+          "caution": "PTAM's numeric comparison used a SceneLib EKF-SLAM with JCBB on one synthetic exploration sequence, not MonoSLAM itself.",
           "mirrored": true
         }
       ]
@@ -2854,6 +3163,19 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "svo": {
+      "prerequisites": [
+        "lucas-kanade",
+        "bundle-adjustment",
+        "pose-estimation",
+        "epipolar-geometry",
+        "homography",
+        "image-pyramid",
+        "pinhole-camera-model"
+      ],
+      "failureModes": [],
+      "relations": []
+    },
     "shu-topological-grid": {
       "prerequisites": [
         "image-gradient",
@@ -2929,6 +3251,30 @@ export const contentGraph: ContentGraph = {
       ],
       "failureModes": [],
       "relations": []
+    },
+    "vins-mono": {
+      "prerequisites": [
+        "bundle-adjustment",
+        "pose-estimation",
+        "epipolar-geometry",
+        "ransac",
+        "lucas-kanade"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "orb-slam3",
+          "confidence": "high"
+        },
+        {
+          "type": "alternative_formulation_of",
+          "target": "msckf",
+          "confidence": "medium",
+          "caution": "VINS-Mono's paper positions filter-based and optimisation-based tightly coupled VIO as alternatives; it reports no head-to-head comparison with MSCKF.",
+          "mirrored": true
+        }
+      ]
     },
     "viola-jones-detector": {
       "prerequisites": [
@@ -3608,6 +3954,17 @@ export const contentGraph: ContentGraph = {
           "caution": "VGGT uses a DPT upsampler for its dense heads; the aggregator backbone is its own."
         }
       ]
+    },
+    "droid-slam": {
+      "prerequisites": [
+        "bundle-adjustment",
+        "optical-flow",
+        "pose-estimation",
+        "convolutional-neural-network",
+        "pinhole-camera-model"
+      ],
+      "failureModes": [],
+      "relations": []
     },
     "dust3r": {
       "prerequisites": [
@@ -4495,6 +4852,11 @@ export const contentGraph: ContentGraph = {
       ],
       "failureModes": [],
       "relations": [
+        {
+          "type": "feeds_into",
+          "target": "droid-slam",
+          "confidence": "high"
+        },
         {
           "type": "learned_alternative_of",
           "target": "horn-schunck",
@@ -5590,6 +5952,20 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "dso": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "lsd-slam",
+          "confidence": "low",
+          "caution": "DSO borrows LSD-SLAM's epipolar candidate tracking; its sparse, prior-free joint optimisation is a different formulation."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
     "epnp": {
       "usedBy": [],
       "affects": [],
@@ -5844,7 +6220,9 @@ export const contentGraph: ContentGraph = {
       "hasLearnedAlternative": []
     },
     "icp-registration": {
-      "usedBy": [],
+      "usedBy": [
+        "kinectfusion"
+      ],
       "affects": [],
       "generalises": [],
       "extending": [],
@@ -5866,7 +6244,9 @@ export const contentGraph: ContentGraph = {
       "hasLearnedAlternative": []
     },
     "kannala-brandt-model": {
-      "usedBy": [],
+      "usedBy": [
+        "orb-slam3"
+      ],
       "affects": [],
       "generalises": [],
       "extending": [],
@@ -5875,6 +6255,20 @@ export const contentGraph: ContentGraph = {
           "slug": "zhang-planar-calibration",
           "confidence": "low",
           "caution": "Kannala–Brandt cites Zhang only for Step 3 (extrinsics from the plane homography, SVD-orthogonalised R); intrinsics come from nominal lens data, not Zhang's IAC solve."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
+    "kinectfusion": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "icp-registration",
+          "confidence": "medium",
+          "caution": "KinectFusion tracks with a point-to-plane, projective-association ICP variant against the fused model, not Besl–McKay point-to-point."
         }
       ],
       "hasLearnedAlternative": []
@@ -5948,8 +6342,19 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
-    "lucas-kanade": {
+    "lsd-slam": {
       "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "lucas-kanade": {
+      "usedBy": [
+        "svo",
+        "vins-mono"
+      ],
       "affects": [],
       "generalises": [],
       "extending": [],
@@ -5978,6 +6383,22 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "monoslam": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "msckf": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "fundamental-matrix-eight-point": {
       "usedBy": [],
       "affects": [],
@@ -5999,8 +6420,62 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
-    "orb": {
+    "orb-slam": {
+      "usedBy": [
+        "orb-slam3"
+      ],
+      "affects": [],
+      "generalises": [
+        {
+          "slug": "ptam",
+          "confidence": "medium",
+          "caution": "Adds loop closing, invariant relocalisation and automatic initialisation; PTAM is slightly more accurate on 3 of 16 TUM sequences (ORB-SLAM Table III)."
+        }
+      ],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "orb",
+          "confidence": "high"
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
+    "orb-slam2": {
+      "usedBy": [
+        "orb-slam3"
+      ],
+      "affects": [],
+      "generalises": [],
+      "extending": [
+        {
+          "slug": "orb-slam",
+          "confidence": "high"
+        }
+      ],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "orb-slam3": {
       "usedBy": [],
+      "affects": [],
+      "generalises": [
+        {
+          "slug": "orb-slam2",
+          "confidence": "medium",
+          "caution": "Same pipeline plus IMU, fisheye and multi-map; per-sequence EuRoC stereo results vs ORB-SLAM2 are mixed."
+        }
+      ],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "orb": {
+      "usedBy": [
+        "orb-slam",
+        "orb-slam2",
+        "orb-slam3"
+      ],
       "affects": [],
       "generalises": [],
       "extending": [],
@@ -6071,6 +6546,19 @@ export const contentGraph: ContentGraph = {
       "generalises": [],
       "extending": [],
       "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "ptam": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "fast-corner-detector",
+          "confidence": "medium"
+        }
+      ],
       "hasLearnedAlternative": []
     },
     "puzzleboard": {
@@ -6181,6 +6669,25 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "svo": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "lucas-kanade",
+          "confidence": "medium",
+          "caution": "SVO uses inverse-compositional alignment, citing it through Baker and Matthews."
+        },
+        {
+          "slug": "ptam",
+          "confidence": "medium",
+          "caution": "SVO adopts PTAM's parallel tracking and mapping threads; its experiments compare against the MAV-modified PTAM of Weiss et al."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
     "shu-topological-grid": {
       "usedBy": [],
       "affects": [],
@@ -6227,6 +6734,19 @@ export const contentGraph: ContentGraph = {
           "slug": "lo-ransac",
           "confidence": "high",
           "caution": "USAC's stage 4 is LO-RANSAC's local optimisation as a pluggable component."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
+    "vins-mono": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "lucas-kanade",
+          "confidence": "medium"
         }
       ],
       "hasLearnedAlternative": []
@@ -6605,6 +7125,19 @@ export const contentGraph: ContentGraph = {
         },
         {
           "slug": "vit",
+          "confidence": "high"
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
+    "droid-slam": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "raft",
           "confidence": "high"
         }
       ],
@@ -7530,12 +8063,21 @@ export const contentGraph: ContentGraph = {
       "usedBy": [
         "colmap",
         "cosypose",
+        "droid-slam",
+        "dso",
         "dust3r",
         "feed-forward-3d-reconstruction",
         "mei-rives-omni-calibration",
+        "msckf",
+        "orb-slam",
+        "orb-slam2",
+        "orb-slam3",
+        "ptam",
         "scaramuzza-omni-calibration",
+        "svo",
         "tsai-versatile-calibration",
         "vggt",
+        "vins-mono",
         "zhang-planar-calibration"
       ],
       "affects": [],
@@ -7551,6 +8093,8 @@ export const contentGraph: ContentGraph = {
         "kannala-brandt-model",
         "kumar-generalized-rac",
         "mei-rives-omni-calibration",
+        "monoslam",
+        "ptam",
         "rufli-blurred-checkerboard-detection",
         "scaramuzza-omni-calibration",
         "steger-tilt-lens-camera-model",
@@ -7599,6 +8143,7 @@ export const contentGraph: ContentGraph = {
         "bisenet",
         "detr",
         "diffusion-policy",
+        "droid-slam",
         "efficientad",
         "fast-scnn",
         "fpn",
@@ -7658,6 +8203,7 @@ export const contentGraph: ContentGraph = {
       "usedBy": [
         "colmap",
         "depth-anything-3",
+        "dso",
         "dust3r",
         "feed-forward-3d-reconstruction",
         "fundamental-matrix-eight-point",
@@ -7667,9 +8213,14 @@ export const contentGraph: ContentGraph = {
         "longuet-higgins-eight-point",
         "loop-zhang-rectification",
         "mast3r",
+        "msckf",
+        "orb-slam",
         "pollefeys-polar-rectification",
+        "ptam",
         "stereo-rectification",
-        "vggt"
+        "svo",
+        "vggt",
+        "vins-mono"
       ],
       "affects": [],
       "generalises": [],
@@ -7699,6 +8250,10 @@ export const contentGraph: ContentGraph = {
         "lightglue",
         "loftr",
         "mast3r",
+        "monoslam",
+        "orb-slam",
+        "orb-slam3",
+        "ptam",
         "sift",
         "superglue"
       ],
@@ -7761,10 +8316,12 @@ export const contentGraph: ContentGraph = {
         "kannala-brandt-model",
         "lin-sva-stitching",
         "loop-zhang-rectification",
+        "orb-slam",
         "spatially-varying-image-stitching",
         "steger-tilt-lens-camera-model",
         "stereo-rectification",
         "sturm-plane-based-calibration",
+        "svo",
         "zhang-planar-calibration"
       ],
       "affects": [],
@@ -7823,12 +8380,16 @@ export const contentGraph: ContentGraph = {
     },
     "image-pyramid": {
       "usedBy": [
+        "dso",
         "fpn",
+        "lsd-slam",
         "orb",
+        "ptam",
         "pyramidal-blur-aware-xcorner",
         "retinanet",
         "sift",
-        "surf"
+        "surf",
+        "svo"
       ],
       "affects": [],
       "generalises": [],
@@ -7908,8 +8469,10 @@ export const contentGraph: ContentGraph = {
     "optical-flow": {
       "usedBy": [
         "black-anandan-robust-flow",
+        "droid-slam",
         "horn-schunck",
         "klt-tracker",
+        "lsd-slam",
         "lucas-kanade",
         "photometric-visual-servoing",
         "raft"
@@ -7929,6 +8492,7 @@ export const contentGraph: ContentGraph = {
         "cosypose",
         "depth-anything-3",
         "dope",
+        "droid-slam",
         "dust3r",
         "epipolar-geometry",
         "epnp",
@@ -7947,13 +8511,18 @@ export const contentGraph: ContentGraph = {
         "mei-rives-omni-calibration",
         "midas",
         "monocular-depth-estimation",
+        "monoslam",
+        "msckf",
+        "orb-slam3",
         "pose-estimation",
         "posecnn",
+        "ptam",
         "pvnet",
         "scaramuzza-omni-calibration",
         "steger-tilt-lens-camera-model",
         "stereo-rectification",
         "sturm-plane-based-calibration",
+        "svo",
         "tsai-versatile-calibration",
         "visual-servoing",
         "zhang-planar-calibration"
@@ -7975,6 +8544,8 @@ export const contentGraph: ContentGraph = {
         "depth-anything-3",
         "dope",
         "dornaika-robot-world-handeye",
+        "droid-slam",
+        "dso",
         "dust3r",
         "epnp",
         "feed-forward-3d-reconstruction",
@@ -7983,17 +8554,27 @@ export const contentGraph: ContentGraph = {
         "hand-eye-calibration",
         "horaud-dornaika-handeye",
         "hybrid-2-5d-visual-servoing",
+        "kinectfusion",
         "kneip-p3p",
         "lambda-twist-p3p",
         "longuet-higgins-eight-point",
+        "lsd-slam",
         "lu-orthogonal-iteration",
         "mast3r",
         "megapose",
+        "monoslam",
+        "msckf",
         "nocs",
+        "orb-slam",
+        "orb-slam2",
+        "orb-slam3",
         "posecnn",
+        "ptam",
         "pvnet",
         "stereo-rectification",
+        "svo",
         "vggt",
+        "vins-mono",
         "visual-servoing"
       ],
       "affects": [],
@@ -8030,9 +8611,12 @@ export const contentGraph: ContentGraph = {
         "lin-sva-stitching",
         "lo-ransac",
         "nocs",
+        "orb-slam",
+        "ptam",
         "pvnet",
         "raguram-usac",
         "spatially-varying-image-stitching",
+        "vins-mono",
         "zhang-planar-calibration"
       ],
       "affects": [],
@@ -8086,6 +8670,7 @@ export const contentGraph: ContentGraph = {
         "fusiello-compact-rectification",
         "hartley-projective-rectification",
         "loop-zhang-rectification",
+        "orb-slam2",
         "pollefeys-polar-rectification"
       ],
       "affects": [],
@@ -8120,7 +8705,8 @@ export const contentGraph: ContentGraph = {
         "hartley-sturm-triangulation",
         "homography",
         "longuet-higgins-eight-point",
-        "lu-orthogonal-iteration"
+        "lu-orthogonal-iteration",
+        "msckf"
       ],
       "affects": [],
       "generalises": [],
@@ -8234,6 +8820,8 @@ export const contentGraph: ContentGraph = {
     "felzenszwalb-deformable-parts": 2,
     "fitzgibbon-direct-ellipse-fit": 1,
     "dornaika-robot-world-handeye": 3,
+    "image-pyramid": 0,
+    "dso": 3,
     "epnp": 2,
     "fast-corner-detector": 2,
     "fast-normalized-cross-correlation": 1,
@@ -8266,6 +8854,7 @@ export const contentGraph: ContentGraph = {
     "icp-registration": 0,
     "klt-tracker": 4,
     "kannala-brandt-model": 2,
+    "kinectfusion": 2,
     "kneip-p3p": 2,
     "kumar-generalized-rac": 2,
     "lambda-twist-p3p": 2,
@@ -8274,18 +8863,24 @@ export const contentGraph: ContentGraph = {
     "lo-ransac": 1,
     "longuet-higgins-eight-point": 3,
     "loop-zhang-rectification": 4,
+    "lsd-slam": 4,
     "lucas-kanade": 4,
     "barath-magsac": 1,
     "mei-rives-omni-calibration": 2,
+    "monoslam": 4,
+    "msckf": 3,
     "fundamental-matrix-eight-point": 3,
     "ocpad": 2,
-    "image-pyramid": 0,
     "orb": 3,
+    "orb-slam": 4,
+    "orb-slam2": 4,
+    "orb-slam3": 5,
     "lu-orthogonal-iteration": 2,
     "trujillo-partial-area-edge": 2,
     "photometric-visual-servoing": 4,
     "point-pair-feature-matching": 0,
     "pollefeys-polar-rectification": 4,
+    "ptam": 4,
     "puzzleboard": 3,
     "pyramidal-blur-aware-xcorner": 2,
     "rochade": 3,
@@ -8297,10 +8892,12 @@ export const contentGraph: ContentGraph = {
     "steger-tilt-lens-camera-model": 2,
     "sturm-plane-based-calibration": 2,
     "surf": 2,
+    "svo": 5,
     "shu-topological-grid": 2,
     "tsai-lenz-handeye": 3,
     "tsai-versatile-calibration": 2,
     "raguram-usac": 1,
+    "vins-mono": 5,
     "viola-jones-detector": 1,
     "yang-sub-pixel-corner-fit": 2,
     "zhang-planar-calibration": 2,
@@ -8336,6 +8933,7 @@ export const contentGraph: ContentGraph = {
     "dinov3": 4,
     "dope": 2,
     "dpt": 3,
+    "droid-slam": 4,
     "dust3r": 4,
     "efficientad": 3,
     "fast-scnn": 2,

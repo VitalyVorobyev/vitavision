@@ -1,0 +1,937 @@
+{
+  "slug": "mourikis2007-msckf",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "03686b116780d5be7e8834a9de79caafd2b09c576d3f62e05390b88e05ecb826",
+  "sources": [
+    {
+      "id": "mourikis2007-msckf",
+      "cacheFile": "docs/papers/.cache/mourikis2007-msckf.txt",
+      "cacheHash": "f314c5d71859bac0de636a5331c259a354c1933d7d9b727389af64148922e496",
+      "reason": "source_internal_inconsistency: Eq. (36) prints ^{C_1}Y_j where ^{C_n}Y_j is meant (note flags it); Eq. (16) lower-left block inconsistent with Eq. (3)/(14) and with F row 3 (see o001)."
+    },
+    {
+      "id": "mourikis2007-msckf",
+      "cacheFile": "docs/papers/.cache/mourikis2007-msckf.pdf",
+      "cacheHash": "33bb09e1624ceea7fde6a64dddb038774cddceac8ace5758563a35b42c4c3566",
+      "reason": "source_internal_inconsistency: Eq. (36) prints ^{C_1}Y_j where ^{C_n}Y_j is meant (note flags it); Eq. (16) lower-left block inconsistent with Eq. (3)/(14) and with F row 3 (see o001)."
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 93,
+    "derived": 7,
+    "mismatch": 2,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "the paper chooses an Earth-Centered, Earth-Fixed frame so that the Earth's rotation enters the IMU model (§III intro)",
+      "sourceQuote": "an Earth-Centered, Earth-Fixed (ECEF) frame in this paper.",
+      "sourceLocator": "§III intro, p.2",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "camera pose relative to the IMU (^C_I q̄, ^I p_C) is known (§III-C)",
+      "sourceQuote": "which are known. This camera pose estimate is appended",
+      "sourceLocator": "§III-C, p.4",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Features are assumed static (§III-D: \"a static feature\")",
+      "sourceQuote": "motivated by the observation that, when a static feature is",
+      "sourceLocator": "§I and §III-D",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "The paper presents only a monocular camera (§V)",
+      "sourceQuote": "measurements from a monocular camera",
+      "sourceLocator": "§V, p.7",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "the experiment uses SIFT for extraction and matching (§IV)",
+      "sourceQuote": "was performed using the SIFT algorithm [27]",
+      "sourceLocator": "§IV, p.6",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "The EKF state holds the current IMU state and a sliding history of up to N_max past camera poses (Eq. 4), but never the 3D feature positions",
+      "sourceQuote": "without including the feature position in the filter state vector.",
+      "sourceLocator": "§III intro and §III-D, pp.2,4",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "State augmentation (Eq. 14-16) adds a camera pose to the state at every image",
+      "sourceQuote": "is recorded, the current camera pose estimate is appended",
+      "sourceLocator": "§III intro, p.2",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Algorithm 1 (p.2) has three steps: Propagation, Image registration, Update",
+      "sourceQuote": "Propagation: For each IMU measurement received,",
+      "sourceLocator": "Algorithm 1, p.2",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Eq. 1: X_IMU = [ ^I_G q̄^T, b_g^T, ^G v_I^T, b_a^T, ^G p_I^T ]^T; ^I_G q̄ unit quaternion describing rotation from {G} to {I}",
+      "sourceQuote": "from frame {G} to frame {I}, G pI and G vI are the IMU",
+      "sourceLocator": "§III-A Eq. (1), p.2 (rendered)",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "b_g, b_a are 3x1 biases modelled as random walks driven by white Gaussian n_wg, n_wa",
+      "sourceQuote": "The IMU biases are modeled as random walk processes,",
+      "sourceLocator": "§III-A, p.2",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Eq. 2 IMU error state [δθ_I, b~_g, ^G v~_I, b~_a, ^G p~_I], 15-dimensional; P_II 15x15",
+      "sourceQuote": "is the 15×15 covariance matrix of the evolving",
+      "sourceLocator": "§III-A Eq. (2), p.2; §III-B.2, p.3",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Additive error x~ = x - x^ for position, velocity, biases",
+      "sourceQuote": "For the position, velocity, and biases, the standard additive",
+      "sourceLocator": "§III-A, p.2",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "quaternion error multiplicative q̄ = δq̄ ⊗ q̂̄; Eq. 3 δq̄ ≃ [ ½ δθ^T 1 ]^T, vector part first, scalar last",
+      "sourceQuote": "expression, the symbol ⊗ denotes quaternion multiplication.",
+      "sourceLocator": "§III-A Eq. (3), p.2 (rendered)",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "the paper does not name the quaternion convention beyond citing [19]; note's inference: scalar-last, left-multiplied error",
+      "sourceQuote": "is the unit quaternion [19] describing the rotation",
+      "sourceLocator": "§III-A, p.2; ref [19]",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Eq. 4/5 full state and error state with N camera poses (^{C_i}_G q̂, ^G p̂_{C_i}; δθ_{C_i}, ^G p~_{C_i})",
+      "sourceQuote": "camera attitude and position, respectively. The EKF error-",
+      "sourceLocator": "§III-A Eqs. (4)-(5), p.3 (rendered)",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Dimension ξ = 6N + 15",
+      "sourceQuote": "is the dimension of the covariance matrix.",
+      "sourceLocator": "§III-E after Eq. (31), p.5",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Eq. 6 continuous model; Ω(ω) = [ -⌊ω×⌋ ω ; -ω^T 0 ]",
+      "sourceQuote": "of the IMU state is described by [20]:",
+      "sourceLocator": "§III-B.1 Eq. (6), p.3 (rendered)",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Eq. 7 ω_m = ω + C(^I_G q̄) ω_G + b_g + n_g; Eq. 8 a_m = C(^I_G q̄)(^G a - ^G g + 2⌊ω_G×⌋ ^G v_I + ⌊ω_G×⌋² ^G p_I) + b_a + n_a",
+      "sourceQuote": "gravitational acceleration, G g, expressed in the local frame.",
+      "sourceLocator": "§III-B.1 Eqs. (7)-(8), p.3 (rendered)",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Eq. 9 estimate propagation with C_q̂ = C(^I_G q̂), â = a_m - b̂_a, ω^ = ω_m - b̂_g - C_q̂ ω_G",
+      "sourceQuote": "Applying the expectation operator in the state propagation",
+      "sourceLocator": "§III-B.1 Eq. (9), p.3 (rendered)",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Eq. 10 linearised error model; n_IMU = [n_g n_wg n_a n_wa] (12-dimensional); Q_IMU computed off-line during sensor calibration",
+      "sourceQuote": "the IMU noise characteristics and is computed off-line during",
+      "sourceLocator": "§III-B.1 Eq. (10), p.3",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "F (15x15): row1 [-⌊ω^×⌋, -I_3, 0, 0, 0]; row2 0; row3 [-C_q̂^T⌊â×⌋, 0, -2⌊ω_G×⌋, -C_q̂^T, -⌊ω_G×⌋²]; row4 0; row5 [0, 0, I_3, 0, 0]",
+      "sourceQuote": "sensor calibration. Finally, the matrices F and G that appear",
+      "sourceLocator": "§III-B.1, p.3 (rendered)",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "G (15x12): row1 [-I_3,0,0,0]; row2 [0,I_3,0,0]; row3 [0,0,-C_q̂^T,0]; row4 [0,0,0,I_3]; row5 0",
+      "sourceQuote": "where I3 is the 3 × 3 identity matrix, and",
+      "sourceLocator": "§III-B.1, p.3 (rendered)",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "IMU state propagated with 5th-order Runge-Kutta integration of Eq. 9 per IMU sample (period T)",
+      "sourceQuote": "propagated using 5th order Runge-Kutta numerical",
+      "sourceLocator": "§III-B.2, p.3",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Eq. 11 covariance partition, P_CC 6N x 6N, P_IC correlation",
+      "sourceQuote": "is the 6N × 6N covariance matrix of the",
+      "sourceLocator": "§III-B.2 Eq. (11), p.3",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "P_{k+1|k} = [ P_II_{k+1|k}, Φ P_IC ; P_IC^T Φ^T, P_CC ]",
+      "sourceQuote": "With this notation, the covariance matrix of the propagated",
+      "sourceLocator": "§III-B.2, p.3 (rendered)",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Eq. 12 Lyapunov P˙_II = F P_II + P_II F^T + G Q_IMU G^T over (t_k, t_k+T)",
+      "sourceQuote": "is computed by numerical integration of the",
+      "sourceLocator": "§III-B.2 Eq. (12), p.3",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Eq. 13 Φ˙ = F Φ, τ in [0,T], Φ(t_k,t_k) = I_15",
+      "sourceQuote": "is similarly computed by numerical",
+      "sourceLocator": "§III-B.2 Eq. (13), p.3",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Eq. 14 ^C_G q̂ = ^C_I q̄ ⊗ ^I_G q̂, ^G p̂_C = ^G p̂_I + C_q̂^T ^I p_C",
+      "sourceQuote": "is the quaternion expressing the rotation between",
+      "sourceLocator": "§III-C Eq. (14), p.3 (rendered)",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Eq. 15 P <- [ I_{6N+15} ; J ] P [ I_{6N+15} ; J ]^T",
+      "sourceQuote": "augmented accordingly:",
+      "sourceLocator": "§III-C Eq. (15), p.4 (rendered)",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Eq. 16 J = [ C(^C_I q̄), 0_{3x9}, 0_{3x3}, 0_{3x6N} ; ⌊C_q̂^T ^I p_C ×⌋, 0_{3x9}, I_3, 0_{3x6N} ]",
+      "sourceQuote": "where the Jacobian J is derived from Eqs. (14) as:",
+      "sourceLocator": "§III-C Eq. (16), p.4 (rendered)",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Eq. 18 z_i^(j) = (1/^{C_i}Z_j)[^{C_i}X_j ; ^{C_i}Y_j] + n_i^(j), R_i^(j) = σ_im² I_2",
+      "sourceQuote": "is the 2 × 1 image noise vector, with covariance",
+      "sourceLocator": "§III-D Eq. (18), p.4 (rendered)",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Eq. 19 ^{C_i}p_{f_j} = C(^{C_i}_G q̄)(^G p_{f_j} - ^G p_{C_i})",
+      "sourceQuote": "where G pfj is the 3D feature position in the global frame.",
+      "sourceLocator": "§III-D Eq. (19), p.4",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Eq. 20 residual r = z - ẑ with ẑ from estimated pose and feature",
+      "sourceQuote": "compute the measurement residual:",
+      "sourceLocator": "§III-D Eq. (20), p.4 (rendered)",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Eq. 21 linearisation; Jacobian expressions deferred to [21] (tech report)",
+      "sourceQuote": "this expression are provided in [21]. By stacking the residuals",
+      "sourceLocator": "§III-D Eq. (21), p.4",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Eq. 22 stacked r^(j) ≃ H_X^(j) X~ + H_f^(j) ^G p~_{f_j} + n^(j), R^(j) = σ_im² I_{2M_j}",
+      "sourceQuote": "of all Mj measurements of this feature, we obtain:",
+      "sourceLocator": "§III-D Eq. (22), p.4 (rendered)",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "feature error correlated with X~, so Eq. 22 is not of the form of Eq. 17",
+      "sourceQuote": "r(j) is not in the form of Eq. (17), and cannot be directly",
+      "sourceLocator": "§III-D, p.4",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "A unitary, columns a basis of the left nullspace of H_f; Eq. 23 r_o = A^T(z - ẑ) ≃ A^T H_X X~ + A^T n; Eq. 24 = H_o X~ + n_o",
+      "sourceQuote": "A denote the unitary matrix whose columns form the basis",
+      "sourceLocator": "§III-D Eqs. (23)-(24), p.4 (rendered)",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "H_f 2M_j x 3 full column rank, left nullspace dimension 2M_j - 3, r_o is (2M_j - 3)-dimensional",
+      "sourceQuote": "left nullspace is of dimension 2Mj − 3",
+      "sourceLocator": "§III-D, p.4",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "E{n_o n_o^T} = σ_im² A^T A = σ_im² I_{2M_j-3}",
+      "sourceQuote": "since the matrix A is unitary, the covariance matrix of the",
+      "sourceLocator": "§III-D, pp.4-5 (rendered p.5 top)",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "A never formed; projection computed with Givens rotations in O(M_j²)",
+      "sourceQuote": "nullspace of Hf can be computed very efficiently using",
+      "sourceLocator": "§III-D, p.4",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Rejected alternative: M_j(M_j-1)/2 pairwise epipolar constraints, only 2M_j-3 independent and correlated; more complex implementation and inferior results",
+      "sourceQuote": "implementation, and yields inferior results compared to the",
+      "sourceLocator": "§III-D, p.5",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Update trigger 1: a tracked feature is no longer detected, all its measurements processed",
+      "sourceQuote": "images is no longer detected, then all the measurements",
+      "sourceLocator": "§III-E, p.5",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Window policy: N_max/3 poses evenly spaced in time from the second-oldest; oldest always kept (larger baseline)",
+      "sourceQuote": "spaced in time, starting from the second-oldest pose.",
+      "sourceLocator": "§III-E, p.5",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Eq. 25 r_o = H_X X~ + n_o, R_o = σ_im² I_d, d = Σ (2M_j - 3)",
+      "sourceQuote": "Since the feature measurements are statistically",
+      "sourceLocator": "§III-E Eq. (25), p.5 (rendered)",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Example: 10 features each seen in 10 poses give d = 170",
+      "sourceQuote": "is 170. In order to reduce the computational complexity of",
+      "sourceLocator": "§III-E, p.5",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "QR H_X = [Q_1 Q_2][T_H; 0]; Q_1, Q_2 bases for range and nullspace; T_H upper triangular",
+      "sourceQuote": "where Q1 and Q2 are unitary matrices whose columns",
+      "sourceLocator": "§III-E, p.5",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Eq. 26-27; Q_2^T r_o is pure noise and discarded",
+      "sourceQuote": "is only noise, and can be completely discarded.",
+      "sourceLocator": "§III-E Eqs. (26)-(27), p.5",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Eq. 28 r_n = Q_1^T r_o = T_H X~ + n_n, R_n = σ_im² I_r, r = number of columns of Q_1",
+      "sourceQuote": "with r being the number of columns in Q1",
+      "sourceLocator": "§III-E Eq. (28), p.5",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Eq. 29 K = P T_H^T (T_H P T_H^T + R_n)^{-1}",
+      "sourceQuote": "proceeds by computing the Kalman gain:",
+      "sourceLocator": "§III-E Eq. (29), p.5 (rendered)",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Eq. 30 ΔX = K r_n",
+      "sourceQuote": "while the correction to the state is given by the vector",
+      "sourceLocator": "§III-E Eq. (30), p.5",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Eq. 31 P_{k+1|k+1} = (I_ξ - K T_H) P_{k+1|k} (I_ξ - K T_H)^T + K R_n K^T",
+      "sourceQuote": "Finally, the state covariance matrix is updated according to:",
+      "sourceLocator": "§III-E Eq. (31), p.5 (rendered)",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Cost: r_n, T_H via Givens O(r² d) without forming Q_1; Eq. 31 O(ξ³); update max(O(r² d), O(ξ³)); without projection O(d³); d much larger than ξ and r",
+      "sourceQuote": "need to explicitly form Q1",
+      "sourceLocator": "§III-E, pp.5-6",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Feature initialisation by intersection [28] with inverse-depth parametrisation [25]",
+      "sourceQuote": "inverse-depth parametrization of the feature position [25]",
+      "sourceLocator": "Appendix, p.7",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Eq. 32 ^{C_i}p_{f_j} = C(^{C_i}_{C_n} q̄) ^{C_n}p_{f_j} + ^{C_i}p_{C_n}",
+      "sourceQuote": "translation between the camera frames at time instants n and",
+      "sourceLocator": "Appendix Eq. (32), p.7 (rendered)",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Eq. 33-35 ^{C_n}Z_j ( C(^{C_i}_{C_n} q̄)[α_j ; β_j ; 1] + ρ_j ^{C_i}p_{C_n} ) = ^{C_n}Z_j [h_i1 ; h_i2 ; h_i3]",
+      "sourceQuote": "Eq. (32) can be rewritten as:",
+      "sourceLocator": "Appendix Eqs. (33)-(35), p.7 (rendered)",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Eq. 36 as printed: β_j = ^{C_1}Y_j / ^{C_n}Z_j (C_1 where C_n is meant); α_j, ρ_j as stated",
+      "sourceQuote": "Substituting from Eq. (35) into Eq. (18) we can express the",
+      "sourceLocator": "Appendix Eq. (36), p.7 (rendered)",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Eq. 37 z = (1/h_i3)[h_i1; h_i2] + n; Gauss-Newton least squares for (α, β, ρ)",
+      "sourceQuote": "using Gauss-Newton",
+      "sourceLocator": "Appendix Eq. (37), pp.7-8",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Eq. 38 ^G p̂_{f_j} = (1/ρ̂_j) C^T(^{C_n}_G q̂)[α̂_j ; β̂_j ; 1] + ^G p̂_{C_n}",
+      "sourceQuote": "squares minimization. Then, the global feature position is",
+      "sourceLocator": "Appendix Eq. (38), p.8",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Camera poses treated as known constants, covariance ignored; to first order no effect on Eq. 23 residual; no significant degradation",
+      "sourceQuote": "the camera pose estimates are treated as known constants,",
+      "sourceLocator": "Appendix, p.8",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "C1 quotes: \"The primary contribution of this work is the\"; \"contribution of our work is a measurement model that\"",
+      "sourceQuote": "contribution of our work is a measurement model that",
+      "sourceLocator": "Abstract and §I, p.1",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "C3: complexity \"only linear in the number of features\"; at most cubic in the number of states (§III-F)",
+      "sourceQuote": "computational complexity only linear in the number of features",
+      "sourceLocator": "Abstract; §III-F, p.6",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "C4: high-precision real-time pose estimation in large-scale real-world environments",
+      "sourceQuote": "and is capable of high-precision pose estimation in large-scale",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "C5: robustness via inverse-depth parametrisation and delayed linearisation (§III-F)",
+      "sourceQuote": "increase its robustness to linearization inaccuracies",
+      "sourceLocator": "§III-F, p.6",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Moving objects handled by a Mahalanobis-distance outlier test (§IV)",
+      "sourceQuote": "simple Mahalanobis distance test",
+      "sourceLocator": "§IV, p.7",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Image noise independent across images, isotropic σ_im²; value of σ_im not given (`?`)",
+      "sourceQuote": "the feature observations in different images are independent",
+      "sourceLocator": "§III-D, p.4",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "IMU noise zero-mean white Gaussian, Q_IMU from off-line calibration; biases random walks",
+      "sourceQuote": "zero-mean, white Gaussian noise processes modeling the",
+      "sourceLocator": "§III-B.1, p.3",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Optimal only if all poses from which the feature was seen are in the state (§III-F)",
+      "sourceQuote": "vector, then the proposed measurement model is optimal,",
+      "sourceLocator": "§III-F, p.6",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "H_f full column rank 3; rank-deficient case not discussed (`?`)",
+      "sourceQuote": "has full column rank, its",
+      "sourceLocator": "§III-D, p.4",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Very sensitive to noise, false local minima for distant features (§III-F, citing [23])",
+      "sourceQuote": "to noise, and, especially when the observed features are at",
+      "sourceLocator": "§III-F, p.6",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Most features only reliably tracked over a small number of frames; persistent features may be added to state and used for SLAM",
+      "sourceQuote": "persistent features can be included in the filter state, and",
+      "sourceLocator": "§III-F, p.6",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Final position error about 10 m over 3.2 km (0.31%), no loop closure",
+      "sourceQuote": "3.2km, i.e., an error of 0.31% of the travelled distance. This",
+      "sourceLocator": "§IV, p.6",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Camera motion parallel to the optical axis is particularly adverse [23]; filter still worked",
+      "sourceQuote": "is almost parallel to the optical axis, a condition which",
+      "sourceLocator": "§IV, p.6",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Number of poses in the state is the most significant cost factor; state length may be adaptively controlled",
+      "sourceQuote": "poses that are included in the state is the most significant",
+      "sourceLocator": "§III-F, p.6",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Simulation results are not included (space)",
+      "sourceQuote": "simulation data cannot be included in this paper, due to",
+      "sourceLocator": "§IV, p.6",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Inverse depth used \"for better numerical stability\" and to avoid local minima",
+      "sourceQuote": "for better numerical stability, during this process we use an",
+      "sourceLocator": "Appendix, p.7",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "Use when GPS is unavailable or unreliable (§I)",
+      "sourceQuote": "These systems often operate in urban environments where",
+      "sourceLocator": "§I, p.1",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "Only quantitative comparison is a map overlay (Fig. 2) and 3σ bounds (Fig. 3); no baseline algorithm run",
+      "sourceQuote": "the position estimates can be evaluated using a map of the",
+      "sourceLocator": "§IV, p.6",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Pointgrey FireFly, 640 x 480 at 3 Hz; ISIS IMU at 100 Hz",
+      "sourceQuote": "resolution 640 × 480 pixels at 3Hz, and an Inertial Science",
+      "sourceLocator": "§IV, p.6",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "1598 images in about 9 minutes of driving",
+      "sourceQuote": "while a video of all 1598 images, which were recorded in",
+      "sourceLocator": "§IV, p.6",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "N_max = 30 (\"a maximum of 30 camera poses\")",
+      "sourceQuote": "a maximum of 30 camera poses",
+      "sourceLocator": "§IV, p.6",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "processed at 14 Hz on a single core of an Intel T7200 (2 GHz)",
+      "sourceQuote": "the dataset at 14Hz, on a single core of an Intel T7200",
+      "sourceLocator": "§IV, p.6",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "142903 features tracked; 3.2 km trajectory",
+      "sourceQuote": "of 142903 features were successfully tracked and used for",
+      "sourceLocator": "§IV, p.6",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "X^_final = [-7.92 13.14 -0.78]^T m; true final ≈ [0 7 0]^T m",
+      "sourceQuote": "final position estimate, expressed with respect to the starting",
+      "sourceLocator": "§IV, p.6 (rendered)",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "3σ better than 1 degree attitude and 0.35 m/s velocity",
+      "sourceQuote": "than 0.35m/sec for velocity in this particular experiment.",
+      "sourceLocator": "§IV, p.7",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "no GPS, no loop closure, no prior motion information",
+      "sourceQuote": "is remarkable, given that the algorithm does not utilize loop",
+      "sourceLocator": "§IV, p.6",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "Fig. 3 3σ bounds expressed in the initial IMU frame; EKF state in ECEF",
+      "sourceQuote": "initial IMU frame, whose x axis is pointing approximately south, and its y axis east.",
+      "sourceLocator": "Fig. 3 caption, p.8",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "relation none: SLAM-based inertial fusion [1]-[4] (no page; Rule B / no page)",
+      "sourceQuote": "of SLAM is its high computational complexity; properly",
+      "sourceLocator": "§II, p.1",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "relation none: epipolar / pairwise-constraint methods [7]-[12]",
+      "sourceQuote": "algorithm can express constraints between multiple camera",
+      "sourceLocator": "§II, p.2",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "relation none: [13] Garcia et al., [14] Eustice et al.",
+      "sourceQuote": "thus resulting in loss of information",
+      "sourceLocator": "§II, p.2",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c099",
+      "claim": "relation none: [16] Nister et al. visual odometry",
+      "sourceQuote": "does not provide any measure of the covariance of the state",
+      "sourceLocator": "§II, p.2",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "relation none: [17] VSDF",
+      "sourceQuote": "computational complexity of the VSDF is at best quadratic",
+      "sourceLocator": "§II, p.2",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c101",
+      "claim": "relation none: bundle-adjustment (triggs2000-bundle-adjustment); not feeds_into",
+      "sourceQuote": "we employ intersection [28]",
+      "sourceLocator": "Appendix, p.7; ref [28]",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "relation none: sift (lowe2004-sift), data-flow only",
+      "sourceQuote": "was performed using the SIFT algorithm [27]",
+      "sourceLocator": "§IV, p.6",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c031",
+      "claim": "J is 6 x (6N+15); column blocks (δθ_I | b~_g, v~, b~_a | p~_I | old camera poses)",
+      "sourceQuote": "where the Jacobian J is derived from Eqs. (14) as:",
+      "sourceLocator": "§III-C Eq. (16), p.4",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true,
+      "note": "3+9+3+6N = 6N+15 columns, 2 block rows of 3 = 6 rows; column reading matches Eq. 2/5 ordering. Correct."
+    },
+    {
+      "id": "c033",
+      "claim": "The paper writes the observation as a normalised-plane projection and does not mention intrinsics in the text",
+      "sourceQuote": "Mj observations of the feature is described by the model:",
+      "sourceLocator": "§III-D Eq. (18), p.4",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true,
+      "note": "Checked the full text: no intrinsic matrix, focal length or calibration of the camera appears. Correct as an absence statement."
+    },
+    {
+      "id": "c055",
+      "claim": "The paper does not describe how the correction ΔX is applied to the quaternion components",
+      "sourceQuote": "while the correction to the state is given by the vector",
+      "sourceLocator": "§III-E Eq. (30), p.5",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true,
+      "note": "Answer to the `?`: confirmed, the paper gives no quaternion correction rule (none in §III-E or elsewhere; details may be in [21], not cached)."
+    },
+    {
+      "id": "c079",
+      "claim": "Joseph-style form (Eq. 31) is symmetric positive-semidefinite-preserving (note's inference)",
+      "sourceQuote": "Finally, the state covariance matrix is updated according to:",
+      "sourceLocator": "§III-E Eq. (31), p.5",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true,
+      "note": "Correct: (I-KT_H)P(I-KT_H)^T and K R_n K^T are each symmetric PSD when P and R_n are."
+    },
+    {
+      "id": "c081",
+      "claim": "ξ = 6N + 15 with N = 30 gives ξ = 195",
+      "sourceQuote": "a maximum of 30 camera poses",
+      "sourceLocator": "§IV, p.6; §III-E",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true,
+      "note": "6*30+15 = 195. Correct."
+    },
+    {
+      "id": "c082",
+      "claim": "nullspace projection needs M_j >= 2 (2M_j - 3 > 0)",
+      "sourceQuote": "left nullspace is of dimension 2Mj − 3",
+      "sourceLocator": "§III-D, p.4",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true,
+      "note": "M_j = 2 gives 1 > 0; M_j = 1 gives -1. Correct."
+    },
+    {
+      "id": "c095",
+      "claim": "Counts: 38 numbered equations, 0 tables, 3 figures; 8 PDF pages",
+      "sourceQuote": "squares minimization. Then, the global feature position is",
+      "sourceLocator": "Appendix Eq. (38); Figs. 1-3",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true,
+      "note": "Equation numbers run (1)-(38); Figs. 1-3; no table. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c064",
+      "claim": "C2: The model is optimal, up to linearization errors (abstract; §III-D, p.5, paraphrase)",
+      "location": "# Claimed contributions C2",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "states, and thus the resulting EKF update is optimal, except",
+      "sourceLocator": "§III-D, p.4",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true,
+      "note": "Claim correct; locator wrong: the §III-D optimality sentence is on PDF p.4, not p.5.",
+      "proposedFix": "(abstract; §III-D, p.5, paraphrase) -> (abstract; §III-D, p.4, paraphrase)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mourikis2007-msckf.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c083",
+      "claim": "the paper states it is not a SLAM method, though persistent features may be added as SLAM landmarks, §III-F",
+      "location": "# Applicability, Don't use when",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "SLAM-type approaches, it does not require the inclusion",
+      "sourceLocator": "§II, p.2",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true,
+      "note": "The paper never says 'not a SLAM method'; it contrasts the filter with SLAM-type approaches (no 3D features in the state) and says persistent features could be added and used for SLAM.",
+      "proposedFix": "the paper states it is not a SLAM method, though persistent features may be added as SLAM landmarks, §III-F -> the paper contrasts it with SLAM-type approaches that keep 3D features in the state (§II), though persistent features may be added to the state and used for SLAM, §III-F",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mourikis2007-msckf.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Eq. 16 (augmentation Jacobian) lower-left block as printed, ⌊C_q̂^T ^I p_C ×⌋, is not consistent with the paper's own error convention. With q̄ = δq̄ ⊗ q̂̄ and C(δq̄) ≈ I - ⌊δθ×⌋ (the convention that reproduces F row 3, -C_q̂^T⌊â×⌋), perturbing ^G p_C = ^G p_I + C^T ^I p_C gives ^G p~_C = ^G p~_I - C_q̂^T⌊^I p_C×⌋ δθ_I, i.e. block -C_q̂^T⌊^I p_C×⌋ = -⌊C_q̂^T ^I p_C×⌋ C_q̂^T. A page author copying Eq. 16 would publish an inconsistent Jacobian.",
+      "location": "# Core idea, State augmentation, after the Jacobian (Eq. 16) bullet",
+      "sourceQuote": "where the Jacobian J is derived from Eqs. (14) as:",
+      "sourceLocator": "§III-C Eqs. (14), (16), p.4; F in §III-B.1, p.3",
+      "sourceId": "mourikis2007-msckf",
+      "proposedFix": "Add bullet: \"- Consistency check (note's derivation): under q̄ = δq̄ ⊗ q̂̄ with C(δq̄) ≃ I - ⌊δθ×⌋ (the convention that reproduces F row 3, -C_q̂^T⌊â×⌋), perturbing Eq. 14 gives ^G p~_C = ^G p~_I - C_q̂^T⌊^I p_C×⌋ δθ_I, so the lower-left block of J should be -C_q̂^T⌊^I p_C×⌋, not the printed ⌊C_q̂^T ^I p_C×⌋; re-derive before reproducing Eq. 16 (the attitude row C(^C_I q̄) is consistent).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mourikis2007-msckf.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The experiment was processed off-line from stored data; the real-time claim rests on the 14 Hz processing rate exceeding the 3 Hz capture rate.",
+      "location": "# Provenance, §IV bullet (after 'processed at 14 Hz on a single core of an Intel T7200 (2 GHz)')",
+      "sourceQuote": "computer and processing was done off-line",
+      "sourceLocator": "§IV, p.6",
+      "sourceId": "mourikis2007-msckf",
+      "proposedFix": "Add to the §IV list: \"all data were stored and processing was done off-line; real-time capability is inferred from the 14 Hz processing rate against 3 Hz image capture\".",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mourikis2007-msckf.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "F row 1 (δθ block -⌊ω^×⌋) omits the attitude-error dependence of the Earth-rate term in ω^ = ω_m - b̂_g - C_q̂ ω_G; a full derivation gives -⌊(ω^ + C_q̂ ω_G)×⌋. The difference is of Earth-rotation-rate magnitude and the paper neglects it silently.",
+      "location": "# Core idea, Propagation, F bullet",
+      "sourceQuote": "Finally, the matrices F and G that appear",
+      "sourceLocator": "§III-B.1, p.3",
+      "sourceId": "mourikis2007-msckf",
+      "proposedFix": "Append to the F bullet: \"(note's derivation: the δθ entry of row 1 neglects the Earth-rate term from C_q̂ ω_G in ω^; a full linearisation gives -⌊(ω^ + C_q̂ ω_G)×⌋, a difference of Earth-rotation-rate size.)\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mourikis2007-msckf.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o004",
+      "description": "The paper attributes the QR reduction of H_X to its reference [9] (Bayard and Brugarolas); the note presents it without attribution.",
+      "location": "# Core idea, EKF update, QR bullet",
+      "sourceQuote": "matrix HX [9]. Specifically, we denote this decomposition",
+      "sourceLocator": "§III-E, p.5",
+      "sourceId": "mourikis2007-msckf",
+      "proposedFix": "In the QR bullet replace \"QR of H_X (Eq. 26-27 preamble):\" with \"QR of H_X, attributed by the paper to [9] Bayard and Brugarolas (Eq. 26-27 preamble):\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mourikis2007-msckf.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 9 first pass; fixes applied as dictated, not re-read"
+}

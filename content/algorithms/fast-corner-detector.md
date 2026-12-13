@@ -11,6 +11,9 @@ prerequisites: [image-gradient, non-maximum-suppression]
 failureModes: []
 relations:
   - type: feeds_into
+    target: ptam
+    confidence: medium
+  - type: feeds_into
     target: orb
     confidence: high
 sources:

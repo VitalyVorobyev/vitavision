@@ -9,6 +9,10 @@ author: "Vitaly Vorobyev"
 difficulty: intermediate
 prerequisites: [image-gradient, scale-space, feature-descriptors, integral-image, image-pyramid]
 failureModes: []
+relations:
+  - type: feeds_into
+    target: orb-slam
+    confidence: high
 sources:
   primary: rublee2011-orb
   references: [calonder2010-brief, rosten2006-fast, harris1988-corner, lowe2004-sift]

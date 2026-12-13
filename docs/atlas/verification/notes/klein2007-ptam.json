@@ -1,0 +1,977 @@
+{
+  "slug": "klein2007-ptam",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "59d5fc128aab7f74d53d087048a7f847b6c88f09a4d1b894d126fd29fdeba39a",
+  "sources": [
+    {
+      "id": "klein2007-ptam",
+      "cacheFile": "docs/papers/.cache/klein2007-ptam.txt",
+      "cacheHash": "d6a8f6abf452b712108414a98ccfbedf87d182b1c1894970eeb105a12bddb6e9"
+    },
+    {
+      "id": "klein2007-ptam",
+      "cacheFile": "docs/papers/.cache/klein2007-ptam.pdf",
+      "cacheHash": "aeb4e421192c47336ef837f18b25c515578c34c5adf23faaad68c06f6d4de40d"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 95,
+    "derived": 0,
+    "mismatch": 7,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Parallel Tracking and Mapping for Small AR Workspaces; G. Klein, D. W. Murray; 2007",
+      "sourceQuote": "Parallel Tracking and Mapping for Small AR Workspaces",
+      "sourceLocator": "title, p.1",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "estimate the pose of a calibrated, hand-held monocular camera in a previously unknown scene, with no known objects or initialisation target, while building a map",
+      "sourceQuote": "unknown scene without any known objects or initialisation target,",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "the scene \"should be mostly static, i.e. not deformable, and it should be small\" (§1)",
+      "sourceQuote": "should be mostly static, i.e. not deformable, and it should be small.",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "\"small\" means the user spends most time in the same place (a desk, one corner of a room, one building facade)",
+      "sourceQuote": "in the same place: for example, at a desk, in one corner of a room,",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "a 640x480 greyscale video stream at 30 Hz from a wide-angle (2.1 mm lens) camera",
+      "sourceQuote": "with a 2.1mm wide-angle lens. The camera delivers 640×480 pixel",
+      "sourceLocator": "§5.1, p.3",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "known intrinsics (f_u, f_v, u_0, v_0) and a known radial-distortion parameter omega",
+      "sourceQuote": "distortion (ω) are assumed to be known:",
+      "sourceLocator": "§5.2, p.3",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Outputs: a camera pose E_CW in SE(3) per frame",
+      "sourceQuote": "a member of the Lie group SE(3), the set of 3D rigid-body transfor-",
+      "sourceLocator": "§5.2, p.3",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "map of M point features (each a locally planar textured patch with a world position, unit normal and reference to source pixels) plus N keyframes",
+      "sourceQuote": "Each point also has a unit patch normal nj and a reference to",
+      "sourceLocator": "§4, p.2-3",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "M = 2000 to 6000 points and N = 40 to 120 keyframes (§4)",
+      "sourceQuote": "M =2000 to 6000 points and N =40 to 120 keyframes.",
+      "sourceLocator": "§4, p.3",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "map has arbitrary scale and is aligned with one camera at the origin; metric scale imposed by assuming a 10 cm stereo baseline (§6.1)",
+      "sourceQuote": "by assuming that the camera translated 10cm between the stereo",
+      "sourceLocator": "§6.1, p.5",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "A dominant plane is extracted via RANSAC and placed at z=0 for AR content (§6.1)",
+      "sourceQuote": "detected plane lies at z=0 in the world. This is done by RANSAC:",
+      "sourceLocator": "§6.1, p.5",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Tracking and mapping are split into two separately scheduled threads on a dual-core machine",
+      "sourceQuote": "split tracking and mapping into two separately-scheduled threads.",
+      "sourceLocator": "§2, p.2",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "grown by epipolar search between the new keyframe and its nearest keyframe (§6.2)",
+      "sourceQuote": "We select the closest (in terms of camera position) keyframe",
+      "sourceLocator": "§6.2, p.5",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "tracking is no longer \"probabilistically slaved to the map-making procedure\" (§2), any robust tracking method can be used",
+      "sourceQuote": "cally slaved to the map-making procedure, and any robust tracking",
+      "sourceLocator": "§2, p.2",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Eq. 1: p_jC = E_CW p_jW",
+      "sourceQuote": "pjC = ECW pjW",
+      "sourceLocator": "Eq. 1, §5.2, p.3",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Eq. 2: (u_i, v_i)^T = CamProj(E_CW p_iW)",
+      "sourceQuote": "= CamProj(ECW piW )",
+      "sourceLocator": "Eq. 2, §5.2, p.3",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Eq. 3: CamProj((x,y,z,1)^T) = (u_0, v_0)^T + [[f_u, 0],[0, f_v]] * (r'/r) * (x/z, y/z)^T",
+      "sourceQuote": "is the FOV-model of [6]. The cam-",
+      "sourceLocator": "Eq. 3, §5.2, p.3",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Eq. 4: r = sqrt((x^2 + y^2)/z^2)",
+      "sourceQuote": "x2 + y 2",
+      "sourceLocator": "Eq. 4, §5.2, p.3",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Eq. 5: r' = (1/omega) arctan(2 r tan(omega/2))",
+      "sourceQuote": "arctan(2r tan )",
+      "sourceLocator": "Eq. 5, §5.2, p.3",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "The distortion model is cited to Devernay and Faugeras (reference [6]; the paper calls it \"the FOV-model of [6]\")",
+      "sourceQuote": "[6] F. Devernay and O. D. Faugeras. Straight lines have to be straight.",
+      "sourceLocator": "References [6], p.9",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Eq. 6: E'_CW = M E_CW = exp(mu) E_CW, mu a six-vector minimal parametrisation of M in SE(3)",
+      "sourceQuote": "ECW = M ECW = exp(µ)ECW",
+      "sourceLocator": "Eq. 6, §5.2, p.3",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "\"typically the first three elements of mu represent a translation and the latter three elements represent a rotation axis and magnitude\" (§5.2)",
+      "sourceQuote": "map. Typically the first three elements of µ represent a translation",
+      "sourceLocator": "§5.2, p.3",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Eq. 7: A = [[du_c/du_s, du_c/dv_s],[dv_c/du_s, dv_c/dv_s]]; (u_s,v_s) in source level, (u_c,v_c) in current frame level 0; found by back-projecting unit source pixel displacements onto the patch plane and projecting into the current frame",
+      "sourceQuote": "This matrix is found by back-projecting unit",
+      "sourceLocator": "Eq. 7, §5.3, p.3",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Pyramid-level selection: level l chosen so that det(A)/4^l is closest to unity",
+      "sourceQuote": "get pyramid level l is chosen so that det(A)/4l is closest to unity,",
+      "sourceLocator": "§5.3, p.4",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Eq. 8: mu' = argmin_mu sum_{j in S} Obj(|e_j|/sigma_j, sigma_T)",
+      "sourceQuote": "Obj(·, σT ) is the Tukey biweight objective function [13] and σT a",
+      "sourceLocator": "Eq. 8, §5.4, p.4",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "sigma_T a robust (median-based) standard deviation estimate from all residuals; ten iterations of reweighted least squares",
+      "sourceQuote": "viation derived from all the residuals. We use ten iterations of",
+      "sourceLocator": "§5.4, p.4",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Eq. 9: e_j = (u_hat_j, v_hat_j)^T - CamProj(exp(mu) E_CW p_j)",
+      "sourceQuote": "− CamProj (exp (µ) ECW pj ) .",
+      "sourceLocator": "Eq. 9, §5.4, p.4",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Measurement noise per observation: sigma^2 = 2^(2l) times the 2x2 identity, in level-0 pixel units",
+      "sourceQuote": "have measurement noise of σ 2 = 22l times the 2×2 identity matrix",
+      "sourceLocator": "§5.4, p.4",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Eq. 10: {mu_2..mu_N}, {p'_1..p'_M} = argmin sum_{i=1..N} sum_{j in S_i} Obj(|e_ji|/sigma_ji, sigma_T). Keyframe 1 is a fixed datum.",
+      "sourceQuote": "all keyframes (apart from the first, which is a fixed datum) and",
+      "sourceLocator": "Eq. 10, §6.3, p.5",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Eq. 11: {mu_x in X}, {p'_z in Z} = argmin sum_{i in X u Y} sum_{j in Z n S_i} Obj(i,j); X = newest plus its four nearest; Z = all points visible in X; Y = fixed keyframes with any measurement of a point in Z",
+      "sourceQuote": "The set X of keyframes to optimise consists of five keyframes:",
+      "sourceLocator": "Eq. 11, §6.3, p.5",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Tracking loop: decaying-velocity motion model prior; search 50 coarsest-scale features over a large radius; update pose; re-project up to 1000 points and search a tight radius; final pose from coarse and fine measurements together",
+      "sourceQuote": "coarse search searches only for 50 map points which appear at the",
+      "sourceLocator": "§5, §5.5, p.3-4",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "affine-warp an 8x8 template with A/2^l using bilinear interpolation, subtract mean intensity, evaluate zero-mean SSD at FAST corner locations within a fixed-radius circle, accept the best if below a threshold",
+      "sourceQuote": "An 8×8-pixel patch search template is generated from the source",
+      "sourceLocator": "§5.3, p.4",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Optional sub-pixel refinement by the inverse compositional approach of Baker and Matthews, minimising over translation and mean intensity, applied only to a subset",
+      "sourceQuote": "approach of [1], minimising over translation and mean patch inten-",
+      "sourceLocator": "§5.3, §5.5, p.4",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "FAST-10 corners computed on each of four pyramid levels without non-maximal suppression for tracking (§5.1)",
+      "sourceQuote": "detector on each pyramid level. This is done without non-maximal",
+      "sourceLocator": "§5.1, p.3",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "non-maximal suppression and Shi-Tomasi score thresholding are applied only when selecting new-point candidates in a keyframe (§6.2)",
+      "sourceQuote": "pression and thresholding based on Shi-Tomasi [24] score are now",
+      "sourceLocator": "§6.2, p.5",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Map initialisation: key press, 1000 2D patch-tracks at maximal FAST corners in the lowest pyramid level, translate, second key press; five-point algorithm with RANSAC gives an essential matrix and triangulated base map, refined by BA",
+      "sourceQuote": "gorithm and RANSAC can estimate an essential matrix and trian-",
+      "sourceLocator": "§6.1, p.4",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Keyframe insertion: tracking quality good, more than twenty frames since the last keyframe, camera a minimum distance (scaled by mean observed depth) from the nearest keypoint already in the map",
+      "sourceQuote": "added must exceed twenty frames; and the camera must be a min-",
+      "sourceLocator": "§6.2, p.5",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Data association refinement: new measurements in old keyframes; Tukey zero-weight outliers get a 'second chance' re-measurement with a tighter search before permanent removal",
+      "sourceQuote": "Each outlier measurement is given a ‘second chance’ before dele-",
+      "sourceLocator": "§6.4, p.5-6",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Failure recovery: relocalisation method of reference [30] (Williams, Klein and Reid, ICCV 2007) (§5.6)",
+      "sourceQuote": "[30] B. Williams, G. Klein, and I. Reid. Real-time SLAM relocalisa-",
+      "sourceLocator": "§5.6 p.4; References [30]",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "C1 quotes: \"one thread deals with the task of robustly tracking erratic hand-held motion, while the other produces a 3D map of point features from previously observed video frames\"; \"Tracking and Mapping are separated, and run in two parallel\"",
+      "sourceQuote": "Tracking and Mapping are separated, and run in two parallel",
+      "sourceLocator": "Abstract; §2 bullets, p.1-2",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "C2: \"Mapping is based on keyframes, which are processed using\" batch techniques; Abstract: \"allows the use of computationally expensive batch optimisation techniques not usually associated with real-time operation\"",
+      "sourceQuote": "Mapping is based on keyframes, which are processed using",
+      "sourceLocator": "§2 bullets; Abstract",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "C3: \"The map is densely intialised from a stereo pair (5-Point Al-\" gorithm; \"New points are initialised with an epipolar search.\"",
+      "sourceQuote": "New points are initialised with an epipolar search.",
+      "sourceLocator": "§2 bullets, p.2",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "C4: \"produces detailed maps with thousands of landmarks which can be tracked at frame-rate, with an accuracy and robustness rivalling that of state-of-the-art model-based systems\"",
+      "sourceQuote": "produces detailed maps with thousands of landmarks which can be",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "C5: 6 mm vs 135 mm standard deviation from ground truth over an 18.2 m trajectory (§7.3)",
+      "sourceQuote": "SLAM and 6mm for our system (the camera travels 18.2m through",
+      "sourceLocator": "§7.3, p.8",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "C6: \"We believe the level of tracking robustness and accuracy we achieve\" \"significantly advances the state-of-the art\" (§9)",
+      "sourceQuote": "We believe the level of tracking robustness and accuracy we achieve",
+      "sourceLocator": "§9, p.9",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Assumption 2: scene \"reasonably textured, relatively static, and not substantially self-occluding\" (§9)",
+      "sourceQuote": "tively static, and not substantially self-occluding.",
+      "sourceLocator": "§9, p.9",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Assumption 3: user cooperation at initialisation (§6.1)",
+      "sourceQuote": "[20, 18, 9]. User cooperation is required: the user first places the",
+      "sourceLocator": "§6.1, p.4",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Assumption 4: \"tracking can only proceed when the FAST corner detector fires\" (§8.1)",
+      "sourceQuote": "tracking can only proceed when the FAST corner",
+      "sourceLocator": "§8.1, p.9",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Assumption 6: patches initialised with a normal parallel to the imaging plane of the first frame observing them; normal not optimised (§6.5)",
+      "sourceQuote": "mal vector parallel to the imaging plane of the first frame they were",
+      "sourceLocator": "§6.5, p.6",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Assumption 8: dual-core machine; tracking and mapping in separate threads (Abstract, §6.5)",
+      "sourceQuote": "separate tasks, processed in parallel threads on a dual-core com-",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Assumption 9: the system \"makes no fundamental assumption of planarity\" (§3)",
+      "sourceQuote": "on the tracking and mapping strategy, which makes no fundamental",
+      "sourceLocator": "§3, p.2",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Rapid camera motion produces motion blur that \"can decimate most corners features in the image\" (§8.1)",
+      "sourceQuote": "era motions produce large levels of motion blur which can decimate",
+      "sourceLocator": "§8.1, p.9",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Repeated structure \"still produces large numbers of outliers in the map (due to the epipolar search making incorrect correspondences)\" and \"if tracking falls into a local minimum and a keyframe is then inserted, the whole map could be corrupted\"",
+      "sourceQuote": "structure in particular still produces large numbers of outliers in the",
+      "sourceLocator": "§8.1, p.9",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Three mapping failure types: failed initial stereo; incorrect information inserted when tracking failure is undetected; permanent substantial scene change (§8.1)",
+      "sourceQuote": "We experience three types of mapping failure: the first is a fail-",
+      "sourceLocator": "§8.1, p.9",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "largest map 11000 points, 280 keyframes, full 360 degree single office; practical limit around 6000 points and 150 keyframes (§7.2)",
+      "sourceQuote": "11000 map points and 280 keyframes. This is beyond our “small",
+      "sourceLocator": "§7.2, p.6",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Global BA cannot keep up beyond about 100 keyframes and is almost always aborted during exploration (§7.2)",
+      "sourceQuote": "yond 100 keyframes, global bundle adjustment cannot keep up with",
+      "sourceLocator": "§7.2, p.6",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Large loop closure not designed for: \"the problem lies in the fact that the tracker's M-Estimator is not informed of feature-map uncertainties\" (§8.2)",
+      "sourceQuote": "fact that the tracker’s M-Estimator is not informed of feature-map",
+      "sourceLocator": "§8.2, p.9",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "No self-occlusion model; unexplained absence of expected features degrades quality estimates and may wrongly remove features as outliers (§8.2)",
+      "sourceQuote": "the system currently has no notion of self-occlusion",
+      "sourceLocator": "§8.2, p.9",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Jitter mitigated by disabling the coarse stage when the motion model believes the camera nearly stationary (§6.5)",
+      "sourceQuote": "simple method of turning off the coarse tracking stage when the",
+      "sourceLocator": "§6.5, p.6",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Tracking lost around frame 1320 requiring relocalisation up to 90 ms per frame; near frame 1530 about 30 ms per frame (§7.1)",
+      "sourceQuote": "takes up to 90ms per frame. Also, around frame 1530, tracking",
+      "sourceLocator": "§7.1, p.6",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Synthetic continual exploration \"neither system's strong point\"; map of 6600 features with several clear outliers (§7.3)",
+      "sourceQuote": "map of 6600 features, of which several are clearly outliers. By con-",
+      "sourceLocator": "§7.3, p.8",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "partial derivatives of CamProj are obtained in closed form (§5.2)",
+      "sourceQuote": "are readily obtained in closed form",
+      "sourceLocator": "§5.2, p.3",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "The tracker recomputes full non-linear projections and Jacobians only every fourth M-estimator iteration (§6.5)",
+      "sourceQuote": "jacobians every fourth M-estimator iteration (this is still multiple",
+      "sourceLocator": "§6.5, p.6",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "\"almost textbook\" Levenberg-Marquardt BA (Appendix 6.6 of Hartley and Zisserman, reference [12])",
+      "sourceQuote": "justment (as described in Appendix 6.6 of [12]).",
+      "sourceLocator": "§6.3, p.5; References [12]",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "BA complexity: O((N+M)^3) to O(N^3); dominated by O(N^2 M) camera-point-camera outer products; local BA approximately O(NM) worst case",
+      "sourceQuote": "nated by O(N 2 M ) camera-point-camera outer products. One way",
+      "sourceLocator": "§6.3, p.5",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "integer pixel accuracy is \"not sufficiently accurate\" at high pyramid levels",
+      "sourceQuote": "pixel location is not sufficiently accurate to produce smooth track-",
+      "sourceLocator": "§5.3, p.4",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "patches are mean-subtracted for lighting resilience (§5.3)",
+      "sourceQuote": "some resilience to lighting changes",
+      "sourceLocator": "§5.3, p.4",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Compared against: EKF-SLAM implementation of reference [30] (Williams et al.) built on Davison's SceneLib (§7.3), with JCBB data association",
+      "sourceQuote": "tion [30] of EKF-SLAM based on Davison’s SceneLib library with",
+      "sourceLocator": "§7.3, p.6-8",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Table 1 row: keyframe preparation 2.2 ms",
+      "sourceQuote": "Keyframe preparation 2.2 ms",
+      "sourceLocator": "Table 1, p.6",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Table 1 row: feature projection 3.5 ms",
+      "sourceQuote": "Feature projection 3.5 ms",
+      "sourceLocator": "Table 1, p.6",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Table 1 row: patch search 9.8 ms",
+      "sourceQuote": "Patch search 9.8 ms",
+      "sourceLocator": "Table 1, p.6",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Table 1 row: iterative pose update 3.7 ms",
+      "sourceQuote": "Iterative pose update 3.7 ms",
+      "sourceLocator": "Table 1, p.6",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Table 1: total 19.2 ms, map M=4000",
+      "sourceQuote": "Table 1: Tracking timings for a map of size M =4000.",
+      "sourceLocator": "Table 1, p.6",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Table 2 header: keyframes 2-49 / 50-99 / 100-149",
+      "sourceQuote": "Keyframes 2-49 50-99 100-149",
+      "sourceLocator": "Table 2, p.6",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Table 2: local BA 170 ms / 270 ms / 440 ms",
+      "sourceQuote": "Local Bundle Adjustment 170ms 270ms 440ms",
+      "sourceLocator": "Table 2, p.6",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Table 2: global BA 380 ms / 1.7 s / 6.9 s; timings are means",
+      "sourceQuote": "Global Bundle Adjustment 380ms 1.7s 6.9s",
+      "sourceLocator": "Table 2, p.6",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "Desk video: 1656 frames, final map 57 keyframes and 4997 points",
+      "sourceQuote": "4997 point features: from finest level to coarsest level, the feature",
+      "sourceLocator": "§7.1, p.6",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "feature distribution finest to coarsest 51%, 33%, 9%, 7%",
+      "sourceQuote": "distributions are 51%, 33%, 9% and 7% respectively.",
+      "sourceLocator": "§7.1, p.6",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Typical tracking ~20 ms per frame (§7.1)",
+      "sourceQuote": "formed in around 20ms despite the map increasing in size. There",
+      "sourceLocator": "§7.1, p.6",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Figure 1 caption: ~3000 points, 1000 searched, 660 successful, 18 ms",
+      "sourceQuote": "The 660 successful observations are shown as dots.",
+      "sourceLocator": "Figure 1 caption, p.1",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Synthetic comparison: 600 frames, 600x480 (as printed), camera path 18.2 m",
+      "sourceQuote": "at 600×480 resolution.",
+      "sourceLocator": "§7.3, p.8",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "proposed method 6600 features, 6 mm; EKF-SLAM 114 features, 135 mm; aligned over 6-DOF rigid plus 1-DOF scale",
+      "sourceQuote": "over a 6-DOF rigid body transformation and 1-DOF scale change.",
+      "sourceLocator": "§7.3, p.8",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "Per-frame ~20 ms constant for the proposed system; EKF-SLAM scales quadratically from 3 ms to 40 ms (including mapping)",
+      "sourceQuote": "from 3ms when the map is empty to 40ms at the end of the sequence",
+      "sourceLocator": "§7.3, p.8",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Initialisation takes around three seconds including user interaction (§6.1, §9)",
+      "sourceQuote": "Including user interaction, map initialisation takes around three",
+      "sourceLocator": "§6.1, p.5",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Hardware: Intel Core 2 Duo 2.66 GHz, Linux, C++ with libCVD and TooN; \"not been highly optimised\" (§6.5)",
+      "sourceQuote": "an Intel Core 2 Duo 2.66 GHz processor running Linux. Software",
+      "sourceLocator": "§6.5, p.6",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "relation compared_with davison2007-monoslam (confidence medium)",
+      "sourceQuote": "neither system provides the robustness we would like for AR use.",
+      "sourceLocator": "§2, p.2; §7.3-7.4, p.6-8; §9",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "MonoSLAM is cited as \"to appear\" in TPAMI 2007",
+      "sourceQuote": "time single camera SLAM. to appear in IEEE Trans. Pattern Analysis",
+      "sourceLocator": "References [5], p.9",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "relation feeds_into fast-corner-detector → ptam (confidence low); likely no edge, prefer prose mention",
+      "sourceQuote": "detector on each pyramid level. This is done without non-maximal",
+      "sourceLocator": "§5.1, p.3; §8.1",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "relation none shi-tomasi-corner-detector (component use)",
+      "sourceQuote": "pression and thresholding based on Shi-Tomasi [24] score are now",
+      "sourceLocator": "§6.2, p.5",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "bundle-adjustment (concept): \"we use an almost textbook implementation of Levenberg-Marquardt bundle adjustment\" (§6.3, paraphrase of the sentence beginning \"Apart from the inclusion of the Tukey M-estimator\"); no relation, concept link via prerequisites",
+      "sourceQuote": "Apart from the inclusion of the Tukey M-estimator, we use an al-",
+      "sourceLocator": "§6.3, p.5",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "mouragnon2006 / nister2004 visual odometry (no paper id found in index.yaml): \"we are more directly inspired by its recent successful applications to real-time visual odometry and tracking [20, 18, 9]\"; \"our method is different in that we attempt to build a long-term map in which features are constantly re-visited, and we can afford expensive full-map optimisations\"",
+      "sourceQuote": "by its recent successful applications to real-time visual odometry",
+      "sourceLocator": "§2, p.2",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "nister2004-five-point: Citation [27] is Stewenius, Engels and Nister (ISPRS 2006), a five-point solver; verify whether the same method before attributing",
+      "sourceQuote": "r. Recent developments on direct",
+      "sourceLocator": "References [27], p.10; §6.1 p.4",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "Builds on: triggs2000-bundle-adjustment (PTAM itself cites Hartley and Zisserman 2004 and not Triggs)",
+      "sourceQuote": "[12] R. I. Hartley and A. Zisserman. Multiple View Geometry in Computer",
+      "sourceLocator": "References [12], p.10",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c101",
+      "claim": "Figure 5 synthetic sequence described as 600x480 ... as printed, possibly a typo in the paper (?)",
+      "sourceQuote": "at 600×480 resolution.",
+      "sourceLocator": "§7.3, p.8",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "Provenance quote list verified verbatim: \"using a far denser map of lower-quality features.\"; \"Finally, the system is not designed to close large loops in the\"; \"method desired can be used (here, we use a coarse-to-fine approach\"",
+      "sourceQuote": "Finally, the system is not designed to close large loops in the",
+      "sourceLocator": "§8.2, p.9",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [],
+  "findings": [
+    {
+      "id": "c013",
+      "claim": "The mapper ... refines the whole map with batch bundle adjustment (Levenberg-Marquardt with a Tukey M-estimator) plus a local variant over the newest five keyframes (§6.3)",
+      "location": "Core idea",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "the newest keyframe and the four other keyframes nearest to it in",
+      "sourceLocator": "§6.3, p.5",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true,
+      "note": "Note says the local BA runs over 'the newest five keyframes'; the paper's set X is the newest keyframe plus the four keyframes nearest to it in the map (not the five most recent). The note's own Eq. 11 bullet states this correctly.",
+      "proposedFix": "Core idea: \"plus a local variant over the newest five keyframes (§6.3)\" → \"plus a local variant over the newest keyframe and the four keyframes nearest to it (§6.3)\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/klein2007-ptam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c016",
+      "claim": "the map can hold thousands of lower-quality features rather than a few dozen high-quality ones (§9)",
+      "location": "Core idea",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "using a far denser map of lower-quality features.",
+      "sourceLocator": "§9, p.9",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true,
+      "note": "§9 contrasts PTAM's 'far denser map of lower-quality features' with incremental approaches that mandate \"a sparse map of high quality features\" [5]; it says nothing about 'a few dozen'. 'No more than a few dozen points' appears only in §3 about the UKF system of [3]; MonoSLAM itself reports around 100 features.",
+      "proposedFix": "Core idea: \"rather than a few dozen high-quality ones (§9)\" → \"rather than \\\"a sparse map of high quality features\\\" as in MonoSLAM [5] (§9)\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/klein2007-ptam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c093",
+      "claim": "The paper cites Hartley and Zisserman Appendix 6.6 and Nister et al. / Mouragnon et al. / Engels et al. (refs [18], [20], [9])",
+      "location": "Stated relations row 4 notes",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "[18] E. Mouragnon, F. Dekeyser, P. Sayd, M. Lhuillier, and M. Dhome.",
+      "sourceLocator": "References [18], [20], [9], p.10",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true,
+      "note": "Order pairs Nistér with [18] and Mouragnon with [20]; the reference list has [18] Mouragnon et al., [20] Nistér, Naroditsky, Bergen, [9] Engels, Stewénius, Nistér.",
+      "proposedFix": "\"Nister et al. / Mouragnon et al. / Engels et al. (refs [18], [20], [9])\" → \"Nister et al. / Mouragnon et al. / Engels et al. (refs [20], [18], [9])\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/klein2007-ptam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c096",
+      "claim": "Builds on: ... nister2004-five-point (to verify, see table)",
+      "location": "Connections",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "r. Recent developments on direct",
+      "sourceLocator": "References [27], p.10",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true,
+      "note": "The paper cites only [27] (Stewénius et al. 2006) for the five-point algorithm; nister2004-five-point is not in its reference list.",
+      "proposedFix": "Connections Builds on: \"nister2004-five-point (to verify, see table)\" → \"the five-point solver of Stewénius, Engels and Nistér 2006 [27] (not in index.yaml; nister2004-five-point is not cited)\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/klein2007-ptam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c098",
+      "claim": "UPDATE bundle-adjustment: PTAM runs global BA and a local BA over the newest five keyframes plus all points they see (Eq. 10, 11)",
+      "location": "Atlas update plan",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "the newest keyframe and the four other keyframes nearest to it in",
+      "sourceLocator": "§6.3, p.5",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true,
+      "note": "Same error as c013: X is the newest keyframe plus its four nearest neighbours, and Y (fixed) contributes all measurements of points in Z.",
+      "proposedFix": "\"a local BA over the newest five keyframes plus all points they see\" → \"a local BA over the newest keyframe and its four nearest keyframes plus all points they see, using every measurement of those points (other keyframes held fixed)\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/klein2007-ptam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c099",
+      "claim": "All locators refer to the author copy of the paper (ISMAR 2007), 8 pages",
+      "location": "Provenance",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": "PDF metadata; p.9-10",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": null,
+      "note": "The cached PDF has 10 pages (pdfinfo); body to §8.2 / §9 on p.9, references continue on p.10.",
+      "proposedFix": "\"All locators refer to the author copy of the paper (ISMAR 2007), 8 pages;\" → \"All locators refer to the author copy of the paper (ISMAR 2007), 10 pages;\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/klein2007-ptam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c100",
+      "claim": "§6.1 p.4 (10 cm scale assumption, plane RANSAC, three seconds)",
+      "location": "Provenance",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "by assuming that the camera translated 10cm between the stereo",
+      "sourceLocator": "§6.1, p.5",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true,
+      "note": "§6.1 begins on p.4, but the 10 cm scale, plane RANSAC and three-second statements are at the top of p.5.",
+      "proposedFix": "\"§6.1 p.4 (10 cm scale assumption, plane RANSAC, three seconds)\" → \"§6.1 p.4-5 (10 cm scale assumption, plane RANSAC, three seconds)\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/klein2007-ptam.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "How tracking quality is measured and used is missing: the fraction of successful feature observations per frame; below one threshold the frame may not become a keyframe; below a lower threshold for more than a few frames tracking is declared lost and relocalisation [30] starts. The keyframe-insertion bullet relies on 'tracking quality good' without defining it.",
+      "location": "Descriptions (after the Keyframe insertion bullet)",
+      "sourceQuote": "using the fraction of feature observations which have been success-",
+      "sourceLocator": "§5.6, p.4",
+      "sourceId": "klein2007-ptam",
+      "proposedFix": "Add bullet: \"- Tracking quality (§5.6): the fraction of attempted feature observations that succeed; below a threshold the frame may not be sent as a keyframe, and below a lower threshold for more than a few frames tracking is declared lost and the relocalisation of [30] runs.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/klein2007-ptam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "Epipolar search and triangulation of new points lack their stated details: candidates come from NMS + Shi-Tomasi FAST corners with points near existing observations discarded; the second view is the closest keyframe by camera position; ZSSD patch comparison along the epipolar line with no template warping and in equal pyramid levels only; the search is limited by a depth prior from existing points in the new keyframe; a match is triangulated and inserted. The mapper also re-projects and measures the map features the tracker skipped.",
+      "location": "Descriptions (after the Keyframe insertion bullet)",
+      "sourceQuote": "zero-mean SSD. No template warping is performed, and matches",
+      "sourceLocator": "§6.2, p.5",
+      "sourceId": "klein2007-ptam",
+      "proposedFix": "Add bullet: \"- New points (§6.2): Shi-Tomasi-thresholded, non-max-suppressed FAST corners away from existing observations are candidates; the closest keyframe (by camera position) is the second view; zero-mean SSD along the epipolar line, no template warping, same pyramid level only, search range limited by a depth prior from the keyframe's existing points; a match is triangulated and inserted. The mapper first re-measures map features the tracker skipped.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/klein2007-ptam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "The §7.3 EKF-SLAM comparison caveats a 'When to choose' section needs: the synthetic scene contains the initialisation target for the SLAM system; the comparator is the authors' group's SceneLib-based EKF-SLAM [30], not MonoSLAM [5] itself; continual exploration is 'not typical usage in an AR context'; EKF-SLAM's 114 features 'all appear to be inliers' with 'fully accessible covariance information', while PTAM's covariance is implicit and 'not trivial to access'; error is mostly in z for both, and EKF-SLAM also slightly underestimates the wall angle.",
+      "location": "Applicability (after the Synthetic comparison bullet)",
+      "sourceQuote": "system’s strong point, and not typical usage in an AR context. Nev-",
+      "sourceLocator": "§7.3, p.8",
+      "sourceId": "klein2007-ptam",
+      "proposedFix": "Add after the Synthetic comparison bullet: \"- Comparison caveats (§7.3): one synthetic sequence that includes the EKF system's initialisation target; comparator is the SceneLib EKF-SLAM of [30], not MonoSLAM [5]; continual exploration is 'not typical usage in an AR context'; EKF-SLAM's 114 features all appear inliers and carry accessible covariance, PTAM's covariance is implicit and 'not trivial to access'; errors are mostly in z, and EKF-SLAM also slightly underestimates the wall angle.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/klein2007-ptam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o004",
+      "description": "§7.4's subjective comparison is not summarised, though the update plan cites §7.3-7.4: PTAM needs no 'SLAM wiggle' and works best with pause-then-move use; multiple pyramid levels allow zooming in much closer and more rapidly; more features reduce jitter and help under occlusion; with map growth EKF-SLAM's frame-rate drops, whereas PTAM keeps frame-rate but explores new areas more slowly.",
+      "location": "Applicability (after the Compared against bullet)",
+      "sourceQuote": "This system does not require the ‘SLAM wiggle’: incremental",
+      "sourceLocator": "§7.4, p.8",
+      "sourceId": "klein2007-ptam",
+      "proposedFix": "Add bullet: \"- Subjective comparison (§7.4): no 'SLAM wiggle' needed, works best when the user pauses at a point of interest then moves on; multiple pyramid levels let the user zoom in closer and faster; more features reduce jitter; as the map grows EKF-SLAM's frame-rate drops while PTAM's frame-rate holds but exploration of new areas slows.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/klein2007-ptam.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 9 first pass; fixes applied as dictated, not re-read"
+}

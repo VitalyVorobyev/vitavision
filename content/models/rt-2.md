@@ -3,7 +3,7 @@ title: "RT-2"
 date: 2026-12-13
 summary: "Vision-language-action model: robot actions written as text tokens (eight integers, 256 bins per continuous dimension) so that a web-pretrained vision-language model (PaLI-X 5B/55B or PaLM-E 12B) is co-fine-tuned on robot trajectories and web data with no new parameters — on unseen-generalisation trials RT-2-PaLI-X-55B averages 62 against 32 for RT-1 (Table 4)."
 tags: ["deep-learning"]
-domain: representation-learning
+domain: robot-guidance
 author: "Vitaly Vorobyev"
 difficulty: advanced
 arch_family: hybrid

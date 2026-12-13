@@ -1,0 +1,864 @@
+{
+  "slug": "dso",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "c1f0551a5a547383e2e93de774b935add62b179e80d2d6e5fddf1c73905d9f66",
+  "sources": [
+    {
+      "id": "engel2018-dso",
+      "cacheFile": "docs/papers/.cache/engel2018-dso.txt",
+      "cacheHash": "fdca89f42b524aaf2db749747e6ef021d198c198dc1f74365be6e35af651f778"
+    },
+    {
+      "id": "engel2018-dso",
+      "cacheFile": "docs/papers/.cache/engel2018-dso.html",
+      "cacheHash": "29ede85cff42dd4eb3595d4fc0a90ad133f4776faa2eb0ee2ef2961bc68c0f4a"
+    },
+    {
+      "id": "engel2018-dso",
+      "cacheFile": "docs/papers/.cache/engel2018-dso.pdf",
+      "cacheHash": "cd85260a38b0b5d0e82c85c37c3540c498a953e39a501d9af5192a35b8284223"
+    },
+    {
+      "id": "engel2014-lsd-slam",
+      "cacheFile": "docs/papers/.cache/engel2014-lsd-slam.txt",
+      "cacheHash": "ce418dfedd8f8a99ad7c6b5183932342b41589df14fba0f385f77bca91129d47"
+    },
+    {
+      "id": "engel2014-lsd-slam",
+      "cacheFile": "docs/papers/.cache/engel2014-lsd-slam.pdf",
+      "cacheHash": "9d39989b15d1847d51432e90ba02cf5c7ae2b04da478214cf3fa050d2c39c64a"
+    },
+    {
+      "id": "murartal2015-orb-slam",
+      "cacheFile": "docs/papers/.cache/murartal2015-orb-slam.txt",
+      "cacheHash": "9924ec726dfe6d3f4205ef698c00583718c160fe9047c902d5c229abb33b57e9"
+    },
+    {
+      "id": "murartal2015-orb-slam",
+      "cacheFile": "docs/papers/.cache/murartal2015-orb-slam.html",
+      "cacheHash": "7c918af075100ed7e07b3f19c7a17400ad05c6b5848ab49dd4bdb73c1bc271f4"
+    },
+    {
+      "id": "murartal2015-orb-slam",
+      "cacheFile": "docs/papers/.cache/murartal2015-orb-slam.pdf",
+      "cacheHash": "442bcef21b04c007628c452e21b3122296e76fee727b1fc766e7d2b666ec3634"
+    },
+    {
+      "id": "forster2014-svo",
+      "cacheFile": "docs/papers/.cache/forster2014-svo.txt",
+      "cacheHash": "3a49c9d2bb44f4cbec679f1944ad11f8b611b18e9754dbc6fccc734359be4a4d"
+    },
+    {
+      "id": "forster2014-svo",
+      "cacheFile": "docs/papers/.cache/forster2014-svo.pdf",
+      "cacheHash": "0f0b223d8dfbb11db1623144b748cd5156450e6baed023a54e31706dcafcdb41"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 75,
+    "derived": 3,
+    "mismatch": 8,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Monocular visual odometry that jointly minimises a photometric error over poses, intrinsics, affine brightness parameters and per-point inverse depths in a sliding window of keyframes",
+      "sourceQuote": "camera poses, affine brightness parameters, inverse",
+      "sourceLocator": "§2.3, p.6",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "locators refer to arXiv v2, 7 Oct 2016",
+      "sourceQuote": "arXiv:1607.02565v2 [cs.CV] 7 Oct 2016",
+      "sourceLocator": "title page",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "The method is direct (intensities enter the cost) and sparse (a few thousand independent points, no smoothness or geometry prior between them).",
+      "sourceQuote": "geometry parameters (keypoint positions) are conditionally",
+      "sourceLocator": "§1 Dense vs. Sparse, p.1-2",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "photometric equivalent of windowed sparse bundle adjustment",
+      "sourceQuote": "equivalent of windowed sparse bundle adjustment",
+      "sourceLocator": "§2, p.3",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "It is a pure visual odometry: it has no loop closure and no relocalisation.",
+      "sourceQuote": "Note that DSO is designed as a pure visual adometry",
+      "sourceLocator": "§4.1, p.12",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "A pinhole camera is assumed and radial distortion is removed in a preprocessing step; other invertible camera models are possible at higher cost.",
+      "sourceQuote": "radial distortion is removed in a",
+      "sourceLocator": "§2.1.1, p.4",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Poses act as world-to-camera transforms: the relative transform [R t;0 1] := T_j T_i^{-1} (Eq. 6)",
+      "sourceQuote": "\\mathbf{T}_{j}\\mathbf{T}_{i}^{-1}",
+      "sourceLocator": "Eq. 6; §2 Notation 'transforming a point from the world frame into the camera frame'",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "x_i ⊞ T_i := e^{\\hat x_i} · T_i, x_i in se(3) written as a vector in R^6 (Eq. 1)",
+      "sourceQuote": "e^{\\widehat{\\boldsymbol{x}_{i}}}\\cdot\\mathbf{T}_{i}",
+      "sourceLocator": "Eq. 1",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "I_i(x)=G(t_i V(x) B_i(x)) (Eq. 2)",
+      "sourceQuote": "I_{i}(\\mathbf{x})=G\\big(t_{i}V(\\mathbf{x})B_{i}(\\mathbf{x})\\big)",
+      "sourceLocator": "Eq. 2",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "I'_i(x):=t_i B_i(x)=G^{-1}(I_i(x))/V(x) (Eq. 3); every frame is corrected as the very first step; I_i then denotes the corrected image",
+      "sourceQuote": "I^{\\prime}_{i}(\\mathbf{x}):=t_{i}B_{i}(\\mathbf{x})=\\frac{G^{-1}(I_{i}(\\mathbf{x}))}{V(\\mathbf{x})}",
+      "sourceLocator": "Eq. 3, §2.1.2",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "V: Omega -> [0,1] the lens vignetting and G: R -> [0,255] the non-linear response function",
+      "sourceQuote": "G\\colon\\mathbb{R}\\to[0,255]",
+      "sourceLocator": "§2.1.2",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "When no photometric calibration is available, t_i=1 and the brightness-parameter prior weights lambda_a=lambda_b=0",
+      "sourceQuote": "If no photometric calibration is available, we set ti = 1 and",
+      "sourceLocator": "§2.2, p.5",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "The logarithmic parametrisation of e^{-a_i} prevents the factor from becoming negative and avoids numerical problems from multiplicative drift.",
+      "sourceQuote": "scalar factor e−ai is parametrized logarithmically. This both",
+      "sourceLocator": "§2.2, p.4",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "E_pj := sum_{p in N_p} w_p || (I_j[p']-b_j) - (t_j e^{a_j})/(t_i e^{a_i}) (I_i[p]-b_i) ||_gamma, with N_p the 8-pixel residual pattern (Fig. 4) and ||.||_gamma the Huber norm (Eq. 4)",
+      "sourceQuote": "\\frac{t_{j}e^{a_{j}}}{t_{i}e^{a_{i}}}\\bigl(I_{i}[\\mathbf{p}]\\!-\\!b_{i}\\bigr)\\right\\|_{\\gamma}",
+      "sourceLocator": "Eq. 4; §2.2 '8 pixels, arranged in a slightly spread pattern'",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "p' = Pi_c(R Pi_c^{-1}(p,d_p) + t) (Eq. 5)",
+      "sourceQuote": "\\mathbf{p}^{\\prime}=\\Pi_{\\mathbf{c}}\\big(\\mathbf{R}~\\Pi_{\\mathbf{c}}^{-1}(\\mathbf{p},d_{\\mathbf{p}})+\\mathbf{t}\\big)",
+      "sourceLocator": "Eq. 5",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "w_p := c^2/(c^2 + ||grad I_i(p)||_2^2), which down-weights pixels with high gradient (Eq. 7)",
+      "sourceQuote": ":=\\frac{c^{2}}{c^{2}+\\|\\nabla I_{i}(\\mathbf{p})\\|_{2}^{2}}",
+      "sourceLocator": "Eq. 7; 'which down-weights pixels with high gradient'",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "E_photo := sum_{i in F} sum_{p in P_i} sum_{j in obs(p)} E_pj (Eq. 8)",
+      "sourceQuote": "E_{\\text{photo}}:=\\sum_{i\\in\\mathcal{F}}\\sum_{\\mathbf{p}\\in\\mathcal{P}_{i}}\\sum_{j\\in\\text{obs}(\\mathbf{p})}E_{\\mathbf{p}j}",
+      "sourceLocator": "Eq. 8",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "When exposure times are known, a prior E_prior := sum_{i in F}(lambda_a a_i^2 + lambda_b b_i^2) is added (Eq. 9)",
+      "sourceQuote": "E_{\\text{prior}}:=\\sum_{i\\in\\mathcal{F}}\\left(\\lambda_{a}a_{i}^{2}+\\lambda_{b}b_{i}^{2}\\right)",
+      "sourceLocator": "Eq. 9; 'If exposure times are known, we further add a prior'",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "A residual depends on two frames, the host and the target. This adds off-diagonal entries to the pose-pose block of the Hessian but does not affect the sparsity pattern after the Schur complement is applied.",
+      "sourceQuote": "of the Hessian, it does not affect the sparsity pattern after",
+      "sourceLocator": "§2.2, p.5",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "The model allows some observations (pixel values) to be used several times and others not at all; the authors argue the effect is negligible.",
+      "sourceQuote": "multiple times, while others are not used at all",
+      "sourceLocator": "§2.2 Consistency, p.6",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "H=J^T W J, b=-J^T W r (Eq. 10), W diagonal weight matrix",
+      "sourceQuote": "\\mathbf{H}=\\mathbf{J}^{T}\\mathbf{W}\\mathbf{J}",
+      "sourceLocator": "Eq. 10",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "r_k = r_k(x ⊞ zeta_0) = (I_j[p'(T_i,T_j,d,c)]-b_j) - (t_j e^{a_j})/(t_i e^{a_i})(I_i[p]-b_i) (Eq. 11)",
+      "sourceQuote": "I_{j}[\\mathbf{p}^{\\prime}(\\mathbf{T}_{i},\\mathbf{T}_{j},d,\\mathbf{c})]",
+      "sourceLocator": "Eq. 11",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "J_k = d r_k((delta+x) ⊞ zeta_0)/d delta (Eq. 12)",
+      "sourceQuote": "\\mathbf{J}_{k}=\\frac{\\partial r_{k}((\\boldsymbol{\\delta}+\\boldsymbol{x}){\\,\\scriptscriptstyle\\boxplus\\,}\\boldsymbol{\\zeta}_{0})}{\\partial\\boldsymbol{\\delta}}",
+      "sourceLocator": "Eq. 12",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "J_k = [J_I J_geo, J_photo], J_I = dI_j/dp', J_geo = dp'/d delta_geo, J_photo = d r_k/d delta_photo; delta_geo=(T_i,T_j,d,c), delta_photo=(a_i,a_j,b_i,b_j) (Eq. 13)",
+      "sourceQuote": "\\underbrace{\\frac{\\partial I_{j}}{\\partial\\mathbf{p}^{\\prime}}}_{\\mathbf{J}_{I}}",
+      "sourceLocator": "Eq. 13; text 'delta_photo denotes the photometric parameters (ai, aj, bi, bj)'",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "delta = H^{-1} b, x_new <- delta + x (Eq. 14)",
+      "sourceQuote": "\\boldsymbol{x}^{\\text{new}}\\leftarrow\\boldsymbol{\\delta}+\\boldsymbol{x}",
+      "sourceLocator": "Eq. 14",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "J_photo and J_geo are evaluated at x=0 (First Estimate Jacobians), J_I at the current x; keeps linearisation consistent; non-linear null-spaces (absolute pose and scale) would otherwise be corrupted",
+      "sourceQuote": "in our formulation absolute pose and scale",
+      "sourceLocator": "§2.3, p.6",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "J_geo is the same for all residuals of one point and is evaluated only at the centre pixel",
+      "sourceQuote": "belonging to the same point, and evaluated only for the",
+      "sourceLocator": "§2.3, p.6",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Image derivatives are centred differences at integer positions, bilinearly interpolated.",
+      "sourceQuote": "We use centred differences to",
+      "sourceLocator": "§2.3, p.6",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "With First Estimate Jacobians the multiplicative and the additive update give the same Jacobian, so x_new <- log(delta ⊞ e^x) is equally valid.",
+      "sourceQuote": "\\boldsymbol{x}^{\\text{new}}\\leftarrow\\log(\\boldsymbol{\\delta}{\\,\\scriptscriptstyle\\boxplus\\,}e^{\\boldsymbol{x}})",
+      "sourceLocator": "§2.3 after Eq. 14",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "After each update, zeta_0 <- x ⊞ zeta_0 and x <- 0 for all variables not in the marginalisation term (in practice all depths and the newest keyframe pose); variables in the marginalisation term keep a fixed tangent space",
+      "sourceQuote": "all depth values, as well as the pose of the newest keyframe.",
+      "sourceLocator": "§2.3, p.6; Fig. 6 caption",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "No Levenberg-Marquardt damping is used, justified by the optimisation never starting far from the minimum.",
+      "sourceQuote": "a Levenberg-Marquad dampening (which",
+      "sourceLocator": "§2.3, p.7",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Each new keyframe triggers up to 6 Gauss-Newton iterations, with an early break when delta is small.",
+      "sourceQuote": "Each time a new keyframe is added, we perform up to 6",
+      "sourceLocator": "§2.3, p.6",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Each point contributes |N_p|=8 residuals.",
+      "sourceQuote": "each point contributes |Np | = 8 residuals",
+      "sourceLocator": "§2.3, p.6",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Linearisation of I is valid only within a 1-2 pixel radius ... the energy is highly non-convex.",
+      "sourceQuote": "is only valid in a 1-2 pixel radius",
+      "sourceLocator": "§3, p.7",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Old keyframes and points that leave the field of view are removed by marginalisation, in a manner inspired by Leutenegger et al.",
+      "sourceQuote": "view of the camera are marginalized, in a manner inspired",
+      "sourceLocator": "§1.2 (ref. [17] = Leutenegger et al.)",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "E'(x ⊞ zeta_0) ≈ 2(x-x_0)^T b + (x-x_0)^T H (x-x_0) + c = 2x^T(b-Hx_0) + x^T H x + (c + x_0^T H x_0 - x_0^T b); b' := b-Hx_0, c' := c + x_0^T H x_0 - x_0^T b (Eq. 15)",
+      "sourceQuote": "(c\\!+\\!\\boldsymbol{x}_{0}^{T}\\mathbf{H}\\boldsymbol{x}_{0}\\!-\\!\\boldsymbol{x}_{0}^{T}\\mathbf{b})",
+      "sourceLocator": "Eq. 15",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Block system [H_aa H_ab; H_ba H_bb][x_a; x_b] = [b'_a; b'_b], beta to marginalise, alpha to keep (Eq. 16)",
+      "sourceQuote": "where β denotes the block of variables we would like",
+      "sourceLocator": "Eq. 16 and following text",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "hat H_aa = H_aa - H_ab H_bb^{-1} H_ba, hat b'_a = b'_a - H_ab H_bb^{-1} b'_b (Eqs. 17-18)",
+      "sourceQuote": "=\\mathbf{b}^{\\prime}_{\\alpha}-\\mathbf{H}_{\\alpha\\beta}\\mathbf{H}_{\\beta\\beta}^{-1}\\mathbf{b}^{\\prime}_{\\beta}",
+      "sourceLocator": "Eqs. 17-18",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "E'(x_a ⊞ (zeta_0)_a) = 2 x_a^T hat b'_a + x_a^T hat H_aa x_a, a quadratic function added to E_photo in later optimisations (Eq. 19)",
+      "sourceQuote": "This is a quadratic function on x and can be trivially added",
+      "sourceLocator": "Eq. 19, p.7",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "When frame i is marginalised, all points in P_i and all points not observed in the last two keyframes are marginalised first; the remaining observations of still-active points in frame i are dropped.",
+      "sourceQuote": "in the last two keyframes. Remaining observations of active",
+      "sourceLocator": "§2.3 Marginalization, p.7",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Because the geometry-geometry block (one inverse depth per point) is diagonal, the Schur complement over the points is cheap.",
+      "sourceQuote": "structure of sparse bundle adjustment: since the geometry-",
+      "sourceLocator": "Fig. 2 caption",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "The window holds up to N_f=7 active keyframes and about N_p=2000 active points.",
+      "sourceQuote": "keyframes (we use Nf = 7)",
+      "sourceLocator": "§3.1, p.7; §3.2 '(we use Np = 2000)'",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Candidate points are selected on the raw images, before photometric correction.",
+      "sourceQuote": "for for candidate point selection, we use the raw images",
+      "sourceLocator": "§3.2 Step 1, p.9",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Track the new frame against the latest keyframe by two-frame direct image alignment on a multi-scale image pyramid, initialised with a constant-motion model. The depth map used is built by projecting all active points into the keyframe and slightly dilating them.",
+      "sourceQuote": "is created, all active points are projected into it and slightly",
+      "sourceLocator": "§3.1 Step 1, p.7-8",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "If the final RMSE is more than twice that of the previous frame, try up to 27 small rotations on the coarsest pyramid level (about 0.5 ms per try).",
+      "sourceQuote": "to 27 different small rotations in different directions. This",
+      "sourceLocator": "§3.1 Step 1, p.8",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "a keyframe is taken if w_f f + w_{f_t} f_t + w_a a > T_kf",
+      "sourceQuote": "w_{f}f+w_{f_{t}}f_{t}+w_{a}a",
+      "sourceLocator": "§3.1 Step 2",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "the resulting depth and variance only initialise a point once it is activated",
+      "sourceQuote": "Note that the computed depth only serves as",
+      "sourceLocator": "§3.2 Step 2, p.9",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Activate candidates so that they maximise the distance to the points already projected into the keyframe, then run the windowed Gauss-Newton optimisation (up to 6 iterations).",
+      "sourceQuote": "this keyframe – maximize the distance to any existing point",
+      "sourceLocator": "§3.2 Step 3, p.9",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Marginalise: drop a keyframe with fewer than 5% of its points visible in the newest keyframe; if more than N_f keyframes remain active, remove the one maximising the score of Eq. 20. The two newest keyframes are always kept.",
+      "sourceQuote": "Frames with less than 5% of their points visible in I1",
+      "sourceLocator": "§3.1 Step 3, p.8",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "f := ((1/n) sum ||p-p'||^2)^{1/2} mean-square optical flow; f_t the same with p_t computed with R=I_{3x3}; a := |log(e^{a_j-a_i} t_j t_i^{-1})|",
+      "sourceQuote": "a:=|\\log(e^{a_{j}-a_{i}}t_{j}t_{i}^{-1})|",
+      "sourceLocator": "§3.1 Step 2 items 1-3",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "With T_kf=1 about 8 keyframes per second result; the system initially takes around 5-10 keyframes per second and sparsifies them afterwards through marginalisation.",
+      "sourceQuote": "sults in 8 keyframes per second",
+      "sourceLocator": "§4.2 Number of Keyframes, p.14; §3.1 Step 2 '(around 5-10 keyframes per second)'",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "s(I_i) = sqrt(d(i,1)) sum_{j in [3,n]\\{i}} (d(i,j)+epsilon)^{-1}, d Euclidean distance between keyframes, epsilon small constant (Eq. 20)",
+      "sourceQuote": "s(I_{i})=\\sqrt{d(i,1)}\\sum_{j\\in[3,n]\\backslash\\{i\\}}(d(i,j)+\\epsilon)^{-1}",
+      "sourceLocator": "Eq. 20",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "32x32 blocks, threshold = median absolute gradient + g_th, g_th=7 (g_th=3 for ICL-NUIM)",
+      "sourceQuote": "the image into 32 × 32 blocks. For each block, we then",
+      "sourceLocator": "§3.2 Step 1, p.9; §4 'For this dataset we set gth = 3 for DSO'",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Second and third passes use block sizes 2d and 4d and a decreased threshold.",
+      "sourceQuote": "with decreased gradient threshold and block-size 2d and 4d,",
+      "sourceLocator": "§3.2 Step 1, p.9",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Restricting candidates to FAST corners significantly reduces accuracy and robustness (Fig. 17 caption).",
+      "sourceQuote": "FAST corners, at different thresholds. Using only FAST corners",
+      "sourceLocator": "Fig. 17 caption",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "A candidate is removed when the minimum of the epipolar search is not sufficiently distinct, and a point is removed when its photometric error of Eq. 4 exceeds a threshold that adapts to the median residual of the frame.",
+      "sourceQuote": "to the median residual in the respective frame. For “bad”",
+      "sourceLocator": "§3.2 Outlier and Occlusion Detection, p.9-10",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "TUM monoVO (50 sequences, 105 minutes, 190'000 frames), EuRoC MAV (11 sequences, 19 minutes) and ICL-NUIM (8 sequences, 4.5 minutes)",
+      "sourceQuote": "photometrically calibrated sequences, comprising 105 min-",
+      "sourceLocator": "§4 datasets (1)-(3), p.10; Fig. 11 caption '(190’000 frames)'",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "with 500, 220 and 80 runs, the 220 for EuRoC MAV, forwards and backwards",
+      "sourceQuote": "dataset, 220 runs for the EuRoC MAV dataset, and 80 runs",
+      "sourceLocator": "§4 Methodology, p.10",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "No photometric calibration is applied on EuRoC MAV and ICL-NUIM.",
+      "sourceQuote": "available, hence we omit photometric image correction and",
+      "sourceLocator": "§4 datasets (2)-(3)",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "the video is played to ORB-SLAM at 20% speed, and DSO is run sequentialised and single-threaded, about 4x slower than real time, with the same parameters as in the real-time runs; hard real-time results (Intel i7-4910MQ) are shown separately as dashed lines",
+      "sourceQuote": "the video at 20% speed, whereas DSO is run in a sequen-",
+      "sourceLocator": "§4 Methodology p.10; §4.1 'Intel i7-4910MQ CPU (dashed lines)'",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "ORB-SLAM is a full SLAM system with loop closure and relocalisation, whereas DSO is a pure odometry; the keyframe policy (many keyframes, then early marginalisation) is stated to be similar to ORB-SLAM.",
+      "sourceQuote": "Step 2: Keyframe Creation. Similar to ORB-SLAM,",
+      "sourceLocator": "§3.1 Step 2; §4.1 'ORB-SLAM constitutes a full SLAM system'",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "The candidate-point tracking of §3.2 is stated to be inspired by LSD-SLAM",
+      "sourceQuote": "This tracking strategy is inspired by",
+      "sourceLocator": "§3.2 Step 2, p.9",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "the paper contrasts its sparse, prior-free formulation with dense and semi-dense methods that add a geometry prior",
+      "sourceQuote": "lies in the addition of a geometry prior",
+      "sourceLocator": "§1 Dense vs. Sparse",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "with reduced settings (N_p=800 points, N_f=6 keyframes, 424x320 images, at most 4 Gauss-Newton iterations after a keyframe is created) the system runs at 5x real-time speed (§4.1)",
+      "sourceQuote": "(Np =800 points, Nf =6 active frames, 424×320 image res-",
+      "sourceLocator": "§4.1, p.12",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "The benefit of more points flattens after N_p=500, active keyframes have little influence beyond N_f=7, and increasing N_f increases the runtime quadratically.",
+      "sourceQuote": "of active frames has little influence after Nf = 7, while",
+      "sourceLocator": "§4.2 Amount of Data, p.13",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Fewer than 4 keyframes per second reduces robustness (strong occlusions and dis-occlusions, such as walking through doors); more than 15 per second decreases accuracy because keyframes are marginalised earlier at less accurate linearisation points (Fig. 18).",
+      "sourceQuote": "ing too few keyframes (less than 4 per second) reduces the",
+      "sourceLocator": "§4.2 Number of Keyframes, p.14",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Marginalising the oldest keyframe instead of using the distance score performs significantly worse.",
+      "sourceQuote": "tancescore) as in [17]: this performs significantly worse.",
+      "sourceLocator": "§4.2 Amount of Data, p.13",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Rolling-shutter distortion of a standard rolling-shutter camera easily surpasses delta_g=3, and for delta_g>1.5 there likely exists no state for which all residuals lie within the linearisation radius of I, so optimisation fails. This can be alleviated by a coarser pyramid level; the direct model is more susceptible to inaccurate intrinsic calibration",
+      "sourceQuote": "by a standard rolling shutter camera easily surpasses δg = 3.",
+      "sourceLocator": "Fig. 20 caption; §4.3 Geometric Noise, p.15",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "the paper names integrating the rolling shutter into the model as a remedy",
+      "sourceQuote": "grating the rolling shutter into the model, as done, e.g., in",
+      "sourceLocator": "§4.3, p.15",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "the paper recommends direct methods for data captured with dedicated machine-vision cameras",
+      "sourceQuote": "data captured with dedicated cameras for machine-vision,",
+      "sourceLocator": "§4.3 summary, p.15",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Initial alignment can fail on fast or shaky motion (hence the rotation recovery above, only rarely invoked) and, in the real-time parallelised mode where frames are tracked against the second-latest keyframe, during strong exposure changes.",
+      "sourceQuote": "ticular during strong exposure changes – this causes initial",
+      "sourceLocator": "§4.1, p.12; §3.1 Step 1",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "brightness constancy (no photometric model) performs worst; known exposure times have little effect on accuracy once vignetting and response are handled",
+      "sourceQuote": "Figure 15 shows the result. While known exposure times",
+      "sourceLocator": "§4.2 Photometric Calibration, p.13",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "using all points instead of only corners gives a real gain, and more data does not increase tracking accuracy",
+      "sourceQuote": "using all points instead of only corners does provide a real",
+      "sourceLocator": "§5 Conclusion, p.16",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "radial distortion is removed beforehand, which costs field of view on wide-angle cameras; stereo eases initial depth, an IMU can significantly robustify initialisation and would likely make the rotation recovery unnecessary",
+      "sourceQuote": "integrating an IMU would likely render this unnecessary.",
+      "sourceLocator": "§2.1.1; §3; §3.1 Step 1",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "The energy can be combined with other optimisation frameworks such as double-windowed bundle adjustment or incremental smoothing and mapping (§5).",
+      "sourceQuote": "windowed) bundle adjustment [25] or incremental smooth-",
+      "sourceLocator": "§5, p.16",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c003",
+      "claim": "The paper gives no values for c (Eq. 7), the Huber threshold gamma, or the keyframe weights w_f, w_ft, w_a. (also body: 'The paper states no numeric value for the constant c of Eq. 7 and none for the Huber threshold gamma')",
+      "sourceQuote": "provide a relative weighting of these three indicators",
+      "sourceLocator": "§3.1 Step 2",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true,
+      "note": "Full-text search of the .txt/.html (17-page arXiv v2) finds Eq. 7's c, the Huber norm ||.||_gamma and w_f, w_ft, w_a only symbolically; no numeric value is given anywhere. Absence claim confirmed."
+    },
+    {
+      "id": "c062",
+      "claim": "schur_marginalise_points: Eqs. 17-18 with diagonal H_bb, updating h_aa and b_a in place",
+      "sourceQuote": "=\\mathbf{H}_{\\alpha\\alpha}-\\mathbf{H}_{\\alpha\\beta}\\mathbf{H}_{\\beta\\beta}^{-1}\\mathbf{H}_{\\beta\\alpha}",
+      "sourceLocator": "Eqs. 17-18",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true,
+      "note": "Compiled with rustc (no warnings) and run on a random BA-like system (5 alpha vars, 9 point depths, H=J^T J with each residual touching all alpha vars and one depth, so H_bb is exactly diagonal). x_alpha from the reduced system equals x_alpha from solving the full system to 4e-17; hat H_aa times (H^{-1})_aa = I to 2e-16. The snippet implements Eqs. 17-18 correctly (H_ba = H_ab^T, h_ab not mutated, loop order irrelevant because each k contributes independently)."
+    },
+    {
+      "id": "c063",
+      "claim": "residual() implements Eq. 11 and gradient_weight() implements Eq. 7",
+      "sourceQuote": "\\frac{t_{j}e^{a_{j}}}{t_{i}e^{a_{i}}}\\bigl(I_{i}[\\mathbf{p}]\\!-\\!b_{i}\\bigr)",
+      "sourceLocator": "Eqs. 7, 11",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true,
+      "note": "Compiled and run: residual equals (I_j-b_j)-(t_j e^{a_j})/(t_i e^{a_i})(I_i-b_i) exactly (Rust precedence evaluates the factor before multiplying by (I_i-b_i)); returns 0 when I_j obeys the affine brightness model. gradient_weight(10,0,0)=1 and gradient_weight(10,6,8)=0.5, matching c^2/(c^2+|grad|^2)."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c015",
+      "claim": "With lambda_a=0 the estimator for a multiplicative factor is biased when both variables are noisy, which can make a drift, and a bias may also arise when the scene has only few, weak intensity variations.",
+      "location": "Photometric camera model, last sentence",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "generally has little effect on the estimated poses, it may",
+      "sourceLocator": "§2.2, p.5",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true,
+      "note": "Page makes the estimator bias conditional on lambda_a=0 and drops the paper's qualifier. Source: the ML estimator for a multiplicative factor is biased if both x_i and y_i are noisy, 'causing a to drift in the unconstrained case lambda_a = 0. While this generally has little effect on the estimated poses, it may introduce a bias if the scene contains only few, weak intensity variations.'",
+      "proposedFix": "Replace 'With $\\lambda_a=0$ the estimator for a multiplicative factor is biased when both variables are noisy, which can make $a$ drift, and a bias may also arise when the scene has only few, weak intensity variations.' -> 'The maximum-likelihood estimator of a multiplicative factor is biased when both variables are noisy, which makes $a$ drift in the unconstrained case $\\lambda_a=0$; this generally has little effect on the estimated poses, but may introduce a bias when the scene has only few, weak intensity variations.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/dso.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c019",
+      "claim": "Because the pattern has |N_p|>1 pixels and no regulariser is used, the single inverse-depth unknown of a point is constrained by its pattern alone (Fig. 4 caption).",
+      "location": "Photometric error and energy, after Gradient weight",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "in order for all model parameters to be well-constrained when op-",
+      "sourceLocator": "Fig. 4 caption",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true,
+      "note": "Page inverts the caption's logic and drops its condition. Source: 'since we have 1 unknown per point (its inverse depth), and do not use a regularizer, we require |Np| > 1 in order for all model parameters to be well-constrained when optimizing over only two frames.' The requirement is on the pattern size, for all parameters, in the two-frame case.",
+      "proposedFix": "Replace 'Because the pattern has $|\\mathcal{N}_p|>1$ pixels and no regulariser is used, the single inverse-depth unknown of a point is constrained by its pattern alone (Fig. 4 caption).' -> 'Because each point has a single unknown (its inverse depth) and no regulariser is used, the pattern must have $|\\mathcal{N}_p|>1$ pixels for all model parameters to be well-constrained when optimising over only two frames (Fig. 4 caption).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/dso.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c044",
+      "claim": "Residual terms that would change the sparsity pattern of H are dropped as well (about half of all residuals in practice, §3.1 Step 3).",
+      "location": "Marginalisation, Order of marginalisation",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "any residual terms that would affect the sparsity pattern of",
+      "sourceLocator": "§2.3 Marginalization p.7; §3.1 Step 3 p.8",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true,
+      "note": "Page presents the sparsity-preserving drop as a second, additional set ('as well'). In the source these are the same residuals: 'Similar to [17], we drop any residual terms that would affect the sparsity pattern of H: When marginalizing frame i, ... Remaining observations of active points in frame i are dropped from the system.' §3.1 Step 3: 'To preserve the sparsity structure of the Hessian, all observations of still existing points in the frame are dropped ... (in practice about half of all residuals are dropped for this reason)'.",
+      "proposedFix": "Replace 'the remaining observations of still-active points in frame $i$ are dropped. Residual terms that would change the sparsity pattern of $H$ are dropped as well (about half of all residuals in practice, §3.1 Step 3).' -> 'the remaining observations of still-active points in frame $i$ are dropped, since they would change the sparsity pattern of $H$ (about half of all residuals in practice, §3.1 Step 3).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/dso.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c051",
+      "claim": "3. For a new keyframe, select candidate points, and track existing candidates by a discrete search along the epipolar line that minimises the photometric error of Eq. 4",
+      "location": "DSO per input frame, step 3",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "tracked in subsequent frames using a discrete search along",
+      "sourceLocator": "§3.2 Step 2, p.9",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true,
+      "note": "Page ties candidate tracking to keyframe creation. Source: candidates 'are tracked individually in subsequent frames' (§3.2) and 'Point candidates are tracked in subsequent frames using a discrete search along the epipolar line'; nothing restricts tracking to keyframes. Selection (Step 1) is per new keyframe.",
+      "proposedFix": "Replace '3. For a new keyframe, select candidate points, and track existing candidates by a discrete search along the epipolar line that minimises the photometric error of Eq. 4;' -> '3. Track existing candidates in each subsequent frame by a discrete search along the epipolar line that minimises the photometric error of Eq. 4, and, for a new keyframe, select new candidate points;'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/dso.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c068",
+      "claim": "Loop closure and relocalisation were disabled for ORB-SLAM.",
+      "location": "Remarks, evaluation protocol",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "cluding local and global BA) remains unchanged, still al-",
+      "sourceLocator": "§4 Evaluated Methods, p.11",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true,
+      "note": "Incomplete in a way that matters for the EuRoC result. Source: 'we disable explicit loop-closure detection and re-localization for ORB-SLAM. Note that everything else (including local and global BA) remains unchanged, still allowing ORB-SLAM to detect incremental loop-closures that can be found via the co-visibility representation alone.'",
+      "proposedFix": "Replace 'Loop closure and relocalisation were disabled for ORB-SLAM.' -> 'Explicit loop-closure detection and relocalisation were disabled for ORB-SLAM; local and global BA were kept, so ORB-SLAM could still close incremental loops found through its co-visibility graph.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/dso.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c069",
+      "claim": "the direct sparse approach clearly outperforms ORB-SLAM on TUM monoVO and ICL-NUIM in accuracy and robustness, while ORB-SLAM is better in accuracy on EuRoC MAV. The paper attributes this partly to the missing photometric calibration there and to the visual-odometry formulation, which permanently marginalises points and frames that leave the field of view, on sequences with many small loops.",
+      "location": "Remarks, evaluation protocol",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "curacy (but lower robustness). This is due to two major",
+      "sourceLocator": "§4.1, p.11-12",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true,
+      "note": "TUM/ICL part matches. EuRoC: source says ORB-SLAM 'achieves a better accuracy (but lower robustness)'; the page drops the lower robustness. The source gives 'two major reasons' (not 'partly'), and the second is that the many small loops/back-tracking let 'ORB-SLAM's local mapping component ... implicitly close many small and some large loops', whereas DSO permanently marginalises; the page omits the ORB-SLAM half. The source validates this with t_max=10s: 'ORB-SLAM performs similar to DSO in terms of accuracy, but is less robust.'",
+      "proposedFix": "Replace 'while ORB-SLAM is better in accuracy on EuRoC MAV. The paper attributes this partly to the missing photometric calibration there and to the visual-odometry formulation, which permanently marginalises points and frames that leave the field of view, on sequences with many small loops.' -> 'while on EuRoC MAV ORB-SLAM is more accurate but less robust. The paper gives two reasons: no photometric calibration is available there, and the sequences contain many small loops and back-tracking segments that ORB-SLAM's local mapping implicitly closes, whereas the visual-odometry formulation permanently marginalises points and frames that leave the field of view; with ORB-SLAM restricted to keypoints seen within the last 10 s, it performs similar to DSO in accuracy but is less robust.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/dso.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c071",
+      "claim": "LSD-SLAM and SVO consistently failed on most sequences of these benchmarks because they assume brightness constancy, ignoring exposure changes",
+      "location": "Remarks, other direct methods",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "fail on most of the sequences. A major reason for this is",
+      "sourceLocator": "§4 Evaluated Methods, p.11",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true,
+      "note": "Page states brightness constancy as the cause; source names it 'A major reason': 'A major reason for this is that they assume brightness constancy (ignoring exposure changes), while both real-world datasets used contain heavy exposure variations.'",
+      "proposedFix": "Replace 'consistently failed on most sequences of these benchmarks because they assume brightness constancy, ignoring exposure changes;' -> 'consistently failed on most sequences of these benchmarks; the paper names as a major reason that they assume brightness constancy (ignoring exposure changes) while both real-world datasets contain heavy exposure variations;'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/dso.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c080",
+      "claim": "In the geometric-versus-photometric noise study (§4.3) the indirect model is much more robust to geometric noise and the direct model to photometric noise",
+      "location": "Remarks, failure regime",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "can observe that DSO is slightly more robust to photo-",
+      "sourceLocator": "§4.3 Photometric Noise, p.15; Fig. 21",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true,
+      "note": "The elliptical construction carries 'much more robust' over to the direct model. Source: indirect 'significantly more robust to geometric noise'; for photometric noise only 'DSO is slightly more robust to photometric noise than ORB-SLAM'.",
+      "proposedFix": "Replace 'the indirect model is much more robust to geometric noise and the direct model to photometric noise;' -> 'the indirect model is much more robust to geometric noise, while the direct model is only slightly more robust to photometric noise (Fig. 21);'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/dso.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c085",
+      "claim": "the energy is strongly non-convex, which is likely to restrict the model to video processing rather than unordered image sets",
+      "location": "Remarks, ablations",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "engel2018-dso",
+      "quoteVerified": null,
+      "note": "Source (§5): 'The main challenge here is the greatly increased degree of non-convexity compared to the indirect model ... this is likely to restrict the use of our model to video processing.' The contrast 'rather than unordered image sets' is the page's addition; the source also places this in §5 (integration with other optimisation frameworks), not in the §4.2 ablations.",
+      "proposedFix": "Replace 'which is likely to restrict the model to video processing rather than unordered image sets.' -> 'which is likely to restrict the model to video processing (§5).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/dso.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "wave 9 first pass; fixes applied as dictated"
+}

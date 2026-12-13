@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "35d0fd2ebbf98e276c3e967b72ff93913b36a770b8b5ab818b376de90619b9bb",
+  "pageHash": "6e809424127af10c61f71367cab4aecb623f9814e62b85b37f0c98873b7ead64",
   "sources": [
     {
       "id": "teed2020-raft",
@@ -379,5 +379,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "Batch 10: first pass, two fix rounds, final check"
+  "runNote": "Batch 10: first pass, two fix rounds, final check; 2026-12-13 hash refreshed without re-verification: feeds_into droid-slam (high) added to the frontmatter as the DROID-SLAM page verifier advised; body unchanged"
 }

@@ -1,0 +1,905 @@
+{
+  "slug": "davison2007-monoslam",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "02c4ff4eb150c2c05cdb365360dfd1c698c2ca974aca365c4262b5221ec3efda",
+  "sources": [
+    {
+      "id": "davison2007-monoslam",
+      "cacheFile": "docs/papers/.cache/davison2007-monoslam.txt",
+      "cacheHash": "f5e86673372c78bd66b3930441c6f597e02dc4d3a91388ca370c9781383a4dee"
+    },
+    {
+      "id": "davison2007-monoslam",
+      "cacheFile": "docs/papers/.cache/davison2007-monoslam.pdf",
+      "cacheHash": "52ca797a45cef58c6512ea097056b1c8ad610d2bb25f34d59e74b541fcf81b96"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 87,
+    "derived": 5,
+    "mismatch": 4,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Real-time estimation of the 3D trajectory of a single freely moving, calibrated camera through a previously unknown, rigid, static scene, together with a sparse map of point landmarks",
+      "sourceQuote": "We present a real-time algorithm which can recover the 3D trajectory of a monocular camera, moving rapidly through a",
+      "sourceLocator": "Abstract, p. 1; rigid scene §3.1 p. 4",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "a monochrome image stream at 30 Hz (320 x 240 in the reported calibration; §3.2, §3.5)",
+      "sourceQuote": "performance (typically 30Hz) as a requirement.",
+      "sourceLocator": "§1 p. 1; 320 x 240 §3.5 p. 7 (rendered); monochrome §3.2 p. 5",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "a small known target (typically four features of known position and appearance) placed in front of the camera at start-up that fixes the world frame and the metric scale (§3.3)",
+      "sourceQuote": "several features (typically four) with known positions and",
+      "sourceLocator": "§3.3, p. 5",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Gaussian estimate (mean x-hat and covariance P) of the camera state (position, orientation quaternion, linear and angular velocity; 13 parameters) and of every mapped 3D point (§3.1, Eqs. 1-2)",
+      "sourceQuote": "(13 parameters):",
+      "sourceLocator": "§3.1, Eq. 2, p. 4",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "the sparse map as \"optimized toward enabling localization\" (§1)",
+      "sourceQuote": "landmarks optimized toward enabling localization.",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Targeted at room-sized, extended and looping motion in a restricted environment (§1, §1.1)",
+      "sourceQuote": "MonoSLAM indoors in room-sized domains. A long term",
+      "sourceLocator": "§1.1, p. 2",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "The standard \"single, full covariance\" EKF SLAM formulation is applied to a single camera (§3.1)",
+      "sourceQuote": "single, full covariance EKF approach to",
+      "sourceLocator": "§3.1, p. 4",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "off-diagonal blocks of P store the correlations ... what lets a loop closure pull many features into place at once (§3.1, §5.3)",
+      "sourceQuote": "number of features are seen to swing into better estimated",
+      "sourceLocator": "§5.3, p. 13; off-diagonal blocks §3.1 p. 4",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "constant velocity, constant angular velocity model whose unknown accelerations are zero-mean Gaussian impulses (Eqs. 3-5, §3.4)",
+      "sourceQuote": "average we expect undetermined accelerations occur with a",
+      "sourceLocator": "§3.4, p. 6",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "an elliptical 3-sigma gate around the prediction defines the only image region searched",
+      "sourceQuote": "deviations (gating, normally at",
+      "sourceLocator": "§3.5, p. 7 (rendered: 3σ)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "normalized cross-correlation on an 11 x 11 patch warped through the current pose estimate as if it lay on a plane (§3.2, §3.5)",
+      "sourceQuote": "ward normalized cross-correlation search for the template",
+      "sourceLocator": "§3.5 p. 6; 11 x 11 and planar approximation §3.2 p. 5",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "features with high S_i (high expected information) are measured first, capped at 10 or 12 searches per frame (§3.5)",
+      "sourceQuote": "feature searches per frame to the 10 or 12 most informative.",
+      "sourceLocator": "§3.5, p. 7",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "depth hypotheses spread uniformly along it (0.5 m to 5 m, 100 particles in Fig. 5)",
+      "sourceQuote": "particles are initially spread evenly along the range 0.5 m to 5.0 m; with",
+      "sourceLocator": "Fig. 5 caption, p. 8",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "converted to a Gaussian 3D point when sigma_depth / depth drops below 0.3 (§3.6)",
+      "sourceQuote": "estimate drops below a threshold (currently 0.3), the",
+      "sourceLocator": "§3.6, p. 8",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "adding features (Shi-Tomasi operator, random 80 x 60 search box) only where too few are visible and deleting those that fail more than 50 percent of attempts (§3.7)",
+      "sourceQuote": "our work, 50 percent) are failures. This criterion prunes",
+      "sourceLocator": "§3.7, p. 9",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Patch surface normals can additionally be estimated per feature in a separate two-parameter EKF using a homography-warp alignment step (§3.8, Eq. 12)",
+      "sourceQuote": "vector, but maintained in a separate two-parameter EKF for",
+      "sourceLocator": "§3.8, p. 10",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Eq. 1: x-hat stacked (x-hat_v, y-hat_1, y-hat_2, ...); P block matrix P_xx, P_xy1, ...",
+      "sourceQuote": "can be partitioned into submatrix elements as follows:",
+      "sourceLocator": "Eq. 1, p. 4 (rendered)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Eq. 2: x_v = (r^W, q^WR, v^W, omega^R)^T; 13 parameters",
+      "sourceQuote": "(13 parameters):",
+      "sourceLocator": "Eq. 2, p. 4 (rendered)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Eq. 4: f_v = (r^W + (v^W + V^W) Delta t; q^WR x q((omega^R + Omega^R) Delta t); v^W + V^W; omega^R + Omega^R), q(.) defined by angle-axis vector",
+      "sourceQuote": "nion trivially defined by the angle-axis rotation vector",
+      "sourceLocator": "Eq. 4, p. 6 (rendered)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Eq. 5: Q_v = (df_v/dn) P_n (df_v/dn)^T; df_v/dx_v needed; Jacobians not presented",
+      "sourceQuote": "find Qv via the Jacobian calculation:",
+      "sourceLocator": "Eq. 5, p. 6 (rendered)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Eq. 6: h_L^R = R^RW (y_i^W - r^W)",
+      "sourceQuote": "the position of a point feature relative to",
+      "sourceLocator": "Eq. 6, p. 6 (rendered)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Eq. 7: h_i = (u0 - f k_u h_Lx^R / h_Lz^R, v0 - f k_v h_Ly^R / h_Lz^R)^T",
+      "sourceQuote": "found using the standard pinhole model:",
+      "sourceLocator": "Eq. 7, p. 6 (rendered)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Eqs. 8-10: u_d - u0 = (u - u0)/sqrt(1 + 2 K1 r^2), same for v, r = sqrt((u-u0)^2 + (v-v0)^2); chosen because to a good approximation it is invertible [44]",
+      "sourceQuote": "model was chosen because, to a good approximation, it is",
+      "sourceLocator": "Eqs. 8-10, §3.5, p. 7 (rendered)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Eq. 11: S_i four-term sandwich with P_xx, P_xyi, P_yix, P_yiyi plus R; R diagonal, magnitude set by image resolution",
+      "sourceQuote": "be diagonal with magnitude determined by image resolution.",
+      "sourceLocator": "Eq. 11, p. 7 (rendered)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "y_pi = (r_i^W, h-hat_i^W)^T; y_lambda,i = r_i^W + lambda h-hat_i^W",
+      "sourceQuote": "where ri is the position of its one end and",
+      "sourceLocator": "§3.6, p. 7 (y_pi), p. 8 (y_lambda,i)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Eq. 12: H = C R [n^T x_p I - t n^T] C^-1; C calibration matrix, R,t camera motion, n normal, x_p patch-centre projection",
+      "sourceQuote": "projection in our images with radial distortion, R and t",
+      "sourceLocator": "Eq. 12, §3.8, p. 10 (rendered)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "C1: \"achieving real time but drift-free performance inaccessible\" (Abstract)",
+      "sourceQuote": "achieving real time but drift-free performance inaccessible",
+      "sourceLocator": "Abstract, p. 1",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "C1: §1.1 \"Our key contribution is to show that it is indeed possible to\"",
+      "sourceQuote": "Our key contribution is to show that it is indeed possible to",
+      "sourceLocator": "§1.1, p. 2",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "C2: \"an active, guided approach to\" feature mapping and measurement",
+      "sourceQuote": "for real-time operation by using an active, guided approach to",
+      "sourceLocator": "§1.1, p. 2",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "C3: general motion model for smooth camera movement capturing the dynamical prior information inherent in a continuous video stream",
+      "sourceQuote": "for smooth 3D camera movement to capture the dynamical",
+      "sourceLocator": "§1.1, p. 2",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "C4: top-down solution to monocular feature initialization and feature orientation estimation",
+      "sourceQuote": "solutions for monocular feature initialization and feature orientation",
+      "sourceLocator": "Abstract, p. 1; §1.1 p. 2",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "C5: Runs at 30 Hz on standard PC and camera hardware (Abstract; §6.2, 19 ms of the 33 ms frame budget)",
+      "sourceQuote": "which runs at 30 Hz with standard PC and camera",
+      "sourceLocator": "Abstract p. 1; timing table §6.2 p. 14",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "C6: §4 \"Our approach here is the first which can\" achieve \"convincing real time and drift-free AR\"",
+      "sourceQuote": "Our approach here is the first which can",
+      "sourceLocator": "§4, p. 10",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "A1: Rigid, static scene; each landmark a stationary, well-localized 3D point (§3.1); moving structures handled only by deletion (§3.7)",
+      "sourceQuote": "landmark is a stationary world feature. Specifically, in this",
+      "sourceLocator": "§3.1 p. 4; §3.7 p. 9",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "A2: Calibrated camera with a known radial distortion model (Eqs. 7-10, §3.5)",
+      "sourceQuote": "where fku , fkv , u0 , and v0 are the standard camera",
+      "sourceLocator": "§3.5, p. 7",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "A3: known target with zero uncertainty; initial pose known to a few degrees and centimeters (§3.3)",
+      "sourceQuote": "positions placed into the map at system start-up with zero",
+      "sourceLocator": "§3.3, p. 6",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "A3: For HRP-2 a mixture of natural and artificial features at measured positions on a far wall replaced the target (§5.1)",
+      "sourceQuote": "placed features in measured positions mostly on this",
+      "sourceLocator": "§5.1, p. 12",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "A4: the algorithm cannot cope with very sudden, jerky movement (§4)",
+      "sourceQuote": "algorithm cannot cope with very sudden, jerky movement).",
+      "sourceLocator": "§4, p. 11",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "A5: a great deal better than assuming the patch appearance does not change at all",
+      "sourceQuote": "good in many cases and bad in others, but a great deal better",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "A6: distribution over all map parameters is a single multivariate Gaussian (§3.1)",
+      "sourceQuote": "Gaussian distribution in a space of dimension equal to the",
+      "sourceLocator": "§3.1, p. 4",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "A7: during initialization measurements inform only depth, good approximation because depth uncertainty much larger than direction uncertainty (§3.6)",
+      "sourceQuote": "of uncertainty in depth is very large compared with the",
+      "sourceLocator": "§3.6, p. 8",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "A8: saved patches never updated because updated templates drift (§3.2)",
+      "sourceQuote": "are updated over time will tend to drift gradually from their",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "A9: monochrome, wide-angle (fov near 100 degrees; about 90 for HRP-2), shutter/gain set to suppress motion blur",
+      "sourceQuote": "cameras with fields of view of nearly 100 degrees since",
+      "sourceLocator": "§3.5 p. 7; §5.1 p. 12 (90 degrees); §4 p. 11 (shutter/gain)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "O(N^2) memory and compute; real-time bounded to around 100 features at 30 Hz (§3.1)",
+      "sourceQuote": "time processing is bounded—in our system to around 100 in",
+      "sourceLocator": "§3.1, p. 4",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "unproven whether FastSLAM-type methods coping with many more features could give such good repeatable localization (§3.1)",
+      "sourceQuote": "with a much larger number of features, but represent",
+      "sourceLocator": "§3.1, pp. 4-5",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "initialization \"would perform more poorly with motions along the optic\" axis \"where little parallax is measured\" (§3.6)",
+      "sourceQuote": "would perform more poorly with motions along the optic",
+      "sourceLocator": "§3.6, p. 8",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "no useful features in view \"cannot be coped with\"; tracking survives with two or three features (§4)",
+      "sourceQuote": "or ceiling) cannot be coped with, although the tracking will",
+      "sourceLocator": "§4, p. 11",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "\"a different process would be needed to\" relocalize under very high uncertainty (§3.5)",
+      "sourceQuote": "a different process would be needed to",
+      "sourceLocator": "§3.5, p. 7",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "mismatches \"can potentially lead to catastrophic failure\"; search regions typically 15-20 pixels across (§3.7)",
+      "sourceQuote": "this can potentially lead to catastrophic failure. Note,",
+      "sourceLocator": "§3.7, p. 9",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "P_n 10 m s^-2 linear, 6 rad s^-2 angular sd; §7 suggests faster cameras",
+      "sourceQuote": "nents in Pn were set to a standard deviation of",
+      "sourceLocator": "§4, p. 11; §7 p. 14",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Normal estimation works only for large, well-textured patches (§3.8)",
+      "sourceQuote": "works well with patches which are large and have significant",
+      "sourceLocator": "§3.8, p. 10",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "large environments listed as future work needing a submapping strategy (§7)",
+      "sourceQuote": "environments, some type of submapping strategy certainly",
+      "sourceLocator": "§7, p. 14",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "0.93 mean x at second way-point; consistent errors persist, reducing around 1 cm per loop (§6.1)",
+      "sourceQuote": "experiment by around 1 cm per loop) as probabilistic SLAM",
+      "sourceLocator": "§6.1, p. 13",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "\"Jacobian calculations are complicated but a tractable matter of\" differentiation; not given (§3.4, §3.5)",
+      "sourceQuote": "Jacobian calculations are complicated but a tractable matter of",
+      "sourceLocator": "§3.4, p. 6",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "small P_n smooth only; large P_n needs \"a lot of good measurements must be\" made (§3.4)",
+      "sourceQuote": "uncertainty means that a lot of good measurements must be",
+      "sourceLocator": "§3.4, p. 6",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Sola uniform in inverse depth \"a more efficient use of multiple samples\"; Montiel inverse depth \"permits even more straightforward and efficient\" initialization",
+      "sourceQuote": "appears to be a more efficient use of multiple samples. Also,",
+      "sourceLocator": "§3.6, p. 8",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Features that have just crossed the 0.3 threshold \"typically retain large depth\" uncertainty (§3.6)",
+      "sourceQuote": "have just crossed this threshold typically retain large depth",
+      "sourceLocator": "§3.6, p. 8",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "K1 = 6 x 10^-6 for 320 x 240, f k_u = f k_v = 195 pixels, (u0, v0) = (162, 125) (§3.5)",
+      "sourceQuote": "Typical values from a calibration of the camera used in",
+      "sourceLocator": "§3.5, p. 7 (values confirmed on rendered page)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "accuracy significantly improved by trading per-pixel angular resolution for field of view (§3.5, citing [6])",
+      "sourceQuote": "improved by trading per-pixel angular resolution for",
+      "sourceLocator": "§3.5, p. 7",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Use when: single camera, hard real-time, repeatable drift-free localization in restricted volume with looping motion (§1, §4, §5)",
+      "sourceQuote": "involve extended and looping motions within a restricted",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Compared against: offline SFM/BA (§1); Nistér [39], tracking [4]; Sim [34], vSLAM [36]; bottom-up detection vs active search (§3.5); FastSLAM [22], [42] (§3.1)",
+      "sourceQuote": "a method like ours using active search will",
+      "sourceLocator": "§1 pp. 1-2; §2.1 pp. 2-3; §3.1 p. 4; §3.5 p. 7",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Ground-truth table, 4 rows x (3 GT + 3 estimated +/- sd) values",
+      "sourceQuote": "coordinates of the camera at the four corners followed by",
+      "sourceLocator": "§6.1 table, p. 13 (all 24 entries confirmed on the rendered page)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "estimates are means over several looped revisits, +/- is the sample standard deviation",
+      "sourceQuote": "standard deviations of the sampled estimated values.",
+      "sourceLocator": "§6.1, p. 13",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Printed-table oddity: GT z printed -0.62 while estimated z unsigned; prose reads 0.93 while table prints -0.93 (flagged ?)",
+      "sourceQuote": "Some coordinates, such as the 0.93 mean",
+      "sourceLocator": "§6.1, p. 13 (rendered)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "localization \"accurate to a few centimeters, with\" jitter 1-2 cm (§6.1)",
+      "sourceQuote": "accurate to a few centimeters, with",
+      "sourceLocator": "§6.1, p. 13",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Ground truth accurate to \"an assessed 1 cm precision\" (§6.1)",
+      "sourceQuote": "an assessed 1 cm precision",
+      "sourceLocator": "§6.1, p. 13",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Timing on 1.6 GHz Pentium M: 2/3/5/4/5 ms, total 19 ms of 33 ms",
+      "sourceQuote": "On a 1.6 GHz Pentium M processor, a typical breakdown of",
+      "sourceLocator": "§6.2, pp. 13-14",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "doubling to 60 Hz possible in the very near future if graphical rendering simplified (§6.2)",
+      "sourceQuote": "doubling the frequency of operation to 60 Hz should be",
+      "sourceLocator": "§6.2, p. 14",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "HRP-2 3-axis gyro at 200 Hz sampled at 30 Hz, sd 0.01 rad s^-1, internal measurement Kalman update before visual processing (§5.2)",
+      "sourceQuote": "with a 3-axis gyro in the chest which reports measurements of",
+      "sourceLocator": "§5.2, p. 12",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "circle of radius 0.75 m, about 30 s walking time (§5.3)",
+      "sourceQuote": "in which the robot was programmed to walk in a circle of",
+      "sourceLocator": "§5.3, p. 12",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "map management target about 12 visible reliable features with a wide-angle camera (§3.7)",
+      "sourceQuote": "we have found that with a wide-angle camera a number in the",
+      "sourceLocator": "§3.7, p. 9",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "relation feeds_into shi-tomasi-corner-detector -> monoslam (confidence low)",
+      "sourceQuote": "Section 3.7) using the detection operator of Shi and Tomasi",
+      "sourceLocator": "§3.2, p. 5; §3.7, p. 9; ref [43] = Shi and Tomasi, Good Features to Track, CVPR 1994 (= shi-tomasi1994-features)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "\"image interest operator of Shi and\" Tomasi (§3.7)",
+      "sourceQuote": "are detected by running the image interest operator of Shi and",
+      "sourceLocator": "§3.7, p. 9",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "Harris and Pike DROID [8] \"is perhaps the grandfather of our research and was far\" ahead of its time",
+      "sourceQuote": "is perhaps the grandfather of our research and was far",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "DROID criticised for \"treatment of the locations of each of\" the features as uncoupled",
+      "sourceQuote": "work, however, was the treatment of the locations of each of",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "\"neglecting the strong correlations introduced by\" common camera motion",
+      "sourceQuote": "problems, neglecting the strong correlations introduced by",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Smith et al. [11]; Moutarlier and Chatila [12] \"proposed taking account of all correlations\"",
+      "sourceQuote": "had proposed taking account of all correlations",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "§3.1: \"as in [11]\" the key concept is a probabilistic feature-based map",
+      "sourceQuote": "The key concept of our approach, as in [11], is a probabilistic",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "Davison and Murray [18], [27], [28] \"the direct ancestor of the approach in the current\" paper",
+      "sourceQuote": "the direct ancestor of the approach in the current",
+      "sourceLocator": "§2.1, p. 3",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "SFM systems fundamentally offline, do not scale to consistent localization over arbitrarily long sequences in real time; paper does not cite Triggs et al.; no edge (Rule B)",
+      "sourceQuote": "to consistent localization over arbitrarily long sequences in",
+      "sourceLocator": "§1, p. 1; reference list pp. 14-15 (no Triggs)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Nistér et al. [39]: no ability to \"rerecognize features after periods of neglect\"",
+      "sourceQuote": "to rerecognize features after periods of neglect and, therefore,",
+      "sourceLocator": "§2.1, p. 3",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "initialization idea published first in [5], subsequently improved by Sola [46], Montiel [47], Eade-Drummond [42]",
+      "sourceQuote": "published in [5], some interesting developments to the",
+      "sourceLocator": "§3.6, p. 8",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Builds on: Davison and Murray [5], [27] (active-search SLAM with 11 x 11 patch landmarks, §3.2)",
+      "sourceQuote": "We have followed the approach of Davison and Murray",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "SceneLib C++ library named in §6.3 (LGPL)",
+      "sourceQuote": "under the LGPL license from the Scene homepage at",
+      "sourceLocator": "§6.3, p. 14",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "MonoSLAM uses the Shi-Tomasi operator to pick the best candidate within an 80 x 60 pixel search box (§3.7)",
+      "sourceQuote": "Tomasi to locate the best candidate within a box of limited",
+      "sourceLocator": "§3.7, p. 9",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "SFM refined in a global optimization moving backward and forward through the whole sequence, called bundle adjustment (paraphrase, §1)",
+      "sourceQuote": "(called bundle adjustment). These methods are perfectly",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "2-4 frames sufficient for initialization (§3.6, p. 8)",
+      "sourceQuote": "2-4 frames is sufficient. It should be noted that most of the",
+      "sourceLocator": "§3.6, p. 8",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c060",
+      "claim": "the paper does not discuss quaternion normalization or filter consistency",
+      "sourceQuote": "nion trivially defined by the angle-axis rotation vector",
+      "sourceLocator": "§3.4, p. 6",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true,
+      "note": "Checked full text: no mention of quaternion normalization or filter consistency. Absence claim correct."
+    },
+    {
+      "id": "c066",
+      "claim": "No quantitative head-to-head benchmark; only quantitative evidence is ground-truth table (§6.1) and timing table (§6.2)",
+      "sourceQuote": "The following table gives the ground truth",
+      "sourceLocator": "§6.1, p. 13",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true,
+      "note": "Checked: the paper contains only these two tables and no comparative numbers. Correct."
+    },
+    {
+      "id": "c093",
+      "claim": "the paper never mentions PnP",
+      "sourceQuote": "found using the standard pinhole model:",
+      "sourceLocator": "§3.5, p. 6",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true,
+      "note": "Checked full text: no PnP mention. Correct."
+    },
+    {
+      "id": "c094",
+      "claim": "PTAM, MSCKF, LSD-SLAM, ORB-SLAM are not cited by this 2007 paper",
+      "sourceQuote": "REFERENCES",
+      "sourceLocator": "References [1]-[55], pp. 14-15",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true,
+      "note": "Checked the full reference list: none of these appear. Correct."
+    },
+    {
+      "id": "c096",
+      "claim": "Counts: 12 numbered equations plus 2 unnumbered; 16 pages; 1 ground-truth table (12 values x 2) and 1 timing table",
+      "sourceQuote": "is described by the homography:",
+      "sourceLocator": "Eq. 12, p. 10; page 16 header",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true,
+      "note": "Eq. numbering ends at (12); y_pi and y_lambda,i unnumbered; PDF has 16 pages; table has 12 GT + 12 estimate entries. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c019",
+      "claim": "Eq. 3: n = (V^W, Omega^R)^T = (a^W Delta t, alpha^W Delta t)^T ... (The page prints alpha^W as the angular-acceleration superscript in the second component of the right-hand side; the left side uses Omega^R. Printed as such.)",
+      "location": "# Core idea, Equations, Eq. 3 bullet",
+      "verdict": "mismatch",
+      "category": "equation",
+      "sourceQuote": "and Gaussian distribution cause an impulse of",
+      "sourceLocator": "Eq. 3, §3.4, p. 6 (rendered page; .txt line shows 'R t' in the second row)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true,
+      "note": "The rendered Eq. 3 prints the second right-hand component as alpha^R Delta t, not alpha^W Delta t. It is the prose just above the equation that names the angular acceleration alpha^W. The note has the equation's superscript wrong.",
+      "proposedFix": "'(a^W Delta t, alpha^W Delta t)^T' -> '(a^W Delta t, alpha^R Delta t)^T'; and '(The page prints alpha^W as the angular-acceleration superscript in the second component of the right-hand side; the left side uses Omega^R. Printed as such.)' -> '(The equation prints alpha^R Delta t in the second component; the prose above it names the angular acceleration alpha^W. Printed as such.)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/davison2007-monoslam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c040",
+      "claim": "A5: the normal is initially assumed parallel to the camera-to-feature vector at initialization (§3.2)",
+      "location": "# Assumptions 5",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "is parallel to the vector from the feature to the camera at",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true,
+      "note": "Paper: vector from the feature to the camera (normal points toward the camera). Note reverses the direction.",
+      "proposedFix": "'parallel to the camera-to-feature vector at initialization' -> 'parallel to the feature-to-camera vector at initialization'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/davison2007-monoslam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c062",
+      "claim": "a wide-angle camera is used directly on the raw, undistorted-in-place images, with matching performed on raw images (§3.5)",
+      "location": "# Numerical sensitivity, K1 bullet",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "perform feature matching on these raw images rather than",
+      "sourceLocator": "§3.5, p. 7",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true,
+      "note": "Paper matches on raw (distorted) images rather than undistorting them first; 'undistorted-in-place' says the opposite. Also this sentence precedes Eq. 8, not 'text following Eq. 10'.",
+      "proposedFix": "'a wide-angle camera is used directly on the raw, undistorted-in-place images, with matching performed on raw images (§3.5)' -> 'feature matching is performed on the raw, distorted wide-angle images rather than undistorting them first (§3.5)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/davison2007-monoslam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c088",
+      "claim": "Baker-Matthews inverse-compositional alignment [49], [50] (no id); lucas-kanade",
+      "location": "# Stated relations row 8",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "tional gradient-descent image alignment step [49], [50] to",
+      "sourceLocator": "§3.8 p. 10; refs [49], [50] p. 15",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true,
+      "note": "[49] is Molton, Davison and Reid, 'Parameterisation and Probability in Image Alignment' (ACCV 2004); only [50] is Baker and Matthews ('Lucas-Kanade 20 Years on'). The 'none' relation verdict is right.",
+      "proposedFix": "'Baker-Matthews inverse-compositional alignment [49], [50] (no id); lucas-kanade' -> 'Molton et al. [49] and Baker-Matthews [50] inverse-compositional alignment (no ids); lucas-kanade'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/davison2007-monoslam.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Process-noise covariance P_n is taken diagonal (uncorrelated noise in all linear and rotational components); the paper notes V^W and Omega^R could be coupled but are not. Needed to build Q_v from Eq. 5.",
+      "location": "# Core idea, Equations, Eq. 3 bullet",
+      "sourceQuote": "diagonal, representing uncorrelated noise in all linear and",
+      "sourceLocator": "§3.4, p. 6",
+      "sourceId": "davison2007-monoslam",
+      "proposedFix": "Append to the Eq. 3 bullet: 'The covariance P_n of n is taken diagonal (uncorrelated noise in all linear and rotational components), although V^W and Omega^R could in principle be coupled (§3.4).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/davison2007-monoslam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "Predicted measurability requires that the camera has not translated too far from the viewpoint where the feature was initialized (full rotation range is tolerated); otherwise correlation is expected to fail.",
+      "location": "# Failure regime",
+      "sourceQuote": "not have translated too far from its initialization viewpoint of",
+      "sourceLocator": "§3.7, p. 9",
+      "sourceId": "davison2007-monoslam",
+      "proposedFix": "Add bullet: '- Viewpoint change: a feature is only predicted measurable if the camera has not translated too far from the viewpoint where it was initialized, since correlation would be expected to fail; a full range of rotation can be handled (§3.7).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/davison2007-monoslam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "Partially initialized features do not refine the camera estimate until fully initialized; the paper concedes Sola et al. improve on this.",
+      "location": "# Numerical sensitivity, inverse-depth bullet",
+      "sourceQuote": "localization estimate, improving on our need to wait until",
+      "sourceLocator": "§3.6, p. 8",
+      "sourceId": "davison2007-monoslam",
+      "proposedFix": "Append to the inverse-depth bullet: 'Measurements of a partially initialized feature do not refine the camera estimate until the feature is fully initialized; the paper notes Sola et al.'s technique lets new features affect camera localization immediately (§3.6).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/davison2007-monoslam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o004",
+      "description": "Normal estimates are assumed only weakly correlated with camera and feature positions; this is why they sit in a separate per-feature EKF outside the main state.",
+      "location": "# Assumptions",
+      "sourceQuote": "tion that estimates of feature normals are only weakly",
+      "sourceLocator": "§3.8, p. 10",
+      "sourceId": "davison2007-monoslam",
+      "proposedFix": "Add item: '10. Feature-normal estimates are assumed only weakly correlated with camera and feature positions, so they are kept out of the main state in a separate two-parameter EKF per feature (§3.8). Soft simplifying approximation.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/davison2007-monoslam.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 9 first pass; fixes applied as dictated, not re-read"
+}

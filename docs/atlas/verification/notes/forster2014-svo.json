@@ -1,0 +1,1037 @@
+{
+  "slug": "forster2014-svo",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "f7c6d4d69207d25986d56a708c865a07e3924e196e18f6b1d7395f16941b2219",
+  "sources": [
+    {
+      "id": "forster2014-svo",
+      "cacheFile": "docs/papers/.cache/forster2014-svo.txt",
+      "cacheHash": "3a49c9d2bb44f4cbec679f1944ad11f8b611b18e9754dbc6fccc734359be4a4d"
+    },
+    {
+      "id": "forster2014-svo",
+      "cacheFile": "docs/papers/.cache/forster2014-svo.pdf",
+      "cacheHash": "0f0b223d8dfbb11db1623144b748cd5156450e6baed023a54e31706dcafcdb41"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 99,
+    "derived": 5,
+    "mismatch": 3,
+    "not-in-source": 3,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "single calibrated camera (intrinsics known; Sec. III)",
+      "sourceQuote": "are known from calibration. The 3D point corresponding to",
+      "sourceLocator": "Sec. III, PDF p.3",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Input: a grayscale intensity image stream I_k : Omega subset R^2 -> R (Sec. III)",
+      "sourceQuote": "The intensity image collected at timestep k is denoted with",
+      "sourceLocator": "Sec. III, PDF p.3",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Output: the camera pose T_{k,w} in SE(3) per frame plus a map of 3D points",
+      "sourceQuote": "pressed with the rigid-body transformation Tk,w ∈ SE(3). It",
+      "sourceLocator": "Sec. III, PDF p.3",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Scale is not observable from a single camera (§VII-A, paraphrase)",
+      "sourceQuote": "Since a camera is only an angle-sensor, it is impossible to",
+      "sourceLocator": "§VII-A, PDF p.7",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "the evaluation aligns scale on the first 10 measurements and reports the residual scale drift (Fig. 10)",
+      "sourceQuote": "scale of the first 10 measurements with the ground-truth. The",
+      "sourceLocator": "§VII-A, PDF p.7",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "The paper's own taxonomy (§I-A): feature-based versus direct methods",
+      "sourceQuote": "scene structure from video can be divided into two classes:",
+      "sourceLocator": "§I-A, PDF p.1",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "SVO runs two parallel threads (Fig. 1, §II)",
+      "sourceQuote": "uses two parallel threads (as in [16]), one for estimating",
+      "sourceLocator": "§II, PDF p.2",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "(1) sparse model-based image alignment: relative pose to the previous frame by minimising photometric error of small patches around projections of known 3D points",
+      "sourceQuote": "is found through minimizing the photometric error between",
+      "sourceLocator": "§II, PDF p.2",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "(2) feature alignment against a reference patch in the closest keyframe; reference keyframe r 'that observes the point with the closest observation angle'",
+      "sourceQuote": "that observes the point with the closest observation angle",
+      "sourceLocator": "§IV-B, PDF p.4",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "feature alignment gives subpixel correspondences at the cost of violating the epipolar constraint",
+      "sourceQuote": "spondence with subpixel accuracy at the cost of violating",
+      "sourceLocator": "§IV-C, PDF p.4",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "(3) minimise reprojection error as motion-only BA, then structure-only BA, optionally local BA",
+      "sourceQuote": "This is the well known problem of motion-only BA [17] and",
+      "sourceLocator": "§IV-C, PDF p.4",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "a 3D point enters the map only when its filter has converged (Sec. V)",
+      "sourceQuote": "3D point is only inserted in the map when the corresponding",
+      "sourceLocator": "§I-C, PDF p.2",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Feature extraction is only run when a keyframe is selected (§I-C, Fig. 1)",
+      "sourceQuote": "Thus, feature extraction is only required when a keyframe",
+      "sourceLocator": "§I-C, PDF p.2",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "eq. 1: u = pi(_k p)",
+      "sourceQuote": "u = π(k p),",
+      "sourceLocator": "eq. (1), PDF p.3",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "eq. 2: _k p = pi^{-1}(u, d_u), d_u in R the depth, R subseteq Omega the domain where depth is known",
+      "sourceQuote": "is the domain for which the depth is known.",
+      "sourceLocator": "eq. (2), PDF p.3",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "_k p = T_{k,w} . _w p; T_{k,k-1} = T_{k,w} . T_{k-1,w}^{-1}",
+      "sourceQuote": "to the camera frame of reference: k p = Tk,w · w p. The relative",
+      "sourceLocator": "Sec. III, PDF p.3",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "eq. 3: T(xi) = exp(xi^), xi = (omega, nu)^T in R^6, omega angular and nu linear velocity",
+      "sourceQuote": "(ω, ν)T ∈ R6 , where ω is called the angular velocity and ν",
+      "sourceLocator": "eq. (3), PDF p.3",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "se(3) is the tangent space of SE(3) at the identity",
+      "sourceQuote": "the tangent space of SE(3) at the identity",
+      "sourceLocator": "Sec. III, PDF p.3",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "eq. 4: T_{k,k-1} = argmin_T iint_{R-bar} rho[deltaI(T,u)] du, the negative log-likelihood of intensity residuals",
+      "sourceQuote": "formation Tk,k−1 between two consecutive camera poses",
+      "sourceLocator": "eq. (4), §IV-A, PDF p.3",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "eq. 5: deltaI(T,u) = I_k(pi(T . pi^{-1}(u, d_u))) - I_{k-1}(u) for all u in R-bar",
+      "sourceQuote": "The intensity residual δ I is defined by the photometric",
+      "sourceLocator": "eq. (5), PDF p.3",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "eq. 6: R-bar = {u | u in R_{k-1} and pi(T . pi^{-1}(u, d_u)) in Omega_k}",
+      "sourceQuote": "where R̄ is the image region for which the depth du is known",
+      "sourceLocator": "eq. (6), PDF p.3",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "With unit-variance normal residuals rho[.] = 1/2||.||^2; in practice a robust cost must be applied [10]",
+      "sourceQuote": "and thus, a robust cost function must be applied [10].",
+      "sourceLocator": "§IV-A, PDF p.3",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "eq. 7: T_{k,k-1} = argmin 1/2 sum_{i in R-bar} ||deltaI(T_{k,k-1},u_i)||^2 over 4x4 patches I(u_i) at sparse feature locations with known depth",
+      "sourceQuote": "patches of 4 × 4 pixels around the feature point with the",
+      "sourceLocator": "eq. (7), §IV-A, PDF p.3-4",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "eq. 8: deltaI(xi,u_i) = I_k(pi(T-hat_{k,k-1} . p_i)) - I_{k-1}(pi(T(xi) . p_i)), p_i = pi^{-1}(u_i, d_{u_i})",
+      "sourceQuote": "We use the inverse compositional formulation [27] of the",
+      "sourceLocator": "eq. (8), PDF p.4",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "eq. 9: T-hat_{k,k-1} <- T-hat_{k,k-1} . T(xi)^{-1}",
+      "sourceQuote": "applied to the current estimate using Equation (3):",
+      "sourceLocator": "eq. (9), PDF p.4",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Patches are not warped for computing-speed reasons; valid for small frame-to-frame motions and small patch sizes",
+      "sourceQuote": "Note that we do not warp the patches for computing",
+      "sourceLocator": "§IV-A, PDF p.4",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "eq. 10: sum_{i in R-bar} grad deltaI(xi,u_i)^T deltaI(xi,u_i) = 0",
+      "sourceQuote": "derivative of (7) and set it to zero:",
+      "sourceLocator": "eq. (10), PDF p.4",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "eq. 11: deltaI(xi,u_i) approx deltaI(0,u_i) + grad deltaI(0,u_i) . xi",
+      "sourceQuote": "To solve this system, we linearize around the current state:",
+      "sourceLocator": "eq. (11), PDF p.4",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "J_i := grad deltaI(0,u_i) is 16x6 (4x4 patch)",
+      "sourceQuote": "because of the 4 × 4 patch-size and is computed with the",
+      "sourceLocator": "§IV-A, PDF p.4",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Chain rule (unnumbered): d deltaI/d xi = dI_{k-1}(a)/da|_{a=u_i} . dpi(b)/db|_{b=p_i} . dT(xi)/dxi|_{xi=0} . p_i",
+      "sourceQuote": "chain-rule:",
+      "sourceLocator": "§IV-A unnumbered display, PDF p.4",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "eq. 12: J^T J xi = -J^T deltaI(0)",
+      "sourceQuote": "By inserting (11) into (10) and by stacking the Jacobians in",
+      "sourceLocator": "eq. (12), PDF p.4",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "The Jacobian can be precomputed because it stays constant over all iterations (reference patch and p_i fixed)",
+      "sourceQuote": "be precomputed as it remains constant over all iterations (the",
+      "sourceLocator": "§IV-A, PDF p.4",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "eq. 13: u_i' = argmin 1/2 ||I_k(u_i') - A_i . I_r(u_i)||^2 for all i, A_i affine warp, 8x8 patches",
+      "sourceQuote": "a larger patch size is used (8 × 8 pixels) and the closest",
+      "sourceLocator": "eq. (13), §IV-B, PDF p.4",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Solved by the inverse compositional Lucas-Kanade algorithm [27] = Baker & Matthews, 'Lucas-Kanade 20 Years On' (no registered paper id)",
+      "sourceQuote": "S. Baker and I. Matthews",
+      "sourceLocator": "Reference [27]",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "eq. 14: T_{k,w} = argmin 1/2 sum_i ||u_i - pi(T_{k,w} _w p_i)||^2, motion-only BA",
+      "sourceQuote": "the reprojection residuals (see Figure 4):",
+      "sourceLocator": "eq. (14), §IV-C, PDF p.4",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "then structure-only BA over the observed points; then optional local BA over close keyframes and points",
+      "sourceQuote": "only BA). Finally, it is possible to apply local BA, in which",
+      "sourceLocator": "§IV-C, PDF p.4",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Depth-filter measurement model: p(d~_i^k | d_i, rho_i) = rho_i N(d~_i^k | d_i, tau_i^2) + (1-rho_i) U(d~_i^k | d_i^min, d_i^max)",
+      "sourceQuote": "form mixture model distribution [28]: a good measurement",
+      "sourceLocator": "§V unnumbered display, PDF p.5",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "tau_i^2 computed geometrically assuming a photometric disparity variance of one pixel in the image plane [29] (REMODE; no registered id)",
+      "sourceQuote": "assuming a photometric disparity variance of one pixel in",
+      "sourceLocator": "§V, PDF p.5",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "the recursive Bayesian update is delegated to [28] (Vogiatzis and Hernandez); 'Beta' does not appear in the paper",
+      "sourceQuote": "The recursive Bayesian update step for this model is",
+      "sourceLocator": "§V, PDF p.5",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "only stated modification: inverse depth coordinates to deal with large scene depths",
+      "sourceQuote": "depth coordinates to deal with large scene depths.",
+      "sourceLocator": "§V, PDF p.5",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "the point is inserted when the variance of the distribution becomes small enough (no threshold value given)",
+      "sourceQuote": "in [28]. When the variance of the distribution becomes small",
+      "sourceLocator": "§V, PDF p.5",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "C1: a novel semi-direct VO pipeline that is faster and more accurate than the current state-of-the-art for MAVs",
+      "sourceQuote": "direct VO pipeline that is faster and more accurate than",
+      "sourceLocator": "§I-C, PDF p.2",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "C2: the integration of a probabilistic mapping method robust to outlier measurements",
+      "sourceQuote": "of a probabilistic mapping method that is robust to outlier",
+      "sourceLocator": "§I-C, PDF p.2",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "C3: feature correspondence is an implicit result of direct motion estimation rather than explicit feature extraction and matching",
+      "sourceQuote": "tion rather than of explicit feature extraction and matching.",
+      "sourceLocator": "§I-C, PDF p.2",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "C3 advantage: increased speed from no feature extraction at every frame and increased accuracy through subpixel feature correspondence",
+      "sourceQuote": "extraction at every frame and increased accuracy through",
+      "sourceLocator": "§I-C, PDF p.2",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "C4: many (hundreds) of small patches rather than few (tens) large planar patches; increases robustness and allows neglecting patch normals",
+      "sourceQuote": "rather than few (tens) large planar patches",
+      "sourceLocator": "§I-C, PDF p.2",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "C5: sparse depth information is sufficient for a rough motion estimate and for finding feature correspondences",
+      "sourceQuote": "we demonstrate that sparse information of depth is sufficient",
+      "sourceLocator": "§I-C, PDF p.2",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "C6: implementation released as open-source software",
+      "sourceQuote": "implementation as open-source software.",
+      "sourceLocator": "Abstract",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "55 fps on the onboard embedded computer, more than 300 fps on a consumer laptop",
+      "sourceQuote": "estimation in GPS-denied environments and runs at 55 frames",
+      "sourceLocator": "Abstract; §VII-B",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "a coarse-to-fine pyramid is used for large motion (Sec. VI)",
+      "sourceQuote": "image alignment algorithm in a coarse-to-fine scheme. The",
+      "sourceLocator": "§VI, PDF p.5",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Locally planar scene for bootstrapping, estimate a homography (Sec. VI), as in PTAM",
+      "sourceQuote": "assume a locally planar scene and estimate a homography.",
+      "sourceLocator": "§VI, PDF p.5",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Depth known (via the map) at the sparse feature locations being aligned",
+      "sourceQuote": "the depth dui at sparse feature locations ui . We denote small",
+      "sourceLocator": "§IV-A, PDF p.3",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "the unknown scale and the scale drift motivate a camera-IMU state estimation system for MAV control (§VII-A, Fig. 10)",
+      "sourceQuote": "drift motivate the need for a camera-IMU state estimation",
+      "sourceLocator": "§VII-A, PDF p.7",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Feature alignment violates the epipolar constraint: average residual around 0.3 pixels (Sec. IV-C; Fig. 11)",
+      "sourceQuote": "on average is around 0.3 pixels (see Figure 11). In this final",
+      "sourceLocator": "§IV-C, PDF p.4",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "using the first step only results in significantly more drift than all three steps (Sec. IV-D)",
+      "sourceQuote": "the first step only results in significantly more drift compared",
+      "sourceLocator": "§IV-D, PDF p.5",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "the camera used is global shutter, footnote 1; camera Matrix Vision BlueFox 752x480",
+      "sourceQuote": "Matrix Vision BlueFox, global shutter, 752×480 pixel resolution.",
+      "sourceLocator": "footnote 1, PDF p.6",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Depth filters start with a high uncertainty and the mean is set to the average scene depth in the reference frame (Sec. V)",
+      "sourceQuote": "and the mean is set to the average scene depth in the",
+      "sourceLocator": "§V, PDF p.5",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Fig. 6 shows little motion suffices in the demonstrated setting",
+      "sourceQuote": "Very little motion is required by the MAV",
+      "sourceLocator": "Fig. 6, PDF p.5",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Image pyramid: 5 levels by half-sampling; coarsest first; stop after convergence on the third level",
+      "sourceQuote": "stop after convergence on the third level, at which stage the",
+      "sourceLocator": "§VI, PDF p.5",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "the search range corresponds to twice the standard deviation of the current depth estimate",
+      "sourceQuote": "to twice the standard deviation of the current depth estimate.",
+      "sourceLocator": "§V, PDF p.5",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "scenes with little, repetitive or high-frequency texture (abstract; §VII-C, Fig. 15, e.g. asphalt, grass)",
+      "sourceQuote": "texture (e.g., asphalt, grass), as it is best demonstrated in",
+      "sourceLocator": "§VII-C, PDF p.8",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "PTAM as modified in Weiss et al. [2], the best-performing monocular SLAM algorithm for MAVs 'to our knowledge'",
+      "sourceQuote": "these problems and constitutes to our knowledge the best",
+      "sourceLocator": "§VII, PDF p.6",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Reason for not comparing with original PTAM (does not handle large environments, not robust enough in high-frequency texture)",
+      "sourceQuote": "the original version of PTAM [16] is because it does not",
+      "sourceLocator": "§VII, PDF p.6",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Laptop: Intel i7, 8 cores, 2.8 GHz",
+      "sourceQuote": "Intel i7, 8 cores, 2.8 GHz",
+      "sourceLocator": "footnote 2, PDF p.6",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Embedded platform: Odroid-U2, ARM Cortex A-9, 4 cores, 1.6 GHz",
+      "sourceQuote": "Odroid-U2, ARM Cortex A-9, 4 cores, 1.6 GHz",
+      "sourceLocator": "footnote 3, PDF p.6",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "at most 2 CPU cores used by the algorithm",
+      "sourceQuote": "2 CPU cores are used for the algorithm.",
+      "sourceLocator": "§VII, PDF p.6",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Table I: fast 120 max features / 10 max keyframes / no local BA; accurate 200 / 50 / yes",
+      "sourceQuote": "Max number of features per image",
+      "sourceLocator": "Table I, PDF p.6",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Embedded platform: only the fast setting",
+      "sourceQuote": "On the embedded platform only the fast parameters",
+      "sourceLocator": "§VII, PDF p.6",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Accuracy dataset also used in [2]; trajectory 84 m; MAV about 1.2 m above flat ground; motion-capture ground truth",
+      "sourceQuote": "trajectory is 84 meters long and the MAV flew on average",
+      "sourceLocator": "§VII-A, PDF p.6",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "first 10 frames aligned with ground truth using Umeyama [31]",
+      "sourceQuote": "first 10 frames with the ground-truth using [31]. The results",
+      "sourceLocator": "§VII-A, PDF p.6",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Table II: Pos-RMSE 0.0059/0.0051/0.0164; Pos-Median 0.0047/0.0038/0.0142; Rot-RMSE 0.4295/0.4519/0.4585; Rot-Median 0.3686/0.3858/0.3808",
+      "sourceQuote": "PTAM 0.0164 0.0142 0.4585 0.3808",
+      "sourceLocator": "Table II, PDF p.7",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "Laptop timing: 0.06 / 0.81 / 1.73 / 0.16 / 3.04 ms",
+      "sourceQuote": "Total Motion Estimation: 3.04ms",
+      "sourceLocator": "Fig. 13, PDF p.7",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Embedded timing: 0.85 / 5.53 / 9.37 / 0.85 / 18.17 ms",
+      "sourceQuote": "Total Motion Estimation: 18.17ms",
+      "sourceLocator": "Fig. 14, PDF p.7",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Frame rate (PTAM) 91 fps laptop, 27 fps embedded",
+      "sourceQuote": "runs at 55 fps. The corresponding time for PTAM is 91 fps",
+      "sourceLocator": "§VII-B, PDF p.7",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "PTAM feature extraction 7 ms laptop, 16 ms embedded; 'constitutes the bulk of time in PTAM'",
+      "sourceQuote": "constitutes the bulk of time in PTAM (7 ms on the laptop, 16",
+      "sourceLocator": "§VII-B, PDF p.7",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "PTAM tracks 160 to 220 features; SVO fast setting limited to 120",
+      "sourceQuote": "between 160 and 220 features while in the fast parameter",
+      "sourceLocator": "§VII-B, PDF p.7",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "Accurate setting: motion estimation 6 ms on laptop on average; local BA at every keyframe, 14 ms",
+      "sourceQuote": "keyframe and takes 14ms. The time required by the mapping",
+      "sourceLocator": "§VII-B, PDF p.7",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "'both versions of SVO are more accurate than PTAM'",
+      "sourceQuote": "Overall, both versions of SVO are more accurate than PTAM.",
+      "sourceLocator": "§VII-A, PDF p.7",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "suspected reason: PTAM of [2] does not extract features on the highest-resolution level and no subpixel refinement for all features ('We suspect')",
+      "sourceQuote": "We suspect the main reason for this result to originate from",
+      "sourceLocator": "§VII-A, PDF p.7",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "difference between fast and accurate 'is not significant'",
+      "sourceQuote": "parameter setting is not significant.",
+      "sourceLocator": "§VII-A, PDF p.7",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Mapping thread on average faster than the motion estimation thread",
+      "sourceQuote": "than the motion estimation thread, thus it is not a limiting",
+      "sourceLocator": "§VII-B, PDF p.7",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "relation feeds_into or compared_with klein2007-ptam (confidence low)",
+      "sourceQuote": "uses two parallel threads (as in [16]), one for estimating",
+      "sourceLocator": "§II, PDF p.2; §VI 'Like in [16], we'; §I",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "relation feeds_into lucas-kanade -> SVO page (confidence medium)",
+      "sourceQuote": "Lucas-Kanade algorithm [27]. Contrary to the previous step,",
+      "sourceLocator": "§IV-B, PDF p.4; §IV-A",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "fast-corner-detector: none (data-flow), [30] is Rosten-Porter-Drummond 2010, not rosten2006-fast",
+      "sourceQuote": "at the FAST corner [30] with highest Shi-Tomasi score in",
+      "sourceLocator": "§VI, PDF p.5; ref. [30]",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "shi-tomasi-corner-detector: none (data-flow), ranking score within 30x30 cell",
+      "sourceQuote": "size (e.g., 30 × 30 pixels). A new depth-filter is initialized",
+      "sourceLocator": "§VI, PDF p.5",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "DTAM [15]: dense depth map per keyframe, heavy GPU parallelisation; no registered id",
+      "sourceQuote": "that computes a dense depthmap for each keyframe through",
+      "sourceLocator": "§I-B, PDF p.2",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "Engel et al. [23] semi-dense VO, published during the review process; not LSD-SLAM; no year in cache",
+      "sourceQuote": "review process of this work, uses only pixels characterized",
+      "sourceLocator": "§I-B, PDF p.2; ref. [23]",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "Vogiatzis and Hernandez [28]: depth filter built on it; no id",
+      "sourceQuote": "Image and Vision Computing, vol. 29, no. 7, 2011.",
+      "sourceLocator": "ref. [28]",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "Strasdat et al. 2010 [17] (motion-only/structure-only/local BA)",
+      "sourceQuote": "Automation, pp. 2657 – 2664, 2010.",
+      "sourceLocator": "ref. [17]",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c101",
+      "claim": "Kümmerle et al. [25] (g2o, fast and established bundle-adjustment frameworks, §I-C)",
+      "sourceQuote": "established frameworks for bundle adjustment (e.g., [25]).",
+      "sourceLocator": "§I-C, PDF p.2",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "Comport [8], Tykkälä [9], Kerl [10], Meilland and Comport [11] (RGB-D/stereo direct alignment, §I-B)",
+      "sourceQuote": "the same approach was also applied to RGB-D sensors.",
+      "sourceLocator": "§I-B, PDF p.2",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c103",
+      "claim": "REMODE [29] dense mapping with the same depth filter (§V)",
+      "sourceQuote": "the same approach can be used for dense mapping.",
+      "sourceLocator": "§V, PDF p.5",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c104",
+      "claim": "camera-IMU fusion of [33] (§VII-A)",
+      "sourceQuote": "system for MAV control, as described in [33].",
+      "sourceLocator": "§VII-A, PDF p.7",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c105",
+      "claim": "keyframe rule 12 % of average scene depth",
+      "sourceQuote": "all keyframes exceeds 12% of the average scene depth. When",
+      "sourceLocator": "§VI, PDF p.5",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c106",
+      "claim": "FAST corners extracted at every level of the image pyramid",
+      "sourceQuote": "at every level of the image pyramid to find the best corners",
+      "sourceLocator": "§VI, PDF p.5",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c107",
+      "claim": "local BA is omitted in the fast setting",
+      "sourceQuote": "the fast parameter settings of the algorithm (Section VII).",
+      "sourceLocator": "§IV-C, PDF p.4; Table I",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c108",
+      "claim": "Depth-filter measurement search along the epipolar line (Fig. 5, §V)",
+      "sourceQuote": "we search for a patch on the epipolar line in the new image Ik",
+      "sourceLocator": "§V, PDF p.5",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c109",
+      "claim": "[30] Rosten, Porter, Drummond, TPAMI vol. 32, 2010",
+      "sourceQuote": "Analysis and Machine Intelligence, vol. 32, pp. 105–119, 2010.",
+      "sourceLocator": "ref. [30]",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c110",
+      "claim": "ICRA 2014 author copy, 8 pages; eqs 1-6 PDF p.3, eqs 7-14 p.4, mixture model and §VI p.5, Table I p.6, Table II and Figs. 13-14 p.7",
+      "sourceQuote": "TABLE I: Two different parameter settings of SVO.",
+      "sourceLocator": "PDF p.6",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c043",
+      "claim": "The paper gives no update equations, no prior on rho, and no convergence threshold value",
+      "sourceQuote": "report the basic results and our modifications to the original",
+      "sourceLocator": "§V, PDF p.5",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true,
+      "note": "Absence check over the whole of §V (PDF p.5) and the full text: correct."
+    },
+    {
+      "id": "c052",
+      "claim": "Whether SVO itself applies a robust cost in eq. 7 is not stated; eq. 7 is the plain least-squares form.",
+      "sourceQuote": "the photometric error of all patches (see Figure 2):",
+      "sourceLocator": "eq. (7), PDF p.4",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true,
+      "note": "Correct: eq. 7 is plain 1/2 sum ||.||^2 although §IV-A says a robust cost must be applied in practice."
+    },
+    {
+      "id": "c058",
+      "claim": "scale change within roughly +-8 % on the plotted axis; reading from the plot axis only",
+      "sourceQuote": "Fig. 10: Scale-drift over time of the trajectory shown in Figure 7",
+      "sourceLocator": "Fig. 10, PDF p.6",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true,
+      "note": "Axis spans -8..8 %; plotted curves stay within about +-7 % (PTAM peaks highest). Correct as an axis reading."
+    },
+    {
+      "id": "c086",
+      "claim": "Rot-Median 0.3686 fast, 0.3808 PTAM, 0.3858 accurate; Rot-RMSE lowest for fast",
+      "sourceQuote": "accurate 0.0051 0.0038 0.4519 0.3858",
+      "sourceLocator": "Table II, PDF p.7",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true,
+      "note": "Correct: 0.3858 > 0.3808 > 0.3686; Rot-RMSE 0.4295 < 0.4519 < 0.4585."
+    },
+    {
+      "id": "c090",
+      "claim": "1/3.04 ms is about 329 fps; 1/18.17 ms is about 55 fps",
+      "sourceQuote": "Total Motion Estimation: 3.04ms",
+      "sourceLocator": "Figs. 13-14, PDF p.7",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true,
+      "note": "1000/3.04 = 328.9; 1000/18.17 = 55.04. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c002",
+      "claim": "Motivating configuration: a single downward-looking camera, optionally with an IMU (§I).",
+      "location": "Setting",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "a single downward-looking camera in combination with an",
+      "sourceLocator": "§I, PDF p.1",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true,
+      "note": "Paper: earlier MAV work [1]-[5] proposed a single downward-looking camera in combination with an IMU; 'optionally' is not in the source. SVO itself is evaluated vision-only.",
+      "proposedFix": "'a single downward-looking camera, optionally with an IMU (§I)' -> 'a single downward-looking camera combined with an IMU, as proposed in prior MAV work [1]-[5] (§I); SVO itself uses the camera only'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/forster2014-svo.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c056",
+      "claim": "Static scene (note's inference: no dynamic-object handling is described; the paper does not state it).",
+      "location": "Assumptions 6",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "forster2014-svo",
+      "quoteVerified": null,
+      "note": "Correctly labelled as the note's inference; absence confirmed.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/forster2014-svo.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c061",
+      "claim": "Tracking all features directly over large distances (e.g. 30 pixels) needs a larger patch and a pyramidal implementation and may track some features inaccurately, requiring outlier detection (Sec. IV-D).",
+      "location": "Failure regime (listed under 'Stated by the paper')",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "(e.g., 30 pixels) requires a larger patch and a pyramidal",
+      "sourceLocator": "§IV-D, PDF p.4",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true,
+      "note": "Source text matches, but the paper states this about the rejected alternative design (start at step 2 with LK tracking of all feature patches, skipping sparse image alignment), not as a failure of SVO. Listing it as an SVO failure mode misattributes it.",
+      "proposedFix": "'- Tracking all features directly over large distances' -> '- Rejected alternative, not an SVO failure: skipping step 1 and tracking all features directly over large distances'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/forster2014-svo.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c064",
+      "claim": "convergence needs parallax",
+      "location": "Failure regime, last bullet",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "forster2014-svo",
+      "quoteVerified": null,
+      "note": "The paper never says 'parallax'; it says only that very little motion is required (Fig. 6). True in general, but unlabelled inference.",
+      "proposedFix": "'convergence needs parallax, and Fig. 6' -> 'convergence needs parallax (note's inference), and Fig. 6'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/forster2014-svo.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c091",
+      "claim": "Timing plot labels in Fig. 13/14 are per-stage means with box-plot spread",
+      "location": "Cache check",
+      "verdict": "not-in-source",
+      "category": "figure",
+      "sourceQuote": null,
+      "sourceLocator": "Figs. 13-14, PDF p.7",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": null,
+      "note": "The paper does not say whether the printed labels are means or medians. The stage labels also do not sum to the printed totals (laptop 2.76 vs 3.04 ms; embedded 16.60 vs 18.17 ms), which a page author should not 'fix'.",
+      "proposedFix": "'are per-stage means with box-plot spread' -> 'are printed beside box plots; the paper does not say whether they are means or medians, and the stage labels do not sum to the printed totals (2.76 vs 3.04 ms laptop, 16.60 vs 18.17 ms embedded)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/forster2014-svo.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c099",
+      "claim": "Baker and Matthews 2004 [27]",
+      "location": "Connections (Builds on); Atlas update plan NEW page, References bullet",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "no. 3, pp. 221–255, 2002.",
+      "sourceLocator": "ref. [27]",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true,
+      "note": "The paper's reference list prints 2002 (the note's own Provenance says so); 2004 is the actual IJCV issue year, which is not in the source. Internal inconsistency.",
+      "proposedFix": "'Baker and Matthews 2004 [27]' -> 'Baker and Matthews [27] (printed as IJCV 2002)'; and in the Atlas plan References bullet 'Baker and Matthews 2004' -> 'Baker and Matthews (IJCV, printed as 2002)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/forster2014-svo.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The paper states that the sparse image alignment step implicitly satisfies the epipolar constraint and ensures there are no outliers; this is why SVO has no RANSAC/outlier-rejection stage in motion estimation.",
+      "location": "Core idea (after the three-step list) or Failure regime",
+      "sourceQuote": "satisfies implicitly the epipolar constraint and ensures that",
+      "sourceLocator": "§IV-D, PDF p.4",
+      "sourceId": "forster2014-svo",
+      "proposedFix": "Add to Core idea: 'The sparse image alignment step implicitly satisfies the epipolar constraint and ensures that there are no outliers, so feature alignment needs no separate outlier detection (§IV-D).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/forster2014-svo.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "Keyframe management: a fixed number of keyframes is kept; when a new one is inserted, the keyframe farthest from the current camera position is removed.",
+      "location": "Numerical sensitivity or Atlas plan Algorithm bullet (next to the 12 % rule)",
+      "sourceQuote": "apart from the current position of the camera is removed.",
+      "sourceLocator": "§VI, PDF p.5",
+      "sourceId": "forster2014-svo",
+      "proposedFix": "Add: 'A fixed number of keyframes is kept; on inserting a keyframe, the keyframe farthest from the current camera position is removed (§VI).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/forster2014-svo.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "Depth-filter seeding rule: a new filter per grid cell only if the cell has no existing 2D-to-3D correspondence (giving evenly distributed features), and the same grid is used to reproject the map before feature alignment; filters are initialised only at new keyframes.",
+      "location": "Atlas plan Algorithm bullet (30x30 cell grid)",
+      "sourceQuote": "the cell unless there is already a 2D-to-3D correspondence",
+      "sourceLocator": "§VI, PDF p.5",
+      "sourceId": "forster2014-svo",
+      "proposedFix": "Add: 'A cell is seeded only if it has no 2D-to-3D correspondence yet; the same grid is used to reproject the map before feature alignment (§VI).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/forster2014-svo.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o004",
+      "description": "Table II reports relative errors per second (RPE-style, following Sturm et al. [32]), not absolute trajectory error; the [m/s] and [deg/s] units alone may be misread.",
+      "location": "Applicability table (Table II rows)",
+      "sourceQuote": "per second in Table II as proposed and motivated in [32].",
+      "sourceLocator": "§VII-A, Table II, PDF p.7",
+      "sourceId": "forster2014-svo",
+      "proposedFix": "Add after the Table II rows: 'Table II values are relative pose and rotation errors per second, following [32] (Sturm et al., TUM RGB-D benchmark), on the single 84 m trajectory.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/forster2014-svo.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 9 first pass; fixes applied as dictated, not re-read"
+}

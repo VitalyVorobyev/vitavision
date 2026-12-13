@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "634b2709002bee4d2a956afac500e8c1b025eb210b8e73ea1e1c25d720230ff1",
+  "pageHash": "9dd6158283e96ec2c10fc1ef692fa036e5608e767a9670d8f9592982afb2c58a",
   "sources": [
     {
       "id": "black2024-pi0",
@@ -744,5 +744,5 @@
       }
     }
   ],
-  "runNote": "wave 7 first pass; text fixes then applied as dictated, not re-read; two pointer lines to the comparison sections on the Octo and OpenVLA pages added afterwards"
+  "runNote": "wave 7 first pass; text fixes then applied as dictated, not re-read; two pointer lines to the comparison sections on the Octo and OpenVLA pages added afterwards; 2026-12-13 hash refreshed without re-verification: frontmatter domain changed from representation-learning to robot-guidance (new domain, owner's decision); body unchanged"
 }

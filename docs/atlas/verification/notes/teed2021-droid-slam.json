@@ -1,0 +1,1067 @@
+{
+  "slug": "teed2021-droid-slam",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "97a4c97f8a3cc2b7eb0946a8e6d6fa7591798514adecaec29f6518a7fac7d521",
+  "sources": [
+    {
+      "id": "teed2021-droid-slam",
+      "cacheFile": "docs/papers/.cache/teed2021-droid-slam.txt",
+      "cacheHash": "cfa5e3628a0970bed85e6d3fe6bca484c77057e9546c2d765b499dcd494cce6d"
+    },
+    {
+      "id": "teed2021-droid-slam",
+      "cacheFile": "docs/papers/.cache/teed2021-droid-slam.html",
+      "cacheHash": "1dd594d0c870edff8f9f4f68c487b9364e084a884946e1dec8bb5e6a0ffe70b3"
+    },
+    {
+      "id": "teed2021-droid-slam",
+      "cacheFile": "docs/papers/.cache/teed2021-droid-slam.pdf",
+      "cacheHash": "0e15f20bff5f7ceac468c2899baafc8c114a3018c7a7b213eed7c402e5ccec90"
+    },
+    {
+      "id": "teed2020-raft",
+      "cacheFile": "docs/papers/.cache/teed2020-raft.txt",
+      "cacheHash": "ed6f0f2a658a8745f3409f6a8f3267e841a83e5fb8095f7200163f22840427ae"
+    },
+    {
+      "id": "teed2020-raft",
+      "cacheFile": "docs/papers/.cache/teed2020-raft.html",
+      "cacheHash": "e73a5945f553e9147ce592bba5346a546f3775026fd425170cf9dca6bcdc050e"
+    },
+    {
+      "id": "teed2020-raft",
+      "cacheFile": "docs/papers/.cache/teed2020-raft.pdf",
+      "cacheHash": "32526df4111c7521f1b523964594c65e0ccb6885bcb3f5680fb43fe197c4edeb"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 98,
+    "derived": 7,
+    "mismatch": 6,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "DROID-SLAM: Deep Visual SLAM for Monocular, Stereo, and RGB-D Cameras; Z. Teed, J. Deng; 2021; arXiv 2108.10869",
+      "sourceQuote": "We introduce DROID-SLAM, a new deep learning based SLAM system.",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "SLAM aims to \"(1) build a map of the environment and (2) localize the agent within the environment\" (§1)",
+      "sourceQuote": "aims to (1) build a map of the environment and",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Input: an ordered image sequence {I_t}_{t=0}^N (§3)",
+      "sourceQuote": "Our network operates on an ordered collection of images",
+      "sourceLocator": "§3 Representation, p.3",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "For the RGB-D case a sensor depth map is an additional measurement (§3.4)",
+      "sourceQuote": "of RGB-D, we still treat depth as a variable, since sensor depth can be noisy and have missing",
+      "sourceLocator": "§3.4 Stereo and RGB-D, p.7",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Camera intrinsics c=(f_x,f_y,c_x,c_y) of a pinhole model are assumed known (App. C, Eq. 7)",
+      "sourceQuote": "given camera intrinsic parameters",
+      "sourceLocator": "App. C, Eq. 7, p.14",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Output: per-frame camera pose G_t in SE(3) and per-frame dense inverse depth d_t in R_+^{HxW} (§3)",
+      "sourceQuote": "note that we are using the inverse depth parameterization.",
+      "sourceLocator": "§3 Representation, p.3 (ar5iv: \\mathbf{d}_{t}\\in\\mathbb{R}_{+}^{H\\times W})",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Trajectory evaluated by Absolute Trajectory Error (ATE) (§4)",
+      "sourceQuote": "Absolute Trajectory Error (ATE)",
+      "sourceLocator": "§4, p.7",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Monocular output is defined only up to a similarity transform (§3.3)",
+      "sourceQuote": "of the camera up to a similarity transform",
+      "sourceLocator": "§3.3 Removing gauge freedom, p.6",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Stereo: App. A reads 'it is possible to recover the trajectory of the camera up to scale' as printed; likely a typo for 'with scale'?",
+      "sourceQuote": "In the stereo setting, it is possible to recover the trajectory of the camera up to",
+      "sourceLocator": "App. A, p.13",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Dense 3D reconstruction quality is explicitly not evaluated (§4)",
+      "sourceQuote": "typically considered in the domain of Multiview Stereo [19] and outside the scope of this work.",
+      "sourceLocator": "§4, p.7",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "DROID = 'Differentiable Recurrent Optimization-Inspired Design' (§1)",
+      "sourceQuote": "Recurrent Optimization-Inspired Design",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Dynamic co-visibility frame graph (V,E) (§3)",
+      "sourceQuote": "We adopt a frame-graph (V, E) to represent co-visibility between frames.",
+      "sourceLocator": "§3, p.3",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Eq. 1: C^{ij}_{u1v1u2v2} = <g_theta(I_i)_{u1v1}, g_theta(I_j)_{u2v2}>",
+      "sourceQuote": "we compute a 4D correlation",
+      "sourceLocator": "§3.1 Eq. 1, p.4 (checked in ar5iv LaTeX)",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Average-pooled into a 4-level pyramid",
+      "sourceQuote": "RAFT[49] to form a 4-level correlation pyramid.",
+      "sourceLocator": "§3.1, p.4",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Radius-r bilinear lookup L_r, output R^{HxWx(r+1)^2} per ar5iv LaTeX",
+      "sourceQuote": "grid with radius r",
+      "sourceLocator": "§3.1 Correlation Lookup, p.4",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Eq. 3: p_ij = Pi_c(G_ij o Pi_c^{-1}(p_i,d_i)), G_ij = G_j o G_i^{-1}",
+      "sourceQuote": "the dense correspondence field pij",
+      "sourceLocator": "§3.2 Eq. 3, p.4 (ar5iv)",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Network also receives camera-induced flow p_ij - p_j and the residual of the previous BA solution",
+      "sourceQuote": "the residual from the previous BA solution is concatenated with",
+      "sourceLocator": "§3.2 Inputs, p.5",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "3x3 ConvGRU with hidden state h",
+      "sourceQuote": "operator is a 3 × 3 convolutional GRU with hidden state h.",
+      "sourceLocator": "§3.2, p.4",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Globally spatially-averaged hidden-state feature as extra GRU input",
+      "sourceQuote": "We extract global context by averaging",
+      "sourceLocator": "§3.2 Update, p.5",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Outputs revision flow r_ij in R^{HxWx2} and confidence w_ij in R_+^{HxWx2}; p*_ij = r_ij + p_ij",
+      "sourceQuote": "term predicted by the network to correct errors in the dense correspondence field.",
+      "sourceLocator": "§3.2 Update, p.5 (ar5iv)",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Pixelwise damping lambda via softplus (positivity)",
+      "sourceQuote": "We use the softplus operator to ensure that the damping term is positive.",
+      "sourceLocator": "§3.2, p.5",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "8x8 upsampling mask for inverse depth",
+      "sourceQuote": "Additionally, we use the pooled features to predict a 8x8 mask which can be used to upsample the",
+      "sourceLocator": "§3.2, p.5",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Eq. 4: E(G',d') = sum_{(i,j)} || p*_ij - Pi_c(G'_ij o Pi_c^{-1}(p_i,d'_i)) ||^2_{Sigma_ij}, Sigma_ij = diag w_ij; Gauss-Newton",
+      "sourceQuote": "We define the cost function over the",
+      "sourceLocator": "§3.2 Eq. 4, p.5 (ar5iv)",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Each residual contains one depth variable, so the Hessian is block-diagonal in depth",
+      "sourceQuote": "Since each term in Eqn. 4 only includes a single depth variable, the Hessian",
+      "sourceLocator": "§3.2, p.5",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Eq. 5: [[B,E],[E^T,C]][dxi;dd]=[v;w]; dxi=[B-EC^{-1}E^T]^{-1}(v-EC^{-1}w); dd=C^{-1}(w-E^T dxi); lambda added to the depth block",
+      "sourceQuote": "efficiently using the Schur complement with the pixelwise damping factor λ added to the depth block",
+      "sourceLocator": "§3.2 Eq. 5, p.5 (ar5iv)",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "C diagonal, C^{-1}=1/C",
+      "sourceQuote": "where C is diagonal and can be cheaply inverted",
+      "sourceLocator": "§3.2, p.5",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Eq. 2: G^{(k+1)} = Exp(dxi^{(k)}) o G^{(k)}, d^{(k+1)} = dd^{(k)} + d^{(k)}",
+      "sourceQuote": "manifold and vector addition respectively",
+      "sourceLocator": "§3.2 Eq. 2, p.4 (ar5iv)",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Backend frame graph rebuilt from an N x N flow-distance matrix",
+      "sourceQuote": "represented as an N × N distance matrix",
+      "sourceLocator": "§3.4 Backend, p.6",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Stereo doubles the frames and fixes the left-right relative pose in the DBA layer",
+      "sourceQuote": "and fix the relative pose between the left and right",
+      "sourceLocator": "§3.4, p.7",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "C1 quote: 'unlike RAFT, which iteratively updates optical flow, we iteratively update camera poses and depth ... enabling joint global refinement of all camera poses and depth maps'",
+      "sourceQuote": "First, unlike RAFT, which iteratively updates optical flow, we iteratively update camera poses and",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "C2 quote: DBA layer computing 'a Gauss-Newton update to camera poses and dense per-pixel depth so as to maximize their compatibility with the current estimate of optical flow'",
+      "sourceQuote": "Dense Bundle Adjustment (DBA) layer, which computes a Gauss-Newton update to camera poses",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "C3: TartanAir competition error reduced 62% (mono) and 60% (stereo)",
+      "sourceQuote": "we reduce error by 62% over the",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "C3: rank 1st on ETH-3D RGB-D SLAM leaderboard, outperforming second place by 35% under AUC",
+      "sourceQuote": "outperforming the second place by 35% under",
+      "sourceLocator": "§1, p.2; Fig. 4 table",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "C3: EuRoC mono error reduced 82% among methods with zero failures",
+      "sourceQuote": "with monocular input, we reduce error by 82% among methods with zero failures, and by",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "C3: 'by 43% over ORB-SLAM3 considering only the 10' sequences",
+      "sourceQuote": "43% over ORB-SLAM3 considering only the 10 out of 11 sequences it succeeds on.",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "C3: EuRoC stereo 71% over ORB-SLAM3",
+      "sourceQuote": "stereo input, we reduce error by 71% over ORB-SLAM3.",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "C3: TUM-RGBD 83% among methods with zero failures",
+      "sourceQuote": "error by 83% among the methods with zero failures.",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "C4: 'On TartanAir, EuRoC, and TUM-RGBD, we have zero failures.'",
+      "sourceQuote": "On TartanAir, EuRoC, and TUM-RGBD, we have zero failures.",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "C4: ETH-3D 30 of 32 RGB-D datasets tracked vs 19/32 next best",
+      "sourceQuote": "ETH-3D, we successfully track 30 of the 32 RGB-D datasets, while the next best successfully",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "C5: trained only with monocular input, used for stereo/RGB-D without retraining; single model across 4 datasets and 3 modalities",
+      "sourceQuote": "across 4 datasets and 3 modalities are achieved by a single model, trained once with only",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Assumption 1: §1 notes other camera models are supported by other systems; not claimed for DROID-SLAM",
+      "sourceQuote": "modern systems can support a variety of camera models",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Assumption 2: training frame pairs with <50% overlap assigned infinite distance (§3.3)",
+      "sourceQuote": "frames pairs with less than 50% overlap are assigned",
+      "sourceLocator": "§3.3, p.6",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Assumption 4: global-context pooling motivated by incorrect correspondences the network must recognize and reject",
+      "sourceQuote": "input to the GRU. Global context is important in SLAM because incorrect correspondences, caused",
+      "sourceLocator": "§3.2 Update, p.5",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Assumption 5: training quotes 'Fixing the first pose removes the 6-dof gauge freedom.' 'Fixing the second pose resolves the scale freedom.'",
+      "sourceQuote": "removes the 6-dof gauge freedom. Fixing the second pose resolves the scale freedom.",
+      "sourceLocator": "§3.3, p.6",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Assumption 6: no fine-tuning reported ('Without any finetuning', ETH3D)",
+      "sourceQuote": "Without any finetuning, our method ranks 1st on both the train and test splits.",
+      "sourceLocator": "§4 ETH3D-SLAM, p.9",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "TartanAir not real-time, 8 fps",
+      "sourceQuote": "On TartanAir, due to much faster camera motion, we are unable to run in real-time, averaging 8fps.",
+      "sourceLocator": "§4 Timing and Memory, p.9",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Frontend 8 GB; backend more memory intensive; EuRoC/TartanAir/ETH-3D (up to 5000 frames) require a 24 GB GPU",
+      "sourceQuote": "The SLAM frontend can be run on GPUs with 8GB of memory.",
+      "sourceLocator": "§4 Timing and Memory, p.9",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Memory and resource requirements 'are currently the biggest limitation of our system'",
+      "sourceQuote": "requirements are currently the biggest limitation of our system",
+      "sourceLocator": "§4, p.9",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "SLAM system unstable and prone to failure if DBA not used in training (App. B, Fig. 7 right: RAFT + BA vs DROID-SLAM)",
+      "sourceQuote": "SLAM system is unstable and prone to failure if the DBA is not used during training.",
+      "sourceLocator": "App. B, Fig. 7 right, p.13-14",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Without global pooling accuracy degrades (Fig. 7 left; plotted only)",
+      "sourceQuote": "global context in the GRU through spatial pooling",
+      "sourceLocator": "App. B, Fig. 7 left",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "EuRoC mono: ORB-SLAM3 fails (X) on V203 (Table 3); DROID-SLAM has no X in Tables 1, 3, 4, 5",
+      "sourceQuote": "Monocular SLAM on the EuRoC datasets, ATE[m].",
+      "sourceLocator": "Table 3, p.8 (PDF render checked); Tables 1, 4, 5",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "ETH3D: 2 of 32 not tracked; 'dark' datasets not submitted",
+      "sourceQuote": "meaning no image data is available; on these datasets we do not submit any predictions.",
+      "sourceLocator": "§4 ETH3D-SLAM, p.9",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Odometry-only variant avg 0.186 m vs full 0.022 m (Table 3)",
+      "sourceQuote": "Ours (odometry only)† 0.163 0.121 0.242 0.399 0.270 0.103 0.165 0.158 0.102 0.115 0.204 0.186",
+      "sourceLocator": "Table 3, p.8 (PDF checked)",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Weak spots: TartanAir MH005 1.31, MH006 0.30 (Table 1); TUM 360 0.111 ties DeepTAM 0.111 (Table 4); EuRoC stereo MH03 0.035 vs ORB-SLAM2 0.028, ORB-SLAM3 0.024 (Table 5)",
+      "sourceQuote": "Ours 0.015 0.013 0.035 0.048 0.040 0.037 0.011 0.020 0.018 0.015 0.017 0.024",
+      "sourceLocator": "Tables 1, 4, 5 (PDF pp.7, 9, 13 checked)",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Gauge freedom degrades linear-system conditioning and gradient stability; first two GT poses fixed in training (§3.3)",
+      "sourceQuote": "the conditioning of the linear system and the stability of the gradients",
+      "sourceLocator": "§3.3, p.6",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "LieTorch for 'backprogation in the tangent space of all group elements' [50]",
+      "sourceQuote": "backprogation in the tangent space of all group elements.",
+      "sourceLocator": "§3.3, p.5; ref [50]",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Training DBA in PyTorch autodiff; inference custom CUDA kernel, sparse Cholesky on reduced camera block",
+      "sourceQuote": "of the block-sparse structure of the problem, then perform sparse Cholesky decomposition on the",
+      "sourceLocator": "§3.4, p.7",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Backend uses 'the memory efficient implementation proposed in RAFT'",
+      "sourceQuote": "we use the memory efficient implementation proposed in RAFT [49].",
+      "sourceLocator": "§3.4 Backend, p.6",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Jacobians use local parameterization e^{xi_i}G_i, e^{xi_j}G_j and homogeneous 4-vector points",
+      "sourceQuote": "We represent 3D points using homogeneous coordinates",
+      "sourceLocator": "App. C, p.14",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Typo: Eq. 7 prints Pi_c(X)=(f_x X/Z + c_y, f_y Y/Z + c_y); first row should read c_x",
+      "sourceQuote": "given camera intrinsic parameters",
+      "sourceLocator": "App. C Eq. 7, p.14 (ar5iv LaTeX and PDF render both show c_y in both rows)",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Typo: §2 'the greater modeling capacity of indirect approaches' where 'direct' is meant",
+      "sourceQuote": "objective function of indirect approaches with the greater modeling capacity of indirect approaches.",
+      "sourceLocator": "§2, p.3",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Real-time on 2 RTX-3090s: tracking+local BA on GPU 1, global BA + loop closure on GPU 2",
+      "sourceQuote": "Our system can run in real-time with 2 3090 GPUs.",
+      "sourceLocator": "§4 Timing and Memory, p.9",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "EuRoC ~20 fps at 320x512 skipping every other frame",
+      "sourceQuote": "20fps (camera hz) by downsampling to 320 × 512 resolution and skipping every other frame.",
+      "sourceLocator": "§4, p.9",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "TUM-RGBD ~30 fps at 240x320 skipping every other frame",
+      "sourceQuote": "On TUM-RGBD, we average 30fps by downsampling to",
+      "sourceLocator": "§4, p.9",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "TartanAir 8 fps is 'a 16x speedup over the top 2 submissions' which 'run 40x slower than real-time'",
+      "sourceQuote": "However, this is still a 16x speedup over the top 2 submissions to the TartanAir SLAM challenge,",
+      "sourceLocator": "§4, p.8-9",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "All TUM-RGBD results fit one 1080Ti",
+      "sourceQuote": "be produced on a single 1080Ti graphics card.",
+      "sourceLocator": "§4, p.9",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "IMU mentioned only as ORB-SLAM3's capability (§1)",
+      "sourceQuote": "ORB-SLAM3 [5] supports monocular, stereo, RGB-D, and IMU sensors",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Compared against (Tables 1-5, Fig. 4): ORB-SLAM/2/3, DSO, SVO, DSM, VINS-Fusion, D3VO+DSO, DeepV2D, DeepFactors, TartanVO, DeepTAM, OV2SLAM, VOLDOR+COLMAP, SuperGlue+SuperPoint+COLMAP, BundleFusion, ElasticFusion, RFusion, DVO-SLAM, BAD-SLAM",
+      "sourceQuote": "VINS-Fusion [36]",
+      "sourceLocator": "Tables 1-5, Fig. 4",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "relation feeds_into raft -> droid-slam (confidence high)",
+      "sourceQuote": "of recurrent iterative updates, building upon RAFT [49] for optical flow but introducing two key",
+      "sourceLocator": "§1, p.2; §3.1 'Key components of this stage are borrowed from RAFT[49]'; §3.4",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "DeepV2D: none (no page); quote 'DeepV2D alternates between updating depth and updating camera poses, instead of bundle adjustment.'",
+      "sourceQuote": "DeepV2D alternates between updating depth and updating camera poses, instead of bundle",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "BA-Net: none; depth basis vs per-pixel depth; photometric feature-space vs geometric error",
+      "sourceQuote": "BA-Net has a bundle adjustment layer, but their layer is substantially different: it is not",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "DeepFactors: none; 'In contrast, we do not rely on a learned basis, but instead optimize pixelwise depth.'",
+      "sourceQuote": "In contrast, we do not rely on a learned basis, but instead optimize pixelwise depth.",
+      "sourceLocator": "§2, p.3",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "bundle-adjustment: concept prerequisite, not an edge",
+      "sourceQuote": "A key element for accuracy has been full Bundle Adjustment (BA), which jointly",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "colmap: none (baseline comparison, different class); 'The top two submissions use systems built on top of COLMAP [41] and run 40x slower than real-time.'",
+      "sourceQuote": "built on top of COLMAP [41] and run 40x slower than real-time.",
+      "sourceLocator": "§4, p.8",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Dusmanu et al.: none (inspiration only)",
+      "sourceQuote": "network also draws inspiration from Dusmanu et al[14], which builds a neural network into the SfM",
+      "sourceLocator": "§2, p.3",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "Uses LieTorch [50] and TartanAir [55] (training data)",
+      "sourceQuote": "Our network is trained entirely on monocular video from the synthetic TartanAir dataset [55].",
+      "sourceLocator": "§4, p.7",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "Official code https://github.com/princeton-vl/DROID-SLAM",
+      "sourceQuote": "open source code is https://github.com/princeton-vl/DROID-SLAM.",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Feature net: 6 residual blocks + 3 downsampling layers to 1/8 resolution; separate context net",
+      "sourceQuote": "network consists of 6 residual blocks and 3 downsampling layers, producing dense feature maps at",
+      "sourceLocator": "§3.1, p.4",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Update operator 3x3 ConvGRU, hidden 128 (App. D Fig. 9)",
+      "sourceQuote": "3x3 ConvGRU (128)",
+      "sourceLocator": "App. D Fig. 9, p.15 (PDF render checked)",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Training: 250k steps, batch 4, 384x512, 7-frame clips, 15 unrolled iterations, 1 week on 4 RTX-3090s",
+      "sourceQuote": "train our network for 250k steps with a batch size of 4, resolution 384 × 512, and 7 frame clips, and",
+      "sourceLocator": "§4, p.7",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "Average adjacent-frame flow sampled in 8-96 px",
+      "sourceQuote": "distance matrix, such that the average flow between adjacent video frames is between 8px and 96px.",
+      "sourceLocator": "§3.3, p.6",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "Losses with exponentially increasing weight gamma=0.9",
+      "sourceQuote": "apply the losses to the output of every iteration with exponentially increasing weight using γ = 0.9.",
+      "sourceLocator": "§3.3, p.6",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "L_pose = sum_i ||Log_SE3(T_i^{-1} G_i)||_2",
+      "sourceQuote": "distance between the ground truth and predicted poses,",
+      "sourceLocator": "§3.3, p.6 (ar5iv: \\mathcal{L}_{pose}=\\sum_{i}||\\operatorname{Log}_{SE3}(\\mathbf{T}_{i}^{-1}\\cdot\\mathbf{G}_{i})||_{2})",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "Flow loss = mean l2 between GT-induced and predicted-induced flow on adjacent pairs",
+      "sourceQuote": "average l2 distance between the two flow fields.",
+      "sourceLocator": "§3.3, p.6",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "Init: 12 frames; keep previous frame only if flow >16 px; edges within 3 timesteps; 10 iterations",
+      "sourceQuote": "initialize a frame graph by creating an edges between keyframes which are within 3 timesteps apart,",
+      "sourceLocator": "§3.4 Initialization, p.6",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "Frontend adds 3 nearest neighbours by mean flow; linear-motion pose init; keyframe removal by flow distance else oldest",
+      "sourceQuote": "then added to the frame graph adding edges with its 3 closest neighbors as measured by mean optical",
+      "sourceLocator": "§3.4 Frontend, p.6",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "Backend: Chebyshev suppression radius 2",
+      "sourceQuote": "edge, we suppress neighboring edges within a distance of 2, where distance is defined as the",
+      "sourceLocator": "§3.4 Backend, p.6",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "Non-keyframe poses by motion-only BA",
+      "sourceQuote": "non-keyframes, we perform motion-only bundle adjustment by iteratively estimating flow between",
+      "sourceLocator": "§3.4, p.7",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "5 keyframes in experiments (Fig. 6 caption)",
+      "sourceQuote": "We use 5 keyframes (bold) in our experiments.",
+      "sourceLocator": "App. B Fig. 6, p.13",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c099",
+      "claim": "Fig. 8: feature encoder D=128, context encoder D=256",
+      "sourceQuote": "dimension D=128 which the context encoder outputs features with dimension D=256.",
+      "sourceLocator": "App. D Fig. 8 caption, p.15 (PDF render checked)",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "RAFT uses D=256 for the feature encoder",
+      "sourceQuote": "where we set D = 256",
+      "sourceLocator": "RAFT §3.1, p.4",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c101",
+      "claim": "Table 1 Ours MH000-MH007 = 0.08, 0.05, 0.04, 0.02, 0.01, 1.31, 0.30, 0.07; avg 0.24; ORB-SLAM X on MH004, MH005; TartanVO 1.92; DeepV2D 5.03",
+      "sourceQuote": "Ours 0.08 0.05 0.04 0.02 0.01 1.31 0.30 0.07 0.24",
+      "sourceLocator": "Table 1, p.7 (PDF render checked)",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "Table 2 Mono/Stereo: Ours 0.129/0.047; SuperGlue+SuperPoint+COLMAP 0.340/0.119; VOLDOR+COLMAP 0.440/0.177; OV2SLAM 0.510/0.182",
+      "sourceQuote": "SuperGlue [39] + SuperPoint [13] + COLMAP [41] 0.340 0.119",
+      "sourceLocator": "Table 2, p.8 (PDF render checked)",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c103",
+      "claim": "Table 3: Ours avg 0.022; odometry-only 0.186; DSM 0.126; DSO 0.601; per-sequence 0.013, 0.014, 0.022, 0.043, 0.043, 0.037, 0.012, 0.020, 0.017, 0.013, 0.014",
+      "sourceQuote": "Ours 0.013 0.014 0.022 0.043 0.043 0.037 0.012 0.020 0.017 0.013 0.014 0.022",
+      "sourceLocator": "Table 3, p.8 (PDF render checked)",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c104",
+      "claim": "Table 4: Ours 360 0.111, desk 0.018, desk2 0.042, floor 0.021, plant 0.016, room 0.049, rpy 0.026, teddy 0.048, xyz 0.012, avg 0.038; DeepFactors 0.233; DeepV2D 0.375; ORB-SLAM2/3 fail on most",
+      "sourceQuote": "Ours 0.111 0.018 0.042 0.021 0.016 0.049 0.026 0.048 0.012 0.038",
+      "sourceLocator": "Table 4, p.9 (PDF render checked)",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c105",
+      "claim": "Fig. 4 table AUC train/test: Ours 340.42/207.79; BAD-SLAM 280.05/153.47; ORB-SLAM2 156.10/104.28; DVO-SLAM 193.89/71.83; RFusion 17.37/51.94; BundleFusion 84.10/33.84; ElasticFusion 89.06/34.02",
+      "sourceQuote": "Ours 340.42 207.79",
+      "sourceLocator": "Fig. 4 table, p.9 (PDF render checked)",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c106",
+      "claim": "Table 5: Ours avg 0.024; ORB-SLAM3 avg 0.084; ORB-SLAM2 avg not given (V203 absent); SVO avg 0.159",
+      "sourceQuote": "ORB-SLAM3 [5] 0.029 0.019 0.024 0.085 0.052 0.035 0.025 0.061 0.041 0.028 0.521 0.084",
+      "sourceLocator": "Table 5, p.13 (PDF render checked)",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c111",
+      "claim": "Eq. 6 warp p' = Pi_c(G_ij . Pi^{-1}(p,d)), Eq. 8 projection / inverse-projection Jacobians, Eqs. 9-12 adjoint and generator matrices, Eq. 13 chain rule",
+      "sourceQuote": "using the adjoint operator to move the ξi term to the front of the expression",
+      "sourceLocator": "App. C Eqs. 6-13, p.14 (ar5iv and PDF)",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c028",
+      "claim": "Two asynchronous threads: frontend (tracking, keyframe selection, local BA over a window) and backend (global BA over all keyframes)",
+      "sourceQuote": "keyframes, and performs local bundle adjustment.",
+      "sourceLocator": "§3.4, p.6",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true,
+      "note": "'over a window' is the note's wording; the paper says the frontend maintains a collection of keyframes (5 in experiments, Fig. 6). Reasonable paraphrase."
+    },
+    {
+      "id": "c030",
+      "claim": "RGB-D adds a squared inverse-depth-difference term to Eq. 4",
+      "sourceQuote": "penalizing the distance between the predicted inv. depth and inv. depth measured by the sensor.",
+      "sourceLocator": "§3.4 (p.7) and §4 ETH3D (p.9)",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true,
+      "note": "§3.4 says 'squared distance between the measured and predicted depth'; §4 says inverse depth. Combination is correct."
+    },
+    {
+      "id": "c062",
+      "claim": "Precision (fp16/fp32) not stated in the paper",
+      "sourceQuote": "we use the memory efficient implementation proposed in RAFT [49].",
+      "sourceLocator": "whole .txt",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true,
+      "note": "grep for fp16 / half / precision / mixed in the .txt returns nothing; absence confirmed."
+    },
+    {
+      "id": "c083",
+      "claim": "Triggs et al. does not appear in the paper's text or reference list",
+      "sourceQuote": "A key element for accuracy has been full Bundle Adjustment (BA), which jointly",
+      "sourceLocator": "References [1]-[61]",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true,
+      "note": "grep -ci triggs on the .txt returns 0; reference list [1]-[61] read in full. Correct."
+    },
+    {
+      "id": "c107",
+      "claim": "Stereo 71%: 0.024 vs 0.084 -> 71.4%",
+      "sourceQuote": "Compared to ORB-SLAM3[5] we reduce the average ATE by 71%.",
+      "sourceLocator": "App. A, p.13",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true,
+      "note": "(0.084-0.024)/0.084 = 0.714. Correct."
+    },
+    {
+      "id": "c109",
+      "claim": "TartanAir 62% and 60%: (0.340-0.129)/0.340=62.1%, (0.119-0.047)/0.119=60.5%",
+      "sourceQuote": "runs 16x faster and achieves an error 62% lower on the monocular benchmark and 60% lower on the",
+      "sourceLocator": "§4, Table 2, p.8",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true,
+      "note": "Arithmetic correct."
+    },
+    {
+      "id": "c110",
+      "claim": "Total numbered equations: 14 (5 main text, 9 appendix); Eq. page locations p.4/p.5/p.14",
+      "sourceQuote": "Using the chain rule, we can compute the full Jacobians with respect to the variables",
+      "sourceLocator": "§3.1-3.2, App. C",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true,
+      "note": "Eqs. 1-3 on p.4, 4-5 on p.5, 6-14 on p.14: counted from .txt page markers and PDF p.14. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c046",
+      "claim": "Assumption 5: gauge fixed by fixing the first two poses in frontend/backend (§3.4)",
+      "location": "# Assumptions 5",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "update operator to update keyframe poses and depths. We fix the first two poses to remove gauge",
+      "sourceLocator": "§3.4 Frontend, p.6",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true,
+      "note": "§3.4 states pose fixing only in the Frontend paragraph; the Backend paragraph says nothing about gauge.",
+      "proposedFix": "'fixing the first two poses in frontend/backend (§3.4)' -> 'fixing the first two poses in the frontend (§3.4; the backend's gauge handling is not stated)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/teed2021-droid-slam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c064",
+      "claim": "dp'/dd equals the projection Jacobian times (t_x,t_y,t_z,0)^T of G_j o G_i^{-1} (Eq. 14, as printed)",
+      "location": "# Numerical sensitivity",
+      "verdict": "mismatch",
+      "category": "equation",
+      "sourceQuote": "where (tx , ty , tz ) is the translation vector of Gj",
+      "sourceLocator": "App. C Eq. 14, p.14 (ar5iv and PDF render)",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true,
+      "note": "Eq. 14 prints the vector as (t_x, t_y, t_z, 1)^T, not ...0. The printed 1 is also mathematically right: with X=(x,y,1,d), dX'/dd is the 4th column of G_ij, i.e. (t,1). The 4th entry has no effect because the 4th column of dPi_c/dX (Eq. 8) is zero. Separately, Eq. 14's middle term '= dPi_c(X')/dX'' drops the factors dX'/dX * dPi^{-1}/dd (a misprint); a page should write dp'/dd = dPi_c(X')/dX' (t_x,t_y,t_z,1)^T.",
+      "proposedFix": "'(t_x,t_y,t_z,0)^T of $G_j\\circ G_i^{-1}$ (Eq. 14, as printed)' -> '(t_x,t_y,t_z,1)^T of $G_j\\circ G_i^{-1}$ (Eq. 14; the middle equality in Eq. 14 is a misprint)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/teed2021-droid-slam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c079",
+      "claim": "ORB-SLAM / ORB-SLAM2 / ORB-SLAM3: none (Rule B: different paradigm, compared only as baseline)",
+      "location": "# Stated relations row 6",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "Our method does not clearly fit into either of the categories.",
+      "sourceLocator": "§2, p.3; Tables 3-5",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true,
+      "note": "Conclusion (no edge now) is fine because no ORB-SLAM page exists, but the Rule B reason is wrong. Rule B covers different problem classes; ORB-SLAM2/3 solve the same problem (visual SLAM, mono/stereo/RGB-D) and are the head-to-head baselines in Tables 3-5. A different paradigm (indirect vs learned) is not Rule B. Paper ids exist in index.yaml.",
+      "proposedFix": "'none (Rule B: different paradigm, compared only as baseline)' -> 'none yet (no Atlas page; same problem class, so Rule B does not apply; candidate compared_with once orb-slam2/orb-slam3 pages exist)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/teed2021-droid-slam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c080",
+      "claim": "DSO / LSD-SLAM: none (Rule B / baseline only)",
+      "location": "# Stated relations row 7",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "Direct approaches model the image formation process and define an objective function over photomet-",
+      "sourceLocator": "§2, p.3; Table 3",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true,
+      "note": "Same issue as c079: monocular visual odometry/SLAM is the same problem class, so Rule B is the wrong reason. No edge now is fine (no pages). The quote and [16]=LSD-SLAM, [15]=DSO, [61]=DSM mapping are correct; ids exist.",
+      "proposedFix": "'none (Rule B / baseline only)' -> 'none (no Atlas page; baseline only; same problem class, Rule B not applicable)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/teed2021-droid-slam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c086",
+      "claim": "7 benchmarked tables",
+      "location": "# Atlas update plan, Page criterion",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Stereo SLAM on the EuRoC datasets, ATE[m].",
+      "sourceLocator": "Tables 1-5 and the table in Fig. 4",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true,
+      "note": "The paper has Tables 1-5 plus the ETH3D table inside Fig. 4: 6 benchmark tables.",
+      "proposedFix": "'7 benchmarked tables' -> '6 benchmark tables (Tables 1-5 and the Fig. 4 table)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/teed2021-droid-slam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c108",
+      "claim": "EuRoC mono '43% over ORB-SLAM3' is a restricted-subset figure and cannot be recomputed from the printed avg column",
+      "location": "# Provenance",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "ORB-SLAM3 is successful.",
+      "sourceLocator": "Table 3, p.8",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true,
+      "note": "It can be recomputed from the printed per-sequence columns: ORB-SLAM3 mean over the 10 non-V203 sequences = 0.414/10 = 0.0414; Ours over the same 10 = 0.234/10 = 0.0234; reduction 43.5%, consistent with the claim.",
+      "proposedFix": "'is a restricted-subset figure and cannot be recomputed from the printed avg column (ORB-SLAM3 has no average)' -> 'is a restricted-subset figure; recomputed from the per-sequence columns (10 sequences without V203): 0.0234 vs 0.0414 -> 43.5%, consistent'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/teed2021-droid-slam.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Eq. 5 symbol roles are not defined by the paper, and the right-hand-side w is a different quantity from the confidence map w_ij. A page author copying Eq. 5 next to Eq. 4 would confuse the two.",
+      "location": "# Core idea, after 'with C diagonal, C^{-1}=1/C.'",
+      "sourceQuote": "Separating pose and depth variables, the system can be solved",
+      "sourceLocator": "§3.2 Eq. 5, p.5",
+      "sourceId": "teed2021-droid-slam",
+      "proposedFix": "Add: 'The paper does not name the blocks: by structure B is the pose-pose block, E the pose-depth block, C the diagonal depth block (with lambda added), and v, w the pose and depth parts of the gradient (this w is not the confidence map w_ij). The paper says only that lambda is added to the depth block; the exact damping form is not given.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/teed2021-droid-slam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The paper names large moving objects as a cause of incorrect correspondences that the global-context pooling helps reject. This is the paper's only statement about dynamic scenes.",
+      "location": "# Assumptions 4",
+      "sourceQuote": "by large moving objects for example, can degrade the accuracy of the system. It is important for the",
+      "sourceLocator": "§3.2 Update, p.5",
+      "sourceId": "teed2021-droid-slam",
+      "proposedFix": "Add to Assumption 4: 'The paper names \"large moving objects\" as a source of incorrect correspondences (§3.2).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/teed2021-droid-slam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "The EuRoC and TUM-RGBD accuracy numbers were obtained in the downsampled real-time setting (320x512 / 240x320, skipping every other frame). A page quoting Tables 3-4 needs this.",
+      "location": "# Applicability, Timing bullet",
+      "sourceQuote": "in Tab. 3 were obtained in this setting. On TUM-RGBD, we average 30fps by downsampling to",
+      "sourceLocator": "§4 Timing and Memory, p.9",
+      "sourceId": "teed2021-droid-slam",
+      "proposedFix": "Add: 'Table 3 (EuRoC) and Table 4 (TUM-RGBD) results were obtained in these downsampled, frame-skipping real-time settings (§4).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/teed2021-droid-slam.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o004",
+      "description": "Table 4 footnotes: DeepTAM uses RGB-D input and TartanVO uses ground truth to scale relative pose. The other methods get monocular video. This qualifies the TUM 'tie' with DeepTAM and explains why the 83% claim is measured against DeepFactors.",
+      "location": "# Failure regime, weak-spots bullet; # Provenance Table 4",
+      "sourceQuote": "DeepTAM which uses RGB-D and 2 TartanVO which uses ground truth to scale relative pose.",
+      "sourceLocator": "Table 4 caption, p.9",
+      "sourceId": "teed2021-droid-slam",
+      "proposedFix": "Add to the Table 4 provenance line: 'All methods get monocular video except DeepTAM (RGB-D) and TartanVO (ground-truth scale) (Table 4 footnotes).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/teed2021-droid-slam.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 9 first pass; fixes applied as dictated, not re-read"
+}

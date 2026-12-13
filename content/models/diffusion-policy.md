@@ -3,7 +3,7 @@ title: "Diffusion Policy"
 date: 2026-12-13
 summary: "Visuomotor policy represented as a conditional denoising diffusion process over a sequence of robot actions, conditioned on the latest observations and executed in receding-horizon fashion, with a 1D temporal CNN or a time-series transformer as the noise-prediction network and an end-to-end ResNet-18 encoder — 46.9% average improvement over baselines, as reported by the paper for its simulation benchmarks (Tables 1, 2 and 4)."
 tags: ["deep-learning"]
-domain: representation-learning
+domain: robot-guidance
 author: "Vitaly Vorobyev"
 difficulty: advanced
 arch_family: diffusion

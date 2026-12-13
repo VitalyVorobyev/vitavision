@@ -114,6 +114,9 @@
 - id: A5030305998
   name: "Amanda Askell"
 
+- id: A5089122650
+  name: "Anastasios I. Mourikis"
+
 - id: A5051922438
   name: "Anders Glent Buch"
   orcid: "0000-0002-5904-6981"
@@ -154,6 +157,10 @@
 
 - id: A5037015491
   name: "Andrew Howard"
+
+- id: A5108137333
+  name: "Andrew J. Davison"
+  orcid: "0000-0002-3784-099X"
 
 - id: A5026452365
   name: "Andrew Rabinovich"
@@ -415,6 +422,10 @@
   name: "Carlo Tomasi"
   mergedInto: A5079878449
 
+- id: A5110510828
+  name: "Carlos Campos"
+  orcid: "0000-0001-7470-2935"
+
 - id: A5074516721
   name: "Carlton W. Niblack"
 
@@ -506,6 +517,10 @@
   name: "Chris Harris"
   orcid: "0000-0002-1113-3728"
 
+- id: A5050501384
+  name: "Christian Förster"
+  orcid: "0000-0001-7068-2084"
+
 - id: A5049250339
   name: "Christian Rieß"
   orcid: "0000-0002-5556-5338"
@@ -590,6 +605,10 @@
   name: "Dániel Baráth"
   orcid: "0000-0002-8736-0222"
 
+- id: A5087710605
+  name: "Daniel Cremers"
+  orcid: "0000-0002-3079-7984"
+
 - id: A5002090912
   name: "Daniel DeTone"
 
@@ -629,6 +648,9 @@
 - id: A5033089246
   name: "David McAllester"
 
+- id: A5110188365
+  name: "David Molyneaux"
+
 - id: A5103131633
   name: "David Novotný"
   orcid: "0000-0002-9517-1464"
@@ -640,6 +662,10 @@
 - id: A5031492664
   name: "David Suter"
   orcid: "0000-0001-6306-3023"
+
+- id: A5109197499
+  name: "David W Murray"
+  orcid: "0000-0001-5309-5080"
 
 - id: A5014807583
   name: "David W. Capson"
@@ -904,6 +930,9 @@
 - id: A5071956319
   name: "Georg Heigold"
 
+- id: A5060921138
+  name: "Georg Klein"
+
 - id: A5034294456
   name: "George Papandreou"
   orcid: "0000-0002-1468-2976"
@@ -1050,6 +1079,10 @@
 - id: A5165986155
   name: "Iain Barr"
 
+- id: A5089444805
+  name: "Ian D. Reid"
+  orcid: "0000-0001-7790-6423"
+
 - id: A5077035803
   name: "Iasonas Kokkinos"
   orcid: "0000-0002-2606-6476"
@@ -1083,6 +1116,10 @@
   name: "Ivan De Boi"
   orcid: "0000-0003-3060-262X"
 
+- id: A5072782079
+  name: "J. M. M. Montiel"
+  orcid: "0000-0002-3627-7306"
+
 - id: A5017816005
   name: "Jack C. K. Chou"
 
@@ -1091,6 +1128,10 @@
 
 - id: A5088720016
   name: "Jacob Menick"
+
+- id: A5041557343
+  name: "Jakob Julian Engel"
+  orcid: "0000-0002-2799-5808"
 
 - id: A5022416424
   name: "Jakob Uszkoreit"
@@ -1102,6 +1143,9 @@
 
 - id: A5065231880
   name: "Jamie Kiros"
+
+- id: A5002831957
+  name: "Jamie Shotton"
 
 - id: A5056503617
   name: "Jan Kautz"
@@ -1313,6 +1357,14 @@
 
 - id: A5072605113
   name: "Joshua Ainslie"
+
+- id: A5030733231
+  name: "Juan D. Tardós"
+  orcid: "0000-0002-4518-5876"
+
+- id: A5049303130
+  name: "Juan J. Gómez Rodríguez"
+  orcid: "0000-0002-1201-8692"
 
 - id: A5057931031
   name: "Juho Kannala"
@@ -1639,6 +1691,9 @@
   name: "Mathilde Caron"
   orcid: "0000-0001-6594-6698"
 
+- id: A5110102087
+  name: "Matia Pizzoli"
+
 - id: A5040408220
   name: "Matic Fučka"
   orcid: "0009-0007-9654-8386"
@@ -1812,6 +1867,9 @@
 - id: A5114636782
   name: "Niccolo Fusai"
 
+- id: A5027600776
+  name: "Nicholas Molton"
+
 - id: A5042048088
   name: "Nico Blodow"
 
@@ -1879,6 +1937,10 @@
   name: "Olivier J. Hénaff"
   orcid: "0000-0001-8183-9489"
 
+- id: A5071048560
+  name: "Olivier Stasse"
+  orcid: "0000-0001-8569-6155"
+
 - id: A5036240267
   name: "Olli Sílven"
   orcid: "0000-0002-2661-804X"
@@ -1896,6 +1958,10 @@
 - id: A5003562101
   name: "Oriol Vinyals"
   orcid: "0000-0001-7848-7283"
+
+- id: A5025000908
+  name: "Otmar Hilliges"
+  orcid: "0000-0002-5068-3474"
 
 - id: A5113586886
   name: "Owen Robert Mitchell"
@@ -1956,6 +2022,10 @@
 - id: A5057113537
   name: "Peer Stelldinger"
   orcid: "0000-0001-8079-2797"
+
+- id: A5016925825
+  name: "Peiliang Li"
+  orcid: "0000-0001-5839-8777"
 
 - id: A5002942097
   name: "Peize Sun"
@@ -2051,6 +2121,9 @@
   name: "Priya Goyal"
   orcid: "0009-0009-3125-9123"
 
+- id: A5058179120
+  name: "Pushmeet Kohi"
+
 - id: A5100360386
   name: "Qi Zhang"
   orcid: "0000-0002-9448-3829"
@@ -2120,6 +2193,10 @@
 - id: A5065975557
   name: "Rahul Raguram"
 
+- id: A5003906835
+  name: "Raul Mur-Artal"
+  orcid: "0000-0003-2026-5092"
+
 - id: A5104029574
   name: "Rebecca König"
 
@@ -2140,6 +2217,14 @@
 
 - id: A5040619988
   name: "Ricardo Barreira"
+
+- id: A5111628551
+  name: "Richard A. Newcombe"
+  orcid: "0009-0004-9091-8989"
+
+- id: A5044545618
+  name: "Richard Elvira"
+  orcid: "0000-0002-0458-6788"
 
 - id: A5020216442
   name: "Richard Hartley"
@@ -2304,9 +2389,16 @@
   name: "Seungkyu Lee"
   orcid: "0000-0002-9721-4093"
 
+- id: A5014927177
+  name: "Shahram Izadi"
+
 - id: A5029566548
   name: "Shang-Wen Li"
   orcid: "0000-0003-0656-9874"
+
+- id: A5001947944
+  name: "Shaojie Shen"
+  orcid: "0000-0002-5573-2909"
 
 - id: A5100824251
   name: "Shaoqing Ren"
@@ -2435,6 +2527,14 @@
 - id: A5073763227
   name: "Stephen Tyree"
 
+- id: A5025573831
+  name: "Stergios I. Roumeliotis"
+  orcid: "0009-0001-3056-0426"
+
+- id: A5031564691
+  name: "Steve E. Hodges"
+  orcid: "0000-0001-9314-7762"
+
 - id: A5071951202
   name: "Steve Vanlanduit"
   orcid: "0000-0002-7975-1338"
@@ -2547,6 +2647,10 @@
   name: "Thomas Kollar"
   orcid: "0000-0003-2598-8118"
 
+- id: A5066540684
+  name: "Thomas Schöps"
+  orcid: "0000-0002-5222-4247"
+
 - id: A5083016682
   name: "Thomas Unterthiner"
   orcid: "0000-0001-5361-3087"
@@ -2610,6 +2714,10 @@
 
 - id: A5090522908
   name: "Tomer Moscovich"
+
+- id: A5082261032
+  name: "Tong Qin"
+  orcid: "0000-0002-0994-9816"
 
 - id: A5054396186
   name: "Tony Lindeberg"

@@ -3,7 +3,7 @@
 Working document: what the Atlas covers per field, what is missing, and the order in which to ingest.
 Feeds the coverage waves in `docs/atlas/roadmap.md`.
 
-**Inventory date: 2026-12-12.** Produced from the repo, not from memory:
+**Inventory date: 2026-12-13.** Produced from the repo, not from memory:
 
 - Pages: frontmatter of every `content/{algorithms,models,concepts}/*.md` parsed with gray-matter
   (kind, `draft`, `quality`, `domain`, `tags`, `sources.primary`, `sources.references`).
@@ -18,12 +18,12 @@ Re-run the same inventory before planning a wave; the counts below go stale with
 
 | Item | Count |
 |---|---|
-| Published pages | 198 — 79 algorithms · 82 models · 37 concepts (0 drafts) |
+| Published pages | 209 — 89 algorithms · 83 models · 37 concepts (0 drafts) |
 | Narratives | 13 published (+ `example-draft`) |
-| Registered sources | 236 — 234 papers · 2 repos · 0 docs |
-| Research notes | 211 (100 v2 · 111 v1); every note has an index entry |
-| Registered, no note | 9 |
-| Note, but not `sources.primary` of any page ("note-only") | 42 (40 papers · 2 repos) |
+| Registered sources | 248 — 246 papers · 2 repos · 0 docs |
+| Research notes | 223 (112 v2 · 111 v1); every note has an index entry |
+| Registered, no note | 25 |
+| Note, but not `sources.primary` of any page ("note-only") | 44 |
 | Cited ids missing from the index | 0 |
 | Concept pages without a `sources:` block | 3 — `scale-space`, `image-gradient`, `structure-tensor` |
 
@@ -31,23 +31,28 @@ Pages by `domain`:
 
 | Domain | Pages |
 |---|---|
-| features | 43 |
-| geometry | 26 |
-| segmentation | 17 |
-| representation-learning | 14 |
-| calibration | 13 |
-| detection | 8 |
-| depth | 5 |
+| geometry | 57 |
+| features | 47 |
+| calibration | 21 |
+| representation-learning | 20 |
+| segmentation | 18 |
+| detection | 11 |
+| targets | 8 |
+| robot-guidance | 7 |
+| depth | 6 |
+| anomaly-detection | 6 |
 | image-formation | 5 |
-| targets | 5 |
-| anomaly-detection | 4 |
 | stitching | 3 |
 
-Registered, no note (9): `cordella2004-vf2`, `lucchese2003-saddle`, `shiu1989-calibration`,
-`sinzinger2007-model-based`, `dao2022-flashattention`, `ainslie2023-gqa`, `tschannen2025-siglip2`,
-`jeong2023-winclip`, `liu2023-simplenet`.
+Registered, no note (25): `ainslie2023-gqa`, `ballard1981-generalized-hough`, `burt1983-laplacian-pyramid`,
+`chou1991-finding`, `cordella2004-vf2`, `dao2022-flashattention`, `devernay1995-subpixel-nms`,
+`halir1998-ellipse`, `hinterstoisser2012-linemod`, `jeong2023-winclip`, `kasa1976-circle-fit`,
+`lindeberg1994-scale-space`, `liu2023-simplenet`, `lucchese2003-saddle`, `nister2004-five-point`,
+`park1994-axxb`, `schweighofer2006-planar-pose`, `shiu1989-calibration`, `sinzinger2007-model-based`,
+`steger1998-curvilinear`, `steger2001-similarity`, `strobl2006-optimal`, `tabatabai1984-subpixel-edge`,
+`wilson1996-relative-control`, `zhuang1994-axyb`.
 
-Note-only (41), grouped by what they are:
+Note-only (44; the groups below list the 2026-12-12 set), grouped by what they are:
 
 | Group | Ids | Cited as reference by |
 |---|---|---|
@@ -234,21 +239,23 @@ line (Brox, TV-L1), the CNN line before RAFT (FlowNet, PWC-Net), transformer flo
 
 | Work | Status | Ref |
 |---|---|---|
-| Nistér, Naroditsky, Bergen 2004, visual odometry (CVPR) | missing | |
-| Davison et al. 2007, MonoSLAM (TPAMI) | missing | |
-| Klein & Murray 2007, PTAM (ISMAR) | missing | |
-| Mourikis & Roumeliotis 2007, MSCKF (ICRA) | missing | |
-| Newcombe et al. 2011, KinectFusion (ISMAR) | missing | |
-| Engel, Schöps, Cremers 2014, LSD-SLAM (ECCV) | missing | |
-| Forster, Pizzoli, Scaramuzza 2014, SVO (ICRA) | missing | |
-| Mur-Artal, Montiel, Tardós 2015, ORB-SLAM (IEEE T-RO) | missing | |
-| Engel, Koltun, Cremers 2018, DSO (TPAMI) | missing | |
-| Qin, Li, Shen 2018, VINS-Mono (IEEE T-RO) | missing | |
-| Campos et al. 2021, ORB-SLAM3 (IEEE T-RO) | missing | |
-| Teed & Deng 2021, DROID-SLAM (NeurIPS) | missing | |
+| Nistér, Naroditsky, Bergen 2004, visual odometry (CVPR) | missing, no open copy | |
+| Davison et al. 2007, MonoSLAM (TPAMI) | page | `monoslam` |
+| Klein & Murray 2007, PTAM (ISMAR) | page | `ptam` |
+| Mourikis & Roumeliotis 2007, MSCKF (ICRA) | page | `msckf` |
+| Newcombe et al. 2011, KinectFusion (ISMAR) | page | `kinectfusion` |
+| Engel, Schöps, Cremers 2014, LSD-SLAM (ECCV) | page | `lsd-slam` |
+| Forster, Pizzoli, Scaramuzza 2014, SVO (ICRA) | page | `svo` |
+| Mur-Artal, Montiel, Tardós 2015, ORB-SLAM (IEEE T-RO) | page | `orb-slam` |
+| Mur-Artal & Tardós 2017, ORB-SLAM2 (IEEE T-RO) | page | `orb-slam2` |
+| Engel, Koltun, Cremers 2018, DSO (TPAMI) | page | `dso` |
+| Qin, Li, Shen 2018, VINS-Mono (IEEE T-RO) | page | `vins-mono` |
+| Campos et al. 2021, ORB-SLAM3 (IEEE T-RO) | page | `orb-slam3` |
+| Teed & Deng 2021, DROID-SLAM (NeurIPS) | page | `droid-slam` |
 
-Coverage: 0 page / 0 note-only / 12 missing. Gap: whole field. Anchors that would gain links: `orb`,
-`bundle-adjustment`, `lucas-kanade`, `pose-estimation`, `colmap`, `raft`.
+Coverage: 12 page / 0 note-only / 0 registered / 1 missing (Nistér 2004, no open copy). Gaps: dense and
+neural-field SLAM, loop-closure place recognition (DBoW2), stereo/event-camera VO. Anchors gaining links:
+`orb`, `bundle-adjustment`, `lucas-kanade`, `fast-corner-detector`, `icp-registration`, `raft`.
 
 ### Stereo, MVS, NeRF and 3D Gaussian splatting
 
@@ -523,7 +530,7 @@ Coverage: 0 page / 0 note-only / 12 missing. Gap: whole field. Few existing page
 Coverage: 16 page / 0 note-only / 0 registered / 0 missing. Methods the pages lean on that have no
 page or registered paper: ALBEF, LiT, GLIP, the DETR-family DINO detector, Perceiver; PaliGemma,
 Prismatic, PaLI-X, ACT, Open X-Embodiment (RT-X), EfficientNet, DDPM/DDIM and flow matching. The
-VLA pages are filed under `representation-learning` until a robot-guidance domain is decided.
+seven VLA pages are filed under the `robot-guidance` domain.
 
 ### Stitching
 
@@ -556,7 +563,7 @@ blending and seams, post-APAP warps.
 | Visual servoing & robot guidance | 0 | 0 | 0 | 14 |
 | Features, matching & tracking | 9 | 1 | 0 | 6 |
 | Optical flow | 4 | 0 | 0 | 9 |
-| SLAM / VO | 0 | 0 | 0 | 12 |
+| SLAM / VO | 12 | 0 | 0 | 1 |
 | Stereo, MVS, NeRF, 3DGS | 1 | 0 | 0 | 12 |
 | Feed-forward 3D | 4 | 0 | 0 | 5 |
 | Object pose (6-DoF) | 11 | 1 | 1 | 0 |
@@ -571,7 +578,7 @@ blending and seams, post-APAP warps.
 | VLM / VLA | 16 | 0 | 0 | 0 |
 | Stitching | 3 | 0 | 0 | 9 |
 
-Counts are table rows (a row may bundle several pages). Empty fields: SLAM/VO, generative. Near-empty: metrology, image-formation primary sources, VLM/VLA, hand-eye.
+Counts are table rows (a row may bundle several pages). Empty fields: generative. Near-empty: metrology, image-formation primary sources, VLM/VLA, hand-eye.
 
 ## Reference debt from verification
 
@@ -723,7 +730,7 @@ Links gained: the two hand-eye pages, wave-2 servoing pages, `pose-estimation`, 
 6. Object pose estimation (6-DoF)
 7. Vision-language and vision-language-action models
 8. Multi-view geometry & pose (P3P, BA, remaining solvers) — done for the open-access sources
-9. SLAM / visual odometry
+9. SLAM / visual odometry — done (2026-12-13); ingestion waves paused
 10. Stereo, MVS, NeRF and 3D Gaussian splatting
 11. Features, matching & tracking
 12. Optical flow

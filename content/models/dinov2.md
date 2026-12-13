@@ -38,6 +38,9 @@ relations:
   - type: compared_with
     target: mae
     confidence: high
+  - type: feeds_into
+    target: openvla
+    confidence: high
 implementations:
   - role: official
     repo: https://github.com/facebookresearch/dinov2

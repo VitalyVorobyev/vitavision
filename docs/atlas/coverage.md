@@ -18,10 +18,10 @@ Re-run the same inventory before planning a wave; the counts below go stale with
 
 | Item | Count |
 |---|---|
-| Published pages | 187 — 75 algorithms · 75 models · 37 concepts (0 drafts) |
+| Published pages | 194 — 75 algorithms · 82 models · 37 concepts (0 drafts) |
 | Narratives | 13 published (+ `example-draft`) |
-| Registered sources | 224 — 222 papers · 2 repos · 0 docs |
-| Research notes | 199 (88 v2 · 111 v1); every note has an index entry |
+| Registered sources | 231 — 229 papers · 2 repos · 0 docs |
+| Research notes | 206 (95 v2 · 111 v1); every note has an index entry |
 | Registered, no note | 9 |
 | Note, but not `sources.primary` of any page ("note-only") | 41 (39 papers · 2 repos) |
 | Cited ids missing from the index | 0 |
@@ -508,17 +508,18 @@ Coverage: 0 page / 0 note-only / 12 missing. Gap: whole field. Few existing page
 | Liu et al. 2023, LLaVA (NeurIPS) | page | `llava` |
 | Liu et al. 2024, Grounding DINO (ECCV) | page | `grounding-dino` |
 | Tschannen et al. 2025, SigLIP 2 | page | `siglip-2` |
-| Brohan et al. 2023, RT-1 (RSS) | missing | |
-| Driess et al. 2023, PaLM-E (ICML) | missing | |
-| Brohan et al. 2023, RT-2 (CoRL) | missing | |
-| Chi et al. 2023, Diffusion Policy (RSS) | missing | |
-| Octo Model Team 2024, Octo (RSS) | missing | |
-| Kim et al. 2024, OpenVLA (CoRL) | missing | |
-| Black et al. 2024, π0 | missing | |
+| Brohan et al. 2023, RT-1 (RSS) | page | `rt-1` |
+| Driess et al. 2023, PaLM-E (ICML) | page | `palm-e` |
+| Brohan et al. 2023, RT-2 (CoRL) | page | `rt-2` |
+| Chi et al. 2023, Diffusion Policy (RSS) | page | `diffusion-policy` |
+| Octo Model Team 2024, Octo (RSS) | page | `octo` |
+| Kim et al. 2024, OpenVLA (CoRL) | page | `openvla` |
+| Black et al. 2024, π0 | page | `pi0` |
 
-Coverage: 9 page / 0 note-only / 0 registered / 7 missing. Gaps: every VLA model (RT-1, PaLM-E,
-RT-2, Diffusion Policy, Octo, OpenVLA, π0) — wave 7 part 2. Methods the new pages lean on that have
-no page or registered paper: ALBEF, LiT, GLIP, the DETR-family DINO detector, Perceiver.
+Coverage: 16 page / 0 note-only / 0 registered / 0 missing. Methods the pages lean on that have no
+page or registered paper: ALBEF, LiT, GLIP, the DETR-family DINO detector, Perceiver; PaliGemma,
+Prismatic, PaLI-X, ACT, Open X-Embodiment (RT-X), EfficientNet, DDPM/DDIM and flow matching. The
+VLA pages are filed under `representation-learning` until a robot-guidance domain is decided.
 
 ### Stitching
 
@@ -563,7 +564,7 @@ blending and seams, post-APAP warps.
 | Image formation & low-level | 1 | 0 | 0 | 14 |
 | Representation learning | 8 | 2 | 0 | 6 |
 | Generative (diffusion) | 0 | 0 | 0 | 12 |
-| VLM / VLA | 9 | 0 | 0 | 7 |
+| VLM / VLA | 16 | 0 | 0 | 0 |
 | Stitching | 3 | 0 | 0 | 9 |
 
 Counts are table rows (a row may bundle several pages). Empty fields: SLAM/VO, generative. Near-empty: metrology, image-formation primary sources, VLM/VLA, hand-eye.

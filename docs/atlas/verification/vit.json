@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "4b7e12458d6e440cde3613b69a0ffbb8a06cae7ba0a1c553e283fae00cac33dc",
+  "pageHash": "9739309192171ef3c116ecb971f03ab1a0398ecba805af0db6416adacc39e4f6",
   "sources": [
     {
       "id": "dosovitskiy2020-vit",
@@ -638,5 +638,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "verdicts of 2026-12-12 re-recorded after frontmatter-only edits on 2026-12-13 (feeds_into links to wave 7 pages added, each judged by that page's verifier); body not re-read"
+  "runNote": "verdicts of 2026-12-12; verdicts re-recorded after frontmatter-only edits on 2026-12-13 (feeds_into links to wave 7 pages added, each judged by that page's verifier); body not re-read"
 }

@@ -1,0 +1,1247 @@
+{
+  "slug": "octo",
+  "kind": "model",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "10c1d908c341d4c52a6e31520093d07d48840979000cb13fdfcf0e29b460db16",
+  "sources": [
+    {
+      "id": "octo2024-octo",
+      "cacheFile": "docs/papers/.cache/octo2024-octo.txt",
+      "cacheHash": "0355d97cc29353e15d4f1efffe38c613425bc52ac475efd0905ee2393ea17468",
+      "reason": "internal_inconsistency: Table I caption says success rates are averaged over 20 trials per domain, while App. F says the Berkeley Bimanual task was evaluated with 10 trials. Recorded for the ledger only; per instructions this must not be surfaced on the page, and the page's '20 trials per domain' matches the Table I caption."
+    },
+    {
+      "id": "octo2024-octo",
+      "cacheFile": "docs/papers/.cache/octo2024-octo.html",
+      "cacheHash": "90ae9df3235461d1138b849729dd6c8c6db76c3cccde514ed060d34a7a33cc94",
+      "reason": "internal_inconsistency: Table I caption says success rates are averaged over 20 trials per domain, while App. F says the Berkeley Bimanual task was evaluated with 10 trials. Recorded for the ledger only; per instructions this must not be surfaced on the page, and the page's '20 trials per domain' matches the Table I caption."
+    },
+    {
+      "id": "octo2024-octo",
+      "cacheFile": "docs/papers/.cache/octo2024-octo.pdf",
+      "cacheHash": "73bff297cfafe523319162124e6b7f96919c0930e0a380f307255c4c7464ac93",
+      "reason": "internal_inconsistency: Table I caption says success rates are averaged over 20 trials per domain, while App. F says the Berkeley Bimanual task was evaluated with 10 trials. Recorded for the ledger only; per instructions this must not be surfaced on the page, and the page's '20 trials per domain' matches the Table I caption."
+    },
+    {
+      "id": "brohan2023-rt1",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt1.txt",
+      "cacheHash": "76293e6a6971f8ac1099f44bf058352fdcd0dbd467448c10c4ed3bc389964841"
+    },
+    {
+      "id": "brohan2023-rt1",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt1.html",
+      "cacheHash": "5de0be0479a2d886fdd0855a20549b84e300c9621fcea3c6899962758f8e20ab"
+    },
+    {
+      "id": "brohan2023-rt1",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt1.pdf",
+      "cacheHash": "81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767"
+    },
+    {
+      "id": "brohan2023-rt2",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt2.txt",
+      "cacheHash": "f4f87c23a8eb3076b838cc06c02f7eff9fad37d95da486ba8b06be7db1b2daf2"
+    },
+    {
+      "id": "brohan2023-rt2",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt2.html",
+      "cacheHash": "33831f087e01eb5d67d4e9000725e82780ee4b0e99a99f11a0c69403f376f347"
+    },
+    {
+      "id": "brohan2023-rt2",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt2.pdf",
+      "cacheHash": "0a62dc36bbbfdea232ad45a0ab75c82e9cf535b55333ff22c02d5da1897ccac3"
+    },
+    {
+      "id": "chi2023-diffusion-policy",
+      "cacheFile": "docs/papers/.cache/chi2023-diffusion-policy.txt",
+      "cacheHash": "5f51239d4159ab51794f5bd60c82c46cf67cdb90b7a80b8991fbe4ee296af9e7"
+    },
+    {
+      "id": "chi2023-diffusion-policy",
+      "cacheFile": "docs/papers/.cache/chi2023-diffusion-policy.html",
+      "cacheHash": "2f37659b791286d0c54c870e4662fc6bc71adbd63829ba78f6e2b08b18216b3c"
+    },
+    {
+      "id": "chi2023-diffusion-policy",
+      "cacheFile": "docs/papers/.cache/chi2023-diffusion-policy.pdf",
+      "cacheHash": "b65c474b696a4802d8f1457d86b637ce2c5521412570d3aa928cd54563babc8f"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.txt",
+      "cacheHash": "6f00f0fd90f3f3da2945cdbb0b57968da5c14c5800e36c21bd3f836d96f2b632"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.html",
+      "cacheHash": "38433afece65ee3bcf76712d5d867efe3c6afad0e6a41dc495b38a0e4fbcf150"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.pdf",
+      "cacheHash": "8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6"
+    },
+    {
+      "id": "kim2024-openvla",
+      "cacheFile": "docs/papers/.cache/kim2024-openvla.txt",
+      "cacheHash": "886906a28a65c545dda0e426cc1f2d05801815327a6321c0d0421b72dd468938"
+    },
+    {
+      "id": "kim2024-openvla",
+      "cacheFile": "docs/papers/.cache/kim2024-openvla.html",
+      "cacheHash": "9b9620029a3ad1b9f34495d081cf0c56bf2721951ba1ff39cad68cf09015a4d4"
+    },
+    {
+      "id": "kim2024-openvla",
+      "cacheFile": "docs/papers/.cache/kim2024-openvla.pdf",
+      "cacheHash": "353c37df34458f12f969b14dfd8b77175b727b9cddea7bb891759beddeefe1be"
+    },
+    {
+      "id": "black2024-pi0",
+      "cacheFile": "docs/papers/.cache/black2024-pi0.txt",
+      "cacheHash": "04a30cae659e05ba6c62a8cf9f7ae55d21adaf5c7750f5c9ef9a63f2d7b69c60"
+    },
+    {
+      "id": "black2024-pi0",
+      "cacheFile": "docs/papers/.cache/black2024-pi0.html",
+      "cacheHash": "7b1d699ac425c0d214d85331062267afedb3f87c8fd48079c99e4ea62e2434ed"
+    },
+    {
+      "id": "black2024-pi0",
+      "cacheFile": "docs/papers/.cache/black2024-pi0.pdf",
+      "cacheHash": "fbdfba56258bdbd220207ba63410c6c943e43a73e97a7a5a47ca0bc74204f821"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 99,
+    "derived": 9,
+    "mismatch": 4,
+    "not-in-source": 0,
+    "unverifiable": 7
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "pretrained on 800k Open X-Embodiment trajectories",
+      "sourceQuote": "800k trajectories from the Open X-Embodiment dataset",
+      "sourceLocator": "Abstract",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Octo-Small 27M, Octo-Base 93M (summary; params field)",
+      "sourceQuote": "(27M params) and Octo-Base (93M params).",
+      "sourceLocator": "§III-E",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "72% average success over six finetuning domains against 20% for a from-scratch baseline (Table I)",
+      "sourceQuote": "Octo (Ours) 70% 75% 50% 60% 100% 80% 72%",
+      "sourceLocator": "Table I",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "finetuned to new observations and action spaces from about 100 demonstrations",
+      "sourceQuote": "Each domain uses ∼ 100 target demonstrations and the same",
+      "sourceLocator": "Table I caption",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "framework: jax",
+      "sourceQuote": "Finetuning scripts for Octo models, in JAX.",
+      "sourceLocator": "§III-E",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Octo takes a task specification, either a language instruction or a goal image, and a short sequence of RGB camera observations, and outputs a chunk of several consecutive continuous low-level robot actions (§III-A)",
+      "sourceQuote": "consecutive actions, similar to prior work [98, 17].",
+      "sourceLocator": "§III-A",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "The paper calls this kind of model a generalist robot policy: one pretrained network that controls many robots and tasks (§I)",
+      "sourceQuote": "eralist robot policies” (GRPs), emphasizing their ability to per-",
+      "sourceLocator": "§I",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Earlier multi-robot policies are described as lacking flexibility: they typically restrict users to the sensory inputs and action space used in pretraining (§II). For prior architectures such as RT-1, adding or removing an image input or changing the task specification would require re-initialising or re-training large components (§III-A).",
+      "sourceQuote": "they typically require users to stick to the sensory inputs",
+      "sourceLocator": "§II (RT-1 part: §III-A, '[10, 81], where adding or removing an image input or changing'; [10] = RT-1)",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "new observation streams, task types or action heads are added at finetuning time while the pretrained backbone weights are retained (§III-A, Fig. 2)",
+      "sourceQuote": "we can wholly retain the pretrained",
+      "sourceLocator": "§III-A",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "first generalist manipulation policy that is fully open source, covering training pipeline, checkpoints and data (§I)",
+      "sourceQuote": "including the training pipeline, model checkpoints, and data.",
+      "sourceLocator": "§I",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Hybrid: modality tokenizers, a transformer backbone and readout heads (§III-A)",
+      "sourceQuote": "consists of three key parts: input tokenizers that transform",
+      "sourceLocator": "§III-A",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Language is tokenized and encoded by a pretrained t5-base (111M) encoder",
+      "sourceQuote": "guage embedding tokens. We use the t5-base (111M)",
+      "sourceLocator": "§III-A",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "images pass through a shallow convolution stack and are split into flattened 16x16 patches, giving 256 tokens for the third-person camera and 64 for the wrist camera",
+      "sourceQuote": "16 × 16. This results in 256 tokens for the 3rd person camera",
+      "sourceLocator": "App. D",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "plus 16 language tokens (§III-A, App. D)",
+      "sourceQuote": "16 language embedding tokens.",
+      "sourceLocator": "App. D",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Third-person images are randomly cropped and resized to 256x256, wrist images are resized to 128x128, with colour jitter and normalisation to [-1, 1] (App. D)",
+      "sourceQuote": "stochastic crops followed be a resize to 256 × 256, followed by",
+      "sourceLocator": "App. D",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "The observation history is 2 frames (§III-D)",
+      "sourceQuote": "We train using 2 frames of observation history",
+      "sourceLocator": "§III-D",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "the pretrained head targets delta end-effector control and a new head is attached for other action spaces, for example the 14-dimensional joint space of the Berkeley Bimanual setup (§III-A; §IV; App. F)",
+      "sourceQuote": "head that maps to the 14-dimensional action space of ALOHA",
+      "sourceLocator": "App. F (Berkeley Bimanual)",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "e_l, e_g, e_o = T(T_l, T_g, T_o) and a readout head R(e) outputs the actions (§III-A)",
+      "sourceQuote": "R(e) that produce the desired outputs, i.e., actions a.",
+      "sourceLocator": "§III-A",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Learnable position embeddings are added and tokens are arranged sequentially as task tokens followed by the observation tokens of each time step",
+      "sourceQuote": "learnable position embeddings p to task",
+      "sourceLocator": "§III-A",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "observation tokens attend causally to same-or-earlier observation tokens and to the task tokens",
+      "sourceQuote": "tokens can only attend causally to tokens from the same or",
+      "sourceLocator": "§III-A",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "learned readout tokens T_{R,t} attend to earlier observation and task tokens but are not attended to by them; compared to the [CLS] token of BERT (§III-A)",
+      "sourceQuote": "task tokens before it in the sequence, but is not attended to by",
+      "sourceLocator": "§III-A",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Missing language or wrist-camera information in a dataset is handled by fully masking the corresponding tokens (§III-A)",
+      "sourceQuote": "Tokens corresponding to non-existing observations are fully",
+      "sourceLocator": "§III-A",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "At inference x^K ~ N(0, I) and K denoising steps with a learned network eps_theta(x^k, e, k), conditioned on the previous step output, the step index and the readout embedding e",
+      "sourceQuote": "that is conditioned on the output",
+      "sourceLocator": "§III-C",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Eq. 1: x^{k-1} = alpha( x^k - gamma eps_theta(x^k, e, k) + N(0, sigma^2 I) )",
+      "sourceQuote": "x^{k-1}=\\alpha(x^{k}-\\gamma\\epsilon_{\\theta}(x^{k},e,k)+\\mathcal{N}\\big(0,\\sigma^{2}I\\big)).",
+      "sourceLocator": "Eq. 1 (ar5iv .html LaTeX)",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "alpha, gamma and sigma are the hyperparameters of the noise schedule, a standard cosine schedule (§III-C)",
+      "sourceQuote": "schedule: we use the standard cosine schedule from [66]. We",
+      "sourceLocator": "§III-C",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Training uses the standard DDPM objective: Gaussian noise is added to dataset actions and eps_theta is trained to reconstruct the original action (§III-C)",
+      "sourceQuote": "to reconstruct the original action. For a detailed explanation",
+      "sourceLocator": "§III-C",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Only one backbone forward pass is made per predicted action chunk; the multi-step denoising runs inside the head",
+      "sourceQuote": "only one forward pass of the transformer backbone is performed",
+      "sourceLocator": "§III-C",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "a 3-layer MLP with hidden dimension 256, residual connections and layer normalisation",
+      "sourceQuote": "The diffusion action head consists of a 3-layer MLP",
+      "sourceLocator": "App. D",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "using 20 diffusion steps (§III-C, App. D)",
+      "sourceQuote": "with a cosine noise schedule [66] and 20",
+      "sourceLocator": "App. D",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "The paper refers to Chi et al. for a detailed explanation of diffusion policy training (§III-C)",
+      "sourceQuote": "of diffusion policy training, see Chi et al. [17]. We list all",
+      "sourceLocator": "§III-C",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "The pretraining mixture is 25 datasets from Open X-Embodiment, 800k trajectories, all with image observations and delta end-effector actions; datasets lacking either were removed",
+      "sourceQuote": "no image streams, as well as those that do not use delta end-",
+      "sourceLocator": "§III-B",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Fractal, Kuka and Bridge have 17.0% of the mixture each, BC-Z 9.1%, Hydra 6.0% and Language Table 5.9%",
+      "sourceQuote": "Stanford Hydra Dataset [5] 6.0%",
+      "sourceLocator": "Table III",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "more diverse datasets get doubled weight and repetitive ones are down-weighted",
+      "sourceQuote": "tasks and environments, and then double the weight of the",
+      "sourceLocator": "§III-B",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Gripper actions are aligned across datasets as absolute, +1 open and 0 closed (§III-B)",
+      "sourceQuote": "that a gripper command of +1 means “the gripper is open” and",
+      "sourceLocator": "§III-B",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Goal-image conditioning uses hindsight relabeling, and the language or goal-image input is randomly zeroed per example so that one model supports both (§III-D)",
+      "sourceQuote": "augmentations during training, and randomly zero out the",
+      "sourceLocator": "§III-D",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Training is imitation of demonstrations",
+      "sourceQuote": "trains via imitation; future work may consider learning from",
+      "sourceLocator": "§V",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "AdamW, learning rate 3e-4, 2000 warmup steps, reciprocal-square-root schedule, weight decay 0.1, gradient clipping 1, batch size 2048 (Table IV, §III-D)",
+      "sourceQuote": "Learning Rate 3e-4",
+      "sourceLocator": "Table IV",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Finetuning uses about 100 in-domain trajectories for 50k steps with cosine decay after linear warmup, updating the full model (§III-C, §IV)",
+      "sourceQuote": "finetune for 50k steps using a cosine decay learning rate decay",
+      "sourceLocator": "§III-C",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "six new domains with about 100 demonstrations each, 20 trials per domain, Octo averages 72% against 20% for ResNet+Transformer from scratch and 15% for finetuned VC-1 (Table I)",
+      "sourceQuote": "VC-1 [57] 5% 0% 30% 0% 10% 50% 15%",
+      "sourceLocator": "Table I and caption",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Table I labels its row \"Octo\" without stating the model size",
+      "sourceQuote": "Octo (Ours) 70% 75% 50% 60% 100% 80% 72%",
+      "sourceLocator": "Table I",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Octo-Small 12 layers, hidden 384, MLP 1536, 6 heads, 27M; Octo-Base 12 layers, hidden 768, MLP 3072, 12 heads, 93M (Table V)",
+      "sourceQuote": "Octo-Base 12 768 3072 12 93M",
+      "sourceLocator": "Table V",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "their backbones mirror ViT-S and ViT-B (Table V, §III-D)",
+      "sourceQuote": "transformer backbone that mirrors the size of a ViT-S, and",
+      "sourceLocator": "§III-D",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "A third size, Octo-Tiny at 10M, appears only in the scaling study (Fig. 6, §IV-C)",
+      "sourceQuote": "els [97]: Octo-Tiny (10M), Octo-Small (27M), and Octo-Base",
+      "sourceLocator": "§IV-C",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "The ViT-B-sized model was trained for 300k steps on a TPU v4-128 pod in 14 hours",
+      "sourceQuote": "300k steps with a batch size of 2048 using a TPU v4-128 pod,",
+      "sourceLocator": "§III-D",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "a finetuning run of the same model on one NVIDIA A5000 (24 GB) takes approximately 5 hours (§III-D)",
+      "sourceQuote": "a single NVIDIA A5000 GPU with 24GB of VRAM takes",
+      "sourceLocator": "§III-D",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Training pipeline, JAX finetuning scripts, standalone data loaders and Octo-Small and Octo-Base checkpoints are released by the authors (§III-E)",
+      "sourceQuote": "Standalone data loaders for Open X-Embodiment data,",
+      "sourceLocator": "§III-E",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Claims to be the first generalist robot policy that can be effectively finetuned to new observation and action spaces, and the first fully open-source generalist manipulation policy (§I)",
+      "sourceQuote": "dataset [67]. Octo is the first GRP that can be effectively",
+      "sourceLocator": "§I",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "individual components ... have been discussed in prior work, and the generalist robot policy built from them is the novel element (§I)",
+      "sourceQuote": "generalist robot policy is unique and novel.",
+      "sourceLocator": "§I",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Pretraining on 800k trajectories from Open X-Embodiment, described as the largest robot manipulation dataset to date (§I, §II)",
+      "sourceQuote": "largest robot manipulation dataset to date",
+      "sourceLocator": "Abstract / §I",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "prior architectures, including RT-1 (Brohan et al.), would require re-initialising or re-training large components when inputs change (§III-A)",
+      "sourceQuote": "[10, 81], where adding or removing an image input or changing",
+      "sourceLocator": "§III-A",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "The comparison model RT-1-X is the released checkpoint trained on the Open X-Embodiment data, not RT-1 itself (§II, §IV)",
+      "sourceQuote": "generalist robot policy, RT-1-X [67], using the released",
+      "sourceLocator": "§IV Comparisons",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "with 10 trials per task and two language tasks per robot (App. F)",
+      "sourceQuote": "the corresponding OXE dataset and performed 10 trials per task",
+      "sourceLocator": "§IV-A; App. F",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "It performed similarly to RT-2-X (55B) on the WidowX and RT-1 Robot tasks (§IV-A)",
+      "sourceQuote": "to RT-2-X (55 billion parameters) [103] and found that Octo",
+      "sourceLocator": "§IV-A",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "RT-2-X is described as a 55B vision-language model finetuned on the Open X-Embodiment dataset (§IV); see [RT-2](/atlas/rt-2) for the underlying model.",
+      "sourceQuote": "2-X, a 55 billion parameter vision-language model finetuned",
+      "sourceLocator": "§IV Comparisons",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "The WidowX RT-2-X numbers are taken from another paper and the RT-1 Robot evaluations were run by the RT-2-X authors (Fig. 5 footnote)",
+      "sourceQuote": "RT-2-X numbers from [7] (dashed bar) and use the same tasks for the Octo",
+      "sourceLocator": "Fig. 5 footnote 1",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "All zero-shot tasks are in-distribution tasks from the pretraining data, on robots with delta end-effector control and RGB observations (§IV, §IV-A)",
+      "sourceQuote": "and the observation spaces are RGB images.",
+      "sourceLocator": "§IV Evaluation setups; §IV-A",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Zero-shot generalisation (Table VII, Octo-Small, WidowX): 85% in-distribution, 80% novel objects, 40% novel environment, 5% novel skills",
+      "sourceQuote": "Octo-small along several different axes. Octo performs the best on in-distribution tasks and generalizes well to novel objects",
+      "sourceLocator": "Table VII",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Ablations on WidowX with 40 trials (Table II / VI, Octo-Small): full 83%, RT-X mix of 11 datasets 60%, single robot dataset (Bridge Data) 43%, discretised 18%, MSE 35%, ResNet-50 plus transformer 70%",
+      "sourceQuote": "Single robot dataset (Bridge Data) 43%",
+      "sourceLocator": "Table II / Table VI; §IV-C",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "MSE head produces hedging policies that move slowly and fail to rotate the gripper; discretised head decisive but imprecise, often missing the grasp (App. E)",
+      "sourceQuote": "yet they lacked precision and often missed the grasp.",
+      "sourceLocator": "App. E",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Scale (Fig. 6, §IV-C): zero-shot performance improves from Octo-Tiny (10M) to Octo-Small (27M) to Octo-Base (93M)",
+      "sourceQuote": "the policy scales with increasing model size. We find that the",
+      "sourceLocator": "§IV-C / Fig. 6",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "A from-scratch large transformer overfit quickly on the small finetuning datasets, so a ResNet+FiLM baseline was used as the from-scratch comparison (§IV)",
+      "sourceQuote": "architecture from scratch overfit quickly on the small datasets.",
+      "sourceLocator": "§IV Comparisons",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "struggles with adequately processing wrist-camera information, finetuning often better with only a third-person camera; only 27% of the data has wrist-camera information (§V)",
+      "sourceQuote": "current Octo model struggles with adequately processing wrist",
+      "sourceLocator": "§V",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Language conditioning weaker than goal-image conditioning, attributed to modality coverage: only 56% of the pretraining data contains language annotations (§V)",
+      "sourceQuote": "information and only 56% of the pretraining data contains",
+      "sourceLocator": "§V",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "On WidowX goal-image conditioning had a 25% higher success rate than language (§IV-A)",
+      "sourceQuote": "a 25% higher success rate than when evaluated with language",
+      "sourceLocator": "§IV-A",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Training is by imitation of optimal demonstrations; suboptimal or online data would need alternative objectives (§V)",
+      "sourceQuote": "sub-optimal or online interaction data that require alternative",
+      "sourceLocator": "§V",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Only single-arm and dual-arm manipulators were trained and evaluated (§V)",
+      "sourceQuote": "exclusively on single and dual-arm manipulators; expanding",
+      "sourceLocator": "§V",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "policies trained with proprioceptive observations seemed generally worse, which the paper hypothesises is causal confusion",
+      "sourceQuote": "propioceptive observations seemed generally worse, po-",
+      "sourceLocator": "App. E (Adding Proprioceptive Inputs)",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "finetuning with force-torque input still worked on Berkeley Insertion (Table I)",
+      "sourceQuote": "∗: New observation input (force-torque",
+      "sourceLocator": "Table I",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "one frame of history helped and longer history showed no benefit on the tasks tried",
+      "sourceQuote": "observe benefits of increasing the history length further",
+      "sourceLocator": "App. E",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "patch size 16 beat 32, particularly on grasping and fine-grained tasks, at four times the token count",
+      "sourceQuote": "(the number of tokens is 4×), so understanding how to",
+      "sourceLocator": "App. E",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "a frozen t5-base worked best, with a larger T5 (386M) or finetuning its last two layers giving no improvement",
+      "sourceQuote": "base model resulted in the best language-conditioned",
+      "sourceLocator": "App. E",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "a small frame-shuffle buffer (20k) hurt zero-shot performance, while shuffling before image decoding allowed up to 500k",
+      "sourceQuote": "small shuffle buffer (20k) and trajectory-level interleaving",
+      "sourceLocator": "App. E",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Brohan, A. et al. RT-1: Robotics Transformer for Real-World Control at Scale. 2023.",
+      "sourceQuote": "arXiv:2212.06817v2 [cs.RO] 11 Aug 2023",
+      "sourceLocator": "cache header",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Brohan, A. et al. RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control. 2023.",
+      "sourceQuote": "arXiv:2307.15818v1 [cs.RO] 28 Jul 2023",
+      "sourceLocator": "cache header",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Chi, C. et al. Diffusion Policy: Visuomotor Policy Learning via Action Diffusion. 2023.",
+      "sourceQuote": "Systems (RSS), 2023.",
+      "sourceLocator": "Octo reference [17]",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "Dosovitskiy, A. et al. An Image is Worth 16x16 Words. ICLR, 2021.",
+      "sourceQuote": "Published as a conference paper at ICLR 2021",
+      "sourceLocator": "cache header",
+      "sourceId": "dosovitskiy2020-vit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "Both RT-1-X and RT-2-X were trained on a more restricted subset of 350K Open X-Embodiment episodes, against 800k for Octo (§IV).",
+      "sourceQuote": "restricted subset of 350K episodes (compared to 800k episodes",
+      "sourceLocator": "§IV Comparisons",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "All the head-to-head numbers come from OpenVLA's paper, not this one.",
+      "sourceQuote": "RT-1-X [1], RT-2-X [1], and Octo [5]. RT-1-X (35M parameters) and Octo (93M parameters) are",
+      "sourceLocator": "OpenVLA §5.1 Comparisons",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Octo is 93M parameters, accepts a wrist camera, a goal image or language, and new observations or action heads",
+      "sourceQuote": "different camera configurations (e.g., workspace or wrist",
+      "sourceLocator": "Octo §I (also 'either language commands or goal images — all by simply'; new inputs/heads §III-A, Fig. 2; 93M Table V)",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "BridgeData V2 zero-shot (Table 4, 17 tasks): Octo 20.0 ± 2.6% against OpenVLA 70.6 ± 3.2%",
+      "sourceQuote": "Mean Success Rate      18.5±2.7%     20.0±2.6%      50.6±3.5%       70.6±3.2%",
+      "sourceLocator": "OpenVLA Table 4 (App. B.1.3); 17 tasks x 10 trials (§5.1)",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "the suite is harder than earlier evaluations, so Octo scores below previously reported numbers (App. B.1.2)",
+      "sourceQuote": "the success rates for policies like RT-1-X and Octo are lower than what is reported in prior works.",
+      "sourceLocator": "OpenVLA App. B.1.2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "Google robot (Table 6): 26.7 ± 5.8% against 85.0 ± 4.6%.",
+      "sourceQuote": "Mean Success Rate   33.3±6.1%     26.7±5.8%     78.3±5.4%       85.0±4.6%",
+      "sourceLocator": "OpenVLA Table 6 (App. B.2.2); 12 tasks x 5 trials",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "Fine-tuned on Franka (Table 7): 43.4 ± 4.4% against 67.2 ± 4.0% on Franka-Tabletop",
+      "sourceQuote": "Average                                                                48.5±4.9%          43.4±4.7%          43.4±4.4%    43.4±4.6%    67.2±4.0%",
+      "sourceLocator": "OpenVLA Table 7 (PDF p. 32)",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "38.3 ± 8.5% against 58.3 ± 7.2% on Franka-DROID",
+      "sourceQuote": "Average                                                                35.0±8.0%          26.7±7.5%          38.3±8.5%    21.7±6.6%    58.3±7.2%",
+      "sourceLocator": "OpenVLA Table 7 (PDF p. 32)",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "with Octo ahead on Cover with Towel (91.7% against 50.0%)",
+      "sourceQuote": "“Cover <object> with Towel” (in-distribution)            12              16.7%               20.8%            91.7%        41.7%         50.0%",
+      "sourceLocator": "OpenVLA Table 7 (PDF p. 32)",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "On LIBERO (Table 12) the averages are 75.1 ± 0.6% and 76.5 ± 0.6%, and Octo is best on LIBERO-Goal, 84.6 ± 0.9% against 79.2 ± 1.0%.",
+      "sourceQuote": "OpenVLA fine-tuned (ours)       84.7 ± 0.9%    1       88.4 ± 0.8%    2        79.2 ± 1.0%    2      53.7 ± 1.3%    1      76.5 ± 0.6%    1.5",
+      "sourceLocator": "OpenVLA Table 12 (App. E.2)",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c099",
+      "claim": "OpenVLA's final model needs 15 GB in bfloat16 for inference (OpenVLA paper, §3.5)",
+      "sourceQuote": "21,500 A100-hours, using a batch size of 2048. During inference, OpenVLA requires 15GB of GPU",
+      "sourceLocator": "OpenVLA §3.5",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "while Octo-Base fine-tunes in about 5 hours on one A5000 (this paper)",
+      "sourceQuote": "a single NVIDIA A5000 GPU with 24GB of VRAM takes",
+      "sourceLocator": "Octo §III-D",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c103",
+      "claim": "All the evidence comes from π0's paper (§VI-A, §VI-C), on π0's own robots and tasks.",
+      "sourceQuote": "high-frequency control. We also compare to Octo [50], a",
+      "sourceLocator": "π0 §VI-A; §VI-C ('VLA [24] and Octo [50], which also employ a pre-training')",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c104",
+      "claim": "There Octo was trained on π0's pre-training mixture for 320k steps, against 700k for the main π0 and 160k for a compute-parity π0.",
+      "sourceQuote": "320k for Octo). We also include a version of the OpenVLA",
+      "sourceLocator": "π0 §VI-A",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c105",
+      "claim": "In the fine-tuning study Octo was fine-tuned from its public checkpoint at a single dataset size.",
+      "sourceQuote": "available pre-trained checkpoints for these models, which are",
+      "sourceLocator": "π0 §VI-C",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c106",
+      "claim": "Octo is 93M parameters and not a vision-language-action model; π0 is 3.3B.",
+      "sourceQuote": "smaller 93M parameter model. While Octo is not a VLA, it",
+      "sourceLocator": "π0 §VI-A; 3.3B: §IV ('for a total of 3.3 billion parameters.')",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c107",
+      "claim": "The π0 paper reports π0 ahead of Octo and says Octo does support action chunks but \"has a comparatively limited representational capacity\".",
+      "sourceQuote": "but has a comparatively limited representational capacity. This",
+      "sourceLocator": "π0 §VI-A",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c108",
+      "claim": "Its results are figure-only, so no per-task scores are quoted",
+      "sourceQuote": "The results, shown",
+      "sourceLocator": "π0 §VI-A (Fig. 7), §VI-C (Fig. 11)",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c111",
+      "claim": "it is small enough to fine-tune on one GPU (about 5 hours on an A5000 for Octo-Base)",
+      "sourceQuote": "approximately 5 hours and can be sped up with multi-GPU",
+      "sourceLocator": "Octo §III-D",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c113",
+      "claim": "Octo-Small and Octo-Base checkpoints are released",
+      "sourceQuote": "(27M params) and Octo-Base (93M params).",
+      "sourceLocator": "Octo §III-E",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c116",
+      "claim": "Kim, M. J. et al. OpenVLA: An Open-Source Vision-Language-Action Model. 2024. arXiv 2406.09246",
+      "sourceQuote": "arXiv:2406.09246v3 [cs.RO] 5 Sep 2024",
+      "sourceLocator": "cache header",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c117",
+      "claim": "Black, K. et al. π0: A Vision-Language-Action Flow Model for General Robot Control. 2024. arXiv 2410.24164",
+      "sourceQuote": "arXiv:2410.24164v4 [cs.LG] 8 Jan 2026",
+      "sourceLocator": "cache header",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c118",
+      "claim": "relation compared_with openvla (confidence medium); caution \"Evidence comes from OpenVLA's paper only; Octo is 93M parameters with flexible sensors and action heads, OpenVLA 7B with one third-person image.\"",
+      "sourceQuote": "Comparisons. We compare OpenVLA’s performance to three prior generalist manipulation policies:",
+      "sourceLocator": "OpenVLA §5.1, §5.2, App. E",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c046",
+      "claim": "The paper does not discuss the precision or conditioning of the diffusion sampler.",
+      "sourceQuote": "with a cosine noise schedule [66] and 20",
+      "sourceLocator": "App. D / §III-C",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true,
+      "note": "Absence claim checked by reading §III-C, App. D and App. E: only schedule, step count, head size and objective are given; no discussion of sampler precision or numerical conditioning. Correct."
+    },
+    {
+      "id": "c057",
+      "claim": "Octo-Base had a 29% higher success rate than RT-1-X (35M parameters), on average over WidowX, UR5 and RT-1 Robot",
+      "sourceQuote": "a 29% higher success rate than RT-1-X (35M parameters). For",
+      "sourceLocator": "§IV-A; Fig. 5 legend",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true,
+      "note": "Text says 'Octo'; Fig. 5 legend reads 'Octo (93M)', and 93M = Octo-Base (Table V). Identification as Octo-Base is correct."
+    },
+    {
+      "id": "c063",
+      "claim": "The paper gives the per-bar values of Fig. 5 only graphically.",
+      "sourceQuote": "a 29% higher success rate than RT-1-X (35M parameters). For",
+      "sourceLocator": "§IV-A / Fig. 5",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true,
+      "note": "Checked: no table or text gives per-robot Fig. 5 values; only the 29% average and 'performed similarly'. Correct."
+    },
+    {
+      "id": "c086",
+      "claim": "For the choice between this model and RT-1, see [When to choose RT-1 over Octo](/atlas/rt-1#when-to-choose-rt-1-over-octo).",
+      "sourceQuote": "generalist robot policy, RT-1-X [67], using the released",
+      "sourceLocator": "§IV Comparisons",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true,
+      "note": "Link check: content/models/rt-1.md line 95 has '## When to choose RT-1 over Octo'; github-slugger gives 'when-to-choose-rt-1-over-octo', so the anchor resolves. The bullet duplicates no prose. It sits in the Limitations list, which the page introduces as 'From the Discussion (§V)'; harmless, but it is not a §V statement."
+    },
+    {
+      "id": "c090",
+      "claim": "OpenVLA's averages are mostly higher.",
+      "sourceQuote": "Octo fine-tuned                 78.9 ± 1.0%    2       85.7 ± 0.9%    3        84.6 ± 0.9%    1      51.1 ± 1.3%    2      75.1 ± 0.6%     2",
+      "sourceLocator": "Tables 4, 6, 7, 12",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true,
+      "note": "Check: OpenVLA's overall averages are higher in all five reported settings (Bridge 70.6 vs 20.0, Google 85.0 vs 26.7, Franka-Tabletop 67.2 vs 43.4, Franka-DROID 58.3 vs 38.3, LIBERO 76.5 vs 75.1); counting the four LIBERO suites as well, Octo is higher in 1 of 9 (LIBERO-Goal). 'Mostly' is correct under the per-suite count; 'all overall averages' would also be correct."
+    },
+    {
+      "id": "c098",
+      "claim": "Octo is not the more accurate choice on these benchmarks.",
+      "sourceQuote": "we find that fine-tuned OpenVLA achieves highest average success rate and rank, followed by fine-tuned Octo",
+      "sourceLocator": "OpenVLA Table 12 caption; Tables 4, 6, 7",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true,
+      "note": "Follows from the averages above; OpenVLA's §5.2 also calls OpenVLA 'a strong default option'. Fair as a summary given the per-task exceptions the page names."
+    },
+    {
+      "id": "c102",
+      "claim": "Choosing Octo for a wrist camera, a non-standard sensor or action space, or limited GPU memory is an inference from the two papers, not a statement of either.",
+      "sourceQuote": "Expanding OpenVLA to support multiple image and proprioceptive inputs as well",
+      "sourceLocator": "OpenVLA §6; Octo §I/§III-A",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true,
+      "note": "Correct as a recommendation: neither paper recommends Octo over OpenVLA (OpenVLA §5.2 recommends OpenVLA as a default). The inputs to the inference are in the sources: OpenVLA's single-image limitation (§6), its memory remark (§5.4), Octo's flexible inputs and action heads (§III-A). Correctly marked as inference."
+    },
+    {
+      "id": "c110",
+      "claim": "On that evidence Octo is not the better choice for task performance.",
+      "sourceQuote": "and all comparisons, even the “parity” version of our model",
+      "sourceLocator": "π0 Fig. 7 caption; §VI-C",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true,
+      "note": "Follows from π0's reported results (Fig. 7: parity π0 outperforms all baselines; §VI-C: π0 generally outperforms). Fair summary of the only evidence."
+    },
+    {
+      "id": "c115",
+      "claim": "Preferring Octo when GPU memory or fine-tuning budget is the binding constraint is an inference from the two papers, not a statement of either.",
+      "sourceQuote": "smaller 93M parameter model. While Octo is not a VLA, it",
+      "sourceLocator": "π0 §VI-A; Octo §III-D",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true,
+      "note": "Correct: neither paper recommends Octo over π0. Inputs: 93M vs 3.3B (π0 §VI-A, §IV) and Octo's single-A5000 fine-tune (Octo §III-D). Correctly marked as inference."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c048",
+      "claim": "The official repository is not archived and not a fork",
+      "location": "Implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "octo2024-octo",
+      "quoteVerified": null,
+      "note": "No cached source covers repo state. Live check (gh api repos/octo-models/octo): fork=false, archived=false, license spdx MIT. Confirmed true as of 2026-12-13.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c049",
+      "claim": "commit 241fb3514b7c40957a86d869fecb7c7fc353f540 (pinned SHA)",
+      "location": "frontmatter implementations[0]",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "octo2024-octo",
+      "quoteVerified": null,
+      "note": "Live check: SHA exists in octo-models/octo (2024-07-31, 'Merge pull request #122 ... Update setup.py to find all packages'). Not coverable by a cached source.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c050",
+      "claim": "Its README lists Octo-Base (93M) and Octo-Small (27M) checkpoints, hosted on Hugging Face, and its examples load later versions, octo-base-1.5 and octo-small-1.5",
+      "location": "Implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "octo2024-octo",
+      "quoteVerified": null,
+      "note": "Live check of README at the pinned SHA: Checkpoints table lists Octo-Base (huggingface.co/rail-berkeley/octo-base, 93M Params) and Octo-Small (rail-berkeley/octo-small, 27M Params); code examples load hf://rail-berkeley/octo-base-1.5 and octo-small-1.5. The page attributes no v1.5 property to the paper (README's v1.5 changes and its 'action chunking size of 4' are not stated on the page). Paper's own listing loads hf://rail-berkeley/octo-base (App. B).",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c051",
+      "claim": "The repository code is MIT licensed (frontmatter license: MIT); the licence of the checkpoints was not checked",
+      "location": "Implementations / frontmatter",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "octo2024-octo",
+      "quoteVerified": null,
+      "note": "Live check: LICENSE at the pinned SHA begins 'MIT License / Copyright (c) 2023 Robotic AI & Learning Lab Berkeley'. Not in any cached source.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c080",
+      "claim": "Ghosh, D. et al. (Octo Model Team). Octo: An Open-Source Generalist Robot Policy. Robotics: Science and Systems, 2024. arXiv 2405.12213",
+      "location": "References 1",
+      "verdict": "unverifiable",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "octo2024-octo",
+      "quoteVerified": null,
+      "note": "Title, first-listed author and arXiv id are in the cache ('arXiv:2405.12213v2'); the RSS 2024 venue is not stated in the arXiv cache. docs/papers/index.yaml registers venue 'Robotics: Science and Systems' and the repo README citation gives Proceedings of RSS 2024; no change needed.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c089",
+      "claim": "OpenVLA is 7B and takes one third-person image (OpenVLA paper, §6).",
+      "location": "When to choose Octo over OpenVLA, s2",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "third-person camera images.",
+      "sourceLocator": "OpenVLA App. E.1 item 5 ('OpenVLA's visual inputs only consist of third-person camera images'); §6: 'it currently only supports single-image'",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true,
+      "note": "Minor locator gap. §6 states single-image observations (and lists multiple images, proprioception and observation history as future work) but not 'third-person'; 'third-person' is stated in App. E.1. 7B: OpenVLA abstract/Fig. 1 '7B-parameter'.",
+      "proposedFix": "old: \"OpenVLA is 7B and takes one third-person image (OpenVLA paper, §6).\" -> new: \"OpenVLA is 7B and takes one third-person image, with no proprioception or observation history (OpenVLA paper, §6, App. E.1).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/octo.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c101",
+      "claim": "These figures are not like-for-like, so no cost winner is claimed.",
+      "location": "When to choose Octo over OpenVLA, para 2 s3",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "OpenVLA, a 7B-parameter model, consumes more memory at inference time than prior open-source",
+      "sourceLocator": "OpenVLA §5.4",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true,
+      "note": "The two quoted figures are indeed not like-for-like, but OpenVLA's own paper does name a winner on inference memory: §5.4 continues 'generalist policies such as Octo, which has <100M parameters.' Saying no cost winner can be claimed understates the evidence for Octo; the newer paper itself concedes the point.",
+      "proposedFix": "old: \"These figures are not like-for-like, so no cost winner is claimed.\" -> new: \"These figures are not like-for-like, but OpenVLA's paper itself says that OpenVLA consumes more memory at inference time than Octo, which has fewer than 100M parameters (§5.4).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/octo.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c109",
+      "claim": "and it gives no training or inference cost for either model.",
+      "location": "When to choose Octo over π0, s6",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "total on-board inference   73 ms",
+      "sourceLocator": "π0 App. D, Table I ('Inference time of our model on an NVIDIA GeForce RTX 4090 GPU.')",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true,
+      "note": "π0's paper does give an inference cost for π0: 73 ms on-board (86 ms off-board) per action chunk with 3 camera images on an RTX 4090 (App. D, Table I). It gives no training compute for either model (only step counts) and no cost for Octo.",
+      "proposedFix": "old: \"Its results are figure-only, so no per-task scores are quoted, and it gives no training or inference cost for either model.\" -> new: \"Its results are figure-only, so no per-task scores are quoted. It gives no training compute for either model and no inference cost for Octo; for π0 it reports 73 ms per action chunk on one RTX 4090 (App. D).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/octo.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c112",
+      "claim": "the code is MIT",
+      "location": "When to choose Octo over π0, para 2 s2",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "octo2024-octo",
+      "quoteVerified": null,
+      "note": "Repository licence; no cached source covers it. Confirmed live earlier today (LICENSE at the pinned SHA is MIT); not re-requested.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c114",
+      "claim": "For π0 the repository (openpi) states Apache-2.0 code and provides a base checkpoint and fine-tuned checkpoints, with no licence stated for the checkpoints.",
+      "location": "When to choose Octo over π0, para 2 s3",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "black2024-pi0",
+      "quoteVerified": null,
+      "note": "Attributed on the page to the repository, not the paper (correct: the π0 cache never mentions openpi, a code release or a licence). Not checkable from caches; live-checked earlier today, not re-requested.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c119",
+      "claim": "relation compared_with pi0 (confidence medium); caution \"Compared on π0's own tasks only; Octo (93M, not a VLA) trained on π0's mixture for 320k steps.\"",
+      "location": "frontmatter relations[1]",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "available pre-trained checkpoints for these models, which are",
+      "sourceLocator": "π0 §VI-A, §VI-C",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true,
+      "note": "Type, direction and confidence are right: π0 compares itself with Octo as a peer robot foundation model (§VI-A 'We compare to other robot foundation models'); not Rule A (π0 has no goal-image conditioning); medium fits one-sided, figure-only evidence. Host: Octo (2024-05) older than π0 (2024-10). pi0.md line 109 carries a single pointer bullet to /atlas/octo#when-to-choose-octo-over-π0 (github-slugger keeps 'π0': 'when-to-choose-octo-over-π0' resolves). The caution is incomplete: '320k steps on π0's mixture' holds only for the out-of-box study (§VI-A); in the fine-tuning study (§VI-C) Octo is the public OXE-pretrained checkpoint. As written a reader takes every comparison as the π0-mixture Octo.",
+      "proposedFix": "old: caution: \"Compared on π0's own tasks only; Octo (93M, not a VLA) trained on π0's mixture for 320k steps.\" -> new: caution: \"Compared on π0's own tasks only; Octo (93M, not a VLA) trained on π0's mixture for 320k steps out of the box, fine-tuned from its public checkpoint.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/octo.md (caution as dictated)",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Fairness to Octo in the Franka fine-tuning comparison: Octo also beats OpenVLA on 'Knock <object> Over' (in-distribution, 83.3% vs 75.0%, bold in Table 7), not only on Cover with Towel; naming one task implies it is the only one.",
+      "location": "When to choose Octo over OpenVLA, s6",
+      "sourceQuote": "“Knock <object> Over” (in-distribution)                  12              33.3%               25.0%            83.3%        75.0%         75.0%",
+      "sourceLocator": "OpenVLA Table 7 (PDF p. 32)",
+      "sourceId": "kim2024-openvla",
+      "proposedFix": "old: \"with Octo ahead on Cover with Towel (91.7% against 50.0%).\" -> new: \"with Octo ahead on Cover with Towel (91.7% against 50.0%) and on in-distribution Knock Over (83.3% against 75.0%).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/octo.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "OpenVLA's LIBERO protocol uses only the third-person camera for every method, explicitly because OpenVLA takes only third-person images, so the wrist-camera input the page lists as an Octo advantage was not used there.",
+      "location": "When to choose Octo over OpenVLA, s7 (LIBERO sentence)",
+      "sourceQuote": "we do not use the wrist camera images that are additionally provided in the original datasets.",
+      "sourceLocator": "OpenVLA App. E.1 item 5",
+      "sourceId": "kim2024-openvla",
+      "proposedFix": "old: \"On LIBERO (Table 12) the averages are\" -> new: \"On LIBERO (Table 12), with every method restricted to the third-person camera (App. E.1), the averages are\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/octo.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "In π0's fine-tuning study Octo was run on only two of the six tasks (Stack Bowls, Tupperware in Microwave) at one dataset size (5 h); 'at a single dataset size' leaves the task subset unstated.",
+      "location": "When to choose Octo over π0, s3",
+      "sourceQuote": "all of the baselines on the stack bowls and Tupperware in mi-",
+      "sourceLocator": "π0 §VI-C; Fig. 11 (PDF p. 10)",
+      "sourceId": "black2024-pi0",
+      "proposedFix": "old: \"In the fine-tuning study Octo was fine-tuned from its public checkpoint at a single dataset size.\" -> new: \"In the fine-tuning study Octo was fine-tuned from its public checkpoint at a single dataset size, on two of the six tasks (stack bowls and Tupperware in microwave).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/octo.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 7: full re-verification against the Octo, OpenVLA and π0 papers after two comparison sections were added; seven dictated fixes (incl. the pi0 caution) then applied and the RT-1 pointer line moved out of the limitations list, not re-read"
+}

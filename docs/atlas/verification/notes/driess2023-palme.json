@@ -1,0 +1,778 @@
+{
+  "slug": "driess2023-palme",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "ade58ba4501d585c2d7a908ac324d9e482f6dfcd7eab638aa093a87432898910",
+  "sources": [
+    {
+      "id": "driess2023-palme",
+      "cacheFile": "docs/papers/.cache/driess2023-palme.txt",
+      "cacheHash": "06f0cb69f9f42f39f9fd9503dc5ad965a1f33b753eba40611cfddb8d9f15cdb4"
+    },
+    {
+      "id": "driess2023-palme",
+      "cacheFile": "docs/papers/.cache/driess2023-palme.html",
+      "cacheHash": "5f14ade1577243adf84f1fb8c725b4e22d93dab3bedc88cde75ddaf16bd0179c"
+    },
+    {
+      "id": "driess2023-palme",
+      "cacheFile": "docs/papers/.cache/driess2023-palme.pdf",
+      "cacheHash": "535cc3c7fe1ae7428b9ac7d6a3738a0529975aadc372b2229ea0cb2ce724576a"
+    },
+    {
+      "id": "brohan2023-rt2",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt2.txt",
+      "cacheHash": "f4f87c23a8eb3076b838cc06c02f7eff9fad37d95da486ba8b06be7db1b2daf2"
+    },
+    {
+      "id": "brohan2023-rt2",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt2.html",
+      "cacheHash": "33831f087e01eb5d67d4e9000725e82780ee4b0e99a99f11a0c69403f376f347"
+    },
+    {
+      "id": "brohan2023-rt2",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt2.pdf",
+      "cacheHash": "0a62dc36bbbfdea232ad45a0ab75c82e9cf535b55333ff22c02d5da1897ccac3"
+    },
+    {
+      "id": "alayrac2022-flamingo",
+      "cacheFile": "docs/papers/.cache/alayrac2022-flamingo.txt",
+      "cacheHash": "7645da209dd96389df5b2ecbfd613b8785434a6d31290e85e0a0f8789e08fa4e"
+    },
+    {
+      "id": "alayrac2022-flamingo",
+      "cacheFile": "docs/papers/.cache/alayrac2022-flamingo.html",
+      "cacheHash": "9d41717a416842afa33ed6fb77dc8ce252393f098104a4fd2c4f948dc45e67de"
+    },
+    {
+      "id": "alayrac2022-flamingo",
+      "cacheFile": "docs/papers/.cache/alayrac2022-flamingo.pdf",
+      "cacheHash": "27af622bf50987fd98a03451a27a670adfaeefd5218a3e990b37abc326ba63f0"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 68,
+    "derived": 0,
+    "mismatch": 6,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Eq. (1): p(w_{1:L}) = prod_{l=1}^{L} p_LM(w_l | w_{1:l-1})",
+      "sourceQuote": "neural architectures realize this by factorizing into",
+      "sourceLocator": "§3, Eq. (1)",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Eq. (2): p(w_{n+1:L} | w_{1:n}) = prod_{l=n+1}^{L} p_LM(w_l | w_{1:l-1}) (prefix conditioning)",
+      "sourceQuote": "prefix w1:n without the necessity to change the architecture",
+      "sourceLocator": "§3, Eq. (2)",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Eq. (3): x_i = gamma(w_i) for text tokens, x_i = phi_j(O_j)_i for observation O_j; a single observation is usually encoded into multiple vectors",
+      "sourceQuote": "Note that a single observation Oj is usually encoded into",
+      "sourceLocator": "§3, Eq. (3)",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "gamma : W -> X, x_i = gamma(w_i) in R^k, |W| = 256 000",
+      "sourceQuote": "case, |W| = 256 000 (Chowdhery et al., 2022).",
+      "sourceLocator": "§3, Token embedding space",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "learned encoder phi : O -> X^q (q vectors per observation)",
+      "sourceQuote": "tion space O (refer to Sec. 4 for details) into a sequence of",
+      "sourceLocator": "§3, Multi-modal sentences",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "observation vectors placed dynamically within the surrounding text rather than at fixed positions",
+      "sourceQuote": "but instead placed dynamically within the surrounding text.",
+      "sourceLocator": "§3",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "PaLM (decoder-only) is the pre-trained LLM; the model is trained end-to-end",
+      "sourceQuote": "(Chowdhery et al., 2022) as the pre-trained language model,",
+      "sourceLocator": "§3",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "state MLP phi_state maps s in R^S into the language embedding space",
+      "sourceQuote": "the pose, size, color etc. of those objects. Then, the MLP",
+      "sourceLocator": "§4, State estimation vectors",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "ViT: x~_{1:m} = phi~_ViT(I) in R^{m x k~}, x_i = psi(phi~_ViT(I)_i), psi learned affine; k~ need not equal k",
+      "sourceQuote": "the same as that of the language model. We therefore project",
+      "sourceLocator": "§4, Vision Transformer (ViT)",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "object-centric ViT: x^j_{1:m} = phi_ViT(M_j o I) with ground-truth instance masks M_j",
+      "sourceQuote": "ground-truth object instance masks Mj , we can decompose",
+      "sourceLocator": "§4, Object-centric representations",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "OSRT: o_j = phi-bar_OSRT(I_{1:v})_j in R^{k-bar}, MLP psi : R^{k-bar} -> R^{m x k}; several embeddings per object",
+      "sourceQuote": "individual objects are always tokenized into multiple",
+      "sourceLocator": "§4, OSRT",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "loss: D = {(I^i_{1:u_i}, w^i_{1:L_i}, n_i)}_{i=1}^N; prefix up to n_i, target text only; cross-entropy averaged over non-prefix tokens",
+      "sourceQuote": "entropy loss averaged over the individual non-prefix tokens",
+      "sourceLocator": "§5",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Encoders: state MLP; ViT-4B, ViT-22B, ViT+TL trained from scratch; object-centric ViT; OSRT",
+      "sourceQuote": "which is trained end-to-end from scratch.",
+      "sourceLocator": "§4",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "OSRT is 3D-aware, learns unsupervised object slots via novel view synthesis",
+      "sourceQuote": "et al., 2022b), OSRT learns 3D-centric neural scene",
+      "sourceLocator": "§4, OSRT",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Entity referrals: 'Object 1 is <obj 1>. ... Object j is <obj j>.' lets the output reference obj_j",
+      "sourceQuote": "erence objects via special tokens of the form obj j in its",
+      "sourceLocator": "§4, Entity referrals",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "three components (encoder, projector psi, LLM); frozen-LLM variant is input-conditioned soft-prompting",
+      "sourceQuote": "codings can be understood as a form of input-conditioned",
+      "sourceLocator": "§5, Variation with Model freezing",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "for OSRT the slot representation is also frozen (only psi trained)",
+      "sourceQuote": "update the small projector ψ which serves as the interface",
+      "sourceLocator": "§5",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Sizes: PaLM 8B/62B/540B; PaLM-E-12B = 8B+4B ViT, PaLM-E-84B = 62B+22B ViT, PaLM-E-562B = 540B+22B ViT",
+      "sourceQuote": "540B LLM + 22B ViT as PaLM-E-562B.",
+      "sourceLocator": "§5",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "C1: generalist, transfer-learned, multi-embodiment agent trained by mixing in embodied data",
+      "sourceQuote": "and demonstrate that a generalist, transfer-learned",
+      "sourceLocator": "§1, final paragraph",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "C2: SOTA VLMs zero-shot do not well address embodied reasoning; a competent VLM can also be an efficient embodied reasoner",
+      "sourceQuote": "box (zero-shot) do not well address embodied reasoning",
+      "sourceLocator": "§1",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "C3: novel architectural ideas such as neural scene representations and entity-labeling multimodal tokens",
+      "sourceQuote": "introduce novel architectural ideas such as neural scene",
+      "sourceLocator": "§1",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "C4: PaLM-E is a quantitatively competent vision and language generalist",
+      "sourceQuote": "we (4) show that PaLM-E is also a quantitatively",
+      "sourceLocator": "§1",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "C5: scaling the LM size enables multimodal finetuning with less catastrophic forgetting",
+      "sourceQuote": "that scaling the language model size enables multimodal",
+      "sourceLocator": "§1",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "PaLM-E-562B is, to the authors' knowledge, the largest VLM reported and is SOTA on OK-VQA without task-specific finetuning",
+      "sourceQuote": "without relying on task-specific finetuning",
+      "sourceLocator": "§1",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Assumption 1: low-level policies with a small language-conditioned skill vocabulary execute the steps; no mechanism constrains outputs",
+      "sourceQuote": "policies that can perform low-level skills from some (small)",
+      "sourceLocator": "§3, Embodying the output",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Assumption 2: low-level policies operate on entity tokens",
+      "sourceQuote": "low-level policies operate on these tokens as well.",
+      "sourceLocator": "§4, Entity referrals",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Assumption 3: object-centric ViT needs GT masks; OSRT does not, but is trained in-domain via novel view synthesis",
+      "sourceQuote": "alternative that does not require ground-truth segmentations",
+      "sourceLocator": "§4, OSRT",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Assumption 5: trained on single-image prompts; multi-image prompting observed zero-shot (Fig. 2)",
+      "sourceQuote": "PaLM-E also generalizes, zero-shot, to multi-image prompts despite only being trained on single-image prompts.",
+      "sourceLocator": "Fig. 2 caption",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Assumption 6: closed loop; each decoded step mapped to a low-level policy, new observation fed back",
+      "sourceQuote": "After each step is decoded, we map them to a low-level",
+      "sourceLocator": "§6.4",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Frozen LLM 'occasionally struggled for robotics tasks (Tab. 2)'",
+      "sourceQuote": "struggled for robotics tasks (Tab. 2)",
+      "sourceLocator": "§7, Retaining language capabilities",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "PaLI zero-shot not able to solve TAMP; zero-shot PaLI and SayCan score 0.0 on the easiest Language-Table task",
+      "sourceQuote": "PaLI are effective, unable to solve the easiest task tested.",
+      "sourceLocator": "§6.3; Tab. 2 zero-shot rows (0.0, Task 1); §6.2 'not able to solve the tasks.'",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "State input without pre-training: 97.2/95.5 (3-5 obj) -> 56.5/34.3 (6) -> 24.6/6.7 (8); with pre-training 95.3/81.4 and 91.3/89.3",
+      "sourceQuote": "state 7 18.4 27.1 38.1 87.5 24.6 6.7",
+      "sourceLocator": "Tab. 7 (PDF p. 16)",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "OOD (6 objects): 8B no pre-train 0 on q2,q3,p1,p2; 8B pre-trained 49.3/89.8 (q2/q3), 28.2/15.7 (p1/p2); 62B q4 88.1 vs 68.5",
+      "sourceQuote": "state (62B LLM) 3 - 48.7 92.5 88.1 40.0 30.0",
+      "sourceLocator": "Tab. 7 (PDF p. 16)",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "PaLM-E-12B: 87.3% NLG degraded vs 3.9% for PaLM-E-562B (Fig. 6); Tab. 8 NLG -87.3/-61.6/-3.8%",
+      "sourceQuote": "NLG delta (%, relative) -87.3% -61.6% -3.8%",
+      "sourceLocator": "§6.6, Fig. 6, Tab. 8 (PDF p. 17)",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "real-kitchen long-horizon results qualitative",
+      "sourceQuote": "evaluated the model in a real kitchen and found the model",
+      "sourceLocator": "§6.4",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Tab. 7 ViT+TL (obj. centric) p1 = 9.2 vs p2 = 94.5, possibly a typo",
+      "sourceQuote": "ViT + TL (obj. centric) 3 99.6 98.7 98.4 96.8 9.2 94.5",
+      "sourceLocator": "Tab. 7 (PDF p. 16)",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "'only 8.9% of the full mixture is embodied data'",
+      "sourceQuote": "set such that only 8.9% of the full mixture is embodied data,",
+      "sourceLocator": "§5",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Tab. 6 percentages: MM 3.1, Language Table 4.2, TAMP 1.6 (sum 8.9); WebLI 52.4, VQ2A 13.1, VQG 5.2, CC3M 13.1, Object Aware 5.2, OKVQA/VQAv2/COCO/Wikipedia 0.5 each",
+      "sourceQuote": "(robot) Language Table (Lynch et al., 2022), sim and real 8 4.2",
+      "sourceLocator": "Tab. 6 (PDF p. 15)",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "subgoals at 1 Hz; low-level policy actions at 5 Hz",
+      "sourceQuote": "at 1 Hz to the policies from Lynch et al. (2022), that output",
+      "sourceLocator": "§6.3",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "App. B.2: interactive-language policy runs 40 steps at 10 Hz for 4 seconds",
+      "sourceQuote": "The policy executes 40 steps (10Hz for 4 seconds) before requiring another command from the",
+      "sourceLocator": "App. B.2, Data collection",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "TAMP training set of 96,000 scenes",
+      "sourceQuote": "on a dataset containing 96,000 training scenes of solely",
+      "sourceLocator": "§6.2",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "1% regime = 320 examples per planning task",
+      "sourceQuote": "mixture contains only 1% of the training data (320 examples each)",
+      "sourceLocator": "Fig. 4 caption; Tab. 1 caption",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "mobile-manipulation planning data 2912 sequences",
+      "sourceQuote": "2022), which contains 2912 sequences. We qualitatively",
+      "sourceLocator": "§6.4",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "100 long-horizon tasks, one training example each (one-shot Language-Table)",
+      "sourceQuote": "finetuned PaLM-E on 100 different long horizon tasks with",
+      "sourceLocator": "§6.3",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Precision/dtype and tokens-per-image counts (m, q): ? not stated in the main text",
+      "sourceQuote": "into a number of token embeddings x̃1:m = φ̃ViT (I) ∈",
+      "sourceLocator": "§4, ViT",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Don't use when direct low-level action output is needed: PaLM-E generates text decisions only",
+      "sourceQuote": "we assume that there exists a low-level policy or planner that",
+      "sourceLocator": "§3",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Compared against SayCan (oracle), PaLI zero-shot, CLIP-FT / CLIP-FT-hindsight, QT-OPT, Frozen, Flamingo and PaLI finetuned",
+      "sourceQuote": "QT-OPT (Kalashnikov et al., 2018) - 0.63",
+      "sourceLocator": "Tab. 1, 2, 4, 5",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Tab. 1 headline p1/p2 and OSRT VQA q2 98.2, q3 100.0, q4 93.7",
+      "sourceQuote": "OSRT 3 3 99.7 98.2 100.0 93.7 82.5 76.2",
+      "sourceLocator": "Tab. 1 (PDF p. 8)",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Fig. 4: LLM finetune full mixture 94.9%; single robot 48.6%; without pretraining 42.9%; LLM frozen full mixture 74.3%; frozen single robot 31.8%",
+      "sourceQuote": "LLM finetune (full mixture) 94.9%",
+      "sourceLocator": "Fig. 4 (PDF p. 7)",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Tab. 2: 12B full mixture no task finetune 80.0/57.5/50.0; 84B 90.0/53.8/64.4; single robot from scratch with finetune 50.0/2.5/28.3",
+      "sourceQuote": "84B Full mixture 7 3 7 7 - - 90.0 - - 53.8 - - 64.4",
+      "sourceLocator": "Tab. 2 (PDF p. 9)",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Tab. 4 F1 (failure det. / affordance) values",
+      "sourceQuote": "Full mixture 7 3 7 0.77 0.91",
+      "sourceLocator": "Tab. 4 (PDF p. 9)",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Tab. 5: 562B 80.0/66.1/138.7; 12B generalist 76.2/55.5/135.0; Flamingo 82.0/57.8 (32-shot)/138.1; PaLI 84.3/64.5/149.1; 12B frozen 70.3/51.5/128.0; Frozen 48.4",
+      "sourceQuote": "PaLM-E-562B 80.0 - 66.1 138.7",
+      "sourceLocator": "Tab. 5 (PDF p. 9)",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Tab. 8: avg NLU delta -15.0/-4.3/+0.4%; 21 language benchmarks",
+      "sourceQuote": "NLU delta (%, relative) -15.0% -4.3% +0.4%",
+      "sourceLocator": "Tab. 8 (PDF p. 17); §6.6",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "PaLM-E is a high-level policy that sequences low-level policies; replans from new observations",
+      "sourceQuote": "E can be understood as a high-level policy that sequences",
+      "sourceLocator": "§3",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "relation none flamingo (confidence low): different mechanism, concurrent, no supersession; no choose-between guidance",
+      "sourceQuote": "ample, Alayrac et al. (2022) augments pretrained language",
+      "sourceLocator": "§2, General vision-language modeling",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "relation feeds_into vit -> PaLM-E (confidence medium)",
+      "sourceQuote": "on one architecture, the main PaLM-E version, consisting",
+      "sourceLocator": "§6 intro; §4 ViT cites Dosovitskiy et al. (2020)",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "relation none Frozen (Tsimpoukelli et al. 2021): not registered; PaLM-E is inspired by it and outperforms it",
+      "sourceQuote": "frozen LLM (Lu et al., 2021). Inspired by this work, we",
+      "sourceLocator": "§2",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "relation none Gato (Reed et al. 2022): not registered",
+      "sourceQuote": "like PaLM-E, is a generalist multi-embodiment agent. In",
+      "sourceLocator": "§2",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "relation none brohan2023-rt1 (data-flow; RT-1 as low-level skill executor)",
+      "sourceQuote": "RT-1 (Brohan et al., 2022), a transformer model that takes",
+      "sourceLocator": "§6.4",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "relation none SayCan (Ahn et al. 2022): not registered; text-only limitation; oracle-affordance baseline; §6.4 follows its setup",
+      "sourceQuote": "(Ahn et al., 2022), supplied with oracle affordances.",
+      "sourceLocator": "§1, §6, §6.4",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "relation none VIMA (Jiang et al. 2022): not registered",
+      "sourceQuote": "2022) explores multimodal prompts similar to PaLM-E. The",
+      "sourceLocator": "§2",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "relation none PaLI (Chen et al. 2022): not registered; Tab. 5 84.3 VQAv2 finetuned",
+      "sourceQuote": "model PaLI (Chen et al., 2022), which has not been trained",
+      "sourceLocator": "§6 intro; Tab. 5",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "blip-2, llava (and SigLIP) are not cited in v1",
+      "sourceQuote": "models (VLMs) (Li et al., 2019; Lu et al., 2019; Hao et al.,",
+      "sourceLocator": "§2",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Builds on dosovitskiy2020-vit, brohan2023-rt1, alayrac2022-flamingo; ids exist; listed unregistered works",
+      "sourceQuote": "words: Transformers for image recognition at scale. arXiv",
+      "sourceLocator": "References",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Enables brohan2023-rt2 (note's inference; not stated in this paper)",
+      "sourceQuote": "RT-2-PaLM-E is built from 12B PaLM-E (Driess et al., 2023).",
+      "sourceLocator": "brohan2023-rt2 §3/§4",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "project page palm-e.github.io mentioned for videos only",
+      "sourceQuote": "https://palm-e.github.io for videos showing the",
+      "sourceLocator": "§6",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Tab. 5 Flamingo 82.0 VQAv2 vs PaLM-E-562B 80.0; Flamingo OK-VQA 57.8 is 32-shot",
+      "sourceQuote": "splits. † is 32-shot on OK-VQA (not finetuned).",
+      "sourceLocator": "Tab. 5 caption",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "relevant_atlas_pages / prerequisites slugs (vit, transformer, attention-mechanism, flamingo, blip-2, llava, clip, self-supervised-learning) exist",
+      "sourceQuote": "Vision Transformer (ViT) (Dehghani et al., 2023) into, to",
+      "sourceLocator": "§1",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [],
+  "findings": [
+    {
+      "id": "c028",
+      "claim": "Assumption 4: pre-training helps most in the low-data and out-of-distribution regimes (§6.2, Tab. 7)",
+      "location": "Assumptions, 4",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "is beneficial in the low data regime for state inputs. Second,",
+      "sourceLocator": "§6.2, paragraph on Tab. 1",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true,
+      "note": "The low-data statement is made about Tab. 1 (1% data), not Tab. 7; Tab. 7 (full TAMP-only data) supports the more-objects / OOD part.",
+      "proposedFix": "'(§6.2, Tab. 7).' -> '(§6.2; low data: Tab. 1, out-of-distribution: Tab. 7).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/driess2023-palme.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c032",
+      "claim": "Tab. 2, Task 1, 40 demos: frozen 20.0 vs unfrozen 80.0; Task 2: 36.3 vs 57.5; Task 3: 29.4 vs 50.0",
+      "location": "Failure regime, bullet 1",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "12B Full mixture 7 3 3 7 - - 20.0 - - 36.3 - - 29.4",
+      "sourceLocator": "Tab. 2 (PDF p. 9)",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true,
+      "note": "Values are right, but the Task 3 column is 80 demos (Tab. 2 demo columns are 10/20/40, 10/20/40, 10/20/80); the sentence reads as if all three were 40 demos.",
+      "proposedFix": "'Task 3: 29.4 vs 50.0' -> 'Task 3 (80 demos): 29.4 vs 50.0'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/driess2023-palme.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c034",
+      "claim": "'Non-object-centric inputs with little data: ViT+TL and ViT-4B single-robot do not perform well' (24.0/14.7; 30.6/32.9)",
+      "location": "Failure regime, bullet 3",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "ViT + TL 3(GT) 3 34.7 54.6 74.6 91.6 24.0 14.7",
+      "sourceLocator": "Tab. 1 (PDF p. 8)",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true,
+      "note": "Numbers are right, but Tab. 1 marks ViT + TL as object-centric (checkmark, GT) - only ViT-4B is non-object-centric. The paper's own wording is 'both ViT variants (ViT+TL, ViT-4B)'.",
+      "proposedFix": "'Non-object-centric inputs with little data: ViT+TL and ViT-4B single-robot' -> 'ViT inputs with little data: ViT+TL (object-centric, GT) and ViT-4B single-robot (non-object-centric)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/driess2023-palme.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c056",
+      "claim": "Table prints 'PaLM-E-66B' in the finetuned block while the text names 62B (as printed)",
+      "location": "Applicability, Headline results",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "PaLM-E-66B - - 62.9 -",
+      "sourceLocator": "Tab. 5 (PDF p. 9)",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true,
+      "note": "The rendered PDF does print 'PaLM-E-66B' (OK-VQA 62.9 only). But the text never names a 62B PaLM-E model: §5 names a 62B LLM and defines only PaLM-E-12B/84B/562B. 66B is defined nowhere; it would fit 62B LLM + 4B ViT under the paper's size-sum naming, but the paper does not say so. So the note's implied conflict with the text is not supported.",
+      "proposedFix": "(note line 176) 'while the text names 62B (as printed).' -> 'while the text defines only PaLM-E-12B/84B/562B and never defines 66B (it would fit a 62B LLM + 4B ViT, but the paper does not say so).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/driess2023-palme.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c057",
+      "claim": "§2 '>45% over Frozen' is not reproduced by those numbers (76.2/48.4 = 1.57); basis unstated",
+      "location": "Applicability, Headline results",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "Frozen by more than 45% on the VQAv2 benchmark. More",
+      "sourceLocator": "§2; Tab. 5 rows 'PaLM-E-12B frozen 70.3' and '(Tsimpoukelli et al., 2021) 48.4'",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true,
+      "note": "It is reproduced as a relative gain: the like-for-like frozen-LLM row gives 70.3/48.4 = 1.4525, i.e. +45.2% ('more than 45%'); the generalist row gives 76.2/48.4 = 1.574 (+57.4%). The paper does not say which row it used.",
+      "proposedFix": "Two single-line edits. (a) note line 179: 'is not reproduced by a difference of those numbers (relative gain 76.2/48.4 = 1.57, note's' -> 'matches the relative gain of the like-for-like frozen-LLM row, 70.3/48.4 = 1.452 (+45.2%); the generalist row gives 76.2/48.4 = 1.574 (+57.4%) (note's'. (b) note line 180: 'inference) -- basis of the 45% figure ? unstated.' -> 'inference; the paper does not say which row it used).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/driess2023-palme.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c074",
+      "claim": "Flamingo row proposed type: 'none (different mechanism, concurrent; no supersession claim)'",
+      "location": "Stated relations, flamingo row",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "Hasson, Y., Lenc, K., Mensch, A., Millican, K., Reynolds,",
+      "sourceLocator": "References (Flamingo, arXiv:2204.14198, 2022)",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true,
+      "note": "'Concurrent' is wrong: Flamingo (arXiv 2204.14198, Apr 2022) is about 11 months older than PaLM-E (arXiv 2303.03378, Mar 2023), as the row's own chronology note says.",
+      "proposedFix": "'none (different mechanism, concurrent; no supersession claim)' -> 'none (different mechanism, earlier work; no supersession claim)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/driess2023-palme.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Tab. 7 'OOD tasks' has a specific meaning the note leaves out: objects are referenced by color at test time, whereas training referenced them by entity tokens obj_j. Without it, the 62B-vs-8B OOD result reads as generic OOD generalisation.",
+      "location": "Failure regime, bullet 'Scaling to more objects'",
+      "sourceQuote": "OOD tasks means out-of-distribution tasks where the objects are referenced by color, although in the trainig data they have",
+      "sourceLocator": "Tab. 7 caption (PDF p. 16)",
+      "sourceId": "driess2023-palme",
+      "proposedFix": "'Out-of-distribution tasks (6 objects):' -> 'Out-of-distribution tasks (6 objects; objects referenced by color although training referenced them by entity tokens obj_j, Tab. 7 caption):'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/driess2023-palme.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "Tab. 7 results come from training on the 96,000-scene TAMP-only set (no other mixture), not the 1% regime of Tab. 1/Fig. 4. A page author could otherwise mix the two regimes.",
+      "location": "Failure regime, bullet 'Scaling to more objects'",
+      "sourceQuote": "the TAMP environment, i.e. no other data is part of the",
+      "sourceLocator": "§6.2",
+      "sourceId": "driess2023-palme",
+      "proposedFix": "'Scaling to more objects than trained on:' -> 'Scaling to more objects than trained on (Tab. 7: trained on the 96,000-scene TAMP-only set, not the 1% mixture; §6.2):'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/driess2023-palme.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "Tab. 2 metrics are not uniform: Task 1 is single-step, reported as validation accuracy on a test set; Tasks 2-3 are success rates over 80 simulated rollouts with an automated reward.",
+      "location": "Applicability, Headline results, Tab. 2 bullet",
+      "sourceQuote": "For Task 1, we use a test-set and report validation accuracy.",
+      "sourceLocator": "App. B.2, Train and Evaluation",
+      "sourceId": "driess2023-palme",
+      "proposedFix": "'(the last column is 80 demos for Task 3).' -> '(the last column is 80 demos for Task 3). Task 1 is validation accuracy on a test set; Tasks 2-3 are success over 80 simulated rollouts (App. B.2).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/driess2023-palme.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o004",
+      "description": "The 'single context image' description of Flamingo is PaLM-E's characterisation. Flamingo's own paper trains on arbitrarily interleaved text and images, so a page repeating it as a fact about Flamingo would misattribute.",
+      "location": "Stated relations, flamingo row, notes cell",
+      "sourceQuote": "multimodal web corpora containing arbitrarily interleaved text and images, which",
+      "sourceLocator": "Flamingo abstract",
+      "sourceId": "alayrac2022-flamingo",
+      "proposedFix": "In the flamingo row notes, 'Orchestrator decision.' -> 'Orchestrator decision. The \"single context image\" wording is PaLM-E's; Flamingo itself trains on interleaved text and images, so do not repeat it as a fact about Flamingo.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/driess2023-palme.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 7 first pass; fixes applied as dictated, not re-read; then four statements corrected (entity-referral scope; Table 1 frozen exemption; Table 2 full-mixture row's LLM state; Table 5 Flamingo block label and 32-shot entry) after the page verifier's findings c030, c048, c052 and c043"
+}

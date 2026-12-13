@@ -1,9 +1,9 @@
 {
   "slug": "dinov2",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
+  "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "c91e63fc26c40a7f136d63bac537c511352b91d155e4e65eeb8c64890e1ef29e",
+  "pageHash": "385f0b1d38abbab8f960f81ddd9707fdd33903ae0eb9c9911035c4d2e02364f5",
   "sources": [
     {
       "id": "oquab2023-dinov2",
@@ -751,5 +751,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "Batch 7: first pass, two fix rounds, final check"
+  "runNote": "verdicts of 2026-12-12; verdicts re-recorded after frontmatter-only edits on 2026-12-13 (feeds_into links to wave 7 pages added, each judged by that page's verifier); body not re-read"
 }

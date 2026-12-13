@@ -13,6 +13,10 @@
   name: "Agostino Martinelli"
   orcid: "0000-0001-8474-9884"
 
+- id: A5004567495
+  name: "Agustín Trujillo"
+  orcid: "0000-0001-6212-5317"
+
 - id: A5074268098
   name: "Ahmed Abdulkadir"
   orcid: "0000-0003-4679-8081"
@@ -86,6 +90,9 @@
   name: "Ali Farhadi"
   orcid: "0000-0001-7249-2380"
 
+- id: A5045236189
+  name: "Ali J. Tabatabai"
+
 - id: A5030305998
   name: "Amanda Askell"
 
@@ -126,6 +133,10 @@
 - id: A5026452365
   name: "Andrew Rabinovich"
   orcid: "0000-0003-3078-6705"
+
+- id: A5018851970
+  name: "Andrew W Fitzgibbon"
+  orcid: "0000-0002-9839-660X"
 
 - id: A5057678172
   name: "Andrew Zisserman"
@@ -421,6 +432,9 @@
   name: "Dahong Qian"
   orcid: "0000-0001-9715-6674"
 
+- id: A5103584849
+  name: "Dana H. Ballard"
+
 - id: A5016636021
   name: "Dániel Baráth"
   orcid: "0000-0002-8736-0222"
@@ -433,6 +447,10 @@
 
 - id: A5112446832
   name: "Daniel P. Huttenlocher"
+
+- id: A5001593313
+  name: "Daniel Santana–Cedrés"
+  orcid: "0000-0003-2032-5649"
 
 - id: A5032865467
   name: "Daniel Y. Fu"
@@ -630,6 +648,10 @@
 - id: A5050345889
   name: "Franklin C. Crow"
 
+- id: A5082264407
+  name: "Frédéric Devernay"
+  orcid: "0000-0002-7061-4898"
+
 - id: A5108118480
   name: "Gabriel Goh"
 
@@ -763,6 +785,9 @@
 - id: A5060502801
   name: "Huy Vo"
   orcid: "0009-0001-9728-7030"
+
+- id: A5043343170
+  name: "I. Kasa"
 
 - id: A5077035803
   name: "Iasonas Kokkinos"
@@ -914,6 +939,10 @@
 - id: A5103642464
   name: "John F. Hughes"
 
+- id: A5057936203
+  name: "John P. Lewis"
+  orcid: "0000-0002-6835-7263"
+
 - id: A5053922584
   name: "Jona Gladines"
   orcid: "0000-0002-9306-5078"
@@ -992,6 +1021,9 @@
 - id: A5004625775
   name: "Karen Simonyan"
   orcid: "0000-0003-0787-5507"
+
+- id: A5054223909
+  name: "Karl Krissian"
 
 - id: A5103125177
   name: "Karsten Roth"
@@ -1162,6 +1194,9 @@
 - id: A5053822883
   name: "Matthijs Douze"
 
+- id: A5071725629
+  name: "Maurizio Pilu"
+
 - id: A5033265682
   name: "Maxime Oquab"
 
@@ -1219,6 +1254,10 @@
 - id: A5021943393
   name: "Michiel de Jong"
   orcid: "0000-0002-2153-3362"
+
+- id: A5065928015
+  name: "Miguel Alemán-Flores"
+  orcid: "0000-0002-9258-0086"
 
 - id: A5139671087
   name: "Min Xu"
@@ -1329,6 +1368,9 @@
   name: "Oriol Vinyals"
   orcid: "0000-0001-7848-7283"
 
+- id: A5113586886
+  name: "Owen Robert Mitchell"
+
 - id: A5083821728
   name: "Özgün Çiçek"
 
@@ -1386,6 +1428,10 @@
 - id: A5080187476
   name: "Peter Corke"
   orcid: "0000-0001-6650-367X"
+
+- id: A5091275445
+  name: "Peter E. Hart"
+  orcid: "0000-0002-0128-168X"
 
 - id: A5111417803
   name: "Peter F. Sturm"
@@ -1474,6 +1520,9 @@
 - id: A5113435866
   name: "R. Tsai"
 
+- id: A5037851453
+  name: "Radim Halíř"
+
 - id: A5078307335
   name: "Radu Horaud"
   orcid: "0000-0001-5232-024X"
@@ -1503,9 +1552,17 @@
   name: "Richard Hartley"
   orcid: "0000-0002-5005-0191"
 
+- id: A5005713123
+  name: "Richard O. Duda"
+  orcid: "0000-0002-0426-5669"
+
 - id: A5070202776
   name: "Rishi Hazra"
   orcid: "0000-0003-3422-2085"
+
+- id: A5020686179
+  name: "Robert Bob Fisher"
+  orcid: "0000-0001-6860-9371"
 
 - id: A5019197436
   name: "Robert C. Bolles"

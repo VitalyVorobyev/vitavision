@@ -2423,3 +2423,110 @@
   - tsai1989-handeye
   - zhang2000-flexible
 
+
+- id: duda1972-hough
+  title: "Use of the Hough transformation to detect lines and curves in pictures"
+  authors: ["R. O. Duda", "P. E. Hart"]
+  authorIds: [A5005713123, A5091275445]
+  year: 1972
+  venue: Communications of the ACM
+  url: https://www.cse.unr.edu/~bebis/CS474/Handouts/HoughTransformPaper.pdf
+  doi: "10.1145/361237.361242"
+  pdf: duda1972-hough.pdf
+
+- id: kasa1976-circle-fit
+  title: "A circle fitting procedure and its error analysis"
+  authors: ["I. Kasa"]
+  authorIds: [A5043343170]
+  year: 1976
+  venue: IEEE Transactions on Instrumentation and Measurement
+  url: https://doi.org/10.1109/tim.1976.6312298
+  doi: "10.1109/tim.1976.6312298"
+  pdf: kasa1976-circle-fit.pdf
+
+- id: ballard1981-generalized-hough
+  title: "Generalizing the Hough transform to detect arbitrary shapes"
+  authors: ["D. H. Ballard"]
+  authorIds: [A5103584849]
+  year: 1981
+  venue: Pattern Recognition
+  url: https://urresearch.rochester.edu/fileDownloadForInstitutionalItem.action?itemId=13504&itemFileId=31267
+  doi: "10.1016/0031-3203(81)90009-1"
+  pdf: ballard1981-generalized-hough.pdf
+
+- id: tabatabai1984-subpixel-edge
+  title: "Edge location to subpixel values in digital imagery"
+  authors: ["A. J. Tabatabai", "O. R. Mitchell"]
+  authorIds: [A5045236189, A5113586886]
+  year: 1984
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  url: https://doi.org/10.1109/tpami.1984.4767502
+  doi: "10.1109/tpami.1984.4767502"
+  pdf: tabatabai1984-subpixel-edge.pdf
+
+- id: devernay1995-subpixel-nms
+  title: "A non-maxima suppression method for edge detection with sub-pixel accuracy"
+  authors: ["F. Devernay"]
+  authorIds: [A5082264407]
+  year: 1995
+  venue: INRIA Research Report RR-2724
+  url: https://inria.hal.science/inria-00073970/document
+  pdf: devernay1995-subpixel-nms.pdf
+
+- id: lewis1995-fast-ncc
+  title: "Fast normalized cross-correlation"
+  authors: ["J. P. Lewis"]
+  authorIds: [A5057936203]
+  year: 1995
+  venue: Vision Interface (expanded version of the 1995 paper)
+  url: http://scribblethink.org/Work/nvisionInterface/nip.pdf
+  pdf: lewis1995-fast-ncc.pdf
+
+- id: steger1998-curvilinear
+  title: "An unbiased detector of curvilinear structures"
+  authors: ["C. Steger"]
+  authorIds: [A5061476709]
+  year: 1998
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  url: https://doi.org/10.1109/34.659930
+  doi: "10.1109/34.659930"
+  pdf: steger1998-curvilinear.pdf
+
+- id: halir1998-ellipse
+  title: "Numerically stable direct least squares fitting of ellipses"
+  authors: ["R. Halíř", "J. Flusser"]
+  authorIds: [A5037851453]
+  year: 1998
+  venue: Winter School of Computer Graphics (WSCG)
+  url: http://library.utia.cas.cz/prace/980026.ps
+  pdf: halir1998-ellipse.pdf
+
+- id: fitzgibbon1999-ellipse
+  title: "Direct least square fitting of ellipses"
+  authors: ["A. W. Fitzgibbon", "M. Pilu", "R. B. Fisher"]
+  authorIds: [A5018851970, A5071725629, A5020686179]
+  year: 1999
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  url: https://microsoft.com/en-us/research/wp-content/uploads/2016/02/ellipse-pami.pdf
+  doi: "10.1109/34.765658"
+  pdf: fitzgibbon1999-ellipse.pdf
+
+- id: steger2001-similarity
+  title: "Similarity measures for occlusion, clutter, and illumination invariant object recognition"
+  authors: ["C. Steger"]
+  authorIds: [A5061476709]
+  year: 2001
+  venue: Pattern Recognition (DAGM 2001), Lecture Notes in Computer Science 2191
+  url: https://doi.org/10.1007/3-540-45404-7_20
+  doi: "10.1007/3-540-45404-7_20"
+  pdf: steger2001-similarity.pdf
+
+- id: trujillo2013-partial-area
+  title: "Accurate subpixel edge location based on partial area effect"
+  authors: ["A. Trujillo-Pino", "K. Krissian", "M. Alemán-Flores", "D. Santana-Cedrés"]
+  authorIds: [A5004567495, A5054223909, A5065928015, A5001593313]
+  year: 2013
+  venue: Image and Vision Computing
+  url: https://accedacris.ulpgc.es/server/api/core/bitstreams/6fa8677b-a0bf-429d-aca6-d87b2b3a2b5b/content
+  doi: "10.1016/j.imavis.2012.10.005"
+  pdf: trujillo2013-partial-area.pdf

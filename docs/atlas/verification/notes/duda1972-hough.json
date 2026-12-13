@@ -1,0 +1,485 @@
+{
+  "slug": "duda1972-hough",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "9404e277db6430fefd4ec4ff850a7dfa0f0c739c8c29c38f1b7f95b38bdd1ac2",
+  "sources": [
+    {
+      "id": "duda1972-hough",
+      "cacheFile": "docs/papers/.cache/duda1972-hough.txt",
+      "cacheHash": "537dcb2f80ca1af3eaf6c9433c8b5e9c6d8672e5b134520c422f21a5b48c7656"
+    },
+    {
+      "id": "duda1972-hough",
+      "cacheFile": "docs/papers/.cache/duda1972-hough.pdf",
+      "cacheHash": "d41d69f72460e4eaa6b58fb066ac644366145297b9ece3f6248ffd0ceb87eee2"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 43,
+    "derived": 3,
+    "mismatch": 2,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Input: a set of n \"figure points\" {(x_1, y_1), ..., (x_n, y_n)}, in the simplest case \"discrete, black figure points lying on a white background\" (§1)",
+      "sourceQuote": "black figure points lying on a white background.",
+      "sourceLocator": "§1 p.11 (point set notation §2 p.12)",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "figure points are obtained from a television image of a box by \"a simple differencing operation\" that \"locates significant intensity changes and produces the binary picture\" of Fig. 3(c), a 120 x 120 picture (§4)",
+      "sourceQuote": "operation locates significant intensity changes and",
+      "sourceLocator": "§4 p.13; Fig. 3(a)-(c) p.14",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Output: groups of colinear or nearly colinear figure points, each described by normal-parameter pair (θ, ρ) of its line, quantised to the accumulator grid (§3, §4)",
+      "sourceQuote": "figure points lie (to within quantization error) along the",
+      "sourceLocator": "§3 p.13",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "a 5-page CACM technical note (pp. 11-15) ... described in prose and one worked example, with no pseudocode",
+      "sourceQuote": "In this note we suggest an alternative",
+      "sourceLocator": "§1 p.11; page numbers 11-15 on the scan",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Hough's original scheme replaces \"finding colinear points\" with \"finding concurrent lines\" by mapping each figure point to a line in a parameter space (§1)",
+      "sourceQuote": "of finding concurrent lines. This method involves",
+      "sourceLocator": "§1 p.11",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "The note's contribution is to use the normal parameterisation of a line, x cosθ + y sinθ = ρ, in place of slope-intercept, so that the parameter space is bounded (§1, §2)",
+      "sourceQuote": "Unfortunately, both the slope and the intercept are",
+      "sourceLocator": "§1 p.11; §2 p.12 unnumbered display",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Each figure point (x_i, y_i) maps to the sinusoid ρ = x_i cosθ + y_i sinθ in the θ-ρ plane (Eq. 1); curves from colinear points meet at one point (θ_0, ρ_0) that defines their line",
+      "sourceQuote": "figure points have a common point of",
+      "sourceLocator": "§2 p.12 Eq. (1)",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "(θ, ρ) is divided into a grid of accumulator cells (\"quadruled\" in the scan), each point increments the cells along its curve, and cells with high counts are read as lines (§3)",
+      "sourceQuote": "by incrementing the count in each cell along the curve.",
+      "sourceLocator": "§3 p.13",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "two alternative readings of the same computation (projection histogram; per-point restriction to lines through the point)",
+      "sourceQuote": "in the O-p accumulator array is just a histogram for",
+      "sourceLocator": "§3 p.13 (Fig. 2; Property 4 interpretation)",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "the same recipe extends to circles with a three-parameter accumulator (§5)",
+      "sourceQuote": "array of accumulators representing the",
+      "sourceLocator": "§5 p.15",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "C1: angle-radius rather than slope-intercept parameters \"simplifies the computation further\" (Abstract); Hough's parameters are unbounded, \"which complicates the application of the technique\" (§1)",
+      "sourceQuote": "simplifies the computation further. It also shows how",
+      "sourceLocator": "Abstract p.11; §1 p.11",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "C2: The method can be used \"for more general curve fitting\" (Abstract; §5 circle example)",
+      "sourceQuote": "the method can be used for more general curve fitting,",
+      "sourceLocator": "Abstract p.11",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "C3: \"alternative interpretations that explain the source of its efficiency\" (Abstract; §3)",
+      "sourceQuote": "and gives alternative interpretations that explain the",
+      "sourceLocator": "Abstract p.11",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "C4: A statement of four properties of the point-to-curve transformation (§2, Properties 1-4)",
+      "sourceQuote": "Property 1. A point in the picture plane corresponds",
+      "sourceLocator": "§2 p.12",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "C5: A worked example on a digitised image with accumulator table and stated limitations (§4, Table I, Fig. 3)",
+      "sourceQuote": "The following example illustrates some of the features",
+      "sourceLocator": "§4 pp.13-14; Table I p.15; Fig. 3 p.14",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Assumption 1: figure points given as a discrete set (binary picture); some upstream operation has already produced them (§1, §4)",
+      "sourceQuote": "the binary picture shown in Figure 3(c). This",
+      "sourceLocator": "§4 p.13",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Assumption 2: d_1 values of θ uniformly spaced in [0, π) and d_2 cells for ρ ∈ [−R, R], where R is \"the size of the retina\" (§3)",
+      "sourceQuote": "where R is the size of the retina, since points outside",
+      "sourceLocator": "§3 p.13",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Assumption 3: \"If the minimum size of a significant group is known, all such groups can be detected\" (§4). Soft.",
+      "sourceQuote": "size of a significant group is known, all such groups",
+      "sourceLocator": "§4 p.14",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Assumption 4: a convenient parameterisation with a small number of parameters; bounded parameters are \"obviously preferable, although this is not essential\" (§5)",
+      "sourceQuote": "bounded parameters is obviously preferable, although",
+      "sourceLocator": "§5 p.15",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "finer quantisation \"gives better resolution, but increases the computation time and exposes the problem of clustering entries corresponding to nearly colinear points\" (§4)",
+      "sourceQuote": "computation time and exposes the problem of clustering",
+      "sourceLocator": "§4 p.13",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Colinear points are found \"without regard to contiguity\"; best-fit line can be distorted by unrelated figure points elsewhere; meaningless groups can be detected (§4)",
+      "sourceQuote": "technique finds colinear points without regard to",
+      "sourceLocator": "§4 p.14",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "two significant lines on top of the box were not found, \"one, because it contained very few points, and the other, because it fell between the lines at θ = 80° and θ = 100°\" (§4)",
+      "sourceQuote": "one, because it contained very few points, and the other,",
+      "sourceLocator": "§4 p.13",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "a false line \"would be detected if the threshold were reduced from 35 to 24, the value needed to detect the top left-hand edge of the box\" (§4)",
+      "sourceQuote": "threshold were reduced from 35 to 24, the value needed",
+      "sourceLocator": "§4 p.14",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "\"the computation grown exponentially with the number of parameters\" (§5, sic)",
+      "sourceQuote": "space and the computation grown exponentially",
+      "sourceLocator": "§5 p.15",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "each figure point requires d_1 evaluations of ρ via Eq. (1), total n d_1; the d_1 d_2 cells are then inspected; \"the computation required grows linearly with the number of figure points\" (§3)",
+      "sourceQuote": "computation required grows linearly with the number",
+      "sourceLocator": "§3 p.13",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "The exhaustive alternative tests n(n−1)/2 pairs and \"grows quadratically\" (§3)",
+      "sourceQuote": "computation required grows quadratically with the",
+      "sourceLocator": "§3 pp.12-13",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "§1 says the exhaustive computation is \"approximately proportional to n^2\" (superscript read from the page-1 image; pdftotext drops it). Both statements agree.",
+      "sourceQuote": "proportional to n 2, and may be prohibitive",
+      "sourceLocator": "§1 p.11",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "the example uses a coarse 20° step \"to keep the accumulator array small\"; a smaller interval \"would have to be used in practice\" (§4)",
+      "sourceQuote": "keep the accumulator array small. Clearly, we were",
+      "sourceLocator": "§4 p.13",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "\"the transform approach should be viewed primarily as a computationally efficient way of accomplishing a conceptually simple step in scene analysis\" (§4, last paragraph)",
+      "sourceQuote": "be viewed primarily as a computationally efficient way",
+      "sourceLocator": "§4 p.14",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "to test for points on a line through (x_0, y_0), restrict attention to the curve ρ = x_0 cosθ + y_0 sinθ (§5)",
+      "sourceQuote": "restricted to the region of the",
+      "sourceLocator": "§5 p.14",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "to test for lines with direction θ_0, restrict to the vicinity of θ = θ_0 (§5)",
+      "sourceQuote": "but restrict our attention to a subset of the",
+      "sourceLocator": "§5 p.14",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Don't use when the number of curve parameters is large (§5), or when high precision is needed at coarse quantisation (§4)",
+      "sourceQuote": "a small number of parameters since the accumulator",
+      "sourceLocator": "§5 p.15; §4 p.13",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Compared against: exhaustive pairwise line testing (§1, §3) and Hough's slope-intercept formulation (§1, §5)",
+      "sourceQuote": "has the disadvantage of being sensitive to the choice",
+      "sourceLocator": "§1 p.11; §3 pp.12-13; §5 p.14",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "relation none hough1962 (Hough 1962 US Patent 3,069,654, ref [2]; no registered paper id, no Atlas page): \"Rosenfeld [1] has described an ingenious method due to Hough [2]\"; \"Hough chose to use the familiar slope-intercept parameters\" (§1)",
+      "sourceQuote": "Rosenfeld [1] has described an ingenious method due",
+      "sourceLocator": "§1 p.11; ref [2] p.15",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "relation none ballard1981-generalized-hough (confidence low): §1 says the method can be extended to more general classes of curves; circle example in §5; later paper, cannot be cited",
+      "sourceQuote": "general classes of curves in pictures.",
+      "sourceLocator": "§1 p.11; §5 p.15",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "relation none image-gradient, canny-edge-detector: the paper only says figure points come from \"a simple differencing operation\" (§4); data flow, not lineage",
+      "sourceQuote": "digitized version of that view. A simple differencing",
+      "sourceLocator": "§4 p.13; Fig. 3(c) p.14",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Builds on: Hough 1962 patent, Rosenfeld 1969 Picture Processing by Computer (refs [1], [2])",
+      "sourceQuote": "1. Rosenfeld, A. Picture Processingby Computer. Academic Press,",
+      "sourceLocator": "References p.15",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Cites additionally: Griffith 1970 MIT thesis, \"A variation of this approach was used by Griffith [3] to find long lines in a picture\" (§3, ref [3])",
+      "sourceQuote": "A variation of this approach was used by Griffith",
+      "sourceLocator": "§3 p.13; ref [3] p.15",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Page order: p1 abstract/introduction; p2 §2 and Figs. 1-2; p3 §3 and §4; p4 §4 end, §5, Fig. 3; p5 Table I, circle extension, references",
+      "sourceQuote": "3. Applications and Alternative Interpretations",
+      "sourceLocator": "pp.11-15",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Normal line equation: §2, page 2, unnumbered display; Fig. 1. Eq. (1): §2, page 2, numbered (1). Dual curve: §2, page 2, unnumbered; reused in §5, page 4. Properties 1-4: §2, page 2.",
+      "sourceQuote": "the point-to-curve transformation as follows:",
+      "sourceLocator": "§2 p.12; §5 p.14",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Circle (x−a)^2 + (y−b)^2 = c^2 and its transform (x_i−a)^2 + (y_i−b)^2 = c^2 (right circular cone in a-b-c space): §5, page 5, two unnumbered displays",
+      "sourceQuote": "formed into a right circular cone in a three-dimensional",
+      "sourceLocator": "§5 p.15",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "example d_1 = 9 (20-degree increments), d_2 = 86 two-element cells, 120 x 120 picture, threshold 35 with nine circled local maxima, largest entry at (0°, −5), missed lines near 80°/100°, threshold 24 yields a false line: §4, pages 3-4 and Table I (page 5)",
+      "sourceQuote": "The nine circled entries correspond to locally maximum",
+      "sourceLocator": "§4 pp.13-14; Table I p.15",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Verbatim quotes in this note were checked as single-line substrings of the .txt (12 listed fragments)",
+      "sourceQuote": "need only pick a convenient",
+      "sourceLocator": "whole .txt",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c029",
+      "claim": "No treatment of floating-point, noise model, or sub-cell refinement is given (note's inference from absence)",
+      "sourceQuote": "A few remarks concerning some limitations of the",
+      "sourceLocator": "§4 pp.13-14",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true,
+      "note": "Checked all five pages: the limitations paragraph and the rest of the paper contain no noise model, floating-point discussion or sub-cell peak refinement. Absence claim correct and labelled as inference."
+    },
+    {
+      "id": "c030",
+      "claim": "Parameter-space memory grows exponentially with parameter count for curves (§5)",
+      "sourceQuote": "implementation requires quantization of the entire",
+      "sourceLocator": "§5 p.15",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true,
+      "note": "The paper states that the whole parameter space must be quantized and that the computation grows exponentially. An accumulator of d cells per parameter has d^p cells, so memory growth is a correct consequence, but the paper's own word is 'computation'."
+    },
+    {
+      "id": "c038",
+      "claim": "relation none ransac / fischler-bolles-ransac: not stated; the paper predates RANSAC and never mentions consensus fitting",
+      "sourceQuote": "this approach is essentially exhaustive, and the",
+      "sourceLocator": "§3 p.12; whole paper",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true,
+      "note": "Confirmed absent: the only methods the paper compares against are exhaustive pairwise testing and Hough's slope-intercept form. Both slugs exist (content/concepts/ransac.md, content/algorithms/fischler-bolles-ransac.md)."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c045",
+      "claim": "n(n−1)/2 pairs: §3, page 3 (and its reuse near the \"exhaustive\" statement)",
+      "location": "# Provenance",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "In general, these n curves will intersect in",
+      "sourceLocator": "§3 p.12 (foot) and p.13",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true,
+      "note": "The note puts the first occurrence on page 3. It is at the foot of page 2 (p.12, start of §3). The reuse, beside the 'exhaustive procedure' sentence, is on page 3 (p.13).",
+      "proposedFix": "\"n(n-1)/2 pairs: §3, page 3 (and its reuse near the \\\"exhaustive\\\" statement).\" -> \"n(n-1)/2 pairs: §3, foot of page 2, reused on page 3 next to the \\\"exhaustive procedure\\\" statement.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/duda1972-hough.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c047",
+      "claim": "The Table I counts were not transcribed (the scan is too small to read reliably at the resolution used).",
+      "location": "# Provenance",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "The largest entry in Table I occurs at",
+      "sourceLocator": "Table I p.15",
+      "sourceId": "duda1972-hough",
+      "quoteVerified": true,
+      "note": "The note says Table I cannot be read. It is legible at the native 300 dpi, rendered at 600 dpi. The nine circled entries are 38 at (0°,35), 42 at (80°,33), 52 at (100°,23), 40 at (80°,11), 41 at (80°,7), 40 at (0°,−51), 57 at (60°,−49), 41 at (120°,−45) and 77 at (0°,−5). All exceed 35, and 77 is the largest, which agrees with the text. An uncircled 38 at (80°,35) sits next to the circled 42, so it is not a local maximum. The .txt version of the table is garbled (e.g. 77 appears as '(~').",
+      "proposedFix": "\"The Table I counts were not transcribed (the scan is too small to read reliably at the resolution used).\" -> \"Table I (read from the page image at 600 dpi; the .txt is garbled): 9 θ columns 0°-160°, 86 ρ rows labelled 85..1, −1..−85; the nine circled maxima are 38 (0°,35), 42 (80°,33), 52 (100°,23), 40 (80°,11), 41 (80°,7), 40 (0°,−51), 57 (60°,−49), 41 (120°,−45), 77 (0°,−5).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/duda1972-hough.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The paper credits the quantized accumulator itself to Hough, not to Duda-Hart: 'Following Hough's basic proposal, we specify the acceptable error in θ and ρ and quantize the θ-ρ plane into a quadruled grid.' The note's Core idea and Atlas plan give no such credit, so a page author could attribute accumulator voting to Duda-Hart.",
+      "location": "# Core idea (after the quantised-implementation sentence)",
+      "sourceQuote": "Following Hough's basic proposal, we specify",
+      "sourceLocator": "§3 p.13",
+      "sourceId": "duda1972-hough",
+      "proposedFix": "Add to # Core idea: \"The quantised accumulator itself is credited to Hough: the paper quantises the θ-ρ plane 'following Hough's basic proposal' (§3); the paper's own contributions are the normal parameterisation, the interpretations and the extensions.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/duda1972-hough.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The efficiency comes only from quantisation and from n being large compared with d1. Exact intersection of the curves is still exhaustive and quadratic. For lines, the burden drops only 'when it is not necessary to determine the lines exactly', the approach is preferable 'when n is large compared to d1', and for circles 'no saving is effected if the entire process is performed analytically'.",
+      "location": "# Numerical sensitivity (computation bullet)",
+      "sourceQuote": "of figure points. Clearly, when n is large compared to",
+      "sourceLocator": "§3 p.13; §5 p.15",
+      "sourceId": "duda1972-hough",
+      "proposedFix": "Add to the computation bullet: \"The saving holds only because the lines are not determined exactly and when n is large compared to d1 (§3); performed analytically (exact intersections) the transform gives no saving (§5).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/duda1972-hough.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "The paper's full rationale for the normal parameterisation (§5) is missing. Slope-intercept is sensitive to the choice of coordinate axes: for a nearly vertical line both slope and intercept may be arbitrarily large. Rosenfeld's workaround is to solve the problem twice with x and y interchanged, which 'would introduce additional complications'. The normal parameterisation is useful for the same reason as in integral geometry: 'It allows us to place an invariant measure on the set of all straight lines.' This is how the paper positions itself against Rosenfeld's description.",
+      "location": "# Core idea or C1",
+      "sourceQuote": "considered. As Rosenfeld [1] has pointed out, one could",
+      "sourceLocator": "§5 p.14",
+      "sourceId": "duda1972-hough",
+      "proposedFix": "Add to C1: \"§5 adds that slope-intercept is axis-dependent (near-vertical lines give arbitrarily large slope and intercept); Rosenfeld's fix of solving twice with x and y swapped adds complications; the normal form avoids this and, as in integral geometry, places an invariant measure on the set of lines.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/duda1972-hough.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 4: first pass; the five findings were then fixed as dictated, not re-read"
+}

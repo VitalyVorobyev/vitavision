@@ -18,10 +18,10 @@ Re-run the same inventory before planning a wave; the counts below go stale with
 
 | Item | Count |
 |---|---|
-| Published pages | 158 — 62 algorithms · 59 models · 37 concepts (0 drafts) |
+| Published pages | 162 — 66 algorithms · 59 models · 37 concepts (0 drafts) |
 | Narratives | 13 published (+ `example-draft`) |
-| Registered sources | 187 — 185 papers · 2 repos · 0 docs |
-| Research notes | 169 (58 v2 · 111 v1); every note has an index entry |
+| Registered sources | 198 — 196 papers · 2 repos · 0 docs |
+| Research notes | 173 (62 v2 · 111 v1); every note has an index entry |
 | Registered, no note | 9 |
 | Note, but not `sources.primary` of any page ("note-only") | 41 (39 papers · 2 repos) |
 | Cited ids missing from the index | 0 |
@@ -403,25 +403,25 @@ line (WinCLIP, AnomalyCLIP) is narrative debt.
 
 | Work | Status | Ref |
 |---|---|---|
-| Duda & Hart 1972, Hough transform for lines and curves (CACM) | missing | |
-| Kåsa 1976, circle fitting procedure (IEEE TIM) | missing | |
-| Ballard 1981, generalized Hough transform (Pattern Recognition) | missing | |
-| Tabatabai & Mitchell 1984, moment-based subpixel edge location (TPAMI) | missing | |
+| Duda & Hart 1972, Hough transform for lines and curves (CACM) | page | `hough-transform` |
+| Kåsa 1976, circle fitting procedure (IEEE TIM) | registered, no usable copy | `kasa1976-circle-fit` |
+| Ballard 1981, generalized Hough transform (Pattern Recognition) | registered, no usable copy (only the 1979 Rochester TR 55 is open) | `ballard1981-generalized-hough` |
+| Tabatabai & Mitchell 1984, moment-based subpixel edge location (TPAMI) | registered, no usable copy | `tabatabai1984-subpixel-edge` |
 | Canny 1986 | page | `canny-edge-detector` |
-| Devernay 1995, sub-pixel non-maximum suppression (INRIA RR-2724) | missing | |
-| Lewis 1995, fast normalized cross-correlation (Vision Interface) | missing | |
-| Steger 1998, unbiased detector of curvilinear structures (TPAMI) | missing | |
-| Halíř & Flusser 1998, numerically stable direct ellipse fit (WSCG) | missing | |
-| Fitzgibbon, Pilu, Fisher 1999, direct least-squares ellipse fitting (TPAMI) | missing | |
-| Steger 2001, similarity measures for occlusion/clutter-invariant matching (DAGM) | missing | |
+| Devernay 1995, sub-pixel non-maximum suppression (INRIA RR-2724) | registered, no usable copy (HAL's file is truncated to 8 of 20 pages) | `devernay1995-subpixel-nms` |
+| Lewis 1995, fast normalized cross-correlation (Vision Interface) | page | `fast-normalized-cross-correlation` |
+| Steger 1998, unbiased detector of curvilinear structures (TPAMI) | registered, no usable copy | `steger1998-curvilinear` |
+| Halíř & Flusser 1998, numerically stable direct ellipse fit (WSCG) | registered, no usable copy (PostScript only) | `halir1998-ellipse` |
+| Fitzgibbon, Pilu, Fisher 1999, direct least-squares ellipse fitting (TPAMI) | page | `fitzgibbon-direct-ellipse-fit` |
+| Steger 2001, similarity measures for occlusion/clutter-invariant matching (DAGM) | registered, no usable copy | `steger2001-similarity` |
 | Loy & Zelinsky 2003, FRST / Ni et al. 2012, GFRS | page | `loy-fast-radial-symmetry`, `ni-generalized-fast-radial-symmetry` |
-| Trujillo-Pino et al. 2013, partial-area-effect subpixel edges (IVC) | missing | |
+| Trujillo-Pino et al. 2013, partial-area-effect subpixel edges (IVC) | page | `trujillo-partial-area-edge` |
 | Steger, Ulrich, Wiedemann, Machine Vision Algorithms and Applications (2nd ed. 2018) | missing | |
 
-Coverage: 2 page rows (3 pages) / 0 note-only / 12 missing. Gap: the owner's core metrology domain is
-almost empty — no subpixel edge, caliper/1D edge, template/shape matching or conic-fitting page.
-Anchors: `canny-edge-detector` (BL-027 waits on a peer edge detector), `image-gradient`,
-`non-maximum-suppression`, `yang-sub-pixel-corner-fit`.
+Coverage: 6 page rows (7 pages) / 0 note-only / 7 registered with no usable copy / 1 missing (the
+Steger–Ulrich–Wiedemann book). Gaps: caliper/1D edge measurement, shape-based matching, circle
+fitting, curvilinear structures. Anchors: `canny-edge-detector` (BL-027 waits on a peer edge
+detector), `image-gradient`, `non-maximum-suppression`, `integral-image`.
 
 ### Image formation & low-level processing
 

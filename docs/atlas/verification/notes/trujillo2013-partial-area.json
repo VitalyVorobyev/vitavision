@@ -1,0 +1,971 @@
+{
+  "slug": "trujillo2013-partial-area",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "8e0419259fb13248fdc74f569a4e9d567d7cc26d2fca3e7e6ec732098c97214f",
+  "sources": [
+    {
+      "id": "trujillo2013-partial-area",
+      "cacheFile": "docs/papers/.cache/trujillo2013-partial-area.txt",
+      "cacheHash": "8e008e5e3914100592d320ae356339da6c191e7cbac096cb18715dfd8a7dd060",
+      "reason": "source_version_mismatch: cache is the authors' accepted manuscript (43 manuscript pages, 'Preprint submitted to Image and Vision Computing', October 7, 2012) of the article the index cites as Image and Vision Computing 31(1) 2013, not the typeset article; all claims judged against the manuscript, locators are manuscript pages"
+    },
+    {
+      "id": "trujillo2013-partial-area",
+      "cacheFile": "docs/papers/.cache/trujillo2013-partial-area.pdf",
+      "cacheHash": "3140183a91f888619a69705a7bb236853193d5d6a3f948c1c6356a67926bd075",
+      "reason": "source_version_mismatch: cache is the authors' accepted manuscript (43 manuscript pages, 'Preprint submitted to Image and Vision Computing', October 7, 2012) of the article the index cites as Image and Vision Computing 31(1) 2013, not the typeset article; all claims judged against the manuscript, locators are manuscript pages"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 90,
+    "derived": 5,
+    "mismatch": 6,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Partial-area model F_ij = (A S_A + B S_B)/h^2 with S_A + S_B = h^2",
+      "sourceQuote": "the length of a pixel side, so that h2 = SA + SB",
+      "sourceLocator": "§2, unnumbered display (p.4)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "F(i,j) = B + (A-B) P_ij / h^2, P_ij the area under the line within the pixel",
+      "sourceQuote": "where Pi,j is the area inside the pixel (i, j) under the edge line",
+      "sourceLocator": "§3.1 (p.7, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "5x3 window; five rows needed so the edge crosses the window from left to right",
+      "sourceQuote": "needed to assure that the edge crosses the window from left to right",
+      "sourceLocator": "§3.1 (p.7)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Eq. 2: S_L = sum_{n=j-2}^{j+2} F_{i-1,n} = 5B + (A-B)L/h^2, likewise S_M (column i), S_R (column i+1)",
+      "sourceQuote": "where L, M and R represent the areas inside each column under the edge",
+      "sourceLocator": "Eq. 2 (pp.7-8, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Eq. 3: L = a h - b h^2 + (5/2)h^2, M = a h + (5/2)h^2, R = a h + b h^2 + (5/2)h^2",
+      "sourceQuote": "line. These areas have the following expressions:",
+      "sourceLocator": "Eq. 3 (p.8, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "a = (2 S_M - 5(A+B)) h / (2(A-B))",
+      "sourceQuote": "Using the expression for SM , we obtain the",
+      "sourceLocator": "§3.1 unnumbered (p.8, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "b = (S_R - S_L) / (2(A-B))",
+      "sourceQuote": "way, we obtain the value of b as follows:",
+      "sourceLocator": "§3.1 unnumbered (p.8, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Eq. 4: A = (F_{i,j+2}+F_{i+1,j+2}+F_{i+1,j+1})/3, B = (F_{i-1,j-1}+F_{i-1,j-2}+F_{i,j-2})/3",
+      "sourceQuote": "To estimate the intensities A and B we can use the three pixels on the",
+      "sourceLocator": "Eq. 4 (p.8, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Eq. 5: subpixel position (0, a), vertical distance from the pixel centre",
+      "sourceQuote": "from the center of the pixel to the edge, that is:",
+      "sourceLocator": "Eq. 5 (p.8)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Eq. 6: N = (A-B)/sqrt(1+b^2) [b, -1]; magnitude equals intensity change",
+      "sourceQuote": "The magnitude of this vector represents the exact change of intensity at",
+      "sourceLocator": "Eq. 6 (p.8, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Eq. 7: L = a h - b h^2 + (13/12)c h^3 + (5/2)h^2, M = a h + (1/12)c h^3 + (5/2)h^2, R = a h + b h^2 + (13/12)c h^3 + (5/2)h^2",
+      "sourceQuote": "under the edge line are then as follows:",
+      "sourceLocator": "Eq. 7 (p.10, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Eq. 8 (h=1): c = (S_L+S_R-2S_M)/(2(A-B)), b = (S_R-S_L)/(2(A-B)), a = (2S_M-5(A+B))/(2(A-B)) - c/12",
+      "sourceQuote": "the system (considering h = 1 for simplicity)",
+      "sourceLocator": "Eq. 8 (p.10, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Eq. 9: K = 2c/(1+b^2)^{3/2}; position, intensity change and normal as in Eq. 5, 4, 6",
+      "sourceQuote": "x = 0, the expression is as follows:",
+      "sourceLocator": "Eq. 9 (p.10, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "First order is the special case c = 0",
+      "sourceQuote": "expressions, when c is set to zero.",
+      "sourceLocator": "§3.2 (p.10)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Second-order window does not always see the edge cross left to right (Appendix A)",
+      "sourceQuote": "this case we cannot assure that the edge will always cross the window from",
+      "sourceLocator": "§3.2 (p.9)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Restrict to first order when edge type known a priori, e.g. camera calibration, due to noise or artifacts",
+      "sourceQuote": "situation, due to possible noise or artifacts in the images, the constriction to",
+      "sourceLocator": "§3.2 (p.10)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Eq. 10-11: A, B with opposite corners and m = +1 if f_x f_y > 0, -1 if < 0",
+      "sourceQuote": "vector N are the same, but the estimation of A and B use the opposite",
+      "sourceLocator": "Eq. 10-11 (p.11, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Eq. 12: K = 2cn/(1+b^2)^{3/2}, n = +1 if f_y > 0, -1 if f_y < 0",
+      "sourceQuote": "edge. For that reason, the general expression for the curvature is:",
+      "sourceLocator": "Eq. 12 (p.11, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "|slope| > 1: rotated 3x5 window, row sums, x = a + b y + c y^2, position (a, 0), rotated A/B corners",
+      "sourceQuote": "equivalent, but using a rotated window (3 × 5 instead 5 × 3), and computing",
+      "sourceLocator": "§3.3 (pp.11-12, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Edge-pixel test for slope in [-1,1]: |f_y(i,j)| > |f_x(i,j)| and |f_y(i,j-1)| <= |f_y(i,j)| >= |f_y(i,j+1)|",
+      "sourceQuote": "image f (x, y) of a single edge, pixel (i, j) is crossed by an edge with a slope",
+      "sourceLocator": "§3.3 (p.12, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Three validity conditions: second-order approximable, no other edge in the window, homogeneous intensities",
+      "sourceQuote": "• there must be no other edge within this window,",
+      "sourceLocator": "§3.4 (p.14, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "First condition fails at corners/high curvature, second near close edges, third in highly textured areas",
+      "sourceQuote": "with highly detailed texture.",
+      "sourceLocator": "§3.4 (p.14)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Table 1 values (circle radius 20, 0 outside / 255 inside): all four rows",
+      "sourceQuote": "Table 1: Error obtained for each method when detecting the edges of a circumference of",
+      "sourceLocator": "Table 1 (p.13, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Table 1 orientation in degrees (per text)",
+      "sourceQuote": "0.05 degrees, and a maximum error of 0.17 degrees. For the other methods,",
+      "sourceLocator": "§3.4 (p.13)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Traditional methods: ~10% intensity-change error and ~5 deg orientation error far from main directions (Fig. 7, radius 40)",
+      "sourceQuote": "to 10% and an error in the orientation close to 5 degrees in areas where",
+      "sourceLocator": "§3.4, Fig. 7 (p.14)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Fig. 9 buttons: radius visually 3.5-4; method gives 3.78 (upper), 3.60 (lower)",
+      "sourceQuote": "4 pixels. Our method obtains 3.78 for the average curvature radius of the",
+      "sourceLocator": "§3.4 (p.15)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "§2.1: f_x = (6-5alpha)/(16h)(A-B), f_y = (8-alpha)/(16h)(A-B), ratio != 1/2, ||G|| = (A-B)/(16h) sqrt(26alpha^2-76alpha+100) != A-B",
+      "sourceQuote": "row/column. The partial derivative values for pixels with D value are as",
+      "sourceLocator": "§2.1, Eq. 1 and following (p.6, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Fig. 2 edge pixels D = (A+3B)/4, C = (3A+B)/4",
+      "sourceQuote": "intensity B. Pixels belonging to the edge have as intensity values:",
+      "sourceLocator": "§2.1 (p.5)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Smoothing mask K with a00 > a01 > a11 > 0 and a00 + 4a01 + 4a11 = 1",
+      "sourceQuote": "where a00 > a01 > a11 > 0 and a00 + 4a01 + 4a11 = 1.",
+      "sourceLocator": "§4 (p.16, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Aim: edge features of F using only G",
+      "sourceQuote": "image F but using only the values of G. The problem is that the area of",
+      "sourceLocator": "§4 (p.16)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Eq. 13: S_L = sum_{k=-3+m}^{3+m} G_{i-1,j+k} = (a00+2a01)(L_{-1}+A+B) + (a01+2a11)(L_{-2}+L_0+2(A+B)); S_M, S_R analogous",
+      "sourceQuote": "(notice that the columns are longer than in the non-smoothed case):",
+      "sourceLocator": "Eq. 13 (p.17, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "(?) The manuscript prints the S_M sum as G_{i-1,j+k}, apparent typo for G_{i,j+k}",
+      "sourceQuote": "SM = Gi−1,j+k",
+      "sourceLocator": "Eq. 13 (p.17, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Eq. 14: Q_i, P_i, T_i = a h + b i h^2 + c h^3(1/12 + i^2) + ((5+2m)/2, 5/2, (5-2m)/2) h^2",
+      "sourceQuote": "This way, a three equation linear system can be proposed using the sum",
+      "sourceLocator": "Eq. 14 (p.18, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "§4.1 (h=1): c = 0 or (S_L+S_R-2S_M)/(2(A-B)); b = m + (S_R-S_L)/(2(A-B)); a = (2S_M-7(A+B))/(2(A-B)) - (1+24a01+48a11)c/12; features via Eq. 5, 6, 12",
+      "sourceQuote": "Finally, edge features in the original image F are computed from these",
+      "sourceLocator": "§4.1 unnumbered (p.18, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Eq. 15: B = (G_{i-m,j-3}+G_{i-m,j-4}+G_{i,j-4})/3, A = (G_{i,j+4}+G_{i+m,j+4}+G_{i+m,j+3})/3",
+      "sourceQuote": "To estimate the intensity at both sides of the edge, the following",
+      "sourceLocator": "Eq. 15 (p.18, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "For |G_y| < |G_x| the scheme is symmetrical",
+      "sourceQuote": "the scheme is symmetrical.",
+      "sourceLocator": "§4.1 (p.18)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "With plain smoothing at high noise results 'are obviously not so accurate'",
+      "sourceQuote": "accurate. When noise is high, the results are obviously not so accurate. For",
+      "sourceLocator": "§4.2 (p.19)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Floating limits l1..l2, m1..m2, r1..r2 set by the pixels where the derivatives are minimum within each column",
+      "sourceQuote": "limits are determined by the pixels where the derivatives are minimum within",
+      "sourceLocator": "§5.1 (p.21, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Eq. 16 (positive slope) and negative-slope A, B",
+      "sourceQuote": "The expressions for intensities A and B, (equation 15) when the edge",
+      "sourceLocator": "Eq. 16 (pp.21-22, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Eq. 17-19: P_{i,s,t}, M_{i,s,t} = (1/h^2)(A-B)P_{i,s,t} + B(t-s+1), S_{i,s,t} in a00, a01, a11",
+      "sourceQuote": "column i under the edge curve. This column consists of the pixels (i, s),",
+      "sourceLocator": "Eq. 17-19 (p.22, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Eq. 20: c, b, a with floating limits",
+      "sourceQuote": "whose solution is",
+      "sourceLocator": "Eq. 20 (p.23, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "§5.2: B read from the original image; intermediate subimage F' of maximum size 11x5 with the upper edge removed; smoothed to G'",
+      "sourceQuote": "maximum size 11×5, centered at the edge pixel",
+      "sourceLocator": "§5.2 (p.24, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "§5.2 detection: derivative not zero at the section minimum and very high values past it (Fig. 15d)",
+      "sourceQuote": "is not zero at the minimum point of the section, and values after that point",
+      "sourceLocator": "§5.2 (p.23)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "§6.1: smooth F_0 with a 3x3 mask to G_0, run detector, each edge pixel own neighbourhood",
+      "sourceQuote": "3 × 3 smoothing mask, obtaining the smoothed image G0",
+      "sourceLocator": "§6.1 (p.25)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "9x3 synthetic subimage per edge pixel",
+      "sourceQuote": "detected; d) A sinthetic 9 × 3 subimage is created from estimated features for every edge",
+      "sourceLocator": "Fig. 18 caption (p.26)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Counter image C and intensity image I; F_1 = G_0 where C = 0, I/C where C > 0",
+      "sourceQuote": "least in one subimage. In this case, F1 (i, j) = I(i, j)/C(i, j)",
+      "sourceLocator": "§6.2 (p.27)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Iterate to F_n for very noisy images",
+      "sourceQuote": "be applied on F1 to obtain F2 , and so forth. After n iterations, an image",
+      "sourceLocator": "§6.2 (p.27)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Higher weight to the middle column to 'accelerate the restoration process'",
+      "sourceQuote": "To accelerate the restoration process, a higher weight for the middle",
+      "sourceLocator": "§6.2 (p.27)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Side columns kept so undetected edge pixels can be restored after several iterations",
+      "sourceQuote": "One could think that it is better to generate subimages of 9 × 1 instead",
+      "sourceLocator": "§6.2 (p.28)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "§6.3: for perfect edges F_n = F_0 for any iteration",
+      "sourceQuote": "i.e. Fn = F0 for any iteration, regardless of the value",
+      "sourceLocator": "§6.3 (p.28)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Auto-focus effect: Eq. 2 sums stay valid if the blurred strip crosses the window left to right (Fig. 20)",
+      "sourceQuote": "subimage from left to right (assuming the horizontal case), expressions 2,",
+      "sourceLocator": "§6.3 (p.28)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Qualitative comparison with Perona-Malik (Fig. 21)",
+      "sourceQuote": "Top row, from left to right: original image, results of our method and Perona-",
+      "sourceLocator": "Fig. 21 caption (p.29)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Complexity: detection 14N+53Np additions, 13N+12Np multiplications; per iteration N+190Np, 400Np; totals A = (14+n)N + (53+190n)Np, M = 13N + (12+400n)Np",
+      "sourceQuote": "A = (14 + n)N + (53 + 190n)Np",
+      "sourceLocator": "§6.5, Tables 2-3 (pp.30, 32, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "C1: 'which does not assume continuity'",
+      "sourceQuote": "which does not assume continuity",
+      "sourceLocator": "Abstract",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "C2: accurate features even in noisy images, blurred edges, low contrast, very close contours",
+      "sourceQuote": "edges, low contrast areas or very close contours.",
+      "sourceLocator": "Abstract",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "C3: features 'can exactly be determined'; §8 'totally accurate for any position and orientation'",
+      "sourceQuote": "can exactly be determined",
+      "sourceLocator": "Abstract; §8 (p.38)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "C4: extension to smoothed image, two edges, iterative restoration",
+      "sourceQuote": "In case of a low-level of additive noise, the expressions of the method have",
+      "sourceLocator": "§8 (p.38)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "C5: four detectors compared; 'usually' improving 'the results obtained by the other methods'",
+      "sourceQuote": "accuracy is obtained both in blurred and noisy images, usually improving",
+      "sourceLocator": "§8 (p.38)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Assumption 1: to the extent pixel values meet the hypothesis, results are more accurate",
+      "sourceQuote": "ues meet this hypothesis, the results of our algorithm will be more accurate.",
+      "sourceLocator": "§1 (p.4)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Assumption 5: edge pixels/octant chosen first with a derivative-mask gradient; method refines",
+      "sourceQuote": "To apply this method, we must previously detect which pixels belong to",
+      "sourceLocator": "§3.3 (p.12)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "R_min = (25/4) sqrt(2) h ~ 8.84",
+      "sourceQuote": "happen for circumference radius less than Rmin = 25/4 2h ≈ 8.84.",
+      "sourceLocator": "Appendix A (p.38, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Error only near 45 deg; for radius 5..R_min fewer than 10% of pixels can have an error",
+      "sourceQuote": "the percentage of pixels that can have an error (usually very small) is lower",
+      "sourceLocator": "Appendix A, Fig. A.26b (pp.38-39)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Compared against Bin (OFMM), Da and Zhang (moment-based), Ye (least-squares), Hermosilla (ENO)",
+      "sourceQuote": "In this section, we compare the proposed method with four other subpixel",
+      "sourceLocator": "§7 (p.30)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "(?) Table 4 1.00% / 10-it MAX 0.0048 below RMS 0.0248; as printed, likely a typo",
+      "sourceQuote": "1.00% 0.0267 0.0294 0.0318 0.0560 0.0248 0.0048",
+      "sourceLocator": "Table 4 (p.32, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Table 4 text: 4.5% RMS reduction at 3.16%, 18.9% at no noise (10 it)",
+      "sourceQuote": "of 4.5%), while in the image without noise, the RMS error reduction is of",
+      "sourceLocator": "§7.2 (p.32)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Table 4 conditions: circle radius 10 px, 3x3 averaging, Gaussian noise",
+      "sourceQuote": "An ideal circle of 10 pixels radius is generated. It is smoothed by a 3x3",
+      "sourceLocator": "§7.2 (p.32)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Table 5 values",
+      "sourceQuote": "3.16% 0.0428 0.0474 0.0518 0.1610 0.0306 0.0625",
+      "sourceLocator": "Table 5 (p.33, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Table 5 text: 28.5% at 3.16%, 97.8% without noise",
+      "sourceQuote": "reduced by 28.5% as compared to Da and Zhang method, while in the case",
+      "sourceLocator": "§7.2 (p.32)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "Table 6 values",
+      "sourceQuote": "20.0% 0.0953 4.1490 0.0263 1.0768 0.0128 0.5322",
+      "sourceLocator": "Table 6 (p.33, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Table 6 text: 86.5% RMS improvement at 20%",
+      "sourceQuote": "the noise reaches 20%, our method still improves the RMS error as of 86.5%",
+      "sourceLocator": "§7.3 (p.33)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Table 7 values (read only from the .txt by the extractor)",
+      "sourceQuote": "20.0% 0.1302 5.9518 0.0850 1.2203 0.0470 0.7420",
+      "sourceLocator": "Table 7 (p.34, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Table 7 text: Ye better without noise; at 20% RMS -63.9%, max -87.5% (10 it)",
+      "sourceQuote": "deviation, the RMS error is reduced by 63.9% and the maximal error is",
+      "sourceLocator": "§7.3 (p.33)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Bin et al.: circle radius 100, noise variance 1% of contrast; Bin max 0.2300 px; proposed 1 it max 0.0392 (82.9%), average 0.0132",
+      "sourceQuote": "error of 0.0392 pixels, which means a reduction of 82.9% of the error with",
+      "sourceLocator": "§7.1 (p.31)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "Table 8 values (read only from the .txt by the extractor)",
+      "sourceQuote": "20 0.1684 0.0107 0.5481 0.0350 0.0389 0.1068",
+      "sourceLocator": "Table 8 (p.34, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "(?) Hermosilla: location 0.1700 mm (std 0.1180), orientation 0.3000 (std 0.2800) as cosine difference; reductions 93.7% / 87.0%; Table 8 orientation units not stated",
+      "sourceQuote": "of orientation in every edge pixel is 0.3000 mm, with a standard deviation of",
+      "sourceLocator": "§7.4 (p.34, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Table 9 values (read only from the .txt by the extractor)",
+      "sourceQuote": "100 0.2086 0.0084 0.4952 0.0200 2.706 7.022",
+      "sourceLocator": "Table 9 (p.35, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Table 9 setup: iPhone4 at 20 cm, black disk radius 1 mm, fitted radius 24 px",
+      "sourceQuote": "an iPhone4, at a distance of 20 cm.",
+      "sourceLocator": "§7.5 (pp.34-35)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Table 10 values",
+      "sourceQuote": "Our algorithm 6.84 0.28 14.55 0.89",
+      "sourceLocator": "Table 10 (p.37, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "Table 10 datasets: KPIS 164 profiles, three segments, two 3300x2600 images; CLRIS 285 profiles, 21 segments, two 1440x2169 images",
+      "sourceQuote": "1440x2169 images. As observed, our results are quite satisfactory, obtaining",
+      "sourceLocator": "§7.6 (p.37)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "Lower sigma than other methods; sigma chosen because bias can be corrected",
+      "sourceQuote": "are analyzed. The reason for that is that a bias in the diameter can be",
+      "sourceLocator": "§7.6 (p.37)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "Fig. 17 football-field lines for camera calibration",
+      "sourceQuote": "order to use them in a camera calibration process. As observed the closest",
+      "sourceLocator": "§5.3 (p.24)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "relation none tabatabai1984-subpixel-edge (confidence low)",
+      "sourceQuote": "Mitchell [5], obtaining the edge parameters (location, orientation, background",
+      "sourceLocator": "§1 (p.2)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "relation none devernay1995-subpixel-nms (confidence low)",
+      "sourceQuote": "studies have been presented in [16] and [17]. They perform subpixel",
+      "sourceLocator": "§1 (pp.2-3)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "relation none steger1998-curvilinear (confidence low)",
+      "sourceQuote": "interpolating the image data or its derivatives. Steger [19, 20] proposes a",
+      "sourceLocator": "§1 (p.3)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "relation none canny-edge-detector (Rule B / not a named target)",
+      "sourceQuote": "sition model and, therefore, in the way the edges are searched. Instead of",
+      "sourceLocator": "§1 (p.3)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "relation none: Ye, Bin, Da and Zhang, Hermosilla (not registered), compared experimentally",
+      "sourceQuote": "each compared method, we have reproduced the experiment published in the",
+      "sourceLocator": "§7 (p.30)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "Positioning: 'this new method cannot exactly be assigned to' any of the three categories",
+      "sourceQuote": "this new method cannot exactly be assigned to",
+      "sourceLocator": "§1 (p.4)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c099",
+      "claim": "Three categories: moment-based, least-square-error-based, interpolation-based",
+      "sourceQuote": "grouped into three categories: moment-based, least-square-error-based and",
+      "sourceLocator": "§1 (p.2)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c101",
+      "claim": "Source is the authors' accepted manuscript (43 pages), not the typeset IVC 31(1) article",
+      "sourceQuote": "Preprint submitted to Image and Vision Computing",
+      "sourceLocator": "p.1",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "Atlas slugs canny-edge-detector, image-gradient, non-maximum-suppression, convolution",
+      "sourceQuote": "the way the edges are searched. Instead of",
+      "sourceLocator": "§1 (p.3)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c038",
+      "claim": "After smoothing columns lengthen to 7 pixels and the analysis window becomes 9x3",
+      "sourceQuote": "Up to now, we have assumed that each 9×3 subimage we analyze contains",
+      "sourceLocator": "Eq. 13 limits; §5 intro (p.19)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true,
+      "note": "k from -3+m to 3+m is 7 pixels; with m = ±1 and the three columns the rows span j-4..j+4 (9 rows), matching the §5 '9×3 subimage' and Eq. 15's j±4. Correct."
+    },
+    {
+      "id": "c065",
+      "claim": "Assumption 6: square pixel grid of side h",
+      "sourceQuote": "the length of a pixel side, so that h2 = SA + SB",
+      "sourceLocator": "§2 (p.4)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true,
+      "note": "h is the pixel side and h^2 the pixel area: square pixels. Correct."
+    },
+    {
+      "id": "c069",
+      "claim": "Table 9 orientation errors (RMS 5.419 deg after 1 iteration) larger than in synthetic experiments",
+      "sourceQuote": "tation error is measured in degrees.",
+      "sourceLocator": "Table 9 caption (p.35)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true,
+      "note": "Table 9 1-it RMS 5.419 deg vs Table 1 proposed average 0.05 deg on the synthetic circle. Correct comparison."
+    },
+    {
+      "id": "c070",
+      "claim": "Estimates divide by A-B; A, B averages of three pixels",
+      "sourceQuote": "the system (considering h = 1 for simplicity)",
+      "sourceLocator": "Eq. 4, 8, 15",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true,
+      "note": "Every closed form (Eq. 8, §4.1, Eq. 20) has A-B in the denominator; Eq. 4/15 average three pixels. Inference correct."
+    },
+    {
+      "id": "c085",
+      "claim": "Table 8: fitted radius 15.66 px for a 1 mm circle; 1 mm ~ 15.66 px consistent with 0.2387 px = 0.0152 mm",
+      "sourceQuote": "been estimated. We obtain a circle of radius of 15.66 pixels.",
+      "sourceLocator": "§7.4 (p.34)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true,
+      "note": "0.2387/15.66 = 0.01524 mm. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c021",
+      "claim": "(?) |slope|>1 condition printed as |f_y(i+1,j)| <= |f_y(i,j)| >= |f_y(i+1,j)|, i.e. f_y where the analogue would use f_x; probably a typo",
+      "location": "Generalisation to all octants, parenthetical",
+      "verdict": "mismatch",
+      "category": "equation",
+      "sourceQuote": "|fy (i + 1, j)| ≤ |fy (i, j)| ≥ |fy (i + 1, j)|",
+      "sourceLocator": "§3.3 (p.12, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true,
+      "note": "The note reproduces the printed condition exactly (first line |f_x(i,j)| > |f_y(i,j)| is correct as printed). But its diagnosis is incomplete: the printed second line has TWO departures from the symmetric analogue: f_y instead of f_x, and (i+1,j) on BOTH sides where the left term should be (i-1,j). Intended test is presumably |f_x(i-1,j)| <= |f_x(i,j)| >= |f_x(i+1,j)|.",
+      "proposedFix": "Replace 'i.e. `f_y` where the symmetric analogue would use `f_x`; reproduced as printed, probably a typo.)' with 'i.e. `f_y` where the symmetric analogue would use `f_x`, and `(i+1,j)` on both sides where the left term should be `(i-1,j)`; the intended test is presumably `|f_x(i-1,j)| <= |f_x(i,j)| >= |f_x(i+1,j)|`; reproduced as printed, apparent typos.)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/trujillo2013-partial-area.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c056",
+      "claim": "The paper recommends only a small number of iterations when noise is very high",
+      "location": "Numerical sensitivity",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "number of iterations of the proposed restoration process is recommended.",
+      "sourceLocator": "§6.5 (p.29)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true,
+      "note": "The paper recommends running a small number of restoration iterations when noise is very high; 'only' adds a limiting sense the source does not state.",
+      "proposedFix": "Replace 'the paper recommends only a small number of iterations when noise is very high' with 'the paper recommends a small number of restoration iterations when noise is very high'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/trujillo2013-partial-area.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c060",
+      "claim": "The paper claims exact recovery for ideal straight or circular edges (abstract; §3.4; §8)",
+      "location": "Setting",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "Table 1: Error obtained for each method when detecting the edges of a circumference of",
+      "sourceLocator": "§3.4, Table 1 (p.13)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true,
+      "note": "The abstract and §8 make the exactness claim, but §3.4 does not support it for circles: on the ideal radius-20 circle the proposed method has zero intensity error but nonzero orientation (0.05/0.17 deg), position (0.001/0.006%) and radius (19.96-19.98) errors, and Appendix A says the method 'may not be exact when curvature is very high'. Exact only for straight edges / as an approximation for circles.",
+      "proposedFix": "Replace 'The paper claims exact recovery for ideal straight or circular edges (abstract; §3.4; §8)' with 'The paper claims exact recovery for ideal straight or circular edges (abstract; §8); on its ideal radius-20 circle the errors are small but nonzero (Table 1, §3.4), and Appendix A notes it may not be exact at very high curvature'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/trujillo2013-partial-area.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c068",
+      "claim": "In Table 4/5/6/7 the single-iteration errors grow with noise level",
+      "location": "Failure regime",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "Table 4: Comparison with Da and Zhang approach. Error obtained for the detection of a",
+      "sourceLocator": "Table 4 (p.32, rendered)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true,
+      "note": "Not monotone in Table 4: 1-iteration RMS is 0.0297 at 0.00% but 0.0286 at 0.31%. Tables 5-7 and Table 4 MAX do grow.",
+      "proposedFix": "Replace 'the single-iteration errors grow with noise level' with 'the single-iteration errors grow with noise level overall (Table 4 RMS dips at 0.31%: 0.0286 vs 0.0297 at 0%)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/trujillo2013-partial-area.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c071",
+      "claim": "Integer sums of column pixels; no precision discussion in the paper",
+      "location": "Numerical sensitivity",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": null,
+      "note": "The paper never says the sums are integer; after the §4 smoothing G is real-valued. The 'no precision discussion' part is correct.",
+      "proposedFix": "Delete 'Integer sums of column pixels; '",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/trujillo2013-partial-area.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c072",
+      "claim": "Compared against ... in §3.4 four gradient-style estimators (Table 1)",
+      "location": "Applicability",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "shows the results obtained with traditional masks (equation 1) with α = 0.5.",
+      "sourceLocator": "§3.4, Table 1 (pp.12-13)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true,
+      "note": "Table 1 compares three other estimators (traditional masks with alpha = 0.5, a second-derivative convolution mask, an analytic fit p(x,y) as in [28, 29]) plus the proposed method: three, not four.",
+      "proposedFix": "Replace 'in §3.4 four gradient-style estimators (Table 1)' with 'in §3.4 three other estimators (traditional masks with alpha = 0.5, a second-derivative mask, an analytic fit p(x, y) as in [28, 29]; Table 1)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/trujillo2013-partial-area.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c100",
+      "claim": "(?) Builds on: [tabatabai1984-subpixel-edge, steger1998-curvilinear, devernay1995-subpixel-nms]",
+      "location": "Connections",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "this new method cannot exactly be assigned to",
+      "sourceLocator": "§1 (p.4)",
+      "sourceId": "trujillo2013-partial-area",
+      "quoteVerified": true,
+      "note": "The paper cites these only as prior work in categories it says it does not belong to; nothing in the method is built on them (it rests on the partial-area model of §2). 'Builds on' would invite a feeds_into edge the source does not support.",
+      "proposedFix": "Replace '- Builds on: [tabatabai1984-subpixel-edge, steger1998-curvilinear, devernay1995-subpixel-nms] (only in the sense ... `?`).' with '- Builds on: [] (tabatabai1984-subpixel-edge, steger1998-curvilinear and devernay1995-subpixel-nms are cited only as prior subpixel work in §1; the paper says it fits none of those categories).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/trujillo2013-partial-area.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The paper does not give the value of the higher middle-column weight used when combining synthetic subimages, so a page must not supply one as the paper's.",
+      "location": "Noise-handling iterative restoration, the 'higher weight' sentence",
+      "sourceQuote": "To accelerate the restoration process, a higher weight for the middle",
+      "sourceLocator": "§6.2 (p.27)",
+      "sourceId": "trujillo2013-partial-area",
+      "proposedFix": "After '\"accelerate the restoration process\" (§6.2)' add '(the weight value is not stated)'.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/trujillo2013-partial-area.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The Appendix A '<10% of pixels' figure assumes the crossing offset d uniform on [-h/2, h/2] and the tangent angle uniform on [0, pi/4].",
+      "location": "Failure regime, first bullet",
+      "sourceQuote": "with the same probability. Furthermore, the angle θ of the tangent line to",
+      "sourceLocator": "Appendix A (p.38)",
+      "sourceId": "trujillo2013-partial-area",
+      "proposedFix": "Append to the first Failure-regime bullet: 'The 10% figure assumes the crossing offset d uniform on [-h/2, h/2] and the tangent angle uniform on [0, pi/4] (Appendix A).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/trujillo2013-partial-area.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "Competitor figures in §7 are the numbers from the competitors' own papers; the authors reproduced each published experiment for their own method only, so the comparisons are not same-run benchmarks.",
+      "location": "Reported accuracy, before the Table 4 block",
+      "sourceQuote": "each compared method, we have reproduced the experiment published in the",
+      "sourceLocator": "§7 (p.30)",
+      "sourceId": "trujillo2013-partial-area",
+      "proposedFix": "Add: 'In §7 the authors reproduce each competitor's published experiment and compare against the figures reported in that competitor's paper (§7 intro); competitors were not re-run.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/trujillo2013-partial-area.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 4: first pass; the ten findings were then fixed as dictated, not re-read"
+}
